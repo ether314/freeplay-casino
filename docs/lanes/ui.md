@@ -26711,5 +26711,13 @@ Queue, each with its files and check:
 2. Edge Walk (REVIEW.md line 62): not yet measured; the same rule covers its result line, so its check is a re-screenshot after the ship.
 - Forty-eighth set: item 1 fixed; item 2 queued.
 
+2. PASS: Edge Walk (REVIEW.md line 62) with the shower fired: the result line "Reached +2 after 6 flips, as you picked" reads over the coins (screenshot read after the rule shipped in f207d05a).
+- Forty-eighth set: complete.
+
+## Forty-ninth Vision set (2026-12-04), each with its check
+1. REVIEW.md line 64 is decided (UI-W348-1); no work. Check the next shower-covered result line: Gem Rush's win banner and the Hold & Win result line (`coinShower` plus a screenshot at 390 by 844). Check: each result line readable over the coins; any still under a coin is fixed in a ui file or named.
+2. Hit-test the result line of every game with a shower (`elementFromPoint` at the line's centre during `coinShower(110)`) across all routes. Check: the line is the hit at its centre on every route that has a `.dice-message`.
+- Next: forty-ninth-set item 1.
+
 ## Next
-- Forty-eighth set item 2 (Edge Walk re-screenshot after the rule), then write the forty-ninth set. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Forty-ninth set item 1. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
