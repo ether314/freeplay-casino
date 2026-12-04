@@ -32600,3 +32600,9 @@ Queue, each with its files and check:
   4. Name check after the merges. Check: `node tools/ui/name-check.cjs`, exit 0.
   5. Focus return on the arcade routes that have a paytable (catch, dig, echo). Check: `node tools/ui/focus-return.cjs --width 390 --ids catch,dig,echo`, exit 0 or a recorded limit.
 - Next: item 1 of set 446 (lobby at 1024 by 768).
+
+## Four-hundred-and-forty-sixth set (2026-12-04): Vision items 2 and 3 pass; item 1 is next
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 2, the game header's subtitle (the return) on one line at 320 px: measured on 280 routes; 257 have a `.game-head .muted` subtitle and 23 have none (arcade headers). 256 of the 257 are one line. One exception, listed: `nudge`, 'Three reels · one line · nudge a near miss · 96% return' runs to two lines, and the return sits whole on the second line. Recorded as the exception; no change (the copy belongs to the games lane and it reads cleanly).
+- Vision 3, Vault Rush Hold & Win at 320 px (`WIDTH=320 node tools/playtest/vaultrush-bonus.cjs`, background, waited on its exit): exit 0; 16 spins; board shown; coin values 28 px of text in a 37 px coin at the default bet; smallest cell 45 by 45 px; sideways 0; nothing past the board's edges. Pass.
+- Open: Vision 1 (the lobby hero at 1024 px). Next: set 447 measures it.
