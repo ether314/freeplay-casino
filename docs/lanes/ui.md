@@ -26818,3 +26818,30 @@ Queue, each with its files and check:
 - Item 5 ("purse." on its own line): withdrawn. The line is two lines with a multi-word last line ("purse. The next arrives tomorrow."); `text-widows --widths 390` exits 0. I misread it in the screenshot.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the next five Vision items from a fresh phone-width review of a game screen (dice at 390 px), and take the first one.
+
+## Hundred-and-sixty-second set (2026-12-04): Vision written from a phone-width review of dice at 390 by 844
+- Reviewed dice at 390 (top and scrolled screenshots). The screen reads well: stat values line up, the bet row fits, the footer copy is readable.
+- Vision (each with its check, and the result of checking it now):
+  1. Bet chips (₿1, ₿5, ₿10, ₿50) at least 44 px at 390 px. Check: measured 48 by 48 each. PASSES, no change.
+  2. "Your numbers" bar above every game: check: the button is 44 px tall, the header block about 90 px with padding. Decision: a 44 px button is the tap target; the padding is shared chrome in css/app.css. Kept; no change.
+  3. Roll under / Roll over toggle: the inactive pill shows a hover edge. Check: computed border changes on hover (hover media). Not measured yet.
+  4. The "½" bet button's glyph reads smaller than "2×" in the screenshot. Check: compare the rendered font-size of the two labels (same CSS size means a glyph design, not a bug). Not measured yet.
+  5. Dice footer paragraph: centred body copy, 4 lines at 390 px. Check: last line multi-word (text-widows exits 0). Covered by the earlier widows pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue items 3 and 4 (toggle hover edge; ½ glyph size), measured at 390 px.
+
+## Hundred-and-sixty-third set (2026-12-04): queue items 3 and 4 decided
+- Item 3 (Roll over toggle hover): passes. `.dice-mode:hover` lightens the background (css/dice.css:25). My probe had read only the border and filter, which the toggle does not change; the background change is the hover state. No change.
+- Item 4 ("½" vs "2×" glyph size): passes. Both labels render at 16 px; the look difference is the glyph, not a size bug. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty of concrete items again. Next: the hundred-and-sixty-fourth set: a phone-width review of one more game (roulette at 390 px) with five new Vision items and the first started.
+
+## Hundred-and-sixty-fourth set (2026-12-04): roulette at 390 by 844: the bet panel covers the wheel's lower rim (found, analysed, queued)
+- Measured: the wheel canvas (`.game canvas`, absolute, 358 by 358) sits in `.wheel-wrap` at top 303, bottom 661. The bet panel `.bj-panel` is 272 px tall and `position: sticky; bottom: 0` on phones (css/app.css:1082), so it pins to the viewport bottom: top 572. The panel covers the wheel's lowest 89 px. In the screenshot the numbers 5, 10 and 23 at the bottom of the wheel are cut by the panel's top edge.
+- Cause: sticky pinning is deliberate (the bet panel and Spin stay reachable while the page scrolls); the panel's natural position is below the fold, so the pin wins at scroll 0.
+- Options considered: (a) shrink the wheel to about 270 px so its box clears 572: rejected, the wheel becomes a third smaller; (b) move the title stack up: rejected, it is shared chrome; (c) make the panel non-sticky: rejected, Spin would sit below the fold; (d) shorten the panel so its pinned top clears the visible rim (about 578 px by pixel scan): chosen. Put the Undo, Clear and Repeat last row beside the total bet on phones, which should save about 60 px and move the pinned top to about 630 px.
+- Decision: (d). This needs the bet row's markup (js/games/roulette.js, games lane) or a CSS grid on `.game.roulette .bj-panel` (css/app.css, ui lane). Start with the CSS-only route; cross-lane edit only if the markup needs a class.
+- Check (queue item 1): at 390 by 844 the pinned `.bj-panel` top is at least 578 px (the visible rim), and Spin stays on screen at 844 px tall. Probe `.bj-panel` top with the existing `rouletteBoxes` probe.
+- Vision (queue, after item 1): 2. The roulette "Place your chips, then spin." line sits 60 px above the wheel; check the gap is 16 to 32 px. 3. The "Total bet ₿0.00" figure uses the display font while the chip row is sans; check against the other games' bet totals. 4. The Lobby back link is the body font in bold while the game titles are display serif; check the same link on dice and wheel for consistency. 5. The Undo button is outlined but Clear and Repeat last are filled-looking at 390 px; check they share one style.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-sixty-fifth set, queue item 1 (roulette panel top clears the visible rim at 390 by 844).
