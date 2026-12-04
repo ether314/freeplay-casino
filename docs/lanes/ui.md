@@ -35323,3 +35323,14 @@ Queue, each with its files and check:
   3. Landscape check on dice and keno: `node tools/ui/landscape-check.cjs --ids dice,keno`, exit 0 for the games.
   4. Focus return at 390 on the lobby's search and filters is unchanged by CSS, so it is recorded only if the keyboard run in item 1 shows a problem; otherwise skip and write the reason.
 - Next: item 1 of set 530 (keyboard on the lobby).
+
+
+## Five-hundred-and-thirty-first set (2026-12-04): closes set 530; queues set 531 (landscape width checks: tap sizes, focus, contrast)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 530 results: item 1 PASS: keyboard on the lobby clean after the landscape CSS. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: landscape-check on dice and keno: 4 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 4 skipped with reason: CSS did not change the focus order (the topbar button moved visually only), and the keyboard run in item 1 is clean.
+- Queue for set 531, four items, each with its check:
+  1. Tap sizes at the landscape width, lobby: `node tools/ui/tap-size.cjs --width 844 --ids lobby`. Check: exit 0; any target under 44 px is named.
+  2. Focus return at 844 on dice (the Paytable and Your numbers dialogs): `node tools/ui/focus-return.cjs --width 844 --ids dice`. Check: exit 0.
+  3. Contrast on the lobby after the landscape CSS: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
+  4. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 531 (tap sizes at 844 on the lobby).
