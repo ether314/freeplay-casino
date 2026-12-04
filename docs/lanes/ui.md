@@ -27716,3 +27716,16 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue empty.
 - Next: the next session writes five Vision items from a picture review of the slots screen at 320 by 568 (not yet pictured at the smallest phone).
+
+## Two-hundred-and-fourth set (2026-12-04): slots picture review at 320 by 568; five Vision items checked
+- Review: the GEM RUSH cabinet reads well; the "Match 3 or more…" plate wraps to two full lines; Lobby and Paytable share a row; Turbo and Auto spins sit side by side.
+- Finding, recorded not fixed: Spin is at 697 to 763 px, below the 568 px screen, so a player scrolls to reach the main action. This is the height limit the notes already record for short phones (390 by 664: 157 folds recorded, not fixed; 414 by 736: 69 folds recorded). The cabinet fills the first screen by design. Decision: keep it as recorded.
+- Five Vision items from this review, measured:
+  1. The "Match 3 or more" plate's last line holds several words, not one (screenshot and line count: 2 lines). Pass.
+  2. Lobby and Paytable share a centre line at 161 px. Pass.
+  3. Turbo and Auto spins are both 44 px tall. Pass.
+  4. The cabinet keeps a 16 px gutter on each side at 320. Pass.
+  5. Spin below the fold at 320 by 568: recorded as the height limit above. Recorded, no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue empty.
+- Next: the next session writes five Vision items from a picture review of the Gem Rush cabinet at 390 by 844, the lane's most-used game screen, which has not been pictured with a bet placed.
