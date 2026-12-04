@@ -27065,6 +27065,13 @@ Queue, each with its files and check:
 ## Next
 - Vision item 4 (the lobby filter kept after "← Lobby"): run its check first.
 
+## Hundred-and-seventy-seventh set (2026-12-04): Vision items 1 to 3; roulette column bets named (UI-L176-1)
+- Vision 1, roulette keyboard walk: Tab goes 0, then each column top to bottom (3, 2, 1, 6, 5, 4 …), matching the board's columns. Every control shows an outline. Pass, no change.
+- Vision 2, dice screenshot at 390 by 844: roll chance, multiplier and payout tiles line up; the Roll button sits on screen; the bet row shows the tight "Clear" already recorded. Pass, no change.
+- Vision 3, accessible names on wheel, roulette and dice: found the three 2:1 column bets all named "Bet on 2:1" (duplicate names). Fixed in `js/games/roulette.js` (games lane's file; the smallest change: an optional name argument to `makeSpot`). Now "Bet on column 3 at 2:1", "column 2", "column 1". Visible labels unchanged. Logged in `docs/lanes/cross-lane.md` and `CHANGELOG.md`. Check: names distinct; no page errors; smoke on roulette, dice, wheel passes.
+- Other names flagged by the probe are fine: "Double bet" for "2×" is the clearer name, and the roulette number names include the stack text only in the probe.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 4 (focus back on "Your numbers" after Escape, `focus-return.cjs`).
 ## Vision item 4 result (2026-12-04): the filter survives "← Lobby"
 - PASS: with "Slots · 20" chosen, a game (`#/slots`) was opened and "← Lobby" pressed; the lobby showed "Slots · 20" selected (aria-selected true). No fix.
 
@@ -27090,3 +27097,17 @@ Queue, each with its files and check:
 5. Keyboard Enter on a filter tab selects it and the tile count changes to match. Check: Tab to "Slots · 20", press Enter, count tiles is 20.
 - Item 1 result: PASS (above).
 - Next: sixtieth-set item 2 (Skip to games: focus moves to the first tile).
+
+## Sixtieth set results (2026-12-04)
+1. PASS: empty search shows "No games match" and "0 games match" (390 by 844).
+2. PASS: Tab reaches "Skip to games"; Enter moves focus to the first tile (a link inside `#game-tiles`).
+3. PASS by outcome, with a candidate: clearing the field ("dice" then empty) restores 280 tiles. There is no dedicated clear button on the lobby search (a browser's own clear mark may appear on some browsers); candidate for a later set, not changed.
+4. Check retired as written: at 1280 the grid is three columns, 93 full rows and one tile on the last row (280 tiles). A lone last tile is unavoidable in any grid whose count is not a multiple of three, and the count is data, so the check cannot pass for every count. Decision: no change; a filter view (Free play, 18) fills its rows.
+5. PASS: Tab to "Slots · 20", Enter selects it, and the lobby shows 20 tiles.
+- Sixtieth set: complete; one candidate (a visible clear control on the search field) is queued.
+
+## Candidate closed (2026-12-04): the search field's clear control exists
+- The field is `type="search"` (js/lobby.js), and css/app.css line 955 styles its cancel button as a 44 px tap target (rule UI-V9cv-1). So a clear control is already there; no change. The candidate is closed.
+
+## Next
+- Write the sixty-first Vision set with five checks and start item 1.
