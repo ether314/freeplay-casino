@@ -31324,4 +31324,5 @@ Queue, each with its files and check:
 - Vision 142: the dice roll message is announced once per roll. Check: `.dice-message` has `aria-live` set to polite or none, not both message and roll polite at once (no double read).
 - Vision 143: the phone lobby search row stays one line at 320 px. Check: `search-row` height at 320 px is under 60 px.
 - Next: Vision 139 (filter pressed state).
+- 2026-12-04: Vision 139 PASS, with a correction to its check: the lobby filters are a tablist (role tab, aria-selected, roving tabindex, lobby.js:490-496), so the check reads aria-selected, not aria-pressed. Vision 140 PASS (keno result ends at 608 px; bet line starts at 769 px at 390). Vision 141 PASS (lobby keyboard audit clean, item 123). Vision 142 PASS by reading (only the roll number is aria-live). Vision 143 PASS (search row 46 px at 320; no sideways scroll). Set 385 closed (139 to 143). Vision 125 still open.
 
