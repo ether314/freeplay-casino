@@ -112,6 +112,8 @@ for it in items:
     W, H = max(1, round(W)), max(1, round(H))
     base = re.sub(r'(-\\d+)?\\.webp$', '', f)
     png = os.path.join(REPO, 'assets', 'machine', base + '.png')
+    numbered = os.path.join(REPO, 'assets', 'machine', f[:-len('.webp')] + '.png')  # a numbered copy with its own render (reel-velvet-1024.png) is measured against that render, not the unnumbered master
+    if os.path.exists(numbered): png = numbered
     master = os.path.join(REPO, 'assets', 'machine', base + '.webp')
     if not os.path.exists(png) and f == base + '.webp':
         out.append({'f': f, 'skip': 'a master with no PNG: its own webp is the only reference, so it is not measured'}); continue
