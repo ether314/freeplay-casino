@@ -24533,6 +24533,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Next: fifteenth-set item 3: `audit.cjs --ids wheel --widths 320,390` re-run (portrait sizes, to confirm nothing changed there), then the fifteenth set is complete.
 
 ## UI-W411-3 result (2026-12-04): fifteenth Vision set, item 3 (portrait audit of the wheel)
-- `audit.cjs --ids wheel --widths 320,390`: see the exit line recorded below.
+- `audit.cjs --ids wheel --widths 320,390`: exit 0, AUDIT clean (1 game screen and the lobby).
 - Fifteenth Vision set: items 1 to 3 done (UI-W411-1 sticky dock in landscape; UI-W411-2 full landscape count 524; this item).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
