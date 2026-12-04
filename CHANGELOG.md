@@ -1,3 +1,7 @@
+## Art lane: the hero's diamond on 3x phones is no longer soft-failing
+
+On a phone at 3 device pixels the hero's diamond drew its 512 copy at 461 px and read 36.2 dB, under the 39 dB bar. That copy is now left to 2.5x. At 3x the hero takes the 384 master, which the browser scales up by about 1.2 times. The 2.5x copy is unchanged (43.9 dB at 384 px).
+
 ## UI lane: keno's Play button is in view at 561 to 760 px wide
 
 On a window from 561 to 760 px wide, the keno Play button ended at 828 to 831 px, below an 800 px window. Its bet line now sticks to the screen, as it does on phones, so Play ends at 788 px at 561, 640 and 760 px wide, and at 768 px at 1280 by 800. No number cell is covered.
