@@ -31250,3 +31250,16 @@ Queue, each with its files and check:
 - Vision 128: every game screen's main action button sits above the fold at 390 by 844 px after the bet dock is painted. Check: `node tools/ui/fold-check.cjs` prints no game whose main action sits below 844 px.
 - Next: Vision 124 (lobby first tile above the fold).
 
+
+## Three-hundred-and-eighty-third set (2026-12-04): forced-colors focus on a tile passes; the more-contrast set is complete
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, a tile reached by Tab under `forced-colors: active` at 390 px: `:focus-visible`, a solid 3 px outline in the system colour (`rgba(5, 0, 73, 0.8)` as Chromium reports it). Visible. Pass; no change.
+- The UI-V380-1 set is complete: chips, blurbs, ghost buttons, coin pills and the progress card now take the solid gold edge under "more contrast" (sets 380 to 382). Defaults unchanged.
+- Item 1: no features reply on the progress card. Item 5 ran before each css push (audit clean).
+- Queue for set 384, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `prefers-contrast: more` on the lobby's search input border at 390 px (the input has a translucent border). Check: the border colour with and without the preference; change only if it stays translucent under "more".
+  3. `prefers-contrast: more` on the play screens' `.step` bet buttons (the border is gold 0.6 alpha at rest). Check: measured on `#/slots` at 390 px.
+  4. `prefers-reduced-transparency` (if any translucent panel is the only separator): grep the lobby's translucent borders and measure one. Check: count recorded; no change unless a panel loses its edge.
+  5. `audit.cjs --ids lobby,dice --widths 320,390,1280` and the smoke run on dice, slots and roulette before each css push.
+- Next: item 2 (the search input border under "more contrast" at 390 px).
