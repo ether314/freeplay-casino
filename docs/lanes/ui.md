@@ -28707,3 +28707,11 @@ Queue, each with its files and check:
 - Item 5 (title against the Lobby link): both centres at 161 px; difference 0. PASS.
 - Result: the Dice Roll screen passes all five measured items at 390 px. Its layout is measured clean; no fix found. Queue is spent. Next section: a Vision item must be a player-visible change, not another measurement. Candidates not yet checked: the Roll button's gold gradient edge on the bottom (a visible lip in the screenshot); the "Roll under" selected tab's bottom shadow. Measure both before deciding.
 
+## Two-hundred-and-forty-fourth set (2026-12-04): the two visible-lip candidates, read from the CSS
+- Roll button (`.btn-primary`, css/app.css:97): a 2 px solid lower edge `0 2px 0 #6b4510` plus a soft shadow. This is the deliberate pressed-coin edge used across the primary buttons (the tile ENTER pill uses the same edge at css/app.css:222). Decision: keep. `.btn-primary:active` drops the edge and moves the button 2 px, so the press reads. No change.
+- "Roll under" selected tab (`.filter.on`-style brass fill with a bottom edge from the same primary rule): the same decision. Keep.
+- Result: both are the lane's designed 3D edge, not a defect. The Dice Roll review (sets 243 and 244) is closed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty of measurement items. Next section (must change a player-visible thing, with a check that fails before and passes after): write it from the lane goal. Candidate: the Dice Roll "Pick your odds, then roll." hint sits on the felt at 390 px and reads as a second heading under "Win if the roll is 50 or less". Decide whether to merge the two lines into one hint; check: one hint element on the felt, and `text-widows.cjs --widths 390` still 0.
+- Next: that candidate, checked against the screenshot first.
+
