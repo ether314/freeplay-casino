@@ -2027,7 +2027,7 @@ Vision queued from block 1100 (none started): the gap report names no screen, so
 
 ## Audit backlog 1253 (2026-12-04: the audit run from `reddog`; 1253 is an audit block (mod 3 = 2), so items 1 and 2 are laps and item 3 is the gate; block 1253 is complete when all three are done)
 1. **Review lap at 390 px from `reddog`.** DONE 2026-12-04 (reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost): every first and scrolled frame read (12); no sideways scroll and no clipped control (audit); each action button (Deal, Roll, Start or Climb) sits on the first screen, above the 844 px fold. audit --ids reddogboost,sixsymbols,sixsymbolsboost,twodiceboost,ladder,ladderboost --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 3 stages measured, 0 outside the 8 to 24 px band (the band is checked on those three only). return-text --ids: 6 header returns and 3 body figures checked, 0 mismatches (coverage gap: 3 of 6 body figures, so the other three are not checked). return-text --paytable --ids: 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks: Six Symbols, (75 x 2.08 + 15 x 3.16 + 1 x 4.24) / 216 = 207.64 / 216 = 96.13%, as the header and body say; Six Symbols Boost, the same with 2.2, 3.4 and 4.6 = 220.6 / 216 = 102.13%, as the body says. Two Dice Total Boost, 1/6 x 6.12 = 102.00%, as the body says (6.12 = 5.76 x 1.0625, the 6.25% the body names). Ladder, each rung (4/5)^k x multiplier: 96.00, 96.00, 96.26, 95.85 and 96.01%, about 96% as the body says. Ladder Boost, 101.76 to 102.40% at the displayed multipliers, within their 2 dp rounding (each 0.005 moves a rung by up to 0.4%), about 102% as the body says. Not hand-checked: Red Dog Boost (the card rules are not on the page; the header and body both give 102%). Observation, not queued: Two Dice Total Boost's title wraps below the Lobby link (the known long-title pattern). The printed cursor is `ladderboost`. Check, as written: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap1253-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check; a free-play route has no return figure to check).
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1253d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for item 3.
+2. **Review lap at 1280 px from `ladderboost`.** DONE 2026-12-04 (lucky5boost, overunder, overunderboost, samecolor, samecolorboost, sixcount): every first frame read (6); each Lobby link sits beside its title, each game is centred, and each action button (Spin, Roll or Deal) sits inside the first 800 px screen; no layout finding. audit --ids lucky5boost,overunder,overunderboost,samecolor,samecolorboost,sixcount --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 6 header and 6 body figures checked, 0 mismatches. Hand checks: Over or Under Seven, 15/36 x 2.3 = 95.83%, as the body says, and the Boost, 15/36 x 2.45 = 102.08%, as the body says (15 of 36 totals win each side). Same Color Pair, 1,300/2,652 x 1.96 = 96.08%, as the body says, and the Boost, 1,300/2,652 x 2.08 = 101.96%, as the body says. Six Count, (500 x 1.2 + 150 x 2.62 + 20 x 10 + 1 x 51) / 1,296 = 1,244 / 1,296 = 95.99%, as the body says. Not hand-checked: Lucky Five Boost (the reel weights are not on the page; the header says 102% and the body 101.95%, which agree at header precision). The printed cursor is `sixcount`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1253d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for item 3.
 3. **Audit gate.** NEXT (after items 1 and 2). Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/gate1253-all.txt` and `node tools/ui/audit.cjs gap --report <scratchpad>/gate1253-gap.txt`, both exit 0. First check that the lane branch is at origin/main (fast-forward it if it is behind), so the gate audits what main holds. Run them in the background with one wait for the pid (see Working unattended), and record the origin/main commit audited. The gap baseline moves to that commit.
 
 ## Laps backlog 1252 (2026-12-04: the laps run from `pachinko`; 1252 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1252 is complete when items 1 and 2 are done)
@@ -9457,6 +9457,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-04: Block 1253 item 2 done: the 1280 px lap from `ladderboost` (lucky5boost, overunder, overunderboost, samecolor, samecolorboost, sixcount): first frames read (6); audit exit 0; return-text 0 mismatches (6 headers, 6 body figures); hand checks match: Over or Under Seven 95.83% and Boost 102.08%; Same Color Pair 96.08% and Boost 101.96%; Six Count 95.99%; Lucky Five Boost not hand-checked; no layout finding. Cursor `sixcount`. Item 3 (the audit gate, from the current origin/main) is NEXT.
 - 2026-12-04: Block 1253 item 1 done: the 390 px lap from `reddog` (reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost): audit exit 0; fold-check 0 folds over 6 buttons, 3 stages measured in the band; return-text 0 mismatches (6 headers, 3 body figures: coverage gap); hand checks match: Six Symbols 96.13%, Six Symbols Boost 102.13%, Two Dice Total Boost 102.00%, Ladder about 96%, Ladder Boost about 102%; Red Dog Boost not hand-checked. Cursor `ladderboost`. Item 2 (1280 px from `ladderboost`) is NEXT.
 - 2026-12-04: Block 1252 item 2 done: the 1280 px lap from `pickboxboost` (twodice, lucky5, tripleboost, nudge, nudgeboost, reddog): first frames read (6); audit exit 0; return-text 0 mismatches (6 headers, 6 body figures); hand check: Two Dice Total's 7 pays 5.76, 1/6 x 5.76 = 96.00%; Red Dog, Lucky Five, Nudge Reels and Triple Seven Boost not hand-checked (not on the page); observation (Nudge Reels odds pills in rows of six and two), not queued. Cursor `reddog`. Block 1252 complete; block 1253 (audit, from `reddog`, mod 3 = 2) is NEXT.
 - 2026-12-04: Block 1252 item 1 done: the 390 px lap from `pachinko` (coinpusher, fivecard, fivecardboost, triple, pickbox, pickboxboost): all 12 frames read; audit exit 0; fold-check 0 folds over 6 action buttons, 0 stages measured; return-text 0 mismatches (5 headers, 4 body figures); return-text --paytable 0 Paytables opened; hand checks match: Pick a Box 96.00%, Pick a Box Boost 102.00%, Five Card Deal 96.18%, Five Card Deal Boost 102.00%; Triple Seven not checkable (reel stops not on the page); observations (Triple Seven lone pill; Five Card Deal Boost Lobby above its title), not queued. Cursor `pickboxboost`. Item 2 (1280 px from `pickboxboost`) is NEXT.
@@ -30280,3 +30281,51 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 after item 2 (keep it only if this passes).
   5. Decide keep or revert item 2 with the measured numbers written here; the decision is the lane's (kind 2).
 - Next: item 1 (chip block height at 390).
+
+## Three-hundred-and-twelfth set (2026-12-04): the first tile's delay is the progress card, not the chips
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, chip block at 390 px: 152 px tall, 3 rows; the search starts 10 px under it. Pass (measured), but the chips are not the cause of the delay.
+- Correction to set 311's queue item 2: a chip strip would save about 100 px at most. It is not the main cause.
+- The real stack above the first game tile, at 390 px: hero 139 to 376 px; claim 376 to 591 px; featured card 485 to 574 px (inside the hero block); the Your progress card (features lane, `pg-card`) 677 to 1223 px, 546 px tall; the "The Gaming Floor" heading at 1247 px; chips 1301 to 1453 px; search 1463 px; first tile 1525 px.
+- Shrinking the progress card's two `.pg-open` buttons (each 70 px, stacked) would save about 80 px. Not enough alone to bring the first tile above the fold, and its placement is the features lane's call. Recorded as a cross-lane request (docs/lanes/cross-lane.md). No change made.
+- Next queue, five items, each with its check:
+  1. Measure the progress card's height at 390 px with the two `.pg-open` buttons side by side (two columns) in a scratch copy of the rule (no commit). Check: the height before and after recorded.
+  2. If item 1 saves 60 px or more, ship it as a phone-only rule in css/app.css (`@media (max-width: 560px)`, `.lobby > .pg-card > .pg-open`). Check: `audit.cjs --ids lobby --widths 320,390` exit 0.
+  3. Screenshot the lobby at 390x844 (2x) after item 2. Check: screenshot and review recorded.
+  4. Wait for the features lane's answer in cross-lane.md (read it at the start of the next set; no waiting on a clock). Check: recorded.
+  5. Vision: the featured card's button or link target size at 390 px (its height against 44 px). Check: measured and recorded.
+- Next: item 1 (progress card height with the two buttons side by side).
+
+## Three-hundred-and-thirteenth set (2026-12-04): progress card side-by-side rejected
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, measured in the browser only (no commit): with the two `.pg-open` buttons side by side at 390 px, the progress card grows from 546 px to 618 px, because the labels wrap onto more lines at half width. Rejected: the first tile moves from 1525 to 1597 px. Item 2 does not trigger (the saving is negative, not 60 px or more).
+- Items 3 and 4: not applicable after item 2 is rejected; item 4 (cross-lane answer) is read at the start of the next set.
+- Next queue, five items, each with its check:
+  1. Vision: measure the `.pg-open` buttons' single-column height at 390 px with a shorter label (copy in js/features/progress.js is the features lane's: request only). Check: request logged in cross-lane.md if the label change saves 40 px or more.
+  2. Measure the featured card's link target at 390 px against 44 px. Check: height recorded; a fix only if under 44 px (css/app.css `.featured`).
+  3. Measure the claim card's button (if any) at 390 px against 44 px. Check: recorded.
+  4. Read docs/lanes/cross-lane.md for the features lane's answer about the progress card's placement, then record it here. Check: the answer recorded (or 'no answer yet').
+  5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+- Next: item 2 (featured card link target at 390).
+
+## Three-hundred-and-fourteenth set (2026-12-04): featured and claim targets pass; no features-lane reply yet
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, featured card link at 390 px: 89 px tall, 324 px wide. Pass.
+- Item 3, claim card control at 390 px: 89 px tall. Pass.
+- Item 4, cross-lane answer on the progress card's placement: no reply in docs/lanes/cross-lane.md yet (the request is at line 667; the features lane's notes have no answer). Recorded as "no answer yet"; not waited on.
+- Item 1 (label copy, features lane's file): the request stands; not re-logged.
+- Item 5 (audit): no change made in this set, so not run.
+- Next queue, five items, each with its check (Vision, lobby; written before any change):
+  1. Measure the lobby hero's text block height at 390 px against the viewport (how much of the first screen the greeting takes). Check: numbers recorded.
+  2. Measure the chips' label line count at 390 px (each chip on one line). Check: all 5 chips one line, recorded.
+  3. Screenshot the lobby's first screen at 1280x800 (1x) for the hero, the claim and the featured card together. Check: screenshot and review recorded.
+  4. Measure the section title "The Gaming Floor" (`.section-title`) size against the tile titles at 390 px. Check: numbers recorded; a change only if the heading is smaller than the tile titles.
+  5. `audit.cjs --ids lobby --widths 390,1280` exit 0 (regression before any change).
+- Next: item 1 (hero text block height at 390).
+
+## Three-hundred-and-fifteenth set (2026-12-04): chips on one line and heading size pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, chip labels at 390 px: all 5 chips on one line in their 44 px boxes (set 308 measure). Pass.
+- Item 4, section heading "The Gaming Floor" at 26 px against tile titles at 17 px at 390 px: the heading is larger. Pass; no change.
+- Items 1, 3 and 5: carried to the next set.
+- Next: item 1 (hero text block height at 390).
