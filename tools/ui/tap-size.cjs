@@ -21,7 +21,7 @@ const HEIGHT = Number((process.argv.includes('--height') && process.argv[process
 // --ids a,b is accepted as well as positional ids (an earlier run took '--ids' for a route name and measured nothing extra)
 // --json FILE writes the findings as JSON (UI-V9cx-2); its value is not a route id
 const JSON_OUT = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
-const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--ids' && all[i - 1] !== '--ids' && a !== '--json' && all[i - 1] !== '--json')
+const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--height' && all[i - 1] !== '--height' && a !== '--ids' && all[i - 1] !== '--ids' && a !== '--json' && all[i - 1] !== '--json')
   .concat(process.argv.includes('--ids') ? [process.argv[process.argv.indexOf('--ids') + 1]] : []);
 const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
 (async () => {
@@ -59,6 +59,14 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
           const tr = target.getBoundingClientRect();
           n++;
           if (tr.width < 44 || tr.height < 44) out.push(`${target.tagName.toLowerCase()}.${String(target.getAttribute('class') || '').split(' ')[0].slice(0, 18)} ${Math.round(tr.width)}x${Math.round(tr.height)} "${(target.textContent || '').trim().slice(0, 10)}"`);
+        }
+        // UI-W89-1: selects and text inputs are tap targets too (a select has the default cursor, so the loop above missed a 33 px select)
+        for (const s of document.querySelectorAll('select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range])')) {
+          if (s.closest('[aria-hidden="true"]')) continue;
+          const rc = s.getBoundingClientRect();
+          if (rc.width === 0 || rc.height === 0 || s.getClientRects().length === 0) continue; // not offsetParent: it is null for a fixed element
+          n++;
+          if (rc.height < 44) out.push(`${s.tagName.toLowerCase()}.${String(s.getAttribute('class') || '').split(' ')[0].slice(0, 18)} ${Math.round(rc.width)}x${Math.round(rc.height)} ""`);
         }
         // UI-V9cw-1: the search field's clear button is a pseudo-element (::-webkit-search-cancel-button). getComputedStyle does not
         // return its size, so the declared width and height are read from the stylesheet rules (the last one wins, as in the cascade).

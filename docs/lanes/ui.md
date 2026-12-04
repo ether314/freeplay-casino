@@ -28156,3 +28156,86 @@ Queue, each with its files and check:
   4. The lobby's hero at 360 by 740: the title does not wrap to a one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only).
   5. The wheel page at 360 by 640: the Spin button's bottom inside 640 (probe; record a height limit if it fails).
 - Next: Vision item 1 (the dice mode toggles at 360 by 640).
+- Item 2 DECISION (390 by 844): the first screen shows the hero, the Featured card and the filters, but not the search field (it starts at about 1,463 px) or any tile (1,525 px). The hero is the lobby's intended landing view, so the check is recorded as a design choice, not a defect. Rejected alternative: shrinking the hero to bring the search and tiles up, which would weaken the landing view the brief asks for. Revisit only if the owner asks.
+- Item 3 PASS (320 by 568): result-overlap clean on 22 games; the result line sits inside the viewport and clear of the other elements.
+- Eighty-eighth set complete: items 1, 3, 4 and 5 pass (5 after UI-W88-1); item 2 recorded as a decision.
+- Next: eighty-ninth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+
+## Two-hundred-and-twenty-fourth set (2026-12-04): the set 223 queue checked; one widow fixed; five new items
+- Item 1, the dice mode toggles at 360 by 640: "Roll under" and "Roll over", 46 px tall, one line each, no clipping. Pass.
+- Item 2, the dice readout's three stat boxes at 360 by 640: every label and value inside its box. Pass.
+- Item 3, the Gem Rush bet cell at 360 by 640: its bottom at 843 px, 203 px below the screen. Recorded as a height limit, the same class as set 223's dice Roll and set 204's slots Spin. Not changed.
+- Item 4, the lobby hero title at 360, 390 and 320 by 568: FAILED. "Welcome to the House" wrapped with "House" alone on the second line (360 and 390) and "the House" at 320. Fixed (UI-L223-1, `css/app.css`): `.hero-text h1 { text-wrap: balance; }`. After the change the second line is "the House" at all three widths, two words. The words and the size are unchanged. Lobby audit at 320, 390 and 1280 px: clean (exit 0). CHANGELOG entry added.
+- Item 5, the wheel's Spin at 360 by 640: bottom at 628 px, inside the screen. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby hero's eyebrow ("MEMBERS' SALON") and paragraph at 360 by 740: the paragraph has no one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only, or a probe of the `p`'s last line).
+  2. The other lobby headings at 360 by 740: each `h2` and `h3` on the lobby has no one-word last line (probe every visible heading's last line).
+  3. The game titles on the game screens at 360 by 640: no one-word last line in each `h1.sr`-adjacent title or the game's `.hint` text (probe the Gem Rush and dice hints).
+  4. The Gem Rush cabinet plaque title at 360 by 640: one line (probe the `.plaque .logo`).
+  5. The dice readout's "Profit on win" label at 360 by 640: one line (probe the `.dice-stat` label).
+- Next: Vision item 1 (the lobby hero paragraph's last line at 360 by 740).
+
+## Two-hundred-and-twenty-fifth set (2026-12-04): the set 224 queue checked; the dice labels widow fixed; five new items
+- Item 1, the lobby hero paragraph at 360 by 740: two lines, the last reads "house is in no hurry." Pass.
+- Item 2, the lobby headings at 360 by 740: one heading ("The Gaming Floor") on one line. Pass.
+- Item 3, the Gem Rush hint at 360 by 640: "Space to spin · Turbo and Auto" wraps to "and come with limits" (three words last). Pass.
+- Item 4, the Gem Rush plaque title "GEM RUSH" at 360 by 640: one line. Pass.
+- Item 5, the dice stat labels at 360 and 390 by 640 and 844: FAILED. "PAYOUT ON WIN" and "PROFIT ON WIN" left "WIN" alone (360 and 390 px) and "PROFIT ON WIN" left "ON WIN" at 320. Fixed (UI-L224-1, `css/app.css`, `body .dice-stat { text-wrap: balance; }`). Now every label's second line is "ON WIN" at 320, 360 and 390. The words are unchanged. Dice audit at 320, 390 and 1280: clean. CHANGELOG entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The arcade page's table headers at 360 by 740: no header label wraps to a one-word last line (probe each `th`).
+  2. The progress page's section titles at 360 by 640: no one-word last line (probe every `h2` and `h3`).
+  3. The wheel's table headers ("Pays on your stake") at 360 by 640: no one-word last line (probe each `th`).
+  4. The roulette bet-line labels ("TOTAL BET") at 360 by 640: one line each (probe every `.label` on the roulette route).
+  5. The Gem Rush HUD labels ("BALANCE", "WIN", "TOTAL BET") at 320 by 568: one line each (probe every `.hud .label`).
+- Next: Vision item 1 (the arcade table headers at 360 by 740).
+
+## Eighty-ninth set (2026-12-04): tap-size now measures selects and text inputs (UI-W89-1)
+- Change to tools/ui/tap-size.cjs: a second pass over visible selects and text inputs (not checkboxes, radios or ranges), flagged under 44 px. It uses getClientRects, not offsetParent (offsetParent is null for a fixed element, which hid the first try). Injected test: a 33 px select is detected ("probe-select 33").
+- Also fixed: --height was read as a route id (the value 844 was checked as a route). The argument filter now skips --height and its value.
+- Result across every route at 390 by 844 (default height): 3,485 pointer targets and inputs checked, 0 under 44 px. PASS.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Two-hundred-and-twenty-sixth set (2026-12-04): the set 225 queue checked; one fixed, one logged to the features lane, one accepted
+- Item 1, the arcade table headers at 360 by 740: FAILED. "This week (0)" leaves "(0)" alone on its third line, and "Last five" leaves "five" alone on its second. `text-wrap: balance` on the header and on the `.arcade-sort` buttons does not hold them, because the sort buttons are narrow inline boxes in a five-column table. The table belongs to the features lane. Logged as UI-L225-2 in `docs/lanes/cross-lane.md`: give the columns room at 360 px or shorten the labels. Not changed by the ui lane.
+- Item 2, the progress section titles at 360 by 640: none ends on one word. Pass.
+- Item 3, the wheel's "Pays on your stake" header at 360 by 640: FAILED ("stake" alone). Fixed (UI-L225-1, `css/app.css`, `body .wheel-table th { text-wrap: balance; }`). Now no one-word last line. Wheel audit at 320, 390 and 1280: clean. CHANGELOG entry added.
+- Item 4, the roulette labels at 360 by 640: none wraps to a one-word last line. Pass.
+- Item 5, the Gem Rush HUD labels at 320 by 568: none wraps to a one-word last line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Paytable dialog's headers at 360 by 640 (slots' Paytable): no header ends on one word (probe each `th`).
+  2. The "Your numbers" dialog's stat labels at 360 by 640: no label ends on one word (probe each `dl` label or `.stat` label).
+  3. The lobby filter tabs' labels at 320 by 568: none ends on a one-word last line (probe the `.filter` text lines, two-word tabs excluded).
+  4. The progress page's achievement names at 320 by 568: none ends on a one-word last line (probe each `.pg-ach` title).
+  5. The lobby's tile titles at 320 by 568: none ends on a one-word last line (probe each `.tile-title` that wraps).
+- Next: Vision item 1 (the Paytable dialog's headers at 360 by 640).
+- Set 89 queue (each with its check):
+  2. tap-size at 320 by 568 across every route (the extended check): 0 under 44 px. Check: the run's report line.
+  3. The Numbers dialog's Save and the interval select are both 44 px tall at 320 by 568. Check: probe after the open.
+  4. Paytable text at 320: no paragraph under the Close row (paytable-last-line at 320, clean in set 84's sweep; re-run after this set's CSS change).
+  5. Keyboard audit across screens after UI-W88-1: clean. Check: `node tools/ui/audit.cjs keyboard --report FILE` exits 0.
+- Next: eighty-ninth-set item 2.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS: extended tap-size at 320 by 568 on every route: 3,475 targets, 0 under 44 px.
+- Item 3 PASS (320 by 568): every control in the Numbers dialog is 44 px or taller (the interval select 44, Save 46, Turn off Turbo 70, the break buttons 46).
+- Next: eighty-ninth-set item 4 (Paytable text at 320 against the Close row).
+
+
+## Two-hundred-and-twenty-seventh set (2026-12-04): the set 226 queue checked; one fixed, two accepted with reasons; five new items
+- Item 1, the Paytable dialog's headers at 360 by 640: none ends on one word. Pass.
+- Item 2, the "Your numbers" labels at 360 by 640: FAILED ("Turbo and Auto spins: On" left "On" alone). Fixed (UI-L226-1, `css/app.css`, `body .setting > span`). Now clean. Slots audit clean.
+- Item 3, the lobby filter labels at 320 by 568: none ends on one word. Pass.
+- Item 4, the achievement names at 320 by 568: FAILED on "Arcade regular", "Perfect memory" and "Weekly sweep", which wrap to two lines of one word each. These are two-word names; no balanced split can do better than one word per line, so the rule is not a fix for them. Accepted with that reason: the `.pg-ach` balance rule is kept for longer names, and the progress audit is clean. Not changed further.
+- Item 5, the lobby tile titles at 320 by 568: none ends on one word. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The wheel's status line ("Set your stake and spin.") at 320 by 568: no one-word last line (probe the `.dice-message` on the wheel route).
+  2. The Gem Rush paytable's pays rows at 320 by 568: none wraps (the `td`s with "×" each on one line; set 221 measured 390 only).
+  3. The roulette Paytable dialog's first screen at 390 by 844: the title and first row visible (probe the `h2` and the first `tr`).
+  4. The progress page's task descriptions at 390 by 844: no one-word last line (probe every `.pg-ach` text line, set 212 measured 320 only).
+  5. The lobby's hero eyebrow "MEMBERS' SALON" at 320 by 568: one line (probe the `.hero-eyebrow`).
+- Next: Vision item 1 (the wheel's status line at 320 by 568).

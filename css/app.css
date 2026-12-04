@@ -1206,5 +1206,16 @@ body:has(> .modal-backdrop) { overflow: hidden; }
 body .dice-scale { position: relative; }
 body .dice-scale span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
 
+/* UI-L223-1: the lobby hero title "Welcome to the House" wrapped with "House" alone on its last line at 360 and 390 px. text-wrap: balance splits it into two even lines; the words are unchanged. */
+.hero-text h1 { text-wrap: balance; }
 /* UI-W88-1: a settings select keeps the 44 px tap height (it was 33 px in the Numbers dialog) */
 .setting select, .setting input { min-height: 44px; }
+
+/* UI-L224-1: the dice stat labels ("PAYOUT ON WIN", "PROFIT ON WIN") wrapped with "WIN" alone on the second line at 360 and 390 px. text-wrap: balance gives each label two even lines ending "ON WIN"; the words are unchanged. */
+body .dice-stat { text-wrap: balance; }
+
+/* UI-L225-1: the wheel's "Pays on your stake" header left "stake" alone on its second line at 360 px. text-wrap: balance gives the two lines even widths; the words are unchanged. */
+body .wheel-table th { text-wrap: balance; }
+
+/* UI-L226-1: "Turbo and Auto spins: On" in Your numbers and the achievement names (Arcade regular, Perfect memory, Weekly sweep) at 320 and 360 px ended on one word. text-wrap: balance gives each two even lines; the words are unchanged. */
+body .setting > span, body .pg-ach { text-wrap: balance; }
