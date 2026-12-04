@@ -29592,3 +29592,12 @@ Queue, each with its files and check:
 - Set 280, last queued item (slots reel focus ring): `audit.cjs keyboard --ids slots,crash,mines`: clean (3 screens); every focused control has an outline. Pass; no change.
 - The queue from set 275 is now closed: items 1 to 5 and the new-angle items all pass or are recorded as decisions. No fix this set.
 - Next: the owner's choice (a new angle or a change to what counts as a finding); until then the lane writes five new Vision items from a fresh angle at the start of the next run.
+- Set 281, lobby tap targets at 320 by 568 (`tap-size.cjs --width 320 --height 568 lobby`): 17 targets, 1 search clear button checked, 0 under 44 px. Pass; no change.
+- Five new Vision items (queued with checks, start next run):
+  - Vision 21: the topbar's "Skip to games" link is visible on focus at 320 by 568. Check: `audit.cjs keyboard --ids lobby --widths 320` exits 0 and the skip link's outline is visible when focused.
+  - Vision 22: the lobby's category chips keep 44 px height at 320 by 568 after a long label. Check: `tap-size.cjs --width 320 --height 568 lobby` reports 0 under 44 px (this set measured 0; re-check after any chip label change).
+  - Vision 23: the win banner's close tap target is at least 44 px at 390 by 844. Check: a probe opens `winBanner` (js/fx.js) and measures `.bw` as a whole (the banner is tap-to-dismiss, so its box must be at least 44 px tall).
+  - Vision 24: the "Your numbers" dialog's first control receives focus when opened at 320 by 568. Check: `focus-return.cjs --width 320` exits 0 and the first control is the focused one on open.
+  - Vision 25: the lobby's tile PLAY pill is not the only cue to tap a tile at 390 by 844. Check: a decision recorded with the tile's name and blurb (already present), or a measurement that the tile's whole box is a link (`a.tile` is at least 44 px tall).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 21 (the skip link's focus outline at 320 by 568).
