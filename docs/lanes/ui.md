@@ -29118,3 +29118,6 @@ Queue, each with its files and check:
   4. Keno keyboard focus: `audit.cjs keyboard --ids keno` exits 0.
   5. Wheel contrast at 1280: `audit.cjs contrast --ids wheel --widths 1280` exits 0.
 - Next: item 1 (measure the coin text boxes).
+- Vision 2 (set 260): the "Your numbers" dialog at 320 by 568: 7 controls measured (the reality-check interval, its save button, Turbo, the break button and the rest); none under 44 px in either direction. PASS, no change.
+- Next: Vision 3 (one toast per round in the live region).
+
