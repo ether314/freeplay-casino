@@ -23829,3 +23829,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the back link returns focus to the lobby's last-opened tile when navigated back (if feasible). Check: record as a limit if not feasible.
 5. Lobby: the lobby's links all have a visible text or name. Check: count `a` elements with empty accessible name.
 - Next: UI-W422-5 (links without a name).
+
+## UI-W422 results (2026-12-04)
+- 1. Tab names carry counts: "All games · 280", "Slots · 20", etc. Pass.
+- 2. TOTAL BET order: covered by UI-W398-4 (label then value). Pass.
+- 3. `a[target=_blank]` on the lobby: 0. Pass.
+- 4. Focus back to the last tile after returning from a game: not built. The router is hash-based and does not remember the opener; recorded as a limit, not a defect in what ships.
+- 5. Links with no accessible name: 1, a `hidden` button in the progress panel (`pg-continue`), so it is not in the accessibility tree. Pass.
+
+## Section UI-W423: five more Vision items, each with its check
+1. Lobby: the hidden progress button (`pg-continue`) is only shown when it has a target. Check: its visibility matches its use (it is hidden while the progress panel is closed).
+2. Game screens: each game screen's Paytable button is named "Paytable" (UI-W394-2). Check: holds on slots.
+3. Lobby: the lobby's tile captions are not longer than their names (readable). Check: average length of `.tile-blurb` text under 80 characters.
+4. Game screens: the header return line ("96% return") is not read as the game title (it follows the H1). Check: the return line is after the H1 in DOM order on roulette.
+5. Lobby: the search field's placeholder is not the only label (aria-label "Search games" holds). Check: UI-W407-5 holds.
+- Next: UI-W423-1.
