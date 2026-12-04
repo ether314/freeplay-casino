@@ -28845,3 +28845,19 @@ Queue, each with its files and check:
   4. Arcade page layout at 1280: `audit.cjs --ids arcade --widths 1280` exits 0.
   5. Game headings name their tile: `name-check.cjs` exits 0.
 - Next: Vision item 1 (`audit.cjs --ids slots --widths 320`).
+
+## Two-hundred-and-forty-ninth set (2026-12-04): Vision 1 to 5 pass; landscape bonus still running
+- Vision 1, `audit.cjs --ids slots --widths 320`: exit 0, clean. Pass.
+- Vision 2, `audit.cjs contrast --ids lobby --widths 390`: exit 0, clean (1 screen). Pass.
+- Vision 3, `fold-check.cjs`: exit 0; 283 routes; action buttons 277; folds 0; stage gaps outside the band 0. Pass.
+- Vision 4, `audit.cjs --ids arcade --widths 1280`: exit 0, clean. Pass.
+- Vision 5, `name-check.cjs`: exit 0; the Arcade and Your numbers headings name their routes. Pass.
+- Queue item 2 from set 247 (Hold and Win at 844 by 390) is still running in the background; no output yet. Its result goes in set 250.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Lobby layout at 320 by audit: `audit.cjs --ids lobby --widths 320` exits 0 (regression check after merges).
+  2. Hold and Win at 320 px: `WIDTH=320 node tools/playtest/vaultrush-bonus.cjs` exits 0 and the smallest cell is 40 px or more.
+  3. Roulette contrast at 390: `audit.cjs contrast --ids roulette --widths 390` exits 0.
+  4. Text widows at 390 and 320: `text-widows.cjs` exits 0 (regression check after merges).
+  5. Small text at 390: `small-text.cjs --below 11` reports no visible text under 11 px for the lobby route (a measurement; the count must be 0 for the lobby).
+- Next: Vision item 1 (`audit.cjs --ids lobby --widths 320`).
