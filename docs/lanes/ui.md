@@ -29566,3 +29566,11 @@ Queue, each with its files and check:
   5. Tile art loading state at 390: the art placeholder shows no broken-image icon before the art loads. Check: the probe reads each `.art-slot` at 390 with no `img` in a broken state (`naturalWidth === 0` after load).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 2 (win banner over the result line at 390).
+- Set 276, queue of five, items 2 to 5 (small phone and tap targets on the game screens):
+  - Item 2, win banner over the result line: decision, no change. `winBanner` (js/fx.js) is a celebration overlay that closes itself after 3.8 s or on a tap; covering the result for that time is its purpose.
+  - Item 3, daily card at 390 by 664: no daily button is present on the lobby at rest, so the check has nothing to measure. Recorded; no change. Revisit if a daily button appears.
+  - Item 4, "Your numbers" dialog (which holds the Settings section) at 320 by 568: 7 controls, 0 under 44 px. Pass.
+  - Item 5, tile art at 390: the lobby tile art is inline SVG with no `<img>` elements (0 found), so a broken-image state cannot occur through `<img>`. Recorded as not applicable; no change.
+- Summary: items 1 and 4 pass; items 2, 3 and 5 are recorded as decisions or not applicable. No fix shipped in this set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty of open measurable items. Next session: write five new Vision items from a fresh angle (the crash and mines flows at 390 with the sticky dock, the lobby's search field at 390 with a long query, the game picture spacing at 320 by 568, keyboard Tab order on the chip rows, and the Paytable's last line on the widest game names), each with its check, and start the first.
