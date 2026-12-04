@@ -25959,3 +25959,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Arcade at 1600 by 900: the `.pg-page.arcade-page` column is 880 px wide, centred (offset 0 px). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-ninth set, Vision item 2 (progress page height at 1600 px recorded as a baseline, 4517 px, with a 5% tolerance).
+
+## Hundred-and-ninth set (2026-12-04): Vision item 2 checked (progress page height baseline at 1600 px)
+- Progress at 1600 by 900: page height 4517 px, the same as the hundred-and-seventh set. Baseline recorded: a later change is within tolerance if the height stays within 5% (about 4291 to 4743 px). The check passes now. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-tenth set, Vision item 3 (arcade mini-game tile tap height at 390 px, at least 44 px).
