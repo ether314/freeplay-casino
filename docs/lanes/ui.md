@@ -30568,3 +30568,15 @@ Queue, each with its files and check:
 - Changelog entry added (UI lane).
 - Items 1, 4 and 5: item 1 waits on the features lane; item 4 ran after the change; item 5 (Clear search pressed state) carried.
 - Next: item 5 (Clear search pressed state at 390).
+
+## Three-hundred-and-thirty-ninth set (2026-12-04): Clear search has a pressed state; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, Clear search pressed at 390 px (scrolled into view first): the button is `:active` while held and moves by −1 px (`translateY(-1px)`), from the shared button rule. It has a pressed state, unlike the chips before set 338. The shift is upward and only 1 px; recorded as a known detail, not changed (the shared `.btn:active` rule is not this lane's single button).
+- Queue closed: items 3 and 5 done (338, 339); item 4 ran after 338; item 1 waits on the features lane.
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the `.btn:active` shared rule's direction (up 1 px) against the ENTER and chip presses (down 2 px): check whether the shared rule is used by the game screens' buttons; measure one game's button. Check: the list of routes recorded before any change.
+  3. Vision: the tile hover lift (6 px) against the press (2 px down) at 1280 px: confirm the press does not cancel the hover. Check: measured recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the filter chip press at 320 px (the chip labels wrap at that width). Check: measured offset and a screenshot review recorded.
+- Next: item 2 (the shared button press direction; list the game routes that use it).
