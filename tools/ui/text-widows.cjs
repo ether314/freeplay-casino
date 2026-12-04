@@ -77,7 +77,7 @@ const WIDOWS = `(() => {
     const rows = [];
     let next = 0;
     async function worker() {
-      const pg = await b.newPage({ viewport: { width: job.w, height: 844 } });
+      const pg = await b.newPage({ viewport: { width: job.w, height: Number((process.argv.indexOf('--height') > -1 && process.argv[process.argv.indexOf('--height') + 1]) || 844) } });
       while (next < targets.length) {
         const id = targets[next++];
         await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });

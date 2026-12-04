@@ -25390,3 +25390,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The PLAY text on the 280 tiles is dark brown (rgb 43, 23, 0) at 16 px bold over the gold tile face; the check passes, and no CONTRAST_EXEMPT entry was added. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifty-first set, Vision item 2 (progress "Your numbers" level bar height at 320 px).
+- 5. Text widows at 320 by 568 (`text-widows.cjs --widths 320 --height 568`, the new `--height` option, default 844 unchanged): 1550 paragraphs and titles, 0 one-word last lines, exit 0. Pass.
+- Twenty-sixth set done.
+
+## Twenty-seventh Vision set (2026-12-04), each with its check
+1. Result overlap at a large phone, 414 by 736 (`result-overlap.cjs --width 414 --height 736`). Check: exit 0, recorded.
+2. Fold check at 360 by 640: `fold-check.cjs` takes a size option (add it the way text-widows got `--height`), then run it. Check: folds recorded, the main action of each game above the fold or named.
+3. Press sweep at 360 by 640 in seven batches of the list (`press-sweep.cjs --width 360 --height 640`). Check: 0 gaps, or each gap fixed and rerun.
+- Next: twenty-seventh-set item 1 (result overlap at 414 by 736).
