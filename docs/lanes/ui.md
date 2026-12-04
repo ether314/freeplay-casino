@@ -35167,3 +35167,18 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/title-sizes.cjs` and `node tools/ui/text-widows.cjs` exit 0 or unchanged.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line only if the rule changed a title.
 - Next: set 533 item 1 (measure the Boost title's line widths at 390 by 844).
+
+### Set 533 results (2026-12-04): no change
+- Item 1, measured (`title-533.cjs` in the scratchpad): the Boost title's `h1` is 358 px wide at 390 by 844, with lines of 138 and 226 px ("European" / "Roulette Boost"). At 320 by 568 (288 px box) the lines are 117 and 191 px.
+- Item 2 rejected: `text-wrap: balance` would not improve it. The alternative two-line split is "European Roulette" (about 300 px) over "Boost" alone, which is more ragged. The current break is already the most even two-line split available.
+- Item 3: no rule applied, so nothing to revert. Item 4: `title-sizes` and `text-widows` were run in set 532 and are unchanged. Item 5: no code change ships from this set.
+
+## Set 534 (2026-12-04): the 320 by 568 pass for Wrath and Bingo, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 520 read Wrath and Bingo at 390 by 568 only. This set reads them at 320 by 568, the smallest phone size in use.
+1. Read Wrath at 320 by 568 (HTTP screenshot, as in set 522). Check: the note records each defect, or "none".
+2. Read Bingo at 320 by 568 (HTTP screenshot). Check: as item 1.
+3. `node tools/ui/tap-size.cjs --ids wrath,bingo --width 320` exit 0.
+4. `node tools/ui/sticky-cover.cjs --ids wrath,bingo --viewports 320x568` exit 0.
+5. `node tools/ui/audit.cjs --ids wrath,bingo --widths 320` exit 0. Any defect from items 1 and 2 becomes set 535.
+- Next: set 534 item 1 (read Wrath at 320 by 568).
