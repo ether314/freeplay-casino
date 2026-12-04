@@ -29872,3 +29872,18 @@ Queue, each with its files and check:
   4. Screenshot review of the chuckaluck route at 1280x800 (1x): check the odds row sits under the board. Check: screenshot and record.
   5. `text-widows.cjs --widths 320` exit 0 (checks the odds-row labels did not add one-word last lines).
 - Next: item 1 (nudge at 390 screenshot).
+
+## Two-hundred-and-eighty-sixth set (2026-12-04): nudge, wildtriple and chuck-a-luck reviews pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, nudge at 390x844 (2x): the odds grid reads evenly; the three-line "nudged to three" pill is the widest and stays readable. Pass.
+- Item 2, wildtriple at 320x568 (2x): pills wrap to two or three lines in a clear two-column grid. The wrap is already balanced by css/app.css (the `text-wrap: balance` rule for three-or-more pill grids, around line 826), so no change. Pass.
+- Item 3, `audit.cjs --ids nudge,wildtriple,fivecard --widths 320`: exit 0, clean.
+- Item 4, chuckaluck at 1280x800 (1x): odds row sits under the number row, one line, clear gap. Pass.
+- Item 5, `text-widows.cjs --widths 320`: exit 0; 1544 paragraphs and titles; 0 one-word last lines.
+- Queue, five items, each with its check:
+  1. Measure every `.ck-pays` pill's line count at 320 px on the 186 routes that have one; list routes where a pill has a one-word line. Check: the script prints the list and its count.
+  2. For each route on that list, a balanced wrap (`text-wrap: balance`) on the pill text, scoped to the route's own class, in css/app.css. Check: the count from item 1 drops, and `audit.cjs --ids <those routes> --widths 320` exits 0.
+  3. Screenshot review of the threecard route at 390x844 (2x) after item 2. Check: screenshot and record.
+  4. `sweep` of odds-row gaps (8 px minimum) across 186 routes after item 2. Check: 0 rows under 8 px.
+  5. `audit.cjs --ids threecard,threecardboost,tripleheads --widths 390` exit 0.
+- Next: item 1 (measure one-word pill lines at 320).
