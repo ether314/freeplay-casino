@@ -30368,3 +30368,17 @@ Queue, each with its files and check:
 - Item 5, hover on a tile at 1280 px: the shine overlay has `pointer-events: none`; the element at the ENTER button's centre is the button itself. Pass; no change.
 - Items 1 to 4: carried to the next set (the Slots-selected screenshot, the contrast check on `.filter.on`, the count line, and the 390 audit).
 - Next: item 2 (contrast of the selected filter at 390).
+
+## Three-hundred-and-twentieth set (2026-12-04): selected filter contrast, count line and 390 audit pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs contrast --ids lobby --widths 390`: exit 0, clean. Pass.
+- Item 3, count line after a search ("dice") at 390 px: "68 games match “dice”", 14 px, one line. Pass.
+- Item 4, `audit.cjs --ids lobby --widths 390`: exit 0, clean.
+- Item 1 (Slots-selected screenshot at 390): not taken in this set; carried.
+- Next queue, five items, each with its check:
+  1. Screenshot the lobby at 390x844 (2x) with the Slots filter selected. Check: screenshot and review recorded.
+  2. Measure the Slots-filtered tile count and the first tile's top at 390 px (the filter changes the grid). Check: numbers recorded.
+  3. `audit.cjs keyboard --ids lobby` exit 0 with the Slots filter on. Check: exit 0 recorded.
+  4. Measure the empty-search state's clear button ("Clear search", `.no-match-clear`) tap height at 390 px. Check: 44 px or more, recorded.
+  5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+- Next: item 1 (Slots filter screenshot at 390).
