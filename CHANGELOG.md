@@ -1,3 +1,6 @@
+## Art lane: the lobby's vault crown is sharp at 1.75 times scaling
+
+On a 1280 by 800 laptop at 1.75 device pixels the vault's centre crown drew the 192 copy at 203 px (37.4 dB, under the bar). It now declares its real 116 CSS px width, so the browser takes the 256 copy for it (47.8 dB). The vault's centre is the same size at every width, so 1x, 1.25x, 1.5x and 2x choose the same copies as before, and the checked sizes still pass.
 ## UI lane: the Paytable's multipliers no longer touch on a 320 px phone
 
 On a 320 px phone the five-digit multipliers in a Paytable ran into each other (for example ×888.6 and ×26352.19 had 4 px between them). The Paytable dialog now uses 8 px at its sides and 11.5 px for the values on phones 360 px wide and narrower, so each value keeps at least 8 px from the next. The table fits inside the dialog.
