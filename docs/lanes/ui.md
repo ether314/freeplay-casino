@@ -35827,3 +35827,16 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Recent row on the landscape phone size 844 by 390 has no sideways scroll: `landscape-check.cjs --ids lobby` reports sideways 0 (the first-tile rows are the recorded limits).
 - Vision (new, for when set 584 closes): the Recent row chip focus outline stays visible at 320 (check: `:focus-visible` outline width 2 px on a focused `.jump-chip`); the lobby filter labels keep their counts at 320 with a 120 percent root (check: `.filter` text includes a number, and no overflow); the arcade "← Lobby" link is at least 44 px tall at 390 (check: `tap-size.cjs --width 390 --ids arcade` exit 0).
 - Next: item 1 of set 584 (dice slider at 390).
+
+
+## Five-hundred-and-eighty-fifth set (2026-12-04): closes set 584; queues set 586 (five new items from the lane goal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 584 results (no css or js change this set): item 1 PASS: dice slider at 390 with a 120 percent root is 332 by 44 px, 0 overflow. Item 2 PASS: `text-widows.cjs --widths 390`: 1,547 paragraphs and titles, 0 one-word last lines. Item 3 PASS on its conditions: `landscape-check.cjs --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0; exit 1 from the recorded first-tile rows (the accepted limit, as in set 575).
+- Vision checks (all PASS, no change): a: the Recent chip has a 2 px solid focus outline at 320 with a 120 percent root (focused by Tab); b: all five lobby filter labels carry a count at 320 with a 120 percent root, 0 overflow; c: `tap-size.cjs --width 390 --ids arcade` exit 0, 21 targets, 0 under 44 px.
+- Queue for set 586, five new items written from the lane goal (start item 1 next). Each has the check that proves it:
+  1. Roulette header return line is one line at 390 with a 120 percent root: Range line count on `.game-head .muted` containing "return" is 1.
+  2. Dice slider is at least 44 px tall at 320 with a 120 percent root: visible `input[type=range]` height at least 44.
+  3. The Recent label (`.jump > .label`) is one line at 320 with a 120 percent root: Range line count is 1.
+  4. Keno cells are 44 px tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids keno` exit 0.
+  5. The arcade route heading is one line at 390 with a 120 percent root: Range line count on the first `h1` is 1.
+- Next: item 1 of set 586 (roulette return line at 390).
