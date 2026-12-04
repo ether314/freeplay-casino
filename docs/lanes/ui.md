@@ -25004,3 +25004,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. Chip games at 390 by 844: the bet chip row and the Spin button do not sit on the same row as the result line (no overlap) across crash, keno, roulette, mines, sicbo, pickthree. Check: box overlap between the result line and the nearest chip, zero overlaps.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: start item 1 (search then game then lobby round trip).
+
+## UI-W431 result (2026-12-04): twenty-eighth set item 1: decision, no change
+- Measured: "dice" typed in the lobby search, a visit to dice, then "← Lobby": the field is empty and all 280 tiles show. No hidden tiles, no stale text.
+- Decision: the search clears on return, and the category (UI-W430) stays. A search is a one-off query; the category is a place the player chose. Recorded, not changed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-eighth set item 2 (Your numbers heading on screen at 390 by 844).
