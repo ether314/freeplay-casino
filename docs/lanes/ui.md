@@ -23991,6 +23991,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 5. Landscape focus rings: each of the five filter tabs shows a 2px solid white outline on `:focus-visible` at 844 by 390. Pass. The keyboard audit has no height option, so this is a separate probe.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 3 (result-overlap at 320 by 568).
+## UI-W428 (2026-12-04): sixth Vision set, item 3, result overlap at 320 by 568
+- Result overlap at 320 by 568 failed on the Lucky Wheel before this section: the sticky bet panel (UI-W204-5) covered the result line.
+- Main already had the fix (UI-W382-6, `css/app.css`): on phones up to 600 px tall the result line moves above the wheel and Spin stays pinned. My own fix (a static panel, Keno's rule) was rejected, because it would have unpinned Spin on the same phones. Nothing new is shipped for it; the CSS is main's.
+- Measured on the merged tree at 320 by 568: result-overlap clean, 15 of 15 (the tool's `--height 568`).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 4 (see the sixth set above).
 
 ## UI-W385 result (2026-12-04): sixth Vision set, item 1 (mines and crash result lines at 844 by 390)
 - `result-contrast --ids mines --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Win 19.20:1, lose 10.28:1. Tries 2 to 4 ended in a click timeout because the round had already ended (the script's own timing, not a fault); the two outcomes were reached.
