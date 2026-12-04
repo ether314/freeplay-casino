@@ -119,6 +119,8 @@ for it in items:
     if os.path.exists(numbered): png = numbered
     cut_from = {'spin-gem-904.webp': 'spin-gem-960.png', 'spin-gem-boost-904.webp': 'spin-gem-boost-960.png'}  # the 904 SPIN faces are cut from their 960 renders (queue 407 item 9), not the 560 master
     if f in cut_from and os.path.exists(os.path.join(REPO, 'assets', 'machine', cut_from[f])): png = os.path.join(REPO, 'assets', 'machine', cut_from[f])
+    ref_from = {'spin-gem-bar-600.webp': 'spin-gem.png', 'spin-gem-boost-bar-600.webp': 'spin-gem-boost.png', 'spin-sheen-bar-256.webp': 'spin-sheen.png', 'spin-sheen-boost-bar-256.webp': 'spin-sheen-boost.webp'}  # the stretched bar copies (queue 430 item 12) are measured against the master tools/assets/spin-bar-copies.py resamples; the boost sheen has no PNG, so its webp master is the reference
+    if f in ref_from and os.path.exists(os.path.join(REPO, 'assets', 'machine', ref_from[f])): png = os.path.join(REPO, 'assets', 'machine', ref_from[f])
     master = os.path.join(REPO, 'assets', mdir, base + '.webp')
     if not os.path.exists(master) and cdir.startswith('symbols-3d'): master = os.path.join(REPO, 'assets', cdir, base + '.webp')  # a gem symbol has no PNG master: its copies are cut from its 384 webp (seven-gem.webp in webp/)
     if not os.path.exists(png) and f == base + '.webp':
