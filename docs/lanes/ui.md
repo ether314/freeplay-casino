@@ -28215,4 +28215,7 @@ Queue, each with its files and check:
   5. Keyboard audit across screens after UI-W88-1: clean. Check: `node tools/ui/audit.cjs keyboard --report FILE` exits 0.
 - Next: eighty-ninth-set item 2.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS: extended tap-size at 320 by 568 on every route: 3,475 targets, 0 under 44 px.
+- Item 3 PASS (320 by 568): every control in the Numbers dialog is 44 px or taller (the interval select 44, Save 46, Turn off Turbo 70, the break buttons 46).
+- Next: eighty-ninth-set item 4 (Paytable text at 320 against the Close row).
 
