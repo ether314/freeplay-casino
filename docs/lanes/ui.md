@@ -34323,3 +34323,6 @@ Queue, each with its files and check:
   4. The arcade's contrast passes at 390 by 844 with more contrast set (`AUDIT_MEDIA_CONTRAST=more`). Check: that command exits 0.
   5. Standing: `node tools/ui/audit.cjs --ids lobby,dice,mines --widths 390` exit 0 after set 489's changes. Check: exit 0.
 - Next: set 489 item 1 (lobby contrast at 320 by 568).
+- Set 506 results (2026-12-04): item 1 Lucky Wheel at 390 by 844 one second after a spin: no finding ("Spinning..." shows under the wheel, the segment labels read, the table and Spin row are clear). Item 2 dice at 390 by 844 after one roll: PASS, no overlap: the `.dice-message` box (410 to 434 px) and the live region (an empty node, 0 px) do not overlap; no achievement toast appeared in this probe, so the toast overlap seen in set 499 is not re-measured here. Item 3 mines at 390 by 844 after a bust: the result line ("A mine! You lose") reads clearly; the achievement toast covers the board's top row for its display time, the features-lane request already in cross-lane.md (set 499). Item 4 arcade tap sizes at 390: PASS, 21 targets checked, 0 under 44 px. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 507 to be queued at the start of the next pass.
