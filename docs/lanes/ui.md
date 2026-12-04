@@ -28396,3 +28396,19 @@ Queue, each with its files and check:
   4. `node tools/ui/name-check.cjs` (re-run after the same changes) exits 0.
   5. `node tools/ui/title-check.cjs` (re-run) exits 0.
 - Next: Vision item 2 (`audit.cjs all` in the background, with a wait for its exit).
+
+## Two-hundred-and-thirty-fifth set (2026-12-04): the set 234 queue, all pass; five new items
+- Item 1, `tools/ui/small-text.cjs --below 11`: exit 0. Text under 11 px at 390 px: 0 on 284 routes. Pass.
+- Item 2, `tools/ui/name-check.cjs`: exit 0. Every game heading and Paytable title names its lobby tile. Pass.
+- Item 3, `tools/ui/title-check.cjs`: exit 0. Lobby title "Freeplay"; 280 game routes; mismatches 0. Pass.
+- Item 4, `tools/ui/dialog-widows.cjs`: exit 0. 297 dialogs, 608 paragraphs; one-word last lines 0. Pass.
+- Item 5, `tools/ui/headings.cjs --width 320`: exit 0. 284 routes; one title heading each. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/tap-size.cjs --width 320 --height 568` reports under 44 px targets on the short phone (JSON to scratchpad); record the count by route; fix only the lane's own CSS rules.
+  2. `node tools/ui/text-widows.cjs --widths 320` exits 0 (re-run the one-word last-line count at 320).
+  3. `node tools/ui/keyboard-check` is `audit.cjs keyboard --ids dice,wheel --report <scratchpad>/k.txt`, exit 0 (keyboard reach on the two most-played screens).
+  4. `node tools/ui/focus-return.cjs --width 390 --ids dice,wheel` exits 0 (focus return on the two most-played screens at phone width).
+  5. `node tools/ui/stat-align.cjs` exits 0 at 320 px (stat row alignment at the narrowest phone width).
+- Next: queue item 1.
+
