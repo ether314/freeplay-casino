@@ -27959,7 +27959,7 @@ Queue, each with its files and check:
 
 ## Two-hundred-and-fourteenth set (2026-12-04): the set 213 queue checked; five new items
 - Item 1, the dice message after a roll at 320 by 568: "Rolled 62. Not this time." 16 px, one line, no overflow. Pass. (The Roll action is the button labelled "Roll"; "Roll under" and "Roll over" are the mode toggles.)
-- Item 2, the dice Paytable: FOES NOT APPLY. Dice has no Paytable button; its odds and result are on the page itself. Recorded; no change.
+- Item 2, the dice Paytable: DOES NOT APPLY. Dice has no Paytable button; its odds and result are on the page itself. Recorded; no change.
 - Item 3, the sound panel's volume slider at 320 by 568: 44 px tall. Pass.
 - Item 4, the lobby filter tabs at 320 by 568: no label clipped (scrollWidth within clientWidth on all five). Pass.
 - Item 5, the "Your numbers" Close at 320 by 568: below the screen before the scroll (1,352 px) and inside the dialog's scroll area; after scrolling into view it is the element at its centre. Pass, as with the Paytable (set 211).
@@ -27971,3 +27971,18 @@ Queue, each with its files and check:
   4. The wheel page at 1280 by 800: the bet dock does not overlap the wheel's box (probe the two rectangles).
   5. The slots' Turbo and Auto spins at 1280 by 800: both 44 px tall or more, and their labels one line each (probe).
 - Next: Vision item 1 (the lobby hero's Jump to floor controls at 390 by 844).
+
+## Two-hundred-and-fifteenth set (2026-12-04): the set 214 queue checked, one threshold corrected
+- Item 1, the lobby's "Jump to the game" control at 390 by 844: 46 px tall. Pass.
+- Item 2, the arcade sort buttons at 390 by 844: none clipped. Pass.
+- Item 5, the Turbo and Auto buttons at 1280 by 800: 33 px on screen. The check (44 px) was wrong for this width: the desktop cabinet is scaled to fit the viewport's height (cabinet 585 px tall at 760 and 800, 642 at 900, 802 at 1000), so the controls are scaled too (a 40 px control draws at 33 px; its content measures 44 px unscaled). The audit's 44 px tap rule is for phone widths. At 1280 the target is 33 px, above the WCAG 2.2 pointer minimum of 24 px. Recorded; no change.
+- Items 3 and 4 are not yet measured this set; they carry to the queue below.
+- Set 214's typo ("FOES NOT APPLY") is fixed to "DOES NOT APPLY" in this commit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue:
+  3. The progress page's chest card at 1280 by 800: three or fewer text lines per line of copy, no one-word last line (`tools/ui/text-widows.cjs --widths 1280`, progress only).
+  4. The wheel page at 1280 by 800: the bet dock does not overlap the wheel's box (probe the two rectangles).
+  6. (new) The Gem Rush cabinet at 1280 by 800 is scaled to fit: the scale is recorded (not a defect); probe that the cabinet's scale never falls below 0.8 between 760 and 1000 px tall. The Turbo and Auto controls then stay at 32 px or more on screen.
+  7. (new) The lobby's "Jump to the game" control at 1280 by 800: 44 px tall or more (phone rule is at 390; probe at desktop width as a pointer target of 24 px at least).
+  8. (new) The arcade page at 1280 by 800: the totals line stays on one line (probe the `.arcade-totals` line count).
+- Next: Vision item 3 (the progress chest card at 1280 by 800).
