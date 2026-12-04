@@ -30351,3 +30351,14 @@ Queue, each with its files and check:
 - Item 4, `audit.cjs --ids lobby --widths 1024,1280`: exit 0, clean.
 - Item 5: carried to the next queue.
 - Next: item 5 (claim card one-word last lines at 1280).
+
+## Three-hundred-and-eighteenth set (2026-12-04): claim heading widow is the known set 293 decision; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, claim card one-word last lines at 1280 px: one, "collected" in the heading "Daily tokens collected". The same heading and the same decision as set 293 (keep: the card cannot hold the heading on one line at 22 px). No change.
+- Next queue, five items, each with its check:
+  1. Screenshot the lobby at 390x844 (2x) after a long session (the claim card in its claimed state, the chips selected on "Slots"). Check: screenshot and review recorded.
+  2. Measure the "Slots" filter's selected state (`.filter.on`) at 390 px: its colour contrast against its gold background (audit contrast, lobby, 390). Check: `audit.cjs contrast --ids lobby --widths 390` exit 0.
+  3. Measure the lobby's count line (`countLine`, "68 games match") at 390 px after a search: its height and text size. Check: numbers recorded.
+  4. `audit.cjs --ids lobby --widths 390` exit 0 after items 1–3.
+  5. Vision: the lobby tile's shine overlay (`.shine`) on hover at 1280 px: confirm it does not cover the ENTER button's text (elementFromPoint at the button's centre returns the button). Check: the result recorded.
+- Next: item 1 (lobby screenshot with a Slots filter selected at 390).
