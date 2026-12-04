@@ -29760,3 +29760,14 @@ Queue, each with its files and check:
 - Queue of set 299 closed: 5 of 5 pass. Nits decided: the game header is wider than the game column (kept, shared with the lobby width); the orphan tile on the last arcade row is centred (kept).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- Set 301, new angle (wider game screens at laptop widths: 1280 by 800 and 1024 by 768). Roulette at 1280 by 800 by eye and by measurement:
+  - Finding: the sticky bet bar covers 16 of the 43 board cells that are visible at load (the bar's top at 644 px; the board's lower rows and the outside-bet labels sit behind it). The bar is pinned by UI-L239-1 (`css/app.css`, the `min-width: 561px and max-height: 900px` block), decided in an earlier set so that Spin stays on screen (Spin at 696 to 788 px). Unpinning would put Spin below the fold, so the rule is kept for now. The covered cells are reachable by scrolling, but at first view the board is partly hidden.
+  - Next (Vision 26, the fix): reduce the wheel block's height at `max-height: 900px` and `min-width: 561px` so the board starts higher. Check: at 1280 by 800, the covered count at load is 0 and Spin is still at or above 800 px (measure both with the roulette probe, which counts covered spots and Spin's bottom).
+  - Vision queue of five (fresh angle: laptop and tablet widths):
+    1. Roulette board under the sticky bar at 1280 by 800 (above; Vision 26): covered count at load, and Spin's bottom.
+    2. The same at 1024 by 768 (tablet landscape): covered count at load and Spin's bottom.
+    3. Keno's bet line at 1280 by 800: covered board cells at load (the keno dock is a `.bet-line`, sticky by UI-L239-1).
+    4. Crash and mines at 1280 by 800: the main action (Cash out, Bet) is on screen at load. Check: the buttons' bottoms are at or above 800.
+    5. Slots at 1280 by 800: the Spin button and the win line are on screen at load. Check: both bottoms are at or above 800.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 26 (roulette board height at 1280 by 800), after this set's notes are shipped.
