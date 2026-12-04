@@ -1170,3 +1170,5 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
    tall, and the game head and the HUD sit above it. Above 560 px wide the board's width follows the window height, (100vh - 255px) × 0.67, which is
    365 px at 800 px tall and puts Drop at about 786 px; a window 822 px or taller keeps the full 380 px. Phones are not changed (the 560 px rule above). */
 @media (min-width: 561px) and (max-height: 860px) { .game.pachinko .gs-screen { width: min(380px, 100%, calc((100vh - 255px) * 0.67)); } }
+/* UI-W429-13: the arcade stat row (.gs-hud: lottery, marbles and the other mini-games) may wrap, so its stat block keeps its own width under WCAG text spacing instead of pushing the row past the screen edge (lottery and marbles at 390 px). At normal text the row fits on one line, so nothing moves. */
+.gs-hud { flex-wrap: wrap; }
