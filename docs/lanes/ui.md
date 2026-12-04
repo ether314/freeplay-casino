@@ -26590,4 +26590,14 @@ Queue, each with its files and check:
 ## Fortieth Vision set (2026-12-04), visible review at 320 by 568
 1. Screenshot the lobby, dice and progress at 320 by 568 (one frame each, in the scratchpad) and read them. Check: each visible fault recorded with its file; fixed in a ui-owned file with the smoke test on `dice,slots` plus the route touched, or named as cross-lane.
 2. Screenshot the Paytable of Dice Roll at 320 by 568. Check: as item 1.
-- Next: fortieth-set item 1 (lobby, dice and progress at 320 by 568).
+
+## Results: fortieth set (2026-12-04)
+1. Lobby, Dice Roll and "Your numbers" at 320 by 568 (screenshots read): no visible fault.
+2. Paytable (checked on Gem Rush, the `slots` route, because Dice Roll has no Paytable button): FAULT. At 320 by 568 the sticky Close row (`.modal-actions`, `position: sticky`) sat over the last two lines of the text ("bet ÷ 10). Lines pay from the left"), hidden until the dialog was scrolled. Fix (UI-W38-1, `css/app.css` at the end): at widths up to 560 px, `.modal:has(.paytable) .modal-actions` is `position: static` with no fade, so Close follows the text. Checks: the Paytable's last paragraph is fully readable at rest; Close is still reachable (scrolled into view and clicked: the dialog closes); `focus-return --width 320 --height 568`: 297 dialogs opened and closed by Escape, focus returned on each; `audit --ids slots,fivecard --widths 320,390`: clean.
+- Decision: the sticky fade was a deliberate design, but at rest it hid the paragraph's last line, which a player cannot read without scrolling. The fix keeps Close reachable and shows the whole text, so the fade is removed only at phone width.
+- Fortieth set: complete. One visible fault fixed.
+
+## Forty-first Vision set (2026-12-04), each with its check
+1. Check every game's Paytable at 390 by 664 and 320 by 568 for the same hidden-last-line fault (`pm40`-style probe: the last `p` of `.paytable` visible at rest, not under `.modal-actions`). Check: a count of Paytables with a hidden last line, recorded; each one fixed by the rule above or named.
+2. Check the same at 1280 by 800 (desktop, where the sticky row may still cover text). Check: as item 1.
+- Next: forty-first-set item 1 (Paytable last-line probe at 390 by 664).

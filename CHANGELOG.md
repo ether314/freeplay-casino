@@ -1,3 +1,11 @@
+## UI lane: the Paytable's last lines are no longer under the Close button at phone width
+
+On a phone, the Paytable's Close button used to sit over the last line or two of its text until the screen was scrolled. At phone width the Close button now follows the text, so every line is readable at first sight; Close is reached by scrolling.
+
+## Art lane: the five-coin bet stack is sharper on a phone at 2x
+
+On a phone at 2x the five-coin TOTAL BET stack reads 46 dB (it was 39, at the bar). A small lossless copy, 5.5 KB, is drawn there only; other screens keep their copies.
+
 ## Art lane: the phones' light bars, spin gem and bet coin are sharper
 
 On a phone held sideways, the light bars along the top of the reels read 43 and 46 dB (they were 31 and 32), and the bet coin reads 48 dB (was 25). On an upright phone at 1x the light bar reads 47 dB (was 38) and the spin gem 44 dB (was 37). The copies are larger: a 1x phone downloads about 7 KB more for the light bar and about 10 KB more for the spin gem.
