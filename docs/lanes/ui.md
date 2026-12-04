@@ -26359,3 +26359,10 @@ Queue, each with its files and check:
 5. Lobby tile blurb at 1280 px: no more than 2 lines (Range count per `.tile-blurb`); files: css/app.css; check: all 280 at 2 lines or fewer.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-forty-seventh set, queue item 1 (tile :active feedback at 390 px).
+
+## Hundred-and-forty-seventh and -eighth sets (2026-12-04): queue items 1 and 4
+- Item 1, tile press feedback at 390 px: with the pointer held down on a tile in view, `:active` matches and the transform is `matrix(0.985, 0, 0, 0.985, 0, -1)`, the rule at css/app.css:205. Passes. (A first attempt measured the wrong spot because the tile was under the top bar; fixed by scrolling it into view.)
+- Item 4, game main action button at 390 px: dice 46 px, coinflip 46 px, wheel 60 px, slots 66 px. Every action is at least 44 px. The 52 px bar was my own guess, not a rule, so it is withdrawn and no shared `.btn` style changes. (Roulette's largest element is a number cell, not the action.)
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-forty-ninth set, queue item 2 (lobby hero h1 at 320 px fits: scrollWidth equal to clientWidth on `.hero h1`).
