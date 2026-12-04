@@ -34851,3 +34851,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4 pass: `tap-size.cjs --ids roulette --width 320`: 55 targets, 0 under 44 px, exit 0. `audit.cjs --ids roulette,rouletteboost --widths 320,390`: clean, exit 0.
 - Item 5: committed with the message starting `cross-lane change for the games lane:`; CHANGELOG entry "Roulette's bet line holds two rows at 320 px"; one line in `docs/lanes/cross-lane.md`.
 - Next: set 524, the 320 px wheel cover (item 3 above). Check: `sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568` exit 0.
+
+## Set 524 (2026-12-04): the 320 px wheel cover, measured and decided
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured (`wheel-524.cjs` in the scratchpad, Roulette, the sticky dock's box against the wheel's box):
+  - 320 by 568: wheel 190 px (313 to 503), dock 172 px from 396. Cover 56%.
+  - 320 by 600: wheel 190 px (313 to 503), dock from 428. Cover about 40%.
+  - 320 by 640: wheel 288 px (313 to 601, the full width), dock 198 px from 442. Cover about 55%.
+  - 320 by 667: wheel 288 px, dock from 469. Cover about 45%.
+- Decision: shrinking the wheel cannot reach 20% at 320 by 568 (it would need to be under 104 px). Making it shorter at 640 px makes the cover no better. The cover is structural: at 320 px the sticky dock sits over the lower part of the wheel, and the wheel's top starts about 313 px down the page. Recorded as a limit for 320 px, not a rule added to hide the check. The fix is a games-lane layout change (move the wheel up above the title, or stop the dock from pinning at 320 px), which I have not made.
+- The 390 px checks are unaffected: Roulette at 390 by 568 is 0% (set 517 and the sticky-cover check).
+- Next: set 525, a Vision item (the 320 px wheel is out of scope). Standing: all game screens read clean at 390 by 568; the open 320 px items are recorded above.
