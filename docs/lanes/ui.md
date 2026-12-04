@@ -33191,6 +33191,13 @@ Queue, each with its files and check:
   4. Contrast on keno at 533 px is not measured by the tool (it measures 390 and 1280). Check: `node tools/ui/audit.cjs contrast --ids keno`, exit 0 (the 390 and 1280 result stands in).
   5. Standing: `audit.cjs --widths 533`, exit 0 after the merges. Check: run it.
 - Next: item 1 of set 468 (slots at 533 by 800).
+- Set 466 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Keno tap sizes at 390): `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
+  - Item 2 (Crash clears the fold): `fold-check.cjs` exit 0, no crash line. Pass.
+  - Item 3 (lobby tile grid to footer, 390 by 844): gap 30 px (16 px target). Pass by probe.
+  - Item 4 (one-word lines at 320): `text-widows.cjs` exit 0, 0 one-word last lines in 4,653 paragraphs and titles. Pass.
+  - Item 5 (focus return at 390): `focus-return.cjs --width 390` exit 0, 297 dialogs, 0 failures. Pass.
+- Set 466 is complete. Next: the Vision list is empty; write set 467's five Vision items and start the first.
 
 ## Four-hundred-and-seventy-first set (2026-12-04): closes set 468; all five pass or recorded; queues set 469
 - Usage: weekly figure: not visible; five-hour figure: not visible.
