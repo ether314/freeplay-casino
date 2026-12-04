@@ -1,3 +1,7 @@
+## Art lane: the lobby's crown is sharp on 2.625 times phones
+
+On a 412 by 915 phone at 2.625 times, the lobby's crown drew its 288 copy at 305 device pixels and read 39.3 dB, 0.3 dB over the bar. The crown no longer has a 288 candidate, so it draws its 384 master at those sizes (the master is exact). The crown file is larger on those phones; the other symbols are unchanged.
+
 ## UI lane: the lottery and marbles stat rows stay on the screen with bigger text
 
 With larger text (the WCAG text-spacing setting), the stat labels on the lottery and marbles pushed the row past the right edge. The row wraps now, so the labels and the buttons below stay on the screen. At normal text the rows look the same.
