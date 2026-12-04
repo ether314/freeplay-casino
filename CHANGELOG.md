@@ -1,3 +1,7 @@
+## Art lane: the lobby's crown is sharper on a phone at 1.5 device pixels and on a 1280 by 800 screen at 1.5
+
+The crown on the lobby's vault tile drew a 192 copy at 174 pixels on a 1280 by 800 screen at 1.5 device pixels (41.7 dB against its master, at the target). One of the two copies now draws an exact 174 copy (67.2 dB). The Save-Data sprite hero's crown on a 390 by 844 phone at 1.5 draws an exact 180 copy (67.2 dB, from 40.8 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 1366 by 1024 screen at 1x
 
 The crown on Gem Rush's reels drew a 154 copy resampled to 146 pixels on a 1366 by 1024 screen at 1x (40.6 dB against its master, under the 41 dB target). It now draws an exact 146 copy (66.2 dB). The layout is unchanged.
