@@ -31068,3 +31068,12 @@ Queue, each with its files and check:
   4. The lobby's `.pg-open` buttons at 1280 px: the tap target is larger than 44 px in both directions. Check: the sizes recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before any push that changes css or js.
 - Next: item 2 (the category chip's keyboard focus at 1280 px).
+
+## Three-hundred-and-seventy-third set (2026-12-04): keyboard focus on chip and clear control and the progress buttons at 1280 px pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the category chip's keyboard focus at 1280 px ("All games · 280"): `:focus-visible`, a solid 2 px white outline, 3 px offset. Pass; no change.
+- Item 3, the no-match clear control's keyboard focus at 390 px: `:focus-visible`, a solid 3 px light-gold outline. Pass; no change.
+- Item 4, the progress card's `.pg-open` buttons at 1280 px: 357 by 46 px and 400 by 46 px. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5: not run (no change in this set).
+- Queue closed. Next queue written in set 374.
+- Next: the set-374 queue (below), starting with a features reply check.
