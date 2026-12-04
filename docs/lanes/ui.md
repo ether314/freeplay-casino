@@ -25770,3 +25770,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Note: 218 px is well above the floor because the page is shorter than the viewport's content flow; the bottom area holds the game's own panels, not a clipped control.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-ninth set, Vision item 5 (lobby length: visible tile rows at 1600 px and page height per row, recorded and checked within 5%).
+
+## Eighty-ninth set (2026-12-04): Vision item 5 checked; the lobby length baseline is recorded
+- Lobby at 1600 by 900: 280 tiles in 94 rows of three (280 / 3), page height 33428 px, so 356 px per row. This is the baseline. A later tile change is checked against it: the page height divided by the row count must stay within 5% of 356 px (about 338 to 374 px per row). The check passes now (the baseline itself). No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five Vision items of the batch are now all checked (eighty-fourth to eighty-ninth sets). Next: the ninetieth set. Write five new Vision items from the lane goal (a fresh review at 390 by 844 px for the lobby's first screen, the game dialogs at 320 by 568, and two more), then start the first.
+- Next: the ninetieth set, Vision item 1 (lobby first screen at 390 by 844: the search, filters and first tile row fit above the fold with the tile's PLAY visible).
