@@ -9667,7 +9667,17 @@ Queue, three-hundred-and-eighty-ninth (2026-12-04)
 2. Band check at 1920 by 1080, DPR 2, WebGL on: `ONLY=lobby SIZES=1920x1080@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 388 item 3, at 50bce4fa; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 389 item 1.
+Queue, three-hundred-and-eighty-ninth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 2: DONE, exit 0, out 0, parked 0 (16 sprites, 0.96 to 1.45 times). Report: `q389-sweep-1920-2x.txt` in the scratchpad.
+2. Band check at 1920 by 1080, DPR 2, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons). Report: `q389-bands-1920-2x.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 354994d7. Since 50bce4fa the only lobby-adjacent change is two lines in `css/app.css` (UI-W429-8, the arcade sort headers' press state): no lobby art, no cross-lane row, no change to `js/lobby.js`.
+
+Queue, three-hundred-and-ninetieth (2026-12-04)
+1. Build the tile diamond's 224 px copy, a real byte saving for the 1.4 to 1.55 dppx desktop tile (the 288 copy takes 1.51 to 1.56 times its drawn 184 to 191 device px, and is parked for it): `python3 tools/assets/diamond-136.py diamond 224 184 188 191 150 160`, from the repo root. The script writes `assets/symbols-3d/webp/diamond-224.webp` only if every drawn size reads 0.9 to 1.5 times and holds 39 dB; the 150 and 160 px sizes are the phone tile at 1.5x. Check: exit 0; the file exists; its printed PSNR at each size is 39 dB or more; record the file's bytes against `diamond-288.webp`.
+2. Add the copy as a tile candidate at `(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)`, a second media in the tile's existing 192 source (`js/lobby.js`, the ui lane's file: cross-lane change, commit message starting `cross-lane change for the ui lane:`), with the copy's srcset of 224 px. Check: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1280x800@1.5,1920x1080@1.5,1024x768@1.5,390x844@1.5` exit 0 with the 288 tile row gone (remove its parked rule), and `ONLY=lobby SIZES=1920x1080@1.5 tools/playtest/art-bands.sh` with every icon at or above 39 dB.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 389 item 3, at 354994d7; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 390 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
