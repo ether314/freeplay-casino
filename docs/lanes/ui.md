@@ -35418,3 +35418,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4, `sticky-cover.cjs --ids keno --viewports 390x844`: 0 covers, exit 0. Pass.
 - Item 5: the parked lamp is the only defect, and it belongs to the art lane, so no set 543 from this set. No code change.
 - Next: set 543 not yet written; write five concrete items from the Vision list before the next run.
+
+## Set 543 (2026-12-04): Slots and Crash at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: sets 517 to 542 covered these games at 320 and 390 by 568, and Keno, the lobby and Plinko at 390 by 844. Slots and Crash have not been read at the common 390 by 844 size.
+1. `node tools/ui/tap-size.cjs --ids slots,crash --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids slots,crash --widths 390` exit 0. Check: exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids slots,crash --viewports 390x844` exit 0. Check: exit 0, or each figure recorded.
+4. Read Slots at 390 by 844 (HTTP screenshot). Check: the note records each defect, or "none".
+5. Read Crash at 390 by 844 (HTTP screenshot). Check: as item 4. Any defect becomes set 544.
+- Next: set 543 item 1 (tap sizes for Slots and Crash at 390 px).
