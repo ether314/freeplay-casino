@@ -153,3 +153,21 @@ export function onSpace(fn) {
   document.addEventListener('keydown', handler);
   return () => document.removeEventListener('keydown', handler);
 }
+
+// UI-L243-1: a game disables its main button while a round runs (Spin, Roll, Deal), and a disabled control drops the keyboard
+// focus to the top of the page, so the next bet took about 55 Tab presses. This remembers the control that had focus. When that
+// control is disabled while focus is on the page, and is enabled again later, focus goes back to it. It acts only when focus is
+// on the page (never over a control the player moved to), so it cannot pull focus from anything else.
+let focusOwner = null;
+let pendingFocus = null;
+document.addEventListener('focusin', (e) => { focusOwner = e.target; }, true);
+new MutationObserver((records) => {
+  for (const r of records) {
+    const el = r.target;
+    if (el.disabled && el === focusOwner && (document.activeElement === el || document.activeElement === document.body)) pendingFocus = el;
+    else if (!el.disabled && el === pendingFocus) {
+      pendingFocus = null;
+      if (document.activeElement === document.body) el.focus({ preventScroll: true });
+    }
+  }
+}).observe(document.body, { attributes: true, attributeFilter: ['disabled'], subtree: true });
