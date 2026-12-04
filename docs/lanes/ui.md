@@ -29121,4 +29121,6 @@ Queue, each with its files and check:
 - Next: item 1 (measure the coin text boxes).
 - Vision 2 (set 260): the "Your numbers" dialog at 320 by 568: 7 controls measured (the reality-check interval, its save button, Turbo, the break button and the rest); none under 44 px in either direction. PASS, no change.
 - Next: Vision 3 (one toast per round in the live region).
+- Vision 3 (set 261): one toast per round in the live region: PASS for the toast (one achievement line was added in one roll). FINDING in the same probe: the dice roll number changed 14 times during one roll, each a polite announcement, so a screen reader would read out the intermediate numbers. FIXED in js/games/dice.js (UI-V3-1, cross-lane to games, logged): the number is aria-busy while it animates. Re-checked: aria-busy true for the animation (62, 36, 21), cleared after, final value 6.
+- Next: Vision 4 (the search clear control's tap target at 320 px).
 
