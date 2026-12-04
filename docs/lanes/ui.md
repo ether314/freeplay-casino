@@ -30998,3 +30998,14 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 89 closed by decision, not fixed: at 1024 by 768 the lobby is rows of three, and the last row holds one tile (280 tiles, 93 full rows and one). The recorded decision (set earlier) keeps the single arcade tile centred, so the check's '≥2 tiles on the last row' is not met on purpose. No change.
 - Next: Vision 90 (roulette outside-bet cell size at 1024 by 768).
 
+
+## Three-hundred-and-sixty-eighth set (2026-12-04): queue written from the lane goal
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Result: the set-367 change is merged (`498f38d7`) and smoke-tested. No open item in the previous queue remains; item 1 (the features reply) is still "no reply".
+- Queue, five items, each with its check (each is a CSS or copy change to the lobby's own files, or a measure that decides whether one is needed):
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The `.tile-title` line-height (1.3 at 1280 px?): measure the ratio; if it is below 1.2 for two-line titles, set it to 1.2 or more. Check: ratio recorded; `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change.
+  3. The lobby's `.filter` label size at 320 px (11.5 px measured in set 353): decide whether 12 px fits the 320 px chip row (two chips per row in the grid). Check: the 320 px row count before and after; a change only if the row count does not grow.
+  4. The `.tile-play` pill's `letter-spacing` at 320 px: the word ENTER fits its 44 px pill with the spacing. Check: the text width against the pill width recorded (no overflow).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette` smoke on the merged main: both pass before each push.
+- Next: item 2 (the tile title line-height ratio at 1280 px).
