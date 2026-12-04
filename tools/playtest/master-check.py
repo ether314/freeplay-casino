@@ -43,13 +43,11 @@ REFERENCE = {
 ACCEPTED = {
     "assets/machine/stage-gem.webp": "the shipped stage render carries the contact-shadow pass (tools/assets/gemrush-contact.py), which the PNG does not",
     "assets/machine/stage-gem-portrait.webp": "the shipped portrait stage carries the contact-shadow pass, which the PNG does not",
+    "assets/machine/coin-pile.webp": "queue 428 item 1: an unused 512 base copy (no route loads it); the generator's quality 95 gives about 39.8 dB, and a lossless copy would add about 37 KB that nothing draws (tools/assets/coin-pile-base.py)",
 }
 
 # copies under 39 dB when the check was written; each is tracked to the queue item that fixes or settles it (queue 428 in the art notes)
 KNOWN = {
-    "assets/machine/coin-pile.webp": "queue 428 item 1: the 512 base copy lacks the sparkle glints its PNG and the drawn 80, 140 and 166 variants have (26.8 dB)",
-    "assets/machine/coin-pile-m.webp": "queue 428 item 1: the 512 base copy lacks the sparkle glints its PNG has (27.8 dB)",
-    "assets/machine/coin-pile-s.webp": "queue 428 item 1: the 512 base copy lacks the sparkle glints its PNG has (29.1 dB)",
     "assets/machine/coin-gold.webp": "queue 428 item 2: no page or stylesheet references this copy (only the .glb is loaded); remove it or record why it is kept (38.4 dB)",
     "assets/machine/coin-stack-80.webp": "queue 428 item 3: a small lossy copy at 37.8 dB at its own size; judge it at its drawn box and re-encode if it is drawn near 80 px",
     "assets/machine/logo-gem-rush.webp": "queue 428 item 4: the 480 px lossy copy reads 36.3 dB at its own size; judge each drawn box with logo-psnr.py and re-encode",
