@@ -27400,6 +27400,13 @@ Queue, each with its files and check:
   5. Lobby at 390 px: the hero's italic copy is 16 px or more (probe the hero paragraph's computed font-size).
 - Next: Vision item 1 (lobby filter tabs at 320 px).
 
+## Seventy-fourth set (2026-12-04): the backdrop wheel fault
+- Found while re-checking set 73 item 2: that check's wheel landed inside the dialog. Wheeled over the dark backdrop at (4, 4), the page behind a Paytable (slots, 390 by 664) scrolled to 472. A real fault: the dialog did not hold the page still.
+- Fix (UI-W74-1, css/app.css, one rule): `body:has(> .modal-backdrop) { overflow: hidden; }`. Rejected: a JavaScript scroll lock in js/ui.js, which would need save and restore code; the CSS rule keeps the page position and needs no state.
+- Checks after the fix (390 by 664 and 390 by 844): backdrop wheel leaves scrollY at 0 (PASS); after Escape the page keeps its position (300 to 300) and scrolls again (to 472) (PASS); focus-return across 297 dialogs: 0 failures (exit 0).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventy-fourth set item 2 (ship this fix with smoke, then check the Numbers dialog behind the same backdrop).
+
 ## Hundred-and-eighty-seventh set (2026-12-04): the 186th set's five Vision items all pass
 - Vision 1, lobby filter tabs at 320 px: each of the five tabs is one line with no horizontal overflow. Pass.
 - Vision 2, wheel and status line at 1280 by 800: the status line's bottom is at 437 px and the wheel's stage ends at 406 px, both inside 800. Pass.
@@ -27409,3 +27416,16 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Pattern: the layout and name checks now pass across every route and width the lane has named. The lane has no open concrete item and no unwithdrawn Vision item.
 - Next: write five Vision items of a kind the lane has not yet checked (for example, the audio and haptic cues on the wheel's result, which belong to the feel lane, so a request only; or the contrast of the grey secondary text on the progress page at 320 px).
+
+## Hundred-and-eighty-eighth set (2026-12-04): progress page contrast at 320 px passes
+- Vision (from the 186th set), contrast of the secondary text on the progress page at 320 px: `audit.cjs contrast --ids progress --widths 320` clean (1 screen). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the lane's queue and Vision list are empty of unchecked, unwithdrawn items. The last ten sets found one real defect (the roulette column names) and one shared-file accessibility fix (the Your numbers buttons). Every other check passes or was withdrawn with a recorded reason. This is notes-only, so it is not a run in the lane's own terms.
+- Next: the next session should write five Vision items from a fresh review of a screen the lane has not yet reviewed as a picture (the Chip history table or the Lobby hero at 1280 by 800, screenshot and read), each with its check, and start the first.
+- Item 2 PASS: the Numbers dialog (390 by 664) also holds the page still under a backdrop wheel (scrollY 0). Shipped with fc7114aa.
+- Next: seventy-fourth set item 3: re-run set 73 item 2's probe at 320 by 568 on slots, so the rule holds on the smallest phone.
+- Item 3 PASS (320 by 568, slots Paytable): backdrop wheel leaves scrollY at 0.
+- Seventy-fourth set complete (items 1 to 3 pass).
+- Next: seventy-fifth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
