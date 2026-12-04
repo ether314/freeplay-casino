@@ -35464,3 +35464,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/tap-size.cjs --ids plinkoboost,crashboost --width 320` exit 0. Check: exit 0.
 5. Any defect from item 3 becomes set 546. A clean pass ends this set with no code change.
 - Next: set 545 item 1 (`return-text.cjs --lobby`).
+
+### Set 545 results (2026-12-04)
+- Item 1, `return-text.cjs --lobby`: 280 tiles, 254 stating a return, 241 compared with the header, 0 mismatches, exit 0. Pass. Informational: 11 screens have no return text on the game screen (the tool's "NO RETURN ON SCREEN" lines, e.g. Wrath, Envy, Girls); the tiles state 99% to 102% as their notes say. Not a mismatch.
+- Item 2, `small-text.cjs --below 11 --width 320 --ids crashboost,plinkoboost`: 0 text under 11 px on 2 routes. Pass.
+- Item 3, read Plinko Boost at 320 by 568 (`plinkoboost-545b-320x568.png`, after a 4.5 s wait): title, "9 bins · 102% return", the peg board, the nine bins and the Pick line in view; the top row holds the sound and "…" buttons. The first capture (2 s wait) showed those two buttons on a second row; a 4.5 s wait puts them on the first row (top 58 px, same as Keno and Roulette). A load-timing artifact, not a defect.
+- Item 4, `tap-size.cjs --ids plinkoboost,crashboost --width 320`: 25 targets, 0 under 44 px, exit 0. Pass.
+- Item 5: no defect, no code change.
+- Lesson recorded: read a screenshot only after the page has finished laying out (4 s or more at 320 px; a 2 s wait can catch the top bar mid-wrap).
+- Next: set 546 not yet written. Write it from the Vision list before the next run.
