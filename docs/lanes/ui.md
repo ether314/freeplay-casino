@@ -25501,7 +25501,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 3. Focus return at 360 by 640 (`focus-return.cjs`): add the size options. Check: exit 0 for "Your numbers" and each Paytable.
 4. Picture gap at 360 by 640 (`picture-gap.cjs`): add the size options. Check: exit 0 at `--min 10`, or each gap under 10 px fixed.
 5. Text widows at 360 by 640 (`text-widows.cjs --height 640`, width added the same way). Check: one-word last lines counted and recorded, each game screen's hint under 3 lines fixed or named.
-- Next: twenty-eighth-set item 1 (tap-size at 360 by 640).
+1. PASS: tap-size at 360 by 640 (`--height` added to tap-size.cjs, default still 844): 0 taps under 44 px.
+2. PASS: small-text at 360 by 640, 0 text elements under 11 px; focus-return at 360 by 640, 297 dialogs opened and closed by Escape, focus returned on each.
+3. Folded into item 2 (focus-return already takes `--height`).
+4. PASS: picture-gap at 360 by 640 (`--height` added to picture-gap.cjs): 101 pictures, 0 closer than 10 px.
+5. text-widows at 360 by 640 (`--widths 360 --height 640`): 2 one-word last lines at first (`dig` status "12 digs. 3 gems hidden in the field." and `hiloboost` note "Player-favored."). Fixed: `.hint` and the status classes take `text-wrap: pretty` (css/app.css, UI-W28-5), which fixed dig only; the hiloboost note needed its last sentence reworded in `js/games/hilo-boost.js` (a cross-lane copy change, logged in cross-lane.md; 102% kept). Rerun: 0 one-word last lines. Two tries that did not help hiloboost: `text-wrap: balance` on `.hint`, and `text-wrap: pretty` on every `p`; both reverted.
+- Twenty-eighth set: items 1 to 5 done, 2 fixes (5 and the tools' size options).
+- Next: write the twenty-ninth Vision set, then start its first item.
 
 ## Fifty-second set (2026-12-04): Vision item 4 checked (lobby search field and clear control at 320 px)
 - Search field at 320 by 568: 288 by 46 px. Clear control on a no-match query (`.no-match-clear`): 138 by 46 px. Both meet 44 px. No change.

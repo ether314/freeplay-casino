@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     rtp: BOOST_RTP,
     title: 'High-Low Boost',
     subtitle: '102% return · ties push',
-    note: 'Call higher or lower than your card. Equal ranks push. The odds shown are exact, so every call returns 102% on average, ties included. Player-favored.',
+    note: 'Call higher or lower than your card. Equal ranks push. The odds shown are exact, so every call returns 102% on average, ties included. The odds favor the player.',
   });
 }
