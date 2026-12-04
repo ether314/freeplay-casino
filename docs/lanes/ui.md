@@ -31009,3 +31009,9 @@ Queue, each with its files and check:
   4. The `.tile-play` pill's `letter-spacing` at 320 px: the word ENTER fits its 44 px pill with the spacing. Check: the text width against the pill width recorded (no overflow).
   5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette` smoke on the merged main: both pass before each push.
 - Next: item 2 (the tile title line-height ratio at 1280 px).
+
+## Three-hundred-and-sixty-ninth set (2026-12-04): tile title line-height 1.50 at 1280 px passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `.tile-title` at 1280 px: 19 px, line-height 1.50 (28.5 px). Above the 1.2 floor. Pass; no change.
+- Item 1: no features reply on the progress card. Items 3 to 5 carried to the next set (item 3 is a size decision that needs the 320 px row count measured before and after).
+- Next: item 3 (the chip label at 12 px at 320 px: row count before and after).
