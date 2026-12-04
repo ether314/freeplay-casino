@@ -27377,6 +27377,9 @@ Queue, each with its files and check:
 5. The Paytable title is a heading at each game (headings.cjs clean in set 67). Covered; re-run at 320.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventy-third set item 4 (hero text at 320).
+- Item 4 PASS (320 by 568): text-widows: 0 one-word last lines in 1550 paragraphs and titles. The hero heading "Welcome to the House" measures 3 px taller in scrollHeight than its box (62 against 59), but its overflow is visible, so nothing is clipped: the 3 px is descender overhang at line-height 1.05. Rejected: a height change, which would move the hero for no visible gain.
+- Item 5: covered by set 67 (headings clean at 390) and by the 320 unnamed-button probe; re-run at 320 when the set is next swept.
+- Seventy-third set: items 1, 2 and 4 pass; 3 and 5 are covered by earlier checks.
 
 
 ## Hundred-and-eighty-sixth set (2026-12-04): UI-L185-1 withdrawn; five new Vision items
