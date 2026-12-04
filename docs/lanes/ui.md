@@ -27420,3 +27420,6 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Status: the lane's queue and Vision list are empty of unchecked, unwithdrawn items. The last ten sets found one real defect (the roulette column names) and one shared-file accessibility fix (the Your numbers buttons). Every other check passes or was withdrawn with a recorded reason. This is notes-only, so it is not a run in the lane's own terms.
 - Next: the next session should write five Vision items from a fresh review of a screen the lane has not yet reviewed as a picture (the Chip history table or the Lobby hero at 1280 by 800, screenshot and read), each with its check, and start the first.
+- Item 2 PASS: the Numbers dialog (390 by 664) also holds the page still under a backdrop wheel (scrollY 0). Shipped with fc7114aa.
+- Next: seventy-fourth set item 3: re-run set 73 item 2's probe at 320 by 568 on slots, so the rule holds on the smallest phone.
+
