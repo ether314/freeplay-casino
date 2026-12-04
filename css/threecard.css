@@ -20,7 +20,7 @@
 .art-threecard { background: radial-gradient(circle at 50% 42%, #2a4a8a, #0a1430 72%); }
 .art-threecard .tc-tile { position: relative; z-index: 2; display: flex; gap: 6px; }
 .art-threecard .tc-mini { width: 52px; height: 78px; border-radius: 9px; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45); font-family: var(--display); color: #1b1230; display: grid; place-items: center; font-size: 22px; }
-.art-threecard .tc-mini.red { color: #c1202f; }
+.art-threecard .tc-mini.red { color: #a51a2a; }
 .art-threecard .tc-mini.tilt-l { transform: rotate(-9deg); }
 .art-threecard .tc-mini.tilt-r { transform: rotate(9deg); }
 .art-threecard .tc-mini.back { background: repeating-linear-gradient(45deg, #2a1a6a 0 6px, #3d2a86 6px 12px); color: #f7c948; }
