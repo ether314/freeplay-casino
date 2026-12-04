@@ -29262,3 +29262,19 @@ Queue, each with its files and check:
   4. Arcade layout at 768: `audit.cjs --ids arcade --widths 768` exits 0.
   5. Progress layout at 390: `audit.cjs --ids progress --widths 390` exits 0.
 - Next: item 1 (picture gap at 1024).
+
+## Two-hundred-and-sixty-seventh set (2026-12-04): uncovered widths pass
+- Item 1, `picture-gap.cjs --min 10 --widths 1024`: exit 0; 100 pictures; 0 closer than 10 px. Pass.
+- Item 2, tile title overflow at 1024 by 768: 280 titles; 0 overflow. Pass.
+- Item 3, `audit.cjs --ids lobby --widths 768`: exit 0, clean. Pass.
+- Item 4, `audit.cjs --ids arcade --widths 768`: exit 0, clean. Pass.
+- Item 5, `audit.cjs --ids progress --widths 390`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Still no visible change since set 255. Next measured candidates: the game headers' "Paytable" button tap size at 320 (a measurement of `.game-head button.link` heights), and the Your numbers dialog Close button size at 320.
+- Queue, five items, each with its check:
+  1. Paytable button tap size at 320: measure `.game-head button.link` on the game routes (slots, dice); a fix only for any under 44 px. Check: the measurement is recorded.
+  2. "Your numbers" Close button size at 320: measure the Close control in the progress dialog; a fix only for any under 44 px. Check: the measurement is recorded.
+  3. Game header keyboard focus at 320 after items 1–2: `audit.cjs keyboard --ids slots,dice` exits 0.
+  4. Game layout at 320 after items 1–2: `audit.cjs --ids slots,dice --widths 320` exits 0.
+  5. Dialog widows after items 1–2: `dialog-widows.cjs` exits 0.
+- Next: item 1 (Paytable button sizes at 320).
