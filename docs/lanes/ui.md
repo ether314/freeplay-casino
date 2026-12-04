@@ -35334,3 +35334,14 @@ Queue, each with its files and check:
   3. Contrast on the lobby after the landscape CSS: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
   4. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
 - Next: item 1 of set 531 (tap sizes at 844 on the lobby).
+
+
+## Five-hundred-and-thirty-second set (2026-12-04): closes set 531; queues set 532 (landscape topbar at 667 by 375)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 531 results: item 1 PASS: tap-size at 844 on the lobby: 40 targets, 0 under 44 px. Item 2 PASS: focus-return at 844 on dice: 1 dialog closed by Escape, 0 focus losses. Item 3 PASS: contrast on the lobby at 390 and 1280 clean. Item 4 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 532, four items, each with its check:
+  1. Landscape topbar at 667 by 375 (the 107 px bar): a shorter label for "Your numbers" at (orientation landscape) and (max-height 430px) and (max-width 700px), in css/app.css and the button text in js/main.js (a copy change, named in the commit). Check: at 667 by 375 "Your numbers" is on row 1, and the topbar is 70 px or less, by probe. If the label change is not acceptable, record it under Blocked as a decision and stop there.
+  2. Lobby first tile top at 667 by 375 after item 1: the figure goes in the notes. Check: 480 px or less; a figure above that is recorded with its cause.
+  3. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean.
+  4. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+- Next: item 1 of set 532 (landscape topbar label at 667 by 375).
