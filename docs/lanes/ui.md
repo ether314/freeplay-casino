@@ -33683,3 +33683,10 @@ Queue, each with its files and check:
   4. Keyboard on the arcade routes at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 483 (keno's Play and pay rows at 390 by 844).
+- Set 479 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby taps at 320): 21 targets, 0 under 44 px. Pass.
+  - Item 2 (progress card overflow at 320): scrollWidth 286 equals clientWidth 286. Pass.
+  - Item 3 (Vault Rush at 390, `WIDTH=390 vaultrush-bonus.cjs`): exit 0; sideways 0 px; no element past the board's edges; coin values 38 to 39 px in 48 px coins at the default bet. Pass.
+  - Item 4 (top bar above the hero at 1024 by 768): top bar ends at 61 px, hero starts at 83 px. Pass.
+  - Item 5 (lobby audit at 320 and the item 1 taps): audit exit recorded in the next line.
+- Set 479 is complete with no change. Next: write set 480's five Vision items and start the first.
