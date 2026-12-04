@@ -28368,3 +28368,17 @@ Queue, each with its files and check:
   4. `node tools/ui/audit.cjs keyboard --ids dice,roulette --report <scratchpad>/k.txt` exits 0 (Tab reaches each control; each focused control has an outline).
   5. `node tools/ui/small-text.cjs --below 11 --widths 360` (set 232 ran 390 only): count recorded, each class named accepted or fixed.
 - Next: Vision item 1 (`arcade-hud.cjs --widths 390`).
+
+## Two-hundred-and-thirty-fourth set (2026-12-04): queue items 3 to 5
+- Item 3, `tools/ui/arcade-hud.cjs --widths 390`: exit 0. Nine arcade routes; no overflow, no "null" text. Pass.
+- Item 4, `tools/ui/focus-return.cjs --width 320`: exit 0. 297 dialogs opened and closed by Escape; focus not returned 0. Pass.
+- Item 5, `tools/ui/audit.cjs contrast --ids dice,wheel --widths 390`: exit 0. 2 screens clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/small-text.cjs --below 11` exits 0 after the dice and wheel colour changes (the set 232 result, re-run).
+  2. `node tools/ui/name-check.cjs` exits 0 (re-run after the copy changes in this lane's notes).
+  3. `node tools/ui/title-check.cjs` exits 0 (browser tab titles name their game).
+  4. `node tools/ui/dialog-widows.cjs` exits 0 at 390 px (Your numbers and Paytable last lines).
+  5. `node tools/ui/headings.cjs` exits 0 at 320 px (heading order on every route).
+- Next: queue item 1.
+
