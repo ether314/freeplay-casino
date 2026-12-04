@@ -1,3 +1,7 @@
+## Art lane: the lobby's symbols and roulette wheel are sharper on sideways phones at 1.5x and on 1.25x phones
+
+On a phone held sideways at 1.5 device pixels the coin, emerald and topaz draw a 144 copy instead of a 128 one: 44.8 to 45.0 dB, up from 39.8 to 40.4, and the crown 43.8, up from 39.9. On a 1.25x phone the roulette wheel is the 576 copy instead of the 192 copy, which was stretched there: 44.0 dB, up from 38.1, for 22 KB more on those phones. The other 1x, 2x and 3x copies are unchanged.
+
 ## Art lane: the Gem Rush tile loads a smaller copy on phones at 1.5x
 
 The Gem Rush tile on a phone at 1.5 device pixels now loads a 288 copy: 56 KB, was 99 KB. It reads 49.9 dB at its 207 px box, against 51.8 before. 1x, 2x and 3x phones are unchanged.
