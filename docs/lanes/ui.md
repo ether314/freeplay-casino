@@ -24340,3 +24340,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Cost: tiles at 320 px are taller (the button sits on its own row). Accepted: a clipped button is worse than height.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twelfth set item 1, check the 320 px tile height and the fold on game screens after the stacking (the fold check runs at 390 only, so it is not affected); then look for other overflowing buttons on the game screens at 320 px with `audit.cjs --widths 320`.
+## Eighteenth Vision set results (2026-12-04)
+- 1. Result-line contrast at 320 by 568: exit 0 (the tool's summary line names the last game it printed; the exit covers its full list). Pass.
+- 2. Result-line contrast at 390 by 844: exit 0. Pass.
+- 3. Small text at 1024 by 768: 0 elements under 11 px across 284 routes. Pass.
+- 4. Layout at 768 for arcade and play-money: clean, exit 0. Pass.
+- Eighteenth set done. Nineteenth set to be written from the next run's measurements.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the nineteenth set (five items with checks) and start its first item.
