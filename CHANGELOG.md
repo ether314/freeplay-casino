@@ -185,6 +185,10 @@ On a phone held sideways, the subtitle 'Against the house · 102% return' broke 
 
 The Boost logo drew its 224 copy at 1.19 device pixels on a 1366 by 768 screen, reading 40.7 dB against its master, under the 41 dB target (the normal logo read 41.1). It now draws a 256 copy at those densities that reads 44.6 to 47.4 dB. The layout is unchanged.
 
+## Art lane: the Gem Rush reel crown is sharp on a 1280 by 720 screen at 1.16 device pixels
+
+The crown drew its 114 pixel copy resampled to 111 pixels there, which read 38.5 dB against its master, under the 39 dB bar. It now draws an exact 111 pixel copy, which reads 65.4 dB. The layout is unchanged.
+
 ## Art lane: the TOTAL BET coin stack is sharp on landscape phones at 2.5x to 2.99x
 
 On landscape phones and small windows 601 to 760 px wide at 2.5 to 2.99 device pixels, the TOTAL BET three-coin stack drew its 80 pixel copy at 74 to 89 pixels. It read 40.0 to 41.4 dB against its master, under the 41 dB target. It now draws a 96 pixel copy there, which reads 50.7 to 53.5 dB. The layout is unchanged.
