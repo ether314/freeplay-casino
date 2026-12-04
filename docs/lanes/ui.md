@@ -27678,6 +27678,11 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 4 PASS (320 by 568): a 200-character query wraps inside a 288 px line; no sideways scroll.
 - Still to run: item 1 (Featured card by Tab) and item 5 (tile focus outline at 1280).
+- Item 1 PASS (1280): the Featured card is before the search in the Tab order; Shift+Tab from the search reaches it (after the "All games" tab, two header links and "Today's pick"). Forward Tab from the search goes to the tiles, as intended. (The first probe searched forward, so it reported false.)
+- Item 5 PASS (1280): a focused tile shows a solid 3 px outline.
+- Eighty-first set complete: items 1 to 5 pass; one decision recorded (zero-match lines).
+- Next: eighty-second set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
 
 ## Two-hundred-and-first set (2026-12-04): the wheel's five Vision items from the 200th set all checked
