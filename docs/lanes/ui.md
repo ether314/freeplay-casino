@@ -29044,3 +29044,11 @@ Queue, each with its files and check:
   4. Dice keyboard focus: `audit.cjs keyboard --ids dice` exits 0.
   5. Progress contrast at 1280: `audit.cjs contrast --ids progress --widths 1280` exits 0.
 - Next: item 1 (lower the two 81% coin values by 1 px at phone width, then measure).
+
+## Two-hundred-and-forty-ninth set (2026-12-04): keyboard focus under the sticky bet dock (phone width)
+- Check (new kind: Tab through each game at 390 by 844 and test whether the focused control's centre is the element on top): roulette 48 of 119 stops covered or hidden; keno 12 of 119. Screenshot confirmed it: the focused "12" was cut in half under the 206 px dock.
+- FIXED (css/app.css, UI-L243-2): a scroll padding of 236 px on the page, only while a sticky dock is on screen (under 560 px, and only for roulette, keno, crash, mines, sicbo and pickthree, the games whose dock is sticky). A focused control now scrolls above the dock.
+- Re-checked: roulette 0 of 119; keno 0 of 119; crash 0 of 116; mines 0 of 115; sicbo 0 of 116; pickthree 0 of 116. Layout audit at 390 for the six: exit 0, clean.
+- Rejected alternatives: removing the sticky dock (set 165 accepted it, and the bets would scroll out of reach); a per-control scroll margin (more rules for the same effect).
+- Next: the ui lane's Vision item: the same probe at 320 px for the same six games, then the other sticky-dock games if any.
+
