@@ -1,3 +1,7 @@
+## Art lane: the phone icons and the centre gem stay sharp at 412 by 915 phones (2.625 scaling)
+
+On Android phones at 412 by 915 (2.625 scaling), six icons of the slot Paytable and the centre diamond of the slot and Gem Rush 3D tiles drew soft copies, under the 39 dB bar. They now draw sharper copies, and the lobby and the Paytable pass at that size and at the other sizes the lane checks. Nothing else changes.
+
 ## UI lane: Tab focus stays visible on six games when the phone is held sideways
 
 With the bet panel fixed at the bottom of the screen (landscape, 844 by 390 and 667 by 375), a keyboard user tabbing through Crash, Keno, Roulette, Mines, Sic Bo and Pick Three could land on a control hidden under it. Those screens now scroll each control clear of the panel. Every stop is visible at 844 by 390; at 667 by 375 one Roulette spot is partly under the panel (about 106 of 117 px visible).
