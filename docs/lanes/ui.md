@@ -24277,3 +24277,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
   3. Daily tokens card at 1280 px: the card's own width on desktop. Check: screenshot at 1280 by 800 reviewed by eye, recorded.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: eleventh-set item 1.
+
+## UI-W398 result (2026-12-04): eleventh Vision set, items 1 to 3
+- Item 1, progress-card hierarchy: `text-contrast --sel ".pg-chest-card"` PASS, 17.76:1. `--sel ".pg-card p, .pg-card .small"` PASS, 9 lines, 11.87:1 to 18.14:1. Every line passes; the chest line differs only in brightness. Decision: no change (features lane owns the line; the brighter state marks a waiting chest).
+- Item 2, hero coin at 320 by 568: `audit.cjs --ids lobby --widths 320` exit 0, clean. Screenshot: the coin sits on the dashed border, clear of the Members' salon badge and the title. Pass.
+- Item 3, Daily tokens card at 1280 by 800: the claim card is 310 px wide beside the hero. Its title wraps to two lines and reads fine. Screenshot reviewed. Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eleventh set has no open visual item left. Write the twelfth set from the Vision list, with a real change at phone width as its first item (the Daily tokens subline break is the best candidate, and the decision there is already recorded as no change, so pick a new one from the next screen of the lobby, below the Your progress card).
