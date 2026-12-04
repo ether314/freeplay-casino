@@ -34629,6 +34629,16 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat --viewports 390x568` lists no cover above 20%. Check: exit 0.
 - Next: set 517 item 1 (Blackjack at 390 by 568).
 
+## Five-hundred-and-forty-ninth set (2026-12-04): closes set 548; queues set 549 (Vision pass 5: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 548 results: item 1 PASS: keno at 390 by 844 after a 300 px scroll: the Play button spans 779 to 832 px. Item 2 PASS: roulette at 1280 by 800: the zero cell is 56 px and the other 36 number cells are 56.4 px (within 1 px). Item 3 PASS: blackjack at 320 by 568 after a deal: Hit, Stand and Double share a top at 441 px. Item 4 PASS: the lobby's first 12 tile buttons are 44 px tall (the button reads ENTER, not PLAY; a first reading of 28 px came from an inner text element). Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 549, five items, each with its check (start item 1 next):
+  1. Lobby filter pills at 390 by 844: the pill row wraps to no more than two rows; check: a probe counts distinct `top` values of `.filter` pills.
+  2. Game header back link "← Lobby" at 390 by 844 has a 44 px tap target: check: a probe reads its height for three game routes (dice, keno, mines).
+  3. Roulette at 390 by 844: the outside bet labels stay inside the board box; check: a probe reads each `.rt-grid` child's box inside the grid's box.
+  4. Arcade at 390 by 844: the first row's link text is not clipped; check: a probe reads scrollWidth against clientWidth for the first five arcade links.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 549 (lobby filter pill rows at 390).
 
 ### Set 517 results (2026-12-04)
 - Item 1, read Blackjack at 390 by 568 (screenshot `blackjack-517-390x568.png`): the header, Your numbers, the table and "Place your bet" sit in view; the chip row starts at the fold, as expected for this height. No defect found.
@@ -34647,3 +34657,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Crash at 390 by 568: no sticky panel covers the graph. Check: `node tools/ui/sticky-cover.cjs --ids crash --viewports 390x568` exit 0.
 5. Read Slots at 390 by 568 (viewport screenshot): record each defect, or "none". Check: the note names each one, and any defect becomes a set 519 item.
 - Next: set 518 item 1 (tap sizes for Keno, Crash and Slots at 390 px).
+
