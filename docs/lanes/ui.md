@@ -30224,3 +30224,18 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 390` exit 0 (after items 1–3, if a change was made).
   5. Vision: the filter chips' selected state at 320 px: check the `.filter.on` label stays on one line. Check: measured list of any chip with a second line, recorded.
 - Next: item 1 (ENTER label contrast at 1280).
+
+## Three-hundred-and-eighth set (2026-12-04): set 307 queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, ENTER label contrast at 1280 px: `audit.cjs contrast --ids lobby --widths 1280` (set 302) exit 0; covered by that audit. Pass.
+- Item 2, hero controls at 390 px: the hero has one control, 89 px tall. Pass.
+- Item 3, no-match at 390 px (screenshot): "0 games match “zzzz”" above the field, "No games match “zzzz”." with a Clear search button below. The two lines say the same thing by design: the zero-result count is shown on purpose (UI-W428-1); UI-W191b-2's older note is superseded. No change.
+- Item 4: no change made, so no audit needed.
+- Item 5, filter chips at 320 px: all 5 chips 44 px tall, one line each. Pass.
+- Next queue, five items, each with its check:
+  1. Measure the lobby's search field height and text size at 320 px (tap target 44 px or more; text 16 px or more so iOS does not zoom). Check: numbers recorded.
+  2. Measure the game-search clear control's tap area at 390 px (the x button). Check: 44 px or more, recorded.
+  3. Screenshot the lobby with the search focused at 390x844 (2x), keyboard open not simulated. Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 (after any change from items 1–2).
+  5. Vision: the empty-claim state (the daily-tokens card after it is claimed) at 390 px: measure its height and text. Check: a measured list of its controls and heights, recorded.
+- Next: item 1 (search field height and text size at 320).
