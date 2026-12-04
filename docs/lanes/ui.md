@@ -25610,3 +25610,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Progress page's Back link ("← Lobby", `.mg-back`) at 320 px: 44 px tall and inside the viewport.
   5. Roulette screen at 390 px: the bet controls' row has no sideways scroll (`audit --ids roulette --widths 390` clean).
 - Next: the seventy-fifth set, Vision item 2 (dice "Paytable" button tap height at 320 px).
+
+## Seventy-fifth set (2026-12-04): Vision item 2 checked (Paytable button at 320 px)
+- Dice has no Paytable button (consistent with the fifty-third set). The Vision item was written for dice; it is re-aimed at a game that has one. On gem3d at 320 by 568, the header "Paytable" button (`.game-head .link`) is 81 by 44 px. The check passes. No change.
+- Probe note: check a control exists on the route before measuring it; a null result means the game has no such control, not that it is missing a size.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-sixth set, Vision item 3 (lobby tile hover at 320 px: the tile's gold border stays inside its grid column).
