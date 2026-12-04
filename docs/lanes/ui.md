@@ -29953,3 +29953,14 @@ Queue, each with its files and check:
 - Item 4, `text-widows.cjs --widths 390`: exit 0; 1547 paragraphs and titles; 0 one-word last lines.
 - Item 5 (Vision, lobby tile measure at 320 px): not started in this set; it is the next item. Check: a measured list written here before any change.
 - Next: item 5 (lobby tile measure at 320).
+
+## Two-hundred-and-ninetieth set (2026-12-04): lobby tile measure at 320 px (Vision item 5)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measure at 320x568 over 280 visible lobby tiles: every tile title is one line; sideways scroll 0. Tile heights run 328 to 345 px; the grid rows stretch the tiles, so the spread is not visible. No change.
+- Queue, five items, each with its check:
+  1. Measure the lobby hero at 320 and 360 px: the hero-card height and the claim column's height (the claim height sets the hero height). Check: numbers recorded here before any change.
+  2. Measure the `.tile-play` button's tap height and the tile's bottom gap across the 280 tiles at 390 px. Check: min tap height 44 px, recorded.
+  3. Screenshot review of the lobby at 390x844 (2x), first screen. Check: screenshot and record a finding or a pass.
+  4. `audit.cjs --ids <lobby route> --widths 390` exit 0 (the lobby route id from `audit.cjs list`).
+  5. Any finding from items 1–3: a scoped fix in css/app.css with its check, else record a pass.
+- Next: item 1 (lobby hero measure at 320 and 360).
