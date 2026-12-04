@@ -1,6 +1,6 @@
 ## UI lane: the lobby's chips and blurbs get more contrast when the system asks for it
 
-With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text, the game screens' ghost buttons and coin pills, and the progress card get a solid gold edge. The default look is unchanged.
+With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text, the game screens' ghost buttons and coin pills, and the progress card and the search box get a solid gold edge. The default look is unchanged.
 ## UI lane: a revealed Mines safe cell is named safe
 
 A revealed safe cell in Mines was named only by its position ("Cell 1"). It now reads "Cell 1, safe" for screen readers. The board looks the same.
@@ -78,6 +78,10 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Gem Rush Boost SPIN button is sharper on large desktop windows
+
+On a 2x screen 1920 by 1080 or 1440 by 900, and on a 1.5x screen 1920 by 1080, the Boost SPIN button was drawn from a small copy stretched to about 276 device pixels, which read 34.5 dB against its master on the first (38.4 on 1440 by 900). Those screens now take larger copies of 19 to 26 KB: 41.3 dB on 1920 by 1080 at 2x, 43.4 on 1440 by 900 at 2x, and 41.2 on 1920 by 1080 at 1.5x. A 1280 by 800 screen at 2x is sharper too (47.6 dB, from 44.9). Phones, tablets and the 1280 by 720 desktop are unchanged.
+
 ## Art lane: the Gem Rush reel frame is sharper at every size
 
 The metal frame around the reels is drawn from a sharper copy. On a 3x phone it reads 41.0 dB against its master, up from 38.8, and the rim is crisper at 1x and 2x too. The copy is about 15 KB larger, a small cost on the first load of the slots route.

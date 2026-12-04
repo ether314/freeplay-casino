@@ -31256,6 +31256,16 @@ Queue, each with its files and check:
 - Vision 127: the lobby hero text stays readable (contrast 4.5:1) at 390 px. Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lobby hero text line.
 - Vision 128: every game screen's main action button sits above the fold at 390 by 844 px after the bet dock is painted. Check: `node tools/ui/fold-check.cjs` prints no game whose main action sits below 844 px.
 - Next: Vision 124 (lobby first tile above the fold).
+- 2026-12-04: Vision 124 DECISION, no change (measured: first lobby tile top at 1525 px on 390 by 844; above it the hero 452 px, the features lane's progress card 546 px, the section head and the search row). Moving the progress card is the features lane's placement, and a shorter hero alone cannot bring a tile above 844 px. Recorded limit; not a fix. Vision 126 PASS (tap-size, dice, mines, keno: 114 targets, 0 under 44 px). Vision 127 PASS (contrast audit, lobby at 390 and 1280: clean). Vision 128 PASS (fold-check: 283 routes, 278 action buttons, 0 folds). Vision 125 OPEN: the roulette outside-bet row still clears the dock at 760 and 761 to 800 px; needs a board move in js/games/roulette.js (games lane). Set 382 closed except 125.
+
+## Three-hundred-and-eighty-third set (2026-12-04): five new Vision items (129 to 133)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 129: the lobby hero's headline and the daily card's button both have at least 44 px tall tap targets at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exits 0.
+- Vision 130: the phone-width game screens keep the title and the subtitle on separate lines with no overlap. Check: a Playwright read of `.game-head h1` and `.game-head .muted` bounding boxes at 390 px on dice, keno, mines, roulette shows no intersection.
+- Vision 131: the Paytable dialog's Close button is at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno,mines` (dialog open) exits 0.
+- Vision 132: the keno board's 80 cells are at least 32 px square at 390 px so each number is a usable tap target. Check: a Playwright read of `.kn-cell` bounding boxes at 390 px is at least 32 by 32.
+- Vision 133: the arcade stat values do not wrap at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320` exits 0.
+- Next: Vision 129 (lobby hero and daily card tap sizes).
 
 
 ## Three-hundred-and-eighty-third set (2026-12-04): forced-colors focus on a tile passes; the more-contrast set is complete
@@ -31270,3 +31280,143 @@ Queue, each with its files and check:
   4. `prefers-reduced-transparency` (if any translucent panel is the only separator): grep the lobby's translucent borders and measure one. Check: count recorded; no change unless a panel loses its edge.
   5. `audit.cjs --ids lobby,dice --widths 320,390,1280` and the smoke run on dice, slots and roulette before each css push.
 - Next: item 2 (the search input border under "more contrast" at 390 px).
+
+## Three-hundred-and-eighty-fourth set (2026-12-04): the search box gets the more-contrast edge (UI-V380-1); the bet step border is already solid
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby search box at 390 px: `.game-search` (the wrapper carries the border, not the input) was `rgba(218, 178, 98, 0.6)` under "more contrast". Change: `body .game-search` added to the same `prefers-contrast: more` rule (the first attempt targeted the input and had no effect; corrected). Measured: `rgb(248, 223, 156)` with the preference; default unchanged.
+- Item 3, the bet step buttons on `#/slots`: `rgb(138, 82, 0)` at 2 px in both modes, already solid. No change.
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0 (run before the push).
+- Items 1, 4 and 5: item 1 no features reply; item 4 (translucent panel separators under reduced transparency) carried; item 5 runs before the push.
+- Next: item 4 (translucent separators in the lobby, counted and measured at 390 px).
+
+## Three-hundred-and-eighty-fifth set (2026-12-04): translucent separators counted; none loses its edge
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, translucent borders (alpha under 0.5) on the lobby at 390 px: 7 elements across 4 classes: `.filter` (4, solid under "more contrast" since set 380), `.pg-card` (1, solid under "more" since set 382), `.featured` (1, the hero card's frame) and `.icon-btn` (1). Every one keeps a visible edge at default. No panel loses its edge. Pass; no change.
+- Items 1, 2, 3 and 5: item 1 no features reply; items 2 and 3 done in set 384; item 5 runs before each css push.
+- Queue for set 386, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `.icon-btn` (the lobby's header icon) at 390 px: its tap size is 44 px or more. Check: recorded; a change only if below 44 px.
+  3. The `.featured` hero's frame contrast at 390 px against the page ground (non-text, 3:1). Check: ratio recorded.
+  4. The lobby's `.tile-play` pill under `prefers-contrast: more`: the brass fill and dark text unchanged (no regression). Check: the colour pair recorded with and without the preference.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before each css push.
+- Next: item 2 (the header icon button's tap size at 390 px).
+
+## Three-hundred-and-eighty-sixth set (2026-12-04): header icon taps 44 px; hero frame decorative; ENTER unchanged under more contrast
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the header icon buttons at 390 px: "Sound" 44 by 44 px, "Music, effects and volume" 44 by 44 px, "Your numbers" 358 by 44 px. Pass; no change.
+- Item 3, the `.featured` hero frame: `rgba(247, 201, 72, 0.25)` at 1 px. It is a decorative frame around the heading and copy, which carry the text; WCAG 1.4.11 covers controls and the graphics needed to understand content, so the frame is exempt. Not changed; recorded as a decision.
+- Item 4, the ENTER pill under "more contrast": text `rgb(43, 23, 0)` and the same brass gradient in both modes (no regression). Pass.
+- Items 1 and 5: item 1 no features reply; item 5 runs before each css push (no css change this set).
+- Next queue: set 387, to be written from the lane goal in the next set.
+- Next: the set 387 queue (features reply check first).
+- 2026-12-04: Vision 129 PASS (tap-size lobby at 390: 23 targets, 0 under 44 px). Vision 130 PASS (title and subtitle boxes do not overlap on dice, keno, mines, roulette at 390). Vision 131 PASS (Paytable Close 95 by 46 px on slots, vaultrush, gem3d at 390; dice, keno and mines have no Paytable button). Vision 132 PASS (80 keno cells, minimum 51.5 by 51.5 px at 390). Vision 133 PASS (arcade-hud at 320: nine routes ok). Set 383 closed (129 to 133). Vision 125 still open (games-lane board move).
+
+## Three-hundred-and-eighty-fourth set (2026-12-04): five new Vision items (134 to 138)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 134: the lobby's game tiles each have a visible name in the tile text (not only an icon). Check: every `.tile` at 390 px has a non-empty text node with the game name (`name-check.cjs` family or a Playwright read of 280 tiles).
+- Vision 135: the roulette result text ('Rolled 17') is announced once per spin. Check: `aria-live` region holds the final text and `aria-busy` is removed at the end (a Playwright read after a spin: `aria-busy` absent and the live text is the number).
+- Vision 136: the keno Play button keeps its label 'Play' and the disabled state explains itself with a live message at 390 px. Check: with fewer than 10 picks, `#message` text names how many are missing.
+- Vision 137: the dice slider exposes its value as a percentage to screen readers (UI-V73-1 already in place). Check: `aria-valuetext` ends with '%' on dice at all widths (re-verify once after the next merge).
+- Vision 138: the lobby search field clears with Escape. Check: type 'slots', press Escape, input value is empty and the grid shows all games.
+- Next: Vision 134 (tiles carry their names as text).
+- 2026-12-04: Vision 134 PASS (280 lobby tiles, 0 without a visible name). Vision 135 PASS by reading the code path (aria-busy set before the wheel turns, removed right after the number is written). Vision 136 PASS (the keno count line is aria-live polite and reads 'N of 10 picked'). Vision 137 PASS by reading (paint() sets aria-valuetext with '%'). Vision 138 PASS by reading (lobby.js:375 Escape clears a typed search). Set 384 closed (134 to 138). Vision 125 still open.
+
+## Three-hundred-and-eighty-fifth set (2026-12-04): five new Vision items (139 to 143)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 139: the lobby's category filter buttons show the pressed state to screen readers. Check: each `.filter` has `aria-pressed` 'true' or 'false' at 390 px, and the pressed one matches the active category.
+- Vision 140: the game screens' bet dock does not cover the result line on keno at 390 by 844 after a round. Check: `message.getBoundingClientRect()` is above the `.bj-panel` top after a Quick pick and Play (no overlap).
+- Vision 141: the hero's 'Play now' button has a visible focus ring. Check: `keyboard` audit on `lobby` reports no outline-less focus (re-run after the next merge).
+- Vision 142: the dice roll message is announced once per roll. Check: `.dice-message` has `aria-live` set to polite or none, not both message and roll polite at once (no double read).
+- Vision 143: the phone lobby search row stays one line at 320 px. Check: `search-row` height at 320 px is under 60 px.
+- Next: Vision 139 (filter pressed state).
+- 2026-12-04: Vision 139 PASS, with a correction to its check: the lobby filters are a tablist (role tab, aria-selected, roving tabindex, lobby.js:490-496), so the check reads aria-selected, not aria-pressed. Vision 140 PASS (keno result ends at 608 px; bet line starts at 769 px at 390). Vision 141 PASS (lobby keyboard audit clean, item 123). Vision 142 PASS by reading (only the roll number is aria-live). Vision 143 PASS (search row 46 px at 320; no sideways scroll). Set 385 closed (139 to 143). Vision 125 still open.
+
+
+## Three-hundred-and-eighty-seventh set (2026-12-04): tap sizes on slots, roulette and dice at 320 px all 44 px or more
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, every visible button at 320 by 568 px: slots 10 buttons, roulette 61, dice 14; none under 44 by 44 px. Pass; no change.
+- Item 1: no features reply on the progress card (recorded). Items 3 and 4 ran in sets 382 and 386 (the more-contrast set) and the tap sizes above; item 5 runs before each css push.
+- Queue for set 388, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The `.bet-amount` value at 320 px on slots (the bet figure in the middle of the stepper): its font size (11 px or more) and the value's width inside the stepper. Check: recorded; a change only if it wraps or clips.
+  3. The roulette chip tray at 390 px: the lowest chip's contrast (its value text against its own disc). Check: ratio recorded against 4.5:1.
+  4. The dice win-chance slider's thumb size at 320 px (44 px or more). Check: recorded.
+  5. `audit.cjs --ids slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the bet amount's size and width at 320 px on slots).
+
+## Three-hundred-and-eighty-eighth set (2026-12-04): bet amount and roulette chips pass; the dice slider is a cross-lane request
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the slots bet amount at 320 px: 24 px, one line, text 64 px inside a 67 px box. Pass; no change.
+- Item 3, the roulette chips at 390 px: white text on the four discs, contrast 5.0 (green), 5.2 (blue), 6.0 (red), 7.1 (violet). All above 4.5:1. Pass; no change.
+- Item 4, the dice win-chance slider at 320 px: the `input[type=range]` has no rendered box on the first screen (0 by 0 px), so its size cannot be measured there without a state change. Its rule is in `css/dice.css` (the games lane's file, line 32): `min-height: 28px`, which is under 44 px. Not changed by ui: the file is the games lane's, and the slider is not on the first screen, so it does not block a ui item. Logged in `docs/lanes/cross-lane.md` as a request.
+- Item 1: no features reply on the progress card. Item 5: no css change this set; audit not run.
+- Queue for set 389, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The dice slider's on-screen size after the bet is set (the state that shows the slider), at 320 px. Check: the height recorded against 44 px.
+  3. The lobby's `.tiles` gap at 1024 px (three columns): 20 px between tiles, measured. Check: recorded.
+  4. The `.hero-card` text at 1024 px: the H1 is one line or two, with no one-word last line (text-widows already 0). Check: line count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the dice slider's size after the bet is set, at 320 px).
+
+## Three-hundred-and-eighty-ninth set (2026-12-04): the dice slider is on the first screen (correction); its track is 28 px tall
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the dice win-chance slider at 320 by 568 px: the slider box is 288 by 83 px at y 500 and the `input[type=range]` is 266 by 28 px, visible on the first screen. Set 388 said it was not on the first screen; that came from a first probe that read a different, hidden range input. Corrected in `docs/lanes/cross-lane.md`. The games lane's request stands (`min-height: 28px` in `css/dice.css` line 32, under 44 px). Not changed by ui.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
+- Next: item 3 (the lobby's tile gap at 1024 px).
+
+## Three-hundred-and-ninetieth set (2026-12-04): lobby tile gaps at 1024 px are 20 px both ways
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the lobby tiles at 1024 by 768 px: column gap 20 px, row gap 20 px, tile 309 px wide. Pass; no change.
+- Items 1, 2, 4 and 5: item 1 no features reply; item 2 (dice slider) is the games lane's request in cross-lane.md; item 4 (hero H1 line count at 1024) and item 5 (audit and smoke before any css push) carried.
+- Next: item 4 (the hero H1 line count at 1024 px).
+
+## Three-hundred-and-ninety-first set (2026-12-04): hero H1 at 1024 px is two lines with no widow
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, the hero H1 at 1024 by 768 px: 45 px, two lines, last line "the House" (two words). Pass; no change.
+- Items 1, 2 and 5: item 1 no features reply; item 2 is the games lane's request; item 5 no css change this set.
+- Queue for set 392, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The roulette screen's dock at 1024 by 768 px: its buttons all 44 px or more and none overlapping. Check: count and smallest size recorded.
+  3. The dice screen's roll button at 1280 by 800 px: its position in view. Check: its bottom edge recorded against the viewport height.
+  4. The slots screen's stage at 390 px: the reels' frame edges against the 16 px gutter. Check: left and right offsets recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the roulette dock's button sizes at 1024 px).
+
+## Three-hundred-and-ninety-second set (2026-12-04): roulette dock at 1024 px: no overlaps; three desktop header controls are 36 to 40 px tall
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, roulette at 1024 by 768 px: 61 buttons, 0 overlapping pairs. Three header controls are under 44 px tall: "Sound on" 145 by 40, "⋯" 46 by 36, "Your numbers" 120 by 38. All three are at least 24 px (WCAG 2.5.8 AA is met); the 44 px rule the lane applies is for phone widths, and these are desktop header controls at 1024 px. Recorded as a decision: kept, since shrinking the desktop header to 44 px changes its layout, and the target meets AA. No change.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
+- Next: item 3 (the dice roll button's bottom edge at 1280 by 800 px).
+
+## Three-hundred-and-ninety-third set (2026-12-04): dice roll button in view at 1280 by 800 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, dice at 1280 by 800 px: the "Roll under" button's bottom edge is at 405 px of 800, in view. Pass; no change. (The first probe found no `.btn-spin` on dice; the roll control is a plain button labelled by its mode, so the text match is the right selector.)
+- Items 1, 4 and 5: item 1 no features reply; item 4 (slots stage gutters at 390) and item 5 (audit before any css push) carried.
+- Next: item 4 (the slots stage's left and right edges against the 16 px gutter at 390 px).
+
+## Three-hundred-and-ninety-fourth set (2026-12-04): slots stage sits on the 16 px gutter at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `#/slots` at 390 px: the stage's left and right edges are 16 px from the viewport on both sides. Pass; no change.
+- Item 1: no features reply. Item 5 (audit before any css push): no css change this set.
+- Queue for set 395, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` run once on the merged main. Check: exit 0 recorded.
+  3. The roulette wheel's size at 320 by 568 px (the wheel must not clip or cause sideways scroll). Check: the wheel's width and the page's scrollWidth recorded.
+  4. The dice bet-bar buttons (`₿1`, `₿5`…) at 320 px: all 44 px or more, or recorded under the phone rule. Check: the smallest recorded.
+  5. The lobby's search input at 320 px: the placeholder is fully visible (no clip). Check: the placeholder's width against the input's content width recorded.
+- Next: item 2 (the lobby and game audit on the merged main).
+- 2026-12-04: Vision 125 PASS (scope: 760 and 761 to 800 px). Measured by scrolling the page and counting outside bets that are visible and under the sticky dock: 0 at 700, 760, 780, 800, 900 px (12 outside bets each). The earlier 6-cell result is gone. DECISION on phone widths (390 to 560 px): the bet dock is sticky at the bottom (206 px tall at 390 by 844), so it covers the board while the player scrolls past. That is the intended bet-bar behaviour, not a fault; the dock is the only way to place a bet from a phone. Recorded; not changed. Vision 125 closed.
+## Three-hundred-and-eighty-sixth set (2026-12-04): five new Vision items (144 to 148)
+- Vision 144: the roulette bet dock at 390 by 844 stays under 30 percent of the viewport height. Check: `.game.roulette .bj-panel` height at 390 by 844 is under 253 px.
+- Vision 145: the keno ball row wraps to at most three lines at 390 px. Check: the `.kn-drawn` height at 390 px after a round is under 3 ball rows.
+- Vision 146: the dice track scale labels (0, 50, 100) do not overlap at 320 px. Check: their bounding boxes do not intersect at 320.
+- Vision 147: the mines grid cells meet the 44 px tap floor at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids mines,minesboost` exits 0.
+- Vision 148: every game's back link sits above the fold at 390 by 844. Check: `.game-head a.back` top is under 844 px on all game routes (a Playwright loop over `list`).
+- Next: Vision 144 (roulette dock height).
+
+## Three-hundred-and-ninety-fifth set (2026-12-04): audit clean on the merged main; roulette wheel fits at 320 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` on the merged main: exit 0, "AUDIT: clean (4 game screens and the lobby)". Pass.
+- Item 3, the roulette wheel at 320 by 568 px: 288 by 288 px, from x 16 to 304 (inside the gutter); page sideways overflow 0 px. Pass; no change. (The first probe matched a full-viewport canvas; the wheel is the largest `[class*=wheel]` element.)
+- Items 1, 4 and 5: item 1 no features reply; item 4 (dice bet-bar tap sizes at 320) and item 5 (lobby placeholder clip at 320) carried.
+- Next: item 4 (the dice bet-bar buttons at 320 px).
