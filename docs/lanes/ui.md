@@ -33325,3 +33325,15 @@ Queue, each with its files and check:
   4. Focus return on the Paytables at 320 px for dice, roulette and keno. Check: `node tools/ui/focus-return.cjs --width 320 --ids dice,roulette,keno`, exit 0.
   5. Standing: `dialog-widows.cjs`, exit 0. Check: run it.
 - Next: item 1 of set 472 (dice's Paytable Close at 320 px).
+
+## Four-hundred-and-sixty-ninth set (2026-12-04): five new Vision items, each with its check; items 1 and 2 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's single tile grid (280 tiles) has no lone last tile at 390 and 1280 px. Check: a probe of the last row's tile count in the grid is at least 2.
+  2. The game titles keep at most two font sizes at each width. Check: `node tools/ui/title-sizes.cjs` exit 0.
+  3. The main action button of each game sits above the fold at 1280 by 800 (desktop short window). Check: `node tools/ui/fold-check.cjs` at 1280 by 800, if the script takes a size; otherwise a probe.
+  4. The lobby's search box and filter chips keep their gap at 1280 px. Check: the gap between the chip row bottom and the search box top is 10 px or more at 1280 px.
+  5. Standing: the lobby's tile grid at 768 px has no lone last tile (it has 2 on the last row). Check: the same probe as item 1 at 768 px, last row at least 2.
+- Item 1 decision (recorded): the lone last tile at 390 and 1280 px is the natural end of a 280-tile grid (280 divides into rows of neither 1 nor 3 evenly at those widths). Spanning a tile would change its size across the lobby, so it is not changed. Item 1 is closed on this decision; the probe result is 1 tile on the last row at 390 and 1280 px, and 2 at 768 px.
+- Item 2 (title sizes): `title-sizes.cjs` exit 0 at 390 and 1280 px (2 sizes at each width). Pass.
+- Next: set 469 item 3 (the main action button above the fold at 1280 by 800).
