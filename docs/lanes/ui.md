@@ -25676,3 +25676,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit --ids slots --widths 390`: `AUDIT: clean (1 game screens and the lobby)`, exit 0. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-first set, Vision item 3 (dice at 1280 px: "← Lobby" and "Your numbers" on one row, no overlap by a 2D intersection test on `.game-head` children).
+
+## Eighty-first set (2026-12-04): Vision item 3 checked (dice header at 1280 px)
+- Dice's `.game-head` at 1280 by 800 has three visible children: "← Lobby" (top 85 px), "Dice Roll" (top 83 px) and the return text "1 to 100 · 96% return" (top 88 px). A two-axis intersection test finds 0 overlapping pairs. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-second set, Vision item 4 (progress page at 390 px: no card wider than the viewport minus 32 px).
