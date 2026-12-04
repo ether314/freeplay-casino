@@ -27533,3 +27533,6 @@ Queue, each with its files and check:
 - Queue now: UI-L193-1 (line gaps within 12 px), UI-L193-2 (tiers), UI-L193-3 ("No plays yet." as a real label or heading).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-L193-2 (find the 14.72 px element and set it to a tier already in use).
+- Item 3 PASS (390, reduced motion): the backdrop's fadein animation runs for 0.00001 s, so there is no visible fade.
+- Next: seventy-seventh-set item 4 (dialog focus trap after the set 76 re-run), then item 5 (Save reachable at 320).
+
