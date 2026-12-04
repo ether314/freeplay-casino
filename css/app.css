@@ -1192,3 +1192,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 
 /* UI-W48-1: the result line draws above the coin shower (its fixed layer is z-index 60), so a win reads through the coins (REVIEW: Let It Ride win at 390 px) */
 .dice-message { position: relative; z-index: 61; }
+
+/* UI-L188-1: a destructive button (Reset progress) reads as one, with a red-brown edge and text; the same size and type as its neighbours. Contrast of #ffb9ad on the page's dark ground is above 7:1. */
+body .btn.btn-danger { border-color: rgba(232, 110, 90, 0.75); color: #ffb9ad; }
+@media (hover: hover) { body .btn.btn-danger:hover:not(:disabled) { border-color: #f08c78; background: rgba(232, 110, 90, 0.12); color: #ffd2c9; } }

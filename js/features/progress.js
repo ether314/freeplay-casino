@@ -491,7 +491,7 @@ export function mount(root, ctx) {
         h('button', { class: 'btn btn-ghost', text: 'Export progress', onclick: exportProgressFile }),
         h('label', { class: 'btn btn-ghost pg-import' }, 'Import progress', h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile })),
         h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
-      h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+      h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost btn-danger', text: 'Reset progress…', onclick: confirmReset }) /* UI-L188-1: the one destructive button on the page is marked (cross-lane, ui lane) */, h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
     );
   }
 

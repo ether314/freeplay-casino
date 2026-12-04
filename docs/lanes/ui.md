@@ -27413,3 +27413,11 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Status: the lane's queue and Vision list are empty of unchecked, unwithdrawn items. The last ten sets found one real defect (the roulette column names) and one shared-file accessibility fix (the Your numbers buttons). Every other check passes or was withdrawn with a recorded reason. This is notes-only, so it is not a run in the lane's own terms.
 - Next: the next session should write five Vision items from a fresh review of a screen the lane has not yet reviewed as a picture (the Chip history table or the Lobby hero at 1280 by 800, screenshot and read), each with its check, and start the first.
+
+## Hundred-and-eighty-ninth set (2026-12-04): screenshot review of the progress page at 1280 by 800; Reset progress marked as destructive (UI-L188-1)
+- Review (the first picture-based review of the progress page's lower half): the Chip history filters, the Settings checkboxes, and the Export, Import and Reset row read cleanly; no overlap. One finding: "Reset progress…" had the same outline as "Export progress" and "Import progress", though it is the only destructive action on the page.
+- Fix (`js/features/progress.js` line 494, features lane's file, cross-lane): the button gets a second class `btn-danger`; the style is at the end of `css/app.css` (red-brown edge, warm text, a hover tint where hover exists). Same size (46 px tall) and place. Logged in `docs/lanes/cross-lane.md` and `CHANGELOG.md`.
+- Decision: the confirmation dialog's own "Reset progress" button stays gold and primary. The trigger is the button a player sees first, and the dialog states the consequence in its title and body.
+- Check: the two buttons now compute different borders and colours; no page errors; progress contrast audit clean at 390 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: five Vision items from the next picture-based review (the lobby hero at 1280 by 800, then the wheel at 1280 by 800), each with its check.

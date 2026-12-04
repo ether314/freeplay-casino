@@ -1,3 +1,7 @@
+## UI lane: Reset progress looks like the destructive action it is
+
+"Reset progress…" on the progress page had the same outline as Export and Import. It now has a red-brown edge and warm text, and the same size and position. The confirmation dialog is unchanged. Checked: the two buttons' styles differ, no page errors, and the progress route's contrast audit is clean at 390 px.
+
 ## UI lane: the Your numbers buttons say what they do to a screen reader
 
 The Turbo and Auto spins button now reads "Turn off Turbo and Auto spins" (or the matching text for its other states), the break buttons read "Take a break for 30 minutes" and so on, and Save reads "Save reality check interval". The dialog looks the same. Checked: the names, no page errors, and the whole-lobby smoke test (the 38 routes cut short by a time limit passed on a rerun).
