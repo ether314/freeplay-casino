@@ -1344,3 +1344,9 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 
 /* UI-L517-1: at 320 px the "Player-favored · 127" filter pill was 6 px too narrow for its label (143 against 137 px) and the text ran past the pill. At 340 px and under the label may wrap to two lines inside the same 44 px pill, so no label is clipped. Wider phones keep one line. */
 @media (max-width: 340px) { .filter { white-space: normal; text-align: center; } }
+
+/* UI-L526-1: a phone held sideways: the tile picture becomes a banner, so the title and PLAY start inside the short viewport */
+@media (orientation: landscape) and (max-height: 430px) {
+  .tile-frame { aspect-ratio: 21 / 9; }
+  .tile-frame > img, .tile-frame > svg, .tile-frame > picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+}

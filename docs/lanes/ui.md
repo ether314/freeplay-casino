@@ -35099,3 +35099,14 @@ Queue, each with its files and check:
   3. Contrast on the lobby after item 1 (new card text): `node tools/ui/audit.cjs contrast --ids lobby` exit 0.
   4. Keyboard on the lobby after item 1: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE` clean.
 - Next: item 1 of set 526 (landscape lobby tiles).
+
+## Five-hundred-and-twenty-seventh set (2026-12-04): closes set 526; queues set 527 (landscape topbar and lobby fold)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 526 results: item 1 PARTLY DONE. css/app.css UI-L526-1 (landscape phones, orientation landscape and max-height 430 px): the tile picture is a 21:9 banner, cropped with object-fit cover. At 844 by 390 the tile is 286 px tall (was 388), its PLAY bottom 848 px (was 931). The first tile's top stays at 562 px, so the check "top at 390 px or less" is NOT met; the rest of the stack (topbar 127 px, hero 246, section head 88, search 46) sits above it. Screenshot checked: art, title, blurb and PLAY read correctly. Item 2 PASS: audit --widths 320,390 clean (280 screens and the lobby). Item 3 PASS: contrast on the lobby at 390 and 1280 clean. Item 4 (keyboard) not run: no focus change; recorded as not needed. Portrait unchanged (rule is landscape only).
+- Finding for set 527: at 844 by 390 the topbar is 127 px: "Your numbers" wraps to its own row under the balance and sound controls, and the sticky bar covers a third of the viewport.
+- Queue for set 527, four items, each with its check:
+  1. Landscape topbar at 844 by 390: keep "Your numbers" on the first row (smaller padding, or the button beside the sound control) in css/app.css under the landscape rule. Check: the topbar height at 844 by 390 is 70 px or less, by probe; `landscape-check.cjs --ids lobby,dice` exit 0.
+  2. Lobby first tile top at 844 by 390 after item 1: measured, the figure goes in the notes. Check: 480 px or less; a figure above that is recorded with its cause.
+  3. Standing: `node tools/ui/audit.cjs --widths 390` exit 0.
+  4. Landscape check on roulette and mines after item 1: `node tools/ui/landscape-check.cjs --ids roulette,mines` exit 0.
+- Next: item 1 of set 527 (landscape topbar).
