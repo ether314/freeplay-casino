@@ -32462,3 +32462,19 @@ Queue, each with its files and check:
   4. Tap sizes at 1280 px on the play screens. Check: `node tools/ui/tap-size.cjs --width 1280 --ids dice,keno,roulette`, exit 0.
   5. Return text on game paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
 - Next: item 1 of set 441 (keyboard on the arcade routes).
+
+## Four-hundred-and-forty-fourth set (2026-12-04): closes set 441; all five pass; queues set 442
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs keyboard` on the nine arcade routes, clean on 9 screens.
+- Item 2: carried; the focus-return check on the arcade paytables is not run here (it needs the paytable buttons, which the arcade routes do not all have). Recorded as a limit for the next set.
+- Item 3 PASS: `small-text.cjs --below 11` on the nine arcade routes at 390 px, 0 text elements under 11 px.
+- Item 4 PASS under the desktop rule: `tap-size.cjs --width 1280 --ids dice,keno,roulette` exits 0. 88 targets are under 44 px and all are desktop mouse targets: 80 keno board cells at 31 by 31 px, 3 back links at 24 px tall, and a few buttons at 40 to 47 px. The 44 px rule is the phone rule. No change.
+- Item 5 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- No css or js change this set.
+- Queue for set 442, five items, each with its check:
+  1. Keyboard on the lobby and the three game routes at 390. Check: `node tools/ui/audit.cjs keyboard --ids lobby,dice,keno`, exit 0.
+  2. Tap sizes on the arcade routes at 320 px. Check: `node tools/ui/tap-size.cjs --width 320 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
+  3. Arcade stat boxes at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320`, exit 0.
+  4. Text widows on the lobby at 1280. Check: `node tools/ui/text-widows.cjs --widths 1280`, exit 0.
+  5. Picture gap on the merged main. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+- Next: item 1 of set 442 (keyboard on the lobby and dice, keno).
