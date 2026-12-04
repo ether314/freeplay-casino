@@ -31035,3 +31035,16 @@ Queue, each with its files and check:
   - Vision 98: the roulette history strip has an accessible name. Check: `.rl-history` (or the history element) has `aria-label` or a heading.
 - Next: Vision 94.
 
+
+## Three-hundred-and-seventy-first set (2026-12-04): ENTER text fits its pill at 320 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, the ENTER pill at 320 px: 103 by 44 px; the word is 65 px wide with 1.6 px letter-spacing, inside the pill with 19 px to spare on each side. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit and smoke): not run (no change in this set).
+- The previous queue (set 368) is closed: item 2 passed (set 369), item 3 rejected (set 370), item 4 passed (this set). Item 5 is the standing check for any change.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby's `.tile-frame` border at 1280 px against the page ground: the gold frame's contrast (3:1 for a non-text edge, WCAG 1.4.11) recorded. Check: ratio recorded; a change only if below 3:1.
+  3. The `.badge` (NEW) at 390 px on a tile: whether it sits clear of the tile's top edge (no clip). Check: its top against the tile's top recorded (0 px or more inside).
+  4. The lobby's `.game-search` placeholder and value at 320 px: the input's text is 16 px (no iOS zoom). Check: the font size recorded; set 348 measured 16 px at 390 px; confirm at 320 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette SMOKE_JOBS=6 node tools/playtest/smoke.cjs` both pass before any push that changes css or js.
+- Next: item 2 (the tile frame's non-text contrast at 1280 px).
