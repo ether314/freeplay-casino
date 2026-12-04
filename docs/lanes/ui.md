@@ -24934,6 +24934,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-second set: complete (items 1 to 5 pass or are decided).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-third set from the lane goal (five items with checks) and start its first item.
+## Twenty-first Vision set results (2026-12-04)
+- 1. Keyboard audit at 320 by 568 (281 screens): clean, exit 0. Pass.
+- 2. Press sweep at 1024 by 768, seven batches: 0 gaps (319, 367, 350, 320, 358, 336 and 326 controls pressed). Pass.
+- 3. Text spacing at 320 by 568: `text-spacing.cjs` gained `--width` and `--height` (defaults 390 and 844, unchanged). Three routes failed, and two are now fixed:
+  - Wheel (UI-W429-11, `css/app.css` at 340 px and under): the "Pays on your stake" header was `nowrap`, so the pays table ran past the screen (sideways scroll under spacing). The header may wrap there now, as the 341 to 400 px range already does. Decision: accept the header wrap at normal spacing (its height goes from 28 to 42 px at 320). Measured: no sideways scroll, normal and spaced.
+  - Lobby filters (UI-W429-12, `css/app.css`): the two-column filter grid used `1fr` columns, which cannot shrink below the pill labels, so spaced pills ran past the edge at 320. The columns are `minmax(0, 1fr)` now. Measured at 320, 360 and 390: every pill inside the screen in both normal and spaced layouts; the lobby passes.
+  - Lottery: the blocked item UI-W429-7 (unchanged).
+- Full list at 320 by 568 under spacing after these changes: only the lottery rows (4), which are blocked.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
 ## Twenty-third Vision set (2026-12-04): desktop first screens
 1. Desktop lobby first screen at 1280 by 800 and 1440 by 900: measured, 0 of 280 PLAY buttons above the fold; hero ends at 359 px, first tile starts at 886 px (both sizes). Decision: the same as UI-W426 item 5. The progress card (features lane) holds the first screen; a compact desktop strip for it is a redesign, queued as a Vision item for a later set, not done here. Pass as a recorded decision.
