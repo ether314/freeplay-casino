@@ -216,6 +216,10 @@ On a desktop window at least 901 px wide and 901 px high with a screen density f
 
 On a 1x sideways phone from 701 to 900 px wide (844 by 390, for example), the reel's symbols now draw from their 160 px copies at 1.15 times the box, reading 43 to 48 dB. The diamond there drew a 144 px copy at 38.8 dB, under the bar, and now reads 42.9 dB. The seven gem moved from its 144 copy (40.5 dB) to its 192 copy (43.7 dB). The reel downloads less on those phones. Layout does not change.
 
+## Art lane: the seven gem's 144 and 192 px copies are lossless
+
+The seven gem's 144 and 192 px copies were lossy and read 40 to 41 dB at the boxes they draw on a 1366 by 768 window at 1.25x (128 px) and a 1280 by 720 window at 2x (191 px). They are now lossless from the same master: 45.0 dB at 128 px and 44.9 dB at 191 px, and 52.6 dB at 139 px on a sideways phone (was 43.7 dB). The copies download about 4 KB and 8 KB more. Layout does not change.
+
 ## Art lane: the reel symbols on 1x tablets draw from their 144 px copies
 
 On a 1x tablet from 601 to 900 px wide and 501 px tall and up, the six sharp reel symbols now draw from their 144 px copies, not the 128 px copies, which read 39 to 43 dB at the 125 px box. The 144 copies read 43 to 47 dB there, at 1.15 times the box. Layout does not change.
