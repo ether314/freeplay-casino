@@ -28412,3 +28412,18 @@ Queue, each with its files and check:
   5. `node tools/ui/stat-align.cjs` exits 0 at 320 px (stat row alignment at the narrowest phone width).
 - Next: queue item 1.
 
+## Two-hundred-and-thirty-sixth set (2026-12-04): the set 235 queue, all pass; five new items
+- Item 1, `tools/ui/tap-size.cjs --width 320 --height 568`: exit 0. 3,376 pointer targets and 1 search clear button checked; under 44 px: 0. Pass.
+- Item 2, `tools/ui/text-widows.cjs --widths 320`: exit 0. 1,543 paragraphs and titles; one-word last lines 0. Pass.
+- Item 3, `tools/ui/audit.cjs keyboard --ids dice,wheel`: exit 0. 2 screens clean. Pass.
+- Item 4, `tools/ui/focus-return.cjs --width 390 --ids dice,wheel`: exit 0. 2 dialogs; focus not returned 0. Pass.
+- Item 5, `tools/ui/stat-align.cjs --width 320 --height 844`: exit 0. 284 routes; every stat row shares a top within 2 px. Pass. (Note: a run with the default 844 height and no route list took over 200 s; give it a 580 s limit.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/contrast-check` is `audit.cjs contrast --ids lobby,progress,arcade --widths 320 --report <scratchpad>/c2.txt`, exit 0 (contrast on the lobby and the two page routes at the narrowest width).
+  2. `node tools/ui/landscape-check.cjs --viewports 568x320` exits 0 for sideways scroll and reachable Close (short phone held sideways, recorded height limits only).
+  3. `node tools/ui/picture-gap.cjs --min 8` exits 0 (the stricter gap the lane's lobby hero may reach).
+  4. `node tools/ui/arcade-hud.cjs --widths 320,390 --control` exits 0 (the control run must still report its planted fault).
+  5. `node tools/ui/return-text.cjs --lobby` exits 0 (lobby tile return percentages match their notes).
+- Next: queue item 1.
+
