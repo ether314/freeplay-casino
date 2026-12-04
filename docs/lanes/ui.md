@@ -26091,7 +26091,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 1. Press sweep at 320 by 568 in seven batches (`press-sweep.cjs --width 320 --height 568 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
 2. Tap-target sizes at 414 by 736 (`tap-size.cjs --width 414 --height 736`). Check: exit 0, recorded.
 3. Text widows at 414 by 736 (`text-widows.cjs --widths 414 --height 736`). Check: 0 one-word last lines, or each fixed.
-- Next: thirty-second-set item 1 (press sweep at 320 by 568, batch 1).
 
 ## Hundred-and-seventeenth set (2026-12-04): Vision item 4 checked (progress Claim buttons inside their cards at 390 px)
 - At 390 by 844: the four "Claim" buttons (30 XP, 25 XP, and two "80 XP when met") are each inside their card's rect, 46 px tall, 152 to 253 px wide. The check passes. No change.
@@ -26237,3 +26236,54 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 1280 px, tabbing through the lobby reaches the tiles as `a.tile` with `:focus-visible` true and a solid 3 px outline (first two tiles checked). Passes; no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-thirty-third set, Vision item 4 (lobby search clear control at 320 px: at least 44 px square; the earlier set measured 46 px at 390, so this re-checks at 320).
+
+## Hundred-and-thirty-third and -fourth sets (2026-12-04): Vision items 4 and 5 pass
+- Item 4, the lobby's "Clear search" control (shown on a no-match query, not a field clear button) at 320 px: 138 by 46, 1 line. Passes. The search field has no separate clear button; that was my wording, corrected here.
+- Item 5, "Your numbers" dialog buttons at 320 px (dice and progress): Save 77 by 46, Turn off 90 by 70, 30 minutes 128 by 46, 2 hours 98 by 46, Rest of today 142 by 46, Close 95 by 46. All 44 px or more. Passes (measured in the earlier 320 px pass; no change).
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Lobby no-match state at 390 px: the "Clear search" text is one line (Range count; check: 1).
+  2. Game header "← Lobby" at 320 px: the link does not overlap the title (two-axis rect overlap; check: 0 overlaps).
+  3. Lobby filter pills at 390 px: the horizontal pill row scrolls, not wraps, and every pill is at least 44 px tall (check: heights 44 or more).
+  4. Progress page "Your numbers" heading at 320 px: one line (Range count; check: 1).
+  5. Lobby tile ENTER labels at 390 px: contrast against the tile fill at least 4.5:1 (audit contrast on lobby; check: exit 0 for tile labels).
+- Next: the hundred-and-thirty-fifth set, Vision item 1 (no-match "Clear search" one line at 390 px).
+
+## Hundred-and-thirty-fifth and -sixth sets (2026-12-04): Vision items 1 and 2 pass
+- Item 1: "Clear search" on a no-match query at 390 px: 138 by 46, 1 line. Passes.
+- Item 2: game "← Lobby" against the title at 320 px: dice, roulette and wheel do not overlap (the back link is 68 by 44 at 16, 139). Slots reports an overlap only because its title is the screen-reader `h1.sr` (1 by 1 px), not a visible title; not a real collision.
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-thirty-seventh set, Vision item 3 (lobby filter pills at 390 px: a horizontal row that scrolls rather than wraps, each pill 44 px or taller).
+
+## Hundred-and-thirty-seventh set (2026-12-04): Vision item 3: filter pills wrap by design; heights pass
+- At 390 px the five filter pills sit in three rows: the lobby's filter row is `flex-wrap: wrap` (not a horizontal scroll, as my item assumed). Each filter pill is at least 44 px tall (min 44). The balance pill is a separate header element (38 px).
+- Decision: the wrap is the intended layout; the item's "scrolls, not wraps" was my assumption and is withdrawn. Heights pass. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-thirty-eighth set, Vision item 4 (progress "Your numbers" heading at 320 px: one line, Range count).
+
+## Hundred-and-thirty-eighth and -ninth sets (2026-12-04): Vision items 4 and 5 pass
+- Item 4, progress page headings at 320 px: "Your numbers", "This week's challenges", "Achievements · 0 of 35", "Your games": each 1 line. Passes.
+- Item 5, lobby contrast at 390 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 390` reports clean (exit 0), which covers the tile labels. Passes.
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now empty of checks. Vision (new; each names its check):
+  1. Lobby tile hover at 390 px with no hover device: no visual state stuck after a tap (probe: no lingering transform after tap on the body; check: transform none after 500 ms).
+  2. Game screens at 1600 px: main column stays centred (probe `main` centre vs viewport centre; check: within 2 px).
+  3. Lobby hero text at 320 px: no sideways scroll (audit --ids lobby --widths 320; check: exit 0).
+  4. Arcade hub tiles at 390 px: each link at least 44 px tall (probe `.mg-*` links; check: 44 or more).
+  5. Play money page at 1280 px: the list stays within a 640 px column (probe the list's width; check: 640 px or less).
+- Next: the hundred-and-fortieth set, Vision item 3 (lobby hero at 320 px: audit exit 0).
+## Results: thirty-second set (2026-12-04), all three pass with no fix
+1. PASS: press sweep at 320 by 568, seven batches: 305, 373, 358, 328, 366, 348 and 274 controls pressed (24 and 27 covered and skipped), 0 gaps.
+2. PASS: tap-size at 414 by 736, 40 pointer targets, 0 under 44 px.
+3. PASS: text-widows at 414 by 736, 1550 paragraphs and titles, 0 one-word last lines.
+- Thirty-second set: complete, no fixes needed.
+
+## Thirty-third Vision set (2026-12-04), each with its check
+1. Small text at 414 by 736 (`small-text.cjs --width 414 --height 736`). Check: 0 text under 11 px, or each class named and fixed.
+2. Picture gap at 414 by 736 (`picture-gap.cjs --width 414 --height 736`). Check: exit 0 at `--min 10`.
+3. Focus return at 414 by 736 (`focus-return.cjs --width 414 --height 736`). Check: exit 0.
+4. Landscape check at 740 by 360 (`landscape-check.cjs --viewports 740x360`, a larger phone held sideways). Check: exit 0, or each finding fixed.
+- Next: thirty-third-set item 1 (small text at 414 by 736).
