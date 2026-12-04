@@ -30927,3 +30927,36 @@ Queue, each with its files and check:
 - Next: item 3 (the footer link tap heights at 320 px).
 - 2026-12-04: Vision 79 PASS: 286 visible game links named at 390 by 844; no tile images without alt. Vision 80 FIXED (UI-V80-1, cross-lane line): roulette's result showed '…' then the number, both announced; aria-busy now holds the placeholder (`js/games/roulette.js`, 2 lines). Shipped with changelog entry.
 - Next: Vision 81 (keno total bet named), then 82, 83.
+
+## Three-hundred-and-sixty-fourth set (2026-12-04): footer tap target and first-tile offset recorded; queue rewritten
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the lobby footer control at 320 px ("Play money"): 121 by 44 px. Pass; no change.
+- Item 4, the first game tile at 1280 by 800 px: its top is at 886 px, below the fold (set 354 recorded the same offset, with the progress card above it). Recorded as the features lane's placement, no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's "Gaming Floor" section title and its underline at 320 px: the title is 22 px (the small rule) and the underline does not clip under the chip row. Check: the title's and rule's boxes recorded.
+  3. Vision: the lobby's tile press on touch (`:active` with a touch start) at 390 px: the press state appears on touch-start, not only on touch-end. Check: `:active` recorded during a touch hold.
+  4. Vision: the game search input's height at 390 px (44 px or more). Check: the height recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the section title and underline at 320 px).
+
+## Three-hundred-and-sixty-fifth set (2026-12-04): section title clear of the chips at 320 px; search input 46 px at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, "Gaming Floor" at 320 by 568 px: 22 px, box 1260 to 1294 px; the chip row starts at 1310 px, so the title is clear of the chips by 16 px. The 96 px gold rule sits under the title's left edge. Pass; no change.
+- Item 4, the game search input at 390 px: 46 px tall. Pass; no change.
+- Item 3 (touch-start `:active`): carried. Playwright's touchscreen API taps but does not hold a touch, so the measure needs a CDP touch-start with no end; it is queued for the next set rather than measured with a mouse, which would not show the touch path.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Next: item 3 (touch-start press via CDP `Input.dispatchTouchEvent`, touchStart only, then read `:active`).
+
+## Three-hundred-and-sixty-sixth set (2026-12-04): touch press could not be measured by CDP (method limit); queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the touch-start press (CDP `touchStart` held, then `touchCancel`): the ENTER pill reads `transform: none` and `:active` is false, and the control chip under the same method reads the same. So the method does not drive `:active` in this headless Chromium; the result is a limit of the method, not a defect in the press rule (the rule is the same `:active` the mouse path uses, measured in sets 334 and 338). Recorded as a limit; no change. A real touch on a phone is a person-only check (REVIEW.md) if the owner wants it confirmed.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's category chips at 320 px against the search input's width: the chips and the input share a left and right edge (16 px gutter). Check: both boxes' left and right recorded.
+  3. Vision: the lobby's tile titles at 320 px: none clipped by the tile frame's overflow. Check: the count of titles whose box exceeds the tile's inner width (0 expected).
+  4. Vision: the `.hero-eyebrow` and the `.tile-blurb` at 1280 px for their line-height (1.4 or more). Check: the line-height ratio recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (chips and search input edges at 320 px).
