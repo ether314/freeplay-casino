@@ -30010,3 +30010,15 @@ Queue, each with its files and check:
   4. `audit.cjs --ids dice,roulette,lobby --widths 320` exit 0.
   5. Vision: a keyboard-focus check on the filter chips at 390 px (Tab order and outline). Check: `audit.cjs keyboard --ids lobby` exit 0.
 - Next: item 1 (tile grid column counts at four widths).
+
+## Two-hundred-and-ninety-fifth set (2026-12-04): tile grid column counts measured
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby tile grid: 320 px = 1 column (tile 288 px); 390 px = 1 column (358 px); 768 px = 2 columns (351 px); 1280 px = 3 columns (321 px). No change yet.
+- Candidate (Vision, measured): at 1280 px the three columns make the tiles narrower than the 768 px tiles' width, so the lobby reads as a tall column of tiles at the desktop width. Next: measure the lobby content width at 1280 and the tile width a fourth column would give, then decide (a fourth column at 1280 if the tiles stay at least 280 px wide).
+- Queue, five items, each with its check:
+  1. Measure the lobby content width at 1280 and 1440 px (the grid's container). Check: numbers recorded.
+  2. Compute the tile width at four columns for those widths. Check: numbers recorded; a fourth column only if each tile stays at least 280 px.
+  3. If item 2 holds: a `@media (min-width: 1200px)` four-column rule in css/app.css, scoped to the lobby tile grid. Check: the 1280 count reads 4 and the audit passes.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0 (checks the tile layout at the new width).
+  5. Screenshot review of the lobby at 1280x800 (1x) after item 3. Check: screenshot and record.
+- Next: item 1 (lobby content width at 1280 and 1440).
