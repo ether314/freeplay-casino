@@ -26808,10 +26808,13 @@ Queue, each with its files and check:
 - Person-only: none.
 - Git sign-in was refused once (fetch HTTP 403). It cleared on retry; the fiftieth set shipped as d019064a. If it recurs, the person reconnects GitHub at https://claude.ai/connect-github.
 
-## Fifty-first set (2026-12-04), each with its check
-1. Press sweep at 1280 by 800 (desktop; the press sweeps so far ran at phone widths), in seven batches of the audit list (`press-sweep.cjs --width 1280 --height 800 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
-2. Text spacing (WCAG 1.4.12) at 1280 by 800 (`text-spacing.cjs --width 1280 --height 800`). Check: 0 rows, or each fixed.
-- Next: fifty-first-set item 1 (press sweep at 1280 by 800, batch 1).
+## Fifty-first set results
+1. PASS: press sweep at 1280 by 800, seven batches: 329, 373, 358, 328, 366, 348 and 274 controls pressed (27 covered and skipped), 0 gaps across 283 routes.
+2. PASS: text-spacing at 1280 by 800, 284 routes, no clipped or overflowing text. The report line printed "390 px" whatever the width; fixed in `tools/ui/text-spacing.cjs` (shared tooling) so the label prints the real width. The check itself used the 1280 viewport.
+- Fifty-first set: complete, no layout fix needed.
+
+## Next
+- Write the fifty-second set with a concrete check and start its first item.
 
 ## Hundred-and-sixtieth set (2026-12-04): Vision written by this lane from a phone-width review; first item shipped
 - Looked at the lobby at 390 by 844 (two screenshots, top and scrolled). Found: the arcade link card in the "Your progress" block breaks "mini-game" across two lines ("mini-" / "game"), a readability defect the checks never caught.
