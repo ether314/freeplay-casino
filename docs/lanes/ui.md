@@ -30925,3 +30925,16 @@ Queue, each with its files and check:
 - Item 2, the hero coin at 1280 px: its canvas box (563 to 832 px) runs 18 px past the hero card's right edge (814 px), and the card has `overflow: hidden`. The screenshot of the card shows the coin whole and inside the gold frame: the canvas box is larger than the coin, and the coin itself is not clipped. Pass; no change. (The translucent pink shape on the coin's top-left is the art lane's rendering, not a clip.)
 - Item 1: no features reply on the progress card. Items 3 and 4 and item 5 (audit) carried to the next set; no change in this set.
 - Next: item 3 (the footer link tap heights at 320 px).
+
+## Three-hundred-and-sixty-fourth set (2026-12-04): footer tap target and first-tile offset recorded; queue rewritten
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the lobby footer control at 320 px ("Play money"): 121 by 44 px. Pass; no change.
+- Item 4, the first game tile at 1280 by 800 px: its top is at 886 px, below the fold (set 354 recorded the same offset, with the progress card above it). Recorded as the features lane's placement, no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's "Gaming Floor" section title and its underline at 320 px: the title is 22 px (the small rule) and the underline does not clip under the chip row. Check: the title's and rule's boxes recorded.
+  3. Vision: the lobby's tile press on touch (`:active` with a touch start) at 390 px: the press state appears on touch-start, not only on touch-end. Check: `:active` recorded during a touch hold.
+  4. Vision: the game search input's height at 390 px (44 px or more). Check: the height recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the section title and underline at 320 px).
