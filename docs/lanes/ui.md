@@ -31165,4 +31165,4 @@ Queue, each with its files and check:
   - Vision 112: the lobby's game category filter says the count with the name. Check: each `.filter` text includes a number and a name.
   - Vision 113: the mines covered and revealed cells have names (safe or mine) when revealed. Check: revealed `.mn-cell` text or `aria-label` says 'mine' or 'safe' after a reveal.
 - Next: Vision 109.
-
+- 2026-12-04: Vision 109 FIXED (UI-V109-1, cross-lane line): roulette number spots named without colour; now 'Bet on 3, red' / 'black' (outside bets unchanged). 18 red numbers checked. Audit roulette at 390, 1280: clean. Next: Vision 110.

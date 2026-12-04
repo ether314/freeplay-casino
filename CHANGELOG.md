@@ -1,3 +1,7 @@
+## UI lane: a screen reader says the colour of each roulette number
+
+Each number on the roulette board is now named with its colour ("Bet on 3, red"). Before, the colour was only shown visually. Outside bets are unchanged.
+
 ## UI lane: the win banner stops its rays when reduced motion is on
 
 With reduced motion turned on, the win banner's spinning rays and pulsing glow kept moving. They now stop. Without reduced motion nothing changes.
