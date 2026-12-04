@@ -24615,3 +24615,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Seventeenth Vision set complete (items 1 to 4; item 3 covered by UI-W404 and UI-W414).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the eighteenth set from the lane goal. Open candidates: the Paytable Close button's focus ring at 320 px (a keyboard check, one control per dialog); the hero's diamond on the lobby at 1280 by 800 (already a Person-only item in REVIEW.md, so no); the chip row at 844 by 390 (landscape chips in view).
+
+## UI-W417 result (2026-12-04): eighteenth set, item 1 (bet chips in view at 844 by 390)
+- Chips on 10 games at 844 by 390 (page top): wheel 0 out of view, blackjack 0 out of view (their bet dock sticks in landscape), and dice, crash, keno, roulette, mines, sicbo, craps and pickthree each have all 4 chips below the viewport. The Spin or Roll button is in the same zone, so the player has to scroll to bet on those eight.
+- This is the landscape height limit the lane already records (the main-action count, 524). Not a new regression; the chips are part of the same limit.
+- Decision: no change now. Queued (fifteenth-set item 1 pattern): make the bet dock sticky in short landscape on those eight games, where their dock is a `.bj-panel` or equivalent. Check: the chip count out of view drops to 0 at 844 by 390 and 667 by 375, with `result-overlap.cjs` clean on each game. First the dock class of each game must be read from its file.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
