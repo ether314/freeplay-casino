@@ -31597,3 +31597,17 @@ Queue, each with its files and check:
   4. `focus-return.cjs --width 1280 --ids dice,keno,mines`. Check: exit 0.
   5. `title-sizes.cjs`. Check: at most two sizes per width, exit 0.
 - Next: item 1 of set 403.
+
+## Four-hundred-and-fourth set (2026-12-04): return text on game screens and paytables 0 mismatches; arcade stat boxes clean
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs` on the game screens: exit 0; 283 routes, 241 with a header return, 221 body returns checked, 0 mismatches. Pass.
+- Item 3, `return-text.cjs --paytable`: exit 0; 256 headers, 11 Paytables opened, 10 Paytable returns checked, 0 mismatches. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390`: exit 0; "no overflow or null text on 9 arcade routes at 320, 390 px". Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 405, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `fold-check.cjs` at 320 by 568 (the phone-small case; set 379 ran it at 390 by 844). Check: folds and gap outliers recorded.
+  3. `small-text.cjs --below 11` on the arcade routes at 390 (the features lane's screens). Check: count recorded; a finding goes to cross-lane.md, not to the features files.
+  4. `focus-return.cjs` at 320 (the 320 px dialog case). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (fold check at 320 by 568).
