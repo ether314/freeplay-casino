@@ -1,6 +1,6 @@
-## UI lane: the Paytable's last lines are no longer under the Close button at phone width
+## UI lane: the Paytable's last lines are no longer under the Close button
 
-On a phone, the Paytable's Close button used to sit over the last line or two of its text until the screen was scrolled. At phone width the Close button now follows the text, so every line is readable at first sight; Close is reached by scrolling.
+The Paytable's Close button used to sit over the last line or two of its text until the dialog was scrolled, on a phone and on a desktop (ten Paytables on the desktop, the sin screens among them). The Close button now follows the text at every width, so every line is readable at first sight; Close is reached by scrolling.
 
 ## Art lane: the bet stacks are sharper on a phone, tablet or sideways phone at 2x
 

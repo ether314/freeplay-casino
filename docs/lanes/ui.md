@@ -26623,4 +26623,13 @@ Queue, each with its files and check:
 ## Forty-first Vision set (2026-12-04), each with its check
 1. Check every game's Paytable at 390 by 664 and 320 by 568 for the same hidden-last-line fault (`pm40`-style probe: the last `p` of `.paytable` visible at rest, not under `.modal-actions`). Check: a count of Paytables with a hidden last line, recorded; each one fixed by the rule above or named.
 2. Check the same at 1280 by 800 (desktop, where the sticky row may still cover text). Check: as item 1.
-- Next: forty-first-set item 1 (Paytable last-line probe at 390 by 664).
+
+## Results: forty-first set (2026-12-04)
+1. Paytable last-line probe (new, committed: `tools/ui/paytable-last-line.cjs`), all routes at 390 by 664: 14 Paytables opened, none with the last paragraph under the Close row. The probe was tested first at 1280 by 800, where the sticky row still applied: 10 Paytables flagged (slots, slotsboost, and the seven sins and girls), each covered by 48 px.
+2. Fix extended (UI-W38-1, `css/app.css`): the static action row now applies at every width, not only phone width (desktop had the same hidden line). Rechecked: the probe at 1280 by 800, 14 Paytables clean; at 390 by 664, 14 clean; `focus-return --width 1280 --height 800`: 297 dialogs, focus returned on each; `focus-return --width 320 --height 568` (earlier): 297, clean; `audit --ids slots,pride --widths 1280`: clean.
+- Forty-first set: complete. One fault fixed at desktop width too.
+
+## Forty-second Vision set (2026-12-04), each with its check
+1. Run `paytable-last-line` at 320 by 568 (`node tools/ui/paytable-last-line.cjs --width 320 --height 568`). Check: exit 0.
+2. Add the Paytable probe's check to the lane's standing list: run it after any change to `.modal`, `.modal-actions` or `.paytable` CSS. Check: recorded in this section's notes (a standing rule, not a run).
+- Next: forty-second-set item 1 (paytable-last-line at 320 by 568).
