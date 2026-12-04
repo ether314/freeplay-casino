@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel keeps Spin on screen when the phone is held sideways
+
+On a phone held sideways (844 by 390, 667 by 375), Spin was below the screen. The bet panel now stays at the bottom edge there too, as it already did on phones. The result line still clears the wheel.
+
 ## Art lane: the lobby's crown is sharp at 1.75 times scaling
 
 On a 1920 by 1080 screen at 175 percent, the lobby's crown drew its 192 px copy at 203 device pixels and read 37.4 dB, under the bar. The crown now takes its 256 px copy there (47.8 dB). Other symbols are unchanged.

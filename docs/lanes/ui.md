@@ -24507,3 +24507,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change now. Queued as the first item of the fifteenth set: make the wheel's bet dock sticky in short landscape (max-height 430 px) too. Check: the wheel's rows in `landscape-check.cjs` drop out of BELOW (the count must go down, not up), and `result-overlap.cjs --width 844 --height 390 --ids wheel` stays clean.
 - Fourteenth Vision set complete (items 1 to 5).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W411-1 (2026-12-04): fifteenth Vision set, item 1 done: the wheel's bet panel sticks in landscape
+- Rule: css/app.css, `@media (orientation: landscape) and (max-height: 430px) { .game.wheel-game .bj-panel { position: sticky; bottom: 0; ... } }`, the same panel rule as phones.
+- Measured: Spin at 844 by 390 is 318 to 378 px (in view; was 799 to 859). At 667 by 375, 303 to 363 px (was 858 px bottom).
+- `landscape-check.cjs --ids wheel`: main action below the viewport 0 (was 2 rows: 844 by 390 and 667 by 375). The landscape baseline falls from 525 to 523; it does not grow.
+- `result-overlap.cjs --width 844 --height 390 --ids wheel` and `--width 667 --height 375`: both clean (the dock does not cover the result line).
+- Decision: keep the sticky panel in landscape. The alternative (a shorter wheel) was rejected: it would change the game's picture.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifteenth-set item 2, the full landscape check (`landscape-check.cjs` on every route) to confirm the count is 523 and not higher, then a `audit.cjs --ids wheel --widths 320,390` re-run (the audit covers the portrait sizes, unaffected by this landscape rule, so one run is enough).
