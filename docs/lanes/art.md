@@ -9368,3 +9368,13 @@ Queue, three-hundred-and-thirty-first (2026-12-03)
 1. Band check at 1440 by 900, DPR 2: `SIZES=1440x900@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 2. Band check at 768 by 1024, DPR 2 (tablet portrait): `SIZES=768x1024@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the sins part may draw masters at this size (queue 324), which is said in the line.
 3. Band check at 2560 by 1440, DPR 1 (the 1440p desktop): `SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-thirty-first, results (2026-12-03 and 2026-12-04; `tools/playtest/art-bands.sh`)
+1. Band check at 1440 by 900, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 4 copies).
+2. Band check at 768 by 1024, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 6 raster, sins 43 copies drawn).
+3. Band check at 2560 by 1440, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 11 copies).
+
+Queue, three-hundred-and-thirty-second (2026-12-04)
+1. Extend the script's default size set (tooling; the lane may improve shared tools, the existing options stay): add every size these queues have covered to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh`: 1366x768@1.25, 1280x800@1, 1280x800@2, 1440x900@2, 768x1024@2, 2560x1440@1 (and keep the seven it has). Check: `bash -n tools/playtest/art-bands.sh` exit 0, and `SIZES=1024x768@2 ONLY=paytable tools/playtest/art-bands.sh` exit 0 (a size outside the default set still runs when passed).
+2. Band check at 1600 by 900, DPR 1.5 (a common 150 percent laptop size not yet swept): `SIZES=1600x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. Band check at 1024 by 768, DPR 2: `SIZES=1024x768@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
