@@ -24266,3 +24266,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Text widows on arcade and play-money: does `text-widows.cjs` read those pages? If not, add them as UI-W429-2 did for the other tools. Check: the tool's route count includes them and exits 0.
 3. Title check on arcade and play-money (`title-check.cjs`, its list): the browser tab title names the page. Check: exit 0, and the two titles recorded.
 - Next: fifteenth-set item 1 (layout at 1280 for arcade and play-money).
+
+## Eleventh Vision set (2026-12-04): phone-width review of the lobby (390 by 844, 2x screenshot)
+- Reviewed the first screen: hero, Daily tokens card, Your progress card. The layout is clean: no sideways scroll, the coin sits on the dashed border as decoration, and the header controls line up.
+- Candidate 1: the italic subline in the Daily tokens card breaks as "...in your / purse. The next arrives tomorrow." The paragraph already has `text-wrap: pretty` (css/app.css:165), so the break is a phrase boundary. Decision: no change.
+- Candidate 2: "Chest waiting: 10 to 50 XP" is brighter than the muted lines around it. The line belongs to the features lane (js/features/progress.js, class pg-chest-card). Decision: probably deliberate, since "waiting" is the actionable state. Not changed here; recorded for the features lane to confirm. Not a ui-lane change.
+- Queue (with checks):
+  1. Measure the hierarchy of the Your progress card at 390 px: each line's colour and size, in one table. Check: `text-contrast.cjs --route lobby --sel ".pg-chest-card"` and the same for the muted lines. Outcome: a written decision on whether the bright chest line should match the others.
+  2. Hero coin on the dashed border at 320 px: check that it does not cover the Members' salon title. Check: `audit.cjs --ids lobby --widths 320` and a screenshot.
+  3. Daily tokens card at 1280 px: the card's own width on desktop. Check: screenshot at 1280 by 800 reviewed by eye, recorded.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: eleventh-set item 1.
