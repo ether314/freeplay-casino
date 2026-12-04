@@ -33920,3 +33920,16 @@ Queue, each with its files and check:
   4. Widows at 390 px: `node tools/ui/text-widows.cjs --widths 390`; record the count, fix any one-word last line in the ui lane's own css.
   5. Standing: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 493 (contrast on dice and mines at 390 px).
+
+## Four-hundred-and-ninety-sixth set (2026-12-04): closes set 493; all five pass; queues set 494
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 493 results: item 1 PASS: `audit.cjs contrast --ids dice,mines`, clean at 390 and 1280. Item 2 PASS: `small-text.cjs --below 11 --ids mines,dice`, 0 text under 11 px. Item 3 PASS: `name-check.cjs` (280 tiles, 0 mismatches) and `title-check.cjs` (280 game titles, 0 mismatches). Item 4 PASS: `text-widows.cjs --widths 390`, 1550 paragraphs and titles, 0 one-word last lines. Item 5 PASS: `picture-gap.cjs --min 10`, 0 closer than 10 px.
+- Extra sweep, same run: `return-text.cjs --paytable` 0 mismatches; `return-text.cjs --lobby` 0 mismatches; `arcade-hud.cjs --widths 320,390` clean; `dialog-widows.cjs` 0 one-word last lines; `landscape-check.cjs --ids keno,mines --viewports 844x390` clean.
+- No css or js change this set.
+- Queue for set 494, five items, each with its check:
+  1. Focus return on keno and roulette at 390 px: `node tools/ui/focus-return.cjs --width 390 --ids keno,roulette`, exit 0.
+  2. Tap sizes on dice and mines at 320 px: `node tools/ui/tap-size.cjs --width 320 --ids dice,mines`, exit 0.
+  3. Layout audit at 320 px: `node tools/ui/audit.cjs --widths 320 --ids dice,mines,keno,roulette`, exit 0.
+  4. Keno landscape at 667 by 375: `node tools/ui/landscape-check.cjs --ids keno --viewports 667x375`, record the height limit.
+  5. Standing: `node tools/ui/audit.cjs --widths 390` exit 0 (run after the next merge that touches css).
+- Next: item 1 of set 494 (focus return on keno and roulette at 390 px).
