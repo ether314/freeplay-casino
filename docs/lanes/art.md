@@ -10132,3 +10132,13 @@ Queue, three-hundred-and-sixty-first (2026-12-04)
 1. Band check at 1920 by 1200, DPR 1.25: `SIZES=1920x1200@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 2560 by 1080, DPR 1 (the ultrawide 1x repeat, after the other session's changes): `SIZES=2560x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 412 by 915, DPR 1.75 (the 175 percent phone class): `SIZES=412x915@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; name the lobby's count and whether it is copies or masters.
+
+Queue, three-hundred-and-sixty-first, results (2026-12-04)
+1. Band check at 1920 by 1200, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 14 copies).
+2. Band check at 2560 by 1080, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 12 copies).
+3. Band check at 412 by 915, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, sins 31 copies). The lobby's five are REAL copies (crown-256 at 187 and 203 px, seven-192 at 187 px, coin-192 at 191 px, diamond-288 at 224 px); the coin-192 at 191 px (40.4 dB) is the watch row from queue 341.
+
+Queue, three-hundred-and-sixty-second (2026-12-04)
+1. Band check at 1440 by 900, DPR 1.5: `SIZES=1440x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1280 by 800, DPR 2 (a repeat after the other session's sins and lobby changes): `SIZES=1280x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1024 by 768, DPR 1 (a repeat after the other session's changes): `SIZES=1024x768@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
