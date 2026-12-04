@@ -28,7 +28,6 @@ const ACCEPTED = [{ match: /^assets\/dice\//, reason: 'die family: 192 px at 1x 
   { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' },
   // queue 428 items 12 and 13 (art lane): read as border images since queue 428 item 10. Each draws at 251 CSS px (the frame, 1024 px, slice 98 of 24) or
   // 152 (the plaque, 480 px, slice 57 of 18) times the zoom times the density: 5.8 times at 1280 by 800 at 1x (0.7 zoom), 3.1 at 1280 by 720 at 2x. Re-cut per density, as the bezel was (item 9)
-  { match: /^assets\/machine\/gemrush-frame-boost\.webp$/, reason: 'queue 428 item 12, the Boost frame (section B, not yet re-cut): one 1024 px copy (border 24 px over slice 98) draws at 251 CSS px times the zoom times the density, 4.1 times at 1x and 2 times at 2x; the base frame has its copy per density (gemrush-frame-band-<W>.webp, tools/assets/frame-band-sizes.py)' },
   { match: /^assets\/machine\/gemrush-plaque(-boost)?\.webp$/, reason: 'queue 428 item 13: the plaque (480 px, border 18 px over slice 57) draws at 152 CSS px times the zoom times the density: 4.5 times at 1x on a short window, 2.4 at 2x; to be re-cut per density like the bezel' }];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
 

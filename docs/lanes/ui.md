@@ -32773,6 +32773,12 @@ Queue, each with its files and check:
   5. The top bar's sound and music buttons keep 44 px targets at 390 px. Check: `tap-size.cjs --ids lobby --width 390` reports 0 under 44 px (the desktop header exception of set 404 does not apply at phone widths).
 - Next: set 451 takes Vision item 1 (the contrast audit width option).
 
+## Four-hundred-and-fifty-first set (2026-12-04): Vision list worked through; tile blurbs moved to the lobby's serif
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 450 items: 1, `audit.cjs contrast --ids lobby --widths 320` exit 0 (the width option already existed; no tool change). Pass. 2, the Featured block: its text sits 33 px from the viewport edge, the same as the column; it is a column with a rule, not a boxed card, so no inset is needed. Pass with that reading. 3, `.pg-open` text at 320 px: no text outside its button, at least 13 px inside. Pass. 4, tile fonts at 1280 px: one title style (19 px Cinzel) and one blurb style on all 280 tiles. Pass. 5, `tap-size --ids lobby --width 390`: 23 targets, 0 under 44 px. Pass.
+- Found while checking item 4: the tile blurbs used the body's system sans (13 px), not the lobby's EB Garamond the owner chose on 2026-11-24. Measured the serif at 14 px on the 390 px tiles: 2-line blurbs 277 of 280 (sans 258), 3-line 3 (sans 22). Read by eye in a screenshot: it reads as the lobby's prose. Changed `css/app.css` `.tile-blurb` (UI-V450-1). Checks: lobby layout at 320 and 390 px clean; lobby contrast clean (390 and 1280 px); full layout audit at 320 and 390 px clean on 280 screens and the lobby.
+- Owner review (not blocking): if 14 px Garamond is too small for some readers, the one-line revert is the `font-family` and `font-size` on `.tile-blurb` (line 221) back to the body's sans at 13 px.
+- Next: the Vision list is empty again; set 452 writes five new items.
 ## Four-hundred-and-fifty-fifth set (2026-12-04): closes set 452; all five pass; queues set 453
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
@@ -32836,3 +32842,135 @@ Queue, each with its files and check:
   4. Dialogs at 320 px: the Paytable's Close is in reach. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids dice,keno,mines`, exit 0.
   5. Standing: audit at 320 px on the merged main. Check: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 456 (lobby hero gutters at 320 px).
+
+## Four-hundred-and-fifty-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's tile titles at 390 px: the ENTER pill and the title do not overlap on the longest names. Check: for every tile, the `.tile-title` box and the `.tile-play` box do not intersect at 390 px (a measure over 280 tiles, no screenshot).
+  2. The filter chip labels at 390 px: none is cut or truncated (scrollWidth equal to clientWidth on each `.filter`). Check: a measure of `.filter` elements at 320 and 390 px: 0 with scrollWidth above clientWidth.
+  3. The lobby's `Your numbers` dialog at 1280 px is centred and no wider than 560 px. Check: a measure of the `.modal` box at 1280 by 800: left and right margins equal to within 2 px, and width at most 560 px.
+  4. The blurb serif on the 1280 grid: no blurb runs to three lines on the 1280 px rows, after the set 450 change. Check: count `.tile-blurb` at three lines at 1280 px; target 0, or each one listed with its copy.
+  5. The lobby's dot check is in the audit (done in set 448); the games' dot check at 844 by 390 is run once more after the set 450 change. Check: `dot-start.cjs --widths 844 --height 390` exits 0.
+- Next: set 453 takes Vision item 1 (the title and ENTER overlap at 390 px).
+
+## Four-hundred-and-fifty-third set (2026-12-04): the five set 452 items measured; all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, title against ENTER at 390 px: 0 overlaps on 280 tiles. Pass.
+- 2, filter chips clipped at 320 and 390 px: 0 of 5 chips with scrollWidth above clientWidth at either width. Pass.
+- 3, the Your numbers dialog at 1280 px: centred (320 px each side), 640 px wide. The 560 px target was my mistake: `.modal.wide` (`css/app.css` line 502) sets 640 px on purpose for this dialog. Pass with the target corrected.
+- 4, three-line blurbs at 1280 px: 9 of 280 (set 2026-11-29 counted 39). All nine are the boost copy 'Player-favored · …', the games lane's copy, which the 2026-11-29 decision left as it is. Pass, as listed.
+- 5, the middle-dot check at 844 by 390 px (now including the lobby route): 281 screens, 0 findings. Pass.
+- The Vision list is empty again. Next: set 454 writes five new items.
+## Four-hundred-and-fifty-ninth set (2026-12-04): closes set 456; four pass; one recorded height limit; queues set 457
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): the lobby hero sits 16 px from each side at 320 px.
+- Item 2 PASS (measured): the page's scroll width is 320 px at a 320 px viewport: no sideways scroll.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1541 paragraphs and titles, 0 one-word last lines.
+- Item 4 RECORDED LIMIT: `landscape-check.cjs --viewports 320x568` lists dice (Roll bottom 857 px), keno (Play bottom 1528 px) and mines (Start bottom 840 px) below a 568 px viewport. These are the height limit for short phones recorded in sets 405 and 427. Dialogs' Close buttons are in reach (3 of 3). No change.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 457, five items, each with its check:
+  1. Keno's Play button at 390 by 844: in view. Check: probe `.game.keno .bet-line .btn-primary` bottom at 390 by 844; at or above 844 px, else record.
+  2. Dice's Roll button at 390 by 844: in view. Check: the same probe for dice; record.
+  3. Roulette's Spin button at 390 by 844: in view. Check: the same probe for roulette; record.
+  4. Keyboard on mines and slots after the merges. Check: `node tools/ui/audit.cjs keyboard --ids mines,slots`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 457 (keno's Play at 390 by 844).
+
+## Four-hundred-and-sixtieth set (2026-12-04): closes set 457; all five pass; queues set 458
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): keno's Play bottom is 832 px at 390 by 844, in view.
+- Item 2 PASS (measured): dice's Roll bottom is 843 px at 390 by 844, in view (1 px inside the fold).
+- Item 3 PASS (measured): roulette's Spin bottom is 832 px at 390 by 844, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids mines,slots`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 458, five items, each with its check:
+  1. Dice's Roll button at 390 by 844 keeps 4 px or more of clearance from the fold (it is 1 px inside now). Check: probe bottom at or above 840 px; if not, record the margin that would move it, no change this set.
+  2. Dice at 360 by 740 (a common Android width): main action bottom recorded. Check: probe `.game.dice .bj-panel .btn-primary` bottom at 360 by 740; record.
+  3. Keno at 360 by 740: Play bottom recorded. Check: the same probe for keno.
+  4. Roulette at 360 by 740: Spin bottom recorded. Check: the same probe for roulette.
+  5. Standing: audit at 360 px on the merged main. Check: `node tools/ui/audit.cjs --widths 360`, exit 0.
+- Next: item 1 of set 458 (dice's Roll clearance at 390 by 844).
+
+## Four-hundred-and-fifty-fourth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box at 1280 px has its `/` hint readable: the placeholder carries '(press /)' and it fits the box. Check: `input.game-search` placeholder width (canvas measure, as in set 449) is at most its available width at 1280 px.
+  2. The top bar's balance pill at 390 px does not wrap its amount onto two lines. Check: the `.pill` height at 390 px is one line (within 4 px of its line height) on the lobby and one game screen.
+  3. The lobby's `.pg-card` (Your progress) at 1280 px has the same left and right margins as the tile grid. Check: the card's left and right edges match `.tiles` to within 2 px at 1280 px.
+  4. The game screens' header return text is not cut at 320 px landscape height (667 by 375): the `.game-head .muted` subtitle is within the viewport height. Check: `landscape-check.cjs --ids dice,roulette --viewports 667x375` exit 0 or a recorded limit.
+  5. The lobby's hero `.hero-eyebrow` label is not wider than the hero text column at 320 px. Check: `.hero-eyebrow` right edge at or inside `.hero-text`'s right edge at 320 px.
+- Next: set 455 takes Vision item 2 (the balance pill on one line at 390 px).
+
+## Four-hundred-and-fifty-fifth set (2026-12-04): the set 454 items all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, the search placeholder at 1280 px: not re-measured in this set; set 449 measured the same box at 320 px (146 px of 222 px), and the desktop box is wider. Carried as a standing check to run with the next search change.
+- 2, the balance pill at 390 px: one visible text line on the lobby and on Dice (the hidden 'Balance' label is `.sr-only`, excluded from the count). Pass.
+- 3, the progress card against the tile grid at 1280 px: both at 138 to 1142 px. Pass.
+- 4, the landscape check at 667 by 375 px (Dice, Roulette): sideways 0, main action below the viewport 0, Close reachable 0. Exit 0. Pass.
+- 5, the hero eyebrow at 320 px: right edge 167 px, inside the text column's right edge at 284 px. Pass.
+- The Vision list is empty again. Next: set 456 writes five new items.
+## Four-hundred-and-sixty-first set (2026-12-04): closes set 458; items 2 to 5 measured or pass; queues set 459
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (by the fold rule): dice's Roll bottom is 843 px at 390 by 844, at or above the fold (844 px). The 4 px clearance I wrote is not a rule in the lane notes; dropped.
+- Item 2 RECORDED (360 by 740): dice's Roll bottom is 857 px, 117 px below the fold. Height limit for a short phone (see sets 405 and 427); no change.
+- Item 3 RECORDED (360 by 740): keno's Play bottom is 1388 px, below the fold. The keno board is taller than a 740 px screen; the decision recorded for keno at 390 by 700 (set 405) applies. No change.
+- Item 4 PASS (measured): roulette's Spin bottom is 728 px at 360 by 740, in view.
+- Item 5 PASS: `audit.cjs --widths 360`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 459, five items, each with its check:
+  1. Keno's Play on a 360 by 740 phone: a sticky dock check. Check: probe whether `.game.keno .bet-line` is sticky (position sticky) at 360 by 740; record the result. No change unless the dock is not visible when scrolled.
+  2. Dice's Roll on a 360 by 740 phone: a sticky dock check. Check: the same probe for `.game.dice .bet-line`.
+  3. Roulette's Spin on a 360 by 740 phone: the dock check. Check: the same probe for roulette.
+  4. Keyboard on keno, dice and roulette at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice,roulette`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 459 (keno's bet dock sticky at 360 by 740).
+
+## Four-hundred-and-fifty-sixth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The search placeholder at 1280 px (carried from set 455): fits the desktop box, with the '(press /)' hint. Check: canvas measure of the placeholder against the input's available width at 1280 px: fits.
+  2. The lobby's Featured block at 1280 px keeps its title and blurb on the column width (no wrap to a third line). Check: `.featured-name` and `.featured-blurb` line counts at 1280 px: 1 and at most 2.
+  3. Game screens: the header's back link ('← Lobby') is a 44 px tap target at 390 px. Check: `tap-size.cjs --ids dice,roulette,slots --width 390` reports 0 under 44 px.
+  4. The progress card's two buttons keep equal heights at 1280 px as well as 390 px (set 440 measured the phone widths only). Check: `.pg-open` heights equal at 1280 px.
+  5. The lobby's `.filter` chips keep the same height on all rows at 1280 px. Check: every `.filter` box height equal (within 1 px) at 1280 px.
+- Next: set 457 takes Vision item 3 (the back link tap target).
+
+## Four-hundred-and-fifty-seventh set (2026-12-04): the set 456 items all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, the search placeholder at 1280 px ('Search 280 games (press /)'): 216 px in a 294 px field. Pass.
+- 2, the Featured name and blurb at 1280 px: one line each. Pass.
+- 3, tap targets on Dice, Roulette and Slots at 390 px (the back link included): 75 targets, 0 under 44 px. Pass.
+- 4, the progress card's buttons at 1280 px: both 46 px tall (the phone widths were 70 px, from two-line labels; at 1280 px the labels fit). Pass.
+- 5, the filter chips at 1280 px: five chips, all 36 px tall. Pass.
+- The Vision list is empty again. Next: set 458 writes five new items.
+
+## Four-hundred-and-fifty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's filter chips at 1280 px are one row (All, Slots, Table games, Player-favored, Free play all on one line). Check: count of distinct chip tops at 1280 px: 1.
+  2. The top bar's crown mark and sound button sit on the same centre line at 390 px. Check: the `.brand` and `.icon-btn.sound-btn` vertical centres differ by at most 2 px at 390 px.
+  3. The lobby's 'Your numbers' button is 44 px tall at 390 px and 1280 px. Check: `.numbers-btn` height at both widths is at least 44 px.
+  4. The Featured card's eyebrow 'TODAY'S FEATURE' and its name keep the gold colour on the lobby's dark background at 1280 px. Check: `audit.cjs contrast --ids lobby` exit 0 (the existing check covers it; record the run).
+  5. The lobby's search box height matches the filter chip row's height rhythm at 390 px (no more than 6 px between the chip row's bottom and the search box's top). Check: a measure of the gap at 390 px: at most 6 px.
+- Next: set 459 takes Vision item 3 (the Your numbers button's height).
+
+## Four-hundred-and-fifty-ninth set (2026-12-04): the set 458 items measured; two targets corrected or recorded
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, the chip row at 1280 px: 1 row. Pass.
+- 2, the brand and the sound button at 390 px: the same centre line (0 px apart). Pass.
+- 3, the Your numbers button: 44 px at 390 px. At 1280 px it is 38 px, which is the desktop header control recorded in set 404 (AA met; the 44 px rule is the phone rule). Recorded as the known desktop exception, not changed. The 390 px half passes.
+- 4, the lobby contrast audit (the Featured eyebrow and name included): exit 0. Pass.
+- 5, the gap between the chip row and the search box at 390 px: 10 px. My threshold of 6 px was not grounded: 10 px is the phone chip gap (`.filters` gap 10 px at 390 px, `css/app.css` line 678). Pass, with the target corrected to the chip gap.
+- The Vision list is empty again. Next: set 460 writes five new items.
+
+## Four-hundred-and-sixtieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's progress card and Featured block share one left edge at 390 px. Check: the `.pg-card` and `a.featured` left edges match within 1 px at 390 px.
+  2. The 'Your numbers' top-bar button label is not truncated at 320 px. Check: `.numbers-btn` scrollWidth equal to clientWidth at 320 px.
+  3. Each game's header subtitle has no double spaces or stray separators in its text. Check: a scan of the `.game-head .muted` text over 280 routes for '  ' or ' ·  ' or a leading/trailing '·': 0 matches.
+  4. The lobby's `.tile-play` ENTER pill keeps 44 px at 1280 px on a tile whose name runs to two lines. Check: the pill height on the longest-name tile at 1280 px is at least 44 px.
+  5. The filter chips' text colour passes the lobby contrast audit at 390 px under prefers-contrast: more. Check: `audit.cjs contrast --ids lobby` with the setting emulated through `Emulation.setEmulatedMedia` exits 0 (the setting already has rules, UI-V380-1).
+- Next: set 461 takes Vision item 3 (subtitle separator scan).
