@@ -27629,4 +27629,7 @@ Queue, each with its files and check:
 - Seventy-ninth set: items 1, 2, 3 and 5 pass; 4 withdrawn with the reason above.
 - Next: seventy-ninth-set queue item (tile widths in a row at 320, equal to their neighbours).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queued check PASS, with a limit: at 320 the grid is one tile per row (280 rows), all 288 px wide, so the row check cannot fail at this width. It shows the tile width is the same for every tile on a phone. A row check that can fail needs two columns, which the grid has from about 480 px; that is the next check.
+- Next: seventy-ninth set is done; the eightieth set is written from the Vision list when it is shipped.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
