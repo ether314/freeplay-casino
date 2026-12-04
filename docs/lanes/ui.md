@@ -25848,3 +25848,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Lobby tile hover at 1280 px: the tile's gold border (or lift) is visible against the tile's neighbour (screenshot read, one shot, scratchpad only).
   5. Progress page "Your numbers" card heading at 390 px: the heading is at least 18 px and does not wrap to a single word on its last line (`text-widows --widths 390`, exit 0).
 - Next: the ninety-sixth set, Vision item 1 (dialog widows at 320 px, `dialog-widows.cjs`).
+
+## Ninety-sixth set (2026-12-04): Vision item 1 checked (dialog widows at 390 px)
+- `dialog-widows.cjs`: 297 dialogs measured across 283 routes, 608 paragraphs, 0 one-word last lines, exit 0. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-seventh set, Vision item 2 (lobby search placeholder contrast at 320 px, `contrast --ids lobby --widths 320`, clean).
