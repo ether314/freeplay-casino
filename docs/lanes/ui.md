@@ -24754,3 +24754,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Landscape count held at 499 (`landscape-check.cjs`); its exit 1 is the recorded baseline, as before.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set from the lane goal.
+## Press-sweep at 320 by 568, full list (2026-12-04)
+- Seven batches, every route: 0 gaps. Controls pressed per batch: 295, 367, 350, 320, 358, 336 and 326 (the last with 27 covered and skipped). The whole list is clean at the smallest phone size.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Twenty-first Vision set (2026-12-04), each with its check
+1. Keyboard audit at 320 by 568 (the full list): `audit.cjs keyboard --widths 320`. Check: exit 0, recorded.
+2. Press sweep at 1024 by 768 (tablet), in seven batches of the list. Check: 0 gaps, or each gap fixed and rerun.
+3. Text spacing at 320 by 568 (`text-spacing.cjs --width 320 --height 568`): the rows past the gutter, excluding the blocked lottery item UI-W429-7. Check: the rows are named; any new one fixed.
+- Next: twenty-first-set item 1 (keyboard audit at 320 by 568).
