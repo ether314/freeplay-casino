@@ -70,6 +70,18 @@ for (let i = 0; i < argv.length; i++) {
   opt[key] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
 }
 const list = (v) => String(v).split(',').map((x) => x.trim()).filter(Boolean);
+// Route ids named with --ids must be ones `audit.cjs list` prints, or 'lobby'. An unknown id used to be accepted and counted as a
+// screen, so a wrong list printed clean (lane notes, Standing work item 0). An unknown id exits 1 and names it on stderr.
+const NON_GAME_ROUTES = ['lobby', 'progress', 'arcade', 'play-money'];
+const takeIds = (v, games) => {
+  const want = list(v);
+  const unknown = want.filter((x) => !games.includes(x) && !NON_GAME_ROUTES.includes(x));
+  if (unknown.length) {
+    console.error(`unknown route id${unknown.length > 1 ? 's' : ''} for --ids: ${unknown.join(', ')} (audit.cjs list prints the route ids)`);
+    process.exit(1);
+  }
+  return want;
+};
 
 // ---- `source`: no browser. The strings in js/ must not say "dollar" (the currency is ₿), and "play money" only where the play-money
 // disclosure says it: the footer link, its page and its route. The page checks see rendered text only, so a message that shows rarely
@@ -331,7 +343,7 @@ async function check(browser, base) {
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let ids = await gameIds(probe, base);
   await probe.close();
-  if (opt.ids) ids = list(opt.ids);
+  if (opt.ids) ids = takeIds(opt.ids, ids);
 
   const sizes0 = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
   // --height H sets the game screens' height for every width (X1: a phone held sideways is 375 to 390 px high); the default is unchanged
@@ -405,7 +417,7 @@ async function shots(browser, base) {
   const all = await gameIds(probe, base);
   await probe.close();
   let ids;
-  if (opt.ids) ids = list(opt.ids);
+  if (opt.ids) ids = takeIds(opt.ids, all);
   else {
     const count = Number(opt.count || 6);
     const from = opt.after && opt.after !== true ? all.indexOf(String(opt.after)) + 1 : 0; // an unknown id starts from the top
@@ -616,7 +628,7 @@ async function contrast(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
   const probe = await browser.newPage();
   // the lobby, every game, and the play-money page (linked from the footer on every screen)
-  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base), ['play-money']);
+  const ids = opt.ids ? takeIds(opt.ids, await gameIds(probe, base)).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base), ['play-money']);
   await probe.close();
   const findings = [];
   let screens = 0;
@@ -724,7 +736,7 @@ async function keyboardOf(page, where) {
 async function keyboard(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [1280];
   const probe = await browser.newPage();
-  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base));
+  const ids = opt.ids ? takeIds(opt.ids, await gameIds(probe, base)).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base));
   await probe.close();
   const findings = [];
   let screens = 0;
@@ -790,7 +802,7 @@ async function centre(browser, base) {
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let ids = await gameIds(probe, base);
   await probe.close();
-  if (opt.ids) ids = list(opt.ids);
+  if (opt.ids) ids = takeIds(opt.ids, ids);
   await workers(ids, WORKERS, async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     return { page };
@@ -843,7 +855,7 @@ async function gap(browser, base) {
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let ids = await gameIds(probe, base);
   await probe.close();
-  if (opt.ids) ids = list(opt.ids);
+  if (opt.ids) ids = takeIds(opt.ids, ids);
   await workers(ids, WORKERS, async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     return { page };
@@ -894,7 +906,7 @@ async function pills(browser, base) {
     const probe = await browser.newPage({ viewport: { width: w, height: h } });
     let ids = await gameIds(probe, base);
     await probe.close();
-    if (opt.ids) ids = list(opt.ids);
+    if (opt.ids) ids = takeIds(opt.ids, ids);
     await workers(ids, WORKERS, async () => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
       return { page };

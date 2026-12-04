@@ -28,6 +28,14 @@ let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'li
   .split('\n').map((s) => s.trim()).filter(Boolean);
 // --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
 let idsFilter = process.argv.includes('--ids') ? new Set(process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim())) : null;
+if (idsFilter) {
+  // an id that `audit.cjs list` does not print is refused (exit 1); 'lobby' is allowed, as in audit.cjs
+  const unknownIds = [...idsFilter].filter((x) => x !== 'lobby' && !ids.includes(x));
+  if (unknownIds.length) {
+    console.error(`unknown route id${unknownIds.length > 1 ? 's' : ''} for --ids: ${unknownIds.join(', ')} (audit.cjs list prints the route ids)`);
+    process.exit(1);
+  }
+}
 if (idsFilter) ids = ids.filter((id) => idsFilter.has(id));
 
 // The first visible "Paytable" control on the page; written as page code so it can be used in evaluate.
