@@ -23866,6 +23866,19 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 5. Game screens: the bet chips' names change no more than once per bet (not on every render). Check: chip names stable across a spin in the same session.
 - Next: UI-W424-1 (roulette return wording).
 
+## UI-W381 results (2026-12-04): fourth Vision set, items 1 to 3
+- Item 1, lobby search at 844 by 390 (`blackjack` typed): search field 356 to 402 px, count 410 to 431 px, first visible tile at 447 px. The count clears the tile by 16 px; no overlap; no sideways scroll. Pass.
+- Item 2, main action count at 844 by 390: 525 below the viewport, unchanged from the baseline (UI-W375-3 and UI-W380-5 re-checks). Pass.
+- Item 3, result-line contrast at 844 by 390 (result-contrast.cjs gained `--height`, default 844; shared tooling, UI lane): dice lowest 7.42:1 (win), sicbo lowest 7.18:1 (win), roulette 18.94:1. All exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (fifth set, 2026-12-04), each with its check
+1. The Paytable dialog at 844 by 390: the dialog fits the viewport without its Close button leaving the screen (`focus-return.cjs --width 844 --height 390` already passes, so add a bounding-box probe for the Close button on slots, vaultrush and gem3d). Check: each Close button's bottom is within 390 px, recorded.
+2. Contrast at 844 by 390 for the lobby filter pills and tile titles (`text-contrast.cjs` has no height option, so add `--height` the way result-contrast got it). Check: the option exists and both lowest figures are recorded at 844 by 390.
+3. The landscape tile captions: the caption text at 844 by 390 is at least 11 px (`small-text.cjs --height 390 --width 844 --below 11`). Check: the count recorded; any new small text from the landscape rules is named.
+4. The keyboard audit at 390 by 844 remains clean after the landscape CSS (`audit.cjs keyboard --widths 390`). Check: exit 0.
+5. The changelog's UI entries from this run (filter pills, first tile, Play buttons) read in one place: a single summary line in the lane notes naming each change and its width. Check: the lane notes list all three with their figures.
+- Next: fifth-set item 4 (keyboard at 390 by 844, a portrait regression check).
 ## UI-W424 results (2026-12-04)
 - 1. Roulette return wording: none. Roulette has no single return figure (it varies by bet), so there is no return line to read. Not applicable; no change.
 - 2. Progress card headings: not rendered on this profile (lobby headings are only H1 and H2). Inconclusive; open as UI-W425-2 with a profile that shows the card.
