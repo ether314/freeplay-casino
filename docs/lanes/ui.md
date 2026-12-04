@@ -25404,3 +25404,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Fold check at 360 by 640: `fold-check.cjs` takes a size option (add it the way text-widows got `--height`), then run it. Check: folds recorded, the main action of each game above the fold or named.
 3. Press sweep at 360 by 640 in seven batches of the list (`press-sweep.cjs --width 360 --height 640`). Check: 0 gaps, or each gap fixed and rerun.
 - Next: twenty-seventh-set item 1 (result overlap at 414 by 736).
+
+## Fifty-second set (2026-12-04): Vision item 4 checked (lobby search field and clear control at 320 px)
+- Search field at 320 by 568: 288 by 46 px. Clear control on a no-match query (`.no-match-clear`): 138 by 46 px. Both meet 44 px. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-third set, Vision item 5 (the Play money "Back to the gaming floor" focus outline at 390 px, Tab to it, read the computed outline; fix in css/app.css only if missing).
