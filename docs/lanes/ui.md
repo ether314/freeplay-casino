@@ -27491,4 +27491,6 @@ Queue, each with its files and check:
 - Item 2 PASS (390): focus on open lands inside the Numbers dialog, on the "Save reality check interval" button (the first button), not outside it.
 - Seventy-sixth set: items 1 and 2 pass. Next: item 3 (the interval select's label is announced: aria-label or a label element).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3 PASS (390): the interval select is named "Reality check interval" (value 20). Every select in the dialog has a name.
+- Seventy-sixth set: items 1 to 3 pass. Next: seventy-sixth-set item 4 (the Escape key closes the dialog and restores focus to "Your numbers"; focus-return already covers it at 390, so re-run at 320 by 568).
 
