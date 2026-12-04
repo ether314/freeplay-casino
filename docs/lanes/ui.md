@@ -27525,3 +27525,6 @@ Queue, each with its files and check:
   5. UI-L193-5: the Arcade column's width matches the lobby's content column (probe `.game` width against the lobby's `.tiles` width at 1280).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-L193-1 (measure first, then decide the spacing rule).
+- Item 3 PASS (390, reduced motion): the backdrop's fadein animation runs for 0.00001 s, so there is no visible fade.
+- Next: seventy-seventh-set item 4 (dialog focus trap after the set 76 re-run), then item 5 (Save reachable at 320).
+
