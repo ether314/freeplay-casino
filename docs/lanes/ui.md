@@ -27147,3 +27147,13 @@ Queue, each with its files and check:
   4. Keyboard shortcut hints: any on-screen hint naming a key ("Press Space") matches a key the game really handles (probe `onSpace` binding in `js/ui.js` against the text).
   5. Contrast of the gold Spin label on its gold button at 320 px (`audit.cjs contrast --ids wheel --widths 320`).
 - Next: Vision item 1 (lobby tile accessible names).
+
+## Hundred-and-seventy-ninth set (2026-12-04): the 178th set's Vision items 1 to 5 checked
+- Vision 1, lobby tile names: all 280 tiles have a name with the game's title. The ENTER pill is aria-hidden; the spoken text is "POPULAR Gem Rush 5 reels …" with proper spacing (innerText). Pass.
+- Vision 2, bet amount announced: `.bet-amount` is not a live region on wheel, roulette or dice. Decision: leave it silent. A live region would speak on every chip press, and the press itself is announced by its button. Recorded; revisit only if a screen reader user asks.
+- Vision 3, result announced: `.dice-message` is polite on wheel and dice; roulette has a live `rl-result`. Pass.
+- Vision 4, key hints: no on-screen Space hint exists; the mini-game rules say "press Enter" on focusable buttons, which Enter already activates. Pass.
+- Vision 5, gold Spin label at 320 px: `audit.cjs contrast --ids wheel --widths 320` clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: of the last 15 checks, one found a real defect (the roulette column names, fixed and shipped as a cross-lane change). The rest passed. The next sets should aim at the same kind of defect: accessible names, announcements and focus, checked by probe rather than by eye.
+- Next: write five Vision items from that kind of check (for example: the names of icon-only buttons on the lobby header; the names of the chips on dice; `aria-expanded` on the Paytable toggles; the names of the Numbers dialog's close button; heading order on each game screen).
