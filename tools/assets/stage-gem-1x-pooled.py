@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""The Gem Rush desktop stage's 1x picture, encoded once from its pooled master (art lane, queue 401 item 2).
+"""The Gem Rush desktop stage's 1x picture, encoded once from its true master (art lane, queue 401 item 2; corrected in queue 402).
 
-`stage-gem.webp` was a second-generation encode. The caustic pools (stage-caustic-desktop.py, round twenty-five) were added to the
-decoded q90 picture, and the result was encoded at q90 again. Against the pooled master it read 38.3 to 38.4 dB at the four boxes
-it is drawn in (slots and gem3d at 1x), under the 39 dB bar. From the PNG in one encode it reads 42.3 dB or more, at 49 KB (the
-shipped file was 43 KB). The quality is the shipped one, 90 (method 6).
+The shipped picture is the PNG master (stage-gem.png, the render) with two passes on top: the contact shadows under the crystal
+bases (gemrush-contact.py, darkness() on the lowest crystal of each column), then the caustic light pools (stage-caustic-desktop.py,
+add_pools). Each pass was applied to a decoded WebP, so the shipped file was several encodes deep, and `stage-gem.webp` was
+encoded at q90 each time.
 
-The pooled master is the PNG (contact shadows, no pools) with the same pools `add_pools` adds. The pools are not in the PNG, so
-measure the copy against `add_pools(stage-gem.png)`, as tools/playtest/machine-draws.cjs does for this file.
+`truth()` is the picture before any encode: contact on the PNG, then the pools, in whole 8-bit values. It is the reference the
+probe (tools/playtest/machine-draws.cjs) measures this copy against. The copy is one encode of it, at the shipped quality, 90.
 
-Do not run stage-caustic-desktop.py again for the 1x: it pools the picture it reads, so it would add the pools twice. Its 2x and
-tablet pictures are unchanged here.
+Two mistakes are on record. Commit 3fc02f95 wrote the picture from the PNG with the pools only, so it left out the contact
+shadows: the bases lost their shading and the crystal feet their highlights, and the figures it reported were against a reference that
+left them out too. This version restores them.
+
+Do not run stage-caustic-desktop.py for the 1x again: it pools the picture it reads, so it would add the pools twice.
 
 Run from the repo root (Pillow and numpy):
     python3 tools/assets/stage-gem-1x-pooled.py
@@ -24,22 +27,36 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 MACHINE = os.path.join(HERE, "..", "..", "assets", "machine")
 
-spec = importlib.util.spec_from_file_location("caustic", os.path.join(HERE, "stage-caustic-desktop.py"))
-caustic = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(caustic)  # its main() runs only under __main__
+
+def _load(name, file):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, file))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # both files run their passes only under __main__
+    return mod
 
 
-def pooled(png_path):
-    """The pooled 1x picture from the PNG master, with the caustic pass's own checks."""
-    base = np.asarray(Image.open(png_path).convert("RGBA")).astype(float)
+caustic = _load("caustic", "stage-caustic-desktop.py")
+contact = _load("contact", "gemrush-contact.py")
+
+
+def truth(png_path, quiet=False):
+    """The 1x picture before its encode: contact shadows on the PNG, then the caustic pools, as 8-bit values."""
+    png = Image.open(png_path).convert("RGBA")
+    rgb = np.asarray(png.convert("RGB"))
+    lo, hi = contact.CRYSTAL_BAND[0], contact.CRYSTAL_BAND[1]
+    env = contact.lowest_crystal_per_column(rgb, lo, hi)
+    d = contact.darkness(rgb.shape[:2], env, 1)
+    shaded = np.clip(np.round(rgb.astype(float) * (1.0 - d[..., None])), 0, 255)
+    base = np.concatenate([shaded, np.asarray(png)[..., 3:4].astype(float)], axis=2)
     out = caustic.add_pools(base, 1)
-    lift = caustic.check(base, out, 1)  # the same guards as the shipped pass: wall rows, floor lift, no pixel over 60 levels, alpha
-    print("pool check passed; the most any pixel lifts is %.1f levels" % lift.max())
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+    lift = caustic.check(base, out, 1)  # the pass's own guards: wall rows, floor lift, no pixel over 60 levels, alpha
+    if not quiet:
+        print("pool check passed; the most any pixel lifts is %.1f levels" % lift.max())
+    return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8), "RGBA")
 
 
 if __name__ == "__main__":
-    img = pooled(os.path.join(MACHINE, "stage-gem.png"))
+    img = truth(os.path.join(MACHINE, "stage-gem.png"))
     dst = os.path.join(MACHINE, "stage-gem.webp")
     img.save(dst, "WEBP", quality=90, method=6)
     print("wrote", os.path.normpath(dst), img.size, os.path.getsize(dst), "bytes")
