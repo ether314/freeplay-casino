@@ -32851,3 +32851,12 @@ Queue, each with its files and check:
   4. The blurb serif on the 1280 grid: no blurb runs to three lines on the 1280 px rows, after the set 450 change. Check: count `.tile-blurb` at three lines at 1280 px; target 0, or each one listed with its copy.
   5. The lobby's dot check is in the audit (done in set 448); the games' dot check at 844 by 390 is run once more after the set 450 change. Check: `dot-start.cjs --widths 844 --height 390` exits 0.
 - Next: set 453 takes Vision item 1 (the title and ENTER overlap at 390 px).
+
+## Four-hundred-and-fifty-third set (2026-12-04): the five set 452 items measured; all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, title against ENTER at 390 px: 0 overlaps on 280 tiles. Pass.
+- 2, filter chips clipped at 320 and 390 px: 0 of 5 chips with scrollWidth above clientWidth at either width. Pass.
+- 3, the Your numbers dialog at 1280 px: centred (320 px each side), 640 px wide. The 560 px target was my mistake: `.modal.wide` (`css/app.css` line 502) sets 640 px on purpose for this dialog. Pass with the target corrected.
+- 4, three-line blurbs at 1280 px: 9 of 280 (set 2026-11-29 counted 39). All nine are the boost copy 'Player-favored · …', the games lane's copy, which the 2026-11-29 decision left as it is. Pass, as listed.
+- 5, the middle-dot check at 844 by 390 px (now including the lobby route): 281 screens, 0 findings. Pass.
+- The Vision list is empty again. Next: set 454 writes five new items.
