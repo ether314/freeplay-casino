@@ -29199,3 +29199,19 @@ Queue, each with its files and check:
   5. Lobby keyboard focus at 1280: `audit.cjs keyboard --ids lobby` exits 0.
 - Next: item 1 (`return-text.cjs --lobby`, regression).
 - 2026-12-04: UI-V9 done. The dice bet readout had no live region, so a chip press was silent for a screen reader; now polite, one change per press (probe: '₿10.00', one change). Cross-lane entry written. Next: Vision 10 (lobby filter count).
+
+## Two-hundred-and-sixty-fourth set (2026-12-04): queue items 1 to 5 pass
+- Item 1, `return-text.cjs --lobby`: exit 0 (254 tiles state a return; 0 mismatches). Pass.
+- Item 2, `return-text.cjs --paytable`: exit 0 (10 returns checked; 0 mismatches). Pass.
+- Item 3, `audit.cjs keyboard --ids dice`: exit 0, clean. Pass.
+- Item 4, `audit.cjs keyboard --ids slots`: exit 0, clean. Pass.
+- Item 5, `audit.cjs keyboard --ids lobby`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Still check-only: no visible product change since set 255. The next visible change must start from a measured candidate; the sets so far have not produced one. Next pass: look for one at a phone width.
+- Queue, five items, each with its check:
+  1. Phone-width candidate scan: `audit.cjs --ids lobby --widths 390` exits 0 and the report lists any tile whose PLAY button is under 44 px tall (a measurement).
+  2. Tile PLAY button size fix if item 1 finds any: a CSS change to `.tile-play` min-height; check: item 1 reports none under 44 px.
+  3. Dice keyboard focus after item 2: `audit.cjs keyboard --ids dice` exits 0.
+  4. Lobby layout at 320 after item 2: `audit.cjs --ids lobby --widths 320` exits 0.
+  5. Lobby contrast at 390 after item 2: `audit.cjs contrast --ids lobby --widths 390` exits 0.
+- Next: item 1 (phone-width PLAY button sizes in the lobby).
