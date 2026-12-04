@@ -32541,3 +32541,18 @@ Queue, each with its files and check:
   4. Dialog widows at 533 px for the paytables. Check: `node tools/ui/dialog-widows.cjs`, exit 0 (standing).
   5. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
 - Next: item 1 of set 444 (lobby tap sizes at 320 px).
+
+## Four-hundred-and-forty-fourth set (2026-12-04): Vision items 1 to 5 resolved; five new Vision items
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 1, lobby tap targets at 768 px: `tap-size.cjs --ids lobby --width 768`: 30 targets, 0 under 44 px. Pass.
+- Vision 2, hero text inside its card at 320 px: all `.hero-text` children sit inside `.hero-card` with at least 20 px inset (card 288 px wide). Pass.
+- Vision 3, the search placeholder at 320 px: 'Search 280 games' measures 146 px in a 222 px field (`input.game-search`). Pass. The note in set 425 named the wrong element (a wrapper); the input itself carries the class.
+- Vision 4, filter chips at 768 px: five chips in three rows, [1, 2, 2]. My check said two rows at most, which was my threshold, not the rule. The rule at 481 to 899 px (`css/app.css` line 537) gives 'All' a full row and the rest a two-column grid, so the rows are deliberate and even below the full-width chip. Pass, with the check corrected.
+- Vision 5, Vault Rush Hold & Win at 390 px (`tools/playtest/vaultrush-bonus.cjs`, background, waited on its exit): exit 0; 19 spins; board shown; the coin values fit (38 to 39 px of text in a 48 px coin at the default bet); smallest Hold & Win cell 58 by 58 px; sideways 0; nothing past the board's edges. Pass.
+- New Vision list, five items, each with its check:
+  1. The lobby hero at 1024 px: the copy sits off the 3D canvas, or the canvas is behind it with a contrast check. Check: a measure of `.hero-text` against `.hero-3d` at 1024 by 768 px, and `audit.cjs contrast --ids lobby` exit 0 after any change.
+  2. The game header's return line at 320 px stays on one line. Check: `.game-head` return element's height at 320 px is one line (within 2 px of its line height) on the 280 routes, or each exception is listed.
+  3. Vault Rush at 320 px (the same bonus check with WIDTH=320): the coin values fit and no element spills. Check: exit 0 with `WIDTH=320 node tools/playtest/vaultrush-bonus.cjs`.
+  4. The middle-dot check at desktop sizes (1024 by 768 and 1280 by 800): `dot-start.cjs --widths 1024,1280 --height 768` exits 0. The audit only checks up to 533 px, so this is the desktop reach. Check: exit 0, or the findings go to cross-lane.md.
+  5. The Your numbers dialog and every Paytable at 320 px: no sideways scroll and the Close control reachable. Check: `focus-return.cjs --width 320` exit 0 and `landscape-check.cjs` unchanged.
+- Next: set 445 takes Vision item 4 (the desktop dot check).
