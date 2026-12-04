@@ -35393,3 +35393,57 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/fold-check.cjs` for the lobby's main action (the "Jump to the games" button). Check: the button's bottom is at or above 844 px, or the value is recorded.
 5. Any defect from item 1 becomes set 542. A clean pass ends this set with no code change.
 - Next: set 541 item 1 (read the lobby at 390 by 844).
+
+### Set 541 results (2026-12-04)
+- Item 1, read the lobby at 390 by 844 (`lobby-541-390x844.png`): the hero, Daily tokens, today's feature, "Jump to the games" (at about 640 px, above the fold) and the progress card in view. No defect found.
+- Item 2, `tap-size.cjs --ids lobby --width 390`: 23 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, `audit.cjs --ids lobby --widths 390`: clean, exit 0. Pass.
+- Item 4: the "Jump to the games" button's bottom is at about 660 px (the screenshot at 2x shows it at about 1322 px). Pass by reading. The `fold-check` output had no lobby line in my grep, so its own figure is not recorded here.
+- Item 5: no defect, no code change.
+- Next: set 542 queued below.
+
+## Set 542 (2026-12-04): Keno at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: Keno was last read at 320 by 568 (set 525, with the parked art-lane lamp). This set reads it at the common 390 by 844 size.
+1. `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids keno --widths 390` exit 0. Check: exit 0.
+3. Read Keno at 390 by 844 (HTTP screenshot). Check: the note records each defect, or "none"; the parked lamp is recorded again if it shows.
+4. `node tools/ui/sticky-cover.cjs --ids keno --viewports 390x844` exit 0. Check: exit 0, or the figure recorded (Keno's bet line is sticky by decision, set 509).
+5. Any defect other than the parked lamp becomes set 543. A clean pass ends this set with no code change.
+- Next: set 542 item 1 (tap sizes for Keno at 390 px).
+
+### Set 542 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids keno --widths 390`: clean, exit 0. Pass.
+- Item 3, read Keno at 390 by 844 (`keno-542-390x844.png`): title, return line, pick count, Quick pick and Clear, the 80-number board and the bet dock with Play in view. The only defect is the parked lamp row (set 525, art lane): the lamps sit on the board's top edge and the one at the far left is half cut. Recorded again; no change.
+- Item 4, `sticky-cover.cjs --ids keno --viewports 390x844`: 0 covers, exit 0. Pass.
+- Item 5: the parked lamp is the only defect, and it belongs to the art lane, so no set 543 from this set. No code change.
+- Next: set 543 not yet written; write five concrete items from the Vision list before the next run.
+
+## Set 543 (2026-12-04): Slots and Crash at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: sets 517 to 542 covered these games at 320 and 390 by 568, and Keno, the lobby and Plinko at 390 by 844. Slots and Crash have not been read at the common 390 by 844 size.
+1. `node tools/ui/tap-size.cjs --ids slots,crash --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids slots,crash --widths 390` exit 0. Check: exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids slots,crash --viewports 390x844` exit 0. Check: exit 0, or each figure recorded.
+4. Read Slots at 390 by 844 (HTTP screenshot). Check: the note records each defect, or "none".
+5. Read Crash at 390 by 844 (HTTP screenshot). Check: as item 4. Any defect becomes set 544.
+- Next: set 543 item 1 (tap sizes for Slots and Crash at 390 px).
+
+### Set 543 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids slots,crash --width 390`: 23 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids slots,crash --widths 390`: clean, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --ids slots,crash --viewports 390x844`: 0 covers, exit 0. Pass.
+- Item 4, read Slots at 390 by 844 (`slots-543-390x844.png`): title, Paytable, reel window, rule line, Turbo and Auto spins, the balance and win boxes, Spin and the start of the Total bet row in view. No defect found.
+- Item 5, read Crash at 390 by 844 (`crash-543-390x844.png`): graph, auto cash-out, chips, bet line, Bet and the fairness line in view. No defect found.
+- No code change.
+
+## Set 544 (2026-12-04): the games' Paytable dialogs at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the Paytable dialogs were measured for focus and widows at 390 px (sets 517 and 539), but no set has read one at the common 390 by 844 size.
+1. `node tools/ui/return-text.cjs --paytable` exit 0. Check: exit 0, or each mismatch named.
+2. `node tools/ui/title-check.cjs` exit 0 (already passing in set 532; re-run after this set's changes). Check: exit 0.
+3. Read the Slots Paytable at 390 by 844 (open it from the Paytable link, then screenshot over HTTP). Check: the note records each defect, or "none".
+4. Read the Roulette Paytable at 390 by 844 (or record that the screen has no Paytable control, as Keno does). Check: as item 3.
+5. Any defect becomes set 545. A clean pass ends this set with no code change.
+- Next: set 544 item 1 (`return-text.cjs --paytable`).
