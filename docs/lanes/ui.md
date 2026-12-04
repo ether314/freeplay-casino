@@ -29092,6 +29092,9 @@ Queue, each with its files and check:
 - Note: crash keeps focus at 320 but lost it at 1280 in the earlier probe (set 249); the difference is the round's timing, not the layout. Recorded; the crash result is re-run at 1280 in the next sweep.
 - Pick-three keyboard flow at 320 by 568 (set 257): three numbers by Enter, the ₿1 chip by Enter, Tab to Draw (enabled), Enter. Focus stays on Draw through the draw (six samples over 9 seconds). PASS, no change. This closes the sticky-dock keyboard walk at 320 for crash, sicbo, pickthree and roulette (mines is the games-lane follow-up).
 - Next: the ui lane's next Vision item: the same keyboard flow at 390 px for the same four, then the Your numbers dialog's focus return after a round (focus-return already covers dialogs; this is the round-to-dialog path).
+- At 390 by 844 (set 258): pick-three keyboard flow: Draw keeps focus through the draw (PASS). Roulette keyboard flow: focus lands on Repeat last after the spin (PASS).
+- Round-to-dialog path (set 258): after a roulette round (focus on Repeat last), Tab to "Your numbers", Enter opens the dialog, Escape closes it and focus returns to "Your numbers" (PASS). No change.
+- Next: the ui lane's Vision list needs a new item; the keyboard check is closed for the sticky-dock games, mines is the games-lane follow-up. Next run: write five new Vision items from the lobby, the dialogs and a game screen, each with its check, and start the first.
 
 
 ## Two-hundred-and-sixtieth set (2026-12-04): coin step had no effect; reverted
