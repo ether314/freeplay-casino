@@ -27601,6 +27601,24 @@ Queue, each with its files and check:
 - Item 5 (outside bets on one line at 320 px): 1st 12, 2nd 12 and 3rd 12 each one line. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the 197th set's item 4 (the meta line's place in the heading, at 1280 by 800).
+
+## Hundred-and-ninety-ninth set (2026-12-04): the roulette queue is closed
+- Item 4 (meta line in the heading): the "Single zero · 35:1" span is in the same `.game-head` as the H1, not aria-hidden, so a screen reader reads it after the heading. Pass, no change.
+- Status: every item from the 197th set is checked (items 1 to 5; item 1 and item 3 reworded with recorded reasons). Queue empty.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: five Vision items from a picture review of the wheel at 390 by 844 with the dock open, the screen the lane has pictured least recently.
 - Item 4 PASS (320 by 568, query "dice"): the count line (538 to 559) sits below the filter bar (372 to 524); no overlap.
 - Next: seventy-eighth-set item 5 (headings at 320 by 568).
+- Item 5 PASS (320 by 568): headings clean on 284 routes, one title heading each.
+- Seventy-eighth set complete: items 1 to 5 pass.
+- Next: seventy-ninth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventy-ninth set (2026-12-04): five Vision items with checks
+1. PASS (390): the count line equals the number of tiles shown for "dice" (68), "gem" (12), "roll" (11), "dice roll" (1) and "zzzq" (0 with the no-match line).
+2. Every filter tab's count matches its tiles at 390 (the tab's number equals the tiles shown after clicking it): check all five tabs.
+3. Clicking a tile opens its game and "← Lobby" returns to the lobby with the same filter and query (the round trip, set 61 item 3, on a second game, for example #/slots).
+4. The lobby grid's tiles keep their aspect ratio at 320 and 1280 (tile boxes are not squashed): check the width/height ratio of a.tile is the same at both widths.
+5. Keyboard-only: from the grid, Enter on a tile opens its game (check the route changes).
+- Next: seventy-ninth-set item 2 (tab counts against tiles).
 
