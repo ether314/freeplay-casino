@@ -27,6 +27,7 @@
 //   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px; and no visible box
 //             with paint or text of its own passes the gutter on either side at 390 px (childGutterOf), so a panel bled past the column is seen
 //   widow     an odds row (.ck-pays, .kn-pays) or a pick row (.lt-picks, .mb-picks) with three or more picks leaves one alone on its last row, at widths up to 768 px
+//   dot       a middle dot ('·') starts a line of text in a visible label, at phone widths up to 533 px (dotStartsOf; tools/ui/dot-start.cjs is the same check)
 //   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
@@ -234,6 +235,31 @@ async function childGutterOf(page, gutter) {
   }, gutter);
 }
 
+// `dot`: a visible middle dot whose line box is lower than the previous letter's, so the dot starts a line (the same check as tools/ui/dot-start.cjs).
+// A dot at a line start reads as a broken label ("Highest 3 / · 9.91 to 1"), so it is a finding. Found in backlog item 4 (Top Die).
+async function dotStartsOf(page) {
+  return page.evaluate(() => {
+    const out = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const s = n.nodeValue;
+      if (!s.includes('·') || !n.parentElement || n.parentElement.closest('[aria-hidden="true"]')) continue;
+      const cs = getComputedStyle(n.parentElement);
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      let prevTop = null;
+      for (let i = 0; i < s.length; i++) {
+        const r = document.createRange();
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        const rect = r.getClientRects()[0];
+        if (!rect || rect.width === 0 || rect.height === 0) continue;
+        if (s[i] === '·' && prevTop !== null && Math.abs(rect.top - prevTop.top) > 4) out.push(s.slice(Math.max(0, i - 12), i + 12).trim());
+        if (s[i].trim()) prevTop = rect;
+      }
+    }
+    return out.slice(0, 4);
+  });
+}
+
 // the odds rows (.ck-pays) and the pick rows (.lt-picks, .mb-picks), with three or more items: a last row of one item under rows of two or more. Items are grouped into rows by
 // vertical overlap, not by their top edge (pills of different heights in one row are centred, so their tops differ). The odd last pill
 // of a two-column box spans both columns on purpose, so it is not a widow.
@@ -387,6 +413,9 @@ async function check(browser, base) {
       }
       if (w <= WIDOW_MAX_WIDTH) {
         for (const d of await widowsOf(page)) add('widow', `${id}@${w}`, d);
+      }
+      if (w <= 533) {
+        for (const d of await dotStartsOf(page)) add('dot', `${id}@${w}`, d);
       }
       if (w <= STAT_MAX_WIDTH) {
         for (const d of await statsOf(page)) add('stat', `${id}@${w}`, d);
