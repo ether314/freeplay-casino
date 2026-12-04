@@ -28767,3 +28767,12 @@ Queue, each with its files and check:
   4. `audit.cjs keyboard --ids roulette,keno`: exit 0 (a focused control must not sit under the sticky bet dock at 1280).
   5. `audit.cjs contrast --ids roulette,keno --widths 1280`: exit 0 (the dock's 0.97 background must keep the text at WCAG AA).
 - Next: Vision item 2 (`text-widows.cjs --widths 1024`).
+
+## Two-hundred-and-forty-sixth set (2026-12-04): queue items 2 to 5 pass; item 1 in progress
+- Item 2, `text-widows.cjs --widths 1024`: exit 0; 284 screens and the lobby; 1547 paragraphs and titles; 0 one-word last lines. Pass.
+- Item 3, `title-check.cjs`: exit 0; 280 game routes; 280 titles name their game; 0 mismatches. Pass.
+- Item 4, `audit.cjs keyboard --ids roulette,keno`: exit 0, "clean (2 screens)". The sticky dock hides no focused control. Pass.
+- Item 5, `audit.cjs contrast --ids roulette,keno --widths 1280`: exit 0, "clean (2 screens at 1280 px)". The dock's 0.97 background keeps the text at AA. Pass.
+- Item 1 (Vault Rush Hold and Win cells): open. Needs a bonus trigger for a headless check; checking whether the game exposes one.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 1 (find or add a bonus trigger in `tools/playtest/`, then measure `.hw-cell` at 1280 by 720).
