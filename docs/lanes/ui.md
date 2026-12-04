@@ -27164,3 +27164,9 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Pattern: of the last 15 checks, one found a real defect (the roulette column names, fixed and shipped as a cross-lane change). The rest passed. The next sets should aim at the same kind of defect: accessible names, announcements and focus, checked by probe rather than by eye.
 - Next: write five Vision items from that kind of check (for example: the names of icon-only buttons on the lobby header; the names of the chips on dice; `aria-expanded` on the Paytable toggles; the names of the Numbers dialog's close button; heading order on each game screen).
+
+## Hundred-and-eightieth set (2026-12-04): accessibility probe on lobby, dice and wheel; Paytable request logged
+- Unnamed buttons or links on lobby, dice and wheel: 0. Heading-level skips: 0 (lobby H1 H2; dice and wheel H1 only). Pass.
+- Paytable button: named "Paytable"; opens a role=dialog labelled "Gem Rush paytable"; but has no `aria-haspopup`. The button is created in six games-lane files, so it is a request, not a ui change: logged in `docs/lanes/cross-lane.md` as an open request to the games lane. No change here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the remaining candidates from the 179th set: the names of the chips on dice; the close button name in "Your numbers"; and the lobby header icon-only buttons (sound, music, menu). Each a probe, then one fix if it fails.
