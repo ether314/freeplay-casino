@@ -27282,3 +27282,12 @@ Queue, each with its files and check:
 - Check: names read as above; no page errors on dice; whole-lobby smoke `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`: 243 routes clean in the first run, which the 10-minute limit cut short. The 38 routes that were still running then all pass on a rerun (`GAMES=<those 38>`). Result: 0 errors.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the dice chip names and the lobby header are done; the next candidates are the Paytable `aria-haspopup` (logged as a games-lane request) and the rest of the dialogs (Achievements, Settings, Chip history) named by the same probe.
+
+## Sixty-ninth set results (2026-12-04)
+- lang: "en" on the page. PASS.
+- Lobby reading order at 390: Skip to games, Freeplay (title), Sound on, ⋯, Your numbers, the h1 "Welcome to the House", then the search field. Sensible. PASS.
+- Paytable dialog (Slots, 390): named "Gem Rush paytable"; focus lands on Close with a solid 3 px outline. PASS.
+- Filter tab names carry their counts ("All games · 280", "Slots · 20", and so on). PASS (checked in the 61st set).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventieth set. Write five Vision items from the lane goal with checks, then start the first.
+
