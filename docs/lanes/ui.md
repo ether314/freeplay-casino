@@ -34913,3 +34913,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Read the lobby at 360 by 640 (HTTP screenshot, as in set 522). Check: the note records each defect, or "none".
 5. Read Roulette at 360 by 640 (HTTP screenshot). Check: as item 4.
 - Next: set 526 item 1 (tap sizes at 360 px for the lobby, Roulette and Blackjack).
+
+
+## Five-hundred-and-fifty-seventh set (2026-12-04): closes set 556; queues set 557 (Vision pass 13: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 556 results: item 1 PASS: the first lobby filter pill ("All games · 280"), focused by Tab, has a 2 px solid outline and `:focus-visible`. This closes the set 555 item 4 caveat. Item 2 PASS: arcade at 320 by 568: no sideways page scroll (320 equals 320); the smallest row is 109 px. Item 3 PASS: progress at 320 by 568: no sideways page scroll. Item 4 PASS: lobby tile hover at 1280 by 800 is unchanged: matrix scale 1.0144 and a lift of 5.8 px. Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 557, five items, each with its check (start item 1 next):
+  1. Progress route at 1280 by 800: the `.pg-table` rows get the hover tint and the cell text keeps its contrast; check: `node tools/ui/audit.cjs contrast --ids progress` exit 0, if the id is known; otherwise a probe of the cell colour against the tinted background.
+  2. Arcade at 1280 by 800: a row's hover tint does not hide the link text; check: a probe reads the link's colour and the tinted row's background, and their contrast is 4.5 to 1 or more.
+  3. Lobby game tile press at 390 by 844 (`.tile:active`, UI-W232-2): the press scale is still applied after set 553's change; check: a probe reads a transform below scale 1 while pressed.
+  4. Keyboard on the arcade at 1280 by 800: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 557 (progress route contrast).
