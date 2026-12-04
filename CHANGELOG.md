@@ -1,3 +1,15 @@
+## Art lane: Gem Rush's reel symbols are sharper on a 1280 by 720 screen at 1.5 device pixels
+
+The reel symbols on Gem Rush drew their 144 copies resampled to 143 pixels on a 1280 by 720 screen at 1.5 device pixels. That copy read 36.0 to 40.5 dB against its masters, under the bar on most symbols. The seven sharp symbols now draw exact 143 copies (66 to 69 dB). The layout is unchanged.
+
+## UI lane: a press on a lobby filter now shows in colour
+
+Touching an unselected filter (All games, Slots and so on) gave no change at all until the finger lifted. It now lights its border gold and tints its fill while pressed. The selected filter looks as before, and the colour stays under reduced motion. The layout audit and the contrast check are clean at 390 px.
+
+## Art lane: the Gem Rush reel crown is sharper on a 1440 by 900 screen at 1x
+
+The crown on Gem Rush's reels drew a 119 copy resampled to 117 pixels on a 1440 by 900 screen at 1x (37.7 dB against its master, under the 41 dB target). It now draws an exact 117 copy (65.8 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush reel crown and diamond are sharper on a 390 by 844 phone at 1x
 
 On a 390 by 844 phone at 1 device pixel, the crown and the diamond on Gem Rush's reels drew their 64 copies at 57 pixels (40.4 and 40.2 dB against their masters, under the 41 dB target). They now draw exact 57 copies (63.8 and 65.2 dB). The layout is unchanged.
@@ -109,6 +121,7 @@ The NEW and HOT badges on the lobby's tiles were 11 px; they are 12 px now, in b
 ## UI lane: Dice's Roll button clears the fold on a 390 by 844 phone
 
 At 390 by 844 the Roll button ended one pixel below the top of the fold's edge; the bet panel's top margin is now 8 px at phone heights (was 16 px), so Roll ends at 835 px. Layout, picture gap and keyboard checks on Dice all pass.
+
 ## UI lane: Dice's Roll button sits above the phone fold
 
 On a 390 by 844 phone, Roll for Dice ended 1 px above the fold, so the fold check flickered and Roll had no room to spare. The bet panel's top margin is 8 px on phones now, and Roll ends 8 px higher.
@@ -124,6 +137,7 @@ When a search has a query, the box keeps 36 px on its right, so the clear contro
 ## UI lane: The lobby's tile blurbs keep the middle dot off the line start
 
 On a phone, four tile blurbs in the lobby could start a line with the middle dot ('· 102% return'). A no-break space now joins the dot to the words before it. The blurbs' wording is unchanged.
+
 ## UI lane: The dice win-chance slider is a 44 px target on phones
 
 On a phone, the win-chance slider's grab area was 28 px tall. It is 44 px now, the same as the other controls. The track looks the same.
@@ -351,6 +365,7 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+
 ## Art lane: the SPIN pill is sharper on tall 1.25x desktops
 
 On a desktop window at least 901 px wide and 901 px high with a screen density from 1.1 to 1.49 (1920 by 1080 at 1.25x, for example), the Gem Rush SPIN pill now draws from a lossless 216 px copy, and the Boost pill from its 192 px copy. The base pill's 128 px copy was stretched to about 1.35 times its size there and read under 39 dB; the new copy reads 50 dB. Layout does not change.
