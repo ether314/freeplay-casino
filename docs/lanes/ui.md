@@ -31597,3 +31597,14 @@ Queue, each with its files and check:
   4. `focus-return.cjs --width 1280 --ids dice,keno,mines`. Check: exit 0.
   5. `title-sizes.cjs`. Check: at most two sizes per width, exit 0.
 - Next: item 1 of set 403.
+- 2026-12-04: set 403 closed (existing checks): small-text exit 0 (dice, keno, mines, roulette at 390: 0 text under 11 px); arcade-hud exit 0 (9 arcade routes at 390, no overflow or null); focus-return exit 0 (1280, dice, keno, mines: 3 dialogs, 0 focus losses); picture-gap exit 0 (100 pictures, 0 closer than 10 px); title-sizes exit 0 (2 sizes per width).
+
+## Four-hundred-and-fourth set (2026-12-04): five new Vision items at 320 px (174 to 178)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 174: the lobby's 'Freeplay' title stays on one line at 320 px. Check: the `.topbar` brand text box is one line high at 320 (height under 1.6 times its font size).
+- Vision 175: the dice 'Roll' button label stays on one line at 320 px. Check: `.game.dice .btn.big` height at 320 is under 1.6 times its font size.
+- Vision 176: the keno 'Quick pick' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
+- Vision 177: the mines 'Start' button is in view at 320 by 568 without scrolling. Check: `.game.mines .btn.big` bottom is under 568 px at 320 by 568.
+- Vision 178: the roulette 'Spin' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
+- Next: Vision 174 (lobby brand on one line at 320).
+
