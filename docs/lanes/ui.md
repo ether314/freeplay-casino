@@ -34515,3 +34515,21 @@ Queue, each with its files and check:
   4. Dice's roll-under slider at 390 px has a thumb at least 44 px. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` exit 0, 0 under 44 px.
   5. Standing: `node tools/ui/landscape-check.cjs --ids crash,keno` prints no sideways scroll and no unreachable button. Check: exit 0.
 - Next: set 493 item 1 (Mines' cells at 390 px).
+
+### Set 493 results (2026-12-04)
+- Item 1, Mines at 390: 13 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, Roulette at 390: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, Baccarat at 390: 13 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, Dice at 390: 12 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `landscape-check.cjs --ids crash,keno`: sideways 0, main action below the viewport 0, dialogs opened 4, Close out of reach 0, exit 0. Pass.
+- No css or js changed in set 493. Notes only.
+
+## Set 494 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The lobby and Crash text passes the contrast check after the badge and tile-pick size changes. Check: `node tools/ui/audit.cjs contrast --ids lobby,crash --report $S/contrast-494.txt` exit 0.
+  2. Every game screen's focus returns to its opener at 390 px after Your numbers and Paytable. Check: `node tools/ui/focus-return.cjs --width 390` exit 0.
+  3. Each game's heading and Paytable title name its lobby tile. Check: `node tools/ui/name-check.cjs` exit 0.
+  4. Each route's browser tab title names its game. Check: `node tools/ui/title-check.cjs` exit 0.
+  5. No dialog paragraph ends in a one-word last line at 390 px. Check: `node tools/ui/dialog-widows.cjs` exit 0.
+- Next: set 494 item 1 (contrast on the lobby and Crash).
