@@ -28754,3 +28754,17 @@ Queue, each with its files and check:
 - Decision: leave the landscape lobby as recorded. The tile is below a 768 px fold in any case, and a real fix means reworking the claim column, which is not worth the change for a lobby that is scrolled to. Rejected: cutting the h1 size in landscape (it changes the hero's headline for a 22 px gain).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 2 (`audit.cjs --ids roulette,keno,wheel --widths 390`).
+
+## Two-hundred-and-forty-fifth set (2026-12-04): Vision 2 to 5 checked
+- Vision 2, `audit.cjs --ids roulette,keno,wheel --widths 390`: exit 0, "clean (3 game screens and the lobby)". Pass.
+- Vision 3, `landscape-check.cjs --viewports 844x390`: exit 1 on the main-action height count (249 below the viewport, the recorded height limit). Sideways 0; Close out of reach 0. My expectation that it would exit 0 was wrong; the height count is not a gate (see set 244 and line 22620). Pass on the sideways and Close checks; the height count is recorded.
+- Vision 4, Vault Rush Hold and Win board cells at 1280 by 720: NOT MEASURED. The `.hw-cell` board is mounted only during the Hold and Win bonus, so the route's initial state has zero cells (measured: count 0). Measuring needs a bonus trigger; none is exposed to a headless check. Recorded as a gap for the games lane's test hooks, not guessed.
+- Vision 5, `picture-gap.cjs --min 10 --widths 1280`: exit 0; 101 of 283 pictured routes; closer than 10 px: 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Vault Rush Hold and Win cells (Vision 4, retried): find or add a headless bonus trigger in `tools/playtest/`, then measure `.hw-cell` at 1280 by 720; the check passes at 20 px or taller cells and no text under 11 px.
+  2. `text-widows.cjs --widths 1024`: exit 0 for the lobby's text at a landscape desktop width (the tool's default widths are 320, 390, 1280).
+  3. `title-check.cjs`: exit 0 (every game route's tab title names its lobby tile, after the sticky-dock sets).
+  4. `audit.cjs keyboard --ids roulette,keno`: exit 0 (a focused control must not sit under the sticky bet dock at 1280).
+  5. `audit.cjs contrast --ids roulette,keno --widths 1280`: exit 0 (the dock's 0.97 background must keep the text at WCAG AA).
+- Next: Vision item 2 (`text-widows.cjs --widths 1024`).
