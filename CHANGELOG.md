@@ -1,3 +1,7 @@
+## UI lane: a screen reader hears roulette's result once, not the spinning placeholder
+
+While the roulette wheel spins, the result shows '…'. A screen reader used to announce that placeholder, then the number. The result is now held until the number lands, so only the number is read.
+
 ## UI lane: dice's win-chance slider says its percent to a screen reader
 
 A screen reader used to say the bare number of the win-chance slider ("50"). It now says "50%", the same as the readout on screen.

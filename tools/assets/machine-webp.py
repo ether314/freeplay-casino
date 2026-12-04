@@ -26,11 +26,16 @@ VARIANTS = {"tile-gem-rush": [("-384", 384), ("-192", 192)], "crest-gem": [("-22
 WIDTH = {"logo-gem-rush": 480, "spin-gem": 256}
 # variants written lossless: the 1x lobby tile (154 device px) reads 30.9 dB as a q95 WebP and 45.9 dB lossless, against the 576 px source
 # (art lane, queue 187: the 1x tile now takes the 192 copy, which is lossless; the old 160 q95 copy is retired)
-LOSSLESS_VARIANTS = {"tile-gem-rush-192"}
+LOSSLESS_VARIANTS = {"tile-gem-rush-192", "coin-stack-80"}  # coin-stack-80: the bet stack's 2x copy, 39.00 dB at 60 px as q95 (queue 428 item 3)
+# PNGs kept as design masters with no WebP copy (art lane, queue 428 item 2): the still render of the win coin, which gemrush-coin-spin.py
+# turns into the flying strip (coin-spin.webp). No page loads it, and its copy read 38.4 dB, under the 39 dB bar
+NO_COPY = {"coin-gold"}
 
 total_png = total_webp = 0
 for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
     name = os.path.splitext(os.path.basename(src))[0]
+    if name in NO_COPY:
+        continue
     out = os.path.join(MACHINE, name + ".webp")
     q = QUALITY.get(name, DEFAULT)
     im = Image.open(src)
