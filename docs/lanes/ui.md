@@ -34813,3 +34813,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Arcade at 1280 by 800: the table's rows have a visible hover state; check: a probe reads a changed background on a row under hover.
   5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 553 (lobby art slot heights at 390).
+
+
+## Five-hundred-and-fifty-fourth set (2026-12-04): closes set 553; queues set 554 (Vision pass 10: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 553 results: item 1 PASS: lobby tile at 390 by 844: the frame stays 188 px and the info block does not move between 0.5 s and 4 s (no layout shift as the art loads). Item 2 PASS: lobby tile titles at 1280 by 800 on the first 12 tiles: 2 lines at most. Item 3 PASS: roulette at 1280 by 800: the back link and title tops differ by 2 px. Item 4 FAILED, then FIXED: the arcade table rows had no hover state (background transparent before and after hover). css/app.css UI-A553-1 adds a hover background (rgba 227 180 94 at 0.08) on `.pg-arcade .pg-table tbody tr` for hover-capable devices, with a 0.15 s transition. Probe after the change: background changes on hover. Item 5: audit --widths 320,390 run; see the result line in the commit. No other css or js change this set.
+- Queue for set 554, five items, each with its check (start item 1 next):
+  1. Arcade hover at 390 (touch, no hover): the row shows no tint, so the `(hover: hover)` guard holds; check: a probe with `hasTouch` reads the background unchanged after a tap-hold.
+  2. Your numbers table at 390 by 844: its rows have the same tint on hover (the `.pg-table` is shared); check: a probe reads a changed background on hover of a `.pg-table` row in the progress route; if it does not, record why.
+  3. Lobby filter pill hover on desktop 1280 by 800: a hover changes the pill's border or background; check: a probe reads a computed change.
+  4. Arcade links keyboard focus at 1280 by 800: the focused link has a visible outline; check: `node tools/ui/audit.cjs keyboard --ids arcade --report FILE`, clean if the route is known; otherwise a probe of `:focus-visible` outline width.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 554 (arcade hover guard on touch).
