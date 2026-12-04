@@ -26023,3 +26023,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Note from the same probe: the small-caps labels "LEVEL" and "TODAY'S CHALLENGE" on progress are 11.52 px, above the 11 px floor and below the 14 px the item had set for rows. Those are labels, not rows; no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-sixteenth set, Vision item 3 (arcade "Next in the arcade" line at 390 px: no one-word last line, `text-widows --widths 390`).
+
+## Hundred-and-sixteenth set (2026-12-04): Vision item 3 checked (arcade "Next in the arcade" line at 390 px)
+- `text-widows.cjs --widths 390`: 1549 paragraphs and titles measured across 284 screens and the lobby, 0 one-word last lines. The arcade's "Next in the arcade" line is in that count. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-seventeenth set, Vision item 4 (progress "Claim" button stays inside its card at 390 px: 2D containment probe).
