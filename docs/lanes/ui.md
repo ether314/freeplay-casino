@@ -23605,3 +23605,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby filter pills at 844 by 390: the pills' row is 123 px at that size (three rows). Check: the filter row fits in two rows at 844 by 390 (measured), without a change to the 390 px portrait layout.
 5. Tile hover shine (`.tile:hover .shine`) under reduced motion is parked (UI-W375-1). Check: the reduced-motion rule is also covered in `audit.cjs keyboard` (no new motion at any width), recorded with a measurement.
 - Next: third-set item 4 (the landscape filter row, measured first).
+
+## UI-W410 results (2026-12-04)
+- 1. Skip link on slots: the first Tab is "Skip to games"; Enter moves focus to the main view (class `view`), which contains the game. Pass.
+- 2. Paytable focus on open: focus is inside the dialog. Pass.
+- 3. Keyboard audit at 390 px after the featured name change: clean, 281 screens. Pass.
+
+## Section UI-W411: five more Vision items, each with its check
+1. Lobby: the featured card's link text still matches its visible words after the aria-label change (screen-reader name starts with "Featured"). Check: UI-W409-1 probe re-run after any change.
+2. Game screens: the skip target (`.view`) gets a visible focus ring when reached by Enter. Check: focus outline on the focused element after the skip (or a documented exemption).
+3. Lobby: the jump list's group name ("Recently played") appears only when the list shows. Check: `.jump-list` absent when no games were visited.
+4. Game screens: the Paytable dialog closes with Escape and returns focus to the Paytable button (already checked, `focus-return.cjs`). Check: re-run `focus-return.cjs --width 390` after any dialog change.
+5. Lobby: the filter tabs' `aria-controls` target stays valid when the grid is re-rendered. Check: `#game-tiles` exists after clicking each tab.
+- Next: UI-W411-3 (jump list absent when unvisited).
