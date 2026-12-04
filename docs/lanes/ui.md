@@ -34066,3 +34066,12 @@ Queue, each with its files and check:
   4. Keno at 390 by 844 with ten picks: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 499 (lobby at 1280 by 800, screenshot review).
+
+## Four-hundred-and-eighty-sixth set (2026-12-04): small-text is route-order independent; the roulette count was a timing race
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (small-text route-order dependence), fixed in shared tooling (`tools/ui/small-text.cjs`, UI-L486-1):
+  - Cause, two parts: (a) every page shared one browser context, so `localStorage` carried over between routes; (b) a worker reused one page across many routes. Fix: a fresh context per route.
+  - A second cause showed after (a): the 3D wheel replaces the 2D wheel after the page loads; at a 0.4 s wait, under six workers, the 2D labels (9.2 units) were still drawn and were counted (roulette, rouletteboost). Fix: a 1.2 s wait per route.
+  - After the fix: `--below 12 --width 1024 --height 768`: 0 items across 284 routes (before: 37 on roulette and rouletteboost). `--below 12` at 390 px: 0 across 284 routes (still 0 after the change).
+  - Nothing in the game files changed. The set 485 decision stands: the roulette wheel labels are hidden under the 3D wheel by default.
+- Set 486 item 1 done. Next: set 486 items 2 to 5: write them into the Vision list (the 12 px check at 360 px and 1280 px, with the new tool), and start the first.

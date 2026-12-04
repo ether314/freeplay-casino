@@ -66,14 +66,19 @@ const SMALL = `((below) => {
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+    // UI-L486-1: a fresh browser context per route. A shared context kept localStorage between routes, and a worker's page kept its
+    // in-page state, so a route's count depended on the routes before it (the roulette wheel's labels showed on one sweep and not alone).
     while (next < ids.length) {
       const id = ids[next++];
+      const ctx = await b.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
+      const pg = await ctx.newPage();
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
-      await pg.waitForTimeout(400);
+      // UI-L486-1: 1.2 s, not 0.4 s. The 3D wheel replaces the 2D one after the page loads; at 0.4 s, under six workers, the 2D labels
+      // (9.2 units) were still drawn and were counted (the roulette and rouletteboost counts)
+      await pg.waitForTimeout(1200);
       rows.push({ id, items: await pg.evaluate(SMALL) });
+      await ctx.close();
     }
-    await pg.close();
   }
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
   await b.close();
