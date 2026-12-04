@@ -1181,3 +1181,6 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 
 /* UI-W28-5: no one-word last line in hints and status text (text-widows at 360 by 640, the twenty-eighth set item 5) */
 .hint, .honest, .muted, .mg-rules, .rl-msg, .pm-status, .pm-note, .lp-status, .hs-status, .ge-status, .gd-status { text-wrap: pretty; }
+
+/* UI-W38-1: at phone width the Paytable's action row (Close) follows its text instead of sticking over the last lines, so a reader sees the whole paragraph at rest (the fortieth set, item 2) */
+@media (max-width: 560px) { .modal:has(.paytable) .modal-actions { position: static; margin: 18px 0 0; padding: 0; background: none; bottom: auto; } }
