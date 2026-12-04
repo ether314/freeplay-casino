@@ -32883,3 +32883,19 @@ Queue, each with its files and check:
   4. Roulette at 360 by 740: Spin bottom recorded. Check: the same probe for roulette.
   5. Standing: audit at 360 px on the merged main. Check: `node tools/ui/audit.cjs --widths 360`, exit 0.
 - Next: item 1 of set 458 (dice's Roll clearance at 390 by 844).
+
+## Four-hundred-and-sixty-first set (2026-12-04): closes set 458; items 2 to 5 measured or pass; queues set 459
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (by the fold rule): dice's Roll bottom is 843 px at 390 by 844, at or above the fold (844 px). The 4 px clearance I wrote is not a rule in the lane notes; dropped.
+- Item 2 RECORDED (360 by 740): dice's Roll bottom is 857 px, 117 px below the fold. Height limit for a short phone (see sets 405 and 427); no change.
+- Item 3 RECORDED (360 by 740): keno's Play bottom is 1388 px, below the fold. The keno board is taller than a 740 px screen; the decision recorded for keno at 390 by 700 (set 405) applies. No change.
+- Item 4 PASS (measured): roulette's Spin bottom is 728 px at 360 by 740, in view.
+- Item 5 PASS: `audit.cjs --widths 360`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 459, five items, each with its check:
+  1. Keno's Play on a 360 by 740 phone: a sticky dock check. Check: probe whether `.game.keno .bet-line` is sticky (position sticky) at 360 by 740; record the result. No change unless the dock is not visible when scrolled.
+  2. Dice's Roll on a 360 by 740 phone: a sticky dock check. Check: the same probe for `.game.dice .bet-line`.
+  3. Roulette's Spin on a 360 by 740 phone: the dock check. Check: the same probe for roulette.
+  4. Keyboard on keno, dice and roulette at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice,roulette`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 459 (keno's bet dock sticky at 360 by 740).
