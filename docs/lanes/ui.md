@@ -26695,5 +26695,15 @@ Queue, each with its files and check:
 2. Stat-align at 414 by 736 (`node tools/ui/stat-align.cjs --width 414 --height 736`). Check: exit 0.
 - Next: forty-seventh-set item 1 (landscape check).
 
+## Forty-seventh set results
+1. PASS: landscape-check after the static Close row: sideways 0 on 568 screens; dialogs opened 596, Close out of reach 0. Main action below the viewport on 499 screens is the recorded height limit (exit 1 for that count only).
+2. PASS: stat-align at 414 by 736, 284 routes clean.
+- Forty-seventh set: complete; no fault.
+
+## Forty-eighth set (2026-12-04), each with its check
+1. REVIEW.md line 27, Let It Ride win at 390 by 844: the coin shower covers the result line for a second after a win. Measure it (a probe at the result line's centre during the shower: `document.elementFromPoint` should return the result line or its text, not a coin). Check: the hit-test result recorded; if the coin layer takes the point, the fix is `pointer-events` or the layer's z-order (feel lane's file: report it in `docs/lanes/cross-lane.md` with the measurement, do not change it).
+2. REVIEW.md line 62, Edge Walk win at 390 by 844: the same measurement on the achievement toast and the result line. Check: as item 1.
+- Next: forty-eighth-set item 1 (Let It Ride result-line hit test).
+
 ## Next
-- Forty-seventh set item 1, then item 2. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Forty-eighth set item 1. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
