@@ -32019,3 +32019,13 @@ Queue, each with its files and check:
 - Item 5 PASS: `title-check.cjs`, 280 game routes, 280 titles name their game, 0 mismatches.
 - No css or js change this set; checks only.
 - Next: set 425 is not yet written. The notes must always say what is next, so set 425 is written next, with five items and checks, before any new work.
+
+## Four-hundred-and-twenty-fifth set (2026-12-04): queued (five standing checks on the merged main)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue for set 425, five items, each with its check:
+  1. Paytables: each game's Paytable matches its lobby return. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+  2. Picture gaps: no game picture sits closer than 10 px to its neighbours at 390 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+  3. Dialog widows: no one-word last lines in "Your numbers" or any Paytable at 390 px. Check: `node tools/ui/dialog-widows.cjs`, exit 0.
+  4. Focus return: Escape returns focus to the control that opened "Your numbers" or a Paytable, on keno and mines at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids keno,mines`, exit 0.
+  5. Landscape: roulette and dice at 844 by 390 px show no sideways scroll and reach their main button. Check: `node tools/ui/landscape-check.cjs --ids roulette,dice`, exit 0 or a recorded limit.
+- Next: item 1 of set 425 (Paytable return text).
