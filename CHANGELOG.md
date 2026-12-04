@@ -1,3 +1,7 @@
+## UI lane: keno's matching balls are named for screen readers
+
+A drawn keno ball that matches one of your picks was marked only by its colour. A screen reader now hears "(your pick)" after its number. The board looks the same.
+
 ## UI lane: a screen reader says the colour of each roulette number
 
 Each number on the roulette board is now named with its colour ("Bet on 3, red"). Before, the colour was only shown visually. Outside bets are unchanged.

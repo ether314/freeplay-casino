@@ -674,3 +674,4 @@ Format: `date | lane | files | item unblocked | commit`
 - UI lane (2026-12-04), for the games lane: js/games/roulette.js sets aria-busy on the result while it spins, and clears it when the number lands (UI-V80-1). Two lines; the game's logic is unchanged.
 - UI lane (2026-12-04), for the games lane: js/games/roulette.js names the recent-results strip 'Recent results' (role group), one line (UI-V98-1).
 - UI lane (2026-12-04), for the games lane: js/games/roulette.js adds the colour to each number spot's aria-label (UI-V109-1). One line.
+- UI lane (2026-12-04), for the games lane: js/games/keno.js adds a visually hidden ' (your pick)' to each matching drawn ball (UI-V111-1). One line.
