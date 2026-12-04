@@ -1,3 +1,7 @@
+## UI lane: bet chips stay on screen on six games when the phone is held sideways
+
+On a phone held sideways (844 by 390 and 667 by 375), the chips of Crash, Keno, Roulette, Mines, Sic Bo and Pick Three (and their Boost versions) were below the screen. Their bet panel now stays at the bottom edge there, as the Lucky Wheel's already does. The result line still clears the game, checked at both sizes. Dice keeps its layout, because the panel covered its rolled number.
+
 ## Art lane: the lobby's hero gems are sized to their screens without WebGL
 
 On a desktop at 125 and 150 percent scaling, with WebGL off, the lobby's hero gems now draw from copies sized to what they show. The crown and the coin take their 128 px copies (they took 192 px, about 1.8 times their size), the seven its 96 px copy (it took 144 px), and the diamond its 136 or 192 px copy (it took 288 px, up to 2.3 times its size). On tablets from 731 to 870 px wide, the crown takes its 192 px copy at 125 percent, where it took 256 px. Phones keep their copies. Every copy reads at or above the 39 dB bar.
