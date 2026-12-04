@@ -24305,3 +24305,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change for either.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twelfth set. Candidates still open: the tile hover lift at 1280 (already measured clean earlier), and the Gem Rush-style tile body on a 320 phone (not yet measured). Write them as checks, then start the first.
+
+## UI-W400 (2026-12-04): a real defect found and fixed: ENTER ran past the tile edge at 320 px
+- Found: at 320 by 568, the ENTER button of "European Roulette" ran past the tile's right edge (the button ends at 320 px, the info block at 301). "European Roulette" is joined with a non-breaking space by the widow guard (js/lobby.js line 405), so the title could not wrap to make room beside ENTER. The same tile was the only one measured over the edge (the Boost variant wraps, and "Penalty Shootout" was an earlier misreading).
+- Options weighed: (a) remove the nbsp join: rejected, text-widows.cjs would report a one-word last line on titles; (b) shrink the title column with `minmax(0, 1fr)`: rejected, the nbsp title still cannot wrap, so it overlaps ENTER; (c) stack the tile at 360 px and below, as the 481 to 849 px range already does: chosen. The change is one rule in css/app.css, scoped to max-width 360 px.
+- Checks after the fix: tile overflow 0 at 320, 360 and 390 px; no sideways scroll; `audit.cjs --ids lobby --widths 320,360,390` exit 0; `text-widows.cjs` at 320: 0 one-word last lines in 4662 paragraphs and titles. Screenshot of the stacked tile reviewed. Logged in CHANGELOG.md.
+- Cost: tiles at 320 px are taller (the button sits on its own row). Accepted: a clipped button is worse than height.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twelfth set item 1, check the 320 px tile height and the fold on game screens after the stacking (the fold check runs at 390 only, so it is not affected); then look for other overflowing buttons on the game screens at 320 px with `audit.cjs --widths 320`.

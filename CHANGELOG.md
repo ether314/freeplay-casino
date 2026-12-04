@@ -1,3 +1,7 @@
+## UI lane: lobby tiles stack on phones 360 px wide or narrower
+
+On a 320 px phone, the ENTER button ran past the right edge of the European Roulette tile (the name is kept on one line, so the title column could not make room). At 360 px and below, the tile now stacks like the mid-size phone range: the name takes the full width and ENTER sits under it. Wider phones are unchanged.
+
 ## UI lane: the progress page is titled Your numbers, as the header button and the tab are
 
 The page's heading said "Your progress" while the header button, the dialog and the browser tab all say "Your numbers". The heading says "Your numbers" now, so the screen has one name.
