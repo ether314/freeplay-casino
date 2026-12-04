@@ -25331,3 +25331,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Paytable buttons were not visible on dice, roulette, progress, fivecard or bellbonus at 320 by 568 (the game files name the button differently or only some games have one). Recorded, not checked further.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-fourth set. Vision item to pick up: check the lobby's "Your numbers" and "Play money" links' tap height at 320 by 568 with the same probe, then write five new Vision items from the lane goal.
+
+## Forty-fourth set (2026-12-04): lobby links at 320 by 568 measured; Vision list written
+- Lobby "Your numbers" 288 by 44 px and "Play money" 121 by 44 px at 320 by 568. Both meet the 44 px minimum. No change.
+- Five new Vision items, each with its check (queue for the next sets):
+  1. Lobby "Play money" link: give it the same 44 px height as the other header controls on phones, so the row reads as one line. Check: `links320` probe at 320 and 390 px, and `audit --ids lobby --widths 320,390` clean.
+  2. The "⋯" sound panel's labels: confirm the whole row (not only the 20 px checkbox) is the tap target at 320 px. Check: probe the label rect is at least 44 px tall and the audit stays clean.
+  3. Game screens' "← Lobby" link: decide and record the styling (gold text versus pill). Check: the same probe on dice and progress, the Lobby focus ring still shows, and `focus-return` clean.
+  4. Dialog focus at 320 by 568: confirm the first focusable control in "Your numbers" receives focus on open. Check: `focus-return.cjs --width 320 --height 568` exits 0.
+  5. Play money copy: the last bullet now ends the list; check the list's text widows with `text-widows.cjs` at 320, 390 and 1280 px, and fix any one-word last line in `js/lobby.js` only.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-fifth set, Vision item 1 (the Play money link's height).
