@@ -187,7 +187,11 @@ The Boost logo drew its 224 copy at 1.19 device pixels on a 1366 by 768 screen, 
 
 ## Art lane: the Gem Rush reel crown is sharp on a 1280 by 720 screen at 1.16 device pixels
 
-The crown drew its 114 pixel copy resampled to 111 pixels there, which read 38.5 dB against its master, under the 39 dB bar. It now draws an exact 111 pixel copy, which reads 65.4 dB. The layout is unchanged.
+The crown drew its 114 pixel copy resampled to 111 pixels there, which read 38.5 dB against its master, under the 39 dB bar. It now draws an exact 111 pixel copy, which reads 65.4 dB. A window that draws the crown at 110 pixels gets an exact 110 copy (65.2 dB), so the 111 copy is not resampled there. The layout is unchanged.
+
+## Art lane: the Gem Rush logo downloads at about its drawn size on landscape windows at 1x to 1.19x
+
+On landscape windows 601 to 760 px wide at 1 to 1.19 device pixels, the logo drew its 512 pixel copy at 2 to 2.7 times its size, so most of that download was never seen. It now draws a 256, 288 or 340 pixel copy by window width and density, which reads 42 to 49 dB at its size. The layout is unchanged.
 
 ## Art lane: the TOTAL BET coin stack downloads at its drawn size on landscape phones at 1x to 1.09x
 
