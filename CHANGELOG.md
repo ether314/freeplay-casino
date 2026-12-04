@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo downloads less on a small phone
+
+On a phone under 600 px at 1x, the Gem Rush logo and the Boost logo are about 19 KB smaller to download: 12 KB and 9 KB, were 23 KB and 18 KB. The logo reads 44 dB against its master at the drawn size (it read 49). 2x and 3x phones and the wider screens are unchanged.
+
 ## Art lane: the reel's light bar downloads less on a small phone
 
 On a phone under 600 px at 1x (a standard screen), the reel's light bar is 6 KB smaller to download: 5 KB, was 11 KB. It reads 45 dB against its master at the drawn size, where the bigger copy read 47. 2x and 3x phones and the wider screens are unchanged.
