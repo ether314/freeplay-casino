@@ -27305,3 +27305,10 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventieth-set items 2 to 5 (Vision): the tile grid's arrow keys wrap or stop at the ends (UI-V9c-2 covers it: check it still holds); a Home key on the grid; the count line after a filter change; the no-match line's focus.
 
+## Hundred-and-eighty-third set (2026-12-04): filter pills, Jump button and Chip history headers checked
+- Filter pills: they are `role="tab"` with `aria-selected` already (set in `js/lobby.js`); the probe looked for `aria-pressed`, which is the wrong attribute for tabs. Pass, no change.
+- Jump to the games: its visible text is its name. Pass.
+- Chip history headers: real `th` elements ("Mini-game", "Best", "Plays"); `scope` is optional for simple tables. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: the accessibility probes now mostly pass. The one real defect this round was the Your numbers buttons (shipped) and the roulette column names (shipped earlier). The Paytable `aria-haspopup` stays a games-lane request.
+- Next: the lane has no open concrete item. The next session should write five new Vision items from a fresh review, starting with the screens not yet probed for names: Achievements, Settings and the arcade hub.
