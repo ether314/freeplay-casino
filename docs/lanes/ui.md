@@ -31215,3 +31215,10 @@ Queue, each with its files and check:
 - Items 1, 3, 4 and 5: item 1 no features reply; item 3 (forced-colors focus) and item 4 (progress card border under more contrast) carried; item 5 runs before each css push.
 - Next: item 4 (the progress card's panel border under `prefers-contrast: more` at 390 px).
 - 2026-12-04: Vision 115 PASS (keyboard audit clean on dice, keno at 1280). Vision 116 FIXED (UI-V116-1, cross-lane line): the bust tile in js/games/mines.js now reads 'Cell N, mine'. Next: Vision 117.
+
+## Three-hundred-and-eighty-second set (2026-12-04): the progress card's border gets the more-contrast edge (UI-V380-1)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, the progress card at 390 px with "more contrast": its border stayed at `rgba(218, 178, 98, 0.36)`, because `.view .pg-card` (css/app.css line 147, specificity 0,2,0) outranks `body .pg-card`. Change: `body .view .pg-card { border-color: var(--gold2); }` in the same `prefers-contrast: more` rule. Measured: `rgb(248, 223, 156)` with the preference on; default `rgba(218, 178, 98, 0.36)` unchanged.
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0.
+- Items 1, 3 and 5: item 1 no features reply; item 3 (forced-colors focus on tiles) carried; item 5 runs before the push.
+- Next: item 3 (the forced-colors focus outline on a tile at 390 px).

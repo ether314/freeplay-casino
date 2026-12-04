@@ -1296,4 +1296,4 @@ body .filter:active { transform: translateY(2px); }
 @media (prefers-reduced-motion: reduce) { .bw-rays, .bw-glow { animation: none !important; } }
 
 /* UI-V380-1: with prefers-contrast: more, the category chips get a solid gold edge and the tile blurbs a brighter text; the default look is unchanged */
-@media (prefers-contrast: more) { body .filter, body .btn-ghost, body .pill { border-color: var(--gold2); } body .tile-blurb { color: #fff6e4; } }
+@media (prefers-contrast: more) { body .filter, body .btn-ghost, body .pill { border-color: var(--gold2); } body .view .pg-card { border-color: var(--gold2); } body .tile-blurb { color: #fff6e4; } }
