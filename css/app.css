@@ -1205,3 +1205,6 @@ body:has(> .modal-backdrop) { overflow: hidden; }
 /* UI-L201-1: the dice scale's middle label ("50") sat about 8 px left of the track's midpoint at 320 px, because the three labels were spaced evenly between their own edges. The middle label is now centred on 50% of the track; "0" and "100" keep their ends. */
 body .dice-scale { position: relative; }
 body .dice-scale span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* UI-W88-1: a settings select keeps the 44 px tap height (it was 33 px in the Numbers dialog) */
+.setting select, .setting input { min-height: 44px; }
