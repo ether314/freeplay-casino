@@ -32925,3 +32925,13 @@ Queue, each with its files and check:
   4. Keyboard on keno, dice and roulette at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice,roulette`, exit 0.
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 459 (keno's bet dock sticky at 360 by 740).
+
+## Four-hundred-and-fifty-sixth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The search placeholder at 1280 px (carried from set 455): fits the desktop box, with the '(press /)' hint. Check: canvas measure of the placeholder against the input's available width at 1280 px: fits.
+  2. The lobby's Featured block at 1280 px keeps its title and blurb on the column width (no wrap to a third line). Check: `.featured-name` and `.featured-blurb` line counts at 1280 px: 1 and at most 2.
+  3. Game screens: the header's back link ('← Lobby') is a 44 px tap target at 390 px. Check: `tap-size.cjs --ids dice,roulette,slots --width 390` reports 0 under 44 px.
+  4. The progress card's two buttons keep equal heights at 1280 px as well as 390 px (set 440 measured the phone widths only). Check: `.pg-open` heights equal at 1280 px.
+  5. The lobby's `.filter` chips keep the same height on all rows at 1280 px. Check: every `.filter` box height equal (within 1 px) at 1280 px.
+- Next: set 457 takes Vision item 3 (the back link tap target).
