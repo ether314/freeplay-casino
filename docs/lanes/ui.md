@@ -27594,4 +27594,8 @@ Queue, each with its files and check:
 - Next: the 197th set's item 4 (the meta line's place in the heading, at 1280 by 800).
 - Item 4 PASS (320 by 568, query "dice"): the count line (538 to 559) sits below the filter bar (372 to 524); no overlap.
 - Next: seventy-eighth-set item 5 (headings at 320 by 568).
+- Item 5 PASS (320 by 568): headings clean on 284 routes, one title heading each.
+- Seventy-eighth set complete: items 1 to 5 pass.
+- Next: seventy-ninth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
