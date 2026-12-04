@@ -31127,4 +31127,12 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 99 FIXED (UI-V99-1, `css/app.css`): win banner `.bw-rays` (18 s spin) and `.bw-glow` were not covered by motion.css; a reduced-motion rule stops them. Check: rays `animation-name` none under reduce, spin without it. Shipped with changelog entry. Next: Vision 100.
 - 2026-12-04: Vision 100 PASS by the layout audit: the lobby at 320 has no sideways scroll in every audit run (the 320 width is the 200 percent zoom equivalent for a 640 CSS-px desktop; checked by audit). Vision 101 PASS: roulette dock text (10 items) not clipped at 125 percent text scale.
 - Open in set 312: 102 (dice message after a resize), 103 (main button text on six games). Next: Vision 102.
+- 2026-12-04: Set 312 closed: Vision 102 PASS (dice result line 'Rolled 8. You win ₿4.60!' unchanged after 390 to 1024 to 390). Vision 103 PASS (main buttons: Spin, Roll, Play, Bet, Start, SPIN).
+- Set 313 (Vision 104 to 108, new, from a fresh angle: a returning player's saved settings and a keyboard user on a large screen):
+  - Vision 104: the sound and motion toggles keep their state after a reload. Check: toggle the sound control, reload, and the control's `aria-pressed` or label reflects the saved state.
+  - Vision 105: the Paytable dialogs keep their scroll position when re-opened. Check: scroll a Paytable, close, reopen; `scrollTop` is 0 (a fresh open), not stale.
+  - Vision 106: the lobby's search or filter returns focus to the filter after a selection. Check: after choosing a filter, `document.activeElement` is the filter chip, not the body.
+  - Vision 107: on a 1920 by 1080 desktop, the lobby's tile grid shows at least four columns. Check: count the tile columns at 1920 by 1080 is four or more.
+  - Vision 108: the roulette Spin button has an accessible name that includes the bet total when a bet is placed. Check: after one chip, the Spin's `aria-label` or text includes the total, or the total is announced in the bet line.
+- Next: Vision 104.
 
