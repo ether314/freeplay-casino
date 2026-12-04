@@ -33688,3 +33688,40 @@ Queue, each with its files and check:
   4. Keyboard on the arcade routes at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 483 (keno's Play and pay rows at 390 by 844).
+- Set 479 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby taps at 320): 21 targets, 0 under 44 px. Pass.
+  - Item 2 (progress card overflow at 320): scrollWidth 286 equals clientWidth 286. Pass.
+  - Item 3 (Vault Rush at 390, `WIDTH=390 vaultrush-bonus.cjs`): exit 0; sideways 0 px; no element past the board's edges; coin values 38 to 39 px in 48 px coins at the default bet. Pass.
+  - Item 4 (top bar above the hero at 1024 by 768): top bar ends at 61 px, hero starts at 83 px. Pass.
+  - Item 5 (lobby audit at 320): exit 0 (run after the probes above; the first record line did not carry the exit, corrected here).
+- Set 479 is complete with no change. Next: write set 480's five Vision items and start the first.
+
+## Four-hundred-and-eightieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's tile titles are at least 13 px at 390 px (legibility). Check: a probe of the `.tile-title` font size at 390 px: min at or above 13 px.
+  2. The lobby's tile blurbs (`.tile-blurb`) are at least 13 px at 390 px. Check: a probe of `.tile-blurb` font size at 390 px: min at or above 13 px.
+  3. The lobby's `.featured-blurb` text is at least 13 px at 390 px. Check: a probe of `.featured-blurb` font size at 390 px at or above 13 px.
+  4. The Your numbers dialog's body text is at least 13 px at 390 px. Check: a probe of `.modal.wide p` font size at 390 px at or above 13 px.
+  5. Standing: `node tools/ui/small-text.cjs --below 11` exit 0 after set 480's changes. Check: exit 0.
+- Next: set 480 item 1 (tile titles at 390 px).
+## Four-hundred-and-eighty-sixth set (2026-12-04): closes set 483; all five pass; queues set 484
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): keno at 390 by 844, Play bottom 832 px (in view); pay rows 41 px each.
+- Item 2 PASS: `landscape-check.cjs --ids dice,keno` (phone sizes), 4 dialogs opened, Close in reach in all 4, 0 sideways, 0 main actions below the viewport.
+- Item 3 PASS: `focus-return.cjs --width 390 --ids catch,dig,echo`, 3 dialogs, focus returned each time.
+- Item 4 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 484, five items, each with its check:
+  1. Arcade routes at 390 by 844: the first action's bottom (for routes with a main button). Check: `node tools/ui/fold-check.cjs`, arcade routes absent from its FOLD lines.
+  2. Arcade stat boxes at 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 390`, exit 0 (standing).
+  3. Arcade routes' contrast at 390 px. Check: `node tools/ui/audit.cjs contrast --ids catch,dig,echo`, exit 0 (standing).
+  4. Lobby filter tabs at 390 px: each tab 44 px or taller. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby`, exit 0 (standing).
+  5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
+- Next: item 1 of set 484 (arcade fold at 390 by 844).
+- Set 480 results (2026-12-04, usage: weekly and five-hour figures not visible; no css or js change so far):
+  - Item 1 (tile titles at 390 px, at least 13 px): smallest 17 px. Pass.
+  - Item 2 (tile blurbs at 390 px, at least 13 px): smallest 14 px. Pass.
+  - Item 3 (featured blurb at 390 px, at least 13 px): 13 px. Pass at the floor.
+  - Items 4 and 5: next (the Your numbers body text, then small-text exit 0).
