@@ -34575,3 +34575,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 545 results: item 1 PASS by screenshot at 390 by 844: after a deal the DEALER and YOU pills sit above the felt and do not overlap the cards (the YOU label is `.hand-label` in blackjack.js, not a separate tag). A DOM probe of `.cards` found it empty at 3.5 s, so the screenshot is the evidence. Item 2 NOT RUN: the crash multiplier at 10 times or more cannot be forced from a probe; to be checked by a seeded or manual run, or dropped. Item 3 PASS: at 1280 by 800 the section underline (`::after`) is 96 px against a 310 px title. Item 4 PASS: keno at 1280 by 800: all 80 cells measure 31.1 px (spread 0). Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
 - Next: set 547 (Vision pass 3, five new items) is written at the start of the next pass.
+
+
+## Five-hundred-and-forty-seventh set (2026-12-04): Vision pass 3 written; queues set 547 (five items, each with its check, start item 1 next)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 547:
+  1. Crash at 390 by 844 after a Start: the multiplier readout's box is inside the stage box at round start; check: a probe reads the readout box inside the stage box (no overflow) before any cash-out.
+  2. Mines at 1280 by 800: the grid cells are square (width equal to height within 1 px) on a desktop board; check: a probe reads cell width and height and the spread is 1 px or less.
+  3. Lobby at 390 by 844: the hero's dashed frame (`.hero-card::before`) keeps an 8 px inset from the card edge; check: getComputedStyle inset is 8px and the frame is inside the card box.
+  4. Dice at 1280 by 800: the Roll button is the only primary button in its panel; check: a probe counts `.btn-primary` inside `.dice-panel` and `.bj-panel` on the screen, expecting 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 547 (crash readout inside the stage at 390).
