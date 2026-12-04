@@ -27389,3 +27389,13 @@ Queue, each with its files and check:
   4. Dice at 390 px: the stat tiles' text is 11 px or more (`small-text.cjs --below 11 --ids dice`).
   5. Lobby at 390 px: the hero's italic copy is 16 px or more (probe the hero paragraph's computed font-size).
 - Next: Vision item 1 (lobby filter tabs at 320 px).
+
+## Hundred-and-eighty-seventh set (2026-12-04): the 186th set's five Vision items all pass
+- Vision 1, lobby filter tabs at 320 px: each of the five tabs is one line with no horizontal overflow. Pass.
+- Vision 2, wheel and status line at 1280 by 800: the status line's bottom is at 437 px and the wheel's stage ends at 406 px, both inside 800. Pass.
+- Vision 3, roulette chips at 1280 px: four chips on one row. Pass.
+- Vision 4, dice stat text at 390 px: no visible stat text below 11 px. Pass.
+- Vision 5, hero copy at 390 px: 20 px. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: the layout and name checks now pass across every route and width the lane has named. The lane has no open concrete item and no unwithdrawn Vision item.
+- Next: write five Vision items of a kind the lane has not yet checked (for example, the audio and haptic cues on the wheel's result, which belong to the feel lane, so a request only; or the contrast of the grey secondary text on the progress page at 320 px).
