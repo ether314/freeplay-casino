@@ -35503,3 +35503,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Roulette bet dock at 390 by 844: the dock's Spin button is inside the viewport when the dock is sticky after a scroll; check: a probe scrolls the page 300 px and reads the Spin button's bottom at or above 844.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after each of items 1 to 4.
 - Next: item 1 of set 542 (mines header overlap probe at 390).
+
+
+## Five-hundred-and-forty-third set (2026-12-04): closes set 542 items 1 and 2; items 3 to 5 stay queued
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 542 results: item 1 PASS: mines at 390 by 844: the header's three leaf boxes ("← Lobby", "Mines", "Reveal safe cells · 96% return") do not overlap. Item 2 PASS: lobby search at 1280 by 800 with a 30-character query: the input is 306 px wide and its text scrolls inside it (scroll width 311); there is no clear button in this build, so nothing can collide with the text. No css or js change this set.
+- Queue (set 542 items 3 to 5, in order):
+  3. Keno header at 390 by 844: the "102% return" line does not split mid-phrase across more than two lines; check: a probe reads its line count and text.
+  4. Roulette bet dock after a 300 px scroll at 390 by 844: the Spin button's bottom is at or above 844; check: a probe reads it.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 3 of set 542 (keno header line count at 390).
