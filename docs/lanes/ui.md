@@ -33459,6 +33459,16 @@ Queue, each with its files and check:
   - Item 5 (audit on dice and lobby at 1024 and 1280): clean, exit 0. Pass.
 - Set 471 is complete with no change. Next: write set 472's five Vision items and start the first.
 
+## Four-hundred-and-seventy-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Roulette's Spin button is above 768 px at 1024 by 768 (the desktop short window). Check: a probe of the Spin bottom at 1024 by 768 at or above 768 px.
+  2. Keno's bet row is above 768 px at 1024 by 768. Check: a probe of the `.bet-line` bottom at 1024 by 768 at or above 768 px.
+  3. The lobby's filter chips at 390 px keep 44 px tap height (the phone rule, set 471 item 2). Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` reports 0 under 44 px.
+  4. The Featured card has no text clipped at 320 px. Check: a probe that the `.featured-name` and `.featured-blurb` scrollHeight equals clientHeight at 320 px.
+  5. Standing: `node tools/ui/audit.cjs --ids roulette,keno --widths 1024` exit 0 after set 472's changes. Check: that command exits 0.
+- Next: set 472 item 1 (Roulette's Spin above 768 px at 1024 by 768).
+
 ## Four-hundred-and-eightieth set (2026-12-04): closes set 477; all five pass; queues set 478
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS (measured): at 320 by 568, keno's page is 1849 px tall; after scrolling 1000 px, Play is at 527 to 580 px (its top in view, its bottom 12 px below the viewport). Scrolling 1100 to 1200 px brings the whole button into view.
