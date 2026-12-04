@@ -29140,3 +29140,18 @@ Queue, each with its files and check:
 - Vision 10 (new): the lobby filter change announces its count once. Check: switching a filter produces one polite change to `#search-count`, with the tab count unchanged.
 - Next: Vision 6 (slots reel announcements).
 
+
+## Two-hundred-and-sixty-first set (2026-12-04): queue items 2 to 5 pass; item 1 closed with no action
+- Item 1 (measure the coin text boxes): closed with no action. The coin values already fit at every tier at 320, 390 and 1280 px (no overflow), so the 81% reading was my own threshold, not a defect.
+- Item 2, `WIDTH=320 node tools/playtest/vaultrush-bonus.cjs`: exit 0; board shown after 37 spins; every coin value at 28 of 37 px (76%); nothing overflows. Pass.
+- Item 3, `audit.cjs --ids lobby --widths 390`: exit 0, clean. Pass.
+- Item 4, `audit.cjs keyboard --ids keno`: exit 0, clean. Pass.
+- Item 5, `audit.cjs contrast --ids wheel --widths 1280`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Lobby layout at 1280 after the revert: `audit.cjs --ids lobby --widths 1280` exits 0.
+  2. Vault Rush route keyboard focus: `audit.cjs keyboard --ids vaultrush` exits 0.
+  3. Progress page text widows at 1280: `text-widows.cjs --widths 1280` exits 0.
+  4. Arcade keyboard focus: `audit.cjs keyboard --ids arcade` exits 0.
+  5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
+- Next: item 1 (lobby layout at 1280).
