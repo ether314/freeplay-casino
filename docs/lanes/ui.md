@@ -32500,3 +32500,19 @@ Queue, each with its files and check:
   4. Roulette at 390 px: the bet dock is above the fold with the Spin button. Check: `node tools/ui/fold-check.cjs` lists no roulette.
   5. Standing: small text on keno and dice at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,dice`, exit 0.
 - Next: item 1 of set 443 (lobby filter tabs at 390 px).
+
+## Four-hundred-and-forty-sixth set (2026-12-04): closes set 443; all five pass; queues set 444
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `tap-size.cjs --width 390 --ids lobby`, 23 targets, 0 under 44 px. The tool now counts the lobby search's clear button too (1 checked, at 44 px or taller).
+- Item 2 PASS: the search clear rule, css/app.css:967, is 44 by 44 px; the measured clear button in item 1 agrees.
+- Item 3 PASS: dice readout at 390 px: three `.dice-stat` boxes (115 px each), 0 overflows, no sideways scroll. Keno pay table 88 px tall, no sideways scroll.
+- Item 4 PASS: `fold-check.cjs` lists no roulette fold at 390 by 844.
+- Item 5 PASS: `small-text.cjs --below 11 --ids keno,dice`, 0 text elements under 11 px.
+- No css or js change this set.
+- Queue for set 444, five items, each with its check:
+  1. Tap sizes on the lobby at 320 px, now that the tool counts the search clear. Check: `node tools/ui/tap-size.cjs --width 320 --ids lobby`, exit 0.
+  2. Fold check on the merged main at 320 by 568 for the lobby and the play screens: recorded numbers only. Check: `node tools/ui/fold-check.cjs --width 320 --height 568 | tail -1` written to the notes.
+  3. Arcade stat boxes at 533 px. Check: `node tools/ui/arcade-hud.cjs --widths 533`, exit 0.
+  4. Dialog widows at 533 px for the paytables. Check: `node tools/ui/dialog-widows.cjs`, exit 0 (standing).
+  5. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
+- Next: item 1 of set 444 (lobby tap sizes at 320 px).
