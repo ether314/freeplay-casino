@@ -27050,3 +27050,16 @@ Queue, each with its files and check:
   4. Focus return after closing "Your numbers" on the wheel at 390 px (`focus-return.cjs`, then a manual check that focus lands on the Your numbers button).
   5. Reduced motion on the wheel: with `prefers-reduced-motion: reduce`, the spin animation duration is cut or removed (probe the svg's computed `transition` or animation on spin).
 - Next: Vision item 1 (roulette keyboard walk).
+
+## Fifty-ninth set (2026-12-04): filter counts against the tiles
+1. PASS: each lobby filter tab's count (All games 280, Slots 20, Table games 115, Player-favored 127, Free play 18) equals the number of tiles shown after clicking it, at 390 by 844.
+
+## Vision (written 2026-12-04: the list was empty; each item names its check)
+1. The lobby "Search 280 games" field: its count changes with the typed search? Check: type "dice" and count the visible tiles against the field's own result count, at 390 by 844.
+2. The arcade stat boxes at 320 by 568: their values share a top within 2 px (`stat-align` already covers them at 320 by 568). Check: the arcade route's rows named in the check, exit 0.
+3. The lobby "Jump to the games" button: it scrolls to the first tile, not to the filter tabs. Check: after the click, the first visible tile's top is within the viewport at 390 by 844.
+4. Each game's "← Lobby" link returns to the lobby with the filter the player last used. Check: set "Slots", open a slot game, press "← Lobby", and read the active tab (expect "Slots").
+5. The lobby's "Your numbers" header button opens the same dialog on every route. Check: `focus-return` already opens it on every route (297 dialogs); record the count as the check.
+
+## Next
+- Vision item 4 (the lobby filter kept after "← Lobby"): run its check first.
