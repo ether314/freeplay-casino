@@ -31295,3 +31295,12 @@ Queue, each with its files and check:
   4. The lobby's `.tile-play` pill under `prefers-contrast: more`: the brass fill and dark text unchanged (no regression). Check: the colour pair recorded with and without the preference.
   5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before each css push.
 - Next: item 2 (the header icon button's tap size at 390 px).
+
+## Three-hundred-and-eighty-sixth set (2026-12-04): header icon taps 44 px; hero frame decorative; ENTER unchanged under more contrast
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the header icon buttons at 390 px: "Sound" 44 by 44 px, "Music, effects and volume" 44 by 44 px, "Your numbers" 358 by 44 px. Pass; no change.
+- Item 3, the `.featured` hero frame: `rgba(247, 201, 72, 0.25)` at 1 px. It is a decorative frame around the heading and copy, which carry the text; WCAG 1.4.11 covers controls and the graphics needed to understand content, so the frame is exempt. Not changed; recorded as a decision.
+- Item 4, the ENTER pill under "more contrast": text `rgb(43, 23, 0)` and the same brass gradient in both modes (no regression). Pass.
+- Items 1 and 5: item 1 no features reply; item 5 runs before each css push (no css change this set).
+- Next queue: set 387, to be written from the lane goal in the next set.
+- Next: the set 387 queue (features reply check first).
