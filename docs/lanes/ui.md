@@ -28346,3 +28346,10 @@ Queue, each with its files and check:
   4. `node tools/ui/name-check.cjs` already passed in set 231; instead run `node tools/ui/focus-return.cjs --widths 320` if the tool takes a width, or record that it does not.
   5. `node tools/ui/contrast`: `node tools/ui/audit.cjs contrast --ids dice,wheel --widths 390 --report <scratchpad>/c.txt` exits 0 (the dice and wheel have had no contrast check since their colour changes).
 - Next: Vision item 1 (`picture-gap.cjs --min 10`).
+
+## Two-hundred-and-thirty-third set (2026-12-04): queue items 1 and 2
+- Item 1, `tools/ui/picture-gap.cjs --min 10`: exit 0. 101 of 283 routes have a picture; closer than 10 px: 0. Pass.
+- Item 2, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: exit 1 by its own count. Sideways scroll 0; dialogs opened 6, Close out of reach 0. Main action below the viewport: 2 (dice Roll at 667 by 375 px and 844 by 390 px). Lobby first tile below the viewport in landscape at both sizes (a hero-first layout). Both are recorded height limits (the landscape note in the lane README): a phone held sideways is short, and the hero and Roll button sit below the fold by design. Not fixed; no sideways scroll or unreachable Close.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 3 (`node tools/ui/arcade-hud.cjs --widths 390`).
+
