@@ -1,3 +1,7 @@
+## Art lane: the reel's light bar downloads less on a small phone
+
+On a phone under 600 px at 1x (a standard screen), the reel's light bar is 6 KB smaller to download: 5 KB, was 11 KB. It reads 45 dB against its master at the drawn size, where the bigger copy read 47. 2x and 3x phones and the wider screens are unchanged.
+
 ## Art lane: the phone stage's backdrop is sharper at 1x
 
 On a phone at 1x (a standard screen, not a retina one), the Gem Rush stage's backdrop reads 42 dB against its master at the drawn size, up from 39.5. The picture is about 30 KB larger, and only 1x phones download it; 2x and 3x phones are unchanged.

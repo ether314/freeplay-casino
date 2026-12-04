@@ -293,6 +293,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); }
 @media (min-width: 901px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 @media (min-width: 601px) and (max-width: 900px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
+/* under 600 px the 1x bar draws 257 to 284 device px, so it takes the 384 copy (art lane, queue 407 item 1); 2x and 3x keep the 640 and the master */
+@media (max-width: 600px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-384.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 .machine-gem-rush .reels { position: relative; }
 .machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--lightbar-set) center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }
 
