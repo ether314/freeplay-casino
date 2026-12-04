@@ -15,7 +15,7 @@
 .wheel-pointer { position: absolute; left: 50%; top: -8px; width: 0; height: 0; transform: translateX(-50%); border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--gold2); filter: drop-shadow(0 3px 0 #8a5200); z-index: 2; }
 .wheel-table { width: min(520px, 100%); border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .wheel-table th, .wheel-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); }
-.wheel-table th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.wheel-table th { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .wheel-table td:last-child, .wheel-table th:last-child { text-align: right; }
 /* K3 (UI lane): on a desktop screen 921 px high and taller the wheel's table headers are not zoomed, so the 11 px header draws at 11 px; 13 px reads at the floor */
 @media (min-width: 901px) and (min-height: 921px) { .wheel-table th { font-size: 13px; } }

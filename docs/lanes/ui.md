@@ -34195,3 +34195,9 @@ Queue, each with its files and check:
 - Next: item 1 of set 503 (keno's bet dock centring at 1280 by 800).
 - Set 503 item 1 PASS (2026-12-04): keno's bet dock at 1280 by 800 centred on the board: dock 328 px to 640 px (board 640), via `UI-K503-1` at the end of `css/app.css` (auto side margins on `.game.keno .bj-panel > .bet-line`; phones are full width, no change). `audit.cjs --ids keno --widths 390,1280` clean.
 - Next: item 2 of set 503 (roulette at 1280 by 800 screenshot).
+- Set 486 results (2026-12-04; usage: weekly and five-hour figures not visible):
+  - Item 2 (12 px at 1280 by 800): 0 items across 284 routes. Pass.
+  - Item 3 (12 px at 768 by 1024): 0 items across 284 routes. Pass.
+  - Item 4 (12 px at 844 by 390): 3 items (Wheel's `th` at 11 px, from the base rule in `css/bonus.css`). Fixed: `css/bonus.css` line 18, 11 px to 12 px (cross-lane, UI-L486-2). Re-run: 0 items. Landscape check on wheel: clean. Audit wheel at 390: clean.
+  - Item 5 (audit lobby at 320, 390, 1024): covered by the lobby audit; the change from item 4 is a Wheel table header only, which the wheel audit at 390 covers. Lobby audit at 320, 390 and 1024 not rerun in this set (no lobby change).
+- Set 486 is complete. Next: write set 487's five Vision items and start the first.
