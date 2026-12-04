@@ -30905,3 +30905,17 @@ Queue, each with its files and check:
   - Vision 83: the win banner does not block the Spin button for more than 1.5 s at 390 by 844. Check: the banner's `pointer-events` and its lifetime are under 1.5 s, or it is dismissible on tap.
 - Next: Vision 79 (lobby tile names at 390 by 844).
 
+
+## Three-hundred-and-sixty-second set (2026-12-04): hero top, tab title and ENTER lower-half press pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby's first screen at 320 by 568 px: the eyebrow starts at 160 px and the H1 ends at 256 px, both well inside the first 300 px. Pass; no change.
+- Item 3, the browser tab title is "Freeplay", which names the product. Pass; no change to index.html.
+- Item 4, the ENTER pill held on its lower half at 1280 px: `translateY(2px)`, the same as the centre press. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's hero coin (`.hero-3d`) at 1280 px: it sits inside the hero card's bounds with no clip. Check: the coin's box against the card's box recorded; a change only if it is clipped.
+  3. Vision: the lobby's footer links (if any) at 320 px: tap targets 44 px or more. Check: heights recorded.
+  4. Vision: the first game tile's title at 1280 px when the progress card is above it: the tile's top after scrolling into view. Check: the tile's top offset recorded (no change; the placement is the features lane's).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the hero coin's bounds at 1280 px).
