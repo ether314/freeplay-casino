@@ -26159,3 +26159,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Game screens' header return text at 390 px: `node tools/ui/return-text.cjs` exits 0 (check: exit 0).
   5. Paytable dialog at 320 px: the Close button is 44 px or more tall (probe the dialog's buttons; check: height 44 or more).
 - Next: the hundred-and-twenty-seventh set, Vision item 1 (Play money title one line at 320 px).
+
+## Hundred-and-twenty-seventh set (2026-12-04): Vision items 1 to 5 checked: all pass, no change
+- Play money title at 320 px: "Play money", 1 line.
+- Arcade stat boxes at 390 px: `node tools/ui/arcade-hud.cjs --widths 390` exits 0 on 9 arcade routes.
+- Header return text: `node tools/ui/return-text.cjs` exits 0; 283 routes, 242 with a header return, 0 mismatches.
+- Paytable dialog at 320 px (gem3d): Close 95 by 46.
+- Decision: no changes; all five were checks.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Lobby tiles at 390 px: every tile's PLAY label is one line (Range count per tile; check: all 1).
+  2. Game screens at 390 px: the main action button is fully in view at 844 px height (`node tools/ui/fold-check.cjs`; check: no game listed as below the fold).
+  3. Progress page at 320 px: no sideways scroll (`node tools/ui/audit.cjs --ids progress --widths 320`; check: exit 0).
+  4. Lobby hero at 1280 px: the tiles' grid stays three columns (Range or getComputedStyle count; check: 3 columns).
+  5. Dialog focus at 320 px: focus returns to the opener after Escape (`node tools/ui/focus-return.cjs --ids dice,progress --width 320`; check: exit 0).
+- Next: the hundred-and-twenty-eighth set, Vision item 1 (lobby tile PLAY labels one line at 390 px).
