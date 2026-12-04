@@ -31965,3 +31965,11 @@ Queue, each with its files and check:
 - `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs; 0 one-word last lines. Pass.
 - Features reply on the progress card: none. No css or js change this set.
 - Status (unchanged): the ui lane's checks stay green; its open levers sit in the features and games lanes' files, logged in cross-lane.md.
+- Queue for set 422, five items, each with its check:
+  1. Roulette: the Repeat last button is disabled until a round has been played. Check: disabled at load, enabled after one spin.
+  2. Keno: Quick pick is disabled while the draw runs. Check: `disabled` true during a draw, false after.
+  3. Dice: the ½ and 2× buttons are disabled while rolling. Check: both disabled during a roll.
+  4. Mines: the mine-count buttons are disabled during a live round. Check: all three `.dice-mode` buttons disabled after Start.
+  5. Keno: the bet chips are disabled while the draw runs. Check: each `.chip` disabled during a draw.
+- Next: item 1 of set 422 (roulette Repeat last).
+
