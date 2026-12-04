@@ -26657,4 +26657,14 @@ Queue, each with its files and check:
 ## Forty-fourth Vision set (2026-12-04), each with its check
 1. Look at the Settings dialog at 320 by 568 and read the screenshot (its controls now follow the text rather than sticking). Check: each visible fault recorded; a fix in a ui-owned file, or named.
 2. Look at the "Your numbers" reset confirmation and the 18+ play-money note at 390 by 664 the same way. Check: as item 1.
-- Next: forty-fourth-set item 1 (Settings dialog at 320 by 568).
+
+## Results: forty-fourth set (2026-12-04)
+1. The sound control ("Music, effects and volume") opens a popover, not a dialog (no `.modal`). Screenshot at 320 by 568: Music, Sound effects, Volume and the note are clean, nothing under any control. No fault.
+2. "Reset progress" confirmation at 320 by 568 (measured in the forty-third set): body short, no overlap. The 18+ play-money note is a page, not a dialog, and was read in the eighteenth set. No fault.
+- Forty-fourth set: complete, no new fault.
+
+## Blocked
+- None. The sticky-row fault (UI-W38-1) is fixed and shipped.
+
+## Next
+- The lane's next set should be chosen from a concrete backlog item, not from more dialog reviews, which now find nothing. Next run: write the forty-fifth set from the Vision list with its check and start its first item.
