@@ -1,3 +1,7 @@
+## UI lane: the wheel's "Pays on your stake" header ends on two words
+
+On a phone the wheel's "Pays on your stake" header left "stake" alone on its second line at 360 px. The header now balances its two lines. The words are unchanged. Checked: the layout audit on the wheel at 320, 390 and 1280 px is clean.
+
 ## UI lane: the dice stat labels end on two words
 
 On a phone, "PAYOUT ON WIN" and "PROFIT ON WIN" left "WIN" alone on the second line at 360 and 390 px. The labels now balance their two lines, so each second line reads "ON WIN". The words and size are unchanged. Checked: the layout audit on dice at 320, 390 and 1280 px is clean.
