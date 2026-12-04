@@ -1,3 +1,7 @@
+## UI lane: the progress page's section headings sit under its title
+
+The progress page's sections (challenges, achievements, games, arcade bests, chip history, settings) are second-level headings under the page title, so a screen reader hears the outline without a skipped level. They look the same.
+
 ## UI lane: the lobby's Play buttons are 44 px tall on a phone held sideways
 
 On a phone held sideways (844 by 390 px), every tile's Play button was 42 px tall, two pixels under the 44 px tap target. They are 44 px tall now. Portrait phones are unchanged.

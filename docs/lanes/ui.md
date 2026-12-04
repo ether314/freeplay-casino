@@ -23932,3 +23932,32 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Keyboard audit at 390 px (portrait, after the landscape CSS): KEYBOARD clean across 281 screens. Exit 0. Pass; the landscape rules do not reach portrait.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
+## UI-W427 results (2026-12-04)
+- 1. Progress H1 at 390 px: no screenshot taken; instead the computed styles of the six section headings were measured before and after (font size, weight, line height, margin, colour, top offset). All identical. Pass (recorded as a measurement, not a picture).
+- 2. Skipped level: decided to fix. The six section headings (`.pg-h3`) are now H2 under the page H1, and `css/minigames.css` pins `.pg-h3` to `font-size: 1.17em`, which is the browser's default h3 size, so the look does not move. Rejected: keeping H3 and recording it, since a skipped level is a heading-order fault that screen readers announce.
+- 3. Settings "region": decided no change. The settings block is plain siblings in the page section, not its own section. A `section` with no name exposes no region landmark, so naming it would add a landmark rather than fix a fault.
+- 4. One H1 per route: lobby and progress pass (count 1 each).
+- 5. One H1 per game screen: dice, roulette and slots each have one H1.
+- Cross-lane: `js/features/progress.js` (six `h3` to `h2`) and `css/minigames.css` (`.pg-h3` font size), logged in `docs/lanes/cross-lane.md`.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
+
+## UI-W383 results (2026-12-04): fifth Vision set, items 1 to 3 and 5
+- Item 1, Paytable Close buttons at 844 by 390 (slots, vaultrush, gem3d): Close at 297 to 343 px, dialog 20 to 371 px, inside the 390 px viewport. Pass.
+- Item 2, text-contrast.cjs gained `--height` (default 844; shared tooling, UI lane). At 844 by 390: lobby filter pills lowest 9.44:1, tile titles lowest 13.51:1. Both exit 0. Pass.
+- Item 3, small text at 844 by 390 (`small-text.cjs --below 11`): 0 text elements under 11 px on the lobby. The tile badges are 11 px exactly, so they are not under the limit. Pass.
+- Item 5, summary of this run's UI changes, each with its width and its figure:
+  - Filter pills on one line at 320 px (11.5 px label, 44 px tall pills): UI-W347-1, CHANGELOG entry.
+  - First tile higher on a phone held sideways: 677 to 651 px (UI-W375-3), then the pill row (UI-W378-4) takes it to 562 px, CHANGELOG entries.
+  - Play buttons 44 px tall on a phone held sideways (were 42 px on all 280): UI-W380-5, CHANGELOG entry.
+  - Result-line contrast, the lobby filters and titles all pass at 844 by 390 (UI-W381, UI-W383).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifth set is done. The next run writes a sixth set from the lane goal before starting.
+
+## Vision items written from the lane goal (sixth set, 2026-12-04), each with its check
+1. Mines and crash result lines at 844 by 390 (`result-contrast.cjs --ids mines,crash --width 844 --height 390 --tries 16`). Check: both exit 0, recorded with the lowest figure.
+2. Keno and horses result lines at 844 by 390 (`--ids keno,horses`, same flags). Check: both exit 0, recorded.
+3. Result-line overlap at a small portrait phone, 320 by 568 (`result-overlap.cjs --width 320 --height 568`). Check: exit 0, recorded with the count of games.
+4. Lobby tile captions in hover at 844 by 390 with the sweep allowed to finish (`text-contrast.cjs --route lobby --width 844 --height 390 --hover --hover-wait 1500 --sel ".tile-blurb"`, in the background). Check: lowest at least 4.5:1, recorded.
+5. The landscape rules' focus rings: the keyboard audit at 844 by 390 (done in UI-W379-2) also checks that the focus outline is visible on the landscape-only pill row. Check: a recorded focus-ring probe on one pill at 844 by 390 with a Tab press, showing a visible outline.
+- Next: sixth-set item 3 (result-overlap at 320 by 568).
