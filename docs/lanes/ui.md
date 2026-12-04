@@ -34895,3 +34895,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/audit.cjs --ids keno,crash,slots --widths 320` exit 0.
 5. Any defect from items 1 and 2 becomes set 526; a clean pass ends this set with no code change.
 - Next: set 525 item 1 (read Keno at 320 by 568).
+
+### Set 525 results (2026-12-04)
+- Item 1, read Keno at 320 by 568 (`keno-525-320x568.png`): title, return line, pick count and the 5-column board in view. One defect: the lamp at the top-right of the board (over column 5) sits on the board's edge and is cut off. This is the keno lamp row the art lane parked (cross-lane.md); recorded, not changed here.
+- Item 2, read Crash at 320 by 568 (`crash-525-320x568.png`): graph, multiplier, auto cash-out row and the chip row in view. No defect found.
+- Item 3, `tap-size.cjs --ids keno,crash,slots --width 320`: 112 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `audit.cjs --ids keno,crash,slots --widths 320`: clean, exit 0. Pass.
+- Item 5: the Keno lamp is the only defect, and it belongs to the art lane's parked item, so set 526 is not started from this set. No code change.
+- Next: nothing unblocked in set 525. Vision: write set 526 from the Keno lamp only if the art lane's parked item is released; otherwise write new items from the lane goal before the next run.
