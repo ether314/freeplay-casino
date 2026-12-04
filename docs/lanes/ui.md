@@ -33267,3 +33267,14 @@ Queue, each with its files and check:
   - Item 4 (ENTER pill on the longest-name tile at 390): 44 px on a 25-character name. Pass.
   - Item 5 (audit on dice, roulette, keno at 320 and 390): clean, exit 0. Pass.
 - Set 467 is complete with no change. Next: the Vision list is empty; write set 468's five Vision items and start the first.
+
+## Four-hundred-and-sixty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 468 item 0 done: `small-text.cjs --below 11` exit 0, 0 text elements under 11 px at 390 px. Pass.
+- Vision list (new, five items):
+  1. The lobby's keyboard order reaches every tile's ENTER pill in turn at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby` exit 0.
+  2. Dice's contrast at 390 px with the default contrast setting. Check: `node tools/ui/audit.cjs contrast --ids dice --widths 390` exit 0 (run in the background, one wait for exit).
+  3. Roulette's contrast at 1280 px. Check: `node tools/ui/audit.cjs contrast --ids roulette --widths 1280` exit 0.
+  4. Roulette at 844 by 390 (landscape phone): the Spin button is reachable. Check: `node tools/ui/landscape-check.cjs --ids roulette` exit 0.
+  5. Standing: `node tools/ui/dialog-widows.cjs` exit 0 after set 468's changes. Check: that command exits 0.
+- Next: set 468 item 1 (lobby keyboard order at 1280 px).
