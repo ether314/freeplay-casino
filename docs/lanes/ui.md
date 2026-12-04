@@ -25031,3 +25031,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-eighth set: complete. Items 1 (decided, UI-W431), 2 and 3 (UI-W432), 4 and 5 (here): all pass or decided, no fix needed.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-ninth set (five measures not taken yet) and start its first item.
+
+## Twenty-ninth Vision set (2026-12-04): measures not taken yet
+1. "Today's pick" pill against tile text at 320 by 568: pill 150 by 23 px inside the tile (right edge 291 of 304); 0 overlaps with the title, PLAY, best pill or badge. Pass. No change.
+2. Arcade page's first play button at 390 by 844 ("Play today's pick"): at 664 px, on screen. Pass. No change.
+3. Paytable text reaches its last paragraph by scrolling at 390 by 844 (14 routes): 14 of 14. Pass. No change.
+4. Desktop lobby last row at 1440 by 900: the grid's final row holds more than one tile (no lone tile orphaned at the end). Check: count tiles in the last row. Queued.
+5. Lobby footer or end-of-list text is reachable at 390 by 844 (the last tile's PLAY is on the page and the page ends after it, with no sideways scroll). Check: scroll to the bottom and read the last tile's PLAY bottom against the page height. Queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 4 and 5.
