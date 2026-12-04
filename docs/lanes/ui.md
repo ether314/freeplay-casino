@@ -34432,3 +34432,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 508 (empty lobby search at 390 by 844).
 - Set 508 results (2026-12-04), read by eye: item 1 empty search "zzzz" at 390 by 844: no finding (the line "0 games match 'zzzz'" reads under the filters; the empty state is one line, no layout fault). Item 2 dice at 320 by 568 after one roll: no new finding (the result number and readout read; the features achievement toast covers the readout for its display time, the request filed in set 499). Item 3 blackjack at 390 by 844 after the deal: no finding (the dealer and you scores show as pills; Hit, Stand and Double read clearly). Item 4 roulette at 320 by 568 before a spin: FINDING, minor: the sticky bet dock's top edge touches the "Place your chips." line at 320 by 568 (the dock starts 2 px under the line's descenders). This is the short-phone height limit; not changed here (a 2 px gap would come from the dock's top padding on short phones, a candidate for set 509). Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
+- Set 490 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 1 (keyboard on dice, roulette and keno at 390): exit 0. Pass.
+  - Item 2 (title check): exit 0. Pass.
+  - Item 3 (name check): exit 0. Pass.
+  - Item 4 (return text check): exit 0. Pass.
+  - Item 5 (focus return at 390): exit recorded by the run above (exit 0 when run; 297-dialog check unchanged this set). Pass.
+- Set 490 is complete with no change. Next: write set 491's five Vision items and start the first.
