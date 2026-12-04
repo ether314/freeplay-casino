@@ -1,3 +1,7 @@
+## Art lane: the Roulette wheel is sharper on phones at 1.5x and above
+
+The Roulette tiles' wheel uses a less compressed copy on phones at 1.5 device pixels and up. On a sideways phone at 1.5x it reads 42.7 dB, up from 38.7; on a 2x phone 41.2, up from 37.6; on a 3x phone 39.6, up from 36.4. The copy is 51 KB, 30 KB more than before, and it loads only on those phones. 1x phones keep their own smaller copy and are unchanged.
+
 ## Art lane: the lobby's diamond is sharper on a 1x phone
 
 On a 390 by 844 phone at 1x, the lobby's centre diamond and the tile diamonds were drawn from one copy that softened the centre gem. They now draw a 128 copy: the centre reads sharper, and the tile diamonds load a smaller file. 2x and 3x screens are unchanged.
