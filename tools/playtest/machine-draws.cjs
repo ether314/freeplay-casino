@@ -77,7 +77,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 REPO, WIN = sys.argv[1], sys.argv[2]
 spec = importlib.util.spec_from_file_location('wp', WIN); wp = importlib.util.module_from_spec(spec); spec.loader.exec_module(wp)
-cz_spec = importlib.util.spec_from_file_location('cz', os.path.join(REPO, 'tools', 'assets', 'stage-caustic-desktop.py')); cz = importlib.util.module_from_spec(cz_spec); cz_spec.loader.exec_module(cz)  # add_pools: the 1x backdrop's pools
+gp_spec = importlib.util.spec_from_file_location('gp', os.path.join(REPO, 'tools', 'assets', 'stage-gem-1x-pooled.py')); gp = importlib.util.module_from_spec(gp_spec); gp_spec.loader.exec_module(gp)  # truth(): the 1x picture's contact shadows and pools, before its encode
+truth_cache = {}
 def load_box(path, W, H, blur=0):
     im = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGBa').resize((W, H), Image.LANCZOS)
     if blur > 0:  # the element's CSS blur acts on premultiplied colour, as the browser blurs it, on the copy and its reference alike
@@ -118,7 +119,8 @@ for it in items:
     ref = png if os.path.exists(png) else master
     if not pooled and not os.path.exists(ref): out.append({'f': f, 'err': 'no reference (' + base + ')'}); continue
     bl = it.get('blur', 0)
-    ref_im = Image.fromarray(np.clip(cz.add_pools(np.asarray(Image.open(png).convert('RGBA')).astype(float), 1), 0, 255).astype(np.uint8), 'RGBA') if pooled else ref
+    if pooled and png not in truth_cache: truth_cache[png] = gp.truth(png, True)
+    ref_im = truth_cache[png] if pooled else ref
     v = wp.psnr(load_box(copy, W, H, bl), load_box(ref_im, W, H, bl))
     out.append({'f': f, 'box': [W, H], 'db': round(v, 2), 'ref': ('pooled ' + os.path.basename(png)) if pooled else os.path.basename(ref)})
 print(json.dumps(out))
