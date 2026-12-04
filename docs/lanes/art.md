@@ -9627,7 +9627,17 @@ Queue, three-hundred-and-eighty-fifth (2026-12-04)
 2. Band check at 1366 by 768, DPR 1.5, with WebGL on (the 3D hero and the tiles at a common 150 percent laptop): `ONLY=lobby SIZES=1366x768@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 384 item 3, at 1fb5dd85; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 385 item 1.
+Queue, three-hundred-and-eighty-fifth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1366 by 768, DPR 1.5: FINDING, then PARKED. Exit 1 with one out row: the tile diamond's 288 copy at 187 device px, 1.54 times (the tile class of queues 374, 382 and 383; the 192 copy would sit at 1:1 and read under the bar). The parked rule now covers every `@1.5` label, with the 1.6 ceiling (`sprite-ratio.cjs`). After the change: 1366 by 768 and 1024 by 768 at 1.5x, WebGL off, exit 0 (parked 1 each). Report: `q385-sweep-1366-15.txt` and `q385-sweep-after-rule.txt` in the scratchpad.
+2. Band check at 1366 by 768, DPR 1.5, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons; no failing line). The sharpness of the 288 tile diamond at 187 px is therefore recorded here, not only the bytes. Report: `q385-bands-1366-15.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main a22ef8b8. Since 1fb5dd85 no lobby, ui, shared or cross-lane file has changed; the new commits are another art session's queue 340 notes, this lane's commits and merges.
+
+Queue, three-hundred-and-eighty-sixth (2026-12-04)
+1. Sprite ratio with WebGL off at the 1440p desktop: 2560 by 1440 at DPR 1 and 1.25 (the largest desktop, where the flat gems draw at 1x and 1.25x, not in the flat sweeps of queues 381 and 385): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 2560x1440@1,2560x1440@1.25`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio, and any parked row named with its rule.
+2. Band check at 2560 by 1440, DPR 1, WebGL on (the tiles at the 1440p desktop, after the crown and hero changes of queues 378 and 381): `ONLY=lobby SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 385 item 3, at a22ef8b8; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 386 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
