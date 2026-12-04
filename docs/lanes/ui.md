@@ -25879,3 +25879,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The hovered tile (Gem Rush, top left) has a clearly brighter gold border and a lift shadow (computed box-shadow 0 14 px 34 px) against its neighbours' thinner darker gold borders. The hover state stands out. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundredth set, Vision item 5 (progress "Your numbers" card heading at 390 px: at least 18 px, last line not one word, `text-widows --widths 390`, exit 0).
+
+## Hundredth set (2026-12-04): Vision item 5 checked (progress card headings at 390 px); the batch is done
+- Text widows at 390 px: 1550 paragraphs and titles, 0 one-word last lines (exit 0). The progress card headings are in that count.
+- Progress card headings at 390 by 844: 18.72 px ("This week's challenges", "Achievements · 0 of 35", "Your games", "Arcade bests · 0 plays", "Chip history"), at or above the 18 px floor. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Batch note: the fifth Vision batch (ninety-sixth to hundredth sets) is checked. The next set is the hundred-and-first: a fresh review of the game dialogs at 390 by 844 px for copy and layout consistency, five new items written from it.
