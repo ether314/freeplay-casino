@@ -24493,3 +24493,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change. Fourteenth set items 1 to 3 done; items 4 and 5 not yet written up.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fourteenth-set item 4, the landscape Paytable dialogs at 844 by 390 (the 13 routes): Close in view, no element past the dialog. Check: the same loop as UI-W408 at 844 by 390.
+
+## UI-W410 result (2026-12-04): fourteenth Vision set, item 4 (Paytable at 844 by 390)
+- The 13 Paytable dialogs at 844 by 390: nothing crosses a dialog edge, every Close button is in view, and the page stays 844 px wide. Clean.
+- Decision: no change. Fourteenth set items 1 to 4 are done; item 5 is not yet written up.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourteenth-set item 5. Queue: the wheel dock at 844 by 390 (landscape), Spin in view and the bet row inside the dock. Check: a script like UI-W401's bet-row measurement at 844 by 390, plus `result-overlap.cjs --width 844 --height 390 --ids wheel`.
