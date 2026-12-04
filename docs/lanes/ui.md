@@ -31054,3 +31054,17 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 95 PASS: the game screens' back link (text '← Lobby') is visible at the top (top 139 px) at 320 by 568 on roulette, dice, keno, crash, mines, slots.
 - Open in set 311: 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 96.
 
+
+## Three-hundred-and-seventy-second set (2026-12-04): tile frame edge 5.5:1, NEW badge clear, search input 16 px at 320 px pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the tile's gold frame at 1280 px (sampled across the left edge of the second tile in the screenshot): frame `rgb(175, 128, 52)` against the page ground `rgb(14, 7, 9)`: about 5.5:1 by WCAG luminance, above the 3:1 for a non-text edge (1.4.11). Pass; no change.
+- Item 3, the NEW badge at 390 px: 13 px inside the tile's top edge, clear of the frame. Pass.
+- Item 4, the search input at 320 px: 16 px. Pass.
+- Item 1: no features reply on the progress card. Item 5 (audit and smoke): not run (no change in this set).
+- Queue closed for set 371. Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The `.filter` chip's keyboard focus at 1280 px: `:focus-visible` outline width (2 px or more) and colour recorded. Check: recorded; a change only if the outline is under 2 px or missing.
+  3. The `.no-match-clear` keyboard focus at 390 px: `:focus-visible` outline recorded. Check: recorded; a change only if missing.
+  4. The lobby's `.pg-open` buttons at 1280 px: the tap target is larger than 44 px in both directions. Check: the sizes recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before any push that changes css or js.
+- Next: item 2 (the category chip's keyboard focus at 1280 px).
