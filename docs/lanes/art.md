@@ -6416,7 +6416,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 202 px (1440 by 900, 2x) | 41.8 (was 40.4 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1; +14,600 B) |
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
-| `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
+| `crown-halo-64.webp` | 63 px (390 by 844, 1x) | 38.1 (re-measured 2026-12-04; was 39.0) | 2026-12-04 | under the bar, and the crown no longer draws it (queue 397 item 2, `be63a018`: the crown takes `crown-halo-128`, 51.0 dB at 63 px). The file is unused now and is kept |
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
 | `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
 | `crown-halo-192.webp` | 205 and 209 px (1280 by 720, 2x) | 40.0 and 39.4 | 2026-12-03 | keep (passes; 209 px is 0.4 dB above the bar, the closest crown copy in the table) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
@@ -9761,7 +9761,9 @@ Queue, three-hundred-and-ninety-seventh (2026-12-04)
 Queue, three-hundred-and-ninety-seventh, results (2026-12-04)
 1. The stale watch-list row is corrected: DONE. The Gem Rush tile's row now names `tile-gem-rush-192.webp` at 46.3 dB at 154 px (`win-psnr.py 154 tile-gem-rush-192.webp`). `grep` finds no live reference to `tile-gem-rush-160`; the only mention is the retirement comment in `tools/playtest/win-psnr.py`.
 
-Next: queue 397 item 2.
+2. The crown halo at 1x phones: DONE, a real miss fixed. At 390 by 844 at 1x the crown's win halo drew its 64 copy at 63 px, which reads 38.1 dB, under the 39 dB bar (`win-psnr.py 63 crown-halo-64.webp`; the watch row's 39.0 was measured before the master lookup changed). The 128 copy reads 51.0 at 63 px and 51.3 at 57 px. Change: cross-lane commit `be63a018` in `js/games/slots.js` (games lane, row in `cross-lane.md`): `WIN_128` gains `crown-halo`, and a new `NO_64` set leaves the crown off its 64 rung; the gem halos keep theirs. Probe: `IDS=slots W=390 H=844 DPR=1 TARGET=crown-halo tools/playtest/win-draws.cjs` drew `crown-halo-128.webp` at 57 px. The trade, stated: 1x phones take 20 KB where they took 7 KB, once per session; 2x phones at 114 px read 43.9 dB where the 288 read 52.5, at 20 KB against 80 KB, the range the gem halos already accept; desktops are unchanged (the 288 still serves 146 and 292 px). The 1x case is the bar; the 2x case is the bytes. Scratchpad `q397-crown-halo.txt`, `q397-win-draws-1x.txt`.
+
+Next: queue 397 item 3.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
