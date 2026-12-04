@@ -29752,3 +29752,9 @@ Queue, each with its files and check:
   5. Keyboard Tab order on dice at 1280: `audit.cjs keyboard --ids dice` (earlier clean; re-check after this set): queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 4 (the desktop footer), then item 5.
+- Set 300, queue of set 299 (items 4 and 5):
+  - Item 4, desktop footer at 1280 by 800: PASS. "For adults (18+). / Play money" is 13 px, centred and fully on screen. Note: the arcade section's last row holds one tile (Gem Pairs) centred in the middle column; the grid centres a short last row, and the layout reads as intended. Decision: keep.
+  - Item 5, keyboard Tab order on dice at 1280: PASS (`audit.cjs keyboard --ids dice`, 1 screen, clean).
+- Queue of set 299 closed: 5 of 5 pass. Nits decided: the game header is wider than the game column (kept, shared with the lobby width); the orphan tile on the last arcade row is centred (kept).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
