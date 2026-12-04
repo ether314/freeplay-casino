@@ -34987,6 +34987,18 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Lobby at 390 by 844: the tile titles keep their line count at 2 or fewer after a font scale change (zoom 1.25 emulated by a 1.25 device pixel ratio is not a font change; use CSS zoom); check: a probe with `document.documentElement.style.fontSize = '120%'` reads at most 2 title lines on the first 6 tiles.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 559 (topbar cover figure at 390).
+
+
+## Five-hundred-and-sixtieth set (2026-12-04): closes set 559; queues set 560 (Vision pass 16: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 559 results: item 1 MEASURED: the sticky topbar at 390 by 844 after a 200 px scroll is 117 px tall, 13.9 percent of the viewport. (A figure, not a pass or fail.) Item 2 INCONCLUSIVE: under touch emulation `(hover: hover)` is false, but a tap changed the keno cell's background from 0.06 to 0.14 alpha. The tap also selects the cell, so the change may be selection, not hover. Not counted. To settle it in set 560: compare the cell's background after a tap on an unselected cell with a tap-and-release that leaves the selection unchanged, or read the CSS rule for the cell's :hover. Item 3 PASS: mines at 390 by 844 with a round started: a pressed cell has transform matrix(1, 0, 0, 1, 0, -2): the designed 2 px press. (An earlier reading of "none" was before Start, when the cells are disabled.) Item 4 WEAK PASS: the first six lobby tiles have one title line each with the root font set to 120 percent; but the titles may not use the root font size, so this does not prove the 120 percent case. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 560, five items, each with its check (start item 1 next):
+  1. Keno cell hover on touch (set 559 item 2): read the `.kn-board` cell CSS rules for `:hover` and `:active`, and record which one changes the background. Check: the rule that changes the background is named, and if it is `:hover` without a `(hover: hover)` guard, guard it in css/app.css and re-probe under `hasTouch`.
+  2. Lobby title font-size (set 559 item 4): check that `.tile-title` uses a rem or em size, and measure the lines at a root font of 120 percent; if the title is in px, record that the test does not reach it.
+  3. Lobby at 390 by 844: the topbar cover figure (117 px) is recorded; no change. Check: none; the item closes by its record.
+  4. Arcade at 390 by 844: the first row's link is tappable at 44 px or more in height; check: a probe reads its height.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 560 (keno cell hover rules).
 ### Set 528 results (2026-12-04)
 - Item 1, measured (`wheel-527.cjs`, `ID=rouletteboost`): at 360 by 640 the Boost dock starts at 434, the wheel box at 287 to 487 (200 px), cover 26%. At 320 by 640 the Boost dock starts at 442, the wheel box at 337 to 537, cover 47%; the Boost hint wraps to two lines and pushes the wheel's top down to 337 (the base game's hint is one line, so its wheel top is 313). The base game's 320 by 640 cover is 35%.
 - Item 2, decision: a smaller wheel, for Boost only, in the same band (180 px). Rejected: a shorter Boost dock (the dock's rows are the bet line and the chips, both needed for play). Rejected: changing the Boost hint copy to one line (a copy change for one width).
