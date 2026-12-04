@@ -9642,4 +9642,9 @@ Queue, three-hundred-and-thirty-eighth (2026-12-04)
 Queue, three-hundred-and-thirty-eighth, results (2026-12-04)
 1. Band check at 1280 by 720, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 12 copies).
 2. Band check at 1920 by 1080, DPR 1.75: FOUND A MISS, FIXED. The lobby part failed: crown-192 at 203 device px read 37.4 dB (the sins and Paytable passed). The browser chose the 192 rung there. Change (cross-lane, ui lane's `js/lobby.js` line 32): the crown takes no 192 candidate, so its 256 copy draws at that size. Re-measured: crown-256 at 203 px 47.8 dB; at 187 px 49.4. Every lobby icon at 1920x1080 1.75 is now at or above 39 dB (7 raster). Watch: coin-192 at 191 px reads 40.4 dB (1.4 dB margin). Logged in `cross-lane.md` and `CHANGELOG.md`. Checks: `node --check js/lobby.js` ok; the lobby sweep at 1.75 (above); smoke: see the ship line.
-3. Band check at 2560 by 1440, DPR 1.5: pending (queue 338 item 3 runs after this ship).
+3. Band check at 2560 by 1440, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 11 copies). The ship at 046e7984 is the crown fix above.
+
+Queue, three-hundred-and-thirty-ninth (2026-12-04)
+1. Add the sizes that found or guard a miss to the script's default set (tooling): `1920x1080@1.75` (the crown miss, queue 338) and `2560x1440@1.5` (queue 338 item 3) in `SIZES_DEFAULT` of `tools/playtest/art-bands.sh`. Check: `bash -n tools/playtest/art-bands.sh` exit 0; `SIZES=1600x900@1.25 ONLY=paytable tools/playtest/art-bands.sh` exit 0.
+2. Band check at 1600 by 900, DPR 1.25 (a 125 percent laptop class): `SIZES=1600x900@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a miss is fixed as the queue 338 crown was (the failing rung dropped for that symbol in `js/lobby.js` or the chooser in `js/games/slots.js`, cross-lane line, CHANGELOG, `--smoke dice,slots,lust`).
+3. Band check at 1920 by 1200, DPR 1.5: `SIZES=1920x1200@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
