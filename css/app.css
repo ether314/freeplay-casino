@@ -797,6 +797,17 @@ body .game.gemstack .gs-screen { touch-action: none; }
   .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
 }
 
+/* UI-W401-1: on a 320 px phone the wheel's bet row (₿5.00, ½, 2×, Clear, Spin) was 302 px in a 268 px dock, so Spin ran 7 px past
+   the dock into the side gutter; at 375 px it still ran 1 px past. At 400 px and below the row is tighter: smaller gaps, a 16 px
+   amount and tighter button padding. Each tap target keeps its 44 px minimum width. */
+@media (max-width: 400px) {
+  .game.wheel-game .bet-line { gap: 3px; }
+  .game.wheel-game .bet-amount { font-size: 16px; }
+  .game.wheel-game .dice-bet-tools { gap: 3px; }
+  .game.wheel-game .dice-bet-tools .btn { padding-left: 4px; padding-right: 4px; min-width: 44px; }
+  .game.wheel-game .btn.big { padding-left: 8px; padding-right: 8px; }
+}
+
 body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 
 .dice-message { text-wrap: balance; }
@@ -1102,6 +1113,9 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) { body .wheel-table th, body .wheel-table td { padding-top: 4px; padding-bottom: 4px; } }
 /* UI-W230-2: the last pays header wrapped to two lines at 390 and 320 (48 px high). Tighter tracking on that one header keeps it on one line. */
 @media (min-width: 341px) and (max-width: 560px) { body .wheel-table th:last-child { letter-spacing: 0.04em; white-space: nowrap; } }
+/* UI-W401-2: at 360 px the nowrap "Pays on your stake" header forced the odds table to 375 px, so the page scrolled sideways.
+   In this range the header may wrap to two lines; the table then fits the phone. */
+@media (min-width: 341px) and (max-width: 400px) { body .wheel-table th:last-child { white-space: normal; } }
 @media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 11px; white-space: nowrap; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */
 @media (max-width: 560px) { .game.wheel-game .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
