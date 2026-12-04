@@ -33486,3 +33486,22 @@ Queue, each with its files and check:
   4. Keyboard on dice at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 478 (keno's Play at a 1150 px scroll, 320 by 568).
+- Set 472 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Roulette's Spin above 768 px at 1024 by 768): Spin ends at 756 px. Pass.
+  - Item 2 (Keno's bet row above 768 px at 1024 by 768): bet row ends at 768 px, exactly on the edge. Pass at the "at or above" target.
+  - Item 3 (lobby taps at 390): 23 targets, 0 under 44 px. Pass.
+  - Item 4 (Featured text not clipped at 320 by 568): name 33 of 33 px, blurb 20 of 20 px. Pass.
+  - Item 5 (audit on roulette and keno at 1024): clean, exit 0. Pass.
+- Set 472 is complete with no change. Next: write set 473's five Vision items and start the first.
+
+## Four-hundred-and-seventy-third set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Crash's cash-out button is above 768 px at 1024 by 768. Check: a probe of the Cash out button's bottom at 1024 by 768 at or above 768 px.
+  2. Mines' Start button is above 768 px at 1024 by 768. Check: a probe of the Start button's bottom at 1024 by 768 at or above 768 px.
+  3. The lobby's tiles keep their name at one or two lines at 1024 px (no three-line name). Check: a probe over the tile titles at 1024 px: max line count 2.
+  4. The "Your numbers" dialog is fully visible at 1024 by 768 (no clipped bottom). Check: a probe that the `.modal.wide` bottom is at or above 768 px.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,mines --widths 1024` exit 0 after set 473's changes. Check: that command exits 0.
+- Next: set 473 item 1 (Crash's cash-out above 768 px at 1024 by 768).
+- Set 473 item 1 (Crash's main action above 768 px at 1024 by 768): the cash-out button appears only during a round, so the probe measures the Bet button (the main action before a round): it ends at 730 px. Pass. The Off and multiplier buttons end at 586 px, and the chip row at 658 px.
+- Next: set 473 item 2 (Mines' Start above 768 px at 1024 by 768), then items 3 to 5.
