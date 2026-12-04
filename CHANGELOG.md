@@ -1,3 +1,7 @@
+## Art lane: the phone stage's backdrop is sharper at 1x
+
+On a phone at 1x (a standard screen, not a retina one), the Gem Rush stage's backdrop reads 42 dB against its master at the drawn size, up from 39.5. The picture is about 30 KB larger, and only 1x phones download it; 2x and 3x phones are unchanged.
+
 ## UI lane: Scratch Card Boost's Buy card button is in view on a phone
 
 On a phone at 390 by 844, Scratch Card Boost's Buy card button sat just under the bottom of the screen, because its title wraps below the Lobby link. On a short phone the gaps above the bet panel are a little tighter now, so the button is in view. The board is the same size, and Scratch Card has the same spacing, so the two screens match.
