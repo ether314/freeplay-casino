@@ -1,3 +1,26 @@
+## UI lane: long game names keep their ENTER button inside the tile
+
+On a laptop-width lobby, the ENTER button on European Roulette ran about 13 px past the tile's right edge, and on Penalty Shootout about 3 px. Those two tiles now put ENTER on its own row under the blurb, so it stays inside the tile. Other tiles keep ENTER beside the title. The tile is taller by about 29 px, so its row in the grid grows by the same amount.
+
+## UI lane: the lobby's ENTER buttons are 44 px tall on laptops
+
+On a laptop-width lobby, the ENTER button on each game tile was 42 px tall: the 44 px minimum applied only at phone widths. Every ENTER button is now at least 44 px tall at every width. Its size and colour do not change, so the tile looks the same apart from two pixels of height.
+## UI lane: the Mines Boost Start button is above the fold on a 390 by 844 phone
+
+On a phone 390 by 844, the Start button of Mines Boost ended 4 px below the bottom of the screen. The gap between the mine cells is now 5 px, not 6 px, at phone sizes. The cells stay 44 px, so the taps are unchanged, and Start is in view.
+
+## UI lane: roulette's bet bar fits one row from 700 px wide
+
+From 700 to 900 px wide, the roulette chips and bet line share one row. The chips stay 48 px, and the gap between them is 8 px. The BET label is visually hidden in this range, and it is still read by screen readers. No number cell is covered at 700, 701, 709, 710, 760, 800 or 900 px by 800, and Spin ends at 734 to 777 px.
+
+## UI lane: roulette's number board clears the bet bar from 561 to 700 px wide
+
+In a window from 561 to 700 px wide, the roulette result panel stacked under the wheel, which pushed the number board down under the bet bar. The panel now sits beside the wheel, so the board clears the bar: no number cell is covered at 561, 640 and 700 px, with Spin ending at 698 to 742 px. From 760 px the bar still covers 6 outside-bet cells, which is recorded as open.
+
+## UI lane: keno's Play button is in view at 561 to 760 px wide
+
+On a window from 561 to 760 px wide, the keno Play button ended at 828 to 831 px, below an 800 px window. Its bet line now sticks to the screen, as it does on phones, so Play ends at 788 px at 561, 640 and 760 px wide, and at 768 px at 1280 by 800. No number cell is covered.
+
 ## UI lane: dice's Roll button stays in view on a laptop-width window
 
 From 561 px wide, the dice bet bar is pinned to the bottom of the screen, as roulette's is. Before, at 561 to 760 px wide, the Roll button ended below an 800 px window (821 to 882 px). Now it ends at 788 px at 561 and 760 px wide, and at 765 px at 1280 by 800. Phones are unchanged.
