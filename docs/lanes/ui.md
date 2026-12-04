@@ -33309,3 +33309,19 @@ Queue, each with its files and check:
   - Item 4 (Roulette landscape): `landscape-check.cjs --ids roulette` exit 0, sideways 0, main action below the viewport 0, Close out of reach 0 on 2 phone sizes. Pass.
   - Item 5 (dialog widows): `dialog-widows.cjs` exit 0, 0 one-word last lines in 608 paragraphs over 297 dialogs. Pass.
 - Set 468 is complete with no change. Every check so far in sets 464 to 468 passed with no change, so the next set should aim at a defect the probes have not yet tried. Next: the Vision list is empty; write set 469's five Vision items.
+
+## Four-hundred-and-seventy-fourth set (2026-12-04): closes set 471; all five pass or recorded; queues set 472
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 RECORDED (measured): the lobby filter tabs at 390 by 844 are on 3 rows, 1301 to 1453 px (the same as set 465). No change (decision in set 465).
+- Item 2 RECORDED (measured): the hero's bottom is 591 px at 390 by 844 (the same as set 465).
+- Item 3 RECORDED (measured): keno's pay rows at 390 by 844 are each 41 px tall (as set 454).
+- Item 4 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 5 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- No css or js change this set.
+- Queue for set 472, five items, each with its check:
+  1. Dice's Paytable at 320 px: the dialog's Close in reach. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids dice`, exit 0 or the height limit recorded.
+  2. Roulette's Paytable at 320 px. Check: the same check for roulette.
+  3. Keno's Paytable at 320 px. Check: the same check for keno.
+  4. Focus return on the Paytables at 320 px for dice, roulette and keno. Check: `node tools/ui/focus-return.cjs --width 320 --ids dice,roulette,keno`, exit 0.
+  5. Standing: `dialog-widows.cjs`, exit 0. Check: run it.
+- Next: item 1 of set 472 (dice's Paytable Close at 320 px).
