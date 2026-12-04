@@ -1,3 +1,7 @@
+## UI lane: European Roulette Boost states its return in the header
+
+- The header reads "Single zero · 36.74:1 straight-up · 102% return", matching its lobby tile and its header on the other screens. It had no return on screen before. (UI-L504-1, one copy line in `js/games/roulette-boost.js`, cross-lane.)
+
 ## UI lane: Roulette's wheel shows on a short phone
 
 - At 320 by 568 px the sticky bet panel covered the whole Roulette wheel on load. On screens 600 px tall or less the panel now sits after the wheel: the wheel shows, and Spin is one scroll away. Phones 600 px and taller keep the sticky panel. (UI-L498-1, `css/app.css`.)
