@@ -30896,3 +30896,12 @@ Queue, each with its files and check:
   4. Vision: the `.tile-play` pill press at 1280 px with the mouse held on the pill's lower half. Check: the 2 px offset recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the hero's H1 and eyebrow at 320 by 568 px).
+- 2026-12-04: Vision 75 PASS: keno's 80 cells are 49 px at 320 by 568 (none under 44). Vision 76 PASS: mines and minesboost audit clean at 320. Vision 77 NOT APPLICABLE: the crash screen draws no chart text (`js/games/crash.js` has no canvas or text drawing; the multiplier is HTML), so there is nothing to size. Closed; the premise was wrong.
+- Queue set 308 closed (Vision 69 to 78 except 77, which is closed as not applicable). Vision 79 to 83 (new, fresh angle: a shared screen and a slow phone):
+  - Vision 79: the lobby's tile art has alt text or an accessible name at 390 by 844. Check: every tile link or button has a non-empty name.
+  - Vision 80: the roulette result line announces once per spin, not per tick. Check: `.rl-msg` has `aria-live` polite only, and its text changes once per spin in a scripted spin.
+  - Vision 81: the bet dock's total bet is named for screen readers on keno. Check: `.kn-count` or the bet amount has a name in the accessibility tree.
+  - Vision 82: the lobby first paint has no layout shift above 0.1 at 390 by 844. Check: measured cumulative layout shift from load to 2 s is 0.1 or less.
+  - Vision 83: the win banner does not block the Spin button for more than 1.5 s at 390 by 844. Check: the banner's `pointer-events` and its lifetime are under 1.5 s, or it is dismissible on tap.
+- Next: Vision 79 (lobby tile names at 390 by 844).
+
