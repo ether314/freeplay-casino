@@ -25880,7 +25880,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 1. Result overlap at 320 by 568 (`result-overlap.cjs --width 320 --height 568`). Check: exit 0, recorded.
 2. Fold check at 414 by 736 (`fold-check.cjs --width 414 --height 736`). Check: folds recorded; each stage gap in the 8 to 24 px band.
 3. Press sweep at 414 by 736 in seven batches (`press-sweep.cjs --width 414 --height 736 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
-- Next: thirty-first-set item 1 (result overlap at 320 by 568).
 
 ## Ninety-second set (2026-12-04): Vision item 3 checked (Your numbers focus on roulette at 390 px)
 - Opening "Your numbers" on roulette at 390 by 844: the dialog opens and focus lands inside it, on its "Save" button (the same first control as dice, forty-seventh set). The check passes. No change.
@@ -26030,3 +26029,19 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Note from the same probe: the small-caps labels "LEVEL" and "TODAY'S CHALLENGE" on progress are 11.52 px, above the 11 px floor and below the 14 px the item had set for rows. Those are labels, not rows; no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-sixteenth set, Vision item 3 (arcade "Next in the arcade" line at 390 px: no one-word last line, `text-widows --widths 390`).
+
+## Hundred-and-sixteenth set (2026-12-04): Vision item 3 checked (arcade "Next in the arcade" line at 390 px)
+- `text-widows.cjs --widths 390`: 1549 paragraphs and titles measured across 284 screens and the lobby, 0 one-word last lines. The arcade's "Next in the arcade" line is in that count. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-seventeenth set, Vision item 4 (progress "Claim" button stays inside its card at 390 px: 2D containment probe).
+## Results: thirty-first set (2026-12-04), all three pass with no fix
+1. PASS: result-overlap at 320 by 568, 22 of 22 clean.
+2. Fold check at 414 by 736: 69 folds (220 at 360 by 640), 101 stages measured, 0 stage gaps outside the 8 to 24 px band. The folds are the height limit recorded for the twenty-seventh set; not fixed.
+3. PASS: press sweep at 414 by 736, seven batches, 313, 373, 358, 328, 366, 348 and 274 controls pressed (27 and 16 covered and skipped), 0 gaps.
+- Thirty-first set: complete, no fixes needed.
+
+## Thirty-second Vision set (2026-12-04), each with its check
+1. Press sweep at 320 by 568 in seven batches (`press-sweep.cjs --width 320 --height 568 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
+2. Tap-target sizes at 414 by 736 (`tap-size.cjs --width 414 --height 736`). Check: exit 0, recorded.
+3. Text widows at 414 by 736 (`text-widows.cjs --widths 414 --height 736`). Check: 0 one-word last lines, or each fixed.
+- Next: thirty-second-set item 1 (press sweep at 320 by 568, batch 1).
