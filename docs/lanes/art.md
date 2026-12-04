@@ -9330,7 +9330,16 @@ Queue, three-hundred-and-fifty-fifth (2026-12-03)
 2. The 2x crown and seven at 390 by 844: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png>`, a crop of the lobby's crown and seven tiles, read by eye (they now take the 256 copies where a tile needs 193 to 256 device px). Check: one line for each symbol, sharp or soft.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41 (or since the last check). Check: one line here.
 
-Next: queue 355 item 1.
+1. The 1x tile diamond (`diamond-136.webp`, drawn at 124 CSS px, 125 device px): DONE, reads sharp by eye. Element screenshot at 1280 by 800, 1x, enlarged 4 times for viewing (`q355-el-diamond-1x.png` and `q355-sheet.png`, scratchpad): the facets and the rim are clean; the rays behind it are hard-edged, as the slots backdrop is by design.
+2. The 2x crown and seven at 390 by 844 (`crown-256.webp` and `seven-256.webp`, each drawn at 106.6 CSS px, 213 device px): DONE, both read sharp by eye at 2x. The crown's gems, spike tips and rim edges are clean; the seven's bevel and its edge against the rays are clean. Same sheet as item 1.
+3. ui reply check: DONE. Since 4741bfe8 (the last check) the added lines in `docs/lanes/cross-lane.md` are this lane's own; no ui reply.
+
+Queue, three-hundred-and-fifty-sixth (2026-12-03)
+1. The hero's flat crown at 2x with WebGL off (the fallback the hero uses on a device with no WebGL; it draws the crown at 124 CSS px, 248 device px, where the 256 copy is 1.03 times and reads 41.5 dB): an element screenshot of the first `img[src*="crown"]` at 390 by 844, 2x, launched with `--disable-webgl --disable-3d-apis` (the route that `q350-hero.cjs` uses), enlarged for viewing and read by eye. Check: one line saying whether the crown reads soft at 248 px; if it does, the 288 copy goes back into the hero's list and the reason is written here.
+2. The 1.25x diamond at 1366 by 768, 1.25x (`diamond-192.webp`, drawn 157 device px): an element screenshot of the first `img[src*="diamond"]`, enlarged for viewing and read by eye. Check: one line, sharp or soft, with the path of the crop.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 4741bfe8 (or since the last check). Check: one line here.
+
+Next: queue 356 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).

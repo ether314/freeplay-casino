@@ -468,7 +468,7 @@ export function mount(root, ctx) {
   // A featured game for the day: the same pick all day, a different one tomorrow. It is only a shortcut to a game.
   const featured = () => {
     const f = games[Math.floor(Date.now() / 86400000) % games.length];
-    return h('a', { class: 'featured', href: '#/' + f.id }, h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
+    return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ },h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
   };
 
   function renderClaim() {
