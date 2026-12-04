@@ -33004,3 +33004,18 @@ Queue, each with its files and check:
   4. Dice at 360 by 740: record the Roll bottom after item 1 (expected about 849 px); no change.
   5. Standing: keyboard on dice after item 1. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
 - Next: item 1 of set 460 (dice's Roll at least 8 px above the 390 by 844 fold).
+
+## Four-hundred-and-sixty-third set (2026-12-04): closes set 460; all five pass with one change (UI-V460-1, dice bet panel 8 px margin on phones)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 CHANGED and PASS: dice's `.bj-panel` top margin on phones is 8 px (`css/app.css`, UI-V460-1, was 16 px). Roll's bottom is 835 px at 390 by 844 (was 843). Two `fold-check.cjs` runs in a row: 0 folds. CHANGELOG entry added.
+- Item 2 PASS: `audit.cjs --ids dice --widths 390`, clean.
+- Item 3 PASS: `picture-gap.cjs --min 10 --ids dice`, 0 closer than 10 px.
+- Item 4 RECORDED: at 360 by 740 dice's Roll bottom is 849 px (was 857), still below the fold; the height limit recorded in set 458. No change.
+- Item 5 PASS: `audit.cjs keyboard --ids dice`, clean.
+- Queue for set 461, five items, each with its check:
+  1. Mines at 390 by 844: Start's bottom recorded after set 428's margin fix (expected 844 px). Check: `fold-check.cjs` lists no mines fold, twice in a row.
+  2. Roulette at 390 by 844: Spin's bottom recorded. Check: probe `.game.roulette .btn-primary` bottom; record.
+  3. Keno at 390 by 844: Play's bottom recorded (832 px in set 457). Check: the same probe for keno; record.
+  4. Audit at 390 on the merged main, after UI-V460-1. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
+  5. Standing: keyboard on keno and mines at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
+- Next: item 1 of set 461 (mines' fold at 390 by 844, twice).
