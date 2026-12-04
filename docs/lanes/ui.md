@@ -24047,3 +24047,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - `node tools/ui/audit.cjs --ids lobby --widths 320,390,844`: exit 0, AUDIT clean. No sideways scroll, no undersized tap targets, no clipped dialogs, no page errors, gutter and pill-row checks pass.
 - Decision: no change.
 - Next: seventh-set item 2 (lobby at 1280 and keyboard).
+
+## UI-W390 result (2026-12-04): seventh Vision set, item 2 (lobby at 1280 and keyboard)
+- `node tools/ui/audit.cjs --ids lobby --widths 1280`: exit 0, AUDIT clean.
+- `node tools/ui/audit.cjs keyboard --ids lobby`: exit 0, KEYBOARD clean (Tab reaches every visible control and each focused control has an outline).
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventh-set item 3 (fold-check on the games touched this run).
