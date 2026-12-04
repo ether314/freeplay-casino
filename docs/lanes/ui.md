@@ -30985,3 +30985,12 @@ Queue, each with its files and check:
 - Changelog entry added (UI lane).
 - Item 1: no features reply on the progress card. Item 5: run after the change (above, clean).
 - Queue closed for this set. Next: a new queue (written in the next set).
+- 2026-12-04: Set 309 closed: Vision 84 PASS (lobby: 1 h1, 1 header, 1 main). Vision 85 PASS (name-check exit 0, 280 tiles, 0 mismatches). Vision 86 PASS (Skip to games moves focus to the first tile in #game-tiles). Vision 87 PASS (one header, one main). Vision 88 PASS ('Your numbers' dialog named).
+- Set 310 (Vision 89 to 93, new, from a fresh angle: a player on a 1024 by 768 tablet in landscape and a long session):
+  - Vision 89: the lobby at 1024 by 768 shows a full row of tiles with no orphan tile. Check: the last row of tiles has at least two tiles, or is full.
+  - Vision 90: the roulette board's outside-bet cells are at least 44 px tall at 1024 by 768. Check: `node tools/ui/tap-size.cjs --width 1024` names no roulette outside-bet cell below 44 px.
+  - Vision 91: after 50 scripted dice rolls, the page height does not grow. Check: `document.documentElement.scrollHeight` is unchanged after 50 rolls at 390 by 844.
+  - Vision 92: the balance pill keeps 'Balance' spoken after a balance change. Check: after a bet, the pill's text still starts with 'Balance'.
+  - Vision 93: the lobby's tile count matches the game count (every route has a tile). Check: `node tools/ui/name-check.cjs` tiles count equals the routes count minus the non-game pages.
+- Next: Vision 89.
+
