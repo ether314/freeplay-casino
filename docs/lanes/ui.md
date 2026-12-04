@@ -24117,3 +24117,7 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - `node tools/ui/dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines.
 - Decision: no change for either.
 - Next: eighth-set item 3 (focus-return).
+## Eighth Vision set results (2026-12-04)
+- 1. `headings.cjs` flags skipped levels: the control run (`--ids lobby --control`) exits 1 with "SKIP lobby heading 2 is followed by heading 6"; the full run on 281 routes at 390 px exits 0 (no route skips a level). Pass. The control first passed because `arg()` read a flag placed last as no value; fixed with `process.argv.includes`.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: eighth-set item 2 (layout audit at 360 and 414 for progress and lobby).
