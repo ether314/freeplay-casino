@@ -24348,3 +24348,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Eighteenth set done. Nineteenth set to be written from the next run's measurements.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set (five items with checks) and start its first item.
+## Nineteenth Vision set (2026-12-04): coverage of the non-game pages
+Found: most UI tools read `audit.cjs list`, which omits progress, arcade and play-money, so those three pages were outside them. Fixed once, at the source (UI-W429-6, `tools/ui/audit.cjs`): the `list` command now prints the three pages after the game ids. The audit's own default run uses the game list directly and is unchanged.
+1. focus-return at 390 (reads the list): 297 dialogs opened and closed by Escape (was 294), 0 focus misses, exit 0. Pass.
+2. tap-size (reads the list, no ids): exit 0, no undersized target reported. Pass.
+3. landscape-check (reads the list): exit 1 only on the recorded main-action height limit (526, unchanged); 0 sideways scroll; 596 dialogs, Close out of reach 0. Pass for the new checks.
+4. picture-gap at 390 (reads the list): 99 of 283 routes with a picture, 0 closer than 10 px, exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twentieth set (five items) and start its first item.
