@@ -834,7 +834,7 @@
   border-radius: 99px;
   background: rgba(7, 4, 26, 0.82);
   color: #ffe28a;
-  font-size: 11px;
+  font-size: 12px; /* UI-L482-3 (cross-lane change for the features lane): 11 px to 12 px, the 12 px text floor */
   font-weight: 800;
   letter-spacing: 0.06em;
   pointer-events: none;
@@ -886,7 +886,7 @@
   border-radius: 99px;
   background: rgba(255, 226, 138, 0.16);
   color: #ffe28a;
-  font-size: 11px;
+  font-size: 12px; /* UI-L482-3 (cross-lane, features lane): 11 px to 12 px, the 12 px text floor */
   font-weight: 800;
   letter-spacing: 0.08em;
   vertical-align: middle;
