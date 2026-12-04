@@ -25146,3 +25146,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 400 kbit/s the 224 KB is about 4.5 s of the 19 s hero time, if the link is the limit (the timeline shows it is).
 - Proposal (cross-lane, not made here): js/main.js loads each game and minigame module with a dynamic import when its route opens, and the static imports go. js/main.js is shared, so the games, features and fx owners must agree first. Written up as the thirty-third set's first item, owner: this lane writes the proposal; the games lane owns the change to its modules.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Thirty-third Vision set (2026-12-04): desktop checks and the lazy-load proposal (all pass)
+1. Lazy-load proposal written to the shared log, docs/lanes/cross-lane.md (ui lane entry, measured in UI-W439). Done; the change is the games, features and fx lanes' to agree.
+2. Sideways scroll at 1024, 1280 and 1920 px on the lobby, dice, roulette and slots: none. Pass.
+3. "← Lobby" link reached by Tab with a visible ring at 1280 by 800 on dice, roulette and slots. Pass.
+4. "Your numbers" reached by Tab on dice at 1280 by 800 shows a visible ring. Pass.
+5. Skip link is the first Tab stop on the lobby and is on screen when focused. Pass.
+- Thirty-third set: complete.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirty-fourth set (five measures not taken yet, player-facing; to be written from the lane goal).
