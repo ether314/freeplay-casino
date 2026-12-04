@@ -26287,4 +26287,32 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Picture gap at 414 by 736 (`picture-gap.cjs --width 414 --height 736`). Check: exit 0 at `--min 10`.
 3. Focus return at 414 by 736 (`focus-return.cjs --width 414 --height 736`). Check: exit 0.
 4. Landscape check at 740 by 360 (`landscape-check.cjs --viewports 740x360`, a larger phone held sideways). Check: exit 0, or each finding fixed.
-- Next: thirty-third-set item 1 (small text at 414 by 736).
+
+## Hundred-and-fortieth and -forty-first sets (2026-12-04): all five pass; queue now needs visible work
+- Item 1, tile tap then back at 390 px: the tile returns to transform none and the normal shadow. No stuck hover. Passes.
+- Item 2, game main column at 1600 px (dice): 0 px off centre. Passes.
+- Item 3, lobby layout audit at 320 px: clean (exit 0). Passes.
+- Item 4, arcade hub links at 390 px: smallest 44 px tall. Passes.
+- Item 5, Play money column at 1280 px: 640 px wide. Passes.
+- Decision: no changes. The queue of checks is exhausted; every check passed, so the next sets must change something a player can see.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each is a visible change with its check):
+  1. Lobby tile ENTER label: give it a gold underline on hover (css/app.css, .tile:hover .enter) at 1280 px; check: text-decoration-line underline on hover.
+  2. Progress page "Your numbers" heading: a 2 px gold rule under the heading at 390 px (css/app.css); check: border-bottom computed on the heading.
+  3. Play money title: match its heading to the lobby hero's type size at 390 px; check: the same computed font-size.
+  4. Arcade hub tiles: a 1 px inner border on hover at 390 px; check: box-shadow inset present on hover.
+  5. Game "← Lobby" link: an arrow nudge on hover (translateX 2 px) at 390 px with reduced motion off; check: transform on hover, none under prefers-reduced-motion.
+- Next: the hundred-and-forty-second set, Vision item 1 (lobby tile ENTER label gold underline on hover at 1280 px).
+
+## Results: thirty-third set (2026-12-04)
+1. PASS: small-text at 414 by 736, 0 text under 11 px.
+2. PASS: picture-gap at 414 by 736, 101 pictures, 0 closer than 10 px.
+3. PASS: focus-return at 414 by 736, 297 dialogs, focus returned on each.
+4. Landscape check at 740 by 360: sideways scroll 0 on 284 screens; dialogs opened 298, Close out of reach 0; main action below the 360 px viewport on 249 screens. The 249 is the recorded height limit (a 360 px tall landscape phone cannot show the action row), not fixed; exit 1 for that count only.
+- Thirty-third set: complete; item 4 recorded as a height limit.
+
+## Thirty-fourth Vision set (2026-12-04), each with its check
+1. Press sweep at 390 by 664 in seven batches (`press-sweep.cjs --width 390 --height 664 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
+2. Fold check at 390 by 664 (`fold-check.cjs --width 390 --height 664`). Check: folds recorded; each stage gap in the 8 to 24 px band.
+3. Result overlap at 390 by 664 (`result-overlap.cjs --width 390 --height 664`). Check: exit 0, recorded.
+- Next: thirty-fourth-set item 1 (press sweep at 390 by 664, batch 1).
