@@ -189,6 +189,10 @@ The Boost logo drew its 224 copy at 1.19 device pixels on a 1366 by 768 screen, 
 
 The crown drew its 114 pixel copy resampled to 111 pixels there, which read 38.5 dB against its master, under the 39 dB bar. It now draws an exact 111 pixel copy, which reads 65.4 dB. The layout is unchanged.
 
+## Art lane: the TOTAL BET coin stack downloads at its drawn size on landscape phones at 1x to 1.09x
+
+On landscape windows 601 to 760 px wide at 1.05 device pixels, the TOTAL BET three-coin stack drew its 48 pixel copy at 1.5 times its size. It now draws the 32 pixel copy, which is the copy the same stack uses at 1x. The copy reads 44 dB at 31 pixels, above the 41 dB target, and the layout is unchanged.
+
 ## Art lane: the TOTAL BET coin stack is sharp on landscape phones at 2.5x to 2.99x
 
 On landscape phones and small windows 601 to 760 px wide at 2.5 to 2.99 device pixels, the TOTAL BET three-coin stack drew its 80 pixel copy at 74 to 89 pixels. It read 40.0 to 41.4 dB against its master, under the 41 dB target. It now draws a 96 pixel copy there, which reads 50.7 to 53.5 dB. The layout is unchanged.
