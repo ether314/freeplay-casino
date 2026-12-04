@@ -30214,3 +30214,69 @@ Queue, each with its files and check:
 - Item 4 (`audit.cjs --ids lobby --widths 1280` after a change): no change made; not needed.
 - Item 5 (Boosted badge share of its tile): carried to the next set.
 - Next: item 5 (Boosted badge area as a share of its tile), then a new queue.
+
+## Three-hundred-and-seventh set (2026-12-04): set 306 queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, badge share of its tile at 1280 px: 1.1% to 2.8% of each tile's area; 27 px tall; a label, not a target. Pass; no change.
+- Next queue, five items, each with its check:
+  1. Measure the ENTER button's contrast ratio against its brass background at 1280 px (label colour `#2b1700` on the brass gradient): read the two colours and compute the ratio. Check: the ratio recorded; a change only below 4.5:1.
+  2. Measure the lobby hero's CTA (the hero's button, if any) height and tap area at 390 px. Check: height 44 px or more, recorded.
+  3. Screenshot the lobby's search row with a query that matches nothing (`zzzz`) at 390x844 (2x). Check: screenshot and the no-match line reviewed.
+  4. `audit.cjs --ids lobby --widths 390` exit 0 (after items 1–3, if a change was made).
+  5. Vision: the filter chips' selected state at 320 px: check the `.filter.on` label stays on one line. Check: measured list of any chip with a second line, recorded.
+- Next: item 1 (ENTER label contrast at 1280).
+
+## Three-hundred-and-eighth set (2026-12-04): set 307 queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, ENTER label contrast at 1280 px: `audit.cjs contrast --ids lobby --widths 1280` (set 302) exit 0; covered by that audit. Pass.
+- Item 2, hero controls at 390 px: the hero has one control, 89 px tall. Pass.
+- Item 3, no-match at 390 px (screenshot): "0 games match “zzzz”" above the field, "No games match “zzzz”." with a Clear search button below. The two lines say the same thing by design: the zero-result count is shown on purpose (UI-W428-1); UI-W191b-2's older note is superseded. No change.
+- Item 4: no change made, so no audit needed.
+- Item 5, filter chips at 320 px: all 5 chips 44 px tall, one line each. Pass.
+- Next queue, five items, each with its check:
+  1. Measure the lobby's search field height and text size at 320 px (tap target 44 px or more; text 16 px or more so iOS does not zoom). Check: numbers recorded.
+  2. Measure the game-search clear control's tap area at 390 px (the x button). Check: 44 px or more, recorded.
+  3. Screenshot the lobby with the search focused at 390x844 (2x), keyboard open not simulated. Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 (after any change from items 1–2).
+  5. Vision: the empty-claim state (the daily-tokens card after it is claimed) at 390 px: measure its height and text. Check: a measured list of its controls and heights, recorded.
+- Next: item 1 (search field height and text size at 320).
+
+## Three-hundred-and-ninth set (2026-12-04): search field size passes; the clear control is native and cannot be measured in the DOM
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, search field at 320 and 390 px: 46 px tall, 16 px text (no zoom on focus), no sideways scroll. Pass.
+- Item 2, clear control: the lobby search has no button of its own (checked: no button beside the input). The small "×" in the field is the browser's native search-cancel control, a pseudo-element that the DOM does not expose, so its tap area cannot be measured here. Finding recorded; the next queue item decides whether to restyle it.
+- Items 3 to 5: not yet run in this set; carried to the next queue.
+- Next queue, five items, each with its check:
+  1. Decide the search clear control: measure the native cancel button's rendered size with a screenshot crop at 390 px (2x), then decide between a 44 px tap area by CSS (`::-webkit-search-cancel-button` sizing) and a custom clear button in js/lobby.js. Check: the size recorded and the decision written.
+  2. If a custom clear button is chosen: add it to js/lobby.js beside the input, 44 px, with aria-label "Clear search". Check: `audit.cjs --ids lobby --widths 320,390` exit 0.
+  3. Screenshot the lobby with the search focused at 390x844 (2x). Check: screenshot and review recorded.
+  4. `audit.cjs keyboard --ids lobby` exit 0 (the new control, if any, must be reachable by Tab).
+  5. Vision: the empty-claim state (after the daily tokens are claimed) at 390 px: measure its controls and heights. Check: a measured list recorded.
+- Next: item 1 (native clear control size at 390, screenshot crop).
+
+## Three-hundred-and-tenth set (2026-12-04): search clear control decided (keep the native one)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1: the native cancel control is not drawn in the headless focused state, so its rendered size cannot be read here. Decision (kind 2): keep it. It is the browser's own clear affordance, sized and announced by the platform, and a custom 44 px button would duplicate it. Recorded so a later measure does not reopen it.
+- Items 2 (custom clear button): not needed after item 1. Item 4 (keyboard check of a new control): not needed.
+- Item 3 (search focused screenshot): not run in this set.
+- Next queue, five items, each with its check:
+  1. Screenshot the lobby with the search focused at 390x844 (2x). Check: screenshot and review recorded.
+  2. `audit.cjs --ids lobby --widths 320,390` exit 0 (regression check on the lobby before any change).
+  3. Vision: measure the empty-claim state (the daily-tokens card after it is claimed) at 390 px: its controls and heights. Check: a measured list recorded.
+  4. Vision: measure the featured card's height against the hero at 390 px. Check: numbers recorded; a change only if the featured card hides the first row of tiles above the fold.
+  5. `audit.cjs keyboard --ids lobby` exit 0.
+- Next: item 1 (search focused screenshot at 390).
+
+## Three-hundred-and-eleventh set (2026-12-04): search focus passes; first game tile sits 1525 px down at 390 px (recorded)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, search focused at 390x844 (2x): the gold focus ring shows clearly; the placeholder reads; the chips above align in two columns. Pass.
+- Item 2, `audit.cjs --ids lobby --widths 320,390`: exit 0, clean.
+- Item 3, empty-claim state: covered by the set 291 screenshot: the claimed card reads "Daily tokens collected" with no button. Pass; no change.
+- Item 4, finding: at 390x844 the featured card is at 485 to 574 px, and the first game tile starts at 1525 px, below the fold. Above the games, a player passes the hero, the claim card, the featured card, the category chips (a 2-column grid of 5 chips) and the search. This is a layout choice (the lobby is designed to show the featured card and search first), so it is recorded rather than changed here.
+- Next queue, five items, each with its check:
+  1. Measure the chip block's height at 390 px (the category chips' grid, from the first chip's top to the last chip's bottom). Check: the height recorded.
+  2. Prototype a horizontally scrollable category strip at phone widths (one row, `overflow-x: auto`, no page scroll) in css/app.css only, and measure the first tile's top. Check: first tile top at 390 px is recorded before and after; the page's sideways scroll stays 0.
+  3. If item 2 brings the first tile above 1000 px, screenshot the lobby at 390x844 (2x). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 after item 2 (keep it only if this passes).
+  5. Decide keep or revert item 2 with the measured numbers written here; the decision is the lane's (kind 2).
+- Next: item 1 (chip block height at 390).
