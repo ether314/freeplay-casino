@@ -28837,6 +28837,9 @@ Queue, each with its files and check:
 - Next: check the same post-round focus on dice and the other games that disable their main button while busy (probe: Tab to the main action, Enter, then read document.activeElement after the round).
 - Post-round focus on dice (same check): before the fix, focus fell to "Skip to games" after Roll and stayed there for 9 seconds. FIXED in js/games/dice.js (UI-L243-1, cross-lane to games, logged): after a roll, focus returns to Roll. Re-checked: focus is on Roll six samples over 9 seconds.
 - Slots: the probe found no keyboard stop named "Spin" (its main button has another label). NOT CHECKED yet; the next run reads the slots screen's main button label and repeats the probe.
+- Slots: FOUND the same defect (focus to the page top after SPIN). FIXED in js/games/playmode.js (the shared play controls, cross-lane to games, logged): SPIN gets its focus back once enabled. Re-checked: focus is on SPIN from about 3 seconds after Enter (the reels' length); the first sample at 1.5 seconds is still spinning.
+- Whole-lobby smoke test with the change: both halves exit 0 (285 routes, no page errors).
+- Pattern across games: every game that disables its main button while busy has this defect. Checked so far: roulette (fixed), dice (fixed), slots (fixed). Not yet checked: the other ~130 play-mode games. Next: probe a sample (crash, wheel, keno, mines) for focus after a round, one at a time.
 
 
 ## Two-hundred-and-forty-eighth set (2026-12-04): queue items 3 to 5 pass; item 2 running
@@ -28883,3 +28886,35 @@ Queue, each with its files and check:
   4. Dialog widows regression: `dialog-widows.cjs` exits 0.
   5. Picture gap regression at 390: `picture-gap.cjs --min 10` exits 0.
 - Next: Vision item 1 (`audit.cjs --ids arcade --widths 390`).
+
+## Two-hundred-and-fifty-first set (2026-12-04): queue items 1 to 5 pass; landscape Hold and Win still running
+- Vision 1, `audit.cjs --ids arcade --widths 390`: exit 0, clean. Pass.
+- Vision 2, `audit.cjs --ids progress --widths 320`: exit 0, clean. Pass.
+- Vision 3, `audit.cjs contrast --ids wheel --widths 1280`: exit 0, clean. Pass.
+- Vision 4, `dialog-widows.cjs`: exit 0; 297 dialogs; 0 one-word last lines. Pass.
+- Vision 5, `picture-gap.cjs --min 10`: exit 0; 101 pictures; 0 closer than 10 px. Pass.
+- Queue item 2 (Hold and Win at 320 px, set 249): PASS. `WIDTH=320 MAX_SPINS=400 node tools/playtest/vaultrush-bonus.cjs`: board shown after 15 spins; 15 cells, smallest 45 by 45 px (threshold 40); sideways scroll 0.
+- Still running: Hold and Win at 844 by 390 (set 247's landscape check), pid 2085, about 11 minutes with no output; the script prints only at the end and the spin cap is 400. Left running (a spin loop, not a hang). Result goes in set 252.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Hold and Win at a tablet width: `WIDTH=1024 HEIGHT=768 MAX_SPINS=400 node tools/playtest/vaultrush-bonus.cjs` exits 0 and the smallest cell is 40 px or more.
+  2. Wheel and dice keyboard focus: `audit.cjs keyboard --ids wheel,dice` exits 0.
+  3. Header return text regression: `return-text.cjs` exits 0.
+  4. Arcade HUD at two widths: `arcade-hud.cjs --widths 320,390` exits 0.
+  5. Lobby contrast at 1280 regression: `audit.cjs contrast --ids lobby --widths 1280` exits 0.
+- Next: Vision item 2 (`audit.cjs keyboard --ids wheel,dice`).
+
+## Two-hundred-and-fifty-second set (2026-12-04): Vision queue items 2 to 5 pass; landscape bonus still running
+- Queue item 2, `audit.cjs keyboard --ids wheel,dice`: exit 0, clean (2 screens). Pass.
+- Queue item 3, `return-text.cjs`: exit 0; 283 routes; 239 header returns; 219 body returns checked; mismatches 0. Pass.
+- Queue item 4, `arcade-hud.cjs --widths 320,390`: exit 0; no overflow or null text on 9 arcade routes. Pass.
+- Queue item 5, `audit.cjs contrast --ids lobby --widths 1280`: exit 0, clean. Pass.
+- Still running: Hold and Win at 844 by 390 (pid 2085, the set 247 landscape check). No output yet; result goes in set 253.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Wheel layout at 320: `audit.cjs --ids wheel --widths 320` exits 0.
+  2. Title sizes per width: `title-sizes.cjs` exits 0 (at most two sizes per width).
+  3. Tablet layout for two games: `audit.cjs --ids dice,keno --widths 768` exits 0.
+  4. Keyboard focus on the progress and arcade pages: `audit.cjs keyboard --ids progress,arcade` exits 0.
+  5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
+- Next: Vision item 1 (`audit.cjs --ids wheel --widths 320`).
