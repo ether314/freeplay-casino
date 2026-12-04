@@ -31376,3 +31376,9 @@ Queue, each with its files and check:
   4. The slots screen's stage at 390 px: the reels' frame edges against the 16 px gutter. Check: left and right offsets recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the roulette dock's button sizes at 1024 px).
+
+## Three-hundred-and-ninety-second set (2026-12-04): roulette dock at 1024 px: no overlaps; three desktop header controls are 36 to 40 px tall
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, roulette at 1024 by 768 px: 61 buttons, 0 overlapping pairs. Three header controls are under 44 px tall: "Sound on" 145 by 40, "⋯" 46 by 36, "Your numbers" 120 by 38. All three are at least 24 px (WCAG 2.5.8 AA is met); the 44 px rule the lane applies is for phone widths, and these are desktop header controls at 1024 px. Recorded as a decision: kept, since shrinking the desktop header to 44 px changes its layout, and the target meets AA. No change.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
+- Next: item 3 (the dice roll button's bottom edge at 1280 by 800 px).
