@@ -27063,3 +27063,9 @@ Queue, each with its files and check:
 
 ## Next
 - Vision item 4 (the lobby filter kept after "← Lobby"): run its check first.
+
+## Vision item 4 result (2026-12-04): the filter survives "← Lobby"
+- PASS: with "Slots · 20" chosen, a game (`#/slots`) was opened and "← Lobby" pressed; the lobby showed "Slots · 20" selected (aria-selected true). No fix.
+
+## Next
+- Vision item 1 (the search field's count against the visible tiles at 390 by 844: type "dice").
