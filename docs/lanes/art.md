@@ -9711,7 +9711,20 @@ Queue, three-hundred-and-ninety-third (2026-12-04)
 2. Sprite ratio at those two classes and 430 by 932 at DPR 3, WebGL on and then off: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 412x915@2.625,360x800@3,430x932@3` and the same with `--webgl-off`, each foreground with a timeout of 580 s. Check: exit 0 and out 0 for both; any out-of-band row is named with its element and ratio.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 392 item 3, at 0d0200eb; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 393 item 1.
+Queue, three-hundred-and-ninety-third, results (2026-12-04)
+1. Band check at 360 by 800 (DPR 3) and 412 by 915 (DPR 2.625): FOUND A MISS, FIXED IN BOTH LANES. 360 by 800 at 3x: every part passes (Paytable 8, lobby 5 raster, sins 5 copies). 412 by 915 at 2.625: the lobby read `diamond-288` at 337 device px (ratio 0.85, 36.4 dB), and the slot Paytable read six of its eight icons at 35.4 to 38.4 dB (the 96 copies at 95 px, ratio 1.01). The sins part passed (11 copies). Causes and fixes: item 2 (the lobby), and the Paytable's phone `sizes` in `js/games/slots.js` (36 to 40 px, so 2.625 picks the 144 copy; cross-lane commit `2edf671f`). After both fixes, at 412 by 915 2.625: all 8 Paytable icons and the 5 lobby icons pass. Scratch: `q393-bands-phones.txt`, `q393-paytable.txt`, `q393-lobby-centre.txt`, `q393-paytable-175.txt`.
+2. The lobby centre diamond, cause and fix: `sym3('diamond', 'c')` in `artSlots` and `artGem3d` draws 124 CSS px (`.art-slots .sym.sym3d.c`), but took the tile's 107 px sizes. At 2.625 dppx the browser picked the 288 copy for 281 px and drew it at 333. Fix (`js/lobby.js`, the ui lane's file; cross-lane commit `5b4e62f6`): `CENTRE_SIZES = '124px'` and a `tileSized` helper, so the centre takes the tile's diamond candidates and never the 512 hero copy. The flat hero and the tiles keep their sizes. Checks after the fix: the lobby band at 412 by 915 2.625, 320 by 568 2x, 390 by 844 3x, 1024 by 768 2.25x, 1280 by 800 1x, 1366 by 768 1.25x and 1920 by 1080 1.5x, all at or above 39 dB (`q393-lobby-centre.txt`).
+3. Sprite ratio at the phone classes, WebGL on: 412 by 915 2.625, 360 by 800 3x and 430 by 932 3x: exit 0, out 0, no parked row. WebGL off, the same three: exit 0, out 0. Also WebGL on, lobby and slots over eight cases (412 by 915 2.625, 390 by 844 at 2x and 3x, 320 by 568 2x, 1366 by 768 1.25x, 1920 by 1080 1.5x, 1280 by 800 1x, 1024 by 768 2.25x): exit 0, out 0, 18 parked rows as before, none new.
+4. ui reply check: DONE at origin/main `b1649a8b`. Since `0d0200eb` the lobby, ui, shared and cross-lane changes are `CHANGELOG.md` (4 lines, the ui lane's entries), `css/app.css` (3 lines) and `docs/lanes/ui.md` (the ui lane's notes). No change from another lane to `js/lobby.js` or `js/games/slots.js`.
+
+Note: the other art session (queue 347 on `main`, commit `b1649a8b`) is still writing its own queue blocks here. Numbers may collide, as the person-only item in REVIEW.md says.
+
+Queue, three-hundred-and-ninety-fourth (2026-12-04)
+1. The full band set with the two phone classes that found the miss: add `412x915@2.625` and `360x800@3` to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh` (tooling; the existing options stay). Then the whole default set in the background with one wait for its exit: `tools/playtest/art-bands.sh`. Check: `bash -n` exit 0, and the last line `ART BANDS: every part at or above 39 dB`; any copy under 39 dB is recorded here and fixed or parked with its cause.
+2. Paytable icons of the other games at 412 by 915 and 2.625 dppx: the games with their own Paytable icon code (`gem3d`, `gemhd`, `vaultrush`, `vaultboost`) have not been swept at 2.625. Run `SIZES=412x915@2.625 IDS=gem3d,gemhd,vaultrush,vaultboost CLICK=1 node tools/playtest/paytable-sweep.cjs` in the foreground, timeout 580 s. Check: every icon at or above 39 dB; a miss is fixed as the slot Paytable was (a games-lane `sizes` change, cross-lane) or parked with its measured cause.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 393 item 4, at `b1649a8b`; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 394 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9882,3 +9895,13 @@ Queue, three-hundred-and-forty-seventh (2026-12-04)
 1. Band check at 2560 by 1600, DPR 1 (the 16:10 2560 class at 1x): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1280 by 1024, DPR 2 (the 5:4 class at 2x): `SIZES=1280x1024@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1024 by 768, DPR 1.25 (a 4:3 class at 125 percent): `SIZES=1024x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-forty-seventh, results (2026-12-04)
+1. Band check at 2560 by 1600, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 18 copies).
+2. Band check at 1280 by 1024, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 15 copies).
+3. Band check at 1024 by 768, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 4 copies).
+
+Queue, three-hundred-and-forty-eighth (2026-12-04)
+1. Band check at 2560 by 1440, DPR 1.75: `SIZES=2560x1440@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 3440 by 1440, DPR 1.5: `SIZES=3440x1440@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1920 by 1080, DPR 1.5 with the phone-width lobby excluded (a repeat of queue 329 on the rebuilt sins): `SIZES=1920x1080@1.5 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.
