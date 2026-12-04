@@ -14,6 +14,8 @@ On a phone held sideways at 1x the SPIN button drew a 560 copy at four times its
 
 On a 2x screen of 1280 by 800 or 1366 by 768 the SPIN button loads a 288 copy, 11.8 KB, which draws 1.48 times its box (41.4 dB). The 320 copy it replaces drew 1.65 times, at 14.4 KB.
 
+On a 2x screen 501 to 740 px high (1280 by 720) the Gem Rush logo loads a 384 copy, 27.9 KB, which draws 1.20 times its box (46.8 dB). The 512 copy it replaces drew 1.60 times, at 43.6 KB. On a 667 by 375 phone held sideways at 1x the symbols load the 128 copies, 43.8 to 48.1 dB at their box, not the 192 copies at 1.79 times.
+
 ## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
 
 On a 1x screen the lobby's centre diamond at 100 to 150 px now loads the 144 copy instead of the 128 copy. At 1920 by 1080 the 128 copy drew at 130 px and read 36.6 dB; the 144 copy reads 41.8 dB there, for about 2 KB more. 1.25x, 1.5x and 2x phones and screens are unchanged.
