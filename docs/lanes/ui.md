@@ -35184,6 +35184,67 @@ Queue, each with its files and check:
   5. Standing: `node tools/ui/audit.cjs --ids bingo --widths 390` exit 0. Check: exit 0.
 - Next: set 508 item 1 (ENTER pill heights at 1024 by 768).
 
+### Set 508 results (2026-12-04)
+- Item 1, ENTER pills at 1024 by 768 (the probe's label still says 1280, but its viewport was set to 1024 by 768): 280 visible, min 44 px, exit 0. Pass.
+- Item 2, `tap-size.cjs --ids lobby --width 1024`: 43 targets, 5 under 44 px, all five the lobby filter chips at 36 px (the desktop exception of set 471). No top-bar control under 44 px. Pass for the top bar.
+- Item 3, Bingo at 1024 by 768 (viewport): read. No defect.
+- Item 4, `tap-size.cjs --ids bingo --width 390`: 30 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids bingo --widths 390`: clean, exit 0. Pass.
+
+## Set 509 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The Paytable dialog of Keno at 1024 px (open it, viewport). Read it. Check: the note records each defect or "none".
+  2. The "Your numbers" dialog at 1280 px (open it from the lobby, viewport). Read it. Check: as item 1.
+  3. The lobby's filter chips at 1024 px: decide whether their 36 px is a desktop exception to keep or a size to raise. Check: the decision is recorded with the figure it rests on; if raised, `tap-size.cjs --ids lobby --width 1024` lists no filter under 44 px.
+  4. `node tools/ui/focus-return.cjs --width 1024` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids keno --widths 1024` exit 0 or the recorded desktop limit only. Check: exit 0.
+- Next: set 509 item 1 (Keno's Paytable at 1024 px).
+
+## Five-hundred-and-twenty-eighth set (2026-12-04): closes set 527; queues set 528 (landscape topbar row, then the lobby fold)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 527 results: item 1 PARTLY DONE. css/app.css UI-L527-1 (landscape phones): "Your numbers" is sized to its text (116 px) instead of a full row. The topbar at 844 by 390 is 103 px (was 127 px). The button still starts on row 2 (top 56 px): row 1 holds brand 192 px, session pill 299 px and sound control 197 px, with gaps, and needs about 58 px more for the button. Closing that means hiding the sound label or a pill, so NOT done here: the 70 px check is not met. Decision: keep the 103 px bar. Item 2 NOT MET: first tile top 561 px at 844 by 390 (unchanged; the topbar saving was 24 px, not enough). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on roulette, mines, lobby, dice: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach; the one finding is the lobby first tile at 561 px (the set 526 finding, unchanged).
+- Queue for set 528, four items, each with its check:
+  1. Landscape sound label: hide `.sound-label` only at (orientation: landscape) and (max-height: 430px) in css/app.css. The toggle keeps its aria-label 'Sound' and aria-pressed. Check: "Your numbers" sits on row 1 at 844 by 390 (its top equals the brand's top, by probe), and the topbar is 70 px or less. If the sound label is needed for a sighted player, revert and record the decision.
+  2. Lobby first tile top after item 1: the figure goes in the notes. Check: 480 px or less at 844 by 390; a figure above that is recorded with its cause.
+  3. Keyboard on the lobby after item 1 (the button order is visual only): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  4. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 528 (landscape sound label).
+
+### Set 506 results (2026-12-04)
+- Item 1, `small-text.cjs --below 12 --width 390` (full sweep, after UI-L505-1): 0 across 284 routes. Pass.
+- Item 2, same at 768: 0 across 284 routes. Pass.
+- Item 3, Keno, Crash and Slots at 1024 by 768 (viewport): read. Keno and Crash: no defect; the Keno bet bar sits below the board. Slots: a small gold pill sits to the left of the Total bet control, not identified from the screenshot. Logged as set 507 item 1.
+- Item 4, `tap-size.cjs --ids keno,crash,slots --width 1024`: 112 targets, 98 under 44 px, exit 0. Recorded desktop exception (the 44 px rule is a phone rule, sets 471 and 476); no change.
+- Item 5, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
+
+## Set 507 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Identify the gold pill beside the Slots Total bet at 1024 px (probe: the element at the pill's position, its class and whether it is a control). Check: the notes name it; if it is a control with no label, record the label gap and fix it in `css/app.css` only if it is ours.
+  2. Mines and Roulette at 1024 px: record the desktop tap-size exception count, as in set 506 item 4. Check: the notes list the counts.
+  3. The lobby at 1024 px (viewport). Read it. Check: the note records each defect or "none".
+  4. Keno's Clear and Quick pick buttons at 390 px pass the tap-size check (44 px). Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 768` exit 0. Check: exit 0.
+- Next: set 507 item 1 (identify the gold pill on Slots at 1024 px).
+
+### Set 507 results (2026-12-04)
+- Item 1, the gold pill beside Slots' Total bet at 1024: the element under it is the bet cell's container (`hud-cell bet stack-3`), so the pill is the stacked-coin effect the cell draws behind itself. Decorative, not a control. No change.
+- Item 2, desktop tap counts at 1024 (recorded exceptions, the 44 px rule is a phone rule): Mines 13 targets, 4 under 44 px; Roulette 55 targets, 1 under 44 px. Exit 0 on both.
+- Item 3, the lobby at 1024 by 768 (viewport): read. No defect. The progress-card colour question is still open in `cross-lane.md`.
+- Item 4, `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids crash,keno --widths 768`: clean, exit 0. Pass.
+
+## Set 508 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The lobby's game tiles at 1024 by 768: each tile's ENTER pill is at least 44 px tall. Check: a probe of `.tile-play` heights at 1024 by 768 (as set 492 item 3): min at or above 44 px.
+  2. The top bar's sound and menu buttons at 1024 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 1024` lists no `topbar` control under 44 px.
+  3. Bingo at 1024 px (viewport): read it. Check: the note records each defect or "none".
+  4. Bingo's Call, Auto call and New card buttons at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids bingo --width 390` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids bingo --widths 390` exit 0. Check: exit 0.
+- Next: set 508 item 1 (ENTER pill heights at 1024 by 768).
+
 ## Five-hundred-and-twenty-eighth set (2026-12-04): closes set 527; queues set 528 (landscape topbar row, then the lobby fold)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 527 results: item 1 PARTLY DONE. css/app.css UI-L527-1 (landscape phones): "Your numbers" is sized to its text (116 px) instead of a full row. The topbar at 844 by 390 is 103 px (was 127 px). The button still starts on row 2 (top 56 px): row 1 holds brand 192 px, session pill 299 px and sound control 197 px, with gaps, and needs about 58 px more for the button. Closing that means hiding the sound label or a pill, so NOT done here: the 70 px check is not met. Decision: keep the 103 px bar. Item 2 NOT MET: first tile top 561 px at 844 by 390 (unchanged; the topbar saving was 24 px, not enough). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on roulette, mines, lobby, dice: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach; the one finding is the lobby first tile at 561 px (the set 526 finding, unchanged).
