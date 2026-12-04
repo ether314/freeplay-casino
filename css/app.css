@@ -223,7 +223,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
 
 .tile-play { align-self: start; }
-.badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 11px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+.badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 12px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
 .shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%); transform: translateX(-120%); }
 @media (hover: hover) { .tile:hover .shine { transform: translateX(120%); transition: transform 0.9s ease; } }
 .art-slot { height: 188px; }
@@ -902,7 +902,7 @@ body .bac-zone-odds { text-wrap: balance; }
   body .bac-zone-odds, body .pc-label, body .dice-scale { font-size: 13px; }
 }
 
-@media (max-width: 480px) { .badge { font-size: 11px; } }
+@media (max-width: 480px) { .badge { font-size: 12px; } }
 
 @media (max-width: 480px) {
 

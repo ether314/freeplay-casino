@@ -33780,6 +33780,12 @@ Queue, each with its files and check:
   5. Standing: `audit.cjs --widths 1024`, exit 0. Check: run it.
 - Next: item 1 of set 486 (dice's Roll at 1024 by 768).
 
+## Four-hundred-and-eighty-second set (2026-12-04): the lobby's 11 px badges raised to 12 px; the 12 px text check as the new floor
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 481 item 2 confirmed by evidence (2026-12-04): `small-text.cjs --below 12` flags only lobby (283 items, mostly the tile badges), progress (5) and arcade (1). Roulette, crash and mines are not flagged, so their spot and grid text is at 12 px or more at 390 px.
+- Change: `css/app.css` lines 226 and 905, `.badge` 11 px to 12 px (UI-L482-1). Result: below-12 text on the site 289 to 9. Lobby audit at 320 and 390 px: clean, exit 0.
+- Remaining below 12 (the next items): progress eyebrows `.pg-eyebrow` 11.5 px (5), lobby `.hero-eyebrow` 11 px (1) and `.tile-pick` 11 px (1), arcade `.arcade-pick-tag` 11 px (1).
+- Next: set 482 item 2 (raise `.pg-eyebrow` to 12 px and check the progress card at 320 and 390 px).
 ## Four-hundred-and-eighty-ninth set (2026-12-04): closes set 486; all five pass; queues set 487
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Items 1 to 4 PASS (measured at 1024 by 768): dice's Roll bottom 756 px, roulette's Spin 756 px, keno's Play 756 px, mines' Start 763 px. All in view.
