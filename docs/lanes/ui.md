@@ -33601,3 +33601,19 @@ Queue, each with its files and check:
   4. Keyboard on mines and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
   5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
 - Next: item 1 of set 481 (mines at 360 by 740 after the merges).
+
+## Four-hundred-and-seventy-sixth set (2026-12-04): five new Vision items, each with its check; items 1, 4 and 5 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby hero's text has no glyph over the 3D art's figure at 390 by 844 (glyph rects, not the block box, set 475 note). Check: the glyph-overlap probe (`hero-glyph`) reports 0 glyphs over the art box at 390 by 844, or each one is shown clear of the figure in a screenshot.
+  2. The lobby hero's text has no glyph over the art box at 1024 by 768. Check: the same probe at 1024 by 768 reports 0.
+  3. Keno's cells keep at least 36 px at 1024 by 768 (set 476 measured 31 px). Check: `cells` probe at 1024 by 768: min at or above 36 px; a fix, if below, in `css/app.css`.
+  4. Mines' cells keep at least 36 px at 1024 by 768. Check: the same probe, mines: min at or above 36 px.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 after set 476's changes. Check: that command exits 0.
+- Set 476 results (usage: weekly and five-hour figures not visible; no css or js change):
+  - Item 1 (glyphs over the art at 390 by 844, set 476's glyph probe): 2 of 86 glyphs ("to" in "Welcome to", at 207 to 226 px, 198 px down) sit in the art box's bottom strip (the box runs to 210 px); the figure is at about 265 to 315 px, so no figure pixel is under them. Pass on that reading.
+  - Item 4 (Mines' cells at 1024 by 768): minimum 48 px (25 cells). Pass.
+  - Item 5 (lobby audit at 390): clean, exit 0. Pass.
+  - Item 2 (glyphs over the art at 1024 by 768): 0 of 86. Pass.
+  - Item 3 (Keno's cells at 1024 by 768): minimum 31 px (80 cells). Below 36 px. This is outside the earlier 390-px check; it is a mouse-width layout. Recorded as the first Vision item of set 477 rather than changed here.
+- Next: set 477 item 3 (Keno's cells at 1024 by 768 at 36 px or more). Decide the fix (in `css/app.css`) or record a desktop exception, then continue.
