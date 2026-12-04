@@ -34797,3 +34797,37 @@ Queue, each with its files and check:
   4. Dice's back link and game-head controls at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --ids dice`. Check: exit 0; any target under 44 px is recorded.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 517 (filter text fit at 320 and 340 px).
+
+### Set 498 results, the rest (2026-12-04)
+- Item 2, Wheel and Bingo at 390 (viewport): read. No defect. The Wheel's pays table and the Bingo card fit; the "Quickest bingo" label wraps cleanly.
+- Item 3, "Your numbers" at 390 (opened from Bingo, screenshot): read. No defect. Values wrap in their rows; the disclosure paragraph is complete.
+- Item 4, `small-text.cjs --below 12 --width 320`: 0 text elements under 12 px. Pass.
+- Item 5, `audit.cjs --ids roulette,baccarat --widths 390`: clean, exit 0. Pass.
+
+## Set 499 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (the reads use viewport screenshots, not full-page, which can misplace fixed bars):
+  1. Read Slots at 320 px. Check: the note records each defect or "none".
+  2. Read Blackjack at 390 px. Check: as item 1.
+  3. Read Coin Flip at 390 px (route id from `audit.cjs list`). Check: as item 1.
+  4. Read the Arcade hub at 390 px. Check: as item 1.
+  5. `node tools/ui/landscape-check.cjs --viewports 667x375 --ids roulette,keno,crash` exit 0 or recorded height limit only. Check: sideways 0 and Close out of reach 0.
+- Next: set 499 item 1 (Slots at 320 px, viewport screenshot).
+
+### Set 499 results (2026-12-04)
+- Item 1, Slots at 320 by 568 (viewport): read. No defect. Sign, reels, paytable plaque and Turbo and Auto fit.
+- Item 2, Blackjack at 390: read. No defect. The felt's "pays 3 to 2" line is decorative art (exempt from contrast).
+- Item 3, Coin Flip at 390: read. No defect.
+- Item 4, Arcade hub at 390: read. No defect. The "Try next" line wraps as one phrase.
+- Item 5, `landscape-check.cjs --viewports 667x375 --ids roulette,keno,crash`: 3 screens, sideways 0, main action below the viewport 0, Close out of reach 0, exit 0. Pass.
+
+## Set 500 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Why: set 498 found a sticky panel covering the Roulette wheel on a short phone. The rest of the visual reads found no more such covers, but no sweep measures it. This set adds one.
+- Vision list:
+  1. Write `tools/ui/sticky-cover.cjs`: at 320 by 568 and 390 by 568, for each route with a `position: sticky` or `fixed` panel (`.bj-panel`, `.bet-line`, `.bet-row`), report whether its box covers the game's main picture (`.wheel-wrap`, `.kn-board`, `.mn-screen`, `.bac-table`, `canvas`, `svg.wheel`). Check: the script runs and prints its routes, exit 0 for a clean run and 1 for any cover (`--report FILE` for the list).
+  2. Run it and write the flagged routes in the notes, one line each, with the measured overlap in px. Check: the notes list every flagged route, or "none".
+  3. Decide each flagged route with the Roulette rule (the picture stays visible on load; Spin is one scroll away) or leave it recorded as a known limit. Check: a probe per fix, as in set 498.
+  4. Commit the `sticky-cover` check under `tools/ui/` so a later session can rerun it. Check: `node tools/ui/sticky-cover.cjs` exit 0 after the fixes.
+  5. Standing: `node tools/ui/audit.cjs --ids roulette,keno --widths 390` exit 0 after any fix. Check: exit 0.
+- Next: set 500 item 1 (write `tools/ui/sticky-cover.cjs`).
