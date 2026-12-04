@@ -1210,3 +1210,6 @@ body .dice-scale span:nth-child(2) { position: absolute; left: 50%; transform: t
 .hero-text h1 { text-wrap: balance; }
 /* UI-W88-1: a settings select keeps the 44 px tap height (it was 33 px in the Numbers dialog) */
 .setting select, .setting input { min-height: 44px; }
+
+/* UI-L224-1: the dice stat labels ("PAYOUT ON WIN", "PROFIT ON WIN") wrapped with "WIN" alone on the second line at 360 and 390 px. text-wrap: balance gives each label two even lines ending "ON WIN"; the words are unchanged. */
+body .dice-stat { text-wrap: balance; }

@@ -1,3 +1,7 @@
+## UI lane: the dice stat labels end on two words
+
+On a phone, "PAYOUT ON WIN" and "PROFIT ON WIN" left "WIN" alone on the second line at 360 and 390 px. The labels now balance their two lines, so each second line reads "ON WIN". The words and size are unchanged. Checked: the layout audit on dice at 320, 390 and 1280 px is clean.
+
 ## UI lane: the lobby hero title no longer ends on one word
 
 On a phone the lobby's hero title "Welcome to the House" wrapped so that "House" stood alone on the second line at 360 and 390 px. The title now balances its two lines, so the second line reads "the House". The words and the size are unchanged. Checked: the layout audit on the lobby at 320, 390 and 1280 px is clean.

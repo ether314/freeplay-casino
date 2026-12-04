@@ -28166,3 +28166,18 @@ Queue, each with its files and check:
   4. The Gem Rush cabinet plaque title at 360 by 640: one line (probe the `.plaque .logo`).
   5. The dice readout's "Profit on win" label at 360 by 640: one line (probe the `.dice-stat` label).
 - Next: Vision item 1 (the lobby hero paragraph's last line at 360 by 740).
+
+## Two-hundred-and-twenty-fifth set (2026-12-04): the set 224 queue checked; the dice labels widow fixed; five new items
+- Item 1, the lobby hero paragraph at 360 by 740: two lines, the last reads "house is in no hurry." Pass.
+- Item 2, the lobby headings at 360 by 740: one heading ("The Gaming Floor") on one line. Pass.
+- Item 3, the Gem Rush hint at 360 by 640: "Space to spin · Turbo and Auto" wraps to "and come with limits" (three words last). Pass.
+- Item 4, the Gem Rush plaque title "GEM RUSH" at 360 by 640: one line. Pass.
+- Item 5, the dice stat labels at 360 and 390 by 640 and 844: FAILED. "PAYOUT ON WIN" and "PROFIT ON WIN" left "WIN" alone (360 and 390 px) and "PROFIT ON WIN" left "ON WIN" at 320. Fixed (UI-L224-1, `css/app.css`, `body .dice-stat { text-wrap: balance; }`). Now every label's second line is "ON WIN" at 320, 360 and 390. The words are unchanged. Dice audit at 320, 390 and 1280: clean. CHANGELOG entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The arcade page's table headers at 360 by 740: no header label wraps to a one-word last line (probe each `th`).
+  2. The progress page's section titles at 360 by 640: no one-word last line (probe every `h2` and `h3`).
+  3. The wheel's table headers ("Pays on your stake") at 360 by 640: no one-word last line (probe each `th`).
+  4. The roulette bet-line labels ("TOTAL BET") at 360 by 640: one line each (probe every `.label` on the roulette route).
+  5. The Gem Rush HUD labels ("BALANCE", "WIN", "TOTAL BET") at 320 by 568: one line each (probe every `.hud .label`).
+- Next: Vision item 1 (the arcade table headers at 360 by 740).
