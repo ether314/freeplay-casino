@@ -36010,3 +36010,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Dice slider is at least 44 px tall at 390 with a 120 percent root: visible `input[type=range]` height at least 44.
   3. Recent label "JUMP BACK IN" is one line at 320 with a 120 percent root: Range line count on `.jump > .label` is 1.
 - Next: item 1 of set 594 (dice header return line at 320).
+
+
+## Five-hundred-and-ninety-fourth set (2026-12-04): closes set 594; queues set 595 (keno cells at 320 with a 120 percent root, dice bet dock tap sizes, lobby tile ENTER at 390 with a 120 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 594 results (no css or js change this set): item 1 PASS: the dice return line "1 to 100 · 96% return" is one line at 320 with a 120 percent root. Item 2 PASS: the dice slider is 44 px tall at 390. Item 3 PASS: "JUMP BACK IN" is one line at 320 with a 120 percent root.
+- Queue for set 595, three items, each with its check (start item 1 next):
+  1. Keno header return line and cells at 320 with a 120 percent root: the header line is one line (Range count) and `.kn-cell` has no horizontal overflow.
+  2. Dice bet dock tap sizes at 320: `node tools/ui/tap-size.cjs --width 320 --ids dice` exit 0 (re-run on the current tree).
+  3. Lobby tile ENTER buttons at 390 with a 120 percent root end inside their tiles: every `.tile-play` right edge is at or under its `.tile` right edge.
+- Next: item 1 of set 595 (keno header and cells at 320 with a 120 percent root).
