@@ -25234,3 +25234,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The Add button shows only when the balance is under ₿100.00. Setting a low balance in localStorage did not stick: the store restores the daily amount on load (tried with a minimal save, and with a save dated today), so the page still reads ₿100.00.
 - Decision: do not work around the store's daily top-up. Queued as a check that plays: a bet on Roulette at 320 by 568, repeated until the balance drops under ₿100.00, then the Add button's height, width and fit (play money, a few rounds).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W443 result (2026-12-04): thirty-fifth set item 4 (Add button at 320 by 568) passes; set complete
+- Played Roulette at 320 by 568 with ₿1 bets until the balance read ₿99 (the balance drops under the daily amount), then went to the lobby in the same session: "Add ₿100.00" is 46 px tall, 254 px wide, inside the screen, text not clipped, no sideways scroll. Pass. No change.
+- Note: a saved balance does not persist this way (the daily top-up restores ₿100.00 on a fresh load); only a play-through reaches the state. Recorded in UI-W442.
+- Thirty-fifth set: complete (items 1, 2, 3 pass; 4 passes via play-through; 5 passes via the sound panel).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
