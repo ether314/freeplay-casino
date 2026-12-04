@@ -30006,3 +30006,68 @@ Queue, each with its files and check:
 - Started: Vision 48 (dice portrait phone fold).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundred-and-ninety-fourth set (2026-12-04): queue 290–293 closed; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, lobby filters and search at 390 px: five filter chips, minimum height 44 px, 10 px apart on the same row; search row 46 px; no sideways scroll. Pass.
+- Item 3, lobby first screen at 1280x800: hero 276 px (34% of the fold, under the 50% threshold); the claim card follows; no tile is fully above the fold. Decision (kind 2): keep. The claim card is the daily reward and sits on the first screen; a change to push the tiles up would move the reward out of view.
+- Item 4, roulette at 1280x800 (1x): the sticky dock sits below the table and no table row is hidden. Pass.
+- Item 5, `text-widows.cjs --widths 1280`: exit 0; 1546 paragraphs and titles; 0 one-word last lines. Pass.
+- Queue, five items, each with its check:
+  1. Measure the tile grid's column count at 320, 390, 768 and 1280 px (the grid CSS rule and the actual count). Check: the four numbers recorded here.
+  2. Measure the tile art's height against its tile at 390 px over 280 tiles (min, max). Check: numbers recorded; a fix only if any art is clipped by its tile.
+  3. Screenshot review of the lobby's search with a typed query (`dice`) at 390x844 (2x). Check: screenshot and record.
+  4. `audit.cjs --ids dice,roulette,lobby --widths 320` exit 0.
+  5. Vision: a keyboard-focus check on the filter chips at 390 px (Tab order and outline). Check: `audit.cjs keyboard --ids lobby` exit 0.
+- Next: item 1 (tile grid column counts at four widths).
+
+## Two-hundred-and-ninety-fifth set (2026-12-04): tile grid column counts measured
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby tile grid: 320 px = 1 column (tile 288 px); 390 px = 1 column (358 px); 768 px = 2 columns (351 px); 1280 px = 3 columns (321 px). No change yet.
+- Candidate (Vision, measured): at 1280 px the three columns make the tiles narrower than the 768 px tiles' width, so the lobby reads as a tall column of tiles at the desktop width. Next: measure the lobby content width at 1280 and the tile width a fourth column would give, then decide (a fourth column at 1280 if the tiles stay at least 280 px wide).
+- Queue, five items, each with its check:
+  1. Measure the lobby content width at 1280 and 1440 px (the grid's container). Check: numbers recorded.
+  2. Compute the tile width at four columns for those widths. Check: numbers recorded; a fourth column only if each tile stays at least 280 px.
+  3. If item 2 holds: a `@media (min-width: 1200px)` four-column rule in css/app.css, scoped to the lobby tile grid. Check: the 1280 count reads 4 and the audit passes.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0 (checks the tile layout at the new width).
+  5. Screenshot review of the lobby at 1280x800 (1x) after item 3. Check: screenshot and record.
+- Next: item 1 (lobby content width at 1280 and 1440).
+
+## Two-hundred-and-ninety-sixth set (2026-12-04): desktop column candidate rejected
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby grid: `.tiles` is capped at 1004 px wide at both 1280 and 1440 px, with a 20 px column gap. Three columns give 321 px tiles.
+- Item 2, four columns: (1004 − 3 × 20) ÷ 4 = 236 px per tile, under the 280 px floor. Rejected (decision, kind 2): the tiles would read as small squares with cramped art. Three columns stay.
+- Items 3–5 (the four-column rule, its audit, its screenshot) are closed with item 2.
+- Queue, five items, each with its check (Vision, lobby):
+  1. Measure the tile art's visible area against the tile at 1280 px (the art's bounding box over its tile). Check: numbers recorded here.
+  2. Measure the tile title's line count at 1280 px over 280 tiles (one line or two). Check: the count of two-line titles recorded.
+  3. Screenshot review of three lobby tiles at 1280x800 (1x), a crop of the first row. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  5. Vision: the tile's hover state at 1280 px (the lift and shadow): measure the hover offset and the box shadow. Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
+- Next: item 1 (tile art box against its tile at 1280).
+
+## Two-hundred-and-ninety-seventh set (2026-12-04): tile art measured; title-line measure needs a fix
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile art at 1280x800 over 280 tiles: the art fills 56% to 59% of its tile's height. Pass; no clipping measured.
+- Item 2, tile title lines: the height-based count reads 2 lines on all 280 tiles, but `.tile-title` has `min-height: 3em` at 1041 px and up, so the height reflects the minimum, not the text. The measure is inconclusive. Measure limit recorded: count lines by the text's word rectangles instead (as in set 287's `pillwidow`).
+- Queue, five items, each with its check:
+  1. Re-measure tile title lines at 1280 by the word rectangles over 280 tiles. Check: the count of one-line and two-line titles recorded here.
+  2. For any title whose second line is one word, record the word and the tile name. Check: the list recorded (no change yet).
+  3. Screenshot review of three lobby tiles at 1280x800 (1x), a crop of the first row. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  5. Vision: the tile hover state at 1280 px (lift and shadow). Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
+- Next: item 1 (title lines by word rectangles at 1280).
+
+## Two-hundred-and-ninety-eighth set (2026-12-04): tile titles measured by word position at 1280
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile titles at 1280x800 over 280 tiles by word position: 193 on one line, 87 on two. Pass.
+- Item 2: one two-line title leaves one word alone: "Chuck-a-luck / Boost" (the Chuck-a-luck Boost tile). Recorded.
+- Attempt: `text-wrap: pretty` on `.tile-title`: no change; reverted.
+- Decision (kind 2): keep. The break falls on the game's own hyphenated name, and "Chuck-a-luck Boost" cannot fit one line at 19 px in a 321 px tile without a smaller size. Recorded so the next measure reads it as known.
+- Queue, five items, each with its check:
+  1. Screenshot review of the Chuck-a-luck Boost tile at 1280x800 (1x). Check: screenshot and record.
+  2. Hover state measure at 1280 px (lift and shadow of one tile): offset and shadow size. Check: numbers recorded; a fix only if the hover moves a tile outside its 20 px gap.
+  3. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  4. Keyboard focus on the filter chips at 390 px. Check: `audit.cjs keyboard --ids lobby` exit 0.
+  5. Vision: the lobby's `.tile-play` button width at 1280 px against its tile (min 44 px high is already met). Check: numbers recorded.
+- Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
