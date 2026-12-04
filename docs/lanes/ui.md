@@ -27485,4 +27485,7 @@ Queue, each with its files and check:
 - Item 5 PASS with a caveat (390, "Your numbers"): Tab from Close keeps focus inside the dialog (Close, then the duration group, then Save). Caveat: it did not wrap straight to the first control, so the dialog's tab order is not yet fully mapped. Queued as seventy-sixth-set item 1: map every Tab stop in "Your numbers" in DOM order and check it against the visual order.
 - Seventy-fifth set: items 1 to 5 done (item 5 with the caveat above).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to seventy-fifth item 5: the "duration group" was the interval <select>; its text is its option labels run together. Tab from Close wraps to the first control (the select), then Save. Correct; the caveat is withdrawn.
+- Seventy-sixth set item 1 PASS: the Numbers dialog's tab stops in DOM order are: interval select, Save, Turn off Turbo, three break buttons, Close. Save sits in the same row as the select (a 17 px offset is the row alignment, not a misorder). The order is right.
+- Next: seventy-sixth-set item 2 (ask: does the dialog's first control get focus on open?).
 
