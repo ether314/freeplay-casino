@@ -1,3 +1,7 @@
+## Art lane: the dice and the hero's seven gem are sharper on 1x and 1.75x screens
+
+The dice drew a 128 copy on 1x screens, which read 39.5 dB against its master at a die's size of 109 pixels. They now draw the 192 copy (42.4 dB). The hero's seven gem on a sprite hero at 1.75 device pixels now draws the 144 copy (47.0 dB, was 40.8). The layouts are unchanged.
+
 ## Art lane: the lobby's crown and coin are sharper on a 1920 by 1080 screen at 1.75 device pixels
 
 The crown and coin symbols on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew 192 copies at about 190 pixels (39.9 and 40.3 dB against their masters). They now draw a 224 crown (45.7 dB) and a 288 coin (52.1 dB) in that window only. The layout is unchanged.
