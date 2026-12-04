@@ -34081,3 +34081,32 @@ Queue, each with its files and check:
   - After the fix: `--below 12 --width 1024 --height 768`: 0 items across 284 routes (before: 37 on roulette and rouletteboost). `--below 12` at 390 px: 0 across 284 routes (still 0 after the change).
   - Nothing in the game files changed. The set 485 decision stands: the roulette wheel labels are hidden under the 3D wheel by default.
 - Set 486 item 1 done. Next: set 486 items 2 to 5: write them into the Vision list (the 12 px check at 360 px and 1280 px, with the new tool), and start the first.
+- Set 486 queue, items 2 to 5 (each with its check):
+  2. The 12 px text floor at 1280 by 800 (desktop, not only phones). Check: `node tools/ui/small-text.cjs --below 12 --width 1280 --height 800` exit 0 with 0 items; any item found is fixed in the file that owns it, or recorded as a decision.
+  3. The 12 px floor at 768 by 1024 (tablet portrait). Check: `node tools/ui/small-text.cjs --below 12 --width 768 --height 1024` exit 0 with 0 items.
+  4. The fixed sweep's landscape phone (844 by 390). Check: `node tools/ui/small-text.cjs --below 12 --width 844 --height 390` exit 0 with 0 items.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 320,390,1024` exit 0 after any change from items 2 to 4. Check: that command exits 0.
+- Next: set 486 item 2 (the 12 px floor at 1280 by 800).
+
+## Four-hundred-and-eighty-sixth set (2026-12-04): small-text is route-order independent; the roulette count was a timing race
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (small-text route-order dependence), fixed in shared tooling (`tools/ui/small-text.cjs`, UI-L486-1):
+  - Cause, two parts: (a) every page shared one browser context, so `localStorage` carried over between routes; (b) a worker reused one page across many routes. Fix: a fresh context per route.
+  - A second cause showed after (a): the 3D wheel replaces the 2D wheel after the page loads; at a 0.4 s wait, under six workers, the 2D labels (9.2 units) were still drawn and were counted (roulette, rouletteboost). Fix: a 1.2 s wait per route.
+  - After the fix: `--below 12 --width 1024 --height 768`: 0 items across 284 routes (before: 37 on roulette and rouletteboost). `--below 12` at 390 px: 0 across 284 routes (still 0 after the change).
+  - Nothing in the game files changed. The set 485 decision stands: the roulette wheel labels are hidden under the 3D wheel by default.
+- Set 486 item 1 done. Next: set 486 items 2 to 5: write them into the Vision list (the 12 px check at 360 px and 1280 px, with the new tool), and start the first.
+- Set 499 item 1 (2026-12-04): lobby at 1280 by 800, screenshot read by eye. Finding: the hero, the daily-tokens card and the "Your progress" card (features lane) fill the first screen, so "The Gaming Floor" heading and its filter tabs start at the bottom edge and no game tile is visible above 800 px. The ui lane's hero is not changed here; the progress card is the features lane's, so it goes to cross-lane.md as a request (the same card as the phone request, now seen on desktop).
+
+## Four-hundred-and-eighty-sixth set (2026-12-04): small-text is route-order independent; the roulette count was a timing race
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (small-text route-order dependence), fixed in shared tooling (`tools/ui/small-text.cjs`, UI-L486-1):
+  - Cause, two parts: (a) every page shared one browser context, so `localStorage` carried over between routes; (b) a worker reused one page across many routes. Fix: a fresh context per route.
+  - A second cause showed after (a): the 3D wheel replaces the 2D wheel after the page loads; at a 0.4 s wait, under six workers, the 2D labels (9.2 units) were still drawn and were counted (roulette, rouletteboost). Fix: a 1.2 s wait per route.
+  - After the fix: `--below 12 --width 1024 --height 768`: 0 items across 284 routes (before: 37 on roulette and rouletteboost). `--below 12` at 390 px: 0 across 284 routes (still 0 after the change).
+  - Nothing in the game files changed. The set 485 decision stands: the roulette wheel labels are hidden under the 3D wheel by default.
+- Set 486 item 1 done. Next: set 486 items 2 to 5: write them into the Vision list (the 12 px check at 360 px and 1280 px, with the new tool), and start the first.
+- Set 499 item 1 (2026-12-04): lobby at 1280 by 800, screenshot read by eye. Finding: the hero, the daily-tokens card and the "Your progress" card (features lane) fill the first screen, so "The Gaming Floor" heading and its filter tabs start at the bottom edge and no game tile is visible above 800 px. The ui lane's hero is not changed here; the progress card is the features lane's, so it goes to cross-lane.md as a request (the same card as the phone request, now seen on desktop).
+- Set 499 items 2 to 4 (2026-12-04), screenshots read by eye at 2x: item 2 mines at 390 by 844 with two cells revealed: no finding (the live cell press and the bet row read clearly; the 3-mines chips stay dimmed during a round, as designed). Item 3 dice at 1280 by 800 after one roll: finding, transient: the features lane's achievement toast ("First round, +10 XP") sits over the Bet row and Roll for a few seconds after a roll. Not changed here (the toast is the features lane's). Item 4 keno at 390 by 844 with ten picks: no finding (the sticky bet dock hides the bottom row of cells while scrolled to the top, as designed; Play is the dock's gold button).
+- Set 499 item 5 PASS at the close: `audit.cjs --widths 390`, clean.
+- Next: set 500 to be queued from the Vision list at the start of the next pass.
