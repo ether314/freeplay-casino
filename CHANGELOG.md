@@ -1,3 +1,7 @@
+## UI lane: roulette's bet bar fits one row from 710 px wide
+
+From 710 to 900 px wide, the roulette chips and bet line share one row. The chips stay 48 px. The BET label is visually hidden in this range, and it is still read by screen readers. No number cell is covered at 710, 760, 800 or 900 px by 800, and Spin ends at 734 to 777 px. Between 701 and 709 px the bar still covers six outside-bet cells, which is recorded as open.
+
 ## UI lane: roulette's number board clears the bet bar from 561 to 700 px wide
 
 In a window from 561 to 700 px wide, the roulette result panel stacked under the wheel, which pushed the number board down under the bet bar. The panel now sits beside the wheel, so the board clears the bar: no number cell is covered at 561, 640 and 700 px, with Spin ending at 698 to 742 px. From 760 px the bar still covers 6 outside-bet cells, which is recorded as open.
