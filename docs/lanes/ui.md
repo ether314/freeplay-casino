@@ -27026,3 +27026,11 @@ Queue, each with its files and check:
 - Decision: keep the widths. The bet row is at capacity at 320 px; a wider "Clear" would need the row to shrink elsewhere. Recorded limit, not a fault.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Pattern: two screenshot reviews found no change to make. The next item is a keyboard walk through one game's bet flow (wheel: Tab from the chips to Spin), checking the focus outline is visible on each control.
+
+## Fifty-eighth set results (2026-12-04): title and name consistency
+1. PASS: title-check, 280 game routes, every browser tab title names its lobby tile (0 mismatches).
+2. PASS: name-check, every game heading and Paytable title names its tile; the progress page heading reads "Your numbers".
+- Fifty-eighth set: complete, no fix.
+
+## Next
+- Fifty-ninth set: no measure left in this lane's list is unrun at the sizes it covers. The next run should decide with the owner's notes whether the lane needs a new Vision set; until then, record each pass in one line.
