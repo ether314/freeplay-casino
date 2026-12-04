@@ -30670,3 +30670,24 @@ Queue, each with its files and check:
 - Item 2, `audit.cjs contrast --report` (background, waited on by pid, then read once): "CONTRAST: clean (564 screens at 390, 1280 px)", DONE exit 0. Pass; no change.
 - Items 1, 3, 4, 5: item 1 still no features reply; items 3 and 5 carried to the next set.
 - Next: item 3 (the shortest last line of two-line tile blurbs at 390 px).
+
+## Three-hundred-and-forty-seventh set (2026-12-04): blurb last lines and the no-match clear control pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, cross-lane.md: still no features reply on the progress card. Recorded: no reply.
+- Item 3, the shortest last line of the 274 two-line tile blurbs at 390 px: no one-word last line (0). The shortest are "96% return" and "102% return" (two tokens, which read as a unit). Pass; no change.
+- Item 5, the no-match clear control (typed "zzqqxx", no matches) at 390 px: 138 by 46 px, above 44 px. Pass; no change.
+- Item 4 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the game search input's keyboard focus ring at 390 px (Tab to the input): a visible outline against the lobby background. Check: outline width and colour measured; a change only if it is under 2 px or matches the background.
+  3. Vision: the selected category chip (`.filter.on`, dark brown text on brass) contrast at 390 px. Check: the ratio measured against WCAG 4.5:1; a change only if below 4.5.
+  4. Vision: `.tile-title` line counts at 390 px: how many titles run to three lines, and whether the tallest tile sets its row height. Check: the count and the row height recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (search input focus ring at 390).
+
+## Three-hundred-and-forty-eighth set (2026-12-04): search focus ring and selected chip contrast pass; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the game search input focused by keyboard at 390 px: `:focus-visible` is true; the outline is a solid 2 px `#f8df9c` (light gold) against the dark lobby background, a clear ring. Pass; no change.
+- Item 3, the selected category chip (`.filter.on`, text `#2b1700` on the brass gradient): contrast against each gradient stop is 14.2 (top), 9.4, 5.2 (the darkest stop, `#b98431`) and 10.3. The lowest is above WCAG AA's 4.5:1 for normal text (the chip text is 13 px, so AA applies, not the 3:1 large-text rule). Pass; no change. The contrast audit (set 346) also reported the lobby clean.
+- Items 1, 4 and 5: item 1 no features reply; item 4 (`.tile-title` line counts) is next; item 5 (audit) runs after any change.
+- Next: item 4 (the `.tile-title` three-line count at 390 px).
