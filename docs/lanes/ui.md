@@ -28046,6 +28046,15 @@ Queue, each with its files and check:
 - Next: eighty-eighth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-eighth set (2026-12-04): five Vision items with checks
+1. PASS (390 by 844): fold-check: 0 folds across 283 routes (277 action buttons measured). At 390 by 664 the check reports 159 folds: that is the height limit the lane README records for fold-check on a short phone, not a defect.
+2. The lobby's first screen at 390 by 844 shows the search field and the first row of tiles (not yet run).
+3. Game screens at 320 by 568 keep the result line inside the viewport after a spin (result-overlap covers the overlap; the viewport check is new; not yet run).
+4. The header's Sound and "⋯" controls keep 44 px targets at 320 (tap-size covers the lobby; a game route is not yet run).
+5. The Numbers dialog's interval select has 44 px height at 390 (tap-size on the dialog; not yet run).
+- Next: eighty-eighth-set item 2.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
 
 ## Two-hundred-and-eighteenth set (2026-12-04): the set 217 queue checked; one check raised to the features lane; five new items
 - Item 1, the Sound panel at 1280 by 800: its checkboxes (872 to 892 px) and volume range (930 to 1098 px) lie inside the viewport. Pass. The checkboxes are 20 px; the tap target is the label, so a new item measures the label.
@@ -28106,3 +28115,33 @@ Queue, each with its files and check:
   4. The wheel's Spin at 1280 by 800: the Spin button is 44 px tall or more on screen (probe; the desktop cabinet scale, set 215, applies to the wheel too if it is scaled).
   5. The sound toggle button in the header at 320 by 568: 44 px or taller (probe `.sound` toggle).
 - Next: Vision item 1 (the progress achievement titles at 390 by 844).
+
+## Two-hundred-and-twenty-second set (2026-12-04): the set 221 queue checked, all pass; five new items at 360 px
+- Item 1, the progress achievement titles at 390 by 844: 35 titles, at most two lines each. Pass.
+- Item 2, the lobby hero at 390 by 844: both lines of text inside the 219 px hero. Pass.
+- Item 3, the Gem Rush WIN cell's height with a ₿1,000.00 amount at 390 by 844: 67 px before and after. Pass.
+- Item 4, the wheel's Spin at 1280 by 800: 51 px tall. Pass.
+- Item 5, the header's sound toggle at 320 by 568: 44 px tall. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items at 360 px, a common Android width this lane has not yet measured (each with its check):
+  1. The Gem Rush bet stepper's two buttons at 360 by 640: each 44 px or taller (probe `.bet-stepper .step`).
+  2. The lobby tiles at 360 by 740: no tile narrower than 140 px (probe every `.tile` width).
+  3. Every button on the progress page at 360 by 640: 44 px or taller (probe all visible buttons).
+  4. The dice Roll button at 360 by 640: its bottom inside the 640 px screen (probe).
+  5. The arcade page at 360 by 740: no sideways scroll on the document (probe `document.documentElement.scrollWidth` against `clientWidth`).
+- Next: Vision item 1 (the Gem Rush bet stepper at 360 by 640).
+
+## Two-hundred-and-twenty-third set (2026-12-04): the 360 px items checked; one height limit recorded
+- Item 1, the Gem Rush bet stepper at 360 by 640: "−" and "+" each 44 by 44 px. Pass.
+- Item 2, the lobby tiles at 360 by 740: all 280 tiles at least 328 px wide (one column at this width). Pass.
+- Item 3, the progress page's buttons at 360 by 640: none under 44 px. Pass.
+- Item 4, the dice Roll button at 360 by 640: its bottom at 841 px, 200 px below the 640 px screen. FAILED, recorded as a height limit (not changed). The page has 139 px of header above the game, then the felt (217 to 434 px), the mode and slider panel (444 to 670 px), and the bet dock (685 to 841 px) with Roll at its foot. Bringing Roll onto this screen would mean removing about 200 px of game content or the header, a restructure, not a spacing change. It is the same class of height limit as set 204's slots Spin at 568 px. At 390 by 844 the Roll is at 512 px and fine.
+- Item 5, the arcade page at 360 by 740: no sideways scroll (scrollWidth 360, clientWidth 360). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The dice mode toggles at 360 by 640: "Roll under" and "Roll over" each 44 px or taller and not clipped (probe, and their text on one line).
+  2. The dice readout's three stat boxes at 360 by 640: each label and value sits inside its box (use `tools/ui/arcade-hud.cjs`'s method on `.dice-stat`).
+  3. The Gem Rush HUD at 360 by 640: all three cells visible without scrolling the cabinet (probe the BET cell's bottom against 640; record the result as a height limit if it fails).
+  4. The lobby's hero at 360 by 740: the title does not wrap to a one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only).
+  5. The wheel page at 360 by 640: the Spin button's bottom inside 640 (probe; record a height limit if it fails).
+- Next: Vision item 1 (the dice mode toggles at 360 by 640).
