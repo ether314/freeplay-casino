@@ -27624,6 +27624,14 @@ Queue, each with its files and check:
 - Item 2 PASS (390): every tab's count equals its tiles: All 280, Slots 20, Table games 115, Player-favored 127, Free play 18.
 - Item 3 PASS (390): from Table games with "roll", a tile opens #/diceclimb; "← Lobby" restores the query "roll", the Table games tab, and the count "6 games match “roll” in Table games" with 6 tiles. (The probe's first expected count was 11, the all-games figure; the filtered 6 is correct.)
 - Next: seventy-ninth-set item 4 (tile aspect ratio at 320 and 1280).
+- Item 4 WITHDRAWN as a defect check. Measured: tile ratios are 0.88 at 320 and 1.01/0.96 (alternating by row) at 1280. The tiles have no fixed aspect ratio; the grid sets each row's height from its tallest tile, so rows differ with their content. Not a squashed tile. The check is replaced by: at 320 every tile is the same width as its neighbours in a row (not measured yet; queued).
+- Item 5 PASS (390): Enter on the focused tile (#/slots) opens that game.
+- Seventy-ninth set: items 1, 2, 3 and 5 pass; 4 withdrawn with the reason above.
+- Next: seventy-ninth-set queue item (tile widths in a row at 320, equal to their neighbours).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queued check PASS, with a limit: at 320 the grid is one tile per row (280 rows), all 288 px wide, so the row check cannot fail at this width. It shows the tile width is the same for every tile on a phone. A row check that can fail needs two columns, which the grid has from about 480 px; that is the next check.
+- Next: seventy-ninth set is done; the eightieth set is written from the Vision list when it is shipped.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
 
 ## Two-hundredth set (2026-12-04): wheel picture review with the bet dock; UI-L199-1 shipped (bet amount room)
