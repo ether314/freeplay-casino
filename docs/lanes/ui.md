@@ -25285,3 +25285,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Set: complete (two items, both clean; the visual review's real finds were in UI-W444 and UI-W445).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-eighth set: a screenshot review of Craps and Mines at 390 by 844, and of the Achievements page (#/progress) lower half at 320 by 568.
+
+## Thirty-eighth Vision set (2026-12-04): visual review of Craps, Mines and the progress page
+1. Craps at 390 by 844 (screenshot): dice, chips, bet row, Roll and the rules text fit; footer links clear. Clean. No change.
+2. Mines at 390 by 844 (screenshot): the board, mine-count choices, chips, bet row and Start fit. Clean. No change.
+3. "Your numbers" lower half at 320 by 568 (screenshot): the per-game stat lines are not grouped (Lockpick, Quick Draw and Gem Catch lines are split up). A features-lane file (js/features/progress.js). Logged as a cross-lane proposal, not changed here.
+- Set: complete.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirty-ninth set: a screenshot review of the Achievements and chip-history sections of the progress page at 390 by 844 (upper half), and of the arcade hub at 390 by 844.
