@@ -32507,3 +32507,10 @@ Queue, each with its files and check:
   4. Roulette at 390 px: the bet dock is above the fold with the Spin button. Check: `node tools/ui/fold-check.cjs` lists no roulette.
   5. Standing: small text on keno and dice at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,dice`, exit 0.
 - Next: item 1 of set 443 (lobby filter tabs at 390 px).
+
+## Four-hundred-and-forty-second set (2026-12-04): Vision item 2, the dice slider decided at AA
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `tap-size.cjs --ids dice --width 390`: 12 pointer targets, 0 under 44 px. It does not count range inputs, so the slider was measured directly: 332 by 28 px at 390 px (`css/dice.css` line 32 min-height 28 px).
+- Decision: no change. 28 px is above the WCAG 2.2 AA target size of 24 px; the 44 px rule in the lane covers buttons and links. Recorded in cross-lane.md as a closed request, with the one-line change the games lane can make if it wants 44 px.
+- Vision items 1 to 4: 1 (landscape lobby) and 3 (wheel labels) are the art and games lanes' measurements; 4 is parked on the art lane. Nothing is open in the ui lane's files.
+- Next: set 443 re-checks the landscape scroll (Vision item 1, `landscape-check.cjs --ids roulette,dice`) on the merged main, then writes five new Vision items if nothing is open.
