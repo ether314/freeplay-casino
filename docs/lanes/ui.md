@@ -24451,3 +24451,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 1. Paytable dialogs at 360 by 640 (13 routes). DONE, clean (UI-W405).
 2. "Your numbers" at 320 px: contents inside the dialog, sampled on 12 routes. Check: script in the scratchpad; outcome recorded.
 3. Wheel result line at 360 by 640. DONE, clean (UI-W405).
+
+## UI-W406 result (2026-12-04): thirteenth Vision set, item 2 ("Your numbers" at 320 px)
+- Opened "Your numbers" on 12 routes (lobby, wheel, keno, roulette, sicbo, mines, dice, crash, horses, blackjack, slots, bingo) at 320 by 568. Each dialog is 288 px wide; no element crosses its edge (0 on every route); the page stays 320 px wide. Clean.
+- Decision: no change. The thirteenth Vision set is complete (items 1 to 3, all clean).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the fourteenth Vision set from the lane goal and start item 1. Candidates with no check run yet: the tile grid at 1280 by 800 for a card wider than its column; the lobby search at 320 px with a long query (the search count line); the Paytable dialogs' close button at 320 px (reachable without scrolling).
