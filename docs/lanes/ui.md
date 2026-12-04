@@ -32935,3 +32935,12 @@ Queue, each with its files and check:
   4. The progress card's two buttons keep equal heights at 1280 px as well as 390 px (set 440 measured the phone widths only). Check: `.pg-open` heights equal at 1280 px.
   5. The lobby's `.filter` chips keep the same height on all rows at 1280 px. Check: every `.filter` box height equal (within 1 px) at 1280 px.
 - Next: set 457 takes Vision item 3 (the back link tap target).
+
+## Four-hundred-and-fifty-seventh set (2026-12-04): the set 456 items all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, the search placeholder at 1280 px ('Search 280 games (press /)'): 216 px in a 294 px field. Pass.
+- 2, the Featured name and blurb at 1280 px: one line each. Pass.
+- 3, tap targets on Dice, Roulette and Slots at 390 px (the back link included): 75 targets, 0 under 44 px. Pass.
+- 4, the progress card's buttons at 1280 px: both 46 px tall (the phone widths were 70 px, from two-line labels; at 1280 px the labels fit). Pass.
+- 5, the filter chips at 1280 px: five chips, all 36 px tall. Pass.
+- The Vision list is empty again. Next: set 458 writes five new items.
