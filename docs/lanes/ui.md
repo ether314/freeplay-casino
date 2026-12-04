@@ -23678,3 +23678,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable's table cells contain text (not only images). Check: the cells' text content length on slots.
 5. Lobby: the lobby's category filter is a tablist with a label. Check: `[role="tablist"]` has an `aria-label` or `aria-labelledby`.
 - Next: UI-W415-5 (tablist label).
+
+## UI-W415 results (2026-12-04)
+- 1. Badge text appears once in the tile. Pass.
+- 2. Paytable table header cells: 5 `th`. Pass.
+- 3. Hero coin alt is empty (UI-W388-5). Pass.
+- 4. Paytable empty cells: 8 of 40 `td` have no text on slots. Not judged yet; open as UI-W416-1 (check whether they are deliberate spacers before any change).
+- 5. Filter tablist name: none before. Fixed in `js/lobby.js`: `aria-label="Game categories"`. Verified; lobby audit at 390 px clean. Pass after.
+
+## Section UI-W416: five more Vision items, each with its check
+1. Game screens: the 8 empty Paytable cells on slots are deliberate spacers (no text, no content lost). Check: the empty cells' classes or positions show a spacer pattern, or they get `aria-hidden` / text.
+2. Lobby: the tablist's tabs keep `aria-controls` after the tablist name change (UI-W391-1). Check: each tab's `aria-controls` is `game-tiles`.
+3. Lobby: the lobby's header landmarks (`header`, `main`) exist. Check: count `header` and `main` elements on `#/`.
+4. Game screens: each game page has one `main` landmark. Check: `main` count on dice.
+5. Lobby: the footer or nav landmarks, if any, are labelled. Check: every `nav` has an `aria-label`.
+- Next: UI-W416-1 (Paytable empty cells).

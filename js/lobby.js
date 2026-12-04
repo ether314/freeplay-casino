@@ -303,7 +303,7 @@ export function mount(root, ctx) {
     },
   });
   const claim = h('div', { class: 'claim' });
-  const filterBar = h('div', { class: 'filters', role: 'tablist' });
+  const filterBar = h('div', { class: 'filters', role: 'tablist', 'aria-label': 'Game categories' /* UI-W415-5: the tablist is named */ });
   let query = '';
   let shownGames = []; // the games the tiles show now (UI-V9b-2)
   let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
