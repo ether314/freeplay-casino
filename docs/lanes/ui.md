@@ -29343,3 +29343,17 @@ Queue, each with its files and check:
   4. Roulette at 390 screenshot reviewed (the phone dock is unchanged by UI-L271-1). Check: screenshot and review recorded.
   5. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
 - Next: item 2 (keno dock width at 1280).
+
+## Two-hundred-and-seventy-second set (2026-12-04): keno dock matched to its board (UI-L272-1)
+- Queue item 2 (keno at 1280 by 768, reviewed): the sticky keno bet row was 360 px wide (x 460 to 820) under an 80-number board 380 px wide (x 450 to 830). Ten pixels inset on each side: over my 4 px threshold, so fixed.
+- Fix UI-L272-1 (css/app.css, the set 240 rule for `(min-width: 561px) and (max-height: 900px)`): `.game.keno .bj-panel > .bet-line` gets `width: min(100%, 380px); box-sizing: border-box`. Measured after: the dock matches the board exactly at 1280 (450 to 830) and at 1024 (322 to 702).
+- Checks: `audit.cjs --ids keno --widths 1024` exit 0; `--widths 1280` exit 0; `--widths 390` exit 0 (phone unchanged); `audit.cjs contrast --ids keno --widths 1280` exit 0; `audit.cjs keyboard --ids keno` exit 0. Changelog entry added.
+- Decision recorded, not changed: at 1280 by 768 the sticky bet row covers the bottom edge of the chip row (about 14 px of the chips). That is the set 240 trade-off (Play stays reachable at the foot of the screen). A taller window or scrolling shows the chips whole. Rejected: moving the chips above the board, which is a layout change for the games lane to judge.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Progress page at 390 screenshot (2x) reviewed. Check: screenshot taken and the review recorded.
+  2. Roulette at 390 screenshot reviewed (the phone dock is unchanged by UI-L271-1). Check: screenshot and review recorded.
+  3. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
+  4. Wheel at 1280 by 768 screenshot reviewed for a dock or width mismatch like UI-L271-1 (the wheel's dock is `.game.wheel-game .bj-panel`). Check: the dock's x-extent against its board or table within 4 px; fix only if not.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (progress at 390 screenshot).
