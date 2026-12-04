@@ -26882,3 +26882,8 @@ Queue, each with its files and check:
   5. The sticky bet panel on the wheel covers the last table row when pinned at 390 px: check that no segment row is hidden at scroll position 300 px, or decide to pin differently.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: queue item 2 (pointer tip inside the rim at 390 px).
+
+## Hundred-and-sixty-ninth set (2026-12-04): queue item 2 decided
+- Pointer (`.wheel-pointer`) at 390 px: top 209, bottom 235; the wheel's svg is 217 to 469. The tip protrudes 8 px above the rim and the base overlaps the rim. That is the intended marker: the tip points at the winning segment. No change, item withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 3 (the "Set your stake and spin." line to the table: gap 8 to 16 px at 390 px).
