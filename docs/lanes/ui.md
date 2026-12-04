@@ -24987,3 +24987,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. Game-to-lobby round trip: the lobby's filter choice ("Slots") survives a visit to a game and back (a player's place is kept). Check: set Slots, open dice, press "← Lobby", read the active filter. Record; fix only if it resets to "All games" and the fix is a single line in js/lobby.js.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: start item 3 (lobby category change distance at 390 by 844).
+
+## UI-W430 result (2026-12-04): twenty-seventh set items 3 to 5
+- Item 3 (lobby category to first tile, 390 by 844): after Slots, the first tile is 166 px below the pill row (limit 1500). Pass. No change.
+- Item 4 (Dice result line after Roll, 390 by 844): "Rolled 80. Not this time." at 410 to 434 px, on screen. Pass. No change.
+- Item 5 (category across a round trip): FAILED before the change: Slots, then Dice, then "← Lobby" showed All games (280 tiles). Fixed (UI-W430-1, js/lobby.js): a module-level `lastFilter` (set in the tab's click and the arrow-key move) seeds `filter` when the lobby is rebuilt. After: Slots again, 20 tiles. Lobby audit at 390 and 320 px: clean. Decision: the choice lasts for the page visit only, not across reloads (no storage was added; the category is not saved to localStorage).
+- Twenty-seventh set: complete (items 1 and 2 pass earlier, 3 and 4 pass, 5 fixed).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-eighth set (five items, measures not yet taken).
