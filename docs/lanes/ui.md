@@ -27622,4 +27622,33 @@ Queue, each with its files and check:
 4. The lobby grid's tiles keep their aspect ratio at 320 and 1280 (tile boxes are not squashed): check the width/height ratio of a.tile is the same at both widths.
 5. Keyboard-only: from the grid, Enter on a tile opens its game (check the route changes).
 - Next: seventy-ninth-set item 2 (tab counts against tiles).
+- Item 2 PASS (390): every tab's count equals its tiles: All 280, Slots 20, Table games 115, Player-favored 127, Free play 18.
+- Item 3 PASS (390): from Table games with "roll", a tile opens #/diceclimb; "← Lobby" restores the query "roll", the Table games tab, and the count "6 games match “roll” in Table games" with 6 tiles. (The probe's first expected count was 11, the all-games figure; the filtered 6 is correct.)
+- Next: seventy-ninth-set item 4 (tile aspect ratio at 320 and 1280).
+- Item 4 WITHDRAWN as a defect check. Measured: tile ratios are 0.88 at 320 and 1.01/0.96 (alternating by row) at 1280. The tiles have no fixed aspect ratio; the grid sets each row's height from its tallest tile, so rows differ with their content. Not a squashed tile. The check is replaced by: at 320 every tile is the same width as its neighbours in a row (not measured yet; queued).
+- Item 5 PASS (390): Enter on the focused tile (#/slots) opens that game.
+- Seventy-ninth set: items 1, 2, 3 and 5 pass; 4 withdrawn with the reason above.
+- Next: seventy-ninth-set queue item (tile widths in a row at 320, equal to their neighbours).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queued check PASS, with a limit: at 320 the grid is one tile per row (280 rows), all 288 px wide, so the row check cannot fail at this width. It shows the tile width is the same for every tile on a phone. A row check that can fail needs two columns, which the grid has from about 480 px; that is the next check.
+- Next: seventy-ninth set is done; the eightieth set is written from the Vision list when it is shipped.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Eightieth set (2026-12-04): the row-width check where it can fail
+- One column at 320 and 480 px (280 rows). Two columns at 560, 640 and 768 px (140 rows, 2 per row). Three at 900 px (94 rows, 3 per row).
+- Row check (tiles in a row share a width within 1 px): spread 0 at 560, 640, 768 and 900 px. PASS. This is the check that can fail; it passes on every multi-column width measured.
+- Five Vision items with checks:
+  1. The lobby's tile grid at 560 px keeps two tiles per row with a gap of at least 12 px between them (check: the horizontal gap between neighbours in a row).
+  2. The lobby's "Featured" card sits above the grid at 390 and 1280 and is not covered by the search field (bounding boxes do not intersect).
+  3. The tile row check (above) at 1024 px: the grid's columns are equal width (check: spread 0, the same as 900 px).
+  4. The count line is announced once per change, not on every keystroke's intermediate state (check: aria-live is polite and the text is set only when the query changes).
+  5. The Escape key in the search field with an empty value leaves the field (UI-V9c-3, already PASS in an earlier set; re-run after the eightieth set's changes).
+- Next: eightieth-set item 1 (gap between tiles at 560).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Eightieth item 1 PASS (560): the gap between neighbouring tiles in a row is 20 px (minimum 20). The rule is at least 12.
+- Next: eightieth-set item 2 (Featured card clear of the search field at 390 and 1280).
+- Eightieth item 2 PASS: the Featured card and the search field do not overlap at 390 (card 485 to 574; search 1463 to 1509) or at 1280 (card 243 to 336; search 824 to 870).
+- Next: eightieth-set item 3 (grid column widths equal at 1024).
+- Eightieth item 3 PASS (1024): three tiles per row, all 309 px wide, spread 0 across 94 rows.
+- Next: eightieth-set item 4 (count line announced once per change: aria-live polite and set only when the query changes).
 
