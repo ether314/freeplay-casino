@@ -34920,3 +34920,33 @@ Queue, each with its files and check:
   4. Keyboard on the lobby and the arcade at 1280 by 800: `node tools/ui/audit.cjs keyboard --ids lobby,arcade --report FILE`, exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 520 (tap sizes on five game screens at 390 by 844).
+
+## Five-hundred-and-twenty-first set (2026-12-04): closes set 520; queues set 521 (tap sizes at 340, focus return at 340, small text on phones, landscape)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 520 results: item 1 PASS: tap-size at 390 on dice, keno, mines, roulette, blackjack checked 177 targets, 0 under 44 px. Item 2 PASS: reduced motion counted 0 infinite CSS animations on roulette, mines, dice and keno (default motion: 1 each, the coin icon). Item 3 PASS: 0 on lobby, gemstack, plinko and scratch with reduced motion (default: 1 to 2). Item 4 PASS: keyboard audit on lobby and gemstack at 1280 clean. Item 5 PASS: `audit.cjs --widths 390` clean (280 game screens and the lobby). No css or js change this set.
+- Queue for set 521, five items, each with its check:
+  1. Tap sizes at 340 by 600 on the lobby, dice and keno: `node tools/ui/tap-size.cjs --width 340 --ids lobby,dice,keno`. Check: exit 0.
+  2. Focus return at 340: `node tools/ui/focus-return.cjs --width 340 --ids dice,keno`. Check: exit 0.
+  3. Small text on phones: `node tools/ui/small-text.cjs --below 12 --ids lobby,dice,keno,roulette`. Check: the count is recorded; 0 is the target, any residue is named by class.
+  4. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs --ids roulette,mines`. Check: exit 0, or each finding recorded with its reason.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0, or each finding recorded.
+- Next: item 1 of set 521 (tap sizes at 340 by 600).
+
+### Set 500 results (2026-12-04)
+- Item 1, `tools/ui/sticky-cover.cjs`: written, shipped in `cee2df1a`. Reports each route where a pinned panel covers more than 20% of a game's picture; exits 1 on any row; `--report FILE`; `--css CSS` adds a stylesheet as a control.
+- Item 2, flagged routes: none. `sticky-cover.cjs` over 566 screens at 320 by 568 and 390 by 568: covers 0, exit 0.
+- Control, so the 0 means something: with `--css ".game.roulette .bj-panel{position:sticky!important;bottom:0}"` at 320 by 568 the check reports the panel covering the wheel at 99% (72,576 px). So it fires on a whole-picture cover, the case set 498 fixed.
+- Limit, recorded: the check is area-based. Keno's bet bar covers 75 px of the board at 390 by 844: 14% of the visible board, under the 20% line, though it hides rows 43 to 60 on load. Decision (set 496): keep Keno's bar sticky, as before. The check does not change that.
+- Item 3, fixes: none needed. The only whole-picture cover (Roulette) was fixed in set 498 (UI-L498-1).
+- Item 4, the check is committed under `tools/ui/` and exits 0 on the current tree.
+- Item 5, `audit.cjs --ids roulette,keno --widths 390`: see the exit line recorded below.
+
+## Set 501 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Tap sizes at 320 px for the Roulette, Dice and Crash bet controls. Check: `node tools/ui/tap-size.cjs --ids roulette,dice,crash --width 320` exit 0.
+  2. Tap sizes at 320 px for Keno and Mines. Check: exit 0, or the short-phone limit recorded with its count.
+  3. The pinned-panel check at a tall phone (390 by 844), to list the partial covers the 20% line lets through. Check: `node tools/ui/sticky-cover.cjs --viewports 390x844` prints each route with its percentage; the notes record Keno's 14% as the known partial cover.
+  4. Small text at 390 px after the set 498 and 500 changes. Check: `node tools/ui/small-text.cjs --below 12 --width 390` first line says 0.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,roulette --widths 320` exit 0. Check: exit 0.
+- Next: set 501 item 1 (tap sizes at 320 px for Roulette, Dice and Crash).

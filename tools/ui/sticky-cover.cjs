@@ -1,7 +1,7 @@
 // Finds a game's sticky or fixed panel (the bet bar or bet panel that pins to the viewport's bottom) covering its main picture
 // (the wheel, the board, the table, the reels) when the screen loads. A short phone (568 px tall) can hide the whole picture
 // behind the pinned panel, as the Roulette wheel was hidden at 320 by 568 (UI lane, set 498).
-// Usage: node tools/ui/sticky-cover.cjs [--viewports 320x568,390x568] [--ids a,b] [--report FILE]
+// Usage: node tools/ui/sticky-cover.cjs [--viewports 320x568,390x568] [--ids a,b] [--report FILE] [--css CSS]
 // For each route and viewport: the panel's box is intersected with each visible picture's box; a cover above 20% of the picture's
 // visible area is printed. Exits 1 when any row is printed; exit 0 means every picture shows at least 80% clear of pinned panels.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -12,6 +12,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
 const VIEWPORTS = (arg('--viewports') || '320x568,390x568').split(',').map((v) => { const [w, h] = v.split('x').map(Number); return { width: w, height: h }; });
 const REPORT = arg('--report');
+// --css CSS adds a stylesheet to every page: a control that restores a pinned rule, to prove the check fires
+const EXTRA_CSS = arg('--css');
 const ids = arg('--ids')
   ? arg('--ids').split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim()))
   : execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean);
@@ -34,6 +36,7 @@ const PICTURES = '.game .wheel-wrap, .game .kn-board, .game .mn-screen, .game .b
     for (const id of ids) {
       // a fresh page per route, as in landscape-check.cjs (a reused page keeps the last route's tall elements)
       const pg = await b.newPage({ viewport: { width: vp.width, height: vp.height } });
+      if (EXTRA_CSS) await pg.addInitScript((css) => document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }), EXTRA_CSS);
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(1200);
       const res = await pg.evaluate((sel) => {
