@@ -33076,3 +33076,19 @@ Queue, each with its files and check:
   4. Keyboard on the lobby at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
   5. Standing: picture gap at 390 px on the merged main. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 463 (lobby filter tabs at 360 by 740).
+
+## Four-hundred-and-sixty-sixth set (2026-12-04): closes set 463; three measured, two pass; queues set 464 (the phone lobby's first tile)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 360 by 740 the five lobby filter tabs sit on 3 rows.
+- Item 2 PASS (measured): the lobby search box is 46 px tall at 360 px.
+- Item 3 FINDING (measured): at 360 by 740 the first lobby tile is at 1534 px, nearly two screens down; at 390 by 844 it is at 1525 px (set 438). This is the largest phone-lobby issue on record: a player scrolls past about 1500 px of content before the first game. The blocks above the tiles have not been measured together on a phone.
+- Item 4 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 5 PASS: `picture-gap.cjs --min 10`, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 464, five items, each with its check:
+  1. Measure every block above the first tile on the phone lobby at 390 by 844: each child's top, bottom and height, and whether it is the features lane's progress card or a ui block. Check: probe output written into the notes; no change in this item.
+  2. Decide and record: the phone lobby's first tile should be at or above 1000 px (about one screen and a bit). Check: a decision line in the notes naming which block moves or shrinks, with its owner lane (ui or features).
+  3. If the block is ui-owned (hero, section heading, search, filters), shrink it on phones with a css rule in css/app.css. Check: the first tile top at 390 by 844 is at or above 1000 px, and `audit.cjs --ids lobby --widths 390` exits 0.
+  4. If the block is features-owned (the progress card), record it in `docs/lanes/cross-lane.md` as a request, with the measured height and the target, and move on. Check: the request line is in cross-lane.md.
+  5. Standing: `return-text.cjs --lobby` and `name-check.cjs` after any change. Check: both exit 0.
+- Next: item 1 of set 464 (measure the blocks above the phone lobby's first tile).
