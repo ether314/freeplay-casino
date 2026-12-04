@@ -24284,3 +24284,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Item 3, Daily tokens card at 1280 by 800: the claim card is 310 px wide beside the hero. Its title wraps to two lines and reads fine. Screenshot reviewed. Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eleventh set has no open visual item left. Write the twelfth set from the Vision list, with a real change at phone width as its first item (the Daily tokens subline break is the best candidate, and the decision there is already recorded as no change, so pick a new one from the next screen of the lobby, below the Your progress card).
+
+## UI-W399 result (2026-12-04): lobby middle at 390 by 844 reviewed
+- The "All games · 280" pill spans the full row while the others sit two to a row. This is the intended primary pill (the filters rule in css/app.css), so no change.
+- Gem Rush tile: measured the info block at 390 px. Padding 14 px above the title, 16 px below the blurb; the ENTER button (44 px) is aligned to the text block. The apparent bottom gap in the screenshot is the normal 16 px padding. Pass, no change.
+- Decision: no change for either.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twelfth set. Candidates still open: the tile hover lift at 1280 (already measured clean earlier), and the Gem Rush-style tile body on a 320 phone (not yet measured). Write them as checks, then start the first.
