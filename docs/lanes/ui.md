@@ -35410,3 +35410,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids keno --viewports 390x844` exit 0. Check: exit 0, or the figure recorded (Keno's bet line is sticky by decision, set 509).
 5. Any defect other than the parked lamp becomes set 543. A clean pass ends this set with no code change.
 - Next: set 542 item 1 (tap sizes for Keno at 390 px).
+
+### Set 542 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids keno --widths 390`: clean, exit 0. Pass.
+- Item 3, read Keno at 390 by 844 (`keno-542-390x844.png`): title, return line, pick count, Quick pick and Clear, the 80-number board and the bet dock with Play in view. The only defect is the parked lamp row (set 525, art lane): the lamps sit on the board's top edge and the one at the far left is half cut. Recorded again; no change.
+- Item 4, `sticky-cover.cjs --ids keno --viewports 390x844`: 0 covers, exit 0. Pass.
+- Item 5: the parked lamp is the only defect, and it belongs to the art lane, so no set 543 from this set. No code change.
+- Next: set 543 not yet written; write five concrete items from the Vision list before the next run.
