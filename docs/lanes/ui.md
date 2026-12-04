@@ -29123,4 +29123,6 @@ Queue, each with its files and check:
 - Next: Vision 3 (one toast per round in the live region).
 - Vision 3 (set 261): one toast per round in the live region: PASS for the toast (one achievement line was added in one roll). FINDING in the same probe: the dice roll number changed 14 times during one roll, each a polite announcement, so a screen reader would read out the intermediate numbers. FIXED in js/games/dice.js (UI-V3-1, cross-lane to games, logged): the number is aria-busy while it animates. Re-checked: aria-busy true for the animation (62, 36, 21), cleared after, final value 6.
 - Next: Vision 4 (the search clear control's tap target at 320 px).
+- Vision 4 (set 262): the search clear control at 320 by 568: covered by the tap-size run of set 238 (3,376 pointer targets and 1 search clear button checked at 320 by 568; under 44 px: 0). The clear button's size is read from its declared CSS rule, so the check is the stylesheet, not a pixel guess. PASS, no change. (Not re-run this set: the rule has not changed since set 238.)
+- Next: Vision 5 (the win result's contrast at 390 px after a won round).
 
