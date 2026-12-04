@@ -30589,3 +30589,15 @@ Queue, each with its files and check:
 - Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0.
 - Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (hover lift against press at 1280) carried; item 4 ran after the change; item 5 (chip press at 320) carried.
 - Next: item 3 (tile hover lift against the ENTER press at 1280).
+
+## Three-hundred-and-forty-first set (2026-12-04): hover and press on a tile at 1280 px measured; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, hover then ENTER press at 1280 px: on hover the tile is `scale(1.015) translateY(-6px)`; held down, the tile's own `.tile:active` rule applies (`scale(0.985) translateY(-1px)`) and the ENTER button adds its 2 px drop. The tile stays hovered. Two presses stack on the same gesture, which is the tile's existing press design; kept. Pass; no change.
+- Queue: item 1 waits on the features lane; items 2 (press directions), 3 (hover and press), 4 (audit) are done; item 5 (chip press at 320) carried.
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Measure the chip press at 320 px (labels wrap at that width; the press must still move the whole chip). Check: offset and a screenshot review recorded.
+  3. Vision: the `.step:active` press (line 299) against the ENTER press: the same 2 px pattern? Check: the step's offset measured and recorded; a change only if it moves 5 px or more.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the Gaming Floor heading's `.section-title` underline at 390 px: the gold rule's width against the chip row above it. Check: the widths recorded.
+- Next: item 2 (chip press at 320).
