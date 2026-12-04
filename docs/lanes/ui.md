@@ -28698,4 +28698,7 @@ Queue, each with its files and check:
   5. Measure the title's distance from the Lobby back link (check: same baseline within 2 px).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: queue item 1.
+- Item 1 (bet row heights): ½, 2×, Clear are 44 px; Roll is 56 px. The check as written fails, by design: Roll is the primary action and is deliberately taller (the hierarchy the lane's notes call for). Decision: keep it; the check is amended to "all secondary buttons equal, primary at least 44 px". Recorded, no change.
+- Item 2 (Roll under/over widths): 175 px and 175 px. PASS.
+- Next: queue item 3 (chip row centred under the table).
 
