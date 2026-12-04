@@ -1,3 +1,7 @@
+## Art lane: the desktop sheen, the 125% lobby crest and the bet coin are sharper
+
+The spin button's sheen on a desktop draws a sharper copy: at 1280 by 800 it reads 52 dB (was 43), and on a 1920 by 1200 screen 54 dB (was 39). A display at 125% scaling draws the lobby's crest from its 144 copy, which reads 51 dB (was 35). The bet cell's coin stack, drawn at 30 pixels, reads 48 dB (was 37), at 2.6 KB.
+
 ## Art lane: the desktop stage's horizon line is sharper
 
 The desktop stage picture was encoded twice, which softened its thin horizon line most. The line now reads 38 dB against its master (it was 28), and the wall above it 40.5 dB (it was 38.9). The floor's light pools are unchanged. The picture is 6 KB larger.
