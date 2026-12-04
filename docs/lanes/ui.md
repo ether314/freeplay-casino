@@ -29996,3 +29996,13 @@ Queue, each with its files and check:
 - Decision (kind 2): keep it. The card's inner width at 320 px cannot hold the heading on one line at 22 px; a smaller size or a markup break would change the card's look for one width. The title wraps cleanly and the card reads well (screenshot set 291). Recorded so the widows check's gap is known: it does not cover card headings.
 - Item 2 (lobby search and filter chip tap heights), item 3 (lobby fold at 1280), item 4 (roulette dock screenshot), item 5 (text-widows at 1280) are next, in that order.
 - Next: item 2 (lobby search and chip tap heights at 390).
+- 2026-12-04: Vision 43 PASS: keyboard audit roulette clean (BET label is a span, no focus lost). Vision 44 PASS: roulette chips 48 px at 561, 700, 800, 1280. Vision 45 PASS: landscape-check dice sideways 0, Close reachable. Vision 46 PASS: keno Play ends at 888 by 900 (inView). Vision 47 PASS: roulette at 1920 by 1080: covered 0, Spin ends at 1000; at 1440 by 900: covered 0, Spin at 818.
+- Queue set 305 (Vision 42 to 47) closed. New Vision items from a fresh angle (a player on a tall desktop and a portrait phone):
+  - Vision 48: dice at 390 by 844 portrait: Roll ends above the fold at load. Check: `node tools/ui/fold-check.cjs` names no dice main action below 844.
+  - Vision 49: keno at 390 by 844 portrait: Play visible at load. Check: same fold-check exit 0 for keno.
+  - Vision 50: roulette at 390 by 844 portrait: Spin visible in the sticky bar. Check: fold-check exit 0 for roulette.
+  - Vision 51: crash at 1024 by 768: Bet visible. Check: `node tools/ui/fold-check.cjs` (its window) names no crash main action below 768.
+  - Vision 52: the roulette wheel at 1920 by 1080 is at least 300 px wide. Check: wheel-wrap width at 1920 by 1080 is 300 px or more.
+- Started: Vision 48 (dice portrait phone fold).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
