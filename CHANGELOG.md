@@ -1,6 +1,14 @@
+## UI lane: the lobby search keeps its text when you come back from a game
+
+Type "dice" in the lobby search, open a game and press "← Lobby": the field still reads "dice" and the lobby still shows the 68 matches, instead of clearing to the full list. Clear search and Escape still empty it, and the next visit starts empty. The category choice already survived this trip. Checked at 390 by 844: the count line reads "68 games match “dice”" before and after.
+
 ## UI lane: the roulette column bets say which column they are to a screen reader
 
 The three 2:1 column bets on roulette were all announced as "Bet on 2:1", so a screen reader user could not tell them apart. They now say "column 3", "column 2" and "column 1". The screen is unchanged. Checked: the names are distinct on roulette, no page errors, and the route smoke test passes.
+
+## Art lane: the big-win banner's crest is sharper on 1x screens and on small 2x phones
+
+The crest on the big-win banner reads 41 to 43 dB on a 1x screen (was 39 to 41) and on a 2x phone up to 360 px wide 42 to 43 dB (was 39 to 41, and 38.9 for the Boost banner at its widest). It is 1.7 KB heavier on a 1x screen (8 KB, was 6.6 KB) and 3.4 KB heavier on those 2x phones (13 KB, was 10 KB). The 3x and 2x desktop screens are unchanged.
 
 ## Art lane: the lobby's Gem Rush crest is sharper on 2x and 3x phones
 

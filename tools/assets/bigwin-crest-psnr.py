@@ -4,7 +4,7 @@
 The banner's crest (`.bw.gem-tier .bw-inner::after`, css/scene.css) is drawn at 422 device px on a 3x phone, 340 at 2x and 170 at 1x
 (tools/playtest/bigwin-crest.cjs). The gold origin is assets/machine/crest-gem.png (384 px); the Boost origin is that render with the copper
 shift of tools/assets/gemrush-boost-pieces.py (-18 degrees, the gold band). A copy is measured at each width against its origin, scaled the
-same way and composited over the dark ground. The bar is 39 dB. The screens take 384 px at 2x and 3x, and 256 px at 1x (a media rule). This
+same way and composited over the dark ground. The bar is 39 dB. The screens take 384 px at 3x, on 2x desktops and on a 3x landscape phone, 320 px on 2x phones up to 360 px wide, and 224 px at 1x (media rules in css/scene.css). This
 prints every copy's PSNR at the three widths and exits 1 when a copy a screen takes is under the bar.
 
 Usage: python3 tools/assets/bigwin-crest-psnr.py     (run from the repo root; needs Pillow and numpy)
@@ -17,8 +17,8 @@ from PIL import Image
 
 GROUND = (30, 20, 40)
 BAR = 39.0
-WIDTHS = {"3x phone": 422, "2x desktop": 340, "1x desktop": 170}
-TAKES = {"3x phone": "384", "2x desktop": "384", "1x desktop": "256"}
+WIDTHS = {"3x phone": 422, "2x desktop": 340, "1x desktop": 170, "1x phone": 140, "2x phone": 259, "3x landscape": 510}
+TAKES = {"3x phone": "384", "2x desktop": "384", "1x desktop": "224", "1x phone": "224", "2x phone": "320", "3x landscape": "384"}
 GOLD_LO, GOLD_HI, MIN_SAT, ALPHA_MIN = 15.0, 70.0, 0.25, 200
 BOOST_SHIFT = -18.0
 
@@ -60,8 +60,8 @@ def main():
     boost = warm(gold, BOOST_SHIFT)
     failed = False
     for name, origin, prefix in (("gold", gold, "crest-gem"), ("boost", boost, "crest-gem-boost")):
-        for size in ("384", "256"):
-            copy = Image.open(f"assets/machine/{prefix}{'' if size == '384' else '-256'}.webp").convert("RGBA")
+        for size in ("384", "320", "224"):
+            copy = Image.open(f"assets/machine/{prefix}{'' if size == '384' else '-' + size}.webp").convert("RGBA")
             values = {w: psnr(over(scaled(origin, px)), over(scaled(copy, px))) for w, px in WIDTHS.items()}
             row = ", ".join(f"{w} {values[w]:.1f} dB" for w in WIDTHS)
             takes = [w for w in WIDTHS if TAKES[w] == size]

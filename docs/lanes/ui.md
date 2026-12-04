@@ -27142,6 +27142,12 @@ Queue, each with its files and check:
 ## Next
 - Sixty-first-set item 3 (the query survives a trip to a game and back).
 
+## Sixty-first set item 3 (2026-12-04)
+- Result before the fix: FAIL. "dice" then a game then "← Lobby" left the field empty and the full 280-tile lobby.
+- Decision: keep the query in a module-level `lastQuery` in js/lobby.js, beside `lastFilter` (UI-W61-1). Rejected: putting the query in the URL hash, since the lobby hash has no query convention.
+- Result after the fix: PASS. The field reads "dice" and the count line reads "68 games match “dice”" both before and after the trip (390 by 844). Clear search and Escape reset the remembered query (checked: the field is empty after a trip).
+- Note: a raw count of visible `a[href^="#/"]` links reads 73 and 74 here; it counts links that are not tiles, so the count line is the measure.
+- Next: sixty-first-set item 4 (Your numbers closes with Escape and focus returns), then item 5 (filter tab row at 320 by 568).
 ## Hundred-and-seventy-eighth set (2026-12-04): Vision items 4 and 5 pass; five new Vision items
 - Vision 4, focus back on the opener: `focus-return.cjs` exit 0. 297 dialogs opened and closed by Escape; 0 focus lost. Pass.
 - Vision 5, wheel under reduced motion: a spin takes 42 ms with `prefers-reduced-motion: reduce` and 4.2 s without. Pass.
@@ -27153,3 +27159,19 @@ Queue, each with its files and check:
   4. Keyboard shortcut hints: any on-screen hint naming a key ("Press Space") matches a key the game really handles (probe `onSpace` binding in `js/ui.js` against the text).
   5. Contrast of the gold Spin label on its gold button at 320 px (`audit.cjs contrast --ids wheel --widths 320`).
 - Next: Vision item 1 (lobby tile accessible names).
+
+## Hundred-and-seventy-ninth set (2026-12-04): the 178th set's Vision items 1 to 5 checked
+- Vision 1, lobby tile names: all 280 tiles have a name with the game's title. The ENTER pill is aria-hidden; the spoken text is "POPULAR Gem Rush 5 reels …" with proper spacing (innerText). Pass.
+- Vision 2, bet amount announced: `.bet-amount` is not a live region on wheel, roulette or dice. Decision: leave it silent. A live region would speak on every chip press, and the press itself is announced by its button. Recorded; revisit only if a screen reader user asks.
+- Vision 3, result announced: `.dice-message` is polite on wheel and dice; roulette has a live `rl-result`. Pass.
+- Vision 4, key hints: no on-screen Space hint exists; the mini-game rules say "press Enter" on focusable buttons, which Enter already activates. Pass.
+- Vision 5, gold Spin label at 320 px: `audit.cjs contrast --ids wheel --widths 320` clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: of the last 15 checks, one found a real defect (the roulette column names, fixed and shipped as a cross-lane change). The rest passed. The next sets should aim at the same kind of defect: accessible names, announcements and focus, checked by probe rather than by eye.
+- Next: write five Vision items from that kind of check (for example: the names of icon-only buttons on the lobby header; the names of the chips on dice; `aria-expanded` on the Paytable toggles; the names of the Numbers dialog's close button; heading order on each game screen).
+
+## Hundred-and-eightieth set (2026-12-04): accessibility probe on lobby, dice and wheel; Paytable request logged
+- Unnamed buttons or links on lobby, dice and wheel: 0. Heading-level skips: 0 (lobby H1 H2; dice and wheel H1 only). Pass.
+- Paytable button: named "Paytable"; opens a role=dialog labelled "Gem Rush paytable"; but has no `aria-haspopup`. The button is created in six games-lane files, so it is a request, not a ui change: logged in `docs/lanes/cross-lane.md` as an open request to the games lane. No change here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the remaining candidates from the 179th set: the names of the chips on dice; the close button name in "Your numbers"; and the lobby header icon-only buttons (sound, music, menu). Each a probe, then one fix if it fails.
