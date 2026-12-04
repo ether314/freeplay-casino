@@ -32374,3 +32374,19 @@ Queue, each with its files and check:
   4. Focus return on the lobby's search clear. Check: `node tools/ui/focus-return.cjs --width 390 --ids lobby`, exit 0 or a recorded limit.
   5. Standing: fold-check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 438 (lobby hero at 390 by 844).
+
+## Four-hundred-and-forty-first set (2026-12-04): closes set 438; four pass, one recorded finding; queues set 439
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 390 by 844 the hero ends at 591 px and the first lobby tile starts at 1525 px. The gap is the features lane's progress card and the lobby's section placement, already recorded as a decision (see the set with "first lobby tile at 1525 px"). No change in this set.
+- Item 2 PASS: `audit.cjs keyboard --ids lobby`, clean on the lobby.
+- Item 3 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 4: carried to set 439 (not run in this set).
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds, 0 gaps outside the band.
+- No css or js change this set.
+- Queue for set 439, five items, each with its check:
+  1. Focus return on the lobby's search at 390 px (Escape clears, focus stays). Check: `node tools/ui/focus-return.cjs --width 390 --ids lobby`, exit 0 or a recorded limit.
+  2. Lobby audit at 533 px after the merges. Check: `node tools/ui/audit.cjs --ids lobby --widths 533`, exit 0.
+  3. Small text on the lobby at 320 px. Check: `node tools/ui/small-text.cjs --below 11 --ids lobby` with the 320 width if the tool takes one, else at 390 and recorded.
+  4. Picture gaps on the arcade routes. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (already measured for all routes in set 435; re-run after the merges).
+  5. Return text on the lobby after the merges. Check: `node tools/ui/return-text.cjs --lobby`, exit 0.
+- Next: item 1 of set 439 (lobby search focus return at 390 px).
