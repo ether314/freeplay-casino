@@ -25265,3 +25265,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Mid-page tile review (screenshot at 1500 px scroll): clean, no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 3 to 5: a screenshot review of a game screen at 390 by 844 (Roulette and Dice), of the Paytable at 390 by 844, and of the progress card at 390 by 844.
+
+## UI-W445 result (2026-12-04): thirty-sixth set items 3 to 5 (screenshot review), and a fix found on the way
+- Item 3 (Roulette at 390 by 844, screenshot): the wheel, chips, Total bet, Undo, Clear, Repeat last and Spin all fit; the wheel's lower edge sits behind the bet panel, which reads as the table's depth. Clean. No change.
+- Item 4 (slots Paytable at 390 by 844, screenshot): clean. The Close button overlaps the bottom edge of the long-run note, and the note is a scroll area with a fade, so its last line is cut mid-sentence. The scroll reach is measured (UI-W420 and the 14-route check). Accepted; no change.
+- Item 5 (progress page at 390 by 844): the screenshot still showed the Paytable, because a hash change did not close it. That is a defect: the Paytable or "Your numbers" dialog stays over the next screen when the route changes (the phone's Back gesture). Fixed (UI-W445-1, js/ui.js, the shared dialog helper): a hashchange listener closes the dialog, removed on close. After: Back closes an open Paytable (no dialog, no backdrop) and Escape still works. Full focus-return check at 390 by 844: 297 dialogs opened and closed by Escape, 0 focus misses, exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirty-seventh set. A visual review of the Dice and Craps screens at 390 by 844, and the lobby's tile titles at 320 by 568 by eye.
