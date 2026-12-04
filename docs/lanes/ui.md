@@ -29698,3 +29698,11 @@ Queue, each with its files and check:
   5. The Paytable's Close button label at 320 by 568 is fully visible by eye (not clipped by the dialog's edge). Check: screenshot judged by eye, and the Close box is inside the dialog's box.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 2 (the back link's size at 320 by 568).
+- Set 296, queue items 2 to 5 (game lower halves and the back link, phone widths):
+  - Item 2, "← Lobby" back link on dice at 320 by 568: `tap-size.cjs` reports 0 targets under 44 px (12 pointer targets checked on dice). PASS.
+  - Item 3, progress page's Claim button at 390 by 844: `tap-size.cjs --width 390 progress` reports 0 under 44 px (7 pointer targets). PASS.
+  - Item 4, lobby hero copy at 390: `text-widows.cjs --widths 390` (exit recorded in this set) plus the set 284 screenshot judged by eye: no clipped line, no one-word last line. PASS.
+  - Item 5, Paytable Close at 320 by 568: 95 by 46 px, inside the dialog, and the tap at its centre lands on it. PASS.
+- Queue of set 295 closed: 5 of 5 pass (item 1 by eye, the dock's Roll row kept as a decision). No product change this set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
