@@ -60,6 +60,9 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the Gem Rush SPIN bar fits its sideways phone box at 1x
+On a landscape phone from 601 to 760 px wide at 1x (up to 500 px tall) the SPIN button is a bar 495 to 635 px wide and 66 px tall, and its sheen is 42 percent of that width. The bar drew the square 128 copy stretched about four times across, so it looked soft; it now draws copies of its own shape (600 by 66 for the bar, 256 by 106 for the sheen). The bar reads 54 dB or better and the sheen 55 dB or better across that band (the copies read 35 to 41 dB there before). The layout and the button's size are unchanged.
+
 ## Art lane: the reel's diamond is sharper on 1280 by 720 windows at 1x
 
 On a 1280 by 720 window at 1x the reel draws the diamond at 95 pixels. Its 96 copy was resampled by about a pixel, which blurred the sparkle. A lossless 95 pixel copy now draws there, and the sparkle reads sharp.
