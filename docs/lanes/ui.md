@@ -29158,3 +29158,18 @@ Queue, each with its files and check:
   4. Arcade keyboard focus: `audit.cjs keyboard --ids arcade` exits 0.
   5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
 - Next: item 1 (lobby layout at 1280).
+
+## Two-hundred-and-sixty-second set (2026-12-04): queue items 1 to 5 pass
+- Item 1, `audit.cjs --ids lobby --widths 1280`: exit 0, clean. Pass.
+- Item 2, `audit.cjs keyboard --ids vaultrush`: exit 0, clean. Pass.
+- Item 3, `text-widows.cjs --widths 1280`: exit 0; 1550 paragraphs and titles; 0 one-word last lines. Pass.
+- Item 4, `audit.cjs keyboard --ids arcade`: exit 0, clean. Pass.
+- Item 5, `audit.cjs contrast --ids dice --widths 390`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Wheel layout at 1280: `audit.cjs --ids wheel --widths 1280` exits 0.
+  2. Roulette keyboard focus: `audit.cjs keyboard --ids roulette` exits 0.
+  3. Arcade HUD at 1280: `arcade-hud.cjs --widths 1280` exits 0.
+  4. Paytable return text: `return-text.cjs --paytable` exits 0.
+  5. Lobby return text: `return-text.cjs --lobby` exits 0.
+- Next: item 1 (wheel layout at 1280).
