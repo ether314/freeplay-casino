@@ -27069,3 +27069,14 @@ Queue, each with its files and check:
 
 ## Next
 - Vision item 1 (the search field's count against the visible tiles at 390 by 844: type "dice").
+
+## Vision results (2026-12-04, the five items written in the fifty-ninth set)
+1. PASS: search "dice" shows 68 tiles and the line reads "68 games match dice" (390 by 844).
+2. PASS (by the stat-align run at 320 by 568, 284 routes): the arcade stat rows share a top.
+3. PASS: "Jump to the games" puts the first tile at 410 px, inside the 844 px viewport (scroll 1107, filters 194).
+4. PASS: the filter survives "← Lobby" (Slots stays selected).
+5. PASS (by the focus-return run, 297 dialogs): "Your numbers" opens on every route that has the header.
+- Five Vision items: complete, no fix.
+
+## Next
+- Write the sixtieth set: a new Vision set of five with checks, then start item 1.
