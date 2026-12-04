@@ -21,6 +21,7 @@ const srv = http.createServer((q, s) => {
 });
 const ROUTES = (process.env.ROUTES ?? 'lobby,slots,slotsboost,gem3d').split(',').map((r) => (r === 'lobby' ? '' : r));
 const VIEWS = (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2').split(',');
+const STATE = process.env.STATE ?? ''; // lowbet: press Lower bet six times first, so the TOTAL BET stack shows one coin (the coin-stack-1 copies)
 const BAR = 39;
 const WIN = path.join(__dirname, 'win-psnr.py');
 
@@ -140,6 +141,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await pg.waitForTimeout(4000);
       for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
       await pg.waitForTimeout(800);
+      if ((STATE === 'lowbet' || STATE === 'midbet') && route) { for (let k = 0; k < 6; k++) await pg.locator('button.step[aria-label="Lower bet"]').first().click(); if (STATE === 'midbet') for (let k = 0; k < 2; k++) await pg.locator('button.step[aria-label="Raise bet"]').first().click(); await pg.waitForTimeout(600); }
       const drawn = await pg.evaluate(DRAWN);
       await ctx.close();
       const copies = drawn.filter((d) => /\.webp$/.test(d.f));
