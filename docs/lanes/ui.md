@@ -28701,4 +28701,8 @@ Queue, each with its files and check:
 - Item 1 (bet row heights): ½, 2×, Clear are 44 px; Roll is 56 px. The check as written fails, by design: Roll is the primary action and is deliberately taller (the hierarchy the lane's notes call for). Decision: keep it; the check is amended to "all secondary buttons equal, primary at least 44 px". Recorded, no change.
 - Item 2 (Roll under/over widths): 175 px and 175 px. PASS.
 - Next: queue item 3 (chip row centred under the table).
+- Item 3 (chip row centre): the four chips' centre is at 195 px, the page centre at 390 px. PASS.
+- Item 4 (slider against its value): value 50 on a 1 to 98 range sits 1.7 px from the track midpoint (the thumb's inset). Within 3 px. PASS.
+- Item 5 (title against the Lobby link): both centres at 161 px; difference 0. PASS.
+- Result: the Dice Roll screen passes all five measured items at 390 px. Its layout is measured clean; no fix found. Queue is spent. Next section: a Vision item must be a player-visible change, not another measurement. Candidates not yet checked: the Roll button's gold gradient edge on the bottom (a visible lip in the screenshot); the "Roll under" selected tab's bottom shadow. Measure both before deciding.
 
