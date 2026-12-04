@@ -24141,3 +24141,13 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 1. `headings.cjs` flags skipped levels: the control run (`--ids lobby --control`) exits 1 with "SKIP lobby heading 2 is followed by heading 6"; the full run on 281 routes at 390 px exits 0 (no route skips a level). Pass. The control first passed because `arg()` read a flag placed last as no value; fixed with `process.argv.includes`.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: eighth-set item 2 (layout audit at 360 and 414 for progress and lobby).
+
+## UI-W395 result (2026-12-04): ninth Vision set, items 1 to 5
+- Item 1, attribution of 525 to 526: the older commit (d3b668f7^, in a worktree on the same port) gives 525. Diff of the BELOW rows: one extra row, `blackjackboost` at 667 by 375 (Deal bottom 681 px). The blackjack commit d3b668f7 changes only ARIA (`role=group`, `aria-label` on the chip row), with no layout change. Three isolated runs of blackjack and blackjackboost on the current tree do not reproduce the row (blackjackboost not below in 3 of 3). Conclusion: the extra row comes from a state that varies between runs (the deal on the page), not from layout. The baseline stays at 525 and no CSS was changed. The worktree was removed and the server on 8765 is back on main.
+- Item 2, blackjack and roulette at 844 by 390: no BELOW row for blackjack or roulette except the recorded ones (blackjack Deal at 844 by 390 is reachable; roulette Spin at 844 by 390 was already in the baseline). Pass.
+- Item 3, `audit.cjs --ids blackjack,roulette --widths 320,390`: exit 0, AUDIT clean (2 game screens and the lobby).
+- Item 4, lobby filter pills at 1280 by 800: all five show a 2 px solid outline when focused.
+- Item 5, `dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines.
+- Decision: no change for any item. Flag for the owner's review: the landscape count is 526 in one full run and 525 in the rest, and the extra row is state-dependent.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the tenth Vision set from the lane goal and start item 1.
