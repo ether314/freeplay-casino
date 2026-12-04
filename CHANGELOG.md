@@ -1,3 +1,7 @@
+## Art lane: the lobby's dice are sharper on a 3x phone
+
+On a 390 by 844 phone at 3 device pixels, the lobby's dice drew their 288 copies upscaled to 285 to 327 pixels (40.3 to 41.0 dB against their masters). They now draw the 384 master (44.3 to 45.0 dB, about 2.3 KB more per die on 3x screens only). The layout is unchanged.
+
 ## Art lane: the Gem Rush reel diamond is sharper on a 2560 by 1440 screen at 1.5 device pixels
 
 The diamond on Gem Rush's reels drew a 222 copy at 220 pixels on a 2560 by 1440 screen at 1.5 device pixels. That copy was resampled a second time and read 38.9 dB against its master, under the bar. It now draws an exact 220 copy (71.5 dB). The layout is unchanged.
