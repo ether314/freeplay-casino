@@ -29233,3 +29233,18 @@ Queue, each with its files and check:
   4. Lobby contrast at 320 after items 1–2: `audit.cjs contrast --ids lobby --widths 390` exits 0 (no 320 contrast mode exists; 390 is the phone check).
   5. Lobby text widows at 390 after items 1–2: `text-widows.cjs --widths 390` exits 0.
 - Next: item 1 (search row sizes at 390).
+
+## Two-hundred-and-sixty-sixth set (2026-12-04): search row and filter tap targets pass; queue closed; no visible change
+- Item 1, search row at 390 by 844: the search field is 358 by 46 px; the five filter buttons are 44 px tall (338 px and 164 px wide). Pass; no change.
+- Item 2, filter buttons at 320 by 640: 44 px tall, 139 to 288 px wide. Pass; no change.
+- Item 3, `audit.cjs keyboard --ids lobby`: exit 0. Pass.
+- Item 4, `audit.cjs contrast --ids lobby --widths 390`: exit 0. Pass.
+- Item 5, `text-widows.cjs --widths 390`: exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Decision: the lobby's measured candidates all pass; a further pass that re-measures them is not progress. The next sets take the Vision items below.
+- Vision 11 (new): the lobby's first tile row above the fold on a short phone (390 by 664). Check: `fold-check.cjs` (or a measurement at 390 by 664) shows the first tile's top at or above 664 px, or the gap is recorded as a decision.
+- Vision 12 (new): game screens at 320 keep the main action button above the fold at 640 px tall. Check: `fold-check.cjs --height 640 --width 320` prints no game whose main button ends below the fold, or each is recorded.
+- Vision 13 (new): the lobby's "No games match" line at 320 does not end on a one-word line. Check: `text-widows.cjs --widths 320` exits 0 for the lobby's no-match text.
+- Vision 14 (new): every game's Paytable close control is at least 44 px tall at 320. Check: `tap-size.cjs --width 320` lists no Paytable Close button under 44 px.
+- Vision 15 (new): the phone-width landscape view of game screens keeps the bet line visible (not under the sticky dock). Check: `landscape-check.cjs` exits with no main action button below the viewport on the six sticky-dock games.
+- Next: Vision 11 (lobby first tile row on a short phone).
