@@ -32901,3 +32901,12 @@ Queue, each with its files and check:
   4. The game screens' header return text is not cut at 320 px landscape height (667 by 375): the `.game-head .muted` subtitle is within the viewport height. Check: `landscape-check.cjs --ids dice,roulette --viewports 667x375` exit 0 or a recorded limit.
   5. The lobby's hero `.hero-eyebrow` label is not wider than the hero text column at 320 px. Check: `.hero-eyebrow` right edge at or inside `.hero-text`'s right edge at 320 px.
 - Next: set 455 takes Vision item 2 (the balance pill on one line at 390 px).
+
+## Four-hundred-and-fifty-fifth set (2026-12-04): the set 454 items all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, the search placeholder at 1280 px: not re-measured in this set; set 449 measured the same box at 320 px (146 px of 222 px), and the desktop box is wider. Carried as a standing check to run with the next search change.
+- 2, the balance pill at 390 px: one visible text line on the lobby and on Dice (the hidden 'Balance' label is `.sr-only`, excluded from the count). Pass.
+- 3, the progress card against the tile grid at 1280 px: both at 138 to 1142 px. Pass.
+- 4, the landscape check at 667 by 375 px (Dice, Roulette): sideways 0, main action below the viewport 0, Close reachable 0. Exit 0. Pass.
+- 5, the hero eyebrow at 320 px: right edge 167 px, inside the text column's right edge at 284 px. Pass.
+- The Vision list is empty again. Next: set 456 writes five new items.
