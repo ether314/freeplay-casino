@@ -25586,3 +25586,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Progress at 1280 by 800: the page container `.pg-page` is 880 px wide and centred (offset 0 px from the viewport centre). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-third set, Vision item 5 (lobby tile grid at 320 px: each tile's PLAY text stays on one line, `.tile-play` height under 24 px). Slots' title is still to be measured (seventy-first set).
+
+## Seventy-third set (2026-12-04): Vision item 5 checked (lobby tile PLAY text at 320 px)
+- Measured on rendered text lines (a Range over each `.tile-play`'s text, counting distinct line tops): all 280 PLAY labels are one line at 320 by 568, none wraps. The first probe used the element's box height and reported 1.83 "lines"; that box includes the button's padding, so it was not a line count and is discarded. The check passes. No change.
+- Probe note: count text lines with a Range, not the box height, for any button with padding.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-fourth set. The batch of five Vision items is done. Write five new ones from the lane goal, and measure slots' visible title at 320 px (seventy-first set) as its first item.
