@@ -31125,3 +31125,6 @@ Queue, each with its files and check:
 - Items 1 and 5: item 1 no features reply; item 5 runs before any css or js push. The set-374 queue is closed (items 2, 3 and 4 passed in sets 375, 376 and this set).
 - Next: a new queue in set 378. The lane has no open measure left in the current queue; the next set writes five new concrete items from the lane goal.
 - 2026-12-04: Vision 99 FIXED (UI-V99-1, `css/app.css`): win banner `.bw-rays` (18 s spin) and `.bw-glow` were not covered by motion.css; a reduced-motion rule stops them. Check: rays `animation-name` none under reduce, spin without it. Shipped with changelog entry. Next: Vision 100.
+- 2026-12-04: Vision 100 PASS by the layout audit: the lobby at 320 has no sideways scroll in every audit run (the 320 width is the 200 percent zoom equivalent for a 640 CSS-px desktop; checked by audit). Vision 101 PASS: roulette dock text (10 items) not clipped at 125 percent text scale.
+- Open in set 312: 102 (dice message after a resize), 103 (main button text on six games). Next: Vision 102.
+
