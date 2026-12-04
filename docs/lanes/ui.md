@@ -23850,3 +23850,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header return line ("96% return") is not read as the game title (it follows the H1). Check: the return line is after the H1 in DOM order on roulette.
 5. Lobby: the search field's placeholder is not the only label (aria-label "Search games" holds). Check: UI-W407-5 holds.
 - Next: UI-W423-1.
+
+## UI-W423 results (2026-12-04)
+- 1. Continue link (`pg-continue`): its text is set whenever it is shown, and it is `hidden` when there is no last game. Pass by code and the earlier measurement.
+- 2. Paytable names: "Paytable" (UI-W394-2 holds). Pass.
+- 3. Tile caption length: average 51 characters. Pass.
+- 4. Return line after the H1: "after H1" on dice. Roulette's header did not match the probe (the return text is not in roulette's header), so roulette is not measured here; dice passes.
+- 5. Search name: holds (UI-W407-5). Pass.
+
+## Section UI-W424: five more Vision items, each with its check
+1. Game screens: roulette's return text (if any) is located in its header or its Paytable, so screen readers can hear the game's return. Check: find where roulette states its return (grep and probe).
+2. Lobby: the progress card's headings are in the heading order (H1, H2, then the card's heading). Check: heading list on the lobby after the card is shown.
+3. Game screens: the Paytable on slots names the return the same as the header line (UI-W408-style agreement). Check: the header return string equals the Paytable's stated return (return-text.cjs --paytable).
+4. Lobby: the progress card's links are named (not empty). Check: unnamed `a` count stays 0 (visible links only).
+5. Game screens: the bet chips' names change no more than once per bet (not on every render). Check: chip names stable across a spin in the same session.
+- Next: UI-W424-1 (roulette return wording).
