@@ -24183,3 +24183,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Small text on the progress route at 390 below 11 px (`small-text.cjs --below 11`, then the progress rows). Check: any count named and fixed, or recorded as zero.
 5. Heading order of the progress page with its Settings region (`headings.cjs --ids progress`). Check: exit 0.
 - Next: eleventh-set item 1 (progress keyboard at 320).
+## Eleventh Vision set results (2026-12-04)
+- 1. Progress keyboard at 320: clean (1 screen), exit 0. Pass.
+- 2. Progress contrast audit (390 and 1280): clean, exit 0. Pass.
+- 3. Progress layout at 1024: clean, exit 0. Pass.
+- 4. Small text at 390: the tool counts 0 under 11 px, but its route list (the same list as `audit.cjs list`) does not include the progress route, so progress is not covered. Partly verified; the gap goes to the twelfth set.
+- 5. Heading order on progress: `headings.cjs --ids progress` checked 0 routes, because the progress route is not in the audit list. Found and fixed (UI-W429-1): `tools/ui/headings.cjs` adds `progress` to its list. Now `--ids progress` checks 1 route: clean, exit 0. The control still exits 1 (SKIP on the lobby).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Twelfth Vision set (2026-12-04), each with its check
+1. Add the progress route to the small-text list, the same way as UI-W429-1 (`tools/ui/small-text.cjs`). Check: `small-text.cjs --width 390 --height 844 --below 11` counts the progress route, and the count is recorded.
+2. Check the other `audit.cjs list` gaps: list every route the lane's checks can reach that the audit list omits (`audit.cjs list` vs the progress route). Check: the list of omitted routes is written in the notes, with the ones that matter fixed.
+- Next: twelfth-set item 1 (small-text covers progress).
