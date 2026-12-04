@@ -33410,3 +33410,13 @@ Queue, each with its files and check:
   - Item 4 (Your numbers at 320 by 844): `focus-return.cjs --width 320` exit 0 (297 dialogs, 0 failures); the first paragraph starts at 562 px and the Close button sits at the dialog's foot (1423 px), so the text is not under Close. Pass.
   - Item 5 (lobby audit at 320 and 390): clean, exit 0. Pass.
 - Set 470 is complete with no change. Next: write set 471's five Vision items and start the first.
+
+## Four-hundred-and-seventy-first set (2026-12-04): five new Vision items, each with its check; item 1 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Every game subtitle at 390 px is 60 characters or fewer. Check: the subtitle probe (`.game-head .muted`, 257 routes) reports max length 60 or less. Done: max 55 (nudge), 0 over two lines. Pass.
+  2. The lobby at 1024 by 768 keeps its tiles at 44 px or taller tap targets. Check: `node tools/ui/tap-size.cjs --ids lobby --width 1024` reports 0 targets under 44 px.
+  3. Dice at 1024 by 768 keeps the Roll button fully visible in its panel. Check: `node tools/ui/fold-check.cjs` is not needed; a probe that Roll's bottom is at or above 768 px.
+  4. The lobby's search box focus ring is visible at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids dice,lobby --widths 1024,1280` exit 0 after set 471's changes. Check: that command exits 0.
+- Next: set 471 item 2 (lobby tap sizes at 1024).
