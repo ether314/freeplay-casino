@@ -1,3 +1,7 @@
+## UI lane: the player level line stays inside the progress card at 320 px
+
+With the text size at 120 percent on a 320 px phone, "Level 1 · Newcomer" ran past the edge of its row and 4 px past the card. The label now wraps inside the row when it does not fit, and stays on one line where it does. The layout audit at 320 and 390 px is clean and the smoke test on dice, slots and arcade passes.
+
 ## Art lane: the lobby's crown is sharper on a phone at 1.5 device pixels and on a 1280 by 800 screen at 1.5
 
 The crown on the lobby's vault tile drew a 192 copy at 174 pixels on a 1280 by 800 screen at 1.5 device pixels (41.7 dB against its master, at the target). One of the two copies now draws an exact 174 copy (67.2 dB). The Save-Data sprite hero's crown on a 390 by 844 phone at 1.5 draws an exact 180 copy (67.2 dB, from 40.8 dB). The layout is unchanged.
