@@ -46,7 +46,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.locator('a[href="#/slotsboost"]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     const boost = await read(BOOST);
-    // the tile crests are size-suffixed copies (crest-gem-128, -224, -256; crest-gem-boost-128, -224, -256); the gold check excludes the copper ones
+    // the tile crests are size-suffixed copies (crest-gem-128, -288, -320; crest-gem-boost-128, -288, -320); the gold check excludes the copper ones
     const ok = (t, want, not) => !!t && t.crest.includes(want) && !t.crest.includes(not);
     const gemOk = ok(gem, 'crest-gem-', 'crest-gem-boost');
     const boostOk = ok(boost, 'crest-gem-boost-', 'never-matches-this');
