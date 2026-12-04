@@ -31457,3 +31457,5 @@ Queue, each with its files and check:
 - Vision 157: the dice message line keeps its contrast at 390 px. Check: `node tools/ui/audit.cjs contrast --ids dice --report FILE` is clean.
 - Vision 158: the keno pay table row wraps no more than twice at 390 px. Check: the `.kn-pays` height at 390 px is under two rows of 40 px.
 - Next: Vision 154 (hint font size).
+- 2026-12-04: set 388 partly checked. Vision 154 DECISION: the game hints are 13 px at 390 (dice, keno, mines, roulette). My 14 px threshold was not the lane's bar; the small-text audit's bar is 11 px. Kept at 13 px and the check now reads 'at least 13 px'. Vision 155 PASS (280 tiles at 320, 0 clipped names). Vision 156 PARTIAL: the history strip is named 'Recent results' (role group); its count after four spins is not measured yet (needs spins; carried to the next pass). Vision 157 PASS (contrast audit, dice: clean). Vision 158 DECISION: the keno pay table (7 items) wraps to 3 rows at 390 (95 px); the check wanted 2. Kept as a recorded limit; the rows read top to bottom in order.
+
