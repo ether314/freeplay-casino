@@ -31770,3 +31770,5 @@ Queue, each with its files and check:
   4. `node tools/ui/small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568` at 320. Check: count recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (keyboard audit on dice).
+- 2026-12-04: set 410 closed (functional checks, 390 by 844). Item 1 PASS (Slots filter: 20 tiles shown, 0 that are not slots). Item 2 PASS, with a correction: Escape clears the search text but keeps the chosen category, so the check reads 'restores the current category's tiles' (20 with Slots still chosen, not 280). Item 3 PASS (dice 'Roll over' at 50: 'Win if the roll is above 50'). Item 4 PASS (mines Cash out disabled after Start with no reveal). Item 5 PASS (keno Play disabled at 0 and 9 picks, enabled at 10).
+
