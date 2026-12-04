@@ -6,6 +6,14 @@ After a keno round on a phone, the result line ("3 of 10 matched...") sat below 
 
 On a 1x screen whose window is 800 px high or less, the Gem Rush logo and its Boost plaque now load a 224 copy instead of the 288. The logo draws 160 to 173 device px there, where the 288 drew 1.67 to 1.80 times its box. The 224 copies read 46 to 47.5 dB at those sizes (16 KB, and 12 KB for Boost, against 23 and 18 KB). Windows 900 px high and up, sideways phones and phones under 601 px wide are unchanged.
 
+On the same short 1x desktops the slot reel's background is the 512 copy, 10.5 KB, instead of the 768 copy, 57 KB. The 768 drew 1.61 times its box on a 1280 by 720 window. The 512 reads 41.3 to 41.8 dB there.
+
+## Art lane: the SPIN button on a sideways 1x phone is sized to its box
+
+On a phone held sideways at 1x the SPIN button drew a 560 copy at four times its box. It now loads the 128 copy (41.1 dB), and the Boost button the 192 copy (52.4 dB). The button's shine layer loads a 96 copy, which is 1.66 times its box, down from 2.2 times. Portrait phones and desktops are unchanged.
+
+On a 2x screen of 1280 by 800 or 1366 by 768 the SPIN button loads a 288 copy, 11.8 KB, which draws 1.48 times its box (41.4 dB). The 320 copy it replaces drew 1.65 times, at 14.4 KB.
+
 ## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
 
 On a 1x screen the lobby's centre diamond at 100 to 150 px now loads the 144 copy instead of the 128 copy. At 1920 by 1080 the 128 copy drew at 130 px and read 36.6 dB; the 144 copy reads 41.8 dB there, for about 2 KB more. 1.25x, 1.5x and 2x phones and screens are unchanged.

@@ -310,6 +310,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 @media (min-width: 600px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 
 @media (min-width: 600px) and (max-resolution: 1dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
+/* queue 420 item 2 (art lane, cross-lane change for the ui lane, 2026-12-04): on a 1x desktop whose window is 501 to 800 px high (1280 by 720, 1280 by 800, 1366 by 768) the reel draws 477 to 514 device px, so the 768 copy drew 1.61 times at 477 px and read 40.8 dB. The 512 copy draws at 1.07 and 1.00 times and reads 41.8 and 41.3 dB, at 10.5 KB against the 768's 57 KB. The 1440 by 900 and 1920 by 1080 reels (586 and 732 px) and sideways phones keep the 768 copy. */
+@media (min-width: 600px) and (max-resolution: 1dppx) and (min-height: 501px) and (max-height: 800px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet.webp'); } }
 
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
 
@@ -360,10 +362,14 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
 
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
+/* queue 420 item 4 (art lane, cross-lane change for the ui lane, 2026-12-04): on a sideways 1x phone the SPIN pill drew the 560 copy at 138 device px (4.05 times), and its sheen the 128 copy at 58 px (2.21 times). The normal pill takes spin-gem-128 (41.1 dB at 138 px, 0.93 times), the Boost pill spin-gem-boost-192 (52.4 dB at 1.39 times; its 128 reads 40.8). Both sheens take the 96 copy (43.6 normal and 47.4 Boost at 58 px, 1.66 times): no copy within 1.5 times reaches 41 dB (the 88 px sheen reads 40.0 at 1.52 times), so the 1.66 is recorded. */
+@media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-128.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-96.webp'); } .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-96.webp'); } }
 
 /* queue 407 item 5 (art lane, 2026-12-04): the desktop 2x SPIN's box depends on the window's height (the stage zooms 0.65 to 1.0), so the face follows it: 901 px tall and taller 384 (q95), 741 to 900 px 320, 740 px and under the 256 */
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (min-height: 901px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-384-q95.webp'); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (min-height: 741px) and (max-height: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-320.webp'); } }
+/* queue 420 item 5 (art lane, cross-lane change for the ui lane, 2026-12-04): on a 2x window 901 px wide and 741 to 820 px high (1280 by 800, 1366 by 768) the SPIN pill is 96.8 CSS px, 194 device px, and the 320 copy drew it at 1.65 times (41.8 dB). The 288 copy at quality 95 (tools/assets/spin-gem-288-q95.py) reads 41.4 dB at 1.48 times, for 11.8 KB against the 320's 14.4 KB. The 1440 by 900 pill (221 device px) keeps the 320 copy, and so does the 1280 by 720 pill (the 501 to 740 band). */
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (min-height: 741px) and (max-height: 820px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-288-q95.webp'); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (max-height: 740px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem.webp'); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 
