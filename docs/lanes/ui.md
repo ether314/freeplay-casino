@@ -29477,3 +29477,18 @@ Queue, each with its files and check:
   4. Crash at 390 by 844 (2x), reviewed for the multiplier and the Bet row. Check: screenshot and review recorded.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (sicbo at 1280 screenshot).
+
+## Two-hundred-and-seventy-ninth set (2026-12-04): sicbo, pick three, mines and crash reviewed; one nit recorded
+- Item 1, sicbo at 1280 by 800 (reviewed): the dice table, the bet grid, the stake row and the rules text fit; no sticky dock. No change.
+- Item 2, pick three at 1280 by 800 (reviewed): the "Two match" and "Three match" pill row sits only about 4 to 6 px below the number grid, which reads cramped next to the other spacing. Recorded as a nit, not changed: the gap is inside a dense game row and no control overlaps; a change would move the pill row and the chips by a few pixels, which needs a measured reason (none beyond the look).
+- Item 3, mines at 390 by 844 (2x, reviewed): the multiplier and profit boxes, the board, the mine-count row, the chips, the bet row and Start all fit; Start sits at the bottom edge but fully visible. No change.
+- Item 4, crash at 390 by 844 (2x, reviewed): the multiplier panel, auto cash-out row, chips, bet row with Bet, and the rules text fit. The RECENT label sits over an empty row, leaving about 60 px of dead space; accepted (the row fills once a round is played). No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Pick three spacing, measured: the gap between the number grid and the pill row, and between the pill row and the chips, at 1280 by 800. Check: the measurement is recorded; a change is made only if the gap is under 8 px and the change keeps the pills and chips on their own rows.
+  2. Pick three at 390 by 844 after any item 1 change: `audit.cjs --ids pickthree --widths 390` exits 0.
+  3. Sicbo at 390 by 844 (2x) screenshot, reviewed. Check: screenshot and review recorded.
+  4. Keno at 390 by 844 after set 272: `audit.cjs --ids keno --widths 390` exits 0 (regression).
+  5. Any fix from items 1–3: `audit.cjs contrast --ids pickthree --widths 1280` exits 0.
+- Next: item 1 (pick three spacing measured).
