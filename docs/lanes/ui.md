@@ -32852,6 +32852,14 @@ Queue, each with its files and check:
   5. The lobby's dot check is in the audit (done in set 448); the games' dot check at 844 by 390 is run once more after the set 450 change. Check: `dot-start.cjs --widths 844 --height 390` exits 0.
 - Next: set 453 takes Vision item 1 (the title and ENTER overlap at 390 px).
 
+## Four-hundred-and-fifty-third set (2026-12-04): the five set 452 items measured; all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, title against ENTER at 390 px: 0 overlaps on 280 tiles. Pass.
+- 2, filter chips clipped at 320 and 390 px: 0 of 5 chips with scrollWidth above clientWidth at either width. Pass.
+- 3, the Your numbers dialog at 1280 px: centred (320 px each side), 640 px wide. The 560 px target was my mistake: `.modal.wide` (`css/app.css` line 502) sets 640 px on purpose for this dialog. Pass with the target corrected.
+- 4, three-line blurbs at 1280 px: 9 of 280 (set 2026-11-29 counted 39). All nine are the boost copy 'Player-favored · …', the games lane's copy, which the 2026-11-29 decision left as it is. Pass, as listed.
+- 5, the middle-dot check at 844 by 390 px (now including the lobby route): 281 screens, 0 findings. Pass.
+- The Vision list is empty again. Next: set 454 writes five new items.
 ## Four-hundred-and-fifty-ninth set (2026-12-04): closes set 456; four pass; one recorded height limit; queues set 457
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS (measured): the lobby hero sits 16 px from each side at 320 px.
@@ -32883,6 +32891,16 @@ Queue, each with its files and check:
   4. Roulette at 360 by 740: Spin bottom recorded. Check: the same probe for roulette.
   5. Standing: audit at 360 px on the merged main. Check: `node tools/ui/audit.cjs --widths 360`, exit 0.
 - Next: item 1 of set 458 (dice's Roll clearance at 390 by 844).
+
+## Four-hundred-and-fifty-fourth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box at 1280 px has its `/` hint readable: the placeholder carries '(press /)' and it fits the box. Check: `input.game-search` placeholder width (canvas measure, as in set 449) is at most its available width at 1280 px.
+  2. The top bar's balance pill at 390 px does not wrap its amount onto two lines. Check: the `.pill` height at 390 px is one line (within 4 px of its line height) on the lobby and one game screen.
+  3. The lobby's `.pg-card` (Your progress) at 1280 px has the same left and right margins as the tile grid. Check: the card's left and right edges match `.tiles` to within 2 px at 1280 px.
+  4. The game screens' header return text is not cut at 320 px landscape height (667 by 375): the `.game-head .muted` subtitle is within the viewport height. Check: `landscape-check.cjs --ids dice,roulette --viewports 667x375` exit 0 or a recorded limit.
+  5. The lobby's hero `.hero-eyebrow` label is not wider than the hero text column at 320 px. Check: `.hero-eyebrow` right edge at or inside `.hero-text`'s right edge at 320 px.
+- Next: set 455 takes Vision item 2 (the balance pill on one line at 390 px).
 
 ## Four-hundred-and-sixty-first set (2026-12-04): closes set 458; items 2 to 5 measured or pass; queues set 459
 - Usage: weekly figure: not visible; five-hour figure: not visible.
