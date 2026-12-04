@@ -30703,3 +30703,8 @@ Queue, each with its files and check:
   4. Vision: the Progress card's "Your progress" open buttons (`.pg-open`) at 320 px: the tap height is 44 px or more. Check: the height recorded; a change to `css/app.css` only if below 44 px.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the tile hover lift against the column gap at 1280 px).
+- 2026-12-04: Vision 64 PASS: balance ₿1,000,000.00 not clipped at 320 by 568 (roulette, dice; scroll 117 of 117). Vision 65 PASS: roulette chips 52 px, no overflow at 320 by 568. Vision 67 PASS: 30 dice rolls at 390 by 844, one result line showing the latest roll. Vision 68 FAILED then FIXED: the balance pill had no spoken name. Fix: `js/main.js` (cross-lane line in cross-lane.md) adds a visually hidden 'Balance ' before the amount, `css/app.css` `.sr-only`. Pill now reads 'Balance ₿100.00'. Shipped 052fa4c8.
+- Whole-lobby smoke (GAMES=all, 6 jobs, run before the merge): 281 routes reported errors 'none', no page errors. Layout audit (roulette, lobby) clean at 320, 390, 561, 1280.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 56 to 58 are closed; Vision 59 to 68 mostly closed. Open: 6 roulette cells at 760 and 761 to 800 px wide (Vision 36/37, games-lane board move).
+
