@@ -35473,3 +35473,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5: no defect, no code change.
 - Lesson recorded: read a screenshot only after the page has finished laying out (4 s or more at 320 px; a 2 s wait can catch the top bar mid-wrap).
 - Next: set 546 not yet written. Write it from the Vision list before the next run.
+
+## Set 546 (2026-12-04): the topbar and "Your numbers" at 390 by 844 after a full layout wait, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 545 found that a 2 s wait can catch the top bar mid-layout. The top bar was read at 320 and 390 in earlier sets with short waits; this set re-reads it with the longer wait.
+1. `node tools/ui/tap-size.cjs --ids lobby,roulette,keno,plinko --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids roulette,keno,plinko --widths 390` exit 0. Check: exit 0.
+3. Read the top bar and "Your numbers" on Roulette at 390 by 844 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none".
+4. Re-read the same top bar on Keno at 390 by 844 after the same wait. Check: as item 3.
+5. Any defect becomes set 547. A clean pass ends this set with no code change.
+- Next: set 546 item 1 (tap sizes for the lobby, Roulette, Keno and Plinko at 390).
