@@ -1,7 +1,7 @@
 // Paytable icon sweep: opens each route's Paytable at each size, reads every icon's file and drawn device px
 // (the `?pt` copies, see slots.js spriteImg), and checks each against its master with win-psnr.py.
 // Exits 1 if any icon is under 39 dB or missing. Art lane notes: docs/lanes/art.md.
-// Env: SCROLL (1 to scroll the page down before reading, for lazy images), SCROLL_PX (one fixed scroll instead), SIZES (WxH@DPR list, default '390x844@2,1920x1080@1'), IDS (route ids, default 'slots'),
+// Env: TRUTH (1 to score each copy against its PNG truth, tools/playtest/truth-psnr.py, not the webp master), SCROLL (1 to scroll the page down before reading, for lazy images), SCROLL_PX (one fixed scroll instead), SIZES (WxH@DPR list, default '390x844@2,1920x1080@1'), IDS (route ids, default 'slots'),
 //      SELECTOR (images to read, default '.paytable img'), CLICK (0 to skip opening the Paytable, e.g. for the lobby tiles).
 // Example: SIZES=390x844@2 IDS=slots node tools/playtest/paytable-sweep.cjs
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -60,7 +60,9 @@ srv.listen(0, '127.0.0.1', async () => {
     for (const i of icons) { if (!byPx.has(i.dev)) byPx.set(i.dev, new Set()); byPx.get(i.dev).add(i.f); }
     for (const [px, names] of [...byPx].sort((a, b) => a[0] - b[0])) {
       checked += [...names].filter((n) => !n.endsWith('.svg')).length;
-      const r = spawnSync('python3', ['-I', path.join(__dirname, 'win-psnr.py'), String(px), ...names], { encoding: 'utf8' });
+      // TRUTH=1 measures each copy against its PNG truth (tools/playtest/truth-psnr.py), not its 384 webp master (art queue 416)
+      const scorer = process.env.TRUTH === '1' ? 'truth-psnr.py' : 'win-psnr.py';
+      const r = spawnSync('python3', ['-I', path.join(__dirname, scorer), String(px), ...names], { encoding: 'utf8' });
       process.stdout.write(r.stdout.split('\n').map((l) => (l ? '   ' + l : l)).join('\n'));
       if (r.status !== 0) failed = true;
     }

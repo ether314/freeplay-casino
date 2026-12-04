@@ -86,7 +86,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
   const undoBtn = h('button', { class: 'btn btn-ghost', text: 'Undo', onclick: () => undo() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => clearBets() });
-  const rebetBtn = h('button', { class: 'btn btn-ghost', text: 'Repeat last', onclick: () => rebet() });
+  // UI-L523-1 (cross-lane change for the games lane): "last" sits in its own span, which CSS hides at 340 px and under, so the bet line fits two rows at 320 px. The button's text still reads "Repeat last".
+  const rebetBtn = h('button', { class: 'btn btn-ghost', onclick: () => rebet() }, h('span', { text: 'Repeat' }), h('span', { class: 'rb-last', text: ' last' }));
 
   function makeSpot(key, label, cls, col, row, name) {
     const stack = h('span', { class: 'stack', hidden: true });
