@@ -27782,4 +27782,10 @@ Queue, each with its files and check:
 5. The lobby header's "⋯" button is named "Music, effects and volume" and its popover opens with aria-expanded true (check after a click). (Not yet run.)
 - Next: eighty-third-set item 3.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3 PASS: typing "dice" leaves the tab counts at category sizes (All 280, Slots 20, Table 115, Player-favored 127, Free play 18).
+- Item 4 PASS: after "Roll over" is pressed the names stay "Roll under" and "Roll over"; only aria-pressed moves (true to false, false to true).
+- Item 5 PASS: the header "⋯" button is named "Music, effects and volume" and reports aria-expanded true when open.
+- Eighty-third set complete: items 1 to 5 pass.
+- Next: eighty-fourth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
