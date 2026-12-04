@@ -35715,3 +35715,25 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The Recent row's tiles have the same height at 390 (check: heights equal within 1 px).
   c. The lobby hero paragraph stays at most 3 lines at 320 with a 120 percent root (check: Range line count on `.hero p` at most 3).
 - Next: item 1 of set 579 (Progress card rows at 390).
+
+
+## Five-hundred-and-eightieth set (2026-12-04): closes set 579; queues set 580 (Back link line at 320, Recent tile heights, hero paragraph lines)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 579 results (no css or js change this set): item 1 PASS (Vision d): the 10 progress rows at 390 all end at or before 374 px (the gutter), 0 overflow. Item 2 PASS (Vision e): the search field, focused by Tab, has a 2 px solid gold outline (rgb 248 223 156). Item 3 PASS: `arcade-hud.cjs --widths 390` exit 0, no overflow or null text on 9 arcade routes.
+- Queue for set 580, three items, each with its check (start item 1 next):
+  1. Back link on one line at 320 with a 120 percent root on the arcade route (Vision a): Range line count on `a.back` is 1.
+  2. Recent row tiles have equal heights at 390 (Vision b): the heights of the first two Recent tiles differ by at most 1 px.
+  3. Lobby hero paragraph at most 3 lines at 320 with a 120 percent root (Vision c): Range line count on `.hero p` at most 3.
+- Vision (new, for when set 580 closes): the progress card's `pg-week-xp` row stays one line at 320 (check: Range line count); the keno cell tap target is 44 px at 320 (check: `tap-size.cjs --width 320 --ids keno` exit 0); the lobby filters stay in three rows at 390 (check: distinct `.filter` tops is 3).
+- Next: item 1 of set 580 (Back link line at 320 on arcade).
+
+
+## Five-hundred-and-eighty-first set (2026-12-04): closes set 580; queues set 581 (progress week row, keno tap size, lobby filter rows)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 580 results (no css or js change this set): item 1 PASS (Vision a, premise corrected): the arcade route's back link is `a.mg-back` ("← Lobby"), not `.game-head a.back`; it is one line at 320 with a 120 percent root, 0 overflow. Item 2 PASS (Vision b): with three recent games seeded, the three Recent chips are each 44 px tall at 390. Item 3 PASS: the hero paragraph at 320 with a 120 percent root takes 2 lines, 0 overflow.
+- Queue for set 581, three items, each with its check (start item 1 next):
+  1. Progress week row stays one line at 320 with a 120 percent root (Vision): Range line count on `.pg-week-xp` is 1 (seed a session with XP so the row shows).
+  2. Keno cells are 44 px tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids keno` exit 0.
+  3. Lobby filters form three rows at 390 (the design, set 549): distinct `.filter` tops count is 3.
+- Vision (new, for when set 581 closes): the Recent row's chip labels are not clipped at 320 with a 120 percent root (check: each chip's scrollWidth equals clientWidth); the arcade "← Lobby" link is a 44 px tap target at 320 (check: `tap-size.cjs --width 320 --ids arcade` exit 0); the lobby's section title keeps one line at 390 with a 120 percent root (check: Range line count on `.section-title` is 1).
+- Next: item 1 of set 581 (progress week row at 320).
