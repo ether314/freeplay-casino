@@ -35498,6 +35498,16 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5: no defect, no code change.
 - Next: set 547 is not yet written; write five concrete items from the Vision list before the next run.
 
+## Set 547 (2026-12-04): the table games at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: Blackjack and Baccarat were read at 390 by 568 (sets 517, 522) and at 320 by 568, but not at the common 390 by 844 size.
+1. `node tools/ui/tap-size.cjs --ids blackjack,baccarat --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids blackjack,baccarat --widths 390` exit 0. Check: exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat --viewports 390x844` exit 0. Check: exit 0, or each figure recorded.
+4. Read Blackjack at 390 by 844 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none".
+5. Read Baccarat at 390 by 844 after the same wait. Check: as item 4.
+- Next: set 547 item 1 (tap sizes for Blackjack and Baccarat at 390 px).
+
 ## Five-hundred-and-seventy-second set (2026-12-04): closes set 571; queues set 572 (sound label, keno return line, standing audit)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 571 results: item 1 PASS (already built before this set): the no-match line "No games match “zzzz”. Clear search" is visible at 390 with 0 px overflow; the count line above the field also reports the zero result. The line sits at 909 px, below the fold at 390 by 844, so the count line is the one seen first; not changed. Item 2 CHANGED: the press on an unselected filter changed nothing (background, border, shadow and transform all matched idle; the first probe had the target off-screen, a probe error). Decision: a press colour (UI-F571-1, css/app.css): border rgba(227,180,94,0.75) and a gold tint fill while `:active`, unselected filters only. Measured after the change: the border goes from rgba(218,178,98,0.28) to rgba(227,180,94,0.75) on press. Item 3 PASS: the six lobby art slots are 188 px tall at first paint and after the network is idle. Audits: `audit.cjs --widths 390` clean; `audit.cjs contrast` clean (564 screens at 390 and 1280). Changelog entry added.

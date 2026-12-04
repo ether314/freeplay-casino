@@ -2,6 +2,10 @@
 
 Touching an unselected filter (All games, Slots and so on) gave no change at all until the finger lifted. It now lights its border gold and tints its fill while pressed. The selected filter looks as before, and the colour stays under reduced motion. The layout audit and the contrast check are clean at 390 px.
 
+## Art lane: the Gem Rush reel crown is sharper on a 1440 by 900 screen at 1x
+
+The crown on Gem Rush's reels drew a 119 copy resampled to 117 pixels on a 1440 by 900 screen at 1x (37.7 dB against its master, under the 41 dB target). It now draws an exact 117 copy (65.8 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush reel crown and diamond are sharper on a 390 by 844 phone at 1x
 
 On a 390 by 844 phone at 1 device pixel, the crown and the diamond on Gem Rush's reels drew their 64 copies at 57 pixels (40.4 and 40.2 dB against their masters, under the 41 dB target). They now draw exact 57 copies (63.8 and 65.2 dB). The layout is unchanged.
