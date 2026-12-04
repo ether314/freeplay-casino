@@ -31481,4 +31481,14 @@ Queue, each with its files and check:
 - Vision 162: the lobby's search field has a visible focus ring. Check: `keyboard` audit on `lobby` (re-run after the next merge) reports no outline-less focus on the field.
 - Vision 163: the phone-width game screens do not scroll sideways at 360 px. Check: `scrollWidth <= clientWidth` on dice, keno, mines, roulette at 360.
 - Next: Vision 159 (roulette result size).
+- 2026-12-04: set 389 closed. Vision 159 PASS (roulette result 44 px at 390). Vision 160 PASS (dice roll 52 px at 390). Vision 161 FIXED (UI-V161-1, css/app.css, scoped rule): the mines multiplier was 20 px, tied with the profit readout, because .dice-stat strong (dice.css) beat .mn-mult at phone widths; now 28 px. Audit mines, minesboost clean. Vision 162 PASS (lobby keyboard audit clean). Vision 163 PASS (no sideways overflow at 360 on dice, keno, mines, roulette).
+
+## Three-hundred-and-ninetieth set (2026-12-04): five new Vision items (164 to 168)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 164: the roulette bet dock's chip buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids roulette` exits 0.
+- Vision 165: the dice readout's three stats are equal height at 390 px. Check: `.dice-stat` heights differ by at most 2 px.
+- Vision 166: the lobby's tile count line ('N games') is readable (font 13 px or more) at 390 px. Check: computed font size of the count line is at least 13 px.
+- Vision 167: the mines grid's revealed safe tile keeps its gem visible at 390 px (not clipped). Check: `.mn-gem` bounding box sits inside its `.mn-cell` box after a reveal.
+- Vision 168: the keno board numbers are at least 14 px at 390 px. Check: computed font size of `.kn-cell` at 390 is at least 14 px.
+- Next: Vision 164 (roulette chip tap size).
 
