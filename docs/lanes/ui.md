@@ -34531,3 +34531,9 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `node tools/ui/landscape-check.cjs --ids roulette --viewports 844x390` exit 0, or the recorded limit only. Check: sideways 0 and Close out of reach 0.
 - Next: set 514 item 1 (the compact Roulette dock at 390 by 568).
 
+
+
+## Five-hundred-and-forty-fourth set (2026-12-04): closes set 542; the lane's queue is empty, so the next Vision pass is written in set 544
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 542 results: item 3 PASS: keno at 390 by 844: the header line "Pick 10 of 80 · 96% return" is one line (20 px). Item 4 PASS: roulette at 390 by 844 after a 300 px scroll: the Spin button spans 776 to 832 px, inside the 844 px viewport. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). Items 1 and 2 were logged in set 543. No css or js change this set.
+- Next: set 544 is a Vision pass (five new items from the lane goal, each with its check), written and queued at the start of the next pass; the notes queue is empty of measurement-only work.
