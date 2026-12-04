@@ -35561,3 +35561,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Re-run item 1 after any fix, at the same times. Check: the sound button is on the first row (top about 10 px) at every sample from 0.5 s on, or the remaining wrap is recorded.
 5. `node tools/ui/audit.cjs --ids keno,plinko,lobby --widths 320` exit 0, then ship with `node tools/lane/ship.cjs --smoke keno,plinko,dice`.
 - Next: set 550 item 1 (sample the 320 px top bar on Keno at 0.5, 1, 2, 4.5 and 8 s).
+
+### Set 550 results (2026-12-04): the top-bar wrap is a regression from UI-B568-1; fixed
+- Item 1, sampled at 0.5, 1, 2, 4.5 and 8 s (three runs on Keno): the sound button was at 58 px in every sample. Not a load-timing effect.
+- Item 2, fonts: `document.fonts.status` was "loaded" at every sample; the cause is not a font swap.
+- Item 3, cause found: the commit 8b15f47e (UI-B568-1, set 568) set `.pill .bal-num { min-width: 5.75rem }`. At 320 px the pill is 144 px wide and the row no longer fits, so the sound and menu buttons wrap. At 360 and 390 px it fits. Checked on all seven routes at 320 px. The fix keeps 5.75 rem at wider widths and sets 5.5 rem at 360 px and under (UI-L550-1, `css/app.css`), which gives a 140 px pill and one row.
+- Item 4: after the fix the sound button is at 10 px (the first row) on the lobby, Blackjack, Keno, Plinko, Roulette, Dice and Crash at 320 px. Pass.
+- Item 5: `tap-size.cjs --ids keno,plinko,lobby --width 320`: 120 targets, 0 under 44 px, exit 0. `audit.cjs --ids keno,plinko,lobby --widths 320,390`: clean, exit 0. Pass.
+- Stability check: the pill is 140 px at 320 px and 149 px at 390 px for balances 100, 188, 808, 888, 1000 and 8888. The balance does not jump.
+- Corrections: sets 545 and 546 said the 58 px row was the first row; it is the second row at 320 px (see set 549). This set fixes the wrap.
+- Next: set 551 not yet written; write five concrete items from the Vision list before the next run.
