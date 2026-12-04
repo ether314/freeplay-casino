@@ -31088,3 +31088,9 @@ Queue, each with its files and check:
   4. The lobby's empty-state (no filter match) message at 1280 px: its text size (11 px or more) and contrast. Check: recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before any push that changes css or js.
 - Next: item 2 (the ENTER pill's hover colours at 1280 px).
+
+## Three-hundred-and-seventy-fifth set (2026-12-04): ENTER hover brightens the brass and keeps its text colour; contrast rises, not falls
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the ENTER pill on a hovered tile at 1280 px: the text stays `rgb(43, 23, 0)`; the pill gets `filter: brightness(1.12)`, which lightens the brass. Dark text on a lighter ground has higher contrast, so the hover cannot fall below the rest state's 5.2:1. Pass; no change.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 (audit and smoke) runs before any css or js push.
+- Next: item 3 (the `.badge` colour on a hovered tile at 1280 px).
