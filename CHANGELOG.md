@@ -1,10 +1,19 @@
 ## Art lane: the lobby's vault crown is sharp at 1.75 times scaling
 
 On a 1280 by 800 laptop at 1.75 device pixels the vault's centre crown drew the 192 copy at 203 px (37.4 dB, under the bar). It now declares its real 116 CSS px width, so the browser takes the 256 copy for it (47.8 dB). The vault's centre is the same size at every width, so 1x, 1.25x, 1.5x and 2x choose the same copies as before, and the checked sizes still pass.
+## UI lane: the Paytable's multipliers no longer touch on a 320 px phone
+
+On a 320 px phone the five-digit multipliers in a Paytable ran into each other (for example ×888.6 and ×26352.19 had 4 px between them). The Paytable dialog now uses 8 px at its sides and 11.5 px for the values on phones 360 px wide and narrower, so each value keeps at least 8 px from the next. The table fits inside the dialog.
 
 ## UI lane: keno's result line scrolls into view after a round on a phone
 
 After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.
+
+## Art lane: the SPIN pill on a 2x tablet is sized to its box
+On a 2x tablet 768 wide the SPIN pill draws 276 device px across, where its 560 copy was 2.03 times the box. The normal pill now takes a 384 copy at quality 95 (1.39 times, 41.2 dB), and the Boost pill a 408 copy at quality 95 (1.48 times, 41.3 dB). Both files are smaller than the 560 they replace. At 1.5 times the same band still draws a copy about 1.85 times its box; that is queued.
+
+## Art lane: the Gem Rush logo, the reel symbols and the bet coin stack fit their boxes at 1.25x
+On a 1920 by 1080 window at 125 percent scaling the logo drew its 512 copy at 1.66 times its box, the sharp symbols their 288 copies at 1.57 times, and the bet coin stack its 80 copy at 2.13 times. The logo now takes a 384 copy there (1.25 times) and a 320 copy on windows 801 to 900 px high, the symbols their 192 copies (1.05 times, 40.5 to 44.7 dB), and the coin stack a 48 copy (1.26 times, 43.6 dB). Each picture comes from the copy that fits its box at this scaling.
 
 ## Art lane: the Gem Rush logo on 1x desktops is sized to its box
 
@@ -15,6 +24,10 @@ On the same short 1x desktops the slot reel's background is the 512 copy, 10.5 K
 ## Art lane: the SPIN button on a sideways 1x phone is sized to its box
 
 On a phone held sideways at 1x the SPIN button drew a 560 copy at four times its box. It now loads the 128 copy (41.1 dB), and the Boost button the 192 copy (52.4 dB). The button's shine layer loads a 96 copy, which is 1.66 times its box, down from 2.2 times. Portrait phones and desktops are unchanged.
+
+On a 2x screen of 1280 by 800 or 1366 by 768 the SPIN button loads a 288 copy, 11.8 KB, which draws 1.48 times its box (41.4 dB). The 320 copy it replaces drew 1.65 times, at 14.4 KB.
+
+On a 2x screen 501 to 740 px high (1280 by 720) the Gem Rush logo loads a 384 copy, 27.9 KB, which draws 1.20 times its box (46.8 dB). The 512 copy it replaces drew 1.60 times, at 43.6 KB. On a 667 by 375 phone held sideways at 1x the symbols load the 128 copies, 43.8 to 48.1 dB at their box, not the 192 copies at 1.79 times.
 
 ## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
 
@@ -27,6 +40,10 @@ On a phone at 1.25 device pixels the lobby no longer draws some copies at 1.7 to
 ## Art lane: the lobby's copies are sized to their tiles on sideways phones and on 1.25x phones
 
 On a phone held sideways at 1.5 device pixels the coin, emerald and topaz draw a 144 copy instead of a 128 one: 44.8 to 45.0 dB, up from 39.8 to 40.4, and the crown 43.8, up from 39.9. On a 1.25x phone the roulette wheel is the 576 copy instead of the 192 copy, which was stretched there: 44.0 dB, up from 38.1, for 22 KB more on those phones. The crest on a sideways 1.5x tile draws a 96 copy, 4.4 KB instead of 8.0 KB, which reads 42.0 dB where the 144 copy read 51.4: less detail, still above the target. The centre diamond on the same phones draws a 192 copy, 15.9 KB instead of 19.5 KB, at 48.8 dB against 51.7: less detail, and no longer drawn at 1.77 times its box. The Blackjack card on phones at 1.25 and 1.5 device pixels draws a 192 copy, 11.4 KB instead of 20.4 KB, at 47.6 dB against 50.6. On a phone held sideways at 1x the slot reel draws a 320 copy instead of the 384, at 45.8 dB against 46.0, and is no longer drawn at 1.57 times its box. The other 1x, 2x and 3x copies are unchanged.
+
+## UI lane: the odds rows on about 100 games sit clear of the row above
+
+On 98 of the 186 games that show an odds row, the row sat 4 px under the row above it. Every odds row now has a 10 px gap above it. No game's main action moves below the fold, and the layout and contrast checks pass at 320, 390 and 1280 px.
 
 ## UI lane: the chuck-a-luck odds pills sit clear of the number row
 

@@ -583,10 +583,13 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable th:first-child, .paytable td:first-child { display: none; }
   .modal { padding: 16px 12px; }
   .modal-actions { margin: 18px -12px -16px; padding: 16px 12px 16px; bottom: -16px; }
-  .paytable table { margin: 0 -6px; width: calc(100% + 12px); }
+  .paytable table { margin: 0; width: 100%; } /* UI-V12-1: no negative margin, so the wider cells stay inside the dialog */
+  .modal:has(.paytable) { padding: 16px 8px; } /* UI-V12-1: 8 px at the sides gives the five-digit multipliers their 8 px gaps */
+  .modal:has(.paytable) .modal-actions { margin: 18px -8px -16px; padding: 16px 8px 16px; }
 
-  body .paytable th, body .paytable td { padding: 3px 2px; }
-  body .paytable td { font-size: 12px; }
+  /* UI-V12-1: 2 px of padding each side left 4 px between the 5-digit multipliers at 320 (×888.6 and ×26352.19); 4 px keeps 8 px */
+  body .paytable th, body .paytable td { padding: 3px 4px; }
+  body .paytable td { font-size: 11.5px; } /* UI-V12-1: 11.5 px lets the widest row (×26352.19) fit a 320 px dialog with its gaps */
 }
 
 @media (max-width: 400px) {
@@ -1237,3 +1240,6 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
 
 /* UI-L281-1: chuck-a-luck's odds pills sat 4 px under the number row (the shared .ck-pays margin is 4 px on top); a 10 px top margin on this route only. */
 .game.chuck .ck-pays { margin-top: 10px; }
+
+/* UI-L282-1: the shared odds row sat 4 px under the row above on 98 of 186 routes (set 282 sweep); a 10 px top margin everywhere. The games lane's chuckaluck.css keeps its other margins. */
+body .ck-pays { margin-top: 10px; }
