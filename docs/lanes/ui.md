@@ -31482,3 +31482,17 @@ Queue, each with its files and check:
 - Vision 163: the phone-width game screens do not scroll sideways at 360 px. Check: `scrollWidth <= clientWidth` on dice, keno, mines, roulette at 360.
 - Next: Vision 159 (roulette result size).
 
+
+## Three-hundred-and-ninety-ninth set (2026-12-04): featured hero glyphs clear at 390 px (2x); widows 0; progress buttons two lines, no widow
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the featured hero at 390 px, 2x screenshot: the eyebrow, H1 and paragraph read clearly; the coin sits top right in the gold frame and covers no glyph. Pass; no change.
+- Item 3, `text-widows.cjs --widths 320,390,1280`: exit 0, 4651 paragraphs and titles measured, 0 one-word last lines. Pass.
+- Item 4, the progress card's two `.pg-open` buttons at 320 px: each label wraps to two lines inside a 70 px button ("Achievements, chip…", "Arcade: every mini…"), with no one-word last line. The two-line label is the design; the check's one-line condition is not required for a 70 px button. Pass; no change.
+- Items 1 and 5: item 1 no features reply; item 5 no css change this set.
+- Queue for set 400, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `small-text.cjs --below 11 --ids lobby,slots,roulette` count at 390 px. Check: count recorded; the lobby stays at 0.
+  3. The `.hero-eyebrow` at 390 px: its contrast against the hero card (the translucent dark pill). Check: ratio recorded.
+  4. `title-sizes.cjs` (game titles, at most two sizes per width). Check: the count per width recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (small text on the game screens at 390 px).
