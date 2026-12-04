@@ -1,0 +1,175 @@
+// Measures the machine art (assets/machine) at the device box each page draws it in, not at the copy's native size (art lane, queue 400 item 1).
+// The machine copies are not square (a lightbar strip is 320 by 15, a sheen 48 by 15, a logo 288 by 72), and win-psnr.py squashes every copy to a square,
+// so this measures them in their own shape: the copy and its reference are both resampled to the device box the picture takes on the page, then compared.
+// The reference is the PNG master where one exists (the lossy webp masters are not the truth: see queue 398 item 3), else the webp master.
+// The game screens draw most machine art as CSS backgrounds (some on ::before and ::after): an image-set is resolved as the browser does (the smallest
+// candidate at or above the device ratio, else the largest), and the box is the element's (or pseudo-element's computed) box times the device ratio;
+// background-size is applied (contain, cover, a size pair, or auto).
+// Usage: node tools/playtest/machine-draws.cjs
+// Env: ROUTES (route ids, comma list; '' is the lobby; default 'lobby,slots,slotsboost,gem3d'),
+//      VIEWS (WxH@DPR list; default '1280x800@1,1280x800@2,390x844@2,768x1024@2'; the last is the 601 to 900 px band).
+// Exits 1 if any copy reads under 39 dB or cannot be measured. A copy the idle pages never draw (a big-win picture) is not listed.
+// An unnumbered master with no PNG (a lossy webp the page draws as is) is listed as skipped: its own webp is the only reference, so it has no measure.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { spawnSync, execSync } = require('child_process');
+const { chromium } = require(execSync('npm root -g').toString().trim() + '/playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, s) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  fs.readFile(p, (e, d) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); s.end(d); });
+});
+const ROUTES = (process.env.ROUTES ?? 'lobby,slots,slotsboost,gem3d').split(',').map((r) => (r === 'lobby' ? '' : r));
+const VIEWS = (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2').split(',');
+const BAR = 39;
+const WIN = path.join(__dirname, 'win-psnr.py');
+
+// Runs in the page: every machine-art picture drawn now, with its candidate density and its device box.
+const DRAWN = () => {
+  const out = [];
+  const DPR = window.devicePixelRatio || 1;
+  // splits a computed background list at its top-level commas (an image-set's own commas stay inside)
+  const topSplit = (s) => { const parts = []; let depth = 0, cur = ''; for (const ch of s) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && depth === 0) { parts.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) parts.push(cur.trim()); return parts; };
+  const choose = (bg) => {
+    let cands;
+    if (/image-set\(/.test(bg)) cands = [...bg.matchAll(/url\("?([^")]+)"?\)\s*([\d.]+)dppx/g)].map((m) => ({ u: m[1], x: parseFloat(m[2]) }));
+    else cands = [...bg.matchAll(/url\("?([^")]+)"?\)/g)].map((m) => ({ u: m[1], x: 1 }));
+    cands = cands.filter((c) => /\/assets\/machine\//.test(c.u)).sort((a, b) => a.x - b.x);
+    if (!cands.length) return null;
+    return cands.find((c) => c.x >= DPR) || cands[cands.length - 1];
+  };
+  for (const el of document.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect();
+    for (const pseudo of [null, '::before', '::after']) {
+      const cs = getComputedStyle(el, pseudo);
+      if (!cs.backgroundImage || cs.backgroundImage === 'none' || !/\/assets\/machine\//.test(cs.backgroundImage)) continue;
+      // a pseudo-element's computed size is in layout units: a transform on its owner (the cabinet and the spin button are scaled to fit) shrinks it on screen
+      const sx = el.offsetWidth ? r.width / el.offsetWidth : 1, sy = el.offsetHeight ? r.height / el.offsetHeight : 1;
+      // each layer of a background list has its own size and repeat, cycled when the lists are shorter than the layers
+      const sizes = topSplit(cs.backgroundSize), reps = topSplit(cs.backgroundRepeat);
+      topSplit(cs.backgroundImage).forEach((layer, i) => {
+        if (!/\/assets\/machine\//.test(layer)) return;
+        const c = choose(layer);
+        if (!c) return;
+        let w = r.width, h = r.height;
+        if (pseudo) { const pw = parseFloat(cs.width), ph = parseFloat(cs.height); if (pw > 0) w = pw * sx; if (ph > 0) h = ph * sy; }
+        if (w <= 0 || h <= 0) return;
+        const bm = /blur\(([\d.]+)px\)/.exec(cs.filter || ''); // a CSS blur is in layout units too, so it takes the owner's scale
+        out.push({ f: c.u.split('/').pop().split('?')[0], x: c.x, dpr: DPR, bw: w * DPR, bh: h * DPR, size: sizes[i % sizes.length], rep: reps[i % reps.length], blur: bm ? parseFloat(bm[1]) * sx * DPR : 0, kind: pseudo || 'bg' });
+      });
+    }
+  }
+  for (const i of document.querySelectorAll('img')) {
+    const src = i.currentSrc || '';
+    if (!/\/assets\/machine\//.test(src)) continue;
+    const r = i.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    out.push({ f: src.split('/').pop().split('?')[0], x: 1, dpr: DPR, bw: r.width * DPR, bh: r.height * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
+  }
+  return out;
+};
+
+// Python, run once per batch: the drawn box of each picture from the copy's natural size and the background-size rule, then the PSNR of the copy and its reference, both at that box.
+const PY = `
+import importlib.util, json, os, re, sys
+import numpy as np
+from PIL import Image, ImageFilter
+REPO, WIN = sys.argv[1], sys.argv[2]
+spec = importlib.util.spec_from_file_location('wp', WIN); wp = importlib.util.module_from_spec(spec); spec.loader.exec_module(wp)
+def load_box(path, W, H, blur=0):
+    im = Image.open(path).convert('RGBa').resize((W, H), Image.LANCZOS)
+    if blur > 0:  # the element's CSS blur acts on premultiplied colour, as the browser blurs it, on the copy and its reference alike
+        im = Image.merge('RGBa', [c.filter(ImageFilter.GaussianBlur(radius=blur)) for c in im.split()])
+    im = im.convert('RGBA')
+    bg = Image.new('RGBA', (W, H), wp.BG)
+    return np.asarray(Image.alpha_composite(bg, im).convert('RGB')).astype(float)
+def box_for(nat, x, dpr, bw, bh, size):
+    iw, ih = nat[0] * dpr / x, nat[1] * dpr / x
+    s = size.strip()
+    if s == 'contain': k = min(bw / iw, bh / ih); return iw * k, ih * k
+    if s == 'cover': k = max(bw / iw, bh / ih); return iw * k, ih * k
+    if s == 'img': return bw, bh
+    parts = s.split()
+    if len(parts) == 2:
+        def dim(p, full, intr):
+            if p == 'auto': return intr
+            if p.endswith('%'): return full * float(p[:-1]) / 100
+            if p.endswith('px'): return float(p[:-2]) * dpr
+            return full
+        return dim(parts[0], bw, iw), dim(parts[1], bh, ih)
+    if s == 'auto': return iw, ih
+    return bw, bh
+items = json.load(sys.stdin)
+out = []
+for it in items:
+    f = it['f']; copy = os.path.join(REPO, 'assets', 'machine', f)
+    if not os.path.exists(copy): out.append({'f': f, 'err': 'missing copy'}); continue
+    nat = Image.open(copy).size
+    W, H = box_for(nat, it['x'], it['dpr'], it['bw'], it['bh'], it['size'])  # 'auto' is the copy's own size, so a tiled auto layer draws at it too
+    W, H = max(1, round(W)), max(1, round(H))
+    base = re.sub(r'(-\\d+)?\\.webp$', '', f)
+    png = os.path.join(REPO, 'assets', 'machine', base + '.png')
+    master = os.path.join(REPO, 'assets', 'machine', base + '.webp')
+    if not os.path.exists(png) and f == base + '.webp':
+        out.append({'f': f, 'skip': 'a master with no PNG: its own webp is the only reference, so it is not measured'}); continue
+    ref = png if os.path.exists(png) else master
+    if not os.path.exists(ref): out.append({'f': f, 'err': 'no reference (' + base + ')'}); continue
+    bl = it.get('blur', 0)
+    v = wp.psnr(load_box(copy, W, H, bl), load_box(ref, W, H, bl))
+    out.append({'f': f, 'box': [W, H], 'db': round(v, 2), 'ref': os.path.basename(ref)})
+print(json.dumps(out))
+`;
+
+srv.listen(0, '127.0.0.1', async () => {
+  const port = srv.address().port;
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const seen = new Map(); // key -> { item, where }
+  const pageErrors = [];
+  for (const view of VIEWS) {
+    const [size, dpr] = view.split('@');
+    const [W, H] = size.split('x');
+    for (const route of ROUTES) {
+      const label = route || 'lobby';
+      const ctx = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: +dpr });
+      const pg = await ctx.newPage();
+      pg.on('pageerror', (e) => pageErrors.push(`${label} ${view}: ${e}`));
+      await pg.goto(`http://127.0.0.1:${port}/#/${route}`, { waitUntil: 'load' });
+      await pg.waitForTimeout(4000);
+      for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
+      await pg.waitForTimeout(800);
+      const drawn = await pg.evaluate(DRAWN);
+      await ctx.close();
+      const copies = drawn.filter((d) => /\.webp$/.test(d.f));
+      console.log(`== ${label} at ${size} at ${dpr}x: ${drawn.length} machine pictures drawn, ${copies.length} copies`);
+      for (const d of copies) {
+        const key = `${d.f} ${Math.round(d.bw)}x${Math.round(d.bh)} ${d.size}`;
+        if (!seen.has(key)) seen.set(key, { item: d, where: `${label} ${size}@${dpr}` });
+      }
+    }
+  }
+  await b.close();
+  srv.close();
+  const items = [...seen.values()].map((s) => ({ ...s.item, where: s.where }));
+  const py = spawnSync('python3', ['-I', '-c', PY, ROOT, WIN], { input: JSON.stringify(items), encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (py.status !== 0) { console.log('python failed:\n' + (py.stderr || '').slice(-2000)); process.exit(1); }
+  let under = 0, unmeasured = 0, skipped = 0;
+  const results = JSON.parse(py.stdout.trim().split('\n').pop());
+  results.forEach((r, i) => {
+    const w = items[i].where;
+    if (r.skip) { skipped++; console.log(`   ${r.f}: skipped (${r.skip})  ${w}`); return; }
+    if (r.err || r.db === undefined) { unmeasured++; console.log(`   ${r.f}: NOT MEASURED (${r.err})  ${w}`); return; }
+    const flag = r.db < BAR ? '  UNDER THE BAR' : '';
+    if (r.db < BAR) under++;
+    const tile = items[i].rep && items[i].rep !== 'no-repeat' ? ', tiled' : '';
+    const blur = items[i].blur ? `, blur ${items[i].blur.toFixed(1)} px` : '';
+    console.log(`   ${r.f} at ${r.box[0]}x${r.box[1]} px (${w}, ${items[i].size}${tile}${blur}, ref ${r.ref}): ${r.db.toFixed(1)} dB${flag}`);
+  });
+  for (const e of pageErrors) console.log(`page error: ${e}`);
+  const n = items.length;
+  if (unmeasured || under || pageErrors.length) {
+    console.log(`RESULT: ${under} copies under 39 dB, ${unmeasured} not measured, ${pageErrors.length} page errors (of ${n} copy and box pairs; ${skipped} masters with no PNG skipped)`);
+    process.exit(1);
+  }
+  console.log(`RESULT: every measured machine copy at its drawn box at or above 39 dB (${n - skipped} pairs; ${skipped} masters with no PNG skipped)`);
+  process.exit(0);
+});
