@@ -35066,3 +35066,14 @@ Queue, each with its files and check:
   4. Contrast on the lobby after item 1 (the hero changes, so the text is re-measured): `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
   5. Keyboard on the lobby: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`. Check: clean.
 - Next: item 1 of set 525 (lobby hero height in landscape).
+
+## Five-hundred-and-twenty-sixth set (2026-12-04): closes set 525; queues set 526 (lobby tiles in landscape)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 525 results: item 1 DECIDED, no change kept. Measured at 844 by 390, lobby: the hero is 246 px, the section head 88 px, the search row 46 px, so the first tile starts at 557 px. Each tile is 388 px tall and its PLAY button is 369 px below its top, so no tile can sit inside a 390 px fold as the lobby is built. A hero-only landscape rule (margin, padding, type, gems hidden) moved the tile 5 px (562 to 557 px) and hid the decorative gems, so it was reverted (git checkout, never committed). Items 2 (probe after item 1) dropped: nothing changed. Item 3 PASS: audit --widths 320 clean (280 screens and the lobby). Item 4 (contrast on the lobby) not needed: no colour change. Item 5 PASS: keyboard on the lobby: clean. No css or js change kept this set.
+- Lesson for the next pass: a landscape check on the lobby needs a tile change, not a hero change.
+- Queue for set 526, four items, each with its check:
+  1. Landscape lobby tiles at 844 by 390 and 667 by 375 (`@media (orientation: landscape) and (max-height: 430px)`, css/app.css): tiles lay out as a row of compact cards (title, return and PLAY visible), not 388 px tall tiles. Check: `node tools/ui/landscape-check.cjs --ids lobby,dice` shows the first tile top at 390 px or less at 844 by 390, exit 0; `node tools/ui/audit.cjs --widths 390` exit 0.
+  2. The same landscape tile layout at 320 and 390 portrait is unchanged: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+  3. Contrast on the lobby after item 1 (new card text): `node tools/ui/audit.cjs contrast --ids lobby` exit 0.
+  4. Keyboard on the lobby after item 1: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE` clean.
+- Next: item 1 of set 526 (landscape lobby tiles).
