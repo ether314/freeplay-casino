@@ -185,6 +185,10 @@ On a phone held sideways, the subtitle 'Against the house · 102% return' broke 
 
 The Boost logo drew its 224 copy at 1.19 device pixels on a 1366 by 768 screen, reading 40.7 dB against its master, under the 41 dB target (the normal logo read 41.1). It now draws a 256 copy at those densities that reads 44.6 to 47.4 dB. The layout is unchanged.
 
+## Art lane: the TOTAL BET coin stack is sharp on landscape phones at 2.5x to 2.99x
+
+On landscape phones and small windows 601 to 760 px wide at 2.5 to 2.99 device pixels, the TOTAL BET three-coin stack drew its 80 pixel copy at 74 to 89 pixels. It read 40.0 to 41.4 dB against its master, under the 41 dB target. It now draws a 96 pixel copy there, which reads 50.7 to 53.5 dB. The layout is unchanged.
+
 ## Art lane: the TOTAL BET coin stack and the SPIN sheen download at their drawn size on 1280 by 800 windows
 
 On a 1280 by 800 window at 1x the stage zooms to 70%, so the 32 pixel coin stack drew at 21 pixels and the 64 pixel sheen at 41 by 83. Each downloaded about 1.5 times what it drew. They now use 24 and 48 pixel copies there, which read 43 to 45 dB against their masters. The layout is unchanged.
