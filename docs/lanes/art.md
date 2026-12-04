@@ -9517,7 +9517,17 @@ Queue, three-hundred-and-seventy-fourth (2026-12-04)
 2. Whichever of item 1's cases is clean, the WebGL-on check at the same size: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1920x1080@1.5`, foreground, timeout 580 s. Check: exit 0 and out 0; a parked row named with its rule.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 373 item 3, at 4dc8f1c3). Check: one line here.
 
-Next: queue 374 item 1.
+Queue, three-hundred-and-seventy-fourth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 1.5, and 1440 by 900, DPR 1.25: FINDING, exit 1, seven out rows, all the hero's flats (the same cause as the Blocked bullet of queue 373). At 1440 by 900 at 1.25x: the diamond 2.32, the crown 1.82, the coin 1.80 and the seven 1.54, as at 1366 by 768. At 1920 by 1080 at 1.5x: the hero's diamond (`g1`, 96 CSS px) 1.93 and crown (`g2`, 82 CSS px) 1.51, plus a tile diamond at 188 device px, 1.53 (see item 2). Report: `q374-sprite-webgl-off-desktop-125-15.txt` in the scratchpad.
+2. Sprite ratio with WebGL on at 1920 by 1080, DPR 1.5: FINDING, exit 1, one out row: the tile diamond (`sym3d c`, in `art-slots`), `diamond-288.webp` at 191 device px, 1.51 times. Its art draws about 127 CSS px at a desktop width against a `sizes` of 107 px. Measured: the 288 copy reads 51.5 dB at 191 px and 51.7 dB at 188 px against the 384 master, so it is sharp and only the bytes overshoot. Accepted as bytes only, with a parked rule in `tools/assets/sprite-ratio.cjs` (the label `1920x1080@1.5`, the name `diamond-288.webp` and a 1.55 ceiling, so the hero's 1.93 still fails). After the rule: exit 0, out 0, parked 1. Report: `q374-sprite-webgl-on-1920-15.txt` and `q374-after-park-webgl-on.txt` in the scratchpad.
+3. ui reply check: DONE, the check of queue 373 item 3 (4dc8f1c3) covers it; no new ui line since.
+
+Queue, three-hundred-and-seventy-fifth (2026-12-04)
+1. Band check at 1920 by 1080, DPR 1.5 (a desktop 150 percent size not yet swept at 1.5x): `SIZES=1920x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Band check at 1680 by 1050, DPR 2 (a 16 by 10 laptop at two times, not in the band script's defaults): `SIZES=1680x1050@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 374 item 3, at 4dc8f1c3). Check: one line here.
+
+Next: queue 375 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
