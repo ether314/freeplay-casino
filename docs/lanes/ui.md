@@ -33561,3 +33561,19 @@ Queue, each with its files and check:
   4. Keyboard on slots at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids slots`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 480 (slots at 360 by 740: the block above the Spin).
+
+## Four-hundred-and-eighty-third set (2026-12-04): closes set 480; all five pass or recorded; queues set 481
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 360 by 740, slots' page is a heading (139 to 183), the machine stage (195 to 884, 689 px) and the hint (900 to 939). The Spin sits inside the stage, so the stage's art sets the Spin's height. This is the art lane's stage (cross-lane request, set 469). No change in the ui lane.
+- Item 2 RECORDED (measured): the lobby's first tile is at 1534 px at 360 by 740 (the features lane's card, cross-lane request in set 464).
+- Item 3 RECORDED (measured): keno's Play bottom is 832 px at 390 by 844 (in view).
+- Item 4 PASS: `audit.cjs keyboard --ids slots`, clean.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 481, five items, each with its check:
+  1. Mines at 360 by 740 after the merges: Start after scrolling 400 px (470 to 522 px in set 478). Check: re-probe; record.
+  2. Dice at 390 by 844 after the merges: Roll bottom (835 px in set 460). Check: re-probe; record.
+  3. Roulette at 390 by 844 after the merges (832 px in set 457). Check: re-probe; record.
+  4. Keyboard on mines and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
+  5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
+- Next: item 1 of set 481 (mines at 360 by 740 after the merges).
