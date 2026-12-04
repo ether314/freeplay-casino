@@ -29495,6 +29495,21 @@ Queue, each with its files and check:
   5. Any fix from items 1–3: `audit.cjs contrast --ids pickthree --widths 1280` exits 0.
 - Next: item 1 (pick three spacing measured).
 
+## Two-hundred-and-eightieth set (2026-12-04): pick three pill spacing fixed (UI-L280-1)
+- Item 1, measured at 1280 by 800: the number grid's bottom at 404 px; the odds pills at 408 px (4 px below); the chips at 453 px (the pills end at 437, 16 px above the chips).
+- Fix UI-L280-1 (css/app.css, end of file): `.game.pickthree .ck-pays { margin-top: 10px; }`. The shared `.ck-pays` margin (4 px on top, in `css/chuckaluck.css`, a games-lane file) is left as it is; the override is scoped to this route. Re-measured: the pills sit 10 px below the grid, 16 px above the chips.
+- Item 2: `audit.cjs --ids pickthree --widths 390` exit 0 (clean); `audit.cjs contrast --ids pickthree --widths 1280` exit 0 (clean).
+- Item 3: sicbo at 390 by 844 (2x, reviewed): the dice, bet grid, chips and Roll fit. No change.
+- Item 4: `audit.cjs --ids keno --widths 390` exit 0 (regression; clean).
+- Changelog entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Chuck-a-luck (a route that uses `.ck-pays` too) at 1280 by 800: screenshot reviewed for the same 4 px crowding under its number row. Check: the gap measured; fix only if under 8 px, scoped to the route.
+  2. Chuck-a-luck layout at 390 after item 1 (if changed): `audit.cjs --ids chuckaluck --widths 390` exits 0.
+  3. Two dice at 1280 by 800 (`.ck-pays` on its pick row): gap measured; fix only if under 8 px, scoped to the route.
+  4. Two dice layout at 390 after item 3 (if changed): `audit.cjs --ids twodice --widths 390` exits 0.
+  5. Lobby layout at 390 after set 280 (regression): `audit.cjs --ids lobby --widths 390` exits 0.
+- Next: item 1 (chuck-a-luck gap measured at 1280).
 ## Two-hundred-and-sixty-ninth set (2026-12-04): results after a round at 390 measured; new angle queued
 - Roulette result after a spin at 390 by 844: "25 red. No win this time." at 259 to 289 px, in view. Pass; no change.
 - The after-a-round angle is closed: dice, crash, slots (rest position) and roulette pass; keno was fixed (UI-V11-1, c024b9d4).
