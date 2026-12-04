@@ -25190,3 +25190,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. Lobby jump button tap height (390 by 844): 46 px (UI-W422). Pass.
 - Thirty-fourth set: complete, all five pass. Note for the next set: page-level sizes and focus are now measured across the screens; the next set should target a new surface (for example the arcade mini-games' play screens at 390 by 844, or the Paytable's table layout at 320 px).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W440 result (2026-12-04): arcade mini-game screens at 390 by 844 (the surface the thirty-fourth set pointed to): pass
+- Nine mini-games (whack, stack, memory, reaction, catch, echo, strike, lockpick, dig): no sideways scroll on any; each start control is 46 px tall and on screen (tops 424 to 543 px). Lockpick's control reads "Try this code". Pass. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the thirty-fifth set (a new surface: the Paytable's table layout at 320 px on the 14 routes, and the lobby's category pills at 320 px with a long label).
