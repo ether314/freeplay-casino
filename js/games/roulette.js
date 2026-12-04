@@ -88,9 +88,9 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => clearBets() });
   const rebetBtn = h('button', { class: 'btn btn-ghost', text: 'Repeat last', onclick: () => rebet() });
 
-  function makeSpot(key, label, cls, col, row) {
+  function makeSpot(key, label, cls, col, row, name) {
     const stack = h('span', { class: 'stack', hidden: true });
-    const btn = h('button', { class: 'spot ' + cls, 'data-key': key, 'aria-label': 'Bet on ' + label, onclick: () => place(key) }, h('span', { class: 'lbl', text: label }), stack);
+    const btn = h('button', { class: 'spot ' + cls, 'data-key': key, 'aria-label': 'Bet on ' + (name || label), onclick: () => place(key) }, h('span', { class: 'lbl', text: label }), stack);
     btn.style.gridColumn = col;
     btn.style.gridRow = row;
     spots.set(key, { btn, stack });
@@ -107,7 +107,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
   }
   // The column label follows the table: 2:1 on the base, 2.15:1 on the boost (its total is 3.15, so the profit is 2.15).
   const colPay = `${Number((totals.dozen - 1).toFixed(2))}:1`;
-  grid.append(makeSpot('c3', colPay, 'outside', '14', '1'), makeSpot('c2', colPay, 'outside', '14', '2'), makeSpot('c1', colPay, 'outside', '14', '3'));
+  // UI-L176-1 (cross-lane change for the games lane: the three column bets read the same to a screen reader): each names its column.
+  grid.append(makeSpot('c3', colPay, 'outside', '14', '1', 'column 3 at ' + colPay), makeSpot('c2', colPay, 'outside', '14', '2', 'column 2 at ' + colPay), makeSpot('c1', colPay, 'outside', '14', '3', 'column 1 at ' + colPay));
   grid.append(makeSpot('d1', '1st 12', 'outside', '2 / span 4', '4'), makeSpot('d2', '2nd 12', 'outside', '6 / span 4', '4'), makeSpot('d3', '3rd 12', 'outside', '10 / span 4', '4'));
   grid.append(
     makeSpot('low', '1–18', 'outside', '2 / span 2', '5'),
