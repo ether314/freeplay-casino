@@ -10584,3 +10584,10 @@ Queue, three-hundred-and-eighty-ninth (2026-12-04)
 
 Queue, three-hundred-and-eighty-ninth, results (2026-12-04)
 1. Sprite hero check (Save-Data path, `SAVE_DATA=1 SIZES=... IDS= CLICK=0 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs`, committed with the change): it caught the crown-144 at 151 px (37.5 dB, 1280 by 800, 1.75x) and the coin-128 at 132 px (37.9 dB, 1024 by 768, 1.5x). Fixed in `js/lobby.js` in `heroGems`: the crown's fallback 82 to 86 px, the coin's 84 to 88 px. After the fix every sprite-hero icon passes at 1280x800 at 1x and 1.75x, 1280x720 at 1.75x, 1366x768 at 1x, 1440x900 at 1.25x, 1920x1080 at 1.25x and 1024x768 at 1.5x. DONE. Watch row closed.
+2. Band check at 1024 by 768, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 17 copies).
+3. Band check at 1440 by 900, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 13 copies).
+
+Queue, three-hundred-and-ninetieth (2026-12-04)
+1. Add a `sprite` part to `tools/playtest/art-bands.sh`: `SAVE_DATA=1 SIZES=... IDS= CLICK=0 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` for each size, so the Save-Data sprite hero is checked with the rest (`ONLY=sprite` runs only it). Check: `SIZES=1280x800@1.75 ONLY=sprite tools/playtest/art-bands.sh` prints the RESULT line and exits 0, and `bash -n` passes.
+2. Band check of the sprite hero at 412 by 915, DPR 2.625 (a phone with Save-Data): `SIZES=412x915@2.625 ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0 and the RESULT line says every icon at or above 39 dB.
+3. Band check of the sprite hero at 1366 by 768, DPR 1.25: `SIZES=1366x768@1.25 ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
