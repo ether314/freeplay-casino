@@ -29744,3 +29744,11 @@ Queue, each with its files and check:
 - Queue of set 297 closed: 5 of 5 pass; no product change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- Set 299, new queue (fresh angle: desktop width 1280 by 800, judged by eye and measured):
+  1. Lobby at 1280 by 800 by eye: PASS with a nit. The tile grid is even; art, badges, blurbs and ENTER line up. Nit: "Blackjack Boost" comes within about 14 px of its ENTER pill. Measured in item 3.
+  2. Dice game screen at 1280 by 800 by eye: PASS with a nit. The felt, win chance, stat boxes, chips and bet row sit in one centred 780 px column. Nit: the "← Lobby / Dice Roll" header spans the page's 1060 px `.view` (about 138 to 1142 px), wider than the 780 px game column under it. Decision: leave it. The header shares its width with the lobby grid, and the game columns differ (roulette's table is wider than 780 px), so narrowing the header in one game would misalign that game with the others.
+  3. The title-to-ENTER gap on tiles, side by side: 10 px at 1280 (European Roulette), 11 px at 390 (Scratch Card Boost). PASS (both clear 8 px). At 320 the tiles stack, so the negative figure there is a layout artifact, not an overlap.
+  4. Desktop footer (the 18+ and play-money lines) at 1280 by 800: queued.
+  5. Keyboard Tab order on dice at 1280: `audit.cjs keyboard --ids dice` (earlier clean; re-check after this set): queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 4 (the desktop footer), then item 5.
