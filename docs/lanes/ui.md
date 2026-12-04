@@ -34687,3 +34687,6 @@ Queue, each with its files and check:
   4. Dice's bet row at 320 by 568: the same probe on `.game.dice .bj-panel > .bet-line`. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 514 (mines' bet row at 320 by 568).
+- Set 514 results (2026-12-04): items 1 to 4 PASS: a probe at 320 by 568 of each game's bet row against its dock's edges, with no item outside its dock on mines (dock 16 to 304 px), roulette (26 to 294), blackjack (22 to 298) and dice (16 to 304). Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 515 to be queued at the start of the next pass.
