@@ -23991,3 +23991,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change. The 10.28:1 and 10.18:1 lose colours and the win colours are well clear of 4.5:1.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 2 (keno and horses at 844 by 390), then item 4 (lobby caption hover at 844 by 390, background).
+
+## UI-W386 result (2026-12-04): sixth Vision set, item 2 (keno and horses at 844 by 390)
+- `result-contrast --ids keno --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Lose 10.28:1, win 9.45:1.
+- `result-contrast --ids horses --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Lose 10.32:1, win 9.49:1.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 4 (lobby caption hover at 844 by 390, `text-contrast --hover --hover-wait 1500`, in background), then item 5 (landscape pill focus ring probe).
