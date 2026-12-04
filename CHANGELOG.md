@@ -1,3 +1,7 @@
+## UI lane: The layout check finds a middle dot that starts a line
+
+The layout audit now reports a middle dot that starts a line of text at phone widths, as `tools/ui/audit.cjs` kind `dot`. Nothing looks different for players: every game's odds pills were fixed before this check joined the audit, and the audit is clean on all 280 screens at 320 and 390 px.
+
 ## UI lane: The last odds pills stay off the line start
 
 On a phone, the odds pills of Faces, Aces 5, Cherry Scatter and Chuck-a-luck could start their second line with the middle dot. A no-break space now joins the dot to each pill's name. The odds and wording are unchanged, and the middle-dot check now passes on every game route at 320 and 390 px.

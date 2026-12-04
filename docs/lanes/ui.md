@@ -32387,6 +32387,13 @@ Queue, each with its files and check:
   5. Standing: fold-check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 438 (lobby hero at 390 by 844).
 
+## Four-hundred-and-thirty-eighth set (2026-12-04): queue item 3, the dot check joins the layout audit
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Added to `tools/ui/audit.cjs`: a `dot` kind (`dotStartsOf`, the same check as `dot-start.cjs`), at widths up to 533 px, listed in the header. Shared tooling: it keeps every existing option and adds one finding kind.
+- Positive control: `js/games/chuckaluck.js` line 44 with its original space before the dot (the fix removed), on `chuckaluckboost` at 320 px: `dot chuckaluckboost@320 2 matches · 2.88:1`, exit 1. The file is restored from git (`git checkout`), and the audit is clean again. Pass. (A first control, on the base route, was not a real revert: my sed had removed the no-break space instead of restoring the space, and the base route was never on the 320 px list. Recorded here so the next reader does not repeat it.)
+- Full layout audit `--widths 320,390` on all 280 routes and the lobby, with the new kind: clean, exit 0. Pass.
+- Queue item 3 is done. The queue has no open item: the next work is the Vision list in set 429 (the lobby's ENTER labels, the progress card's button heights, the keno lamp row, and the dot kind's landscape reach).
+- Next: set 439 starts Vision item (e) of set 429, the keno board's lamp row at 320 px, which is an art-lane request in cross-lane.md; if the art lane has redrawn it, the check is a 320 px screenshot read by eye.
 ## Four-hundred-and-forty-first set (2026-12-04): closes set 438; four pass, one recorded finding; queues set 439
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 (measured): at 390 by 844 the hero ends at 591 px and the first lobby tile starts at 1525 px. The gap is the features lane's progress card and the lobby's section placement, already recorded as a decision (see the set with "first lobby tile at 1525 px"). No change in this set.
