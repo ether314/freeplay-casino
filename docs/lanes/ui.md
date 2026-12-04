@@ -32419,3 +32419,12 @@ Queue, each with its files and check:
   4. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
   5. Layout audit on the merged main at 390 px. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 440 (lobby contrast after the merges).
+
+## Four-hundred-and-thirty-ninth set (2026-12-04): Vision (e), the keno lamp row, parked after two tries
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Art reply on the keno lamp row (cross-lane.md, 2026-12-04): none; `assets/bg-keno.svg` has not changed since the request.
+- Tried 1: `.kn-screen .kn-board { background-size: 100% auto }` at 320 px: the lamp row fits the width, but the stage leaves a visible seam (the SVG's bottom lamp row ends at about y 450 and the gradient continues below it). Not shipped.
+- Tried 2: `background-size: 100% 100%`: the seam goes, but the lamp spacing in the screenshot is still about 42 css px, so the lamp layer is not the `.kn-board` background (a parent draws it, and scene.css line 219 `.art.art-keno` is the likely one). The sixth lamp at the top right is still cut. Not shipped.
+- Decision: parked, per the rules (two failed attempts). The fix is the art lane's redraw of `assets/bg-keno.svg` (its viewBox is 1000 by 800, so the lamp row needs fewer or inset lamps for a 288 px board). The ui lane does not redraw art.
+- Blocked (kind 1, art file): "Tried: width fit (seam), stretch (lamp layer is elsewhere); the sixth lamp cut at 320 px. Unblock: the art lane redraws the lamp row (cross-lane.md request, 2026-12-04)."
+- Next: Vision (d), the progress card's two buttons (`pgfold.cjs`, equal heights at 390 px), in set 440.
