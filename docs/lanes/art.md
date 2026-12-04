@@ -10715,3 +10715,13 @@ Queue, three-hundred-and-ninety-ninth (2026-12-04)
 1. Commit and ship the sideways fix with `--smoke dice,slots,lust`, and check that the cross-lane line and the CHANGELOG entry are in `main`. Check: ship exit 0 and `git log origin/main --oneline -1` shows the commit.
 2. Re-check the parked centre with a measurement, not a guess: at 900 by 480 (1.5x) and 720 by 360 (1.25x), read `getBoundingClientRect().width` of `img.sym3d.c` and the `sizes` clause each candidate would match, then record the width per viewport in the notes. Check: the two widths are written in these notes; no code change unless a clause fits both (a fit is a change that keeps the queue-398 sizes passing).
 3. Quick pass without sins at 1600 by 900 at 1.5x, 1280 by 800 at 2x, and 1920 by 1080 at 2x (sizes that touch the new clauses at 1.5x and 2x): `SKIP_SINS=1 SIZES="1600x900@1.5 1280x800@2 1920x1080@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+
+Queue, three-hundred-and-ninety-ninth, results (2026-12-04)
+1. Ship of the sideways fix: DONE, shipped as `c511140f` on attempt 2 after two `main moved` merges (the CHANGELOG top conflicted each time; resolved by keeping both sides).
+2. Centre widths measured for the parked item (`getBoundingClientRect` on `img.sym3d.c`): 900 by 480 at 1.5x, 94 CSS px (sizes clause 106 px, drawn 94); 720 by 360 at 1.25x, about 130 CSS px (162 device px, the 144 copy); 667 by 375 at 2x, 106 CSS px; 844 by 390 at 3x, 87 CSS px; 915 by 412 at 2.625x, 95 CSS px. No single clause fits 94 and 130, so the parked item stays parked.
+3. Quick pass without sins at 1600 by 900 at 1.5x, 1280 by 800 at 2x, 1920 by 1080 at 2x on the merged tree: DONE, every part at or above 39 dB.
+
+Queue, four-hundredth (2026-12-04)
+1. Quick pass without sins at 1280 by 800 at 1.25x, 1024 by 768 at 1.5x, 1440 by 900 at 2x (1440 by 900 at 2x ran in queue 381 with sins; this run is the sins-free quick pass): `SKIP_SINS=1 SIZES="1280x800@1.25 1024x768@1.5 1440x900@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Sprite part at the sideways sizes that touch the parked centre: `SIZES="900x480@1.5 720x360@1.25 667x375@2 844x390@3" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the RESULT lines are recorded; any miss is written under Blocked with its `Tried:` evidence, not fixed in this item.
+3. Quick pass without sins at 2560 by 1440 at 1.5x, 1920 by 1200 at 1.25x, 1366 by 768 at 1.75x: `SKIP_SINS=1 SIZES="2560x1440@1.5 1920x1200@1.25 1366x768@1.75" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
