@@ -27761,3 +27761,10 @@ Queue, each with its files and check:
   4. Turbo and Auto spins: probe both are 44 px or taller at 320 and 390 (tap targets).
   5. The cabinet's plaque at 390 wraps without a one-word last line (`tools/ui/text-widows.cjs --widths 390`).
 - Next: Vision item 1 (TOTAL BET below the fold at 390 by 844).
+
+## Eighty-second set (2026-12-04): five Vision items, the first two run
+- Item 1 FIXED (UI-W82-1, js/main.js one attribute): the Sound toggle's name changed with its state ("Sound on" / "Sound off") while aria-pressed flipped too, so the state was announced twice. Now the name is the constant "Sound" and aria-pressed carries the state. Checked: name "Sound" before and after a click; pressed true then false. Whole-lobby smoke: clean (285 routes, errors none). Logged in docs/lanes/cross-lane.md.
+- Item 3 PASS (390): the skip link "Skip to games" is the first Tab stop and Enter moves focus to the first tile.
+- Still to run: item 2 (the "Your numbers" button keeps a visible text label at 320), item 4 (tile hover lift is off under reduced motion), item 5 (Escape with no dialog open does nothing and throws no error).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
