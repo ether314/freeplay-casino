@@ -32644,3 +32644,19 @@ Queue, each with its files and check:
   4. Keyboard on dice and roulette after the merges. Check: `node tools/ui/audit.cjs keyboard --ids dice,roulette`, exit 0.
   5. Standing: layout audit at 390 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 448 (dice readout labels at 320 px).
+
+## Four-hundred-and-fifty-first set (2026-12-04): closes set 448; all five pass; keno top row wraps by design; queues set 449
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: at 320 px each dice readout label (MULTIPLIER, PAYOUT ON WIN, PROFIT ON WIN) takes two lines, none more.
+- Item 2 RECORDED: at 320 px keno's top row wraps to 2 rows for 3 items (the count, then Quick pick and Clear). No overlap, every control in view, tap sizes already 44 px or more (set 423). Accepted as the wrap; no change.
+- Item 3 PASS: `audit.cjs contrast --ids roulette`, clean at 390 and 1280 px.
+- Item 4 PASS: `audit.cjs keyboard --ids dice,roulette`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 449, five items, each with its check:
+  1. Keno top row on one row at 320 px, if the count can share the row with Quick pick and Clear without shrinking any tap target below 44 px. Change: a phone-width rule in css/app.css. Check: the probe in set 448 reports 1 row, and `tap-size.cjs --width 320 --ids keno` exits 0. If it cannot fit, record the measured widths and park it.
+  2. Dice's win-chance slider at 320 px: the thumb is 44 px or more. Check: `tap-size.cjs --width 320 --ids dice` counts the slider; 0 under 44 px.
+  3. Mines mode buttons (`.dice-mode`) at 320 px keep one row. Check: probe their tops at 320 px; 1 row.
+  4. Roulette's bet line at 320 px fits without sideways scroll. Check: `landscape-check.cjs --viewports 320x568 --ids roulette` exit 0 (it checks sideways scroll and the main action).
+  5. Standing: fold check at 390 by 844. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 449 (keno top row on one row at 320 px).
