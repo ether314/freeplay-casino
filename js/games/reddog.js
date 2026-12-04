@@ -148,6 +148,6 @@ export function mount(root, ctx) {
     same: SAME_RANK,
     title: 'Red Dog',
     subtitle: 'Card spread · 96% return',
-    note: 'Two cards, then a third if the first two can spread. Your third card has to land strictly between them. The wider the gap, the bigger the payout. Return is 96% on average.',
+    note: 'Two cards, then a third if the first two can spread. Your third card has to land strictly between them. The narrower the gap, the bigger the payout. Return is 96% on average.',
   });
 }
