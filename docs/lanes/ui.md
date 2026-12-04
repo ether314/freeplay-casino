@@ -28861,3 +28861,18 @@ Queue, each with its files and check:
   4. Text widows at 390 and 320: `text-widows.cjs` exits 0 (regression check after merges).
   5. Small text at 390: `small-text.cjs --below 11` reports no visible text under 11 px for the lobby route (a measurement; the count must be 0 for the lobby).
 - Next: Vision item 1 (`audit.cjs --ids lobby --widths 320`).
+
+## Two-hundred-and-fiftieth set (2026-12-04): queue items 1, 3, 4, 5 pass; two bonus runs in the background
+- Queue item 1, `audit.cjs --ids lobby --widths 320`: exit 0, clean. Pass.
+- Queue item 3, `audit.cjs contrast --ids roulette --widths 390`: exit 0, clean (1 screen). Pass.
+- Queue item 4, `text-widows.cjs`: exit 0; 4640 paragraphs and titles; 0 one-word last lines. Pass.
+- Queue item 5, `small-text.cjs --below 11`: exit 0; 0 text elements under 11 px at 390 px across 284 routes. Pass.
+- Queue item 2 (Hold and Win at 320 px): running in the background, and the landscape one from set 247 (844 by 390, `MAX_SPINS=400`) is still running too. Results go in set 251.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Arcade at 390: `audit.cjs --ids arcade --widths 390` exits 0.
+  2. Progress page at 320: `audit.cjs --ids progress --widths 320` exits 0.
+  3. Wheel contrast at 1280: `audit.cjs contrast --ids wheel --widths 1280` exits 0.
+  4. Dialog widows regression: `dialog-widows.cjs` exits 0.
+  5. Picture gap regression at 390: `picture-gap.cjs --min 10` exits 0.
+- Next: Vision item 1 (`audit.cjs --ids arcade --widths 390`).
