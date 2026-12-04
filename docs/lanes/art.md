@@ -10682,3 +10682,13 @@ Queue, three-hundred-and-ninety-sixth (2026-12-04)
 1. Add `SKIP_SINS=1` to `tools/playtest/art-bands.sh`: the sins part is skipped (the paytable, lobby and sprite parts still run), so a quick pass at several sizes takes about a minute per size. Shared tooling; the default still runs every part. Check: `bash -n` exits 0; `SKIP_SINS=1 SIZES="1280x800@1" tools/playtest/art-bands.sh` prints no sins line and exits 0.
 2. Quick pass at 1280 by 800 at 1.75x, 1920 by 1200 at 1.25x, 1366 by 768 at 2x with `SKIP_SINS=1`: `SKIP_SINS=1 SIZES="1280x800@1.75 1920x1200@1.25 1366x768@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Quick pass at 1024 by 768 at 2x, 1600 by 1000 at 1x, 2560 by 1600 at 1.5x with `SKIP_SINS=1`: `SKIP_SINS=1 SIZES="1024x768@2 1600x1000@1 2560x1600@1.5" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-ninety-sixth, results (2026-12-04)
+1. `SKIP_SINS=1` added to `tools/playtest/art-bands.sh` (the sins part is skipped; the default still runs every part). `bash -n` passes, and `SKIP_SINS=1 SIZES=1280x800@1` runs three parts and exits 0. DONE.
+2. Quick pass without sins at 1280 by 800 at 1.75x, 1920 by 1200 at 1.25x, 1366 by 768 at 2x: DONE, every part at or above 39 dB.
+3. Quick pass without sins at 1024 by 768 at 2x, 1600 by 1000 at 1x, 2560 by 1600 at 1.5x: DONE, every part at or above 39 dB.
+
+Queue, three-hundred-and-ninety-seventh (2026-12-04)
+1. Quick pass without sins at 1280 by 720 at 2x, 1440 by 900 at 1x, 1920 by 1080 at 1x: `SKIP_SINS=1 SIZES="1280x720@2 1440x900@1 1920x1080@1" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Quick pass without sins at 1366 by 768 at 1.75x, 1536 by 864 at 1.25x, 1600 by 900 at 1.25x (1536 by 864 is not yet run): `SKIP_SINS=1 SIZES="1366x768@1.75 1536x864@1.25 1600x900@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Quick pass without sins at 2560 by 1440 at 2x, 3840 by 2160 at 1.25x, 1280 by 1024 at 1.5x (1280 by 1024 is not yet run): `SKIP_SINS=1 SIZES="2560x1440@2 3840x2160@1.25 1280x1024@1.5" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.

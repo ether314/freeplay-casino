@@ -32158,6 +32158,13 @@ Queue, each with its files and check:
 - Vision (for later, each with a check): (a) the dot-start kind in `audit.cjs` once the pills are fixed; (b) the Five Card boost pills read as balanced pairs at 390 px (check: `shots` by eye plus the dot-start result); (c) the lobby's ENTER labels align across a 1024 px row (check: `name-check`-style measure of `.tile-play` tops); (d) the progress card's two buttons share a height at 390 px (check: `pgfold.cjs` measure equal heights); (e) the keno board lamp row fits 288 px (check: 320 px screenshot, the art lane's request in cross-lane.md).
 - Next: set 430 checks the games reply again, then takes queue item 2 if it is still open.
 
+## Four-hundred-and-thirtieth set (2026-12-04): queue item 2, Five Card's dot fixed by the ui lane
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Games reply: none (no games entry after the dot-start line). The two-set wait ends here, so queue item 2 starts.
+- Change (cross-lane, text only, `js/games/fivecard.js` line 44): a no-break space before the middle dot in each `.ck-pay`, as the games lane already does in Crown Wild Triple.
+- Check: `dot-start.cjs --ids fivecard,fivecardboost --widths 320,390`: 0 findings, exit 0. Pass. `audit.cjs --ids fivecard,fivecardboost --widths 320,390`: clean, exit 0. Pass.
+- Left for the games lane: the other 36 findings at 320 px (routes listed in cross-lane.md). Queue item 3 (add `dot-start` to the audit) waits until those are zero.
+- Next: queue item 2 continues file by file (triple, nudge, bellbonus, stardouble, diceduel, ...), one file per section, each with its `--ids` check.
 ## Four-hundred-and-thirty-first set (2026-12-04): closes set 429; four pass, one recorded limit
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 RECORDED LIMIT, no change: `fold-check.cjs --width 320 --height 568`: mines and minesboost Start bottom at 840 px (fold 568). The mines screen is taller than a short phone; this is the height limit recorded before.
