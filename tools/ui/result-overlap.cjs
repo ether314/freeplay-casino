@@ -63,7 +63,10 @@ async function step(page, [kind, arg]) {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
-  const page = await browser.newPage({ viewport: { width, height: 640 }, deviceScaleFactor: 1 });
+  // UI-W379-3: --height sets the viewport height (default 640); 844 with --height 390 checks a phone held sideways
+  const hi = process.argv.indexOf('--height');
+  const height = (hi >= 0 && Number(process.argv[hi + 1])) || 640;
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   const games = Object.keys(ROUNDS).filter(g => !only.length || only.includes(g));
   let failing = 0; let skipped = 0;
   for (const g of games) {

@@ -23749,3 +23749,8 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog's close button is inside the dialog (not the header). Check: the close button's closest `dialog` is the Paytable.
 5. Lobby: the lobby's `main` has an accessible name or is the only main. Check: one `main` (UI-W416-3 holds).
 - Next: UI-W419-1 (sound toggle name changes with state).
+## UI-W380 result (2026-12-04): third Vision set, item 3
+- result-overlap.cjs gained `--height N` (default 640; shared tooling, UI lane). Parses.
+- `--width 844 --height 390`: clean, 15 of 15 games pass, 0 overlaps. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: third-set item 5 (reduced-motion covered in the keyboard audit at every width), then item 4 is done (UI-W378-4).
