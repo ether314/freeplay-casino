@@ -1,3 +1,11 @@
+## UI lane: keno's Play button is in view at 561 to 760 px wide
+
+On a window from 561 to 760 px wide, the keno Play button ended at 828 to 831 px, below an 800 px window. Its bet line now sticks to the screen, as it does on phones, so Play ends at 788 px at 561, 640 and 760 px wide, and at 768 px at 1280 by 800. No number cell is covered.
+
+## UI lane: dice's Roll button stays in view on a laptop-width window
+
+From 561 px wide, the dice bet bar is pinned to the bottom of the screen, as roulette's is. Before, at 561 to 760 px wide, the Roll button ended below an 800 px window (821 to 882 px). Now it ends at 788 px at 561 and 760 px wide, and at 765 px at 1280 by 800. Phones are unchanged.
+
 ## UI lane: roulette's bet bar covers no number cells at 900 px wide
 
 From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 900 by 800 the bet bar covers no number cells, and Spin still ends at 788 px. At 761 and 800 px wide, 6 outside-bet cells remain under the bar.
@@ -19,6 +27,10 @@ On a laptop-sized window (1280 by 800), the bet bar at the foot of the roulette 
 ## Art lane: the Gem Rush logo, the reels and the bet coins fit their boxes on sideways phones at 1.25x and 1.5x
 
 On a sideways phone or a short window (up to 500 px high) at 1.25x, the logo drew its 512 copy at 2.03 times its box and the reels their 1024 copy at 1.53 times. The logo now takes its 288 copies at 1.25x (44.3 dB at 1.14 times) and its 320 copies at 1.5x (42.0 dB at 1.06 times), and the reels take the 512 copy (41.3 dB at 0.76 times). The bet coin stack takes its 48 copy at 1.25x on phones and tablets up to 900 px wide, instead of the 64.
+
+## Art lane: the phone's light bar at 1.25x and 1.34x fits its box
+
+On a phone 600 px wide or less at 1.25x and 1.34x, the reel's light bar now draws a 448 copy, which reads 44 to 46 dB at its box. The 384 copy it used read 41.8 dB at 1.25x and 40.6 dB at 1.34x. Other sizes are unchanged.
 
 ## Art lane: phones and tablets at 1.25x draw the logo, stage, light bar and sheen at their own size
 

@@ -29837,4 +29837,58 @@ Queue, each with its files and check:
 - 2026-12-04: UI-V30-1 (`css/app.css`): wheel 160 px at 761 to 900 px wide. 900 by 800: covered 0. 761 and 800 by 800: covered 6 (outside-bet row). 1024 by 768, 1280 by 800, 1366 by 768: still 0. Audit roulette at 320, 390, 561, 640, 760, 800, 900, 1280: clean.
 - Vision 37 (761 and 800 px wide, covered 0): open, 6 cells left. Would need the board moved up (the same fix as Vision 36), which means a change to `js/games/roulette.js` (games lane) to put the wheel beside the board at these widths. Cross-lane change to do next, with a line in `docs/lanes/cross-lane.md`.
 - Next: Vision 36 and 37 together (move the board up at 561 to 800 px wide).
+- 2026-12-04: Vision 38 PASS (UI-V31-1, `css/app.css`): dice bet bar sticky from 561 px up, max-height 900. Roll ends at 788 (561 and 760 by 800), 765 (1280 by 800), 756 (1024 by 768). Before: 821 to 882, below the fold. Audit dice at 320, 390, 561, 760, 1024, 1280: clean.
+- Next: Vision 39 (keno covered at 561 to 760 px wide); then Vision 36 and 37 (the board move, cross-lane to js/games/roulette.js).
+- 2026-12-04: Vision 39 covered check PASS: keno covered 0 of 80 at 561, 640, 760 px (by 800). But Play ends at 828 (561), 788 (640), 831 (760): below the fold at two widths. Cause: the keno bet line is sticky inside `.bj-panel`, and it is that panel's last child, so it has nowhere to stick. Vision 40 (new): keno Play in view at 561 to 760 px. Check: Play bottom at or above 800 at 561, 640 and 760 by 800. Decision: pin the bet line by making its panel the sticky box only from 561 px up, with the pay row above the board, so the chips and Play stay in one block; or, if the pay row cannot move, shorten its margin (keno's pay row is the cause of the height).
+- Next: Vision 40 (keno Play in view at 561 to 760 px); then Vision 36 and 37 (roulette board move, cross-lane).
+- 2026-12-04: Vision 40 PASS (UI-V32-1, `css/app.css`): keno `.bj-panel` is display: contents from 561 px up, so the bet line sticks to the screen. Play ends at 788 (561, 640, 760 by 800), 768 (1280 by 800), 756 (1024 by 768). Covered 0. Audit keno at 320, 390, 561, 760, 1024, 1280: clean.
+- Next: Vision 36 and 37 (roulette board move at 561 to 800 px; the games lane's `js/games/roulette.js` is needed: cross-lane change, logged in docs/lanes/cross-lane.md).
+- 2026-12-04: Vision 41 checked, NOT done: the visible roulette wheel is a `<canvas>` (160 by 160 at 561 to 900). The SVG `.wheel` is `display: none`, so a CSS size on its text does nothing. The number labels are drawn by the art lane's `js/wheelart.js` (SVG `font-size` from its `size` argument, `font-weight` 800). Decision: no CSS change; the label size is an art-lane item. Written to docs/lanes/cross-lane.md as a request for the art lane, with the check: labels at least 9 px at 160 px wide.
+- Next: Vision 36 and 37 (roulette board move at 561 to 800 px; cross-lane to `js/games/roulette.js`).
 
+
+## Two-hundred-and-eighty-fourth set (2026-12-04): full-route checks after the odds fix pass
+- Item 1, full layout audit at 1280 (background): exit 0; 280 game screens and the lobby clean.
+- Item 2, full contrast at 1280 (background): exit 0; 282 screens clean.
+- Item 3, keyboard focus across all routes: exit 0; 281 screens clean.
+- Item 4, `return-text.cjs --paytable`: exit 0; 10 Paytable returns; 0 mismatches.
+- Item 5, `text-widows.cjs --widths 390`: exit 0; 1553 paragraphs and titles; 0 one-word last lines.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the odds-row fix (UI-L282-1) has passed the full set of width, contrast, keyboard, fold and text checks. The next work is a visual review of a route the sweep found, not another width check.
+- Queue, five items, each with its check:
+  1. Screenshot review of an odds route at 390 by 844 (2x), the one with the most rows (the fivecard route): the 10 px gap above the odds row reads as a row. Check: screenshot and review recorded.
+  2. Screenshot review of the chuck-a-luck route at 390 by 844 (2x) after the change: check the number row and the odds row read apart. Check: screenshot and review recorded.
+  3. Screenshot review of the triple route at 1280 by 800 (1x) for the same odds-row spacing. Check: screenshot and review recorded.
+  4. `audit.cjs --ids fivecard,triple,nudge --widths 390` exit 0 (regression on the three routes in item 1 and 3).
+  5. Any visual nit found in items 1–3: a scoped fix with its check: the audit at its width exits 0 and the contrast check exits 0.
+- Next: item 1 (fivecard at 390 screenshot).
+
+## Two-hundred-and-eighty-fifth set (2026-12-04): odds-row screenshot reviews pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, fivecard at 390x844 (2x): odds pills read as a grid with clear space above the Deal row. Nit, not changed: "Pair of jacks or better · 2:1" wraps to two lines in the left column, so the right column sits one row lower. Recorded decision: a one-line pill would overflow its column at 390 px, so the wrap stays.
+- Item 2, chuckaluck at 390x844 (2x): a visible gap between the number row and the odds row; the lone centred "3 matches" pill reads as deliberate. Pass.
+- Item 3, triple at 1280x800 (1x): odds pills clear of the reels, one row. Pass.
+- Item 4, `audit.cjs --ids fivecard,triple,nudge,chuckaluck --widths 390`: exit 0, clean.
+- Item 5, nit fix: none needed (the item 1 wrap is a recorded decision).
+- Queue, five items, each with its check:
+  1. Screenshot review of the nudge route at 390x844 (2x), the route with the Deal and odds stack: check the screenshot and record the review.
+  2. Screenshot review of the wildtriple route at 320x568 (2x): check the odds row and the bet row do not crowd. Check: screenshot and record the review.
+  3. `audit.cjs --ids nudge,wildtriple,fivecard --widths 320` exit 0.
+  4. Screenshot review of the chuckaluck route at 1280x800 (1x): check the odds row sits under the board. Check: screenshot and record.
+  5. `text-widows.cjs --widths 320` exit 0 (checks the odds-row labels did not add one-word last lines).
+- Next: item 1 (nudge at 390 screenshot).
+
+## Two-hundred-and-eighty-sixth set (2026-12-04): nudge, wildtriple and chuck-a-luck reviews pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, nudge at 390x844 (2x): the odds grid reads evenly; the three-line "nudged to three" pill is the widest and stays readable. Pass.
+- Item 2, wildtriple at 320x568 (2x): pills wrap to two or three lines in a clear two-column grid. The wrap is already balanced by css/app.css (the `text-wrap: balance` rule for three-or-more pill grids, around line 826), so no change. Pass.
+- Item 3, `audit.cjs --ids nudge,wildtriple,fivecard --widths 320`: exit 0, clean.
+- Item 4, chuckaluck at 1280x800 (1x): odds row sits under the number row, one line, clear gap. Pass.
+- Item 5, `text-widows.cjs --widths 320`: exit 0; 1544 paragraphs and titles; 0 one-word last lines.
+- Queue, five items, each with its check:
+  1. Measure every `.ck-pays` pill's line count at 320 px on the 186 routes that have one; list routes where a pill has a one-word line. Check: the script prints the list and its count.
+  2. For each route on that list, a balanced wrap (`text-wrap: balance`) on the pill text, scoped to the route's own class, in css/app.css. Check: the count from item 1 drops, and `audit.cjs --ids <those routes> --widths 320` exits 0.
+  3. Screenshot review of the threecard route at 390x844 (2x) after item 2. Check: screenshot and record.
+  4. `sweep` of odds-row gaps (8 px minimum) across 186 routes after item 2. Check: 0 rows under 8 px.
+  5. `audit.cjs --ids threecard,threecardboost,tripleheads --widths 390` exit 0.
+- Next: item 1 (measure one-word pill lines at 320).
