@@ -1,3 +1,7 @@
+## Art lane: the phones' light bars, spin gem and bet coin are sharper
+
+On a phone held sideways, the light bars along the top of the reels read 43 and 46 dB (they were 31 and 32), and the bet coin reads 48 dB (was 25). On an upright phone at 1x the light bar reads 47 dB (was 38) and the spin gem 44 dB (was 37). The copies are larger: a 1x phone downloads about 7 KB more for the light bar and about 10 KB more for the spin gem.
+
 ## Art lane: the desktop sheen, the 125% lobby crest and the bet coin are sharper
 
 The spin button's sheen on a desktop draws a sharper copy: at 1280 by 800 it reads 52 dB (was 43), and on a 1920 by 1200 screen 54 dB (was 39). A display at 125% scaling draws the lobby's crest from its 144 copy, which reads 51 dB (was 35). The bet cell's coin stack, drawn at 30 pixels, reads 48 dB (was 37), at 2.6 KB.
