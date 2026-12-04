@@ -1,3 +1,7 @@
+## UI lane: "Turbo and Auto spins: On" and the achievement names balance their lines
+
+In Your numbers, "Turbo and Auto spins: On" left "On" alone on its second line at 360 px, so the line now balances its two lines. The achievement names on the progress page wrap the same way, now balanced; the two-word names still split one word per line, as the only even split. The words are unchanged. Checked: the layout audit on the slots and progress routes at 320, 390 and 1280 px is clean.
+
 ## UI lane: the wheel's "Pays on your stake" header ends on two words
 
 On a phone the wheel's "Pays on your stake" header left "stake" alone on its second line at 360 px. The header now balances its two lines. The words are unchanged. Checked: the layout audit on the wheel at 320, 390 and 1280 px is clean.
