@@ -29006,3 +29006,19 @@ Queue, each with its files and check:
   4. Lobby keyboard focus at 390: `audit.cjs keyboard --ids lobby` exits 0 (regression after the spacing sets).
   5. Dialog widows at 390 for the Paytable of slots: `dialog-widows.cjs` exits 0 (already 0 across 297 dialogs; a regression check).
 - Next: item 1 (tile title overflow at 1280 and 390).
+
+## Two-hundred-and-fifty-eighth set (2026-12-04): queue items 1 to 5 pass
+- Item 1, tile title overflow at 1280 by 800 and 390 by 844: 280 titles at each width; 0 overflow. Pass.
+- Item 2, `audit.cjs contrast --ids keno --widths 1280`: exit 0, clean. Pass.
+- Item 3, `audit.cjs contrast --ids arcade --widths 390`: exit 0, clean. Pass.
+- Item 4, `audit.cjs keyboard --ids lobby`: exit 0, clean. Pass.
+- Item 5, `dialog-widows.cjs`: exit 0; 297 dialogs; 0 one-word last lines. Pass.
+- Note: sets 255 to 258 are checks only; no visible product change shipped since the claim column was reverted (set 255). The lane's next visible change needs a measured candidate; none is in the queue yet.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Candidate visible change, to measure first: the Hold and Win board's coin value text is already 49 to 62 px in a 125 px coin at 1280. Measure the same at 390 with `vaultrush-bonus.cjs` (WIDTH=390) and report any value that fills more than 80% of its coin. Check: the report exists and no value overflows its coin.
+  2. Keyboard focus on the Hold and Win board: not testable headlessly without a focus path; record as a measurement gap in the notes, no change.
+  3. Dice contrast at 1280: `audit.cjs contrast --ids dice --widths 1280` exits 0.
+  4. Wheel keyboard focus: `audit.cjs keyboard --ids wheel` exits 0.
+  5. Progress text widows at 390: `text-widows.cjs --widths 390` exits 0.
+- Next: item 1 (Hold and Win coin text fill at 390).
