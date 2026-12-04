@@ -25501,7 +25501,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 3. Focus return at 360 by 640 (`focus-return.cjs`): add the size options. Check: exit 0 for "Your numbers" and each Paytable.
 4. Picture gap at 360 by 640 (`picture-gap.cjs`): add the size options. Check: exit 0 at `--min 10`, or each gap under 10 px fixed.
 5. Text widows at 360 by 640 (`text-widows.cjs --height 640`, width added the same way). Check: one-word last lines counted and recorded, each game screen's hint under 3 lines fixed or named.
-- Next: twenty-eighth-set item 1 (tap-size at 360 by 640).
+1. PASS: tap-size at 360 by 640 (`--height` added to tap-size.cjs, default still 844): 0 taps under 44 px.
+2. PASS: small-text at 360 by 640, 0 text elements under 11 px; focus-return at 360 by 640, 297 dialogs opened and closed by Escape, focus returned on each.
+3. Folded into item 2 (focus-return already takes `--height`).
+4. PASS: picture-gap at 360 by 640 (`--height` added to picture-gap.cjs): 101 pictures, 0 closer than 10 px.
+5. text-widows at 360 by 640 (`--widths 360 --height 640`): 2 one-word last lines at first (`dig` status "12 digs. 3 gems hidden in the field." and `hiloboost` note "Player-favored."). Fixed: `.hint` and the status classes take `text-wrap: pretty` (css/app.css, UI-W28-5), which fixed dig only; the hiloboost note needed its last sentence reworded in `js/games/hilo-boost.js` (a cross-lane copy change, logged in cross-lane.md; 102% kept). Rerun: 0 one-word last lines. Two tries that did not help hiloboost: `text-wrap: balance` on `.hint`, and `text-wrap: pretty` on every `p`; both reverted.
+- Twenty-eighth set: items 1 to 5 done, 2 fixes (5 and the tools' size options).
+- Next: write the twenty-ninth Vision set, then start its first item.
 
 ## Fifty-second set (2026-12-04): Vision item 4 checked (lobby search field and clear control at 320 px)
 - Search field at 320 by 568: 288 by 46 px. Clear control on a no-match query (`.no-match-clear`): 138 by 46 px. Both meet 44 px. No change.
@@ -25700,3 +25706,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 390 by 844: 148 card-like elements on the progress page measured; none is wider than the viewport minus 32 px (the 16 px gutter on each side). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-third set, Vision item 5 (lobby search field at 1280 px: its focus outline visible on Tab, solid 3 px).
+
+## Eighty-third set (2026-12-04): Vision item 5 checked (lobby search focus at 1280 px); decision on its 2 px outline
+- Tab to the lobby search field at 1280 by 800: `:focus-visible` is set and the outline is solid 2 px in gold, rgb(248, 223, 156), 2 px offset. Its rule is `.game-search:focus-visible` (css/app.css:943), a deliberate 2 px outline; most other controls use 3 px.
+- Decision: keep 2 px. The outline is visible (gold on the dark field, well above the 3:1 non-text contrast), and it matches the pill shape of the field. Rejected: changing it to 3 px, which would be a consistency tweak with no measured gain. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items were not written this batch: the lane has written and checked five full batches since the last full review. Next set: a fresh review of the lane goal, writing five new items from it (see the first item below).
+- Next: the eighty-fourth set, a fresh review: the lobby and one game at 1600 by 900 px for stacked-element or spacing faults; write five new Vision items from the result, each with its check.

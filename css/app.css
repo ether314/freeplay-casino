@@ -1174,3 +1174,6 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 561px) and (max-height: 860px) { .game.pachinko .gs-screen { width: min(380px, 100%, calc((100vh - 255px) * 0.67)); } }
 /* UI-W429-13: the arcade stat row (.gs-hud: lottery, marbles and the other mini-games) may wrap, so its stat block keeps its own width under WCAG text spacing instead of pushing the row past the screen edge (lottery and marbles at 390 px). At normal text the row fits on one line, so nothing moves. */
 .gs-hud { flex-wrap: wrap; }
+
+/* UI-W28-5: no one-word last line in hints and status text (text-widows at 360 by 640, the twenty-eighth set item 5) */
+.hint, .honest, .muted, .mg-rules, .rl-msg, .pm-status, .pm-note, .lp-status, .hs-status, .ge-status, .gd-status { text-wrap: pretty; }
