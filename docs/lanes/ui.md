@@ -29578,3 +29578,11 @@ Queue, each with its files and check:
 - Note: the mines probe first picked the "3 mines" count buttons (the grid selector was too loose); the cell class is `.mn-cell`. Recorded so the next probe uses it.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the lobby search field at 390 with a long query (item 2 of the new angle), then the game picture spacing at 320 by 568 (item 3).
+- Set 278, new angle items 2 to 5:
+  - Item 2, lobby search with a long query at 390 by 844: the field's right edge is 374 of 390 (16 px gutter holds); the count line is 358 px wide and wraps to two lines; no sideways scroll. Pass; no change.
+  - Item 3, game picture spacing at 320 by 568 (`picture-gap.cjs --min 10 --width 320 --height 568`): 101 pictures measured, none closer than 10 px. Pass; no change.
+  - Item 4, keyboard Tab order on dice, roulette and keno (`audit.cjs keyboard --ids dice,roulette,keno`): clean (3 screens). Pass; no change.
+  - Item 5, Paytable last line at 320 by 568: covered by set 272 (`paytable-last-line.cjs --width 320 --height 568`, clean, 14 Paytables). Pass; no change.
+- Summary: the new angle (sticky dock, cash-out taps, long query, picture gaps, keyboard, Paytable last line) passes on all items. No fix shipped in this set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue: empty of measurable open items again. Next session: write five new Vision items from a fresh angle (the crash and mines flows' keyboard focus after a cash-out at 390, the roulette board's tap targets under the bet dock at 320 by 568, the keno board's tile tap targets at 320 by 568, the dice roll button size at 320 by 568, and the slots reel stop's visible focus ring at 390), each with its check, and start the first.
