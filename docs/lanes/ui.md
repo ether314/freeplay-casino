@@ -29841,3 +29841,19 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 41 checked, NOT done: the visible roulette wheel is a `<canvas>` (160 by 160 at 561 to 900). The SVG `.wheel` is `display: none`, so a CSS size on its text does nothing. The number labels are drawn by the art lane's `js/wheelart.js` (SVG `font-size` from its `size` argument, `font-weight` 800). Decision: no CSS change; the label size is an art-lane item. Written to docs/lanes/cross-lane.md as a request for the art lane, with the check: labels at least 9 px at 160 px wide.
 - Next: Vision 36 and 37 (roulette board move at 561 to 800 px; cross-lane to `js/games/roulette.js`).
 
+
+## Two-hundred-and-eighty-fourth set (2026-12-04): full-route checks after the odds fix pass
+- Item 1, full layout audit at 1280 (background): exit 0; 280 game screens and the lobby clean.
+- Item 2, full contrast at 1280 (background): exit 0; 282 screens clean.
+- Item 3, keyboard focus across all routes: exit 0; 281 screens clean.
+- Item 4, `return-text.cjs --paytable`: exit 0; 10 Paytable returns; 0 mismatches.
+- Item 5, `text-widows.cjs --widths 390`: exit 0; 1553 paragraphs and titles; 0 one-word last lines.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the odds-row fix (UI-L282-1) has passed the full set of width, contrast, keyboard, fold and text checks. The next work is a visual review of a route the sweep found, not another width check.
+- Queue, five items, each with its check:
+  1. Screenshot review of an odds route at 390 by 844 (2x), the one with the most rows (the fivecard route): the 10 px gap above the odds row reads as a row. Check: screenshot and review recorded.
+  2. Screenshot review of the chuck-a-luck route at 390 by 844 (2x) after the change: check the number row and the odds row read apart. Check: screenshot and review recorded.
+  3. Screenshot review of the triple route at 1280 by 800 (1x) for the same odds-row spacing. Check: screenshot and review recorded.
+  4. `audit.cjs --ids fivecard,triple,nudge --widths 390` exit 0 (regression on the three routes in item 1 and 3).
+  5. Any visual nit found in items 1–3: a scoped fix with its check: the audit at its width exits 0 and the contrast check exits 0.
+- Next: item 1 (fivecard at 390 screenshot).
