@@ -150,6 +150,13 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // A 130 px request (162.5 device px at 1.25) is above the 160 copy, so the browser takes the 222 copy there, 1.43 to 1.50 times the box: 50.5 to 51.2 dB at
   // 148 to 155 px. The 730 window and below keep `bands`. Only the diamond.
   const SIDEWAYS_125_731 = '(min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) and (min-width: 731px) and (max-width: 760px) and (max-height: 500px) 130px';
+  // queue 430 item 26 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols on a sideways window 601 to 700 wide at density 1.25 to 1.49
+  // asked for 107 px (`SIDEWAYS_1X_601`, which has no density floor), so at 1.25x the 144 copies drew the reel at 1.01 times (crown 38.4 dB at 142 px on 700 by 390),
+  // and at 1.49x the 160 copies drew it at 0.95 times, upscaled (crown 37.6, emerald 38.1 at 169 px). 116 px asks for 145 device px at 1.25x (the 160 copy, 1.13 times
+  // at 700 by 390). Measured at 1.49x the 224 copy reads 48 to 55 dB, but at 601 wide it is 1.57 times the box (picture-sizes), so the clause stops at 1.37x:
+  // density 1.375 and up keep `SIDEWAYS_1X_601` (107 px), as before. The 700 by 390 at 1.49x read under the bar (37.6 to 38.7 dB) and is a new queue item.
+  // Density 1 and below keep `SIDEWAYS_1X_601`.
+  const SIDEWAYS_125_SHARP_601 = '(min-resolution: 1.25dppx) and (max-resolution: 1.37dppx) and (min-width: 601px) and (max-width: 700px) and (max-height: 500px) 116px';
   // queue 421 item 1 (art lane, cross-lane change for the games lane, 2026-12-04): at 1.25x on a 1920 by 1080 window the sharp symbols draw 146 CSS px
   // (183 device px). The 190 px clause below was written for 1x, and at 1.25x it asked for 237 device px, so the browser took the 288 copy (1.57 times).
   // Its density is now 1x only (max 1.1 dppx), so 1.25x takes the `bands` box: 146 px at 1920 by 1080, and the 192 copies there read 40.5 to 44.7 dB
@@ -166,7 +173,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // symbols for 125 px, and their 128 copies read 39.3 to 43.0 dB there (crown 39.3, topaz 40.9, amethyst 40.4, emerald 40.3, ruby 41.6, bars 43.0). 130 px
   // takes the 144 copies (1.15 times), which read 42.9 to 47.3 dB at 125 px. Density 1.09 or less only: the 1.25x tablet keeps its 125 px request.
   const sizes = SHARP_AT_1X.has(file)
-    ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
+    ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_125_SHARP_601}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ` : `${SIDEWAYS_125_601}, `}${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   // queue 428 item 11 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols and the diamond drop their 192 copy. At 191 device px
