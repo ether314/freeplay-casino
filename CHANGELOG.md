@@ -24,6 +24,10 @@ On a laptop-sized window (1280 by 800), the bet bar at the foot of the roulette 
 
 On a sideways phone or a short window (up to 500 px high) at 1.25x, the logo drew its 512 copy at 2.03 times its box and the reels their 1024 copy at 1.53 times. The logo now takes its 288 copies at 1.25x (44.3 dB at 1.14 times) and its 320 copies at 1.5x (42.0 dB at 1.06 times), and the reels take the 512 copy (41.3 dB at 0.76 times). The bet coin stack takes its 48 copy at 1.25x on phones and tablets up to 900 px wide, instead of the 64.
 
+## Art lane: phones and tablets at 1.25x draw the logo, stage, light bar and sheen at their own size
+
+At 1.25x (the 125 percent Windows scale, and the 133 percent one at its top end) on a phone 600 px wide or less, the Gem Rush logo drew its 512 copy at 2.81 times its box, the portrait stage its 780 copy at 1.75 times and the light bar its 640 copy at 1.8 times. The phone now takes a 224 logo, the 512 stage and a 384 light bar, at 41 to 45 dB. On a 768-wide tablet at 1.25x, the SPIN sheen drew its 128 copy at 1.76 times, and it now takes the 96 copy (47 dB).
+
 ## Art lane: the sideways phone's stage and light bar fit their boxes at 1.25x
 
 On a sideways phone 601 to 720 px wide at 1.25x (667 by 375), the stage picture drew its 1280 copy at 1.64 times its box, and the light bar its 1024 copy at 1.53 times. The stage now takes an 800 copy (43.2 dB at 1.02 times, 19 KB against 51 KB), and the light bar its 640 copy (42.7 dB at 0.95 times). Other sizes and the 1.5x views are unchanged.
