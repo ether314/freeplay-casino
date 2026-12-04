@@ -35365,3 +35365,13 @@ Queue, each with its files and check:
   2. Arcade stat boxes at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
   3. Small text on the arcade at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids gemstack,plinko,scratch`. Check: the count is recorded; any text under 11 px is named by class.
 - Next: item 1 of set 534 (landscape check on the arcade).
+
+
+## Five-hundred-and-thirty-fifth set (2026-12-04): closes set 534; queues set 535 (arcade tap sizes and focus at 320, names after the landscape work)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 534 results: item 1 PASS: landscape-check on gemstack, plinko and scratch at 844 by 390: 6 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 2 PASS: arcade-hud at 320 and 390: no overflow or null text on 9 arcade routes. Item 3 PASS: small-text under 11 px on the three arcade routes at 390: 0. No css or js change this set.
+- Queue for set 535, three items, each with its check:
+  1. Tap sizes on the arcade at 320: `node tools/ui/tap-size.cjs --width 320 --ids gemstack,plinko,scratch`. Check: exit 0; any target under 44 px is named.
+  2. Focus return at 320 on dice and keno: `node tools/ui/focus-return.cjs --width 320 --ids dice,keno`. Check: exit 0.
+  3. Names and titles after the landscape CSS: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`. Check: both exit 0.
+- Next: item 1 of set 535 (tap sizes on the arcade at 320).
