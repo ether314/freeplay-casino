@@ -35182,3 +35182,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids wrath,bingo --viewports 320x568` exit 0.
 5. `node tools/ui/audit.cjs --ids wrath,bingo --widths 320` exit 0. Any defect from items 1 and 2 becomes set 535.
 - Next: set 534 item 1 (read Wrath at 320 by 568).
+
+### Set 534 results (2026-12-04)
+- Item 1, read Wrath at 320 by 568 (`wrath-534-320x568.png`): title, Paytable link, reel window and the rule line in view; the Turbo and Auto spins row starts at the fold. No defect found.
+- Item 2, read Bingo at 320 by 568 (`bingo-534-320x568.png`): Balls called, the ball, the Quickest bingo line and the card's top rows in view. No defect found.
+- Item 3, `tap-size.cjs --ids wrath,bingo --width 320`: 38 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `sticky-cover.cjs --ids wrath,bingo --viewports 320x568`: 0 covers, exit 0. Pass.
+- Item 5, `audit.cjs --ids wrath,bingo --widths 320`: clean, exit 0. Pass.
+- No code change, so no CHANGELOG entry.
+
+## Set 535 (2026-12-04): the 320 by 568 pass for Plinko and Crash Boost, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: neither game has been read at 320 by 568 in a set so far; Plinko has a tall board and Crash Boost shares Crash's layout.
+1. Read Plinko at 320 by 568 (HTTP screenshot). Check: the note records each defect, or "none".
+2. Read Crash Boost at 320 by 568 (HTTP screenshot). Check: as item 1.
+3. `node tools/ui/tap-size.cjs --ids plinko,crashboost --width 320` exit 0.
+4. `node tools/ui/sticky-cover.cjs --ids plinko,crashboost --viewports 320x568` exit 0.
+5. `node tools/ui/audit.cjs --ids plinko,crashboost --widths 320` exit 0. Any defect from items 1 and 2 becomes set 536.
+- Next: set 535 item 1 (read Plinko at 320 by 568).
