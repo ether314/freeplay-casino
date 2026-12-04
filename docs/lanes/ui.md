@@ -31878,3 +31878,11 @@ Queue, each with its files and check:
 - Item 3, `text-widows.cjs --widths 320,390,1280`: exit 0; 4644 measured; 0 one-word last lines. Pass.
 - Item 1: no features reply on the progress card. Item 4 (return-text on game screens) and item 5 (picture gap) carried; no css or js change in this set.
 - Next: item 4 (return text on game screens).
+- Queue for set 417, five items, each with its check (phone 390 by 844 unless noted):
+  1. The lobby filter tabs scroll sideways without page scroll (the tablist is horizontally scrollable, not wrapping). Check: the `.filters` element's scrollWidth exceeds its clientWidth or the tabs fit in one row (either is a pass); the page itself has no sideways scroll.
+  2. Dice 'Roll' is reachable by keyboard from the slider (Tab order: slider, then the bet tools, then Roll). Check: `keyboard` audit on dice reports no skipped control.
+  3. Mines grid cells have a visible focus ring when tabbed to. Check: `keyboard` audit on mines reports no outline-less focus.
+  4. Roulette chips are announced with their value ('Add ₿1.00'). Check: each `.chip` aria-label starts with 'Add ' and holds the amount.
+  5. The keno Quick pick button has an accessible name equal to its text. Check: the accessible name matches 'Quick pick'.
+- Next: item 1 of set 417 (lobby filters at 390).
+
