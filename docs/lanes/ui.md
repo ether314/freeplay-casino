@@ -24067,3 +24067,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change. The seventh Vision set is complete (items 1 to 5 measured, all clean, no fixes needed).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the eighth Vision set (five items, each with its check) from the lane goal, covering game screens at 1280 px (desktop), the Paytable dialogs at 320 px, and the arcade mini-games' stat boxes (`tools/ui/arcade-hud.cjs`). Start item 1 in the same turn.
+
+## Eighth Vision set (2026-12-04): queue with checks
+1. Arcade stat boxes at 320 and 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0. DONE: clean (UI-W393).
+2. Dialog text at 390 px (Your numbers and every Paytable). Check: `node tools/ui/dialog-widows.cjs` exits 0. DONE: clean, 0 one-word last lines in 602 paragraphs (UI-W393).
+3. Focus returns to the opener after Escape, at 390 px. Check: `node tools/ui/focus-return.cjs` exits 0.
+4. Desktop 1280 px game screens: result-line contrast for the dice game. Check: `node tools/ui/result-contrast.cjs --ids dice --width 1280 --tries 16` exits 0.
+5. Landscape game screens (844 by 390): no sideways scroll, no clipped dialog. Check: `node tools/ui/landscape-check.cjs` prints no finding.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W393 result (2026-12-04): eighth Vision set, items 1 and 2
+- `node tools/ui/arcade-hud.cjs --widths 320,390`: exit 0. No overflow and no "null" text on the nine arcade routes.
+- `node tools/ui/dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines.
+- Decision: no change for either.
+- Next: eighth-set item 3 (focus-return).
