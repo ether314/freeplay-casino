@@ -31315,3 +31315,15 @@ Queue, each with its files and check:
 - Vision 138: the lobby search field clears with Escape. Check: type 'slots', press Escape, input value is empty and the grid shows all games.
 - Next: Vision 134 (tiles carry their names as text).
 
+
+## Three-hundred-and-eighty-seventh set (2026-12-04): tap sizes on slots, roulette and dice at 320 px all 44 px or more
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, every visible button at 320 by 568 px: slots 10 buttons, roulette 61, dice 14; none under 44 by 44 px. Pass; no change.
+- Item 1: no features reply on the progress card (recorded). Items 3 and 4 ran in sets 382 and 386 (the more-contrast set) and the tap sizes above; item 5 runs before each css push.
+- Queue for set 388, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The `.bet-amount` value at 320 px on slots (the bet figure in the middle of the stepper): its font size (11 px or more) and the value's width inside the stepper. Check: recorded; a change only if it wraps or clips.
+  3. The roulette chip tray at 390 px: the lowest chip's contrast (its value text against its own disc). Check: ratio recorded against 4.5:1.
+  4. The dice win-chance slider's thumb size at 320 px (44 px or more). Check: recorded.
+  5. `audit.cjs --ids slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the bet amount's size and width at 320 px on slots).
