@@ -9747,7 +9747,18 @@ Queue, three-hundred-and-ninety-sixth (2026-12-04)
 2. Band check at 393 by 852, DPR 3 (the iPhone 15 Pro class, the tall 3x phone the default set does not cover): `SIZES=393x852@3 tools/playtest/art-bands.sh`, foreground, timeout 570 s. Check: as item 1.
 3. The crown at 412 by 915 and 2.625 dppx. Queue 351 item 3 found that the crown-288 read 39.3 dB at 305 device px, and `a129e527` (another art session) moved the crown to its 384 master, 68.7 KB against 45 KB for the 288. That is a bytes cost for a copy that passes the 39 dB bar. Measure `crown-288.webp` at 280, 290 and 305 device px with `python3 -I tools/playtest/win-psnr.py <px> crown-288.webp` (the name as the sweep prints it). Decide: restore the 288 candidate in `js/lobby.js` `sharpImg` (the ui lane's file: a cross-lane change, commit subject `cross-lane change for the ui lane:`, one row in `docs/lanes/cross-lane.md`) only if it reads 39.5 dB or more at all three; otherwise keep the master and record the three numbers. If the 288 goes back, run `node tools/assets/sprite-ratio.cjs --routes lobby --cases 412x915@2.625` (exit 0, out 0) before shipping. Check: the three numbers, the decision, and that check if any change ships.
 
-Next: queue 396 item 1.
+Queue, three-hundred-and-ninety-sixth, results (2026-12-04)
+1. Band check at 375 by 667, DPR 2: DONE, every part at or above 39 dB (`SIZES=375x667@2`, exit 0; Paytable 8 raster, lobby 5 raster, sins 4 copies drawn). Scratchpad `q396-bands-375.txt`.
+2. Band check at 393 by 852, DPR 3: DONE, every part at or above 39 dB (Paytable 8 raster, lobby 5 raster, sins 7 copies drawn). Scratchpad `q396-bands-393.txt`.
+3. The crown-288 at 412 by 915: DECIDED, keep the 384 master from `a129e527`. `crown-288.webp` reads 41.5 dB at 280 device px, 40.0 at 290 and 39.3 at 305 (`python3 -I tools/playtest/win-psnr.py <px> crown-288.webp`, scratchpad `q396-crown-288.txt`). All three clear the 39 dB bar, but 305 misses the 39.5 margin this item set, so the master stays: 68.7 KB against 45 KB for the 288 on those phones. That is the price of the margin.
+Found while checking the watch list: the `tile-gem-rush-160.webp` row (31.8 dB, accepted limit) is stale. The copy is retired (`tools/playtest/win-psnr.py` says so, since queue 187), and the lobby's 1x tile takes `tile-gem-rush-192.webp`, which reads 46.3 dB at 154 px. Queue 397 item 1 corrects the row.
+
+Queue, three-hundred-and-ninety-seventh (2026-12-04)
+1. Correct the stale watch-list row for the Gem Rush tile: replace the `tile-gem-rush-160.webp` line with the 192 copy's measure (46.3 dB at 154 px, `python3 -I tools/playtest/win-psnr.py 154 tile-gem-rush-192.webp`). Check: the row matches that output, and `grep -rn "tile-gem-rush-160" js/ tools/playtest/` finds only the retirement comment in `win-psnr.py`. Notes only; ship with `tools/lane/ship.cjs` (no smoke).
+2. The crown halo at 1x phones: the 64 copy reads 39.0 dB at 63 device px (390 by 844, 1x), on the bar. `crown-halo-128.webp` (lossless, 20,378 B) reads 47.2 dB at 63 px and is a quality rung the games lane has not taken (cross-lane.md, the 2026-12-03 halo-ladder row). The smallest-copy rule would still pick the 64 copy at 63 px, so the rung has to be forced, as `WIN_128` forces the four gem halos in `js/games/slots.js`. Decide: add `crown-halo-128` as a forced rung, a cross-lane change for the games lane (commit subject `cross-lane change for the games lane:`, one row in `docs/lanes/cross-lane.md`). Check: the win picture at 390 by 844 1x draws the 128 copy and reads 39.5 dB or more there (`win-psnr.py 63 crown-halo-128.webp`), and `node tools/lane/ship.cjs --smoke slots,dice` passes. If the games lane's chooser cannot force it without a larger change, park it with the cause.
+3. The diamond copy at 88 device px (320 by 568, 2x): the 96 copy reads 39.6 dB, and a lossless 128 copy reads 47.7 dB (cross-lane.md, the 2026-12-03 diamond row). Encode `assets/symbols-3d/webp/diamond-128.webp` from the master as `crown-halo-128` was (lossless, method 6; `tools/assets/diamond-136.py` writes only a file that does not exist yet). Add it as a forced 128 rung in the reel and win ladder of `js/games/slots.js` (cross-lane change, the same mechanism as item 2). Check: `win-psnr.py 88 diamond-128.webp` at 45 dB or more; the sprite ratio at 320 by 568 2x within 0.9 to 1.5 (`node tools/assets/sprite-ratio.cjs --routes slots --cases 320x568@2`); and `node tools/lane/ship.cjs --smoke slots,dice`.
+
+Next: queue 397 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9999,3 +10010,13 @@ Queue, three-hundred-and-fifty-fifth (2026-12-04)
 1. Band check at 1440 by 900, DPR 1: `SIZES=1440x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1680 by 1050, DPR 1.25: `SIZES=1680x1050@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1920 by 1200, DPR 1.75: `SIZES=1920x1200@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-fifty-fifth, results (2026-12-04)
+1. Band check at 1440 by 900, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 26 copies).
+2. Band check at 1680 by 1050, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 14 copies).
+3. Band check at 1920 by 1200, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 2 copies).
+
+Queue, three-hundred-and-fifty-sixth (2026-12-04)
+1. Band check at 1280 by 1024, DPR 1.75: `SIZES=1280x1024@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1600 by 1000, DPR 1.5: `SIZES=1600x1000@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 2560 by 1080, DPR 1.75: `SIZES=2560x1080@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
