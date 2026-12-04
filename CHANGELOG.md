@@ -1,3 +1,7 @@
+## UI lane: Roulette's wheel shows on a short phone
+
+- At 320 by 568 px the sticky bet panel covered the whole Roulette wheel on load. On screens 600 px tall or less the panel now sits after the wheel: the wheel shows, and Spin is one scroll away. Phones 600 px and taller keep the sticky panel. (UI-L498-1, `css/app.css`.)
+
 ## UI lane: Crash's RECENT label waits for the first round
 
 - Crash: the "RECENT" label no longer shows above an empty history on a first visit. It appears with the first round's results. (UI-L497-1, `css/app.css`.)
