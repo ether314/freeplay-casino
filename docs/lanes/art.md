@@ -9637,7 +9637,47 @@ Queue, three-hundred-and-eighty-sixth (2026-12-04)
 2. Band check at 2560 by 1440, DPR 1, WebGL on (the tiles at the 1440p desktop, after the crown and hero changes of queues 378 and 381): `ONLY=lobby SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 385 item 3, at a22ef8b8; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 386 item 1.
+Queue, three-hundred-and-eighty-sixth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 2560 by 1440, DPR 1 and 1.25: FINDING, then PARKED. Exit 1 with one out row: the flat hero's crown `crown-128.webp` at 85 device px, 1.51 times (the same hero crown at 1x as the rules for 1280 by 800, 1366 by 768 and 1920 by 1080: the 128 copy is the smallest the crown has). Parked for this label, bytes only (`sprite-ratio.cjs`). After: exit 0, parked 1 at 1x (max 1.52); 1.25x out 0 (max 1.44). Report: `q386-sweep-1440p.txt` and `q386-sweep-1440p-after.txt` in the scratchpad.
+2. Band check at 2560 by 1440, DPR 1, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 12 raster icons; no failing line). Report: `q386-bands-2560.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 947413ee. Since a22ef8b8 the only commits are this lane's; no lobby, ui, shared or cross-lane file has changed.
+
+Queue, three-hundred-and-eighty-seventh (2026-12-04)
+1. Sprite ratio with WebGL on at the 2x laptop desktops: 1440 by 900 and 1280 by 800, DPR 2 (the MacBook sizes at two times, where the tiles take the 288 and 384 copies): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1440x900@2,1280x800@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio, and any parked row named with its rule.
+2. Band check at 1440 by 900, DPR 2, WebGL on: `ONLY=lobby SIZES=1440x900@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 386 item 3, at 947413ee; the next check starts from the head it reports). Check: one line here.
+
+Queue, three-hundred-and-eighty-seventh, results (2026-12-04)
+1. Sprite ratio with WebGL on at 1440 by 900 and 1280 by 800, DPR 2: DONE, exit 0, out 0, parked 0 (12 sprites each, 1.10 to 1.35 times). Report: `q387-sprite-2x-desktops.txt` in the scratchpad.
+2. Band check at 1440 by 900, DPR 2, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons; no failing line). Report: `q387-bands-1440-2x.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 63238418. The net change to the lobby, ui, shared and cross-lane files since 947413ee is empty; the other commits are merges from another lane's branch and this lane's notes (`docs/lanes/ui.md` and `sprite-ratio.cjs` among the merged files, neither a lobby file).
+
+Queue, three-hundred-and-eighty-eighth (2026-12-04)
+1. Sprite ratio with WebGL off at 1440 by 900, DPR 2 (the flat hero at a 2x laptop: the diamond takes its 288 copy at 200 device px and the crown its 192 copy from the hero's own srcset): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1440x900@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio, and any parked row named with its rule.
+2. Band check at 1280 by 800, DPR 2, WebGL on: `ONLY=lobby SIZES=1280x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 387 item 3, at 63238418; the next check starts from the head it reports). Check: one line here.
+
+Queue, three-hundred-and-eighty-eighth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1440 by 900, DPR 2: DONE, exit 0, out 0, parked 0 (16 sprites, 0.97 to 1.45 times; the 0.97 is a 3 percent upscale inside the 0.9 band). Report: `q388-sweep-1440-2x.txt` in the scratchpad.
+2. Band check at 1280 by 800, DPR 2, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons; no failing line). Report: `q388-bands-1280-2x.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 50bce4fa. Since 63238418 the only commit is this lane's notes; the net change to the lobby, ui, shared and cross-lane files is empty.
+
+Queue, three-hundred-and-eighty-ninth (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 2 (the 4K desktop at two times, where the flat gems take their 192 and 288 copies at twice their 1x draws): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio, and any parked row named with its rule.
+2. Band check at 1920 by 1080, DPR 2, WebGL on: `ONLY=lobby SIZES=1920x1080@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 388 item 3, at 50bce4fa; the next check starts from the head it reports). Check: one line here.
+
+Queue, three-hundred-and-eighty-ninth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 2: DONE, exit 0, out 0, parked 0 (16 sprites, 0.96 to 1.45 times). Report: `q389-sweep-1920-2x.txt` in the scratchpad.
+2. Band check at 1920 by 1080, DPR 2, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons). Report: `q389-bands-1920-2x.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 354994d7. Since 50bce4fa the only lobby-adjacent change is two lines in `css/app.css` (UI-W429-8, the arcade sort headers' press state): no lobby art, no cross-lane row, no change to `js/lobby.js`.
+
+Queue, three-hundred-and-ninetieth (2026-12-04)
+1. Build the tile diamond's 224 px copy, a real byte saving for the 1.4 to 1.55 dppx desktop tile (the 288 copy takes 1.51 to 1.56 times its drawn 184 to 191 device px, and is parked for it): `python3 tools/assets/diamond-136.py diamond 224 184 188 191 150 160`, from the repo root. The script writes `assets/symbols-3d/webp/diamond-224.webp` only if every drawn size reads 0.9 to 1.5 times and holds 39 dB; the 150 and 160 px sizes are the phone tile at 1.5x. Check: exit 0; the file exists; its printed PSNR at each size is 39 dB or more; record the file's bytes against `diamond-288.webp`.
+2. Add the copy as a tile candidate at `(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)`, a second media in the tile's existing 192 source (`js/lobby.js`, the ui lane's file: cross-lane change, commit message starting `cross-lane change for the ui lane:`), with the copy's srcset of 224 px. Check: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1280x800@1.5,1920x1080@1.5,1024x768@1.5,390x844@1.5` exit 0 with the 288 tile row gone (remove its parked rule), and `ONLY=lobby SIZES=1920x1080@1.5 tools/playtest/art-bands.sh` with every icon at or above 39 dB.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 389 item 3, at 354994d7; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 390 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).

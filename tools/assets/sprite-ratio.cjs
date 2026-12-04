@@ -107,6 +107,8 @@ server.listen(0, '127.0.0.1', async () => {
           // forty-ninth queue, item 3 (art lane, 2026-12-03): the same hero crown at 1366 by 768, 1x with WebGL off draws 83 device px too, so the
           // 128 copy is 1.55 times here as well (bytes only, the reasoning above).
           || (routeId === 'lobby' && c.label === '1366x768@1' && x.name === 'crown-128.webp')
+          // queue 386 item 1 (2026-12-04): the same hero crown at 2560 by 1440, 1x draws 85 device px, so its 128 copy takes 1.51 times (the rule above, bytes only).
+          || (routeId === 'lobby' && c.label === '2560x1440@1' && x.name === 'crown-128.webp')
           // queue 378 item 2 (art lane, 2026-12-04): the tile diamond on a 320 by 568 phone at 1.25x draws 125 device px. Its 192 copy (the 1.2 to 1.3 dppx
           // source) takes 1.54 times; the 288 copy it would fall back to takes 2.3 times, and a 136 copy would need a sharpness check at 125 px. Bytes only,
           // accepted; the 192 copy reads above the bar here (art-bands, 320 by 568 at 1.25x, every icon at or above 39 dB).
