@@ -34854,3 +34854,6 @@ Queue, each with its files and check:
   4. The arcade's stat boxes at 320 px: the probe on `.mg-stat strong` (the arcade-hud tool's rule). Check: no value clips; `node tools/ui/arcade-hud.cjs --widths 320` exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 518 (lobby filter labels at 360, 375 and 390 px).
+- Set 518 results (2026-12-04): item 1 PASS: no lobby filter label clips at 360, 375 or 390 px. Item 2 PASS with a note: the game titles at 320 by 568 do not clip on dice, keno, mines or roulette; the slots heading is the visually hidden `sr` heading ("Gem Rush", 1 px wide by design), and the visible title is the machine's own GEM RUSH sign, so there is nothing to clip. Item 3 PASS: no `.kn-pay` pill clips at 320 by 568. Item 4 PASS: `arcade-hud.cjs --widths 320`, no overflow or null text on 9 arcade routes. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 519 to be queued at the start of the next pass.
