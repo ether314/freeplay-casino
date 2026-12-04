@@ -33132,3 +33132,13 @@ Queue, each with its files and check:
   4. The first tile at 390 by 844 after items 2 and 3: recorded, expected about 1275 px or less. Check: probe `.tile` top; record.
   5. Standing: `return-text.cjs --lobby` and `name-check.cjs`, both exit 0. Check: run both.
 - Next: item 1 of set 465 (measure the hero's children at 390 by 844).
+
+## Four-hundred-and-sixty-sixth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Keno's bet row at 390 by 844 keeps Bet and Clear both 44 px tall. Check: `node tools/ui/tap-size.cjs --ids keno --width 390` reports 0 targets under 44 px.
+  2. Crash's cash-out button at 390 by 844 clears the fold (fold-check prints no crash line). Check: `node tools/ui/fold-check.cjs` prints no crash line.
+  3. The lobby's game tiles keep 16 px between the tile grid and the footer at 390 px. Check: a probe of the gap between the last `.tile` bottom and the footer top at 390 by 844 is 16 px or more.
+  4. Each game screen's header subtitle stays on one line at 320 px where it is short (under 28 characters). Check: `node tools/ui/text-widows.cjs` exit 0 at 320 px.
+  5. Standing: `node tools/ui/focus-return.cjs --width 390` exit 0 after set 466's changes. Check: that command exits 0.
+- Next: set 466 item 1 (Keno's bet row tap sizes at 390 px).
