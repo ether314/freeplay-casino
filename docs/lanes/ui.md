@@ -30691,3 +30691,15 @@ Queue, each with its files and check:
 - Item 3, the selected category chip (`.filter.on`, text `#2b1700` on the brass gradient): contrast against each gradient stop is 14.2 (top), 9.4, 5.2 (the darkest stop, `#b98431`) and 10.3. The lowest is above WCAG AA's 4.5:1 for normal text (the chip text is 13 px, so AA applies, not the 3:1 large-text rule). Pass; no change. The contrast audit (set 346) also reported the lobby clean.
 - Items 1, 4 and 5: item 1 no features reply; item 4 (`.tile-title` line counts) is next; item 5 (audit) runs after any change.
 - Next: item 4 (the `.tile-title` three-line count at 390 px).
+
+## Three-hundred-and-forty-ninth set (2026-12-04): tile titles never reach three lines; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `.tile-title` line counts (by rendered height over line height): 320 px, all 280 titles on one line; 390 px, 254 on one line and 26 on two (the longest, "Two From the Bag Boost"), none on three; 1280 px, all titles on two lines (the title's reserved `min-height: 3em` is not a line count, and the rows align). Pass; no title reaches three lines, so no tile row grows from its title. No change.
+- Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's tile hover at 1280 px on touch-less screens: the lift (`translateY(-6px)`) keeps the frame inside the tile's column gap (20 px). Check: the overlap measured between neighbouring tiles at the hover; a change only if the lift overlaps the next tile.
+  3. Vision: the empty lobby message (a filter with no games, if one exists) at 390 px: its text size is 11 px or more and its contrast is 4.5:1 or more. Check: the size and ratio recorded; a change only if either fails.
+  4. Vision: the Progress card's "Your progress" open buttons (`.pg-open`) at 320 px: the tap height is 44 px or more. Check: the height recorded; a change to `css/app.css` only if below 44 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the tile hover lift against the column gap at 1280 px).
