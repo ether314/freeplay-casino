@@ -24245,3 +24245,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 4. Still open: count the dialogs on the arcade page before deciding it is skipped.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fourteenth-set item 4 (count the dialogs on arcade).
+- 4. Dialogs on arcade: 0 (`dialog`, `[role=dialog]`, `.modal`), so the focus-return item does not apply to that page. Closed as not applicable.
+- Fourteenth set done.
+
+## Fifteenth Vision set (2026-12-04), each with its check
+1. Layout audit at 1280 for arcade and play-money (`audit.cjs --ids arcade,play-money --widths 1280`). Check: exit 0, recorded.
+2. Text widows on arcade and play-money: does `text-widows.cjs` read those pages? If not, add them as UI-W429-2 did for the other tools. Check: the tool's route count includes them and exits 0.
+3. Title check on arcade and play-money (`title-check.cjs`, its list): the browser tab title names the page. Check: exit 0, and the two titles recorded.
+- Next: fifteenth-set item 1 (layout at 1280 for arcade and play-money).
