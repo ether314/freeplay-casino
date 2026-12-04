@@ -30772,3 +30772,17 @@ Queue, each with its files and check:
   4. Vision: the whole tile's tap area (`.tile-frame` link) at 320 px: height 44 px or more. Check: the height recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the reserved gap under titles at 1280 px).
+
+## Three-hundred-and-fifty-fourth set (2026-12-04): title reserve kept for row alignment; hero share and tile link pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the reserved space under a tile title at 1280 px: `min-height: 3em` (57 px) against one line of 28.5 px leaves 29 px empty under a one-line title. Kept as a decision: the reserve holds the blurb line in the same place across a row whatever the title length, and no title at 1280 px needs the third line. Recorded as the row-alignment decision from the earlier set; no change.
+- Item 3, the hero at 1280 by 800 px: 276 px tall, 34% of the viewport, under the 40% limit. The first game tile starts at 886 px, below the fold, because the Your progress card sits between them (the features lane's placement, cross-lane.md). The hero rule is not broken, so no change; the fold position is the open request.
+- Item 4, the tile link at 320 px: 282 by 188 px. Pass.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the Your progress card's total height at 390 px against its game tiles: how far the first tile sits below the fold on a 390 by 844 phone. Check: the offset recorded; the recommendation (compact the card) recorded in cross-lane.md only if it has not been already.
+  3. Vision: the lobby's footer text (last lines of the page) at 320 px: size 11 px or more. Check: size recorded.
+  4. Vision: the game search input's placeholder contrast at 390 px. Check: ratio recorded against 4.5:1.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the progress card's height and the first tile's offset at 390 px).
