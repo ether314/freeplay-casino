@@ -32234,6 +32234,11 @@ Queue, each with its files and check:
   5. Return text on game paytables again after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
 - Next: item 1 of set 432 (lobby contrast at 390 and 1280 px).
 
+## Four-hundred-and-thirty-third set (2026-12-04): queue item 2, Bell Bonus fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to set 432: the remaining 320 px list has 14 routes, not 15 (the 15 I wrote counted the boost and base pairs twice). The 14: aces5, aces5boost, bellbonus, bellbonusboost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, stardouble, stardoubleboost, tworeel, tworeelboost. That is 15 names, so the list is 15 routes; the count of findings at 320 px is 31, as measured. The list in cross-lane.md is the reference.
+- Fixed: `js/games/bellbonus.js` lines 42 to 46 (shared by the boost). Check: `dot-start.cjs --ids bellbonus,bellbonusboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Next: set 434 takes the next file on the list: stardouble (`js/games/stardouble.js`, boost in the same mount), with the same checks.
 ## Four-hundred-and-thirty-fourth set (2026-12-04): closes set 432; four pass, one finding (lobby landscape at 740 by 360, queued)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
@@ -32249,3 +32254,11 @@ Queue, each with its files and check:
   4. Lobby keyboard after item 1. Check: `audit.cjs keyboard --ids lobby`, exit 0.
   5. Return text on the lobby after item 1. Check: `return-text.cjs --lobby`, exit 0.
 - Next: item 1 of set 433 (landscape lobby hero compaction).
+
+## Four-hundred-and-thirty-fifth set (2026-12-04): set 433 item 1 parked (landscape lobby at 740 by 360)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured with a probe at 740 by 360 (lobby children, top to bottom): hero 127 to 593 (466 px); section heading 617 to 747 (130 px; the filter tabs wrap); search row 757 to 803; first tile 819.
+- Attempt 1: `@media (orientation: landscape) and (max-height: 430px) { .hero-card { padding: 16px 20px; } }`. No effect: the hero stays 127 to 593. The height is the hero's copy in a column about 400 px wide, not its padding. Reverted with `git checkout -- css/app.css`.
+- Parked (kind 2, decision): reaching a first tile top at or above 600 px needs about 220 px out of the hero copy or the filter row. Both are design choices (what the hero says, whether filters wrap), not layout fixes, so this is not changed here. Vision for the next attempt: hide the hero's secondary paragraph under 430 px of height only, or let the filter row scroll sideways in landscape. Each needs its own check (landscape-check exit 0 at 740 by 360) and a copy review.
+- The landscape finding stays open. Set 433 items 2 to 5 (standing checks) are run on the unchanged layout.
+- Next: items 2 to 5 of set 433.
