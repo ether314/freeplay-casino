@@ -29903,3 +29903,29 @@ Queue, each with its files and check:
   4. `sweep` of odds-row gaps (8 px minimum) across 186 routes after item 2. Check: 0 rows under 8 px.
   5. `audit.cjs --ids threecard,threecardboost,tripleheads --widths 390` exit 0.
 - Next: item 1 (measure one-word pill lines at 320).
+
+## Two-hundred-and-eighty-seventh set (2026-12-04): odds-pill widow measure; one fix tried and reverted
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, measure at 320x568 on all 186 routes with an odds row (`pillwidow` script in the scratchpad): 3 pills end their last line on one token: wildtriple and wildtripleboost, "Three crowns · 720:1" (2 lines, last "720:1", both routes) and "Three cherries · 17.94:1" (wildtripleboost). Other routes clean.
+- Item 2, attempt 1: `text-wrap: pretty` on `body .ck-pays > .ck-pay`. Re-measured: the same 3 pills. Reverted; not shipped.
+- Blocked (kind 1, tried twice if the next attempt fails): the value sits in the same text run as the name, so the browser's wrap chooses the break. Tried: text-wrap pretty (no change). Next try: a nowrap value needs about 165 px and the pill column is about 140 px at 320, so the value would overflow; a markup change (wrap "720:1" in a nowrap span) is the games lane's copy and needs a cross-lane line. Decision: attempt 2 is the cross-lane markup change on the two wildtriple routes, if the check shows no overflow at 320.
+- Queue, five items, each with its check:
+  1. Attempt 2 (measure first): in the scratchpad, check the pill's width at 320 and the width of "Three crowns · 720:1" in its font. Check: the numbers are recorded here, and the decision follows from them.
+  2. If the value fits, the cross-lane markup change in the games lane's wild triple file, with a line in docs/lanes/cross-lane.md. Check: `pillwidow` prints 0 pills.
+  3. Screenshot review of wildtriple at 320x568 (2x). Check: screenshot and record.
+  4. `audit.cjs --ids wildtriple,wildtripleboost --widths 320` exit 0.
+  5. `sweep` of odds-row gaps (8 px minimum) across 186 routes. Check: 0 rows under 8 px.
+- Next: item 1 of this set (measure the pill width against its text at 320).
+
+## Two-hundred-and-eighty-eighth set (2026-12-04): odds-pill widow decision
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, measure (320, 360, 390 px, wildtriple): the pill's inner width at 320 px is 116 px; "Three crowns · 720:1" needs about 138 px on one line (measured at 390 px, where it fits on one line). It cannot stay on one line at 320 without overflow, and shrinking the padding or the font (12 px) still does not fit.
+- Decision (kind 2): keep the balanced wrap, so the odds sit on their own line and read clearly. Rejected: (a) nowrap, which overflows; (b) text-wrap pretty, tried and reverted (no change); (c) a non-breaking space before the value in the pill text, which would give "Three crowns" / "· 720:1" but is the games lane's copy, so it goes to the games lane as a request rather than a ui change. Recorded in docs/lanes/cross-lane.md.
+- The item is closed as a decision, not parked.
+- Queue, five items, each with its check:
+  1. Screenshot review of wildtriple at 320x568 (2x) with the balanced wrap. Check: screenshot and record.
+  2. `audit.cjs --ids wildtriple,wildtripleboost --widths 320` exit 0.
+  3. `sweep` of odds-row gaps (8 px minimum) across 186 routes. Check: 0 rows under 8 px.
+  4. `text-widows.cjs --widths 390` exit 0 (checks the pill change did not add widows elsewhere).
+  5. Vision: a lobby tile measure at 320 px (tile title and return line), the lobby's next visible candidate. Check: a measured list written here before any change.
+- Next: queue item 1 (wildtriple screenshot at 320).
