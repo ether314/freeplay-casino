@@ -25437,3 +25437,23 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Game "Your numbers" dialog's Close button at 390 px: focus outline visible on Tab. Check: Tab to it inside the dialog, read the outline.
   5. Lobby first screen at 1280 px: the tile grid stays three columns and the search field spans the grid width. Check: `audit --ids lobby --widths 1280` clean and the field width matches the grid.
 - Next: the fifty-fourth set, Vision item 1 (lobby tile focus outline on Tab at 390 px).
+
+## Fifty-fourth set (2026-12-04): Vision item 1 checked (lobby tile focus outline at 390 px)
+- Tab from the lobby's top: the first `.tile` takes focus with `:focus-visible` and a solid 3 px white outline, rgb(255, 255, 255). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-fifth set, Vision item 2 (the lobby crown's tap size at 320 px, if it links anywhere).
+
+## Fifty-fifth set (2026-12-04): Vision item 2 checked (lobby crown at 320 px)
+- The crown is the header's `.brand` link to `#/`: 44 by 44 px at 320 by 568. The sound, sound-panel and "Your numbers" controls are also 44 px tall. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-sixth set, Vision item 3 (filter pill contrast at 390 px, `contrast --ids lobby --widths 390`, background run with one pid wait).
+
+## Fifty-sixth set (2026-12-04): Vision item 3 checked (lobby filter pills contrast at 390 px)
+- `audit.cjs contrast --ids lobby --widths 390`: `CONTRAST: clean (1 screens at 390 px)`, exit 0. The filter pills are on the lobby, so they are covered. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-seventh set, Vision item 4 (the "Your numbers" Close outline at 390 px on Tab).
+
+## Fifty-seventh set (2026-12-04): Vision item 4 checked ("Your numbers" Close outline at 390 px)
+- Tab inside the "Your numbers" dialog on dice, 390 by 844: the Close button takes focus with `:focus-visible` and a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-eighth set, Vision item 5 (lobby first screen at 1280 px: three columns, search field spans the grid; `audit --ids lobby --widths 1280` clean).

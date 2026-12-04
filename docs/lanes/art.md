@@ -9724,7 +9724,15 @@ Queue, three-hundred-and-ninety-fourth (2026-12-04)
 2. Paytable icons of the other games at 412 by 915 and 2.625 dppx: the games with their own Paytable icon code (`gem3d`, `gemhd`, `vaultrush`, `vaultboost`) have not been swept at 2.625. Run `SIZES=412x915@2.625 IDS=gem3d,gemhd,vaultrush,vaultboost CLICK=1 node tools/playtest/paytable-sweep.cjs` in the foreground, timeout 580 s. Check: every icon at or above 39 dB; a miss is fixed as the slot Paytable was (a games-lane `sizes` change, cross-lane) or parked with its measured cause.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 393 item 4, at `b1649a8b`; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 394 item 1.
+Queue, three-hundred-and-ninety-fourth, results (2026-12-04)
+1. The full default band set, 18 sizes, WebGL on, as one background run of `tools/playtest/art-bands.sh` with one wait for its exit (pid 11249, about 80 minutes): DONE. The last line is `ART BANDS: every part at or above 39 dB` and the run exited 0. Its 54 result lines are 18 sizes times 3 parts (Paytable, lobby, sins), and the set includes the two phone classes from item 1 (412 by 915 at 2.625 and 360 by 800 at 3). No copy read under 39 dB, so there is no fix and nothing is parked. Scratchpad: `q394-bands-default.txt`.
+
+Queue, three-hundred-and-ninety-fifth (2026-12-04)
+1. Band check at the 430 by 932 class (DPR 3), which the default set does not cover (its sprite ratio was checked in queue 393 item 3, not its copies' PSNR): `SIZES=430x932@3 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any copy under 39 dB is recorded here and fixed or parked with its cause.
+2. Band check at the centre diamond's open range, 2.2 to 2.3 dppx, where the lobby draws the 288 copy at about 1:1. It was not measured directly; the lobby at 1024 by 768 at 2.25 passed all seven icons. Run `SIZES=1280x800@2.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at a landscape tablet at 2x, 1180 by 820 (the iPad Air class held sideways). The default set has portrait 768 by 1024 at 2x and no 2x landscape tablet. Run `SIZES=1180x820@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Next: queue 394 item 2.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9956,3 +9964,13 @@ Queue, three-hundred-and-fifty-third (2026-12-04)
 1. Band check at 360 by 800, DPR 2 (the 2x phone of the 360 class; the lobby should draw real copies here): `SIZES=360x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; the lobby's raster count and whether they are copies or masters (run the lobby part with `SCROLL=1 SELECTOR=img.sym3d` and read the file names) are named here.
 2. Band check at 412 by 915, DPR 2: `SIZES=412x915@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1600 by 900, DPR 1.25 with the sins part only, after the other session's changes: `SIZES=1600x900@1.25 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.
+
+Queue, three-hundred-and-fifty-third, results (2026-12-04)
+1. Band check at 360 by 800, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 5 copies). The lobby draws REAL copies here: crown-256 at 213 and 232 px (46.5 and 43.9 dB), seven-256 at 213 px (50.8), coin-288 at 218 px (50.7), diamond-288 at 256 px (44.5). The lowest is crown-256 at 232 px, 43.9 dB.
+2. Band check at 412 by 915, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 13 copies).
+3. Sins part at 1600 by 900, DPR 1.25 (`ONLY=sins`): DONE, every copy at or above 39 dB (27 copies drawn).
+
+Queue, three-hundred-and-fifty-fourth (2026-12-04)
+1. Band check at 1366 by 768, DPR 2.5 (an unusual Windows 250 percent class): `SIZES=1366x768@2.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; name any part under the bar, and if the lobby draws masters, say so.
+2. Band check at 390 by 844, DPR 2 (the standard phone at 2x): `SIZES=390x844@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 2560 by 1440, DPR 1.75: `SIZES=2560x1440@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
