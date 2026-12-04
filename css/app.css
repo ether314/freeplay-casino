@@ -1078,6 +1078,12 @@ body label:has(> input.arcade-unplayed) { min-height: 44px; display: inline-flex
 body label:has(> input[type='checkbox']) { min-height: 44px; }
 body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex; align-items: center; gap: 8px; }
 
+/* UI-L243-2: a keyboard focus that scrolls into view stops above the sticky bet dock, not under it (the focused "12" was cut
+   in half at 390 by 844). The padding is the dock's height plus its margin; games whose dock is not sticky do not get it. */
+@media (max-width: 560px) {
+  html:has(.game.roulette .bj-panel, .game.keno .bj-panel, .game.crash .bj-panel, .game.mines .bj-panel, .game.sicbo .bj-panel, .game.pickthree .bj-panel) { scroll-padding-bottom: 236px; }
+}
+
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
   /* UI-L165-1: Spin joins Clear and Repeat last on one row, so the pinned panel is about 58 px shorter and clears the wheel's rim at 390 by 844 */
