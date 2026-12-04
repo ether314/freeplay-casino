@@ -216,6 +216,10 @@ On a desktop window at least 901 px wide and 901 px high with a screen density f
 
 On a 1x sideways phone from 701 to 900 px wide (844 by 390, for example), the reel's symbols now draw from their 160 px copies at 1.15 times the box, reading 43 to 48 dB. The diamond there drew a 144 px copy at 38.8 dB, under the bar, and now reads 42.9 dB. The seven gem moved from its 144 copy (40.5 dB) to its 192 copy (43.7 dB). The reel downloads less on those phones. Layout does not change.
 
+## Art lane: the reel symbols on 1x tablets draw from their 144 px copies
+
+On a 1x tablet from 601 to 900 px wide and 501 px tall and up, the six sharp reel symbols now draw from their 144 px copies, not the 128 px copies, which read 39 to 43 dB at the 125 px box. The 144 copies read 43 to 47 dB there, at 1.15 times the box. Layout does not change.
+
 ## Art lane: the SPIN pill and sheen are sized for 1x tablets and sideways phones
 
 On a 1x tablet or a sideways phone (601 to 900 px wide, density 1.09 or less), the SPIN sheen, base and Boost, now draws from a 64 px copy. The 128 px copy drew it at 2.21 times its box on a 1x tablet, and the 96 px copy at 1.65 times on a sideways phone. The 64 copies read about 50 dB at that box. The base SPIN pill on a 1x tablet also draws its 128 px copy, which reads 41.1 dB at that box, where the 192 copy read 39.9 dB at 1.39 times. Layout does not change.
