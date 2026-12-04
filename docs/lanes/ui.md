@@ -33096,6 +33096,20 @@ Queue, each with its files and check:
   4. If the block is features-owned (the progress card), record it in `docs/lanes/cross-lane.md` as a request, with the measured height and the target, and move on. Check: the request line is in cross-lane.md.
   5. Standing: `return-text.cjs --lobby` and `name-check.cjs` after any change. Check: both exit 0.
 - Next: item 1 of set 464 (measure the blocks above the phone lobby's first tile).
+  - Item 3 (dice at 320 by 568): `landscape-check.cjs --viewports 320x568 --ids dice` exits 1 on the recorded height limit only: the Roll button ends at 849 px on a 568 px viewport (below the viewport, so reached by scroll); sideways scroll 0; the dialogs' Close is reachable. My written check said "exit 0", which was wrong for a short phone: recorded as a height limit, not a fix (the button is below the fold by design at this height, as the tool's note says).
+  - Item 4 (561 px readout unchanged): the set 462 rule stops at 560 px, so at 561 by 800 the panel keeps its 16 px margin (picture bottom 441, modes top 451, panel top 644). Pass by measurement.
+  - Item 5 (768 px dice): `audit.cjs --ids dice --widths 768`, exit 0. Pass.
+- Set 463 is complete: items 1 to 5 checked; no css or js change beyond set 462. Next: write set 464's five Vision items from the lane goal (the Vision list is empty now).
+
+## Four-hundred-and-sixty-fifth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Dice's Roll and Roll under/over buttons keep 44 px tap height at 390 px after the set 462 change. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` reports no control under 44 px.
+  2. Roulette's Spin and bet-line buttons keep 44 px tap height at 390 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` reports no control under 44 px.
+  3. Mines' Start is at 844 px at 390 by 844 (the fold edge). Check: a probe that records the Start bottom at 390 by 844; if it is 844 or lower, one phone rule in `css/app.css` for `body .game.mines .bj-panel` gap, and the same probe at 836 px or higher.
+  4. The set 462 margin rule is scoped to `.game.dice` only. Check: `node tools/ui/fold-check.cjs` shows no other game changed (the same lines as before set 462).
+  5. Standing: the lobby's contrast audit with `AUDIT_MEDIA_CONTRAST=more` at 320 px. Check: `AUDIT_MEDIA_CONTRAST=more node tools/ui/audit.cjs contrast --ids lobby` exit 0 (set 460 item 5 ran it at 390 and 1280).
+- Next: set 464 item 1 (dice tap sizes at 390 px).
 
 ## Four-hundred-and-sixty-seventh set (2026-12-04): closes set 464 with a decision and a cross-lane request; queues set 465
 - Usage: weekly figure: not visible; five-hour figure: not visible.
