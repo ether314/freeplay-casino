@@ -23734,3 +23734,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the bet line sits inside the game `main` (so it is in the landmark). Check: `.bet-line` closest `main` is non-null on roulette.
 5. Lobby: no `div` with `role=button` (use real buttons). Check: count `[role="button"]` on the lobby and game screens; each must be a real button or have keyboard handling.
 - Next: UI-W418-5 (role=button audit).
+
+## UI-W418 results (2026-12-04)
+- 1. Lobby header controls: brand, sound and sound-more buttons, and the search inputs (header chrome only, no tiles). Pass.
+- 2. Game header controls: 4 (back link and sound controls, all chrome). Pass.
+- 3. `role="button"` on lobby or game screens: none. Pass.
+- 4. Hero: a `section` with no accessible name, so it is not a named region. Minor; recorded, not changed (a region name would need copy the owner has not chosen).
+- 5. Bet line on roulette: inside `main`. Pass.
+
+## Section UI-W419: five more Vision items, each with its check
+1. Lobby: the sound toggle's name changes with its state ("Mute" or "Unmute"). Check: probe the sound button's aria-label before and after a click.
+2. Game screens: the bet chips' group ("Bet chips") is the only group label on roulette besides the tile grid. Check: count `role=group` labels on roulette.
+3. Lobby: the header search input has a name (UI-W407-5 holds). Check: `input.game-search` aria-label is "Search games".
+4. Game screens: the Paytable dialog's close button is inside the dialog (not the header). Check: the close button's closest `dialog` is the Paytable.
+5. Lobby: the lobby's `main` has an accessible name or is the only main. Check: one `main` (UI-W416-3 holds).
+- Next: UI-W419-1 (sound toggle name changes with state).
