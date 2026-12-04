@@ -31408,3 +31408,10 @@ Queue, each with its files and check:
 - Vision 147: the mines grid cells meet the 44 px tap floor at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids mines,minesboost` exits 0.
 - Vision 148: every game's back link sits above the fold at 390 by 844. Check: `.game-head a.back` top is under 844 px on all game routes (a Playwright loop over `list`).
 - Next: Vision 144 (roulette dock height).
+
+## Three-hundred-and-ninety-fifth set (2026-12-04): audit clean on the merged main; roulette wheel fits at 320 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` on the merged main: exit 0, "AUDIT: clean (4 game screens and the lobby)". Pass.
+- Item 3, the roulette wheel at 320 by 568 px: 288 by 288 px, from x 16 to 304 (inside the gutter); page sideways overflow 0 px. Pass; no change. (The first probe matched a full-viewport canvas; the wheel is the largest `[class*=wheel]` element.)
+- Items 1, 4 and 5: item 1 no features reply; item 4 (dice bet-bar tap sizes at 320) and item 5 (lobby placeholder clip at 320) carried.
+- Next: item 4 (the dice bet-bar buttons at 320 px).
