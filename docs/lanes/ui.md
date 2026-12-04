@@ -32116,3 +32116,12 @@ Queue, each with its files and check:
 - Not yet measured: which element holds the 10 px (a bet-line or chip-row padding in the mines panel, or the message line). The next attempt needs a probe that lists each child's top and bottom in `.game.mines` at 390 by 844, before any change.
 - Blocked (UI lane): the mines Start at 390 by 844 stays 10 px below the fold until that probe is run. Items 2 to 5 of set 427 depend on item 1 and are parked with it.
 - Next: set 428. Five items: (1) the probe above, (2) mines Start 390 by 844 fix from the probe, (3) picture-gap and tap checks on mines after (2), (4) fold-check on the merged main, (5) fold at 320 by 568 recorded, no change.
+
+## Four-hundred-and-thirtieth set (2026-12-04): set 428 item 2 shipped; mines Start above the fold at 390 by 844
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Probe (set 428 item 1): the 16 px top margin of `.bj-panel` on mines, not the grid or the screen margin, holds the 10 px (dice-modes bottom 660, panel top 676).
+- Change (set 428 item 2, css/app.css, ui-owned): `@media (max-width: 560px) and (max-height: 900px) { body .game.mines .bj-panel { margin-top: 6px; } }`, marked UI-V428-1.
+- Checks: `fold-check.cjs` exit 0, folds 0 (mines and minesboost were 854 px and are now at or above 844 px); `picture-gap.cjs --min 10 --ids mines` exit 0, 0 under 10 px; `tap-size.cjs --width 390 --ids mines` exit 0, 0 under 44 px; `audit.cjs --ids mines,minesboost` clean.
+- Set 427 item 1 (parked earlier) is now done by this change; its items 2 to 5 are checked above (2: picture gap 0; 3 and 4 by fold-check on main; 5 done by the fold check, 0 folds).
+- CHANGELOG entry under the UI lane.
+- Next: set 429. Queue (five items): (1) fold-check at 320 by 568 for mines, record the Start bottom, no change; (2) mines landscape at 844 by 390 (landscape-check --ids mines); (3) keno, dice and roulette tap sizes at 533 px; (4) keyboard audit on dice and roulette; (5) contrast audit on mines, since the bet panel moved.

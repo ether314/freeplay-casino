@@ -1,3 +1,7 @@
+## UI lane: Mines' Start sits above the phone fold
+
+On a 390 by 844 phone, Start for Mines was 10 px below the fold. The bet panel's top margin is 6 px on phones now, so Start fits. The picture gap is unchanged.
+
 ## UI lane: Top Die odds sit on their own line
 
 On a phone, the odds of Top Die's six picks started their second line with a dot on some picks and not others. The odds now sit on a line of their own, so every pick reads the same way. The pick's wording and the odds are unchanged, but the dot between them is gone.
