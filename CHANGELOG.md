@@ -1,3 +1,7 @@
+## Art lane: the Boost spin gem and the Boost crest are sharper
+
+The copper spin gem and the copper crest on the Gem Rush Boost machine were drawn from lossy copies, so their edges softened. On a desktop the spin gem reads 50 dB at 1x (was 37) and 45 dB at 2x (was 39); on a phone at 2x it reads 42 dB (was 37). The lobby's Boost crest reads 42 dB at 1x and 41 dB at 2x (was 35 and 37). A desktop at 2x downloads about 14 KB more for the spin gem, the price of the margin; the other copies are small.
+
 ## Art lane: the desktop lightbar, the spin button's sheen and the lobby crest are sharper
 
 The light bars along the top and bottom of the Gem Rush reels were drawn from a copy made for phones, so on a desktop they were stretched and soft. A desktop now draws its own copy: the bar reads 47 to 52 dB (was 34 to 38). The sheen across the spin button is re-cut to the shape it is drawn in and reads 43 to 56 dB (it was stretched from strips, and read 35 to 48 dB). The spin gem at 1x is sharper (50 dB, was 38), and the lobby crest is sharper at 1x and 2x (42 and 41 dB, was 35 and 37). The copies are small: the sheens are under 4 KB each, and the spin gem's copy is 9 KB (was 3 KB).

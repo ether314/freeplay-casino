@@ -74,11 +74,12 @@ def warm(src_path, shift, target):
 # 97 to 138 CSS px below 2.5 density, so its 560 px copy is written at 256 px (as tools/assets/machine-webp.py writes the base SPIN)
 WIDTH = {"spin-gem-boost.webp": 256}
 
-for src_name, dst_name, shift, target in JOBS:
-    out, before, after, n = warm(os.path.join(OUT_DIR, src_name), shift, target)
-    dst = os.path.join(OUT_DIR, dst_name)
-    if dst_name in WIDTH:
-        w = WIDTH[dst_name]
-        out = out.convert("RGBa").resize((w, w * out.height // out.width), Image.LANCZOS).convert("RGBA")
-    out.save(dst, "WEBP", quality=95, method=6)
-    print("wrote", os.path.normpath(dst), f"gold band hue {before:.1f} -> {after:.1f}, {n} px shifted")
+if __name__ == "__main__":  # the jobs run only as a script: importing this file for warm() writes nothing (art lane, queue 401 item 1)
+    for src_name, dst_name, shift, target in JOBS:
+        out, before, after, n = warm(os.path.join(OUT_DIR, src_name), shift, target)
+        dst = os.path.join(OUT_DIR, dst_name)
+        if dst_name in WIDTH:
+            w = WIDTH[dst_name]
+            out = out.convert("RGBa").resize((w, w * out.height // out.width), Image.LANCZOS).convert("RGBA")
+        out.save(dst, "WEBP", quality=95, method=6)
+        print("wrote", os.path.normpath(dst), f"gold band hue {before:.1f} -> {after:.1f}, {n} px shifted")
