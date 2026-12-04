@@ -848,6 +848,11 @@ body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
   body .kn-pays > .kn-pay { flex: 0 0 auto; white-space: nowrap; }
 }
 
+/* UI-V407-1: on phones the seven keno prizes sit four to a row in two rows (they were three rows at 390 px); the label wraps inside its pill. */
+@media (max-width: 480px) {
+  body .kn-pays:has(> :nth-child(7)) > * { flex: 0 0 calc(25% - 5px); white-space: normal; text-align: center; line-height: 1.2; padding: 4px 6px; }
+}
+
 body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
 
 @media (min-width: 961px) {
@@ -1299,3 +1304,5 @@ body .filter:active { transform: translateY(2px); }
 @media (prefers-contrast: more) { body .filter, body .btn-ghost, body .pill, body .game-search { border-color: var(--gold2); } body .view .pg-card { border-color: var(--gold2); } body .tile-blurb { color: #fff6e4; } }
 /* UI-V161-1: the mines multiplier is the largest number on its screen. .dice-stat strong (dice.css) sets 20 px at phone widths and ties the profit readout; this scoped rule wins. */
 body .game.mines .mn-mult { font-size: 28px; }
+/* UI-V413-1: the keno bet line sticks over the board, and its 97% background let the board's numbers show through faintly beside BET. Opaque, in the same colour. */
+body .game.keno .bj-panel > .bet-line { background-color: rgb(20, 10, 40); }

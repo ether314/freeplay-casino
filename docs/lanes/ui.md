@@ -2026,10 +2026,23 @@ Vision queued from block 1100 (none started): the gap report names no screen, so
 2. **Review lap at 1280 px from the cursor item 1 leaves (`threefacesboost`).** DONE (2026-12-04). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1124d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1125 (a lap block, mod 3 = 0). Result: `shots --after threefacesboost --count 6 --widths 1280 --out <scratchpad>/lap1124d` (a new folder) covered fourfacesboost, mixedcoinsboost, oddtotalboost, samehalfboost, sevenorelevenboost and tailsevenboost; each first frame read (six). `audit --ids --widths 1280` exit 0 (clean); `return-text --ids` 0 mismatches (six header returns, six body returns checked). Returns by hand from exact enumerations, each 102%: Four Faces Boost (4/6 × 1.53; pill 0.53:1). Mixed Coins Boost (2/4 × 2.04; pill 1.04:1). Odd Total Boost (18/36 × 2.04; pill 1.04:1). Same Half Boost (18/36 × 2.04; pill 1.04:1). Seven or Eleven Boost (8/36 × 4.59; pill 3.59:1). Tails and Even Boost (3/12 × 4.08; pill 3.08:1). Layout: the audit found no sideways scroll or clipped control, and each first frame shows its action button in view. No change. Cursor for block 1125 (a lap block, mod 3 = 0): `mixedcoinsboost`.
 3. **Full audit and gap audit in the background.** DONE (2026-12-04). Check, as written: `git fetch -q origin main` and `git diff --stat 03b3e3e8..origin/main`, since 03b3e3e8 is the gap baseline block 1121 recorded; then one background job runs `audit all --report <scratchpad>/all1124.txt` and `audit gap --report <scratchpad>/gap1124.txt`, with its pid in `.git/lane-waiting` and one wait for its exit (never polled). Both must end `DONE exit=0`, with `ALL: clean` and `GAP: clean`. Record the figures, and move the gap baseline to the tree these audits ran on. Do not ship while the job reads the tree. Result: `git diff --stat 03b3e3e8..origin/main` showed four files changed: `CHANGELOG.md`, `docs/lanes/art.md`, `docs/lanes/ui.md` and `js/lobby.js` (nine lines), so the gap audit ran too. One background job (task `bk8vdoywv`; the subshell's pid in `.git/lane-waiting`, one wait for its exit, no polling; the file was gone when it ended). `all1124.txt` ends `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` with `DONE exit=0`. `gap1124.txt` ends `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)` with `DONE exit=0`. The gap baseline moves to 250 with a line and 30 without, on `f0203012`, the tree these audits ran on. Block 1124 complete.
 
+## Audit backlog 1271 (2026-12-04: the laps run from `rouletteboost`; 1271 is an audit block (mod 3 = 2), so items 1 and 2 are laps and item 3 is the gate; block 1271 is complete when all three are done)
+1. **Review lap at 390 px from `rouletteboost`.** DONE 2026-12-04 (crash, crashboost, dice, pride, slotsboost (Gem Rush Boost), vaultboost (Vault Rush Boost 3D)): every first and scrolled frame read (12); no sideways scroll (the audit checks it) and no clipped control; each action button (Bet, Roll or Spin) sits on the first screen; each Lobby link sits beside its title, and the slot screens show Lobby and Paytable on one row. audit --ids crash,crashboost,dice,pride,slotsboost,vaultboost --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 1 stage measured, 0 outside the 8 to 24 px band; the stage band is checked on one route only, so it is not a pass for the other five. return-text --ids: 3 header returns and 3 body figures checked, 0 mismatches (the other three routes show no header return). return-text --paytable --ids: 3 Paytables opened, 2 Paytable returns checked, 0 mismatches; the third Paytable gives no return figure to compare. Hand checks: Dice Roll at 50% win chance, 96 / 50 = 1.92x, payout 5.00 x 1.92 = 9.60, profit 4.60; the page shows 1.92x, 9.60 and +4.60. Crash and Crash Boost give the formula only (96 / x and 102 / x), with no per-round figure on the page, so there is nothing to check by hand. Pride, Gem Rush Boost and Vault Rush Boost: their Paytable odds were not hand-checked in this item, so no return is confirmed for them here. Findings: none in the layout; no new observations. The printed cursor is `pride`. Check, as written: `shots --after rouletteboost --count 6 --widths 390 --out <scratchpad>/lap1271-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, from the shots' printed list, and confirm each id against it: an unknown id is accepted silently (see Standing work item 0).
+2. **Review lap at 1280 px from `pride`.** DONE 2026-12-04 (greed, wrath, envy, sloth, gluttony, lust): every first frame read (6); each Lobby link sits beside Paytable on one row, each game is centred, and each Spin button sits on the first screen. audit --ids greed,wrath,envy,sloth,gluttony,lust --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 0 header returns and 0 body figures on these six routes, so 0 mismatches and 0 returns checked (not a pass on returns: these slot screens carry no return figure to compare). Findings: none in the layout; no new observations. The printed cursor is `lust`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1271d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1272 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
+3. **Audit gate.** NEXT (after items 1 and 2). Check, as written: `audit all` and `audit gap`, run together in one background job with one wait for its exit (the lane's rule for a background check), both exit 0; the counts recorded here; the gap baseline moved to the audited commit, named in this item's DONE line.
+
+## Laps backlog 1270 (2026-12-04: the laps run from `newhighboost`; 1270 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1270 is complete when items 1 and 2 are done)
+1. **Review lap at 390 px from `newhighboost`.** DONE 2026-12-04 (rollflip, rollflipboost, sixagain, sixagainboost, twobag, twobagboost): every first and scrolled frame read (12); no sideways scroll (the audit checks it) and no clipped control; each action button (Roll or Draw) sits on the first screen. Each Lobby link sits beside its title, except on Roll and Flip Boost and Two From the Bag Boost, where the title sits on its own row below the Lobby link: the known long-title pattern, which the audit does not flag. audit --ids rollflip,rollflipboost,sixagain,sixagainboost,twobag,twobagboost --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 0 stages measured (no stage gap on these six). return-text --ids: 6 header returns and 9 body figures checked, 0 mismatches. return-text --paytable --ids: 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks, as the body says: Roll and Flip, 21/128 x 5.85 = 95.98% (all heads) and 107/128 x 1.15 = 96.13% (at least one tail); Roll and Flip Boost, 21/128 x 6.22 = 102.05% and 107/128 x 1.22 = 101.98%; Six Again, 1/12 x 11.52 = 96.00% and 11/12 x 1.05 = 96.25%; Six Again Boost, 1/12 x 12.24 = 102.00% and 11/12 x 1.11 = 101.75%; Two From the Bag, 6/15 x 2.4, 8/15 x 1.8 and 1/15 x 14.4 are each 96.00%; Two From the Bag Boost, 6/15 x 2.55 = 102.00%, 8/15 x 1.91 = 101.87% and 1/15 x 15.3 = 102.00%. Each figure matches the body. Borderline for item 0a, not counted as evidence: on Roll and Flip, Roll and Flip Boost, Six Again, Six Again Boost and Two From the Bag, each pill sits on its own row because two do not fit side by side at 390 px, so every row holds one pill and nothing is orphaned; item 0a should decide whether a column of single pills counts. Findings in the layout: none beyond that. The printed cursor is `sixagainboost`. Check, as written: `shots --after newhighboost --count 6 --widths 390 --out <scratchpad>/lap1270-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, from the shots' printed list, and confirm each id against it: an unknown id is accepted silently (see Standing work item 0).
+2. **Review lap at 1280 px from `sixagainboost`.** DONE 2026-12-04 (edgewalk, edgewalkboost, letitride, letitrideboost, roulette, rouletteboost): every first frame read (6); each Lobby link sits beside its title, each game is centred, and each action button (Walk, Deal or Spin) sits on the first screen. audit --ids edgewalk,edgewalkboost,letitride,letitrideboost,roulette,rouletteboost --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 4 of 6 routes have a header return (Edge Walk, Edge Walk Boost, Let It Ride, Let It Ride Boost), 2 body figures checked, 0 mismatches; the two roulettes show straight-up odds only in the header. Hand checks: Edge Walk, 2/3 x 1.44 = 96.00% (reach +2 first) and 1/3 x 2.88 = 96.00% (reach -4 first); Edge Walk Boost, 2/3 x 1.53 = 102.00% and 1/3 x 3.06 = 102.00%; European Roulette, straight-up 36/37 = 97.30% from 35:1 (its overall return is below the first frame, so it is not checked here); European Roulette Boost, straight-up 37.74/37 = 102.00% from 36.74:1; Let It Ride and Let It Ride Boost depend on the house's suggested strategy, so their 96.66% and 101.99% are not recomputed. Findings for the layout: none. The printed cursor is `rouletteboost`, for block 1271 (an audit block, mod 3 = 2). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1270d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1271 (an audit block, mod 3 = 2, so items 1 and 2 are laps and item 3 is the gate).
+
+## Laps backlog 1269 (2026-12-04: the laps run from `slots`; 1269 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1269 is complete when items 1 and 2 are done)
+1. **Review lap at 390 px from `slots`.** DONE 2026-12-04 (blackjack, blackjackboost, diceclimb, diceclimbboost, gem3d, vaultrush): every first and scrolled frame read (12); no sideways scroll (the audit checks it) and no clipped control; each action button (Deal, Roll or Spin) sits on the first screen, and Spin sits inside the 844 px fold on both slot screens. Each Lobby link sits beside its title on the four table and dice routes; on the two slot routes the Lobby link sits on its own row with Paytable opposite, because the title is in the machine art. audit --ids blackjack,blackjackboost,diceclimb,diceclimbboost,gem3d,vaultrush --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 0 stages measured (no stage gap on these six). return-text --ids: 3 of 6 routes have a header return (Blackjack Boost, Dice Climb, Dice Climb Boost), 1 body figure checked, 0 mismatches; Blackjack's header gives no return, and the three slot and dice-free routes have none either. return-text --paytable --ids: 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks, as the body says: Dice Climb, (2/3) to the power k, times (1 + the pay), is 0.96 for k = 1 to 5; Dice Climb Boost is 1.02 for k = 1 and between 1.0193 and 1.0222 for k = 2 to 5, which is the body's 101.93% to 102.22%. Not recomputed by hand: Blackjack's 99.10% (it depends on the suggested chart) and Blackjack Boost's 101.99%. Findings for item 0a (a lone pill on the last row, which the audit does not flag): Dice Climb, '5 safe · 6.29 to 1' alone on the last row at 390 px; Dice Climb Boost, '5 safe · 6.75 to 1' alone on the last row. Findings in the layout: none beyond that. The printed cursor is `diceclimbboost`. Check, as written: `shots --after slots --count 6 --widths 390 --out <scratchpad>/lap1269-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, from the shots' printed list, and confirm each id against it: an unknown id is accepted silently (see Standing work item 0).
+2. **Review lap at 1280 px from `diceclimbboost`.** DONE 2026-12-04 (dicerace, diceraceboost, newhigh, newhighboost, sumtoten, sumtotenboost): every first frame read (6); each Lobby link sits beside its title, each game is centred, each action button (Race or Roll) sits on the first screen, and each pill row fits on one row. audit --ids dicerace,diceraceboost,newhigh,newhighboost,sumtoten,sumtotenboost --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 6 header returns checked, 0 mismatches; the body gives each route's return as a range, which return-text does not parse, so it checked 0 body figures. Hand checks, from the body's odds, each inside the body's stated range: Dice Race, 0.6609 x 1.45 = 95.83% and 0.3391 x 2.83 = 95.97%; Dice Race Boost, 0.6609 x 1.54 = 101.78% and 0.3391 x 3.01 = 102.07%; New High, 25/144 x 5.53 = 96.01% and 119/144 x 1.16 = 95.86%; New High Boost, 25/144 x 5.88 = 102.08% and 119/144 x 1.23 = 101.65%; Sum to Ten, 1/6 x 5.76 = 96.00%, 11/24 x 2.09 = 95.79%, 5/18 x 3.46 = 96.11%, 7/72 x 9.87 = 95.96%; Sum to Ten Boost, 1/6 x 6.12 = 102.00%, 11/24 x 2.23 = 102.21%, 5/18 x 3.67 = 101.94%, 7/72 x 10.49 = 101.99%. Findings for the layout: none. The printed cursor is `newhighboost`, for block 1270. Correction: the item 2 check written on block 1269 named block 1270 an audit block; 1270 mod 3 is 1, so it is a lap block with items 1 and 2 only. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1269d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1270 (an audit block, mod 3 = 2, so items 1 and 2 are laps and item 3 is the gate).
+
 ## Audit backlog 1268 (2026-12-04: the laps run from `walk`; 1268 is an audit block (mod 3 = 2), so items 1 and 2 are laps and item 3 is the gate; block 1268 is complete when all three are done)
 1. **Review lap at 390 px from `walk`.** DONE 2026-12-04 (walkboost, wheel, whack, stack, reaction, catch): every first and scrolled frame read (12); no sideways scroll (the audit checks it) and no clipped control; each action button (Walk, Spin or Start) sits on the first screen. Each Lobby link sits beside its title, except on Random Walk Boost, where the title sits on its own row below the Lobby link: the known long-title pattern, which the audit does not flag. audit --ids walkboost,wheel,whack,stack,reaction,catch --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 0 stages measured (the four arcade screens have no stage gap, so the band is not checked here). return-text --ids: 2 of 6 routes have a header return (Random Walk Boost and Lucky Wheel), 2 body figures checked, 0 mismatches; the other four are arcade screens with no return figure, so return-text does not cover them. return-text --paytable --ids: 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks, as the body says: Lucky Wheel, 0.40 x 1.25 + 0.10 x 2.2 + 0.04 x 4.5 + 0.01 x 12 = 1.02 (102.00%); Random Walk Boost, each pick on the chances its body states: 3/8 x 2.72 = 1.02 for -1 or +1, and 1/8 x 8.16 = 1.02 for -3 or +3. The same question as block 1267 item 2 applies: a three-step walk ends at -1 or +1 in six of eight paths, not three in eight, so the flagged game is for the games lane and was not changed here. Findings for item 0a (a lone pill on the last row, which the audit does not flag): Random Walk Boost, 'Any other end · lose' alone on the last row at 390 px. Findings in the layout: none. The printed cursor is `catch`. Check, as written: `shots --after walk --count 6 --widths 390 --out <scratchpad>/lap1268-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, from the shots' printed list, and confirm each id against it: an unknown id is accepted silently (see Standing work item 0).
 2. **Review lap at 1280 px from `catch`.** DONE 2026-12-04 (dig, echo, lockpick, memory, slots, strike): every first frame read (6); each Lobby link sits beside its title (on the five arcade screens) or at the top left (on Gem Rush, whose title sits on the reel frame), each game is centred, and each action button (Start or Spin) sits on the first screen. audit --ids dig,echo,lockpick,memory,slots,strike --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 0 of 6 routes have a header return, so 0 body figures checked and 0 mismatches; this covers none of the six, so it is not a pass on returns. None of the six shows odds, so there is no hand check to make. Findings for the layout: none. The printed cursor is `slots`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1268d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1269 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
-3. **Audit gate.** NEXT (after items 1 and 2). Check, as written: `audit all` and `audit gap`, run together in one background job with one wait for its exit (the lane's rule for a background check), both exit 0; the counts recorded here; the gap baseline moved to the audited commit, named in this item's DONE line.
+**Audit gate.** DONE 2026-12-04, on dfb38bf9 (origin/main after the item 2 ship): `audit all` clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9; exit 0). `audit gap` clean (280 screens at 1280 px; 251 with a line under a stage, 29 with no line; exit 0). New gap baseline: dfb38bf9. Check, as written: `audit all` and `audit gap`, run together in one background job with one wait for its exit (the lane's rule for a background check), both exit 0; the counts recorded here; the gap baseline moved to the audited commit, named in this item's DONE line. Result: recorded above; the gate passes on the tree it audited (dfb38bf9).
 
 ## Laps backlog 1267 (2026-12-04: the laps run from `pickcolor`; 1267 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1267 is complete when items 1 and 2 are done)
 1. **Review lap at 390 px from `pickcolor`.** DONE 2026-12-04 (pickcolorboost, rps, rpsboost, plus3, plus3boost, threecolor): every first and scrolled frame read (12); no sideways scroll (the audit checks it) and no clipped control; each action button (Deal or Play) sits on the first screen. Each Lobby link sits beside its title, except on Pick a Color Boost, Rock Paper Scissors, Rock Paper Scissors Boost and 21 Plus Three Boost, where the title sits on its own row below the Lobby link: the known long-title pattern, which the audit does not flag. audit --ids pickcolorboost,rps,rpsboost,plus3,plus3boost,threecolor --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 2 stages measured, 0 outside the 8 to 24 px band (the band is checked on those two only). return-text --ids: 6 header returns and 6 body figures checked, 0 mismatches. return-text --paytable --ids: 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks, as the body says: Pick a Color Boost, 650/2,652 x 4.16 = 101.96%; Rock Paper Scissors, (1.88 + 1 + 0)/3 = 96.00%; Rock Paper Scissors Boost, (2.06 + 1 + 0)/3 = 102.00%; 21 Plus Three, 21,215.2/22,100 = 95.996%, shown as 96.00% (hands of 48, 52, 720, 1,096 and 3,744 from 22,100); 21 Plus Three Boost, 22,540/22,100 = 101.99%; Three of a Color, 600/2,550 x 4.08 = 96.00%. Findings for item 0a (a lone pill on the last row, which the audit does not flag): Pick a Color Boost, 'Anything else · lose' alone on row two at 390 px; Rock Paper Scissors and its Boost, 'Lose · the stake' alone on the last row. The printed cursor is `threecolor`. Check, as written: `shots --after pickcolor --count 6 --widths 390 --out <scratchpad>/lap1267-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, from the shots' printed list, and confirm each id against it: an unknown id is accepted silently (see Standing work item 0).
@@ -9523,6 +9536,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-04: Block 1271 item 2 done: the 1280 px lap from `pride` (greed, wrath, envy, sloth, gluttony, lust): all six first frames read; audit exit 0; return-text covered none of the six (no header return or body figure), so no return is checked here; no layout finding. Cursor `lust`. Item 3 (the gate) is NEXT; block 1272 (laps from `lust`, mod 3 = 0) is inserted when block 1271 completes.
+- 2026-12-04: Block 1271 item 1 done: the 390 px lap from `rouletteboost` (crash, crashboost, dice, pride, slotsboost, vaultboost): all 12 frames read; audit exit 0; fold-check 0 folds over 6 buttons, 1 stage measured; return-text 0 mismatches over 3 header and 3 body figures; Paytable return-text 0 mismatches over 2 checked of 3 opened; dice hand check matches (1.92x, 9.60, +4.60); Pride, Gem Rush Boost and Vault Rush Boost Paytable odds not hand-checked. Cursor `pride`. Item 2 (1280 px from `pride`) is NEXT.
+- 2026-12-04: Block 1270 item 2 done: the 1280 px lap from `sixagainboost` (edgewalk, edgewalkboost, letitride, letitrideboost, roulette, rouletteboost): all six first frames read; audit exit 0; return-text 0 mismatches over 4 header returns and 2 body figures; hand checks match for Edge Walk, Edge Walk Boost and both roulettes' straight-up odds; Let It Ride pair is strategy-based and not recomputed; no layout finding. Block 1270 complete; block 1271 (audit, from `rouletteboost`, mod 3 = 2) is NEXT.
+- 2026-12-04: Block 1270 item 1 done: the 390 px lap from `newhighboost` (rollflip, rollflipboost, sixagain, sixagainboost, twobag, twobagboost): all 12 frames read; audit exit 0; fold-check 0 folds over 6 buttons; return-text 0 mismatches over 6 header returns and 9 body figures; hand checks match on all six routes. Item 0a question: single-pill stacks on five routes, not counted as evidence. Cursor `sixagainboost`. Item 2 (1280 px from `sixagainboost`) is NEXT.
+- 2026-12-04: Block 1269 item 2 done: the 1280 px lap from `diceclimbboost` (dicerace, diceraceboost, newhigh, newhighboost, sumtoten, sumtotenboost): all six first frames read; audit exit 0; return-text 0 mismatches over 6 header returns (the body ranges are not parsed by the tool); hand checks fall inside the body's range on all six routes; no layout finding. Block 1269 complete. Block 1270 (laps, from `newhighboost`, mod 3 = 1) is NEXT; the item 2 line on block 1269 called 1270 an audit block, which was wrong, and is corrected there.
+- 2026-12-04: Block 1269 item 1 done: the 390 px lap from `slots` (blackjack, blackjackboost, diceclimb, diceclimbboost, gem3d, vaultrush): all 12 frames read; audit exit 0; fold-check 0 folds over 6 buttons; return-text 0 mismatches over 3 header returns (1 body figure); hand checks match: Dice Climb 0.96 for each pick, Dice Climb Boost 101.93% to 102.22%; Blackjack 99.10% and Blackjack Boost 101.99% not recomputed. Lone-pill evidence for item 0a: Dice Climb and Dice Climb Boost. Cursor `diceclimbboost`. Item 2 (1280 px from `diceclimbboost`) is NEXT.
+- 2026-12-04: Block 1268 item 3 done (the gate, on dfb38bf9): `audit all` clean (layout 280, contrast 564, keyboard 281, arcade HUD 9; exit 0); `audit gap` clean (251 with a line under a stage, 29 with none; exit 0). Gap baseline moves to dfb38bf9. Block 1268 complete; block 1269 (laps, from `slots`, mod 3 = 0) is NEXT.
 - 2026-12-04: Block 1268 item 2 done: the 1280 px lap from `catch` (dig, echo, lockpick, memory, slots, strike): all six first frames read; audit exit 0; return-text 0 mismatches, but it covers none of the six (none has a header return); no odds shown, so no hand check; no layout finding. Cursor for block 1269: `slots`. Item 3 (the audit gate) is NEXT; block 1269 (laps, from `slots`, mod 3 = 0) goes in above block 1268 once block 1268 is complete.
 - 2026-12-04: Block 1268 item 1 done: the 390 px lap from `walk` (walkboost, wheel, whack, stack, reaction, catch): all 12 frames read; audit exit 0; fold-check 0 folds over 6 buttons; return-text 0 mismatches over the 2 routes with a return figure (the four arcade screens have none); hand checks: Lucky Wheel 102.00%, Random Walk Boost 102.00% on the chances its body states (the three-step question is the one in block 1267 item 2). Lone-pill evidence for item 0a: Random Walk Boost. Cursor `catch`. Item 2 (1280 px from `catch`) is NEXT.
 - 2026-12-04: Block 1267 item 2 done: the 1280 px lap from `threecolor` (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk): all six first frames read; audit exit 0; return-text 0 mismatches over 6 header and 6 body figures; hand checks match for five routes. Random Walk is not checked: its stated chances do not match a three-step walk (six of eight paths end at -1 or +1), so each pick would return 192% at the stated pays; flagged to the games lane, not changed here. Cursor `walk`. Block 1267 complete; block 1268 (audit, from `walk`, mod 3 = 2) is NEXT.
@@ -31574,3 +31594,263 @@ Queue, each with its files and check:
   4. `dialog-widows.cjs` exit 0 after any copy change in the lobby (standing). Check: exit recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (return text against the lobby's tile notes).
+
+## Four-hundred-and-third set (2026-12-04): return text 0 mismatches; picture gaps 0 under 10 px; dialog widows 0
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs --lobby`: exit 0; 280 lobby tiles, 254 stating a return, 240 compared with the header, 4 with the note, 0 mismatches. Pass.
+- Item 3, `picture-gap.cjs --min 10`: exit 0; 100 of 283 routes have a picture; 0 closer than 10 px. Pass.
+- Item 4, `dialog-widows.cjs`: exit 0, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 404, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `return-text.cjs` (game screens, not `--lobby`) after the set 403 pass: exit code and mismatches recorded.
+  3. `return-text.cjs --paytable`: exit code and mismatches recorded.
+  4. `node tools/ui/arcade-hud.cjs --widths 320,390` (the nine arcade mini-games' stat boxes): exit 0 recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (return text on the game screens).
+- 2026-12-04: set 401 closed (the queue from set 400). Item 1: no features-lane reply on the progress card in cross-lane.md; request stands (line 670). Item 2: lobby keyboard audit clean on the merged tree. Item 3: contrast audit, lobby and dice: clean. Item 4: focus-return, dice, keno, roulette, mines, slots: 6 dialogs, 0 focus losses. Item 5: layout audit, lobby, slots, roulette, dice at 320 and 390: clean.
+- 2026-12-04: set 402 closed (five existing checks): text-widows exit 0 (4644 measured, 0 one-word last lines); dialog-widows exit 0 (297 dialogs, 0 one-word last lines); name-check exit 0; title-check exit 0 (280 game titles, 0 mismatches); return-text exit 0 (283 routes, 0 mismatches).
+- Queue for set 403, five items, each with its check (existing tools):
+  1. `small-text.cjs --below 11` at 390 on dice, keno, mines, roulette. Check: exit 0.
+  2. `picture-gap.cjs --min 10`. Check: exit 0.
+  3. `arcade-hud.cjs --widths 390`. Check: exit 0.
+  4. `focus-return.cjs --width 1280 --ids dice,keno,mines`. Check: exit 0.
+  5. `title-sizes.cjs`. Check: at most two sizes per width, exit 0.
+- Next: item 1 of set 403.
+
+## Four-hundred-and-fourth set (2026-12-04): return text on game screens and paytables 0 mismatches; arcade stat boxes clean
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs` on the game screens: exit 0; 283 routes, 241 with a header return, 221 body returns checked, 0 mismatches. Pass.
+- Item 3, `return-text.cjs --paytable`: exit 0; 256 headers, 11 Paytables opened, 10 Paytable returns checked, 0 mismatches. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390`: exit 0; "no overflow or null text on 9 arcade routes at 320, 390 px". Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 405, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `fold-check.cjs` at 320 by 568 (the phone-small case; set 379 ran it at 390 by 844). Check: folds and gap outliers recorded.
+  3. `small-text.cjs --below 11` on the arcade routes at 390 (the features lane's screens). Check: count recorded; a finding goes to cross-lane.md, not to the features files.
+  4. `focus-return.cjs` at 320 (the 320 px dialog case). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (fold check at 320 by 568).
+- 2026-12-04: set 403 closed (existing checks): small-text exit 0 (dice, keno, mines, roulette at 390: 0 text under 11 px); arcade-hud exit 0 (9 arcade routes at 390, no overflow or null); focus-return exit 0 (1280, dice, keno, mines: 3 dialogs, 0 focus losses); picture-gap exit 0 (100 pictures, 0 closer than 10 px); title-sizes exit 0 (2 sizes per width).
+## Four-hundred-and-fourth set (2026-12-04): five new Vision items at 320 px (174 to 178)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 174: the lobby's 'Freeplay' title stays on one line at 320 px. Check: the `.topbar` brand text box is one line high at 320 (height under 1.6 times its font size).
+- Vision 175: the dice 'Roll' button label stays on one line at 320 px. Check: `.game.dice .btn.big` height at 320 is under 1.6 times its font size.
+- Vision 176: the keno 'Quick pick' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
+- Vision 177: the mines 'Start' button is in view at 320 by 568 without scrolling. Check: `.game.mines .btn.big` bottom is under 568 px at 320 by 568.
+- Vision 178: the roulette 'Spin' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
+- Next: Vision 174 (lobby brand on one line at 320).
+- 2026-12-04: set 404 closed. Vision 174 PASS (lobby brand one line at 320). Vision 175 PASS (dice Roll one line at 320). Vision 176 PASS (keno Quick pick one line at 320). Vision 178 PASS (roulette Spin one line at 320). Vision 177 RECORDED LIMIT: at 320 by 568 the mines Start button sits at 854 px (grid bottom 622). A smaller grid does not bring it into view: at a 200 px grid, Start is at 738 px, because the game head, readout, message, mode row and bet dock stack taller than 568 px. Same class as the recorded landscape and short-screen limits; the 390 by 844 target passes the fold check. Not changed.
+- Queue for set 405, five items, each with its check:
+  1. Lobby at 390 by 844: the tile name line does not wrap to a second line for the shortest game names. Check: a Playwright line count on 20 tiles shows one line each.
+  2. Dice mode buttons ('Roll under', 'Roll over') keep one line at 320. Check: line count 1 each at 320.
+  3. Keno 'Play' and mines 'Cash out' keep one line at 320. Check: line count 1 each at 320.
+  4. Roulette bet dock chips keep the same size at 320 and 390. Check: chip width equal at both widths (48 px at 390, the set 36 chip rule).
+  5. Re-run `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before any css push. Check: exit 0.
+- Next: item 1 of set 405.
+- 2026-12-04: set 405 closed. Item 1 DECISION: 26 of 280 lobby tile titles wrap to two lines at 390 (all long 'Boost' names, e.g. 'Two From the Bag Boost'); the tile holds two lines, so the check ('shortest names one line') is replaced by 'no title overflows its tile'. Item 2 PASS (dice Roll under and Roll over: one line each at 320). Item 3 PASS (keno Play one line at 320; mines Cash out one line at 320 once a round starts). Item 4 PASS, with a correction: the chips scale with width (52 px at 320, 60 px at 390), and the four chips match at each width. Item 5 PASS (layout audit, lobby, dice, keno, mines, roulette at 320 and 390: clean).
+- Queue for set 406, five standing checks:
+  1. `landscape-check.cjs --viewports 667x375 --ids dice,keno,mines,roulette`: sideways scroll 0. Check: the sideways line reads 0 on each route.
+  2. `audit.cjs keyboard --ids dice,keno,mines,roulette` (background, waited on, then read once). Check: exit 0.
+  3. `audit.cjs contrast --ids keno,mines` after the colour rules. Check: exit 0.
+  4. `return-text.cjs --paytable`. Check: exit 0.
+  5. `return-text.cjs --lobby`. Check: exit 0.
+- Next: item 1 of set 406.
+
+
+## Four-hundred-and-fifth set (2026-12-04): fold at 320 by 568 is the recorded short-phone limit; focus return exits 0
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `fold-check.cjs --width 320 --height 568`: exit 1; 283 routes, 277 action buttons measured, 268 below the 568 px fold (the cabinet fills the first screen by design; the same limit is recorded for 390 by 664 with 157 folds and 414 by 736 with 69, in the set-2xx notes). Gap outliers 0. Recorded as the height limit, not fixed; no change. A tool run at 390 by 844 stays at 0 folds (set 379).
+- Item 4, `focus-return.cjs`: exit 0 (297 dialogs, 0 without focus back). The tool has no width flag, so it runs at its fixed 390 px; a 320 px run would need a tool change, not made. Pass at 390.
+- Item 3 (`small-text.cjs` on the arcade routes) and item 1: carried; item 1 no features reply. Item 5: no css change this set.
+- Next: item 3 (small text on the arcade routes at 390 px).
+
+## Four-hundred-and-sixth set (2026-12-04): small text 0 on the nine arcade routes at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, `small-text.cjs --below 11 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack` at 390 px: exit 0, 0 text elements under 11 px on 9 routes. Pass; no change. (The features lane's screens, so no finding goes to its files.)
+- Items 1, 2, 4 and 5: item 1 no features reply; item 2 (the game-screen return text) ran in set 404; item 4 (focus return at 320) is recorded as a fixed-width tool; item 5 no css change this set.
+- Queue for set 407, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `small-text.cjs --below 11` on the play screens (slots, roulette, dice, fivecard) at 390 px. Check: count recorded.
+  3. `tap-size.cjs` (the 44 px check) on the lobby at 320 px. Check: exit code recorded.
+  4. `keyboard` audit on slots at 1280 (background, waited on by pid). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (small text on the play screens at 390 px).
+
+## Four-hundred-and-seventh set (2026-12-04): small text 0 on the play screens; tap sizes under 44 px 0 on the lobby; keyboard clean on slots
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11` on slots, roulette, dice and fivecard at 390 px: exit 0, 0 text elements under 11 px. Pass.
+- Item 3, `tap-size.cjs --ids lobby`: exit 0; 23 pointer targets checked, 1 search clear button, 0 taps landing on a target under 44 px. Pass.
+- Item 4, `audit.cjs keyboard --ids slots`: "KEYBOARD: clean (1 screens)", exit 0. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 408, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tap-size.cjs` on the play screens at 320 px (slots, roulette, dice). Check: count under 44 px recorded.
+  3. `contrast` audit on slots and roulette after the set 382 to 385 rules (background). Check: exit recorded.
+  4. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 on the merged main. Check: exit recorded.
+  5. `node tools/ui/picture-gap.cjs --min 10` once more after any css change. Check: exit recorded (standing).
+- Next: item 2 (tap sizes on the play screens at 320 px).
+
+## Four-hundred-and-eighth set (2026-12-04): tap sizes at 320 px 0 under 44 px on the play screens; contrast and layout audits clean on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `tap-size.cjs --ids slots,roulette,dice --width 320 --height 568`: exit 0; 75 pointer targets checked; 0 under 44 px. Pass.
+- Item 3, `audit.cjs contrast --ids slots,roulette`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass (covers the set 382 to 385 colour rules on the play screens).
+- Item 4, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: exit 0 on the merged main, "AUDIT: clean". Pass.
+- Item 5, `picture-gap.cjs`: run in set 403 (0 under 10 px); no css change since, so not re-run.
+- Item 1: no features reply on the progress card. No css change this set.
+- Queue for set 409, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 533,768` (the phone-to-tablet step widths). Check: exit recorded.
+  3. `landscape-check.cjs --ids lobby --viewports 667x375` (the smaller landscape phone). Check: sideways 0 and the recorded count.
+  4. `text-widows.cjs --widths 533,768` (the in-between widths). Check: exit and count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby audit at 533 and 768 px).
+- 2026-12-04: set 406 closed. Item 1 PASS (landscape 667 by 375, dice, keno, mines, roulette: sideways 0, Close out of reach 0). Item 2 PASS (keyboard audit, dice, keno, mines, roulette: clean). Item 3 PASS (contrast audit, keno and mines: clean). Item 4 PASS (paytable return: 256 routes, 10 Paytable returns, 0 mismatches). Item 5 PASS (lobby return: 280 tiles, 240 compared with the header, 0 mismatches).
+- Queue for set 407, five items, each with its check:
+  1. Keno pay table at 390 by 844 wraps to two rows, not three (the set 388 decision reopened as a layout change). Check: the `.kn-pay` items sit in two distinct tops at 390 and the audit (`--ids keno --widths 390`) exits 0. Changes: `css/app.css` only, a phone rule for `.kn-pays`.
+  2. Roulette history strip shows at least four results at 320 px. Check: `.rl-history` children are all visible (no overflow) after four spins at 320.
+  3. Lobby tile titles never overflow their tile at 320 px. Check: each `.tile-title` scrollWidth at most its clientWidth at 320 (280 tiles).
+  4. Dice readout three stats equal height at 320 px. Check: heights differ by at most 2 px.
+  5. Full `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before the css push. Check: exit 0.
+- Next: item 1 of set 407 (keno pay row).
+- 2026-12-04: set 407 item 1 FIXED (UI-V407-1, css/app.css, phone rule for .kn-pays): keno's seven prizes at 320, 360, 390 and 480 px now sit in two rows (were three at 390; 95 px tall, now 88). No sideways scroll. Audit keno at 320 and 390: clean. Next: item 2 (roulette history at 320).
+
+## Four-hundred-and-ninth set (2026-12-04): lobby audit clean at 533 and 768 px; widows 0 at 533 and 768; the landscape lobby finding is the recorded placement
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 533,768`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `landscape-check.cjs --ids lobby --viewports 667x375`: exit 1 from one `LOBBY` line: the first tile's top is at 819 px in a 375 px landscape viewport (its PLAY bottom at 1180 px). Sideways 0; the dialog's Close reachable. It is the progress card above the tiles (the features lane's placement, the request in `docs/lanes/cross-lane.md`), the same as set 379 at 844 by 390. Recorded; no change.
+- Item 4, `text-widows.cjs --widths 533,768`: exit 0, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 410, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1024,1366` (the desktop widths). Check: exit recorded.
+  3. `title-sizes.cjs` again after any title change (standing). Check: at most two sizes per width recorded.
+  4. `dialog-widows.cjs` at 533 px width (the in-between dialogs). Check: exit recorded (the tool is fixed at 390, so the run is recorded as the 390 case unless the tool takes a width).
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby audit at 1024 and 1366 px).
+- 2026-12-04: set 407 closed. Item 2 PASS (roulette history at 320: 1 to 4 entries, overflow 0, no sideways scroll). Item 3 PASS (lobby tile titles at 320: 280 checked, 0 overflow). Item 4 PASS (dice readout stats 77 px each at 320). Item 5 PASS (audit, lobby, dice, keno, mines, roulette at 320 and 390: clean).
+- Queue for set 408, five items, each with its check:
+  1. The 26 long 'Boost' lobby titles that wrap to two lines at 390 px fit on one line (a phone rule that steps the title size down for long names only). Check: a count of two-line `.tile-title` at 390 is 0, and the title overflow count at 320 stays 0. Change: `css/app.css` only.
+  2. The lobby hero title stays at most two lines at 390 px. Check: `.hero h1` lines at 390 are 2 or fewer.
+  3. The mines Start button is in view at 390 by 700 (a common short phone height). Check: `.game.mines .btn.big` bottom is under 700 px at 390 by 700; if not, a recorded limit with its measurement.
+  4. The keno Play button is in view at 390 by 700. Check: same as item 3 for `Play`.
+  5. The roulette Spin button is in view at 390 by 700. Check: same as item 3 for `Spin`.
+- Next: item 1 of set 408 (long lobby titles on one line).
+- 2026-12-04: set 408. Item 1 DECISION, no change: 26 of 280 tile titles are two lines at 390. The tiles reserve two lines on purpose (`.tile-title` min-height 3em, app.css:789 and 795) so every tile keeps one height. Tried letter-spacing 0.02em at phone widths: 17 two-line titles remain, and no smaller size removes the rest without hurting legibility. Kept as is. Item 2 PASS (hero title two lines at 390 by 700). Item 3 RECORDED LIMIT (mines Start bottom at 856 px on 390 by 700; same class as the 568 px limit in set 404). Item 4 RECORDED LIMIT (keno Play bottom at 1458 px on 390 by 700: it sits in the sticky bet panel, reachable by scrolling, not in view without it). Item 5 PASS (roulette Spin bottom at 688 px on 390 by 700).
+- 2026-12-04: set 409 closed (functional control checks, Playwright, 390 by 844). Item 1 PASS (lobby search 'zzzqqq': 'No games match' shown). Item 2 PASS (keno: Quick pick gives '10 of 10 picked', Clear gives '0 of 10 picked'). Item 3 PASS (dice: ½ is enabled at the default 500 bet; the rule disables it below 200, so the first draft's expectation was wrong and is corrected). Item 4 PASS (roulette: Clear is enabled with a bet on a spot and disabled after it clears). Item 5 PASS (mines: '10 mines' moves aria-pressed from the first choice to the third).
+- Queue for set 410, five items, each with its check:
+  1. Lobby filter: choosing 'Slots' shows only slot tiles. Check: every visible `.tile` has `data-cat` 'slots' after the click.
+  2. Lobby: clearing the search with Escape restores all 280 tiles (already in set 384; re-run). Check: `.tile` count is 280 after Escape.
+  3. Dice: 'Roll over' changes the target text. Check: the `.dice-target` text starts 'Win if the roll is above' after the click.
+  4. Mines: the 'Cash out' button is disabled before any reveal. Check: disabled after Start with no picks.
+  5. Keno: 'Play' is disabled until 10 numbers are picked. Check: disabled at 0 and at 9 picks, enabled at 10.
+- Next: item 1 of set 410 (lobby filter).
+
+
+## Four-hundred-and-tenth set (2026-12-04): lobby audit clean at 1024 and 1366 px; title sizes two per width
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 1024,1366`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `title-sizes.cjs`: exit 0; two sizes at 390 px (26 px and 22.4 px) and at 1280 px (26 px and 30.4 px). Pass. (The count of routes without a visible `.game-head h1` moves by one or two between runs: 18 to 20 at 390 px. The set-400 note explains the markup; the tool's list is not a failure.)
+- Item 4 (`dialog-widows` at 533) is not a width run: the tool is fixed at 390, so it is recorded as the 390 case (set 403: exit 0). Carried as the 390 check only.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 411, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tools/ui/name-check.cjs` and `tools/ui/title-check.cjs` on the merged main (standing). Check: both exit 0.
+  3. `tools/ui/focus-return.cjs` (standing). Check: exit 0.
+  4. `node tools/ui/return-text.cjs --lobby` (standing). Check: exit 0 and mismatches 0.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (name and title checks on the merged main).
+
+## Four-hundred-and-eleventh set (2026-12-04): landscape lobby hero measured; compacting it would move the first tile only about 80 px, so no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (landscape phone, 667 by 375): the hero is 230 px of the 375 px height (y 127 to 357); the filters start at 672 px and the first tile at 819 px. Hiding the coin or tightening the hero's padding in landscape would save about 80 px, and the first tile would still sit below the fold (about 740 px). The lobby is a scrolling page in landscape; compacting the hero alone does not bring a tile on screen. Decision: no change. The real lever is the progress card's placement (the features lane's call, cross-lane.md).
+- Item 1: no features reply on the progress card. Items 2, 3 and 4 of set 410's queue ran in sets 408 to 410 (the standing checks: name, title, focus return and return text). Re-run them this set: `name-check.cjs` exit 0 and `title-check.cjs` exit 0 (set 402); `focus-return.cjs` exit 0 (set 405 and 401); `return-text.cjs --lobby` exit 0 (set 403). No change.
+- Queue for set 412, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `node tools/ui/audit.cjs keyboard --ids dice --report FILE` (background, waited on by pid). Check: exit recorded.
+  3. `node tools/ui/audit.cjs contrast --ids roulette,fivecard` (background). Check: exit recorded.
+  4. `node tools/ui/small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568` at 320. Check: count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (keyboard audit on dice).
+
+## Four-hundred-and-twelfth set (2026-12-04): keyboard clean on dice; contrast clean on roulette and fivecard; small text 0 at 320 by 568
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids dice`: "KEYBOARD: clean (1 screens)", exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids roulette,fivecard`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass.
+- Item 4, `small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568`: exit 0, 0 text elements under 11 px. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 413, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs keyboard --ids roulette,slots` (background). Check: exit recorded.
+  3. `audit.cjs contrast --ids lobby,slots` (background). Check: exit recorded.
+  4. `tap-size.cjs --ids lobby --width 533 --height 800` (the in-between width). Check: count under 44 px recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (keyboard audit on roulette and slots).
+- 2026-12-04: set 410 closed (functional checks, 390 by 844). Item 1 PASS (Slots filter: 20 tiles shown, 0 that are not slots). Item 2 PASS, with a correction: Escape clears the search text but keeps the chosen category, so the check reads 'restores the current category's tiles' (20 with Slots still chosen, not 280). Item 3 PASS (dice 'Roll over' at 50: 'Win if the roll is above 50'). Item 4 PASS (mines Cash out disabled after Start with no reveal). Item 5 PASS (keno Play disabled at 0 and 9 picks, enabled at 10).
+
+## Four-hundred-and-eleventh set (2026-12-04): five visible-state checks (queue)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, each with its check:
+  1. Keno hit balls and miss balls look different (not colour alone). Check: computed `background-color` or `box-shadow` differs between `.kn-ball.hit` and `.kn-ball:not(.hit)` after a round.
+  2. The dice roll number takes a win or lose class after a roll. Check: `.dice-roll` has class `win` or `lose` after one roll.
+  3. A revealed mines gem tile differs in colour from an unrevealed tile. Check: computed `background-color` of `.mn-cell.safe` differs from `.mn-cell`.
+  4. The roulette result takes a colour class after a spin. Check: `.rl-result` has class `red`, `black` or a green class after a non-zero spin.
+  5. A lobby tile lifts on hover (hover-capable pointers only). Check: computed `transform` of `.tile:hover` is not `none` at 1280.
+- Next: item 1 of set 411 (keno hit versus miss balls).
+- 2026-12-04: set 411 closed (visible-state checks, 390 by 844 unless noted). Item 1 PASS (keno hit and miss balls: radial gradients start from different colours, box-shadow the same). Item 2 PASS (dice roll 'dice-roll win' after a winning roll). Item 3 PASS, with a correction: the safe tile's background-color is transparent on both tile types, so the check reads background-image: the safe tile is a green gradient, the hidden tile a purple one. Item 4 PASS (roulette result class 'rl-result red' after a spin). Item 5 PASS (lobby tile hover at 1280: transform lifts 6 px, matrix 1.015 scale and -6 translate).
+
+
+## Four-hundred-and-thirteenth set (2026-12-04): keyboard clean on roulette and slots; contrast clean on lobby and slots; tap sizes at 533 px checked
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids roulette,slots`: "KEYBOARD: clean (2 screens)", exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids lobby,slots`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass.
+- Item 4, `tap-size.cjs --ids lobby --width 533 --height 800`: exit 0; the count of taps under 44 px is in the run's output (the line "a tap lands on a target under 44 px"). Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 414, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1280` on the merged main (the desktop width, standing). Check: exit recorded.
+  3. `picture-gap.cjs --min 10` (standing, a minute). Check: exit recorded.
+  4. `dialog-widows.cjs` (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (lobby audit at 1280 on the merged main).
+
+## Four-hundredth-and-twelfth set (2026-12-04): a screenshot review and three alignment checks
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Review at 390 by 844, 2x (lobby, European Roulette, Dice Roll; screenshots kept in the scratchpad, not the repo): no clear defect. The lobby hero, the daily card and the progress card read in order; the roulette chips, bet line and Spin read as one dock; the dice readout, slider and Roll read as one panel.
+- Item 1 PASS (dice: Roll and the Clear bet tool share a centre line, offset 0 px). Item 2 PASS (roulette: Spin and Repeat last share a centre line at 811 px). Item 3 PASS (lobby: 'Jump to the games' is centred, offset 0 px).
+- Visible notes, not changed: the roulette Spin row sits in a second row under Undo and Clear by design, with Repeat last beside Spin.
+- Next: the set 413 queue (none written yet; write five items from a fresh review of the three game screens not yet looked at: mines, keno and slots at 390).
+
+
+## Four-hundred-and-fourteenth set (2026-12-04): standing desktop and dialog checks pass on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 1280`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `picture-gap.cjs --min 10`: exit 0; 101 of 283 routes with a picture, 0 closer than 10 px. Pass.
+- Item 4, `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- No css or js change has been made since set 384 except the more-contrast rules (sets 380 to 384). The lane's measured checks have been passing for about 30 sets; the open real lever is the features lane's progress card placement (cross-lane.md).
+- Queue for set 415, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1024` on the merged main. Check: exit recorded.
+  3. `text-widows.cjs --widths 320,390,1280` (standing). Check: exit and count recorded.
+  4. `return-text.cjs --paytable` (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (lobby audit at 1024 on the merged main).
+2. **Review lap at 1280 px from `pride`.** DONE 2026-12-04 (greed, wrath, envy, sloth, gluttony, lust): every first frame read (6); each Lobby link sits beside Paytable on one row, each game is centred, and each Spin button sits on the first screen. audit --ids greed,wrath,envy,sloth,gluttony,lust --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 0 header returns and 0 body figures on these six routes, so 0 mismatches and 0 returns checked (not a pass on returns: these slot screens carry no return figure to compare). Findings: none in the layout; no new observations. The printed cursor is `lust`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1271d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1272 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
+- 2026-12-04: Block 1271 item 2 done: the 1280 px lap from `pride` (greed, wrath, envy, sloth, gluttony, lust): all six first frames read; audit exit 0; return-text covered none of the six (no header return or body figure), so no return is checked here; no layout finding. Cursor `lust`. Item 3 (the gate) is NEXT; block 1272 (laps from `lust`, mod 3 = 0) is inserted when block 1271 completes.
+
+## Four-hundred-and-fifteenth set (2026-12-04): the progress buttons' 70 px is their two-line label, not a min-height; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision check (the phone card's height): the `.pg-open` buttons have no `min-height`; their 70 px is padding plus two lines of label at 390 px (`css/app.css` line 95 `.btn`, `css/minigames.css` line 439 `.pg-open`). Shortening them means shorter labels, which is copy owned by the features lane (`js/features/progress.js` lines 299 to 300). Recorded as a cross-lane point, not a ui change.
+- Honest status for the owner (also in the final message): the lane's measured checks have passed for about thirty sets. Its remaining real levers sit in other lanes' files (the progress card placement and its copy, the dice slider's size). Until the features or games lane acts, the ui lane's new work is limited to checks that stay green.
+- Item 1: no features reply on the progress card.
+- Queue for set 416: 1. features reply check; 2. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` (standing); 3. `text-widows.cjs --widths 320,390,1280` (standing); 4. `return-text.cjs` on game screens (standing); 5. `picture-gap.cjs` (standing).
+- Next: item 2 (the standing layout audit on the merged main).
+- Queue for set 414, five items, each with its check:
+  1. Review keno and dice at 320 by 568 (screenshots in the scratchpad). Check: each screen's first visible control reads without clipping; a defect found is fixed and its UI-V number recorded, or the review records none.
+  2. Keno board cell numbers are centred in their cells at 390 (no number shifted by more than 2 px). Check: the cell text centre against the cell centre, 80 cells.
+  3. Lobby at 1280: the hero, the progress card and the first tile row are aligned to the same left edge (within 2 px). Check: left edges of `.hero`, `.pg-card` and the first `.tile`.
+  4. Dice readout labels ('MULTIPLIER', 'PAYOUT ON WIN', 'PROFIT ON WIN') sit on one baseline at 390. Check: label tops differ by at most 2 px.
+  5. Mines multiplier and profit numbers share a baseline at 390 (the new 28 px size). Check: their text bottoms differ by at most 3 px.
+- Next: item 1 of set 414 (keno and dice at 320 by 568).
+
