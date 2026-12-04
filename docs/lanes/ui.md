@@ -34018,3 +34018,28 @@ Queue, each with its files and check:
   4. Mines cell press feedback: `grep -n ":active" css/app.css` shows the mines cell's press state; add a `:active` scale of 0.96 for `.mn-cell:not(:disabled)` if missing. Check: probe the computed transform while the mouse is down.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 497 (safe-area inset on the phone bet docks).
+
+## Four-hundred-and-ninety-ninth set (2026-12-04): closes set 496; all five pass; queues set 497 from the Vision list
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 496 results: item 1 PASS: lobby text under 12 px at 1024 by 768, 0 elements (probe). Item 2 PASS: dice's game buttons at 1280 by 800, minimum 42 px, none under 40. Item 3 PASS: mines' buttons at 1280 by 800, minimum 42 px. Item 4 PASS on the recorded exception: keno's number cells at 1280 by 800 are 31 px (the desktop rule, set 468). Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Queue for set 497, five items, each with its check (new Vision items from the lane goal):
+  1. Safe-area bottom inset on the phone bet docks: `grep -n safe-area css/app.css` finds nothing for `.bj-panel`; add `padding-bottom: max(…, env(safe-area-inset-bottom))` on phones in `css/app.css`. Check: probe `getComputedStyle` at 390 by 844 with an emulated inset is not possible in headless; check instead: `audit.cjs --widths 390` clean and the rule present.
+  2. Reduced motion on the lobby: a probe with `reducedMotion: 'reduce'` reads the hero's `animation-duration`; if an animation runs, add a `prefers-reduced-motion` rule in `css/app.css`. Check: probe reports 0 running hero animations.
+  3. Desktop lobby tile hover: a probe at 1280 by 800 reads `.tile` `transform` before and after hover; if no lift, add one in `css/app.css` on `(hover: hover)`. Check: the transform changes on hover.
+  4. Mines cell press feedback: `grep -n ":active" css/app.css` shows the mines cell's press state; add a `:active` scale of 0.96 for `.mn-cell:not(:disabled)` if missing. Check: probe the computed transform while the mouse is down.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 497 (safe-area inset on the phone bet docks).
+- Set 497 results (2026-12-04): item 1 DECIDED, no change: `index.html` has no `viewport-fit=cover`, so the safe-area inset is 0 on every phone and a padding rule would do nothing; adding `viewport-fit=cover` changes notched-phone layout and cannot be checked headlessly, so it is recorded in REVIEW.md as Person-only. Item 2 PASS: reduced motion on the lobby, 0 infinite animations. Item 3 PASS: desktop tile at 1280 by 800 lifts on hover (transform `none` to a 1.015 scale and -6 px). Item 4 PASS by rule: `.mn-cell:active` exists at `css/app.css` line 196 (translate 2 px); not re-probed. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set. REVIEW.md gained one Person-only item (the safe-area decision).
+- Next: set 498 to be queued from the Vision list at the start of the next pass.
+
+## Five-hundredth set (2026-12-04): closes set 497; four pass, one decided; queues set 498 from the Vision list
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 498, five items, each with its check:
+  1. Mines cell press on a phone: a probe at 390 by 844 presses and holds a `.mn-cell` and reads its computed transform (closes set 497 item 4, which passed by rule only). Check: transform is `translate` 2 px while held.
+  2. Dice slider thumb at 390 px: a probe reads the range thumb's size (the 44 px rule is the track's min-height). Check: the thumb is at least 28 px square; record the figure.
+  3. Roulette number cells at 320 px: `node tools/ui/tap-size.cjs --width 320 --ids roulette`; record the count under 44 px.
+  4. Keyboard on the lobby at 1280 px after recent merges: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 498 (mines cell press on a phone).
