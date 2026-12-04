@@ -28234,3 +28234,9 @@ Queue, each with its files and check:
   4. The progress page's task descriptions at 390 by 844: no one-word last line (probe every `.pg-ach` text line, set 212 measured 320 only).
   5. The lobby's hero eyebrow "MEMBERS' SALON" at 320 by 568: one line (probe the `.hero-eyebrow`).
 - Next: Vision item 1 (the wheel's status line at 320 by 568).
+- Item 4 PASS (320 by 568): paytable-last-line clean: 14 Paytables, no last paragraph under the Close row.
+- Item 5 PASS: the keyboard audit after UI-W88-1 is clean on 281 screens (exit 0).
+- Eighty-ninth set complete: items 1 to 5 pass (item 1 is the tap-size tooling fix, UI-W89-1).
+- Next: ninetieth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
