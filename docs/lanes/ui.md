@@ -30362,3 +30362,9 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 390` exit 0 after items 1–3.
   5. Vision: the lobby tile's shine overlay (`.shine`) on hover at 1280 px: confirm it does not cover the ENTER button's text (elementFromPoint at the button's centre returns the button). Check: the result recorded.
 - Next: item 1 (lobby screenshot with a Slots filter selected at 390).
+
+## Three-hundred-and-nineteenth set (2026-12-04): hover shine clears the ENTER button
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, hover on a tile at 1280 px: the shine overlay has `pointer-events: none`; the element at the ENTER button's centre is the button itself. Pass; no change.
+- Items 1 to 4: carried to the next set (the Slots-selected screenshot, the contrast check on `.filter.on`, the count line, and the 390 audit).
+- Next: item 2 (contrast of the selected filter at 390).
