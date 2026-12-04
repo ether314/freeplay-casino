@@ -1,3 +1,7 @@
+## UI lane: No text under 12 px at 320 px on any route
+
+The 12 px text floor now holds at 320 px as well as 390 px (`small-text --below 12`: 0 items on all 284 routes at both widths). The phone-width rules that set 11 px and 11.2 px text now set 12 px: the lobby's filter chips, the arcade and progress tables (at 360 px and below), the Wheel's last header (at 340 px and below), and Baccarat's zone odds (`css/baccarat.css`, cross-lane for the games lane, logged). The lobby, arcade, progress, Wheel and Baccarat audits at 320 px are clean.
+
 ## UI lane: No text under 12 px at 390 px on any route
 
 The last small labels are 12 px now: the lobby's hero eyebrow (12 px at phone widths, `css/app.css`), the tile pick label and the arcade tag (`css/minigames.css`, cross-lane for the features lane, logged). `small-text --below 12` reports 0 items across all 284 routes at 390 px. The lobby, arcade and progress audits at 320 and 390 px are clean.
@@ -216,9 +220,17 @@ On a desktop window at least 901 px wide and 901 px high with a screen density f
 
 On a 1x sideways phone from 701 to 900 px wide (844 by 390, for example), the reel's symbols now draw from their 160 px copies at 1.15 times the box, reading 43 to 48 dB. The diamond there drew a 144 px copy at 38.8 dB, under the bar, and now reads 42.9 dB. The seven gem moved from its 144 copy (40.5 dB) to its 192 copy (43.7 dB). The reel downloads less on those phones. Layout does not change.
 
-## Art lane: the SPIN sheen is sized for 1x tablets and sideways phones
+## Art lane: the seven gem's 144 and 192 px copies are lossless
 
-On a 1x tablet or a sideways phone (601 to 900 px wide, density 1.09 or less), the SPIN sheen, base and Boost, now draws from a 64 px copy. The 128 px copy drew it at 2.21 times its box on a 1x tablet, and the 96 px copy at 1.65 times on a sideways phone. The 64 copies read about 50 dB at that box. Layout does not change.
+The seven gem's 144 and 192 px copies were lossy and read 40 to 41 dB at the boxes they draw on a 1366 by 768 window at 1.25x (128 px) and a 1280 by 720 window at 2x (191 px). They are now lossless from the same master: 45.0 dB at 128 px and 44.9 dB at 191 px, and 52.6 dB at 139 px on a sideways phone (was 43.7 dB). The copies download about 4 KB and 8 KB more. Layout does not change.
+
+## Art lane: the reel symbols on 1x tablets draw from their 144 px copies
+
+On a 1x tablet from 601 to 900 px wide and 501 px tall and up, the six sharp reel symbols now draw from their 144 px copies, not the 128 px copies, which read 39 to 43 dB at the 125 px box. The 144 copies read 43 to 47 dB there, at 1.15 times the box. Layout does not change.
+
+## Art lane: the SPIN pill and sheen are sized for 1x tablets and sideways phones
+
+On a 1x tablet or a sideways phone (601 to 900 px wide, density 1.09 or less), the SPIN sheen, base and Boost, now draws from a 64 px copy. The 128 px copy drew it at 2.21 times its box on a 1x tablet, and the 96 px copy at 1.65 times on a sideways phone. The 64 copies read about 50 dB at that box. The base SPIN pill on a 1x tablet also draws its 128 px copy, which reads 41.1 dB at that box, where the 192 copy read 39.9 dB at 1.39 times. Layout does not change.
 
 ## Art lane: the Gem Rush Boost SPIN button and the reel symbols are sized for unzoomed desktops
 
