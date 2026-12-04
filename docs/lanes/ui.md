@@ -34973,3 +34973,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids rouletteboost --viewports 360x640,320x640` exit 0, or each figure recorded as a limit.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line under "## UI lane" and the notes.
 - Next: set 528 item 1 (measure the Boost dock and wheel at 360 by 640 and 320 by 640).
+
+### Set 528 results (2026-12-04)
+- Item 1, measured (`wheel-527.cjs`, `ID=rouletteboost`): at 360 by 640 the Boost dock starts at 434, the wheel box at 287 to 487 (200 px), cover 26%. At 320 by 640 the Boost dock starts at 442, the wheel box at 337 to 537, cover 47%; the Boost hint wraps to two lines and pushes the wheel's top down to 337 (the base game's hint is one line, so its wheel top is 313). The base game's 320 by 640 cover is 35%.
+- Item 2, decision: a smaller wheel, for Boost only, in the same band (180 px). Rejected: a shorter Boost dock (the dock's rows are the bet line and the chips, both needed for play). Rejected: changing the Boost hint copy to one line (a copy change for one width).
+- Item 3, applied (UI-L528-1): Boost has no class of its own, so `mountRoulette` takes an optional `cls` (`js/games/roulette.js`) and `roulette-boost.js` passes `cls: 'boost'`. That is the cross-lane change, logged in `docs/lanes/cross-lane.md`. `css/app.css` sets the Boost wheel to 180 px in the 601 to 700 px band, after the base game's 200 px rule.
+- Item 4: `sticky-cover.cjs` for `rouletteboost` at 360 by 640 now passes (26% to under 20%); at 320 by 640 it is 42%, over, recorded as a limit (the hint wrap, item 1); 390 by 568 (60%) and 320 by 568 (69%) are unchanged from set 524, recorded as limits. `tap-size.cjs --ids rouletteboost --width 360`: 0 under 44 px. `audit.cjs --ids roulette,rouletteboost --widths 320,360,390`: clean.
+- Item 5: shipped with `ship.cjs --smoke roulette,rouletteboost,dice`, a CHANGELOG entry and the cross-lane line.
+- Next: set 529, the Boost hint at 320 by 640 (two lines, pushing the wheel down). Decide in the notes before any edit whether a copy change is needed; check: `sticky-cover.cjs --ids rouletteboost --viewports 320x640` exit 0, or the figure recorded again.
