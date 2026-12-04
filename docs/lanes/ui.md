@@ -33230,3 +33230,19 @@ Queue, each with its files and check:
   4. Keyboard on mines at 533 px. Check: `node tools/ui/audit.cjs keyboard --ids mines`, exit 0.
   5. Standing: `audit.cjs --widths 390`, exit 0 after the merges. Check: run it.
 - Next: item 1 of set 469 (the slots stage request to the art lane).
+
+## Four-hundred-and-seventy-second set (2026-12-04): closes set 469; all five pass or recorded; queues set 470
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 DONE: the art-lane request for the slots stage height is in `docs/lanes/cross-lane.md` (merged to main, e80d5335).
+- Item 2 RECORDED (measured): keno's Play bottom is 832 px at 390 by 844, in view.
+- Item 3 RECORDED (measured): mines' Start bottom is 844 px at 390 by 844, on the fold.
+- Item 4 PASS: `audit.cjs keyboard --ids mines`, clean.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 470, five items, each with its check:
+  1. Dice at 390 by 844 after the merges: Roll's bottom (835 px in set 460). Check: re-probe; record.
+  2. Roulette at 390 by 844 after the merges (832 px in set 457). Check: re-probe; record.
+  3. Lobby at 390 by 844 after the merges: the first tile's top (1525 px in set 465). Check: re-probe; record; the cross-lane request (set 464) is still open.
+  4. Keyboard on the lobby and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby,dice`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, two runs in a row, 0 folds. Check: run it twice.
+- Next: item 1 of set 470 (dice's Roll after the merges).
