@@ -27527,4 +27527,8 @@ Queue, each with its files and check:
 - Next: UI-L193-1 (measure first, then decide the spacing rule).
 - Item 3 PASS (390, reduced motion): the backdrop's fadein animation runs for 0.00001 s, so there is no visible fade.
 - Next: seventy-seventh-set item 4 (dialog focus trap after the set 76 re-run), then item 5 (Save reachable at 320).
+- Item 5 PASS (320 by 568): Save is reachable inside the Numbers dialog. Focusing it after a blur scrolls the dialog to 628 and Save sits inside the dialog's view. The first probe was a false alarm: the dialog already opens with focus on its first Save, so a second focus() on that element does nothing and does not scroll. The body rule from UI-W74-1 is not the cause (checked with it switched off: same result).
+- Seventy-seventh set complete: items 1 to 5 pass.
+- Next: seventy-eighth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
