@@ -24523,3 +24523,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: keep the sticky panel in landscape. The alternative (a shorter wheel) was rejected: it would change the game's picture.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fifteenth-set item 2, the full landscape check (`landscape-check.cjs` on every route) to confirm the count is 523 and not higher, then a `audit.cjs --ids wheel --widths 320,390` re-run (the audit covers the portrait sizes, unaffected by this landscape rule, so one run is enough).
+
+## UI-W411-2 result (2026-12-04): fifteenth Vision set, item 2 (full landscape check)
+- `landscape-check.cjs`, all routes: sideways 0; dialogs with Close out of reach 0; main action below the viewport 524 (568 screens). The earlier run measured 526 over 562 screens.
+- Diff of the BELOW rows against the previous run: the two wheel rows (844 by 390 and 667 by 375) are gone; no row is new. 526 minus the two wheel rows is 524. The 6 extra screens are routes added by other lanes since, and none of them is below the viewport.
+- Decision: the baseline moves from 525 to 524 (the wheel fix), recorded here, not hidden.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifteenth-set item 3: `audit.cjs --ids wheel --widths 320,390` re-run (portrait sizes, to confirm nothing changed there), then the fifteenth set is complete.
