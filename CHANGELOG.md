@@ -1,3 +1,7 @@
+## UI lane: the Play money page states the 18+ line once
+
+The Play money page listed "For adults (18+)." in its card and again in the footer, which every screen shows. The card's copy of the line is removed; the footer keeps it.
+
 ## Art lane: the lobby's crown is sharp on 2.625 times phones
 
 On a 412 by 915 phone at 2.625 times, the lobby's crown drew its 288 copy at 305 device pixels and read 39.3 dB, 0.3 dB over the bar. The crown no longer has a 288 candidate, so it draws its 384 master at those sizes (the master is exact). The crown file is larger on those phones; the other symbols are unchanged.
