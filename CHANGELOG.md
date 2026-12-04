@@ -1,3 +1,7 @@
+## Art lane: the lobby's crest and symbols are sharper on a phone held sideways at 3x
+
+On a 3x phone held sideways (844 by 390), the lobby's Gem Rush crest drew from a copy 1.6 times its size, and the symbols came from the 384 copy at about 1.5 times. The crest now draws a 240 copy at that tile width, and the symbols draw the 288 copy (the crown its 256). Portrait phones and 1x and 2x screens are unchanged.
+
 ## UI lane: the lobby search keeps its text when you come back from a game
 
 Type "dice" in the lobby search, open a game and press "← Lobby": the field still reads "dice" and the lobby still shows the 68 matches, instead of clearing to the full list. Clear search and Escape still empty it, and the next visit starts empty. The category choice already survived this trip. Checked at 390 by 844: the count line reads "68 games match “dice”" before and after.
