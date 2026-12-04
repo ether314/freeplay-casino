@@ -1,3 +1,7 @@
+## Art lane: the hero's crown is sharper on a 1x phone
+
+On a phone at 1 device pixel with Save-Data (the sprite hero, no 3D), the crown gem drew a 128 copy at 120 pixels (40.3 dB against its master). It now draws a 144 copy (44.3 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush Paytable's icons are sharper at 1.25 device pixels
 
 On a 1366 by 768 screen at 1.25 device pixels, five of the Paytable's symbol icons drew 64 copies at 60 pixels (about 40 dB against their masters). They now draw 96 copies (about 50 dB). The layout is unchanged.
