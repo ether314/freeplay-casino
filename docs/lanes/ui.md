@@ -31795,4 +31795,5 @@ Queue, each with its files and check:
   4. The roulette result takes a colour class after a spin. Check: `.rl-result` has class `red`, `black` or a green class after a non-zero spin.
   5. A lobby tile lifts on hover (hover-capable pointers only). Check: computed `transform` of `.tile:hover` is not `none` at 1280.
 - Next: item 1 of set 411 (keno hit versus miss balls).
+- 2026-12-04: set 411 closed (visible-state checks, 390 by 844 unless noted). Item 1 PASS (keno hit and miss balls: radial gradients start from different colours, box-shadow the same). Item 2 PASS (dice roll 'dice-roll win' after a winning roll). Item 3 PASS, with a correction: the safe tile's background-color is transparent on both tile types, so the check reads background-image: the safe tile is a green gradient, the hidden tile a purple one. Item 4 PASS (roulette result class 'rl-result red' after a spin). Item 5 PASS (lobby tile hover at 1280: transform lifts 6 px, matrix 1.015 scale and -6 translate).
 
