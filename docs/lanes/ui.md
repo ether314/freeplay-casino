@@ -27260,3 +27260,13 @@ Queue, each with its files and check:
 - Item 3: PASS at 390 by 844 (progress and arcade: 0 unnamed buttons). The 320 run was not done; the item asked for 320, so it stays open as a re-check.
 - name-check: exit 0 (game headings and Paytable titles name the game).
 - Next: sixty-seventh-set item 3 at 320 by 568 (edit names.cjs width, or rerun at 320).
+
+## Sixty-seventh set item 3 (2026-12-04)
+- PASS at 320 by 568: progress, arcade, dice, wheel, 0 unnamed buttons each.
+
+## Sixty-eighth set (2026-12-04): labels and alt text on every route
+- Probe at 390 by 844 across all 283 listed routes plus the lobby: every visible form field has a label, every visible link has a name, every visible image has an alt attribute. Result: clean (exit 0). Pass.
+- Decision: no change made. The probe is kept as a check for the next sets (labels.cjs idea, to commit under tools/ui/ if a later set needs it again).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixty-ninth set. Vision items to write from the same kind of check: focus outline on each dialog's first control; reading order of the lobby header (skip link, then title, then search); the names of the filter tabs with counts; the Paytable title as the dialog name; `lang` attribute on each page.
+
