@@ -31186,3 +31186,12 @@ Queue, each with its files and check:
 - Next: item 2 of set 381 (the dice screen under "more contrast" at 390 px).
 - 2026-12-04: Vision 113 FIXED (UI-V113-1, cross-lane line): a revealed mines safe cell read 'Cell 1'; now 'Cell 1, safe'. Audit mines, minesboost at 390, 1280: clean. Set 314 closed (109 to 113).
 - Queue empty. Next: write set 315 (five new Vision items) and start the first.
+
+## Three-hundred-and-eightieth set (2026-12-04): five new Vision items from the lobby and game screens (Vision 114 to 118)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 114: the lobby search box has an accessible name that says what it searches. Check: `input` in the lobby header has a non-empty `aria-label` or a `<label>`, read with `getComputedStyle` and the accessibility tree at 390 and 1280 px.
+- Vision 115: the dice roll-under/roll-over and the keno pick cells show a visible focus outline when reached by Tab. Check: `keyboard` audit (`node tools/ui/audit.cjs keyboard --report FILE`) reports no focused control with no outline on `dice` and `keno`.
+- Vision 116: the Mines bust tile names itself as a mine. Check: after a mine is hit, the `.mn-cell.boom` tile's `aria-label` contains 'mine'. Cross-lane if it touches `js/games/mines.js` (log in `cross-lane.md`).
+- Vision 117: the lobby hero's animated backdrop stops under reduced motion. Check: with `prefers-reduced-motion: reduce` emulated, no element in `.hero` has a running animation (`getAnimations()` is empty for the hero subtree).
+- Vision 118: the phone-width game screens keep the bet dock's chip row on one line. Check: `node tools/ui/audit.cjs --widths 320,360,390 --ids dice,keno,roulette` exits 0 and reports no wrapped `.chips` row.
+- Next: Vision 114 (lobby search name).
