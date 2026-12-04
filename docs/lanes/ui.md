@@ -35345,3 +35345,13 @@ Queue, each with its files and check:
   3. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean.
   4. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
 - Next: item 1 of set 532 (landscape topbar label at 667 by 375).
+
+
+## Five-hundred-and-thirty-third set (2026-12-04): closes set 532; queues set 533 (checks on the landscape lobby after the decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 532 result: item 1 DECIDED, no change: the 667 by 375 topbar keeps "Your numbers" (107 px bar, on row 2). A shorter label would change the product copy at every width (js/main.js line 792), and the copy is not the lane's to change alone. Rejected: a CSS-only fix, because the label text cannot be shortened in CSS without the sound control or a pill going. Item 2: not needed (no change). Items 3 and 4 run in set 533.
+- Queue for set 533, three items, each with its check:
+  1. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figures at 844 by 390 and 667 by 375 are recorded.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 533 (landscape check on lobby and games).
