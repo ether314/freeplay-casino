@@ -24028,3 +24028,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 5 (landscape pill focus ring probe). Then write the seventh set from the Vision list.
+
+## UI-W388 result (2026-12-04): sixth Vision set, item 5 (landscape pill focus ring at 844 by 390)
+- Tabbed through the lobby at 844 by 390 and read each focused control's outline. All five filter pills (All games, Slots, Table games, Player-favored, Free play) show a solid 2 px white outline when focused. The active "All games" pill also keeps its gold glow.
+- Decision: no change. The sixth Vision set is complete (items 1 to 5 measured; item 3 fixed the wheel).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the seventh Vision set from the lane goal (phone-width and desktop checks not yet run this session), put it in the queue with each check, and start item 1.
