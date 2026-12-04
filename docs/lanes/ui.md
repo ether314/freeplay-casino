@@ -33754,3 +33754,10 @@ Queue, each with its files and check:
   4. The lobby's top bar balance text is at least 14 px at 390 px. Check: a probe of the `.pill` font size at 390 px at or above 14 px.
   5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 after set 481's changes. Check: exit 0.
 - Next: set 481 item 3 (search input at 16 px at 390 px).
+- Set 481 results (2026-12-04, usage: weekly and five-hour figures not visible; no css or js change):
+  - Item 1 (lobby filter chip labels at 390 px, at least 12 px): smallest 12 px. Pass at the floor.
+  - Item 2 (odds pill text, five games at 390 px, at least 12 px): NOT MEASURED. The `.ck-pay` selector had no visible element on roulette, crash, dice, keno or mines at 390 px in this probe, so the figure is unknown. Next step: find the odds-pill class each of those games renders (the set 412 rule uses `.ck-pays`) and re-measure; not claimed as a pass.
+  - Item 3 (lobby search input at 390 px, at least 16 px): 16 px. Pass.
+  - Item 4 (balance pill text at 390 px, at least 14 px): 16 px. Pass.
+  - Item 5 (lobby audit at 390 px): exit 0. Pass.
+- Set 481 item 2 stays open. Next: set 481 item 2 (find each game's odds-pill class, re-measure).
