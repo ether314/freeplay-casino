@@ -25481,3 +25481,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 1600 by 900: three tile columns, and the `.tiles` grid stays 1004 px wide (the same as at 1280), so it does not stretch past about 1100 px. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixtieth set, Vision item 2 (lobby filter row at 320 px: no sideways scroll on the first screen).
+
+## Sixtieth set (2026-12-04): Vision item 2 checked (lobby filter row at 320 px)
+- At 320 by 568: page scroll width 320 = client width; the `.filters` row has 5 pills and no inner overflow (scrollWidth minus clientWidth is 0). `audit --ids lobby --widths 320` is clean. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixty-first set, Vision item 3 (game "Your numbers" dialog centred at 1280 px; `audit --ids dice --widths 1280` clean; dialog centre within 4 px of the viewport centre).
