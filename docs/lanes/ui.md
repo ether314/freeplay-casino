@@ -34882,3 +34882,6 @@ Queue, each with its files and check:
   4. Contrast on the lobby: `node tools/ui/audit.cjs contrast --ids lobby --report FILE`, exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 519 (the 12 px text floor on the lobby at 320 by 568).
+- Set 519 results (2026-12-04): items 1 to 3 PASS: visible text under 12 px is 0 on the lobby at 320 by 568, and 0 on dice, keno, mines, roulette and blackjack at 390 by 844, and on the arcade at 390 by 844 (a probe over every visible text node, excluding sr-only and aria-hidden). Item 4 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 520 to be queued at the start of the next pass.
