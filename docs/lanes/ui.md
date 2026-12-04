@@ -28541,6 +28541,21 @@ Queue, each with its files and check:
   5. The Paytable dialog at 1024 by 768: its height is 768 px or less (probe).
 - Next: Vision item 1 (the audit at 1024 px on slots, dice, wheel and roulette).
 
+## Two-hundred-and-thirty-eighth set (2026-12-04): the set 237 queue, all pass; five new items
+- Item 1, `focus-return.cjs --width 320 --ids lobby`: exit 0. 1 dialog; focus not returned 0. Pass.
+- Item 2, `tap-size.cjs --width 390 --height 664`: exit 0. 3,473 targets; under 44 px: 0. Pass.
+- Item 3, `name-check.cjs --width 320`: exit 0. Pass.
+- Item 4, `paytable-last-line.cjs --width 320 --height 568`: exit 0. 14 Paytables; none covered. Pass.
+- Item 5, `dialog-widows.cjs --width 320`: exit 0. 297 dialogs; one-word last lines 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/contrast-check` is `audit.cjs contrast --ids dice,wheel,progress --widths 320 --report <scratchpad>/c3.txt`, exit 0.
+  2. `node tools/ui/arcade-hud.cjs --widths 390 --control` exits 0 (the planted fault is still reported).
+  3. `node tools/ui/picture-gap.cjs --min 10 --width 320`, if the tool takes a width; otherwise record that it does not, and exit 0 at 390.
+  4. `node tools/ui/title-check.cjs` exits 0 after any copy change in the next set.
+  5. `node tools/ui/small-text.cjs --below 11 --width 320` exits 0.
+- Next: queue item 1.
+
 ## Two-hundred-and-thirty-ninth set (2026-12-04): the set 238 queue checked, all pass; five new items
 - Item 1, `audit.cjs --widths 1024 --ids slots,dice,wheel,roulette`: exit 0. "AUDIT: clean (4 game screens and the lobby)". Pass.
 - Item 2, the Gem Rush HUD at 1024 by 768: all three cells on one row (top 665 px). Pass.
