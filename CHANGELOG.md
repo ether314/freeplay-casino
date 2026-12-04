@@ -1,3 +1,4 @@
+## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways
 ## UI lane: a long WIN amount is set smaller on a phone (ready, waiting on the games lane)
 
 On a phone, a WIN above about ₿1,000 was wider than its cell and spilled into the next one. The stylesheet now sets a smaller size (18 px) for a WIN amount with the class long. The games lane has been asked to add that class when the amount is over eight characters (cross-lane request logged). Until it does, the amount draws at 30 px as before.
@@ -21,7 +22,7 @@ On a phone from 380 to 560 px the bet amount now sits 8 px from the ½ button in
 ## Art lane: the lobby's crest and symbols are sharper on a phone held sideways at 3x
 ## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways at 3x
 
-On a 3x phone held sideways (844 by 390), the lobby's Gem Rush crest drew a copy 1.6 times its size, and the symbols drew the 384 copy at about 1.5 times. Both now draw copies sized for their tiles: the crest a 240 copy, the symbols the 288 copy (the crown its 256). The copies hold up at this size but carry a little less detail, and the symbols load about a third less data. Portrait phones and 1x and 2x screens are unchanged.
+On a phone held sideways at 2x or 3x (844 by 390), the lobby's symbols drew copies 1.5 to 1.75 times their size, and at 3x the Gem Rush crest drew a copy 1.6 times its size. Now the symbols draw the 192 copy at 2x and the 288 copy at 3x (the crown its 256 at 3x), and the 3x crest draws a 240 copy. The copies hold up at this size but carry a little less detail, and the symbols load a third or more less data. Portrait phones are essentially unchanged.
 
 "Reset progress…" on the progress page had the same outline as Export and Import. It now has a red-brown edge and warm text, and the same size and position. The confirmation dialog is unchanged. Checked: the two buttons' styles differ, no page errors, and the progress route's contrast audit is clean at 390 px.
 
