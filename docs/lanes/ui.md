@@ -28208,3 +28208,11 @@ Queue, each with its files and check:
   4. The progress page's achievement names at 320 by 568: none ends on a one-word last line (probe each `.pg-ach` title).
   5. The lobby's tile titles at 320 by 568: none ends on a one-word last line (probe each `.tile-title` that wraps).
 - Next: Vision item 1 (the Paytable dialog's headers at 360 by 640).
+- Set 89 queue (each with its check):
+  2. tap-size at 320 by 568 across every route (the extended check): 0 under 44 px. Check: the run's report line.
+  3. The Numbers dialog's Save and the interval select are both 44 px tall at 320 by 568. Check: probe after the open.
+  4. Paytable text at 320: no paragraph under the Close row (paytable-last-line at 320, clean in set 84's sweep; re-run after this set's CSS change).
+  5. Keyboard audit across screens after UI-W88-1: clean. Check: `node tools/ui/audit.cjs keyboard --report FILE` exits 0.
+- Next: eighty-ninth-set item 2.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
