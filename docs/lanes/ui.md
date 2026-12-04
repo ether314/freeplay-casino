@@ -35392,3 +35392,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/fold-check.cjs` for the lobby's main action (the "Jump to the games" button). Check: the button's bottom is at or above 844 px, or the value is recorded.
 5. Any defect from item 1 becomes set 542. A clean pass ends this set with no code change.
 - Next: set 541 item 1 (read the lobby at 390 by 844).
+
+### Set 541 results (2026-12-04)
+- Item 1, read the lobby at 390 by 844 (`lobby-541-390x844.png`): the hero, Daily tokens, today's feature, "Jump to the games" (at about 640 px, above the fold) and the progress card in view. No defect found.
+- Item 2, `tap-size.cjs --ids lobby --width 390`: 23 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, `audit.cjs --ids lobby --widths 390`: clean, exit 0. Pass.
+- Item 4: the "Jump to the games" button's bottom is at about 660 px (the screenshot at 2x shows it at about 1322 px). Pass by reading. The `fold-check` output had no lobby line in my grep, so its own figure is not recorded here.
+- Item 5: no defect, no code change.
+- Next: set 542 queued below.
+
+## Set 542 (2026-12-04): Keno at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: Keno was last read at 320 by 568 (set 525, with the parked art-lane lamp). This set reads it at the common 390 by 844 size.
+1. `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids keno --widths 390` exit 0. Check: exit 0.
+3. Read Keno at 390 by 844 (HTTP screenshot). Check: the note records each defect, or "none"; the parked lamp is recorded again if it shows.
+4. `node tools/ui/sticky-cover.cjs --ids keno --viewports 390x844` exit 0. Check: exit 0, or the figure recorded (Keno's bet line is sticky by decision, set 509).
+5. Any defect other than the parked lamp becomes set 543. A clean pass ends this set with no code change.
+- Next: set 542 item 1 (tap sizes for Keno at 390 px).
