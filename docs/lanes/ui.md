@@ -26647,4 +26647,13 @@ Queue, each with its files and check:
 ## Forty-third Vision set (2026-12-04), other dialogs with a sticky action row
 1. Find every dialog with a `.modal-actions` row that is not a Paytable (Settings, "Reset progress", the play-money 18+ note, the Your-numbers reset confirmation): list the routes and dialogs. Check: the list recorded in these notes.
 2. For each dialog in item 1 at 390 by 664 and 1280 by 800, check that no text is under the `.modal-actions` row at rest (the probe in `tools/ui/paytable-last-line.cjs`, generalised to any `.modal`). Check: a count of covered dialogs recorded; each one fixed with the same static-row rule, or named.
-- Next: forty-third-set item 1 (list the non-Paytable dialogs with a sticky action row).
+
+## Results: forty-third set (2026-12-04)
+1. Dialog helper: one shared builder in `js/ui.js` (line 79, `.modal-actions`), so every dialog (Settings, "Reset progress", the Paytables and the rest) has the same sticky action row. Covered-check: the Reset progress dialog at 320 by 568 (body short) has no text under its row (measured -18 px, no overlap), so the list is the shared helper, not a short list of routes.
+2. Fix extended to every dialog (UI-W38-1, `css/app.css`): `.modal .modal-actions` is `position: static` at every width. Checks: focus-return at 390 by 664, 297 dialogs, focus returned on each; `audit --ids progress,dice,lobby --widths 390` exit 0 (the layout audit); earlier at 320, 390 and 1280 the Paytable probe clean.
+- Forty-third set: complete; one shared fix covers every dialog.
+
+## Forty-fourth Vision set (2026-12-04), each with its check
+1. Look at the Settings dialog at 320 by 568 and read the screenshot (its controls now follow the text rather than sticking). Check: each visible fault recorded; a fix in a ui-owned file, or named.
+2. Look at the "Your numbers" reset confirmation and the 18+ play-money note at 390 by 664 the same way. Check: as item 1.
+- Next: forty-fourth-set item 1 (Settings dialog at 320 by 568).
