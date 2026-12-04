@@ -26251,3 +26251,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no changes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-thirty-seventh set, Vision item 3 (lobby filter pills at 390 px: a horizontal row that scrolls rather than wraps, each pill 44 px or taller).
+
+## Hundred-and-thirty-seventh set (2026-12-04): Vision item 3: filter pills wrap by design; heights pass
+- At 390 px the five filter pills sit in three rows: the lobby's filter row is `flex-wrap: wrap` (not a horizontal scroll, as my item assumed). Each filter pill is at least 44 px tall (min 44). The balance pill is a separate header element (38 px).
+- Decision: the wrap is the intended layout; the item's "scrolls, not wraps" was my assumption and is withdrawn. Heights pass. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-thirty-eighth set, Vision item 4 (progress "Your numbers" heading at 320 px: one line, Range count).
