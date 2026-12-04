@@ -34964,3 +34964,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4: `sticky-cover.cjs --ids roulette,rouletteboost --viewports 360x640,320x640,390x568,320x568`: Roulette at 360 by 640 is under 20% (passes); Roulette Boost at 360 by 640 is 26% (over); 320 by 640 is 35% (Roulette) and 47% (Boost), over; 390 by 568 (45% and 60%) and 320 by 568 (56% and 69%) are unchanged from sets 514 and 524, recorded as limits. Exit 1, recorded. `tap-size.cjs --ids roulette --width 360`: see item 5.
 - Item 5: shipped with `ship.cjs --smoke roulette,rouletteboost,dice`, and a CHANGELOG line under "## UI lane".
 - Next: set 528, the Roulette Boost cover at 360 by 640 (26%) and at 320 by 640 (47%): the Boost dock is taller than the base dock, so either its wheel size or its dock's height needs a decision. Check: `sticky-cover.cjs --ids rouletteboost --viewports 360x640,320x640` exit 0.
+
+## Set 528 (2026-12-04): the Roulette Boost cover on taller narrow phones, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 527 left Roulette Boost over the limit at 360 by 640 (26%) and 320 by 640 (47%). Its dock is taller than the base dock (the Boost bet line carries the boost copy), so the cover is a dock-height question as well as a wheel-size one.
+1. Measure the Boost dock height and wheel box at 360 by 640 and 320 by 640 (`wheel-527.cjs`, with `ID=rouletteboost`). Check: the four numbers are written in the notes before any edit.
+2. Decide the lever in the notes: a smaller Boost wheel at that size, or a shorter Boost dock. Check: the decision and the rejected option are written before any edit.
+3. Apply the decision only for `rouletteboost` (a route-scoped rule, not a change to the base game). Check: `git diff --stat` shows `css/app.css` only.
+4. `node tools/ui/sticky-cover.cjs --ids rouletteboost --viewports 360x640,320x640` exit 0, or each figure recorded as a limit.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line under "## UI lane" and the notes.
+- Next: set 528 item 1 (measure the Boost dock and wheel at 360 by 640 and 320 by 640).
