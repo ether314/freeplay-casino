@@ -34197,3 +34197,27 @@ Queue, each with its files and check:
 - Next: item 1 of set 503 (keno's bet dock centring at 1280 by 800).
 - Set 503 item 1 PASS (2026-12-04): keno's bet dock at 1280 by 800 centred on the board: dock 328 px to 640 px (board 640), via `UI-K503-1` at the end of `css/app.css` (auto side margins on `.game.keno .bj-panel > .bet-line`; phones are full width, no change). `audit.cjs --ids keno --widths 390,1280` clean.
 - Next: item 2 of set 503 (roulette at 1280 by 800 screenshot).
+
+## Five-hundred-and-third set (2026-12-04): closes set 502 (the 320 px header is parked under Blocked); queues set 503
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 503, five items, each with its check:
+  1. Keno's bet dock at 1280 by 800: the dock (BET, ½, 2×, Play) sits left of the centred board. Measure the dock's centre against the board's centre; if off by more than 8 px, centre the dock with `margin: 0 auto` on the desktop `.game.keno .bj-panel > .bet-line` in `css/app.css`. Check: the two centres within 8 px at 1280 by 800; `audit.cjs --ids keno --widths 1280` exit 0.
+  2. Roulette at 1280 by 800 with one chip placed: screenshot at 2x read by eye; record. Check: the screenshot is read and the line is written.
+  3. Mines at 1280 by 800 during a live round: screenshot read by eye; record. Check: as item 2.
+  4. Blackjack at 1280 by 800 before the deal: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 503 (keno's bet dock centring at 1280 by 800).
+- Set 503 item 1 PASS (2026-12-04): keno's bet dock at 1280 by 800 centred on the board: dock 328 px to 640 px (board 640), via `UI-K503-1` at the end of `css/app.css` (auto side margins on `.game.keno .bj-panel > .bet-line`; phones are full width, no change). `audit.cjs --ids keno --widths 390,1280` clean.
+- Next: item 2 of set 503 (roulette at 1280 by 800 screenshot).
+- Set 503 items 2 to 5 (2026-12-04), read by eye at 1280 by 800: item 2 roulette with one chip placed: no finding (the table and the bet dock share one left and right edge, and the Spin sits at the dock's right). Item 3 mines during a live round: no finding (the Cash out button lands just inside the 800 px bottom). Item 4 blackjack before the deal: FINDING, minor: at 1280 the "YOU" tag sits at the far left, below the table's left edge, so it reads detached from the felt (at 390 it sat top right). The tag's position is a desktop layout choice; a fix would pin it to the felt's lower-left curve. Recorded as set 504 item 1, not changed here. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- Next: set 504 to be queued at the start of the next pass.
+
+## Five-hundred-and-fourth set (2026-12-04): closes set 503 (keno's dock centred, UI-K503-1); queues set 504
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 504, five items, each with its check:
+  1. Blackjack's "YOU" tag at 1280 by 800 sits below the felt's left edge. Measure the tag's centre against the felt's bounding box; if it lies outside the felt, move the tag to the felt's lower-left curve with a desktop-only rule in `css/app.css`. Check: the tag's centre is inside the felt's horizontal extent at 1280 by 800; `audit.cjs --ids blackjack --widths 390,1280` exit 0.
+  2. Crash at 1280 by 800 with a round started: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Wheel at 390 by 844 before a spin: screenshot read by eye; record. Check: as item 2.
+  4. Lobby's gaming-floor tiles at 1280 by 800 after scrolling to them: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 504 (blackjack's YOU tag at 1280 by 800).
