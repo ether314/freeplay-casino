@@ -32530,3 +32530,19 @@ Queue, each with its files and check:
   4. Dialog widows at 533 px for the paytables. Check: `node tools/ui/dialog-widows.cjs`, exit 0 (standing).
   5. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
 - Next: item 1 of set 444 (lobby tap sizes at 320 px).
+
+## Four-hundred-and-forty-seventh set (2026-12-04): closes set 444; four pass; one recorded figure; queues set 445
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `tap-size.cjs --width 320 --ids lobby`, 21 targets, 0 under 44 px; the search clear is counted (1, at 44 px or taller).
+- Item 2 RECORDED: `fold-check.cjs --width 320 --height 568`: 269 folds of 278 action buttons. This is the short-phone height limit recorded in set 405 (the play screens are taller than 568 px). No change.
+- Item 3 PASS: `arcade-hud.cjs --widths 533`, 9 routes, no overflow or null text.
+- Item 4 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- Item 5 PASS: `title-sizes.cjs` exits 0 (two sizes per width, as before).
+- No css or js change this set.
+- Queue for set 445, five items, each with its check:
+  1. Keyboard on the arcade routes at 390. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0 (standing; re-run after the merges).
+  2. Contrast on the arcade routes at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids catch,dig,echo`, exit 0.
+  3. Picture gap at 533 px on the games with pictures. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (standing).
+  4. Small text on the arcade routes at 533 px (the tool's width is 390; recorded as a limit). Check: `node tools/ui/small-text.cjs --below 11 --ids catch,dig,echo`, exit 0.
+  5. Fold check on the merged main at 390 by 844. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 445 (keyboard on the arcade routes).
