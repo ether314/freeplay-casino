@@ -34143,3 +34143,5 @@ Queue, each with its files and check:
   4. Dice at 320 by 568: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 501 (lobby at 320 by 568, screenshot review).
+- Set 501 items 1 and 3 (2026-12-04), screenshots read by eye at 320 by 568, 2x: item 1 lobby: FINDING: the header wraps at 320 px. The crown, the balance, the sound button and the menu button do not fit one row, so the sound and menu buttons drop to a second row and "Your numbers" sits on a third. The header then takes about 170 px of the 568 px screen, and the hero and daily card fill the rest. The fix is a header rule for phones up to 340 px (keep the balance and the sound and menu buttons on one row, or let "Your numbers" share the first row), in `css/app.css`. Taken as set 502 item 1. Item 3 mines at 320 by 568 before a round: the grid starts at 720 px at 2x (about 360 px in CSS), and the Start dock is below the 568 px fold, the recorded height limit (set 485). No change here.
+- Item 2 (keno at 1280) and item 4 (dice at 320) are queued for the next pass; item 5 is the standing audit.
