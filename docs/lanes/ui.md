@@ -30294,3 +30294,15 @@ Queue, each with its files and check:
   4. Wait for the features lane's answer in cross-lane.md (read it at the start of the next set; no waiting on a clock). Check: recorded.
   5. Vision: the featured card's button or link target size at 390 px (its height against 44 px). Check: measured and recorded.
 - Next: item 1 (progress card height with the two buttons side by side).
+
+## Three-hundred-and-thirteenth set (2026-12-04): progress card side-by-side rejected
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, measured in the browser only (no commit): with the two `.pg-open` buttons side by side at 390 px, the progress card grows from 546 px to 618 px, because the labels wrap onto more lines at half width. Rejected: the first tile moves from 1525 to 1597 px. Item 2 does not trigger (the saving is negative, not 60 px or more).
+- Items 3 and 4: not applicable after item 2 is rejected; item 4 (cross-lane answer) is read at the start of the next set.
+- Next queue, five items, each with its check:
+  1. Vision: measure the `.pg-open` buttons' single-column height at 390 px with a shorter label (copy in js/features/progress.js is the features lane's: request only). Check: request logged in cross-lane.md if the label change saves 40 px or more.
+  2. Measure the featured card's link target at 390 px against 44 px. Check: height recorded; a fix only if under 44 px (css/app.css `.featured`).
+  3. Measure the claim card's button (if any) at 390 px against 44 px. Check: recorded.
+  4. Read docs/lanes/cross-lane.md for the features lane's answer about the progress card's placement, then record it here. Check: the answer recorded (or 'no answer yet').
+  5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+- Next: item 2 (featured card link target at 390).
