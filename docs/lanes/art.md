@@ -9414,7 +9414,17 @@ Queue, three-hundred-and-sixty-fourth (2026-12-04)
 2. Sprite ratio with WebGL on, the lobby at 1440 by 900 DPR 1 and 1920 by 1080 DPR 1 (the desktop sizes the sprite check's defaults do not cover): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1440x900@1,1920x1080@1`, foreground, timeout 580 s. Check: exit 0 and out 0; a row named here if one draws out of band, and any parked row named with its rule.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 363 item 3, at f02bcab5). Check: one line here.
 
-Next: queue 364 item 1.
+Queue, three-hundred-and-sixty-fourth, results (2026-12-04)
+1. Band check at 1920 by 1080, DPR 1: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons, sins 19 copies drawn; no failing line). Report: `q364-bands-1920x1080.txt` in the scratchpad.
+2. Sprite ratio with WebGL on, the lobby at 1440 by 900 and 1920 by 1080, DPR 1: DONE, exit 0, out 0, parked 0. 12 sprites at each size, 1.06 to 1.35 times. Report: `q364-sprite-desktop.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane lines since f7e566c0. The one ui commit since then (UI-W385, contrast on the mines and crash result lines) changes no art-drawn file.
+
+Queue, three-hundred-and-sixty-fifth (2026-12-04)
+1. Band check at 1280 by 1024, DPR 1 (the 5 by 4 desktop, not yet swept): `SIZES=1280x1024@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Sprite ratio with WebGL on, the lobby at 768 by 1024 DPR 2 (tablet upright, not in the sprite check's defaults): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 768x1024@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any named row or parked row recorded here with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 364 item 3, at f7e566c0). Check: one line here.
+
+Next: queue 365 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
