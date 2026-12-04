@@ -7,9 +7,8 @@ stay within 1.5 times the box, from the masters (premultiplied Lanczos, WebP at 
 against its master cut to the same box, composited over (30, 20, 40), the probe's method:
 
   spin-gem-304-q95.webp       from spin-gem.png       at 304 by 163 px, reads 41.4 dB at 1.47 times (13 KB). Written at 41 dB or more.
-  spin-gem-boost-308-q95.webp from spin-gem-boost.png at 308 by 165 px, reads 40.9 dB at 1.49 times (13 KB). No Boost copy within 1.5
-                              times reaches 41 dB at this box (288 at quality 100 reads 40.9, 304 at quality 95 40.9, 296 at quality 95
-                              40.5), so it is written at the bar, 39 dB, and the shortfall to the 41 target is recorded in the lane notes.
+  The Boost copy this script used to write (spin-gem-boost-308-q95.webp, 40.9 dB, under the 41 target) is replaced by
+  spin-gem-boost-304-q100.webp (queue 422 item 4), written by tools/assets/spin-gem-boost-304-q100-1-5x.py. It is no longer written here.
 
 Each copy is written only when it clears its bar, draws at 1.5 times or less and weighs less than the 384 copy it sits beside.
 
@@ -31,7 +30,6 @@ QUALITY = 95
 # (master, copy, width, target bar, the 384 copy it sits beside)
 JOBS = [
     ("spin-gem.png", "spin-gem-304-q95.webp", 304, 41.0, "spin-gem-384-q95.webp"),
-    ("spin-gem-boost.png", "spin-gem-boost-308-q95.webp", 308, 39.0, "spin-gem-boost-408-q95.webp"),
 ]
 
 

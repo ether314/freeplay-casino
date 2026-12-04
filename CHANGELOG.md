@@ -9,6 +9,10 @@ On a laptop-sized window (1280 by 800), the bet bar at the foot of the roulette 
 
 On a sideways phone or a short window (up to 500 px high) at 1.25x, the logo drew its 512 copy at 2.03 times its box and the reels their 1024 copy at 1.53 times. The logo now takes its 288 copies at 1.25x (44.3 dB at 1.14 times) and its 320 copies at 1.5x (42.0 dB at 1.06 times), and the reels take the 512 copy (41.3 dB at 0.76 times). The bet coin stack takes its 48 copy at 1.25x on phones and tablets up to 900 px wide, instead of the 64.
 
+## Art lane: the Boost SPIN pill's 1.5x copy on tablets reads at the 41 dB target
+
+On a 768 by 1024 tablet at 1.5x, the Boost SPIN pill now draws a copy that reads 41.2 dB at its box (it read 40.9 dB before). The copy is larger: 19 KB against 13 KB. The normal pill and the other sizes are unchanged.
+
 ## UI lane: the roulette board shows more of its numbers at first view on a laptop
 
 On a laptop-sized window (1280 by 800), the bet bar is pinned to the bottom of the screen so Spin stays visible. It covered 16 of the 43 number cells at first view, because the wheel above took 350 px. The wheel is now 240 px tall at this height (up to 900 px), so the number board starts higher: 6 cells stay under the bar, all of them in the outside-bet row (1 to 18, Even, Red, and the others). Spin stays on screen. Phones and wider or taller screens are unchanged.
