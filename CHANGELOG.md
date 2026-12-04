@@ -1,6 +1,6 @@
 ## UI lane: the lobby's chips and blurbs get more contrast when the system asks for it
 
-With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text, the game screens' ghost buttons and coin pills, and the progress card get a solid gold edge. The default look is unchanged.
+With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text, the game screens' ghost buttons and coin pills, and the progress card and the search box get a solid gold edge. The default look is unchanged.
 ## UI lane: a revealed Mines safe cell is named safe
 
 A revealed safe cell in Mines was named only by its position ("Cell 1"). It now reads "Cell 1, safe" for screen readers. The board looks the same.
