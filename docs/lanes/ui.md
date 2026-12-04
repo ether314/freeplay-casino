@@ -26230,3 +26230,16 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 1280 px, tabbing through the lobby reaches the tiles as `a.tile` with `:focus-visible` true and a solid 3 px outline (first two tiles checked). Passes; no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-thirty-third set, Vision item 4 (lobby search clear control at 320 px: at least 44 px square; the earlier set measured 46 px at 390, so this re-checks at 320).
+
+## Hundred-and-thirty-third and -fourth sets (2026-12-04): Vision items 4 and 5 pass
+- Item 4, the lobby's "Clear search" control (shown on a no-match query, not a field clear button) at 320 px: 138 by 46, 1 line. Passes. The search field has no separate clear button; that was my wording, corrected here.
+- Item 5, "Your numbers" dialog buttons at 320 px (dice and progress): Save 77 by 46, Turn off 90 by 70, 30 minutes 128 by 46, 2 hours 98 by 46, Rest of today 142 by 46, Close 95 by 46. All 44 px or more. Passes (measured in the earlier 320 px pass; no change).
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Lobby no-match state at 390 px: the "Clear search" text is one line (Range count; check: 1).
+  2. Game header "← Lobby" at 320 px: the link does not overlap the title (two-axis rect overlap; check: 0 overlaps).
+  3. Lobby filter pills at 390 px: the horizontal pill row scrolls, not wraps, and every pill is at least 44 px tall (check: heights 44 or more).
+  4. Progress page "Your numbers" heading at 320 px: one line (Range count; check: 1).
+  5. Lobby tile ENTER labels at 390 px: contrast against the tile fill at least 4.5:1 (audit contrast on lobby; check: exit 0 for tile labels).
+- Next: the hundred-and-thirty-fifth set, Vision item 1 (no-match "Clear search" one line at 390 px).
