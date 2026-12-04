@@ -27532,3 +27532,11 @@ Queue, each with its files and check:
 - Next: seventy-eighth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-eighth set (2026-12-04): five Vision items with checks
+1. PASS (390): Escape with focus in the Numbers dialog's select closes the dialog.
+2. The result line draws over the coin shower and is the pointer target at its centre: `node tools/ui/shower-line.cjs` exits 0 at 390 by 844.
+3. A long Paytable at 320 by 568 scrolls inside the dialog (overflow auto, the Close row stays reachable): check the .modal scroll box and Close's position after scrolling.
+4. The lobby count line and the filter bar do not overlap at 320 by 568 (check their bounding boxes do not intersect).
+5. Dialog heading order: each dialog's title is a heading or names the dialog (headings.cjs clean at 390 in set 67; re-run at 320 by 568).
+- Next: seventy-eighth-set item 2 (shower-line at 390).
+
