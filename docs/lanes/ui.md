@@ -29113,8 +29113,8 @@ Queue, each with its files and check:
 
 
 ## Two-hundred-and-sixtieth set (2026-12-04): coin step had no effect; reverted
-- Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing.
-- Measured after it (`WIDTH=390 vaultrush-bonus.cjs`, exit 0): ₿750 and ₿2500 still at 39 of 48 px; no change. The rule does not move the measured text, so the cause is not the amount's font size. Reverted in a follow-up commit; nothing shipped as a change.
+- Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing. A `git revert` failed (89a3eabe is a merge commit), so the rule was removed by hand in the next commit.
+- Measured after it (`WIDTH=390 vaultrush-bonus.cjs`, exit 0): ₿750 and ₿2500 still at 39 of 48 px; no change. The rule does not move the measured text, so the cause is not the amount's font size. Removed by hand in the next commit (the rule is back at 3vw); nothing shipped as a change.
 - Finding: the value that fills 81% is measured by the check's text box, not by the `.amt` font. Not investigated further; the coins fit (no overflow at any tier, 390 and 1280), so no change is needed.
 - Earlier results in set 259 stand: exit 0 at 390, no overflow, and the queue items 3–5 pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -29125,3 +29125,10 @@ Queue, each with its files and check:
   4. Keno keyboard focus: `audit.cjs keyboard --ids keno` exits 0.
   5. Wheel contrast at 1280: `audit.cjs contrast --ids wheel --widths 1280` exits 0.
 - Next: item 1 (measure the coin text boxes).
+- Vision 2 (set 260): the "Your numbers" dialog at 320 by 568: 7 controls measured (the reality-check interval, its save button, Turbo, the break button and the rest); none under 44 px in either direction. PASS, no change.
+- Next: Vision 3 (one toast per round in the live region).
+- Vision 3 (set 261): one toast per round in the live region: PASS for the toast (one achievement line was added in one roll). FINDING in the same probe: the dice roll number changed 14 times during one roll, each a polite announcement, so a screen reader would read out the intermediate numbers. FIXED in js/games/dice.js (UI-V3-1, cross-lane to games, logged): the number is aria-busy while it animates. Re-checked: aria-busy true for the animation (62, 36, 21), cleared after, final value 6.
+- Next: Vision 4 (the search clear control's tap target at 320 px).
+- Vision 4 (set 262): the search clear control at 320 by 568: covered by the tap-size run of set 238 (3,376 pointer targets and 1 search clear button checked at 320 by 568; under 44 px: 0). The clear button's size is read from its declared CSS rule, so the check is the stylesheet, not a pixel guess. PASS, no change. (Not re-run this set: the rule has not changed since set 238.)
+- Next: Vision 5 (the win result's contrast at 390 px after a won round).
+
