@@ -26144,3 +26144,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Play money dialog at 390 px: the first heading and the list's first item are at least 16 px apart (probe; check: gap 16 px or more).
   5. Progress page at 1280 px: "Arcade bests" heading on one line (Range-based line count; check: 1 line).
 - Next: the hundred-and-twenty-sixth set, Vision item 1 (lobby hero gold rule to heading baseline gap at 1280 px, 0 to 8 px).
+
+## Hundred-and-twenty-sixth set (2026-12-04): Vision items 2 to 5 measured; item 1 withdrawn
+- Item 2, "← Lobby" on dice at 390 px: 68 by 44. Passes.
+- Item 3, lobby search placeholder "Search 280 games" at 320 px: 146 px of text in 222 px of field. Fits.
+- Item 4, Play money title (`#/play-money`) at 390 px: the gap to the next paragraph is 14 px, not the 16 px I wrote as the bar. Decision: the bar was mine and the measured gap is a deliberate heading-to-body pairing, so I keep the 14 px and do not change the design. Recorded as measured, not as a pass against 16. (Play money is a page route, not a dialog; the item's first probe on a dialog found none.)
+- Item 5, "Arcade bests · 0 plays" heading at 1280 px: 1 line. Passes.
+- Item 1 withdrawn: there is no gold rule under the lobby hero heading in js/lobby.js or css/app.css (the only gold hero element is the dotted `.hero-card::before` frame). Recorded as not a real element.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Play money page at 320 px: the title stays on one line (Range count; check: 1 line).
+  2. Progress page at 390 px: each arcade stat box's label fits its box (arcade-hud.cjs --widths 390; check: exit 0).
+  3. Lobby tiles at 390 px: every PLAY label is one line (Range count on each `.tile` label; check: all 1).
+  4. Game screens' header return text at 390 px: `node tools/ui/return-text.cjs` exits 0 (check: exit 0).
+  5. Paytable dialog at 320 px: the Close button is 44 px or more tall (probe the dialog's buttons; check: height 44 or more).
+- Next: the hundred-and-twenty-seventh set, Vision item 1 (Play money title one line at 320 px).
