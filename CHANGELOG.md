@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen from 1.17 to 1.36 device pixels
+
+The gem BET coin there drew a 24 pixel copy at 25 to 28 pixels, which read 32.9 to 37.9 dB against its master. Each step now has its own exact copy, and every step reads 59 to 60 dB. The layout is unchanged.
+
 ## Art lane: the Gem Rush sheens are sharper on a 1366 by 768 screen at 1.2 and 1.21 device pixels
 
 The spin sheen and the boost sheen there are 49 pixels wide, and their copies read 39.0 to 40.8 dB against their master. Exact copies now draw the spin sheen at 99.0 dB and the boost sheen at 70.8 dB at 1.2x. The layout is unchanged.
