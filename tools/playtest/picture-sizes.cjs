@@ -115,20 +115,31 @@ server.listen(0, '127.0.0.1', async () => {
           // a background drawn at a px size is drawn at the zoom too (queue 430 item 13): the stage zooms on short windows, so a 30 px background is drawn at 21 device px at 0.7
           const bgZoom = el.offsetWidth > 0 ? box.width / el.offsetWidth : 1;
           const drawnCss = sizeMatch ? +sizeMatch[1] * bgZoom : (pseudo && pseudoW > 0 ? pseudoW * bgZoom : box.width);
-          bgs.push({ abs, drawnCss, bg: true });
+          // a cover or contain background keeps the picture's aspect ratio, so its drawn width also follows the box's height (queue 430 item 34d): the
+          // stage's 1280 by 800 copy is drawn 1.07 times its width at 601 by 340, where the box is 856 px tall, not at the 565 px box width
+          // the size is per layer ("cover, auto" when a second layer is a none); the picture's own layer is the first one
+          const layerSize = (ps.backgroundSize || '').split(',')[0].trim();
+          const fit = /^(cover|contain)$/.test(layerSize) ? layerSize : null;
+          const boxH = pseudo && parseFloat(ps.height) > 0 ? parseFloat(ps.height) * bgZoom : box.height;
+          bgs.push({ abs, drawnCss, bg: true, fit, boxH });
         }
       }
       for (const b of bgs) {
-        if (seenBg.has(b.abs + '@' + b.drawnCss)) continue;
-        seenBg.add(b.abs + '@' + b.drawnCss);
-        let fileW = 0;
+        const key = b.abs + '@' + (b.fit ? `${b.fit}:${b.drawnCss.toFixed(2)}x${b.boxH.toFixed(2)}` : b.drawnCss);
+        if (seenBg.has(key)) continue;
+        seenBg.add(key);
+        let fileW = 0, fileH = 0;
         try {
           const bmp = await createImageBitmap(await (await fetch(b.abs)).blob());
           fileW = bmp.width;
+          fileH = bmp.height;
           bmp.close();
         } catch (e) { out.push({ src: b.abs.replace(location.origin + '/', ''), skipped: true }); continue; }
-        const drawnDevice = Math.round(b.drawnCss * window.devicePixelRatio);
-        out.push({ src: b.abs.replace(location.origin + '/', ''), fileW, drawnDevice, ratio: +(fileW / (b.drawnCss * window.devicePixelRatio)).toFixed(2), bg: true });
+        // a cover picture is scaled by the larger of its box's two ratios, a contain picture by the smaller: its drawn width follows that scale
+        const scale = b.fit === 'cover' ? Math.max(b.drawnCss / fileW, b.boxH / fileH) : b.fit === 'contain' ? Math.min(b.drawnCss / fileW, b.boxH / fileH) : 1;
+        const drawn = b.fit ? fileW * scale : b.drawnCss;
+        const drawnDevice = Math.round(drawn * window.devicePixelRatio);
+        out.push({ src: b.abs.replace(location.origin + '/', ''), fileW, drawnDevice, ratio: +(fileW / (drawn * window.devicePixelRatio)).toFixed(2), bg: true });
       }
       for (const b of borders) {
         const key = b.abs + '@' + b.thick.toFixed(2) + '/' + b.slice;
