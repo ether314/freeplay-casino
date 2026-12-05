@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush TOTAL BET stack is sharper on a 1280 by 800 screen at 1.17 to 1.22 device pixels
+
+The slots TOTAL BET stack there drew a 24 pixel copy at 25 and 26 pixels, which read 36.7 to 40.5 dB against its master. Exact copies now draw both steps, and each reads 60 dB or more. The layout is unchanged.
+
 ## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen from 1.17 to 1.36 device pixels
 
 The gem BET coin there drew a 24 pixel copy at 25 to 28 pixels, which read 32.9 to 37.9 dB against its master. Each step now has its own exact copy, and every step reads 59 to 60 dB. The layout is unchanged.
