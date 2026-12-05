@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen at 1.41 to 1.50 device pixels
+
+On the 30 and 31 pixel steps the gem BET coin drew a 24 pixel copy, which read 30.4 to 31.0 dB against its master. Exact copies now draw both steps, and each reads 60 dB or more. The layout is unchanged.
+
 ## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen at 1.36 to 1.41 device pixels
 
 On the 29 pixel step the gem BET coin drew a 24 pixel copy, which read 31.8 dB against its master. The exact 29 pixel copy now draws from 1.3603 to 1.4080 device pixels at 60 dB, and the 28 pixel copy reaches 1.3602. The layout is unchanged.
