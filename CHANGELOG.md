@@ -1,3 +1,7 @@
+## Art lane: the BOOST sheen is sharper on a 1366 by 768 screen at 1.375 device pixels
+
+The BOOST sheen there is 56 by 114 pixels, and its copy read 39.9 dB against its master. An exact copy now draws it (60.8 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush TOTAL BET coin stack is sharper on a 1280 by 744 screen at 1.19 to 1.25 device pixels
 
 The coin stack drew 25 pixels at 1.19 and 26 pixels at 1.22 to 1.25 there (40.5 and 36.7 dB against its master). Exact copies now draw each size (60.3 and 60.8 dB). The layout is unchanged.
