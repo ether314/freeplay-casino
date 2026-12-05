@@ -64,7 +64,13 @@ const DRAWN = () => {
     const src = i.currentSrc || '';
     // the lobby's symbol pictures (queue 408 item 3) are measured the same way: their copies sit in assets/symbols-3d/webp, their masters in assets/symbols-3d
     const machine = /\/assets\/machine\//.test(src), symbol = /\/assets\/symbols-3d\/webp\//.test(src);
-    if (!machine && !symbol) continue;
+    if (!machine && !symbol) {
+      // queue 572 (art lane, 2026-12-05): an img with no chosen candidate at read time was dropped here without a count, so a copy could leave the report unseen;
+      // it is now reported as NOT MEASURED and fails the run
+      const asked = `${i.getAttribute('src') || ''} ${i.getAttribute('srcset') || ''}`;
+      if (!src && /\/assets\/(machine|symbols-3d\/webp)\//.test(asked)) out.push({ f: (i.getAttribute('src') || '?').split('/').pop().split('?')[0], unloaded: true });
+      continue;
+    }
     const r = i.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
     out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: r.width * DPR, bh: r.height * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
@@ -141,6 +147,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const seen = new Map(); // key -> { item, where }
   const pageErrors = [];
+  const notLoaded = []; // queue 572: a reel picture with no chosen candidate at read time (see DRAWN)
   for (const view of VIEWS) {
     const [size, dpr] = view.split('@');
     const [W, H] = size.split('x');
@@ -154,9 +161,12 @@ srv.listen(0, '127.0.0.1', async () => {
       for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
       await pg.waitForTimeout(800);
       if ((STATE === 'lowbet' || STATE === 'midbet' || STATE === 'highbet') && route) { for (let k = 0; k < 6; k++) await pg.locator('button.step[aria-label="Lower bet"]').first().click(); for (let k = 0; k < ({ midbet: 2, highbet: 6 }[STATE] ?? 0); k++) await pg.locator('button.step[aria-label="Raise bet"]').first().click(); await pg.waitForTimeout(600); }
+      // queue 572: a picture takes its candidate once it is in the page, so wait for each one (8 s at most) before the read; any left is NOT MEASURED
+      await pg.waitForFunction(() => [...document.querySelectorAll('img')].every((i) => !/\/assets\/(machine|symbols-3d\/webp)\//.test(`${i.getAttribute('src') || ''} ${i.getAttribute('srcset') || ''}`) || !!i.currentSrc), null, { timeout: 8000 }).catch(() => {});
       const drawn = await pg.evaluate(DRAWN);
       await ctx.close();
-      const copies = drawn.filter((d) => /\.webp$/.test(d.f));
+      for (const d of drawn.filter((d) => d.unloaded)) notLoaded.push(`${d.f} (${label} ${size}@${dpr})`);
+      const copies = drawn.filter((d) => !d.unloaded && /\.webp$/.test(d.f));
       console.log(`== ${label} at ${size} at ${dpr}x: ${drawn.length} machine pictures drawn, ${copies.length} copies`);
       for (const d of copies) {
         const key = `${d.f} ${Math.round(d.bw)}x${Math.round(d.bh)} ${d.size}`;
@@ -181,10 +191,11 @@ srv.listen(0, '127.0.0.1', async () => {
     const blur = items[i].blur ? `, blur ${items[i].blur.toFixed(1)} px` : '';
     console.log(`   ${r.f} at ${r.box[0]}x${r.box[1]} px (${w}, ${items[i].size}${tile}${blur}, ref ${r.ref}): ${r.db.toFixed(1)} dB${flag}`);
   });
+  for (const n of notLoaded) console.log(`   ${n}: NOT MEASURED (no chosen candidate at read time)`);
   for (const e of pageErrors) console.log(`page error: ${e}`);
   const n = items.length;
-  if (unmeasured || under || pageErrors.length) {
-    console.log(`RESULT: ${under} copies under 39 dB, ${unmeasured} not measured, ${pageErrors.length} page errors (of ${n} copy and box pairs; ${skipped} masters with no PNG skipped)`);
+  if (unmeasured || notLoaded.length || under || pageErrors.length) {
+    console.log(`RESULT: ${under} copies under 39 dB, ${unmeasured + notLoaded.length} not measured, ${pageErrors.length} page errors (of ${n} copy and box pairs; ${skipped} masters with no PNG skipped)`);
     process.exit(1);
   }
   console.log(`RESULT: every measured machine copy at its drawn box at or above 39 dB (${n - skipped} pairs; ${skipped} masters with no PNG skipped)`);
