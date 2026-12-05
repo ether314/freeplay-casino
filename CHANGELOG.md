@@ -1,3 +1,7 @@
+## Art lane: the TOTAL BET coin is sharper on a 1366 by 768 screen at 1.25 and on a 1440 by 900 screen at 1.19 to 1.25
+
+The Gem Rush TOTAL BET coin drew its 24 copy at 26 pixels on the first screen and 28 to 30 pixels on the second (31 to 36 dB against its master). Exact copies now draw each size (60 to 61 dB). Slots keep their own coin. The layout is unchanged.
+
 ## UI lane: the player level line stays inside the progress card at 320 px
 
 With the text size at 120 percent on a 320 px phone, "Level 1 · Newcomer" ran past the edge of its row and 4 px past the card. The label now wraps inside the row when it does not fit, and stays on one line where it does. The layout audit at 320 and 390 px is clean and the smoke test on dice, slots and arcade passes.

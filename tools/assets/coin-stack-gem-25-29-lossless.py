@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""coin-stack-25 to coin-stack-29 .webp, lossless, from the gem BET coin stack's master (art lane, queue 573 item 21).
+"""coin-stack-25 to coin-stack-30 .webp, lossless, from the gem BET coin stack's master (art lane, queue 573 items 21 and 29).
 
 The desktop BET cell draws the coin stack at 30 CSS px times the stage zoom and the density, so its box changes with the window. The 24 copy
 (css/scene.css, `.machine-gem-rush .hud-cell.bet::before`, 901 px and wider, 900 px and under in height) draws 25 device px at 1280 by 800 at 1.2x,
@@ -18,7 +18,7 @@ import os
 from PIL import Image
 
 MACHINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "machine")
-SIZES = (25, 26, 27, 28, 29)
+SIZES = (25, 26, 27, 28, 29, 30)  # 30 is the 1440 by 900 box at 1.25x (queue 573 item 29, 31.0 dB with the 24 copy)
 
 
 def main():
