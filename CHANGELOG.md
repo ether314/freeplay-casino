@@ -1,3 +1,7 @@
+## Art lane: the BOOST sheen is sharper on 1280 by 720 and 1280 by 744 screens at 1.21 to 1.24 device pixels
+
+The BOOST sheen's box there is 46 to 50 pixels wide, and its copies read 38 to 41 dB against its master. Exact copies now draw each box (58 to 74 dB). The layout is unchanged.
+
 ## Art lane: the SPIN sheen is sharper on 1280 by 720 and 1280 by 744 screens at 1.21 to 1.24 device pixels
 
 The SPIN sheen's box there is 46 to 50 pixels wide, and its copies read 36 to 40 dB against its master. Exact copies now draw each box (99.0 dB). The layout is unchanged.
