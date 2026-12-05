@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush sheens are sharper on a 1366 by 768 screen at 1.2 and 1.21 device pixels
+
+The spin sheen and the boost sheen there are 49 pixels wide, and their copies read 39.0 to 40.8 dB against their master. Exact copies now draw the spin sheen at 99.0 dB and the boost sheen at 70.8 dB at 1.2x. The layout is unchanged.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 1280 by 720 screen at 1.21 and 1.22 device pixels
 
 The crown there is 115 and 116 pixels, and the copies drawn read 36.7 and 37.3 dB against its master. Exact copies now draw each size (65.5 dB). The layout is unchanged.
