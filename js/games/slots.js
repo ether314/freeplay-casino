@@ -145,6 +145,14 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // 120 device px on 601 by 340 at 1.25x, 1.6 times (picture-sizes). 16.3vw sends them to the 144 copies there (1.2 times) and keeps 192 at 760 (1.24 times).
   // Not the diamond: 16.3vw sent it to its 144 copy at 700 by 390 (37.4 dB, under the bar; its 160 copy reads 41.9), so the diamond keeps `bands`.
   const SIDEWAYS_125_601 = '(min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 760px) and (max-height: 500px) 16.3vw';
+  // queue 430 item 34f (art lane, cross-lane change for the games lane, 2026-12-05): on 601 to 700 px sideways windows at density 1.15 to 1.24 the diamond, the
+  // seven-gem and the star fell through to `bands` (125 px, 1.19 times their 16vw box), so the browser took the 192 copy at 1.57 times its 122 device px box
+  // (640 by 340 at 1.19x; the 192 copies read 49.7 to 54.8 dB there, so the ratio was the flag, not the quality). 16vw is the box; the 144 copy is the smallest
+  // candidate that holds it, so the sizes clause asks for that box and no more.
+  // The clause stops at 1.19x: at 1.24x (700 by 390) the diamond's 143 copy is 1 to 3 percent off its 140 px box and reads 39.6 dB, so 1.2x and up keep the 192 copies.
+  // The diamond has its own clause up to 645 wide (below): at 700 by 390 at 1.19x its 143 copy reads 39.6 dB at 135 px, where the 192 copy read 48.1.
+  const SIDEWAYS_119_601 = '(min-resolution: 1.15dppx) and (max-resolution: 1.19dppx) and (min-width: 601px) and (max-width: 700px) and (max-height: 500px) 16vw';
+  const DIAMOND_119_601 = '(min-resolution: 1.15dppx) and (max-resolution: 1.19dppx) and (min-width: 601px) and (max-width: 645px) and (max-height: 500px) 16vw';
   // queue 430 item 35 (art lane, cross-lane change for the games lane, 2026-12-04): at density 2.5 to 2.79 on a sideways window 601 to 700 wide the reel is 98 to 114 CSS px
   // (245 to 318 device px), and bands asked for 125 px, so the 384 copy drew at 1.6 times its box at 601 by 340 at 2.5x. The 288 copy is in every srcset and reads
   // 1.18 times its box at 601 and 0.91 at 700 by 390 at 2.79x (the ratio floor is 0.9).
@@ -192,7 +200,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // takes the 144 copies (1.15 times), which read 42.9 to 47.3 dB at 125 px. Density 1.09 or less only: the 1.25x tablet keeps its 125 px request.
   const sizes = SHARP_AT_1X.has(file)
     ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_125_SHARP_601}, ${SHARP_1375_680}, ${SHARP_14_670}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${SIDEWAYS_25_601}, ${bands}`
-    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ${DIAMOND_601_129}, ${DIAMOND_13_601_620}, ${DIAMOND_601_1375}, ` : `${SIDEWAYS_125_601}, `}${SIDEWAYS_25_601}, ${bands}`;
+    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ${DIAMOND_601_129}, ${DIAMOND_13_601_620}, ${DIAMOND_601_1375}, ` : `${SIDEWAYS_125_601}, `}${SIDEWAYS_25_601}, ${file === 'diamond' ? DIAMOND_119_601 : SIDEWAYS_119_601}, ${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   // queue 428 item 11 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols and the diamond drop their 192 copy. At 191 device px
   // (1280 by 720 at 2x) the 192 copies read under 39 dB; the 224 copy reads 44.9 to 49.8 dB there, and the 160 copy serves the 145 to 160
