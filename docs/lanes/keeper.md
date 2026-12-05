@@ -41,3 +41,20 @@ starts the watcher again.
   to the sheet. It is not done. The keeper told the session to record it as `Person-only:`; as of 18:52 UTC that line
   is not on `main` yet.
 - The numbered lane sessions 1 to 5 hold a local `.claude/STOP`. The keeper leaves the off switch alone.
+- The slot session (`session_012jwT7qZy3RQnN8L9j4cBrQ`) is disconnected and idle on `claude/festive-wright-aizz9r`
+  (tip `ab8e4fe0e`, 08:14 UTC on 2026-12-05). It stalled again at 09:29 UTC after the one nudge, so the keeper has not
+  nudged it a third time. It needs the owner to reconnect the session in the Claude app. Its status still reads
+  "pin probes running", which a disconnected worker cannot finish.
+
+## Stall log
+
+- 2026-12-03 21:58 UTC: slot branch stalled while the session was disconnected and waiting on a 1440x900 sweep. One
+  nudge; the branch committed at 04:09 on 2026-12-04.
+- 2026-12-04 05:29 UTC: slot branch stalled again during a background band run. A one-off 120-minute watcher covered
+  that run only; the standard 75-minute limit was restored after it passed.
+- 2026-12-05 08:09 UTC: slot branch idle 78 of 75 minutes. Session disconnected, reporting "1366x768 grid probes
+  running". One nudge; it committed the merge at 08:14.
+- 2026-12-05 09:29 UTC: slot branch idle 75 of 75 minutes again. The session is disconnected with no unpushed work.
+  Because the stall came after the nudge, the owner was told and the slot branch was not nudged again. The watcher was
+  not restarted with `KEEPER_SINCE` for the slot branch, since that would hide the stall. The UI branch is watched on its
+  own.
