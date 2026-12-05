@@ -17,7 +17,10 @@ import os
 from PIL import Image
 
 MACHINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "machine")
-JOBS = [("spin-sheen-boost-4999.webp", (49, 99))]
+JOBS = [  # 4999 is 49 by 99 (item 19); 50 is 50 by 102 (item 22, the BOOST box on 1280 by 720 at 1.32 to 1.33x, 39.0 dB with the 48 copy)
+    ("spin-sheen-boost-4999.webp", (49, 99)),
+    ("spin-sheen-boost-50.webp", (50, 102)),
+]
 
 
 def main():
