@@ -32,18 +32,19 @@ GOOD = 41.5        # a band's copy must read at least this at its box
 GEM = [64, 96, 128, 143, 144, 160, 224, 288, 384]
 CROWN = [57, 64, 96, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 126, 128, 143, 144, 146, 154, 160, 220, 224, 288, 384]
 DIAMOND = [57, 64, 95, 96, 143, 144, 192, 220, 222, 224, 288, 384]
-PT_COPIES = [64, 96, 144, 192, 288, 384]   # the Paytable icon's srcset (the diamond has no 64)
+PT_COPIES = [64, 96, 144, 192, 288, 384]   # the Paytable icon's srcset (the diamond has no 64), and the star's and the seven gem's reel srcset
 GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars'], GEM), 'diamond': (['diamond'], DIAMOND),
+          'star': (['star'], PT_COPIES), 'sevengem': (['seven-gem'], PT_COPIES),
           'ptcrown': (['crown'], PT_COPIES), 'ptgems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars', 'seven-gem'], PT_COPIES), 'ptdiamond': (['diamond'], PT_COPIES[1:])}
 # class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
 LOW = float(os.environ.get('RB_LO', '0.5'))   # lowest density modelled; 0.5 reaches a browser zoomed out to 50 percent (queue 573 item 59; RB_LO=1.0 models the old floor)
 HI = 2.0   # highest density modelled for the reels
 PT_HI = 3.0   # and for the Paytable icons (a 2x laptop zoomed in, a 3x tablet)
 CLASSES = {
-    'A': (95.40, {'crown': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'gems': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'diamond': [(95.0, LOW, HI)]}),
-    'B1': (102.797, {'crown': [(117.0, LOW, 1.49), (102.5, 1.49001, HI)], 'gems': [(117.0, LOW, 1.49), (102.5, 1.49001, HI)], 'diamond': [(102.5, LOW, HI)]}),
-    'B2': (117.2, {'crown': [(117.0, LOW, HI)], 'gems': [(117.0, LOW, HI)], 'diamond': [(117.0, LOW, HI)]}),
-    'C': (146.4, {'crown': [(146.0, LOW, HI)], 'gems': [(146.0, LOW, HI)], 'diamond': [(146.0, LOW, HI)]}),
+    'A': (95.40, {'crown': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'gems': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'diamond': [(95.0, LOW, HI)], 'star': [(95.0, LOW, HI)], 'sevengem': [(95.0, LOW, HI)]}),
+    'B1': (102.797, {'crown': [(117.0, LOW, 1.49), (102.5, 1.49001, HI)], 'gems': [(117.0, LOW, 1.49), (102.5, 1.49001, HI)], 'diamond': [(102.5, LOW, HI)], 'star': [(102.5, LOW, HI)], 'sevengem': [(102.5, LOW, HI)]}),
+    'B2': (117.2, {'crown': [(117.0, LOW, HI)], 'gems': [(117.0, LOW, HI)], 'diamond': [(117.0, LOW, HI)], 'star': [(117.0, LOW, HI)], 'sevengem': [(117.0, LOW, HI)]}),
+    'C': (146.4, {'crown': [(146.0, LOW, HI)], 'gems': [(146.0, LOW, HI)], 'diamond': [(146.0, LOW, HI)], 'star': [(146.0, LOW, HI)], 'sevengem': [(146.0, LOW, HI)]}),
     # queue 573 item 60: the Paytable icons, on a window 481 px wide and up, are 48 CSS px; their `sizes` ask 48, and 52 from 1.2x to 1.4x
     'P': (48.0, {g: [(48.0, LOW, 1.19999), (52.0, 1.2, 1.4), (48.0, 1.40001, PT_HI)] for g in ('ptcrown', 'ptgems', 'ptdiamond')}),
 }
