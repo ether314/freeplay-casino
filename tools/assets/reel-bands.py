@@ -129,10 +129,10 @@ def request_for(lo, hi, prev, top, depth=0):
     return request_for(lo, m, prev, top, depth + 1) + request_for(r5(m + 1e-5, True), hi, prev, top, depth + 1)
 
 
-def bands_for(css, g, rules, any_box=False):
+def bands_for(css, g, rules):
     """-> (entries [(lo, hi, request)], natural intervals under TARGET, lowest natural reading) for one class and group, `rules` being [(ask, lo, hi)].
-    Adjacent poor intervals that take the same copy are one entry when `any_box` (a request only has to land between the copy below and the copy itself, so a different box
-    does not matter once each box reads GOOD with that copy); otherwise they must also share the box (the reel table as item 46 wrote it)."""
+    Adjacent poor intervals that take the same copy are one entry whatever their box (a request only has to land between the copy below and the copy itself, so a different box
+    does not matter once each box reads GOOD with that copy; queue 573 item 65: the reel table had required the same box since item 46)."""
     cands = GROUPS[g][1]
     poor = []
     for ask, lo, hi in rules:
@@ -143,7 +143,7 @@ def bands_for(css, g, rules, any_box=False):
     poor.sort()
     merged = []
     for p in poor:
-        if merged and (any_box or merged[-1][2] == p[2]) and merged[-1][3] == p[3] and abs(merged[-1][1] - p[0]) < 1e-9:
+        if merged and merged[-1][3] == p[3] and abs(merged[-1][1] - p[0]) < 1e-9:
             merged[-1][1] = p[1]
             merged[-1][4] = min(merged[-1][4], p[4])
             merged[-1][6] = p[6]
@@ -154,7 +154,7 @@ def bands_for(css, g, rules, any_box=False):
         prev = max([w for w in cands if w < top] or [0])
         # an edge inside a regime is pulled in a hundred-thousandth; the end of a regime's range (1.1, 1.49) is kept
         lo, hi = (a if at_lo else r5(a + 1e-5, True)), (c if at_hi else r5(c - 1e-5, False))
-        if hi <= lo or (any_box and hi - lo < 6e-5):   # a sliver 3e-5 wide is a strip at a reel band's edge, left alone as the reel table leaves its own strips
+        if hi <= lo or c - a < 5.1e-5:   # an interval 5e-5 wide or less lies wholly in the strips (2.5e-5 either side of an edge) that every table leaves alone
             continue
         ents += request_for(lo, hi, prev, top)
     return ents, len(poor), min([p[4] for p in merged] or [99])
@@ -189,7 +189,7 @@ def build():
     for cid in DESKTOP:
         css = CLASSES[cid][0]
         for g, rg in WIN_OF.items():
-            ents, n, low = bands_for(css, g, win_rules(table, cid, rg), any_box=True)
+            ents, n, low = bands_for(css, g, win_rules(table, cid, rg))
             table.setdefault('W' + cid, {})[g] = ents
             stats[('W' + cid, g)] = (n, len(ents), low)
     return table, stats
