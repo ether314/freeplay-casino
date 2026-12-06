@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Density bands for the desktop reel pictures (art lane, queue 573 items 13, 30 and 46).
+"""Density bands for the desktop reel pictures (art lane, queue 573 items 13, 30, 46 and 48).
 
 The reel picture's `sizes` asks for a width, and the browser draws the smallest srcset copy at or above that width times the density (the request). The
 reel box is the picture's CSS size times the density, rounded. On a desktop window (901 px wide and up) the box depends only on the window's height:
@@ -9,7 +9,8 @@ the exact box reads 65 dB, one 5 percent or more above reads 41 to 48). This too
 tools/playtest/win-psnr.py, which matches the probe to 0.1 dB), lists every density interval where the natural pick reads under 41 dB, and for each picks the
 smallest copy at or above the box that reads 41.5 dB or better (the exact copy when one exists), and the request that draws it. The result is the REEL_BANDS
 table in js/games/slots.js: a few tight `(min-resolution) and (max-resolution)` clauses (edges to five decimals, a hundred-thousandth inside the box and candidate edges) placed ahead of the natural
-ones. No copy is added and no density outside a band changes.
+ones. No copy is added and no density outside a band changes. The `gems` group is the four gems and the gold bars (item 48: the bars have the same copies and the same
+clauses, 255 densities of 10,001 read 40.0 to 40.9 dB on the 95 px class without bands, and the table that serves the four gems already serves the bars).
 
 Usage (from the repo root; needs Pillow and numpy):
     python3 tools/assets/reel-bands.py            # prints the table as JavaScript and the before/after summary
@@ -31,7 +32,7 @@ GOOD = 41.5        # a band's copy must read at least this at its box
 GEM = [64, 96, 128, 143, 144, 160, 224, 288, 384]
 CROWN = [57, 64, 96, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 126, 128, 143, 144, 146, 154, 160, 220, 224, 288, 384]
 DIAMOND = [57, 64, 95, 96, 143, 144, 192, 220, 222, 224, 288, 384]
-GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby'], GEM), 'diamond': (['diamond'], DIAMOND)}
+GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars'], GEM), 'diamond': (['diamond'], DIAMOND)}
 # class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
 HI = 2.0   # highest density modelled (a 2x laptop; the table grows with it)
 CLASSES = {
