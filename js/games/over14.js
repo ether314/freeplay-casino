@@ -28,7 +28,7 @@ export function mount(root, ctx) {
 }
 
 /** Shared by Over Fourteen (96%) and its player-favored variant: same cards and rule, different pay and labels. */
-export function mountOver14(root, ctx, { pay, title, subtitle, note }) {
+export function mountOver14(root, ctx, { pay, title, subtitle, note, hitLabel = `Values total 15 or more · ${pay}:1`, missLabel = 'Otherwise · lose' }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -116,7 +116,7 @@ export function mountOver14(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Values total 15 or more · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: hitLabel }), h('span', { class: 'ck-pay', text: missLabel })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
       h('p', { class: 'hint', text: note }),
     ),

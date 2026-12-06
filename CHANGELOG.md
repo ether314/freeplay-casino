@@ -5,6 +5,9 @@ On a desktop window (901 pixels wide and up) with the browser zoomed out to 90, 
 ## Art lane: the reel symbols are sharper when the desktop browser is zoomed out
 
 On a desktop window (901 pixels wide and up) with the browser zoomed out to 90, 80, 75 or 67 percent (a density under 1), the diamond and the crown on the reels came from a copy that read under 41 dB against its master at many of the zoom levels from 50 to 100 percent, down to 34.8 dB (for example 36.7 dB for the diamond at 93 by 93 pixels at 90 percent on a 1280 by 800 window, and 40.1 dB for the crown at 88 by 88 at 75 percent on a 1440 by 900 window). The reel table in `js/games/slots.js` (generated and checked by `tools/assets/reel-bands.py`) now covers 0.5x to 2.0x, with 225 more clauses, each asking for an existing picture that reads 41.5 dB or more at its size (49.3 and 44.8 dB in those two cases). No picture file is added. The table grows by 6.4 KB. Cross-lane change for the games lane.
+## UI lane: the Over Fourteen Boost odds pills share a line at a phone width
+
+At 390 pixels the two odds pills on Over Fourteen Boost stacked one above the other. The first now reads 'Total 15 or more · 1.21:1' and the second 'Under 15 · lose', so they share one line. The pay, the 102% return and the rule text are unchanged, and Over Fourteen itself reads as before.
 
 ## Art lane: the five-coin TOTAL BET stack is sharper on desktop windows at the zoom levels where it read 28 to 41 dB
 
