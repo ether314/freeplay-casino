@@ -11,7 +11,8 @@ tools/playtest/win-psnr.py and of the probe), and for each density interval wher
 better at the box and 41 dB at the boxes one pixel either side. The result is a block of `@media` rules (one per interval and face) that goes after the last
 face rule in css/scene.css. No copy is added.
 
-Queue 573 item 51 added the Gem Rush logo (`.machine-gem-rush .logo`, a CSS background `contain` in a box of 4:1 whose CSS size also depends only on the window
+Queue 573 item 56 added the SPIN sheen and the Boost sheen (`.btn-spin::after`, 100% by 100% with a CSS blur applied to copy and reference alike), whose box and blur
+follow the button's height class too. Queue 573 item 51 added the Gem Rush logo (`.machine-gem-rush .logo`, a CSS background `contain` in a box of 4:1 whose CSS size also depends only on the window
 height: 160.1563 by 40.0313 up to 740 px high, 172.4688 by 43.1094 from 741 to 800, 197.1094 by 49.2656 from 801 to 900 and 246.3906 by 61.5938 from 901), with the
 `image-set` base rule read as the browser picks it (the first candidate whose density is at or above the page's, else the last). A rule that holds only on some
 widths (the cascade has a few) becomes a band with the same width limits, and a copy that is not the same at every width is handled per width segment.
@@ -26,7 +27,7 @@ import re
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 M = os.path.join(ROOT, 'assets', 'machine')
@@ -47,6 +48,15 @@ LOGO_CLASSES = {
     'B2': (197.1094, 49.2656, 801, 900),
     'C': (246.3906, 61.5938, 901, None),
 }
+# the SPIN sheen (`.btn-spin::after`, a CSS background 100% by 100% with a CSS blur): its box and blur follow the button's class, at every width from 901 up
+# (measured at dpr 1 on slots and slotsboost, 1366 by 700 to 2560 by 1400; the probe's box is the pseudo-element's computed size times the owner's scale)
+SHEEN_CLASSES = {
+    'A': (37.7726, 76.9273, 501, 740),
+    'B1': (40.6881, 82.8547, 741, 800),
+    'B2': (46.5190, 94.6672, 801, 900),
+    'C': (58.1677, 118.3750, 901, None),
+}
+SHEEN_BLUR = {'A': 1.3019, 'B1': 1.4022, 'B2': 1.6028, 'C': 2.0036}   # CSS px; the device blur is this times the density
 LO, HI = 1.0, 2.49
 COMMON = (1.1, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.75, 2.0, 2.25)   # 110 percent and up, as a screen's scale or a browser's zoom
 # kind: selector, master, the copies that may be named, the plain rule's pick (a function of the density), the classes it covers
@@ -58,7 +68,12 @@ KINDS = {
     'logo': dict(sel='.machine-gem-rush .logo', ref='logo-gem-rush.png', copy=re.compile(r'^logo-gem-rush(-\d+)?\.webp$'), base=imageset('logo-gem-rush-288.webp', 'logo-gem-rush-512.webp'), boost=False, classes=LOGO_CLASSES),
     'logoboost': dict(sel='.stage.machine-gem-rush.boost .logo', ref='logo-gem-rush-boost.png', copy=re.compile(r'^logo-gem-rush-boost(-\d+)?\.webp$'), base=imageset('logo-gem-rush-boost-288.webp', 'logo-gem-rush-boost-512.webp'), boost=True, classes=LOGO_CLASSES),
 }
-SPIN_OF = {'boost': 'spin', 'logoboost': 'logo'}   # the plain selector a boost kind sits over
+KINDS['sheen'] = dict(sel='.machine-gem-rush .btn-spin::after', ref='spin-sheen.png', copy=re.compile(r'^spin-sheen(-\d+)?\.webp$'), base=lambda d: 'spin-sheen-256.webp', boost=False, classes=SHEEN_CLASSES, blur=SHEEN_BLUR)
+KINDS['sheenboost'] = dict(sel='.stage.machine-gem-rush.boost .btn-spin::after', ref='spin-sheen-boost.webp', copy=re.compile(r'^spin-sheen-boost(-\d+)?\.webp$'), base=lambda d: 'spin-sheen-boost-256.webp', boost=True, classes=SHEEN_CLASSES, blur=SHEEN_BLUR)
+
+
+def blur_of(kind, cid, d):
+    return KINDS[kind].get('blur', {}).get(cid, 0.0) * d
 
 
 def parse(css):
@@ -113,15 +128,23 @@ def comp(im, box):
     return np.asarray(Image.alpha_composite(Image.new('RGBA', box, BG), im.convert('RGBA')).convert('RGB')).astype(float)
 
 
-def reading(kind, copy, box):
-    key = (kind, copy, box)
+def blurred(im, blur):
+    """The element's CSS blur acts on premultiplied colour, on the copy and its reference alike (the probe's method)."""
+    if blur > 0:
+        return Image.merge('RGBa', [c.filter(ImageFilter.GaussianBlur(radius=blur)) for c in im.split()])
+    return im
+
+
+def reading(kind, copy, box, blur=0.0):
+    blur = round(blur, 2)
+    key = (kind, copy, box, blur)
     if key not in _cache:
         if kind not in _ref:
             _ref[kind] = Image.open(os.path.join(M, KINDS[kind]['ref'])).convert('RGBa')
-        if (kind, box) not in _refbox:
-            _refbox[(kind, box)] = comp(_ref[kind].resize(box, Image.LANCZOS), box)
-        cp = Image.open(os.path.join(M, copy)).convert('RGBa').resize(box, Image.LANCZOS)
-        mse = np.mean((comp(cp, box) - _refbox[(kind, box)]) ** 2)
+        if (kind, box, blur) not in _refbox:
+            _refbox[(kind, box, blur)] = comp(blurred(_ref[kind].resize(box, Image.LANCZOS), blur), box)
+        cp = blurred(Image.open(os.path.join(M, copy)).convert('RGBa').resize(box, Image.LANCZOS), blur)
+        mse = np.mean((comp(cp, box) - _refbox[(kind, box, blur)]) ** 2)
         _cache[key] = 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
     return _cache[key]
 
@@ -130,13 +153,13 @@ def box_of(cw, ch, d):
     return (int(math.floor(cw * d + 0.5)), int(math.floor(ch * d + 0.5)))
 
 
-def best_copy(kind, box):
+def best_copy(kind, box, blur=0.0):
     names = sorted((f for f in os.listdir(M) if KINDS[kind]['copy'].match(f)), key=lambda f: (os.path.getsize(os.path.join(M, f)), f))
     near = [(box[0] + a, box[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
     for f in names:
-        if reading(kind, f, box) >= GOOD and min(reading(kind, f, b) for b in near) >= TARGET:
+        if reading(kind, f, box, blur) >= GOOD and min(reading(kind, f, b, blur) for b in near) >= TARGET:
             return f
-    return max(names, key=lambda f: reading(kind, f, box))
+    return max(names, key=lambda f: reading(kind, f, box, blur))
 
 
 def breakpoints(rules, kind, cw, ch):
@@ -220,12 +243,16 @@ def build(rules):
                         mid = (a + c) / 2
                         copy = effective(rules, kind, wa, ha, mid)
                         box = box_of(cw, ch, mid)
-                        v = reading(kind, copy, box)
+                        bl = blur_of(kind, cid, mid)
+                        v = reading(kind, copy, box, bl)
+                        if KINDS[kind].get('blur') and v < TARGET + 1.0:
+                            # the blur follows the density inside a box interval, so a copy that clears the bar at the middle may not at an end
+                            v = min(v, reading(kind, copy, box, blur_of(kind, cid, a)), reading(kind, copy, box, blur_of(kind, cid, c)))
                         if v < TARGET:
                             # an end that is a rule's own edge, where the cascade at exactly that density still picks this interval's copy, is kept exact
                             lx = near(a, rule_edges) and not near(a, box_edges) and effective(rules, kind, wa, ha, a) == copy
                             rx = near(c, rule_edges) and not near(c, box_edges) and effective(rules, kind, wa, ha, c) == copy
-                            poor.append([a, c, copy, v, best_copy(kind, box), lx, rx])
+                            poor.append([a, c, copy, v, best_copy(kind, box, bl), lx, rx])
                     merged = []
                     for p in poor:
                         if merged and merged[-1][4] == p[4] and abs(merged[-1][1] - p[0]) < 1e-9:
@@ -272,8 +299,8 @@ def model(rules, table, kind, cid, W, H, d):
     box = box_of(cw, ch, d)
     for lo, hi, copy, wa, wb, ha, hb in table[(kind, cid)]:
         if lo <= d <= hi and (wa is None or (W >= wa and (wb is None or W <= wb))) and ha <= H and (hb is None or H <= hb):
-            return reading(kind, copy, box)
-    return reading(kind, effective(rules, kind, W, H, d), box)
+            return reading(kind, copy, box, blur_of(kind, cid, d))
+    return reading(kind, effective(rules, kind, W, H, d), box, blur_of(kind, cid, d))
 
 
 def main():
@@ -295,7 +322,7 @@ def main():
             while d <= HI + 1e-9:
                 for ha, hb in hsegs:
                     for wa, wb in segs:
-                        if reading(kind, effective(rules, kind, wa, ha, d), box_of(cw, ch, d)) < TARGET:
+                        if reading(kind, effective(rules, kind, wa, ha, d), box_of(cw, ch, d), blur_of(kind, cid, d)) < TARGET:
                             before += 1
                         if model(rules, table, kind, cid, wa, ha, d) < TARGET:
                             if min(abs(d - e) for e in edges) <= 2.5e-5:
