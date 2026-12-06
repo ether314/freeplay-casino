@@ -1,0 +1,70 @@
+// Upright-tablet reel density check (art lane, queue 573 item 61): opens the Gem Rush slot at windows 601 to 900 px wide and 1000 px tall at several densities, one fresh browser
+// context per (width, density) (an emulated density change does not reselect <img> sources reliably), reads the copy the browser took for each reel symbol (`currentSrc`) and
+// the width it is drawn at in device px (layout width times density, rounded), and scores each pair against the symbol's master with tools/assets/tablet-reel-bands.py --pairs
+// (the method of tools/assets/reel-bands.py). A pair under 41 dB is a failure.
+// Usage: node tools/playtest/tablet-reel.cjs        (about two minutes: four contexts at a time)
+// Env: WSTEP (width step in px, default 13; 601 and 900 are always read), DS (comma list of densities, default 1,1.1,1.25,1.5,1.75,2,2.25,2.5,3), IDS (routes, default slots,slotsboost), MIN (dB, default 41),
+//      BASELINE (1 serves js/games/slots.js without the tablet clause, what the game drew before queue 573 item 61), JOBS (default 4).
+// Exits 1 when a pair reads under MIN, or no reel symbol was found.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync, spawnSync } = require('child_process');
+const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
+const BASELINE = process.env.BASELINE === '1';
+const srv = http.createServer((q, s) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (BASELINE && p === path.join(ROOT, 'js', 'games', 'slots.js')) {
+    const src = fs.readFileSync(p, 'utf8');
+    s.writeHead(200, { 'Content-Type': 'text/javascript' });
+    return s.end(src.replace(/const TABLET_BOX = `[^\n]*`;/, "const TABLET_BOX = '(max-width: 0px) 1px';"));
+  }
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); return s.end(); }
+  s.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(s);
+});
+const WSTEP = +(process.env.WSTEP || 13), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
+const DS = (process.env.DS || '1,1.1,1.25,1.5,1.75,2,2.25,2.5,3').split(',').map(Number);
+const widths = []; for (let w = 601; w < 900; w += WSTEP) widths.push(w); widths.push(900);
+srv.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${srv.address().port}/`;
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const jobs = []; for (const id of IDS) for (const W of widths) for (const d of DS) jobs.push({ id, W, d });
+  const rows = []; let n = 0;
+  const run = async ({ id, W, d }) => {
+    const ctx = await b.newContext({ viewport: { width: W, height: 1000 }, deviceScaleFactor: d });
+    const pg = await ctx.newPage();
+    await pg.goto(base + '#/' + id, { waitUntil: 'load' });
+    await pg.waitForTimeout(900);
+    const seen = await pg.evaluate(() => {
+      const out = {};
+      for (const e of document.querySelectorAll('.strip img[data-sym]')) {
+        const rc = e.getBoundingClientRect();
+        if (rc.width > 0 && !out[e.dataset.sym]) out[e.dataset.sym] = [e.currentSrc.split('/').pop().split('?')[0], rc.width];
+      }
+      return out;
+    });
+    rows.push({ id, W, d, seen });
+    await ctx.close();
+  };
+  await Promise.all(Array.from({ length: JOBS }, async () => { while (n < jobs.length) await run(jobs[n++]); }));
+  await b.close(); srv.close();
+  rows.sort((a, c) => a.id.localeCompare(c.id) || a.W - c.W || a.d - c.d);
+  // the sprite name of a symbol is its file's stem (the `data-sym` of a reel image is the symbol's own name)
+  const triples = [], idx = [];
+  for (const r of rows) for (const [sym, [file, w]] of Object.entries(r.seen)) {
+    const stem = file.replace(/(-\d+)?\.webp$/, '');
+    triples.push([stem, file, Math.round(w * r.d)]); idx.push({ id: r.id, W: r.W, d: r.d, sym, file, box: Math.round(w * r.d), css: w });
+  }
+  if (!triples.length) { console.log('RESULT: no reel symbol found'); process.exit(1); }
+  const out = spawnSync('python3', [path.join(ROOT, 'tools', 'assets', 'tablet-reel-bands.py'), '--pairs'], { input: JSON.stringify(triples), encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (out.status) { console.log(out.stderr); process.exit(1); }
+  const readings = JSON.parse(out.stdout);
+  // the layout box against the formula the `sizes` clause uses (0.17599 * width - 9.992, capped at 146.39)
+  let dev = 0; for (const x of idx) dev = Math.max(dev, Math.abs(x.css - Math.min(0.17599 * x.W - 9.992, 146.39)));
+  console.log(`layout box against the formula: at most ${dev.toFixed(3)} px off`);
+  let bad = 0, lowest = 99;
+  readings.forEach((v, i) => { lowest = Math.min(lowest, v); if (!(v >= MIN)) { bad++; const x = idx[i]; console.log(`${x.id} ${x.sym} ${x.W}@${x.d}: ${x.file} at ${x.box} px: ${v} dB UNDER ${MIN}`); } });
+  console.log(bad ? `RESULT: ${bad} of ${readings.length} reel pairs read under ${MIN} dB (lowest ${lowest})` : `RESULT: every reel pair read at or above ${MIN} dB (${readings.length} read on ${IDS.length} routes at ${widths.length} widths and ${DS.length} densities, lowest ${lowest}; box ${dev.toFixed(3)} px off the formula at most)`);
+  process.exit(bad ? 1 : 0);
+});
