@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush gold bars are sharper on desktop windows at a few zoom levels
+
+The gold-bar picture on the Gem Rush reels read 40.0 to 40.9 dB against its master at about two percent of the zoom levels from 1.0 to 2.0 on desktop windows up to 740 and from 801 to 900 pixels high (for example 40.3 dB at 127 pixels on a 1280 by 720 window at 1.33). The bars now use the same narrow zoom rules as the four gems, which pick an existing larger copy there (46.2 to 69.1 dB). No picture file is added. Cross-lane change for the games lane.
+
 ## Art lane: the Gem Rush logo is sharper on desktop windows up to 900 pixels high at 1.2 to 2.0 device pixels
 
 On a window up to 900 pixels high (1366 by 768, 1440 by 900, 1536 by 864) the Gem Rush logo above the reels, and the Boost logo, came from a picture that read under 41 dB against its master at about a fifth of the zoom levels from 1.0 to 2.0, down to 34.8 dB (for example 37.9 dB at 345 by 86 pixels on a 1440 by 900 window at 1.75, and 36.6 dB at 368 by 92 at 1.87). 37 narrow density rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`, together with the SPIN and BOOST rules) now name an existing picture that reads 41.5 dB or more at each of those sizes (42.4 to 43.0 in the probe). No picture file is added, and the sizes that already read 41 dB or more are unchanged. Cross-lane change for the ui lane.
