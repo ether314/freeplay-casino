@@ -76,6 +76,33 @@ const PAYTABLE_BANDS = {
 };
 const PAYTABLE_GROUP = { crown: 'crown', diamond: 'diamond', amethyst: 'gems', emerald: 'gems', topaz: 'gems', ruby: 'gems', bars: 'gems', 'seven-gem': 'gems' };
 const PAYTABLE_SIZES = Object.fromEntries(Object.entries(PAYTABLE_BANDS).map(([group, bands]) => [group, bands.map(([lo, hi, px]) => `(min-width: 481px) and (min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) ${px}px`).join(', ')]));
+// queue 573 item 64 (art lane, cross-lane change for the games lane, 2026-12-06): density bands for the Gem Rush win pictures on a desktop window (901 px wide and up). A winning
+// cell keeps the reel symbol's `sizes` (REEL_BANDS above) and takes the halo's own srcset (the ladder in `mount`: 64, 128, 288 and the 384 master, by halo), so the reel's request
+// drew the 128 copy of the crown halo at 122 and 126 px (40.8 and 39.1 dB), the 288 copy of the diamond halo at 252 to 285 px (39.0 to 40.9 dB) and of the star burst at 285 to 289 px
+// (40.5 to 41 dB). Each entry is [lowest density, highest density, request in CSS px] for one class of window and one group (crown, diamond, star), generated and checked by
+// tools/assets/reel-bands.py (`--check` fails when this table differs from the model): the request draws the smallest copy at or above the box that reads 41.5 dB or better, and
+// the win code puts these clauses ahead of the cell's own `sizes`. No copy is added. The 0.00003 wide slivers at the edges of the reel's own bands are left alone, as the reel table
+// leaves its strips.
+const WIN_BANDS = {
+  A: {
+    crown: [[1.2736, 1.29453, 161.986], [1.3155, 1.32601, 157.486]],
+  },
+  B1: {
+    diamond: [[2.40767, 2.41737, 139.273], [2.42713, 2.49, 136.665]],
+  },
+  B2: {
+    crown: [[1.0367, 1.05374, 199.001], [1.0708, 1.07937, 193.473]],
+    diamond: [[2.11179, 2.12029, 158.787], [2.12885, 2.37629, 149.163], [2.3848, 2.40189, 140.389], [2.42746, 2.43602, 138.173]],
+    star: [[2.42749, 2.43599, 138.173], [2.44455, 2.45306, 137.21]],
+  },
+  C: {
+    crown: [[0.82993, 0.84356, 248.582], [0.85723, 0.86409, 241.675]],
+    diamond: [[1.69059, 1.69739, 198.348], [1.70425, 1.90234, 186.326], [1.90914, 1.92283, 175.367], [1.94329, 1.95015, 172.598]],
+    star: [[1.94332, 1.95012, 172.598], [1.95698, 1.96378, 171.395], [1.97064, 1.97259, 170.419]],
+  },
+};
+const WIN_GROUP = { crown: 'crown', diamond: 'diamond', star: 'star', cherry: 'gems', lemon: 'gems', grape: 'gems', bell: 'gems', bar: 'bars', seven: 'seven' };
+const WIN_BAND_SIZES = Object.fromEntries(['crown', 'diamond', 'star', 'gems', 'bars', 'seven'].map((group) => [group, Object.entries(WIN_BANDS).flatMap(([cls, groups]) => (groups[group] || []).map(([lo, hi, px]) => `(min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) and ${REEL_CLASSES[cls]} ${px}px`)).join(', ')]));
 // The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
 const GEM_WIN_PICTURES = Object.fromEntries(
   Object.entries({ crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' }).map(
@@ -468,6 +495,13 @@ export function mount(root, ctx) {
                 `${master} 384w`,
               ];
               cell.srcset = ladder.filter(Boolean).join(', ');
+              // queue 573 item 64 (art lane): the win picture's own density bands (WIN_BANDS) come ahead of the reel symbol's `sizes`, kept in `data-reel-sizes` so a cell that
+              // two wins pay through is not prefixed twice (the next spin builds new cells)
+              const winBands = gemRush ? WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]] : '';
+              if (winBands) {
+                cell.dataset.reelSizes ??= cell.getAttribute('sizes') ?? '';
+                cell.setAttribute('sizes', cell.dataset.reelSizes ? `${winBands}, ${cell.dataset.reelSizes}` : winBands);
+              }
               // seventy-fourth queue, item 1 (art lane): the sins' cells are SVG symbols with no `sizes`, so the browser took the glow as 100 vw
               // wide and drew the 384 master on a 320 px phone (a 7 times ratio). A cell without `sizes` takes the reel's band here.
               if (!cell.hasAttribute('sizes')) cell.setAttribute('sizes', WIN_SIZES);
