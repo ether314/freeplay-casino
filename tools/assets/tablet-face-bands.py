@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Density bands for the Gem Rush SPIN and BOOST faces and sheens on an upright tablet, 761 to 900 px wide (art lane, queue 573 item 61b).
+"""Density bands for the Gem Rush SPIN and BOOST faces and sheens on an upright tablet, 761 to 900 px wide (art lane, queue 573 item 61b), and for the Gem Rush logo from 601 to 900 (item 61d).
 
 From 761 to 900 px wide, at any height of 501 px and up, the SPIN button is 138.25 by 74 CSS px (the same size as on a desktop window 901 px high and up; the box does not follow the
 width: measured at 761 to 900 by 400 and by 1000) and its sheen (`.btn-spin::after`, 42 percent of the button wide, 160 percent as tall, rotated, blurred 2 CSS px) 58.05 by 118.375.
@@ -12,6 +12,14 @@ their CSS blur applied to copy and master alike), and for each density interval 
 block. No copy is added. A window 601 to 760 px wide draws the SPIN as a bar, 0.87969 * width - 33.78 CSS px wide by 66 (its sheen 42 percent of that by 105.6), and takes the bar copies
 that the landscape phone's rules name (css/scene.css, queue 573 item 61b took the height limit off those ten rules); `--check` also reads them at 601, 640, 680, 720 and 760 px
 wide and every 0.05x from 0.5x to 3.99x (a full grid took over half an hour) and fails on a reading under 41 dB.
+
+The logo (`.machine-gem-rush .logo` and the Boost logo, a CSS background `contain` in a 4:1 box) is the one picture whose box follows the width over the whole 601 to 900 band, at every
+height from 501 px up: `min(0.30238 * width, 246.39)` by a quarter of that (181.73 by 45.42 at 601, 246.39 by 61.59 from 815). The cascade picks its copy by the window's height class (rules
+written for a desktop window 601 px wide and up, whose box is fixed by the height), so on a tablet the copy was 3 to 25 percent off the box: 415 of 640 width and density pairs under 41 dB
+at 600 px high, 287 at 780, 198 at 850 and 28 at 1000 px (the survey: 16 widths by 40 densities at four heights). The box is not one size, so this tool cuts the band at 680, 760 and 814 px wide
+and, for each density on a grid of 0.01x where the natural pick reads under 41 dB at any sampled width (every 10 px) or height (501, 600, 741, 780, 801, 850, 901, 1000), picks the smallest file (within 1.5
+times the narrowest box, else 2 times, else any) that reads 41.5 dB at the centre of the cell and 41 dB at its two ends at every sampled width. Rules end half a grid step off the grid, so none falls between
+two; they hold at every height from 501 px up.
 
 Usage (from the repo root; needs Pillow and numpy):
     python3 tools/assets/tablet-face-bands.py            # prints the CSS block and the before/after summary
@@ -75,7 +83,7 @@ def build(rules):
                 merged.append(p)
         npoor = len(poor)
         lowest = min([lowest] + [p[3] for p in merged])
-        out[kind] = [(a if (a <= fb.LO or lx) else fb.r5(a + 1e-5, True), c if (c >= fb.HI or rx) else fb.r5(c - 1e-5, False), t) for a, c, copy, v, t, lx, rx in merged]
+        out[kind] = [(a if (a <= fb.LO or lx) else fb.r5(a + 1e-5, True), c if (c >= fb.HI or rx) else fb.r5(c - 1e-5, False), t, COND) for a, c, copy, v, t, lx, rx in merged]
         stats[kind] = (npoor, len(out[kind]), lowest)
     return out, stats
 
@@ -83,8 +91,8 @@ def build(rules):
 def css_block(table):
     lines = [START]
     for kind, ents in table.items():
-        for lo, hi, copy in ents:
-            lines.append(f"@media (min-resolution: {lo}dppx) and (max-resolution: {hi}dppx) and {COND} {{ {fb.KINDS[kind].get('gsel', fb.KINDS[kind]['sel'])} {{ background-image: url('../assets/machine/{copy}'); }} }}")
+        for lo, hi, copy, cond in ents:
+            lines.append(f"@media (min-resolution: {lo}dppx) and (max-resolution: {hi}dppx) and {cond} {{ {fb.KINDS[kind].get('gsel', fb.KINDS[kind]['sel'])} {{ background-image: url('../assets/machine/{copy}'); }} }}")
     lines.append(END)
     return '\n'.join(lines)
 
@@ -92,10 +100,146 @@ def css_block(table):
 def model(rules, table, kind, d):
     cw, ch, bl = BOXES[kind]
     box = fb.box_of(cw, ch, d)
-    for lo, hi, copy in table[kind]:
+    for lo, hi, copy, cond in table[kind]:
         if lo <= d <= hi:
             return fb.reading(kind, copy, box, bl * d)
     return fb.reading(kind, natural(rules, kind, d), box, bl * d)
+
+
+LOGO_SEGMENTS = [(601, 680), (681, 760), (761, 814), (815, 900)]
+LOGO_H = (501, 600, 741, 780, 801, 850, 901, 1000)
+GRID = [round(0.5 + 0.01 * i, 2) for i in range(200)]   # 0.5x to 2.49x
+GEPS = 0.005
+LOGO_RULES = []
+
+
+def logo_css(W):
+    w = min(0.30238 * W, 246.39)
+    return w, w / 4
+
+
+def seg_samples(wa, wb):
+    return [wa] if wa >= 815 else sorted(set(range(wa, wb + 1, 10)) | {wb})
+
+
+def logo_cond(wa, wb):
+    return f'(min-width: {wa}px) and (max-width: {wb}px) and (min-height: {H_LO}px)'
+
+
+def logo_natural_ok(kind, wa, wb, d):
+    for W in seg_samples(wa, wb):
+        for e in (d - GEPS, d, d + GEPS):
+            box = fb.box_of(*logo_css(W), e)
+            for H in LOGO_H:
+                if fb.reading(kind, fb.effective(LOGO_RULES, kind, W, H, e), box) < fb.TARGET:
+                    return False
+    return True
+
+
+def logo_names(kind):
+    return sorted((f for f in os.listdir(fb.M) if fb.KINDS[kind]['copy'].match(f)), key=lambda f: (os.path.getsize(os.path.join(fb.M, f)), f))
+
+
+def logo_ok(kind, wa, wb, d, f, lim):
+    """The copy reads 41.5 dB at the centre of the cell and 41 dB at its two ends at every sampled width, and is within `lim` times the narrowest box (None: any)."""
+    Ws = seg_samples(wa, wb)
+    if lim is not None and fb.width_of(f) > lim * min(fb.box_of(*logo_css(W), d)[0] for W in Ws) + 1e-9:
+        return False
+    box = lambda W, e: fb.box_of(*logo_css(W), e)
+    return all(fb.reading(kind, f, box(W, d)) >= fb.GOOD for W in Ws) and all(fb.reading(kind, f, box(W, e)) >= fb.TARGET for e in (d - GEPS, d + GEPS) for W in Ws)
+
+
+def logo_choose(kind, wa, wb, d):
+    for lim in (1.5, 2.0, None):
+        for f in logo_names(kind):
+            if logo_ok(kind, wa, wb, d, f, lim):
+                return f
+    Ws = seg_samples(wa, wb)
+    return max(logo_names(kind), key=lambda f: min(fb.reading(kind, f, fb.box_of(*logo_css(W), d)) for W in Ws))
+
+
+def logo_seq(a):
+    """One kind and width segment, the grid walked upward: a copy stays while it is acceptable (so a run is one rule), and a cell whose natural pick reads well everywhere
+    and whose current copy no longer fits gets no rule. -> [(d, copy or None, the copy's lowest reading at the cell's centre)]"""
+    kind, si = a
+    wa, wb = LOGO_SEGMENTS[si]
+    cur, out = None, []
+    for d in GRID:
+        natural_ok = logo_natural_ok(kind, wa, wb, d)
+        if cur and logo_ok(kind, wa, wb, d, cur, 1.5):
+            pass
+        elif natural_ok:
+            cur = None
+        else:
+            cur = logo_choose(kind, wa, wb, d)
+        out.append((d, cur, min(fb.reading(kind, cur, fb.box_of(*logo_css(W), d)) for W in seg_samples(wa, wb)) if cur else 99.0))
+    return kind, si, out
+
+
+def logo_build(rules):
+    """-> ({kind: [(lo, hi, copy, cond)]}, lowest reading the chosen copies leave at the grid, number of cells that get a rule)"""
+    from multiprocessing import Pool
+    global LOGO_RULES
+    LOGO_RULES = rules
+    with Pool(4) as p:
+        res = p.map(logo_seq, [(k, si) for k in ('logo', 'logoboost') for si in range(len(LOGO_SEGMENTS))], chunksize=1)
+    out = {'logo': [], 'logoboost': []}
+    lowest, cells = 99.0, 0
+    for kind, si, rows in res:
+        wa, wb = LOGO_SEGMENTS[si]
+        cur = None
+        for d, f, v in rows:
+            if f is None:
+                cur = None
+                continue
+            cells += 1
+            lowest = min(lowest, v)
+            if cur and cur[2] == f and abs(cur[1] - d) < 0.0101:
+                cur[1] = d
+            else:
+                cur = [d, d, f, logo_cond(wa, wb)]
+                out[kind].append(cur)
+    for kind in out:
+        out[kind] = [(fb.LO if lo <= fb.LO else round(lo - GEPS, 4), 2.499 if hi >= 2.49 else round(hi + GEPS, 4), f, c) for lo, hi, f, c in out[kind]]
+    return out, lowest, cells
+
+
+def logo_model(rules, table, kind, W, H, d):
+    box = fb.box_of(*logo_css(W), d)
+    for lo, hi, copy, cond in table[kind]:
+        m = re.match(r'\(min-width: (\d+)px\) and \(max-width: (\d+)px\)', cond)
+        if lo <= d <= hi and int(m.group(1)) <= W <= int(m.group(2)):
+            return fb.reading(kind, copy, box)
+    return fb.reading(kind, fb.effective(rules, kind, W, H, d), box)
+
+
+def logo_pair(a):
+    kind, W = a
+    low, n, lowest_at = 0, 0, (99.0, None)
+    for H in (501, 740, 800, 900, 1000):
+        for i in range(200 * 4):
+            d = round(0.5 + 0.0025 * i, 4)
+            v = logo_model(LOGO_RULES, LOGO_TABLE, kind, W, H, d)
+            n += 1
+            if v < fb.TARGET:
+                low += 1
+            if v < lowest_at[0]:
+                lowest_at = (v, (W, H, d))
+    return kind, W, low, n, lowest_at
+
+
+LOGO_TABLE = {}
+
+
+def logo_check(rules, table):
+    """Every kind, every 7 px of width from 601 to 900, five heights, every 0.0025x from 0.5x to 2.4975x: (readings, under 41 dB, lowest and where)."""
+    from multiprocessing import Pool
+    global LOGO_RULES, LOGO_TABLE
+    LOGO_RULES, LOGO_TABLE = rules, table
+    jobs = [(k, W) for k in ('logo', 'logoboost') for W in list(range(601, 901, 7)) + [900]]
+    with Pool(4) as p:
+        res = p.map(logo_pair, jobs)
+    return sum(r[3] for r in res), sum(r[2] for r in res), min(r[4] for r in res)
 
 
 def bar_box(kind, W, d):
@@ -133,6 +277,9 @@ def main():
     # the cascade without this block and without the face bands block (its rules hold from 901 px up, so none reaches this band, and its density edges would only cut the intervals)
     rules = fb.parse(re.sub(re.escape(fb.START) + r'.*?' + re.escape(fb.END), '', block_re.sub('', css), flags=re.S))
     table, stats = build(rules)
+    ltable, llowest, lcells = logo_build(rules)
+    table.update(ltable)
+    print(f'# logo: {lcells} grid cells (0.01x, per width segment) need a rule, {len(ltable["logo"])} and {len(ltable["logoboost"])} rules; the chosen copies read {llowest:.1f} dB or better at the grid', file=sys.stderr)
     bad = 0
     for kind, (n, m, v) in stats.items():
         print(f'# {kind}: {n} natural intervals under {fb.TARGET:g} dB (lowest {v:.1f}), {m} rules', file=sys.stderr)
@@ -161,6 +308,9 @@ def main():
         for r in low[:10]:
             print(f'# bar reads {r[0]:.1f} dB: {r[1]} at width {r[2]}, {r[3]}x, {r[4]} at {r[5]}', file=sys.stderr)
         bad += len(low)
+        n, under, (lv, at) = logo_check(rules, table)
+        print(f'# logo, 601 to 900 px wide: {n} readings (every 7 px, five heights, 0.0025x), {under} under {fb.TARGET:g} dB (lowest {lv:.1f} at {at})', file=sys.stderr)
+        bad += under
     block = css_block(table)
     if '--write' in sys.argv:
         if START in css:
