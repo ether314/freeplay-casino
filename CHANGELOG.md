@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush Paytable icons are sharper on desktop windows and on tablets held upright at some zoom levels
+
+On a window over 480 pixels wide the icons in the Gem Rush Paytable (the crown, the diamond, the four gems, the bars and the seven gem) are 48 pixels, and at some device densities between 0.5 and 3.0 the browser picked a picture that read under 41 dB against its master, down to 35.3 dB (the diamond at 1.9 times, the crown at 1.2 times and 1.9 times, the gems at 1.9 times). A window 481 to 600 pixels wide asked for a 40 pixel icon, so at 1.5 times it stretched the 64 pixel picture to 72 pixels (34.1 dB for the crown). A generated table in `js/games/slots.js` (built and checked by `tools/assets/reel-bands.py`) now asks for the smallest existing picture that reads 41.5 dB or better, 58 narrow density bands in all, and the phone request now ends at 480 pixels wide. No picture file is added; phones draw the same pictures as before. In the sweep of 20 window sizes and densities (320 icons) the lowest reading is 42.2 dB. Cross-lane change for the games lane.
+
 ## UI lane: the Tails and Even odds pills share a line at a phone width
 
 At 390 pixels the two odds pills on Tails and Even stacked one above the other. The first now reads 'Tails, 2, 4 or 6 · 2.84:1', so the pair shares one line. The 96% return and the rule text are unchanged. Tails and Even Boost is unchanged.

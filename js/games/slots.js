@@ -57,6 +57,18 @@ const REEL_BANDS = {
   },
 };
 const REEL_SIZES = Object.fromEntries(['crown', 'gems', 'diamond'].map((group) => [group, Object.entries(REEL_BANDS).flatMap(([cls, groups]) => (groups[group] || []).map(([lo, hi, px]) => `(min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) and ${REEL_CLASSES[cls]} ${px}px`)).join(', ')]));
+// queue 573 item 60 (art lane, cross-lane change for the games lane, 2026-12-06): density bands for the Paytable's icons on a window over 480 px wide. The icon is 48 CSS px there (css/app.css: 40 px up to 480 px wide, 36 up to 360)
+// (the `sizes` below ask 48, and 52 from 1.2x to 1.4x; they asked 40 up to 600 px wide, so a 481 to 600 px window at 1.5x drew the 64 copy at 72 px, 34.1 dB), so its box is 48 times the density; at 1.18 to 1.23x the crown drew 58 px from the 64 copy (40.0 to 40.5 dB) and the
+// 96 copy at 86 to 95 px (1.78 to 1.99x) read 36.0 dB (crown) and 35.3 (diamond), the four gems 37.2 to 38.4. Each entry is [lowest density, highest density, request in CSS px] for one
+// group (crown, gems = the four gems, the bars and the seven gem, diamond), generated and checked by tools/assets/reel-bands.py (`--check` fails when this table differs from the
+// model): the request draws the smallest srcset copy at or above the box that reads 41.5 dB or better, from 0.5x to 3.0x. No copy is added; a phone (480 px wide and under) is unchanged.
+const PAYTABLE_BANDS = {
+  crown: [[1.1771, 1.1979, 67.368], [1.19793, 1.19999, 66.724], [1.2, 1.21874, 66.15], [1.21876, 1.23075, 65.319], [1.78126, 1.80207, 66.977], [1.8021, 1.8229, 66.207], [1.82293, 1.84374, 65.454], [1.84376, 1.86457, 64.719], [1.8646, 1.8854, 64.0], [1.88543, 1.90624, 63.297], [1.90626, 1.92707, 62.609], [1.9271, 1.9479, 61.935], [1.94793, 1.96874, 61.277], [1.96876, 1.98957, 60.632], [2.8021, 2.8229, 59.733], [2.82293, 2.84374, 59.294], [2.84376, 2.86457, 58.861], [2.8646, 2.8854, 58.435], [2.88543, 2.90624, 58.014], [2.90626, 2.92707, 57.6], [2.9271, 2.9479, 57.191], [2.94793, 2.96874, 56.789], [2.96876, 2.98957, 56.392]],
+  gems: [[1.21876, 1.23075, 65.319], [1.88543, 1.90624, 63.297], [1.90626, 1.92707, 62.609], [1.9271, 1.9479, 61.935], [1.94793, 1.96874, 61.277], [1.96876, 1.98957, 60.632], [2.88543, 2.90624, 58.014], [2.90626, 2.92707, 57.6], [2.9271, 2.9479, 57.191], [2.94793, 2.96874, 56.789], [2.96876, 2.98957, 56.392]],
+  diamond: [[1.78126, 1.80207, 66.977], [1.8021, 1.8229, 66.207], [1.82293, 1.84374, 65.454], [1.84376, 1.86457, 64.719], [1.8646, 1.8854, 64.0], [1.88543, 1.90624, 63.297], [1.90626, 1.92707, 62.609], [1.9271, 1.9479, 61.935], [1.94793, 1.96874, 61.277], [1.96876, 1.98957, 60.632], [2.69793, 2.71874, 62.031], [2.71876, 2.73957, 61.557], [2.7396, 2.7604, 61.091], [2.76043, 2.78124, 60.632], [2.78126, 2.80207, 60.179], [2.8021, 2.8229, 59.733], [2.82293, 2.84374, 59.294], [2.84376, 2.86457, 58.861], [2.8646, 2.8854, 58.435], [2.88543, 2.90624, 58.014], [2.90626, 2.92707, 57.6], [2.9271, 2.9479, 57.191], [2.94793, 2.96874, 56.789], [2.96876, 2.98957, 56.392]],
+};
+const PAYTABLE_GROUP = { crown: 'crown', diamond: 'diamond', amethyst: 'gems', emerald: 'gems', topaz: 'gems', ruby: 'gems', bars: 'gems', 'seven-gem': 'gems' };
+const PAYTABLE_SIZES = Object.fromEntries(Object.entries(PAYTABLE_BANDS).map(([group, bands]) => [group, bands.map(([lo, hi, px]) => `(min-width: 481px) and (min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) ${px}px`).join(', ')]));
 // The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
 const GEM_WIN_PICTURES = Object.fromEntries(
   Object.entries({ crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' }).map(
@@ -137,7 +149,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
     const c = (s, w) => `${base}${s}.webp?pt ${w}w`;
     // art lane, cross-lane change for the games lane (queue 393 item 1): a 36 px phone icon at 2.625 dppx is 95 device px, and the 36 px sizes picked the 96 copy at 1.01 times
     // (six icons read 35 to 38 dB at 412 by 915). 40 px picks the 144 copy there (1.37 times); 1x, 2x and 3x pick the same copies as before (64, 96, 144).
-    return h('img', { src: `${base}-96.webp?pt`, srcset: [file === 'diamond' ? null : c('-64', 64), c('-96', 96), c('-144', 144), c('-192', 192), c('-288', 288), c('', 384)].filter(Boolean).join(', '), sizes: '(max-width: 600px) 40px, (min-resolution: 1.2dppx) and (max-resolution: 1.4dppx) 52px, 48px', alt, draggable: 'false', 'data-sym': sym });
+    return h('img', { src: `${base}-96.webp?pt`, srcset: [file === 'diamond' ? null : c('-64', 64), c('-96', 96), c('-144', 144), c('-192', 192), c('-288', 288), c('', 384)].filter(Boolean).join(', '), sizes: (PAYTABLE_SIZES[PAYTABLE_GROUP[file]] ? PAYTABLE_SIZES[PAYTABLE_GROUP[file]] + ', ' : '') + '(max-width: 480px) 40px, (min-resolution: 1.2dppx) and (max-resolution: 1.4dppx) 52px, 48px', alt, draggable: 'false', 'data-sym': sym });
   }
   // the reel cell's drawn width, by band, so the browser picks the smallest copy that is not upscaled at 2x (art lane, round one hundred and
   // forty-seven SI). The zoom bands of Gem Rush (css/scene.css, 0.65 to 0.8 at 901 px and wider) shrink the cell, which the browser cannot see:
