@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "freeplay-casino-9hu8n",
     "public": ".",
     "ignore": [
       "firebase.json",
