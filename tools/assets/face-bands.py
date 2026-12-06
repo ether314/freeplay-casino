@@ -86,6 +86,14 @@ KINDS['sheenboost'] = dict(sel='.stage.machine-gem-rush.boost .btn-spin::after',
 KINDS['coin'] = dict(sel='.machine-gem-rush .hud-cell.bet.stack-3::before', gsel='.stage.machine-gem-rush .hud-cell.bet.stack-3::before', ref='coin-stack-3.webp', copy=re.compile(r'^coin-stack-3-\d+\.webp$'),
                      base=lambda d: 'coin-stack-3-32.webp' if d <= 1.0 + 1e-9 else ('coin-stack-3-48.webp' if d <= 1.5 + 1e-9 else 'coin-stack-3-80.webp'), boost=False, classes=COIN_CLASSES, maxover=1.5)
 
+# the one-coin stack (bets up to 200) and the five-coin stack (the plain rule: no stack class, bets over 1000) have the same box; the five-coin generated rule excludes the stack
+# classes in its selector, so it holds only where the plain rules do and still beats them
+KINDS['coin1'] = dict(sel='.machine-gem-rush .hud-cell.bet.stack-1::before', gsel='.stage.machine-gem-rush .hud-cell.bet.stack-1::before', ref='coin-stack-1.webp', copy=re.compile(r'^coin-stack-1-\d+\.webp$'),
+                      base=lambda d: 'coin-stack-1-40.webp' if d <= 1.0 + 1e-9 else 'coin-stack-1-80.webp', boost=False, classes=COIN_CLASSES, maxover=1.5)
+KINDS['coin5'] = dict(sel='.machine-gem-rush .hud-cell.bet::before', gsel='.stage.machine-gem-rush .hud-cell.bet:not(.stack-1):not(.stack-3)::before', ref='coin-stack.png', copy=re.compile(r'^coin-stack-\d{2,3}\.webp$'),
+                      base=lambda d: 'coin-stack-40.webp' if d <= 1.0 + 1e-9 else ('coin-stack-80.webp' if d <= 2.0 + 1e-9 else 'coin-stack-128.webp'), boost=False, classes=COIN_CLASSES, maxover=1.5)
+
+
 
 def blur_of(kind, cid, d):
     return KINDS[kind].get('blur', {}).get(cid, 0.0) * d
