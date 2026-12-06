@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush spin sheen is sharper on a 1366 by 768 screen at 1.215 to 1.49 device pixels
+
+The spin sheen there drew its 48 pixel copy at 49 by 101 up to 61 by 123 pixels, and read 36.0 to 40.3 dB against its master in 27 of 39 box steps (the same on the Gem Rush slots and the 3D game). Eleven density bands now draw a copy cut for the box instead: six new lossless copies of 410 to 472 bytes and five that already existed. Each band's copy is at most one pixel off the drawn height, and every box in a band reads 63 dB or better (the edge sweep of 26 views reads 63 to 99 dB inside the bands and 42.2 to 44.0 on the two steps that keep the old copy). The Boost sheen is not changed.
+
 ## Art lane: the Gem Rush sheens are sharper on a 1280 by 800 screen at 1.205 to 1.241 device pixels
 
 The spin and boost sheens there drew 48 pixel copies at 49 by 100, 50 by 101, 50 by 102 and 50 by 103 pixels, and read 36 to 40.6 dB against their master. The spin sheen also read 39.8 dB at 49 by 101 between 1.2151 and 1.2165. Copies cut for those boxes now draw each of those steps, and every one reads 62 dB or more. The layout is unchanged.
