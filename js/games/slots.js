@@ -18,6 +18,36 @@ const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' };
 // the sprites that are under the 39 dB bar at 144 px on a 1x desktop (art lane, round 191, item EL); see spriteImg
 const SHARP_AT_1X = new Set(['ruby', 'topaz', 'amethyst', 'emerald', 'crown', 'bars']);
+// queue 573 items 13, 30 and 46 (art lane, cross-lane change for the games lane, 2026-12-06): density bands for the desktop reel (901 px wide and up).
+// The picture is 95.40 CSS px up to 740 px high, 102.797 from 741 to 800 and 117.2 from 801 to 900 (the `bands` below ask 95, 117 or 102.5), so at each
+// density the browser draws one copy at one box, and a copy 0 to 4 percent above its box reads 36 to 40 dB against the master (a copy at the box reads 65,
+// one 5 percent or more above reads 41 to 48). At 1280 by 720 at 1.33x the crown, amethyst, emerald and topaz drew 127 px from the 128 copy (37.2 to 38.5 dB);
+// at 1440 by 900 at 1.2x the crown drew 141 px from the 143 copy (38.2) and the diamond 141 px from the 143 copy (37.7). Each entry below is [lowest density,
+// highest density, request in CSS px] for one class of window and one group of symbols: the density interval where the natural pick read under 41 dB, with a
+// request that draws the smallest copy at or above the box that reads 41.5 dB or better (the exact copy when one exists). Nothing outside an interval changes,
+// and no copy is added. The table is generated and checked by tools/assets/reel-bands.py (`--check` fails when this table differs from the model); the model
+// matches the probe (tools/playtest/machine-draws.cjs) to 0.1 dB. Left alone on purpose: the 0.00002 wide strips at each interval edge, where the box changes.
+const REEL_CLASSES = {
+  A: '(min-width: 901px) and (min-height: 501px) and (max-height: 740px)',
+  B1: '(min-width: 901px) and (min-height: 741px) and (max-height: 800px)',
+  B2: '(min-width: 901px) and (min-height: 801px) and (max-height: 900px)',
+};
+const REEL_BANDS = {
+  A: {
+    crown: [[1.1, 1.10586, 106.534], [1.10589, 1.11111, 106.901], [1.11112, 1.11634, 106.399], [1.11637, 1.12159, 106.794], [1.1216, 1.12682, 106.297], [1.12685, 1.13207, 105.803], [1.13208, 1.1373, 105.315], [1.13733, 1.14255, 106.585], [1.14256, 1.14778, 106.098], [1.15791, 1.15827, 88.94], [1.16844, 1.16875, 94.558], [1.16878, 1.17923, 106.473], [1.17926, 1.18971, 105.531], [1.20001, 1.20019, 93.742], [1.21054, 1.21068, 94.58], [1.22107, 1.22116, 94.586], [1.23159, 1.23164, 94.591], [1.26312, 1.26314, 95.398], [1.2736, 1.27367, 95.396], [1.28408, 1.2842, 95.395], [1.29456, 1.29472, 95.393], [1.30505, 1.3155, 103.413], [1.32601, 1.33646, 101.785], [1.34698, 1.34735, 100.582], [1.3889, 1.39936, 107.594], [1.39939, 1.40984, 106.791], [1.40987, 1.42032, 106.0], [1.42035, 1.4308, 105.221], [1.43083, 1.44128, 104.453], [1.44131, 1.45177, 103.696], [1.4518, 1.46225, 102.95], [1.46228, 1.47273, 102.214], [1.47276, 1.48321, 101.49], [1.48324, 1.49, 105.609]],
+    gems: [[1.28408, 1.29453, 105.095], [1.29456, 1.30502, 104.248], [1.30505, 1.3155, 103.413], [1.31553, 1.32598, 102.593], [1.32601, 1.33646, 101.785], [1.34698, 1.34735, 100.582], [1.42035, 1.4308, 106.624], [1.43083, 1.44128, 105.846], [1.44131, 1.45177, 105.078], [1.4518, 1.46225, 104.322], [1.46228, 1.47273, 103.577], [1.47276, 1.48321, 102.843], [1.48324, 1.49, 102.245]],
+    diamond: [[1.0, 1.00103, 79.459], [1.34698, 1.3522, 106.329], [1.35221, 1.35743, 105.918], [1.35746, 1.36791, 123.286], [1.36794, 1.37839, 122.345], [1.37842, 1.38887, 121.418], [1.3889, 1.39936, 120.505], [1.39939, 1.40984, 119.606], [1.40987, 1.42032, 118.72], [1.42035, 1.4308, 117.847], [1.43083, 1.44128, 116.987], [1.44131, 1.45177, 116.139], [1.4518, 1.46225, 115.303], [1.46228, 1.47273, 114.48], [1.47276, 1.48321, 113.668], [1.48324, 1.49, 113.008]],
+  },
+  B1: {
+    diamond: [[1.25005, 1.2549, 114.573], [1.25491, 1.25975, 114.131], [1.25978, 1.26948, 132.845], [1.26951, 1.27921, 131.831], [1.27924, 1.28893, 130.832], [1.28896, 1.29866, 129.849], [1.29869, 1.30839, 128.88], [1.30842, 1.31812, 127.925], [1.31815, 1.32784, 126.985], [1.32787, 1.33757, 126.058], [1.3376, 1.3473, 125.144], [1.34733, 1.35703, 124.244], [1.35706, 1.36676, 123.356], [1.36679, 1.37648, 122.482], [1.37651, 1.38621, 121.619], [1.39514, 1.39594, 85.63]],
+  },
+  B2: {
+    crown: [[1.0, 1.00254, 116.352], [1.00856, 1.01108, 116.357], [1.01711, 1.01961, 116.364], [1.02566, 1.02814, 116.37], [1.0342, 1.03667, 116.376], [1.04275, 1.04521, 116.382], [1.0513, 1.05374, 116.387], [1.05984, 1.06227, 116.394], [1.0623, 1.0708, 127.045], [1.07694, 1.07934, 115.94], [1.07937, 1.08787, 125.044], [1.13056, 1.13906, 132.181], [1.13909, 1.1476, 131.194], [1.14763, 1.15613, 130.222], [1.15616, 1.16466, 129.265], [1.16469, 1.17319, 128.321], [1.17322, 1.18173, 127.391], [1.18176, 1.19026, 126.474], [1.19029, 1.19879, 125.571], [1.19882, 1.20732, 124.681], [1.20735, 1.21586, 129.58], [1.22224, 1.22439, 110.765], [1.23078, 1.23292, 116.491], [1.23295, 1.24145, 126.899], [1.24788, 1.24999, 116.099], [1.25001, 1.25852, 125.173], [1.25855, 1.26705, 150.459], [1.26708, 1.27558, 149.45], [1.27561, 1.28411, 148.454], [1.28414, 1.29265, 147.47], [1.29268, 1.30118, 146.5], [1.30121, 1.30971, 145.543], [1.31625, 1.31824, 113.874], [1.31827, 1.32678, 143.665], [1.32681, 1.33531, 142.743], [1.33534, 1.34384, 141.834], [1.34387, 1.35237, 140.937], [1.3524, 1.36091, 140.05]],
+    gems: [[1.04524, 1.05374, 129.11], [1.05377, 1.06227, 128.069], [1.0623, 1.0708, 127.045], [1.07083, 1.07934, 126.037], [1.07937, 1.08787, 125.044], [1.15616, 1.16466, 130.988], [1.16469, 1.17319, 130.032], [1.17322, 1.18173, 129.09], [1.18176, 1.19026, 128.161], [1.19029, 1.19879, 127.246], [1.19882, 1.20732, 126.343], [1.20735, 1.21586, 125.453], [1.22224, 1.22439, 110.765], [1.31827, 1.32678, 145.177], [1.32681, 1.33531, 144.246], [1.33534, 1.34384, 143.327], [1.34387, 1.35237, 142.421], [1.3524, 1.36091, 141.525]],
+    diamond: [[1.09643, 1.10068, 130.626], [1.10069, 1.10493, 130.122], [1.10496, 1.11347, 151.458], [1.1135, 1.122, 150.302], [1.12203, 1.13053, 149.164], [1.13056, 1.13906, 148.042], [1.13909, 1.1476, 146.937], [1.14763, 1.15613, 145.849], [1.15616, 1.16466, 144.776], [1.16469, 1.17319, 143.72], [1.17322, 1.18173, 142.678], [1.18176, 1.19026, 141.651], [1.19029, 1.19879, 140.64], [1.19882, 1.20732, 139.643], [1.20735, 1.21586, 138.659], [1.22224, 1.22439, 97.685]],
+  },
+};
+const REEL_SIZES = Object.fromEntries(['crown', 'gems', 'diamond'].map((group) => [group, Object.entries(REEL_BANDS).flatMap(([cls, groups]) => (groups[group] || []).map(([lo, hi, px]) => `(min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) and ${REEL_CLASSES[cls]} ${px}px`)).join(', ')]));
 // The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
 const GEM_WIN_PICTURES = Object.fromEntries(
   Object.entries({ crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' }).map(
@@ -203,9 +233,12 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // queue 430 item 10 (art lane, cross-lane change for the games lane, 2026-12-04): a 1x tablet (601 to 900 px wide, 501 px tall and up) asked the sharp
   // symbols for 125 px, and their 128 copies read 39.3 to 43.0 dB there (crown 39.3, topaz 40.9, amethyst 40.4, emerald 40.3, ruby 41.6, bars 43.0). 130 px
   // takes the 144 copies (1.15 times), which read 42.9 to 47.3 dB at 125 px. Density 1.09 or less only: the 1.25x tablet keeps its 125 px request.
-  const sizes = SHARP_AT_1X.has(file)
+  const baseSizes = SHARP_AT_1X.has(file)
     ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_125_SHARP_601}, ${SHARP_1375_680}, ${SHARP_14_670}, ${SHARP_119_601}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${SIDEWAYS_25_601}, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ${DIAMOND_601_129}, ${DIAMOND_13_601_620}, ${DIAMOND_601_1375}, ` : `${SIDEWAYS_125_601}, `}${SIDEWAYS_25_601}, ${file === 'diamond' ? DIAMOND_119_601 : SIDEWAYS_119_601}, ${bands}`;
+  // the desktop reel's density bands (REEL_BANDS) come first; the bars have none
+  const reelBands = file === 'diamond' ? REEL_SIZES.diamond : file === 'crown' ? REEL_SIZES.crown : SHARP_AT_1X.has(file) && file !== 'bars' ? REEL_SIZES.gems : '';
+  const sizes = reelBands ? `${reelBands}, ${baseSizes}` : baseSizes;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   // queue 428 item 11 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols and the diamond drop their 192 copy. At 191 device px
   // (1280 by 720 at 2x) the 192 copies read under 39 dB; the 224 copy reads 44.9 to 49.8 dB there, and the 160 copy serves the 145 to 160
