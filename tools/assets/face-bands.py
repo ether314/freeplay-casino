@@ -345,7 +345,9 @@ def main():
     path = os.path.join(ROOT, 'css', 'scene.css')
     css = open(path).read()
     block_re = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
-    rules = parse(block_re.sub('', css))   # the natural cascade: without the generated block
+    # the natural cascade: without the generated block, and without the tablet block of tools/assets/tablet-face-bands.py (its rules hold from 761 to 900 px wide only, and
+    # their density edges would cut this tool's intervals)
+    rules = parse(re.sub(r'/\* tablet face bands: generated.*?/\* end of tablet face bands \*/', '', block_re.sub('', css), flags=re.S))
     table, stats = build(rules)
     for (kind, cid), (n, m, v) in stats.items():
         print(f'# {kind} class {cid}: {n} natural intervals under {TARGET} dB (lowest {v:.1f}), {m} rules', file=sys.stderr)
