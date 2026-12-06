@@ -100,7 +100,7 @@ const BODY_READ = () => {
         const header = await pg.evaluate(HEADER_READ);
         const hasButton = await pg.evaluate(`!!(${PAYTABLE_FIND})`);
         const ref = header !== null ? header : tileFigure[id] || null;
-        r = { header: ref, refFrom: header !== null ? 'header' : 'tile', body: [], opened: false };
+        r = { header: ref, refFrom: header !== null ? 'header' : 'tile', body: [], opened: false, hasButton };
         if (ref !== null && hasButton) {
           await pg.evaluate(`${PAYTABLE_FIND}.click()`);
           await pg.waitForTimeout(300);
@@ -159,7 +159,10 @@ const BODY_READ = () => {
   if (MODE === 'lobby') {
     console.log(`lobby tiles ${tileCount}; tiles stating a return ${ids.length}; compared with the header ${checked - fallbackChecked}; compared with the note ${fallbackChecked} (${noHeader} screens have no header return); screens with no return at all ${noneOnScreen}; other bets' figures in notes ${otherBets}; mismatches ${mismatches}`);
   } else if (MODE === 'paytable') {
+    // A route with no Paytable control checks nothing, so the report names those routes (all of them up to 12).
+    const noControl = rows.filter((x) => x.r && x.r.hasButton === false).map((x) => x.id);
     console.log(`routes ${ids.length}; with a header return ${withHeader}; Paytables opened ${opened}; Paytable returns checked ${checked}; other bets' figures ${otherBets}; mismatches ${mismatches}`);
+    console.log(`without a Paytable control (nothing checked there): ${noControl.length}${noControl.length && noControl.length <= 12 ? ': ' + noControl.join(' ') : ''}`);
   } else {
     console.log(`routes ${ids.length}; with a header return ${withHeader}; body returns checked ${checked}; other bets' figures ${otherBets}; mismatches ${mismatches}`);
   }
