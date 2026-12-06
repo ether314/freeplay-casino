@@ -1,3 +1,7 @@
+## UI lane: the Over Fourteen Boost odds pills share a line at a phone width
+
+At 390 pixels the two odds pills on Over Fourteen Boost stacked one above the other. The first now reads 'Total 15 or more · 1.21:1' and the second 'Under 15 · lose', so they share one line. The pay, the 102% return and the rule text are unchanged, and Over Fourteen itself reads as before.
+
 ## Art lane: the five-coin TOTAL BET stack is sharper on desktop windows at the zoom levels where it read 28 to 41 dB
 
 On a desktop window (901 pixels wide and up) the five-coin stack beside TOTAL BET (shown at the two highest bets, ₿25.00 and ₿50.00) came from a copy that read under 41 dB against its master at many of the zoom levels from 1.0 to 2.49 on windows up to 900 pixels high, down to 28.7 dB (for example 32.9 dB at 28 by 28 pixels on a 1600 by 800 window at 135 percent, and 34.4 dB at 27 by 27 on a 1440 by 850 window at 115 percent). The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now has 110 more rules for the five-coin stack, each naming an existing picture that reads 41.5 dB or more at its size (44.1 and 43.2 dB in those two cases). The one-coin stack reads 45 dB or better at every size, so it needs no rule and is only checked. No picture file is added. The stylesheet grows by 35 KB (1 KB compressed). Cross-lane change for the ui lane.
