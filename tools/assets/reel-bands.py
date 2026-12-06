@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Density bands for the desktop reel pictures (art lane, queue 573 items 13, 30 and 46).
+
+The reel picture's `sizes` asks for a width, and the browser draws the smallest srcset copy at or above that width times the density (the request). The
+reel box is the picture's CSS size times the density, rounded. On a desktop window (901 px wide and up) the box depends only on the window's height:
+95.40 CSS px up to 740 px high (the clause asks 95), 102.797 from 741 to 800 (sharp symbols ask 117, the diamond 102.5) and 117.2 from 801 to 900 (both ask 117).
+So at every density the pair (copy, box) is fixed, and a copy 0 to 4 percent above its box reads 36 to 40 dB against the master (the probe's method; a copy at
+the exact box reads 65 dB, one 5 percent or more above reads 41 to 48). This tool models the picks and the readings offline (the same method as
+tools/playtest/win-psnr.py, which matches the probe to 0.1 dB), lists every density interval where the natural pick reads under 41 dB, and for each picks the
+smallest copy at or above the box that reads 41.5 dB or better (the exact copy when one exists), and the request that draws it. The result is the REEL_BANDS
+table in js/games/slots.js: a few tight `(min-resolution) and (max-resolution)` clauses (edges to five decimals, a hundred-thousandth inside the box and candidate edges) placed ahead of the natural
+ones. No copy is added and no density outside a band changes.
+
+Usage (from the repo root; needs Pillow and numpy):
+    python3 tools/assets/reel-bands.py            # prints the table as JavaScript and the before/after summary
+    python3 tools/assets/reel-bands.py --check    # exits 1 when the model finds a reading under 41 dB left after the bands, or when js/games/slots.js differs
+"""
+import math
+import os
+import re
+import sys
+
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+SYM = os.path.join(ROOT, 'assets', 'symbols-3d')
+BG = (30, 20, 40, 255)
+TARGET = 41.0      # a natural reading under this gets a band
+GOOD = 41.5        # a band's copy must read at least this at its box
+GEM = [64, 96, 128, 143, 144, 160, 224, 288, 384]
+CROWN = [57, 64, 96, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 126, 128, 143, 144, 146, 154, 160, 220, 224, 288, 384]
+DIAMOND = [57, 64, 95, 96, 143, 144, 192, 220, 222, 224, 288, 384]
+GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby'], GEM), 'diamond': (['diamond'], DIAMOND)}
+# class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
+CLASSES = {
+    'A': (95.40, {'crown': [(95.0, 1.1, 1.49), (117.0, 1.0, 1.1)], 'gems': [(95.0, 1.1, 1.49), (117.0, 1.0, 1.1)], 'diamond': [(95.0, 1.0, 1.49)]}),
+    'B1': (102.797, {'crown': [(117.0, 1.0, 1.49)], 'gems': [(117.0, 1.0, 1.49)], 'diamond': [(102.5, 1.0, 1.49)]}),
+    'B2': (117.2, {'crown': [(117.0, 1.0, 1.49)], 'gems': [(117.0, 1.0, 1.49)], 'diamond': [(117.0, 1.0, 1.49)]}),
+}
+_masters, _cache = {}, {}
+
+
+def comp(im, size):
+    im = im.convert('RGBa').resize((size, size), Image.LANCZOS).convert('RGBA')
+    return np.asarray(Image.alpha_composite(Image.new('RGBA', (size, size), BG), im).convert('RGB')).astype(float)
+
+
+def reading(sym, w, box):
+    key = (sym, w, box)
+    if key not in _cache:
+        if sym not in _masters:
+            _masters[sym] = Image.open(os.path.join(SYM, sym + '.png'))
+        copy = Image.open(os.path.join(SYM, 'webp', f'{sym}-{w}.webp'))
+        mse = np.mean((comp(copy, box) - comp(_masters[sym], box)) ** 2)
+        _cache[key] = 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
+    return _cache[key]
+
+
+def pick(cands, request):
+    for w in cands:
+        if w >= request - 1e-9:
+            return w
+    return cands[-1]
+
+
+def worst(group, w, box):
+    return min(reading(s, w, box) for s in GROUPS[group][0])
+
+
+def natural_intervals(css, ask, lo, hi, cands):
+    pts = {lo, hi}
+    for b in range(int(css * lo) - 1, int(css * hi) + 3):
+        e = (b + 0.5) / css
+        if lo < e < hi:
+            pts.add(e)
+    for w in cands:
+        e = w / ask
+        if lo < e < hi:
+            pts.add(e)
+    pts = sorted(pts)
+    for a, c in zip(pts, pts[1:]):
+        mid = (a + c) / 2
+        yield a, c, pick(cands, ask * mid), int(math.floor(css * mid + 0.5))
+
+
+def best_copy(group, cands, box):
+    for w in cands:
+        if w >= box and worst(group, w, box) >= GOOD:
+            return w
+    return max((w for w in cands if w >= box), key=lambda w: worst(group, w, box))
+
+
+def r5(x, up):
+    return (math.ceil if up else math.floor)(round(x * 1e5, 4)) / 1e5
+
+
+def request_for(lo, hi, prev, top, depth=0):
+    """A request in CSS px that draws `top` for every density from lo to hi: its request lies in (prev, top] with 0.1 px to spare."""
+    mid = (lo + hi) / 2
+    L = round(((prev + top) / 2) / mid, 3)
+    if L * lo >= prev + 0.1 and L * hi <= top - 0.1:
+        return [(lo, hi, L)]
+    if depth >= 4:
+        raise SystemExit(f'no request fits {lo}..{hi} for {prev}..{top}')
+    m = r5(mid, False)
+    return request_for(lo, m, prev, top, depth + 1) + request_for(r5(m + 1e-5, True), hi, prev, top, depth + 1)
+
+
+def build():
+    table, stats = {}, {}
+    for cid, (css, groups) in CLASSES.items():
+        for g, rules in groups.items():
+            cands = GROUPS[g][1]
+            poor = []
+            for ask, lo, hi in rules:
+                for a, c, w, b in natural_intervals(css, ask, lo, hi, cands):
+                    v = worst(g, w, b)
+                    if v < TARGET:
+                        poor.append([a, c, b, best_copy(g, cands, b), v, a <= lo + 1e-12, c >= hi - 1e-12])
+            poor.sort()
+            merged = []
+            for p in poor:
+                if merged and merged[-1][2] == p[2] and merged[-1][3] == p[3] and abs(merged[-1][1] - p[0]) < 1e-9:
+                    merged[-1][1] = p[1]
+                    merged[-1][4] = min(merged[-1][4], p[4])
+                    merged[-1][6] = p[6]
+                else:
+                    merged.append(p)
+            ents = []
+            for a, c, b, top, v, at_lo, at_hi in merged:
+                prev = max([w for w in cands if w < top] or [0])
+                # an edge inside a regime is pulled in a hundred-thousandth; the end of a regime's range (1.1, 1.49) is kept
+                lo, hi = (a if at_lo else r5(a + 1e-5, True)), (c if at_hi else r5(c - 1e-5, False))
+                if hi <= lo:
+                    continue
+                ents += request_for(lo, hi, prev, top)
+            table.setdefault(cid, {})[g] = ents
+            stats[(cid, g)] = (len(poor), len(ents), min([p[4] for p in merged] or [99]))
+    return table, stats
+
+
+def model(table, cid, g, d):
+    css, groups = CLASSES[cid]
+    cands = GROUPS[g][1]
+    for lo, hi, L in table.get(cid, {}).get(g, []):
+        if lo <= d <= hi:
+            return worst(g, pick(cands, L * d), int(math.floor(css * d + 0.5)))
+    for ask, lo, hi in groups[g]:
+        if lo <= d <= hi:
+            return worst(g, pick(cands, ask * d), int(math.floor(css * d + 0.5)))
+    return None
+
+
+def js(table):
+    out = ['const REEL_BANDS = {']
+    for cid, groups in table.items():
+        out.append(f"  {cid}: {{")
+        for g, ents in groups.items():
+            if ents:
+                out.append(f"    {g}: [" + ', '.join(f'[{lo}, {hi}, {L}]' for lo, hi, L in ents) + '],')
+        out.append('  },')
+    out.append('};')
+    return '\n'.join(out)
+
+
+def main():
+    table, stats = build()
+    for (cid, g), (n, m, v) in stats.items():
+        print(f'# class {cid} {g}: {n} natural intervals under {TARGET} dB (lowest {v:.1f}), {m} band clauses', file=sys.stderr)
+    bad = 0
+    for cid, (css, groups) in CLASSES.items():
+        for g in groups:
+            lo = min(r[1] for r in groups[g]); hi = max(r[2] for r in groups[g])
+            edges = [(b + 0.5) / css for b in range(int(css * lo) - 1, int(css * hi) + 3)] + [w / ask for ask, _, _ in groups[g] for w in GROUPS[g][1]]
+            before = after = strips = 0
+            d = lo
+            while d <= hi + 1e-9:
+                n = model({}, cid, g, d)
+                a = model(table, cid, g, d)
+                if n is not None and n < TARGET: before += 1
+                if a is not None and a < TARGET:
+                    if min(abs(d - e) for e in edges) <= 2.5e-5: strips += 1   # the strip at an interval edge (see js/games/slots.js)
+                    else: after += 1
+                d = round(d + 0.00001, 6)
+            print(f'# class {cid} {g}: densities (step 0.00001) under {TARGET} dB: {before} before, {after} after, {strips} more in the strips at interval edges', file=sys.stderr)
+            bad += after
+    print(js(table))
+    if '--check' in sys.argv:
+        src = open(os.path.join(ROOT, 'js', 'games', 'slots.js')).read()
+        m = re.search(r'const REEL_BANDS = \{.*?\n\};', src, re.S)
+        if not m or m.group(0) != js(table):
+            print('js/games/slots.js REEL_BANDS differs from the model', file=sys.stderr)
+            sys.exit(1)
+        if bad:
+            sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
