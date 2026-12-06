@@ -11,6 +11,8 @@ tools/playtest/win-psnr.py and of the probe), and for each density interval wher
 better at the box and 41 dB at the boxes one pixel either side. The result is a block of `@media` rules (one per interval and face) that goes after the last
 face rule in css/scene.css. No copy is added.
 
+Queue 573 item 57 added the TOTAL BET three-coin stack (`.hud-cell.bet.stack-3::before`, a 30 px square `contain` background whose box follows the height class; its
+generated rules take a `.stage` class more because its own rules sit after the block, and its copies stay within 1.5 times the box where one reads 41.5 dB; no pick needed that limit).
 Queue 573 item 56 added the SPIN sheen and the Boost sheen (`.btn-spin::after`, 100% by 100% with a CSS blur applied to copy and reference alike), whose box and blur
 follow the button's height class too. Queue 573 item 51 added the Gem Rush logo (`.machine-gem-rush .logo`, a CSS background `contain` in a box of 4:1 whose CSS size also depends only on the window
 height: 160.1563 by 40.0313 up to 740 px high, 172.4688 by 43.1094 from 741 to 800, 197.1094 by 49.2656 from 801 to 900 and 246.3906 by 61.5938 from 901), with the
@@ -57,6 +59,14 @@ SHEEN_CLASSES = {
     'C': (58.1677, 118.3750, 901, None),
 }
 SHEEN_BLUR = {'A': 1.3019, 'B1': 1.4022, 'B2': 1.6028, 'C': 2.0036}   # CSS px; the device blur is this times the density
+# the TOTAL BET three-coin stack (`.machine-gem-rush .hud-cell.bet.stack-3::before`, a 30 px square CSS background `contain`): the owner's scale follows the window height
+# (measured at dpr 1 on slots and slotsboost, 1280 by 600 to 2560 by 1400, `coin-box.cjs`), and the drawn side is the smaller of the two scaled sides (`contain`)
+COIN_CLASSES = {
+    'A': (19.4945, 19.4945, 501, 740),
+    'B1': (20.9517, 20.9517, 741, 800),
+    'B2': (23.8988, 23.8988, 801, 900),
+    'C': (29.7414, 29.7414, 901, None),
+}
 LO, HI = 1.0, 2.49
 COMMON = (1.1, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.75, 2.0, 2.25)   # 110 percent and up, as a screen's scale or a browser's zoom
 # kind: selector, master, the copies that may be named, the plain rule's pick (a function of the density), the classes it covers
@@ -70,6 +80,11 @@ KINDS = {
 }
 KINDS['sheen'] = dict(sel='.machine-gem-rush .btn-spin::after', ref='spin-sheen.png', copy=re.compile(r'^spin-sheen(-\d+)?\.webp$'), base=lambda d: 'spin-sheen-256.webp', boost=False, classes=SHEEN_CLASSES, blur=SHEEN_BLUR)
 KINDS['sheenboost'] = dict(sel='.stage.machine-gem-rush.boost .btn-spin::after', ref='spin-sheen-boost.webp', copy=re.compile(r'^spin-sheen-boost(-\d+)?\.webp$'), base=lambda d: 'spin-sheen-boost-256.webp', boost=True, classes=SHEEN_CLASSES, blur=SHEEN_BLUR)
+
+# the coin's own rules sit after the generated block in the file, so its generated rules take a class more (`.stage`) and win on specificity, not on order; its copies stay within
+# 1.5 times the box width where one reads 41.5 dB (then 2 times, then any), because picture-sizes flags a background drawn at more than that
+KINDS['coin'] = dict(sel='.machine-gem-rush .hud-cell.bet.stack-3::before', gsel='.stage.machine-gem-rush .hud-cell.bet.stack-3::before', ref='coin-stack-3.webp', copy=re.compile(r'^coin-stack-3-\d+\.webp$'),
+                     base=lambda d: 'coin-stack-3-32.webp' if d <= 1.0 + 1e-9 else ('coin-stack-3-48.webp' if d <= 1.5 + 1e-9 else 'coin-stack-3-80.webp'), boost=False, classes=COIN_CLASSES, maxover=1.5)
 
 
 def blur_of(kind, cid, d):
@@ -153,12 +168,25 @@ def box_of(cw, ch, d):
     return (int(math.floor(cw * d + 0.5)), int(math.floor(ch * d + 0.5)))
 
 
+_width = {}
+
+
+def width_of(f):
+    if f not in _width:
+        _width[f] = Image.open(os.path.join(M, f)).size[0]
+    return _width[f]
+
+
 def best_copy(kind, box, blur=0.0):
     names = sorted((f for f in os.listdir(M) if KINDS[kind]['copy'].match(f)), key=lambda f: (os.path.getsize(os.path.join(M, f)), f))
     near = [(box[0] + a, box[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
-    for f in names:
-        if reading(kind, f, box, blur) >= GOOD and min(reading(kind, f, b, blur) for b in near) >= TARGET:
-            return f
+    mo = KINDS[kind].get('maxover')
+    for lim in ((mo, 2.0, None) if mo else (None,)):
+        for f in names:
+            if lim is not None and width_of(f) > lim * box[0] + 1e-9:
+                continue
+            if reading(kind, f, box, blur) >= GOOD and min(reading(kind, f, b, blur) for b in near) >= TARGET:
+                return f
     return max(names, key=lambda f: reading(kind, f, box, blur))
 
 
@@ -289,7 +317,7 @@ def css_block(table):
     for (kind, cid), ents in table.items():
         for lo, hi, copy, wa, wb, ha, hb in ents:
             w = '' if wa is None else f' and (min-width: {wa}px)' + ('' if wb is None else f' and (max-width: {wb}px)')
-            lines.append(f"@media (min-resolution: {lo}dppx) and (max-resolution: {hi}dppx) and {cond_of(ha, hb)}{w} {{ {KINDS[kind]['sel']} {{ background-image: url('../assets/machine/{copy}'); }} }}")
+            lines.append(f"@media (min-resolution: {lo}dppx) and (max-resolution: {hi}dppx) and {cond_of(ha, hb)}{w} {{ {KINDS[kind].get('gsel', KINDS[kind]['sel'])} {{ background-image: url('../assets/machine/{copy}'); }} }}")
     lines.append(END)
     return '\n'.join(lines)
 
