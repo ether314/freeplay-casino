@@ -1,3 +1,7 @@
+## UI lane: the Tails and Even odds pills share a line at a phone width
+
+At 390 pixels the two odds pills on Tails and Even stacked one above the other. The first now reads 'Tails, 2, 4 or 6 · 2.84:1', so the pair shares one line. The 96% return and the rule text are unchanged. Tails and Even Boost is unchanged.
+
 ## Art lane: the Gem Rush SPIN glint is sharper when the desktop browser is zoomed out
 
 On a desktop window (901 pixels wide and up) with the browser zoomed out to 90, 80, 75, 67 or 55 percent (a density under 1), the picture of the moving glint on the SPIN button, and in a few places the SPIN face and the five-coin TOTAL BET stack, came from a copy that read under 41 dB against its master (40.6 dB for the glint at 21 by 42 pixels at 55 percent on a 1280 by 600 window, and 40.7 at 37 by 75 at 90 percent on a 1280 by 800 window). The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now models densities from 0.5 up and has 61 more rules, each naming an existing picture that reads 41.5 dB or more at its size (48.9 and 47.4 dB in those two cases). The logos and the lobby pictures needed no rule there. No picture file is added. The stylesheet grows by 15 KB (0.5 KB compressed). Cross-lane change for the ui lane.
