@@ -101,7 +101,9 @@ const BODY_READ = () => {
         const hasButton = await pg.evaluate(`!!(${PAYTABLE_FIND})`);
         const ref = header !== null ? header : tileFigure[id] || null;
         r = { header: ref, refFrom: header !== null ? 'header' : 'tile', body: [], opened: false, hasButton };
-        if (ref !== null && hasButton) {
+        // The dialog opens whenever its control exists; a screen with no header return is compared with its note (below).
+        r.noteBody = await pg.evaluate(BODY_READ);
+        if (hasButton) {
           await pg.evaluate(`${PAYTABLE_FIND}.click()`);
           await pg.waitForTimeout(300);
           const dialog = await pg.evaluate(() => {
@@ -124,7 +126,7 @@ const BODY_READ = () => {
 
   rows.sort((x, y) => (x.id < y.id ? -1 : 1));
   let withHeader = 0, checked = 0, mismatches = 0, opened = 0, noHeader = 0, otherBets = 0;
-  let noneOnScreen = 0, fallbackChecked = 0;
+  let noneOnScreen = 0, fallbackChecked = 0, noFigure = 0, openedNoHeader = 0;
   // A figure is compared at the coarser of the two precisions, so a tile's "102%" agrees with a header's 101.96.
   const decimals = (s) => (String(s).split('.')[1] || '').length;
   const agrees = (ref, v) => {
@@ -143,12 +145,29 @@ const BODY_READ = () => {
     }
     otherBets += values.filter((v) => !agrees(ref, v)).length;
   };
+  // With no header return, each Paytable figure must agree with one figure the screen's note states.
+  const judgeNote = (id, values, notes) => {
+    if (values.length === 0) { noFigure++; console.log(`PAYTABLE STATES NO RETURN ${id}`); return; }
+    if (notes.length === 0) { noFigure++; console.log(`NO NOTE RETURN TO COMPARE ${id.padEnd(18)} paytable ${values.join('%, ')}%`); return; }
+    checked += values.length;
+    for (const v of values) {
+      if (!notes.some((n) => agrees(v, n))) {
+        mismatches++;
+        console.log(`MISMATCH ${id.padEnd(22)} paytable ${v}%  note states ${notes.join('%, ')}%`);
+      }
+    }
+  };
   for (const { id, r } of rows) {
     if (MODE === 'lobby' && r.fallback) {
       noHeader++;
       if (r.body.length === 0) { noneOnScreen++; console.log(`NO RETURN ON SCREEN ${id.padEnd(18)} tile ${tileFigure[id]}%`); continue; }
       fallbackChecked += r.body.length;
       judge(id, tileFigure[id], r.body, 'tile');
+      continue;
+    }
+    if (MODE === 'paytable' && r.header === null) {
+      if (r.opened) { opened++; openedNoHeader++; judgeNote(id, r.body, r.noteBody || []); }
+      noHeader++;
       continue;
     }
     if (r.header === null) { noHeader++; continue; }
@@ -161,7 +180,7 @@ const BODY_READ = () => {
   } else if (MODE === 'paytable') {
     // A route with no Paytable control checks nothing, so the report names those routes (all of them up to 12).
     const noControl = rows.filter((x) => x.r && x.r.hasButton === false).map((x) => x.id);
-    console.log(`routes ${ids.length}; with a header return ${withHeader}; Paytables opened ${opened}; Paytable returns checked ${checked}; other bets' figures ${otherBets}; mismatches ${mismatches}`);
+    console.log(`routes ${ids.length}; with a header return ${withHeader}; Paytables opened ${opened} (${openedNoHeader} with no header return, compared with the note); Paytable returns checked ${checked}; other bets' figures ${otherBets}; no figure to compare ${noFigure}; mismatches ${mismatches}`);
     console.log(`without a Paytable control (nothing checked there): ${noControl.length}${noControl.length && noControl.length <= 12 ? ': ' + noControl.join(' ') : ''}`);
   } else {
     console.log(`routes ${ids.length}; with a header return ${withHeader}; body returns checked ${checked}; other bets' figures ${otherBets}; mismatches ${mismatches}`);
