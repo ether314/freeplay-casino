@@ -32,15 +32,20 @@ GOOD = 41.5        # a band's copy must read at least this at its box
 GEM = [64, 96, 128, 143, 144, 160, 224, 288, 384]
 CROWN = [57, 64, 96, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 126, 128, 143, 144, 146, 154, 160, 220, 224, 288, 384]
 DIAMOND = [57, 64, 95, 96, 143, 144, 192, 220, 222, 224, 288, 384]
-GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars'], GEM), 'diamond': (['diamond'], DIAMOND)}
+PT_COPIES = [64, 96, 144, 192, 288, 384]   # the Paytable icon's srcset (the diamond has no 64)
+GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars'], GEM), 'diamond': (['diamond'], DIAMOND),
+          'ptcrown': (['crown'], PT_COPIES), 'ptgems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars', 'seven-gem'], PT_COPIES), 'ptdiamond': (['diamond'], PT_COPIES[1:])}
 # class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
 LOW = float(os.environ.get('RB_LO', '0.5'))   # lowest density modelled; 0.5 reaches a browser zoomed out to 50 percent (queue 573 item 59; RB_LO=1.0 models the old floor)
-HI = 2.0   # highest density modelled (a 2x laptop; the table grows with it)
+HI = 2.0   # highest density modelled for the reels
+PT_HI = 3.0   # and for the Paytable icons (a 2x laptop zoomed in, a 3x tablet)
 CLASSES = {
     'A': (95.40, {'crown': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'gems': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'diamond': [(95.0, LOW, HI)]}),
     'B1': (102.797, {'crown': [(117.0, LOW, 1.49), (102.5, 1.49001, HI)], 'gems': [(117.0, LOW, 1.49), (102.5, 1.49001, HI)], 'diamond': [(102.5, LOW, HI)]}),
     'B2': (117.2, {'crown': [(117.0, LOW, HI)], 'gems': [(117.0, LOW, HI)], 'diamond': [(117.0, LOW, HI)]}),
     'C': (146.4, {'crown': [(146.0, LOW, HI)], 'gems': [(146.0, LOW, HI)], 'diamond': [(146.0, LOW, HI)]}),
+    # queue 573 item 60: the Paytable icons, on a window 481 px wide and up, are 48 CSS px; their `sizes` ask 48, and 52 from 1.2x to 1.4x
+    'P': (48.0, {g: [(48.0, LOW, 1.19999), (52.0, 1.2, 1.4), (48.0, 1.40001, PT_HI)] for g in ('ptcrown', 'ptgems', 'ptdiamond')}),
 }
 _masters, _cache = {}, {}
 
@@ -54,7 +59,8 @@ def reading(sym, w, box):
     key = (sym, w, box)
     if key not in _cache:
         if sym not in _masters:
-            _masters[sym] = Image.open(os.path.join(SYM, sym + '.png'))
+            png = os.path.join(SYM, sym + '.png')
+            _masters[sym] = Image.open(png if os.path.exists(png) else os.path.join(SYM, 'webp', sym + '.webp'))   # the seven gem has no PNG: its 384 webp is the master, as in the probe
         copy = Image.open(os.path.join(SYM, 'webp', f'{sym}.webp' if w == 384 else f'{sym}-{w}.webp'))   # the 384 copy is the unsuffixed file
         mse = np.mean((comp(copy, box) - comp(_masters[sym], box)) ** 2)
         _cache[key] = 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
@@ -159,11 +165,21 @@ def model(table, cid, g, d):
 def js(table):
     out = ['const REEL_BANDS = {']
     for cid, groups in table.items():
+        if cid == 'P':
+            continue
         out.append(f"  {cid}: {{")
         for g, ents in groups.items():
             if ents:
                 out.append(f"    {g}: [" + ', '.join(f'[{lo}, {hi}, {L}]' for lo, hi, L in ents) + '],')
         out.append('  },')
+    out.append('};')
+    return '\n'.join(out)
+
+
+def js_pt(table):
+    out = ['const PAYTABLE_BANDS = {']
+    for g, ents in table.get('P', {}).items():
+        out.append(f"  {g[2:]}: [" + ', '.join(f'[{lo}, {hi}, {L}]' for lo, hi, L in ents) + '],')
     out.append('};')
     return '\n'.join(out)
 
@@ -190,11 +206,16 @@ def main():
             print(f'# class {cid} {g}: densities (step 0.00001) under {TARGET} dB: {before} before, {after} after, {strips} more in the strips at interval edges', file=sys.stderr)
             bad += after
     print(js(table))
+    print(js_pt(table))
     if '--check' in sys.argv:
         src = open(os.path.join(ROOT, 'js', 'games', 'slots.js')).read()
         m = re.search(r'const REEL_BANDS = \{.*?\n\};', src, re.S)
         if not m or m.group(0) != js(table):
             print('js/games/slots.js REEL_BANDS differs from the model', file=sys.stderr)
+            sys.exit(1)
+        mp = re.search(r'const PAYTABLE_BANDS = \{.*?\n\};', src, re.S)
+        if not mp or mp.group(0) != js_pt(table):
+            print('js/games/slots.js PAYTABLE_BANDS differs from the model', file=sys.stderr)
             sys.exit(1)
         if bad:
             sys.exit(1)
