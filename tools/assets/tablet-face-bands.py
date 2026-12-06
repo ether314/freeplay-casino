@@ -284,9 +284,27 @@ def bar_check(rules):
     global BAR_RULES
     BAR_RULES = rules
     jobs = [(k, W, round(d / 100, 2)) for k in BOXES for W in (601, 640, 680, 720, 760) for d in range(50, 400, 5)]
+    # densities inside the strips and holes queue 573 item 74 found between the hand-written bar rules (1.04x read 40.6 dB; a density between 1.09 and 1.1, 1.24 and 1.25, 1.49 and 1.5,
+    # 2.19 and 2.2, 2.49 and 2.5, 2.999 and 3 or 3.49 and 3.5 matched no bar rule)
+    jobs += [(k, W, d) for k in BOXES for W in (601, 680, 760) for d in BAR_EXTRA]
     with Pool(4) as p:
         res = p.map(bar_pair, jobs, chunksize=64)
     return len(res), sorted((r[5], r[0], r[1], r[2], r[3], r[4]) for r in res if r[5] < fb.TARGET), min(r[5] for r in res)
+
+
+BAR_EXTRA = [1.0375, 1.04, 1.045, 1.0499, 1.0905, 1.0995, 1.2405, 1.2495, 1.4905, 1.4995, 2.1905, 2.1995, 2.4905, 2.4995, 2.9995, 3.4905, 3.4995]
+
+
+def bar_holes(rules):
+    """Densities from 0.5x to 3.99x (every 0.0005x) at which the bar's picked copy is not a bar copy, at widths 601, 680 and 760 and heights 320, 501 and 1000: the count."""
+    n = 0
+    for kind in ('spin', 'boost'):
+        for W in (601, 680, 760):
+            for H in (320, 501, 1000):
+                for i in range(6980):
+                    if '-bar-' not in fb.effective(rules, kind, W, H, round(0.5 + 0.0005 * i, 4)):
+                        n += 1
+    return n
 
 
 def main():
@@ -334,6 +352,9 @@ def main():
         for r in low[:10]:
             print(f'# bar reads {r[0]:.1f} dB: {r[1]} at width {r[2]}, {r[3]}x, {r[4]} at {r[5]}', file=sys.stderr)
         bad += len(low)
+        holes = bar_holes(rules)
+        print(f'# bar, 601 to 760 px wide: {holes} densities (every 0.0005x from 0.5x to 3.99x, three widths, three heights) draw a copy that is not a bar copy', file=sys.stderr)
+        bad += holes
         n, under, (lv, at) = logo_check(rules, table)
         print(f'# logo, 601 to 900 px wide: {n} readings (every 7 px, nine heights, 0.0025x), {under} under {fb.TARGET:g} dB (lowest {lv:.1f} at {at})', file=sys.stderr)
         bad += under
