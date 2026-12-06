@@ -67,7 +67,7 @@ COIN_CLASSES = {
     'B2': (23.8988, 23.8988, 801, 900),
     'C': (29.7414, 29.7414, 901, None),
 }
-LO, HI = 1.0, 2.49
+LO, HI = float(os.environ.get('FB_LO', '0.5')), 2.49   # 0.5 reaches a browser zoomed out to 50 percent (queue 573 item 59; FB_LO=1.0 models the old floor)
 COMMON = (1.1, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.75, 2.0, 2.25)   # 110 percent and up, as a screen's scale or a browser's zoom
 # kind: selector, master, the copies that may be named, the plain rule's pick (a function of the density), the classes it covers
 def imageset(one, two):
@@ -188,14 +188,15 @@ def width_of(f):
 def best_copy(kind, box, blur=0.0):
     names = sorted((f for f in os.listdir(M) if KINDS[kind]['copy'].match(f)), key=lambda f: (os.path.getsize(os.path.join(M, f)), f))
     near = [(box[0] + a, box[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+    bls = blur if isinstance(blur, tuple) else (blur,)   # the blur at both ends and the middle of the interval (it follows the density)
     mo = KINDS[kind].get('maxover')
     for lim in ((mo, 2.0, None) if mo else (None,)):
         for f in names:
             if lim is not None and width_of(f) > lim * box[0] + 1e-9:
                 continue
-            if reading(kind, f, box, blur) >= GOOD and min(reading(kind, f, b, blur) for b in near) >= TARGET:
+            if min(reading(kind, f, box, bl) for bl in bls) >= GOOD and min(reading(kind, f, b, bl) for b in near for bl in bls) >= TARGET:
                 return f
-    return max(names, key=lambda f: reading(kind, f, box, blur))
+    return max(names, key=lambda f: min(reading(kind, f, box, bl) for bl in bls))
 
 
 def breakpoints(rules, kind, cw, ch):
@@ -281,14 +282,15 @@ def build(rules):
                         box = box_of(cw, ch, mid)
                         bl = blur_of(kind, cid, mid)
                         v = reading(kind, copy, box, bl)
-                        if KINDS[kind].get('blur') and v < TARGET + 1.0:
-                            # the blur follows the density inside a box interval, so a copy that clears the bar at the middle may not at an end
-                            v = min(v, reading(kind, copy, box, blur_of(kind, cid, a)), reading(kind, copy, box, blur_of(kind, cid, c)))
+                        bls = (bl, blur_of(kind, cid, a), blur_of(kind, cid, c)) if KINDS[kind].get('blur') else bl
+                        if KINDS[kind].get('blur') and v < TARGET + 4.0:
+                            # the blur follows the density inside a box interval (1.6 dB across one at a small box), so a copy that clears the bar at the middle may not at an end
+                            v = min(reading(kind, copy, box, b) for b in bls)
                         if v < TARGET:
                             # an end that is a rule's own edge, where the cascade at exactly that density still picks this interval's copy, is kept exact
                             lx = near(a, rule_edges) and not near(a, box_edges) and effective(rules, kind, wa, ha, a) == copy
                             rx = near(c, rule_edges) and not near(c, box_edges) and effective(rules, kind, wa, ha, c) == copy
-                            poor.append([a, c, copy, v, best_copy(kind, box, bl), lx, rx])
+                            poor.append([a, c, copy, v, best_copy(kind, box, bls), lx, rx])
                     merged = []
                     for p in poor:
                         if merged and merged[-1][4] == p[4] and abs(merged[-1][1] - p[0]) < 1e-9:
