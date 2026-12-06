@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Request margins for the reel picture on an upright tablet (art lane, queue 573 item 61).
 
-On a window 601 to 900 px wide and 501 px tall and up, the Gem Rush reel picture is drawn `min(0.17599 * width - 9.992, 146.39)` CSS px wide whatever the height (96 CSS px at 601,
+On a window 601 to 900 px wide, at any height from 320 px up (queue 573 item 61e took the 501 px floor off), the Gem Rush reel picture is drawn `min(0.17599 * width - 9.992, 146.39)` CSS px wide whatever the height (96 CSS px at 601,
 146.4 from 900 and wider; css/scene.css), but the `sizes` clauses asked a fixed 125 px (130 px for the sharp symbols at 1x), so the browser took the same copy at 601 wide as at 768
 wide, and a copy 0 to 5 percent above its box reads 36 to 40.9 dB against the master. js/games/slots.js now asks for the box times a margin (`TABLET_K`); the browser takes the
 smallest srcset copy at or above the request (`request = sizes * density`), the picture is drawn `round(box * density)` device px, and the reading is the PSNR of that copy against

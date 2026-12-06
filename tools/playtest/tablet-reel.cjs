@@ -3,7 +3,7 @@
 // the width it is drawn at in device px (layout width times density, rounded), and scores each pair against the symbol's master with tools/assets/tablet-reel-bands.py --pairs
 // (the method of tools/assets/reel-bands.py). A pair under 41 dB is a failure.
 // Usage: node tools/playtest/tablet-reel.cjs        (about two minutes: four contexts at a time)
-// Env: WSTEP (width step in px, default 13; 601 and 900 are always read), DS (comma list of densities, default 1,1.1,1.25,1.5,1.75,2,2.25,2.5,3), IDS (routes, default slots,slotsboost), MIN (dB, default 41),
+// Env: H (window height, default 1000; 390 reads a phone held sideways: the clause and the box are the same at every height from 320 up), WSTEP (width step in px, default 13; 601 and 900 are always read), DS (comma list of densities, default 1,1.1,1.25,1.5,1.75,2,2.25,2.5,3), IDS (routes, default slots,slotsboost), MIN (dB, default 41),
 //      BASELINE (1 serves js/games/slots.js without the tablet clause, what the game drew before queue 573 item 61), JOBS (default 4).
 // Exits 1 when a pair reads under MIN, or no reel symbol was found.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -23,7 +23,7 @@ const srv = http.createServer((q, s) => {
   s.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(s);
 });
-const WSTEP = +(process.env.WSTEP || 13), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
+const H = +(process.env.H || 1000), WSTEP = +(process.env.WSTEP || 13), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
 const DS = (process.env.DS || '1,1.1,1.25,1.5,1.75,2,2.25,2.5,3').split(',').map(Number);
 const widths = []; for (let w = 601; w < 900; w += WSTEP) widths.push(w); widths.push(900);
 srv.listen(0, '127.0.0.1', async () => {
@@ -32,7 +32,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const jobs = []; for (const id of IDS) for (const W of widths) for (const d of DS) jobs.push({ id, W, d });
   const rows = []; let n = 0;
   const run = async ({ id, W, d }) => {
-    const ctx = await b.newContext({ viewport: { width: W, height: 1000 }, deviceScaleFactor: d });
+    const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: d });
     const pg = await ctx.newPage();
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(900);
