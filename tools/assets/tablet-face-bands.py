@@ -131,12 +131,12 @@ def css_block(table):
     return '\n'.join(lines)
 
 
-def model(rules, table, kind, d, cls=None, natural_only=False):
-    """The lowest reading over the kind's variants at density d: the table's rule where one holds (`natural_only` leaves the table out), else the cascade."""
+def worst_variant(rules, table, kind, d, cls=None, natural_only=False):
+    """(the lowest reading over the kind's variants at density d, its copy): the table's rule where one holds (`natural_only` leaves the table out), else the cascade."""
     cls = cls or CLASSES[0]
     cw, ch, bl = BOXES[kind]
     box = fb.box_of(cw, ch, d)
-    low = 99.0
+    low = (99.0, None)
     for cond, probes in variants(kind, cls):
         copy = None
         if not natural_only:
@@ -146,8 +146,20 @@ def model(rules, table, kind, d, cls=None, natural_only=False):
                     break
         if copy is None:
             copy = natural(rules, kind, d, probes)
-        low = min(low, fb.reading(kind, copy, box, bl * d))
+        low = min(low, (fb.reading(kind, copy, box, bl * d), copy), key=lambda x: x[0])
     return low
+
+
+def model(rules, table, kind, d, cls=None, natural_only=False):
+    return worst_variant(rules, table, kind, d, cls, natural_only)[0]
+
+
+def is_limit(kind, d, copy):
+    """The copy reads under 41 dB at the box and no copy of the kind reads more than 0.05 dB higher: the ladder (the master's own size and the copies' compression) is the limit, not the pick."""
+    cw, ch, bl = BOXES[kind]
+    box = fb.box_of(cw, ch, d)
+    names = [f for f in os.listdir(fb.M) if fb.KINDS[kind]['copy'].match(f)]
+    return fb.reading(kind, copy, box, bl * d) >= max(fb.reading(kind, f, box, bl * d) for f in names) - 0.05
 
 
 GRID = [round(0.5 + 0.01 * i, 2) for i in range(200)]   # 0.5x to 2.49x
@@ -358,18 +370,23 @@ def main():
         print(f'# {label}: {n} natural intervals under {fb.TARGET:g} dB (lowest {v:.1f}), {m} rules', file=sys.stderr)
         cw, ch, bl = BOXES[kind]
         edges = fb.breakpoints(rules, kind, cw, ch)
-        before = after = strips = 0
+        before = after = strips = limits = 0
+        limit_low = 99.0
         d = fb.LO
         while d <= fb.HI + 1e-9:
             if model(rules, table, kind, d, cls, natural_only=True) < fb.TARGET:
                 before += 1
-            if model(rules, table, kind, d, cls) < fb.TARGET:
+            v, vcopy = worst_variant(rules, table, kind, d, cls)
+            if v < fb.TARGET:
                 if min(abs(d - e) for e in edges) <= 2.5e-5:
                     strips += 1
+                elif is_limit(kind, d, vcopy):
+                    limits += 1
+                    limit_low = min(limit_low, v)
                 else:
                     after += 1
             d = round(d + 0.0001, 6)
-        print(f'# {label}: densities (step 0.0001) under {fb.TARGET:g} dB: {before} before, {after} after, {strips} more at interval edges', file=sys.stderr)
+        print(f'# {label}: densities (step 0.0001) under {fb.TARGET:g} dB: {before} before, {after} after, {strips} more at interval edges, {limits} ladder limit (best copy, lowest {limit_low:.1f})', file=sys.stderr)
         bad += after
         for d in fb.COMMON:
             if model(rules, table, kind, d, cls) < fb.TARGET:
