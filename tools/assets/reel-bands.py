@@ -33,10 +33,12 @@ CROWN = [57, 64, 96, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123,
 DIAMOND = [57, 64, 95, 96, 143, 144, 192, 220, 222, 224, 288, 384]
 GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby'], GEM), 'diamond': (['diamond'], DIAMOND)}
 # class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
+HI = 2.0   # highest density modelled (a 2x laptop; the table grows with it)
 CLASSES = {
-    'A': (95.40, {'crown': [(95.0, 1.1, 1.49), (117.0, 1.0, 1.1)], 'gems': [(95.0, 1.1, 1.49), (117.0, 1.0, 1.1)], 'diamond': [(95.0, 1.0, 1.49)]}),
-    'B1': (102.797, {'crown': [(117.0, 1.0, 1.49)], 'gems': [(117.0, 1.0, 1.49)], 'diamond': [(102.5, 1.0, 1.49)]}),
-    'B2': (117.2, {'crown': [(117.0, 1.0, 1.49)], 'gems': [(117.0, 1.0, 1.49)], 'diamond': [(117.0, 1.0, 1.49)]}),
+    'A': (95.40, {'crown': [(117.0, 1.0, 1.09999), (95.0, 1.1, HI)], 'gems': [(117.0, 1.0, 1.09999), (95.0, 1.1, HI)], 'diamond': [(95.0, 1.0, HI)]}),
+    'B1': (102.797, {'crown': [(117.0, 1.0, 1.49), (102.5, 1.49001, HI)], 'gems': [(117.0, 1.0, 1.49), (102.5, 1.49001, HI)], 'diamond': [(102.5, 1.0, HI)]}),
+    'B2': (117.2, {'crown': [(117.0, 1.0, HI)], 'gems': [(117.0, 1.0, HI)], 'diamond': [(117.0, 1.0, HI)]}),
+    'C': (146.4, {'crown': [(146.0, 1.0, HI)], 'gems': [(146.0, 1.0, HI)], 'diamond': [(146.0, 1.0, HI)]}),
 }
 _masters, _cache = {}, {}
 
@@ -51,7 +53,7 @@ def reading(sym, w, box):
     if key not in _cache:
         if sym not in _masters:
             _masters[sym] = Image.open(os.path.join(SYM, sym + '.png'))
-        copy = Image.open(os.path.join(SYM, 'webp', f'{sym}-{w}.webp'))
+        copy = Image.open(os.path.join(SYM, 'webp', f'{sym}.webp' if w == 384 else f'{sym}-{w}.webp'))   # the 384 copy is the unsuffixed file
         mse = np.mean((comp(copy, box) - comp(_masters[sym], box)) ** 2)
         _cache[key] = 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
     return _cache[key]
