@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush SPIN and BOOST buttons are sharper on 1280 to 1400 by 761 to 800 pixel screens at 1.37 to 1.49 device pixels
+
+The picture on the SPIN button and the Boost SPIN button drew its 128 pixel copy stretched by 4 to 12 percent there (133 by 71 up to 144 by 77 pixels), and read 38.9 to 41.0 dB against its master on the Boost button (for example 38.9 at 144 by 77 on a 1400 by 761 screen at 1.4869). Both now take the 144 pixel copy that 1280 wide screens already loaded, which reads 43 dB or better at every size from 132 by 71 to 144 by 77 (65.3 at 144 by 77). One rule in `css/scene.css`, no new files; the exact copies on 1280 by 800 still win. Cross-lane change for the ui lane.
+
 ## Art lane: the Gem Rush spin and boost sheens are sharper on 1280 to 1400 by 761 to 800 pixel screens at 1.12 to 1.49 device pixels
 
 The shine that sweeps across the SPIN button drew its 48 pixel copy at 46 by 93 up to 61 by 123 pixels, and read 36.0 to 40.7 dB against its master at many steps (on a 1280 by 800 or a 1400 by 761 screen as much as on the 1366 by 768 one fixed earlier). Twenty-one density bands now draw a copy cut for the box: 13 for the spin sheen, 8 for the boost sheen, two new lossless copies of under 900 bytes and the rest already made. Every size reads 41 dB or better in a model of the stylesheet over seven window sizes, and 57 to 99 dB at every band edge in the browser; the exact copies that 1280 by 800 already had still win there.
