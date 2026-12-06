@@ -45,9 +45,28 @@ const HEADER_READ = () => {
   const h = header && header.innerText.match(/(\d+(?:\.\d+)?)%\s*return/i);
   return h ? h[1] : null;
 };
-const BODY_READ = () => {
-  const bodyText = (document.querySelector('main') || document.body).innerText;
-  return [...bodyText.matchAll(/returns?\s+(?:is\s+)?(\d+(?:\.\d+)?)%/gi)].map((m) => m[1]);
+// The page's text without its header: the header's "N% return" is compared on its own.
+const BODY_TEXT = () => {
+  const root = document.querySelector('main') || document.body;
+  const head = root.querySelector('.game-head');
+  let t = root.innerText;
+  if (head) t = t.split(head.innerText).join('');
+  return t;
+};
+// The returns a text states, as figures: "returns 96%", "return is about 96%", "return exactly 102%", "a return of 96%",
+// "pays exactly 96%" and "a 96% return". A range, "between N% and M%", gives both ends. A figure with no "return" before it
+// (such as "96.13% on at least one tail") is not read here; it is checked by hand (item 0c).
+const RET = /returns?\s+(?:is\s+|of\s+)?(?:about\s+|around\s+|roughly\s+|exactly\s+)?/.source;
+const NUM = /(\d+(?:\.\d+)?)%/.source;
+const RANGE = new RegExp(RET + /between\s+/.source + NUM + /\s+and\s+/.source + NUM, 'gi');
+const ONE = new RegExp(RET + NUM, 'gi');
+const returnFigures = (text) => {
+  const out = [];
+  for (const m of text.matchAll(RANGE)) out.push(m[1], m[2]);
+  for (const m of text.matchAll(ONE)) out.push(m[1]);
+  for (const m of text.matchAll(/pays\s+exactly\s+(\d+(?:\.\d+)?)%/gi)) out.push(m[1]);
+  for (const m of text.matchAll(/(\d+(?:\.\d+)?)%\s+return\b/gi)) out.push(m[1]);
+  return out;
 };
 
 (async () => {
@@ -82,27 +101,23 @@ const BODY_READ = () => {
       await pg.waitForTimeout(400);
       let r;
       if (MODE === 'header') {
-        r = await pg.evaluate(() => {
-          const header = document.querySelector('.game-head');
-          const h = header && header.innerText.match(/(\d+(?:\.\d+)?)%\s*return/i);
-          const bodyText = (document.querySelector('main') || document.body).innerText;
-          const body = [...bodyText.matchAll(/returns?\s+(?:is\s+)?(\d+(?:\.\d+)?)%/gi)].map((m) => m[1]);
-          return { header: h ? h[1] : null, body };
-        });
+        const header = await pg.evaluate(HEADER_READ);
+        const bodyText = await pg.evaluate(BODY_TEXT);
+        r = { header, body: returnFigures(bodyText) };
       } else if (MODE === 'lobby') {
         const header = await pg.evaluate(HEADER_READ);
         // Where the header states a return, the tile is checked against it. Where it does not, the tile is
         // checked against the return the screen's note states, and a screen that states none is reported.
         r = header !== null
           ? { header, body: [tileFigure[id]], tile: tileFigure[id] }
-          : { header: null, body: await pg.evaluate(BODY_READ), tile: tileFigure[id], fallback: true };
+          : { header: null, body: returnFigures(await pg.evaluate(BODY_TEXT)), tile: tileFigure[id], fallback: true };
       } else {
         const header = await pg.evaluate(HEADER_READ);
         const hasButton = await pg.evaluate(`!!(${PAYTABLE_FIND})`);
         const ref = header !== null ? header : tileFigure[id] || null;
         r = { header: ref, refFrom: header !== null ? 'header' : 'tile', body: [], opened: false, hasButton };
         // The dialog opens whenever its control exists; a screen with no header return is compared with its note (below).
-        r.noteBody = await pg.evaluate(BODY_READ);
+        r.noteBody = returnFigures(await pg.evaluate(BODY_TEXT));
         if (hasButton) {
           await pg.evaluate(`${PAYTABLE_FIND}.click()`);
           await pg.waitForTimeout(300);
@@ -112,7 +127,7 @@ const BODY_READ = () => {
           });
           await pg.keyboard.press('Escape');
           await pg.waitForTimeout(100);
-          r.body = [...dialog.matchAll(/returns?\s+(?:is\s+)?(\d+(?:\.\d+)?)%/gi)].map((m) => m[1]);
+          r.body = returnFigures(dialog);
           r.opened = true;
         }
       }
