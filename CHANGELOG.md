@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush tile crest in the lobby is sharper at 1.0 to 1.24 and 1.4 to 3.5 device pixels
+
+The small crest on the Gem Rush and Gem Rush Boost tiles in the lobby came from a copy that read under 41 dB against its master at a quarter of the window widths and zoom levels from 1.0 to 3.5, down to 34.7 dB (for example 38.1 dB at 79 pixels on a 1280 pixel window at 1.05, and 39.1 at 83 pixels at 1.1, the zoom of a browser at 110 percent). 67 narrow rules in `css/scene.css` (generated and checked by `tools/assets/crest-bands.py`) now name an existing crest picture that reads 41.5 dB or more at each of those sizes (43.4 to 50.2 in the probe). No picture file is added. Cross-lane change for the ui lane.
+
 ## Art lane: the Gem Rush gold bars are sharper on desktop windows at a few zoom levels
 
 The gold-bar picture on the Gem Rush reels read 40.0 to 40.9 dB against its master at about two percent of the zoom levels from 1.0 to 2.0 on desktop windows up to 740 and from 801 to 900 pixels high (for example 40.3 dB at 127 pixels on a 1280 by 720 window at 1.33). The bars now use the same narrow zoom rules as the four gems, which pick an existing larger copy there (46.2 to 69.1 dB). No picture file is added. Cross-lane change for the games lane.
