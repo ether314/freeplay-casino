@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush spin and boost sheens are sharper on 1280 to 1400 by 761 to 800 pixel screens at 1.12 to 1.49 device pixels
+
+The shine that sweeps across the SPIN button drew its 48 pixel copy at 46 by 93 up to 61 by 123 pixels, and read 36.0 to 40.7 dB against its master at many steps (on a 1280 by 800 or a 1400 by 761 screen as much as on the 1366 by 768 one fixed earlier). Twenty-one density bands now draw a copy cut for the box: 13 for the spin sheen, 8 for the boost sheen, two new lossless copies of under 900 bytes and the rest already made. Every size reads 41 dB or better in a model of the stylesheet over seven window sizes, and 57 to 99 dB at every band edge in the browser; the exact copies that 1280 by 800 already had still win there.
+
 ## Art lane: the Gem Rush TOTAL BET coin stack is sharper on a 1366 by 768 screen at 1.17 to 1.49 device pixels
 
 The three-coin stack there drew its 24 pixel copy at 25 to 31 pixels between the narrow bands that already had their own copies, and read 32.3 to 40.5 dB against its master (for example 36.0 at 27 pixels and 32.8 at 30). Seven bands now draw the copy cut for each size, one new lossless 30 pixel copy of 1.4 KB and six that existed, and every size reads 60.3 to 61.7 dB. The same bands apply on any 1280 to 1400 pixel wide screen that is 761 to 800 pixels tall, and on the Boost game.
