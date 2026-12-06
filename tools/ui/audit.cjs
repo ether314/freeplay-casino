@@ -670,6 +670,12 @@ async function contrastOf(page, where) {
   }
   return found;
 }
+// a screen is measured once its web fonts have loaded and its finite animations (the 0.35 s view fade) have finished. Under
+// eight workers a fresh page can still be fading in after 700 ms, and a colour read then is the page behind the text, not the screen.
+async function settle(page) {
+  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 4000 }).catch(() => {});
+}
 async function contrast(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
   const probe = await browser.newPage();
@@ -694,6 +700,7 @@ async function contrast(browser, base) {
       await ctx.page.goto('about:blank');
       await ctx.page.goto(base + '#/' + id, { waitUntil: 'load' });
       await ctx.page.waitForTimeout(700);
+      await settle(ctx.page);
       screens++;
       // a line counts only if it also fails on a second, fresh measurement: a particle or a shifting tile can fool one pass
       const first = await contrastOf(ctx.page, `${ctx.id}@${w}`);
@@ -701,6 +708,7 @@ async function contrast(browser, base) {
         await ctx.page.goto('about:blank');
         await ctx.page.goto(base + '#/' + id, { waitUntil: 'load' });
         await ctx.page.waitForTimeout(700);
+        await settle(ctx.page);
         const again = await contrastOf(ctx.page, `${ctx.id}@${w}`);
         for (const f of first) if (again.some((g) => g.key === f.key)) findings.push(f.line);
       }
