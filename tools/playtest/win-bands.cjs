@@ -29,7 +29,7 @@ const DEFAULT_VIEWS = [
   '1280x800@2.41', '1280x800@2.45', '1440x900@2.115', '1440x900@2.2', '1440x900@2.39', '1440x900@2.43', // diamond halo, B1 and B2
   '1920x1080@1.695', '1920x1080@1.8', '1920x1080@1.91', '1920x1080@1.945', // diamond halo, C
   '1440x900@2.45', '1920x1080@1.96', '1920x1080@1.972', // star burst
-  '1280x720@1', '1920x1080@1', '1366x768@1.5', '1920x1080@2', // controls
+  '1280x720@1', '1920x1080@1', '1366x768@1.5', '1920x1080@2', '1536x864@1.25', // controls (the last is a box edge on the B2 class: queue 573 item 68)
 ].join(',');
 const VIEWS = (process.env.VIEWS || DEFAULT_VIEWS).split(',').map((v) => {
   const m = /^(\d+)x(\d+)@(\d+(?:\.\d+)?)$/.exec(v.trim());

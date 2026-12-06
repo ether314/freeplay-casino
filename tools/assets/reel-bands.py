@@ -106,11 +106,17 @@ def natural_intervals(css, ask, lo, hi, cands):
         yield a, c, pick(cands, ask * mid), int(math.floor(css * mid + 0.5))
 
 
-def best_copy(group, cands, box):
+def best_copy(group, cands, box, nbrs=()):
+    """The smallest copy at or above the box that reads GOOD at the box and TARGET at each box in `nbrs` (the box across an interval end that is a box edge, where the density of the edge
+    itself belongs to both bands and the browser may draw either box: queue 573 item 68)."""
     for w in cands:
-        if w >= box and worst(group, w, box) >= GOOD:
+        if w >= box and worst(group, w, box) >= GOOD and all(worst(group, w, n) >= TARGET for n in nbrs):
             return w
-    return max((w for w in cands if w >= box), key=lambda w: worst(group, w, box))
+    return max((w for w in cands if w >= box), key=lambda w: min([worst(group, w, box)] + [worst(group, w, n) for n in nbrs]))
+
+
+def box_at(css, d):
+    return int(math.floor(css * d + 0.5))
 
 
 def r5(x, up):
@@ -139,7 +145,10 @@ def bands_for(css, g, rules):
         for a, c, w, b in natural_intervals(css, ask, lo, hi, cands):
             v = worst(g, w, b)
             if v < TARGET:
-                poor.append([a, c, b, best_copy(g, cands, b), v, a <= lo + 1e-12, c >= hi - 1e-12])
+                at_lo, at_hi = a <= lo + 1e-12, c >= hi - 1e-12
+                # an end that is a box edge (the box below it differs from the box above it) and lies inside the regime: the box on the far side must read TARGET with this copy too
+                nb = ([b - 1] if not at_lo and box_at(css, a - 1e-7) != box_at(css, a + 1e-7) else []) + ([b + 1] if not at_hi and box_at(css, c - 1e-7) != box_at(css, c + 1e-7) else [])
+                poor.append([a, c, b, best_copy(g, cands, b, nb), v, at_lo, at_hi])
     poor.sort()
     merged = []
     for p in poor:
@@ -152,8 +161,10 @@ def bands_for(css, g, rules):
     ents = []
     for a, c, b, top, v, at_lo, at_hi in merged:
         prev = max([w for w in cands if w < top] or [0])
-        # an edge inside a regime is pulled in a hundred-thousandth; the end of a regime's range (1.1, 1.49) is kept
-        lo, hi = (a if at_lo else r5(a + 1e-5, True)), (c if at_hi else r5(c - 1e-5, False))
+        # an edge inside a regime is rounded outward to five decimals, so a band holds the density of the edge itself (queue 573 item 68: pulled in, a density that is exactly a box edge,
+        # 1.25x on a 117.2 px picture, fell between two bands and read 40.4 dB): the copy reads 41 dB or better a box either side (best_copy), so it is as good at the edge, and the request has
+        # 0.1 px to spare (request_for). The end of a regime's range (1.1, 1.49) is kept.
+        lo, hi = (a if at_lo else r5(a, False)), (c if at_hi else r5(c, True))
         if hi <= lo or c - a < 5.1e-5:   # an interval 5e-5 wide or less lies wholly in the strips (2.5e-5 either side of an edge) that every table leaves alone
             continue
         ents += request_for(lo, hi, prev, top)
@@ -301,6 +312,23 @@ def main():
                 d = round(d + 0.00001, 6)
             print(f'# win class {cid} {g}: densities (step 0.00001) under {TARGET} dB: {before} before, {after} after, {strips} more in the strips at interval edges', file=sys.stderr)
             bad += after
+    # every density that is a multiple of 0.01 (100, 125 and 150 percent scaling and browser zoom steps) must read 41 dB or better, on every class and group
+    common = [k / 100 for k in range(int(round(LOW * 100)), int(round(HI * 100)) + 1)]
+    low_common = []
+    for cid, (css, groups) in CLASSES.items():
+        for g, rules in groups.items():
+            for d in common + ([k / 100 for k in range(int(round(HI * 100)) + 1, int(round(PT_HI * 100)) + 1)] if cid == 'P' else []):
+                v = model(table, cid, g, d)
+                if v is not None and v < TARGET:
+                    low_common.append((cid, g, d, round(v, 1)))
+    for cid in DESKTOP:
+        for g in WIN_OF:
+            for d in common:
+                v = win_model(table, cid, g, d)
+                if v is not None and v < TARGET:
+                    low_common.append(('W' + cid, g, d, round(v, 1)))
+    print(f'# densities that are multiples of 0.01 under {TARGET} dB after the bands: {len(low_common)} {low_common[:10]}', file=sys.stderr)
+    bad += len(low_common)
     print(js(table))
     print(js_win(table))
     print(js_pt(table))
