@@ -4,7 +4,7 @@
 // stacked, one per row, with nothing beside them: the layout audit's widow rule starts at three picks, so it does not count
 // it. A row set whose last row holds one pill under two or more rows (2+1, 2+2+1) is the case the .ck-pays grid rule
 // (css/app.css, at 480 px and below, UI-L0A-1) spans full width for three or more pills, so it is listed as spanned.
-// It is a measurement: it prints the counts and the stacked routes, and exits 0.
+// It is a measurement: it prints the counts and the ids of the stacked and the spanned routes, and exits 0.
 //
 // Route ids come from `audit.cjs list`. Four pages run at once.
 const http = require('http');
@@ -98,5 +98,6 @@ const ids = execFileSync(process.execPath, [path.join(ROOT, 'tools/ui/audit.cjs'
   console.log(`stacked two-pill rows (1+1): ${uniqStacked.length} routes`);
   console.log(`  ${uniqStacked.join(' ') || 'none'}`);
   console.log(`last row alone under 3+ pills (spanned by the .ck-pays grid rule): ${uniqSpanned.length} routes`);
+  console.log(`  ${uniqSpanned.join(' ') || 'none'}`);
   for (const e of errors.slice(0, 5)) console.log(`error ${e.id}: ${e.error}`);
 })().catch((e) => { console.error(e); process.exit(1); });

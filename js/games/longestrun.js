@@ -132,7 +132,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'lr-coins', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, coins),
       message,
-      h('div', { class: 'ck-pays' }, paying.map((r) => h('span', { class: 'ck-pay', text: `${r} in a row · ${table[r]}×` })), h('span', { class: 'ck-pay', text: 'One head or none · lose' })),
+      h('div', { class: 'ck-pays' }, paying.map((r) => h('span', { class: 'ck-pay', text: `${r} in a row · ${table[r]}×` })), h('span', { class: 'ck-pay', text: 'No run of two · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), flipBtn)),
       h('p', { class: 'hint', text: note }),
     ),
