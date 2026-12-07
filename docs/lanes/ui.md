@@ -40122,3 +40122,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Vision t (new): the lobby search field (`input.game-search`) is at least 44 px tall at 320 by 568 (check: `getBoundingClientRect().height` 44 or more).
 - Vision (new, not yet queued): u. The mini-game head title (`.mg-head h2`) keeps its colour contrast against the header background at 390 (check: the existing contrast audit `node tools/ui/audit.cjs contrast` reports no line on the arcade routes). v. The lobby's filter pills show a visible focus ring when tabbed to (check: `node tools/ui/audit.cjs keyboard` reports no focus miss on the filters).
 - Next: item 1 of set 606 (hero without sideways scroll at 320).
+
+
+## Six-hundred-and-sixth set (2026-12-07): closes set 606; queues set 607 (mini-game head contrast, filter focus ring, progress card level line at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 606 results (no css or js change this set): item 1 PASS: the hero block (`.hero`) is 288 px wide in a 288 px box at 320 by 568 with a 120 percent root, and the page is 320 wide on a 320 viewport (Vision r). Item 2 PASS: the level pill (`.pg-level`) ends at 308 px inside its card's right edge at 374 px at 390 by 844 with a 120 percent root (Vision s). Item 3 PASS: the search field (`input.game-search`) is 51 px tall at 320 by 568 with a 120 percent root (Vision t). Probes: the scratchpad files set606a.cjs and set606bc.cjs.
+- Queue for set 607, three items, each with its check (start item 1 next):
+  1. Vision u: the mini-game head title (`.mg-head h2`) meets WCAG AA contrast on the arcade routes at 390 (check: `node tools/ui/audit.cjs contrast --report FILE` reports no line on those routes).
+  2. Vision v: the lobby filter pills show a visible focus ring when tabbed to (check: `node tools/ui/audit.cjs keyboard --report FILE` reports no focus miss on the filters).
+  3. Vision w (new): the progress card's level line (`.pg-level`) stays on one line at 320 by 568 with a 120 percent root, or wraps inside the card without overflow (check: its `scrollWidth` at most its `clientWidth`, and its right edge at most the card's right edge).
+- Vision (new, not yet queued): x. The arcade stat values (`.mg-stat strong`) keep one line at 320 by 568 with a 120 percent root (check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0).
+- Next: item 1 of set 607 (mini-game head contrast at 390).
