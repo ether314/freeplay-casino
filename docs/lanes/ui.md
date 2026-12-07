@@ -40551,3 +40551,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision mmmmmm (new): at 390 by 844 with a 100 percent root, the `.search-row` does not overlap the first tile (check: no overlap, both measured).
   3. Vision nnnnnn (new): at 390 by 844 with a 100 percent root, the `.pg-card` height is recorded (check: a number is written here, and it is under 600 px).
 - Next: item 1 of set 648 (section head children at 390).
+
+
+## Six-hundred-and-forty-eighth set (2026-12-07): closes set 648; queues set 649 (the filter pills' rows at 390, the filter block's height against two rows, the section title against the filters at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 648 results (no css or js change this set): item 1 PASS: the `.section-head` is 207 px, with children `.section-title` 39 px and `.filters` 152 px, a sum of 191 px, so the 16 px difference is the gap between them, inside the 16 px allowance (Vision llllll). Item 2 PASS: the `.search-row` (46 px) does not overlap the first tile at 390 by 844 with a 100 percent root (Vision mmmmmm). Item 3 PASS: the `.pg-card` is 547 px, under 600 px (Vision nnnnnn). Probe: the scratchpad file set648.cjs. Observation for set 649: the five filter pills take 152 px at 390, which is more than the title row beside them; the rows are counted next.
+- Queue for set 649, three items, each measured with the result recorded (start item 1 next):
+  1. Vision oooooo (new): at 390 by 844 with a 100 percent root, the number of rows of `.filter` pills is recorded from their tops (check: a number is written here, and the five pills are counted in rows).
+  2. Vision pppppp (new): at 390 by 844 with a 100 percent root, the `.filters` height is recorded against the one- and two-row heights (check: a number is written here; if the pills take three rows, a decision is written here about whether a two-row wrap fits without clipping any pill's label).
+  3. Vision qqqqqq (new): at 320 by 568 with a 120 percent root, the `.section-title` does not overlap the `.filters` (check: no overlap, both measured).
+- Next: item 1 of set 649 (filter pill rows at 390).
