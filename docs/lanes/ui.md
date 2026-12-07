@@ -40491,3 +40491,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision uuuuu (new): a screenshot of `keno` at 390 by 844 with a 120 percent root, read by eye (same check).
   3. Vision vvvvv (new): a screenshot of `mines` at 320 by 568 with a 120 percent root, read by eye (same check).
 - Next: item 1 of set 642 (dice screenshot at 320).
+
+
+## Six-hundred-and-forty-second set (2026-12-07): closes set 642; queues set 643 (the top bar's share of a 320 px screen, the first game control's position at 320, the top bar at 390 with a 100 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 642 results (no css or js change this set): item 1 read by eye at 320 by 568 with a 120 percent root (`dice320.png`): no clipped text, no control outside its card, Roll under and Roll over in a row, the bet slider and its labels inside the board. No finding, but one observation: at 320 the top bar wraps to three rows (coin pill; sound and music buttons; "Your numbers"), about 150 px of the 568 px height, so the game's title sits near 400 px down (Vision ttttt, observation recorded for set 643). Item 2 read by eye at 390 by 844 (`keno390.png`): the 80 cells, the "0 of 10 picked" line, Quick pick and Clear, and the BET row with Play sit inside the gutter; the decorative bulbs on the top edge of the board are the only things at the edge (decoration, no finding) (Vision uuuuu). Item 3 read by eye at 320 by 568 (`mines320.png`): the multiplier and profit boxes and the 5 by 5 grid inside the frame, no clipping (Vision vvvvv). Probe: the scratchpad files shot642.cjs and the three PNGs.
+- Queue for set 643, three items, each measured with the result recorded (start item 1 next):
+  1. Vision wwwww (new): record the top bar's height at 320 by 568 with a 120 percent root (check: a number is written here). If it exceeds 120 px, decide in these notes whether to keep the three rows (the Your numbers row is one of the three) and say why.
+  2. Vision xxxxx (new): record the top of the dice route's title (`h1`) at 320 by 568 with a 120 percent root (check: a number is written here, and the 40 percent line of the viewport is compared with it).
+  3. Vision yyyyy (new): record the top bar's height at 390 by 844 with a 100 percent root (check: a number is written here; at 100 percent it should be no higher than at 120).
+- Next: item 1 of set 643 (top bar height at 320).
