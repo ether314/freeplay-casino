@@ -1,3 +1,7 @@
+## Art lane: the SPIN and BOOST faces are sharper on a tablet at 2.8 to 4 times the screen density
+
+On an upright tablet or a sideways phone at 2.8x to 4x the screen density, the Gem Rush SPIN and BOOST faces were drawn from a copy cut for a smaller box, and the sharpest copy there was the original 560 pixel picture, which read as low as 39.7 dB against the original (the target is 41). The faces now take a 440 pixel copy in that band, and the new copies in `assets/machine/` are cut from the originals with the same method. Nothing else on the screen changes.
+
 ## Art lane: the TOTAL BET coins and the SPIN face are sharper on a sideways phone at 3x
 
 On a phone held sideways at 3x (844 by 390, 896 by 414) or a 601 to 900 pixel wide window at a high screen density, the Gem Rush TOTAL BET coin stack and the SPIN and BOOST faces took pictures cut for other windows: the coin stack read as low as 38.4 dB against the original (the target is 41) and the SPIN face 37.0, and the checks that keep the pictures sharp stopped at 2.49 times the screen density, so nobody saw it. They now run to 3.99 times: 16 generated rules pick the coin pictures (the three-coin stack reads 50.7 dB at 3x where it read 40.0, 47.5 at 3.5x where it read 39.0) and the SPIN and BOOST faces are now checked, and picked, to the top of the range. Above about 3.1 times the SPIN face has no picture in the set that reads 41 dB (39.7 at the top); that limit is written down as the next item.
