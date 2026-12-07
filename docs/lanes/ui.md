@@ -40450,3 +40450,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision iiiii (new): at 390 by 844 with a 120 percent root, the `.featured` link does not overlap the `.claim-title` (check: no overlap; measured count at least 1 each).
   3. Vision jjjjj (new): on `keno` at 390 by 844 with a 120 percent root, no `.kn-cell` overlaps another `.kn-cell` (check: 0 overlapping pairs over the 80 cells, and 80 measured).
 - Next: item 1 of set 638 (claim title against the claim picture at 390).
+
+
+## Six-hundred-and-thirty-eighth set (2026-12-07): closes set 638; queues set 639 (balance pill against the sound button at 320, progress card text against its bar at 390, Paytable close against its text at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 638 results (no css or js change this set): item 1, the first check, is withdrawn as written: `.claim-title` sits inside `.claim`, so a box overlap with its container is true by construction and says nothing about a picture. Refined: `.claim-title` against `.hero-3d` at 390 by 844 with a 120 percent root: no overlap (PASS, Vision hhhhh). Item 2 PASS: `.featured` does not overlap `.claim-title` at the same size (Vision iiiii). Item 3 PASS: 80 `.kn-cell` measured on keno at 390 by 844 with a 120 percent root, 0 overlapping pairs (Vision jjjjj). Probe: the scratchpad file set638.cjs.
+- Queue for set 639, three items, each measured against the pixels with a count of measured elements (start item 1 next):
+  1. Vision kkkkk (new): at 320 by 568 with a 120 percent root, the coin pill (`.pill.coin`) does not overlap the sound button (`.sound-btn`) (check: no overlap, and both measured).
+  2. Vision lllll (new): at 390 by 844 with a 120 percent root, the progress card's text (`.pg-level`) does not overlap its bar (check: no overlap, and both measured).
+  3. Vision mmmmm (new): at 320 by 568 with a 120 percent root, the Paytable close control does not overlap its title (check: no overlap, and both measured; open the Paytable on slots).
+- Next: item 1 of set 639 (coin pill against the sound button at 320).
