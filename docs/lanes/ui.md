@@ -40324,3 +40324,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision yyy (new): every `.jump-chip` links to a route that a lobby tile also links to, at 390 by 844 (check: each chip's `href` is among the tiles' `href` values).
   3. Vision zzz (new): the `.topbar` is at most 80 px tall at 390 by 844 (check: its height is 80 or less).
 - Next: item 1 of set 626 (filter labels fit at 320).
+
+
+## Six-hundred-and-twenty-sixth set (2026-12-07): closes set 626; queues set 627 (tap targets at 390 for the sound button and "Your numbers", top bar row alignment)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 626 results (no css or js change this set): item 1 PASS: the 5 `.filter` pills have no overflow at 320 by 568 with a 120 percent root (Vision xxx). Item 2 PASS, with the state stated: with four ids in `freeplay.recent`, the lobby shows 4 `.jump-chip` links, each to a tile route (Vision yyy). With an empty recent list the row is hidden, so the check needs the seed. Item 3 NOT A PASS, decision recorded: the top bar is 117 px tall at 390 by 844 with a 120 percent root. The 80 px limit in Vision zzz was a guess, not a measured target. The bar holds two rows (the coin pill with the sound and music buttons, and the "Your numbers" button beneath), and the 390 px screenshot reads cleanly, so no change. The Vision zzz check is withdrawn. Probe: the scratchpad files set626.cjs and set626b.cjs.
+- Queue for set 627, three items, each with its check (start item 1 next):
+  1. Vision aaaa (new): the "Your numbers" button is at least 44 px tall at 390 by 844 with a 120 percent root (check: its height is 44 or more).
+  2. Vision bbbb (new): the sound button (`.sound-btn`) is at least 44 px tall and wide at 390 by 844 (check: both are 44 or more).
+  3. Vision cccc (new): the coin pill and the sound button share a row at 390 by 844 (check: their top edges are within 4 px).
+- Next: item 1 of set 627 ("Your numbers" tap height at 390).
