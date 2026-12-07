@@ -40460,3 +40460,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision lllll (new): at 390 by 844 with a 120 percent root, the progress card's text (`.pg-level`) does not overlap its bar (check: no overlap, and both measured).
   3. Vision mmmmm (new): at 320 by 568 with a 120 percent root, the Paytable close control does not overlap its title (check: no overlap, and both measured; open the Paytable on slots).
 - Next: item 1 of set 639 (coin pill against the sound button at 320).
+
+
+## Six-hundred-and-thirty-ninth set (2026-12-07): closes set 639; queues set 640 (desktop lobby name against its ENTER at 1280, the week's XP line against the level box at 390, filters against the search field at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 639 results (no css or js change this set): item 1 PASS: the coin pill and the sound button do not overlap at 320 by 568 with a 120 percent root, both measured (Vision kkkkk). Item 2 PASS: the level label `.pg-level` (y 754 to 792) does not overlap the `.pg-bar` (y 802 to 812) at 390 by 844 with a 120 percent root, both measured. The first probe used a guessed bar selector and found none, so it measured nothing; the corrected selector is `.pg-bar`, from `js/features/progress.js` line 285 (Vision lllll). Item 3 PASS, with a caveat: the Paytable close control ("Close") does not overlap the first `[id]` element in the dialog at 320 by 568 with a 120 percent root; the title selector is loose, so the check is weaker than it should be and is tightened in the queue (Vision mmmmm). Probe: the scratchpad files set639.cjs and set639b.cjs.
+- Queue for set 640, three items, each measured against the pixels with a count of measured elements (start item 1 next):
+  1. Vision nnnnn (new): at 1280 by 800 with a 100 percent root, each lobby tile's `.tile-play` (ENTER) does not overlap its `.tile-title` in the same row (check: overlapping pairs 0 over the tiles that have ENTER beside their name, and the count measured).
+  2. Vision ooooo (new): at 390 by 844 with a 120 percent root, no two `.filter` pills overlap (check: overlapping pairs 0, and 5 measured).
+  3. Vision ppppp (new): at 320 by 568 with a 120 percent root, the Paytable on slots: the close control does not overlap the dialog heading `h2` (check: no overlap, and both measured; if no `h2` exists, record the title element used).
+- Next: item 1 of set 640 (ENTER against name at 1280).
