@@ -31,3 +31,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 1440 px: `node tools/ui/audit.cjs centre --ids <odd routes>` exits 0 at 1440 (if that width is not accepted, record it and use 1280).
 
 - Next: item 1 of set 702 (odd routes at 1024 px).
+
+## Set 702 (2026-12-07)
+- Item 1 PASS: `audit --widths 1024 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd702a.txt`).
+- Item 2 PASS: `audit keyboard --ids <odd routes>` printed `KEYBOARD: clean (142 screens)`, exit 0 (scratchpad `odd702b.txt`). `--ids` is accepted by the keyboard audit.
+- Item 3 PASS, with a correction to the check as written: `audit centre --widths 1440` ignores `--widths` and measures at 1280 px. The run printed `CENTRE: clean (142 screens at 1280 px; 124 against their controls, 16 against their game column, 2 not measured: no game section)`, exit 0 (scratchpad `odd702c.txt`). So this is a 1280 px result, not a 1440 px one. Recorded, not re-run at 1440.
+
+## Queue for set 703 (three items, each with its check; start item 1 next)
+1. Odd routes at 340 and 375 px: `node tools/ui/audit.cjs --widths 340,375 --ids <odd routes>` exits 0.
+2. Odd routes at 414 and 428 px: `node tools/ui/audit.cjs --widths 414,428 --ids <odd routes>` exits 0.
+3. Odd routes at 1366 px: `node tools/ui/audit.cjs --widths 1366 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 703 (odd routes at 340 and 375 px).
