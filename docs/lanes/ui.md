@@ -40501,3 +40501,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision xxxxx (new): record the top of the dice route's title (`h1`) at 320 by 568 with a 120 percent root (check: a number is written here, and the 40 percent line of the viewport is compared with it).
   3. Vision yyyyy (new): record the top bar's height at 390 by 844 with a 100 percent root (check: a number is written here; at 100 percent it should be no higher than at 120).
 - Next: item 1 of set 643 (top bar height at 320).
+
+
+## Six-hundred-and-forty-third set (2026-12-07): closes set 643; queues set 644 (top bar at 320 with a 100 percent root, lobby first tile top at 320, a 360 px check of the top bar rows)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 643 results: item 1 measured: the top bar is 161 px tall at 320 by 568 with a 120 percent root, 28 percent of the screen height; the lobby title row starts at y 243. DECISION (Vision ttttt, recorded): keep the three rows at 320. The coin pill (about 230 px at this width), the sound and music buttons and the full-width "Your numbers" button cannot share one row in 288 px of content. The rejected alternative was to move "Your numbers" into the coin row, which does not fit at 320 and would shrink the balance text. Reason to keep it: the bar is the same at every game route, and the change would touch every screen at the narrowest width for a small share of phones. Item 2 measured: the dice `h1` top is at y 193 at 320 by 568 with a 120 percent root, inside the top 40 percent of the screen (227 px). Correction to set 642: the 400 px I read there was in the 2x screenshot's pixels; the CSS position is 193 px. Item 3 measured: the top bar at 390 by 844 with a 100 percent root is 117 px, the same as at 120 percent, so the bar does not grow with the text size. Probe: the scratchpad file set643.cjs.
+- Queue for set 644, three items, each measured with the result recorded (start item 1 next):
+  1. Vision zzzzz (new): the lobby's first tile top at 320 by 568 with a 120 percent root is recorded (check: a number is written here, and the first tile's bottom is compared with 568).
+  2. Vision aaaaaa (new): at 360 by 640 with a 120 percent root, the top bar height is recorded (check: a number is written here; if the top bar is above 170 px, a decision is written here).
+  3. Vision bbbbbb (new): at 390 by 844 with a 100 percent root, the lobby's first tile is at or above the 60 percent line (check: a number is written here).
+- Next: item 1 of set 644 (first tile top at 320).
