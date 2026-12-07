@@ -11029,7 +11029,8 @@ Queue, four-hundred-and-sixth (2026-12-04)
 ### Vision (round, 2026-12-04, after queues 560 to 564; the list was spent)
 
 1. (DONE, parked, queue 565) The diamond's 95 copy at 390 by 844 at 1.5x (the watch item at 40.5 dB): a 96 copy is not the fix (it is the 85 px request resampled); a lossless 85 copy would be exact: `tools/assets/diamond-85-lossless.py`, added to the diamond's sharp srcset only if the request is 85 device px at 1.5x in the reel's phone clause. Check first: `TRUTH=1 IDS=slots CLICK=0 SIZES=390x844@1.5 SELECTOR='.reel img'` (three runs), then decide.
-2. (queue 566) The Paytable at 360 by 640 at 2x: `TRUTH=1 IDS=slots SIZES=360x640@2 node tools/playtest/paytable-sweep.cjs`, the narrow phone the reel fix covers, as a check on the Paytable's own copies.
+2. (DONE, PASS, queue 566, nothing changed) The Paytable at 360 by 640 at 2x: `TRUTH=1 IDS=slots SIZES=360x640@2 node tools/playtest/paytable-sweep.cjs`: eight icons, all at 39 dB or better (RESULT PASS).
+   Usage (2026-12-07, resume): weekly figure: not visible; five-hour figure: not visible. Resumed on the owner's "continue"; no stop at 98% can be checked from here.
 3. (queue 567) The lobby dice at 390 by 844 at 1x, scrolled: `TRUTH=1 IDS= CLICK=0 SCROLL=1 SIZES=390x844@1 SELECTOR='img.die' node tools/playtest/paytable-sweep.cjs`.
 4. (queue 568) The Gem Rush logo at 390 by 844 at 3x (BG): `BG=1 BGPAT=logo-gem-rush TRUTH=1 IDS=slots CLICK=0 SIZES=390x844@3 SELECTOR='.machine-gem-rush .logo' node tools/playtest/paytable-sweep.cjs`.
 5. (queue 569) The desktop Paytable at 1440 by 900 at 2x: `TRUTH=1 IDS=slots SIZES=1440x900@2 node tools/playtest/paytable-sweep.cjs`.
