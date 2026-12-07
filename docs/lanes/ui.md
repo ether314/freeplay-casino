@@ -40521,3 +40521,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision dddddd (new): the total height of the lobby cards above the first tile at 390 by 844 with a 100 percent root (the first tile's top, y 1525) is split into hero, daily, progress and others, with each height recorded (check: the four numbers are written here, and they sum to within 20 px of 1525 less the top bar).
   3. Vision eeeeee (new): at 390 by 844 with a 100 percent root the "Jump to the games" button moves to the game grid when tapped (check: after a click, the first tile's top is at or below the viewport top, i.e. the page scrolled).
 - Next: item 1 of set 645 (Jump button top at 390).
+
+
+## Six-hundred-and-forty-fifth set (2026-12-07): closes set 645; queues set 646 (daily card's own height at 390, the Jump row's gap, the first tile after a jump at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 645 results: item 1 PASS: the "Jump to the games" control's top is at y 643 at 390 by 844 with a 120 percent root, inside the first screen (Vision cccccc). Item 2 PARTLY MEASURED: at 390 by 844 with a 100 percent root the hero is 451 px, the progress card 547 px, and the first tile's top is at 1525. The daily card's selector (`.daily`) matched nothing, so its height is not written here; the rest above the tiles (1525 less the 117 px top bar, less hero and progress, 1408 less 998) is 410 px for the daily card, the Jump row and the gaps between cards (Vision dddddd). The daily card's own height is measured in the queue below. Item 3 PASS: tapping "Jump to the games" at 390 by 844 with a 100 percent root moves the first tile from y 1525 to y 410, so the page scrolls to the game grid (Vision eeeeee). Probe: the scratchpad file set645.cjs.
+- Queue for set 646, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ffffff (new): the daily card's height at 390 by 844 with a 100 percent root, found by its heading text "Daily tokens collected" (check: a number is written here, and the remainder of 410 px is split into the daily card and the Jump row).
+  2. Vision gggggg (new): the gap between the progress card's bottom and the Jump row's top at 390 by 844 with a 100 percent root (check: a number is written here, 8 to 32 px is the expected band).
+  3. Vision hhhhhh (new): at 320 by 568 with a 120 percent root, the first tile after the Jump tap sits at or above y 568 (check: a number is written here, and it is under 568).
+- Next: item 1 of set 646 (daily card height at 390).
