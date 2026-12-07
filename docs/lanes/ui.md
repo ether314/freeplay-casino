@@ -40304,3 +40304,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision sss (new): the blackjack route shows a non-empty `.hand-label` at load at 390 by 844 (check: the first `.hand-label` has text).
   3. Vision ttt (new): the mines route has 25 `.mn-cell` cells at 390 by 844 (check: the count is 25).
 - Next: item 1 of set 624 (lobby blurbs not clipped at 390).
+
+
+## Six-hundred-and-twenty-fourth set (2026-12-07): closes set 624; queues set 625 (lobby tile ids unique, filter pills 44 px tall, jump link named)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 624 results (no css or js change this set): item 1 PASS: 280 `.tile-blurb` elements, 0 clipped at 390 by 844 with a 120 percent root (Vision rrr). Item 2 PASS: the blackjack route's first `.hand-label` reads "Dealer" at load (Vision sss). Item 3 PASS: the mines route has 25 `.mn-cell` cells (Vision ttt). Probe: the scratchpad file set624.cjs.
+- Queue for set 625, three items, each with its check (start item 1 next):
+  1. Vision uuu (new): every lobby `.tile` has a unique `data-id` at 390 by 844 (check: the count of distinct ids equals the tile count).
+  2. Vision vvv (new): every `.filter` pill is at least 44 px tall at 390 by 844 (check: the smallest height is 44 or more).
+  3. Vision www (new): the "Jump to the games" control has an accessible name at 390 by 844 (check: its text is not empty).
+- Next: item 1 of set 625 (tile ids unique at 390).
