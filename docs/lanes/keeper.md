@@ -58,3 +58,7 @@ starts the watcher again.
   Because the stall came after the nudge, the owner was told and the slot branch was not nudged again. The watcher was
   not restarted with `KEEPER_SINCE` for the slot branch, since that would hide the stall. The UI branch is watched on its
   own.
+- 2026-12-07 04:20 UTC: UI branch idle 45 of 45 min (tip `c25ddf3a5`, 03:34). The session is disconnected with status
+  `need_input`: it waits for a token budget to be restored, then a "continue" from the owner, to resume item 2. It was
+  not nudged, because a nudge would have it spend tokens the owner has not restored. Owner action needed: restore that
+  budget or tell the session to continue, and reconnect the slot session. Neither branch is watched until then.
