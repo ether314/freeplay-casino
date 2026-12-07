@@ -40419,3 +40419,10 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision zzzz (new): at 1280 by 800 with a 100 percent root, every lobby title is one or two lines (check: no title is taller than two lines).
   3. Vision aaaaa (new): at 390 by 844 with a 120 percent root, every tile with ENTER beside its title has the ENTER pill's left edge at or past the title's right edge (check: the count of overlapping pairs is 0).
 - Next: item 1 of set 635 (titles fit their box at 390, after the fix).
+- Set 635 results: item 1 PASS: 0 of 280 lobby titles overflow their box at 390 by 844 with a 120 percent root, after UI-X634-1 (Vision yyyy). Item 2 PASS: at 1280 by 800 every title is at most 2 lines (Vision zzzz). Item 3 PASS: 276 tiles have ENTER beside the title, 0 overlapping pairs, and 4 tiles have ENTER on its own row (Vision aaaaa). Probe: the scratchpad file set635.cjs.
+- Lesson recorded: the count checks in sets 599 to 634 found nothing, while a pixel check (the title's scrollWidth against its box, then a screenshot) found a real overlap. From set 636 each item measures overlap or clipping against the pixels, not a count.
+- Queue for set 636, three items, each with its check (start item 1 next):
+  1. Vision bbbbb (new): at 390 by 844 with a 120 percent root, no `.tile-blurb` box overlaps its `.tile-play` pill (check: overlapping pairs 0).
+  2. Vision ccccc (new): at 320 by 568 with a 120 percent root, no `.tile-title` box overlaps its `.tile-play` pill (check: overlapping pairs 0).
+  3. Vision ddddd (new): at 390 by 844 with a 120 percent root, the `h1` of dice and keno starts at or below the bottom of `.topbar` (check: the `h1` top is at least the `.topbar` bottom minus 1 px, for both routes).
+- Next: item 1 of set 636 (blurb against pill at 390).
