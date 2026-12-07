@@ -1,6 +1,9 @@
 ## Art lane: the SPIN and BOOST faces are sharper on a tablet at 2.8 to 4 times the screen density
 
 On an upright tablet or a sideways phone at 2.8x to 4x the screen density, the Gem Rush SPIN and BOOST faces were drawn from a copy cut for a smaller box, and the sharpest copy there was the original 560 pixel picture, which read as low as 39.7 dB against the original (the target is 41). The faces now take a 440 pixel copy in that band, and the new copies in `assets/machine/` are cut from the originals with the same method. Nothing else on the screen changes.
+## UI lane: "Penalty Shootout" and three other lobby names no longer run under ENTER at 390 px with a 120% text size
+
+At a 390 pixel phone with the browser's text size at 120 percent, four game names could not wrap and ran under the ENTER button beside them: Penalty Shootout, European Roulette, Blackjack Boost and All Different Boost (for example the "t" of Shootout was covered). The lobby now puts ENTER on its own row for any tile whose name is wider than its column, the same layout the narrow phone widths already use. Measured at 390 and 320 pixels with a 120 percent root: no title overflows, and the other 276 tiles keep ENTER beside their names. The change is in `js/lobby.js` (`fitEnterPills`).
 
 ## Art lane: the TOTAL BET coins and the SPIN face are sharper on a sideways phone at 3x
 

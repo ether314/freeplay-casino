@@ -40071,3 +40071,358 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision e: the dice bet amount (`.bet-amount`) fits its box at 320 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
   3. Vision f (new): the mines cells (`.mn-cell`) are square within 1 px at 320 by 568 (check: width and height differ by at most 1 px on every cell).
 - Next: item 1 of set 602 (blackjack hand label at 390).
+
+## Six-hundred-and-second set (2026-12-07): closes set 602; queues set 603 (game return line fit, lobby blurb at 3 lines, week XP bar inside its card)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 602 results (no css or js change this set): item 1 PASS: both blackjack hand labels ("Dealer", "You") are one line at 390 by 844 with a 120 percent root (Vision d). Item 2 PASS: the dice bet amount (`.bet-amount`, "₿5.00") has `scrollWidth` 67 and `clientWidth` 67 at 320 by 568 with a 120 percent root (Vision e). Item 3 PASS: all 25 mines cells (`.mn-cell`) are square within 0.00 px at 320 by 568 (Vision f). Probes: the scratchpad files set602a.cjs and set602bc.cjs.
+- Queue for set 603, three items, each with its check (start item 1 next):
+  1. Vision g: the game return line (`.game-head .muted`) on the dice and keno routes has no overflow at 320 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  2. Vision h: each of the first six lobby tile blurbs (`.tile-blurb`) takes at most three lines at 320 with a 120 percent root (check: Range line count 3 or fewer on each).
+  3. Vision i: the progress card's week XP bar (`.pg-week-xp`) sits inside its card at 320 with a 120 percent root (check: its right edge is at most the card's right edge).
+- Vision (new, not yet queued):
+  j. The arcade back link (`a.mg-back`) is at least 44 px tall at 320 (check: height 44 px or more).
+  k. The blackjack action buttons are each at least 44 px tall at 320 (check: `tap-size.cjs --width 320 --ids blackjack` exit 0).
+- Next: item 1 of set 603 (game return line fit at 320).
+
+## Six-hundred-and-third set (2026-12-07): closes set 603; queues set 604 (arcade back link tap height, blackjack tap sizes at 320, blurb inside its tile)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 603 results (no css or js change this set): item 1 PASS: the game return line on the dice route ("1 to 100 · 96% return") and the keno route ("Pick 10 of 80 · 96% return") each has `scrollWidth` 288 and `clientWidth` 288 at 320 by 568 with a 120 percent root (Vision g). Item 2 PASS: the first six lobby tile blurbs take 1, 2, 1, 1, 2, 2 lines at 320 by 568 with a 120 percent root, all at most 3 (Vision h). Item 3 PASS: the week XP bar's right edge is at 287 px inside its card's right edge at 304 px, at 320 by 568 with a 120 percent root (Vision i). Probes: the scratchpad files set603a.cjs and set603bc.cjs.
+- Queue for set 604, three items, each with its check (start item 1 next):
+  1. Vision j: the arcade back link (`a.mg-back`) is at least 44 px tall at 320 by 568 (check: `getBoundingClientRect().height` 44 or more on the arcade route).
+  2. Vision k: the blackjack action buttons are each at least 44 px tall at 320 (check: `node tools/ui/tap-size.cjs --width 320 --ids blackjack` exit 0).
+  3. Vision l (new): each of the first six lobby tile blurbs (`.tile-blurb`) ends inside its tile at 320 by 568 with a 120 percent root (check: the blurb's bottom edge is at most the tile's bottom edge).
+- Next: item 1 of set 604 (arcade back link tap height at 320).
+
+## Six-hundred-and-fourth set (2026-12-07): closes set 604; queues set 605 (lobby titles inside their tiles, filter row without sideways scroll, top bar without overflow)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 604 results (no css or js change this set): item 1 PASS: the arcade back link (`a.mg-back`, "← Lobby") is 44 px tall at 320 by 568 with a 120 percent root on the Whack-a-Gem route (Vision j). The Gem Stack route has no `a.mg-back`: its game screen uses the game frame, not the mini-game frame, so the check covers the mini-game routes only. Item 2 PASS: `tap-size.cjs --width 320 --ids blackjack` exit 0: 8 pointer targets checked, none under 44 px (Vision k). Item 3 PASS: the first six lobby tile blurbs end 68 px inside their tiles at 320 by 568 with a 120 percent root (Vision l). Probes: the scratchpad files set604a.cjs and set604c.cjs.
+- Queue for set 605, three items, each with its check (start item 1 next):
+  1. Vision m (new): each of the first six lobby tile titles (`.tile-title`) ends inside its tile at 320 by 568 with a 120 percent root (check: the title's bottom is at most the tile's bottom).
+  2. Vision p (new): the lobby filter row has no sideways scroll at 320 with a 120 percent root (check: the parent of the first `.filter` has `scrollWidth` at most its `clientWidth`).
+  3. Vision q (new): the top bar (`.topbar`) has no sideways scroll at 320 with a 120 percent root (check: `.topbar` `scrollWidth` at most its `clientWidth`, and the page's `scrollWidth` at most its `clientWidth`).
+- Vision (new, not yet queued):
+  r. The hero block (`.hero`) has no sideways scroll at 320 with a 120 percent root (check: `.hero` `scrollWidth` at most `clientWidth`).
+  s. The progress card's level pill (`.pg-level`) stays inside `.pg-card` at 390 with a 120 percent root (check: its right edge is at most the card's right edge).
+- Next: item 1 of set 605 (lobby tile titles inside their tiles at 320).
+## Five-hundred-and-ninety-ninth set (2026-12-07): closes set 599; queues set 600 (keno, dice and blackjack headings at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 599 results (no css or js change this set): item 1 PASS: the crash `h1` is 1 line at 390 at 100 and 120 percent root. Item 2 PASS: the roulette `h1` is 1 line at 390 at 100 and 120 percent root. Item 3 PASS: `node tools/ui/audit.cjs --widths 320,390` printed `AUDIT: clean (280 game screens and the lobby)`, exit 0.
+- Queue for set 600, three items, each with its check (start item 1 next):
+  1. Keno heading one line at 390 with a 120 percent root: Range line count on the `#/keno` `h1` is 1.
+  2. Dice heading one line at 390 with a 120 percent root: the same check on `#/dice`.
+  3. Blackjack heading one line at 390 with a 120 percent root: the same check on `#/blackjack`.
+- Correction: this block was written after sets 600 to 605 had already been logged on `main` by other sessions, so its set 600 queue is superseded and is not next. The current next item is set 605 item 1 (lobby tile titles inside their tiles at 320); the keno, dice and blackjack heading checks above stay open for a later queue.
+
+## Six-hundred-and-fifth set (2026-12-07): closes set 605; queues set 606 (hero without sideways scroll, level pill inside the progress card, search field tap height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 605 results (no css or js change this set): item 1 PASS: each of the first six lobby tile titles ends 117 px inside its tile at 320 by 568 with a 120 percent root (Vision m). Item 2 PASS: the filter row's parent (`.filters`) has `scrollWidth` 288 and `clientWidth` 288 at 320 by 568 with a 120 percent root (Vision p). Item 3 PASS: the top bar (`.topbar`) has `scrollWidth` 320 and `clientWidth` 320, and the page is 320 wide on a 320 viewport (Vision q). Probes: the scratchpad files set605a.cjs and set605bc.cjs.
+- Queue for set 606, three items, each with its check (start item 1 next):
+  1. Vision r: the hero block (`.hero`) has no sideways scroll at 320 by 568 with a 120 percent root (check: `.hero` `scrollWidth` at most `clientWidth`).
+  2. Vision s: the progress card's level pill (`.pg-level`) stays inside `.pg-card` at 390 by 844 with a 120 percent root (check: its right edge is at most the card's right edge).
+  3. Vision t (new): the lobby search field (`input.game-search`) is at least 44 px tall at 320 by 568 (check: `getBoundingClientRect().height` 44 or more).
+- Vision (new, not yet queued): u. The mini-game head title (`.mg-head h2`) keeps its colour contrast against the header background at 390 (check: the existing contrast audit `node tools/ui/audit.cjs contrast` reports no line on the arcade routes). v. The lobby's filter pills show a visible focus ring when tabbed to (check: `node tools/ui/audit.cjs keyboard` reports no focus miss on the filters).
+- Next: item 1 of set 606 (hero without sideways scroll at 320).
+
+
+## Six-hundred-and-sixth set (2026-12-07): closes set 606; queues set 607 (mini-game head contrast, filter focus ring, progress card level line at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 606 results (no css or js change this set): item 1 PASS: the hero block (`.hero`) is 288 px wide in a 288 px box at 320 by 568 with a 120 percent root, and the page is 320 wide on a 320 viewport (Vision r). Item 2 PASS: the level pill (`.pg-level`) ends at 308 px inside its card's right edge at 374 px at 390 by 844 with a 120 percent root (Vision s). Item 3 PASS: the search field (`input.game-search`) is 51 px tall at 320 by 568 with a 120 percent root (Vision t). Probes: the scratchpad files set606a.cjs and set606bc.cjs.
+- Queue for set 607, three items, each with its check (start item 1 next):
+  1. Vision u: the mini-game head title (`.mg-head h2`) meets WCAG AA contrast on the arcade routes at 390 (check: `node tools/ui/audit.cjs contrast --report FILE` reports no line on those routes).
+  2. Vision v: the lobby filter pills show a visible focus ring when tabbed to (check: `node tools/ui/audit.cjs keyboard --report FILE` reports no focus miss on the filters).
+  3. Vision w (new): the progress card's level line (`.pg-level`) stays on one line at 320 by 568 with a 120 percent root, or wraps inside the card without overflow (check: its `scrollWidth` at most its `clientWidth`, and its right edge at most the card's right edge).
+- Vision (new, not yet queued): x. The arcade stat values (`.mg-stat strong`) keep one line at 320 by 568 with a 120 percent root (check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0).
+- Next: item 1 of set 607 (mini-game head contrast at 390).
+
+
+## Six-hundred-and-seventh set (2026-12-07): closes set 607; queues set 608 (arcade stat values on one line, filter pill text fit, recent chips 44 px tall)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 607 results (no css or js change this set): item 1 PASS: `audit.cjs contrast` is clean on 564 screens at 390 and 1280 px, which includes the mini-game routes (Vision u). Item 2 PASS: `audit.cjs keyboard` is clean on 281 screens, so no lobby filter pill is missed by Tab or left without a focus outline (Vision v). Item 3 PASS: the level line (`.pg-level`) has `scrollWidth` 254 and `clientWidth` 254 and ends 287 px inside its card's right edge at 304 px, at 320 by 568 with a 120 percent root (Vision w). Probe: the scratchpad file set607c.cjs.
+- Queue for set 608, three items, each with its check (start item 1 next):
+  1. Vision x: the arcade stat values (`.mg-stat strong`) keep one line at 320 by 568 with a 120 percent root (check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0).
+  2. Each lobby filter pill's text fits its box at 320 by 568 with a 120 percent root (check: each `.filter` `scrollWidth` at most its `clientWidth`).
+  3. Each recent chip (`.jump-chip`) is at least 44 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 44 or more).
+- Next: item 1 of set 608 (arcade stat values at 320).
+
+
+## Six-hundred-and-eighth set (2026-12-07): closes set 608; queues set 609 (recent chip text not clipped at 390, mini-game headings one line at 320, keno cells one line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 608 results (no css or js change this set): item 1 PASS: `arcade-hud.cjs --widths 320` exit 0: all nine arcade routes show their stat values with no overflow and no null text (Vision x). Item 2 PASS: the five lobby filter pills have `scrollWidth` equal to `clientWidth` at 320 by 568 with a 120 percent root (286 and 137 px each), none overflowing. Item 3 PASS: the four recent chips (`.jump-chip`) are 63 px tall at 390 by 844 with a 120 percent root, none under 44 px. Probe: the scratchpad file set608bc.cjs.
+- Queue for set 609, three items, each with its check (start item 1 next):
+  1. Vision y (new): each recent chip's text (`.jump-chip > span`) is not clipped at 390 by 844 with a 120 percent root (check: each span's `scrollWidth` at most its `clientWidth`).
+  2. Vision z (new): the mini-game heading (`.mg-head h2`) is one line at 320 by 568 with a 120 percent root on the nine mini-game routes (check: Range line count 1 on each).
+  3. Vision aa (new): each keno cell's text (`.kn-cell`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1 on each cell).
+- Next: item 1 of set 609 (recent chip text at 390).
+
+
+## Six-hundred-and-ninth set (2026-12-07): closes set 609; queues set 610 (mines cell numbers one line at 390, game title one line at 390 on dice and keno, bet amount one line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 609 results (no css or js change this set): item 1 PASS: none of the eight recent chip text spans (`.jump-chip > span`) is clipped at 390 by 844 with a 120 percent root (Vision y). Item 2 PASS: each of the nine mini-game headings (`.mg-head h2`) is one line at 320 by 568 with a 120 percent root (Vision z). Item 3 PASS: no keno cell (`.kn-cell`) text wraps to more than one line at 390 by 844 with a 120 percent root (Vision aa). Probes: the scratchpad files set609a.cjs and set609bc.cjs.
+- Queue for set 610, three items, each with its check (start item 1 next):
+  1. Vision bb (new): each mines cell's number (`.mn-cell`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1 on each cell with text).
+  2. Vision cc (new): the game title (`.game-head .title`) is one line at 390 by 844 with a 120 percent root on the dice and keno routes (check: Range line count 1 on each).
+  3. Vision dd (new): the dice bet amount (`.bet-amount`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1).
+- Next: item 1 of set 610 (mines cell numbers at 390).
+
+
+## Six-hundred-and-tenth set (2026-12-07): closes set 610; queues set 611 (top bar balance one line at 390, game return line one line at 320, week XP bar at least 6 px tall at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 610 results (no css or js change this set): item 1 PASS: the mines cell numbers. Before a reveal no cell holds text (the check is vacuous at rest). After one cell is revealed, the cell holds one glyph ("✸", 22 px font) and cannot wrap; the box is 45 px, the square cell. A line count of 2 or more reported by the Range probe was a sub-pixel artifact on that one glyph, not a wrap (Vision bb). Item 2 PASS: the game headings (`h1`) on the dice and keno routes are each one line at 390 by 844 with a 120 percent root (Vision cc). Item 3 PASS: the dice bet amount (`.bet-amount`) is one line at 390 by 844 with a 120 percent root (Vision dd). Probes: the scratchpad files set610a.cjs, set610b.cjs, set610c.cjs and set610cd.cjs.
+- Note for the probe: the game route's heading is `h1` (`.game-head .title` does not exist on these routes).
+- Queue for set 611, three items, each with its check (start item 1 next):
+  1. Vision ee (new): the top bar balance (`.pill .bal-num`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1).
+  2. Vision ff (new): the game return line (`.game-head .muted`) is one line at 320 by 568 with a 120 percent root on the dice and keno routes (check: Range line count 1 on each).
+  3. Vision gg (new): the progress card's week XP bar (`.pg-week-xp`) is at least 6 px tall at 390 by 844 (check: `getBoundingClientRect().height` 6 or more).
+- Next: item 1 of set 611 (top bar balance one line at 390).
+
+
+## Six-hundred-and-eleventh set (2026-12-07): closes set 611; queues set 612 (level pill height at 390, first lobby tile height at 390, keno cell count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 611 results (no css or js change this set): item 1 PASS: the top bar balance (`.pill .bal-num`) reads ₿12,345.67 on one line at 390 by 844 with a 120 percent root, and the page is 390 wide on a 390 viewport (Vision ee; `freeplay.v1` seeded to 1234567 cents). Item 2 PASS: the game return line (`.game-head .muted`) is one line on the dice and keno routes at 320 by 568 with a 120 percent root (Vision ff). Item 3 PASS: the progress card's week XP bar (`.pg-week-xp`) is 19.5 px tall at 390 by 844 (Vision gg, at least 6 px). Probes: the scratchpad files set611a.cjs and set611bc.cjs.
+- Queue for set 612, three items, each with its check (start item 1 next):
+  1. Vision hh (new): the progress card's level pill (`.pg-level`) is at least 24 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 24 or more).
+  2. Vision ii (new): the first lobby tile (`.tile`) is at least 150 px tall at 390 by 844 with a 120 percent root (check: its height is 150 px or more).
+  3. Vision jj (new): the keno board shows 80 cells (`.kn-cell`) at 390 by 844 (check: the count is 80, a layout regression check).
+- Next: item 1 of set 612 (level pill height at 390).
+
+
+## Six-hundred-and-twelfth set (2026-12-07): closes set 612; queues set 613 (progress card height at 390, coin pill height at 390, lobby tile count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 612 results (no css or js change this set): item 1 PASS: the progress card's level pill (`.pg-level`) is 37.4 px tall at 390 by 844 with a 120 percent root, above the 24 px minimum (Vision hh). Item 2 PASS: the first lobby tile (`.tile`) is 304 px tall at the same size, above the 150 px minimum (Vision ii). Item 3 PASS: the keno board shows 80 cells (`.kn-cell`) at 390 by 844 (Vision jj). Probe: the scratchpad file set612.cjs.
+- Queue for set 613, three items, each with its check (start item 1 next):
+  1. Vision kk (new): the progress card (`.pg-card`) is at least 150 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 150 or more).
+  2. Vision ll (new): the coin pill (`.pill.coin`) is at least 32 px tall at 390 by 844 with a 120 percent root (check: its height is 32 px or more).
+  3. Vision mm (new): the lobby shows at least six tiles (`.tile`) at 390 by 844 (check: the count is 6 or more).
+- Next: item 1 of set 613 (progress card height at 390).
+
+
+## Six-hundred-and-thirteenth set (2026-12-07): closes set 613; queues set 614 (hero height at 390, coin pill text not clipped at 390, lobby filter count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 613 results (no css or js change this set): item 1 PASS: the progress card (`.pg-card`) is 576 px tall at 390 by 844 with a 120 percent root, above the 150 px minimum (Vision kk). Item 2 PASS: the coin pill (`.pill.coin`) is 38 px tall at the same size, above the 32 px minimum (Vision ll). Item 3 PASS: the lobby shows 280 tiles (`.tile`) at 390 by 844, above the minimum of 6 (Vision mm). Probe: the scratchpad file set613.cjs.
+- Queue for set 614, three items, each with its check (start item 1 next):
+  1. Vision nn (new): the lobby hero (`.hero`) is at least 100 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 100 or more).
+  2. Vision oo (new): the coin pill text is not clipped at 390 by 844 with a 120 percent root (check: the pill's `scrollWidth` at most its `clientWidth`).
+  3. Vision pp (new): the lobby shows exactly five filter pills (`.filter`) at 390 by 844 (check: the count is 5).
+- Next: item 1 of set 614 (hero height at 390).
+
+
+## Six-hundred-and-fourteenth set (2026-12-07): closes set 614; queues set 615 (hero without sideways scroll at 390, progress card inside the viewport at 390, lobby tile width at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 614 results (no css or js change this set): item 1 PASS: the lobby hero (`.hero`) is 478 px tall at 390 by 844 with a 120 percent root, above the 100 px minimum (Vision nn). Item 2 PASS: the coin pill text (`.pill.coin`) has `scrollWidth` 165 and `clientWidth` 165, so it is not clipped (Vision oo). Item 3 PASS: the lobby shows five filter pills (`.filter`) at 390 by 844 (Vision pp). Probe: the scratchpad file set614.cjs.
+- Queue for set 615, three items, each with its check (start item 1 next):
+  1. Vision qq (new): the lobby hero (`.hero`) has no sideways scroll at 390 by 844 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  2. Vision rr (new): the progress card (`.pg-card`) sits inside the viewport at 390 by 844 with a 120 percent root (check: its right edge is at most 390 px).
+  3. Vision ss (new): each lobby tile (`.tile`) is at least 140 px wide at 390 by 844 with a 120 percent root (check: each tile's width is 140 px or more).
+- Next: item 1 of set 615 (hero without sideways scroll at 390).
+
+
+## Six-hundred-and-fifteenth set (2026-12-07): closes set 615; queues set 616 (hero scroll at 320, progress card edge at 320, lobby filter pill width at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 615 results (no css or js change this set): item 1 PASS: the lobby hero (`.hero`) has `scrollWidth` 358 and `clientWidth` 358 at 390 by 844 with a 120 percent root, so no sideways scroll (Vision qq). Item 2 PASS: the progress card's right edge is at 374 px inside the 390 px viewport (Vision rr). Item 3 PASS: the narrowest of the 280 lobby tiles (`.tile`) is 358 px wide at 390 by 844 with a 120 percent root, above the 140 px minimum (Vision ss). Probe: the scratchpad file set615.cjs.
+- Queue for set 616, three items, each with its check (start item 1 next):
+  1. Vision tt (new): the lobby hero (`.hero`) has no sideways scroll at 320 by 568 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  2. Vision uu (new): the progress card's right edge (`.pg-card`) is at most 320 px at 320 by 568 with a 120 percent root (check: the right edge is at most the viewport width).
+  3. Vision vv (new): each lobby filter pill (`.filter`) is at least 60 px wide at 320 by 568 with a 120 percent root (check: each pill's width is 60 px or more).
+- Next: item 1 of set 616 (hero without sideways scroll at 320).
+
+
+## Six-hundred-and-sixteenth set (2026-12-07): closes set 616; queues set 617 (recent row hidden when empty, search field width at 320, coin pill width at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 616 results (no css or js change this set): item 1 PASS: the lobby hero (`.hero`) has `scrollWidth` 288 and `clientWidth` 288 at 320 by 568 with a 120 percent root, so no sideways scroll (Vision tt). Item 2 PASS: the progress card's right edge is at 304 px inside the 320 px viewport (Vision uu). Item 3 PASS: the five lobby filter pills are 288, 139, 139, 139 and 139 px wide at 320 by 568 with a 120 percent root, so the narrowest is above the 60 px minimum (Vision vv). Probe: the scratchpad file set616.cjs.
+- Queue for set 617, three items, each with its check (start item 1 next):
+  1. Vision ww (new): with no recent games stored, the lobby shows no "JUMP BACK IN" row at 390 by 844 (check: `.jump` count 0 when `freeplay.recent` is an empty list).
+  2. Vision xx (new): the lobby search field (`input.game-search`) is at least 200 px wide at 320 by 568 with a 120 percent root (check: its width is 200 px or more).
+  3. Vision yy (new): the coin pill (`.pill.coin`) is at most 200 px wide at 320 by 568 with a 120 percent root (check: its width is 200 px or less).
+- Next: item 1 of set 617 (recent row hidden when empty at 390).
+
+
+## Six-hundred-and-seventeenth set (2026-12-07): closes set 617; queues set 618 (recent chips match stored ids, one filter selected at load, page title present)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 617 results (no css or js change this set): item 1 PASS: with `freeplay.recent` an empty list, the lobby shows 0 `.jump` rows at 390 by 844 with a 120 percent root (Vision ww). Item 2 PASS: the lobby search field (`input.game-search`) is 288 px wide at 320 by 568 with a 120 percent root, above the 200 px minimum (Vision xx). Item 3 PASS: the coin pill (`.pill.coin`) is 158 px wide at the same size, below the 200 px maximum (Vision yy). Probe: the scratchpad file set617.cjs.
+- Queue for set 618, three items, each with its check (start item 1 next):
+  1. Vision zz (new): with four ids stored in `freeplay.recent`, the lobby shows four `.jump-chip` links at 390 by 844 (check: the count is 4).
+  2. Vision aaa (new): exactly one filter pill (`.filter`) has `aria-selected="true"` at load at 390 by 844 (check: the count is 1).
+  3. Vision bbb (new): the document has a non-empty `<title>` at load (check: `document.title` is not empty after the lobby renders).
+- Next: item 1 of set 618 (recent chip count matches stored ids at 390).
+
+
+## Six-hundred-and-eighteenth set (2026-12-07): closes set 618; queues set 619 (ENTER pill per tile, balance text present, one h1 on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 618 results (no css or js change this set): item 1 PASS: with four ids stored in `freeplay.recent`, the lobby shows 4 `.jump-chip` links at 390 by 844 with a 120 percent root (Vision zz). Item 2 PASS: exactly one filter pill (`.filter[aria-selected="true"]`) is selected at load (Vision aaa). Item 3 PASS: the document title is "Freeplay" at load (Vision bbb). Probe: the scratchpad file set618.cjs.
+- Queue for set 619, three items, each with its check (start item 1 next):
+  1. Vision ccc (new): each lobby tile has an ENTER pill (`.tile-play`) at 390 by 844 (check: the count of `.tile-play` equals the count of `.tile`).
+  2. Vision ddd (new): the balance pill's number (`.pill .bal-num`) has non-empty text at 390 by 844 (check: its text is not empty).
+  3. Vision eee (new): the lobby has exactly one `h1` at load at 390 by 844 (check: the count is 1).
+- Next: item 1 of set 619 (ENTER pill per tile at 390).
+
+
+## Six-hundred-and-nineteenth set (2026-12-07): closes set 619; queues set 620 (tile titles present, ENTER pill text, one top bar on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 619 results (no css or js change this set): item 1 PASS: the lobby has 280 `.tile` elements and 280 `.tile-play` ENTER pills at 390 by 844 with a 120 percent root (Vision ccc). Item 2 PASS: the balance number (`.pill .bal-num`) reads "₿100.00" at the same size (Vision ddd). Item 3 PASS: the lobby has one `h1` at load (Vision eee). Probe: the scratchpad file set619.cjs.
+- Queue for set 620, three items, each with its check (start item 1 next):
+  1. Vision fff (new): every lobby tile has a non-empty title (`.tile-title`) at 390 by 844 (check: the count of `.tile-title` with non-empty text equals the tile count).
+  2. Vision ggg (new): every lobby ENTER pill reads "ENTER" at 390 by 844 (check: each `.tile-play` text is "ENTER").
+  3. Vision hhh (new): the lobby has one top bar (`.topbar`) at load at 390 by 844 (check: the count is 1).
+- Next: item 1 of set 620 (tile titles non-empty at 390).
+
+
+## Six-hundred-and-twentieth set (2026-12-07): closes set 620; queues set 621 (search field has placeholder, coin pill inside 320 px, top bar buttons labelled)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 620 results (no css or js change this set): item 1 PASS: 280 `.tile` elements and 280 non-empty `.tile-title` at 390 by 844 with a 120 percent root (Vision fff). Item 2 PASS: all 280 `.tile-play` pills read "ENTER" at the same size (Vision ggg). Item 3 PASS: one `.topbar` at load (Vision hhh). Probe: the scratchpad file set620.cjs. A 390 by 844 screenshot of the lobby was read by eye: the hero, daily card, progress card and jump button sit inside the gutter, and the hero medallion is decorative; no finding.
+- Queue for set 621, three items, each with its check (start item 1 next):
+  1. Vision iii (new): the lobby search field (`input.game-search`) has a non-empty placeholder at 390 by 844 (check: `placeholder` is not empty).
+  2. Vision jjj (new): the coin pill (`.pill.coin`) right edge is inside a 320 px viewport at 320 by 568 with a 120 percent root (check: `getBoundingClientRect().right` is 320 or less).
+  3. Vision kkk (new): every button in `.topbar` has an `aria-label` or a `title` at 390 by 844 (check: count of unlabelled buttons is 0).
+- Next: item 1 of set 621 (search placeholder at 390).
+
+
+## Six-hundred-and-twenty-first set (2026-12-07): closes set 621; queues set 622 (icon buttons all named, numbers button fits at 320, every image has alt)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 621 results (no css or js change this set): item 1 PASS: the search field's placeholder is "Search 280 games" at 390 by 844 with a 120 percent root (Vision iii). Item 2 PASS: the coin pill's right edge is at 304 px in a 320 px viewport at 320 by 568 with a 120 percent root (Vision jjj). Item 3 PASS, with the check corrected: the first probe counted only `aria-label` or `title`, which flagged "Your numbers" (its visible text names it, so it has an accessible name). The corrected check counts a button as named when it has an `aria-label`, a `title` or visible text. The top bar has three buttons: Sound (labelled), Music, effects and volume (labelled), and Your numbers (text): 0 unnamed (Vision kkk). Probe: the scratchpad file set621.cjs and item3.cjs.
+- Queue for set 622, three items, each with its check (start item 1 next):
+  1. Vision lll (new): every visible `.icon-btn` on the lobby has an accessible name (aria-label, title or text) at 390 by 844 (check: the count with none is 0).
+  2. Vision mmm (new): the "Your numbers" button does not overflow at 320 by 568 with a 120 percent root (check: its `scrollWidth` is at most its `clientWidth`).
+  3. Vision nnn (new): every `img` on the lobby has an `alt` attribute at 390 by 844 (check: the count without `alt` is 0).
+- Next: item 1 of set 622 (icon buttons named at 390).
+
+
+## Six-hundred-and-twenty-second set (2026-12-07): closes set 622; queues set 623 (game action buttons named, bet amount fits at 320, Paytable dialog marked modal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 622 results (no css or js change this set): item 1 PASS: the lobby has 3 visible `.icon-btn` and 0 with no accessible name at 390 by 844 with a 120 percent root (Vision lll). Item 2 PASS: the "Your numbers" button has scrollWidth 286 and clientWidth 286 at 320 by 568 with a 120 percent root, so it does not overflow (Vision mmm). Item 3 PASS: the lobby has 1 `img`, and it has an `alt` (Vision nnn). Probe: the scratchpad file set622.cjs.
+- Queue for set 623, three items, each with its check (start item 1 next). These move to game routes, where the surface is larger:
+  1. Vision ooo (new): on `dice` at 390 by 844, the main action button has an accessible name (aria-label, title or text) (check: the button found by `button` text or class is named; the name is not empty).
+  2. Vision ppp (new): on `dice` at 320 by 568, `.bet-amount` does not overflow its box (check: its `scrollWidth` is at most its `clientWidth`).
+  3. Vision qqq (new): on `dice` the Paytable dialog, once opened, has `role="dialog"` and `aria-modal="true"` (check: both attributes are present on the open dialog).
+- Next: item 1 of set 623 (dice action button named at 390).
+
+
+## Six-hundred-and-twenty-third set (2026-12-07): closes set 623; queues set 624 (lobby blurbs not clipped, blackjack hand label present, mines grid has 25 cells)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 623 results (no css or js change this set): item 1 PASS: the dice action button is "Roll under" with that name at 390 by 844 with a 120 percent root (Vision ooo). Item 2 PASS: `.bet-amount` has scrollWidth 67 and clientWidth 67 at 320 by 568 (Vision ppp). Item 3: `dice` has no Paytable control, so the check could not run on it (recorded, not a pass on dice). Checked on `slots` instead: its Paytable opens a `role="dialog"` with `aria-modal="true"`, which is the shared modal builder in `js/ui.js` line 74 (Vision qqq, PASS on slots). Probe: the scratchpad files set623.cjs, set623c.cjs and set623d.cjs.
+- Queue for set 624, three items, each with its check (start item 1 next):
+  1. Vision rrr (new): no lobby tile blurb (`.tile-blurb`) is clipped at 390 by 844 with a 120 percent root (check: each blurb's `scrollHeight` is at most its `clientHeight` plus 1).
+  2. Vision sss (new): the blackjack route shows a non-empty `.hand-label` at load at 390 by 844 (check: the first `.hand-label` has text).
+  3. Vision ttt (new): the mines route has 25 `.mn-cell` cells at 390 by 844 (check: the count is 25).
+- Next: item 1 of set 624 (lobby blurbs not clipped at 390).
+
+
+## Six-hundred-and-twenty-fourth set (2026-12-07): closes set 624; queues set 625 (lobby tile ids unique, filter pills 44 px tall, jump link named)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 624 results (no css or js change this set): item 1 PASS: 280 `.tile-blurb` elements, 0 clipped at 390 by 844 with a 120 percent root (Vision rrr). Item 2 PASS: the blackjack route's first `.hand-label` reads "Dealer" at load (Vision sss). Item 3 PASS: the mines route has 25 `.mn-cell` cells (Vision ttt). Probe: the scratchpad file set624.cjs.
+- Queue for set 625, three items, each with its check (start item 1 next):
+  1. Vision uuu (new): every lobby `.tile` has a unique `data-id` at 390 by 844 (check: the count of distinct ids equals the tile count).
+  2. Vision vvv (new): every `.filter` pill is at least 44 px tall at 390 by 844 (check: the smallest height is 44 or more).
+  3. Vision www (new): the "Jump to the games" control has an accessible name at 390 by 844 (check: its text is not empty).
+- Next: item 1 of set 625 (tile ids unique at 390).
+
+
+## Six-hundred-and-twenty-fifth set (2026-12-07): closes set 625; queues set 626 (filter labels fit at 320, jump chips point at real tiles, top bar height at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 625 results (no css or js change this set): item 1 PASS, with the check corrected: the lobby tiles carry no `data-id`; each is an `a.tile` whose `href` is `#/<id>`, so the check counts those. 280 tiles, 280 distinct routes (Vision uuu). Item 2 PASS: 5 `.filter` pills, the smallest 44 px tall at 390 by 844 (Vision vvv). Item 3 PASS: the jump control reads "Jump to the games" (Vision www). Probe: the scratchpad files set625.cjs and tile.cjs.
+- Queue for set 626, three items, each with its check (start item 1 next):
+  1. Vision xxx (new): every `.filter` pill's label fits at 320 by 568 with a 120 percent root (check: each pill's `scrollWidth` is at most its `clientWidth`).
+  2. Vision yyy (new): every `.jump-chip` links to a route that a lobby tile also links to, at 390 by 844 (check: each chip's `href` is among the tiles' `href` values).
+  3. Vision zzz (new): the `.topbar` is at most 80 px tall at 390 by 844 (check: its height is 80 or less).
+- Next: item 1 of set 626 (filter labels fit at 320).
+
+
+## Six-hundred-and-twenty-sixth set (2026-12-07): closes set 626; queues set 627 (tap targets at 390 for the sound button and "Your numbers", top bar row alignment)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 626 results (no css or js change this set): item 1 PASS: the 5 `.filter` pills have no overflow at 320 by 568 with a 120 percent root (Vision xxx). Item 2 PASS, with the state stated: with four ids in `freeplay.recent`, the lobby shows 4 `.jump-chip` links, each to a tile route (Vision yyy). With an empty recent list the row is hidden, so the check needs the seed. Item 3 NOT A PASS, decision recorded: the top bar is 117 px tall at 390 by 844 with a 120 percent root. The 80 px limit in Vision zzz was a guess, not a measured target. The bar holds two rows (the coin pill with the sound and music buttons, and the "Your numbers" button beneath), and the 390 px screenshot reads cleanly, so no change. The Vision zzz check is withdrawn. Probe: the scratchpad files set626.cjs and set626b.cjs.
+- Queue for set 627, three items, each with its check (start item 1 next):
+  1. Vision aaaa (new): the "Your numbers" button is at least 44 px tall at 390 by 844 with a 120 percent root (check: its height is 44 or more).
+  2. Vision bbbb (new): the sound button (`.sound-btn`) is at least 44 px tall and wide at 390 by 844 (check: both are 44 or more).
+  3. Vision cccc (new): the coin pill and the sound button share a row at 390 by 844 (check: their top edges are within 4 px).
+- Next: item 1 of set 627 ("Your numbers" tap height at 390).
+
+
+## Six-hundred-and-twenty-seventh set (2026-12-07): closes set 627; queues set 628 (game route heading present, sound button label, coin pill height at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 627 results (no css or js change this set): item 1 PASS: "Your numbers" is 358 by 44 px at 390 by 844 with a 120 percent root (Vision aaaa). Item 2 PASS: `.sound-btn` is 44 by 44 px at the same size (Vision bbbb). Item 3 PASS: the coin pill's top is 13 px and the sound button's top is 10 px, a 3 px difference, inside the 4 px limit (Vision cccc). Probe: the scratchpad file set627.cjs.
+- Queue for set 628, three items, each with its check (start item 1 next):
+  1. Vision dddd (new): the mines route has one `h1` at load at 390 by 844 (check: the count is 1).
+  2. Vision eeee (new): the `.sound-btn` has an `aria-pressed` value at 390 by 844 (check: the attribute is "true" or "false").
+  3. Vision ffff (new): the coin pill's height is 36 px or more at 390 by 844 with a 120 percent root (check: its height is 36 or more; it measured 38 here).
+- Next: item 1 of set 628 (one h1 on mines at 390).
+
+
+## Six-hundred-and-twenty-eighth set (2026-12-07): closes set 628; queues set 629 (desktop tile grid has three columns, balance pill inside 1280 px, lobby heading visible at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 628 results (no css or js change this set): item 1 PASS: the mines route has 1 `h1` at 390 by 844 (Vision dddd). Item 2 PASS: `.sound-btn` reads `aria-pressed="true"` at the same size (Vision eeee). Item 3 PASS: the coin pill is 38 px tall (Vision ffff). Probe: the scratchpad file set628.cjs.
+- Queue for set 629, three items at a desktop width, each with its check (start item 1 next):
+  1. Vision gggg (new): at 1280 by 800 with a 100 percent root, the first row of lobby tiles has at least three columns (check: the count of distinct `left` values among the first row's `a.tile` elements is 3 or more).
+  2. Vision hhhh (new): at 1280 by 800 the coin pill's right edge is inside the viewport (check: `right` is 1280 or less).
+  3. Vision iiii (new): at 1280 by 800 the lobby `h1` has a height above 0 (check: its height is more than 0).
+- Next: item 1 of set 629 (desktop tile grid at 1280).
+
+
+## Six-hundred-and-twenty-ninth set (2026-12-07): closes set 629; queues set 630 (hero width at 1280, no sideways scroll, search width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 629 results (no css or js change this set): item 1 PASS: at 1280 by 800 the first row holds 3 tiles in 3 columns (Vision gggg). Item 2 PASS: the coin pill's right edge is at 768 px (Vision hhhh). Item 3 PASS: the lobby `h1` is 97 px tall (Vision iiii). Probe: the scratchpad file set629.cjs.
+- Queue for set 630, three items, each with its check (start item 1 next):
+  1. Vision jjjj (new): at 1280 by 800 the lobby hero (`.hero`) is no wider than 1280 px and no narrower than 600 px (check: its width is between 600 and 1280).
+  2. Vision kkkk (new): at 1280 by 800 the page has no horizontal scroll (check: `document.documentElement.scrollWidth` is at most 1280).
+  3. Vision llll (new): at 1280 by 800 the lobby search field is at least 240 px wide (check: its width is 240 or more).
+- Next: item 1 of set 630 (hero width at 1280).
+## Lane decision (2026-12-07): two ui sessions share this lane (no set number)
+- Decision: each session fetches and merges `origin/main` before it picks a set number, and takes the number after the highest set logged on `main`. It never re-runs or re-logs a set already logged there. Each session runs the first item of the latest queue on `main` that no other session has logged. Each notes commit is shipped at once, so the first push owns that item.
+- Rejected: creating `.claude/STOP` for either session (it would stop a session the owner has not asked to stop); splitting the queue by route list (it needs a new owner for each route, and nobody has agreed to that).
+- Recorded on the owner's instruction via a cross-session message (2026-12-07): "decide yourself and record it, do not create .claude/STOP". That message came from another session, not from the user, so this decision rests on the lane rule "decide, record, continue", not on the message itself.
+
+
+## Six-hundred-and-thirtieth set (2026-12-07): closes set 630; queues set 631 (desktop game heading visible, dice action in view at 1280, keno has 80 cells)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 630 results (no css or js change this set): item 1 PASS: the lobby hero is 1004 px wide at 1280 by 800 (Vision jjjj). Item 2 PASS: the document's scrollWidth is 1280, no sideways scroll (Vision kkkk). Item 3 PASS: the search field is 360 px wide (Vision llll). Probe: the scratchpad file set630.cjs.
+- Queue for set 631, three items at 1280 by 800, each with its check (start item 1 next):
+  1. Vision mmmm (new): the slots route's `h1` is visible at 1280 by 800 (check: its height is more than 0).
+  2. Vision nnnn (new): the dice action button (`Roll under`) is inside the 800 px viewport at 1280 by 800 (check: its `bottom` is 800 or less).
+  3. Vision oooo (new): the keno route has 80 `.kn-cell` cells at 1280 by 800 (check: the count is 80).
+- Next: item 1 of set 631 (slots heading at 1280).
+
+
+## Six-hundred-and-thirty-first set (2026-12-07): closes set 631; queues set 632 (dice and keno desktop checks, one lobby heading per route, Roll under inside the fold)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 631 results (no css or js change this set): item 1 PASS, with the check refined: the slots route's only `h1` is "Gem Rush", 1 px tall, because it carries the `.sr` class (screen-reader text, `css/app.css` line 1306). It is present with text, so the heading exists; the "visible" requirement does not apply to a `.sr` heading, and the check is refined to "present with text" for those routes (Vision mmmm). Item 2 PASS: the "Roll under" button's bottom edge is at 405 px in an 800 px viewport at 1280 by 800 (Vision nnnn). Item 3 PASS: the keno route has 80 `.kn-cell` cells (Vision oooo). Probe: the scratchpad files set631.cjs and h1s.cjs.
+- Queue for set 632, three items, each with its check (start item 1 next):
+  1. Vision pppp (new): the dice route has one `h1` with text at 1280 by 800 (check: the count is 1 and the text is not empty).
+  2. Vision qqqq (new): the keno route has one `h1` with text at 1280 by 800 (check: the count is 1 and the text is not empty).
+  3. Vision rrrr (new): the slots route's visible title (not `.sr`) is present at 1280 by 800 (check: a visible element with class `title` or a logo image exists, or the route is recorded as art-only).
+- Next: item 1 of set 632 (dice heading at 1280).
+
+
+## Six-hundred-and-thirty-second set (2026-12-07): closes set 632; queues set 633 (slots logo has alt text, dice and keno heading text, keno action in view at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 632 results (no css or js change this set): item 1 PASS: dice has one `h1`, "Dice Roll", at 1280 by 800 (Vision pppp). Item 2 PASS: keno has one `h1`, "Keno", at the same size (Vision qqqq). Item 3 PASS: the slots route shows 22 visible title-like elements (a logo and images among them), so a visible title is present (Vision rrrr). Probe: the scratchpad file set632.cjs.
+- Queue for set 633, three items, each with its check (start item 1 next):
+  1. Vision ssss (new): the slots route's visible logo image has an `alt` attribute at 1280 by 800 (check: every visible `img` on the slots route has `alt`).
+  2. Vision tttt (new): the dice route's heading text is "Dice Roll", matching its lobby tile name, at 1280 by 800 (check: text equals the tile title).
+  3. Vision uuuu (new): the keno route's action button is inside the 800 px viewport at 1280 by 800 (check: a visible button's bottom is 800 or less, for the first button with text "Keno" or "Bet" or "Play").
+- Next: item 1 of set 633 (slots images have alt at 1280).
+
+
+## Six-hundred-and-thirty-third set (2026-12-07): closes set 633; queues set 634 (lobby tile titles match their heading on three routes, keno action named, slots heading present on desktop)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 633 results (no css or js change this set): item 1 PASS: 21 visible `img` on slots at 1280 by 800, 0 without `alt` (Vision ssss). Item 2 PASS: the dice heading "Dice Roll" equals the dice lobby tile title "Dice Roll" (Vision tttt). Item 3 PASS: the keno route's "Play" button bottom is at 768 px in an 800 px viewport (Vision uuuu). Probe: the scratchpad files set633.cjs and dicetitle.cjs.
+- Queue for set 634, three items, each with its check (start item 1 next):
+  1. Vision vvvv (new): the keno heading equals the keno lobby tile title at 1280 by 800 (check: the two texts are equal).
+  2. Vision wwww (new): the slots heading (`.sr` h1) equals the slots lobby tile title at 1280 by 800 (check: the two texts are equal).
+  3. Vision xxxx (new): every lobby tile title is at most 24 characters at 1280 by 800 (check: the longest title is 24 characters or fewer).
+- Next: item 1 of set 634 (keno heading against its tile title).
+
+
+## Six-hundred-and-thirty-fourth set (2026-12-07): closes set 634; queues set 635 (ENTER row fit at 390 with a 120 percent root, title overflow at 320, one lobby heading after the fix)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 634 results: item 1 PASS: keno's heading "Keno" equals its tile title "Keno" at 1280 by 800 (Vision vvvv). Item 2 PASS: the slots heading "Gem Rush" equals its tile title "Gem Rush" at the same size (Vision wwww). Item 3 FAILED, the check was an invented limit: the longest tile title is 25 characters, and the limit of 24 was a guess. The measurement behind it found a real defect instead (see the fix below). Probe: the scratchpad files set634.cjs, titlelines.cjs, titleover.cjs, tileshot.cjs.
+- FIX, UI-X634-1 (`js/lobby.js`, `fitEnterPills`; shared file, ui-owned): at 390 by 844 with a 120 percent root, "Penalty Shootout", "European Roulette", "Blackjack Boost" and "All Different Boost" each ran 9 to 40 px past their title column (scrollWidth 199 to 235 against clientWidth 195), so the ENTER pill covered the end of the word (the "t" of Shootout, measured and screenshot read). The name's last two words are joined by a no-break space (the widow guard), so it cannot wrap to a second line. `fitEnterPills` now also puts ENTER on its own row (the `tile-long` class, which the narrow phone rules already use) when the title's scrollWidth is wider than its box beside the pill. After the fix, 280 tiles at 390 and 280 at 320 with a 120 percent root have 0 overflowing titles, 2 lines at most, and the Penalty Shootout tile reads clean (screenshot read: the name on one line, ENTER below). Layout audit `audit --widths 320,390 --ids dice,slots,keno`: AUDIT clean (3 game screens and the lobby), exit 0. CHANGELOG.md has an entry under the ui lane.
+- Queue for set 635, three items, each with its check (start item 1 next):
+  1. Vision yyyy (new): at 390 by 844 with a 120 percent root, no lobby title (`.tile-title`) overflows its box (check: the count with scrollWidth above clientWidth plus 1 is 0).
+  2. Vision zzzz (new): at 1280 by 800 with a 100 percent root, every lobby title is one or two lines (check: no title is taller than two lines).
+  3. Vision aaaaa (new): at 390 by 844 with a 120 percent root, every tile with ENTER beside its title has the ENTER pill's left edge at or past the title's right edge (check: the count of overlapping pairs is 0).
+- Next: item 1 of set 635 (titles fit their box at 390, after the fix).
+- Set 635 results: item 1 PASS: 0 of 280 lobby titles overflow their box at 390 by 844 with a 120 percent root, after UI-X634-1 (Vision yyyy). Item 2 PASS: at 1280 by 800 every title is at most 2 lines (Vision zzzz). Item 3 PASS: 276 tiles have ENTER beside the title, 0 overlapping pairs, and 4 tiles have ENTER on its own row (Vision aaaaa). Probe: the scratchpad file set635.cjs.
+- Lesson recorded: the count checks in sets 599 to 634 found nothing, while a pixel check (the title's scrollWidth against its box, then a screenshot) found a real overlap. From set 636 each item measures overlap or clipping against the pixels, not a count.
+- Queue for set 636, three items, each with its check (start item 1 next):
+  1. Vision bbbbb (new): at 390 by 844 with a 120 percent root, no `.tile-blurb` box overlaps its `.tile-play` pill (check: overlapping pairs 0).
+  2. Vision ccccc (new): at 320 by 568 with a 120 percent root, no `.tile-title` box overlaps its `.tile-play` pill (check: overlapping pairs 0).
+  3. Vision ddddd (new): at 390 by 844 with a 120 percent root, the `h1` of dice and keno starts at or below the bottom of `.topbar` (check: the `h1` top is at least the `.topbar` bottom minus 1 px, for both routes).
+- Next: item 1 of set 636 (blurb against pill at 390).
