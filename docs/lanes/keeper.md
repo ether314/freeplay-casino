@@ -67,3 +67,7 @@ starts the watcher again.
   so a watcher would exit 3 at once with nothing new to report. Restart it with the command above, with no
   `KEEPER_SINCE`, once the owner reconnects the slot session or restores the UI budget. Until then the safety net only
   records "dead".
+- 2026-12-07 07:40 UTC: both heads unchanged (slot `ab8e4fe0e`, UI `c25ddf3a5`). The session list shows the slot session
+  as `review_ready` (its goal is reported met, so it may need a review rather than a restart) and the UI session as
+  blocked with the owner's next step: "restore token budget, then say continue to resume item 2 from cursor dicerun".
+  Nothing was sent to either session.
