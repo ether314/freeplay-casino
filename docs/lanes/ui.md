@@ -40419,6 +40419,9 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision zzzz (new): at 1280 by 800 with a 100 percent root, every lobby title is one or two lines (check: no title is taller than two lines).
   3. Vision aaaaa (new): at 390 by 844 with a 120 percent root, every tile with ENTER beside its title has the ENTER pill's left edge at or past the title's right edge (check: the count of overlapping pairs is 0).
 - Next: item 1 of set 635 (titles fit their box at 390, after the fix).
+
+## Six-hundred-and-thirty-fifth set (2026-12-07): closes set 635; queues set 636 (blurb against pill at 390, title against pill at 320, h1 below the top bar on two game routes)
+- Weekly figure: not visible. Five-hour figure: not visible.
 - Set 635 results: item 1 PASS: 0 of 280 lobby titles overflow their box at 390 by 844 with a 120 percent root, after UI-X634-1 (Vision yyyy). Item 2 PASS: at 1280 by 800 every title is at most 2 lines (Vision zzzz). Item 3 PASS: 276 tiles have ENTER beside the title, 0 overlapping pairs, and 4 tiles have ENTER on its own row (Vision aaaaa). Probe: the scratchpad file set635.cjs.
 - Lesson recorded: the count checks in sets 599 to 634 found nothing, while a pixel check (the title's scrollWidth against its box, then a screenshot) found a real overlap. From set 636 each item measures overlap or clipping against the pixels, not a count.
 - Queue for set 636, three items, each with its check (start item 1 next):
