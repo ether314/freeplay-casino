@@ -40561,3 +40561,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision pppppp (new): at 390 by 844 with a 100 percent root, the `.filters` height is recorded against the one- and two-row heights (check: a number is written here; if the pills take three rows, a decision is written here about whether a two-row wrap fits without clipping any pill's label).
   3. Vision qqqqqq (new): at 320 by 568 with a 120 percent root, the `.section-title` does not overlap the `.filters` (check: no overlap, both measured).
 - Next: item 1 of set 649 (filter pill rows at 390).
+
+
+## Six-hundred-and-forty-ninth set (2026-12-07): closes set 649; queues set 650 (the first two filter rows at 320, the Jump scroll after a filter tap, the filter pills' labels against their box at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 649 results: item 1 MEASURED at 390 by 844 with a 100 percent root: the five `.filter` pills sit in 3 rows (tops at y 1301, 1355 and 1409). The first pill, "All games", is 338 px wide and takes row 1 alone; the other four are 164 px and sit two to a row. Item 2 MEASURED at the same size: the `.filters` block is 152 px tall, three rows. DECISION (Vision oooooo, recorded): keep three rows. Two rows would need three pills to a row at about 108 px each, and at a 120 percent text size the labels "Player-favored" and "Table games" would clip (the pills' own label widths at 120 percent are about 130 px and more). The rejected alternative was to shorten the labels ("Player-favored" to "Favored"), which is a copy change and not a layout fix, so it is not made here. Item 3 PASS: at 320 by 568 with a 120 percent root the `.section-title` does not overlap the `.filters` block (both measured, the block is 158 px, three rows, with the first pill 288 px wide). Probe: the scratchpad file set649.cjs.
+- Queue for set 650, three items, each measured with the result recorded (start item 1 next):
+  1. Vision rrrrrr (new): at 320 by 568 with a 120 percent root, the filter pills' label boxes do not overflow (check: each `.filter` has `scrollWidth` at most its `clientWidth` plus 1; 5 measured).
+  2. Vision ssssss (new): at 390 by 844 with a 100 percent root, tapping the "Slots" filter pill keeps the first tile on screen after the scroll settles (check: the first `a.tile` top is at or above 844 after 3 seconds).
+  3. Vision tttttt (new): at 390 by 844 with a 100 percent root, the selected filter (`aria-selected="true"`) is the one with class `on` (check: the two agree, for every filter, with one selected).
+- Next: item 1 of set 650 (filter label overflow at 320).
