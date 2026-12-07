@@ -40111,4 +40111,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   1. Keno heading one line at 390 with a 120 percent root: Range line count on the `#/keno` `h1` is 1.
   2. Dice heading one line at 390 with a 120 percent root: the same check on `#/dice`.
   3. Blackjack heading one line at 390 with a 120 percent root: the same check on `#/blackjack`.
-- Next: item 1 of set 600 (keno heading at 390 with a 120 percent root).
+- Correction: this block was written after sets 600 to 605 had already been logged on `main` by other sessions, so its set 600 queue is superseded and is not next. The current next item is set 605 item 1 (lobby tile titles inside their tiles at 320); the keno, dice and blackjack heading checks above stay open for a later queue.
