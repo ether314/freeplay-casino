@@ -40204,3 +40204,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision oo (new): the coin pill text is not clipped at 390 by 844 with a 120 percent root (check: the pill's `scrollWidth` at most its `clientWidth`).
   3. Vision pp (new): the lobby shows exactly five filter pills (`.filter`) at 390 by 844 (check: the count is 5).
 - Next: item 1 of set 614 (hero height at 390).
+
+
+## Six-hundred-and-fourteenth set (2026-12-07): closes set 614; queues set 615 (hero without sideways scroll at 390, progress card inside the viewport at 390, lobby tile width at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 614 results (no css or js change this set): item 1 PASS: the lobby hero (`.hero`) is 478 px tall at 390 by 844 with a 120 percent root, above the 100 px minimum (Vision nn). Item 2 PASS: the coin pill text (`.pill.coin`) has `scrollWidth` 165 and `clientWidth` 165, so it is not clipped (Vision oo). Item 3 PASS: the lobby shows five filter pills (`.filter`) at 390 by 844 (Vision pp). Probe: the scratchpad file set614.cjs.
+- Queue for set 615, three items, each with its check (start item 1 next):
+  1. Vision qq (new): the lobby hero (`.hero`) has no sideways scroll at 390 by 844 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  2. Vision rr (new): the progress card (`.pg-card`) sits inside the viewport at 390 by 844 with a 120 percent root (check: its right edge is at most 390 px).
+  3. Vision ss (new): each lobby tile (`.tile`) is at least 140 px wide at 390 by 844 with a 120 percent root (check: each tile's width is 140 px or more).
+- Next: item 1 of set 615 (hero without sideways scroll at 390).
