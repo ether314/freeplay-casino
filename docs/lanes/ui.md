@@ -40439,3 +40439,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision fffff (new): at 1280 by 800 with a 100 percent root, the lobby hero heading does not overlap the hero's picture (check: no overlap between the `.hero` `h1` or `h2` and any `.hero img`, `.hero svg` or `.hero canvas`).
   3. Vision ggggg (new): at 390 by 844 with a 120 percent root, the dice `.bet-amount` box does not overlap the action button (check: overlap is false).
 - Next: item 1 of set 637 (balance number against coin icon at 390).
+
+
+## Six-hundred-and-thirty-seventh set (2026-12-07): closes set 637; queues set 638 (hero text against its 3D picture at 390, the claim card's name against its picture, dice's Paytable against the action button)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 637 results (no css or js change this set): item 1 PASS: the balance number does not overlap the coin pill's other child (the coin icon) at 390 by 844 with a 120 percent root, 0 overlaps (Vision eeeee). Item 2 PASS, with the selector corrected: the first probe looked for `img`, `svg` or `canvas` in `.hero` and found 0 pictures, so it measured nothing. The hero's picture is `div.hero-3d` (x 563 to 832 px at 1280 by 800), and the `h1` in `div.hero-text` spans x 172 to 537 px. No horizontal overlap, so PASS (Vision fffff). Item 3 PASS: the `.bet-amount` box does not overlap the "Roll under" button at 390 by 844 with a 120 percent root (Vision ggggg). Probe: the scratchpad files set637.cjs and hero.cjs.
+- Lesson recorded: a check that counts zero matches has measured nothing. Each probe prints how many elements it measured, and a zero count is recorded as not measured, not as a pass.
+- Queue for set 638, three items, each measured against the pixels (start item 1 next):
+  1. Vision hhhhh (new): at 390 by 844 with a 120 percent root, the lobby `.claim-title` does not overlap the `.claim` picture or the `.hero-3d` picture (check: no overlap, and the count of measured elements is at least 1 for each).
+  2. Vision iiiii (new): at 390 by 844 with a 120 percent root, the `.featured` link does not overlap the `.claim-title` (check: no overlap; measured count at least 1 each).
+  3. Vision jjjjj (new): on `keno` at 390 by 844 with a 120 percent root, no `.kn-cell` overlaps another `.kn-cell` (check: 0 overlapping pairs over the 80 cells, and 80 measured).
+- Next: item 1 of set 638 (claim title against the claim picture at 390).
