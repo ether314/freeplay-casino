@@ -40071,3 +40071,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision e: the dice bet amount (`.bet-amount`) fits its box at 320 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
   3. Vision f (new): the mines cells (`.mn-cell`) are square within 1 px at 320 by 568 (check: width and height differ by at most 1 px on every cell).
 - Next: item 1 of set 602 (blackjack hand label at 390).
+
+## Six-hundred-and-second set (2026-12-07): closes set 602; queues set 603 (game return line fit, lobby blurb at 3 lines, week XP bar inside its card)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 602 results (no css or js change this set): item 1 PASS: both blackjack hand labels ("Dealer", "You") are one line at 390 by 844 with a 120 percent root (Vision d). Item 2 PASS: the dice bet amount (`.bet-amount`, "₿5.00") has `scrollWidth` 67 and `clientWidth` 67 at 320 by 568 with a 120 percent root (Vision e). Item 3 PASS: all 25 mines cells (`.mn-cell`) are square within 0.00 px at 320 by 568 (Vision f). Probes: the scratchpad files set602a.cjs and set602bc.cjs.
+- Queue for set 603, three items, each with its check (start item 1 next):
+  1. Vision g: the game return line (`.game-head .muted`) on the dice and keno routes has no overflow at 320 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  2. Vision h: each of the first six lobby tile blurbs (`.tile-blurb`) takes at most three lines at 320 with a 120 percent root (check: Range line count 3 or fewer on each).
+  3. Vision i: the progress card's week XP bar (`.pg-week-xp`) sits inside its card at 320 with a 120 percent root (check: its right edge is at most the card's right edge).
+- Vision (new, not yet queued):
+  j. The arcade back link (`a.mg-back`) is at least 44 px tall at 320 (check: height 44 px or more).
+  k. The blackjack action buttons are each at least 44 px tall at 320 (check: `tap-size.cjs --width 320 --ids blackjack` exit 0).
+- Next: item 1 of set 603 (game return line fit at 320).
