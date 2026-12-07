@@ -40062,3 +40062,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision b: the progress card has no horizontal overflow at 320 with a 120 percent root (probe: `.pg-card` `scrollWidth` at most `clientWidth`).
   3. Vision c: each keno cell text fits its box at 320 with a 120 percent root (probe: `.kn-cell` `scrollWidth` at most `clientWidth`).
 - Next: item 1 of set 601 (top bar balance at 320).
+
+## Six-hundred-and-first set (2026-12-07): closes set 601; queues set 602 (blackjack hand label, dice bet amount, mines cells square at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 601 results (no css or js change this set): item 1 PASS: the top bar balance (`.pill .bal-num`) reads ₿100.00 on one line at 320 by 568 with a 120 percent root, no sideways scroll (`freeplay.v1` seeded to a balance of 10000). Item 2 PASS: the progress card (`.pg-card`) has `scrollWidth` 286 and `clientWidth` 286 at 320 with a 120 percent root. Item 3 PASS: none of the 80 keno cells (`.kn-cell`) overflows its box at 320 with a 120 percent root. Probes: the scratchpad files set601a.cjs and set601bc.cjs.
+- Queue for set 602, three items, each with its check (start item 1 next):
+  1. Vision d: the blackjack hand label (`.hand-label`) is one line at 390 with a 120 percent root (check: Range line count 1 on each label).
+  2. Vision e: the dice bet amount (`.bet-amount`) fits its box at 320 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  3. Vision f (new): the mines cells (`.mn-cell`) are square within 1 px at 320 by 568 (check: width and height differ by at most 1 px on every cell).
+- Next: item 1 of set 602 (blackjack hand label at 390).
