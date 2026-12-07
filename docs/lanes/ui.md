@@ -40214,3 +40214,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision rr (new): the progress card (`.pg-card`) sits inside the viewport at 390 by 844 with a 120 percent root (check: its right edge is at most 390 px).
   3. Vision ss (new): each lobby tile (`.tile`) is at least 140 px wide at 390 by 844 with a 120 percent root (check: each tile's width is 140 px or more).
 - Next: item 1 of set 615 (hero without sideways scroll at 390).
+
+
+## Six-hundred-and-fifteenth set (2026-12-07): closes set 615; queues set 616 (hero scroll at 320, progress card edge at 320, lobby filter pill width at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 615 results (no css or js change this set): item 1 PASS: the lobby hero (`.hero`) has `scrollWidth` 358 and `clientWidth` 358 at 390 by 844 with a 120 percent root, so no sideways scroll (Vision qq). Item 2 PASS: the progress card's right edge is at 374 px inside the 390 px viewport (Vision rr). Item 3 PASS: the narrowest of the 280 lobby tiles (`.tile`) is 358 px wide at 390 by 844 with a 120 percent root, above the 140 px minimum (Vision ss). Probe: the scratchpad file set615.cjs.
+- Queue for set 616, three items, each with its check (start item 1 next):
+  1. Vision tt (new): the lobby hero (`.hero`) has no sideways scroll at 320 by 568 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+  2. Vision uu (new): the progress card's right edge (`.pg-card`) is at most 320 px at 320 by 568 with a 120 percent root (check: the right edge is at most the viewport width).
+  3. Vision vv (new): each lobby filter pill (`.filter`) is at least 60 px wide at 320 by 568 with a 120 percent root (check: each pill's width is 60 px or more).
+- Next: item 1 of set 616 (hero without sideways scroll at 320).
