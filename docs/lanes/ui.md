@@ -40571,3 +40571,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ssssss (new): at 390 by 844 with a 100 percent root, tapping the "Slots" filter pill keeps the first tile on screen after the scroll settles (check: the first `a.tile` top is at or above 844 after 3 seconds).
   3. Vision tttttt (new): at 390 by 844 with a 100 percent root, the selected filter (`aria-selected="true"`) is the one with class `on` (check: the two agree, for every filter, with one selected).
 - Next: item 1 of set 650 (filter label overflow at 320).
+
+
+## Six-hundred-and-fiftieth set (2026-12-07): closes set 650; queues set 651 (the Slots filter's tiles at 390, the search field's placeholder against its box at 320, the lobby count line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 650 results (no css or js change this set): item 1 PASS: 5 `.filter` pills measured at 320 by 568 with a 120 percent root, 0 with a label that overflows its box (Vision rrrrrr). Item 2 PASS: after tapping "Slots" at 390 by 844 with a 100 percent root and a 3-second settle, the Slots list shows 20 tiles and the first at y 640, on screen (Vision ssssss). Item 3 PASS: exactly one filter is selected, and `aria-selected` agrees with the `on` class for all five (Vision tttttt). Probe: the scratchpad file set650.cjs.
+- Queue for set 651, three items, each measured with the result recorded (start item 1 next):
+  1. Vision uuuuuu (new): at 390 by 844 with a 100 percent root, after a search for "keno" the count line (`.search-count`) is visible and names one game (check: its text is written here, and it contains "1 game").
+  2. Vision vvvvvv (new): at 320 by 568 with a 120 percent root, the search field's placeholder is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1, or the placeholder is written here as cut).
+  3. Vision wwwwww (new): at 390 by 844 with a 100 percent root, the "no match" line appears for a search for "zzzzz" and it is visible (check: the `.no-match` element is not `hidden` and its height is above 0).
+- Next: item 1 of set 651 (count line after the keno search).
