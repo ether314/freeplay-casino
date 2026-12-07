@@ -19,3 +19,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 768 px: `node tools/ui/audit.cjs --widths 768 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 701 (odd routes at 1280 px, `audit centre`).
+
+## Set 701 (2026-12-07)
+- Item 1 PASS: `audit centre --ids <odd routes>` printed `CENTRE: clean (142 screens at 1280 px; 124 against their controls, 15 against their game column, 3 not measured: no game section)`, exit 0 (scratchpad `odd701a.txt`).
+- Item 2 PASS: `audit --widths 360,412 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd701b.txt`).
+- Item 3 PASS: `audit --widths 768 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd701c.txt`).
+
+## Queue for set 702 (three items, each with its check; start item 1 next)
+1. Odd routes at 1024 px: `node tools/ui/audit.cjs --widths 1024 --ids <odd routes>` exits 0.
+2. Odd routes with keyboard focus: `node tools/ui/audit.cjs keyboard --ids <odd routes>` exits 0 (if `--ids` is not accepted, record that and run the full keyboard audit instead).
+3. Odd routes at 1440 px: `node tools/ui/audit.cjs centre --ids <odd routes>` exits 0 at 1440 (if that width is not accepted, record it and use 1280).
+
+- Next: item 1 of set 702 (odd routes at 1024 px).
