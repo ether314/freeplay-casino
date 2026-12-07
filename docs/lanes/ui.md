@@ -40163,3 +40163,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision cc (new): the game title (`.game-head .title`) is one line at 390 by 844 with a 120 percent root on the dice and keno routes (check: Range line count 1 on each).
   3. Vision dd (new): the dice bet amount (`.bet-amount`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1).
 - Next: item 1 of set 610 (mines cell numbers at 390).
+
+
+## Six-hundred-and-tenth set (2026-12-07): closes set 610; queues set 611 (top bar balance one line at 390, game return line one line at 320, week XP bar at least 6 px tall at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 610 results (no css or js change this set): item 1 PASS: the mines cell numbers. Before a reveal no cell holds text (the check is vacuous at rest). After one cell is revealed, the cell holds one glyph ("✸", 22 px font) and cannot wrap; the box is 45 px, the square cell. A line count of 2 or more reported by the Range probe was a sub-pixel artifact on that one glyph, not a wrap (Vision bb). Item 2 PASS: the game headings (`h1`) on the dice and keno routes are each one line at 390 by 844 with a 120 percent root (Vision cc). Item 3 PASS: the dice bet amount (`.bet-amount`) is one line at 390 by 844 with a 120 percent root (Vision dd). Probes: the scratchpad files set610a.cjs, set610b.cjs, set610c.cjs and set610cd.cjs.
+- Note for the probe: the game route's heading is `h1` (`.game-head .title` does not exist on these routes).
+- Queue for set 611, three items, each with its check (start item 1 next):
+  1. Vision ee (new): the top bar balance (`.pill .bal-num`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1).
+  2. Vision ff (new): the game return line (`.game-head .muted`) is one line at 320 by 568 with a 120 percent root on the dice and keno routes (check: Range line count 1 on each).
+  3. Vision gg (new): the progress card's week XP bar (`.pg-week-xp`) is at least 6 px tall at 390 by 844 (check: `getBoundingClientRect().height` 6 or more).
+- Next: item 1 of set 611 (top bar balance one line at 390).
