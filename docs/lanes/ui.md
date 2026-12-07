@@ -40111,4 +40111,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   1. Keno heading one line at 390 with a 120 percent root: Range line count on the `#/keno` `h1` is 1.
   2. Dice heading one line at 390 with a 120 percent root: the same check on `#/dice`.
   3. Blackjack heading one line at 390 with a 120 percent root: the same check on `#/blackjack`.
-- Next: item 1 of set 600 (keno heading at 390 with a 120 percent root).
+- Correction: this block was written after sets 600 to 605 had already been logged on `main` by other sessions, so its set 600 queue is superseded and is not next. The current next item is set 605 item 1 (lobby tile titles inside their tiles at 320); the keno, dice and blackjack heading checks above stay open for a later queue.
+
+## Six-hundred-and-fifth set (2026-12-07): closes set 605; queues set 606 (hero without sideways scroll, level pill inside the progress card, search field tap height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 605 results (no css or js change this set): item 1 PASS: each of the first six lobby tile titles ends 117 px inside its tile at 320 by 568 with a 120 percent root (Vision m). Item 2 PASS: the filter row's parent (`.filters`) has `scrollWidth` 288 and `clientWidth` 288 at 320 by 568 with a 120 percent root (Vision p). Item 3 PASS: the top bar (`.topbar`) has `scrollWidth` 320 and `clientWidth` 320, and the page is 320 wide on a 320 viewport (Vision q). Probes: the scratchpad files set605a.cjs and set605bc.cjs.
+- Queue for set 606, three items, each with its check (start item 1 next):
+  1. Vision r: the hero block (`.hero`) has no sideways scroll at 320 by 568 with a 120 percent root (check: `.hero` `scrollWidth` at most `clientWidth`).
+  2. Vision s: the progress card's level pill (`.pg-level`) stays inside `.pg-card` at 390 by 844 with a 120 percent root (check: its right edge is at most the card's right edge).
+  3. Vision t (new): the lobby search field (`input.game-search`) is at least 44 px tall at 320 by 568 (check: `getBoundingClientRect().height` 44 or more).
+- Vision (new, not yet queued): u. The mini-game head title (`.mg-head h2`) keeps its colour contrast against the header background at 390 (check: the existing contrast audit `node tools/ui/audit.cjs contrast` reports no line on the arcade routes). v. The lobby's filter pills show a visible focus ring when tabbed to (check: `node tools/ui/audit.cjs keyboard` reports no focus miss on the filters).
+- Next: item 1 of set 606 (hero without sideways scroll at 320).
