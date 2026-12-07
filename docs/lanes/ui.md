@@ -40611,3 +40611,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision eeeeeee (new): at 390 by 844 with a 100 percent root, after a search for "keno" the count text is "2 games match “keno”" (check: the text is written here and matches the tile count).
   3. Vision fffffff (new): at 390 by 844 with a 100 percent root, the `.search-row` sits above the `.filters` block or below it, never beside it (check: their vertical ranges do not overlap, both measured).
 - Next: item 1 of set 654 (filters bottom against the first tile).
+
+
+## Six-hundred-and-fifty-fourth set (2026-12-07): closes set 654; queues set 655 (the lobby's first screen against a 390 by 844 viewport after load, the Jump row's text, the search field's focus ring)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 654 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the `.filters` block (bottom at y 1453) is above the first tile (top at y 1525) (Vision ddddddd). Item 2 PASS: a search for "keno" gives the count "2 games match “keno”" with 2 tiles, matching (Vision eeeeeee). Item 3 PASS: after the search is cleared, the `.search-row` (y 810 to 856 in the viewport after the page scrolled to the field) does not overlap the `.filters` block (648 to 800) vertically (Vision fffffff). The page scrolled when the field was filled, so the item 3 readings are from that later position, a probe detail. Probe: the scratchpad file set654.cjs.
+- Queue for set 655, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ggggggg (new): at 390 by 844 with a 100 percent root, on load the viewport's first screen contains the hero's `h1` (check: the `h1` top is at or above 844 and its bottom is above 0).
+  2. Vision hhhhhhh (new): at 390 by 844 with a 100 percent root, the "Jump to the games" text is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1).
+  3. Vision iiiiiii (new): at 390 by 844 with a 100 percent root, focusing the search field gives it a visible outline (check: its computed `outline-style` is not `none`, or its `box-shadow` is not `none`, after `focus()`).
+- Next: item 1 of set 655 (hero heading on the first screen).
