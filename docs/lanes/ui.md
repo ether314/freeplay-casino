@@ -40104,3 +40104,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   r. The hero block (`.hero`) has no sideways scroll at 320 with a 120 percent root (check: `.hero` `scrollWidth` at most `clientWidth`).
   s. The progress card's level pill (`.pg-level`) stays inside `.pg-card` at 390 with a 120 percent root (check: its right edge is at most the card's right edge).
 - Next: item 1 of set 605 (lobby tile titles inside their tiles at 320).
+## Five-hundred-and-ninety-ninth set (2026-12-07): closes set 599; queues set 600 (keno, dice and blackjack headings at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 599 results (no css or js change this set): item 1 PASS: the crash `h1` is 1 line at 390 at 100 and 120 percent root. Item 2 PASS: the roulette `h1` is 1 line at 390 at 100 and 120 percent root. Item 3 PASS: `node tools/ui/audit.cjs --widths 320,390` printed `AUDIT: clean (280 game screens and the lobby)`, exit 0.
+- Queue for set 600, three items, each with its check (start item 1 next):
+  1. Keno heading one line at 390 with a 120 percent root: Range line count on the `#/keno` `h1` is 1.
+  2. Dice heading one line at 390 with a 120 percent root: the same check on `#/dice`.
+  3. Blackjack heading one line at 390 with a 120 percent root: the same check on `#/blackjack`.
+- Next: item 1 of set 600 (keno heading at 390 with a 120 percent root).
