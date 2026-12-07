@@ -40344,3 +40344,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision eeee (new): the `.sound-btn` has an `aria-pressed` value at 390 by 844 (check: the attribute is "true" or "false").
   3. Vision ffff (new): the coin pill's height is 36 px or more at 390 by 844 with a 120 percent root (check: its height is 36 or more; it measured 38 here).
 - Next: item 1 of set 628 (one h1 on mines at 390).
+
+
+## Six-hundred-and-twenty-eighth set (2026-12-07): closes set 628; queues set 629 (desktop tile grid has three columns, balance pill inside 1280 px, lobby heading visible at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 628 results (no css or js change this set): item 1 PASS: the mines route has 1 `h1` at 390 by 844 (Vision dddd). Item 2 PASS: `.sound-btn` reads `aria-pressed="true"` at the same size (Vision eeee). Item 3 PASS: the coin pill is 38 px tall (Vision ffff). Probe: the scratchpad file set628.cjs.
+- Queue for set 629, three items at a desktop width, each with its check (start item 1 next):
+  1. Vision gggg (new): at 1280 by 800 with a 100 percent root, the first row of lobby tiles has at least three columns (check: the count of distinct `left` values among the first row's `a.tile` elements is 3 or more).
+  2. Vision hhhh (new): at 1280 by 800 the coin pill's right edge is inside the viewport (check: `right` is 1280 or less).
+  3. Vision iiii (new): at 1280 by 800 the lobby `h1` has a height above 0 (check: its height is more than 0).
+- Next: item 1 of set 629 (desktop tile grid at 1280).
