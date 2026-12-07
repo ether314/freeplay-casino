@@ -40641,3 +40641,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision nnnnnnn (new): at 390 by 844 with a 120 percent root, on slots, the Paytable's title is above its close control (check: the title's bottom is at or above the close control's top, both measured).
   3. Vision ooooooo (new): at 1280 by 800 with a 100 percent root, the lobby shows 280 tiles and the count text in the filter pill "All games" reads 280 (check: both are 280).
 - Next: item 1 of set 657 (dice heading clipping at 320).
+
+
+## Six-hundred-and-fifty-seventh set (2026-12-07): closes set 657; queues set 658 (the Paytable's Close control reachable inside the dialog at 390 with a 120 percent root, the dice Paytable against the viewport, the lobby filter count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 657 results (no css or js change this set): item 1 PASS: the dice `h1` is not clipped at 320 by 568 with a 120 percent root (scrollWidth 115, clientWidth 115) (Vision mmmmmmm). Item 2 PASS, with a note: at 390 by 844 with a 120 percent root the Paytable title's bottom (y 93) is above its Close control (y 871 to 922), so the order is right. The Close control lies below the dialog's visible area: the `.modal.wide` box is 760 px tall, its content 898 px, and it scrolls (`overflow-y: auto`), so Close is reached by scrolling inside the dialog and is not hidden. No change is made; the note is recorded (Vision nnnnnnn). Item 3 PASS: 280 tiles, and the "All games" pill reads "All games · 280" at 1280 by 800 with a 100 percent root (Vision ooooooo). Probe: the scratchpad files set657.cjs and pt.cjs.
+- Queue for set 658, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ppppppp (new): at 390 by 844 with a 120 percent root, on slots, the Paytable dialog's Close control can be reached by scrolling the dialog (check: after scrolling the `.modal.wide` to its bottom, the Close control is inside the viewport, both measured).
+  2. Vision qqqqqqq (new): at 390 by 844 with a 100 percent root, on dice, the Paytable dialog fits the viewport without scrolling (check: `.modal` scrollHeight is at most its clientHeight plus 1, or the scroll is recorded).
+  3. Vision rrrrrrr (new): at 390 by 844 with a 100 percent root, the lobby's `.filters` block contains all five `.filter` pills (check: every pill's box is inside the block's box, five measured).
+- Next: item 1 of set 658 (Close reachable by scrolling the Paytable at 390 with 120 percent).
