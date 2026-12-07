@@ -40378,3 +40378,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision nnnn (new): the dice action button (`Roll under`) is inside the 800 px viewport at 1280 by 800 (check: its `bottom` is 800 or less).
   3. Vision oooo (new): the keno route has 80 `.kn-cell` cells at 1280 by 800 (check: the count is 80).
 - Next: item 1 of set 631 (slots heading at 1280).
+## Six-hundred-and-thirtieth set (2026-12-07): closes set 630; queues set 631 (desktop hero width kept, tile row columns, search field width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 630 results (no css or js change this set): item 1 PASS: at 1280 by 800 the lobby hero is 1004 px wide, between 600 and 1280 (Vision jjjj). Item 2 PASS: the page's `scrollWidth` is 1280 at 1280 by 800, so no horizontal scroll (Vision kkkk). Item 3 PASS: the lobby search field is 360 px wide at 1280 by 800 (Vision llll). Probe: the scratchpad file set630.cjs.
+- Queue for set 631, three items, each with its check (start item 1 next):
+  1. Vision mmmm (new): at 1280 by 800 the first row of lobby tiles is at most 1280 px wide in total (check: the right edge of the last tile in the first row is 1280 or less).
+  2. Vision nnnn (new): at 1280 by 800 the lobby tile titles keep one line each (check: each `.tile-title` of the first row has a height of one line, measured against its computed line height).
+  3. Vision oooo (new): at 1280 by 800 the lobby search field is vertically inside the first screen (check: its bottom is at most 800).
+- Next: item 1 of set 631 (first row right edge at 1280).
