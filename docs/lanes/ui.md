@@ -40254,3 +40254,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ddd (new): the balance pill's number (`.pill .bal-num`) has non-empty text at 390 by 844 (check: its text is not empty).
   3. Vision eee (new): the lobby has exactly one `h1` at load at 390 by 844 (check: the count is 1).
 - Next: item 1 of set 619 (ENTER pill per tile at 390).
+
+
+## Six-hundred-and-nineteenth set (2026-12-07): closes set 619; queues set 620 (tile titles present, ENTER pill text, one top bar on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 619 results (no css or js change this set): item 1 PASS: the lobby has 280 `.tile` elements and 280 `.tile-play` ENTER pills at 390 by 844 with a 120 percent root (Vision ccc). Item 2 PASS: the balance number (`.pill .bal-num`) reads "₿100.00" at the same size (Vision ddd). Item 3 PASS: the lobby has one `h1` at load (Vision eee). Probe: the scratchpad file set619.cjs.
+- Queue for set 620, three items, each with its check (start item 1 next):
+  1. Vision fff (new): every lobby tile has a non-empty title (`.tile-title`) at 390 by 844 (check: the count of `.tile-title` with non-empty text equals the tile count).
+  2. Vision ggg (new): every lobby ENTER pill reads "ENTER" at 390 by 844 (check: each `.tile-play` text is "ENTER").
+  3. Vision hhh (new): the lobby has one top bar (`.topbar`) at load at 390 by 844 (check: the count is 1).
+- Next: item 1 of set 620 (tile titles non-empty at 390).
