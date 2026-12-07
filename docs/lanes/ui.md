@@ -40143,3 +40143,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Each lobby filter pill's text fits its box at 320 by 568 with a 120 percent root (check: each `.filter` `scrollWidth` at most its `clientWidth`).
   3. Each recent chip (`.jump-chip`) is at least 44 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 44 or more).
 - Next: item 1 of set 608 (arcade stat values at 320).
+
+
+## Six-hundred-and-eighth set (2026-12-07): closes set 608; queues set 609 (recent chip text not clipped at 390, mini-game headings one line at 320, keno cells one line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 608 results (no css or js change this set): item 1 PASS: `arcade-hud.cjs --widths 320` exit 0: all nine arcade routes show their stat values with no overflow and no null text (Vision x). Item 2 PASS: the five lobby filter pills have `scrollWidth` equal to `clientWidth` at 320 by 568 with a 120 percent root (286 and 137 px each), none overflowing. Item 3 PASS: the four recent chips (`.jump-chip`) are 63 px tall at 390 by 844 with a 120 percent root, none under 44 px. Probe: the scratchpad file set608bc.cjs.
+- Queue for set 609, three items, each with its check (start item 1 next):
+  1. Vision y (new): each recent chip's text (`.jump-chip > span`) is not clipped at 390 by 844 with a 120 percent root (check: each span's `scrollWidth` at most its `clientWidth`).
+  2. Vision z (new): the mini-game heading (`.mg-head h2`) is one line at 320 by 568 with a 120 percent root on the nine mini-game routes (check: Range line count 1 on each).
+  3. Vision aa (new): each keno cell's text (`.kn-cell`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1 on each cell).
+- Next: item 1 of set 609 (recent chip text at 390).
