@@ -40480,3 +40480,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision rrrrr (new): at 390 by 844 with a 120 percent root, the search field (`input.game-search`) does not overlap the filter row (check: no overlap, both measured).
   3. Vision sssss (new): at 390 by 844 with a 120 percent root, the hero's `h1` does not overlap its `.hero-eyebrow` (check: no overlap, both measured).
 - Next: item 1 of set 641 (jump chips against each other at 390).
+
+
+## Six-hundred-and-forty-first set (2026-12-07): closes set 641; queues set 642 (three screenshots read by eye: dice at 320, keno at 390, mines at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 641 results (no css or js change this set): item 1 PASS: 4 `.jump-chip` measured with four recent ids at 390 by 844 with a 120 percent root, 0 overlapping pairs (Vision qqqqq). Item 2 PASS: the search field and a `.filter` pill do not overlap at the same size (Vision rrrrr). Item 3 PASS: the hero `h1` and `.hero-eyebrow` do not overlap at the same size (Vision sssss). Probe: the scratchpad file set641.cjs.
+- Lesson kept from set 634: a count or a box check can pass while a screen looks wrong, so this set reads screenshots by eye as well.
+- Queue for set 642, three items, each a screenshot read by eye and a measured check (start item 1 next):
+  1. Vision ttttt (new): a screenshot of `dice` at 320 by 568 with a 120 percent root, read by eye: no clipped text, no control outside its card (check: the screenshot is read; any finding is fixed or recorded).
+  2. Vision uuuuu (new): a screenshot of `keno` at 390 by 844 with a 120 percent root, read by eye (same check).
+  3. Vision vvvvv (new): a screenshot of `mines` at 320 by 568 with a 120 percent root, read by eye (same check).
+- Next: item 1 of set 642 (dice screenshot at 320).
