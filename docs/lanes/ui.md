@@ -40294,3 +40294,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ppp (new): on `dice` at 320 by 568, `.bet-amount` does not overflow its box (check: its `scrollWidth` is at most its `clientWidth`).
   3. Vision qqq (new): on `dice` the Paytable dialog, once opened, has `role="dialog"` and `aria-modal="true"` (check: both attributes are present on the open dialog).
 - Next: item 1 of set 623 (dice action button named at 390).
+
+
+## Six-hundred-and-twenty-third set (2026-12-07): closes set 623; queues set 624 (lobby blurbs not clipped, blackjack hand label present, mines grid has 25 cells)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 623 results (no css or js change this set): item 1 PASS: the dice action button is "Roll under" with that name at 390 by 844 with a 120 percent root (Vision ooo). Item 2 PASS: `.bet-amount` has scrollWidth 67 and clientWidth 67 at 320 by 568 (Vision ppp). Item 3: `dice` has no Paytable control, so the check could not run on it (recorded, not a pass on dice). Checked on `slots` instead: its Paytable opens a `role="dialog"` with `aria-modal="true"`, which is the shared modal builder in `js/ui.js` line 74 (Vision qqq, PASS on slots). Probe: the scratchpad files set623.cjs, set623c.cjs and set623d.cjs.
+- Queue for set 624, three items, each with its check (start item 1 next):
+  1. Vision rrr (new): no lobby tile blurb (`.tile-blurb`) is clipped at 390 by 844 with a 120 percent root (check: each blurb's `scrollHeight` is at most its `clientHeight` plus 1).
+  2. Vision sss (new): the blackjack route shows a non-empty `.hand-label` at load at 390 by 844 (check: the first `.hand-label` has text).
+  3. Vision ttt (new): the mines route has 25 `.mn-cell` cells at 390 by 844 (check: the count is 25).
+- Next: item 1 of set 624 (lobby blurbs not clipped at 390).
