@@ -40184,3 +40184,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ii (new): the first lobby tile (`.tile`) is at least 150 px tall at 390 by 844 with a 120 percent root (check: its height is 150 px or more).
   3. Vision jj (new): the keno board shows 80 cells (`.kn-cell`) at 390 by 844 (check: the count is 80, a layout regression check).
 - Next: item 1 of set 612 (level pill height at 390).
+
+
+## Six-hundred-and-twelfth set (2026-12-07): closes set 612; queues set 613 (progress card height at 390, coin pill height at 390, lobby tile count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 612 results (no css or js change this set): item 1 PASS: the progress card's level pill (`.pg-level`) is 37.4 px tall at 390 by 844 with a 120 percent root, above the 24 px minimum (Vision hh). Item 2 PASS: the first lobby tile (`.tile`) is 304 px tall at the same size, above the 150 px minimum (Vision ii). Item 3 PASS: the keno board shows 80 cells (`.kn-cell`) at 390 by 844 (Vision jj). Probe: the scratchpad file set612.cjs.
+- Queue for set 613, three items, each with its check (start item 1 next):
+  1. Vision kk (new): the progress card (`.pg-card`) is at least 150 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 150 or more).
+  2. Vision ll (new): the coin pill (`.pill.coin`) is at least 32 px tall at 390 by 844 with a 120 percent root (check: its height is 32 px or more).
+  3. Vision mm (new): the lobby shows at least six tiles (`.tile`) at 390 by 844 (check: the count is 6 or more).
+- Next: item 1 of set 613 (progress card height at 390).
