@@ -40398,3 +40398,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision tttt (new): the dice route's heading text is "Dice Roll", matching its lobby tile name, at 1280 by 800 (check: text equals the tile title).
   3. Vision uuuu (new): the keno route's action button is inside the 800 px viewport at 1280 by 800 (check: a visible button's bottom is 800 or less, for the first button with text "Keno" or "Bet" or "Play").
 - Next: item 1 of set 633 (slots images have alt at 1280).
+
+
+## Six-hundred-and-thirty-third set (2026-12-07): closes set 633; queues set 634 (lobby tile titles match their heading on three routes, keno action named, slots heading present on desktop)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 633 results (no css or js change this set): item 1 PASS: 21 visible `img` on slots at 1280 by 800, 0 without `alt` (Vision ssss). Item 2 PASS: the dice heading "Dice Roll" equals the dice lobby tile title "Dice Roll" (Vision tttt). Item 3 PASS: the keno route's "Play" button bottom is at 768 px in an 800 px viewport (Vision uuuu). Probe: the scratchpad files set633.cjs and dicetitle.cjs.
+- Queue for set 634, three items, each with its check (start item 1 next):
+  1. Vision vvvv (new): the keno heading equals the keno lobby tile title at 1280 by 800 (check: the two texts are equal).
+  2. Vision wwww (new): the slots heading (`.sr` h1) equals the slots lobby tile title at 1280 by 800 (check: the two texts are equal).
+  3. Vision xxxx (new): every lobby tile title is at most 24 characters at 1280 by 800 (check: the longest title is 24 characters or fewer).
+- Next: item 1 of set 634 (keno heading against its tile title).
