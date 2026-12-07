@@ -40334,3 +40334,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision bbbb (new): the sound button (`.sound-btn`) is at least 44 px tall and wide at 390 by 844 (check: both are 44 or more).
   3. Vision cccc (new): the coin pill and the sound button share a row at 390 by 844 (check: their top edges are within 4 px).
 - Next: item 1 of set 627 ("Your numbers" tap height at 390).
+
+
+## Six-hundred-and-twenty-seventh set (2026-12-07): closes set 627; queues set 628 (game route heading present, sound button label, coin pill height at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 627 results (no css or js change this set): item 1 PASS: "Your numbers" is 358 by 44 px at 390 by 844 with a 120 percent root (Vision aaaa). Item 2 PASS: `.sound-btn` is 44 by 44 px at the same size (Vision bbbb). Item 3 PASS: the coin pill's top is 13 px and the sound button's top is 10 px, a 3 px difference, inside the 4 px limit (Vision cccc). Probe: the scratchpad file set627.cjs.
+- Queue for set 628, three items, each with its check (start item 1 next):
+  1. Vision dddd (new): the mines route has one `h1` at load at 390 by 844 (check: the count is 1).
+  2. Vision eeee (new): the `.sound-btn` has an `aria-pressed` value at 390 by 844 (check: the attribute is "true" or "false").
+  3. Vision ffff (new): the coin pill's height is 36 px or more at 390 by 844 with a 120 percent root (check: its height is 36 or more; it measured 38 here).
+- Next: item 1 of set 628 (one h1 on mines at 390).
