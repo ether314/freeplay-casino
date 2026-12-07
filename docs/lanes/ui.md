@@ -40224,3 +40224,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision uu (new): the progress card's right edge (`.pg-card`) is at most 320 px at 320 by 568 with a 120 percent root (check: the right edge is at most the viewport width).
   3. Vision vv (new): each lobby filter pill (`.filter`) is at least 60 px wide at 320 by 568 with a 120 percent root (check: each pill's width is 60 px or more).
 - Next: item 1 of set 616 (hero without sideways scroll at 320).
+
+
+## Six-hundred-and-sixteenth set (2026-12-07): closes set 616; queues set 617 (recent row hidden when empty, search field width at 320, coin pill width at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 616 results (no css or js change this set): item 1 PASS: the lobby hero (`.hero`) has `scrollWidth` 288 and `clientWidth` 288 at 320 by 568 with a 120 percent root, so no sideways scroll (Vision tt). Item 2 PASS: the progress card's right edge is at 304 px inside the 320 px viewport (Vision uu). Item 3 PASS: the five lobby filter pills are 288, 139, 139, 139 and 139 px wide at 320 by 568 with a 120 percent root, so the narrowest is above the 60 px minimum (Vision vv). Probe: the scratchpad file set616.cjs.
+- Queue for set 617, three items, each with its check (start item 1 next):
+  1. Vision ww (new): with no recent games stored, the lobby shows no "JUMP BACK IN" row at 390 by 844 (check: `.jump` count 0 when `freeplay.recent` is an empty list).
+  2. Vision xx (new): the lobby search field (`input.game-search`) is at least 200 px wide at 320 by 568 with a 120 percent root (check: its width is 200 px or more).
+  3. Vision yy (new): the coin pill (`.pill.coin`) is at most 200 px wide at 320 by 568 with a 120 percent root (check: its width is 200 px or less).
+- Next: item 1 of set 617 (recent row hidden when empty at 390).
