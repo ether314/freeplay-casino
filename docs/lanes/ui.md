@@ -40408,3 +40408,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision wwww (new): the slots heading (`.sr` h1) equals the slots lobby tile title at 1280 by 800 (check: the two texts are equal).
   3. Vision xxxx (new): every lobby tile title is at most 24 characters at 1280 by 800 (check: the longest title is 24 characters or fewer).
 - Next: item 1 of set 634 (keno heading against its tile title).
+
+
+## Six-hundred-and-thirty-fourth set (2026-12-07): closes set 634; queues set 635 (ENTER row fit at 390 with a 120 percent root, title overflow at 320, one lobby heading after the fix)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 634 results: item 1 PASS: keno's heading "Keno" equals its tile title "Keno" at 1280 by 800 (Vision vvvv). Item 2 PASS: the slots heading "Gem Rush" equals its tile title "Gem Rush" at the same size (Vision wwww). Item 3 FAILED, the check was an invented limit: the longest tile title is 25 characters, and the limit of 24 was a guess. The measurement behind it found a real defect instead (see the fix below). Probe: the scratchpad files set634.cjs, titlelines.cjs, titleover.cjs, tileshot.cjs.
+- FIX, UI-X634-1 (`js/lobby.js`, `fitEnterPills`; shared file, ui-owned): at 390 by 844 with a 120 percent root, "Penalty Shootout", "European Roulette", "Blackjack Boost" and "All Different Boost" each ran 9 to 40 px past their title column (scrollWidth 199 to 235 against clientWidth 195), so the ENTER pill covered the end of the word (the "t" of Shootout, measured and screenshot read). The name's last two words are joined by a no-break space (the widow guard), so it cannot wrap to a second line. `fitEnterPills` now also puts ENTER on its own row (the `tile-long` class, which the narrow phone rules already use) when the title's scrollWidth is wider than its box beside the pill. After the fix, 280 tiles at 390 and 280 at 320 with a 120 percent root have 0 overflowing titles, 2 lines at most, and the Penalty Shootout tile reads clean (screenshot read: the name on one line, ENTER below). Layout audit `audit --widths 320,390 --ids dice,slots,keno`: AUDIT clean (3 game screens and the lobby), exit 0. CHANGELOG.md has an entry under the ui lane.
+- Queue for set 635, three items, each with its check (start item 1 next):
+  1. Vision yyyy (new): at 390 by 844 with a 120 percent root, no lobby title (`.tile-title`) overflows its box (check: the count with scrollWidth above clientWidth plus 1 is 0).
+  2. Vision zzzz (new): at 1280 by 800 with a 100 percent root, every lobby title is one or two lines (check: no title is taller than two lines).
+  3. Vision aaaaa (new): at 390 by 844 with a 120 percent root, every tile with ENTER beside its title has the ENTER pill's left edge at or past the title's right edge (check: the count of overlapping pairs is 0).
+- Next: item 1 of set 635 (titles fit their box at 390, after the fix).

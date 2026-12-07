@@ -462,7 +462,10 @@ export function mount(root, ctx) {
     for (const t of tiles.querySelectorAll('.tile')) {
       t.classList.remove('tile-long');
       const pl = t.querySelector('.tile-play');
+      // UI-X634-1: a name that cannot break (its last two words are joined with a no-break space) can run under ENTER beside it, e.g. "Penalty Shootout" at 390 px with a 120% root; the title is then too wide for its column, so ENTER takes its own row
+      const ti = t.querySelector('.tile-title');
       if (pl && pl.getBoundingClientRect().right > t.getBoundingClientRect().right - 8) t.classList.add('tile-long');
+      else if (pl && ti && ti.scrollWidth > ti.clientWidth + 1) t.classList.add('tile-long');
     }
   };
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => requestAnimationFrame(fitEnterPills)).observe(tiles);
