@@ -16,6 +16,7 @@ const ROLL_MS = 900;
 export function mount(root, ctx) {
   return mountTailsandEven(root, ctx, {
     pay: PAY,
+    hitLabel: `Tails, 2, 4 or 6 · ${PAY}:1`,
     title: 'Tails and Even',
     subtitle: 'Coin and die · 96% return',
     note: 'One coin and one die. Tails with a 2, 4 or 6 (3 of 12 combinations) pays 2.84 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
@@ -23,7 +24,7 @@ export function mount(root, ctx) {
 }
 
 /** Shared by Tails and Even (96%) and its player-favored variant: same coins and rule, different pay and labels. */
-export function mountTailsandEven(root, ctx, { pay, title, subtitle, note }) {
+export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLabel = `Tails and a 2, 4 or 6 · ${pay}:1`, missLabel = 'Anything else · lose' }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -108,7 +109,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note }) {
       { class: 'game tailseven' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice', style: 'gap:18px' }, coinEl, dieEl), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Tails and a 2, 4 or 6 · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: hitLabel }), h('span', { class: 'ck-pay', text: missLabel })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), playBtn)),
       h('p', { class: 'hint', text: note }),
     ),

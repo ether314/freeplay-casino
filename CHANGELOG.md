@@ -1,3 +1,186 @@
+## Art lane: the TOTAL BET coins and the SPIN face are sharper on a sideways phone at 3x
+
+On a phone held sideways at 3x (844 by 390, 896 by 414) or a 601 to 900 pixel wide window at a high screen density, the Gem Rush TOTAL BET coin stack and the SPIN and BOOST faces took pictures cut for other windows: the coin stack read as low as 38.4 dB against the original (the target is 41) and the SPIN face 37.0, and the checks that keep the pictures sharp stopped at 2.49 times the screen density, so nobody saw it. They now run to 3.99 times: 16 generated rules pick the coin pictures (the three-coin stack reads 50.7 dB at 3x where it read 40.0, 47.5 at 3.5x where it read 39.0) and the SPIN and BOOST faces are now checked, and picked, to the top of the range. Above about 3.1 times the SPIN face has no picture in the set that reads 41 dB (39.7 at the top); that limit is written down as the next item.
+
+## Art lane: the SPIN bar has no gaps at in-between screen densities on a tablet
+
+On a tablet or a desktop window 601 to 760 pixels wide, the Gem Rush SPIN bar picked its picture by the screen's density with rules that stopped at one density and started again a hundredth higher (1.09 and 1.1, 1.24 and 1.25, and five more), so a browser zoom that landed between them (a density such as 1.0995) matched none and the bar showed the small square button picture stretched across it (34.4 dB against the master, the target is 41). The rules now meet, and one more strip (1.038 to 1.049, the bar read 40.2 to 40.9) takes the next larger picture. The generator's check now fails on a gap: it found 2,088 in the old stylesheet and 0 now, and a real browser at seven densities reads every bar picture at 42 dB or better.
+
+## Art lane: the SPIN button and the logo are sharper on a phone held sideways
+
+On a phone held sideways, or a desktop window 761 to 900 pixels wide and 500 pixels tall or less (844 by 390, 896 by 414), the Gem Rush SPIN and BOOST buttons and the logo are drawn the same size as on a taller window, but their pictures were picked by rules made for other windows: in a check of 48,192 width, height and density combinations, 9,342 of the logo's pictures were a little too small or large to look as sharp as the original (as low as 32.0 dB against the master, the target is 41), and the SPIN face read as low as 33.2. A generated set of 53 rules now picks the picture for each density: the model reads 0 under 41 dB for the buttons and the logos (lowest 41.1), and a real browser at ten densities from 1.1x to 2.45x on 844 by 390, and at four other sizes, reads every one at 41 dB or better. The cost: a few of the SPIN pictures are up to 1.8 times their box (the face's copies jump from 304 to 384 and from 408 to 560 pixels wide), and the page's stylesheet grows by 12.5 KB.
+
+## Art lane: the Gem Rush reel on a sideways phone no longer relies on a pile of one-off rules
+
+On a phone held sideways, or a desktop window 601 to 900 pixels wide and under 501 pixels tall, the reel is drawn the same size as on a taller window of the same width (96 pixels across at 601 wide, 146 at 900), but its picture was chosen by 15 rules tuned one window at a time, and 241 of 2,167 reel pictures in a check at 390 pixels tall (17 widths, 8 densities) were a little too small or large to look as sharp as the original (as low as 34.3 dB against the master, the target is 41). The reel now asks for its real size at every window height from 320 up and the 15 rules are gone: the same check reads 0 of 2,169 under 41 dB (lowest 41.4), and picks outside 601 to 900 wide are unchanged. The crown's picture is still up to 1.55 times its box on a few windows (there is no crown copy between 160 and 220 pixels wide); it is sharp, only a little heavier, and the choice is written down in the art notes (item 61c).
+
+## Art lane: the Gem Rush logo is sharper in a half-width window and on a tablet
+
+The Gem Rush logo is drawn 182 to 246 pixels wide on windows 601 to 900 pixels wide (it grows with the window), but its picture was chosen by the window's height with rules made for wide desktop windows, so on a tablet or a half-screen browser window it was often a few percent too small or too large: in the check, 415 of 640 width and scaling combinations read under the 41 dB bar at a window 600 pixels tall, 198 at 850 and 28 at 1000 (as low as 32.7). The logo, and the Boost logo, now take a picture chosen for the width they are drawn at, from a table made by the same generator as the SPIN button's. In a real browser, 24 logo pictures across 12 tablet and half-window sizes read 41.8 dB or better (38.5 to 39.1 before). No picture was added, and phones, landscape phones and windows 901 pixels wide and up are unchanged.
+
+## Art lane: the SPIN button is sharper on a tablet
+
+On a tablet held upright, or a desktop window 601 to 900 pixels wide, the Gem Rush SPIN and BOOST buttons took pictures cut for phones: below 761 pixels wide the button is a long bar and showed a small square picture stretched about four times across it (34.9 to 39.8 dB against the master in the check, bar 41), and from 761 to 900 wide the picture sat a few percent over or under the button's size at most screen scalings between 1.05x and 2.5x (as low as 36). The bar now uses the bar pictures the landscape phone already had, and the 761 to 900 button gets its own table of pictures per screen scaling, made by a new generator in the same way as the desktop's. Every SPIN and BOOST picture on 24 tablet window and scaling combinations now reads 41.1 dB or better (the bar 44.1 and up), the sheen on top of them 42.7 or better. No picture was added, and windows 901 pixels wide and up, and phones, are unchanged.
+
+## Art lane: the Gem Rush reel is sharper on an upright tablet
+
+On a tablet held upright, or a desktop window 601 to 900 pixels wide and at least 501 tall, the reel's gems, bars, crown, diamond, star and seven were drawn from one picture size for every width, but the reel itself grows with the window (96 pixels across at 601 wide, 146 at 900), so about a fifth of the widths and screen densities between 1x and 3x showed a picture just a few percent bigger than its box, which looks soft (36 to 40.9 dB against the master). The reel now asks the browser for the box it will draw, with a small margin per symbol, and the browser takes the smallest picture that holds it. Measured in a real browser at 24 widths and 9 densities on both Gem Rush slots, every reel picture now reads 41.4 dB or better (272 of 1,424 read under 41 before, as low as 34.3). No picture was added, and windows 901 pixels wide and up and phones are unchanged.
+
+## Art lane: the Gem Rush coin heap on the WIN counter is sharper on a desktop window
+
+On a big win the WIN counter shows a small, medium or large heap of coins, and the browser took its picture by scaling alone (the small copy to 100 percent, the middle one to 200 percent, the large one above), not by the size the heap is drawn at, which depends on the window's height, the heap's share of the counter (20, 30 or 38 percent) and the scaling. On a desktop window 56 of the 216 combinations the new check opens read under 41 dB against the heap's master, the lowest 37.0: the gold and Boost heaps at 200 percent on a 1080 pixel high window (a 4K screen scaled to 200 percent drew the large heap at 39.9 dB), the medium Boost heap at 100 percent, and the teal heaps of a win of stars alone on every window height. 27 generated rules in `css/scene.css` now take the next picture of the same heap (or the 512 pixel master for the large heap at 237 to 249 percent) where the old pick read under 41 dB; the heap rules read a custom property, `--heap`, with the old picture ladder as its fallback. The new `tools/assets/gemrush-heap-bands.py` models and checks it and `tools/playtest/heap-bands.cjs` opens every heap state at 18 windows: every one reads 41 dB or better, and a phone or tablet window draws the same pictures as before. No picture was added.
+
+## Art lane: the big-win ribbon is sharper on a desktop window
+
+The ribbon behind the BIG WIN title is drawn stretched, 112 percent as wide as the banner and 118 percent as tall, so on a desktop window it is 320 to 1434 pixels wide and 329 to 494 tall at 100 percent scaling and larger above it. It took its 1024 pixel picture at 100 percent scaling and below, and its 1280 pixel picture above that up to 249 percent, and against the 2240 pixel picture those read 37.2 to 38.3 dB and 40.5 to 41.5 dB: soft gold edges and tails. A window 901 pixels wide and up now takes the 1280 picture from 52 to 96 percent scaling and the 2240 picture from 97 percent up (a banner fetches the 20 KB ribbon where it fetched the 6 KB one at 100 percent or the 9 KB one above, once per session). The new `tools/assets/bigwin-ribbon-bands.py` models it and writes two rules into `css/app.css`; `tools/playtest/ribbon-bands.cjs` opens five kinds of banner at 16 windows, and every ribbon reads 41 dB or better (33 of 80 were under before, the lowest 38.0). No picture was added; a phone and a tablet are unchanged.
+
+## Art lane: the Gem Rush reel no longer dips at 125 percent scaling on a 1536 by 864 window
+
+On a window 801 to 900 pixels high and 901 or more wide, at exactly 1.25 device pixels (a 1920 by 1080 screen at 125 percent scaling with the browser window at 1536 by 864, a common laptop), the crown drew from a picture that read 40.4 dB against its master, under the 41 dB bar the other densities meet. The tables that tell the browser which reel, Paytable and Gem Rush win picture to fetch (`REEL_BANDS`, `PAYTABLE_BANDS`, `WIN_BANDS` in `js/games/slots.js`, generated by `tools/assets/reel-bands.py`) left a hole of a hundred-thousandth of a density at each box edge, and 1.25x on that picture is one. The generator now closes the hole and makes each band's picture read 41 dB at the box on the far side of the edge too; its check reads every density that is a multiple of 0.01 on every window class and picture group, and none is under 41 dB. At 1.25x the crown now reads 42.3 and 41.6 dB at 146 and 147 pixels. No picture was added.
+
+## Art lane: the Gem Rush big-win crest is sharper at 105 to 149 percent scaling on a desktop
+
+On a window 472 pixels wide and up the winged crest on the BIG WIN banner is 170 pixels wide, and from 1.05 to 1.49 device pixels the page drew it from its 224 pixel picture, up to 253 pixels (37.7 dB against the master for the gold crest, 37.9 for the Boost crest; for example 39.7 dB at 125 percent scaling on a 1280 by 800 window). Fourteen narrow rules in `css/scene.css` (generated and checked by the new `tools/assets/bigwin-crest-bands.py`) now take the smallest existing picture that reads 41.5 dB or better (the 240, 256, 288 or 320 pixel copy). A browser check, `tools/playtest/crest-bands.cjs`, opens the banner at 21 window sizes and densities on both machines: 22 of 36 crests read under 41 dB before, none of 42 after (lowest 41.0). No picture file is added. Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush reel's picture-size text is 43 to 73 percent shorter
+
+The text that tells the browser which reel picture to fetch at each device density (the `sizes` attribute on every reel symbol, generated by `tools/assets/reel-bands.py`) joined its narrow density bands whenever two neighbours take the same picture, whatever their box: 638 bands became 261, and the Paytable icon's 58 became 9. Per reel image the crown's text is 20.8 KB instead of 36.5, the gems' 4.0 instead of 12.6 and the diamond's 10.3 instead of 38.5. No picture changes: the model finds no reading under 41 dB in any band, and the probe at ten window sizes (218 pictures) reads 41.1 dB or better, the Paytable icons 42.2 or better and the win glows 41.9 or better. Cross-lane change for the games lane.
+
+## Art lane: the Gem Rush win glows are sharper on the crown, the diamond and the star at some desktop zoom levels
+
+When a crown, a diamond or a star wins on Gem Rush, its glow (the halo or the burst) was drawn from a picture that read under 41 dB against its master at some device densities on a desktop window: the crown's at 122 and 126 pixels (40.8 and 39.1 dB), the diamond's at 252 to 285 pixels (39.0 to 40.9 dB) and the star's at 285 to 289 pixels (40.5 to 41 dB). A winning cell now asks for the smallest existing picture that reads 41.5 dB or better in those narrow bands (21 bands in `js/games/slots.js`, generated and checked by `tools/assets/reel-bands.py`). No picture file is added. A forced-win check, `tools/playtest/win-bands.cjs`, plays the three wins at 23 window sizes and densities: 23 of 109 pictures read under 41 dB before, none of 93 after (lowest 41.9). Cross-lane change for the games lane.
+
+## Art lane: the Gem Rush reel symbols are sharper on desktop windows up to 2.49 device pixels
+
+On a desktop window (901 pixels wide and up) at a device density from 2.0 to 2.49 (a 2x laptop with the browser zoomed in to 125 percent, or a 4K monitor at 125 percent scaling with the browser at 200 percent) the crown, the diamond and the gems on the Gem Rush reels drew a picture that read under 41 dB against the master in many narrow bands, down to 34.8 dB for the diamond (for example 39.6 dB for the diamond at 216 pixels and 40.7 dB for the crown at 215 pixels). The table in `js/games/slots.js` (generated and checked by `tools/assets/reel-bands.py`) now runs to 2.49 and has 70 more bands that take the smallest existing picture reading 41.5 dB or better (48 to 49 dB in the probe). No picture file is added. The reel's `sizes` text grows by 12 to 16 percent. Cross-lane change for the games lane.
+
+## Art lane: the star and the seven gem on the Gem Rush reels are sharper when the desktop browser is zoomed out
+
+On a desktop window (901 pixels wide and up) with the browser zoomed out to about 53 to 67 percent (a device density from 0.52 to 0.67), the star on the Gem Rush reels drew its 64 pixel picture at 62 to 63 pixels (39.4 dB against the master) and the seven gem at 40.8 dB, in one narrow band of densities for each window height. The table in `js/games/slots.js` (generated and checked by `tools/assets/reel-bands.py`) now covers both symbols with six more bands that take the 96 pixel picture there (51 dB). No picture file is added. Cross-lane change for the games lane.
+
+## Art lane: the Gem Rush Paytable icons are sharper on desktop windows and on tablets held upright at some zoom levels
+
+On a window over 480 pixels wide the icons in the Gem Rush Paytable (the crown, the diamond, the four gems, the bars and the seven gem) are 48 pixels, and at some device densities between 0.5 and 3.0 the browser picked a picture that read under 41 dB against its master, down to 35.3 dB (the diamond at 1.9 times, the crown at 1.2 times and 1.9 times, the gems at 1.9 times). A window 481 to 600 pixels wide asked for a 40 pixel icon, so at 1.5 times it stretched the 64 pixel picture to 72 pixels (34.1 dB for the crown). A generated table in `js/games/slots.js` (built and checked by `tools/assets/reel-bands.py`) now asks for the smallest existing picture that reads 41.5 dB or better, 58 narrow density bands in all, and the phone request now ends at 480 pixels wide. No picture file is added; phones draw the same pictures as before. In the sweep of 20 window sizes and densities (320 icons) the lowest reading is 42.2 dB. Cross-lane change for the games lane.
+
+## UI lane: the Tails and Even odds pills share a line at a phone width
+
+At 390 pixels the two odds pills on Tails and Even stacked one above the other. The first now reads 'Tails, 2, 4 or 6 · 2.84:1', so the pair shares one line. The 96% return and the rule text are unchanged. Tails and Even Boost is unchanged.
+
+## Art lane: the Gem Rush SPIN glint is sharper when the desktop browser is zoomed out
+
+On a desktop window (901 pixels wide and up) with the browser zoomed out to 90, 80, 75, 67 or 55 percent (a density under 1), the picture of the moving glint on the SPIN button, and in a few places the SPIN face and the five-coin TOTAL BET stack, came from a copy that read under 41 dB against its master (40.6 dB for the glint at 21 by 42 pixels at 55 percent on a 1280 by 600 window, and 40.7 at 37 by 75 at 90 percent on a 1280 by 800 window). The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now models densities from 0.5 up and has 61 more rules, each naming an existing picture that reads 41.5 dB or more at its size (48.9 and 47.4 dB in those two cases). The logos and the lobby pictures needed no rule there. No picture file is added. The stylesheet grows by 15 KB (0.5 KB compressed). Cross-lane change for the ui lane.
+
+## Art lane: the reel symbols are sharper when the desktop browser is zoomed out
+
+On a desktop window (901 pixels wide and up) with the browser zoomed out to 90, 80, 75 or 67 percent (a density under 1), the diamond and the crown on the reels came from a copy that read under 41 dB against its master at many of the zoom levels from 50 to 100 percent, down to 34.8 dB (for example 36.7 dB for the diamond at 93 by 93 pixels at 90 percent on a 1280 by 800 window, and 40.1 dB for the crown at 88 by 88 at 75 percent on a 1440 by 900 window). The reel table in `js/games/slots.js` (generated and checked by `tools/assets/reel-bands.py`) now covers 0.5x to 2.0x, with 225 more clauses, each asking for an existing picture that reads 41.5 dB or more at its size (49.3 and 44.8 dB in those two cases). No picture file is added. The table grows by 6.4 KB. Cross-lane change for the games lane.
+## UI lane: the Over Fourteen Boost odds pills share a line at a phone width
+
+At 390 pixels the two odds pills on Over Fourteen Boost stacked one above the other. The first now reads 'Total 15 or more · 1.21:1' and the second 'Under 15 · lose', so they share one line. The pay, the 102% return and the rule text are unchanged, and Over Fourteen itself reads as before.
+
+## Art lane: the five-coin TOTAL BET stack is sharper on desktop windows at the zoom levels where it read 28 to 41 dB
+
+On a desktop window (901 pixels wide and up) the five-coin stack beside TOTAL BET (shown at the two highest bets, ₿25.00 and ₿50.00) came from a copy that read under 41 dB against its master at many of the zoom levels from 1.0 to 2.49 on windows up to 900 pixels high, down to 28.7 dB (for example 32.9 dB at 28 by 28 pixels on a 1600 by 800 window at 135 percent, and 34.4 dB at 27 by 27 on a 1440 by 850 window at 115 percent). The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now has 110 more rules for the five-coin stack, each naming an existing picture that reads 41.5 dB or more at its size (44.1 and 43.2 dB in those two cases). The one-coin stack reads 45 dB or better at every size, so it needs no rule and is only checked. No picture file is added. The stylesheet grows by 35 KB (1 KB compressed). Cross-lane change for the ui lane.
+
+## Art lane: the TOTAL BET coin stack is sharper on desktop windows at the zoom levels where it read 33 to 41 dB
+
+On a desktop window (901 pixels wide and up) the three-coin stack beside TOTAL BET came from a copy that read under 41 dB against its master at many of the zoom levels from 1.0 to 2.49 on windows up to 800 pixels high, down to 32.3 dB (for example 35.2 dB at 28 by 28 pixels on a 1600 by 800 window at 135 percent, and 36.0 dB at 27 by 27 on a 1600 by 740 window at 140 percent). The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now has 103 more rules for the coin, each naming an existing picture that reads 41.5 dB or more at its size (60.5 and 60.9 dB in those two cases), and each is drawn at 0.97 to 1.04 times its own width. No picture file is added. The stylesheet grows by 31 KB (0.9 KB compressed). Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush SPIN and BOOST glints (the white sweep over the button) are sharper on desktop windows up to 2.49 device pixels
+
+On a desktop window (901 pixels wide and up) the picture of the moving glint on the SPIN and Boost buttons came from a copy that read under 41 dB against its master at many of the zoom levels from 1.0 to 2.49, down to 35.6 dB for SPIN and 38.7 for Boost (for example 39.4 dB at 47 by 96 pixels for SPIN on a 1600 by 700 window at 125 percent, and 40.0 dB for Boost at 56 by 114 on a 1440 by 900 window at 120 percent). The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now has 327 more rules for the two glints on every desktop height class, each naming an existing picture that reads 41.5 dB or more at its size (46.9 and 47.0 dB in those two cases; the lowest of ten more glints on five other windows reads 42.0). No picture file is added. The stylesheet grows by 94 KB (2.6 KB compressed). Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush SPIN and BOOST buttons and the logo are sharper on desktop windows up to 800 pixels high and up to 2.49 device pixels
+
+On a window up to 800 pixels high (1366 by 768, 1280 by 720, 1280 by 800) the picture on the SPIN and Boost buttons came from a copy that read under 41 dB against its master at many of the zoom levels from 1.0 to 2.49, down to 37.1 dB (for example 40.8 dB at 145 by 78 pixels on a 1366 by 768 window at 150 percent, and 39.9 at 169 by 91 at 1.75), and the same on windows up to 900 and over 900 pixels high between 2.0 and 2.49. The block of narrow rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now has 175 rules for the buttons and the Gem Rush logos on every desktop height class, each naming an existing picture that reads 41.5 dB or more at its size (41.8 to 42.3 in the probe). An earlier version left exactly 150 percent on the old picture; that is fixed. No picture file is added. Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush tile crest in the lobby is sharper at 1.0 to 1.24 and 1.4 to 3.5 device pixels
+
+The small crest on the Gem Rush and Gem Rush Boost tiles in the lobby came from a copy that read under 41 dB against its master at a quarter of the window widths and zoom levels from 1.0 to 3.5, down to 34.7 dB (for example 38.1 dB at 79 pixels on a 1280 pixel window at 1.05, and 39.1 at 83 pixels at 1.1, the zoom of a browser at 110 percent). 67 narrow rules in `css/scene.css` (generated and checked by `tools/assets/crest-bands.py`) now name an existing crest picture that reads 41.5 dB or more at each of those sizes (43.4 to 50.2 in the probe). No picture file is added. Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush gold bars are sharper on desktop windows at a few zoom levels
+
+The gold-bar picture on the Gem Rush reels read 40.0 to 40.9 dB against its master at about two percent of the zoom levels from 1.0 to 2.0 on desktop windows up to 740 and from 801 to 900 pixels high (for example 40.3 dB at 127 pixels on a 1280 by 720 window at 1.33). The bars now use the same narrow zoom rules as the four gems, which pick an existing larger copy there (46.2 to 69.1 dB). No picture file is added. Cross-lane change for the games lane.
+
+## Art lane: the Gem Rush logo is sharper on desktop windows up to 900 pixels high at 1.2 to 2.0 device pixels
+
+On a window up to 900 pixels high (1366 by 768, 1440 by 900, 1536 by 864) the Gem Rush logo above the reels, and the Boost logo, came from a picture that read under 41 dB against its master at about a fifth of the zoom levels from 1.0 to 2.0, down to 34.8 dB (for example 37.9 dB at 345 by 86 pixels on a 1440 by 900 window at 1.75, and 36.6 dB at 368 by 92 at 1.87). 37 narrow density rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`, together with the SPIN and BOOST rules) now name an existing picture that reads 41.5 dB or more at each of those sizes (42.4 to 43.0 in the probe). No picture file is added, and the sizes that already read 41 dB or more are unchanged. Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush SPIN and BOOST buttons are sharper on desktop windows 801 pixels high and up at 1.0 to 2.0 device pixels
+
+On a window 801 to 900 pixels high (1440 by 900, 1536 by 864) or 901 and higher (1920 by 1080), the picture on the SPIN and Boost buttons came from a copy that read under 41 dB against its master at half of the zoom levels from 1.0 to 2.0, down to 34.6 dB (for example 38.0 dB for the SPIN button at 150 by 80 pixels on a 1080p window at 1.09, and 37.5 dB for the Boost button at 155 by 83 at 1.4). 27 narrow density rules in `css/scene.css` (generated and checked by `tools/assets/face-bands.py`) now name an existing picture file that reads 41.5 dB or more at each of those sizes (41.7 to 43.9 in the probe). No picture file is added, and the sizes that already read 41 dB or more are unchanged. Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush reel pictures are sharper on windows 901 pixels high and up, and from 1.5 to 2.0 device pixels
+
+The reel density bands of the last entry now cover every desktop window class (up to 740, 741 to 800, 801 to 900 and 901 pixels high and up) from 1.0 to 2.0 device pixels. Without them the crown, the gems and the diamond drew a copy a little bigger than their cell at 5,000 to 36,000 of every 100,000 zoom levels, reading 36 to 40.9 dB against the master (for example the crown at 145 pixels on a 1280 by 720 window at 1.52 read 37.4, the diamond at 223 pixels on a 1080p window at 1.52 read 37.3, the emerald at 159 pixels at 1.09 read 38.4); they now read 41 to 50 dB, and a check of 523 reel pictures at 96 random window and zoom pairs found none under 41.2 dB. No picture file is added. Cross-lane change for the games lane.
+
+## Art lane: the Gem Rush reel pictures are sharper on desktop windows 501 to 900 pixels high at 1.0 to 1.49 device pixels
+
+On a laptop or desktop window the crown, the gems and the diamond on the reels were drawn from a picture file a little bigger than their cell (0 to 4 percent), which reads 36 to 40 dB against the master, under the 39 dB bar: for the crown, between a quarter and a half of the zoom levels from 1.0 to 1.49 (for example 37.2 dB at 127 pixels on a 1280 by 720 window at 1.33, 38.2 at 141 pixels and 37.4 at 145 pixels on a 1440 by 900 window at 1.2 and 1.24, and the diamond 37.7 and 36.1 at 141 and 142 pixels on a 1400 by 761 window). A table of narrow density bands in `js/games/slots.js` (generated and checked by `tools/assets/reel-bands.py`) now asks for the next copy up at exactly those zoom levels, which reads 41 to 52 dB (42.1 for the crown at 127 pixels, 41.8 at 141, 42.2 at 145, 47 for the diamond). No picture file is added or changed, and nothing outside a band moves. Cross-lane change for the games lane.
+
+## Art lane: the Gem Rush SPIN and BOOST buttons are sharper on 1280 to 1400 by 761 to 800 pixel screens at 1.37 to 1.49 device pixels
+
+The picture on the SPIN button and the Boost SPIN button drew its 128 pixel copy stretched by 4 to 12 percent there (133 by 71 up to 144 by 77 pixels), and read 38.9 to 41.0 dB against its master on the Boost button (for example 38.9 at 144 by 77 on a 1400 by 761 screen at 1.4869). Both now take the 144 pixel copy that 1280 wide screens already loaded, which reads 43 dB or better at every size from 132 by 71 to 144 by 77 (65.3 at 144 by 77). One rule in `css/scene.css`, no new files; the exact copies on 1280 by 800 still win. Cross-lane change for the ui lane.
+
+## Art lane: the Gem Rush spin and boost sheens are sharper on 1280 to 1400 by 761 to 800 pixel screens at 1.12 to 1.49 device pixels
+
+The shine that sweeps across the SPIN button drew its 48 pixel copy at 46 by 93 up to 61 by 123 pixels, and read 36.0 to 40.7 dB against its master at many steps (on a 1280 by 800 or a 1400 by 761 screen as much as on the 1366 by 768 one fixed earlier). Twenty-one density bands now draw a copy cut for the box: 13 for the spin sheen, 8 for the boost sheen, two new lossless copies of under 900 bytes and the rest already made. Every size reads 41 dB or better in a model of the stylesheet over seven window sizes, and 57 to 99 dB at every band edge in the browser; the exact copies that 1280 by 800 already had still win there.
+
+## Art lane: the Gem Rush TOTAL BET coin stack is sharper on a 1366 by 768 screen at 1.17 to 1.49 device pixels
+
+The three-coin stack there drew its 24 pixel copy at 25 to 31 pixels between the narrow bands that already had their own copies, and read 32.3 to 40.5 dB against its master (for example 36.0 at 27 pixels and 32.8 at 30). Seven bands now draw the copy cut for each size, one new lossless 30 pixel copy of 1.4 KB and six that existed, and every size reads 60.3 to 61.7 dB. The same bands apply on any 1280 to 1400 pixel wide screen that is 761 to 800 pixels tall, and on the Boost game.
+
+## Art lane: the Gem Rush spin sheen is sharper on a 1366 by 768 screen at 1.215 to 1.49 device pixels
+
+The spin sheen there drew its 48 pixel copy at 49 by 101 up to 61 by 123 pixels, and read 36.0 to 40.3 dB against its master in 27 of 39 box steps (the same on the Gem Rush slots and the 3D game). Eleven density bands now draw a copy cut for the box instead: six new lossless copies of 410 to 472 bytes and five that already existed. Each band's copy is at most one pixel off the drawn height, and every box in a band reads 63 dB or better (the edge sweep of 26 views reads 63 to 99 dB inside the bands and 42.2 to 44.0 on the two steps that keep the old copy). The Boost sheen is not changed.
+
+## Art lane: the Gem Rush sheens are sharper on a 1280 by 800 screen at 1.205 to 1.241 device pixels
+
+The spin and boost sheens there drew 48 pixel copies at 49 by 100, 50 by 101, 50 by 102 and 50 by 103 pixels, and read 36 to 40.6 dB against their master. The spin sheen also read 39.8 dB at 49 by 101 between 1.2151 and 1.2165. Copies cut for those boxes now draw each of those steps, and every one reads 62 dB or more. The layout is unchanged.
+
+## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen at 1.41 to 1.50 device pixels
+
+On the 30 and 31 pixel steps the gem BET coin drew a 24 pixel copy, which read 30.4 to 31.0 dB against its master. Exact copies now draw both steps, and each reads 60 dB or more. The layout is unchanged.
+
+## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen at 1.36 to 1.41 device pixels
+
+On the 29 pixel step the gem BET coin drew a 24 pixel copy, which read 31.8 dB against its master. The exact 29 pixel copy now draws from 1.3603 to 1.4080 device pixels at 60 dB, and the 28 pixel copy reaches 1.3602. The layout is unchanged.
+
+## Art lane: the Gem Rush TOTAL BET stack is sharper on a 1280 by 800 screen at 1.17 to 1.22 device pixels
+
+The slots TOTAL BET stack there drew a 24 pixel copy at 25 and 26 pixels, which read 36.7 to 40.5 dB against its master. Exact copies now draw both steps, and each reads 60 dB or more. The layout is unchanged.
+
+## Art lane: the Gem Rush TOTAL BET coin is sharper on a 1366 by 768 screen from 1.17 to 1.36 device pixels
+
+The gem BET coin there drew a 24 pixel copy at 25 to 28 pixels, which read 32.9 to 37.9 dB against its master. Each step now has its own exact copy, and every step reads 59 to 60 dB. The layout is unchanged.
+
+## Art lane: the Gem Rush sheens are sharper on a 1366 by 768 screen at 1.2 and 1.21 device pixels
+
+The spin sheen and the boost sheen there are 49 pixels wide, and their copies read 39.0 to 40.8 dB against their master. Exact copies now draw the spin sheen at 99.0 dB and the boost sheen at 70.8 dB at 1.2x. The layout is unchanged.
+
+## Art lane: the Gem Rush reel crown is sharper on a 1280 by 720 screen at 1.21 and 1.22 device pixels
+
+The crown there is 115 and 116 pixels, and the copies drawn read 36.7 and 37.3 dB against its master. Exact copies now draw each size (65.5 dB). The layout is unchanged.
+
+## Art lane: the BOOST sheen is sharper on 1280 by 720 and 1280 by 744 screens at 1.21 to 1.24 device pixels
+
+The BOOST sheen's box there is 46 to 50 pixels wide, and its copies read 38 to 41 dB against its master. Exact copies now draw each box (58 to 74 dB). The layout is unchanged.
+
+## Art lane: the SPIN sheen is sharper on 1280 by 720 and 1280 by 744 screens at 1.21 to 1.24 device pixels
+
+The SPIN sheen's box there is 46 to 50 pixels wide, and its copies read 36 to 40 dB against its master. Exact copies now draw each box (99.0 dB). The layout is unchanged.
+
+## Art lane: the BOOST sheen is sharper on a 1366 by 768 screen at 1.375 device pixels
+
+The BOOST sheen there is 56 by 114 pixels, and its copy read 39.9 dB against its master. An exact copy now draws it (60.8 dB). The layout is unchanged.
+
+## Art lane: the Gem Rush TOTAL BET coin stack is sharper on a 1280 by 744 screen at 1.19 to 1.25 device pixels
+
+The coin stack drew 25 pixels at 1.19 and 26 pixels at 1.22 to 1.25 there (40.5 and 36.7 dB against its master). Exact copies now draw each size (60.3 and 60.8 dB). The layout is unchanged.
+
+## Art lane: the TOTAL BET coin is sharper on a 1366 by 768 screen at 1.25 and on a 1440 by 900 screen at 1.19 to 1.25
+
+The Gem Rush TOTAL BET coin drew its 24 copy at 26 pixels on the first screen and 28 to 30 pixels on the second (31 to 36 dB against its master). Exact copies now draw each size (60 to 61 dB). Slots keep their own coin. The layout is unchanged.
+
 ## UI lane: the player level line stays inside the progress card at 320 px
 
 With the text size at 120 percent on a 320 px phone, "Level 1 · Newcomer" ran past the edge of its row and 4 px past the card. The label now wraps inside the row when it does not fit, and stays on one line where it does. The layout audit at 320 and 390 px is clean and the smoke test on dice, slots and arcade passes.
@@ -180,6 +363,50 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
+## Art lane: the Gem Rush logo is sharper on 1366 by 768 and 1280 by 720 screens at 1.16x to 1.19x
+
+The Boost logo drew its 224 copy at 1.19 device pixels on a 1366 by 768 screen, reading 40.7 dB against its master, under the 41 dB target (the normal logo read 41.1). It now draws a 256 copy at those densities that reads 44.6 to 47.4 dB. The layout is unchanged.
+
+## Art lane: the Gem Rush reel crown is sharp on a 1280 by 720 screen at 1.16 device pixels
+
+The crown drew its 114 pixel copy resampled to 111 pixels there, which read 38.5 dB against its master, under the 39 dB bar. It now draws an exact 111 pixel copy, which reads 65.4 dB. A window that draws the crown at 110 pixels gets an exact 110 copy (65.2 dB), so the 111 copy is not resampled there. The layout is unchanged.
+
+## Art lane: the Gem Rush reel background and light bar download at about their drawn size on landscape windows and 1366 by 768 screens
+
+The reel's velvet background and its light bar drew 1024 pixel copies at 1.5 to 2 times their size on landscape windows 601 to 760 px wide at 1 to 1.19 device pixels, and on desktops 901 to 1440 px wide at 1.05 to 1.19. They now draw 512, 640 or 768 pixel copies by window width, which read 41 to 46 dB at their size. The layout is unchanged.
+
+## Art lane: the Gem Rush logo downloads at about its drawn size on landscape windows at 1x to 1.19x
+
+On landscape windows 601 to 760 px wide at 1 to 1.19 device pixels, the logo drew its 512 pixel copy at 2 to 2.7 times its size, so most of that download was never seen. It now draws a 256, 288 or 340 pixel copy by window width and density, which reads 42 to 49 dB at its size. The layout is unchanged.
+
+## Art lane: the TOTAL BET coin stack downloads at its drawn size on landscape phones at 1x to 1.09x
+
+On landscape windows 601 to 760 px wide at 1.05 device pixels, the TOTAL BET three-coin stack drew its 48 pixel copy at 1.5 times its size. It now draws the 32 pixel copy, which is the copy the same stack uses at 1x. The copy reads 44 dB at 31 pixels, above the 41 dB target, and the layout is unchanged.
+
+## Art lane: the TOTAL BET coin stack is sharp on landscape phones at 2.5x to 2.99x
+
+On landscape phones and small windows 601 to 760 px wide at 2.5 to 2.99 device pixels, the TOTAL BET three-coin stack drew its 80 pixel copy at 74 to 89 pixels. It read 40.0 to 41.4 dB against its master, under the 41 dB target. It now draws a 96 pixel copy there, which reads 50.7 to 53.5 dB. The layout is unchanged.
+
+## Art lane: the TOTAL BET coin stack and the SPIN sheen download at their drawn size on 1280 by 800 windows
+
+On a 1280 by 800 window at 1x the stage zooms to 70%, so the 32 pixel coin stack drew at 21 pixels and the 64 pixel sheen at 41 by 83. Each downloaded about 1.5 times what it drew. They now use 24 and 48 pixel copies there, which read 43 to 45 dB against their masters. The layout is unchanged.
+
+## Art lane: the Gem Rush reels download at about their drawn size on sideways phones at 2.5x
+
+On sideways phones 601 to 700 px wide at 2.5 device pixels, the reel symbols drew their 384 pixel copies at 1.6 times their size. They now draw 288 pixel copies there, which read 42 to 51 dB against their masters. The layout is unchanged.
+
+## Art lane: the Gem Rush logo downloads at about its drawn size on landscape phones at 2.5x to 3.49x
+
+On landscape phones at 2.5 to 3.49 device pixels, the logo drew its 896 pixel copy at 1.6 to 2 times its size, so most of that download was never seen. It now draws 640 and 780 pixel copies, which are smaller (52 to 85 KB) and read 42 to 54 dB against the master. The layout is unchanged.
+
+## Art lane: the TOTAL BET coin stack is sharp on landscape phones at 3x to 3.99x
+
+On landscape phones at 3 to 3.99 device pixels, the TOTAL BET three-coin stack drew its 80 copy stretched 1.1 to 1.5 times. It read 38.4 to 39.0 dB against its master, under the 41 dB target. It now draws a 128 pixel copy that reads 54 to 57 dB. The layout is unchanged.
+
+## Art lane: the SPIN bar is sharp on landscape phones at 3.5x to 3.99x
+
+On landscape phones at 3.5 to 3.99 device pixels, the SPIN bar drew its 560 copy stretched 3.1 to 4.5 times. It now draws a 2400 by 250 pixel copy that reads 47.4 to 49.8 dB against its master, above the 41 dB target. The layout is unchanged.
 
 ## Art lane: the SPIN bar is sharp on landscape phones at 1.05x to 1.09x
 
