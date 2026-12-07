@@ -40284,3 +40284,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision mmm (new): the "Your numbers" button does not overflow at 320 by 568 with a 120 percent root (check: its `scrollWidth` is at most its `clientWidth`).
   3. Vision nnn (new): every `img` on the lobby has an `alt` attribute at 390 by 844 (check: the count without `alt` is 0).
 - Next: item 1 of set 622 (icon buttons named at 390).
+
+
+## Six-hundred-and-twenty-second set (2026-12-07): closes set 622; queues set 623 (game action buttons named, bet amount fits at 320, Paytable dialog marked modal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 622 results (no css or js change this set): item 1 PASS: the lobby has 3 visible `.icon-btn` and 0 with no accessible name at 390 by 844 with a 120 percent root (Vision lll). Item 2 PASS: the "Your numbers" button has scrollWidth 286 and clientWidth 286 at 320 by 568 with a 120 percent root, so it does not overflow (Vision mmm). Item 3 PASS: the lobby has 1 `img`, and it has an `alt` (Vision nnn). Probe: the scratchpad file set622.cjs.
+- Queue for set 623, three items, each with its check (start item 1 next). These move to game routes, where the surface is larger:
+  1. Vision ooo (new): on `dice` at 390 by 844, the main action button has an accessible name (aria-label, title or text) (check: the button found by `button` text or class is named; the name is not empty).
+  2. Vision ppp (new): on `dice` at 320 by 568, `.bet-amount` does not overflow its box (check: its `scrollWidth` is at most its `clientWidth`).
+  3. Vision qqq (new): on `dice` the Paytable dialog, once opened, has `role="dialog"` and `aria-modal="true"` (check: both attributes are present on the open dialog).
+- Next: item 1 of set 623 (dice action button named at 390).
