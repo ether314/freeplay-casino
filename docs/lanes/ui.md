@@ -40274,3 +40274,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision jjj (new): the coin pill (`.pill.coin`) right edge is inside a 320 px viewport at 320 by 568 with a 120 percent root (check: `getBoundingClientRect().right` is 320 or less).
   3. Vision kkk (new): every button in `.topbar` has an `aria-label` or a `title` at 390 by 844 (check: count of unlabelled buttons is 0).
 - Next: item 1 of set 621 (search placeholder at 390).
+
+
+## Six-hundred-and-twenty-first set (2026-12-07): closes set 621; queues set 622 (icon buttons all named, numbers button fits at 320, every image has alt)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 621 results (no css or js change this set): item 1 PASS: the search field's placeholder is "Search 280 games" at 390 by 844 with a 120 percent root (Vision iii). Item 2 PASS: the coin pill's right edge is at 304 px in a 320 px viewport at 320 by 568 with a 120 percent root (Vision jjj). Item 3 PASS, with the check corrected: the first probe counted only `aria-label` or `title`, which flagged "Your numbers" (its visible text names it, so it has an accessible name). The corrected check counts a button as named when it has an `aria-label`, a `title` or visible text. The top bar has three buttons: Sound (labelled), Music, effects and volume (labelled), and Your numbers (text): 0 unnamed (Vision kkk). Probe: the scratchpad file set621.cjs and item3.cjs.
+- Queue for set 622, three items, each with its check (start item 1 next):
+  1. Vision lll (new): every visible `.icon-btn` on the lobby has an accessible name (aria-label, title or text) at 390 by 844 (check: the count with none is 0).
+  2. Vision mmm (new): the "Your numbers" button does not overflow at 320 by 568 with a 120 percent root (check: its `scrollWidth` is at most its `clientWidth`).
+  3. Vision nnn (new): every `img` on the lobby has an `alt` attribute at 390 by 844 (check: the count without `alt` is 0).
+- Next: item 1 of set 622 (icon buttons named at 390).
