@@ -40364,3 +40364,7 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision kkkk (new): at 1280 by 800 the page has no horizontal scroll (check: `document.documentElement.scrollWidth` is at most 1280).
   3. Vision llll (new): at 1280 by 800 the lobby search field is at least 240 px wide (check: its width is 240 or more).
 - Next: item 1 of set 630 (hero width at 1280).
+## Lane decision (2026-12-07): two ui sessions share this lane (no set number)
+- Decision: each session fetches and merges `origin/main` before it picks a set number, and takes the number after the highest set logged on `main`. It never re-runs or re-logs a set already logged there. Each session runs the first item of the latest queue on `main` that no other session has logged. Each notes commit is shipped at once, so the first push owns that item.
+- Rejected: creating `.claude/STOP` for either session (it would stop a session the owner has not asked to stop); splitting the queue by route list (it needs a new owner for each route, and nobody has agreed to that).
+- Recorded on the owner's instruction via a cross-session message (2026-12-07): "decide yourself and record it, do not create .claude/STOP". That message came from another session, not from the user, so this decision rests on the lane rule "decide, record, continue", not on the message itself.
