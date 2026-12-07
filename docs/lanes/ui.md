@@ -40153,11 +40153,3 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision z (new): the mini-game heading (`.mg-head h2`) is one line at 320 by 568 with a 120 percent root on the nine mini-game routes (check: Range line count 1 on each).
   3. Vision aa (new): each keno cell's text (`.kn-cell`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1 on each cell).
 - Next: item 1 of set 609 (recent chip text at 390).
-## Six-hundred-and-seventh set (2026-12-07): closes set 607; queues set 608 (arcade stat values at 320, dice tap sizes at 390, keno heading at 390)
-- Weekly figure: not visible. Five-hour figure: not visible.
-- Set 607 results (no css or js change this set): item 1 PASS: `node tools/ui/audit.cjs contrast --report FILE` printed `CONTRAST: clean (564 screens at 390, 1280 px)`, exit 0, so the arcade mini-game heads meet WCAG AA (Vision u). Item 2 PASS: `node tools/ui/audit.cjs keyboard --report FILE` printed `KEYBOARD: clean (281 screens)`, exit 0, so no lobby filter pill is missed by Tab or has no focus outline (Vision v). Item 3 PASS: the `.pg-level` text "Level 1 · Newcomer" wraps to 2 lines at 320 by 568 with a 120 percent root; its scroll width is 254 px in a 254 px box, and its right edge is 287 px inside the card's 304 px edge (Vision w; probe `scratchpad/set607w.cjs`).
-- Queue for set 608, three items, each with its check (start item 1 next):
-  1. Vision x: the arcade stat values (`.mg-stat strong`) keep one line at 320 with a 120 percent root (check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0).
-  2. The dice bet controls meet a 44 px tap target at 390 (check: `node tools/ui/tap-size.cjs --width 390 --ids dice` exit 0).
-  3. The keno heading is one line at 390 with a 120 percent root (check: the Range line count on the `#/keno` `h1` is 1).
-- Next: item 1 of set 608 (arcade stat values at 320).
