@@ -40631,3 +40631,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision kkkkkkk (new): at 320 by 568 with a 120 percent root, the search field's focus outline is visible (check: `outline-style` is not `none`).
   3. Vision lllllll (new): at 320 by 568 with a 120 percent root, the hero heading `h1` is no taller than 120 px (check: its height is 120 or less).
 - Next: item 1 of set 656 (Jump text at 320).
+
+
+## Six-hundred-and-fifty-sixth set (2026-12-07): closes set 656; queues set 657 (the game screens' title at 320 with a 120 percent root, the Paytable title against the close control at 390, the lobby tile count at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 656 results (no css or js change this set): item 1 PASS: "Jump to the games" at 320 by 568 with a 120 percent root is not clipped (scrollWidth 216, clientWidth 216) (Vision jjjjjjj). Item 2 PASS: the search field's focus outline is `solid 2px` at the same size (Vision kkkkkkk). Item 3 PASS: the hero `h1` is 59 px tall at 320 by 568 with a 120 percent root, under the 120 px line (Vision lllllll). Probe: the scratchpad file set656.cjs.
+- Queue for set 657, three items, each measured with the result recorded (start item 1 next):
+  1. Vision mmmmmmm (new): at 320 by 568 with a 120 percent root, the dice route's `h1` is not clipped (check: `scrollWidth` at most `clientWidth` plus 1).
+  2. Vision nnnnnnn (new): at 390 by 844 with a 120 percent root, on slots, the Paytable's title is above its close control (check: the title's bottom is at or above the close control's top, both measured).
+  3. Vision ooooooo (new): at 1280 by 800 with a 100 percent root, the lobby shows 280 tiles and the count text in the filter pill "All games" reads 280 (check: both are 280).
+- Next: item 1 of set 657 (dice heading clipping at 320).
