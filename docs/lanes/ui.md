@@ -40621,3 +40621,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision hhhhhhh (new): at 390 by 844 with a 100 percent root, the "Jump to the games" text is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1).
   3. Vision iiiiiii (new): at 390 by 844 with a 100 percent root, focusing the search field gives it a visible outline (check: its computed `outline-style` is not `none`, or its `box-shadow` is not `none`, after `focus()`).
 - Next: item 1 of set 655 (hero heading on the first screen).
+
+
+## Six-hundred-and-fifty-fifth set (2026-12-07): closes set 655; queues set 656 (the Jump text's width at 320, the search focus outline at 320, the hero heading's size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 655 results (no css or js change this set): item 1 PASS: "Welcome to the House" is at y 202 to 265 at 390 by 844 with a 100 percent root, on the first screen (Vision ggggggg). Item 2 PASS: the "Jump to the games" control is not clipped (scrollWidth 186, clientWidth 186) (Vision hhhhhhh). Item 3 PASS: focusing the search field gives a 2 px solid outline (Vision iiiiiii). Probe: the scratchpad file set655.cjs.
+- Queue for set 656, three items, each measured with the result recorded (start item 1 next):
+  1. Vision jjjjjjj (new): at 320 by 568 with a 120 percent root, the "Jump to the games" control is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1).
+  2. Vision kkkkkkk (new): at 320 by 568 with a 120 percent root, the search field's focus outline is visible (check: `outline-style` is not `none`).
+  3. Vision lllllll (new): at 320 by 568 with a 120 percent root, the hero heading `h1` is no taller than 120 px (check: its height is 120 or less).
+- Next: item 1 of set 656 (Jump text at 320).
