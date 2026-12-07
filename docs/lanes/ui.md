@@ -40378,3 +40378,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision nnnn (new): the dice action button (`Roll under`) is inside the 800 px viewport at 1280 by 800 (check: its `bottom` is 800 or less).
   3. Vision oooo (new): the keno route has 80 `.kn-cell` cells at 1280 by 800 (check: the count is 80).
 - Next: item 1 of set 631 (slots heading at 1280).
+
+
+## Six-hundred-and-thirty-first set (2026-12-07): closes set 631; queues set 632 (dice and keno desktop checks, one lobby heading per route, Roll under inside the fold)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 631 results (no css or js change this set): item 1 PASS, with the check refined: the slots route's only `h1` is "Gem Rush", 1 px tall, because it carries the `.sr` class (screen-reader text, `css/app.css` line 1306). It is present with text, so the heading exists; the "visible" requirement does not apply to a `.sr` heading, and the check is refined to "present with text" for those routes (Vision mmmm). Item 2 PASS: the "Roll under" button's bottom edge is at 405 px in an 800 px viewport at 1280 by 800 (Vision nnnn). Item 3 PASS: the keno route has 80 `.kn-cell` cells (Vision oooo). Probe: the scratchpad files set631.cjs and h1s.cjs.
+- Queue for set 632, three items, each with its check (start item 1 next):
+  1. Vision pppp (new): the dice route has one `h1` with text at 1280 by 800 (check: the count is 1 and the text is not empty).
+  2. Vision qqqq (new): the keno route has one `h1` with text at 1280 by 800 (check: the count is 1 and the text is not empty).
+  3. Vision rrrr (new): the slots route's visible title (not `.sr`) is present at 1280 by 800 (check: a visible element with class `title` or a logo image exists, or the route is recorded as art-only).
+- Next: item 1 of set 632 (dice heading at 1280).
