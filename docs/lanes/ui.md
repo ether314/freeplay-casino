@@ -40354,3 +40354,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision hhhh (new): at 1280 by 800 the coin pill's right edge is inside the viewport (check: `right` is 1280 or less).
   3. Vision iiii (new): at 1280 by 800 the lobby `h1` has a height above 0 (check: its height is more than 0).
 - Next: item 1 of set 629 (desktop tile grid at 1280).
+
+
+## Six-hundred-and-twenty-ninth set (2026-12-07): closes set 629; queues set 630 (desktop tile grid has three columns, balance pill inside 1280 px, lobby heading visible at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 629 results (no css or js change this set): item 1 PASS: at 1280 by 800 the first row holds 3 tiles in 3 columns (Vision gggg). Item 2 PASS: the coin pill's right edge is at 768 px (Vision hhhh). Item 3 PASS: the lobby `h1` is 97 px tall (Vision iiii). Probe: the scratchpad file set629.cjs.
+- Queue for set 630, three items, each with its check (start item 1 next):
+  1. Vision jjjj (new): at 1280 by 800 the lobby hero (`.hero`) is no wider than 1280 px and no narrower than 600 px (check: its width is between 600 and 1280).
+  2. Vision kkkk (new): at 1280 by 800 the page has no horizontal scroll (check: `document.documentElement.scrollWidth` is at most 1280).
+  3. Vision llll (new): at 1280 by 800 the lobby search field is at least 240 px wide (check: its width is 240 or more).
+- Next: item 1 of set 630 (hero width at 1280).
