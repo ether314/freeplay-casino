@@ -40388,3 +40388,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision qqqq (new): the keno route has one `h1` with text at 1280 by 800 (check: the count is 1 and the text is not empty).
   3. Vision rrrr (new): the slots route's visible title (not `.sr`) is present at 1280 by 800 (check: a visible element with class `title` or a logo image exists, or the route is recorded as art-only).
 - Next: item 1 of set 632 (dice heading at 1280).
+
+
+## Six-hundred-and-thirty-second set (2026-12-07): closes set 632; queues set 633 (slots logo has alt text, dice and keno heading text, keno action in view at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 632 results (no css or js change this set): item 1 PASS: dice has one `h1`, "Dice Roll", at 1280 by 800 (Vision pppp). Item 2 PASS: keno has one `h1`, "Keno", at the same size (Vision qqqq). Item 3 PASS: the slots route shows 22 visible title-like elements (a logo and images among them), so a visible title is present (Vision rrrr). Probe: the scratchpad file set632.cjs.
+- Queue for set 633, three items, each with its check (start item 1 next):
+  1. Vision ssss (new): the slots route's visible logo image has an `alt` attribute at 1280 by 800 (check: every visible `img` on the slots route has `alt`).
+  2. Vision tttt (new): the dice route's heading text is "Dice Roll", matching its lobby tile name, at 1280 by 800 (check: text equals the tile title).
+  3. Vision uuuu (new): the keno route's action button is inside the 800 px viewport at 1280 by 800 (check: a visible button's bottom is 800 or less, for the first button with text "Keno" or "Bet" or "Play").
+- Next: item 1 of set 633 (slots images have alt at 1280).
