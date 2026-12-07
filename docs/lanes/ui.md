@@ -40092,3 +40092,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision k: the blackjack action buttons are each at least 44 px tall at 320 (check: `node tools/ui/tap-size.cjs --width 320 --ids blackjack` exit 0).
   3. Vision l (new): each of the first six lobby tile blurbs (`.tile-blurb`) ends inside its tile at 320 by 568 with a 120 percent root (check: the blurb's bottom edge is at most the tile's bottom edge).
 - Next: item 1 of set 604 (arcade back link tap height at 320).
+
+## Six-hundred-and-fourth set (2026-12-07): closes set 604; queues set 605 (lobby titles inside their tiles, filter row without sideways scroll, top bar without overflow)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 604 results (no css or js change this set): item 1 PASS: the arcade back link (`a.mg-back`, "← Lobby") is 44 px tall at 320 by 568 with a 120 percent root on the Whack-a-Gem route (Vision j). The Gem Stack route has no `a.mg-back`: its game screen uses the game frame, not the mini-game frame, so the check covers the mini-game routes only. Item 2 PASS: `tap-size.cjs --width 320 --ids blackjack` exit 0: 8 pointer targets checked, none under 44 px (Vision k). Item 3 PASS: the first six lobby tile blurbs end 68 px inside their tiles at 320 by 568 with a 120 percent root (Vision l). Probes: the scratchpad files set604a.cjs and set604c.cjs.
+- Queue for set 605, three items, each with its check (start item 1 next):
+  1. Vision m (new): each of the first six lobby tile titles (`.tile-title`) ends inside its tile at 320 by 568 with a 120 percent root (check: the title's bottom is at most the tile's bottom).
+  2. Vision p (new): the lobby filter row has no sideways scroll at 320 with a 120 percent root (check: the parent of the first `.filter` has `scrollWidth` at most its `clientWidth`).
+  3. Vision q (new): the top bar (`.topbar`) has no sideways scroll at 320 with a 120 percent root (check: `.topbar` `scrollWidth` at most its `clientWidth`, and the page's `scrollWidth` at most its `clientWidth`).
+- Vision (new, not yet queued):
+  r. The hero block (`.hero`) has no sideways scroll at 320 with a 120 percent root (check: `.hero` `scrollWidth` at most `clientWidth`).
+  s. The progress card's level pill (`.pg-level`) stays inside `.pg-card` at 390 with a 120 percent root (check: its right edge is at most the card's right edge).
+- Next: item 1 of set 605 (lobby tile titles inside their tiles at 320).
