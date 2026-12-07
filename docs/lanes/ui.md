@@ -40314,3 +40314,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision vvv (new): every `.filter` pill is at least 44 px tall at 390 by 844 (check: the smallest height is 44 or more).
   3. Vision www (new): the "Jump to the games" control has an accessible name at 390 by 844 (check: its text is not empty).
 - Next: item 1 of set 625 (tile ids unique at 390).
+
+
+## Six-hundred-and-twenty-fifth set (2026-12-07): closes set 625; queues set 626 (filter labels fit at 320, jump chips point at real tiles, top bar height at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 625 results (no css or js change this set): item 1 PASS, with the check corrected: the lobby tiles carry no `data-id`; each is an `a.tile` whose `href` is `#/<id>`, so the check counts those. 280 tiles, 280 distinct routes (Vision uuu). Item 2 PASS: 5 `.filter` pills, the smallest 44 px tall at 390 by 844 (Vision vvv). Item 3 PASS: the jump control reads "Jump to the games" (Vision www). Probe: the scratchpad files set625.cjs and tile.cjs.
+- Queue for set 626, three items, each with its check (start item 1 next):
+  1. Vision xxx (new): every `.filter` pill's label fits at 320 by 568 with a 120 percent root (check: each pill's `scrollWidth` is at most its `clientWidth`).
+  2. Vision yyy (new): every `.jump-chip` links to a route that a lobby tile also links to, at 390 by 844 (check: each chip's `href` is among the tiles' `href` values).
+  3. Vision zzz (new): the `.topbar` is at most 80 px tall at 390 by 844 (check: its height is 80 or less).
+- Next: item 1 of set 626 (filter labels fit at 320).
