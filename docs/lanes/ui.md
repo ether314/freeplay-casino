@@ -40153,3 +40153,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision z (new): the mini-game heading (`.mg-head h2`) is one line at 320 by 568 with a 120 percent root on the nine mini-game routes (check: Range line count 1 on each).
   3. Vision aa (new): each keno cell's text (`.kn-cell`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1 on each cell).
 - Next: item 1 of set 609 (recent chip text at 390).
+
+
+## Six-hundred-and-ninth set (2026-12-07): closes set 609; queues set 610 (mines cell numbers one line at 390, game title one line at 390 on dice and keno, bet amount one line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 609 results (no css or js change this set): item 1 PASS: none of the eight recent chip text spans (`.jump-chip > span`) is clipped at 390 by 844 with a 120 percent root (Vision y). Item 2 PASS: each of the nine mini-game headings (`.mg-head h2`) is one line at 320 by 568 with a 120 percent root (Vision z). Item 3 PASS: no keno cell (`.kn-cell`) text wraps to more than one line at 390 by 844 with a 120 percent root (Vision aa). Probes: the scratchpad files set609a.cjs and set609bc.cjs.
+- Queue for set 610, three items, each with its check (start item 1 next):
+  1. Vision bb (new): each mines cell's number (`.mn-cell`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1 on each cell with text).
+  2. Vision cc (new): the game title (`.game-head .title`) is one line at 390 by 844 with a 120 percent root on the dice and keno routes (check: Range line count 1 on each).
+  3. Vision dd (new): the dice bet amount (`.bet-amount`) is one line at 390 by 844 with a 120 percent root (check: Range line count 1).
+- Next: item 1 of set 610 (mines cell numbers at 390).
