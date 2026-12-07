@@ -62,3 +62,8 @@ starts the watcher again.
   `need_input`: it waits for a token budget to be restored, then a "continue" from the owner, to resume item 2. It was
   not nudged, because a nudge would have it spend tokens the owner has not restored. Owner action needed: restore that
   budget or tell the session to continue, and reconnect the slot session. Neither branch is watched until then.
+- 2026-12-07 07:23 UTC: safety-net trigger found the watcher dead (no live pid in `.git/lane-waiting`). It was not
+  restarted: both branches are already past their limits on owner action (UI idle since 03:34, slot since 12-05 08:14),
+  so a watcher would exit 3 at once with nothing new to report. Restart it with the command above, with no
+  `KEEPER_SINCE`, once the owner reconnects the slot session or restores the UI budget. Until then the safety net only
+  records "dead".
