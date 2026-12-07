@@ -40194,3 +40194,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ll (new): the coin pill (`.pill.coin`) is at least 32 px tall at 390 by 844 with a 120 percent root (check: its height is 32 px or more).
   3. Vision mm (new): the lobby shows at least six tiles (`.tile`) at 390 by 844 (check: the count is 6 or more).
 - Next: item 1 of set 613 (progress card height at 390).
+
+
+## Six-hundred-and-thirteenth set (2026-12-07): closes set 613; queues set 614 (hero height at 390, coin pill text not clipped at 390, lobby filter count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 613 results (no css or js change this set): item 1 PASS: the progress card (`.pg-card`) is 576 px tall at 390 by 844 with a 120 percent root, above the 150 px minimum (Vision kk). Item 2 PASS: the coin pill (`.pill.coin`) is 38 px tall at the same size, above the 32 px minimum (Vision ll). Item 3 PASS: the lobby shows 280 tiles (`.tile`) at 390 by 844, above the minimum of 6 (Vision mm). Probe: the scratchpad file set613.cjs.
+- Queue for set 614, three items, each with its check (start item 1 next):
+  1. Vision nn (new): the lobby hero (`.hero`) is at least 100 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 100 or more).
+  2. Vision oo (new): the coin pill text is not clipped at 390 by 844 with a 120 percent root (check: the pill's `scrollWidth` at most its `clientWidth`).
+  3. Vision pp (new): the lobby shows exactly five filter pills (`.filter`) at 390 by 844 (check: the count is 5).
+- Next: item 1 of set 614 (hero height at 390).
