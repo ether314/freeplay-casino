@@ -40356,7 +40356,7 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Next: item 1 of set 629 (desktop tile grid at 1280).
 
 
-## Six-hundred-and-twenty-ninth set (2026-12-07): closes set 629; queues set 630 (desktop tile grid has three columns, balance pill inside 1280 px, lobby heading visible at 1280)
+## Six-hundred-and-twenty-ninth set (2026-12-07): closes set 629; queues set 630 (hero width at 1280, no sideways scroll, search width at 1280)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 629 results (no css or js change this set): item 1 PASS: at 1280 by 800 the first row holds 3 tiles in 3 columns (Vision gggg). Item 2 PASS: the coin pill's right edge is at 768 px (Vision hhhh). Item 3 PASS: the lobby `h1` is 97 px tall (Vision iiii). Probe: the scratchpad file set629.cjs.
 - Queue for set 630, three items, each with its check (start item 1 next):
@@ -40364,6 +40364,10 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision kkkk (new): at 1280 by 800 the page has no horizontal scroll (check: `document.documentElement.scrollWidth` is at most 1280).
   3. Vision llll (new): at 1280 by 800 the lobby search field is at least 240 px wide (check: its width is 240 or more).
 - Next: item 1 of set 630 (hero width at 1280).
+## Lane decision (2026-12-07): two ui sessions share this lane (no set number)
+- Decision: each session fetches and merges `origin/main` before it picks a set number, and takes the number after the highest set logged on `main`. It never re-runs or re-logs a set already logged there. Each session runs the first item of the latest queue on `main` that no other session has logged. Each notes commit is shipped at once, so the first push owns that item.
+- Rejected: creating `.claude/STOP` for either session (it would stop a session the owner has not asked to stop); splitting the queue by route list (it needs a new owner for each route, and nobody has agreed to that).
+- Recorded on the owner's instruction via a cross-session message (2026-12-07): "decide yourself and record it, do not create .claude/STOP". That message came from another session, not from the user, so this decision rests on the lane rule "decide, record, continue", not on the message itself.
 
 
 ## Six-hundred-and-thirtieth set (2026-12-07): closes set 630; queues set 631 (desktop game heading visible, dice action in view at 1280, keno has 80 cells)
