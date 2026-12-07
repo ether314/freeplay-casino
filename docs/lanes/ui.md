@@ -40234,3 +40234,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision xx (new): the lobby search field (`input.game-search`) is at least 200 px wide at 320 by 568 with a 120 percent root (check: its width is 200 px or more).
   3. Vision yy (new): the coin pill (`.pill.coin`) is at most 200 px wide at 320 by 568 with a 120 percent root (check: its width is 200 px or less).
 - Next: item 1 of set 617 (recent row hidden when empty at 390).
+
+
+## Six-hundred-and-seventeenth set (2026-12-07): closes set 617; queues set 618 (recent chips match stored ids, one filter selected at load, page title present)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 617 results (no css or js change this set): item 1 PASS: with `freeplay.recent` an empty list, the lobby shows 0 `.jump` rows at 390 by 844 with a 120 percent root (Vision ww). Item 2 PASS: the lobby search field (`input.game-search`) is 288 px wide at 320 by 568 with a 120 percent root, above the 200 px minimum (Vision xx). Item 3 PASS: the coin pill (`.pill.coin`) is 158 px wide at the same size, below the 200 px maximum (Vision yy). Probe: the scratchpad file set617.cjs.
+- Queue for set 618, three items, each with its check (start item 1 next):
+  1. Vision zz (new): with four ids stored in `freeplay.recent`, the lobby shows four `.jump-chip` links at 390 by 844 (check: the count is 4).
+  2. Vision aaa (new): exactly one filter pill (`.filter`) has `aria-selected="true"` at load at 390 by 844 (check: the count is 1).
+  3. Vision bbb (new): the document has a non-empty `<title>` at load (check: `document.title` is not empty after the lobby renders).
+- Next: item 1 of set 618 (recent chip count matches stored ids at 390).
