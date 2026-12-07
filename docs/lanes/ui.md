@@ -40541,3 +40541,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision jjjjjj (new): at 390 by 844 with a 100 percent root, the progress card's bottom to the first tile's top gap is recorded (check: a number is written here, in the 8 to 48 px band).
   3. Vision kkkkkk (new): at 320 by 568 with a 120 percent root, the scroll after a Jump tap settles in under 3 seconds (check: a poll of `scrollY` every 250 ms for 3 seconds shows no change over the last 500 ms).
 - Next: item 1 of set 647 (hero to daily card gap at 390).
+
+
+## Six-hundred-and-forty-seventh set (2026-12-07): closes set 647; queues set 648 (the section head's height at 390, the search row against the first tile, the progress card's size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 647 results (no css or js change this set): item 1 WITHDRAWN as written: `.claim` (the "Daily tokens collected" card) sits inside `.hero` at 390 by 844, so a box gap from the hero's bottom to the card's top is negative by construction (-215). The correct question is the card's own position inside the hero, which set 646 measured (the card is 215 px tall with a 26 px gap to the Jump row). Item 2 MEASURED, the band was a guess and is withdrawn: at 390 by 844 with a 100 percent root, the progress card's bottom to the first tile's top is 303 px. Between them sit the `.section-head` (207 px tall, top y 1247) and the `.search-row` (46 px, top y 1463), plus two empty search-count lines (0 px). The 207 px section head is the largest block between the card and the games; it is recorded, not changed, because it holds the games' heading and filter row, which set 645 found to be the jump target (Vision jjjjjj). Item 3: covered by set 646 item 3, which settled at 4 seconds at 320 by 568 with a 120 percent root (the tile at y 425), so it is not repeated. Probe: the scratchpad file set647.cjs.
+- Queue for set 648, three items, each measured with the result recorded (start item 1 next):
+  1. Vision llllll (new): at 390 by 844 with a 100 percent root, the `.section-head` height is split into its children's heights (check: the heights of the children are written here, and they sum to within 16 px of 207).
+  2. Vision mmmmmm (new): at 390 by 844 with a 100 percent root, the `.search-row` does not overlap the first tile (check: no overlap, both measured).
+  3. Vision nnnnnn (new): at 390 by 844 with a 100 percent root, the `.pg-card` height is recorded (check: a number is written here, and it is under 600 px).
+- Next: item 1 of set 648 (section head children at 390).
