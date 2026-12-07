@@ -40036,3 +40036,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The arcade heading `.mg-head h2` on the nine routes is one line at 390 with a 120 percent root (check: already measured in set 584; keep as the regression check).
   c. The lobby's filter chips each keep a 44 px minimum height at 390 (check: each `.filters .filter` is 44 px or taller).
 - Next: item 1 of set 595 (Clear search height at 390).
+
+## Five-hundred-and-ninety-ninth set (2026-12-07): closes set 599; queues set 600 (lobby section label, arcade heading, filter target size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 599 results (no css or js change this set): item 1 PASS: the crash heading is one line at 390 with a 120 percent root (the route's `h1`, "Crash", 1 line). Item 2 PASS: the roulette heading is one line at 390 with a 120 percent root (`h1`, "European Roulette", 1 line). Item 3 PASS: `node tools/ui/audit.cjs --widths 320,390` exit 0, "clean (280 game screens and the lobby)". Probe: the scratchpad file set599b.cjs; audit output in the scratchpad file audit599.txt.
+- Pause: the owner paused the lane on 2026-12-04 and resumed it with "Try again" on 2026-12-07 (the pause marker `.claude/STOP` was removed by the owner's instruction). The lane was not idle in the meantime; no code was changed while paused.
+- Queue for set 600, three items, each with its check (start item 1 next):
+  1. The "JUMP BACK IN" label (`.jump > .label`) is one line at 390 with a 120 percent root: a Range line count on it is 1 (Vision a of set 595).
+  2. The arcade heading (`.mg-head h2`) is one line at 390 with a 120 percent root on all nine arcade routes: a Range line count on each is 1 (Vision b of set 595, a regression check).
+  3. Each `.filters .filter` in the lobby is 44 px or taller at 390 (Vision c of set 595): a `getBoundingClientRect` height check on each filter.
+- Next: item 1 of set 600 (the "JUMP BACK IN" label at 390 with a 120 percent root).
