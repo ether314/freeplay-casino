@@ -40511,3 +40511,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision aaaaaa (new): at 360 by 640 with a 120 percent root, the top bar height is recorded (check: a number is written here; if the top bar is above 170 px, a decision is written here).
   3. Vision bbbbbb (new): at 390 by 844 with a 100 percent root, the lobby's first tile is at or above the 60 percent line (check: a number is written here).
 - Next: item 1 of set 644 (first tile top at 320).
+
+
+## Six-hundred-and-forty-fourth set (2026-12-07): closes set 644; queues set 645 (the Jump button's reach at 390, the first tile's distance at 360, the lobby cards' total height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 644 results: item 1 measured: at 320 by 568 with a 120 percent root the first lobby tile spans y 1711 to 2060 (the top bar is 161 px). Item 2 measured: at 360 by 640 with a 120 percent root the top bar is 117 px (under the 170 px line, so no decision is needed) and the first tile spans y 1576 to 1928. Item 3 measured: at 390 by 844 with a 100 percent root the first tile spans y 1525 to 1816, about 1.8 screens down. DECISION (Vision zzzzz, recorded): keep the order (hero, daily tokens, progress, the Jump button, then the tiles). The cards are the house's welcome and the owner's design, and the "Jump to the games" button is the shortcut that the page already offers; moving the tiles up is a product change, not a layout fix, and a player who wants a game taps the button in one tap. The rejected alternative was to put a compact game row above the cards; it would duplicate the Jump row and change the first screen the owner built. Probe: the scratchpad file set644.cjs.
+- Queue for set 645, three items, each measured with the result recorded (start item 1 next):
+  1. Vision cccccc (new): the Jump button's (`.jump` or "Jump to the games") top at 390 by 844 with a 120 percent root is recorded (check: a number is written here, and the button is inside the first screen, under 844).
+  2. Vision dddddd (new): the total height of the lobby cards above the first tile at 390 by 844 with a 100 percent root (the first tile's top, y 1525) is split into hero, daily, progress and others, with each height recorded (check: the four numbers are written here, and they sum to within 20 px of 1525 less the top bar).
+  3. Vision eeeeee (new): at 390 by 844 with a 100 percent root the "Jump to the games" button moves to the game grid when tapped (check: after a click, the first tile's top is at or below the viewport top, i.e. the page scrolled).
+- Next: item 1 of set 645 (Jump button top at 390).
