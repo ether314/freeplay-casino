@@ -40083,3 +40083,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   j. The arcade back link (`a.mg-back`) is at least 44 px tall at 320 (check: height 44 px or more).
   k. The blackjack action buttons are each at least 44 px tall at 320 (check: `tap-size.cjs --width 320 --ids blackjack` exit 0).
 - Next: item 1 of set 603 (game return line fit at 320).
+
+## Six-hundred-and-third set (2026-12-07): closes set 603; queues set 604 (arcade back link tap height, blackjack tap sizes at 320, blurb inside its tile)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 603 results (no css or js change this set): item 1 PASS: the game return line on the dice route ("1 to 100 · 96% return") and the keno route ("Pick 10 of 80 · 96% return") each has `scrollWidth` 288 and `clientWidth` 288 at 320 by 568 with a 120 percent root (Vision g). Item 2 PASS: the first six lobby tile blurbs take 1, 2, 1, 1, 2, 2 lines at 320 by 568 with a 120 percent root, all at most 3 (Vision h). Item 3 PASS: the week XP bar's right edge is at 287 px inside its card's right edge at 304 px, at 320 by 568 with a 120 percent root (Vision i). Probes: the scratchpad files set603a.cjs and set603bc.cjs.
+- Queue for set 604, three items, each with its check (start item 1 next):
+  1. Vision j: the arcade back link (`a.mg-back`) is at least 44 px tall at 320 by 568 (check: `getBoundingClientRect().height` 44 or more on the arcade route).
+  2. Vision k: the blackjack action buttons are each at least 44 px tall at 320 (check: `node tools/ui/tap-size.cjs --width 320 --ids blackjack` exit 0).
+  3. Vision l (new): each of the first six lobby tile blurbs (`.tile-blurb`) ends inside its tile at 320 by 568 with a 120 percent root (check: the blurb's bottom edge is at most the tile's bottom edge).
+- Next: item 1 of set 604 (arcade back link tap height at 320).
