@@ -40429,3 +40429,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ccccc (new): at 320 by 568 with a 120 percent root, no `.tile-title` box overlaps its `.tile-play` pill (check: overlapping pairs 0).
   3. Vision ddddd (new): at 390 by 844 with a 120 percent root, the `h1` of dice and keno starts at or below the bottom of `.topbar` (check: the `h1` top is at least the `.topbar` bottom minus 1 px, for both routes).
 - Next: item 1 of set 636 (blurb against pill at 390).
+
+
+## Six-hundred-and-thirty-sixth set (2026-12-07): closes set 636; queues set 637 (balance number against coin icon at 390, hero text against its medallion at 1280, bet amount against the roll button at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 636 results (no css or js change this set): item 1 PASS: 280 blurb and ENTER pairs at 390 by 844 with a 120 percent root, 0 overlapping (Vision bbbbb). Item 2 PASS: 280 title and ENTER pairs at 320 by 568 with a 120 percent root, 0 overlapping (Vision ccccc). Item 3 PASS: the `h1` top is at 147 px on dice and on keno, below the `.topbar` bottom at 117 px at 390 by 844 with a 120 percent root (Vision ddddd). Probe: the scratchpad files set636.cjs and set636b.cjs.
+- Queue for set 637, three items, each measured against the pixels (start item 1 next):
+  1. Vision eeeee (new): at 390 by 844 with a 120 percent root, the balance number (`.pill .bal-num`) does not overlap the coin icon (`.pill.coin` child that is not the number) (check: overlap is false).
+  2. Vision fffff (new): at 1280 by 800 with a 100 percent root, the lobby hero heading does not overlap the hero's picture (check: no overlap between the `.hero` `h1` or `h2` and any `.hero img`, `.hero svg` or `.hero canvas`).
+  3. Vision ggggg (new): at 390 by 844 with a 120 percent root, the dice `.bet-amount` box does not overlap the action button (check: overlap is false).
+- Next: item 1 of set 637 (balance number against coin icon at 390).
