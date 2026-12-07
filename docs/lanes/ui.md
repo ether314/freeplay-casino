@@ -40591,3 +40591,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision yyyyyy (new): at 390 by 844 with a 100 percent root, clicking "Clear search" restores all 280 tiles (check: the `a.tile` count is 280 after the click).
   3. Vision zzzzzz (new): at 320 by 568 with a 120 percent root, the count line (`.search-count`) with a one-game match does not overlap the search field (check: no overlap, both measured, after searching "dice").
 - Next: item 1 of set 652 (Clear search height).
+
+
+## Six-hundred-and-fifty-second set (2026-12-07): closes set 652; queues set 653 (the count line and search field at 320 with a 120 percent root, the no-match line's wrap, the lobby count after a clear)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 652 results (no css or js change this set): item 1 PASS: "Clear search" in the no-match line is 138 by 46 px at 390 by 844 with a 100 percent root (Vision xxxxxx). Item 2 PASS: clicking "Clear search" restores 280 tiles and empties the field (Vision yyyyyy). Item 3 MEASURED AT THE WRONG SIZE: the probe ran at 390 by 844 with a 100 percent root, not 320 by 568 with a 120 percent root as the item says. A search for "dice" shows "68 games match “dice”" and the count line does not overlap the field at that size. The 320 measurement is in the queue below (Vision zzzzzz, partly measured). Probe: the scratchpad file set652.cjs.
+- Queue for set 653, three items, each measured with the result recorded (start item 1 next):
+  1. Vision aaaaaaa (new): at 320 by 568 with a 120 percent root, the count line after a search for "dice" does not overlap the search field (check: no overlap, both measured; the count text is written here).
+  2. Vision bbbbbbb (new): at 320 by 568 with a 120 percent root, the no-match line after a search for "zzzzz" is not clipped (check: its `scrollHeight` is at most its `clientHeight` plus 1, and the line is visible).
+  3. Vision ccccccc (new): at 390 by 844 with a 100 percent root, the lobby count line is hidden when the field is empty (check: `.search-count` has `hidden` set, or its text is empty).
+- Next: item 1 of set 653 (count line at 320 after a dice search).
