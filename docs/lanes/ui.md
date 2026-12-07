@@ -40244,3 +40244,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision aaa (new): exactly one filter pill (`.filter`) has `aria-selected="true"` at load at 390 by 844 (check: the count is 1).
   3. Vision bbb (new): the document has a non-empty `<title>` at load (check: `document.title` is not empty after the lobby renders).
 - Next: item 1 of set 618 (recent chip count matches stored ids at 390).
+
+
+## Six-hundred-and-eighteenth set (2026-12-07): closes set 618; queues set 619 (ENTER pill per tile, balance text present, one h1 on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 618 results (no css or js change this set): item 1 PASS: with four ids stored in `freeplay.recent`, the lobby shows 4 `.jump-chip` links at 390 by 844 with a 120 percent root (Vision zz). Item 2 PASS: exactly one filter pill (`.filter[aria-selected="true"]`) is selected at load (Vision aaa). Item 3 PASS: the document title is "Freeplay" at load (Vision bbb). Probe: the scratchpad file set618.cjs.
+- Queue for set 619, three items, each with its check (start item 1 next):
+  1. Vision ccc (new): each lobby tile has an ENTER pill (`.tile-play`) at 390 by 844 (check: the count of `.tile-play` equals the count of `.tile`).
+  2. Vision ddd (new): the balance pill's number (`.pill .bal-num`) has non-empty text at 390 by 844 (check: its text is not empty).
+  3. Vision eee (new): the lobby has exactly one `h1` at load at 390 by 844 (check: the count is 1).
+- Next: item 1 of set 619 (ENTER pill per tile at 390).
