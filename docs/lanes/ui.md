@@ -40133,3 +40133,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Vision w (new): the progress card's level line (`.pg-level`) stays on one line at 320 by 568 with a 120 percent root, or wraps inside the card without overflow (check: its `scrollWidth` at most its `clientWidth`, and its right edge at most the card's right edge).
 - Vision (new, not yet queued): x. The arcade stat values (`.mg-stat strong`) keep one line at 320 by 568 with a 120 percent root (check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0).
 - Next: item 1 of set 607 (mini-game head contrast at 390).
+
+
+## Six-hundred-and-seventh set (2026-12-07): closes set 607; queues set 608 (arcade stat values on one line, filter pill text fit, recent chips 44 px tall)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 607 results (no css or js change this set): item 1 PASS: `audit.cjs contrast` is clean on 564 screens at 390 and 1280 px, which includes the mini-game routes (Vision u). Item 2 PASS: `audit.cjs keyboard` is clean on 281 screens, so no lobby filter pill is missed by Tab or left without a focus outline (Vision v). Item 3 PASS: the level line (`.pg-level`) has `scrollWidth` 254 and `clientWidth` 254 and ends 287 px inside its card's right edge at 304 px, at 320 by 568 with a 120 percent root (Vision w). Probe: the scratchpad file set607c.cjs.
+- Queue for set 608, three items, each with its check (start item 1 next):
+  1. Vision x: the arcade stat values (`.mg-stat strong`) keep one line at 320 by 568 with a 120 percent root (check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0).
+  2. Each lobby filter pill's text fits its box at 320 by 568 with a 120 percent root (check: each `.filter` `scrollWidth` at most its `clientWidth`).
+  3. Each recent chip (`.jump-chip`) is at least 44 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 44 or more).
+- Next: item 1 of set 608 (arcade stat values at 320).
