@@ -40601,3 +40601,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision bbbbbbb (new): at 320 by 568 with a 120 percent root, the no-match line after a search for "zzzzz" is not clipped (check: its `scrollHeight` is at most its `clientHeight` plus 1, and the line is visible).
   3. Vision ccccccc (new): at 390 by 844 with a 100 percent root, the lobby count line is hidden when the field is empty (check: `.search-count` has `hidden` set, or its text is empty).
 - Next: item 1 of set 653 (count line at 320 after a dice search).
+
+
+## Six-hundred-and-fifty-third set (2026-12-07): closes set 653; queues set 654 (the lobby title row at 390 with a 100 percent root, the filter row's bottom against the first tile, the count line's text after a one-game search)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 653 results (no css or js change this set): item 1 PASS: at 320 by 568 with a 120 percent root, the count line "68 games match “dice”" does not overlap the search field (both measured) (Vision aaaaaaa). Item 2 PASS: the no-match line after "zzzzz" at the same size is visible, 92 px, not clipped (scrollHeight 92, clientHeight 92) (Vision bbbbbbb). Item 3 PASS: at 390 by 844 with a 100 percent root the lobby count line is hidden with empty text when the field is empty (Vision ccccccc). Probe: the scratchpad file set653.cjs.
+- Queue for set 654, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ddddddd (new): at 390 by 844 with a 100 percent root, the bottom of the `.filters` block is above the first tile's top (check: the filters' bottom is at or above the tile's top, both measured).
+  2. Vision eeeeeee (new): at 390 by 844 with a 100 percent root, after a search for "keno" the count text is "2 games match “keno”" (check: the text is written here and matches the tile count).
+  3. Vision fffffff (new): at 390 by 844 with a 100 percent root, the `.search-row` sits above the `.filters` block or below it, never beside it (check: their vertical ranges do not overlap, both measured).
+- Next: item 1 of set 654 (filters bottom against the first tile).
