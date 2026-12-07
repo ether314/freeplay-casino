@@ -40470,3 +40470,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ooooo (new): at 390 by 844 with a 120 percent root, no two `.filter` pills overlap (check: overlapping pairs 0, and 5 measured).
   3. Vision ppppp (new): at 320 by 568 with a 120 percent root, the Paytable on slots: the close control does not overlap the dialog heading `h2` (check: no overlap, and both measured; if no `h2` exists, record the title element used).
 - Next: item 1 of set 640 (ENTER against name at 1280).
+
+
+## Six-hundred-and-fortieth set (2026-12-07): closes set 640; queues set 641 (desktop ENTER against name complete, filter pills against each other at 390 done, Paytable close against its heading at 320 tightened)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 640 results (no css or js change this set): item 1 PASS: at 1280 by 800, 280 tiles measured, 278 with ENTER beside the name, 0 overlapping pairs (Vision nnnnn). Item 2 PASS: 5 `.filter` pills measured at 390 by 844 with a 120 percent root, 0 overlapping pairs (Vision ooooo). Item 3 PASS, with the selector tightened: the close control overlaps the dialog's `h2` "Gem Rush paytable" at 320 by 568 with a 120 percent root: no overlap, both measured (Vision ppppp). Probe: the scratchpad file set640.cjs.
+- Queue for set 641, three items, each measured against the pixels with a count of measured elements (start item 1 next):
+  1. Vision qqqqq (new): at 390 by 844 with a 120 percent root, the `.jump` row's chips (`.jump-chip`) do not overlap each other (check: 0 overlapping pairs, with four recent ids seeded in `freeplay.recent`, so 4 measured).
+  2. Vision rrrrr (new): at 390 by 844 with a 120 percent root, the search field (`input.game-search`) does not overlap the filter row (check: no overlap, both measured).
+  3. Vision sssss (new): at 390 by 844 with a 120 percent root, the hero's `h1` does not overlap its `.hero-eyebrow` (check: no overlap, both measured).
+- Next: item 1 of set 641 (jump chips against each other at 390).
