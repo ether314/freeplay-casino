@@ -40174,3 +40174,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ff (new): the game return line (`.game-head .muted`) is one line at 320 by 568 with a 120 percent root on the dice and keno routes (check: Range line count 1 on each).
   3. Vision gg (new): the progress card's week XP bar (`.pg-week-xp`) is at least 6 px tall at 390 by 844 (check: `getBoundingClientRect().height` 6 or more).
 - Next: item 1 of set 611 (top bar balance one line at 390).
+
+
+## Six-hundred-and-eleventh set (2026-12-07): closes set 611; queues set 612 (level pill height at 390, first lobby tile height at 390, keno cell count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 611 results (no css or js change this set): item 1 PASS: the top bar balance (`.pill .bal-num`) reads ₿12,345.67 on one line at 390 by 844 with a 120 percent root, and the page is 390 wide on a 390 viewport (Vision ee; `freeplay.v1` seeded to 1234567 cents). Item 2 PASS: the game return line (`.game-head .muted`) is one line on the dice and keno routes at 320 by 568 with a 120 percent root (Vision ff). Item 3 PASS: the progress card's week XP bar (`.pg-week-xp`) is 19.5 px tall at 390 by 844 (Vision gg, at least 6 px). Probes: the scratchpad files set611a.cjs and set611bc.cjs.
+- Queue for set 612, three items, each with its check (start item 1 next):
+  1. Vision hh (new): the progress card's level pill (`.pg-level`) is at least 24 px tall at 390 by 844 with a 120 percent root (check: `getBoundingClientRect().height` 24 or more).
+  2. Vision ii (new): the first lobby tile (`.tile`) is at least 150 px tall at 390 by 844 with a 120 percent root (check: its height is 150 px or more).
+  3. Vision jj (new): the keno board shows 80 cells (`.kn-cell`) at 390 by 844 (check: the count is 80, a layout regression check).
+- Next: item 1 of set 612 (level pill height at 390).
