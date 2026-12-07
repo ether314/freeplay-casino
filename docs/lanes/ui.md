@@ -40046,3 +40046,19 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. The arcade heading (`.mg-head h2`) is one line at 390 with a 120 percent root on all nine arcade routes: a Range line count on each is 1 (Vision b of set 595, a regression check).
   3. Each `.filters .filter` in the lobby is 44 px or taller at 390 (Vision c of set 595): a `getBoundingClientRect` height check on each filter.
 - Next: item 1 of set 600 (the "JUMP BACK IN" label at 390 with a 120 percent root).
+
+## Six-hundredth set (2026-12-07): closes set 600; queues set 601 (top-bar balance on one line at 320, progress card overflow at 320, keno cell text fit at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 600 results (no css or js change this set): item 1 PASS: "JUMP BACK IN" (`.jump > .label`) is one line at 390 with a 120 percent root (Range line count 1, Recent seeded with four ids). Item 2 PASS: the arcade heading (`.mg-head h2`) is one line at 390 with a 120 percent root on all nine mini-game routes (whack, stack, reaction, catch, echo, strike, lockpick, dig, memory: each 1). The other arcade ids in `js/main.js` use the game frame, not `.mg-head`, so they are not in this check. Item 3 PASS: all five lobby `.filter` pills are 44 px tall at 390 with a 120 percent root (min 44). Probe: the scratchpad file set600.cjs.
+- Note for the probe: `freeplay.recent` holds a list of id strings, not objects (`js/lobby.js` `recentIds`). A first run seeded objects and read null; that was the probe, not the lobby.
+- Vision (new, from the lane goal; each one is a check a player would see):
+  a. The top bar balance (`.pill .bal-num`) stays on one line at 320 with a 120 percent root, for a balance of ₿100.00 (check: Range line count 1).
+  b. The progress card (`.pg-card`) has no horizontal overflow at 320 with a 120 percent root (check: its `scrollWidth` is at most its `clientWidth`).
+  c. Each keno cell's text (`.kn-cell`) fits its box at 320 with a 120 percent root (check: each cell's `scrollWidth` is at most its `clientWidth`).
+  d. The blackjack hand label (`.hand-label`) is one line at 390 with a 120 percent root on the blackjack route (check: Range line count 1).
+  e. The dice bet amount (`.bet-amount`) fits its box at 320 with a 120 percent root (check: `scrollWidth` at most `clientWidth`).
+- Queue for set 601, three items, each with its check (start item 1 next):
+  1. Vision a: the top bar balance is one line at 320 with a 120 percent root (probe: seed `freeplay.balance` or the store key, then Range line count on `.pill .bal-num`).
+  2. Vision b: the progress card has no horizontal overflow at 320 with a 120 percent root (probe: `.pg-card` `scrollWidth` at most `clientWidth`).
+  3. Vision c: each keno cell text fits its box at 320 with a 120 percent root (probe: `.kn-cell` `scrollWidth` at most `clientWidth`).
+- Next: item 1 of set 601 (top bar balance at 320).
