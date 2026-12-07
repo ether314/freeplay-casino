@@ -40264,3 +40264,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ggg (new): every lobby ENTER pill reads "ENTER" at 390 by 844 (check: each `.tile-play` text is "ENTER").
   3. Vision hhh (new): the lobby has one top bar (`.topbar`) at load at 390 by 844 (check: the count is 1).
 - Next: item 1 of set 620 (tile titles non-empty at 390).
+
+
+## Six-hundred-and-twentieth set (2026-12-07): closes set 620; queues set 621 (search field has placeholder, coin pill inside 320 px, top bar buttons labelled)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 620 results (no css or js change this set): item 1 PASS: 280 `.tile` elements and 280 non-empty `.tile-title` at 390 by 844 with a 120 percent root (Vision fff). Item 2 PASS: all 280 `.tile-play` pills read "ENTER" at the same size (Vision ggg). Item 3 PASS: one `.topbar` at load (Vision hhh). Probe: the scratchpad file set620.cjs. A 390 by 844 screenshot of the lobby was read by eye: the hero, daily card, progress card and jump button sit inside the gutter, and the hero medallion is decorative; no finding.
+- Queue for set 621, three items, each with its check (start item 1 next):
+  1. Vision iii (new): the lobby search field (`input.game-search`) has a non-empty placeholder at 390 by 844 (check: `placeholder` is not empty).
+  2. Vision jjj (new): the coin pill (`.pill.coin`) right edge is inside a 320 px viewport at 320 by 568 with a 120 percent root (check: `getBoundingClientRect().right` is 320 or less).
+  3. Vision kkk (new): every button in `.topbar` has an `aria-label` or a `title` at 390 by 844 (check: count of unlabelled buttons is 0).
+- Next: item 1 of set 621 (search placeholder at 390).
