@@ -40581,3 +40581,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision vvvvvv (new): at 320 by 568 with a 120 percent root, the search field's placeholder is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1, or the placeholder is written here as cut).
   3. Vision wwwwww (new): at 390 by 844 with a 100 percent root, the "no match" line appears for a search for "zzzzz" and it is visible (check: the `.no-match` element is not `hidden` and its height is above 0).
 - Next: item 1 of set 651 (count line after the keno search).
+
+
+## Six-hundred-and-fifty-first set (2026-12-07): closes set 651; queues set 652 (the search count with a one-game match, the no-match line's wrap at 320, the search field after a clear)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 651 results (no css or js change this set): item 1 PASS, with the expected text corrected: searching "keno" at 390 by 844 with a 100 percent root shows the count "2 games match “keno”" with 2 tiles, because Keno and its Boost both match. The check was written as "1 game", which the page does not say for this search (Vision uuuuuu). Item 2 PASS: the search field's placeholder "Search 280 games" is not clipped at 320 by 568 with a 120 percent root (scrollWidth 254, clientWidth 254) (Vision vvvvvv). Item 3 PASS: searching "zzzzz" shows the no-match line, visible, 82 px tall, reading "No games match “zzzzz”. Clear search" (Vision wwwwww). Probe: the scratchpad file set651.cjs.
+- Queue for set 652, three items, each measured with the result recorded (start item 1 next):
+  1. Vision xxxxxx (new): at 390 by 844 with a 100 percent root, the "Clear search" control in the no-match line is at least 44 px tall (check: its height is 44 or more; or the height is recorded and a decision is written if less).
+  2. Vision yyyyyy (new): at 390 by 844 with a 100 percent root, clicking "Clear search" restores all 280 tiles (check: the `a.tile` count is 280 after the click).
+  3. Vision zzzzzz (new): at 320 by 568 with a 120 percent root, the count line (`.search-count`) with a one-game match does not overlap the search field (check: no overlap, both measured, after searching "dice").
+- Next: item 1 of set 652 (Clear search height).
