@@ -41613,3 +41613,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. PASS, partly measured: Scratch and Scratch Boost at 390 by 844: no fold, so "Buy card" is above the fold. The scratch area itself is not a separate element in the DOM, so its width is taken from the game column (358 px, above the 280 px bar).
 5. PASS: `arcade-hud.cjs --widths 320,390`: no overflow or null text on the nine arcade routes; exit 0 (Coin Streak included).
 - Next: a new section (set 737), queued at the next ship from the lobby's ENTER and tile states at 320 px, plus the Achievements and progress screens at 390 px.
+
+## Set 737 queue (2026-12-08): the lobby at 320 px and the progress screens at 390 px
+1. At 320 by 844, the lobby's ENTER pills: each tile's ENTER pill is inside its tile and does not overlap the title (the tile-long check). Check: the audit's lobby pass at 320 is clean, and `fit` overlap is measured across all tiles (no pill overlapping a title by more than 0 px). Route: the lobby.
+2. At 320 by 844, the hero card: the title and the eyebrow fit inside the hero without clipping. Check: the title's and the eyebrow's boxes lie inside the hero's box; if not, the hero's padding is reduced at 340 px and below. Route: the lobby.
+3. At 390 by 844, the progress card's "Today's pick" line is on one line or wraps with balanced lines. Check: `text-widows.cjs` for that line reports no one-word last line; it is measured. Route: the lobby.
+4. At 390 by 844, the Achievements screen (#/achievements or its link from the progress card): the back link and the title share a centre line within 3 px, as on game screens. Check: measured; if not, align it. Route: achievements (confirm the id with `audit.cjs list` first).
+5. At 390 by 844, the "Your numbers" screen: the Close button is above the fold and inside 16 px gutters. Check: measured. Route: the "Your numbers" dialog opened from any game.
+- Next: set 737 item 1 (the lobby ENTER pills at 320).
