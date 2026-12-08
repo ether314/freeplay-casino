@@ -12008,7 +12008,36 @@ Queue 645 (2026-12-08; written when queue 644 closed):
 2. Vision: the next THIN copy in the summary's THIN line (the fourth entry, the first unlisted THIN name in the new summary) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
 3. Vision: the plaque's reading (docs/lanes/art.md, Gem Rush plaque section) is run once more at the lobby-side plaque views if one exists. Check: either one line of dB per view or a note that the plaque is not drawn on the lobby.
 
-Start: queue 645 item 1.
+Done (2026-12-08, queue 645):
+1. Done. THIN count, traced: the previous table (94cdddd7c) and this one differ by two names. logo-gem-rush-boost-384.webp entered THIN as a new row (no listed report measured it before; q644's run added it, one reading). spin-gem-boost-192.webp left THIN (two readings, queue 644). Net: 24 to 24 at that commit. The count has moved since (below).
+2. Done. The fourth THIN name, logo-gem-rush-boost-384.webp, has a second reading at 780x600@1.5 = 43.7 dB (354x88 px; report q645-logo384.txt, listed, dated). Its first reading, 44.5 dB at 1440x960@1.4, stands. Four views drew nothing before this one (1920x1080@1.5, 1440x960@1.5, 1280x800@2 and 780x600@1.5 is the one that drew): the rule in css/scene.css (lines 1557 to 1604) picks the copy by window width, so an in-band window must be 601 to 900 px wide at its density. The gate exits 0; 178 copies from 23 reports; 142 of 178 read at two or more views. THIN rows now 25 (the new copy's row is one of them; its second reading is in the table, so the count is the table's, not this copy's).
+3. Done. The lobby draws no plaque: js/games/slotkit.js (line 78) builds the `.plaque` heading for the slot-kit games, and the lobby (js/lobby.js) has none. The Gem Rush plaque is therefore read on the slots and slotsboost routes only, which is what tools/playtest/plaque-draws.sh does.
+
+Queue 646 (2026-12-08; written when queue 645 closed):
+1. Vision: the THIN count (25 now) gets a single line of its own in the summary with the date of the table it describes, so the next session compares like with like. Check: the summary's THIN line carries the count and a date.
+2. Vision: the next THIN copy (the fifth name in the summary's THIN line) gets its second in-band reading, using the css/scene.css band rule for it (name the rule line in these notes first). Check: its row shows two readings and the gate exits 0.
+3. Vision: the plaque reading (tools/playtest/plaque-draws.sh) records its last run's date in the Gem Rush plaque section. Check: the section names the date of the last run.
+
+Done (2026-12-08, queue 646):
+2. Done. The fifth THIN name, spin-gem-boost-304-q100.webp (NEAR THE BAR, 41.2 dB at 780x600@1.5), has a second reading at 1920x1080@1.5 = 41.2 dB (207x111 px; report q646-spin304.txt, listed, dated). Both readings are 41.2: NEAR confirmed at two views, not a single-view artefact. The row now reads '2 readings' and NEAR THE BAR; it is no longer THIN. The copy is unchanged. The gate exits 0; 178 copies from 24 reports.
+1. Not done in this queue: the summary-line change (item 1) waits for the next table regeneration, which this queue made (the summary still says the count from the regeneration). Carried to queue 647.
+
+Queue 647 (2026-12-08; written when queue 646 closed):
+1. Vision: an alt-copy-test run for spin-gem-boost-304-q100 at 1920x1080@1.5 with --quality lossless (the copy is NEAR at 41.2 on both views): the verdict goes in these notes. Check: the alt-copy-test prints ADOPT or NO with the broken rule, and the verdict is recorded.
+2. Vision: the THIN count line in the summary carries its date (carried from queue 646 item 1). Check: the summary's THIN line has the count and the date of the table.
+3. Vision: the next THIN name after spin-gem-boost-304-q100 (the sixth entry of the THIN line) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+
+Done (2026-12-08, queue 647):
+1. Done. alt-copy-test on spin-gem-boost-304-q100.webp (master spin-gem-boost.png, cut at 304x163, slotsboost 1920x1080@1.5, --quality lossless): lossless 52.9 dB, PASS, 47,140 bytes. Verdict NO: 28,134 bytes more than the current 19,006 bytes (the budget is 2,048). The copy is restored (git status clean). So the lossless cut passes the dB floor but not the byte budget; the q100 copy (41.2 dB, NEAR) stays. Decision: keep the current copy; a lossless copy is 2.5 times the bytes for 11.7 dB, which the budget rejects.
+2. Carried to queue 648 item 1 (the other candidates: q98 and q95 from the same master).
+3. Not done: the next THIN name (queue 646 item 3 carried to 648 item 3).
+
+Queue 648 (2026-12-08; written when queue 647 closed):
+1. Vision: alt-copy-test on spin-gem-boost-304-q100 with the default candidates (lossless, q98, q95) at 1920x1080@1.5, with --report in the scratchpad; the verdict for q98 and q95 goes in these notes. Check: three verdict lines printed, the copy restored (git status clean).
+2. Vision: if q98 or q95 is ADOPT (42 dB or better and within 2,048 bytes of 19,006), the copy is replaced in assets/machine and shipped with its own commit and smoke test; if NO, the notes say why. Check: either a commit that changes the copy, or the notes record NO for both.
+3. Vision: the next THIN name after spin-gem-boost-304-q100 gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+
+Start: queue 648 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 

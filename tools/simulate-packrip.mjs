@@ -4,7 +4,7 @@
 //   2. play: millions of packs from a seeded generator, the return measured against the exact figure. A tier passes when the
 //      measured return is within 4.5 standard errors of the exact one (a seeded run is repeatable, so this never flakes).
 // Usage: node tools/simulate-packrip.mjs [packsPerTier]      default 4,000,000 per tier; exits 1 on any failure.
-import { chanceTotalAtLeast, medianTotal } from '../js/games/packrip-math.js';
+import { chanceTotalAtLeast, medianTotal, bandChances } from '../js/games/packrip-math.js';
 import { TIERS, RARITIES, SLOTS, WEIGHT_TOTAL, TARGET_RETURN, weightsOk, returnMillionths, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from '../js/games/packrip-math.js';
 
 const N = Number(process.argv[2]) || 4_000_000;
@@ -58,6 +58,12 @@ for (const tier of TIERS) {
     const okM = below / N >= 0.5 - 0.005;
     if (!okM) fail++;
     console.log(`  median pack x${(med / 100).toFixed(2)}: ${(below / N * 100).toFixed(1)}% of played packs at or below it  ${okM ? 'ok' : 'FAIL'}`);
+  }
+  {
+    const bc = bandChances(tier), tot = bc.reduce((a, b) => a + b, 0);
+    const okB = Math.abs(tot - 1) < 1e-9 && Math.abs(bc.slice(3).reduce((a, b) => a + b, 0) - chanceTotalAtLeast(tier, 100)) < 1e-9;
+    if (!okB) fail++;
+    console.log(`  spread bands add to ${(tot * 100).toFixed(4)}% and agree with the at-least-stake chance  ${okB ? 'ok' : 'FAIL'}`);
   }
   for (const [k, at] of [['stake', 100], ['five', 500]]) {
     const exactP = chanceTotalAtLeast(tier, at), seenP = back[k] / N, seP = Math.sqrt(exactP * (1 - exactP) / N);

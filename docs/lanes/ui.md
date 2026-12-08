@@ -42952,3 +42952,63 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   262. Lobby hover on a filter pill does not move it (the hover state is colour only, no transform, at 1280). Check: computed transform `none` after hover on a non-selected filter.
   263. Lobby tile art `alt` text is present for every tile image (screen readers). Check: `img` alt attributes non-empty for the first 60 tiles.
 - Start: queue item 259 (lone tile middle column at 1280).
+
+## Set 866 (queue items 259 to 263)
+
+- Item 259 (filtered lone tile in the middle column at 1280, Table games, 115 tiles): the last tile's left edge is the middle column's start (479 px). Passes.
+- Item 260 (filtered tile widths at 390): first and last both 358 px. Passes.
+- Item 261 (empty result message with "zzzz"): "No games match" shown. Passes.
+- Item 262 (filter pill transform on hover at 1280): `none`. Passes.
+- Item 263 (tile art alt text): the criterion as written (a non-empty alt) is wrong for decorative art. All tile images carry `alt=""` inside a link whose text names the game ("Gem Rush"), which is the correct form. Passes on the corrected criterion (alt present and empty on decorative art).
+- Queue (five new; item 264 is the first):
+  264. Empty result message keeps a focus-visible-safe state: no focusable control inside it (recorded in set 850 as item 192; re-check at 320). Check: 0 focusable controls inside the message at 320.
+  265. Tile names in the hero featured block link to the game: the `.featured` link's `href` is a game route. Check: href starts with `#/` and the route exists in the lobby list.
+  266. The progress card's "YOUR PROGRESS" eyebrow is a visible label at 390 (not clipped). Check: eyebrow box inside the card at 390.
+  267. The lobby skip link lands on `main` at 1280 (not only at 390). Check: after Enter on the skip link at 1280, focus is inside `main`.
+  268. Tile keyboard activation: Enter on a focused tile opens the game route. Check: after Enter, the hash starts with `#/`.
+- Start: queue item 264 (empty message at 320).
+
+## Set 867 (queue items 264 to 268; correction to set 850 item 192)
+
+- Item 264 (no focusable control in the no-match message at 320): the criterion as written is wrong. The message `<p class="muted no-match">` holds a real "Clear search" button (`.no-match-clear`, js/lobby.js line 407), the designed recovery action for keyboard users. Correction: set 850 item 192 passed because its probe counted controls inside the text span only, not the paragraph. Decision: keep the button; the criterion is replaced by "the button is labelled and reachable". Passes on that criterion (one labelled button, visible).
+- Item 265 (featured link is a game route): `href="#/gem3d"`. Passes.
+- Item 266 (progress eyebrow inside the card at 390): inside, 120 px wide. Passes.
+- Item 267 (skip link lands in `main` at 1280): focus inside `main`. Passes.
+- Item 268 (Enter on a focused tile opens its route): hash `#/slots`. Passes.
+- Queue (five new; item 269 is the first):
+  269. The "Clear search" button in the no-match message is reachable with Tab from the search box at 390 (the next Tab after the search, in the no-match state, lands on it). Check: Tab order from the search with "zzzz" typed reaches `.no-match-clear` before the grid.
+  270. Enter on "Clear search" empties the search and restores the full list (281). Check: the value is empty and the tile count is 281 after Enter.
+  271. The featured link in the claim panel (`.featured`) has a visible focus ring at 390. Check: computed outline on `:focus-visible` non-zero.
+  272. Lobby tile count after clearing a search returns to 281 at 1280. Check: tiles count 281 after Escape (empty) following a query.
+  273. The hero eyebrow text is at least 11 px at 390 (set 855 covered 320; re-check at 390). Check: `small-text.cjs --below 11 --width 390 --ids lobby` reports 0.
+- Start: queue item 269 (Tab order to Clear search).
+
+## Set 868 (queue items 269 to 273)
+
+- Item 269 (Tab from the search reaches "Clear search"): one Tab. Passes.
+- Item 270 (Enter on "Clear search" restores the list): value empty, 281 tiles. Passes.
+- Item 271 (featured link focus ring at 390): `:focus-visible`, solid 2 px. Passes.
+- Item 272 (count returns to 281 after clearing a query at 1280): 281. Passes.
+- Item 273 (lobby text under 11 px at 390): 0 elements. Passes.
+- Queue (five new; item 274 is the first):
+  274. Lobby keyboard mode at 1280 after the last ship (`audit.cjs keyboard --ids lobby --widths 1280`): KEYBOARD clean, exit 0. Check: exit 0.
+  275. Lobby layout audit at 1920 (`audit.cjs --ids lobby --widths 1920`): clean. Check: exit 0.
+  276. Filter selection with the keyboard: ArrowRight from "All games" selects "Slots" and moves focus to it, and Enter is not needed. Check: `aria-selected` on Slots after one ArrowRight.
+  277. Search clear state after typing then clearing by Backspace keeps the full list at 390. Check: 281 tiles after clearing by keyboard.
+  278. Lobby text widows at 390 after the last ship (`text-widows.cjs --widths 390 --ids lobby`): exit 0.
+- Start: queue item 274 (keyboard audit at 1280).
+
+## Set 869 (queue items 274 to 278)
+
+- Item 274 (`audit.cjs keyboard --ids lobby --widths 1280`): KEYBOARD clean, exit 0. Passes.
+- Item 275 (`audit.cjs --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Item 276 (ArrowRight on All games selects and focuses Slots): focus "Slots · 20", the only selected filter. Passes.
+- Item 277 (clearing the search by Backspace restores the list): first probe read 20 because item 276 had already selected Slots on the same page (a probe-order error, not a fault). Re-run on a fresh page: 281 tiles, All games selected. Passes.
+- Item 278 (`text-widows.cjs --widths 390 --ids lobby`): 1144 measured, 0 one-word last lines, exit 0. Passes.
+- Queue (five new; item 279 is the first):
+  279. Lobby at 1366 by 768: the search box is in the first 1000 px (within the scrolling page; recorded as a limit with the progress card, set 857). Check: search top recorded; no change; record as the limit.
+  280. The lobby's "All games" filter count matches the tile count at 1280 (281 and 281). Check: label number equals `a.tile` count.
+  281. Tile titles are not truncated with an ellipsis at 1280 (`text-overflow` not used). Check: computed `text-overflow` on `.tile-title` is `clip` or `visible`, and scrollWidth at most clientWidth.
+  282. Lobby first screen at 320 by 568 shows the hero card's title (h1) above the fold. Check: h1 top less than 568.
+  283. The lobby's hero card remains readable at 1920 (text size at least 16 px on the hero paragraph). Check: computed font-size of the hero `p` at 1920.
+- Start: queue item 279 (search top at 1366 by 768).
