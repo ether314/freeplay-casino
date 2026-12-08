@@ -12809,3 +12809,15 @@ Start: queue 714 item 1.
 3. Vision: a short review of the diamond's added bytes against the rule in the queue 701 note (the NEAR rule): confirm no copy added this cycle is larger than the 288 copy it sits beside. Check: one line in these notes with the comparison.
 
 Start: queue 715 item 1.
+
+1 RESULT (2026-12-08, DONE; second run): 1920 by 1080 at 1x: `diamond-144` at 124 px, 42.6 dB (holds on the repeat). 1920 by 1080 at 1.25x: `diamond-192` at 155 px, 45.4 dB. The 42.6 reading stays above the 42 bar, so no decision line is needed.
+3 RESULT (2026-12-08, DONE): each copy added this cycle is smaller than the 288 copy it sits beside: 176 (13,288 bytes) against 288 (30,166); 195 (15,858) and 206 (16,828) against 288 (30,166). The 384 request (47,318 bytes) was not added this cycle.
+2 DECIDED (2026-12-08, no change this cycle): the 384 request stays. Its boxes above 288 px are not measured in these notes, and a 336 or 352 candidate needs its own two-view check (queue 716 item 2), which this cycle did not start.
+
+## Queue 716 (2026-12-08; written when queue 715 closed)
+
+1. Vision: the 384 request's boxes: read them from the reel on a run that draws the diamond at the largest views (1920 by 1080 at 2x, and 2560 by 1440 at 1.5x if the reel draws there), one line each with the box and the reading. Check: the lines in these notes.
+2. Vision: a 336 cut of the diamond as a candidate for the boxes the item-1 run finds between 288 and 336 px, measured singly at each. Adopt only if each such view reads 42 or higher and no view it is picked at drops below its baseline. Check: the readings and a revert on a fail.
+3. Vision: the lane notes' top section: a short list of the diamond's current state (which copies the reel draws at which views, the one NEAR left at 1920 by 1080 at 1.9x, 41.5), so the next session does not need the whole log. Check: the list in the notes, under the Blocked section.
+
+Start: queue 716 item 1.
