@@ -1234,3 +1234,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 807.
+
+## Set 807 (2026-12-08)
+- Item 1 PASS: End moves focus to the last tab ("Free play · 18") and Home back to the first ("All games · 28").
+- Item 2 PASS: the roving tabindex is 0 on the selected tab (`aria-selected="true"`) and -1 on the other four.
+
+## Queue for set 808 (start item 1 next)
+1. Vision: the lobby filter tabs' `:focus-visible` outline at 390 px is visible after an arrow key moves focus (outline width at least 2 px from `getComputedStyle`). Record the outline.
+2. Vision: the `.tile` links receive focus after the tab row when the user presses Tab from the selected tab (the grid is reachable). Record the first tile reached.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 808.
