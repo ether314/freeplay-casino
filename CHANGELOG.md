@@ -1,3 +1,7 @@
+## Games lane: Orbit Match, a ring-alignment game (NEW)
+
+- Two rings of six symbols. The inner ring turns to the position where the most slots match the outer ring, the matches light up, and that count pays (2 matches 0.2× up to 6 matches 104.15×). Return 96.0004%, exact over all 16,777,216 pairs of rings (`node tools/simulate-orbitmatch.mjs`). **Orbit Match Boost** (player-favored) pays 145.52× for six matches and returns 101.9993%. With reduced motion the inner ring does not turn.
+
 ## Games lane: Tile Flip, a flip-and-match game (NEW)
 
 - Eight face-down tiles, four symbols, two of each. You pay the stake, then tap any three tiles to flip them. A pair among the three pays by its symbol (star 5×, crown 2×, gem 1.2×, coin 0.76×); no pair loses. Which tiles you pick cannot change the odds, because the order behind them is shuffled when you deal. Return 96.0000%, exact (`node tools/simulate-tileflip.mjs`). **Tile Flip Boost** (player-favored) pays star 5.5×, crown 2.1×, gem 1.2×, coin 0.72× and returns 102.0000%. Leaving mid-round finishes and pays the round.
