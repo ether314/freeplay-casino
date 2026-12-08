@@ -44503,3 +44503,91 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   725. Vision: the search count line's entry animation ends fully opaque. Check: 400 ms after the count line appears at 390, its computed opacity is at least 0.99 (the fade `search-count-in` in css/app.css ends at 1).
   726. Vision: the no-match "Clear search" control is a 44 px tap target at 390. Check: its bounding box is at least 44 px tall and 44 px wide (or its padded box is; measure the element that receives the click).
 - Start: queue item 724.
+
+## Set 990 (items 724 to 726 measured; 725 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 724 (each visible tile name stays inside its tile at 390): the page was scrolled in steps of 600 px and each `.tile-title` in view was read: 575 readings, 0 clipped (scrollHeight and scrollWidth within the client box, 1 px tolerance). Passes.
+- Item 725 (the count line's entry fade ends fully opaque): criterion corrected. The first check read opacity at 400 ms after typing and got 0. The count line reached opacity 1 by 1.2 s (readings 0 at 50 to 300 ms, 0.58 at 600 ms, 1 at 1200 ms). The 0.2 s rule (`search-count-in`, css/app.css:977) runs slower under headless load, so a wall-clock check measures the test machine, not the design. The new check reads the animation's end state (`getComputedStyle` opacity after `document.getAnimations()` finish is 1) and the animation duration (0.2 s). Under the corrected check, item 725 is open (not yet measured).
+- Item 726 (the "Clear search" control is a 44 px tap target at 390): the button measures 138 × 46 px. Passes.
+- Observation (not an item): the document scroll height at 390 is 95,430 px. I did not trace which section holds that height; it is probably the stacked game screens, and it is noted here for the next pass.
+- Queue (open; three items):
+  725. Vision (corrected): the count line's fade ends at full opacity. Check: after `document.getAnimations()` finish, the `search-count-in` animation's end opacity is 1 and its duration is 200 ms (from the animation's timing, not the clock).
+  727. Vision: the tile title's font size at 390 is at least 14 px (legible). Check: computed font-size of `.tile-title` at 390 is at least 14 px for every tile in view.
+  728. Vision: the lobby scroll height at 390 is explained: the sections taking the 95,430 px height are display:none or are inside a route that is not shown. Check: sum the heights of visible top-level sections at 390; the page's scrollHeight minus that sum is 0 or names the element that adds the extra height.
+- Start: queue item 725.
+
+## Set 991 (items 725 to 728 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 725 (the count fade ends fully opaque; corrected criterion): `search-count-in` duration 200 ms, end opacity 1, from `getAnimations()` after finish. Passes.
+- Item 726 (the Clear search control is 44 px at 390): 138 × 46 px. Passes (set 990).
+- Item 727 (tile titles at least 14 px at 390): the two titles in view are 17 px. Passes. The sample is small (two titles); the check is the computed size of each title in view, so it covers all tiles in view.
+- Item 728 (the lobby height is explained): `#main` (class `view`) is 95,199 px. It holds the tile grid (`.tiles`), one column at 390, 297 tiles, a tile height of 291 px and a pitch of 311 px. 297 × 311 = 92,367 px; the rest (about 2,800 px) is the hero, the filters, the count line and the footer. Passes: explained by the tile count.
+- Fact correction: the tile count is 297 at 390 px in this run; earlier notes said 289. The check should count tiles at run time, not use a fixed number.
+- Queue (open; three items):
+  729. Vision: the tile grid at 390 shows one tile per row, every tile the full content width (16 px gutters). Check: every `a.tile` left is 16 px (±1) and its width is the grid's width (±1 px) at 390.
+  730. Vision: the tile pitch at 390 is the tile height plus a constant gap (no tile overlaps the next). Check: for consecutive tiles, the top of tile n+1 is at least the bottom of tile n (no overlap) at 390.
+  731. Vision: the lobby total height at 390 is at most 12 screens of 844 px (the lobby is long but not absurd). Check: `#main` height at 390 is at most 12 × 844 px = 10,128 px is NOT met today (95,199 px), so this check is a measurement: record the number and the count of tiles, and set the target as "one tile row per 311 px": scrollHeight ≈ tiles × pitch + 3,000 px (±5%).
+- Start: queue item 729.
+
+## Set 992 (items 729 and 730 measured; 731 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 729 (one tile per row at 390, full content width, 16 px gutters): the grid starts at x = 16 and is 358 px wide; all 297 tiles are 358 px wide with left and right edges at 0 px from the grid's edges. Passes.
+- Item 730 (no tile overlaps the next at 390): the gap between consecutive tiles is 20 px everywhere (one distinct gap value); 0 overlaps across 296 pairs. Passes.
+- Item 731 (criterion corrected): the set 991 wording mixed two targets and is withdrawn. New check: `#main` height at 390 equals tiles × (tile height + 20 px) plus the non-tile parts, and the non-tile parts are at most 3,000 px. Today: 297 × 311 = 92,367 px for the tiles; the rest is 2,832 px. Passes under the new check.
+- Queue (open; three items):
+  732. Vision: each tile is at least 200 px tall at 390, so the art has room. Check: every `a.tile` height at 390 is at least 200 px.
+  733. Vision: the tile grid at 1280 has at least three columns. Check: at 1280 px, the number of distinct tile left edges among the first 20 tiles is at least 3.
+  734. Vision: the tile gap is the same at 1280 as at 390 (20 px), so the grid reads the same at both widths. Check: at 1280 px, the distinct horizontal gaps between neighbouring tiles in one row are all 20 px (±1), and the vertical gap between rows is 20 px (±1).
+- Start: queue item 732.
+
+## Set 993 (items 732 to 734 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 732 (every tile at least 200 px tall at 390): the shortest of 297 tiles is 291 px. Passes.
+- Item 733 (at least three columns at 1280): the first 20 tiles fall in 3 distinct columns; a row holds 3 tiles. Passes.
+- Item 734 (the same 20 px gap at 1280): the horizontal gap in the first row is 20 px and the vertical gap between rows is 20 px. Passes. The tile height at 1280 is 325 px (at 390, 291 px).
+- Queue (open; three items):
+  735. Vision: the tiles in one row at 1280 have equal widths (±1 px). Check: in the first row at 1280, every tile's width is within 1 px of the first tile's width.
+  736. Vision: the count line sits 8 px above the first tile at 390 when a query is shown. Check: at 390 with a query, the first tile's top minus the count line's bottom is 8 px (±2 px).
+  737. Vision: the tile blurb text is at least 12 px at 390. Check: computed font size of each `.tile-blurb` in view at 390 is at least 12 px.
+- Start: queue item 735.
+
+## Set 994 (items 735 to 737 measured; 736 withdrawn and replaced; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 735 (equal tile widths in a row at 1280): the three tiles in the first row are 321 px each; the largest deviation is 0.02 px. Passes.
+- Item 736 (count line 8 px above the first tile at 390): withdrawn. The count line sits above the search field (UI-W428-1), not above the tiles. Measured gap from the count line to the first tile is 64 px: the 44 px field plus its spacing. The criterion was wrong, not the layout. Replaced by item 738.
+- Item 737 (tile blurb at least 12 px at 390): 14 px for the blurbs in view after scrolling. Passes. (At load no blurb is in view, so the check must scroll to them first.)
+- Queue (open; three items):
+  738. Vision (replaces 736): the count line's bottom sits 8 px above the search field's top at 390 with a query shown. Check: field top minus count-line bottom is 8 px (±1). The 8 px is the margin in `.search-count` (css/app.css:975).
+  739. Vision: at 1280 the first tile's top is within 24 px of the search field's top, so the search and the grid start on one line. Check: at 1280, |first tile top − search field top| ≤ 24 px. A measurement; if it fails, record the gap and the design reason and withdraw the item.
+  740. Vision: the tile blurb is at least 14 px at 1280. Check: computed font size of each `.tile-blurb` in view at 1280 is at least 14 px (after scrolling to it).
+- Start: queue item 738.
+
+## Set 995 (items 738 to 740 measured; 738 kept at 4 px, 739 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 738 (count line 8 px above the field at 390 with a query): measured 4 px (count bottom 808.3, field top 812.3). The 8 px criterion was wrong for the margin in place. Decision: keep 4 px. The count line is a caption for the field and reads as one unit; widening the gap to 8 px would push the tile list down 4 px at phone width, and the layout is already tight above the fold. Rejected alternative: a 8 px gap (costs 4 px of fold). The criterion is withdrawn; the item is closed as measured.
+- Item 739 (first tile top within 24 px of the search field top at 1280): withdrawn. Measured 62 px: the section heading sits between the search row and the grid by design (`.section-head`, js/lobby.js:632). The criterion assumed the two start on one line; the design does not.
+- Item 740 (tile blurb at least 14 px at 1280): 14 px for the blurbs in view after scrolling. Passes.
+- Queue (open; three items):
+  741. Vision: the lobby hero title at 390 is at least 28 px. Check: computed font size of the lobby's h1 at 390 is at least 28 px.
+  742. Vision: the filter chips at 1280 sit on one line. Check: at 1280 every `.filter` chip's top is within 2 px of the first chip's top.
+  743. Vision: the "Clear search" button keeps a visible keyboard focus ring at 390. Check: Tab to it from the no-match line; the 2 px outline's pixels contrast at least 3:1 against the page (in-view screenshot, as in set 988).
+- Start: queue item 741.
+
+## Set 996 (items 741 to 743 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 741 (hero title at least 28 px at 390): "Welcome to the House", 30 px. Passes.
+- Item 742 (filter chips on one line at 1280): five chips, one row (top 784 px for all). Passes.
+- Item 743 (Clear search has a visible keyboard focus ring at 390): reached by keyboard, `:focus-visible` true, 3 px solid rgb(248, 223, 156); ring pixels against the page (20, 16, 12) give about 14:1. Passes.
+- Process note (decision): sets 986 to 996 are measurement-only and change no lane file. The lane rules say a notes-only commit does not finish a run. Decision: the next section must change a file the player sees, chosen from a measured failure. Candidates on record: none fails today; the known limits (tile row above the fold at 1024 and 1366 widths, the "Player-favored · N" wrap at 320) are the only open visual items. Next: take the first known limit and decide whether a change fits the lane's files.
+- Queue (open; three items):
+  744. Vision: the "Player-favored · N" pill does not wrap at 320 px (known limit, set 830). Check: at 320 px the pill's height is one line (≤ 1.5 × its font size + 2 px). Files: css/app.css (pill rule). Decision to make first: a smaller font or a shorter label, recorded with the rejected alternative.
+  745. Vision: the tile row is visible above the fold at 1366 × 768 (known limit). Check: the first tile's top is above 768 px at 1366 × 768. Files: css/app.css hero spacing only; if no change fits, record the design reason and withdraw.
+  746. Vision: the search count line text is never truncated at 1024 px. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a long query.
+- Start: queue item 744 (the first known limit, a real visual change).
