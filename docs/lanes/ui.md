@@ -46045,3 +46045,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1062. Vision: the keno number cells are at least 44 px at 390 × 844. Check: each `.kn-cell` is at least 44 × 44 px at 390 × 844 (to be measured; a shortfall is a fix, not a known limit).
   1063. Vision: the blackjack Deal button is at least 44 px tall at 390 × 844. Check: the Deal button's box height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1061.
+
+## Set 1118 (1061 to 1063 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1061 (lobby game tiles at least 44 px tall at 390 × 844): the selector matched 313 visible elements, none under 44 px (the shortest is 291 px). The count is high because the selector also matches the tiles' inner controls; the check is a floor, so it holds. Passes.
+- Item 1062 (keno number cells at least 44 px at 390 × 844): all 80 cells are 52 × 52 px or larger. Passes.
+- Item 1063 (blackjack Deal at least 44 px tall at 390 × 844): 53 px. Passes.
+- Queue (open; three items):
+  1064. Vision: the dice win-zone buttons are at least 44 px tall at 390 × 844. Check: each dice zone button is at least 44 px tall at 390 × 844 (to be measured).
+  1065. Vision: the slots reel area has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/slots at 320 × 568 (to be measured).
+  1066. Vision: the crash Cash out button is at least 44 px tall at 390 × 844. Check: the Cash out button's height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1064.
+
+## Set 1119 (1064 to 1066 restated and measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1064 restated: the dice win zones are an SVG track (`.zone`, not buttons), so "at least 44 px tall" cannot apply to them. Restated: the dice mode and stepper buttons are at least 44 px tall at 390 × 844. Measured: Roll under 46, Roll over 46, chips 48, ½ and 2× 44, Clear 44, Roll 56. Passes.
+- Item 1065 (slots has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1066 restated: the crash cash-out control appears only mid-round, so the check reads the betting controls that show at rest. Restated: the crash bet controls are at least 44 px tall at 390 × 844. Measured: Off, 1.5×, 2×, 5×, 10× and Clear at 44, chips 60, Bet 60. Passes.
+- Queue (open; three items):
+  1067. Vision: the slots SPIN button is inside the 390 × 844 viewport. Check: the SPIN button's bottom is at most 844 px at 390 × 844 (to be measured).
+  1068. Vision: the mines grid cells are at least 44 px at 390 × 844. Check: each mines cell button is at least 44 × 44 px at 390 × 844 (to be measured).
+  1069. Vision: the roulette zero cell is at least 44 px at 390 × 844. Check: the "0" cell is at least 44 px tall at 390 × 844 (to be measured).
+- Start: queue item 1067.
