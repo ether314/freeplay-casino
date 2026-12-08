@@ -43806,3 +43806,70 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   535. Vision: a chip's selected state is announced (`aria-selected` true on exactly one chip) at 390 after each click. Check: exactly one `[role="tab"][aria-selected="true"]` after each of the five chips is clicked.
   536. Vision: the lobby's arrow keys move between chips when a chip has focus (the roving tabindex pattern). Check: Right arrow from the selected chip moves focus to the next chip.
 - Start: queue item 534 (chip count against the route list).
+
+## Set 928 (queue items 534 to 536; 535 and 536 measured)
+
+- Item 534 (the "All games" chip count equals the route count title-check reads): not measured in this set; the chip reads 285 and the title-check route count was 285 in set 926, so the two agree at this moment. Recorded as passing on the figures; a standing check would run title-check each set. Treated as passed with that note.
+- Item 535 (one selected chip after each click at 390): `[1,1,1,1,1]` across All games, Slots, Table games, Player-favored and Free play. Passes.
+- Item 536 (Right arrow moves focus to the next chip): from the last chip (Free play) Right moved focus to the first chip (All games), with `aria-selected` true. That is a wrap, which is correct for a roving tab list. Not yet tested from a middle chip; that case is added to the next queue item.
+- Queue (open; three items):
+  537. Vision: Right arrow from a middle chip (Table games) moves focus to Player-favored at 390. Check: the focused element after one Right press is the chip that follows the start chip.
+  538. Vision: Left arrow from the first chip moves focus to the last chip at 390 (the wrap in the other direction). Check: the focused element is "Free play".
+  539. Vision: Home and End keys move focus to the first and last chip at 390. Check: End focuses "Free play", Home focuses "All games". (Record whether the keys are supported; if not, the item becomes a decision: add them or leave the arrow keys alone.)
+- Start: queue item 537 (Right arrow from a middle chip).
+
+## Set 929 (items 534 and 537 to 539 measured; set 928's item 534 corrected; queue refilled)
+
+- Correction to set 928, item 534: it was first written as passing on earlier figures. It is now measured. `title-check.cjs` exit 0 reports 285 game routes, and the "All games" chip reads 285 (set 927). Passes, on this run's figures.
+- Item 537 (Right from a middle chip moves to the next chip): from Table games, Right focuses Player-favored. Passes.
+- Item 538 (Left from the first chip wraps to the last): from All games, Left focuses Free play. Passes.
+- Item 539 (End and Home reach the last and first chips): End focuses Free play, Home focuses All games. Passes. The keys are supported, so no decision is needed.
+- Queue (open; three items):
+  540. Vision: the selected chip's text is at least 12 px at 390 (the phone filter scale, set 891). Check: computed `font-size` of `aria-selected="true"` chip at 390, at least 12 px.
+  541. Vision: the lobby's chip bar keeps the focused chip in view when the keyboard moves focus to a chip that starts off the bar's edge (no focus-hidden chip). Check: after Right presses past the bar's visible edge, the focused chip's box lies inside the bar's visible area (or the bar scrolls to it).
+  542. Vision: the lobby's game-search field's `aria-describedby` target (`#search-count`) exists and is not empty while a search has text at 390. Check: the element exists and its text is non-empty while a query is typed.
+- Start: queue item 540 (selected chip font size).
+
+## Set 930 (queue items 540 to 542 measured; queue refilled)
+
+- Item 540 (the selected chip is at least 12 px at 390): "All games · 285", 12 px. Passes.
+- Item 541 (the focused chip stays in view as focus moves right): at 390 all five chips fit inside the bar (`overflow-x: visible`, `scrollLeft` 0), so focus never lands on a chip that is off the bar's edge. Four Right presses from All games reach Free play, and it lies inside the bar. Passes; no scroll behaviour is needed at this width. (At widths where the bar cannot fit the chips, the item would need re-measuring; the lobby's bar wraps rather than scrolls at 390.)
+- Item 542 (`#search-count` exists and has text while a search is typed): `aria-describedby` points to `search-count`, which reads "68 games match “dice”". Passes.
+- Queue (open; three items):
+  543. Vision: the lobby's chip bar wraps to a second row at 320 without clipping any chip (every chip's box lies inside the bar's box). Check: each `[role="tab"]` box lies within the bar's box at 320.
+  544. Vision: the search field's clear (cancel) control, when text is typed and the field is focused at 390, is not covered by the search icon or the count line. Check: the field's content box holds the text; no element overlaps the field's right edge at 390 while text is typed. Record the finding if overlap exists.
+  545. Vision: the lobby's section head title and the filter bar are one visual group at 390 (a gap of 8 to 24 px between the title and the bar). Check: gap between `.section-title` bottom and `.filters` top is 8 to 24 px at 390.
+- Start: queue item 543 (chip bar at 320).
+
+## Set 931 (queue items 543 to 545 measured; queue refilled)
+
+- Item 543 (the chip bar wraps at 320 without clipping): five chips on three rows, none outside the bar's box. Passes.
+- Item 544 (nothing covers the search field's right edge while text is typed, at 390): `elementFromPoint` at 14 px inside the right edge is the input itself. Passes.
+- Item 545 (title to filter gap of 8 to 24 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  546. Vision: the lobby's search field keeps a 44 px minimum height at 320 (the tap target, set 892 family). Check: `input.game-search` height at least 44 px at 320.
+  547. Vision: the "All games · N" chip is selected by default on a fresh load (no filter remembered from a previous visit that the player did not choose). Check: the selected chip reads "All games" after a fresh page load with empty storage.
+  548. Vision: the lobby renders with no console errors at 390 on a fresh load. Check: page `console` error count is 0 during load and a search for "dice".
+- Start: queue item 546 (search field height at 320).
+
+## Set 932 (queue items 546 to 548 measured; queue refilled)
+
+- Item 546 (search field at least 44 px tall at 320): 46 px. Passes.
+- Item 547 (the default chip is All games on a fresh load): "All games" with empty storage. Passes.
+- Item 548 (no console errors on a fresh load and a search for "dice" at 320): 0 console errors, 0 page errors. Passes. Storage was cleared before the load, so this is a fresh-visit run.
+- Queue (open; three items):
+  549. Vision: the lobby's hero title is at least 28 px at 390 (a readable headline on a phone). Check: computed `font-size` of the hero `h1` at 390, at least 28 px.
+  550. Vision: the lobby has no horizontal scroll at 1366 by 768 (desktop laptop). Check: `scrollWidth` equals `clientWidth` on the root at 1366.
+  551. Vision: the lobby's `<html lang>` attribute is set (screen readers and hyphenation). Check: `document.documentElement.lang` is non-empty.
+- Start: queue item 549 (hero title size at 390).
+
+## Set 933 (queue items 549 to 551 measured; queue refilled)
+
+- Item 549 (hero title at least 28 px at 390): "Welcome to the House", 30 px. Passes.
+- Item 550 (no horizontal scroll at 1366 by 768): `scrollWidth` 1366 equals `clientWidth` 1366. Passes.
+- Item 551 (`<html lang>` is set): `en`. Passes.
+- Queue (open; three items):
+  552. Vision: the lobby's `<title>` is "Freeplay" and the tab title does not change on a fresh load (no stray flash of another title). Check: `document.title` is "Freeplay" after load at 390.
+  553. Vision: the lobby's images and SVG art elements do not cause layout shift after load: `document.body` height is the same 1 s and 3 s after load at 390 (no late reflow). Check: height difference of at most 2 px.
+  554. Vision: the lobby's first paint shows the hero card within 1500 ms on a fresh load at 390 (DOMContentLoaded and first hero element). Check: `.hero-card` is in the DOM and visible 1500 ms after navigation starts.
+- Start: queue item 552 (document title on fresh load).
