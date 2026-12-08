@@ -25,6 +25,20 @@ const ROUTES = (process.env.ROUTES ?? 'lobby,slots,slotsboost,gem3d').split(',')
 // 1536 by 864 at 1.25x, 1280 by 720 at 1.5x, 1440 by 900 and 1512 by 982 at 2x, 2560 by 1440 at 1.5x)
 const DEVICES = '375x667@2,390x844@3,430x932@3,360x800@3,412x915@2.625,412x915@3.5,844x390@3,915x412@2.625,667x375@2,768x1024@2,820x1180@2,1024x1366@2,800x1280@2,1920x1080@1,1366x768@1,1536x864@1.25,1280x720@1.5,1440x900@2,1512x982@2,2560x1440@1.5,1920x1080@2';
 const VIEWS = (process.env.VIEWS === 'devices' ? DEVICES : (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2')).split(',');
+// queue 584 item 3 (art lane): REPORT=<file> also writes every line printed here to that file, and a final MIN_DB line with the lowest reading,
+// so a device sweep leaves one file behind; stdout is unchanged.
+const REPORT = process.env.REPORT ?? '';
+const REPORT_LINES = [];
+const _log = console.log.bind(console);
+console.log = (...a) => { _log(...a); if (REPORT) REPORT_LINES.push(a.map(String).join(' ')); };
+function writeReport() {
+  if (!REPORT) return;
+  const found = REPORT_LINES.join('\n').match(/: ([0-9]+\.[0-9]) dB/g) ?? [];
+  const values = found.map((m) => parseFloat(m.slice(2)));
+  if (values.length) REPORT_LINES.push(`MIN_DB ${Math.min(...values).toFixed(1)} over ${values.length} readings`);
+  require('fs').writeFileSync(REPORT, REPORT_LINES.join('\n') + '\n');
+}
+process.on('exit', writeReport);
 const STATE = process.env.STATE ?? ''; // lowbet: press Lower bet six times first, so the TOTAL BET stack shows one coin (the coin-stack-1 copies)
 const BAR = 39;
 const WIN = path.join(__dirname, 'win-psnr.py');

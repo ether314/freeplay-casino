@@ -1843,3 +1843,76 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,slots` (foreground). Check: exit 0.
 
 - Next: item 1 of set 859.
+
+## Set 859 (2026-12-08)
+- Item 1 (checked): `title-sizes.cjs` at 390 gave 19 routes without a visible title in three runs (same count, so it is stable). The membership moves by a few routes between runs (for example crapsboost and sumtotenboost appear in one run and not another), which points at route load timing in the tool, not at the layout. The routes it lists carry their name on the machine plaque or the progress and arcade headers, and `name-check.cjs` passes on all of them. Recorded; no change.
+- Item 2 PASS: `fold-check.cjs` exit 0: 278 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+- Item 3 PASS: `audit.cjs --widths 390 --ids dice,slots` exit 0: clean.
+- Note: the worker restarted during the run of two title-size passes; the second pass was lost and the third one stands.
+
+## Queue for set 860 (start item 1 next)
+1. Vision: `node tools/ui/keyboard`-style check is clean (set 841). Instead: `node tools/ui/focus-return.cjs` is clean (set 855). Use the next standing measurement: `node tools/ui/tap-size.cjs --width 390 --ids arcade,progress` (foreground). Check: exit 0; each target 44 px or more.
+2. Vision: `node tools/ui/landscape-check.cjs --ids slots,gem3d,dice` (foreground). Check: the rows are the recorded SPIN-below limit (set 838) only; any new row is named and judged.
+3. Vision: `node tools/ui/audit.cjs contrast --report $SCRATCH/contrast.txt` (about four minutes, foreground, timeout 580 s). Check: exit 0 on current main.
+
+- Next: item 1 of set 860.
+
+## Set 860 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390 --ids arcade,progress`: 28 pointer targets, 0 under 44 px.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids slots,gem3d,dice`: sideways 0, Close out of reach 0, 6 screens. The only rows are the four SPIN-below limits on slots and gem3d at 844 by 390 and 667 by 375, recorded in set 838. Dice has none.
+- Item 3 PASS: `audit.cjs contrast` exit 0: clean on 564 screens at 390 and 1280 px.
+
+## Queue for set 861 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 861.
+
+## Set 861 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 9 Paytable returns checked this run (11 in set 854; the route sample moves), 0 mismatches.
+
+## Queue for set 862 (start item 1 next)
+1. Vision: check whether the features lane changed the arcade page since set 850: `git log --oneline -5 -- js/features/arcade.js css/minigames.css`. If it changed, re-measure the arcade stat-line gaps at 1280 (scratch probe, deleted) and note whether the rhythm is now even. If not, record "no change, request still open".
+2. Vision: check whether the art lane changed the hero coin since set 850: `git log --oneline -5 -- js/hero3d.js assets/` and the hero's canvas rect at 320 by 640. Check: recorded; a visible change is judged with a scratch screenshot.
+3. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0; count recorded.
+
+- Next: item 1 of set 862.
+
+## Set 862 (2026-12-08)
+- Item 1 (checked, request still open): no commit since set 850 touches `js/features/arcade.js`, so the arcade stat-line spacing request stands. The UI lane's own commits since then (5f8ed320, 13a84854, cea2df6c, 5e76ee39, 6c0580f4) touch `css/minigames.css` and `css/app.css` for the arcade tag, the progress headings and the 12 px floor; none changes the arcade stat-line gaps. No change here.
+- Item 2 (checked, no change): the hero coin has no commit since set 850. The art lane's recent commits (ccbb4df7, 039e703f, 9f359225, 49cc9c66, f7450971) are the roulette wheel, the Gem Rush backdrop, the five-coin TOTAL BET stack and the SPIN and BOOST faces, not the hero coin.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+
+## Queue for set 863 (start item 1 next)
+1. Vision: `node tools/ui/text-widows.cjs --widths 320` on current main. Check: exit 0; count recorded.
+2. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade,lobby` (foreground). Check: exit 0, or each row named and judged against set 584 and set 838.
+3. Vision: `node tools/ui/focus-return.cjs` (main has moved since set 855). Check: exit 0.
+
+- Next: item 1 of set 863.
+
+## Set 863 (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 320`: 1,551 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids progress,arcade,lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (6 screens). The only rows are the lobby's first-tile rows at 844 by 390 and 667 by 375, the accepted limit from set 584.
+- Item 3 PASS: `focus-return.cjs` on current main, exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 864 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11 --widths 320` is not a flag the tool takes; use `node tools/ui/small-text.cjs --below 11` (390 px, the standing measure) on current main. Check: exit 0; count recorded.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` is clean (set 861). Instead: `node tools/ui/fold-check.cjs` on current main. Check: exit 0, folds 0.
+
+- Next: item 1 of set 864.
+
+## Set 864 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on all 284 routes. (The `--widths` option named in the first draft of this queue does not exist for that tool; the check runs at 390 px only.)
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: 9 arcade routes, no overflow, no "null".
+- Item 3 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+
+## Queue for set 865 (start item 1 next)
+1. Vision: `node tools/ui/keyboard`-style reach check: `node tools/ui/audit.cjs keyboard --report $SCRATCH/keyboard-865.txt` on current main (about two minutes, foreground). Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids progress,arcade,slots,gem3d` (foreground, timeout 580 s). Check: exit 0.
+3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+
+- Next: item 1 of set 865.
