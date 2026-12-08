@@ -42937,3 +42937,33 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   257. Jump button hidden above 560 px (phone-only), so the desktop lobby has no stray button: check `display: none` at 768 and 1280. Check: computed display is none at both widths.
   258. Lobby keyboard mode at 768 (`audit.cjs keyboard --ids lobby --widths 768`): KEYBOARD clean. Check: exit 0.
 - Start: queue item 254 (tile breakpoints at 1024 and 900).
+
+## Set 865 (queue items 254 to 258)
+
+- Item 254 (no lone last tile at 900 and 1024): 281 tiles, 3 columns, two on the last row (281 mod 3). The lone-tile rule (`nth-child(3n+1)` at 845 px and up) covers filtered views with one left over (for example Table games, 115 tiles). Passes.
+- Item 255 (filter pills 44 px at 1024 by 768 and 900): all five at 44 px. Passes.
+- Item 256 (search height at 1024): 46 px. Passes.
+- Item 257 (Jump button hidden above 560 px): `display: none` at 900 and 1024. Passes.
+- Item 258 (`audit.cjs keyboard --ids lobby --widths 768`): KEYBOARD clean, exit 0. Passes.
+- Queue (five new; item 259 is the first):
+  259. Filtered lone tile at 1280 (Table games, 115 tiles → one lone tile on the last row): the lone tile sits in the middle column (`grid-column: 2`) at 1280. Check: measured last tile's left edge is at the middle column's left edge within 1 px.
+  260. Filtered lone tile at 390: no grid-column override is needed (one column). Check: last tile's width equals the first tile's width within 1 px at 390 with Table games.
+  261. The empty-result message reads correctly with a query and no match (a typed "zzzz" shows "No games match"). Check: message text contains "No games match" at 390.
+  262. Lobby hover on a filter pill does not move it (the hover state is colour only, no transform, at 1280). Check: computed transform `none` after hover on a non-selected filter.
+  263. Lobby tile art `alt` text is present for every tile image (screen readers). Check: `img` alt attributes non-empty for the first 60 tiles.
+- Start: queue item 259 (lone tile middle column at 1280).
+
+## Set 866 (queue items 259 to 263)
+
+- Item 259 (filtered lone tile in the middle column at 1280, Table games, 115 tiles): the last tile's left edge is the middle column's start (479 px). Passes.
+- Item 260 (filtered tile widths at 390): first and last both 358 px. Passes.
+- Item 261 (empty result message with "zzzz"): "No games match" shown. Passes.
+- Item 262 (filter pill transform on hover at 1280): `none`. Passes.
+- Item 263 (tile art alt text): the criterion as written (a non-empty alt) is wrong for decorative art. All tile images carry `alt=""` inside a link whose text names the game ("Gem Rush"), which is the correct form. Passes on the corrected criterion (alt present and empty on decorative art).
+- Queue (five new; item 264 is the first):
+  264. Empty result message keeps a focus-visible-safe state: no focusable control inside it (recorded in set 850 as item 192; re-check at 320). Check: 0 focusable controls inside the message at 320.
+  265. Tile names in the hero featured block link to the game: the `.featured` link's `href` is a game route. Check: href starts with `#/` and the route exists in the lobby list.
+  266. The progress card's "YOUR PROGRESS" eyebrow is a visible label at 390 (not clipped). Check: eyebrow box inside the card at 390.
+  267. The lobby skip link lands on `main` at 1280 (not only at 390). Check: after Enter on the skip link at 1280, focus is inside `main`.
+  268. Tile keyboard activation: Enter on a focused tile opens the game route. Check: after Enter, the hash starts with `#/`.
+- Start: queue item 264 (empty message at 320).
