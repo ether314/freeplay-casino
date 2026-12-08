@@ -44110,3 +44110,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   620. Vision: the lobby's section filter chips respond to Space and Enter as well as clicks (the tab pattern's activation keys). Check: focus a chip (not selected), press Enter, and it becomes `aria-selected="true"`.
   621. Vision: the search field's Escape clears the text when it has text (the standard search behaviour), and focus stays in the field. Check: type "dice", press Escape at 390: the value is empty and `activeElement` is the field or the page is at the lobby.
 - Start: queue item 619 (Enter opens a tile).
+
+## Set 955 (items 619 to 621 measured; queue refilled)
+
+- Item 619 (Enter on a tile opens its game): focus on the third tile and Enter gives `#/vaultrush`. Passes.
+- Item 620 (Enter on a filter chip selects it): focusing "Slots" and pressing Enter sets it `aria-selected="true"` (the only selected chip). Passes.
+- Item 621 (Escape clears the search and keeps focus in it): the value is empty and the focus is still on `input.game-search`. Passes.
+- Queue (open; three items):
+  622. Vision: the lobby's chip bar moves focus with the arrow keys and selects nothing until Enter or Space (the roving pattern's selection rule), at 390. Check: one Right press moves focus to the next chip and `aria-selected` stays on the old chip until Enter.
+  623. Vision: the Enter key on the Escape-cleared search field does not open any game (no accidental route change). Check: after Escape, pressing Enter leaves `location.hash` unchanged at 390.
+  624. Vision: the lobby's `Escape` on the page (no dialog open, field empty) does nothing visible (no stray change of filter or route). Check: with focus on the body and no dialog, Escape leaves the hash and the selected chip unchanged at 390.
+- Start: queue item 622 (chip arrow keys move focus only).
