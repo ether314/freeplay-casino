@@ -1,0 +1,12 @@
+== gem3d at 1440x900 at 1.4x: 9 machine pictures drawn, 8 copies
+== gem3d at 1280x850 at 1.4x: 9 machine pictures drawn, 8 copies
+   stage-gem.webp at 1668x1042 px (gem3d 1440x900@1.4, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 1663x1039 px (gem3d 1440x900@1.4, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-320.webp at 276x69 px (gem3d 1440x900@1.4, contain, ref logo-gem-rush.png): 44.2 dB
+   reel-glass.webp at 820x561 px (gem3d 1440x900@1.4, 100% 100%, ref reel-glass.png): 99.0 dB
+   glow-ring-192.webp at 200x80 px (gem3d 1440x900@1.4, 100% 100%, ref glow-ring.png): 52.9 dB
+   coin-stack-40.webp at 33x33 px (gem3d 1440x900@1.4, contain, ref coin-stack.png): 46.5 dB
+   spin-gem-14578.webp at 155x83 px (gem3d 1440x900@1.4, 100% 100%, ref spin-gem.png): 41.8 dB
+   spin-sheen-64.webp at 65x133 px (gem3d 1440x900@1.4, 100% 100%, blur 2.2 px, ref spin-sheen.png): 42.7 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (8 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.3 over 8 readings
