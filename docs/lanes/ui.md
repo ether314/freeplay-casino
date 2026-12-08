@@ -46979,3 +46979,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1285. Vision: the mines Start button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
   1286. Vision: the crash Bet button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
 - Start: queue item 1285.
+
+## Set 1196 (1285 and 1286 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1285 (mines Start bottom inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Item 1286 (crash Bet bottom inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Queue (open; three items):
+  1287. Vision: the sicbo bet buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest visible `.bj-panel` button on #/sicbo is at most 320 px at 568 × 320 (to be measured).
+  1288. Vision: the pickthree bet buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest visible `.bj-panel` button on #/pickthree is at most 320 px at 568 × 320 (to be measured).
+  1289. Vision: the dice Roll buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest "Roll under"/"Roll over" button is at most 320 px at 568 × 320 (to be measured).
+- Start: queue item 1287.
