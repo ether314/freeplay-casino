@@ -46336,3 +46336,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1131. Vision: the roulette table's wheel is inside the 320 × 568 viewport width. Check: the `.wheel-wrap` box is inside 0 to 320 px at 320 × 568 (to be measured).
   1132. Vision: the mines grid stays inside the 320 px width. Check: the rightmost mines cell's right edge is at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1130.
+
+## Set 1142 (1130 to 1132 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1130 (lobby hero title top inside 568 px at 320 × 568): `h1` top at 184 px. Passes.
+- Item 1131 (roulette wheel inside 320 px): the wheel box spans 65 to 255 px. Passes.
+- Item 1132 (mines grid inside 320 px): rightmost cell edge at 282 px. Passes.
+- Queue (open; three items):
+  1133. Vision: the dice win-zone track stays inside the 320 × 568 viewport width. Check: the `svg` track box (the `.zone` parent) is inside 0 to 320 px at 320 × 568 (to be measured).
+  1134. Vision: the crash bet chips stay on one row at 320 × 568. Check: the four `.chip` buttons on #/crash share one top edge at 320 × 568 (to be measured).
+  1135. Vision: the keno board's bottom is inside the 844 px phone height at 390 × 844. Check: the last `.kn-cell` bottom is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1133.

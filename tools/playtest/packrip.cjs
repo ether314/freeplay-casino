@@ -102,6 +102,7 @@ server.listen(0, '127.0.0.1', async () => {
     check((pt.match(/Chance a pack pays back at least its stake: \d+\.\d%/g) || []).length === 3 && (pt.match(/The middle pack pays ×\d+\.\d\d/g) || []).length === 3, 'the Paytable states, per tier, the chance a pack pays back its stake and the middle pack');
     check(/Long-run return is 102%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 102% return and the rarities');
     check(await page.locator('[role="dialog"] .pr-spread').count() === 3 && await page.locator('[role="dialog"] .pr-band').count() === 21, 'the Paytable draws the spread of pack totals for each tier');
+    check((pt.match(/Opened this visit: \d+\./g) || []).length === 3 && (pt.match(/Opened this visit: [1-9]/g) || []).length === 1, 'the Paytable counts packs opened this visit per tier (one tier has one)');
     // honest odds: every percentage in the Paytable equals the weight the game draws from
     const { TIERS } = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/packrip-math.js')).href);
     const tables = await page.$$eval('[role="dialog"] .pr-odds table', (ts) => ts.map((tb) => [...tb.querySelectorAll('tbody tr')].map((tr) => [...tr.querySelectorAll('td')].slice(1).map((td) => td.textContent.trim()))));
