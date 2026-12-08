@@ -46657,3 +46657,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1208. Vision: the lobby's first tile title is not clipped at 568 × 320. Check: the first tile's title has scrollWidth at most its clientWidth at 568 × 320 (to be measured).
   1209. Vision: the blackjack screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/blackjack at 568 × 320 (to be measured).
 - Start: queue item 1207.
+
+## Set 1169 (1207 to 1209 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1207 (top bar "Your numbers" at least 36 px tall at 568 × 320): 36 px. Passes.
+- Item 1208 (first lobby tile title not clipped at 568 × 320): scroll width 209, client width 209. Passes.
+- Item 1209 (blackjack no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1210. Vision: the lobby's first tile title is not clipped at 390 × 844. Check: the first tile's title scrollWidth is at most its clientWidth at 390 × 844 (to be measured).
+  1211. Vision: the keno screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/keno at 568 × 320 (to be measured).
+  1212. Vision: the crash screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/crash at 568 × 320 (to be measured).
+- Start: queue item 1210.
