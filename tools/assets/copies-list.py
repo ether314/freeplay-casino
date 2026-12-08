@@ -65,6 +65,13 @@ def bands_of(name):
                     if cond not in found:
                         found.append(cond)
             i += 1
+    # queue 623 item 3: the lobby's CENTRE_BANDS in js/lobby.js name a copy by density range ([min, max, 'crown-288'])
+    lobby = os.path.join(ROOT, "js", "lobby.js")
+    if os.path.exists(lobby):
+        stem = name[:-5] if name.endswith(".webp") else name
+        for lo, hi, file in re.findall(r"\[\s*([\d.]+),\s*([\d.]+),\s*'([^']+)'\s*\]", open(lobby, encoding="utf-8").read()):
+            if file == stem:
+                found.append(f"lobby density {lo} to {hi} (js/lobby.js CENTRE_BANDS)")
     return found
 
 # queue 617 item 4 (art lane, 2026-12-08): times come from git, not the checkout. A fresh clone gives every file the same

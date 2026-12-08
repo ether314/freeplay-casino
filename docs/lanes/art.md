@@ -11755,4 +11755,13 @@ Queue 623 (2026-12-08; written when queue 622 closed):
 
 2 RESULT (2026-12-08, DONE, PASS): `copies-list.py`'s summary line names each NEAR copy with the route and view of its lowest reading (for example `diamond-288.webp at slotsboost 1920x1080@1.9`, `tile-gem-rush-240.webp at lobby 1280x720@1.5`). The gate passes: 137 copies, 11 reports.
 
-Queue 623 open: item 1 (route-specific diamond copy) and item 3 (the lobby ranges in the table). Start: queue 623 item 3, then item 1.
+3 RESULT (2026-12-08, DONE, PASS): the table's Bands column names the lobby density ranges from `js/lobby.js` CENTRE_BANDS for each copy: `crown-288.webp` names 2.1508 to 2.1595 and 2.1853 to 2.2026. `diamond-288.webp` has none there (CENTRE_BANDS names `diamond` for the 384 original, not the 288 copy), so its line says none in css/ (see js/). Gate passes.
+
+1 BLOCKED (2026-12-08, kind 1, parked after one look): a route-specific `diamond-278.webp` needs the slots route's centre diamond to take a different srcset. The centre is drawn by the same `sym3` image in `js/lobby.js` (lines 70 and 80, a ui-lane file, shared by the lobby and the slots tiles), so the change is a cross-lane change to that file with a route test in the image's `sizes`. Tried: none yet; the evidence is that the one file draws the centre on both routes. Next (queue 624 item 1): find whether the slots route can take a CSS `image-set` for the centre instead, which would keep the change in `css/`.
+
+Queue 624 (2026-12-08; written when queue 623 closed):
+1. Vision: find whether the slots centre diamond can take its copy from CSS on the slots route only (`.art-slots .sym.sym3d.c` in `css/`), so the change stays in a file this lane may edit. Check: a line here naming the rule that would draw `diamond-278.webp` on slots and not on the lobby, or a note that CSS cannot swap an `img` source.
+2. Vision: `stage-gem.webp` at 1920 by 1080 at 1x reads 41.3 dB (queue 618 item 3). Check whether the copy is lossy or lossless (VP8L at bytes 12 to 16); if lossy with no alpha, a q98 re-encode at 1280 is a candidate (its bytes against the current 50,674). Check: a result line with the bytes and the dB at 1920 by 1080 at 1x and 1440 by 900 at 1.5x.
+3. Vision: a single table line for the diamond-288 copy that says which copy each route draws (lobby 2.155 and 2.19 at 42.0 to 42.9; slots 1.9 at 41.5), so the NEAR flag is read with its routes. Check: the line appears in `art-copies.md`.
+
+Start: queue 624 item 2 (no cross-lane change needed).
