@@ -42032,3 +42032,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 4 (the landscape lobby at 844 by 390): the filter row fits in one row, the search sits at 264 px, the first tile at 310 px. Search is above the first tile. Passes; no change.
 - Item 5 ("Your numbers" at 561 px wide): the Close button is 46 px tall and 95 px wide, and the dialog scrolls inside itself, so Close is reachable at its end. Passes; no change.
 - All five Vision items of set 782 are closed. Next: write five new Vision items from the lane goal and start the first.
+
+## Set 787 (2026-12-08): five new Vision items (the list was empty)
+  1. The tap sweep at 1024 px (tablet landscape, `tap-size.cjs --width 1024` on all routes): record the count; fix a single shared cause if one exists. (Started in this set.)
+  2. The tap sweep at 900 px (the band edge): check that the 561 to 900 bands did not leave a target under 44 px just above 900 (`tap-size.cjs --width 901`).
+  3. The lobby tile at 768 by 1024: the tile width and the BOOSTED badge overlap (bounding boxes, as in set 777 item 5).
+  4. The landscape roulette board at 844 by 390 (the 0.8 or 0.7 zoom band): `tap-size.cjs --width 844 --height 390 --ids roulette` count.
+  5. The game header at 768 wide (the subtitle row and back link): `fold-check --width 768 --height 1024` is clean (set 765); check the header's height is unchanged by set 783 (its bands end at 900 px wide).
+
+## Set 788 done (2026-12-08): Vision item 1 (the tap sweep at 1024 px, tablet landscape)
+- Before: 1263 targets under 44 px out of 3522 (the back link, the game buttons, the plus and minus buttons, crash, marbles, roulette, the link).
+- DONE (`css/app.css`): the 561 to 900 bands for the back link, game buttons, crash, marbles picks and roulette spots are 561 to 1100 px (UI-set-787-1); the plus and minus buttons stay at 900 px, because at 1024 the 44 px height pushed Vault Rush SPIN to 774 px (a fold that the baseline does not have; restored, 0 folds).
+- After: 261 under 44 px. Recorded limits at 1024 px (desktop zoom bands at 901 px and wider, and the Keno board):
+  - Keno cells (160, 31 by 31 px): the 80-cell board at its desktop size. A cell at 44 px would widen the board past its column; recorded for a layout decision (Vision set 787 item 4 family). No change.
+  - Slot family plus and minus (about 26), the link (14), arcade back links (11), marbles picks (5) and the lobby filter (1): at 1024 these sit in the desktop zoom bands, so their size comes from the zoom. Recorded.
+- Checks: `fold-check --width 1024 --height 768` on Vault Rush, Vault Rush Boost, Slots, Dice, Two From the Bag and Marbles: 0 folds. `tap-size --width 768`: 0 under 44 px (3500 checked).
+- Next: Vision item 2 (the tap sweep at 901 px, the band edge).
