@@ -14,6 +14,8 @@ import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity } from
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
 const EMBLEM = { sprout: '❦', ember: '✹', prism: '◆' }; // a mark per tier, on the pack and on the card backs
 const TIER_KEY = 'freeplay.packrip.tier.v1';
+const BEST_KEY = 'freeplay.packrip.best.v1';
+const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; } };
 const readBinder = () => {
   try {
     const v = JSON.parse(localStorage.getItem(BINDER_KEY) || '{}');
@@ -277,7 +279,7 @@ export function mount(root, ctx) {
     pip.classList.add('on');
     pip.setAttribute('role', 'button');
     pip.setAttribute('tabindex', '0');
-    pip.setAttribute('aria-label', `View ${card.creature.name}`);
+    pip.setAttribute('aria-label', `View ${card.creature.name}, ${RARITIES[card.rarity].name}, pays ${mult(card.rarity)} times`);
     pip.onclick = () => showCard(card);
     pip.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showCard(card); } };
     if (pending.idx < SLOTS) {
@@ -319,6 +321,7 @@ export function mount(root, ctx) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (dead) return;
+    if (total > readBest()) { try { localStorage.setItem(BEST_KEY, String(total)); } catch { /* blocked storage: not remembered */ } }
     recent.unshift(total);
     recent.length = Math.min(recent.length, 5);
     totalEl.textContent = `Pack total ×${total.toFixed(2)}` + (recent.length > 1 ? ` · your last packs: ${recent.slice(1).map((x) => '×' + x.toFixed(2)).join(', ')}` : '');
@@ -404,7 +407,7 @@ export function mount(root, ctx) {
     modal({
       title: `Binder: ${owned} of ${CREATURES.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, filterBtns), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, filterBtns), h('p', { class: 'pr-best muted small', text: readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }

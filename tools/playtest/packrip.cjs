@@ -72,6 +72,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => /Rip another/.test(document.querySelector('.pr-actions .btn-primary').textContent), null, { timeout: 8000 });
     const cards = await revealed(page);
     check(cards.length === 5, 'five cards are in the row');
+    const labels = await page.$$eval('.pr-pip.on', (els) => els.map((e) => e.getAttribute('aria-label')));
+    check(labels.every((l) => /^View .+, (Common|Uncommon|Rare|Epic|Legend|Mythic), pays [\d.]+ times$/.test(l)), 'each revealed card names itself, its rarity and its pay to a screen reader');
+    check(/pays|Pack total/.test(await page.locator('.dice-message').getAttribute('aria-live') === 'polite' ? await page.locator('.dice-message').innerText() : ''), 'the result line is a polite live region');
     const order = cards.map((c) => RANK[c.rarity[0].toUpperCase() + c.rarity.slice(1)]);
     check(order.every((v, i) => i === 0 || v >= order[i - 1]), `rarest last: ${cards.map((c) => c.rarity).join(', ')}`);
     const expected = Math.round((500 * cards.reduce((s, c) => s + X[c.rarity[0].toUpperCase() + c.rarity.slice(1)], 0)) / 100);
@@ -112,6 +115,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('[role="dialog"]');
     const bt = await page.locator('[role="dialog"]').getAttribute('aria-label');
     check(/Binder: \d+ of 57 found/.test(bt), `the Binder counts found cards: ${bt}`);
+    check(/Your best pack in this browser: ×\d+\.\d\d/.test(await page.locator('.pr-best').innerText()), 'the Binder shows the best pack');
     check(/Common \d+\/20 · Uncommon \d+\/15/.test(await page.locator('.pr-progress').innerText()), 'the Binder shows progress by rarity');
     await page.getByRole('button', { name: 'Epic', exact: true }).click();
     check(await page.locator('.pr-bind:not([hidden])').count() === 6, 'the Binder filter shows only the six epic cards');
