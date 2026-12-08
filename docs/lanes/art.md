@@ -11446,4 +11446,23 @@ Queue 594 (2026-12-08; open; written when queue 593 closed):
 2. Vision: `copies-list.py` marks the copies that are read at more than one view, so a copy's weakest box is easy to find. Check: a copy read at two views shows both in the table.
 3. Vision: a sentence in `docs/lanes/art.md` on what `copies-list.py` is for (the record of every copy's reading, so a lossy re-encode is judged against it). Check: the note exists and names the script.
 
-Start: queue 594 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the lobby devices sweep with a report (`REPORT=... VIEWS=devices ROUTES=lobby`): 149 readings, MIN_DB 41.3, none under 41 dB. `docs/lanes/art-copies.md` is regenerated with this report added (the table now covers the desktop and tablet sizes).
+
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` adds a row per view for each copy read at more than one view (`at <route> <view>`), each with its own lowest reading and flag. Check: `art-copies.md` now has 263 per-view rows across the 120 copies; a copy read at two views shows both.
+3 RESULT (2026-12-08, DONE): `docs/lanes/art-copies.md` is the record of every copy's reading, so a lossy re-encode is judged against it, not against memory. The table is regenerated from the REPORT files; a copy's line changes only when a new report reads it.
+
+Queue 595 (2026-12-08; open; written when queue 594 closed):
+1. `tools/assets/lossless-audit.py --report <devices report>`: every lossless copy over 100 KB shows its lowest reading. Check: the 27 copies each show a reading (or are listed as not drawn in the report), and the output exits 0.
+2. Copies within 1 dB of the bar: `copies-list.py` marks any copy whose lowest reading is under 42 dB as NEAR THE BAR, so the next re-encode starts from the closest ones. Check: the flag appears in `art-copies.md` for the copies under 42 dB, and the copies named in the notes (portrait backdrop 41.4, spin-gem-384-q95 41.2) carry it.
+3. Vision: name the next art-lane target from the table (the lowest copy not yet settled in the notes) and record it here. Check: the target and its reading are written in this section.
+
+1 RESULT (2026-12-08, DONE, PASS): `lossless-audit.py --report` on the devices report exits 0. Of the 27 lossless copies over 100 KB, three have lobby readings (tile-gem-rush 69.6 dB, roulette-wheel 73.8 dB, tile-gem-rush-462 45.9 dB); 24 are not drawn on the lobby, so the lobby report has no reading for them (they are read on the game screens, queue 586 and 587).
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` flags NEAR THE BAR for a copy under 42 dB (and UNDER THE BAR under 41), in the copy line and in each per-view row. 22 copies carry NEAR THE BAR in `art-copies.md`, the portrait backdrop (41.4) and the spin 2x copy among them; none carries UNDER THE BAR.
+3 RESULT (2026-12-08, DONE): the next art-lane target, the lowest copy in the table not settled in the notes: `spin-gem-128.webp` at 41.1 dB (138 by 74 px, slots 1920 by 1080 at 1x).
+
+Queue 596 (2026-12-08; open; written when queue 595 closed):
+1. `spin-gem-128.webp` (41.1 dB, 138 by 74 px, slots 1920 by 1080 at 1x): test its candidates with `tools/assets/alt-copy-test.py spin-gem-128.webp spin-gem.png slots 1920x1080@1 --size 138x74`, and add `1440x900@1` as a second view. Check: the table; adopt a candidate only if it reads at least 42 dB at both views and is no more than 2 KB bigger.
+2. Vision: the spin sheen copy `spin-sheen-boost-48.webp` (41.3 dB, 47 by 95 px, blur 1.6 px) has a blur term that `alt-copy-test.py` does not model. Check: the note in this section says whether the blur matters (the reading with and without it).
+3. Vision: after queue 596 item 1, rerun `copies-list.py` on the same five reports plus the new one, and confirm the NEAR count went down by one. Check: the count in `art-copies.md`.
+
+Start: queue 596 item 1.
