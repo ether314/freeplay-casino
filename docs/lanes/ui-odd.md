@@ -70,3 +70,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 1024 and 1366 px: `node tools/ui/audit.cjs --widths 1024,1366 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 705 (odd routes at 320 px).
+
+## Set 705 (2026-12-08)
+- Item 1 PASS: `audit --widths 320 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd705a.txt`).
+- Item 2 PASS: `audit keyboard --ids <odd routes>` printed `KEYBOARD: clean (142 screens)`, exit 0 (scratchpad `odd705b.txt`). This is the keyboard re-check after the set 703 fixes.
+- Item 3 PASS: `audit --widths 1024,1366 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd705c.txt`).
+
+## Queue for set 706 (three items, each with its check; start item 1 next)
+1. Odd routes at 375 px (the width of the set 703 paytable fix): `node tools/ui/audit.cjs --widths 375 --ids <odd routes>` exits 0.
+2. Odd routes at 414 and 428 px: `node tools/ui/audit.cjs --widths 414,428 --ids <odd routes>` exits 0.
+3. Odd routes at 1280 px, layout only: `node tools/ui/audit.cjs --widths 1280 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 706 (odd routes at 375 px).
