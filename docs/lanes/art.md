@@ -12958,3 +12958,6 @@ Start: queue 726 item 1.
 3. Vision: `copies-list.py` UNDER count against the lightbar row, one reading (the table stays as queue 716 left it). Check: the row's status in these notes.
 
 Start: queue 727 item 1.
+
+1 RESULT (2026-12-08, DONE; sensitivity of the 448 copy at 1.3x): 452 by 640 (446 by 12 px): 41.4 dB; 455 by 640 (449 by 12 px): 41.2 dB; 458 by 640 (452 by 12 px): 41.2 dB. With 443 px at 41.8 (queue 724 notes), the copy reads 41.2 to 41.8 for boxes of 443 to 452 px: a gentle curve, not a cliff. The decision in queue 726 item 2 stands: an exact match reads 61 and any other width reads about 41 to 42 across this range, so a width split is not a fix for the copy alone.
+2 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 390,540` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
