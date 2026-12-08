@@ -42714,3 +42714,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   187. Shift+Tab from the first tile goes back to the search box (or the last filter), not out of the page. Check: the focused element is the search box or a filter.
   188. The lobby's skip link at 480 by 800 still moves focus into `main` (set 827 item 77 at 390). Check: focus inside main after Enter.
 - Start: queue item 184 (Escape from a tile at 480).
+
+## Set 849 (2026-12-08): queue items 184 to 188 settled
+- Item 184 (Escape from a tile at 480): focus returns to the search with "dice" kept. Passes.
+- Item 185 (filter labels after a clear): 281, 20, 115, 128, 18. Passes.
+- Item 186 (Tab from a tile at 1280): the next focused element is the next tile (`#/gem3d` after `#/slots`). Passes.
+- Item 187 (Shift+Tab from the first tile): focus goes to the search box. Passes.
+- Item 188 (skip link at 480): focus lands inside `main`. Passes.
+- Queue (five new, each with its check):
+  189. Lobby focus order on a phone (390 by 844): the first Tab goes to the skip link, the second to the search or the first filter, and the grid follows (a probe reads the first five focus stops). Check: the five stops are in the designed order.
+  190. The search box's clear state when empty: no clear control is shown (the native clear appears only with text). Check: no visible clear control with an empty box.
+  191. The lobby's tiles have a visible hover state at 390 (touch): no hover is expected; check that `:active` changes the tile (press feedback). Check: a `:active` style change (or recorded as none).
+  192. The lobby's no-match message is removed from the tab order (it holds no focusable control). Check: no focusable element inside the message.
+  193. The lobby audit's keyboard mode at 390 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean. Check: exit 0.
+- Start: queue item 189 (focus order on a phone).
