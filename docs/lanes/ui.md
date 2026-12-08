@@ -46069,3 +46069,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1068. Vision: the mines grid cells are at least 44 px at 390 × 844. Check: each mines cell button is at least 44 × 44 px at 390 × 844 (to be measured).
   1069. Vision: the roulette zero cell is at least 44 px at 390 × 844. Check: the "0" cell is at least 44 px tall at 390 × 844 (to be measured).
 - Start: queue item 1067.
+
+## Set 1120 (1067 to 1069 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1067 (slots SPIN inside the 390 × 844 viewport): the SPIN button's bottom is at 815 px (66 px tall). Passes.
+- Item 1068 (mines grid cells at least 44 px at 390 × 844): 25 cells, the smallest is 45 px. Passes.
+- Item 1069 (roulette zero cell at least 44 px at 390 × 844): the "0" cell is 206 × 48 px. The first selector matched nothing; the cell's label carries the chip value ("0₿0"), so the check matches the label's leading zero. Passes.
+- Queue (open; three items):
+  1070. Vision: the lobby has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
+  1071. Vision: the keno Play button is inside the 390 × 844 viewport. Check: the Play button's bottom is at most 844 px at 390 × 844 (to be measured).
+  1072. Vision: the blackjack bet chips stay on one row at 390 × 844. Check: the four `.chip` buttons share one top edge at 390 × 844 (to be measured).
+- Start: queue item 1070.
