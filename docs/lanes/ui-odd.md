@@ -177,3 +177,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Game return lines at 1920 by 1080 match their notes: `node tools/ui/return-text.cjs` exits 0.
 
 - Next: item 1 of set 714 (lobby h1 line count at 1920 by 1080).
+
+## Set 714 (2026-12-08)
+- Item 1 PASS: the lobby `h1` is 2 lines at 1920 by 1080 (allowed 1 or 2; the hero title wraps on purpose at this width; scratchpad `set714a.cjs`).
+- Item 2 PASS: `audit --widths 2560 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd714b.txt`).
+- Item 3 PASS: `node tools/ui/return-text.cjs` printed `routes 283; with a header return 242; body returns checked 270; other bets' figures 0; mismatches 0`, exit 0. The header-return count is 242 here and was 243 in set 707. No mismatch; the count moved with another session's copy change, not with this set.
+
+## Queue for set 715 (three checks not yet run; start item 1 next)
+1. Lobby tile titles at 2560 by 1440: each of the first row's `.tile-title` is one line.
+2. Odd routes at 1024 by 768 (a small laptop): `node tools/ui/audit.cjs --widths 1024 --ids <odd routes>` exits 0 (repeats set 702 item 1 as the laptop check).
+3. Standing `name-check` after the 2560 and 1920 runs: `node tools/ui/name-check.cjs` exits 0.
+
+- Next: item 1 of set 715 (lobby tile titles at 2560 by 1440).
