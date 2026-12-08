@@ -2559,3 +2559,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/arcade-hud.cjs --control` (the check must report the deliberate fault and pass). Check: exit 0.
 
 - Next: item 1 of set 917.
+
+## Set 917 (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures of 284 routes, 0 closer than 10 px; `fold-check.cjs` exit 0: 284 routes, 0 folds, 0 stage gaps outside 8 to 24 px.
+- Item 2 PASS: `text-widows.cjs --widths 320`: 1553 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `arcade-hud.cjs --control` exit 0: the deliberate long value was reported (positive control).
+
+## Queue for set 918 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/name-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,dice` after the next merge. Check: exit 0 or only accepted limits.
+3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
+
+- Next: item 1 of set 918.
