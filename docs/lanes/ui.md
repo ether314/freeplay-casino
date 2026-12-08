@@ -46705,3 +46705,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1220. Vision: the blackjack "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
   1221. Vision: the crash "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
 - Start: queue item 1219.
+
+## Set 1173 (1219 to 1221 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1219 ("Your numbers" dialog inside 568 px at 568 × 320): opened from the blackjack button; the dialog's right edge is at 552 px inside the 568 px viewport. Passes.
+- Item 1220 (blackjack "Your numbers" at least 36 px at 568 × 320): 36 px, the tablet band's floor. Passes.
+- Item 1221 (crash "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Queue (open; three items):
+  1222. Vision: the "Your numbers" dialog's Close button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1223. Vision: the "Your numbers" dialog has no sideways scroll at 568 × 320. Check: scroll width is 568 with the dialog open on #/blackjack at 568 × 320 (to be measured).
+  1224. Vision: the "Your numbers" dialog's right edge is inside 390 px at 390 × 844. Check: its right edge is at most 390 px with the dialog open on #/blackjack at 390 × 844 (to be measured).
+- Start: queue item 1222.
