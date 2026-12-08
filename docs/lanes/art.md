@@ -13061,3 +13061,15 @@ Start: queue 734 item 1.
 3. Vision: the lane's standing layout guard, `node tools/ui/audit.cjs --ids lobby --widths 1366,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 735 item 1.
+
+1 RESULT (2026-12-08, DONE): the Blocked scan finds no other copy with a contain box at two or more fixed widths. The one that matched, the 224 logo (queue 675 item 1), is the logo split of queue 731 and 732. The rest are fluid boxes (reel symbols, crowns, diamonds and the lightbar across a viewport range), which the split method does not fix.
+2 RESULT (2026-12-08, DONE; standing): the 224 logo copies still draw at 390 wide: `logo-gem-rush-224` 44.5 dB (182 px) and `logo-gem-rush-boost-224` 44.9 dB (182 px), from the q733 reports.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1366,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 736 (2026-12-08; written when queue 735 closed)
+
+1. Vision: the reel crown's fluid box (queue 546 to 549, 375 by 667 phones): the phone reel's box is fluid, so no split. Re-read whether a single 1.5x crown copy now reads 42 or higher at 375 by 667 with the 174 and 192 copies drawn there, one run. Check: the reading and copy in these notes.
+2. Vision: the logo's split at the 501 px boundary: a viewport at exactly 501 px in the band (one run at 501 by 640 at 1.3x), to confirm the boundary draws the 220 copy and reads 42 or higher. Check: the reading and copy name in these notes.
+3. Vision: the standing lobby audit after items 1 and 2, `node tools/ui/audit.cjs --ids lobby --widths 390`, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 736 item 1.
