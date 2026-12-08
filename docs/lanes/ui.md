@@ -42573,3 +42573,32 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   137. Contrast of the lobby at 2560 is the same palette as 1280 (the CSS is fixed-colour): record the sample ratio from set 835 item 115 as holding at this width. Check: the sampled ratio is unchanged.
   138. The lobby's filter pills at 2560 by 1440 keep 44 px tall and one row (set 815 range). Check: 44 px and one row.
 - Start: queue item 134 (hero card at 2560).
+
+## Set 839 (2026-12-08): queue items 134 to 138 settled
+- Item 134 (hero and search at 2560 by 1440): hero card 301 px, search top 857 px, the same as at 1280 and 1440. The set 774 order holds. Recorded.
+- Item 135 (tile widths in the first row at 2560): 321, 321, 321 px; spread 0. Passes.
+- Item 136 (keyboard reach at 2560): NOT MEASURED. `audit.cjs keyboard` takes no width flag (it runs at 1280), so the 2560 run is not available; the 1280 run (set 816 item 15 and set 823) stands for the lobby. Recorded as a limit of the tool.
+- Item 137 (contrast at 2560): the palette is fixed CSS and does not change with width; the sampled ratios (set 835 item 115) hold. Not re-sampled at 2560; recorded.
+- Item 138 (filter pills at 2560): 44 px each, one row. Passes.
+- Queue (five new, each with its check):
+  139. The lobby's keyboard reach at 1920 by 1080 (`audit.cjs keyboard` at the default 1280 is the measured case; add a width flag to the keyboard probe if it is missing, as `focus-return` has `--width`). Check: KEYBOARD clean at 1920.
+  140. Lobby audit at 1280 by 720 (the short laptop): exit 0. Check: AUDIT clean.
+  141. Lobby taps at 1280 by 720 (short laptop): `tap-size --width 1280 --height 720 --ids lobby` reports 0 small targets. Check: 0.
+  142. Lobby text widows at 1280 by 720: `text-widows.cjs --widths 1280 --ids lobby` (with the height flag if the tool has one). Check: 0 one-word last lines.
+  143. The lobby's first tile top at 1280 by 720 is recorded (the short-laptop fold). Check: the number recorded; no change unless the first tile is above the fold and a hero change is decided.
+- Start: queue item 139 (keyboard reach at 1920).
+
+## Set 840 (2026-12-08): queue items 139 to 143 settled; corrections to set 839
+- Correction to set 839 item 136: the keyboard mode does take widths (`--widths`, default 1280; its help says so). Re-run at 2560: KEYBOARD clean, 1 screen, exit 0. Passes. Set 839's "not measured" was wrong.
+- Item 139 (keyboard reach at 1920, `audit.cjs keyboard --ids lobby --widths 1920`): KEYBOARD clean, exit 0. Passes.
+- Item 140 (lobby audit at 1280 by 720): the audit takes widths, not heights; it ran at its own default height (900 px in the probe). AUDIT clean, exit 0. Passes at 1280 wide; the 720 height itself is not covered by this item.
+- Item 141 (lobby taps at 1280 by 720): 0 small targets of 40. Passes.
+- Item 142 (widows at 1280): the widows tool takes widths, not heights; it ran at its own default height. 0 one-word last lines of 1144. Passes at 1280 wide.
+- Item 143 (first tile at 1280 by 720): the first tile top is 919 px, below the 720 fold, as at 800 and 900 tall; the hero (301 px) and the search (857 px) come first. The set 774 order holds. Recorded; no change.
+- Queue (five new, each with its check):
+  144. The lobby's audit and widows at a short laptop height: add a `--height` option to `tools/ui/text-widows.cjs` and `tools/ui/audit.cjs` (shared tooling: say so in the commit; keep the existing options). Check: `text-widows --widths 1280 --height 720 --ids lobby` runs and reports 0.
+  145. Lobby keyboard reach at 1280 by 720 via the same option once item 144 is in. Check: KEYBOARD clean.
+  146. Lobby taps at 390 by 664 (the shortest common phone in portrait): `tap-size --width 390 --height 664 --ids lobby` reports 0 small targets. Check: 0.
+  147. Lobby first tile top at 390 by 664: recorded with the fold; no change unless a decision is needed. Check: numbers recorded.
+  148. Lobby contrast at 390 by 664 is the same palette as 390 by 844 (fixed CSS); recorded as holding. Check: sampled ratio unchanged.
+- Start: queue item 144 (add a height option to the two tools).

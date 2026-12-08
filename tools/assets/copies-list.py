@@ -218,7 +218,8 @@ def main():
     unread = sorted(n for n in named if n not in best and n in {os.path.basename(p) for p in __import__("glob").glob(os.path.join(ROOT, "assets", "**", "*.webp"), recursive=True)})
     summary += f"\n\nNamed by code but unread by the listed reports: {len(unread)}" + (f": {', '.join(unread)}." if unread else ".")
     # queue 628 item 2: the THIN copies (read by one report only) are counted and named in the summary
-    thin_names = sorted(n for n in best if len(reports_of.get(n, ())) == 1)
+    # queue 635 item 2: the THIN copies are named largest first, so the top name is the next one to read again
+    thin_names = sorted((n for n in best if len(reports_of.get(n, ())) == 1), key=lambda n: -(os.path.getsize(copy_path(n)) if copy_path(n) else 0))
     summary += f"\n\nTHIN (one report reads them): {len(thin_names)}" + (f": {', '.join(thin_names)}." if thin_names else ".")
     # queue 619 item 2: the NEAR copies are named in the summary, not only counted
     near_names = sorted(n for n in best if TARGET <= best[n][0] < TARGET + 1)
