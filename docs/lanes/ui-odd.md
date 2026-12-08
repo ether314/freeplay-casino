@@ -3258,4 +3258,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/close-box.cjs --widths 1280` after the next merge (background if over ten minutes). Check: exit 0.
 
-- Next: item 1 of set 985.
+## Set 985 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 297 screens, contrast 598, keyboard 298, arcade HUD 9, clean.
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 271 tiles state a return, 0 mismatches.
+- Item 3 PASS: `close-box.cjs --widths 1280` exit 0: 331 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 986 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 986.
