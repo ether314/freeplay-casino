@@ -346,3 +346,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision aaaaa (new): the lobby hero's secondary text is at least 14 px at 390 by 844 (computed `font-size` of the first `.hero p`).
 
 - Next: item 1 of set 728 (JUMP BACK IN label size at 390).
+
+## Set 728 (2026-12-08)
+- Item 1 NOT MEASURED: "JUMP BACK IN" does not appear in a fresh browser profile (the Recent row needs play history), so neither `.jump > .label` nor its text matched (scratchpad `set728.cjs`, `set728b.cjs`). Recorded as conditional, not a pass. Check corrected: measure it after a seeded play history, in a later set.
+- Item 2 PASS: the `.hud` value is 25 px on `slots` at 390 by 844 (floor 16; scratchpad `set728.cjs`).
+- Item 3 PASS: the lobby hero's first paragraph is 20 px at 390 by 844 (floor 14).
+
+## Set 729 (start item 1 next)
+1. Vision bbbbb (new): the lobby tile titles on the first row keep at least 14 px at 320 by 568 (computed `font-size` of the first three `.tile-title`).
+2. Vision ccccc (new): the lobby `.filters` chips keep a 44 px tap height at 320 by 568 (each `.filter` height is 44 or more).
+3. Vision ddddd (new): the Paytable close control is at least 44 px tall at 320 by 568 on `vaultrush` (the `.modal button` labelled "Close").
+
+- Next: item 1 of set 729 (lobby tile title size at 320).
