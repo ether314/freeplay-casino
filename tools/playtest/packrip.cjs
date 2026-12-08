@@ -146,6 +146,38 @@ server.listen(0, '127.0.0.1', async () => {
     await p2.screenshot({ path: path.join(outDir, 'packrip-reduced-320.png') });
     await ctx2.close();
 
+    // ---- 4. Turbo halves the pauses ----
+    const timeRip = async (turbo) => {
+      const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const p = await c.newPage();
+      await p.goto(base + '#/packrip', { waitUntil: 'load' });
+      await p.waitForSelector('.pr-pack');
+      await p.locator('.pr-pack').click(); // the first rip creates the saved state
+      await p.waitForSelector('.pr-card');
+      await p.close();
+      // a new page of the same browser reads the saved state: set the Turbo flags before the app's own scripts run
+      const p2 = await c.newPage();
+      await p2.addInitScript((on) => { try { const k = 'freeplay.v1'; const r = localStorage.getItem(k); if (r) { const s = JSON.parse(r); s.quickAllowed = on; s.turbo = on; localStorage.setItem(k, JSON.stringify(s)); } } catch { /* none */ } }, turbo);
+      await p2.goto(base + '#/packrip', { waitUntil: 'load' });
+      await p2.waitForSelector('.pr-pack');
+      // timed inside the page (a tap, then the card in hand), so the automation's own click time is not counted
+      const ms = await p2.evaluate(() => new Promise((ok) => {
+        const el = document.querySelector('.pr-pack');
+        const mo = new MutationObserver(() => { if (document.querySelector('.pr-card')) { mo.disconnect(); ok(Math.round(performance.now() - t0)); } });
+        mo.observe(document.querySelector('.pr-stage'), { childList: true });
+        const t0 = performance.now();
+        const r = el.getBoundingClientRect();
+        const o = { bubbles: true, clientX: r.x + 20, clientY: r.y + 20, pointerId: 1 };
+        el.dispatchEvent(new PointerEvent('pointerdown', o));
+        el.dispatchEvent(new PointerEvent('pointerup', o));
+      }));
+      await c.close();
+      return ms;
+    };
+    const slow = await timeRip(false);
+    const fast = await timeRip(true);
+    check(fast < slow * 0.75, `Turbo shortens the tear (${slow} ms normal, ${fast} ms turbo)`);
+
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
     console.log('screenshots: ' + outDir);
     ok = true;
