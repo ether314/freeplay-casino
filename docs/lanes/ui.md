@@ -42347,3 +42347,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   57. The search box at 1024 by 768 keeps its 44 px height (tap bar) with its clear button visible while text is typed: `tap-size --width 1024 --height 768 --ids lobby` with the text typed (or the 0-small result recorded).
   58. Lobby tiles' Tab order after a category filter click (the grid re-renders): the first Tab goes to the first visible tile, not to a hidden one. Check: the focused tile after Tab is visible.
 - Start: queue item 54 (Jump to the games at 1280).
+
+## Set 823 (2026-12-08): queue items 54 to 58 settled
+- Item 54 (Jump to the games at 1280): NOT APPLICABLE. The button is not visible at 1280 by 800 (a phone-only control, UI-W208-5), so there is no landing to measure there. Recorded.
+- Item 55 (category labels while a search is typed): the labels keep the category totals (All 281, Slots 20, Table 115, Player-favored 128, Free 18) while "dice" shows 68 tiles. Decision: keep the totals. A label reads as the size of its category, and a per-search count would hide that size. No change; the labels are not per-search counts.
+- Item 56 (Escape clears the search at 390): the box is empty and all 281 tiles return. Passes (the handler is at `js/lobby.js` line 387, UI-V9c-3).
+- Item 57 (search clear button at 1024 by 768): the tap check reports one search clear button checked and zero small targets (set 816 run, item 9). Passes.
+- Item 58 (Tab after a category click at 1280): the first Tab lands in the search box (the search row follows the filters in the page), and the second reaches a visible table tile (Blackjack). The order is filter, search, tiles, as laid out. Passes with that order.
+- Queue (five new, each with its check):
+  59. Escape on a focused tile returns focus to the search with its text kept (UI-V9f-3): a probe at 390 by 844 reads the focused element and the box's value. Check: focus on the search, value kept.
+  60. Enter on a focused tile opens its game (the route changes to the tile's href): a probe at 1280 by 800. Check: `location.hash` equals the tile's href after Enter.
+  61. Arrow keys between the category filters, if the filters use a roving focus: a probe that presses ArrowRight on a filter. If focus does not move, record it as a limit (filters use Tab order, which passes).
+  62. A category click keeps the scroll position near the grid at 390 by 844: scroll to the tiles, click a filter, read scrollY before and after; check: the change is under 400 px, or the decision is recorded.
+  63. The lobby's first tile at 390 by 844 after a search with one match: the tile is the first in the grid and the grid's top sits under the search row (no gap above it larger than 24 px). Check: one probe reading the gap.
+- Start: queue item 59 (Escape on a tile).
