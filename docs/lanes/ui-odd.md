@@ -3529,4 +3529,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1012.
+## Set 1012 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 320`: 3843 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `title-sizes.cjs` exit 0.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 1013 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1013.
