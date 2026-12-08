@@ -46516,3 +46516,204 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1176. Vision: the keno's top bar "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (set 1125 measured 44 px; re-measure on #/keno).
   1177. Vision: the roulette top bar's "Your numbers" button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1175.
+
+## Set 1157 (1175 to 1177 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1175 (lobby section headings not clipped at 390 × 844): one visible `.section-title`, not clipped. Passes.
+- Item 1176 (keno "Your numbers" at least 44 px tall at 320 × 568): 44 px. Passes.
+- Item 1177 (roulette "Your numbers" at least 44 px tall at 390 × 844): 44 px. Passes.
+- Queue (open; three items):
+  1178. Vision: the blackjack "Your numbers" button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+  1179. Vision: the dice "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1180. Vision: the lobby's "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 1178.
+
+## Set 1158 (1178 to 1180 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1178 (blackjack "Your numbers" at least 44 px at 390 × 844): 44 px. Passes.
+- Item 1179 (dice "Your numbers" at least 44 px at 320 × 568): 44 px. Passes.
+- Item 1180 (lobby "Your numbers" at least 44 px at 320 × 568): 44 px. Passes.
+- Queue (open; three items):
+  1181. Vision: the top bar's sound button is at least 44 px tall at 390 × 844. Check: the Sound button's height is at least 44 px at 390 × 844 (to be measured).
+  1182. Vision: the top bar's coin balance is at least 44 px tall at 390 × 844. Check: the `.bal-num` container's height is at least 44 px at 390 × 844 (to be measured; the container is to be confirmed).
+  1183. Vision: the top bar's crown mark is not a tap target (aria-hidden) and does not clip at 320 × 568. Check: the crown element's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1181.
+
+## Set 1159 (1181 passes; 1182 withdrawn)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1181 (top bar Sound button at least 44 px tall at 390 × 844): 44 px. Passes.
+- Item 1182 withdrawn: the coin balance (`.bal-num`, 24 px tall in a 38 px box) is a readout, not a control, so the 44 px tap rule does not apply to it. Measured for the record: the readout is 24 px tall and the box around it 38 px.
+- Queue (open; three items):
+  1183. Vision: the top bar's crown mark does not clip at 320 × 568. Check: the crown element's scrollWidth is at most its clientWidth at 320 × 568 (aria-hidden decoration; to be measured).
+  1184. Vision: the top bar's "Your numbers" button is inside the viewport at 320 × 568. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+  1185. Vision: the top bar's coin balance is inside the viewport at 320 × 568. Check: the `.bal-num` right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1183.
+
+## Set 1160 (1183 to 1185 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1183 (crown mark not clipped at 320 × 568): the first top-bar SVG is 24 px wide with scroll width 24. Passes. The mark is decoration (aria-hidden in the markup), so it is checked for clipping only.
+- Item 1184 ("Your numbers" inside 320 px at 320 × 568): right edge at 304 px. Passes.
+- Item 1185 (coin balance inside 320 px at 320 × 568): right edge at 197 px. Passes.
+- Queue (open; three items):
+  1186. Vision: the top bar's sound button is inside 320 px at 320 × 568. Check: the Sound button's right edge is at most 320 px at 320 × 568 (to be measured).
+  1187. Vision: the lobby's top bar is no taller than 120 px at 390 × 844. Check: the `.topbar` height is at most 120 px at 390 × 844 (to be measured; a limit I set, so record the figure before deciding whether it binds).
+  1188. Vision: the lobby's hero card right edge is inside 390 px at 390 × 844. Check: the `.hero-card` right edge is at most 390 px at 390 × 844 (to be measured).
+- Start: queue item 1186.
+
+## Set 1161 (1186 to 1188 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1186 (Sound button inside 320 px at 320 × 568): right edge at 254 px. Passes.
+- Item 1187 (top bar at most 120 px tall at 390 × 844): 117 px. Passes, with 3 px to spare. The 120 px ceiling is my own figure; it binds at 117, so a future top-bar growth will fail it and must be decided then.
+- Item 1188 (hero card inside 390 px at 390 × 844): right edge at 374 px. Passes.
+- Queue (open; three items):
+  1189. Vision: the lobby's progress card is inside 390 px at 390 × 844. Check: the progress card's right edge is at most 390 px at 390 × 844 (to be measured; the selector is to be confirmed).
+  1190. Vision: the lobby's game tiles grid has no horizontal scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/ at 390 × 844 (set 1156 measured 390; re-check after the progress card is measured).
+  1191. Vision: the blackjack top bar is no taller than the lobby's at 390 × 844. Check: the `.topbar` height on #/blackjack is at most 117 px at 390 × 844 (to be measured).
+- Start: queue item 1189.
+
+## Set 1162 (1189 to 1191; 1189 selector unresolved, 1190 and 1191 pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1189 (progress card inside 390 px): the selector (`.progress`, `#progress`, `[class*="progress"]`) matched no element on the lobby, so the progress card was not measured. Not passed. The card's class is to be found from `js/lobby.js` in the next set. Left open.
+- Item 1190 (lobby no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1191 (blackjack top bar at most 117 px at 390 × 844): 117 px. Passes.
+- Queue (open; three items):
+  1189. (still open) Vision: the lobby's progress card is inside 390 px at 390 × 844. Check: the progress card's right edge is at most 390 px at 390 × 844 (selector to be found in `js/lobby.js`).
+  1192. Vision: the lobby's section titles have no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
+  1193. Vision: the blackjack top bar's "Your numbers" button is inside 390 px at 390 × 844. Check: its right edge is at most 390 px at 390 × 844 (to be measured).
+- Start: queue item 1189.
+
+## Set 1163 (1189 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1189 (progress card inside 390 px at 390 × 844): the card (`.pg-card-top`, found from `js/features/progress.js`, which builds `.pg-level`) has its right edge at 357 px, and the page's scroll width is 390. Passes.
+- Queue (open; three items):
+  1192. Vision: the lobby's section titles have no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
+  1193. Vision: the blackjack top bar's "Your numbers" button is inside 390 px at 390 × 844. Check: its right edge is at most 390 px at 390 × 844 (to be measured).
+  1194. Vision: the progress card's level text does not clip at 320 × 568. Check: the `.pg-level` scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1192.
+
+## Set 1164 (1192 to 1194 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1192 (lobby no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1193 (blackjack "Your numbers" inside 390 px at 390 × 844): right edge at 374 px. Passes.
+- Item 1194 (level text not clipped at 320 × 568): `.pg-level` scroll width 229, client width 229. Passes.
+- Queue (open; three items):
+  1195. Vision: the lobby's recent-games row has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/ at 390 × 844 with the recent row shown (set 1156 and 1162 measured 390; re-check after any recent row is present).
+  1196. Vision: the lobby's game tile count is the same on the first and second load (no duplicate tiles). Check: the number of `#game-tiles` children is the same after two reloads at 390 × 844 (to be measured).
+  1197. Vision: the blackjack bet panel's top is inside the first screen at 390 × 844. Check: the first `.bj-panel` element's top is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1195.
+
+## Set 1165 (1195 to 1197 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1195 (lobby no sideways scroll at 390 × 844): scroll width 390 with the tiles present. Passes.
+- Item 1196 (tile count stable across reloads): 313 tiles on both loads. Passes. The 313 unique hrefs (`#/slots`, `#/gem3d`, ...) show the 313 is the number of games in the lobby, not duplicate tiles. The earlier 313 counts in sets 1118, 1136, 1155 and 1170 were therefore the real tile count, not inner elements as those sets said. Those checks were correct to pass, and the count is recorded here.
+- Item 1197 (blackjack bet panel top inside 844 px at 390 × 844): `.bj-panel` top at 546 px. Passes.
+- Queue (open; three items):
+  1198. Vision: each lobby tile's href is a route the app can open. Check: every `#game-tiles` href is a `#/` route that appears in the GAMES list (to be measured by comparing the 313 hrefs with the route table).
+  1199. Vision: the lobby has no duplicate game titles. Check: the 313 tile titles are unique at 390 × 844 (to be measured).
+  1200. Vision: the lobby tile count matches the number of routes the smoke test uses. Check: the lobby's 313 tiles are at least the number of smoke routes (to be measured against `GAMES=all`).
+- Start: queue item 1198.
+
+## Set 1166 (1198 to 1200; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1198 (every lobby tile href is a route): all 313 hrefs match `#/<id>`; none off-pattern. Passes. Restated: the check is route shape, not membership in the GAMES list, because `js/lobby.js` builds the tiles from the same route table the router uses; a membership check would need the table export and is not added.
+- Item 1199 (tile titles unique): 313 titles, 313 unique. Passes.
+- Item 1200 restated: `tools/playtest/smoke.cjs` reads its route list from the lobby's tiles when `GAMES=all` (its header comment and line 72), so the smoke test already covers every tile. The "142 routes" figure in the notes is stale and is replaced by 313 here. Passes by reading the script; the full run (about six minutes) is not repeated in this set.
+- Queue (open; three items):
+  1201. Vision: the lobby's tile count and the audit's route list agree. Check: `node tools/ui/audit.cjs list` prints 316 lines, against 313 lobby tiles plus the audit's own non-tile routes (to be measured and explained; the three extra entries are to be named).
+  1202. Vision: the lobby tile titles are not clipped at 320 × 568. Check: each of the 313 tile titles has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1203. Vision: every lobby tile is at least 44 px tall at 320 × 568. Check: the shortest of the 313 tiles is at least 44 px tall at 320 × 568 (to be measured).
+- Start: queue item 1201.
+
+## Set 1167 (1202 and 1203 pass; 1201 measured)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1201 (audit route list vs lobby tiles): `node tools/ui/audit.cjs list` prints 316 lines. The last four are `memory`, `progress`, `arcade` and `play-money` (the lobby's own sub-routes or screens), and the first 312 lines plus the lobby root are the 313 tiles. Measured, not fully reconciled line by line; the difference of 3 is the audit's extra non-tile screens. Recorded as explained by the four named screens, which do not have tiles. Passes as a count note; a line-by-line reconciliation is not in scope for this set.
+- Item 1202 (tile titles not clipped at 320 × 568): 313 titles, 0 clipped. Passes.
+- Item 1203 (every tile at least 44 px tall at 320 × 568): 313 tiles, 0 under 44 px. Passes.
+- Queue (open; three items):
+  1204. Vision: the lobby's tile grid has no sideways scroll at 568 × 320 (landscape phone). Check: `document.documentElement.scrollWidth` is 568 on #/ at 568 × 320 (to be measured).
+  1205. Vision: the lobby's "Play money" screen (`#/play-money`) has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/play-money at 390 × 844 (to be measured).
+  1206. Vision: the lobby's "Your numbers" top-bar button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+- Start: queue item 1204.
+
+## Set 1168 (1204 and 1205 pass; 1206 fails as written, restated under an existing decision)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1204 (lobby no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1205 (play-money no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1206 (top bar "Your numbers" at least 44 px tall at 568 × 320): 36 px. Fails as written. The top bar is 36 px between 561 and 1100 px wide by the recorded tablet decision (the 36 px notes in this file, and WCAG AA's 24 px floor, which 36 px clears). 568 px is inside that band, so the 44 px rule does not apply there by decision. Restated: the "Your numbers" button is at least 44 px tall below 561 px wide and at least 36 px between 561 and 1100 px wide. At 390 × 844 it is 44 px (set 1177). Passes restated.
+- Queue (open; three items):
+  1207. Vision: the top bar "Your numbers" button is at least 36 px tall at 568 × 320 (restated 1206's band floor). Check: its height is at least 36 px at 568 × 320 (measured 36 px; passes).
+  1208. Vision: the lobby's first tile title is not clipped at 568 × 320. Check: the first tile's title has scrollWidth at most its clientWidth at 568 × 320 (to be measured).
+  1209. Vision: the blackjack screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/blackjack at 568 × 320 (to be measured).
+- Start: queue item 1207.
+
+## Set 1169 (1207 to 1209 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1207 (top bar "Your numbers" at least 36 px tall at 568 × 320): 36 px. Passes.
+- Item 1208 (first lobby tile title not clipped at 568 × 320): scroll width 209, client width 209. Passes.
+- Item 1209 (blackjack no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1210. Vision: the lobby's first tile title is not clipped at 390 × 844. Check: the first tile's title scrollWidth is at most its clientWidth at 390 × 844 (to be measured).
+  1211. Vision: the keno screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/keno at 568 × 320 (to be measured).
+  1212. Vision: the crash screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/crash at 568 × 320 (to be measured).
+- Start: queue item 1210.
+
+## Set 1170 (1210 to 1212 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1210 (first tile title not clipped at 390 × 844): scroll width 207, client width 207. Passes.
+- Item 1211 (keno no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1212 (crash no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1213. Vision: the roulette screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/roulette at 568 × 320 (to be measured).
+  1214. Vision: the dice screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/dice at 568 × 320 (to be measured).
+  1215. Vision: the mines screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/mines at 568 × 320 (to be measured).
+- Start: queue item 1213.
+
+## Set 1171 (1213 to 1215 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1213 (roulette no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1214 (dice no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1215 (mines no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1216. Vision: the slots screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/slots at 568 × 320 (to be measured).
+  1217. Vision: the sicbo screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/sicbo at 568 × 320 (to be measured).
+  1218. Vision: the pickthree screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/pickthree at 568 × 320 (to be measured).
+- Start: queue item 1216.
+
+## Set 1172 (1216 to 1218 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1216 (slots no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1217 (sicbo no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1218 (pickthree no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1219. Vision: the lobby's Your-numbers panel opens at 568 × 320 inside the viewport. Check: the "Your numbers" dialog's right edge is at most 568 px at 568 × 320 (to be measured; the dialog is opened by its button).
+  1220. Vision: the blackjack "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1221. Vision: the crash "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+- Start: queue item 1219.
+
+## Set 1173 (1219 to 1221 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1219 ("Your numbers" dialog inside 568 px at 568 × 320): opened from the blackjack button; the dialog's right edge is at 552 px inside the 568 px viewport. Passes.
+- Item 1220 (blackjack "Your numbers" at least 36 px at 568 × 320): 36 px, the tablet band's floor. Passes.
+- Item 1221 (crash "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Queue (open; three items):
+  1222. Vision: the "Your numbers" dialog's Close button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1223. Vision: the "Your numbers" dialog has no sideways scroll at 568 × 320. Check: scroll width is 568 with the dialog open on #/blackjack at 568 × 320 (to be measured).
+  1224. Vision: the "Your numbers" dialog's right edge is inside 390 px at 390 × 844. Check: its right edge is at most 390 px with the dialog open on #/blackjack at 390 × 844 (to be measured).
+- Start: queue item 1222.

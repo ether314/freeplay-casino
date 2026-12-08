@@ -46,7 +46,7 @@ const tileSized = (s) => s === TILE_SIZES || s === CENTRE_SIZES;
 // [min density, max density, file] for each tile centre on a window 340 px wide and up and 501 px high and up (`bandSources` adds the condition); the first band that matches the density is taken
 const CENTRE_BANDS = {
   'crown/c': [[1.0043, 1.1035, 'crown-143'], [1.1594, 1.2371, 'crown-160'], [1.4267, 1.6509, 'crown-220'], [2.1508, 2.1595, 'crown-288'], [2.1853, 2.2026, 'crown-288']],
-  'diamond/c': [[1.004, 1.0928, 'diamond-160'], [1.1999, 1.3001, 'diamond-192'], [1.4314, 1.5444, 'diamond-220'], [2.2459, 2.2541, 'diamond'], [2.2701, 2.2944, 'diamond'], [2.3024, 2.3186, 'diamond']],
+  'diamond/c': [[1.004, 1.0928, 'diamond-160'], [1.1999, 1.3001, 'diamond-195'], [1.4314, 1.5444, 'diamond-220'], [2.2459, 2.2541, 'diamond'], [2.2701, 2.2944, 'diamond'], [2.3024, 2.3186, 'diamond']],
 };
 // end of lobby centre bands
 const bandSources = (n, cls) => (CENTRE_BANDS[n + '/' + cls] || []).map(([lo, hi, f]) => h('source', { media: `(min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) and (min-width: 340px) and (min-height: 501px)`, srcset: `assets/symbols-3d/webp/${f}.webp` }));
