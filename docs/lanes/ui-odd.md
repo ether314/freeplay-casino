@@ -2775,4 +2775,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 937.
+## Set 937 result (2026-12-08)
+- Item 1 measured (no code change): `landscape-check.cjs --ids lobby` on current main: first tile top 388 px at 667 by 375 (its PLAY bottom 693 px); first tile top 327 px at 844 by 390 (PLAY bottom 612 px). The lobby first tile sits below the viewport in both landscape sizes, the set 584 accepted limit; the numbers match set 925.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0 (100 to 101 pictures, 0 closer than 10 px) at the last merge.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 938 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/fold-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+
+- Next: item 1 of set 938.
