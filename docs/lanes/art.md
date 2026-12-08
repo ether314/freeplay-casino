@@ -12652,3 +12652,11 @@ Start: queue 701 item 1.
 1 RESULT (2026-12-08, DONE): the NEAR rule is written in `tools/assets/lobby-centre-bands.py` (beside `TARGET`): a density reading 41 to 42 dB is NEAR and kept, not banded; only a density under 41 fails `--check`. `--check` exits 0 (crown/c lowest 41.0, diamond/c lowest 41.1, 0 densities under 41). Crown 1.4x stays on the 174 file.
 2 RESULT (2026-12-08, DONE; correction to queue 696 item 3): running `tools/assets/tile-gem-rush-231.py` writes a file byte-identical to the adopted `assets/machine/tile-gem-rush-231.webp` (36,712 bytes, 65.74 dB at 231 px, `cmp` identical). My queue 700 note that it "writes different bytes" was wrong: the generator and the adopted copy agree, so the adopted file is kept with no change.
 3 OPEN: the slots-only diamond copy (queue 701 item 3) needs `js/games/slots.js` to choose a different file per density. That file belongs to the games lane, so it is a cross-lane change; it stays open until that is checked.
+
+## Queue 702 (2026-12-08; written when queue 701 closed, items 1 and 2 done, item 3 open)
+
+1. Carry of queue 701 item 3: read the reel `srcset` for `diamond` in `js/games/slots.js` (read only first). If a band for 1.86 to 2.01x can name `diamond-278.webp` (a lossless 278 cut from `assets/symbols-3d/diamond.png`, 72.0 dB at slots 1920 by 1080 at 1.9x) without touching the lobby's `diamond-288.webp`, make the smallest change (cross-lane for the games lane; log it in `docs/lanes/cross-lane.md`). Check: the slots reading at 1.9x is 42 or higher, and the lobby readings at 2.155x and 2.19x stay 42.9 and 42.0.
+2. Vision: measure `amethyst-288`, `topaz-288`, `emerald-288` and `ruby-288` at slots 1920 by 1080 at 1.9x with `machine-draws.cjs` (the same view as queue 700 item 1). Record each reading in these notes; any under 42 becomes a NEAR or UNDER item. Check: four readings in these notes.
+3. Vision: the layout guard after the art changes this cycle: `node tools/ui/audit.cjs --ids lobby --widths 390,1280` in the foreground (about two minutes, time limit three minutes). Check: the exit code is 0, or each finding is written in these notes with its cause.
+
+Start: queue 702 item 1 (read only).
