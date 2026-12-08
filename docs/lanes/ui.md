@@ -41523,3 +41523,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 5. Lottery at 360 px: the number cells measure 44 px tall (the tap bar), so the limit stands as recorded in set 725. No change.
 - The 320 px folds stay at six (the card-number routes and Dragon Tiger, plus Lottery), recorded in set 730.
 - Next: a new section (set 732) from fresh screenshots at 390 px, queued in the notes at the next ship.
+
+## Set 732 queue (2026-12-08): visible items from 390 px screenshots of keno and three card poker
+1. At 390 by 844, keno: the lit bulbs along the top row and the board's edges look cut by the frame (the pink bulb at the left edge is half outside it). Check: measure each bulb's box against the board's inner edge in `.kn-board` (or its frame); if any bulb extends past the frame, inset the bulb row by its own width. Ownership: the bulbs are the art lane's (set 723 decision); a fix to the frame's padding is the ui lane's. Route: keno.
+2. At 390 by 844, keno: the bottom dock (BET, ½, 2×, Play) sits over the grid's last visible row (numbers 43 to 48). Check: at the scroll end the last row is clear of the dock; if the dock hides a row, add the dock's height to the grid's bottom padding. Route: keno.
+3. At 390 by 844, three card poker: the Dealer and You labels sit inside the hand boxes at the top left, and the empty card slots are dashed outlines. Check: the label's left edge matches the slot's left edge (within 2 px); if not, align it. Route: threecard.
+4. At 390 by 844, blackjack: not yet screenshot in this set. Check: take a screenshot at 390 by 844 and list one visible item (or record it as checked and clean). Route: blackjack.
+5. The 320 px and 360 px limits (set 730, set 725): no change; restated.
+- Next: set 732 item 1 (the keno bulbs at the frame's edge).
