@@ -2125,3 +2125,15 @@ Plateau note: the standing checks are clean. The lane's open items are the recor
 3. Vision: `node tools/ui/text-widows.cjs --widths 1280` on current main. Check: exit 0.
 
 - Next: item 1 of set 882.
+
+## Set 882 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 390 --ids vaultrush,crash` exit 0: clean.
+- Item 2 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+- Item 3 PASS: `text-widows.cjs --widths 1280` exit 0: 1,545 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 883 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/contrast`-free check: `node tools/ui/audit.cjs --widths 320,390 --ids lobby,progress,arcade` (foreground). Check: exit 0.
+
+- Next: item 1 of set 883.
