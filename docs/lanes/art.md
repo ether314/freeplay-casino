@@ -12528,3 +12528,17 @@ Start: queue 689 item 1.
 3. Vision: `spin-sheen-boost-48.webp` (NEAR 41.3, the KNOWN GAP: no PNG master, blur not modelled): write the gap's cause in the lane notes as a one-line decision (a master from the webp at its box is the only route, measured as a reference) or park it with its reason. Check: one line in these notes.
 
 Start: queue 690 item 1.
+
+1b RESULT (2026-12-08, DONE, NO CHANGE; queue 690 item 1): `spin-gem-boost-408-q95.webp` at 290 by 155 (the NEAR box and its three smaller views). Lossless 290 by 155 reads 70.6 dB at 1920 by 1080 at 2.1x, 47.8 at 1.9x, 46.9 at 2x and 43.4 at 2.05x, every view passing, but it weighs 42,098 bytes (+19,748 over the current 22,350). q98 reads 38.9 dB at 2.1x and 39.1 at 1.9x (UNDER). The copy stays (NEAR, 41.0 dB). The same byte finding as the other lossy-with-alpha copies.
+2 RESULT (2026-12-08, DONE, gate ok; queue 690 item 2): `spin-gem-14578.webp` has a second real box on the gem3d route: 145 by 78 device px at gem3d 1280 by 800 at 1.5x, 65.6 dB. Report `q690-spin14578.txt`, listed and dated. The table: 199 copies from 61 reports, gate exits 0, 13 NEAR and 5 UNDER.
+Queue 690 item 3 (spin-sheen-boost-48) is next.
+(Correction to the entry above: the table after queue 690 is 201 copies from 61 reports, not 199.)
+3 RESULT (2026-12-08, DECIDED, NO CHANGE; queue 690 item 3): `spin-sheen-boost-48.webp` stays as it is. Decision: its known gap (no PNG master, so the reference is the lossy webp itself and blur is not modelled) cannot be closed from the files in the repo, because the copy is the only source. Rejected: reading it against its own webp (a self-comparison, which proves nothing) and cutting a new copy (no master to cut from). Recorded as a known gap; the reading stays NEAR at 41.3 dB, and it is not a blocker for any other item.
+
+## Queue 691 (2026-12-08; written when queue 690 closed)
+
+1. Vision: `stage-gem.webp` (NEAR 41.3 at 1380 by 862, slots 1920 by 1080 at 1x, cover): a second real box from a listed report at a different density (1280 by 800 at 1.5x, slots), so the row shows two readings. Check: a second row in the table, the gate exits 0.
+2. Vision: `spin-gem-boost-560.webp` (NEAR 41.9 at 346 by 185, slotsboost 844 by 390 at 2.5x): the lossless 346 by 185 cut at that box, tested at its other views from the per-view rows (awk block). Adoption only at 42 dB or better at every view and within the budget. Check: a verdict per view.
+3. Vision: correct the queue 690 correction line in this file's entries (the count is 201 copies from 61 reports) in the table's own summary text on the next regeneration, by reading the Summary line and writing it into the next entry. Check: the next entry names the same count as the table.
+
+Start: queue 691 item 1.
