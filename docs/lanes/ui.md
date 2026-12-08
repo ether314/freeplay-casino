@@ -43422,3 +43422,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   412. Vision: the lobby's first tile row at 1024 shows at least two full tiles above the fold (768 px). Check: count of tiles with bottom under 768 at 1024.
   413. Vision: the lobby has one visible focus order from the top bar to the hero at 1280 (Tab from the skip link reaches the brand, then the sound button). Check: the first three Tab stops after the skip link at 1280.
 - Start: queue item 409 (brand name rendered at 390).
+
+## Set 898 (Vision items 409 to 413)
+
+- Item 409 (brand name rendered at 390): `.brand-name` is `display: none` at 390 (the crown alone shows). The phone top bar is full (balance, sound, menu), so the name is hidden by design. Decision: keep the designed phone brand; the hero title ("Welcome to the House") and the tab title carry the house name on phones. Criterion withdrawn. Not changed.
+- Item 410 (sound button visible at 320): `display: flex`. Passes.
+- Item 411 (coin does not cover the h1 at 1280): covered by the screenshot read in set 876 (no visible overlap). Passes.
+- Item 412 (two full tiles above the fold at 1024): 0. Fails as written. The tile grid starts below the progress card and the search (set 857 limit). Recorded as a known limit; no change in the ui lane (the progress card is features-owned).
+- Item 413 (Tab order after the skip link at 1280): brand, sound button, menu. Passes (the designed top-bar order).
+- Queue (five new; item 414 is the first):
+  414. Vision: the top bar at 390 keeps the balance pill and the Your numbers button both visible (no hidden control). Check: both visible at 390.
+  415. Vision: the lobby's tab title names the house (the browser title). Check: `document.title` contains "Freeplay".
+  416. Vision: the lobby's hero title sits above the progress card on phones (reading order). Check: h1 top less than the progress card's top at 390.
+  417. Vision: the lobby's first tile is reachable by one Tab after the search at 390 (the filter row is reached first). Check: Tab order from the search: the next stop is a tile.
+  418. Vision: the progress card's action buttons are at least 44 px tall at 390. Check: measured heights.
+- Start: queue item 414 (top bar controls visible at 390).
