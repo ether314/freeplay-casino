@@ -41997,3 +41997,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Folds at 667 by 844 are pre-existing and unchanged in kind: Slots SPIN 925 to 927 px, Vault Rush 971 to 973 px, Gem 3D 973 to 975 px (the 2 to 4 px added by the 44 px buttons). Recorded, not changed: these tall reel screens need a height band of their own, which is a separate decision.
 - Audit at 390 and 320 for slots: clean.
 - Queue item 3 next (mb-pick targets) is already done by set 779 (marbles). Queue item 4 (the top-bar sound button wrap at 667) needs a decision; record it and take the next Vision item.
+
+## Set 781 decided (2026-12-08): the two decisions left from set 778
+- Decision A (top bar at 561 to 700 px wide, the sound button on its own row): keep the two-row top bar. The second row holds the session figure and "Your numbers"; moving the sound button into the first row would push the balance off it at this width (the first row is brand and balance, about 290 px, and the sound button needs about 60 px more). The audit's game widths (320 and 390) do not include this width. Recorded, not changed.
+- Decision B (roulette at 561 to 700 px wide, the 0.7 zoom on its board): keep the zoom. The board is a fixed-row grid, so a compensating zoom on its spots would collide; the spots are about 31 px on screen there. Recorded as a limit; the owner may ask for a wider board, which is a layout change for later.
+- The set 778 queue is closed. Next: write five new Vision items from the lane goal and start the first.
