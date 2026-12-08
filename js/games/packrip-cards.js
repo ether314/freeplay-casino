@@ -75,6 +75,20 @@ export function creatureSvg(c) {
     : mk === 2 ? `<circle cx="32" cy="${c.body === 1 ? 52 : 62}" r="5" fill="#ff8aa8" opacity=".55"/><circle cx="68" cy="${c.body === 1 ? 52 : 62}" r="5" fill="#ff8aa8" opacity=".55"/>` : '';
   // the eyes sit higher on tall bodies
   const ey = c.body === 1 ? 42 : c.body === 2 ? 56 : 50;
+  // a face chosen by the creature's number: round eyes, sleepy lids, a fierce brow or star eyes, and a smile, a grin or a small "o"
+  const look = c.id % 4;
+  const pupil = (x) => `<circle cx="${x + 1.5}" cy="${ey + 1}" r="3" fill="#1b1230"/><circle cx="${x + 2.5}" cy="${ey - 0.5}" r="1" fill="#fff"/>`;
+  const white = `<circle cx="40" cy="${ey}" r="6" fill="#fff"/><circle cx="60" cy="${ey}" r="6" fill="#fff"/>`;
+  const eyes = look === 0 ? white + pupil(40) + pupil(60)
+    : look === 1 ? white + pupil(40) + pupil(60) + `<path d="M33 ${ey - 1}h14M53 ${ey - 1}h14" stroke="${dark}" stroke-width="3.2" stroke-linecap="round"/>`
+    : look === 2 ? white + pupil(40) + pupil(60) + `<path d="M33 ${ey - 8}l13 4M67 ${ey - 8}l-13 4" stroke="${dark}" stroke-width="3" stroke-linecap="round"/>`
+    : `<path d="M40 ${ey - 6}l1.8 3.8 4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6zM60 ${ey - 6}l1.8 3.8 4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6z" fill="#fff" stroke="${dark}" stroke-width="1"/>`;
+  const mouth = (c.id >> 2) % 3 === 0 ? `<path d="M45 ${ey + 11}q5 4 10 0" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : (c.id >> 2) % 3 === 1 ? `<path d="M43 ${ey + 10}q7 8 14 0z" fill="#7a1d2e" stroke="${dark}" stroke-width="1.6" stroke-linejoin="round"/>`
+    : `<ellipse cx="50" cy="${ey + 12}" rx="2.6" ry="3.2" fill="#7a1d2e"/>`;
+  // epic and above wear a gem on the forehead, and a mythic one a small crown
+  const gem = c.rarity >= 3 ? `<path d="M50 ${ey - 22}l5 6-5 7-5-7z" fill="hsl(${(c.hue + 180) % 360} 85% 70%)" stroke="#fff" stroke-width="1.2"/>` : '';
+  const crown = c.rarity === 5 ? `<path d="M36 12l5 8 9-10 9 10 5-8v12H36z" fill="#ffd34d" stroke="#8c5b14" stroke-width="1.5" stroke-linejoin="round"/>` : '';
   return (
     `<svg viewBox="0 0 100 100" role="img" aria-label="${c.name}" focusable="false">` +
     glow +
@@ -82,10 +96,7 @@ export function creatureSvg(c) {
     `<path d="${BODY[c.body]}" fill="${body}" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/>` +
     mark +
     `<ellipse cx="50" cy="${ey + 14}" rx="13" ry="9" fill="${belly}" opacity=".9"/>` +
-    `<circle cx="40" cy="${ey}" r="6" fill="#fff"/><circle cx="60" cy="${ey}" r="6" fill="#fff"/>` +
-    `<circle cx="41.5" cy="${ey + 1}" r="3" fill="#1b1230"/><circle cx="61.5" cy="${ey + 1}" r="3" fill="#1b1230"/>` +
-    `<circle cx="42.5" cy="${ey - 0.5}" r="1" fill="#fff"/><circle cx="62.5" cy="${ey - 0.5}" r="1" fill="#fff"/>` +
-    `<path d="M45 ${ey + 11}q5 4 10 0" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/>` +
+    eyes + mouth + gem + crown +
     `</svg>`
   );
 }
