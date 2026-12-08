@@ -3,6 +3,10 @@
 Owner: the ui session that takes the odd-numbered routes (`node tools/ui/audit.cjs list`, lines 1, 3, 5 and so on).
 The other ui session keeps `docs/lanes/ui.md` and the even routes.
 
+## Blocked
+
+- Tried: baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
+
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
 - Routes: this session runs only the odd-numbered routes (142 of 283). The other session runs the even ones.
@@ -480,3 +484,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Slots `.hint` at 768 px: at most 2 lines.
 
 - Next: item 1 of set 739.
+
+## Set 739 (2026-12-08)
+- Item 1 PASS: at 768 px the six lobby blurbs are 3 lines each (limit 3, at the limit).
+- Item 2 PASS: at 768 px the hero paragraphs are 2 lines each (limit 3).
+- Item 3 PASS: at 768 px the slots hint is 1 line (limit 2).
+
+## Queue for set 740 (start item 1 next)
+1. Measure the lobby `.tile-blurb` and hero paragraph at 1280 px (box height over line height). Limits: blurbs at most 2 lines, hero at most 2 lines. Record the numbers.
+2. Slots and gem3d `.hint` at 1280 px: at most 1 line each.
+3. Vault Rush `.btn-spin` at 1280 px reads "SPIN" (text check on `vaultrush`).
+
+- Next: item 1 of set 740.
