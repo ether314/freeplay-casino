@@ -1627,3 +1627,16 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/audit.cjs --ids slots,wrath,slotsboost,vaultboost --widths 320,390` exit 0. Ship with `node tools/lane/ship.cjs --smoke slots,wrath,slotsboost,dice` once items 1 and 2 pass.
 
 - Next: item 1 of set 842.
+
+## Set 842 (2026-12-08)
+- Correction to set 841: 11 screens state a return on the tile and show none in the header (envy, gemhd, girls, gluttony, greed, lust, pride, sloth, slotsboost, vaultboost, wrath). Not 13.
+- Item 1 PASS: convention recorded. A header return is a game's `subtitle` (for example doubleace.js:24, "Two cards · 96% return"). The 11 screens have no subtitle slot: the Seven Sins, gemhd and girls headers render a title only, and the slot-machine headers (slots.js:573) render "← Lobby", the title and Paytable.
+- Decision (kind 2): no header return added. Adding one would change markup in games-lane files (`sins.js`, `gem-hd.js`, `girls.js`, `slots.js`) and the slot header layout, not a copy change. The return is shown on each screen's Paytable instead: `return-text.cjs --paytable` checked 11 Paytable returns with 0 mismatches. Recorded, not changed.
+- Item 2 replaced by that decision; nothing shipped.
+
+## Queue for set 843 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report $SCRATCH/contrast.txt` in the foreground (about four minutes, timeout 580 s). Check: exit 0; any finding named with its route, then fixed in its file or recorded in `CONTRAST_EXEMPT` with a reason.
+2. Vision: `node tools/ui/fold-check.cjs`. Check: the list of main-action-below-fold routes is compared with the notes; any new route is fixed or recorded with a reason.
+3. Vision: judge the lobby at 390 by 844 (scratch screenshot): hero, progress card and tile grid. Check: one concrete change or a recorded decision in the notes, with the screenshot path.
+
+- Next: item 1 of set 843.
