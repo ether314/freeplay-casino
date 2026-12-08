@@ -974,7 +974,8 @@ body .bac-zone-odds { text-wrap: balance; }
 
 .search-count { margin: 0 0 8px; min-height: 1.5em; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; } /* UI-S940-1: one line of space is kept while the line is hidden */
 /* UI-V9cq-4: the count line fades in when a search first shows it; the global reduced-motion rule shortens this to 0.01 ms */
-.search-count:not([hidden]) { animation: search-count-in 0.2s ease both; }
+.search-count:not([style*="hidden"]) { animation: search-count-in 0.2s ease both; } /* UI-S940-1: the fade plays when the line is shown, not at load */
+@media (prefers-reduced-motion: reduce) { .search-count:not([style*="hidden"]) { animation: none; } } /* UI-S941-1: no fade for visitors who turn motion off */
 @keyframes search-count-in { from { opacity: 0; } to { opacity: 1; } }
 /* UI-W222b-1: the query inside a tile title: the title's own colour on a faint gold mark */
 .tile-title .q-mark { color: inherit; background: rgba(227, 180, 94, 0.28); border-radius: 4px; padding: 0 2px; }
