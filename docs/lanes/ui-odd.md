@@ -1300,3 +1300,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 813.
+
+## Set 813 (2026-12-08)
+- Item 1 PASS: the hero eyebrow is one text line at 390 px (Range rects).
+- Item 2 PASS: the claim note is two text lines at 390 px (limit 4).
+
+## Queue for set 814 (start item 1 next)
+1. Vision: the lobby hero's `h1` ("Welcome to the House") at 390 px is at most two text lines (Range rects). Record the count.
+2. Vision: the lobby hero's `h1` at 1280 px is one text line (Range rects). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 814.
