@@ -12330,3 +12330,16 @@ Decision: the one-view ADOPT was wrong, because the rule needs every view that d
 If item 1 finds no size that holds both views, park `logo-gem-rush-224.webp` under "Blocked" as `Tried:` with the table of readings above (two failed attempts at the same thing), and take item 2.
 
 Start: queue 675 item 1.
+
+## Queue 675 results (2026-12-08)
+
+2 RESULT (2026-12-08, DONE, NO CHANGE to the copy): `logo-gem-rush-boost-224.webp` has a second real reading, at a different box: 41.0 dB at 212 by 53 device px (slotsboost 540 by 640 at 1.3x, `contain`). The first was 45.6 dB at 172 by 43 (slotsboost 1280 by 800 at 1x). Its row now shows two readings, and it is NEAR THE BAR (41.0, under 42 at the phone box); the copy stays. Report `q675-boost224.txt`, listed and dated. The gate exits 0: 187 copies from 34 reports, 16 NEAR, 5 UNDER.
+Finding (new, not this item's copy): the same run reads `lightbar-448.webp` at 553 by 12 device px (540 by 640 at 1.3x, `100% 100%`) at 37.9 dB, UNDER the bar. It is now one of the five UNDER copies. The 1280 by 800 view of the boost logo did not draw it.
+
+## Queue 676 (2026-12-08; written when queue 675 closed)
+
+1. Vision: `lightbar-448.webp` (UNDER at 37.9 dB at 553 by 12 device px, 540 by 640 at 1.3x) gets its own in-band fix: find the rule that draws it (`grep -n "lightbar-448" css/*.css js/*.js`), measure it with `ROUTES=slotsboost VIEWS=540x640@1.3 node tools/playtest/machine-draws.cjs`, then run `python3 tools/assets/alt-copy-test.py lightbar-448.webp lightbar.png slotsboost 540x640@1.3 --size 552x12 --quality lossless` (and the 553 by 12 box) and adopt only a candidate at 42 dB or better at that view and 2,048 bytes or less over the current file. Check: the verdict lines in these notes, and the table's UNDER count drops by one if adopted.
+2. Vision: the logo 224 (`logo-gem-rush-224.webp`, parked under Blocked from queue 675 item 1) gets its second view in the copy table only if a new size reads 42 dB at both views; otherwise it stays parked. Check: its row in the table, or the Blocked line stays.
+3. Vision: the THIN diff against 47543fb3f, row by row, after this table regeneration. Check: the diff in these notes.
+
+Start: queue 676 item 1.
