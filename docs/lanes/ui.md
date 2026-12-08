@@ -47083,3 +47083,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1310. Vision: the top bar's "Your numbers" is reachable after scrolling on a chip game at 390 × 844. Check: the button's centre is hit by the button with the page scrolled 400 px (to be measured).
   1311. Vision: the sound toggle is reachable after scrolling on the crash screen at 390 × 844. Check: the Sound button's centre is hit by the button with the page scrolled 400 px (to be measured).
 - Start: queue item 1309.
+
+## Set 1204 (1309 to 1311 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1309 (lobby's last tile reachable at the page bottom at 390 × 844): the last tile's centre is hit by the tile. Passes.
+- Item 1310 (top bar "Your numbers" reachable after scrolling 400 px on blackjack at 390 × 844): its centre is hit by the button. Passes.
+- Item 1311 (Sound reachable after scrolling 400 px on crash at 390 × 844): its centre is hit by the button. Passes.
+- Queue (open; three items):
+  1312. Vision: the lobby's tile titles stay reachable (readable) when the page is scrolled to the bottom at 320 × 568. Check: the last tile's title box is inside the viewport at the page bottom at 320 × 568 (to be measured).
+  1313. Vision: the dice win-zone SVG track is in view with the bet bar pinned at 390 × 844. Check: the `.dice-felt svg` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1314. Vision: the blackjack felt stays in view with the bet bar pinned at 390 × 844. Check: the `.felt` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1312.
