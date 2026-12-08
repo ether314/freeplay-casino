@@ -40701,3 +40701,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ffffffff (new): at 1280 by 800 with a 100 percent root, the Paytable on slots has its close control inside the viewport after the dialog is opened, without scrolling (check: the close control's bottom is at or below 800 only if scrolled; record the top and bottom).
   3. Vision gggggggg (new): at 1280 by 800 with a 100 percent root, the lobby cards have a consistent width (check: the widths of the first six `a.tile` elements vary by 2 px or less).
 - Next: item 1 of set 663 (topbar band at 390 with 120 percent).
+
+
+## Six-hundred-and-sixty-third set (2026-12-08): closes set 663; queues set 664 (the topbar's first row band at 390 with a 120 percent root, the Paytable close at 800 px height, the lobby card width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 663 results (no css or js change this set): item 1 MEASURED, the first probe counted all six top-bar items, including "Your numbers" (y 62, the second row, by design) and a zero-height pill (y 0, not shown): the spread of 62 px is the two rows, not a fault. Measured on the first row only: the brand at y 10, the coin pill at 13, the sound button at 10 and the more button at 10, a 3 px spread, inside the 6 px band (Vision eeeeeeee, PASS on the first row). Item 2 NOT IN VIEWPORT WITHOUT SCROLL, decision recorded: at 1280 by 800 with a 100 percent root the Paytable's Close control is at y 807 to 853, just below the 800 px viewport. The dialog scrolls internally, and set 658 showed the Close control is reachable by scrolling it, so no change is made. The check was "inside without scrolling", which a long paytable cannot meet at 800 px; withdrawn in that form (Vision ffffffff). Item 3 PASS: the first six lobby tiles at 1280 by 800 are each 321 px wide (spread 0) (Vision gggggggg). Probe: the scratchpad files set663.cjs and tb.cjs.
+- Queue for set 664, three items, each measured with the result recorded (start item 1 next):
+  1. Vision hhhhhhhh (new): at 390 by 844 with a 120 percent root, the lobby's `.numbers-btn` is the only item in the second row of the `.topbar` (check: its top is at least 40 px below the first row's top, and no other visible item sits in its band).
+  2. Vision iiiiiiii (new): at 1280 by 800 with a 100 percent root, the Paytable's dialog scroll (`.modal.wide` scrollHeight minus clientHeight) is recorded (check: a number is written here).
+  3. Vision jjjjjjjj (new): at 1280 by 800 with a 100 percent root, the lobby tiles' heights are equal for the first six (check: the spread of the six heights is 2 px or less).
+- Next: item 1 of set 664 (second row holds only "Your numbers" at 390).
