@@ -11888,4 +11888,15 @@ Queue 633 (2026-12-08; written when queue 632 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): the largest THIN copy by bytes is `spin-gem-boost-bar-2400.webp` (343,698 bytes; `spin-gem-bar-2400.webp` is second, 323,014). A second view, 736 by 414 at 3.7x (`docs/lanes/reports/q633-bar2400.txt`, listed): `spin-gem-bar-2400.webp` 49.6 dB and `spin-gem-boost-bar-2400.webp` 49.7 dB at 2271 by 244 px, both no longer THIN. The table is 172 copies from 16 reports.
 
-Queue 633 open: items 2 and 3. Start: queue 633 item 2.
+2 RESULT (2026-12-08, DONE, KEEP ALL REPORTS): the test "newest source for a copy" is the wrong test, because the table reports each copy's lowest reading, not its newest. Counted per listed report: 16 reports, and two (`q592-phones4x-lobby.txt`, `q596-spin128.txt`) are the newest source for no copy. Removing both changes 13 table lines (for example `crest-gem-288` 43.3 dB to 45.0 dB and `crest-gem-320` 42.6 to 43.7 dB without them), so both hold the lowest readings and stay. Decision: a listed report stays while it is the lowest source for any copy. Recorded; no list change.
+3 DECISION (2026-12-08, DECLINED): the table stays alphabetical. The newest date is in each row (queue 632 item 3), which is what a reader needs; sorting by date would split a copy's family across the table.
+4 NOTE: the THIN count is 55 (not 42 as queue 633 first wrote): the bar and coin runs read many copies for the first time, and each one-reading copy counts as THIN. The number is recorded in the summary line.
+
+Queue 633 closed. Next: queue 634 (below).
+
+Queue 634 (2026-12-08; written when queue 633 closed):
+1. Vision: the next THIN copy by bytes after the 2400 bars (the 2100 bars, `spin-gem-boost-bar-2100.webp` 292,894 bytes and `spin-gem-bar-2100.webp` 277,194 bytes, THIN with one reading at 3x): a second reading at 736 by 414 at 3.5x (the 2100 band is 3 to 3.49). Check: a second reading in a listed report, or the note says no view draws it.
+2. Vision: the THIN summary (55) gets its count in the NEAR line of the summary too, so a reader sees both flags together. Check: the summary line carries the THIN count next to the NEAR names.
+3. Vision: `alt-copy-test.py` retries a candidate run that prints "not drawn" once more with the same retry rule (queue 620 item 2) and names the retry count in its output. Check: a run that is not drawn prints "drawn on retry N" or "not drawn after 3 runs".
+
+Start: queue 634 item 1.
