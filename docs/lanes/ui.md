@@ -42616,3 +42616,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   152. Lobby text widows at 360: `text-widows.cjs --widths 360 --ids lobby`. Check: 0.
   153. Lobby small text at 360: `small-text.cjs --below 11 --width 360 --ids lobby`. Check: 0 text elements under 11 px.
 - Start: queue item 149 (re-measure the hero padding numbers).
+
+## Set 842 (2026-12-08): queue items 149 to 153 settled
+- Item 149 (390 by 844 hero after set 806): card 210 px, first tile 1520 px; matches set 806. Passes.
+- Item 150 (lobby taps at 360 by 740): 0 small targets of 20. Passes.
+- Item 151 (lobby audit at 360): AUDIT clean, exit 0. Passes.
+- Item 152 (lobby widows at 360): 0 one-word last lines of 1144. Passes.
+- Item 153 (lobby small text at 360): 0 text elements under 11 px. Passes.
+- Queue (five new, each with its check):
+  154. Lobby taps at 412 by 915 (a common large Android width): `tap-size --width 412 --height 915 --ids lobby` reports 0 small targets. Check: 0.
+  155. Lobby audit at 412: `audit.cjs --ids lobby --widths 412` exit 0. Check: AUDIT clean.
+  156. Lobby widows at 412: `text-widows.cjs --widths 412 --ids lobby`. Check: 0.
+  157. Lobby filter rows at 412 and 360: the row count recorded (set 777 says three rows at 320 and 390). Check: the numbers recorded; three rows at both.
+  158. Lobby search and filter right edges at 360 and 412 (within 1 px, the set 818 alignment). Check: equal right edges at both widths.
+- Start: queue item 154 (taps at 412 by 915).
