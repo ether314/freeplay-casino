@@ -44865,3 +44865,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   806. Vision: the gem3d "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/gem3d is at least 44 px tall.
   807. Vision: the gem3d title is at least 20 px at 390. Check: the h1 font size on #/gem3d at 390 is at least 20 px.
 - Start: queue item 805.
+
+## Set 1020 (items 805 to 807 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 805 (largest action on #/gem3d at least 44 px tall): SPIN is 301 × 66 px; Paytable, Turbo, Auto spins, − and + are 44 px tall. Passes.
+- Item 806 ("Your numbers" at least 44 px tall on #/gem3d): 44 px. Passes.
+- Item 807 (gem3d title at least 20 px at 390): 32 px. Passes.
+- Queue (open; three items), on #/gem3d:
+  808. Vision: #/gem3d has no sideways scroll in landscape (844 × 390). Check: at 844 × 390 on #/gem3d, scrollWidth ≤ innerWidth.
+  809. Vision: Tab from the top of #/gem3d reaches "← Lobby" before the game controls. Check: the first Tab stop after the skip link on #/gem3d is "← Lobby" (or the skip link's target), not a game control.
+  810. Vision: the gem3d SPIN button keeps a visible focus ring. Check: keyboard focus on SPIN shows a 2 px or thicker outline with at least 3:1 pixel contrast against the page (in-view screenshot, as in set 988).
+- Start: queue item 808.
