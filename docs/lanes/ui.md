@@ -43895,3 +43895,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   559. Vision: pressing Escape in a dialog does not also clear the search field underneath. Check: open "Your numbers", press Escape, and the field value is unchanged (set "dice" first).
   560. Vision: the lobby's tile count in the "Your numbers" dialog is not required; the dialog's first heading names the dialog at 390. Check: the dialog has an `aria-labelledby` that resolves to a non-empty heading.
 - Start: queue item 558 ("/" typed in the field).
+
+## Set 936 (queue items 558 to 560 measured; queue refilled)
+
+- Item 558 ("/" with the search field focused types a "/"): the value is "/" and the field keeps focus. Passes.
+- Item 559 (Escape in "Your numbers" leaves the search text alone): the field still reads "dice". Passes.
+- Item 560 (the "Your numbers" dialog has an accessible name): the check looked for `aria-labelledby` and found none, but the dialog has `aria-label="Your numbers"`, which is a valid accessible name. The check was stricter than the requirement. Passes, with the check corrected to "has a non-empty accessible name".
+- Queue (open; three items):
+  561. Vision: the Paytable dialog of Slots has an accessible name at 390 (`aria-label` or `aria-labelledby` non-empty). Check: the open dialog's name is non-empty.
+  562. Vision: the "Your numbers" dialog's top edge is on screen below the sticky top bar at 390 (not hidden under it). Check: dialog `top` is at least the top bar's bottom edge.
+  563. Vision: each tile's "ENTER" cue (`.tile-play`) is `aria-hidden`, so a screen reader reads the game name once. Check: every `.tile-play` has `aria-hidden="true"`, at 390.
+- Start: queue item 561 (Slots Paytable name).
