@@ -44431,3 +44431,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   707. Vision: the no-match line and the count line do not overlap at 390 with a zero-result query (both can show). Check: their bounding boxes do not intersect.
   708. Vision: the count line's text is at least 12 px at 390 (the 14 px rule holds). Check: computed `font-size` of `#search-count` at 390 is at least 12 px.
 - Start: queue item 706 (reduced motion stops the count fade).
+
+## Set 984 (items 706 to 708 measured; 706 a fix; queue refilled)
+
+- Item 706 (the count fade is off under reduced motion): it was still running (`search-count-in`). Fix, css/app.css, UI-S941-1: a reduced-motion rule sets `animation: none` on the shown count line. Measured: `none`. Passes. The lobby audit at 390 is clean.
+- Item 707 (the count line and the no-match line do not overlap at 390 with a zero-result query): count bottom 808 px, no-match top 880 px. Passes.
+- Item 708 (the count line text is at least 12 px at 390): 14 px. Passes.
+- Queue (open; three items):
+  709. Vision: the count line's fade does not run on the game screens (the count line exists only on the lobby). Check: on `#/dice` there is no `#search-count` element (the lobby-only element is not present on a game route).
+  710. Vision: the search field's `aria-describedby` points to an element that exists on every lobby load (the count line is always in the DOM since set 982). Check: `document.getElementById('search-count')` is non-null at 390 at rest.
+  711. Vision: the count line keeps its 21 px reserved height when the window is resized from 390 to 1280 and back (no jump after a resize). Check: the count line height is 21 px at both widths.
+- Start: queue item 709 (no count line on game routes).
