@@ -7,13 +7,16 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { PAYS, CELLS, COLORS, GRIDS, GRIDS_WITH_AT_LEAST, clusters, multipleFor, returnFor } from './clusterpop-math.js';
+import { SETS, CELLS, gridCount, clusters, multipleFor, returnFor } from './clusterpop-math.js';
 
-const BASE = { pays: PAYS, title: 'Cluster Pop', pct: 96, allText: '4,302.06' };
+const COLOUR_KEY = 'freeplay.clusterpop.colours.v1';
+const BASE = { boost: false, title: 'Cluster Pop', pct: 96 };
 
 const CHIPS = [100, 500, 1000, 5000];
-const GLYPH = ['●', '▲', '■', '◆'];
-const NAME = ['red', 'blue', 'green', 'gold'];
+const GLYPH = ['●', '▲', '■', '◆', '★'];
+const NAME = ['red', 'blue', 'green', 'gold', 'violet'];
+const FEEL = { 3: 'Calm', 4: 'Classic', 5: 'Wild' };
+const fmtPay = (n) => n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const mult = (n) => String(n);
 const oddsText = (p) => (p >= 0.01 ? (p * 100).toFixed(2) + '%' : '1 in ' + Math.round(1 / p).toLocaleString('en-US'));
 
@@ -22,8 +25,11 @@ export function mount(root, ctx) {
 }
 
 /** Shared by Cluster Pop (96%) and its player-favored Boost (102%): the same grid and rules, a different whole-grid pay. */
-export function mountCluster(root, ctx, { pays, title, pct, allText }) {
+export function mountCluster(root, ctx, { boost, title, pct }) {
   const { store } = ctx;
+  let colors = 4;
+  try { const c = Number(localStorage.getItem(COLOUR_KEY)); if (SETS[c]) colors = c; } catch { /* storage blocked: four colours */ }
+  const pays = () => (boost ? SETS[colors].boost : SETS[colors].pays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -31,7 +37,18 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
 
   const cells = Array.from({ length: CELLS }, () => h('div', { class: 'cp-cell empty', 'aria-hidden': 'true' }));
   const board = h('div', { class: 'cp-board', role: 'img', 'aria-label': 'Gem grid, not dealt yet' }, cells);
-  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal. Same-colour gems that touch pay.' });
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal. Touching gems pay.' });
+  const colourBtns = [3, 4, 5].map((c) => h('button', { class: 'cp-colour', role: 'radio', 'aria-checked': c === colors ? 'true' : 'false', 'data-colours': String(c), text: `${c} · ${FEEL[c]}`, onclick: () => pickColours(c) }));
+  const colourRow = h('div', { class: 'cp-colours', role: 'radiogroup', 'aria-label': 'Number of colours' }, colourBtns);
+  function pickColours(c) {
+    if (busy) return;
+    colors = c;
+    try { localStorage.setItem(COLOUR_KEY, String(c)); } catch { /* not remembered */ }
+    colourBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.colours === String(c) ? 'true' : 'false'));
+    sfx('chip');
+    message.className = 'dice-message';
+    message.textContent = `${c} colours: all nine pays ×${fmtPay(pays()[9])}. Deal when ready.`;
+  }
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
@@ -51,6 +68,7 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    colourBtns.forEach((b) => (b.disabled = busy));
   }
 
   async function deal() {
@@ -63,7 +81,7 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    const grid = Array.from({ length: CELLS }, () => randInt(COLORS));
+    const grid = Array.from({ length: CELLS }, () => randInt(colors));
     cells.forEach((c) => { c.className = 'cp-cell empty'; c.textContent = ''; });
     board.setAttribute('aria-label', 'Dealing');
     for (let i = 0; i < CELLS; i++) {
@@ -75,13 +93,13 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
       if (dead) return;
     }
     const found = clusters(grid);
-    const ret = returnFor(stake, grid, pays);
+    const ret = returnFor(stake, grid, pays());
     if (ret > 0) store.payout(ret);
     store.finishRound();
     found.forEach((cl) => cl.cells.forEach((i) => cells[i].classList.add('hit')));
     cells.forEach((c) => { if (!c.classList.contains('hit')) c.classList.add('lone'); }); // lone gems pay nothing, so they step back
     board.setAttribute('aria-label', 'Gem grid: ' + grid.map((c, i) => `${i + 1} ${NAME[c]}`).join(', '));
-    const total = multipleFor(grid, pays);
+    const total = multipleFor(grid, pays());
     const best = found.reduce((m, c) => Math.max(m, c.size), 0);
     if (!found.length) {
       sfx('lose');
@@ -104,14 +122,16 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
   }
 
   function showPaytable() {
-    const rows = Object.keys(pays).map((k) => h('tr', {}, h('td', { text: k === '9' ? '9 (the whole grid)' : k }), h('td', { text: `×${mult(pays[k])}` }), h('td', { text: oddsText(GRIDS_WITH_AT_LEAST[k] / GRIDS) })));
+    const p = pays();
+    const total = gridCount(colors);
+    const rows = Object.keys(p).map((k) => h('tr', {}, h('td', { text: k === '9' ? '9 (the whole grid)' : k }), h('td', { text: `×${fmtPay(p[k])}` }), h('td', { text: oddsText(SETS[colors].withAtLeast[k] / total) })));
     modal({
-      title: `${title} paytable`,
+      title: `${title} paytable, ${colors} colours`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'A cluster is two or more gems of one colour touching along a side (corners do not count). Every cluster on the grid pays by its size, as a multiple of your stake with the stake back inside it, and the clusters add up. A lone gem pays nothing.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Cluster size' }), h('th', { text: 'Pays' }), h('th', { text: 'Grids with one' }))), h('tbody', {}, rows)),
-        h('p', { class: 'muted small', text: 'Each of the nine gems is one of four colours, drawn on its own. The whole grid in one colour is 1 grid in 65,536.' }),
-        h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 262,144 grids. Any single session swings far from that.` })),
+        h('p', { class: 'muted small', text: `Each of the nine gems is one of ${colors} colours, drawn on its own. The whole grid in one colour is 1 grid in ${Math.round(total / colors).toLocaleString('en-US')}. Pick 3, 4 or 5 colours under the grid: fewer colours make clusters common and small, more make them rare and big, and every choice has the same return.` }),
+        h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all ${total.toLocaleString('en-US')} grids of this colour count. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
@@ -122,9 +142,9 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: '2 touching · 0.1×' }), h('span', { class: 'ck-pay', text: `all 9 · ${allText}×` })),
+      colourRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Nine gems in four colours. Touching same-colour gems form clusters, and every cluster pays by its size. A ' + pct + '% return on average; Space deals.' }),
+      h('p', { class: 'hint', text: 'Nine gems in three, four or five colours. Touching same-colour gems form clusters, and every cluster pays by its size. A ' + pct + '% return on average; Space deals.' }),
     ),
   );
   return { unmount() { dead = true; offSpace(); } };
