@@ -1508,3 +1508,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 561px) and (max-width: 700px) { body .game-head a.back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
 /* UI-set-776-3: at 561 to 700 px wide the game buttons (the bet and action buttons) were 42 px tall, 2 px under the 44 px tap bar. They are 44 px tall in that band only. */
 @media (min-width: 561px) and (max-width: 700px) { body .game .btn { min-height: 44px; min-width: 44px; } }
+/* UI-set-778-1: at 561 to 700 px wide the Crash auto-cash-out choices were 58 by 38 px (under the 44 px tap bar; the 44 px height is set only on phones). They are 44 px tall in that band. */
+@media (min-width: 561px) and (max-width: 700px) { body .crash-autos .crash-auto { min-height: 44px; } }
+/* UI-set-778-2: at 561 to 700 px wide the Marbles pick buttons were 40 by 40 px (under the 44 px tap bar). They are 44 px in that band. */
+@media (min-width: 561px) and (max-width: 700px) { body .mb-pick { min-width: 44px; min-height: 44px; } }

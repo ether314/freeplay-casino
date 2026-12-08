@@ -41983,3 +41983,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Roulette spots (72 of them): the `.rt-grid` is zoomed 0.7 at 561 to 700 px wide (`css/app.css` near line 639), so a 44 px spot is about 31 px on screen. A height override on the spot did not change the size (tried, reverted). Fixing it needs compensating zoom inside the fixed-row grid, which risks collisions. Recorded limit, not changed.
 - Audit note (outside the audit's game widths of 320 and 390): roulette at 667 wide shows the sound button on a second row of the top bar. The committed baseline shows the same, so it predates set 776. Not changed; recorded for the next pass as a top-bar design question (the sound button is 56 px tall on its own row).
 - Vision items for the next pass (five, each with its check): (1) the crash and marbles 44 px targets at 667 (`tap-size.cjs --width 667 --ids crash,marbles`); (2) the slot family's 3 targets each (`tap-size.cjs --width 667 --ids slots,vaultrush`); (3) the mb-pick targets (`tap-size.cjs --width 667 --ids` for the mb routes); (4) the top-bar wrap at 667 with the sound button (decision: keep two rows or move the sound button); (5) the roulette zoom at 561 to 700 (decision: whether the 0.7 zoom stays, with the taps at 31 px, or the board gets its own width).
+
+## Set 779 done (2026-12-08): queue item 1 (crash and marbles targets at 667 wide)
+- Crash auto-cash-out choices: 58 by 38 px at 561 to 700 px wide (the 44 px height is set only on phones). Now 44 px in that band (UI-set-778-1): crash and crash boost 0 small targets.
+- Marbles pick buttons: 40 by 40 px in that band. Now 44 px (UI-set-778-2): marbles 0 small targets.
+- Side effect, recorded: Marbles' "Start race" at 667 by 844 moves from 973 to 977 px (a fold that predates this set; the picks are 4 px taller). Not changed.
+- Audit at 390 and 320 for crash and marbles: clean.
+- Queue item 2 next (slot family's 3 targets at 667 wide).
