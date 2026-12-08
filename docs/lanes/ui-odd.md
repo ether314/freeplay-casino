@@ -849,3 +849,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 772.
+
+## Set 772 (2026-12-08)
+- Item 1 DECIDED, no change: the lobby tiles are links with no `aria-label`, so each accessible name is its full text (for example "POPULAR Gem Rush 5 reels · 10 lines · wild ENTER"). The game title is in it, so the name identifies the game. The verbosity is a judgment, and adding an `aria-label` would be a markup change in `js/lobby.js` (UI-owned) worth its own item, not a fix here.
+- Item 2 PASS: all five lobby filters have text, none empty.
+
+## Queue for set 773 (start item 1 next)
+1. Vision: the lobby's tile link `title` attribute (if any) at 390 px does not repeat the title twice. Read `getAttribute('title')` for the first six tiles; record the values.
+2. Vision: a tile's accessible name starts with its game title (not the badge) for the first six tiles, or the badge is hidden from the name with `aria-hidden`. Record whether the badge is in the name.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 773.
