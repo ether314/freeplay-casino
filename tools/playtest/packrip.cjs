@@ -202,6 +202,23 @@ server.listen(0, '127.0.0.1', async () => {
     const fast = await timeRip(true);
     check(fast < slow * 0.75, `Turbo shortens the tear (${slow} ms normal, ${fast} ms turbo)`);
 
+    // ---- 5. a pack the wallet cannot pay for is refused, and nothing is taken ----
+    const pc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const poor = await pc.newPage();
+    await poor.goto(base + '#/packrip', { waitUntil: 'load' });
+    await poor.waitForSelector('.pr-pack');
+    await poor.locator('.pr-pack').click(); // creates the saved state
+    await poor.waitForSelector('.pr-card');
+    await poor.close();
+    const poor2 = await pc.newPage();
+    await poor2.addInitScript(() => { try { const k = 'freeplay.v1'; const r = localStorage.getItem(k); if (r) { const s = JSON.parse(r); s.balance = 300; localStorage.setItem(k, JSON.stringify(s)); localStorage.setItem('freeplay.packrip.tier.v1', 'prism'); } } catch { /* none */ } });
+    await poor2.goto(base + '#/packrip', { waitUntil: 'load' });
+    await poor2.waitForSelector('.pr-pack');
+    await poor2.locator('.pr-pack').click();
+    await poor2.waitForTimeout(600);
+    check(await poor2.locator('.pr-pack.torn').count() === 0 && await poor2.locator('.pr-card').count() === 0 && (await balance(poor2)) === 300, 'a Prism pack (₿25) with ₿3 in the wallet is refused and nothing is taken');
+    await pc.close();
+
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
     console.log('screenshots: ' + outDir);
     ok = true;
