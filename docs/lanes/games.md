@@ -576,3 +576,4 @@ in the lobby and its simulator matches the README.
 - To restart: delete `.claude/STOP` in this checkout, then continue from the Blocked note above.
 
 - 2026-12-08 (item 66): Pack Rip Binder shows "This visit": packs opened, wagered, returned, net (own totals, memory only, never saved). Vision items checked and closed: screen-reader naming (result line is announced by `ui.js`; cards and pips carry full labels) and landscape (`landscape-check --ids packrip`: 0 findings). Playtest covers the line.
+- 2026-12-08 (item 67): Binder "Missing only" toggle, combines with the rarity filter; playtest checks the count against the found total.
