@@ -43349,3 +43349,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   387. Vision: the hero's eyebrow ("Members' salon") is inside the card at 320. Check: eyebrow box inside the card.
   388. Vision: the lobby keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
 - Start: queue item 384 (featured name one line).
+
+## Set 893 (Vision items 384 to 388)
+
+- Item 384 (featured name one line at 390 and 320): 1 line at both. Passes.
+- Item 385 (section title one line at 390): 1 line. Passes.
+- Item 386 (no sideways scroll at 1920): 0 px. Passes.
+- Item 387 (hero eyebrow inside the card at 390 and 320): inside at both. Passes.
+- Item 388 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Queue (five new; item 389 is the first):
+  389. Vision: the lobby hero's `.hero-eyebrow` is at least 11 px at 320 (set 855 family, re-checked on the hero element). Check: computed font-size.
+  390. Vision: the tile "ENTER" button text is one line at 320 (no wrap in the tile's button). Check: `.tile-play` one line at 320.
+  391. Vision: the tile blurb is at most two lines at 390 (the tile text does not push the tile taller than its neighbours). Check: blurb line count at most 2 for the first 60 tiles at 390.
+  392. Vision: the tile heights in a row are equal at 1280 (no ragged row). Check: first three tile heights equal within 1 px.
+  393. Vision: the lobby's first screen shows the progress card's title "YOUR PROGRESS" at 390. Check: the eyebrow's top is below 844 only if the card is beneath the fold (recorded; the card is above the games, so it shows at the top).
+- Start: queue item 389 (eyebrow font size at 320).
