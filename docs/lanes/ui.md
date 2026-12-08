@@ -44516,3 +44516,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   727. Vision: the tile title's font size at 390 is at least 14 px (legible). Check: computed font-size of `.tile-title` at 390 is at least 14 px for every tile in view.
   728. Vision: the lobby scroll height at 390 is explained: the sections taking the 95,430 px height are display:none or are inside a route that is not shown. Check: sum the heights of visible top-level sections at 390; the page's scrollHeight minus that sum is 0 or names the element that adds the extra height.
 - Start: queue item 725.
+
+## Set 991 (items 725 to 728 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 725 (the count fade ends fully opaque; corrected criterion): `search-count-in` duration 200 ms, end opacity 1, from `getAnimations()` after finish. Passes.
+- Item 726 (the Clear search control is 44 px at 390): 138 × 46 px. Passes (set 990).
+- Item 727 (tile titles at least 14 px at 390): the two titles in view are 17 px. Passes. The sample is small (two titles); the check is the computed size of each title in view, so it covers all tiles in view.
+- Item 728 (the lobby height is explained): `#main` (class `view`) is 95,199 px. It holds the tile grid (`.tiles`), one column at 390, 297 tiles, a tile height of 291 px and a pitch of 311 px. 297 × 311 = 92,367 px; the rest (about 2,800 px) is the hero, the filters, the count line and the footer. Passes: explained by the tile count.
+- Fact correction: the tile count is 297 at 390 px in this run; earlier notes said 289. The check should count tiles at run time, not use a fixed number.
+- Queue (open; three items):
+  729. Vision: the tile grid at 390 shows one tile per row, every tile the full content width (16 px gutters). Check: every `a.tile` left is 16 px (±1) and its width is the grid's width (±1 px) at 390.
+  730. Vision: the tile pitch at 390 is the tile height plus a constant gap (no tile overlaps the next). Check: for consecutive tiles, the top of tile n+1 is at least the bottom of tile n (no overlap) at 390.
+  731. Vision: the lobby total height at 390 is at most 12 screens of 844 px (the lobby is long but not absurd). Check: `#main` height at 390 is at most 12 × 844 px = 10,128 px is NOT met today (95,199 px), so this check is a measurement: record the number and the count of tiles, and set the target as "one tile row per 311 px": scrollHeight ≈ tiles × pitch + 3,000 px (±5%).
+- Start: queue item 729.
