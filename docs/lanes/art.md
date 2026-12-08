@@ -13097,3 +13097,15 @@ Start: queue 737 item 1.
 3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
 Start: queue 738 item 1.
+
+1 RESULT (2026-12-08, DONE; the views in the 97 to 108 px request range): 375 by 667 at 2x draws `crown-128` at 108 px (40.6 UNDER). 360 by 640 at 2x draws `crown-122` at 103 px (43.5). 390 by 844 at 3x draws `crown-220` at 171 px (47.4). 412 by 915 at 2.625x draws `crown-220` at 160 px (48.4). 430 by 932 at 3x draws `crown-288` at 193 px (50.9).
+2 RESULT (2026-12-08, PARTLY DONE; swap tests, each restored byte for byte with `cmp`): an exact 108 cut under the 128 name reads 65.1 at 375 by 667 at 2x. The same 108 cut under the 122 name reads 39.2 UNDER at 360 by 640 at 2x (a request of 103 px would pick a 108 file there: a 4.3 dB regression). An exact 103 cut under the 122 name reads 65.0 at 360 by 640 at 2x.
+DECISION (2026-12-08, no change): the exact cuts (103 and 108) are the right copies, but a srcset entry for each would also catch the requests just below 103 and 108 px, which were not measured (the dead zone of a 0.93 to 0.99 downscale again). Shipping only the 108 entry regresses 360 by 640 at 2x, so nothing is added. The fix is one exact copy per integer request the reel can make in the 97 to 110 px range, each measured at its view. Queue 739 takes the 97 to 102 px requests first.
+
+## Queue 739 (2026-12-08; written when queue 738 closed)
+
+1. Vision: the reel's requests of 97 to 102 px (the views that would take a 103 entry): find which copy each draws now, one run per view where the crown is drawn, and record the reading. Check: a reading per integer request in these notes, or the views that could not be drawn in three runs.
+2. Vision: the exact-cut plan for the 97 to 110 px range: one exact copy per integer request that a measured view draws (103 and 108 are the two known), measured at their own views with a swap test before any srcset change. Check: the list of copies needed, with the readings.
+3. Vision: the standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 739 item 1.
