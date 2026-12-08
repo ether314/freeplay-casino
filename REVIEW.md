@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Tile Flip and Tile Flip Boost (`#/tileflip`, `#/tileflipboost`, games lane, 2026-12-08): tapping a tile turns it, a pair lights up gold and the other tiles show dimmed at the end; checked headless only (the wallet equals the math's pay for the three tiles flipped, two of each symbol every round, leaving mid-round pays, layout, contrast, keyboard, sideways phone). A person should play a few rounds on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
+
 - [ ] Multiplier Duo and Multiplier Duo Boost (`#/multiplierduo`, `#/multiplierduoboost`, games lane, 2026-12-08): the prize card and then the multiplier card turn over; checked headless only (each card matches its strip, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
 
 - [ ] Ring Echo and Ring Echo Boost (`#/ringecho`, `#/ringechoboost`, games lane, 2026-12-08): the ring turns and slows onto the stop, the stop lights and its neighbours are underlined; checked headless only (the lit segment is under the pointer, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `spin`, `stop`, `click`, `cashout`, `tier`).

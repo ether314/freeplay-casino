@@ -1,3 +1,7 @@
+## Games lane: Tile Flip, a flip-and-match game (NEW)
+
+- Eight face-down tiles, four symbols, two of each. You pay the stake, then tap any three tiles to flip them. A pair among the three pays by its symbol (star 5×, crown 2×, gem 1.2×, coin 0.76×); no pair loses. Which tiles you pick cannot change the odds, because the order behind them is shuffled when you deal. Return 96.0000%, exact (`node tools/simulate-tileflip.mjs`). **Tile Flip Boost** (player-favored) pays star 5.5×, crown 2.1×, gem 1.2×, coin 0.72× and returns 102.0000%. Leaving mid-round finishes and pays the round.
+
 ## Games lane: Multiplier Duo, a prize-times-multiplier game (NEW)
 
 - Two cards turn over: a prize card and a multiplier card, each drawn on its own from a strip of ten. The pay is prize times multiplier (blank prizes pay nothing; the best pair is 24×, 1 in 100). Return 96.0000%, exact over all 100 pairs (`node tools/simulate-multiplierduo.mjs`). **Multiplier Duo Boost** (player-favored) raises the top prize to ×2.7 (best pair 27×) and returns 102.0000%.
