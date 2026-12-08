@@ -41551,3 +41551,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 1 PASS, no change: at 390 by 844 each row's two pills are equal (164 px each, 10 px apart): "Slots · 20" and "Table games · 115", and "Player-favored · 127" and "Free play · 18". "All games · 280" is one full-width row (338 px). Measured with `pills733`.
 - Item 2 DONE (`css/app.css`, UI-set-733-2, at 361 to 560 px): the search field was 46 px beside 44 px pills. It is 44 px now (`body .game-search`, a top-level rule at the end of the file; a first try nested inside a max-width block did not apply and was moved). The lobby audit is clean and the tap bar check on the lobby is clean.
 - Items 3 and 4: still to measure (hub button label balance and equal heights; the POPULAR illustration's centre). Next: set 733 item 3.
+
+## Set 733 closed (2026-12-08): items 3 and 4 decided, no change
+- Item 3 DECIDED, no change: the two hub buttons are both 70 px tall at 390 px, and their labels already use `text-wrap: balance` with start alignment, so the two lines of each are balanced. Nothing to change.
+- Item 4 DECIDED, no change: the POPULAR tile's crown frame is centred on the tile (its centre is the tile's centre, about 195 px). The diamond and the fan are accents that sit at the frame's right edge by the art lane's composition, not a placement error.
+
+## Set 734 queue (2026-12-08): lobby checks at 320 and 390 px, from the set 733 pass
+1. At 320 by 844, the lobby's jump chips and filter pills: any chip whose text runs past its box, or any pill that wraps to three lines. Check: `node tools/ui/text-widows.cjs` and the audit's lobby pass at 320 are clean; any finding is fixed in the lobby's CSS. Route: the lobby.
+2. At 390 by 844, the progress card: the two buttons at its foot ("Achievements, chip history and settings" and "Arcade: every mini-game and what to try next") are 70 px tall; check: the card's bottom padding is the same on both sides (within 2 px) and the text is not clipped at 320 px. Route: the lobby.
+3. At 390 by 844, the hero card's eyebrow ("MEMBERS' SALON") and its title: check: the eyebrow's left edge matches the title's within 2 px; if not, align it. Route: the lobby.
+4. At 1280 by 800, the lobby's tile grid: the ENTER pills' baselines across a row (the set 651 check, rerun): check: `node tools/ui/title-check.cjs` exits 0, and the ENTER pill baselines match within 1 px on each row. Route: the lobby.
+5. The set 730 and 731 limits: no change.
+- Next: set 734 item 1 (the 320 px lobby).
