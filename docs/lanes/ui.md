@@ -42837,3 +42837,43 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   227. Lobby tiles grid at 1920: the three-column grid keeps tile widths equal within 1 px (no drift). Check: measured widths of the first 9 tiles.
   228. The hero card's brand art (`.hero-3d` canvas) stays inside the hero card at 1280 (no overflow past its edge). Check: canvas box inside `.hero-card` at 1280 and 390.
 - Start: queue item 224 (cross-lane minimal change for the progress card).
+
+## Set 858 (item 224 withdrawn; queue refilled)
+
+- Item 224 (move or collapse the progress card): withdrawn as a ui change. `.lobby` is a plain block with no flex order, so a CSS reorder would change every lobby section's spacing. Moving the card below the 281 tiles would hide it from players; collapsing its body would remove content the features lane ships (level, bar, achievements, daily bonus). Both are product placements the features lane owns. Decision: the card stays above the games. Item 223 (tile row above the fold at 1366) stays failing and is recorded as a known limit; the cross-lane note in set 851 stands for the features lane to decide.
+- Queue (five new; item 225 is the first):
+  225. Progress card edges at 390: its left edge equals the search box's left edge (16 px at 390 and 320). Check: measured `.pg-card` left and `input.game-search` left at 320 and 390, equal within 1 px.
+  226. Progress card width at 1280: its right edge matches the tile grid's right edge within 1 px. Check: measured right edges at 1280 and 1920.
+  227. Tile grid widths at 1920: the first nine tiles have equal widths within 1 px (no drift). Check: measured widths, recorded.
+  228. Hero 3D canvas inside the hero card at 1280 and 390 (no overflow past its edge). Check: canvas box inside `.hero-card`, recorded.
+  229. Tile row count above the fold at 1920 by 1000: at least one tile row above the fold. Check: rows counted with top less than 1000 (a measurement; a limit if zero, recorded).
+- Start: queue item 225 (progress card edges at 320 and 390).
+
+## Set 859 (queue items 225 to 229)
+
+- Item 225 (progress card left edge = search left edge at 320 and 390): 16 and 16 at both. Passes.
+- Item 226 (progress card right edge = tile grid right edge): 1142 and 1142 at 1280; 1462 and 1462 at 1920. Passes.
+- Item 227 (first nine tile widths equal at 1920): all 321.3 px. Passes.
+- Item 228 (hero canvas inside the hero card): fails as written. Overhang: 18 px right at 1280 (2.7% of the 676 px card) and 5 px at 390. The overhang is the designed offset (`.hero-3d` right -2% to -4%, set notes, css/scene.css). Decision: the check is wrong, not the layout. Passes on the designed bound: overhang at most 5% of the card width. Recorded.
+- Item 229 (tile rows above the fold at 1920 by 1000): 1 row. Passes.
+- Queue (five new; item 230 is the first):
+  230. Hero figure overhang bound at 320 and 390: the 3D figure overhangs the card by at most 5% of the card width at 320, 390 and 768 (the designed bound from item 228). Check: measured overhang per width, recorded; raise the figure's offset in css/scene.css only if it breaks the bound.
+  231. Tile title line count at 390: each tile title is at most two lines. Check: `Range` line count on the first 60 `.tile-title` elements, 0 over two.
+  232. Filter pill row at 1280: the pills do not wrap to a second row (one row). Check: `.filters` height at 1280 equals one pill height (44 px) plus no wrap, or record the wrap count.
+  233. Search box height at 1280: 44 px or more. Check: measured height (tap target bar).
+  234. Lobby first-screen at 390 by 844: the search box is at least partly visible above the fold after the hero if the progress card is collapsed. Check: this is a limit (the card is above the search, see set 851). Record the value; no change.
+- Start: queue item 230 (hero overhang bound).
+
+## Set 860 (queue items 230 to 233)
+
+- Item 230 (hero overhang at most 5% of the card): 1.3% at 320, 1.4% at 390, 1.5% at 768. Passes.
+- Item 231 (tile titles at most two lines at 390, first 60): 0 over two lines. Passes.
+- Item 232 (filter pills on one row at 1280): 5 pills, 1 row, 44 px tall. Passes.
+- Item 233 (search box at least 44 px tall at 1280): 46 px. Passes.
+- Queue (five new; item 235 is the first; 234 stays a recorded limit):
+  234. (Limit, recorded in set 851) the progress card sits above the search at every width; no change.
+  235. Tile title and blurb both sit inside the tile at 320 (no blurb clipped): the blurb's `scrollHeight` at most its `clientHeight` plus 1 px over the first 60 tiles. Check: 0 clipped blurbs, recorded.
+  236. Lobby keyboard mode at 390 after the last ship (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0.
+  237. Lobby layout audit (`audit.cjs --ids lobby --widths 320,390,1280`): exit 0 after the last ship, recorded.
+  238. Filter count text stays one line at 320 (no wrap of "Player-favored · 128" beyond the set 830 limit): record the line count per pill; the one known two-line pill is the accepted limit.
+- Start: queue item 235 (tile blurb clipping at 320).

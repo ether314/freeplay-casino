@@ -114,13 +114,13 @@ server.listen(0, '127.0.0.1', async () => {
     await page.getByRole('button', { name: 'Binder' }).click();
     await page.waitForSelector('[role="dialog"]');
     const bt = await page.locator('[role="dialog"]').getAttribute('aria-label');
-    check(/Binder: \d+ of 57 found/.test(bt), `the Binder counts found cards: ${bt}`);
+    check(/Binder: \d+ of 81 found/.test(bt), `the Binder counts found cards: ${bt}`);
     check(/Your best pack in this browser: ×\d+\.\d\d · Most pulled: .+ ×\d+/.test(await page.locator('.pr-best').innerText()), 'the Binder shows the best pack and the most pulled card');
-    check(/Common \d+\/20 · Uncommon \d+\/15/.test(await page.locator('.pr-progress').innerText()), 'the Binder shows progress by rarity');
+    check(/Common \d+\/28 · Uncommon \d+\/21/.test(await page.locator('.pr-progress').innerText()), 'the Binder shows progress by rarity');
     await page.getByRole('button', { name: 'Epic', exact: true }).click();
-    check(await page.locator('.pr-bind:not([hidden])').count() === 6, 'the Binder filter shows only the six epic cards');
+    check(await page.locator('.pr-bind:not([hidden])').count() === 9, 'the Binder filter shows only the nine epic cards');
     await page.getByRole('button', { name: 'All', exact: true }).click();
-    check(await page.locator('.pr-bind:not([hidden])').count() === 57, 'All shows all 57');
+    check(await page.locator('.pr-bind:not([hidden])').count() === 81, 'All shows all 81');
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 
@@ -142,6 +142,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(base + '#/', { waitUntil: 'load' });
     await page.waitForTimeout(400);
     const after3 = await balance(page);
+    const rec = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).games);
+    check(rec.packrip && rec.packrip.rounds >= 2 && !Object.keys(rec).some((k) => k !== 'packrip' && rec[k].rounds > 0), 'every pack, including the one paid on leaving, is counted under Pack Rip in the stats');
     check(after3 >= mid, `leaving mid-reveal settles the pack (wallet ${mid} to ${after3}, never lower)`);
     await ctx1.close();
 
