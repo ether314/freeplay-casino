@@ -109,7 +109,7 @@ Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 61 cop
 | `crest-gem-boost-96.webp` | 47.5 dB | 76x76 px, lobby 1920x1080@1, contain, ref crest-gem-boost.png | 2 |
 | `crest-gem.webp` | 43.2 dB | 314x314 px, lobby 412x915@3.5, contain, ref crest-gem.png | 1 |
 | `crown-117.webp` | 42.3 dB | 103x103 px, slots 1280x800@1, img, ref crown.png | 1 |
-| `crown-128.webp` | 45.1 dB | 92x92 px, lobby 1920x1080@1, img, ref crown.png | 2 |
+| `crown-128.webp` | 45.1 dB STALE: an older report read this copy before its file changed; that reading is ignored | 92x92 px, lobby 1920x1080@1, img, ref crown.png | 2 |
 | `crown-143.webp` | 44.5 dB | 117x117 px, slots 1440x900@1, img, ref crown.png | 3 |
 | &nbsp;&nbsp;at slots 1440x900@1 | 44.5 dB | 117x117 px, slots 1440x900@1, img, ref crown.png | |
 | &nbsp;&nbsp;at slots 390x844@2 | 45.2 dB | 114x114 px, slots 390x844@2, img, ref crown.png | |
@@ -295,7 +295,7 @@ Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 61 cop
 | &nbsp;&nbsp;at lobby 360x800@4 | 60.8 dB | 368x368 px, lobby 360x800@4, img, ref seven.png | |
 | &nbsp;&nbsp;at lobby 390x844@3 | 61.0 dB | 276x276 px, lobby 390x844@3, img, ref seven.png | |
 | &nbsp;&nbsp;at lobby 412x915@3.5 | 60.8 dB | 322x322 px, lobby 412x915@3.5, img, ref seven.png | |
-| `spin-gem-128.webp` | 47.9 dB | 111x59 px, slots 1440x900@1, 100% 100%, ref spin-gem.png | 2 |
+| `spin-gem-128.webp` | 47.9 dB STALE: an older report read this copy before its file changed; that reading is ignored | 111x59 px, slots 1440x900@1, 100% 100%, ref spin-gem.png | 2 |
 | &nbsp;&nbsp;at slots 1440x900@1 | 47.9 dB | 111x59 px, slots 1440x900@1, 100% 100%, ref spin-gem.png | |
 | &nbsp;&nbsp;at slots 1920x1080@1 | 65.5 dB | 138x74 px, slots 1920x1080@1, 100% 100%, ref spin-gem.png | |
 | `spin-gem-560.webp` | 42.4 dB | 601x132 px, slots 390x844@2, 100% 100%, ref spin-gem.png | 1 |

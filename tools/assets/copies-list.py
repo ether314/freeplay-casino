@@ -50,6 +50,7 @@ def main():
         out = os.path.join(tmp, os.path.basename(out))
     best = {}
     count = {}
+    stale = set()  # queue 610 item 2
     served_by_route = {}  # queue 608 item 3
     served = {}  # queue 604 item 2: the copies served at each density class
     per_view = {}  # queue 594 item 2: the lowest reading at each view a copy was read at
@@ -64,6 +65,7 @@ def main():
                 # queue 600 item 1: a reading made before the copy's file last changed says nothing about the file now
                 path = copy_path(name)
                 if path and os.path.getmtime(path) > rep_time:
+                    stale.add(name)  # queue 610 item 2: named in the table, so an older reading is never taken for the current one
                     continue
                 count[name] = count.get(name, 0) + 1
                 label = f"{w}x{h} px, {where}"
@@ -86,6 +88,7 @@ def main():
         db, where = best[name]
         flag = " UNDER THE BAR" if db < TARGET else (" NEAR THE BAR" if db < TARGET + 1 else "")
         gap = f" KNOWN GAP: {KNOWN_GAPS[name]}" if name in KNOWN_GAPS else ""
+        gap += " STALE: an older report read this copy before its file changed; that reading is ignored" if name in stale else ""
         rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} |")
         if len(per_view[name]) > 1:
             for view in sorted(per_view[name]):

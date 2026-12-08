@@ -11596,4 +11596,12 @@ Queue 610 (2026-12-08; open; written when queue 609 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): `copies-list.py ... --check` regenerates into a temporary folder and compares the sidecar with `docs/lanes/art-copies.json`: `check ok` with exit 0 on the current files; with the copy count edited to 121 in the JSON, `CHECK FAILED` with exit 1. The committed files were restored; only the script changed.
 
-Start: queue 610 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` marks a copy STALE when an older report's reading of it is ignored because the copy's file changed after that report. Checked with `q587-4x-slots.txt` (the logo 512 at 39.9 dB, before queue 587): the logo copy line shows 47.2 dB and the STALE mark; the table in `art-copies.md` now has the STALE marks on the logo pair.
+3 RESULT (2026-12-08, DONE, NO NEW TEST): the portrait backdrop's reference is the plain `stage-gem-portrait.png` (no pooled reference, unlike `stage-gem.webp`), so there is no pooled check to add. Its 4x phone-box test was already run in queue 588 item 1 (the 780 master at q98 42.8 dB at 187 KB; the 1024 copy at q95 43.1 dB at 190 KB; the current 83 KB copy 41.4 dB). Kept.
+
+Queue 611 (2026-12-08; open; written when queue 610 closed):
+1. Vision: the STALE marks are checked by `--check` too, so a stale reading cannot be copied into the sidecar. Check: `--check` fails when a STALE copy's reading is used in the sidecar (a temporary edit to a report file).
+2. Vision: run the whole-lobby smoke again after the queue 606 to 610 changes (the spin orphans were removed in queue 605): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>` in the background with a waiter. Check: exit 0, and the error list recorded here.
+3. Vision: `alt-copy-test.py` accepts `--pooled`-style references automatically for any copy whose name is in the pooled list in `copies-list.py`, so the next test on `stage-gem` needs no flag. Check: the list exists and a test on `stage-gem.webp` runs without `--pooled`.
+
+Start: queue 611 item 2.
