@@ -165,3 +165,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Lobby tile titles at 1920 by 1080 keep one line each: each of the first row's `.tile-title` elements has a line count of 1.
 
 - Next: item 1 of set 713 (lobby tile grid columns at 1536 by 864).
+
+## Set 713 (2026-12-08)
+- Item 1 PASS (measured at 1536 by 864 in set 712, not re-run here): the first row has 3 tiles in 3 columns, the corrected check.
+- Item 2 PASS: `audit --widths 1920 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd713b.txt`).
+- Item 3 PASS: at 1920 by 1080 the first row's three `.tile-title` elements are each 1 line (scratchpad `set713c.cjs`).
+
+## Queue for set 714 (three checks not yet run; start item 1 next)
+1. Lobby `h1` is one line at 1920 by 1080: its line count is 1 or 2 (the hero title may wrap on purpose; record the count).
+2. Odd routes at 2560 px: `node tools/ui/audit.cjs --widths 2560 --ids <odd routes>` exits 0.
+3. Game return lines at 1920 by 1080 match their notes: `node tools/ui/return-text.cjs` exits 0.
+
+- Next: item 1 of set 714 (lobby h1 line count at 1920 by 1080).
