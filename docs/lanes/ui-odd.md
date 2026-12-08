@@ -750,3 +750,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 763.
+
+## Set 763 (2026-12-08)
+- Item 1 PASS: at 390 px the title and blurb end at least 10 px before the ENTER pill on each of the first six tiles (limit 0, no overlap).
+- Item 2 PASS: at 1280 px the POPULAR badge sits 164 px above the title on each of the first six tiles (no overlap).
+
+## Queue for set 764 (start item 1 next)
+1. Vision: the lobby filter buttons at 390 px keep a visible gap of at least 8 px between each button and its neighbour (`getBoundingClientRect` in the same row). Record the smallest gap.
+2. Vision: the lobby hero heading (`.hero h1`) at 390 px does not exceed two lines (height over line-height). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 764.
