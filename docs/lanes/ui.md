@@ -40771,3 +40771,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision aaaaaaaaa (new): at 1280 by 800 with a 100 percent root, the "Your numbers" dialog closes with Escape and returns focus to the "Your numbers" button (check: `document.activeElement` is the button after Escape).
   3. Vision bbbbbbbbb (new): at 320 by 568 with a 120 percent root, the lobby's hero `h1` text is not clipped (check: scrollWidth at most clientWidth plus 1, or the element is not `overflow: hidden`).
 - Next: item 1 of set 670 (filter labels carry counts at 390).
+
+
+## Six-hundred-and-seventieth set (2026-12-08): closes set 670; queues set 671 (the filter counts at 1280, the Paytable's focus return after Escape on slots, the lobby title's line count at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 670 results (no css or js change this set): item 1 PASS: all five filter labels carry a count at 390 by 844 with a 100 percent root: "All games · 280", "Slots · 20", "Table games · 115", "Player-favored · 127", "Free play · 18" (Vision zzzzzzzz). Item 2 PASS: Escape closes "Your numbers" at 1280 by 800 and focus returns to `.numbers-btn` (Vision aaaaaaaaa). Item 3 PASS: the hero heading "Welcome to the House" is not clipped at 320 by 568 with a 120 percent root (scrollWidth 248, clientWidth 248) (Vision bbbbbbbbb). Probe: the scratchpad file set670.cjs.
+- Queue for set 671, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ccccccccc (new): at 1280 by 800 with a 100 percent root, the lobby's filter pill "Slots · 20" count matches the number of slots tiles after the Slots tap (check: the count of `a.tile` equals 20).
+  2. Vision ddddddddd (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link opens its route when tapped (check: the hash after the tap is `#/<id>` for a known id).
+  3. Vision eeeeeeeee (new): at 320 by 568 with a 120 percent root, the lobby's first tile's ENTER pill is inside the viewport after a settled scroll to the grid (check: the pill's box is inside 0 to 568 vertically).
+- Next: item 1 of set 671 (Slots count matches tiles at 1280).
