@@ -44817,3 +44817,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   794. Vision: the blackjack "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/blackjack is at least 44 px tall.
   795. Vision: the blackjack title is at least 20 px at 390. Check: the h1 font size on #/blackjack at 390 is at least 20 px.
 - Start: queue item 793.
+
+## Set 1016 (items 793 to 795 measured on #/blackjack; queue moved to roulette)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 793 ("Clear" at least 44 px tall on #/blackjack): 46 px. Passes.
+- Item 794 ("Your numbers" at least 44 px tall on #/blackjack): 44 px. Passes.
+- Item 795 (blackjack title at least 20 px at 390): 26 px. Passes.
+- Queue (open; three items), on #/roulette:
+  796. Vision: the roulette "← Lobby" control is at least 44 px at 390. Check: "← Lobby" on #/roulette is at least 44 × 44 px.
+  797. Vision: the roulette route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/roulette is 1.
+  798. Vision: the roulette route has no sideways scroll at 320 px. Check: at 320 px on #/roulette, scrollWidth ≤ innerWidth.
+- Start: queue item 796.
+
+## Set 1017 (items 796 to 798 measured on #/roulette; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 796 ("← Lobby" at least 44 px on #/roulette): 68 × 44 px. Passes.
+- Item 797 (one h1 on #/roulette): 1. Passes.
+- Item 798 (no sideways scroll at 320 px on #/roulette): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/roulette:
+  799. Vision: the roulette title is at least 20 px at 390. Check: the h1 font size on #/roulette at 390 is at least 20 px.
+  800. Vision: the roulette "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/roulette is at least 44 px tall.
+  801. Vision: the roulette route has no horizontal overflow at 390. Check: at 390 on #/roulette, scrollWidth ≤ innerWidth.
+- Start: queue item 799.
