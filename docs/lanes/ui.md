@@ -46563,3 +46563,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1187. Vision: the lobby's top bar is no taller than 120 px at 390 × 844. Check: the `.topbar` height is at most 120 px at 390 × 844 (to be measured; a limit I set, so record the figure before deciding whether it binds).
   1188. Vision: the lobby's hero card right edge is inside 390 px at 390 × 844. Check: the `.hero-card` right edge is at most 390 px at 390 × 844 (to be measured).
 - Start: queue item 1186.
+
+## Set 1161 (1186 to 1188 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1186 (Sound button inside 320 px at 320 × 568): right edge at 254 px. Passes.
+- Item 1187 (top bar at most 120 px tall at 390 × 844): 117 px. Passes, with 3 px to spare. The 120 px ceiling is my own figure; it binds at 117, so a future top-bar growth will fail it and must be decided then.
+- Item 1188 (hero card inside 390 px at 390 × 844): right edge at 374 px. Passes.
+- Queue (open; three items):
+  1189. Vision: the lobby's progress card is inside 390 px at 390 × 844. Check: the progress card's right edge is at most 390 px at 390 × 844 (to be measured; the selector is to be confirmed).
+  1190. Vision: the lobby's game tiles grid has no horizontal scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/ at 390 × 844 (set 1156 measured 390; re-check after the progress card is measured).
+  1191. Vision: the blackjack top bar is no taller than the lobby's at 390 × 844. Check: the `.topbar` height on #/blackjack is at most 117 px at 390 × 844 (to be measured).
+- Start: queue item 1189.
