@@ -12923,3 +12923,7 @@ Start: queue 723 item 1.
 3. Vision: `tools/ui/audit.cjs --ids slotsboost --widths 390` (phone width, the boost route with the lightbar), three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 724 item 1.
+
+1 RESULT (2026-12-08, DONE; first run): `diamond-176` at 1440 by 900 at 1.5x, 176 px, 71.0 dB: the same reading as queue 707, stable.
+2 RESULT (2026-12-08, DONE; no change): the lightbar-448 box is drawn by `css/scene.css` in the phone band `(max-width: 600px) and (min-resolution: 1.25dppx) and (max-resolution: 1.34dppx)` (set on `.machine-gem-rush` as `--lightbar-set`, queue 424), applied to `.machine-gem-rush .reels::before`, a 9 CSS px strip at `100% 100%` across the reel width. At 540 by 640 at 1.3x the strip is 553 by 12 device px, so the copy is stretched 553 by 12 px from a 448 by 21 master: the cause of the 37.9 dB reading.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
