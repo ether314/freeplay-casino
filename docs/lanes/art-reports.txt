@@ -85,3 +85,11 @@ docs/lanes/reports/q684-topaz224a.txt
 docs/lanes/reports/q684-topaz224b.txt
 # q684-topaz224c: queue 684 (topaz 224 lossless 220 cut, measured at its views, part c)
 docs/lanes/reports/q684-topaz224c.txt
+# q685-emerald224a: queue 685 (emerald 224 lossless 220 cut, measured at its views, part a)
+docs/lanes/reports/q685-emerald224a.txt
+# q685-emerald224b: queue 685 (emerald 224 lossless 220 cut, measured at its views, part b)
+docs/lanes/reports/q685-emerald224b.txt
+# q685-emerald224c: queue 685 (emerald 224 lossless 220 cut, measured at its views, part c)
+docs/lanes/reports/q685-emerald224c.txt
+# q685-emerald224d: queue 685 (emerald 224 lossless 220 cut, measured at its views, part d)
+docs/lanes/reports/q685-emerald224d.txt
