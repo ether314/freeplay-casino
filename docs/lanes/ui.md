@@ -42644,3 +42644,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   162. The search box at 560 and 600 keeps its height at 44 px (the phone bar) so it does not shrink at the seam. Check: the search height measured.
   163. Lobby filter rows at 480 and 540: the count recorded (the set 777 three-row design at phones; the tablet band may differ). Check: rows recorded; a change only if a row is clipped.
 - Start: queue item 159 (edges at the phone-to-tablet seam).
+
+## Set 844 (2026-12-08): queue items 159 to 163 settled
+- Item 159 (edges at the seam): search and filter right edges equal at 480 (464), 540 (524), 560 (543) and 600 (582). Passes.
+- Item 160 (lobby audit at 480 and 540): AUDIT clean, exit 0. Passes.
+- Item 161 (lobby taps at 480 by 800): 0 small targets of 22. Passes.
+- Item 162 (search height across the seam): 44 px at 480, 540 and 560; 46 px at 600 (the box grows, never shrinks). Passes.
+- Item 163 (filter rows at 480 to 600): 3 rows at each width. Recorded; passes.
+- Queue (five new, each with its check):
+  164. Lobby taps at 600 by 800 (the top of the seam band): `tap-size --width 600 --height 800 --ids lobby` reports 0 small targets. Check: 0.
+  165. Lobby audit at 600 and 700 (`audit.cjs --ids lobby --widths 600,700`): exit 0. Check: AUDIT clean.
+  166. Lobby text widows at 480 and 600: `text-widows.cjs --widths 480,600 --ids lobby` reports 0. Check: 0.
+  167. Lobby small text at 480: `small-text.cjs --below 11 --width 480 --ids lobby` reports 0. Check: 0.
+  168. Lobby first tile top at 480 and 600 recorded with the one-tile-or-two-per-row count (the seam's grid). Check: numbers recorded.
+- Start: queue item 164 (taps at 600).
