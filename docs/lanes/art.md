@@ -11837,4 +11837,15 @@ Queue 629 (2026-12-08; written when queue 628 closed):
 
 2 RESULT (2026-12-08, DONE, PASS): `coin-stack-40.webp` is drawn by the TOTAL BET cell at density 1.32 to 1.49 on wide windows (`css/scene.css` line 1418 and 1432). Measured on gem3d at 1440 by 900 at 1.4x (33 by 33 px): 46.5 dB (`docs/lanes/reports/q629-coin40.txt`, listed). Two readings now (the earlier one at 1920 by 1080 at 1x, 48.3 dB), so the copy is no longer THIN. The table is 139 copies from 13 reports, THIN 43 (two new copies read once in this run).
 
-Queue 629 open: items 3 and 4. Start: queue 629 item 3.
+3 RESULT (2026-12-08, DONE, FINDING): `copies-list.py` summary now names the copies that code references (css/, js/, index.html) and that no listed report reads: 266 of them, the coin pile, halo and heap families among them. Many of these were measured by `tools/playtest/win-draws.cjs` and the 2026-12-03 sweeps, but those runs wrote no listed report, so the table cannot show them. Decision: the table stays limited to listed reports (the rule from queue 614); the gap is named, not closed. Queue 630 item 1 takes the largest family.
+
+4 RESULT (2026-12-08, DONE, PASS): the SPIN bar at 2100 (lossless, 277 KB) is drawn by slots and slotsboost at 736 by 414 at 3x (1841 by 198 px): `spin-gem-bar-2100.webp` 50.8 dB and `spin-gem-boost-bar-2100.webp` 51.2 dB (`docs/lanes/reports/q630-bars.txt`, listed; both THIN). The other bar widths (1060, 1290, 1500, 1780, 2400, and the boost set) and the plaque copies were not drawn at these two views; they are queue 630 item 1 and 3. The table is 149 copies from 14 reports.
+
+Queue 629 closed. Next: queue 630 (below).
+
+Queue 630 (2026-12-08; written when queue 629 closed):
+1. Vision: find the CSS band that draws each other SPIN bar width (1060, 1290, 1500, 1780, 2400, and the boost set) from its Bands column, and measure one view per band. Check: a reading per width in a listed report, or a note that no CSS band draws it.
+2. Vision: the 2100 bar is 277 KB lossless and reads 50.8 dB, 9 dB over the bar. The alpha rule says lossy copies with alpha read 33 to 36 dB, so one candidate (q98 cut at 2100 from `spin-gem-bar.png`) is measured to confirm the rule holds for this copy. Check: one verdict line here; adopt only under the verdict rule.
+3. Vision: the plaque copies (`gemrush-plaque*.webp`, no reading) get the route that draws them from the Bands column, and one reading each. Check: a reading or "not drawn at any CSS band" for each.
+
+Start: queue 630 item 1.
