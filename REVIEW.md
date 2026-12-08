@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Switch Grid and Switch Grid Boost (`#/switchgrid`, `#/switchgridboost`, games lane, 2026-12-08): the scrambled grid appears, then each press pulses pink and the lights toggle until the grid is dark; checked headless only (the board is solvable, the solution is the fewest presses and ends dark, the wallet equals the math's pay, leaving mid-solution pays, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
+
 - [ ] Dial Spread and Dial Spread Boost (`#/dialspread`, `#/dialspreadboost`, games lane, 2026-12-08): each dial rolls random digits and settles, then the 0 to 9 scale highlights the span from the lowest to the highest digit; checked headless only (the span is right, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
 
 - [ ] Bracket and Bracket Boost (`#/bracket`, `#/bracketboost`, games lane, 2026-12-08): the eight seeds drop into their slots one by one and the bar where seeds 1 and 2 meet lights up; checked headless only (slots 1 to 8 once each, the lit bar is the meeting round, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).

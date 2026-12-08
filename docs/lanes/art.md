@@ -12648,3 +12648,7 @@ Start: queue 700 item 1.
 3. Vision: a slots-only `diamond` copy for the slots route's 1.86 to 2.01x band (queue 700 item 1: 41.5 NEAR at 278 px, where a 278 cut reads 72.0). Only if the slots reel can take a different file per density without changing the lobby's `diamond-288.webp`. Check: the slots reading at 1920 by 1080 at 1.9x is 42 or higher and the lobby readings at 2.155x and 2.19x are unchanged (42.9 and 42.0).
 
 Start: queue 701 item 1.
+
+1 RESULT (2026-12-08, DONE): the NEAR rule is written in `tools/assets/lobby-centre-bands.py` (beside `TARGET`): a density reading 41 to 42 dB is NEAR and kept, not banded; only a density under 41 fails `--check`. `--check` exits 0 (crown/c lowest 41.0, diamond/c lowest 41.1, 0 densities under 41). Crown 1.4x stays on the 174 file.
+2 RESULT (2026-12-08, DONE; correction to queue 696 item 3): running `tools/assets/tile-gem-rush-231.py` writes a file byte-identical to the adopted `assets/machine/tile-gem-rush-231.webp` (36,712 bytes, 65.74 dB at 231 px, `cmp` identical). My queue 700 note that it "writes different bytes" was wrong: the generator and the adopted copy agree, so the adopted file is kept with no change.
+3 OPEN: the slots-only diamond copy (queue 701 item 3) needs `js/games/slots.js` to choose a different file per density. That file belongs to the games lane, so it is a cross-lane change; it stays open until that is checked.

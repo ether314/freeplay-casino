@@ -1,3 +1,7 @@
+## Games lane: Switch Grid, a light-puzzle game (NEW)
+
+- A 4×4 grid of lights is scrambled by a random set of presses (pressing a light toggles it and its four neighbors), and the game plays the shortest way to clear it, press by press, while the lights go out. The fewest presses, 0 to 7, decides the pay: 4 or 5 presses pay little, 1 press 40×, 7 presses 20×, an already dark grid 176.06×. Return 96.0000%, exact over all 65,536 press sets (`node tools/simulate-switchgrid.mjs`). **Switch Grid Boost** (player-favored) pays 421.82× for an already dark grid and returns 102.0000%. Leaving mid-solution still pays the round. With reduced motion the grid shows already cleared.
+
 ## Games lane: Dial Spread, a range game (NEW)
 
 - Three digit dials, 0 to 9. The spread (highest minus lowest) decides the pay, shown as a highlighted span on a 0 to 9 scale: tight and wide spreads both pay, the common middle ones pay least. Three alike pays 20.7×, a spread of 1 or 9 pays 3×, down to 0.1× for a spread of 5. Return 96.0000%, exact over all 1,000 outcomes (`node tools/simulate-dialspread.mjs`). **Dial Spread Boost** (player-favored) pays 26.7× for three alike and returns 102.0000%.
