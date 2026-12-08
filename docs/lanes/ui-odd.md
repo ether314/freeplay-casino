@@ -334,3 +334,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision xxxx (new): the game screens' "Turbo" and "Auto" buttons are at least 44 px tall at 390 by 844 on `slots` (the `.pm-btn` height, first two).
 
 - Next: item 1 of set 727 (three filter chips one line at 320).
+
+## Set 727 (2026-12-08)
+- Item 1 PASS: at 320 by 568 "All games · 280", "Slots · 20" and "Table games · 11" are each 1 text line (scratchpad `set727.cjs`). The wrapped chip is "Player-favored ·", the accepted set 586 limit.
+- Item 2 PASS: the lobby search field's font is 16 px at 390 by 844 (floor 13; placeholder "Search 280 games").
+- Item 3 PASS: Turbo and Auto spins are 44 px tall on `slots` at 390 by 844 (floor 44).
+
+## Set 728 (start item 1 next)
+1. Vision yyyy (new): the lobby "Recent" row (the "JUMP BACK IN" label and its jump chips) is at least 13 px in its label at 390 by 844 (computed `font-size` of `.jump > .label`).
+2. Vision zzzz (new): the game screens' bet readout (`.hud` value, first match) is at least 16 px at 390 by 844 on `slots`.
+3. Vision aaaaa (new): the lobby hero's secondary text is at least 14 px at 390 by 844 (computed `font-size` of the first `.hero p`).
+
+- Next: item 1 of set 728 (JUMP BACK IN label size at 390).
