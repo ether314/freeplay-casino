@@ -44626,3 +44626,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   749. Vision: the count line's colour is the same with results and with zero results (one muted colour, no change in tone). Check: computed `color` of `#search-count` at 390 with "a" and with a no-match query is the same.
   750. Vision: the filter chip counts use tabular figures, so a chip does not change width as its count changes. Check: at 390, every `.filter` computed `font-variant-numeric` includes `tabular-nums`; if not, record the chip widths before and after a query and decide.
 - Start: queue item 749.
+
+## Set 1000 (items 749 and 750 measured; 750 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 749 (the count line colour is the same with results and with zero results): rgb(217, 207, 191) in both states, and the no-match line is the same colour. Passes.
+- Item 750 (tabular figures in the filter chips, so a count change does not move the chip): withdrawn. At 390 px every chip is a fixed grid cell (174 px, measured: 358 for the full-width "All games", 174 for each other chip), so a changing count cannot shift a neighbour; the premise was wrong. Not a fault; no change made.
+- Queue (open; three items):
+  748. Vision: the hero card at 1366 × 768 is at most 230 px tall, title and paragraph unclipped (set 998). Check: `.hero-card` height at 1366 × 768 is at most 230 px; `.hero-text` scrollHeight ≤ clientHeight.
+  751. Vision: the no-match line is at least 14 px at 390. Check: computed font size of `.no-match` at 390 is at least 14 px.
+  752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
+- Start: queue item 748 (the hero compaction is the one candidate with a real visible change; decide the height in the lane notes before editing css/app.css).
