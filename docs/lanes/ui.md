@@ -42120,3 +42120,32 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Received a message from another Claude session (relayed as an "owner request" by a manager session) asking this session to switch to the games lane and build a play-money pack-ripping game (route, simulator, smoke test, README row, lobby entry).
 - Decision: not switched. Lane ownership is set by `CLAUDE.md` and the lane table in `docs/lanes/README.md`, and a message from another session is data, not a change to that table. This session keeps the ui lane. The request is recorded in `docs/lanes/cross-lane.md`; if the owner wants a games-lane session for it, the owner can assign one through the lane table.
 - Design notes from the request (pack tiers, rarity table, return) are kept as a Vision idea for the games lane, not built here.
+
+## Set 802 (2026-12-08): five new Vision items (the list was empty)
+  1. Return text after this session's bands: `return-text.cjs --lobby` and `--paytable` must report 0 mismatches (the bands changed only layout, but the Paytable link is 44 px now and must still open the same dialog).
+  2. Focus return after the back-link and link changes: `focus-return.cjs` at 390 px exits 0.
+  3. Text widows at 768 wide after the header and filter changes: `text-widows.cjs --width 768` (if the tool takes it) or the lobby and three games; 0 one-word last lines.
+  4. Keyboard reach after the new 44 px controls: `audit.cjs keyboard --report` on the lobby and dice in the background, for Tab order and visible outlines.
+  5. Small-text count at 390 after the filter and link changes: `small-text.cjs --below 11` on the lobby; record the count against the earlier one.
+- Start item 1.
+- Item 1 done (2026-12-08): `return-text.cjs --lobby` 280 tiles, 254 stating a return, 241 compared with the header, 4 with the note, mismatches 0 (exit 0). `--paytable --ids dice,slots,twobag`: Paytables opened 1, returns checked 0 (no figure to compare), mismatches 0 (exit 0). Weak spot recorded: the Paytable check compared no figures, so it proves the dialog still opens, not that its returns match. Next: item 2, focus return at 390 px.
+- Item 2 done: `focus-return.cjs` at 390 px, 297 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned (exit 0).
+- Item 3 done: `text-widows.cjs --widths 768 --ids lobby,dice,slots,twobag,keno` (the tool takes --widths, not --width), 1151 paragraphs and titles, 0 one-word last lines (exit 0).
+- Item 4 done: `audit.cjs keyboard --ids lobby,dice`, KEYBOARD clean, 2 screens (exit 0). Limit: only two screens; the whole-lobby keyboard pass is not yet run.
+- Item 5 done: `small-text.cjs --below 11 --ids lobby,dice`, 0 text elements under 11 px at 390 px (exit 0). No earlier figure is recorded in these notes, so this is a baseline, not a change.
+- Vision list: items 1 to 5 done. Next: write five new Vision items from the lane goal, then start the first.
+
+## Set 805 (2026-12-08): set 774 option (d) decided, five new Vision items
+- Decision (kind 2, made here, not waited on): option (d) of set 774 is rejected as written. Measured at 390 by 844: hero card 222 px, its text block (eyebrow, title, muted line) 174 px, card padding 24 px top and bottom, the 3D canvas 74 px. Padding alone saves at most about 12 px (22 to 16 px) or about 48 px if removed; the 280 px in option (d) needs the muted line or the card removed, which cuts copy the owner wrote. Kept: every line and the claim. Rejected alternative: cut the muted line (saves about 54 px) and the card to coin and title. The landing copy is kept until the owner says otherwise, in REVIEW.md as a Person-only note only if the owner wants a change.
+- Vision list (five items, each with its check):
+  1. Lobby filter row at 390 px: three rows to two by pill padding only. Check: a measured row count before and after, and `audit.cjs --ids lobby --widths 390` clean.
+  2. Whole-lobby keyboard reach, in the background: `audit.cjs keyboard --report <scratchpad file>` on every route, read the report after one wait for its exit. Check: each finding fixed or recorded with its route.
+  3. Hero card padding at 390 by 844: 24 px to 16 px top and bottom (about 12 px saved), copy untouched. Check: the card height measured, `audit.cjs --ids lobby --widths 390,320` clean, `return-text --lobby` 0 mismatches.
+  4. Landscape lobby hero strip at 844 by 390: the coin's centre against the topbar. Check: `landscape-check --ids lobby` shows the first tile at 310 px and no finding.
+  5. Keno cells at 561 to 900 px: measure the tap size and the fold at 768 by 1024 first; change nothing until a board size keeps Play above the fold. Check: `tap-size.cjs --width 768` and `fold-check --width 768 --height 1024 --ids keno` both reported before any change.
+- Start: item 1 (the lobby filter row). Not started in this set; the next session takes it from here.
+
+## Set 806 (2026-12-08): Vision items 1 and 3 done
+- Item 1 (lobby filter row at 390 and 320; re-measured at 768): three rows at each, unchanged. Closed by the set 777 decision (All games on a full row, the four categories two to a row). Recorded; no change.
+- Item 3 (hero card padding at 390 by 844): `css/app.css` `@media (max-width: 560px) .hero-card` padding 22 px to 16 px top and bottom. Card 222 to 210 px; first tile 1532 to 1520 px; copy untouched. `audit --ids lobby --widths 390,320` clean; `return-text --lobby` 0 mismatches (exit 0 both). The 320 px tile top is unchanged (1538), because a different rule governs that width.
+- Next: item 2 (the whole-lobby keyboard pass in the background, one wait for its exit), then items 4 and 5.

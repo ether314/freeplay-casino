@@ -1,0 +1,11 @@
+# The REPORT files that art-copies.md is built from (queue 613 item 2). Paths are relative to the repo root.
+# Regenerate them with `REPORT=<file> VIEWS=... ROUTES=... node tools/playtest/machine-draws.cjs` (see the
+# 'How to check the copy table' note in docs/lanes/art.md). Keep only reports made after each copy's file last changed.
+docs/lanes/reports/q592-phones4x.txt
+docs/lanes/reports/q592-phones4x-lobby.txt
+docs/lanes/reports/q593-desk1x.txt
+docs/lanes/reports/q593-phone2x.txt
+docs/lanes/reports/q594-devices.txt
+docs/lanes/reports/q596-spin128.txt
+docs/lanes/reports/q598-crown128.txt
+docs/lanes/reports/q612-amethyst.txt

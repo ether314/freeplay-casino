@@ -32,6 +32,41 @@ def copy_path(name):
     return None
 
 
+
+# queue 615 item 2 (art lane, 2026-12-08): the density and width bands in css/ that name a copy, so a second view
+# can be picked from the table. A brace-tracking scan: each url(...) names the @media conditions open around it.
+def bands_of(name):
+    found = []
+    css_dir = os.path.join(ROOT, "css")
+    for fn in sorted(os.listdir(css_dir)) if os.path.isdir(css_dir) else []:
+        if not fn.endswith(".css"):
+            continue
+        text = open(os.path.join(css_dir, fn), encoding="utf-8").read()
+        text = re.sub(r"/\*.*?\*/", lambda m: " " * len(m.group(0)), text, flags=re.S)
+        stack, depth, i = [], 0, 0
+        while i < len(text):
+            if text.startswith("@media", i):
+                j = text.index("{", i)
+                stack.append((depth, " ".join(text[i + 6:j].split())))
+                depth += 1
+                i = j + 1
+                continue
+            c = text[i]
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if stack and stack[-1][0] == depth:
+                    stack.pop()
+            elif text.startswith("url(", i):
+                end = text.index(")", i)
+                if name in text[i:end]:
+                    cond = " and ".join(cn for _, cn in stack) or "always"
+                    if cond not in found:
+                        found.append(cond)
+            i += 1
+    return found
+
 def main():
     if len(sys.argv) < 3 or sys.argv[1:] in (["--since"],):
         print(__doc__)
@@ -85,19 +120,21 @@ def main():
                     served.setdefault(cls, {})[name] = os.path.getsize(path)
                     # queue 608 item 3: the same copies, grouped by the route that draws them
                     served_by_route.setdefault(where.split(" ")[0] or "lobby", {})[name] = os.path.getsize(path)
-    rows = ["| Copy | Lowest reading | Where | Readings |", "|---|---|---|---|"]
+    rows = ["| Copy | Lowest reading | Where | Readings | Bands in css |", "|---|---|---|---|---|"]
     for name in sorted(best):
         db, where = best[name]
         flag = " UNDER THE BAR" if db < TARGET else (" NEAR THE BAR" if db < TARGET + 1 else "")
         gap = f" KNOWN GAP: {KNOWN_GAPS[name]}" if name in KNOWN_GAPS else ""
         gap += " STALE: an older report read this copy before its file changed; that reading is ignored" if name in stale else ""
         gap += " THIN: one report reads this copy" if len(reports_of.get(name, ())) == 1 else ""
-        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} |")
+        bands = bands_of(name)
+        btxt = "; ".join(bands[:4]) + (f" (+{len(bands) - 4} more)" if len(bands) > 4 else "") if bands else "none in css/ (see js/)"
+        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} | {btxt} |")
         if len(per_view[name]) > 1:
             for view in sorted(per_view[name]):
                 vdb, vwhere = per_view[name][view]
                 vflag = " UNDER THE BAR" if vdb < TARGET else (" NEAR THE BAR" if vdb < TARGET + 1 else "")
-                rows.append(f"| &nbsp;&nbsp;at {view} | {vdb:.1f} dB{vflag} | {vwhere} | |")
+                rows.append(f"| &nbsp;&nbsp;at {view} | {vdb:.1f} dB{vflag} | {vwhere} | | |")
     # queue 603 item 2: the copies whose files changed since a git ref (--since REF), named in the summary
     changed = []
     changes = []
