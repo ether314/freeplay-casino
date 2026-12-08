@@ -12208,7 +12208,17 @@ Queue 665 (2026-12-08; written when queue 664 closed):
 2. Vision: the DRAWN record in machine-draws.cjs gets the element's selector, printed as the bracketed field (item 1's format), so the crown-224 element is named (queue 659 and 664 item 2). Check: a run prints the field on at least one line; the gate exits 0 on that report.
 3. Vision: the THIN line (21 rows) re-read at the next table regeneration, with the row-by-row diff against 4e76ce24d. Check: the diff in these notes.
 
-Start: queue 665 item 1.
+Done (2026-12-08, queue 665):
+1. Done (already true, now proven). copies-list.py's LINE regex matches a prefix, so a trailing '[sel: ...]' field parses: a check on a line with and without the field gave the same copy name and dB (crown-224.webp, 44.6).
+2. Done. machine-draws.cjs prints each image record's element selector as '[sel: tag < parent]' after the dB value (DRAWN's selOf; the report format before the field is unchanged, and the parser accepts both). The check: slotsboost at 650x460@1.85 prints the field on seven lines. crown-224.webp and diamond-222.webp are both drawn by 'img < div.strip' (the slots reel strip, not the lobby): the element is named; the crown-224 mystery (queue 659) is the reel's copy at that window, which the lobby probe could not see. The reading (44.6 and 44.0 dB) stands; crown-224 is no longer 'parked': the element is known, and its lobby-window search was the wrong one.
+3. Carried to queue 666 item 3 (the THIN re-read).
+
+Queue 666 (2026-12-08; written when queue 665 closed):
+1. Vision: crown-224's second reading on the reel strip at another window in its band (the strip is div.strip on slotsboost; the copy's rule is the reel's, found by grep of 'crown-224' in js/games/slots.js or slots-boost.js, as the strip's box size decides it). Check: a second reading, or the attempts recorded.
+2. Vision: diamond-222's second reading the same way (the same strip, the same box). Check: a second reading, or the attempts recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 4e76ce24d. Check: the diff in these notes.
+
+Start: queue 666 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
