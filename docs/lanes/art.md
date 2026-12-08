@@ -12797,3 +12797,15 @@ Start: queue 713 item 1.
 3. Vision: a layout guard for the lobby and the boost route at 320 px: `node tools/ui/audit.cjs --ids slotsboost,lobby --widths 320`, three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 714 item 1.
+
+1 RESULT (2026-12-08, DONE; lobby, one run each): 1920 by 1080 at 1x: `diamond-144` at 124 px, 42.6 dB (passing, close to the bar: the next session should measure it again before any change). 1280 by 800 at 1.5x: `diamond-220` at 186 px, 44.8 dB.
+2 RESULT (2026-12-08, DONE; byte table, from the files on disk): the reel's diamond srcset set (57, 64, 95, 96, 143, 144, 176, 192, 195, 206, 220, 222, 224, 288 and the 384 request `diamond.webp`) totals 229,348 bytes: 288 is 30,166, the 384 request 47,318, 220 18,814, 222 19,180, 224 19,468, 206 16,828, 192 15,892, 195 15,858, 176 13,288, 144 9,440, 143 9,262, 96 4,732, 95 4,658, 64 2,426, 57 2,018. The 176, 195 and 206 cuts were added this cycle (about 45,900 bytes together), each for a view at 41.2 NEAR before.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost,lobby --widths 320` reports "AUDIT: clean (2 game screens and the lobby)" and exits 0.
+
+## Queue 715 (2026-12-08; written when queue 714 closed)
+
+1. Vision: the lobby diamond at 1920 by 1080 at 1x reads 42.6 (the 144 copy at 124 px), close to the bar. Measure it at 1920 by 1080 at 1.25x and 1x in a second run, to know whether 42.6 holds. Check: two readings in these notes, and a decision line if either is under 42.5.
+2. Vision: the reel's 384 request (`diamond.webp`, 47,318 bytes) is the largest file in the set. Find which reel boxes request it (the boxes above 288 px) and whether a 336 or 352 cut can replace it at those views. Check: the boxes in these notes, and a reading for the candidate at each, or a decision that the 384 stays.
+3. Vision: a short review of the diamond's added bytes against the rule in the queue 701 note (the NEAR rule): confirm no copy added this cycle is larger than the 288 copy it sits beside. Check: one line in these notes with the comparison.
+
+Start: queue 715 item 1.
