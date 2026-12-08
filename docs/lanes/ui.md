@@ -42997,3 +42997,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   277. Search clear state after typing then clearing by Backspace keeps the full list at 390. Check: 281 tiles after clearing by keyboard.
   278. Lobby text widows at 390 after the last ship (`text-widows.cjs --widths 390 --ids lobby`): exit 0.
 - Start: queue item 274 (keyboard audit at 1280).
+
+## Set 869 (queue items 274 to 278)
+
+- Item 274 (`audit.cjs keyboard --ids lobby --widths 1280`): KEYBOARD clean, exit 0. Passes.
+- Item 275 (`audit.cjs --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Item 276 (ArrowRight on All games selects and focuses Slots): focus "Slots · 20", the only selected filter. Passes.
+- Item 277 (clearing the search by Backspace restores the list): first probe read 20 because item 276 had already selected Slots on the same page (a probe-order error, not a fault). Re-run on a fresh page: 281 tiles, All games selected. Passes.
+- Item 278 (`text-widows.cjs --widths 390 --ids lobby`): 1144 measured, 0 one-word last lines, exit 0. Passes.
+- Queue (five new; item 279 is the first):
+  279. Lobby at 1366 by 768: the search box is in the first 1000 px (within the scrolling page; recorded as a limit with the progress card, set 857). Check: search top recorded; no change; record as the limit.
+  280. The lobby's "All games" filter count matches the tile count at 1280 (281 and 281). Check: label number equals `a.tile` count.
+  281. Tile titles are not truncated with an ellipsis at 1280 (`text-overflow` not used). Check: computed `text-overflow` on `.tile-title` is `clip` or `visible`, and scrollWidth at most clientWidth.
+  282. Lobby first screen at 320 by 568 shows the hero card's title (h1) above the fold. Check: h1 top less than 568.
+  283. The lobby's hero card remains readable at 1920 (text size at least 16 px on the hero paragraph). Check: computed font-size of the hero `p` at 1920.
+- Start: queue item 279 (search top at 1366 by 768).
