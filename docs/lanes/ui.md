@@ -43668,3 +43668,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   487. Vision: the lobby's search input has a visible placeholder and an accessible name at 1280 (set 868 family). Check: `aria-label` present and placeholder non-empty at 1280.
   488. Vision: the lobby's keyboard mode at 2560 (`audit.cjs keyboard --ids lobby --widths 2560`) after the latest ships. Check: exit 0.
 - Start: queue item 484 (dialog focus wrap at 390).
+
+## Set 917 (queue items 484 to 491; 484 to 489 measured)
+
+- Item 484 (dialog focus wraps inside "Your numbers" at 390): six Tabs from the dialog stay inside it (6 of 6). Passes.
+- Item 485 (dialogs close on Escape and return focus): `tools/ui/focus-return.cjs --width 1280 --height 900`: 303 closed by Escape, 0 not opened, 0 focus misses. Exit 0. Passes.
+- Item 486 (tile press under reduce keeps `transform` none at 390): `none` during press. Passes.
+- Item 487 (search input has an accessible name and a placeholder at 1280): aria-label "Search games", placeholder "Search 283 games (press /)". Passes.
+- Item 488 (`audit.cjs keyboard --ids lobby --widths 2560`): clean, exit 0. Passes.
+- Item 489 (Your numbers Close button tap target at least 44 px at 390): 95 by 46 px. Passes.
+- Queue (refilled; three open items):
+  490. Vision: the `.jump-floor` link at 390 has a tap target at least 44 px tall. Check: bounding box height at least 44 px at 390.
+  491. Vision: the Paytable dialog's Close button at 390 has a tap target at least 44 px tall. Check: bounding box height at least 44 px after opening a Paytable at 390.
+- Start: queue item 490 (jump link tap target at 390).
