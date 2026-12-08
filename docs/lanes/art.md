@@ -11623,4 +11623,7 @@ Queue 612 (2026-12-08; open; written when queue 611 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): the 'How to check the copy table' note is at the top of `art.md`, naming the three commands.
 
-Start: queue 612 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` marks a copy THIN when one report reads it. 58 copy lines carry the mark (the table shows them, so thin evidence is visible; the per-view rows are not marked).
+3 RESULT (2026-12-08, DONE, PASS): `amethyst-288.webp` (THIN, read at 430 by 932 at 4x only, 45.1 dB) measured at a second view, 390 by 844 at 4x on `slots`: 48.2 dB at 228 by 228 px. Both above 41; no change.
+
+Start: queue 612 item 2 is done; queue 613 is next (not yet written).
