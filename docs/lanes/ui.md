@@ -46741,3 +46741,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1229. Vision: the "Your numbers" modal's Close is reachable by keyboard at 390 × 844 (focus lands on Close after Tab). Check: a Tab sequence inside the open modal reaches Close (to be measured).
   1230. Vision: the "Your numbers" modal closes on Escape at 390 × 844. Check: after Escape, the modal is gone and focus is back on the "Your numbers" button (set 1027 family; to be measured).
 - Start: queue item 1228.
+
+## Set 1176 (1228 to 1230 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1228 (modal no sideways scroll at 390 × 844): the modal's scroll width is 354, client width 354. Passes.
+- Item 1229 (Close reachable by Tab in the open modal at 390 × 844): Tab from the modal's first control reaches "Close" in the sequence (Turn off, 30 minutes, 2 hours, Rest of today, Close, 10 minutes, Save). Passes.
+- Item 1230 (Escape closes the modal and returns focus at 390 × 844): after Escape the modal is gone and focus is on "Your numbers", the button that opened it. Passes.
+- Queue (open; three items):
+  1231. Vision: the "Your numbers" modal's Close is reachable by Tab at 320 × 568. Check: Tab from the modal's first control reaches "Close" at 320 × 568 (to be measured).
+  1232. Vision: the "Your numbers" modal closes on Escape at 568 × 320. Check: after Escape the modal is gone and focus is on "Your numbers" at 568 × 320 (to be measured).
+  1233. Vision: the "Your numbers" modal has no sideways scroll at 320 × 568. Check: the modal's scroll width is at most its client width at 320 × 568 (to be measured).
+- Start: queue item 1231.
