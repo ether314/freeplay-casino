@@ -9,7 +9,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from './packrip-math.js';
-import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg } from './packrip-cards.js';
+import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity } from './packrip-cards.js';
 
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
 const EMBLEM = { sprout: '❦', ember: '✹', prism: '◆' }; // a mark per tier, on the pack and on the card backs
@@ -249,6 +249,7 @@ export function mount(root, ctx) {
     // is this creature new to the binder?
     const binder = readBinder();
     const fresh = !binder[card.creature.id];
+    const completes = completesRarity(binder, card.creature);
     binder[card.creature.id] = (binder[card.creature.id] || 0) + 1;
     writeBinder(binder);
     const face = faceCard(card, fresh ? 'is-new' : '');
@@ -261,6 +262,7 @@ export function mount(root, ctx) {
     el.dataset.rarity = RARITY_IDS[r];
     el.setAttribute('aria-label', `${card.creature.name}, ${RARITIES[r].name}, pays ${mult(r)} times`);
     flipSound(r, fast);
+    if (completes) toast(`Binder: every ${RARITIES[r].name} card found!`);
     pending.idx = i + 1;
     const shown = pending.cards.slice(0, pending.idx);
     const sumX = shown.reduce((a, c) => a + RARITIES[c.rarity].x, 0);

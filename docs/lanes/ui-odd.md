@@ -2744,4 +2744,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard4.txt` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 934.
+## Set 934 result (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: 566 screens at 390 and 1280 px, clean.
+- Item 2 PASS: `audit.cjs keyboard` exit 0: 282 screens, clean.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 935 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 935.
