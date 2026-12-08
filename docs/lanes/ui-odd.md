@@ -2704,4 +2704,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,dice` after the next merge. Check: exit 0 or only accepted limits.
 3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 930.
+## Set 930 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 281 screens, contrast 566, keyboard 282, arcade HUD 9, clean.
+- Item 2 PASS: `landscape-check.cjs --viewports 667x375 --ids lobby,dice` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches; 270 routes have no Paytable control (nothing checked there).
+
+## Queue for set 931 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 931.

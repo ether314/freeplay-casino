@@ -42404,3 +42404,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   77. The first Tab on a fresh lobby lands on the skip link, and Enter on it moves focus into the main content. Check: the skip link is focused first; focus lands inside `main` after Enter.
   78. Tile link names at 320 by 568 are unique enough to tell apart: count tiles whose names are duplicates. Check: 0 duplicate names, or each duplicate recorded with its reason.
 - Start: queue item 74 (tile accessible names).
+
+## Set 827 (2026-12-08): queue items 74 to 78 settled
+- Item 74 (tile accessible names at 390): 281 tiles, 0 unnamed. Passes.
+- Item 75 (headings): one h1, 0 heading level jumps. Passes.
+- Item 76 (landmarks): `main` present; the filter tablist is named "Game categories". Passes.
+- Item 77 (skip link): the first Tab lands on "Skip to games"; Enter moves focus to a tile inside `main`. Passes.
+- Item 78 (duplicate tile names at 390): 0 duplicates across 281 tiles. Passes.
+- Queue (five new, each with its check):
+  79. Reduced motion (`prefers-reduced-motion: reduce`) at 1280: a hovered tile does not lift (computed transform stays `none`), and the hero rays have no running animation. Check: both computed values as stated.
+  80. Forced colours (`forced-colors: active`) at 390: a focused tile and a selected filter keep a visible outline. Check: computed outline style is not `none` on each.
+  81. Text zoom at 200% on the lobby at 1280 (`document.body.style.zoom = 2`): no sideways scroll. Check: scrollWidth minus innerWidth is 0.
+  82. The skip link also works at 1280: Enter lands focus inside `main`. Check: focus inside `main` after Enter.
+  83. The lobby hero's decorative layer (rays, gems) is `aria-hidden` or empty of text. Check: no visible text inside `.hero-rays` or `.hero-gems`.
+- Start: queue item 79 (reduced motion on the lobby).
+
+## Set 828 (2026-12-08): queue items 79 to 83 settled
+- Item 79 (reduced motion at 1280): hovered tile transform `none`; hero rays animation `none`. Passes.
+- Item 80 (forced colours, filter focus at 390): solid 2 px outline. Passes.
+- Item 81 (200 percent zoom reflow at 1280): the first probe (`body.style.zoom = 2`) showed 375 px sideways, but it is the wrong test: body zoom does not change the viewport, so media queries still see 1280 px and the two-row top bar stays off (its overflowing sound and numbers buttons and decorative layers are the cause). Re-measured by the reflow equivalent, a 640 CSS px viewport (1280 at 200 percent): 0 sideways; and 320 CSS px: 0. Passes by the correct method. Lesson recorded: do not use `body.style.zoom` for reflow checks.
+- Item 82 (skip link at 1280): Enter moves focus inside `main`. Passes.
+- Item 83 (hero decorative layers): `.hero-rays`, `.hero-gems`, `.hero-3d` hold no text (text length 0); not `aria-hidden`, but a screen reader has nothing to read. Passes.
+- Queue (five new, each with its check):
+  84. The "No games match" message is announced: it sits in a `role="status"` or `aria-live` region. Check: the attribute is present on the message or its container.
+  85. A focused tile at 390 by 844 has a visible outline of 2 px or more (the 1280 check of set 828 is the desktop case). Check: computed outline on focus.
+  86. Enter on a focused tile at 390 opens its game (the phone case of set 828 item 60). Check: hash equals the tile's href.
+  87. The dice route at 640 CSS px (200 percent of 1280) has no sideways scroll. Check: `document.documentElement.scrollWidth - innerWidth` is 0.
+  88. After a search, the match count is announced: a live region reports the number of matches (or the limit is recorded). Check: a live region exists with the count text.
+- Start: queue item 84 (no-match announced).
