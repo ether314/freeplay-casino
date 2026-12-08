@@ -44781,3 +44781,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   785. Vision: the slots "Turbo" control is at least 44 px tall at 390. Check: "Turbo" on #/slots is at least 44 px tall.
   786. Vision: the slots "Auto spins" control is at least 44 px tall at 390. Check: "Auto spins" on #/slots is at least 44 px tall.
 - Start: queue item 784.
+
+## Set 1013 (items 784 to 786 measured on #/slots; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 784 ("Paytable" at least 44 px tall on #/slots): 81 × 44 px. Passes.
+- Item 785 ("Turbo" at least 44 px tall on #/slots): 96 × 44 px. Passes.
+- Item 786 ("Auto spins" at least 44 px tall on #/slots): 131 × 44 px. Passes.
+- Queue (open; three items):
+  787. Vision: the slots bet "−" and "+" controls are at least 44 px at 390. Check: each of "−" and "+" on #/slots is at least 44 × 44 px.
+  788. Vision: the slots route's "Your numbers" dialog opens and closes with focus returned to its button at 390 (existing tool). Check: `node tools/ui/focus-return.cjs` exits 0 for the slots route.
+  789. Vision: a table-game route (#/blackjack) has its "← Lobby" control at least 44 px at 390. Check: the "← Lobby" control on #/blackjack is at least 44 × 44 px.
+- Start: queue item 787.
