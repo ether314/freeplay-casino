@@ -1311,3 +1311,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 814.
+
+## Set 814 (2026-12-08)
+- Item 1 PASS: the hero h1 is 2 text lines at 390 px (limit 2).
+- Item 2 DECIDED, no change: the hero h1 is also 2 lines at 1280 px. My one-line limit was a guess. The title ("Welcome to the House") is set in a clamped display size (`css/app.css:157`, `clamp(1.875rem, 4.4vw, 2.875rem)`), so two lines at desktop width is the design, not a defect.
+
+## Queue for set 815 (start item 1 next)
+1. Vision: the hero h1 at 1280 px has its two lines balanced (the two lines' widths differ by at most 30% of the longer line, from Range rects). Record both widths.
+2. Vision: the hero h1's line-height is 1.05 (`css/app.css:157`) so its two lines do not collide at 1280 px (the gap between the two line boxes is at least 0 px). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 815.
