@@ -443,3 +443,17 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Slots `.hint` at 320 px: at most three lines.
 
 - Next: item 1 of set 736.
+
+## Set 736 (2026-12-08)
+- Item 1 PASS: at 320 px each of the six lobby blurbs wraps to 2 lines (limit 4).
+- Item 2 PASS: at 320 px the two hero paragraphs are 2 lines each (limit 5).
+- Item 3 PASS: at 320 px the slots `.hint` is 2 lines (limit 3).
+- Extra checks run for a real fix, none failed: `text-widows.cjs` 0 one-word last lines in 4,646 paragraphs; `small-text.cjs --below 11` 0; `fold-check.cjs` 4 folds.
+- Fold finding (recorded decision in `docs/lanes/ui.md` at 2026-11-24, not reopened here): baccarat, baccaratboost, dice and boostdice have their Deal or Roll button 45 to 49 px below the fold at 390 by 844. The table games stay as they are; the boost ones are odd, but the fix sits in games-lane files.
+
+## Set 737 (queued, start item 1 next)
+1. Measure `baccaratboost` at 390 by 844 with `fold-check.cjs`, and list which of its elements sit above the Deal button (the table, the chip row, the odds). Record the heights in these notes. No change yet.
+2. If one of those elements has a padding or margin that a CSS-only change in `css/app.css` can trim, trim it so the Deal bottom is at most 844 px at 390 px, and check `audit.cjs --widths 320,390 --ids baccaratboost` exits 0 and `fold-check.cjs` no longer lists it. If the only fix is in games files, record that as a decision and stop there.
+3. Ship with `node tools/lane/ship.cjs --smoke baccaratboost,dice,slots` (dice is a route I did not touch).
+
+- Next: item 1 of set 737.
