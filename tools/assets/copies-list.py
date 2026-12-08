@@ -6,7 +6,7 @@ Usage (from the repo root):
 
 Each REPORT is a file written by `REPORT=<file> node tools/playtest/machine-draws.cjs`. The table has one row per copy: the lowest reading
 across the reports, the view it was read at, and how many readings there were. A copy is listed by its file name and its box. It is generated,
-so edit the reports, not the table. Exits 0; a copy under 41 dB is marked UNDER THE BAR, and one under 42 dB NEAR THE BAR (queue 595 item 2), in the table.
+so edit the reports, not the table. A copy's lowest reading is the lowest across every report given, so after a copy changes, leave out the reports made before the change (queue 596 item 3). Exits 0; a copy under 41 dB is marked UNDER THE BAR, and one under 42 dB NEAR THE BAR (queue 595 item 2), in the table.
 """
 import os
 import re
