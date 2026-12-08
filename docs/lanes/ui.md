@@ -46093,3 +46093,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1074. Vision: the crash screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/crash at 320 × 568 (to be measured).
   1075. Vision: the blackjack screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/blackjack at 320 × 568 (to be measured).
 - Start: queue item 1073.
+
+## Set 1122 (1073 to 1075 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1073 (mines has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1074 (crash has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1075 (blackjack has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Note: sets 1121 and 1122 are mostly guards that pass. The last real fault found was set 1051 (a known limit), so the next items look for a fault first: the check is written to fail on the case most likely to break.
+- Queue (open; three items):
+  1076. Vision: the roulette screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/roulette at 320 × 568 (measured in set 1117's neighbour, to be re-measured at 390 × 844 too).
+  1077. Vision: the dice screen has no sideways scroll at 390 × 844 and the felt stays inside the viewport. Check: scroll width is 390 and `.dice-felt` right edge is at most 390 px at 390 × 844 (to be measured).
+  1078. Vision: the slots screen's reel frame stays inside the viewport at 390 × 844. Check: the `.reels` or `.slots-cabinet` right edge is at most 390 px and its left edge at least 0 at 390 × 844 (to be measured; the selector is to be confirmed).
+- Start: queue item 1076.
