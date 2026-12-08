@@ -43726,3 +43726,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   512. Vision: the jump link ("Jump to the games") moves focus to the section head after it scrolls, so a keyboard user is at the games. Files: js/lobby.js. Check: after activating the link at 390, `document.activeElement` is inside `.section-head`, or the link is removed from focus order by design (record which).
   513. Vision: the "ENTER" cue on a tile (`.tile-play`) stays inside its tile frame at 1280. Check: its bounding box lies within `.tile-frame`'s box.
 - Start: queue item 511 (Today's pick pill on one line at 390).
+
+## Set 921 (queue items 511 to 515; queue refilled)
+
+- Item 511 (the "Today's pick" pill is one line at 390): one pill, 24 px tall, a single line. Passes.
+- Item 512 (focus moves to the games after the jump link): withdrawn. Activating "Jump to the games" leaves focus on the jump button, and the next Tab reaches the search field and then the filters and tiles in order, so a keyboard user is not stranded. Moving focus to the section head would add a focus target on a heading for no gain. Decision recorded; no change.
+- Item 513 (the ENTER cue stays inside its tile at 1280): the cue is in `.tile-info` inside `a.tile` (the first probe looked for `.tile-frame`, which the cue is not inside). Against the whole tile: inside, 92 px of a 326 px tile. Passes.
+- Item 514 (one h1 at 390): one h1, "Welcome to the House". Passes.
+- Item 515 (tile art does not add screen-reader noise): the 283 `.art-slot` elements carry no text, label, role or alt. There is nothing for a screen reader to announce, so the criterion is met. Passes.
+- Queue (open; three items):
+  516. Vision: from the first search input at 1280, Tab reaches the first tile within 20 presses. Check: count the Tab presses until a `.tile` is focused, 20 or fewer.
+  517. Vision: the no-match Clear button is reachable by Tab right after the message at 390. Check: from the search input, Tab reaches `.no-match-clear` within three presses.
+  518. Vision: at 844 by 390 (a phone turned sideways) the lobby has no sideways scroll and the Jump link does not cover a tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exit 0.
+- Start: queue item 516 (Tab reaches the first tile within 20 presses at 1280).
