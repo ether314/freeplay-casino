@@ -41288,3 +41288,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. At 1280 by 800, the lobby top bar: the "Session ₿0.00" pill and the "Your numbers" button differ in height. Check: both are the same height within 2 px (measured), or the difference is recorded as intended.
   5. At 390 by 844, the lobby top bar: the sound button has a gold outline while the "⋯" button is plain. Check: the outline is confirmed as the on-state indicator (aria-pressed true) and recorded, or it is made consistent with the "⋯" button.
 - Next: item 1 of set 719 (blackjack Deal and Clear heights).
+
+## Set 719 results (2026-12-08): all five items closed, two as decisions
+- Item 1 DECIDED, no change: blackjack's Deal is 53 px and Clear 46 px at 390 px. Deal is `btn-primary big` (js/games/blackjack.js:77). Primary actions are larger in every game (Start on mines, SPIN on slots), so the emphasis is consistent. Rejected: making Clear the same height, which would weaken the primary action's size.
+- Item 2 DECIDED, no change: the triangles on mines' unrevealed cells come from the grid's backdrop, `assets/bg-mines.svg` (css/scene.css:207), owned by the art lane. They are art, not a defect. Rejected: removing them, which is an art-lane decision.
+- Item 3 PASS: `node tools/ui/fold-check.cjs` at the default size reports 0 folds across 283 routes, so mines' Start button is above the fold.
+- Item 4 DECIDED, no change: at 1280 px the Session pill is 19.5 px tall and "Your numbers" 37.5 px. The Session pill is a status readout, not a control, so it is meant to be smaller. Rejected: matching the heights.
+- Item 5 DECIDED, no change: the gold outline on the sound button is its pressed state. Its `aria-pressed` changes with mute (js/main.js:757), and the "⋯" button is a menu, not a toggle, so it has no state to show.
+- Next: set 720. Five new items from fresh screenshots, queued next cycle.
