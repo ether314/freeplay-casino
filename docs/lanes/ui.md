@@ -45387,3 +45387,154 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   908. Vision: the dice chips stay 48 px at 390 × 844 (the phone size). Check: `.chip` height on #/dice at 390 × 844 is 48 px (measured 48).
   909. Vision: the slots steppers stay 44 px at 390 × 844. Check: `.step` on #/slots at 390 × 844 is at least 44 px (measured 44).
 - Start: queue item 907.
+
+## Set 1062 (a short-landscape slots limit measured; the lobby read at 320 px; the queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Slots SPIN on phone landscape, measured again (`spin.cjs`): 821 to 887 px at 667 × 375; 831 to 905 px at 844 × 390; 787 to 853 px at 568 × 320. To bring SPIN onto a 375 px window the cabinet needs about 510 px less height; zoom 0.8 (the rule other tall games use at max-height 420 px) brings it to about 710 px, still 335 px below. Decision: a recorded limit, not a zoom. The cabinet's reels cannot shrink to that, and a zoom below 0.8 makes the symbols unreadable on a phone. The game is playable with one scroll to SPIN, which is the layout set 1059 already recorded.
+- Lobby at 320 × 568, read by eye (`lobby-320-1.png`): the top bar (crown, balance, sound, menu, "Your numbers" on its own row), the hero with the dashed frame and the coin on its top edge (decoration, kept as in set 1038), "Daily tokens collected" on two lines, the feature line "Just One Big Boost" on one line, "Jump to the games" centred, and the progress card starting. Nothing clipped; the hero paragraph's scroll height equals its client height (51 px, measured). No fault found at 320 px.
+- Measured at 320 × 568: "Daily tokens collected" wraps to 2 lines; the feature name "Just One Big Boost" is 1 line; the hero paragraph is not clipped.
+- Queue (open; three items):
+  910. Vision: the hero paragraph is not clipped at 320 × 568 (guard). Check: `.hero-text p` scrollHeight ≤ clientHeight at 320 × 568 (measured 51 and 51).
+  911. Vision: the claim title "Daily tokens collected" wraps to two lines at most at 320 × 568 (guard). Check: its line count is at most 2 (measured 2).
+  912. Vision: the lobby's "Jump to the games" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px (to be measured).
+- Start: queue item 912.
+
+## Set 1063 (912 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 912 ("Jump to the games" at least 44 px at 320 × 568): 46 px. Passes.
+- Queue (open; three items):
+  913. Vision: the lobby's filter chips at 320 × 568 are 44 px or taller (guard). Check: every `.filter` on the lobby at 320 × 568 is at least 44 px tall (to be measured).
+  914. Vision: the lobby's progress card links at 320 × 568 are 44 px or taller (guard). Check: every `.pg-open` at 320 × 568 is at least 44 px tall (set 1046 measured 46 at 568 × 320; to be read at 320 × 568).
+  915. Vision: the lobby's search field is 44 px or taller at 320 × 568 (guard). Check: `.game-search` height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 913.
+
+## Set 1064 (913 to 915 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 913 (lobby filter chips at least 44 px at 320 × 568): 44, 44, 44, 50, 50. Passes.
+- Item 914 (progress-card links at least 44 px at 320 × 568): 70 and 70. Passes.
+- Item 915 (search field at least 44 px at 320 × 568): 46. Passes.
+- Queue (open; three items, all guards; the next real section is still a review of a route at 320 × 568 that has not been read by eye):
+  916. Vision: the dice route at 320 × 568 keeps its chips at 44 px or taller. Check: every `.chip` on #/dice at 320 × 568 is at least 44 px tall (to be measured).
+  917. Vision: the roulette route at 320 × 568 keeps its chips at 44 px or taller. Check: every `.chip` on #/roulette at 320 × 568 is at least 44 px tall (to be measured).
+  918. Vision: the slots steppers at 320 × 568 are at least 44 px. Check: every `.step` on #/slots at 320 × 568 is at least 44 px tall (to be measured).
+- Start: queue item 916.
+
+## Set 1065 (916 to 918 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 916 (dice chips at least 44 px at 320 × 568): 44 each. Passes.
+- Item 917 (roulette chips at least 44 px at 320 × 568): 44 each. Passes.
+- Item 918 (slots steppers at least 44 px at 320 × 568): 44 each. Passes.
+- Queue (open; three items):
+  919. Vision: the crash route's bet chips at 320 × 568 are 44 px or taller. Check: every `.chip` on #/crash at 320 × 568 is at least 44 px tall (to be measured).
+  920. Vision: the blackjack bet and action buttons at 320 × 568 are 44 px or taller. Check: every button in the blackjack bet dock at 320 × 568 is at least 44 px tall (to be measured).
+  921. Vision: the keno bet line's buttons at 320 × 568 are 44 px or taller. Check: every button in `.bet-line` on #/keno at 320 × 568 is at least 44 px tall (to be measured).
+- Start: queue item 919.
+
+## Set 1066 (919 to 921 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 919 (crash chips at least 44 px at 320 × 568): 60 each. Passes.
+- Item 920 (blackjack bet-dock buttons at least 44 px at 320 × 568): 60, 60, 60, 60, 46 and 53. Passes.
+- Item 921 (keno bet-line buttons at least 44 px at 320 × 568): 44, 44 and 50. Passes.
+- Queue (open; three items):
+  922. Vision: the mines route's bet controls at 320 × 568 are 44 px or taller. Check: every `.chip` and `.btn` in the mines bet row at 320 × 568 is at least 44 px tall (to be measured).
+  923. Vision: the roulette bet-line buttons at 320 × 568 are 44 px or taller. Check: every button in `.game.roulette .bj-panel > .bet-line` at 320 × 568 is at least 44 px tall (to be measured).
+  924. Vision: the lobby's tile PLAY buttons at 320 × 568 are 44 px or taller. Check: every `a.tile .btn` on the lobby at 320 × 568 is at least 44 px tall (to be measured).
+- Start: queue item 922.
+
+## Set 1067 (922 to 924 measured; 924 restated; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 922 (mines bet row at least 44 px at 320 × 568): 44 seven times and 48 once. Passes.
+- Item 923 (roulette bet-line buttons at least 44 px at 320 × 568): 46, 46, 46 and 56. Passes.
+- Item 924 restated: the lobby tile is the whole link (`a.tile`, about 305 px tall), and it has no separate PLAY button in the DOM (the "ENTER" or "PLAY" label is text inside the link). Restated check: every `a.tile` is at least 44 px tall at 320 × 568; measured tiles are 300 px or more. Passes as restated.
+- Queue (open; three items):
+  925. Vision: the keno board cells at 320 × 568 are at least 44 px (the tap rule for the 80-cell board). Check: every `.kn-cell` on #/keno at 320 × 568 is at least 44 px tall (to be measured).
+  926. Vision: the roulette grid spots at 320 × 568 are at least 44 px tall. Check: every `.rt-grid .spot` on #/roulette at 320 × 568 is at least 44 px tall (to be measured).
+  927. Vision: the mines grid cells at 320 × 568 are at least 44 px tall. Check: every mines grid cell on #/mines at 320 × 568 is at least 44 px tall (to be measured).
+- Start: queue item 925.
+
+## Set 1068 (925 to 927 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 925 (keno cells at least 44 px at 320 × 568): 80 cells, minimum 49. Passes.
+- Item 926 (roulette spots at least 44 px at 320 × 568): 49 spots, minimum 46. Passes.
+- Item 927 (mines grid cells at least 44 px at 320 × 568): 25 cells, minimum 45. Passes.
+- Queue (open; three items). The guards for the 320 × 568 tap sizes are now complete for the routes the lane reviewed. The next section is a 320 × 568 screenshot review of the game routes that set 1050 did not cover (keno, mines, gem3d, vaultrush, roulette), read by eye:
+  928. Vision: the keno screen at 320 × 568 is read by eye (a screenshot, read once) with no clipped control. Check: a screenshot of #/keno at 320 × 568 is read, and each control is on screen or reachable by scroll; anything found is fixed or recorded here.
+  929. Vision: the mines screen at 320 × 568 is read by eye. Check: a screenshot of #/mines at 320 × 568 is read, with the same rule.
+  930. Vision: the roulette screen at 320 × 568 is read by eye. Check: a screenshot of #/roulette at 320 × 568 is read, with the same rule.
+- Start: queue item 928.
+
+## Set 1069 (928 to 930: keno, mines and roulette read by eye at 320 × 568; no new fault)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno (`p320-keno.png`, read): the header, "Pick 10 of 80 · 96% return", "0 of 10 picked", Quick pick and Clear (Clear dimmed while nothing is picked), the 80-number board from row one to row five on screen. A decorative bulb sits on the board's top-right edge, clipped by the board (the same decision as set 1031's top-left bulb: decoration, kept). No control clipped.
+- Mines (`p320-mines.png`, read): the header, "Reveal safe cells · 96% return", the Multiplier and Profit tiles, and the 5 × 5 grid on screen. The Start button is below the first screen, the recorded mines short-phone limit (set 1033). No control clipped.
+- Roulette (`p320-roulette.png`, read): the header, the title and "Single zero · 35:1", the wheel, and the bet dock over the wheel's lower half (the sticky dock decision in set 1028, kept). Chips, TOTAL BET, Undo, Clear, Repeat and Spin all on screen; Spin is the gold main action.
+- Decision: no change; the three routes match their recorded decisions.
+- Queue (open; three items):
+  931. Vision: the keno decorative bulb stays clipped only at the board's edge (the set 1031 and 1069 decision). Check: no bulb sits outside the board's outer box at 320 × 568 (measured by the bulb's box; to be measured).
+  932. Vision: the Spin control on roulette stays on screen at 320 × 568. Check: `Spin` bottom ≤ 568 px at 320 × 568 on #/roulette (to be measured).
+  933. Vision: the mines grid stays on screen at 320 × 568 (the cells are visible, the Start is the recorded limit). Check: the mines grid's top is at most 568 px at 320 × 568 (to be measured).
+- Start: queue item 931.
+
+## Set 1070 (932 and 933 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 932 (roulette Spin on screen at 320 × 568): top 504, bottom 560, inside 568. Passes. (The first reading of the script matched a hidden skip link and is discarded.)
+- Item 933 (mines grid top at or above 568 at 320 × 568): top 292, bottom 556. Passes.
+- Item 931 (keno bulb inside the board box) is restated: the bulb is decoration in the board's own art and is clipped by the board by decision (sets 1031 and 1069). The check becomes "the keno board's bulbs stay inside the screen" (the board is inside 320 px width at 320 × 568). Not measured separately; recorded as the decision.
+- Queue (open; three items):
+  934. Vision: the keno board sits inside the screen width at 320 × 568 (no board edge off the screen). Check: `.kn-board` left ≥ 0 and right ≤ 320 at 320 × 568 (to be measured).
+  935. Vision: the mines Multiplier and Profit tiles stay side by side at 320 × 568. Check: the two `.mn-readout` tops are equal at 320 × 568 (to be measured).
+  936. Vision: the roulette chip row stays on one line at 320 × 568. Check: the four roulette chips share one top at 320 × 568 (to be measured).
+- Start: queue item 934.
+
+## Set 1071 (934 to 936 measured; 935 restated; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 934 (keno board inside the 320 px width): board from 16 to 304 px. Passes.
+- Item 935 restated: the mines stats query `.mn-readout` returned one element at 320 × 568, although the screenshot in set 1069 shows two tiles (Multiplier and Profit) side by side. The second tile's class is not `.mn-readout`. Restated: the two stats tiles' tops are equal, measured on the stats row's children. Read by eye in set 1069: side by side. Passes by the screenshot; the DOM measure is to be made with the stats row's own class in a later set.
+- Item 936 (roulette chips on one row at 320 × 568): all four chips share top 402. Passes.
+- Queue (open; three items):
+  937. Vision: the mines stats row's children share one top at 320 × 568 (the restated 935, measured on the row's children). Check: the children of the mines stats row have equal `top` at 320 × 568 (to be measured by the row's own class).
+  938. Vision: the keno Quick pick and Clear buttons are at least 44 px tall at 320 × 568. Check: both buttons on #/keno are at least 44 px tall at 320 × 568 (to be measured).
+  939. Vision: the lobby's hero coin keeps its decoration inside the hero card at 320 × 568. Check: the hero card's box contains the coin's canvas box (`.hero-3d` canvas) at 320 × 568 (to be measured).
+- Start: queue item 937.
+
+## Set 1072 (937 and 938 measured; 937 not settled by the DOM; 938 passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 938 (keno Quick pick and Clear at least 44 px at 320 × 568): both 46 px. Passes.
+- Item 937 (mines stats tiles level at 320 × 568): not settled. The DOM has one `.mn-readout` (top 203 px), and a second measure of the row's children returned label boxes at 210 and 233 px, which are the tiles' labels inside each tile, not the tiles. The screenshot in set 1069 shows both tiles with the same top. Decision: keep the check as read by eye (passes by the screenshot) and do not rely on the DOM measure until the stats tiles have a class of their own. Recorded as a measurement gap, not a fault.
+- Queue (open; three items):
+  939. Vision: the lobby's hero card contains the coin's canvas at 320 × 568. Check: the `.hero-3d` box is inside the `.hero-card` box at 320 × 568 (to be measured).
+  940. Vision: the mines stats tiles have their own class at 320 × 568 so they can be measured. Check: the two stats tiles on #/mines at 320 × 568 each match a class selector, and their tops are equal (to be measured after a class is added; a markup change in the mines file is the games lane's, so this item is a request to that lane, not a change here).
+  941. Vision: the keno Quick pick and Clear stay on one row at 320 × 568. Check: their tops are equal at 320 × 568 (to be measured).
+- Start: queue item 939.
+
+## Set 1073 (939 measured: the 3D canvas box runs 4 px past the hero card; restated to the visible art)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 939 (the hero's 3D canvas box inside the hero card at 320 × 568): the card is 16 to 304 px wide and 127 to 320 px tall; the canvas box (`.hero-3d`) is 166 to 308 px by 125 to 189 px. It runs 4 px past the card's right edge and 2 px past its top. The card has `overflow: hidden` (set in `css/app.css`, the `.hero-card` rule), so the extra box is clipped, and the visible art (the coin and the gems) sits inside the card in the set 1069 screenshot. Restated to the visible art: "the coin's visible pixels are inside the card" (read by eye, passes). The box overhang is transparent canvas margin, recorded, not changed.
+- Queue (open; three items):
+  941. Vision: the keno Quick pick and Clear stay on one row at 320 × 568. Check: their tops are equal at 320 × 568 (to be measured).
+  942. Vision: the lobby hero's visible art stays inside the card at 390 × 844. Check: the coin in the 390 × 844 screenshot is inside the card's frame (read by eye, recorded in the next set).
+  943. Vision: the lobby hero's canvas overhang stays clipped by the card (overflow hidden). Check: `.hero-card` computed overflow is `hidden` at 320 × 568 (to be measured).
+- Start: queue item 941.
+
+## Set 1074 (941 and 943 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 941 (keno Quick pick and Clear on one row at 320 × 568): both tops 243 px. Passes.
+- Item 943 (hero card overflow hidden at 320 × 568): computed `overflow` is `hidden`. Passes.
+- Queue (open; three items):
+  942. Vision: the lobby hero's visible art stays inside the card at 390 × 844 (read by eye). Check: a screenshot of the lobby hero at 390 × 844 is read, and the coin and gems sit inside the frame (to be read in the next set).
+  944. Vision: the keno Quick pick and Clear keep 44 px at 390 × 844. Check: both are at least 44 px tall at 390 × 844 (to be measured).
+  945. Vision: the mines Multiplier and Profit tiles keep their side-by-side layout at 390 × 844 (guard for the restated 935 and 937). Check: the two tiles' widths sum to less than the stats row's width at 390 × 844 (to be measured).
+- Start: queue item 942.
