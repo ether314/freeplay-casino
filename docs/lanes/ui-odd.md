@@ -2474,3 +2474,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/title-check.cjs` on current main. Check: exit 0.
 
 - Next: item 1 of set 910.
+
+## Set 910 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3459 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `focus-return.cjs`: 297 dialogs, 0 focus misses.
+- Item 3 PASS: `title-check.cjs`: 280 game routes, 0 mismatches.
+
+## Queue for set 911 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids` on the lobby and three reel games. Check: exit 0 or only accepted limits.
+3. Vision: `node tools/ui/keyboard` check (`node tools/ui/audit.cjs keyboard --report`) in the foreground with a ten-minute limit. Check: exit 0.
+
+- Next: item 1 of set 911.
