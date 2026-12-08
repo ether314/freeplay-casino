@@ -42792,3 +42792,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   212. Search placeholder contrast at 390: the placeholder colour reaches 4.5:1 against the search background (measured by hand with the darkest stop).
   213. Hero eyebrow text size at 320: `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby` (a measurement); record the count and the classes, and raise any lobby text under 11 px to 11 px in css/app.css.
 - Start: queue item 209 (lobby title widows at 1280).
+
+## Set 855 (queue items 209 to 213)
+
+- Item 209 (lobby widows at 1280): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 210 (tabular numerals on filter counts): `font-variant-numeric` is `normal` at 390 and 1280; the filters use Cinzel. Decision: no change. Each pill's width is its own, so the counts never shift a neighbour; the change would have no visible effect. Recorded as a decision, not a fail.
+- Item 211 (Jump button focus ring at 390): `:focus-visible`, solid 3 px #f8df9c. Passes.
+- Item 212 (search placeholder contrast at 390): placeholder #d9cfbf over the dark card (rgba white 0.06 on the card), about 11:1 by hand. Passes.
+- Item 213 (lobby text under 11 px at 320): 0 elements, 0 CSS sizes. Passes.
+- Queue (five new, each with its check; item 214 is the first):
+  214. Lobby tile art at 320: the tile picture stays inside its frame (no image overflow past the rounded corner). Check: `img` bounding box inside `.tile-frame` box at 320, 0 overflow.
+  215. Tile badge ("NEW", "HOT") text size at 320 is at least 11 px. Check: `small-text.cjs --below 11 --width 320 --ids lobby` reports the badge classes if any; raise them if under 11.
+  216. Keyboard focus on a tile at 1920 shows the ring inside the grid's visible area (not hidden by the sticky top bar): the focused tile's top is at least 61 px (the bar height) at 1920. Check: measured focused tile top after `focus()` with scrollIntoView, at least the bar height.
+  217. Lobby search clear: pressing Escape with text in the search clears it and keeps focus in the search (already in item 184's family). Check: after Escape with text, the value is empty and `document.activeElement` is the search.
+  218. Hero eyebrow contrast at 390: the `.hero-eyebrow` colour reaches 4.5:1 on the hero card. Check: contrast audit `--ids lobby` exit 0 (run it on this set's ship).
+- Start: queue item 214 (tile art inside its frame at 320).
