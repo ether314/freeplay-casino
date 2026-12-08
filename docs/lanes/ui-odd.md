@@ -2003,3 +2003,17 @@ Plateau note: the standing measurements are clean on current main. Sets 859 to 8
 3. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
 
 - Next: item 1 of set 872.
+
+## Set 872 (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 2 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 3 PASS: `fold-check.cjs` exit 0: 278 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+
+Plateau note: the standing checks are clean. The one defect this run found (the Gem Rush Paytable figures, set 868) is fixed and shipped. The open items remain the recorded requests and limits (sets 838, 842, 850, 854, 866).
+
+## Queue for set 873 (start item 1 next)
+1. Vision: scratch screenshot of the Paytable of the other gem-paytable route (gem3d) at 320 by 640 (read it). Check: figures on one line (scratch measure), table fits the dialog; one judgement recorded with the path.
+2. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320 --ids lobby,progress` (foreground). Check: exit 0.
+
+- Next: item 1 of set 873.
