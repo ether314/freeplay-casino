@@ -44721,3 +44721,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   770. Vision: the dice route's add-bet chips (₿1, ₿5, ₿10, ₿50) are at least 44 px at 390. Check: each "Add ₿…" chip on #/dice is at least 44 × 44 px. (Measured already at 48 × 48 px.)
   771. Vision: the dice route's title and return line do not overlap at 320 px. Check: at 320 px on #/dice, the title element's bottom is at or above the return line's top.
 - Start: queue item 769 (a re-run on the same route, then 771, the first real layout check at 320 px).
+
+## Set 1008 (items 769 to 771 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 769 (Halve and Double bet at least 44 px at 390, #/dice): "½" and "2×" are 44 × 44 px. Passes.
+- Item 770 (add-bet chips at least 44 px at 390, #/dice): ₿1, ₿5, ₿10, ₿50 are 48 × 48 px. Passes.
+- Item 771 (title and return line do not overlap at 320 px, #/dice): "Dice Roll" ends at 161 px, the return line starts at 173 px; the page scroll width is 320 px (no sideways scroll). Passes.
+- Queue (open; three items):
+  772. Vision: the dice route's Roll button label is at least 16 px at 390. Check: computed font size of the "Roll" button on #/dice at 390 is at least 16 px.
+  773. Vision: the dice route's "Roll under" and "Roll over" toggles are at least 44 px tall at 390. Check: both toggles on #/dice are at least 44 px tall (measured 46 px in set 1007's probe).
+  774. Vision: the dice route has no sideways scroll at 320 px. Check: at 320 px on #/dice, document.documentElement.scrollWidth is at most innerWidth.
+- Start: queue item 772.
