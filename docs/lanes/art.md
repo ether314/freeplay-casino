@@ -12687,3 +12687,5 @@ Tool note: `machine-draws.cjs` cannot measure `diamond-224.webp` or other diamon
 3. Vision: a measure of the `spin-sheen-boost-48` gap (no PNG master, queue 694's known gap) for a cause that does not need a master: list which `CENTRE` or `SPIN` picture uses it and at which view, then record the view and the decision. Check: the decision line in these notes.
 
 Start: queue 704 item 1.
+
+1 RESULT (2026-12-08, REJECTED; queue 704 item 1): a 206 lossless cut as a `206w` candidate in the diamond reel srcset. 1366 by 768 at 2x (drawn 206): 70.9 (was 41.2, NEAR). 1280 by 800 at 1.9x (drawn 195, the 206 file picked): 41.2 (was 43.4, passing). The second view drops 2.2 dB below its baseline, which breaks the non-regression rule. Reverted, the 206 file deleted, the 220 and 288 copies kept. Pattern for the next attempt: a cut above a box it is picked for (206 at 195 px) reads lower than the copy it replaces, so a candidate must be measured at every box it is chosen for, before its one view.
