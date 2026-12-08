@@ -40982,3 +40982,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision lllllllllll (new): at 390 by 844 with a 100 percent root, the lobby's tile titles' smallest computed font size is at least 11 px, the project's bar (check: the minimum is 11 or more).
   3. Vision mmmmmmmmmmm (new): at 390 by 844 with a 100 percent root, the lobby's tile blurb's smallest computed font size is at least 11 px (check: the minimum is 11 or more).
 - Next: item 1 of set 691 (Paytable heading size at 390).
+
+
+## Six-hundred-and-ninety-first set (2026-12-08): closes set 691; queues set 692 (the lobby's hero title size at 320, the no-match line's colour contrast against the page at 390, the Paytable's close font size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 691 results (no css or js change this set): item 1 PASS: the slots Paytable's heading is 26 px at 390 by 844 with a 100 percent root (Vision kkkkkkkkkkk). Item 2 PASS: the smallest lobby tile title is 17 px, above the 11 px bar (Vision lllllllllll). Item 3 PASS: the smallest tile blurb is 14 px, above the 11 px bar (Vision mmmmmmmmmmm). Probe: the scratchpad file set691.cjs.
+- Queue for set 692, three items, each measured with the result recorded (start item 1 next):
+  1. Vision nnnnnnnnnnn (new): at 320 by 568 with a 120 percent root, the lobby hero's title (`h1`) font size is at least 24 px (check: the computed font size is 24 or more).
+  2. Vision ooooooooooo (new): at 390 by 844 with a 100 percent root, the no-match line's text colour contrasts with the page background (check: the text colour differs from the body background colour, both recorded; the contrast audit covers the ratio).
+  3. Vision ppppppppppp (new): at 390 by 844 with a 100 percent root, the slots Paytable's Close control's font size is at least 11 px (check: the computed font size is 11 or more).
+- Next: item 1 of set 692 (hero title size at 320).
