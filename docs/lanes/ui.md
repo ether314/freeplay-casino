@@ -42305,3 +42305,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   42. `audit.cjs --ids lobby --widths 1024,1280,1440`: exit 0.
   43. `picture-gap.cjs --min 10 --width 1024 --height 768 --ids lobby`: exit 0.
 - Start: queue item 39 (text widows at 1024).
+
+## Set 820 (2026-12-08): queue items 39 to 43 settled
+- Item 39 (lobby widows at 1024): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 40 (lobby small text at 1024): 0 text elements under 11 px. Passes.
+- Item 41 (search on the first screen at 1280 by 800): the search box starts at 857 px, 57 px below the fold, because the hero and the progress cards come first (the set 774 order). Decision: no change now; recorded for the owner's order choice (set 774 option c). Not passing as written, so recorded as a decision.
+- Item 42 (lobby layout audit at 1024, 1280, 1440): AUDIT clean, exit 0. Passes.
+- Item 43 (lobby picture gap at 1024): exit 0; the lobby has no pictures at this width (0 of 0 routes), so it passes trivially.
+- Queue (five new, each with its check):
+  44. The lobby hero card's height at 1280 by 800 and 1440 by 900 (desktop): record the number and the search's top; if the hero is taller than 300 px, record the decision on the search's position (the set 774 options).
+  45. Lobby tile hover at 1280: the tile's border or lift changes on hover (computed style before and after), as set 816 item 20 did for filters. Check: the change is measured; if none, fix the rule in `css/app.css`.
+  46. Lobby tile keyboard focus ring at 1280: a focused tile's outline is 2 px or more and not clipped by the tile's parent. Check: computed outline and a bounding box inside its row.
+  47. Focus return at 1024 by 768 (tablet) for "Your numbers" and each Paytable: `focus-return.cjs --width 1024 --height 768`, exit 0.
+  48. The lobby section head title at 320 by 568: its font size is 16 px or more and it is on one or two lines (no three-line title). Check: a probe reading the title's line count and size.
+- Start: queue item 44 (desktop hero height and search position).
