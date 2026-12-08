@@ -82,3 +82,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 1280 px, layout only: `node tools/ui/audit.cjs --widths 1280 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 706 (odd routes at 375 px).
+
+## Set 706 (2026-12-08)
+- Item 1 PASS: `audit --widths 375 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd706a.txt`).
+- Item 2 PASS: `audit --widths 414,428 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd706b.txt`).
+- Item 3 PASS: `audit --widths 1280 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd706c.txt`).
+
+## Queue for set 707 (three standing checks; start item 1 next)
+1. Contrast audit, whole lobby and every game screen (the colour check the set 703 fixes did not touch, run once more): `node tools/ui/audit.cjs contrast --report FILE` exits 0. Run in the foreground (about four minutes).
+2. Header return lines match their notes: `node tools/ui/return-text.cjs` exits 0.
+3. Heading names match their tiles: `node tools/ui/name-check.cjs` exits 0.
+
+- Next: item 1 of set 707 (contrast audit).
