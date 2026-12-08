@@ -707,3 +707,13 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 759.
+
+## Set 759 (2026-12-08)
+- Items 1 and 2 skipped as duplicates: `audit.cjs contrast` (set 745, exit 0, 284 screens at 390 and 1280 px) already measures every lobby tile's title and blurb text. Repeating the measurement adds nothing; the audit is the check.
+
+## Queue for set 760 (start item 1 next)
+1. Find a check the audits do not cover: the lobby's tile hover state keeps its text contrast (`.tile:hover` background) at 390 px is not measured by the audit's default state. Read the hover background and the title colour, compute the ratio, record it. Change only if below 4.5.
+2. Vision: the `.hero-eyebrow` (12 px at 320 px) text against its own background reaches 4.5:1. Record the ratio.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 760.
