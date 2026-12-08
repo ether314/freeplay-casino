@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'switchgrid', name: 'Switch Grid', cat: 'table', badge: 'NEW', blurb: 'A scrambled grid of lights · fewest presses to clear it · 96% return', mod: lazy('./games/switchgrid.js'), art: lobby.artPickBox },
+  { id: 'switchgridboost', name: 'Switch Grid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · scrambled lights · a dark grid pays 421.82× · 102% return', mod: lazy('./games/switchgrid-boost.js'), art: lobby.artPickBox },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },
@@ -489,6 +491,8 @@ TRACK_FOR.cyclecount = 'lounge';
 TRACK_FOR.balancebeam = 'lounge';
 TRACK_FOR.bracket = 'lounge';
 TRACK_FOR.dialspread = 'lounge';
+TRACK_FOR.switchgrid = 'lounge';
+TRACK_FOR.switchgridboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
