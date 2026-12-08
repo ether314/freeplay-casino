@@ -42162,3 +42162,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Contrast of the lobby at 390 and 1280 in the background, one wait: `audit.cjs contrast --report` restricted to the lobby if it takes an id, else the full run. Check: the lobby's lines pass, or each failing line is named with its colour pair.
   5. Paytable return text across every route that has a Paytable control: `return-text --paytable` (all routes, background, one wait). Check: mismatches 0; the count opened is recorded.
 - Start: Vision item 1 (slots SPIN below the viewport at 667 by 375).
+
+## Set 808 (2026-12-08): Vision items 1 to 5 of set 807 done
+- Item 1 (slots SPIN below the viewport): decided as a recorded height limit, no change. Slots SPIN bottom 887 px at 667 by 375 and 905 px at 844 by 390; Vault Rush 934 and 941 px. The fold is 375 and 390 px, so the button sits 500 to 565 px below it. Bringing it up needs a zoom near 0.4, which puts every tap far below 44 px. The reels are the screen; the limit stands.
+- Item 2 (Keno cells at 561 to 900 px): measured 45 px at 561, 600, 700 and 900 (unzoomed). The limit recorded in earlier sets is withdrawn in full.
+- Item 3 (tile title against the BOOSTED badge at 768 by 1024): 280 tiles, 0 overlaps by text extent.
+- Item 4 (lobby contrast, background, one wait): `audit.cjs contrast --ids lobby` CONTRAST clean, 2 screens at 390 and 1280 px, DONE exit 0.
+- Item 5 (Paytable return text on every route with a Paytable control, background, one wait): 283 routes; 14 Paytables opened; 11 returns checked; mismatches 0; 3 with no figure to compare; 1 with no note return (vaultrush at 99%). The exit code was not captured in this run, so this item is recorded as "0 mismatches", not "exit 0". Re-run with the exit code captured if it matters.
+- Vision list (five new, each with its check):
+  1. Vault Rush's missing note return: the Paytable shows 99% and its note states none. Check: `return-text --paytable --ids vaultrush` compares a figure, and the figure is hand-checked against the rules.
+  2. The three Paytables with no figure to compare: list them with `return-text --paytable`, and for each, state whether a figure is on the screen. Check: the list is recorded in the notes with a decision per route.
+  3. Lobby filter and tile touch targets at 768 by 1024 on the tablet band (tap-size). Check: `tap-size --width 768 --height 1024 --ids lobby` reports 0 small targets.
+  4. Whole-lobby small text under 11 px at 390 px, background: `small-text.cjs --below 11` on every route. Check: the count and the classes are recorded; any class under 11 px that is a body text is fixed or decided.
+  5. Return-text exit codes for the full runs: re-run item 5's Paytable sweep with the exit captured to a file. Check: the file's last line reads DONE exit=0, or names the mismatch.
+- Start: Vision item 1 (Vault Rush's missing note return).
