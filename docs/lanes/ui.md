@@ -41884,3 +41884,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   2. The Vault Rush 1280 by 720 limit (art lane's `css/bonus.css`): decide with the art lane whether the zoom band from set 743 can apply; check `fold-check --width 1280 --height 720 --ids vaultrush,vaultboost`.
   3. A 768 by 1024 tablet portrait pass: `fold-check --width 768 --height 1024` on all routes, record the count, fix one shared cause if it is a single element.
   4. The features lane's arcade landscape rule (cross-lane note in `docs/lanes/cross-lane.md`): check once the features lane ships it, with `landscape-check --ids echo,lockpick,memory,reaction --viewports 844x390`.
+
+## Set 765 done (2026-12-08): the tablet portrait fold check at 768 by 1024 (queue item 3)
+- `fold-check --width 768 --height 1024` on all 283 routes: 0 folds (278 action buttons measured, 101 stages). No change.
+- Queue item 3 is done. Queue item 1 (667 by 375 limit, 94 routes) and item 2 (Vault Rush at 1280 by 720) are next; item 4 waits on the features lane.
