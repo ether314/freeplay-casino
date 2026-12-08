@@ -42837,3 +42837,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   227. Lobby tiles grid at 1920: the three-column grid keeps tile widths equal within 1 px (no drift). Check: measured widths of the first 9 tiles.
   228. The hero card's brand art (`.hero-3d` canvas) stays inside the hero card at 1280 (no overflow past its edge). Check: canvas box inside `.hero-card` at 1280 and 390.
 - Start: queue item 224 (cross-lane minimal change for the progress card).
+
+## Set 858 (item 224 withdrawn; queue refilled)
+
+- Item 224 (move or collapse the progress card): withdrawn as a ui change. `.lobby` is a plain block with no flex order, so a CSS reorder would change every lobby section's spacing. Moving the card below the 281 tiles would hide it from players; collapsing its body would remove content the features lane ships (level, bar, achievements, daily bonus). Both are product placements the features lane owns. Decision: the card stays above the games. Item 223 (tile row above the fold at 1366) stays failing and is recorded as a known limit; the cross-lane note in set 851 stands for the features lane to decide.
+- Queue (five new; item 225 is the first):
+  225. Progress card edges at 390: its left edge equals the search box's left edge (16 px at 390 and 320). Check: measured `.pg-card` left and `input.game-search` left at 320 and 390, equal within 1 px.
+  226. Progress card width at 1280: its right edge matches the tile grid's right edge within 1 px. Check: measured right edges at 1280 and 1920.
+  227. Tile grid widths at 1920: the first nine tiles have equal widths within 1 px (no drift). Check: measured widths, recorded.
+  228. Hero 3D canvas inside the hero card at 1280 and 390 (no overflow past its edge). Check: canvas box inside `.hero-card`, recorded.
+  229. Tile row count above the fold at 1920 by 1000: at least one tile row above the fold. Check: rows counted with top less than 1000 (a measurement; a limit if zero, recorded).
+- Start: queue item 225 (progress card edges at 320 and 390).
