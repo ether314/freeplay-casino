@@ -43763,3 +43763,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   525. Vision: the lobby has no `aria-hidden` element that holds a focusable control (a hidden focus trap). Check: no `[aria-hidden="true"] button, [aria-hidden="true"] a[href]` that is visible at 390.
   526. Vision: the lobby's search field keeps its typed text after a route change and back (the `#/` hash). Check: type "dice", navigate to `#/dice`, return with history back, and the field value is "dice" or empty by design (record which).
 - Start: queue item 524 (Best pill with a real stored best).
+
+## Set 924 (queue item 524 measured; queue refilled)
+
+- Item 524 (the Best pill is one line at 320, with a real stored best): passes. Three pills show ("Best 12 slabs", "Best 80 · 3 guesses", "Best 80 · 18 attempts"), each one line, 22 px tall.
+- Method, for the next session: the store saves its in-memory state on page unload, so seeding `freeplay.v1` and then reloading overwrites the seed with `{}`. Seed with `addInitScript`, guarded by a `sessionStorage` flag, so the seed lands before the app script reads storage. The store's arcade bests live at `arcade.best[id]`; the ids that show a pill are the mini-game ids (`stack`, `memory`, `lockpick`, ...). `whack` did not show a pill, so its id is not a lobby tile with a best.
+- Queue (open; three items):
+  525. Vision: the lobby has no `aria-hidden` element that holds a visible focusable control (a hidden focus trap). Check: no visible `button` or `a[href]` under `[aria-hidden="true"]` at 390.
+  526. Vision: the lobby's search field keeps its typed text when the page returns from a game with the browser Back button (hash route). Check: type "dice", open `#/dice`, go Back, and record the field value (kept, or cleared by design).
+  527. Vision: the Best pill's text is at least 11 px at 390 (readable on the artwork). Check: computed `font-size` of `.tile-best` at 390 with a seeded best, at least 11 px.
+- Start: queue item 525 (no focusable control hidden under aria-hidden).
