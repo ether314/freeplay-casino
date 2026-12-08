@@ -126,7 +126,12 @@ def main():
         if size >= 100 * 1024 and head[12:16] == b"VP8L":
             name = os.path.basename(path)
             read = f"lowest reading {best[name][0]:.1f} dB" if name in best else "no reading in these reports"
-            big.append(f"- `{name}` ({size:,} bytes, {os.path.relpath(os.path.dirname(path), ROOT)}): {read}")
+            # queue 607 item 2: a copy that nothing in the code names is marked UNREFERENCED (a candidate for removal, not removed here)
+            refs = subprocess.run(["grep", "-rlF", "--include=*.css", "--include=*.js", "--include=*.html", "--include=*.cjs",
+                                   "--include=*.mjs", name, "css", "js", "index.html", os.path.join("tools", "playtest")],
+                                  cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip()
+            tag = "" if refs else " UNREFERENCED"
+            big.append(f"- `{name}` ({size:,} bytes, {os.path.relpath(os.path.dirname(path), ROOT)}): {read}{tag}")
     text += f"\n## Lossless copies over 100 KB ({len(big)})\n\n" + "\n".join(big) + "\n"
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
