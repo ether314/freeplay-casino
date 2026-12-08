@@ -43482,3 +43482,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   432. Vision: the lobby's keyboard mode at 320 after the last ships (`audit.cjs keyboard --ids lobby --widths 320`): exit 0. Check: exit 0.
   433. Vision: the lobby's layout audit at 390 after the last ships (`audit.cjs --ids lobby --widths 390`): exit 0. Check: exit 0.
 - Start: queue item 429 (no-match wrap at 320).
+
+## Set 902 (Vision items 429 to 433)
+
+- Item 429 (no-match message inside the viewport at 320 with a 200-character query): no sideways scroll, message inside. Passes.
+- Item 430 (Escape clears a typed search at 320): 283 tiles, matching the All games label (283). Passes.
+- Item 431 (Enter on a focused filter selects it): Slots selected. Passes.
+- Item 432 (`audit.cjs keyboard --ids lobby --widths 320`): clean, exit 0. Passes.
+- Item 433 (`audit.cjs --ids lobby --widths 390`): clean, exit 0. Passes.
+- Queue (five new; item 434 is the first):
+  434. Vision: the lobby at 390 shows the search placeholder text in full (no truncation of "Search 283 games"). Check: placeholder canvas width fits the content box at 390 (the set 891 method).
+  435. Vision: the lobby's tile press at 390 (touch tap) does not leave a stuck `:hover` state after tap-and-leave. Check: after a tap, the tile's `:hover` is false once the touch ends (emulated touch).
+  436. Vision: the lobby filter row keeps at least 44 px pill height at 320 (the phone rule). Check: all five heights at 320.
+  437. Vision: the top bar's sound button is at least 36 px at 390. Check: measured height.
+  438. Vision: the lobby layout audit at 1280 after the last ships (`audit.cjs --ids lobby --widths 1280`): exit 0. Check: exit 0.
+- Start: queue item 434 (placeholder fits at 390).
