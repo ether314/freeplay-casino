@@ -262,3 +262,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision ffff (new): at 390 by 844 the lobby hero `h1` is at least 28 px (computed `font-size`).
 
 - Next: item 1 of set 721 (game header title font size at 390).
+
+## Set 721 (2026-12-08)
+- Item 1 PASS: the game header title at 390 by 844 is 32 px on `slots`, `gem3d` and `vaultrush`, and 26 px on `blackjack` (floor 18; scratchpad `set721.cjs`).
+- Item 2 PASS: the mini-game head title is 22.4 px on `memory` and `whack` at 390 (floor 18).
+- Item 3 PASS: the lobby hero `h1` is 30 px at 390 (floor 28).
+
+## Set 722 (start item 1 next; checks on what a player reads at 390)
+1. Vision gggg (new): the lobby `.tile-blurb` text is at least 13 px at 390 by 844 (computed `font-size` of the first six tiles' blurbs).
+2. Vision hhhh (new): the game screens' hint text (`.hint`, first match on `slots`, `gem3d`, `blackjack`) is at least 13 px at 390 by 844.
+3. Vision iiii (new): the Paytable dialog title (`.modal h2`) is at least 18 px at 390 by 844 on `slots` and `blackjack`.
+
+- Next: item 1 of set 722 (lobby tile blurb font size at 390).
