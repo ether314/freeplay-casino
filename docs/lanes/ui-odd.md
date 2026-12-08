@@ -574,3 +574,37 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`; a code change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 747.
+
+## Set 747 (2026-12-08)
+- Item 1 PASS: the lobby tile's hover lift at 1280 px is a 6 px translate (`matrix(1.015, 0, 0, 1.015, 0, -6)`). The box's top edge moves 8.4 px because the 1.5% scale also grows it, so the check is on the translate. The first measurement (316 px) was the page scrolling into view on hover, not the lift; it is discarded.
+- Item 2 PASS: at 320 px all six `.tile-title` elements (Gem Rush, Gem Rush 3D, Vault Rush, Blackjack, Blackjack Boost, Dice Climb) are one line each.
+- Correction: my first line count of the `.tile-play` ENTER pill read 2 lines; its text is one line (22 px text box, 44 px tall because of 8 px padding), so no defect.
+
+## Queue for set 748 (start item 1 next)
+1. Vision 4 above: the gap between the hero heading and its paragraph at 320 px and at 1280 px (measure both margins with `getBoundingClientRect`). Check: the gaps differ by at most 4 px; record both.
+2. Vision 2 above: a visible focus outline on the Spin button of slots, when focused by Tab, contrasts with the background at 3:1 (outline colour from `getComputedStyle`).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 748.
+
+## Set 748 (2026-12-08)
+- Item 1 PASS: the hero heading (H1) to paragraph gap is 12 px at 320 px and at 1280 px (difference 0, limit 4).
+- Item 2 PASS: Tab reaches `.btn-spin` on slots; it matches `:focus-visible` and has a 3 px solid outline of rgb(248, 223, 156) against the background rgb(18, 10, 56), a ratio of 14.23 (limit 3).
+
+## Queue for set 749 (start item 1 next)
+1. Vision: the lobby filter buttons at 390 px: each has a tap target of at least 44 px tall (`getBoundingClientRect`). Check: all pass; record the smallest height.
+2. Vision: the lobby tile count at 1280 px is a multiple of the column count it shows (no lone tile on the last row; the audit's `widow` kind covers it, so record the read).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 749.
+
+## Set 749 (2026-12-08)
+- Item 1 PASS: at 390 px the five lobby filter buttons are at least 44 px tall (smallest 44).
+- Item 2, decided: at 1280 px the All games view (280 tiles) has 3 columns and leaves one tile alone on the last row (93 full rows plus 1). Decision: no grid change. The count depends on the filter, so no column count removes the lone tile in every view; four columns would make tiles narrower than the 250 px minimum; and the 3-column choice is recorded in `docs/lanes/ui.md`. Rejected: a fixed 4-column grid. Recorded, not a defect to fix.
+
+## Queue for set 750 (start item 1 next)
+1. Vision: the Slots filter view at 1280 px has no lone tile on its last row (the same count check as set 749 item 2, on the Slots filter). Record the count; the decision in set 749 stands.
+2. Vision: the lobby hero's `.muted` paragraph at 390 px has a line-height of at least 1.4 (read `getComputedStyle` and divide by font size).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 750.
