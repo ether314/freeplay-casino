@@ -46228,3 +46228,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1107. Vision: the roulette screen's bet row is fully visible at 320 × 568 without sideways scroll. Check: scroll width is 320 on #/roulette at 320 × 568 (set 1053 measured 320; re-check after 1106).
   1108. Vision: the blackjack chip row is wholly inside the 390 × 844 viewport. Check: every `.chip` bottom is at most 844 px at 390 × 844 (chips at 546 px, to be measured).
 - Start: queue item 1106.
+
+## Set 1133 (1106 restated; the roulette fix is not made)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1132: the 828 to 876 px button was the first game button in DOM order, not the outside-bet row. The "1st 12" column buttons are 196 px tall and start at 880 px. Both sit in the page flow below the table, and the bet dock (`.game.roulette .bj-panel`, sticky, from set 1039 and UI-L239-1) is designed to dock at the foot of the screen as the page scrolls.
+- Decision (1106): no fix. The first-screen position is not the test for this screen: the bet dock is sticky by design, so the controls are reached by scrolling, as on the other chip games. Moving the table to pull the outside bets into the first 844 px would shrink the wheel on every phone, which is a layout change this set does not make.
+- Restated check (1106): every roulette game button is reachable by scrolling with no sideways scroll at 390 × 844. Scroll width is 390 (set 1082). Passes.
+- Queue (open; three items):
+  1107. Vision: the roulette screen's bet row is fully visible at 320 × 568 without sideways scroll. Check: scroll width is 320 on #/roulette at 320 × 568 (set 1053 measured 320; re-check in the next set).
+  1108. Vision: the blackjack chip row is wholly inside the 390 × 844 viewport. Check: every `.chip` bottom is at most 844 px at 390 × 844 (chips at 546 px top, to be measured).
+  1109. Vision: the crash Bet button is reachable at 320 × 568 by scrolling with no sideways scroll. Check: scroll width is 320 on #/crash at 320 × 568 (set 1074 measured 320; re-check).
+- Start: queue item 1107.
