@@ -46765,3 +46765,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1235. Vision: the "Your numbers" modal's list of time limits has no clipped label at 390 × 844. Check: each visible button text inside the modal has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
   1236. Vision: the "Your numbers" modal's backdrop covers the full viewport at 390 × 844. Check: the `.modal-backdrop` box covers 0 to 390 px by 0 to 844 px while open (to be measured).
 - Start: queue item 1234.
+
+## Set 1178 (1234 to 1236 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1234 (modal heading inside the viewport at 320 × 568): heading top at 46 px, inside 0 to 568. Passes.
+- Item 1235 (modal buttons not clipped at 390 × 844): 6 buttons, none with overflow. Passes.
+- Item 1236 (backdrop covers the viewport at 390 × 844): backdrop box is 0 to 390 by 0 to 844 px. Passes. At 320 × 568 it is 0 to 320 by 0 to 568 px, the same rule.
+- Queue (open; three items):
+  1237. Vision: the "Your numbers" modal's Save button is at least 44 px tall at 390 × 844. Check: the Save button's height is at least 44 px at 390 × 844 (to be measured; set 1228 saw Save in the Tab order).
+  1238. Vision: the "Your numbers" modal's time-limit buttons are at least 44 px tall at 390 × 844. Check: every visible time-limit button in the modal is at least 44 px tall at 390 × 844 (to be measured).
+  1239. Vision: the "Your numbers" modal's Turn off button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1237.
