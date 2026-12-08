@@ -3168,4 +3168,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 976.
+## Set 976 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 296 routes, 0 closer than 10 px; `name-check.cjs` exit 0.
+- Item 2 PASS: `title-check.cjs` exit 0.
+- Item 3 PASS: `fold-check.cjs` exit 0: 296 routes, 0 folds.
+
+## Queue for set 977 (start item 1 next)
+1. Vision: `node tools/ui/contrast` via `audit.cjs contrast --report <scratchpad>/contrast8.txt` after the next merge (foreground, about four minutes). Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard8.txt` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 977.
