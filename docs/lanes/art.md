@@ -12923,3 +12923,26 @@ Start: queue 723 item 1.
 3. Vision: `tools/ui/audit.cjs --ids slotsboost --widths 390` (phone width, the boost route with the lightbar), three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 724 item 1.
+
+1 RESULT (2026-12-08, DONE; first run): `diamond-176` at 1440 by 900 at 1.5x, 176 px, 71.0 dB: the same reading as queue 707, stable.
+2 RESULT (2026-12-08, DONE; no change): the lightbar-448 box is drawn by `css/scene.css` in the phone band `(max-width: 600px) and (min-resolution: 1.25dppx) and (max-resolution: 1.34dppx)` (set on `.machine-gem-rush` as `--lightbar-set`, queue 424), applied to `.machine-gem-rush .reels::before`, a 9 CSS px strip at `100% 100%` across the reel width. At 540 by 640 at 1.3x the strip is 553 by 12 device px, so the copy is stretched 553 by 12 px from a 448 by 21 master: the cause of the 37.9 dB reading.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 725 (2026-12-08; written when queue 724 closed)
+
+1. Vision: the lightbar's width-split band (the unblock queue 676 named, not yet tried): measure the phone band's box widths first (at 360, 390 and 540 px wide at 1.25 and 1.3x, the device px the bar draws), then cut one lossless copy per width (a 356, a 390-class and the 553 cut of queue 676 item 1 kept for 540 and up) and test each at its own views with `machine-draws.cjs`. Adopt only if each view reads 42 or higher and no view drops below its current reading. Check: the readings and the copies' bytes in these notes; a css change only if all views pass, and it is cross-lane for the ui lane (log it in `docs/lanes/cross-lane.md`).
+2. Vision: the lightbar's current UNDER count, from `copies-list.py` after item 1: the table's UNDER rows, and whether the lightbar-448 row is one of them. Check: the count in these notes.
+3. Vision: the lobby's standing checks (queue 722 item 1 crown 41.5, queue 719 item 1 diamond 42.6): one run each after item 1 ships, to confirm neither moved. Check: two readings in these notes.
+
+Start: queue 725 item 1.
+
+1 RESULT (2026-12-08, DONE; the baseline, the current `lightbar-448` at 1.25 and 1.3x): viewport 360 by 640 at 1.25x: 321 by 11 px, 46.6 dB. 390 by 844 at 1.25x: 355 by 11 px, 45.8. 420 by 640 at 1.3x: 406 by 12 px, 43.4. 450 by 640 at 1.3x: 443 by 12 px, 41.8 (NEAR). 500 by 640 at 1.3x: 504 by 12 px, 39.2 (UNDER). 520 by 640 at 1.3x: 529 by 12 px, 38.5 (UNDER). 540 by 640 at 1.3x: 553 by 12 px, 37.9 (UNDER).
+So the 448 copy holds to about 440 device px (about a 425 to 435 px viewport at 1.3x) and fails above it. The 553 cut of queue 676 holds at 540 (61.6) but fails at 390 by 844 at 1.25x (41.1): a single cut cannot serve both, which the queue 676 note already said. The width split needs copies matched to the device widths: about 443 (for viewports near 450), about 504 (near 500), and 553 (540 and up), with 448 kept below about 425. Queue 726 builds them.
+
+## Queue 726 (2026-12-08; written when queue 725 closed)
+
+1. Vision: cut three lossless copies of `lightbar.png` at the device widths the viewports draw (443, 504 and 553 px, 12 px high; the 448 copy stays for the narrow band), and measure each at its own viewport: 450 by 640 at 1.3x (443 copy), 500 by 640 at 1.3x (504 copy), 540 by 640 at 1.3x (553 copy). Adopt a copy only if its view reads 42 or higher. Check: the three readings and the bytes in these notes.
+2. Vision: the css change (`css/scene.css`, the phone band at line 421, cross-lane for the ui lane): media queries on viewport width that pick each copy inside the 1.25 to 1.34 density band, written so no width is left without a copy. Check: `machine-draws.cjs` at each width in the band (360, 390, 420, 450, 500, 540, 600 at 1.3x) reads 42 or higher, logged in `docs/lanes/cross-lane.md`.
+3. Vision: the lightbar's table rows after item 2 (`copies-list.py`): the UNDER count drops, and the lightbar-448 row stays as recorded. Check: the count in these notes.
+
+Start: queue 726 item 1.

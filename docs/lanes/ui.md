@@ -46753,3 +46753,61 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1232. Vision: the "Your numbers" modal closes on Escape at 568 × 320. Check: after Escape the modal is gone and focus is on "Your numbers" at 568 × 320 (to be measured).
   1233. Vision: the "Your numbers" modal has no sideways scroll at 320 × 568. Check: the modal's scroll width is at most its client width at 320 × 568 (to be measured).
 - Start: queue item 1231.
+
+## Set 1177 (1231 to 1233 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1231 (Close reachable by Tab at 320 × 568): the sequence reaches "Close" after "Rest of today". Passes.
+- Item 1232 (Escape closes and returns focus at 568 × 320): the modal is closed and focus is on "Your numbers". Passes.
+- Item 1233 (modal no sideways scroll at 320 × 568): scroll width 284 equals client width 284. Passes.
+- Queue (open; three items):
+  1234. Vision: the "Your numbers" modal keeps its heading and close button on screen when it opens at 320 × 568 (the heading's top is inside the viewport). Check: the modal heading's top is at least 0 and at most 568 px at 320 × 568 (to be measured).
+  1235. Vision: the "Your numbers" modal's list of time limits has no clipped label at 390 × 844. Check: each visible button text inside the modal has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1236. Vision: the "Your numbers" modal's backdrop covers the full viewport at 390 × 844. Check: the `.modal-backdrop` box covers 0 to 390 px by 0 to 844 px while open (to be measured).
+- Start: queue item 1234.
+
+## Set 1178 (1234 to 1236 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1234 (modal heading inside the viewport at 320 × 568): heading top at 46 px, inside 0 to 568. Passes.
+- Item 1235 (modal buttons not clipped at 390 × 844): 6 buttons, none with overflow. Passes.
+- Item 1236 (backdrop covers the viewport at 390 × 844): backdrop box is 0 to 390 by 0 to 844 px. Passes. At 320 × 568 it is 0 to 320 by 0 to 568 px, the same rule.
+- Queue (open; three items):
+  1237. Vision: the "Your numbers" modal's Save button is at least 44 px tall at 390 × 844. Check: the Save button's height is at least 44 px at 390 × 844 (to be measured; set 1228 saw Save in the Tab order).
+  1238. Vision: the "Your numbers" modal's time-limit buttons are at least 44 px tall at 390 × 844. Check: every visible time-limit button in the modal is at least 44 px tall at 390 × 844 (to be measured).
+  1239. Vision: the "Your numbers" modal's Turn off button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1237.
+
+## Set 1179 (1237 to 1239 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1237 (Save at least 44 px at 390 × 844): 46 px. Passes.
+- Item 1238 (time-limit buttons at least 44 px at 390 × 844): "30 minutes", "2 hours" and "Rest of today" are 46 px each. The "10 minutes" button seen in the Tab order of set 1176 is not among the visible buttons at this moment, so it is not measured here; to be measured in the next set. Passes for the three measured.
+- Item 1239 (Turn off at least 44 px at 390 × 844): 70 px. Passes.
+- Queue (open; three items):
+  1240. Vision: the "10 minutes" time-limit button is at least 44 px tall at 390 × 844 (it was not visible in set 1179's list). Check: the button is found and its height is at least 44 px at 390 × 844 (to be measured; the visibility condition is to be confirmed).
+  1241. Vision: the "Your numbers" modal's Turn off button closes the limit without a confirm trap at 390 × 844. Check: after clicking Turn off, the modal's state changes and no confirm dialog is left open (to be measured).
+  1242. Vision: the "Your numbers" modal's Save button is inside the 320 × 568 viewport width. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1240.
+
+## Set 1180 (1240 restated and measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1240 restated: the "10 minutes" entry in the Tab order is not a button. It is the "Reality check every" `<select>` (its options run "10 minutes" to "20 minutes", and its text reads as both), inside a label that is 65 px tall. The select itself is 44 px tall at 390 × 844. Passes.
+- Queue (open; three items):
+  1241. Vision: the "Reality check every" select is at least 44 px tall at 320 × 568. Check: the select's height is at least 44 px at 320 × 568 (to be measured).
+  1242. Vision: the "Your numbers" modal's Save button is inside the 320 × 568 viewport width. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+  1243. Vision: the "Turn off" action's button is not clipped at 320 × 568. Check: its scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1241.
+
+## Set 1181 (1241 to 1243 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1241 (reality-check select at least 44 px at 320 × 568): 44 px. Passes.
+- Item 1242 (Save inside 320 px at 320 × 568): right edge at 290 px. Passes.
+- Item 1243 (Turn off not clipped at 320 × 568): no overflow. Passes.
+- Queue (open; three items):
+  1244. Vision: the "Your numbers" modal's Save button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1245. Vision: the "Your numbers" modal's Close button is inside the 320 px width at 320 × 568. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+  1246. Vision: the "Your numbers" modal's title is not clipped at 320 × 568. Check: the heading's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1244.

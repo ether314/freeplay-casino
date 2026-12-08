@@ -143,6 +143,7 @@ server.listen(0, '127.0.0.1', async () => {
     const haveShown = await page.locator('.pr-bind.have:not([hidden])').count();
     check(haveShown === 0 && missShown === 81 - Number((/(\d+) of 81/.exec(bt) || [])[1]), 'Missing only hides every found card: ' + missShown + ' shown');
     await page.getByRole('button', { name: 'Missing only' }).click();
+    check(await page.locator('.pr-bind:not(.have)[aria-label^="Not found yet, "]').count() === 81 - Number((/(\d+) of 81/.exec(bt) || [])[1]), 'each unfound Binder slot is labeled for a screen reader');
     await page.getByRole('button', { name: 'Most pulled', exact: true }).click();
     const sortOk = await page.evaluate(() => { const cs = [...document.querySelectorAll('.pr-bind')]; const n = (c) => Number((c.querySelector('i') || {}).textContent?.slice(1)) || (c.classList.contains('have') ? 1 : 0); const first = cs.find((c) => c.style.order === '0'); return !!first && cs.every((c) => n(first) >= n(c)); });
     check(sortOk, 'Most pulled puts a most-pulled card first');
@@ -273,6 +274,33 @@ server.listen(0, '127.0.0.1', async () => {
     await bp.getByRole('button', { name: 'Binder' }).click();
     check(berrors.length === 0 && await bp.locator('.pr-binder').count() === 1, 'with storage blocked the pack plays and the Binder opens' + (berrors.length ? ': ' + berrors[0] : ''));
     await bc.close();
+    // a card you already own says how many you now have (all 81 seeded once, so every pull is a repeat)
+    const rc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await rc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 81 }, (_, i) => [i, 1])))));
+    const rp = await rc.newPage();
+    await rp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await rp.waitForSelector('.pr-pack');
+    await rp.locator('.pr-pack').click();
+    await rp.waitForSelector('.pr-card', { timeout: 5000 });
+    await rp.locator('.pr-card').click();
+    await rp.waitForSelector('.pr-card .pr-dupe', { timeout: 5000 });
+    check(/^×2 owned$/.test(await rp.locator('.pr-card .pr-dupe').innerText()) && await rp.locator('.pr-card .pr-new:not(.pr-dupe)').count() === 0, 'a repeat card shows "×2 owned" and no NEW tag');
+    await rc.close();
+
+    // desktop width: a revealed pack keeps the page inside the window and the main button in view
+    const wc = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const wp = await wc.newPage();
+    await wp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await wp.waitForSelector('.pr-pack');
+    await wp.locator('.pr-pack').click();
+    await wp.waitForSelector('.pr-card', { timeout: 5000 });
+    await wp.getByRole('button', { name: 'Reveal all' }).click();
+    await wp.waitForFunction(() => /Rip another/.test(document.querySelector('.pr-actions .btn-primary').textContent), null, { timeout: 8000 });
+    await wp.waitForTimeout(600);
+    await wp.screenshot({ path: path.join(outDir, 'packrip-done-1280.png') });
+    const wide = await wp.evaluate(() => { const r = document.querySelector('.pr-actions .btn-primary').getBoundingClientRect(); return { sideways: document.documentElement.scrollWidth > window.innerWidth, inView: r.bottom <= window.innerHeight && r.top >= 0 }; });
+    check(!wide.sideways && wide.inView, 'at 1280 px a revealed pack has no sideways scroll and Rip another is in view');
+    await wc.close();
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
     console.log('screenshots: ' + outDir);
     ok = true;

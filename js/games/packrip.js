@@ -272,6 +272,7 @@ export function mount(root, ctx) {
     writeBinder(binder);
     const face = faceCard(card, fresh ? 'is-new' : '');
     if (fresh) face.append(h('span', { class: 'pr-new', text: 'NEW' }));
+    else face.append(h('span', { class: 'pr-new pr-dupe', text: `×${binder[card.creature.id]} owned` }));
     el.querySelector('.pr-flip').append(face);
     el.classList.remove('charging');
     el.classList.add('flipped');
@@ -426,7 +427,7 @@ export function mount(root, ctx) {
     const most = CREATURES.filter((c) => binder[c.id]).sort((x, y) => binder[y.id] - binder[x.id] || x.id - y.id)[0];
     const cells = CREATURES.map((c) => {
       const n = binder[c.id] || 0;
-      const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet' }, svgBox(c), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
+      const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet', ...(n ? {} : { role: 'img', 'aria-label': `Not found yet, ${RARITIES[c.rarity].name}` }) }, svgBox(c), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
       if (n) {
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
