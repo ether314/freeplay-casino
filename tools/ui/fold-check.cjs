@@ -3,7 +3,9 @@
 //      the fold: its bottom edge at or above 844 px. Each route whose button is lower is printed as FOLD.
 //   2. The gap from whatever sits directly above the first stage (a picture, reel, board or table) to the top
 //      of the stage must be 8 to 24 px: the game header, or a pick row. Each route outside that band is printed as GAP.
-// Usage: node tools/ui/fold-check.cjs [--gap-min 8] [--gap-max 24]
+// Usage: node tools/ui/fold-check.cjs [--gap-min 8] [--gap-max 24] [--clearance 8]
+// --clearance N (set 724, 2026-12-08): also prints CLEAR for each route whose action button ends within N px of the fold, so a
+// button that is on screen but touches the bottom edge (no room for the phone's own browser bar) is listed. Off unless given.
 // Exits 1 when any route is printed. A route with no action button or no stage is counted as skipped.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -11,6 +13,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : dflt);
+const CLEARANCE = arg('--clearance', 0);
 const GAP_MIN = arg('--gap-min', 8), GAP_MAX = arg('--gap-max', 24), FOLD = arg('--height', 844), WIDTH = arg('--width', 390);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => {
@@ -77,17 +80,18 @@ const MEASURE = `(() => {
   srv.close();
 
   rows.sort((x, y) => (x.id < y.id ? -1 : 1));
-  let folds = 0, gaps = 0, withButton = 0, withGap = 0;
+  let folds = 0, gaps = 0, clear = 0, withButton = 0, withGap = 0;
   for (const { id, r } of rows) {
     if (r.button) {
       withButton++;
       if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
+      else if (CLEARANCE && FOLD - r.button.bottom < CLEARANCE) { clear++; console.log(`CLEAR ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px, ${FOLD - r.button.bottom} px to the fold (minimum ${CLEARANCE})`); }
     }
     if (r.gap !== null) {
       withGap++;
       if (r.gap < GAP_MIN || r.gap > GAP_MAX) { gaps++; console.log(`GAP  ${id.padEnd(20)} ${r.above} to stage ${r.gap} px (band ${GAP_MIN} to ${GAP_MAX})`); }
     }
   }
-  console.log(`routes ${ids.length}; action buttons measured ${withButton}; folds ${folds}; stages measured ${withGap}; gaps above the stage outside the band ${gaps}`);
-  process.exit(folds || gaps ? 1 : 0);
+  console.log(`routes ${ids.length}; action buttons measured ${withButton}; folds ${folds}; stages measured ${withGap}; gaps above the stage outside the band ${gaps}${CLEARANCE ? `; buttons closer than ${CLEARANCE} px to the fold ${clear}` : ''}`);
+  process.exit(folds || gaps || clear ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });

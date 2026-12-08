@@ -155,7 +155,7 @@ html { scroll-padding-top: 140px; }
 
 @media (min-width: 561px) { body .hero-eyebrow { font-size: 12px; } }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
-.hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; }
+.hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
 .hero-gems { position: absolute; right: 18px; top: 10px; bottom: 10px; width: 46%; z-index: 1; pointer-events: none; }
 .hero-gems .sym { position: absolute; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(255, 226, 138, 0.35)); animation: float 5s ease-in-out infinite; }
 .hero-gems .g1 { width: 150px; right: 150px; top: 16px; }
@@ -165,7 +165,7 @@ html { scroll-padding-top: 140px; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .claim { padding: 22px; border-radius: 22px; border: 1px solid rgba(218, 178, 98, 0.6); background: linear-gradient(180deg, rgba(227, 180, 94, 0.12), rgba(227, 180, 94, 0.02)), rgba(14, 8, 10, 0.8); display: flex; flex-direction: column; gap: 8px; justify-content: center; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(247, 201, 72, 0.08); }
-.claim p { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; line-height: 1.35; color: #f1e7d6; text-wrap: pretty; }
+.claim p { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: #f1e7d6; text-wrap: pretty; }
 .featured { margin-top: auto; display: grid; gap: 3px; padding-top: 14px; border-top: 1px solid rgba(247, 201, 72, 0.25); color: var(--text); text-decoration: none; }
 .featured .label { color: var(--gold2); font-family: var(--display); font-weight: 600; letter-spacing: 0.2em; }
 .featured-name { font-family: var(--display); font-size: 22px; color: var(--gold2); letter-spacing: 0.02em; }
@@ -221,7 +221,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 }
 
 @media (max-width: 359px) { .tile-title { font-size: 0.9375rem; } }
-.tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 0.875rem; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
+.tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 0.875rem; line-height: 1.5; min-height: 2.8em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
 
@@ -761,6 +761,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .pg-card .btn { text-wrap: balance; }
 
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
+/* UI-set-718-3: in the two-column progress card the two buttons were 357 and 400 px wide; on the wide layout each fills its column (less its 10 px margin), so both match */
+@media (min-width: 769px) { .pg-card a.pg-open { width: calc(100% - 10px); } }
 
 .lobby > .section-head { margin-top: 24px; }
 
@@ -773,6 +775,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 .win-lines { text-wrap: balance; }
+/* UI-set-718-1: on a phone the "Match 3 or more" banner sat about 3 px under the reel frame's bottom beads; 22 px keeps it clear of them */
+@media (max-width: 480px) { .game.slots .win-lines { margin-top: 22px; } }
 
 body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
 
@@ -1082,6 +1086,27 @@ body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
 
 @media (max-width: 420px) { .game.blackjack .bj-panel > .bet-line { flex-wrap: nowrap; gap: 8px; } .game.blackjack .bj-panel > .bet-line > .btn.big { padding: 12px 10px; font-size: 18px; } }
 
+/* UI-set-721-1: on a 321 to 420 px phone the wheel's bet row had 3 to 4 px between the small buttons; the line wraps so Spin takes its own full-width row, and the tools get 8 px between them. At 320 px the dock is narrow and the UI-W401-1 rule still applies. */
+@media (min-width: 321px) and (max-width: 420px) { body .game.wheel-game .bet-line { flex-wrap: wrap; } body .game.wheel-game .dice-bet-tools { gap: 8px; } body .game.wheel-game .bet-line > .btn-primary { flex: 1 0 100%; } }
+/* UI-set-721-2: at 390 px the Banker bet tile's text runs to three lines, which centred it 4 px higher than the Player and Tie titles; the tile content now starts at the top, so the three titles share one line. */
+@media (max-width: 560px) { body .game.baccarat .bac-zone { align-content: start; } }
+/* UI-set-722-1: baccarat's bet tools sat 4 px apart at 390 px (css/baccarat.css:56 sets 4 px at this width); the family's standard is 6 px (about 240 routes measured), so baccarat matches it. */
+@media (max-width: 420px) { body .game.baccarat .dice-bet-tools { gap: 6px; } body .game.baccarat .bet-line { gap: 4px; } }
+/* UI-set-723-1: on desktop the keno chip row sat on the bottom payout row (0 px apart); a 10 px top margin separates them. Phone widths are unchanged. */
+@media (min-width: 901px) { body .game.keno .chips { margin-top: 10px; } }
+/* UI-set-724-1: the set 720 full-width Roll row pushed Roll to 885 px, below the 844 px fold, at 390 by 844 (fold-check). Roll stays on the bet row again; the tools keep the 4 px gap from css/dice.css. Rejected: the 8 px gap, which wraps Roll out of the row. */
+@media (max-width: 420px) { body .game.dice .bet-line > .btn-primary { flex: 1 0 auto; } }
+/* UI-set-724-2: at 375 px and below the BET label takes the width that Roll (dice) or Deal (baccarat) needs to stay on the bet row; both sat 45 to 50 px below the 844 px fold at 360 px. The label stays in the page for screen readers (visually hidden). At 390 px it is shown. */
+@media (max-width: 375px) { body .game.dice .bet-line > .label, body .game.diceduel .bet-line > .label, body .game.baccarat .bet-line > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* UI-set-724-3: Dice Duel's Roll wrapped below the 844 px fold at 360 and 375 px (857 px): its tools are 172 px wide. At 375 px and below the tools take 4 px between items with 6 px padding, and Roll keeps 8 px padding, so Roll stays on the bet row (801 px at 360 and 375). At 320 px it still wraps (853 px), recorded as the limit. */
+@media (max-width: 375px) { body .game.diceduel .dice-bet-tools { gap: 4px; } body .game.diceduel .dice-bet-tools .btn { padding-left: 6px; padding-right: 6px; } body .game.diceduel .bet-line > .btn-primary { padding-left: 8px; padding-right: 8px; min-width: 0; } body .game.diceduel .bet-amount { font-size: 16px; } }
+/* UI-set-725-1: six dice-family routes (Dice Climb, Repeat Roll and its boost, Sum to Ten and its boost, Two Dice Boost) put Roll 45 to 80 px below the 844 px fold at 360 px: the tools are 172 px wide, the same wrap as Dice Duel (set 724). At 375 px and below the BET label is visually hidden, the tools take 4 px between items with 6 px padding, Roll keeps 8 px padding and the amount is 16 px, so Roll stays on the bet row. 390 px is unchanged. */
+@media (max-width: 375px) { body .game.diceclimb .bet-line > .label, body .game.repeatroll .bet-line > .label, body .game.repeatrollboost .bet-line > .label, body .game.sumtoten .bet-line > .label, body .game.sumtotenboost .bet-line > .label, body .game.twodice .bet-line > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } body .game.diceclimb .dice-bet-tools, body .game.repeatroll .dice-bet-tools, body .game.repeatrollboost .dice-bet-tools, body .game.sumtoten .dice-bet-tools, body .game.sumtotenboost .dice-bet-tools, body .game.twodice .dice-bet-tools { gap: 4px; } body .game.diceclimb .dice-bet-tools .btn, body .game.repeatroll .dice-bet-tools .btn, body .game.repeatrollboost .dice-bet-tools .btn, body .game.sumtoten .dice-bet-tools .btn, body .game.sumtotenboost .dice-bet-tools .btn, body .game.twodice .dice-bet-tools .btn { padding-left: 6px; padding-right: 6px; } body .game.diceclimb .bet-line > .btn-primary, body .game.repeatroll .bet-line > .btn-primary, body .game.repeatrollboost .bet-line > .btn-primary, body .game.sumtoten .bet-line > .btn-primary, body .game.sumtotenboost .bet-line > .btn-primary, body .game.twodice .bet-line > .btn-primary { padding-left: 8px; padding-right: 8px; min-width: 0; } body .game.diceclimb .bet-amount, body .game.repeatroll .bet-amount, body .game.repeatrollboost .bet-amount, body .game.sumtoten .bet-amount, body .game.sumtotenboost .bet-amount, body .game.twodice .bet-amount { font-size: 16px; } }
+/* UI-set-725-2: Repeat Roll's six pick buttons are 164 px wide, so at 360 px (328 px of row) and 375 px they stack one or two a row and the pick grid is 316 px tall. At 375 px and below the pick buttons are half the row less the gap, so they sit two a row in three rows. 390 px is unchanged. */
+@media (max-width: 375px) { body .game.repeatroll .rr-picks > * { flex: 0 0 calc(50% - 4px); width: calc(50% - 4px); min-width: 0; text-wrap: balance; } }
+/* UI-set-727-1: at 320 px the bet row of the boost dice and coin-flip screens (the BET label, the amount, the tools at 172 px and a 116 px Roll) wrapped, and the Roll or Flip sat 845 to 868 px, below the 844 px fold. At 340 px and below, any bet row that holds the tools takes the set 724 narrow treatment: the BET label is visually hidden (still read by screen readers), the tools take 4 px between items with 6 px padding, the action button keeps 8 px padding and the amount is 16 px. 360 px and wider are unchanged. */
+@media (max-width: 340px) { body .game .bet-line:has(> .dice-bet-tools) > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } body .game .bet-line:has(> .dice-bet-tools) > .dice-bet-tools { gap: 4px; } body .game .bet-line:has(> .dice-bet-tools) > .dice-bet-tools .btn { padding-left: 6px; padding-right: 6px; } body .game .bet-line:has(> .dice-bet-tools) > .btn-primary { padding-left: 8px; padding-right: 8px; min-width: 0; } body .game .bet-line:has(> .dice-bet-tools) > .bet-amount { font-size: 16px; } }
+@media (max-width: 340px) { body .game.dice .bet-line { gap: 4px; } body .game.dice .dice-bet-tools .btn { padding-left: 6px; padding-right: 6px; } }
 @media (max-width: 340px) { .game.mines .chips .chip { width: 44px; height: 44px; font-size: 12px; } .game.mines .bet-line { gap: 6px; } .game.mines .dice-bet-tools { gap: 4px; } .game.mines .dice-bet-tools .btn { padding: 8px 6px; } .game.mines .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }
 
 @media (max-width: 380px) and (max-height: 900px) { body .game.dice .dice-felt { padding-top: 8px; gap: 8px; } body .game.dice .dice-slider { padding: 6px 10px; gap: 4px; } body .game.dice .dice-mode { padding-top: 6px; padding-bottom: 6px; } body .game.dice .dice-stat { padding: 4px 4px; } body .game.dice .chip { width: 44px; height: 44px; font-size: 12px; } body .game.dice .btn.big { padding-top: 10px; padding-bottom: 10px; } body .game.dice .dice-screen { gap: 4px; } body .game.dice .dice-roll { padding-top: 4px; padding-bottom: 4px; } }
@@ -1194,7 +1219,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 /* UI-W429-14: the threshold is 760 px tall now (was 600): at 360 by 640 the dock still covered the result line (wheel, overlap check) */
 @media (max-width: 560px) and (max-height: 760px) { .game.wheel-game .dice-message { order: -1; } }
 /* UI-W208-1: the lobby hero was 452 px tall at 390 by 700 (65% of the screen), so the games sat 1241 px down. On phones up to 560 px wide and 760 px tall the card's padding, title and italic line are a step tighter. The hero keeps its art and its text. */
-@media (max-width: 560px) and (max-height: 760px) { .hero-card { padding: 16px 18px; } .hero h1 { font-size: 28px; margin-bottom: 8px; } .hero p { font-size: 17px; line-height: 1.35; } }
+@media (max-width: 560px) and (max-height: 760px) { .hero-card { padding: 16px 18px; } .hero h1 { font-size: 28px; margin-bottom: 8px; } .hero p { font-size: 17px; line-height: 1.5; } }
 /* UI-W208-5: the "Jump to the games" button shows only on short phones (up to 560 px wide, 760 px tall), where the games sit far below the hero. */
 .jump-floor { display: none; }
 /* UI-W422-1: at 390 by 844 no game tile starts above the fold (the first tile is at 1457 px, the hero ends at 591), so the jump button also shows on phones up to 900 px tall. */

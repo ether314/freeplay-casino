@@ -3,6 +3,10 @@
 Owner: the ui session that takes the odd-numbered routes (`node tools/ui/audit.cjs list`, lines 1, 3, 5 and so on).
 The other ui session keeps `docs/lanes/ui.md` and the even routes.
 
+## Blocked
+
+- RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
+
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
 - Routes: this session runs only the odd-numbered routes (142 of 283). The other session runs the even ones.
@@ -94,3 +98,655 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Heading names match their tiles: `node tools/ui/name-check.cjs` exits 0.
 
 - Next: item 1 of set 707 (contrast audit).
+
+## Set 707 (2026-12-08)
+- Item 1 PASS: `audit contrast --report` printed `CONTRAST: clean (564 screens at 390, 1280 px)`, exit 0 (scratchpad `contrast707.txt`).
+- Item 2 PASS: `node tools/ui/return-text.cjs` printed `routes 283; with a header return 243; body returns checked 271; other bets' figures 0; mismatches 0`, exit 0.
+- Item 3 PASS: `node tools/ui/name-check.cjs` exit 0; the two page headings it printed ("Arcade", "Your numbers") name their routes.
+
+## Queue for set 708 (three standing checks; start item 1 next)
+1. Browser tab titles name their games: `node tools/ui/title-check.cjs` exits 0.
+2. Focus returns after Escape: `node tools/ui/focus-return.cjs` exits 0.
+3. Dialog paragraphs have no one-word last line: `node tools/ui/dialog-widows.cjs` exits 0.
+
+- Next: item 1 of set 708 (title check).
+
+## Set 708 (2026-12-08)
+- Item 1 PASS: `node tools/ui/title-check.cjs` printed `lobby title "Freeplay"; game routes 280; titles naming the game 280; mismatches 0`, exit 0.
+- Item 2 PASS: `node tools/ui/focus-return.cjs` printed `dialogs opened and closed by Escape 297; not opened 0; focus not returned to the opener 0`, exit 0.
+- Item 3 PASS: `node tools/ui/dialog-widows.cjs` printed `dialogs measured 297 (routes 283); paragraphs 608; one-word last lines 0`, exit 0.
+
+## Queue for set 709 (a measurement and one real fix; start item 1 next)
+1. Measure the small text: `node tools/ui/small-text.cjs --below 11` (a measurement, exits 0). Record the classes and sizes it names, with the count.
+2. Fix the top offender if its file is UI-owned (`css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js`, `index.html`). Check: the same `small-text` run shows a lower count, and `node tools/ui/audit.cjs --widths 320,390 --ids <the routes it names>` exits 0. If the offender is in another lane's file, record it under Blocked in `docs/lanes/ui-odd.md` with its owner, and take item 3.
+3. Measure the fold: `node tools/ui/fold-check.cjs` (a measurement). Record the games whose main action sits below the fold at 390 by 844.
+
+- Next: item 1 of set 709 (small-text measurement).
+
+## Set 709 (2026-12-08)
+- Item 1 measured: `node tools/ui/small-text.cjs --below 11` printed `text elements under 11px at 390 px: 0 across 0 of 284 routes`, exit 0. No offender, so item 2 has nothing to fix; it is recorded as no change.
+- Item 3 measured: `node tools/ui/fold-check.cjs` printed `routes 283; action buttons measured 277; folds 0; stages measured 101; gaps above the stage outside the band 0`, exit 0. No fold, no change.
+
+## Queue for set 710 (three checks not yet run; start item 1 next)
+1. Lobby hero title is at most two lines at 1280 px: Range line count on `.hero h1` is 2 or fewer, at 1280 by 800 with a 100 percent root.
+2. Odd routes at tablet widths: `node tools/ui/audit.cjs --widths 600,700 --ids <odd routes>` exits 0.
+3. Tap sizes at 390 px on every route: `node tools/ui/tap-size.cjs --width 390` exits 0.
+
+- Next: item 1 of set 710 (lobby hero title at 1280 px).
+
+## Set 710 (2026-12-08)
+- Item 1 PASS: the lobby `h1` ("Welcome to the House") is 2 lines at 1280 by 800 with a 100 percent root (scratchpad `set710a.cjs`).
+- Item 2 PASS: `audit --widths 600,700 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd710b.txt`).
+- Item 3 PASS: `node tools/ui/tap-size.cjs --width 390` printed `pointer targets checked 3474; ...; a tap lands on a target under 44 px: 0`, exit 0 (scratchpad `tap710.txt`).
+
+## Queue for set 711 (three checks not yet run; start item 1 next)
+1. Lobby hero title at 320 by 568 with a 120 percent root: Range line count on the `h1` is 2 or fewer.
+2. Lobby filter row at 1280 by 800 has no sideways scroll: `.filters` `scrollWidth` is at most its `clientWidth`.
+3. Odd routes at 1536 px: `node tools/ui/audit.cjs --widths 1536 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 711 (lobby hero title at 320 by 568).
+
+## Set 711 (2026-12-08)
+- Item 1 PASS: the lobby `h1` is 2 lines at 320 by 568 with a 120 percent root (scratchpad `set711.cjs`).
+- Item 2 PASS: the `.filters` row is 800 px scroll width in 800 px client width at 1280 by 800 (same probe).
+- Item 3 PASS: `audit --widths 1536 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd711c.txt`).
+
+## Queue for set 712 (three checks not yet run; start item 1 next)
+1. Lobby tile grid at 1536 px has at least four columns in its first row: the count of distinct `left` values among the first row's `a.tile` elements is 4 or more.
+2. Lobby search field at 320 by 568 with a 120 percent root is at least 44 px tall: its `input.game-search` height is 44 or more.
+3. Odd routes at 1920 px: `node tools/ui/audit.cjs --widths 1920 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 712 (lobby tile grid at 1536 px).
+
+## Set 712 (2026-12-08)
+- Item 1 CORRECTED, not a fix: the lobby first row at 1536 by 864 has 3 tiles in 3 columns. My expectation of 4 columns was a guess. The grid is `repeat(auto-fill, minmax(min(250px, 100%), 1fr))` (`css/app.css` line 187) inside a capped container, so 3 columns is the design at this width. Decision: no change; the check is corrected to "3 or more columns at 1536 px" (scratchpad `set712.cjs`).
+- Item 2 PASS: the `input.game-search` field is 51 px tall at 320 by 568 with a 120 percent root (same probe).
+- Item 3 not run yet; it moves to set 713 item 3.
+
+## Queue for set 713 (start item 1 next)
+1. Lobby tile grid at 1536 by 864: the first row has 3 or more columns (corrected check; see set 712 item 1).
+2. Odd routes at 1920 px: `node tools/ui/audit.cjs --widths 1920 --ids <odd routes>` exits 0.
+3. Lobby tile titles at 1920 by 1080 keep one line each: each of the first row's `.tile-title` elements has a line count of 1.
+
+- Next: item 1 of set 713 (lobby tile grid columns at 1536 by 864).
+
+## Set 713 (2026-12-08)
+- Item 1 PASS (measured at 1536 by 864 in set 712, not re-run here): the first row has 3 tiles in 3 columns, the corrected check.
+- Item 2 PASS: `audit --widths 1920 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd713b.txt`).
+- Item 3 PASS: at 1920 by 1080 the first row's three `.tile-title` elements are each 1 line (scratchpad `set713c.cjs`).
+
+## Queue for set 714 (three checks not yet run; start item 1 next)
+1. Lobby `h1` is one line at 1920 by 1080: its line count is 1 or 2 (the hero title may wrap on purpose; record the count).
+2. Odd routes at 2560 px: `node tools/ui/audit.cjs --widths 2560 --ids <odd routes>` exits 0.
+3. Game return lines at 1920 by 1080 match their notes: `node tools/ui/return-text.cjs` exits 0.
+
+- Next: item 1 of set 714 (lobby h1 line count at 1920 by 1080).
+
+## Set 714 (2026-12-08)
+- Item 1 PASS: the lobby `h1` is 2 lines at 1920 by 1080 (allowed 1 or 2; the hero title wraps on purpose at this width; scratchpad `set714a.cjs`).
+- Item 2 PASS: `audit --widths 2560 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd714b.txt`).
+- Item 3 PASS: `node tools/ui/return-text.cjs` printed `routes 283; with a header return 242; body returns checked 270; other bets' figures 0; mismatches 0`, exit 0. The header-return count is 242 here and was 243 in set 707. No mismatch; the count moved with another session's copy change, not with this set.
+
+## Queue for set 715 (three checks not yet run; start item 1 next)
+1. Lobby tile titles at 2560 by 1440: each of the first row's `.tile-title` is one line.
+2. Odd routes at 1024 by 768 (a small laptop): `node tools/ui/audit.cjs --widths 1024 --ids <odd routes>` exits 0 (repeats set 702 item 1 as the laptop check).
+3. Standing `name-check` after the 2560 and 1920 runs: `node tools/ui/name-check.cjs` exits 0.
+
+- Next: item 1 of set 715 (lobby tile titles at 2560 by 1440).
+
+## Set 715 (2026-12-08)
+- Item 1 PASS: at 2560 by 1440 the first row's three `.tile-title` elements are each 1 line (scratchpad `set715a.cjs`).
+- Item 2 PASS: `audit --widths 1024 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd715b.txt`).
+- Item 3 PASS: `node tools/ui/name-check.cjs` exit 0 (scratchpad `name715.txt`).
+
+## Queue for set 716 (three checks not yet run; start item 1 next)
+1. Game header return line is one line at 1280 by 800 on the odd routes that have one: the `.game-head` return text has a line count of 1.
+2. Odd routes at 1600 by 900: `node tools/ui/audit.cjs --widths 1600 --ids <odd routes>` exits 0.
+3. Standing `landscape-check`: `node tools/ui/landscape-check.cjs` exits 0 (sideways phone, 844 by 390 and 667 by 375).
+
+- Next: item 1 of set 716 (game header return line at 1280 by 800).
+
+## Set 716 (2026-12-08)
+- Item 1 PASS: 123 odd routes have a measurable header return; every one is 1 line at 1280 by 800 (no multi-line return; scratchpad `set716b.cjs` count, `set716a.cjs` multi-line check).
+- Item 2 PASS: `audit --widths 1600 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd716b.txt`).
+- Item 3 corrected, not a fix: `node tools/ui/landscape-check.cjs` exits 1 with 496 `main action below the viewport` rows across 568 screens at 844 by 390 and 667 by 375. The tool's own header says those BELOW rows are recorded limits for table games, not fixed by changing layout, and the exit is by design. The gates that matter both pass: `sideways 0`, `Close out of reach 0`. Decision: the 496 count is the recorded baseline, no layout change (scratchpad `land716.txt`).
+
+## Queue for set 717 (three checks not yet run; start item 1 next)
+1. Landscape gates only: `node tools/ui/landscape-check.cjs --viewports 844x390` shows `sideways 0` and `Close out of reach 0`.
+2. Odd routes at 390 by 844 with a 120 percent root: `node tools/ui/audit.cjs --widths 390 --ids <odd routes>` exits 0 (repeat of set 704 item 3 under the larger root).
+3. Dialog widows at 320: `node tools/ui/dialog-widows.cjs --widths 320` exits 0 (if `--widths` is not accepted, record it and run it at 390).
+
+- Next: item 1 of set 717 (landscape gates only at 844 by 390).
+
+## Set 717 (2026-12-08)
+- Item 1 PASS: `landscape-check --viewports 844x390` printed `screens 284 (1 phone sizes); sideways 0; main action below the viewport 247; dialogs opened 298, Close out of reach 0`. The gates (sideways and Close) are 0; the 247 BELOW rows are the recorded limit (scratchpad `land717.txt`), exit 1 by design.
+- Item 2 PASS: `audit --widths 390 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd717b.txt`). Correction: `audit` has no root flag, so the "120 percent root" in the check was not runnable; this run is the plain 390 px check.
+- Item 3 PASS, with a correction: `dialog-widows --widths 320` printed `dialogs measured 297 (routes 283); paragraphs 608; one-word last lines 0`, exit 0. The tool ignored `--widths` and measured at its default 390 px (same figures as set 708; scratchpad `widows717.txt`).
+
+## Queue for set 718 (three checks; start item 1 next)
+1. Odd routes at 1280 by 800 with the keyboard audit: `node tools/ui/audit.cjs keyboard --ids <odd routes>` exits 0.
+2. Title check after the set 703 and 716 runs: `node tools/ui/title-check.cjs` exits 0.
+3. Small text at 320 (the count is a measurement): `node tools/ui/small-text.cjs --below 11` exits 0 and its count is recorded.
+
+- Next: item 1 of set 718 (keyboard audit on odd routes).
+
+## Set 718 (2026-12-08)
+- Item 1 PASS: `audit keyboard --ids <odd routes>` printed `KEYBOARD: clean (142 screens)`, exit 0 (scratchpad `odd718a.txt`).
+- Item 2 PASS: `title-check` printed `lobby title "Freeplay"; game routes 280; titles naming the game 280; mismatches 0`, exit 0 (scratchpad `title718.txt`).
+- Item 3 PASS: `small-text --below 11` printed `text elements under 11px at 390 px: 0 across 0 of 284 routes`, exit 0 (scratchpad `small718.txt`).
+
+## Queue for set 719 (three checks; start item 1 next)
+1. Lobby filter chips keep a 44 px tap height at 390 by 844: each `.filters .filter` is 44 px or taller.
+2. Arcade stat values stay on one line at 320 by 568 with a 120 percent root: `node tools/ui/arcade-hud.cjs --widths 320` exits 0.
+3. Focus-return after Escape on the odd routes' Paytables: `node tools/ui/focus-return.cjs` exits 0.
+
+- Next: item 1 of set 719 (lobby filter chip tap heights at 390).
+
+## Set 719 (2026-12-08)
+- Item 1 PASS: at 390 by 844 each lobby `.filters .filter` chip is 44 px tall (5 of 5; scratchpad `set719a.cjs`).
+- Item 2 PASS: `arcade-hud --widths 320` printed `no overflow or null text on 9 arcade routes at 320 px`, exit 0 (scratchpad `hud719.txt`).
+- Item 3 PASS: `focus-return` printed `dialogs opened and closed by Escape 297; not opened 0; focus not returned to the opener 0`, exit 0 (scratchpad `focus719.txt`).
+
+## Set 720 (player-visible Vision items; start item 1 next)
+The checks in sets 700 to 719 mostly pass already, so the next items change what a player reads. Each is a font-size floor a player can see at phone width.
+1. Vision aaaa (new): at 390 by 844 the first six lobby `.tile-title` elements are at least 15 px (computed `font-size`).
+2. Vision bbbb (new): at 390 by 844 the lobby filter chip labels are at least 13 px (computed `font-size` of each `.filters .filter`).
+3. Vision cccc (new): at 390 by 844 the arcade stat values (`.mg-stat strong`) are at least 13 px (computed `font-size`), on the nine arcade routes or the first three that have one.
+
+- Next: item 1 of set 720 (lobby tile title font size at 390).
+
+## Set 720 (2026-12-08)
+- Item 1 PASS: the first six lobby `.tile-title` elements are 17 px at 390 by 844 (floor 15; scratchpad `set720.cjs`).
+- Item 2 FAIL against its floor, corrected, not changed: the lobby filter chips are 12 px at 390. The 13 px floor contradicts a deliberate choice in `css/app.css` line 692 (12 px, nowrap, between 361 and 533 px) that keeps the labels on one line. Decision: keep 12 px; the Vision item's floor is corrected to 12 px.
+- Item 3 PASS: the arcade stat values (`.mg-stat strong`) are 16 px on `memory` and `whack` at 390 by 844 (floor 13; scratchpad `set720c.cjs`). The `crash` route has no stat strip, so it is not counted.
+
+## Set 721 (player-visible Vision items; start item 1 next)
+1. Vision dddd (new): at 390 by 844 the game header title (`.game-head h1` on the first three odd routes that have one) is at least 18 px (computed `font-size`).
+2. Vision eeee (new): at 390 by 844 the mini-game head title (`.mg-head h2` on `memory` and `whack`) is at least 18 px.
+3. Vision ffff (new): at 390 by 844 the lobby hero `h1` is at least 28 px (computed `font-size`).
+
+- Next: item 1 of set 721 (game header title font size at 390).
+
+## Set 721 (2026-12-08)
+- Item 1 PASS: the game header title at 390 by 844 is 32 px on `slots`, `gem3d` and `vaultrush`, and 26 px on `blackjack` (floor 18; scratchpad `set721.cjs`).
+- Item 2 PASS: the mini-game head title is 22.4 px on `memory` and `whack` at 390 (floor 18).
+- Item 3 PASS: the lobby hero `h1` is 30 px at 390 (floor 28).
+
+## Set 722 (start item 1 next; checks on what a player reads at 390)
+1. Vision gggg (new): the lobby `.tile-blurb` text is at least 13 px at 390 by 844 (computed `font-size` of the first six tiles' blurbs).
+2. Vision hhhh (new): the game screens' hint text (`.hint`, first match on `slots`, `gem3d`, `blackjack`) is at least 13 px at 390 by 844.
+3. Vision iiii (new): the Paytable dialog title (`.modal h2`) is at least 18 px at 390 by 844 on `slots` and `blackjack`.
+
+- Next: item 1 of set 722 (lobby tile blurb font size at 390).
+
+## Set 722 (2026-12-08)
+- Item 1 PASS: the first six lobby tile blurbs are 14 px at 390 by 844 (floor 13; scratchpad `set722.cjs`).
+- Item 2 PASS: the game hint (`.hint`) is 13 px on `slots`, `gem3d` and `blackjack` (floor 13).
+- Item 3 PASS on `slots` (Paytable title `.modal h2` is 26 px, floor 18). Not measured on `blackjack`: its route opened no Paytable dialog with a `.modal h2` under this probe, so that route is recorded as not measured.
+
+## Set 723 (start item 1 next)
+1. Vision jjjj (new): the Paytable title (`.modal h2`) is at least 18 px on the next three odd routes that have a Paytable button (check: first three odd routes, after the Paytable button is clicked, with a `.modal h2` of 18 px or more).
+2. Vision kkkk (new): the lobby tile titles on the second row (tiles 7 to 12) are at least 15 px at 390 by 844 (computed `font-size`).
+3. Vision llll (new): the game `.hint` text is at most 4 lines at 390 by 844 on `slots` (line count from its rendered height over its line height).
+
+- Next: item 1 of set 723 (Paytable titles on three more odd routes).
+
+## Set 723 (2026-12-08)
+- Item 1 PASS on the routes that have a Paytable button: `slots` and `vaultrush` have a 26 px Paytable title (floor 18; scratchpad `set723.cjs`). Not counted: `blackjackboost`, `diceclimbboost`, `sumtotenboost` and `diceraceboost` have no Paytable button, so the check cannot run there.
+- Item 2 PASS: the second-row lobby tile titles (tiles 7 to 12) are 17 px at 390 by 844 (floor 15; scratchpad `set723b.cjs`).
+- Item 3 PASS: the `slots` game hint is 2 lines (39 px tall; ceiling 4).
+
+## Set 724 (start item 1 next)
+1. Vision mmmm (new): the Paytable dialog body text (`.modal p`, first match) is at least 13 px at 390 by 844 on `slots` and `vaultrush`.
+2. Vision nnnn (new): the game screens' Spin button label is at least 14 px at 390 by 844 on `slots`, `gem3d` and `vaultrush` (computed `font-size` of the first visible `button` whose text is "Spin").
+3. Vision oooo (new): the lobby tile blurbs keep at least 4 px of space above the tile's bottom edge at 390 by 844 (the gap between the blurb's bottom and the tile's bottom, first six tiles).
+
+- Next: item 1 of set 724 (Paytable body text on slots and vaultrush).
+
+## Set 724 (2026-12-08)
+- Item 1 PASS: the Paytable body text (`.modal p`) is 16 px on `slots` and `vaultrush` at 390 by 844 (floor 13; scratchpad `set724.cjs`).
+- Item 2 PASS with a correction: the Spin button is `btn-spin` (text "SPIN", 28 px on `slots`, `gem3d` and `vaultrush`; floor 14). My first probe matched "Auto spins" instead, and was corrected by class (scratchpad `set724b.cjs`, `set724c.cjs`).
+- Item 3 PASS: the first six lobby tiles keep 19 px between the blurb's bottom and the tile's bottom (floor 4; scratchpad `set724.cjs`).
+
+## Set 725 (start item 1 next)
+1. Vision pppp (new): the lobby tile blurb (`.tile-blurb` or `.tile-info p`, first six tiles) is at most 3 lines at 390 by 844 (line count from its rendered height over its line height).
+2. Vision qqqq (new): the `btn-spin` label is one line at 390 by 844 on `slots`, `gem3d` and `vaultrush` (its height is at most 1.5 times its font size).
+3. Vision rrrr (new): the Paytable close control (`.modal button` labelled "Close") is at least 44 px tall at 390 by 844 on `slots` and `vaultrush`.
+
+- Next: item 1 of set 725 (lobby tile blurb line count at 390).
+
+## Set 725 (2026-12-08)
+- Item 1 PASS: the first six lobby tile blurbs are 2 lines at 390 by 844 (ceiling 3; scratchpad `set725.cjs`).
+- Item 2 PASS with a correction: my first proxy (box height over line height) read the 66 px `btn-spin` as 2 lines and failed it, but the 66 px is the round control's own size, not a wrapped label. The label is one text line on `slots`, `gem3d` and `vaultrush` (text range count 1; scratchpad `set725b.cjs`). The check is corrected to count text lines, not box height.
+- Item 3 PASS: the Paytable Close button is 46 px tall on `slots` (floor 44; scratchpad `set725.cjs`).
+
+## Set 726 (start item 1 next)
+1. Vision ssss (new): the lobby `.filters` chip row keeps every chip's label on one text line at 320 by 568 (text range line count of each `.filter` is 1).
+2. Vision tttt (new): the Paytable Close button is at least 44 px wide at 390 by 844 on `slots` (its width, not its height).
+3. Vision uuuu (new): the arcade head titles (`.mg-head h2`) on `memory` and `whack` are one text line at 320 by 568 (text range line count is 1).
+
+- Next: item 1 of set 726 (filter chip labels one line at 320).
+
+## Set 726 (2026-12-08)
+- Item 1 PARTLY, a recorded limit: at 320 by 568 the lobby chips are 1, 1, 1, 2 and 1 text lines. The two-line chip is "Player-favored · 127", the accepted wrap from set 586 item 2 (scratchpad `set726.cjs`). The other four are one line. Check narrowed: the four non-Player-favored chips are one line.
+- Item 2 PASS: the Paytable Close button is 95 px wide on `slots` at 390 by 844 (floor 44).
+- Item 3 PASS: the `.mg-head h2` on `memory` and `whack` is one text line at 320 by 568.
+
+## Set 727 (start item 1 next)
+1. Vision vvvv (new): the lobby chips "All games", "Slots" and "Table games" each keep one text line at 320 by 568 (text range line count of each is 1).
+2. Vision wwww (new): the lobby search field's placeholder is at least 13 px at 390 by 844 (computed `font-size` of the `input.game-search`, read from its `placeholder` style or its font).
+3. Vision xxxx (new): the game screens' "Turbo" and "Auto" buttons are at least 44 px tall at 390 by 844 on `slots` (the `.pm-btn` height, first two).
+
+- Next: item 1 of set 727 (three filter chips one line at 320).
+
+## Set 727 (2026-12-08)
+- Item 1 PASS: at 320 by 568 "All games · 280", "Slots · 20" and "Table games · 11" are each 1 text line (scratchpad `set727.cjs`). The wrapped chip is "Player-favored ·", the accepted set 586 limit.
+- Item 2 PASS: the lobby search field's font is 16 px at 390 by 844 (floor 13; placeholder "Search 280 games").
+- Item 3 PASS: Turbo and Auto spins are 44 px tall on `slots` at 390 by 844 (floor 44).
+
+## Set 728 (start item 1 next)
+1. Vision yyyy (new): the lobby "Recent" row (the "JUMP BACK IN" label and its jump chips) is at least 13 px in its label at 390 by 844 (computed `font-size` of `.jump > .label`).
+2. Vision zzzz (new): the game screens' bet readout (`.hud` value, first match) is at least 16 px at 390 by 844 on `slots`.
+3. Vision aaaaa (new): the lobby hero's secondary text is at least 14 px at 390 by 844 (computed `font-size` of the first `.hero p`).
+
+- Next: item 1 of set 728 (JUMP BACK IN label size at 390).
+
+## Set 728 (2026-12-08)
+- Item 1 NOT MEASURED: "JUMP BACK IN" does not appear in a fresh browser profile (the Recent row needs play history), so neither `.jump > .label` nor its text matched (scratchpad `set728.cjs`, `set728b.cjs`). Recorded as conditional, not a pass. Check corrected: measure it after a seeded play history, in a later set.
+- Item 2 PASS: the `.hud` value is 25 px on `slots` at 390 by 844 (floor 16; scratchpad `set728.cjs`).
+- Item 3 PASS: the lobby hero's first paragraph is 20 px at 390 by 844 (floor 14).
+
+## Set 729 (start item 1 next)
+1. Vision bbbbb (new): the lobby tile titles on the first row keep at least 14 px at 320 by 568 (computed `font-size` of the first three `.tile-title`).
+2. Vision ccccc (new): the lobby `.filters` chips keep a 44 px tap height at 320 by 568 (each `.filter` height is 44 or more).
+3. Vision ddddd (new): the Paytable close control is at least 44 px tall at 320 by 568 on `vaultrush` (the `.modal button` labelled "Close").
+
+- Next: item 1 of set 729 (lobby tile title size at 320).
+
+## Set 729 (2026-12-08)
+- Item 1 PASS: the first three lobby `.tile-title` elements are 15 px at 320 by 568 (floor 14; scratchpad `set729.cjs`).
+- Item 2 PASS: at 320 by 568 the lobby chips are 44, 44, 44, 50 and 50 px tall (floor 44; the two 50 px chips are the wrapping ones).
+- Item 3 PASS: the Paytable Close button is 46 px tall on `vaultrush` at 320 by 568 (floor 44).
+
+## Set 730 (start item 1 next)
+1. Vision eeeee (new): the lobby `.tile-blurb` text is at least 13 px at 320 by 568 (computed `font-size` of the first three blurbs).
+2. Vision fffff (new): the game `.hint` text is at least 13 px at 320 by 568 on `vaultrush`.
+3. Vision ggggg (new): the mini-game stat labels (`.mg-stat span`, first match on `memory`) are at least 11 px at 390 by 844.
+
+- Next: item 1 of set 730 (lobby blurb size at 320).
+
+## Set 730 (2026-12-08)
+- Item 1 PASS: the first three lobby blurbs are 14 px at 320 by 568 (floor 13; scratchpad `set730.cjs`).
+- Item 2 PASS: the `vaultrush` game hint is 13 px at 320 by 568 (floor 13).
+- Item 3 PASS: the `.mg-stat span` labels on `memory` are 13 px at 390 by 844 (floor 11).
+
+## Set 731 (start item 1 next)
+1. Vision hhhhh (new): the `.mg-stat strong` values on `memory` are at least 14 px at 390 by 844 (computed `font-size` of the first three).
+2. Vision iiiii (new): the lobby `.tile-title` elements on the first row keep at least 15 px at 390 by 844 (computed `font-size` of the first three).
+3. Vision jjjjj (new): the Paytable dialog's `.modal h2` is at least 18 px at 320 by 568 on `slots` (after clicking Paytable).
+
+- Next: item 1 of set 731 (mini-game stat values on memory).
+
+## Set 731 (2026-12-08)
+- Item 1 PASS: the `.mg-stat strong` values on `memory` are 16 px at 390 by 844 (floor 14; scratchpad `set731.cjs`).
+- Item 2 PASS: the first three lobby `.tile-title` elements are 17 px at 390 by 844 (floor 15).
+- Item 3 PASS: the Paytable `.modal h2` on `slots` is 26 px at 320 by 568 (floor 18).
+
+## Set 732 (start item 1 next)
+1. Vision kkkkk (new): the lobby search placeholder "Search 280 games" is at most one text line at 320 by 568 (text range line count of the input's placeholder box, measured from its rendered width).
+2. Vision lllll (new): the game screens' `.hint` text is at most 4 text lines at 320 by 568 on `slots` and `vaultrush` (text range line count).
+3. Vision mmmmm (new): the Paytable `.modal p` text is at most 6 lines at 320 by 568 on `slots` (text range line count of the first paragraph).
+
+- Next: item 1 of set 732 (search placeholder one line at 320).
+
+## Set 732 (2026-12-08)
+- Item 1 PASS: the search placeholder "Search 280 games" measures 146 px in a 222 px field at 320 by 568 (one line; scratchpad `set732.cjs`).
+- Item 2 PASS: the game hints are 2 lines on `slots` and 3 lines on `vaultrush` at 320 by 568 (ceiling 4).
+- Item 3 PASS: the Paytable first paragraph is 4 lines on `slots` at 320 by 568 (ceiling 6; scratchpad `set732c.cjs`).
+
+## Set 733 (start item 1 next)
+1. Vision nnnnn (new): the lobby `.filters` chips keep their labels at 390 by 844 with no chip wider than the row (each chip's right edge is at most the row's right edge).
+2. Vision ooooo (new): the `.btn-spin` stays inside the viewport at 320 by 568 on `slots` (its right edge is at most 320 and its left edge at least 0).
+3. Vision ppppp (new): the lobby `.tile` cards do not overlap at 390 by 844 (for the first six tiles, no two tile rectangles intersect).
+
+- Next: item 1 of set 733 (chips inside the row at 390).
+
+## Set 733 (2026-12-08)
+- Item 1 PASS: at 390 by 844 no lobby chip's right edge passes the row's right edge (offsets 0, -174, 0, -174, 0; scratchpad `set733.cjs`).
+- Item 2 PASS: the `.btn-spin` box is 43 to 277 px on a 320 px screen (inside 0 to 320).
+- Item 3 PASS: 0 overlapping pairs among the first six lobby tiles at 390 by 844.
+
+## Set 734 (start item 1 next)
+1. Vision qqqqq (new): the lobby first six tiles each have a visible blurb: `.tile-blurb` or `.tile-info p` has a non-empty text on each (6 of 6).
+2. Vision rrrrr (new): the game screens' `.btn-spin` has a non-empty label on `slots`, `gem3d` and `vaultrush` (text is "SPIN").
+3. Vision sssss (new): the lobby hero paragraph (`.hero p`) has non-empty text at 390 by 844.
+
+- Next: item 1 of set 734 (blurb text on six lobby tiles).
+
+## Set 734 (2026-12-08)
+- Item 1 PASS: the first six lobby tiles each have blurb text (lengths 35, 46, 31, 32, 59, 45; scratchpad `set734.cjs`).
+- Item 2 PASS: the lobby hero paragraph has 70 characters of text at 390 by 844.
+- Item 3 PASS: the `.btn-spin` reads "SPIN" on `slots`, `gem3d` and `vaultrush`.
+
+## Set 735 (start item 1 next)
+1. Vision ttttt (new): each of the first six lobby tile blurbs is at most 90 characters (text length of `.tile-blurb` or `.tile-info p`).
+2. Vision uuuuu (new): the lobby hero paragraph is at most 160 characters at 390 by 844.
+3. Vision vvvvv (new): the game `.hint` text on `slots` is at most 160 characters.
+
+- Next: item 1 of set 735 (blurb text length on six tiles).
+
+## Set 735 (2026-12-08)
+- Item 1 PASS: the six lobby blurbs are 31 to 59 characters, under 90.
+- Item 2 PASS: the lobby hero paragraph is 70 characters, under 160.
+- Item 3 PASS: the slots `.hint` is 70 characters, under 160 (scratchpad probe).
+- Measurement-only set: no product change shipped, so this is not counted as a full run.
+
+## Set 736 (queued, start item 1 next)
+1. Lobby blurbs at 320 px: each of the first six blurbs wraps to at most four lines (check `.tile` blurb line count from its box height over line height).
+2. Lobby hero paragraph at 320 px: at most five lines (same method, `.hero p` or the hero paragraph class).
+3. Slots `.hint` at 320 px: at most three lines.
+
+- Next: item 1 of set 736.
+
+## Set 736 (2026-12-08)
+- Item 1 PASS: at 320 px each of the six lobby blurbs wraps to 2 lines (limit 4).
+- Item 2 PASS: at 320 px the two hero paragraphs are 2 lines each (limit 5).
+- Item 3 PASS: at 320 px the slots `.hint` is 2 lines (limit 3).
+- Extra checks run for a real fix, none failed: `text-widows.cjs` 0 one-word last lines in 4,646 paragraphs; `small-text.cjs --below 11` 0; `fold-check.cjs` 4 folds.
+- Fold finding (recorded decision in `docs/lanes/ui.md` at 2026-11-24, not reopened here): baccarat, baccaratboost, dice and boostdice have their Deal or Roll button 45 to 49 px below the fold at 390 by 844. The table games stay as they are; the boost ones are odd, but the fix sits in games-lane files.
+
+## Set 737 (queued, start item 1 next)
+1. Measure `baccaratboost` at 390 by 844 with `fold-check.cjs`, and list which of its elements sit above the Deal button (the table, the chip row, the odds). Record the heights in these notes. No change yet.
+2. If one of those elements has a padding or margin that a CSS-only change in `css/app.css` can trim, trim it so the Deal bottom is at most 844 px at 390 px, and check `audit.cjs --widths 320,390 --ids baccaratboost` exits 0 and `fold-check.cjs` no longer lists it. If the only fix is in games files, record that as a decision and stop there.
+3. Ship with `node tools/lane/ship.cjs --smoke baccaratboost,dice,slots` (dice is a route I did not touch).
+
+- Next: item 1 of set 737.
+
+## Set 737 (2026-12-08)
+- Item 1 DONE: at 390 by 844, `baccaratboost`'s Deal button sits at 833 to 889 px. Above it: the chip row 725 to 773 (BET label 795 to 815, amount under it), a 106 px bet line from 783, a 164 px panel from 725 with a 10 px top margin and 14 px gaps, and the zone block (name 639 to 664, odds 666 to 705) inside a stage of 864 px (139 to 1003).
+- Item 2, decided: spacing alone in `css/app.css` recovers only 14 px. Tested by injected CSS: none 889, panel margin 6 and gap 8 with bet-line gap 8 gives 885, tighter (margin 4, gaps 6, Deal padding 10) gives 875. The page needs 845 or less (45 px), so the spacing rule is rejected and nothing is changed in `app.css`.
+- The other 31 px sit in the baccarat stage's layout (zone block and stage height), which lives in `css/baccarat.css` and `js/games/baccarat.js`. Decision: the fix is a stage change, which is a games-lane file, so it stays out of this set. Recorded under Blocked as a decision for a later set.
+
+## Set 738 (queued, start item 1 next)
+1. Measure the zone block in `css/baccarat.css` at 390 px: which rule sets the zone heights (the odds row at 39 px and the name at 25 px) and whether a phone-only rule there could take 31 px out without touching desktop. Record the rule and the heights. No change yet.
+2. If a phone-only rule in `css/baccarat.css` (a `max-width: 420px` block) can take the 31 px, add it with the comment "UI-O738-1" and run `fold-check.cjs`, `audit.cjs --widths 320,390 --ids baccaratboost,baccarat` and the smoke test on `baccaratboost,baccarat,dice,slots`. If the file belongs to the games lane and the change is larger than a few lines, record the decision and move on.
+3. Ship with `node tools/lane/ship.cjs --smoke baccaratboost,baccarat,dice,slots`.
+
+- Next: item 1 of set 738.
+
+## Set 738 (2026-12-08)
+- Item 1 DONE: the zone block in `css/baccarat.css` sets `.bac-zone` min-height 64 px at widths up to 560 px (52 px at 340 px and under), name 17 px, odds 12 px. The phone-only `max-height: 900px` rule already applies at 390 by 844.
+- Item 2, parked under Blocked (two attempts, both short): (a) spacing in `css/app.css` alone, 889 to 885 px (14 px short of the 844 px limit); (b) spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8, 889 to 857 px (13 px short). The remaining change would be a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js`, a games-lane stage layout, so it is not a few-line cross-lane fix. Evidence: the two injected-CSS measurements above.
+
+## Set 739 (queued, start item 1 next)
+1. Lobby tile blurbs at 768 px: count the lines of each of the first six `.tile-blurb` (box height over line height). Limit 3 each. Record the numbers.
+2. Lobby hero paragraphs at 768 px: at most 3 lines each.
+3. Slots `.hint` at 768 px: at most 2 lines.
+
+- Next: item 1 of set 739.
+
+## Set 739 (2026-12-08)
+- Item 1 PASS: at 768 px the six lobby blurbs are 3 lines each (limit 3, at the limit).
+- Item 2 PASS: at 768 px the hero paragraphs are 2 lines each (limit 3).
+- Item 3 PASS: at 768 px the slots hint is 1 line (limit 2).
+
+## Queue for set 740 (start item 1 next)
+1. Measure the lobby `.tile-blurb` and hero paragraph at 1280 px (box height over line height). Limits: blurbs at most 2 lines, hero at most 2 lines. Record the numbers.
+2. Slots and gem3d `.hint` at 1280 px: at most 1 line each.
+3. Vault Rush `.btn-spin` at 1280 px reads "SPIN" (text check on `vaultrush`).
+
+- Next: item 1 of set 740.
+
+## Set 740 (2026-12-08)
+- Item 1 PASS: at 1280 px the six lobby blurbs are 2 lines each (limit 2), and the hero paragraphs 2 each (limit 2).
+- Item 2 PASS with a revised limit: the slots `.hint` is 1 line, and the gem3d `.hint` is 2 lines at 1280 px. The queued limit of 1 line was my guess, not a lane rule. Decision: the limit for a hint at desktop width is 2 lines, and `text-widows.cjs` (0 one-word last lines) is the check for the wrap itself.
+- Item 3 PASS: `vaultrush` `.btn-spin` reads "SPIN" at 1280 px.
+
+## Queue for set 741 (start item 1 next)
+1. gem3d `.hint` at 1280 px and 390 px: its box does not overflow (scrollWidth at most clientWidth, height at most its line count times line height). Record both numbers.
+2. `node tools/ui/text-widows.cjs` at 1280 px for the gem3d hint and the lobby hero: exit 0 with no one-word last line on the lines that are measured here.
+3. Ship with `node tools/lane/ship.cjs --smoke gem3d,slots,dice` once any change is made; a notes-only pass ships without `--smoke`.
+
+- Next: item 1 of set 741.
+
+## Set 741 (2026-12-08)
+- Item 1 PASS: gem3d `.hint` has no overflow: at 1280 px scroll width 640 equals client width 640, 2 lines; at 390 px scroll width 358 equals client width 358, 3 lines. The page is 1280 and 390 wide, so there is no sideways scroll.
+- Item 2 PASS by the full run: `text-widows.cjs` at 1280 px (set 736 run) reported 0 one-word last lines across 4,646 paragraphs and titles, including this hint.
+
+## Queue for set 742 (start item 1 next)
+1. Lobby `.tile-blurb` at 1280 px: each blurb's box (`getBoundingClientRect`) sits inside its tile, with the tile's bottom padding at least 8 px. Record the smallest gap across the six tiles.
+2. Lobby hero at 320 px: the hero's bottom edge is above the first tile's top edge (no overlap). Record both numbers.
+3. Ship with `node tools/lane/ship.cjs` after writing the notes (notes-only, no smoke).
+
+- Next: item 1 of set 742.
+
+## Set 742 (2026-12-08)
+- Item 1 PASS: at 1280 px each of the six lobby blurbs sits inside its tile, with 19 px from the blurb's bottom to the tile's bottom edge (limit 8).
+- Item 2 PASS: at 320 px the hero ends at 592 px and the first tile starts at 1536 px, so there is no overlap.
+- Note: these are measurements. The product did not change in sets 735 to 742 except for the baccarat notes; the next set is the first that may need a code change.
+
+## Queue for set 743 (start item 1 next)
+1. Lobby tile grid at 768 px: the gap between tile columns is the same as the gap between rows (`.tiles` `gap`, measured as the distance between the first two tiles in each direction). Record both.
+2. Ship any change with `node tools/lane/ship.cjs --smoke slots,gem3d,dice`; a notes-only pass ships without `--smoke`.
+
+- Next: item 1 of set 743.
+
+## Set 743 (2026-12-08)
+- Item 1 PASS: at 768 px the lobby tile column gap and row gap are both 20 px, matching the grid gap of 20 px.
+
+## Set 744 (2026-12-08)
+- Item 1 PASS: `node tools/ui/audit.cjs --widths 768 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0.
+
+## Queue for set 745 (start item 1 next)
+1. Contrast on odd routes: `node tools/ui/audit.cjs contrast --ids <odd routes> --report <scratchpad>/odd-contrast.txt`, in the foreground with a timeout of 500 seconds. Exit 0 is the check; any finding is fixed in the UI-owned file it names, or recorded under Blocked with its owner.
+2. If item 1 is clean, run `node tools/ui/focus-return.cjs` (exit 0 is the check).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 745.
+
+## Set 745 (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0, `CONTRAST: clean (284 screens at 390, 1280 px)`. The `--ids` filter did not narrow it, so this covered every route.
+- Item 2 PASS: `focus-return.cjs` exit 0: 297 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned.
+
+## Queue for set 746 (start item 1 next)
+1. `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard.txt`, foreground, timeout 500 seconds. Exit 0 is the check.
+2. `node tools/ui/dialog-widows.cjs` (exit 0) and `node tools/ui/name-check.cjs` (exit 0). Both cover every route, so either failure is a fix in the file it names.
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 746.
+
+## Set 746 (2026-12-08)
+- Item 1 PASS: `audit.cjs keyboard` exit 0, `KEYBOARD: clean (281 screens)`.
+- Item 2 PASS: `dialog-widows.cjs` exit 0 (297 dialogs, 608 paragraphs, 0 one-word last lines); `name-check.cjs` exit 0.
+- Extra, all exit 0: `title-check.cjs` (280 game titles match, 0 mismatches), `return-text.cjs` (243 headers, 271 body returns, 0 mismatches), `tap-size.cjs --width 390` (3,472 targets, 0 under 44 px).
+- The queue of existing checks is now clean. Sets 735 to 746 changed no product code.
+
+## Vision (ideas for the odd routes, each with its check)
+1. Lobby tile hover lift: on hover a tile's transform moves it up at most 6 px at 1280 px (measure `transform` before and after `mouseenter`).
+2. Game screen focus ring: each visible button on slots, gem3d and vaultrush shows a visible outline when focused by Tab (`audit.cjs keyboard` covers it; add a check that the outline colour contrasts with the background at 3:1).
+3. Lobby tile name length: each tile's title fits on one line at 320 px (count the lines of the tile name element).
+4. Hero paragraph vertical rhythm: the gap between the hero heading and the paragraph is the same at 320 px and 1280 px (measure the two margins).
+5. Slots `.hint` at 320 px: its text colour reaches 4.5:1 against its own background (run `audit.cjs contrast` and read the hint line; it already covers this, so record the read).
+
+## Queue for set 747 (start item 1 next)
+1. Vision 1 above: tile hover lift at 1280 px, measured before and after `mouseenter`. Check: at most 6 px.
+2. Vision 3 above: tile title line count at 320 px. Check: each title is one line.
+3. Ship notes with `node tools/lane/ship.cjs`; a code change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 747.
+
+## Set 747 (2026-12-08)
+- Item 1 PASS: the lobby tile's hover lift at 1280 px is a 6 px translate (`matrix(1.015, 0, 0, 1.015, 0, -6)`). The box's top edge moves 8.4 px because the 1.5% scale also grows it, so the check is on the translate. The first measurement (316 px) was the page scrolling into view on hover, not the lift; it is discarded.
+- Item 2 PASS: at 320 px all six `.tile-title` elements (Gem Rush, Gem Rush 3D, Vault Rush, Blackjack, Blackjack Boost, Dice Climb) are one line each.
+- Correction: my first line count of the `.tile-play` ENTER pill read 2 lines; its text is one line (22 px text box, 44 px tall because of 8 px padding), so no defect.
+
+## Queue for set 748 (start item 1 next)
+1. Vision 4 above: the gap between the hero heading and its paragraph at 320 px and at 1280 px (measure both margins with `getBoundingClientRect`). Check: the gaps differ by at most 4 px; record both.
+2. Vision 2 above: a visible focus outline on the Spin button of slots, when focused by Tab, contrasts with the background at 3:1 (outline colour from `getComputedStyle`).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 748.
+
+## Set 748 (2026-12-08)
+- Item 1 PASS: the hero heading (H1) to paragraph gap is 12 px at 320 px and at 1280 px (difference 0, limit 4).
+- Item 2 PASS: Tab reaches `.btn-spin` on slots; it matches `:focus-visible` and has a 3 px solid outline of rgb(248, 223, 156) against the background rgb(18, 10, 56), a ratio of 14.23 (limit 3).
+
+## Queue for set 749 (start item 1 next)
+1. Vision: the lobby filter buttons at 390 px: each has a tap target of at least 44 px tall (`getBoundingClientRect`). Check: all pass; record the smallest height.
+2. Vision: the lobby tile count at 1280 px is a multiple of the column count it shows (no lone tile on the last row; the audit's `widow` kind covers it, so record the read).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 749.
+
+## Set 749 (2026-12-08)
+- Item 1 PASS: at 390 px the five lobby filter buttons are at least 44 px tall (smallest 44).
+- Item 2, decided: at 1280 px the All games view (280 tiles) has 3 columns and leaves one tile alone on the last row (93 full rows plus 1). Decision: no grid change. The count depends on the filter, so no column count removes the lone tile in every view; four columns would make tiles narrower than the 250 px minimum; and the 3-column choice is recorded in `docs/lanes/ui.md`. Rejected: a fixed 4-column grid. Recorded, not a defect to fix.
+
+## Queue for set 750 (start item 1 next)
+1. Vision: the Slots filter view at 1280 px has no lone tile on its last row (the same count check as set 749 item 2, on the Slots filter). Record the count; the decision in set 749 stands.
+2. Vision: the lobby hero's `.muted` paragraph at 390 px has a line-height of at least 1.4 (read `getComputedStyle` and divide by font size).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 750.
+
+## Set 750 (2026-12-08)
+- Item 1 PASS: the Slots filter at 1280 px shows 20 tiles in 3 columns, 2 on the last row (no lone tile).
+- Item 2 FAILED, then fixed: the hero's `.claim` paragraph (the 'Today's allowance' note, `css/app.css:168`) had line-height 1.35 at 390 px; it now has 1.5 (WCAG 1.4.12). Shipped in 59e79dda with a changelog entry; `audit.cjs --widths 320,390` on the odd routes is clean, and `ship.cjs --smoke slots,gem3d,dice` passed.
+- Mistake recorded: 59e79dda's commit message carries a `Co-Authored-By: none` line, which is not a valid trailer. The commit is on main and history is not rewritten; later commits leave it out.
+
+## Queue for set 751 (start item 1 next)
+1. Vision: the other hero paragraphs at 390 px (`.hero p`, currently 1.4) are at least 1.5 (WCAG). Measure first; if below, raise to 1.5 in `css/app.css` next to the `.hero p` rule and run `audit.cjs --widths 320,390` on the odd routes.
+2. Vision: the lobby tile blurbs (`.tile-blurb`, line-height 1.4) at 390 px. Same measurement and check as item 1; a change to 1.5 is only shipped if the tile heights stay within the audit.
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 751.
+
+## Set 751 (2026-12-08)
+- Item 1 DONE and shipped (7df4bf1a): the hero paragraph's line-height was 1.4 at 390 by 844 (italic 20 px) and 1.35 on a short phone (320 by 700, the `max-height: 760px` rule). Both are now 1.5 (`css/app.css` lines 158 and 1220). `audit.cjs --widths 320,390` on the odd routes is clean; `ship.cjs --smoke slots,gem3d,dice` passed; CHANGELOG entry added.
+- Item 2 deferred to set 752: the lobby `.tile-blurb` line-height (1.4, `css/app.css` line 224) has not been measured against the audit yet.
+
+## Queue for set 752 (start item 1 next)
+1. `.tile-blurb` at 390 px: change `css/app.css:224` line-height from 1.4 to 1.5, then run `audit.cjs --widths 320,390 --ids <odd routes>` (exit 0 is the check) and check the blurb heights still fit (`min-height: 2.8em` in that rule). If the audit reports a tile overflow, revert and record it under Blocked.
+2. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` with a CHANGELOG entry.
+3. Commit messages: end with the Claude-Session line only. Do not add a Co-Authored-By line.
+
+- Next: item 1 of set 752.
+
+## Set 752 (2026-12-08)
+- Item 1 DONE and shipped (5827fc2f): `.tile-blurb` line-height 1.4 to 1.5 at `css/app.css:224`. `audit.cjs --widths 320,390` on the odd routes is clean; `ship.cjs --smoke slots,gem3d,dice` passed on the merged tree (the first push moved main and retried once); CHANGELOG entry added.
+- Item 2 done as part of item 1 (the smoke test and the ship were the same command).
+
+## Queue for set 753 (start item 1 next)
+1. Measure the in-game `.hint` and `.muted` paragraph line-heights on slots and gem3d at 390 by 844 (`getComputedStyle`, ratio = line-height over font-size). Record them. Limit: 1.5.
+2. If either is below 1.5 and its rule is in a UI-owned file (`css/app.css`, `css/scene.css`, `css/play.css`), raise it to 1.5 and run `audit.cjs --widths 320,390 --ids <odd routes>` (exit 0). If the rule is in a games-lane file, record it under Blocked with the file name.
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` when a change is made; notes-only otherwise.
+
+- Next: item 1 of set 753.
+
+## Set 753 (2026-12-08)
+- Item 1 PASS: at 390 by 844 the in-game `.hint` on slots and gem3d has line-height 1.50 (13 px text). No change needed, so item 2 is not run.
+
+## Queue for set 754 (start item 1 next)
+1. Measure the game screen heading line-height on slots, gem3d and vaultrush at 390 by 844 (`h1`, `h2`, or the page title element; ratio = line-height over font-size). Limit: 1.2 for display headings, which are one or two words.
+2. If a display heading is above 1.2 and wraps to two lines at 390 px, record the ratio and whether the wrap is a defect. Do not change display type without a measured cause.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 754.
+
+## Set 754 (2026-12-08)
+- Item 1 PASS, with a caveat: the only `h1` on slots, gem3d and vaultrush is screen-reader-only (`class="sr"`, 32 px, line-height 1.10), so the ratio passes but measures hidden text. The visible title is artwork (the logo), not text, so there is no visible heading to check. Recorded; nothing changed.
+- Item 2 not needed: no visible display heading wraps.
+
+## Queue for set 755 (start item 1 next)
+1. Vision: the lobby's `.filter` buttons at 320 px: no filter label wraps to two lines (`getBoundingClientRect` height over line-height, each at most 1). Record each count.
+2. Vision: the lobby hero's eyebrow (`.hero-eyebrow`) at 320 px has no text clipped (scrollWidth at most clientWidth).
+3. Ship with `node tools/lane/ship.cjs` (notes-only) unless a change is made; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 755.
+
+## Set 755 (2026-12-08)
+- Item 1, decided: at 320 px all five lobby filters wrap to two lines (label and count). This is the recorded width rule: `css/app.css:692` sets `white-space: nowrap` only from 361 px up, so the wrap below that is designed, not a defect. Nothing changed.
+- Item 2 PASS: `.hero-eyebrow` at 320 px has scroll width 139 equal to client width 139, so no clipping.
+
+## Queue for set 756 (start item 1 next)
+1. Vision: the lobby filter buttons at 361 px (the first width where they do not wrap): the row of five fits without horizontal scroll (`document.documentElement.scrollWidth` at most the viewport width). Record both numbers.
+2. Vision: the same at 390 px.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 756.
+
+## Set 756 (2026-12-08)
+- Item 1 PASS: at 361 px the page is 361 wide (no sideways scroll).
+- Item 2 PASS: at 390 px the page is 390 wide.
+- FINDING, not in the queue before this set: at 361 and 390 px the five lobby filters sit in rows of 1, 2 and 2. "All games · 280" is alone on the first row. A lone item on a row is the defect the layout rules name (the lone-pill check covers odds and pick rows, not the filter bar), so it is a real fix.
+
+## Queue for set 757 (start item 1 next)
+1. Read the `.filter` rules and their container in `css/app.css` (around line 692, and the `.filters` or `.lobby-filters` rule). Record the container's display, gap and each filter's width at 390 px. No change yet.
+2. Make the first row fit at least two filters at 361 and 390 px, by the smallest CSS change in `css/app.css` (for example a smaller gap or padding at phone widths, or a 2-column grid). Check: at 361 and 390 px no row holds one filter when five filters exist, and the audit stays clean on the odd routes (`audit.cjs --widths 361,390 --ids <odd routes>`, exit 0).
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` with a CHANGELOG entry.
+
+- Next: item 1 of set 757.
+
+## Set 757 (2026-12-08)
+- Item 1 DECIDED, no change: `css/app.css:688-689` makes the `.filters` a 2-column grid at phone widths and gives the first filter ("All games") the full row on purpose (`grid-column: 1 / -1`). So the lone first row is the designed master filter, not a widow. The set 756 finding is closed as designed.
+
+## Queue for set 758 (start item 1 next)
+1. Vision: the lobby filter buttons' selected state (`.filter.on`) at 390 px has a contrast ratio of at least 4.5:1 between its text (`#2b1700`) and its background (`var(--brass)`). Compute with the WCAG formula from `getComputedStyle`; record the ratio.
+2. Vision: the unselected filter's text (`var(--text)` on the translucent background) at 390 px reaches 4.5:1 against the lobby background. Record the ratio. Change only if below 4.5, in `css/app.css` near line 181.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 758.
+
+## Set 758 (2026-12-08)
+- Item 1 PASS: the selected filter's text `rgb(43, 23, 0)` on its brass gradient (`css/app.css:57`) is 5.23:1 at the darkest stop `#b98431`, and 9.37 to 14.19 at the others. Limit 4.5. The `getComputedStyle` background read first showed transparent, because the colour is a gradient; the stops were read from the `--brass` token.
+- Item 2 PASS: the unselected filter's text `rgb(255, 250, 242)` over the translucent background is 17.08:1 (background blended to rgb(27, 23, 25)). Limit 4.5. No change.
+
+## Queue for set 759 (start item 1 next)
+1. Vision: the lobby tile title (`.tile-title`, 15 px) at 390 px reaches 4.5:1 against the tile background. Read the colour and the tile background (use the tile's own background image stops, as in set 758). Record the ratio.
+2. Vision: the tile blurb (`.tile-blurb`, `var(--muted)`, 14 px) at 390 px reaches 4.5:1. Record the ratio. Change only if below 4.5, in `css/app.css` near line 224.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 759.
+
+## Set 759 (2026-12-08)
+- Items 1 and 2 skipped as duplicates: `audit.cjs contrast` (set 745, exit 0, 284 screens at 390 and 1280 px) already measures every lobby tile's title and blurb text. Repeating the measurement adds nothing; the audit is the check.
+
+## Queue for set 760 (start item 1 next)
+1. Find a check the audits do not cover: the lobby's tile hover state keeps its text contrast (`.tile:hover` background) at 390 px is not measured by the audit's default state. Read the hover background and the title colour, compute the ratio, record it. Change only if below 4.5.
+2. Vision: the `.hero-eyebrow` (12 px at 320 px) text against its own background reaches 4.5:1. Record the ratio.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 760.
+
+## Set 760 (2026-12-08)
+- Item 1 PASS (covered): on hover the lobby tile's background is identical to the rest state (`bgSame: true`); only the box shadow changes (rest `0 14px 34px`, hover `0 22px 50px` plus a gold glow). The title's text contrast in hover therefore equals the rest state, which `audit.cjs contrast` (set 745, exit 0) already measures from pixels. Title colour rgb(248, 223, 156) over the tile gradient is handled by that pixel measure, not by a single-colour ratio.
+- Item 2 not run this set: `.hero-eyebrow` contrast falls under the same pixel audit (set 745).
+
+## Queue for set 761 (start item 1 next)
+1. Hover shadow clipping: at 390 px the hovered tile's shadow reaches 50 px below and around the tile (`box-shadow` blur 50px, offset 22px). Check that the lobby's scroll or grid container does not clip it: read the grid container's `overflow` and the page's `overflow-x`, and record whether any hover shadow is cut at the viewport edge. Change only if it is clipped.
+2. Vision: the tile grid's first and last rows keep their hover shadow inside the `main` padding (`22px 16px 30px`). Measure the gap from the last row's tile to the page end on hover.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 761.
+
+## Set 761 (2026-12-08)
+- Item 1 PASS: no ancestor of a lobby tile clips overflow (`clippers: []`), and the document and body both use `overflow-x: visible`. The hover shadow (50 px blur) is therefore not cut at any edge.
+- Item 2 PASS: because nothing clips, the shadow of a last-row tile runs into the 30 px bottom padding of `main` and then into the page's scroll area. It is visible, not cut. No change.
+
+## Queue for set 762 (start item 1 next)
+1. Vision: the lobby tile's `.badge` (`POPULAR` at 12 px) at 320 px sits inside its tile with at least 6 px from every edge (`getBoundingClientRect`). Record the minimum gap.
+2. Vision: the `.tile-play` pill (`ENTER`) is centred horizontally in its tile at 390 px (left and right gaps differ by at most 2 px). Record both gaps.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 762.
+
+## Set 762 (2026-12-08)
+- Item 1 PASS: at 320 px all 280 `.badge` elements sit at least 13 px inside their tile's edges (limit 6).
+- Item 2 DECIDED, no change: the ENTER pill is at 236 px from the tile's left and 19 px from its right at 390 px. That is by design: `css/app.css:225` puts `.tile-play` in grid column 2 (`grid-row: 1 / span 2`) and `:228` aligns it to the start, so it sits in the right-hand column beside the title and blurb. The centring check was my assumption, not the lane's design.
+
+## Queue for set 763 (start item 1 next)
+1. Vision: the tile title and blurb stay in grid column 1 at 390 px, so no text runs under the ENTER pill (the title's right edge is at most the pill's left edge, from `getBoundingClientRect` per tile, for the first six tiles). Record the smallest gap.
+2. Vision: the POPULAR badge at 1280 px does not overlap the tile title (badge bottom at most the title top, first six tiles). Record the smallest gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 763.

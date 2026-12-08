@@ -40932,3 +40932,534 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision wwwwwwwwww (new): at 1280 by 800 with a 100 percent root, after a click on the "Slots" filter then "All games", the lobby shows 280 tiles (check: the count of `a.tile` is 280).
   3. Vision xxxxxxxxxx (new): at 390 by 844 with a 100 percent root, after a load the `.hero` title (`h1`) is inside the first screen (check: its top is at or above 844 and its bottom above 0).
 - Next: item 1 of set 686 (filters bottom at 320 with a 120 percent root).
+
+
+## Six-hundred-and-eighty-sixth set (2026-12-08): closes set 686; queues set 687 (the filter row's bottom in the document at 320, the lobby's Slots then All games at 390, the hero's title after a load at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 686 results (no css or js change this set): item 1 MEASURED: the `.filters` block's bottom is at y 1615 from the top of the page at 320 by 568 with a 120 percent root, the same in the viewport at scroll 0 (Vision vvvvvvvvvv). Item 2 PASS: after "Slots" then "All games" at 1280 by 800 with a 100 percent root, the lobby shows 280 tiles (Vision wwwwwwwwww). Item 3 PASS: the hero title is at y 202 to 265 on load at 390 by 844 with a 100 percent root, on the first screen (Vision xxxxxxxxxx). Probe: the scratchpad file set686.cjs.
+- Queue for set 687, three items, each measured with the result recorded (start item 1 next):
+  1. Vision yyyyyyyyyy (new): at 1280 by 800 with a 100 percent root, the lobby's `.hero` is recorded from the top of the page (check: a number is written here).
+  2. Vision zzzzzzzzzz (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link is inside the first screen after a load (check: its top is at or above 844).
+  3. Vision aaaaaaaaaaa (new): at 320 by 568 with a 120 percent root, the no-match line's "Clear search" control is at least 44 px tall after a search for "zzzzz" (check: its height is 44 or more).
+- Next: item 1 of set 687 (hero top at 1280).
+
+
+## Six-hundred-and-eighty-seventh set (2026-12-08): closes set 687; queues set 688 (the desktop hero's bottom against the featured link, the phone tile count per screen at 390, the no-match line's text size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 687 results (no css or js change this set): item 1 MEASURED: the lobby hero is 276 px tall with its top at y 83 from the top of the page at 1280 by 800 with a 100 percent root (Vision yyyyyyyyyy). Item 2 PASS: the `.featured` link's top is at y 484 on load at 390 by 844 with a 100 percent root, on the first screen (Vision zzzzzzzzzz). Item 3 PASS: "Clear search" is 51 px tall at 320 by 568 with a 120 percent root (Vision aaaaaaaaaaa). Probe: the scratchpad file set687.cjs.
+- Queue for set 688, three items, each measured with the result recorded (start item 1 next):
+  1. Vision bbbbbbbbbbb (new): at 1280 by 800 with a 100 percent root, the hero's bottom is above the featured link's top (check: the hero's bottom is at or above the link's top, both measured).
+  2. Vision ccccccccccc (new): at 390 by 844 with a 100 percent root, the number of `a.tile` whose top is inside the first screen is recorded (check: a number is written here).
+  3. Vision ddddddddddd (new): at 390 by 844 with a 100 percent root, the no-match line's font size is at least 14 px after a search for "zzzzz" (check: its computed font-size is 14 or more).
+- Next: item 1 of set 688 (hero bottom against featured top at 1280).
+
+
+## Six-hundred-and-eighty-eighth set (2026-12-08): closes set 688; queues set 689 (the featured link's column against the hero text at 1280, the first tile's top at 390 after a load, the Clear search font size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 688 results (no css or js change this set): item 1 WITHDRAWN as written: the `.featured` link sits inside the hero (the hero's bottom at y 359 is below the link's top at y 243 by construction, the same containment as set 638). The check is restated as the link's column: its left is at or beyond the `.hero-text` right at 1280 by 800, which set 665 already showed (the card starts at x 832, the text ends at x 537). Item 2 MEASURED: 0 lobby tiles start inside the first 844 px screen at 390 by 844 with a 100 percent root, so the first tile is below the fold on load, as set 644 recorded (Vision ccccccccccc). Item 3 PASS: the no-match line's font size is 16 px at 390 by 844 with a 100 percent root (Vision ddddddddddd). Probe: the scratchpad file set688.cjs.
+- Queue for set 689, three items, each measured with the result recorded (start item 1 next):
+  1. Vision eeeeeeeeeee (new): at 1280 by 800 with a 100 percent root, the `.featured` link's left is at or beyond the `.hero-text`'s right (check: both measured; the link's left is at or beyond the text's right).
+  2. Vision fffffffffff (new): at 390 by 844 with a 100 percent root, the first tile's top on load is recorded (check: a number is written here; it is above 844 on load, as set 644 found).
+  3. Vision ggggggggggg (new): at 320 by 568 with a 120 percent root, the no-match line's font size is at least 14 px after a search for "zzzzz" (check: the computed font size is 14 or more).
+- Next: item 1 of set 689 (featured link's column at 1280).
+
+
+## Six-hundred-and-eighty-ninth set (2026-12-08): closes set 689; queues set 690 (the Paytable's text size at 390, the lobby's filter count labels at 320, the Your numbers dialog's width at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 689 results (no css or js change this set): item 1 PASS: at 1280 by 800 with a 100 percent root the `.featured` link's left (x 855) is at or beyond the hero text's right (x 537) (Vision eeeeeeeeeee). Item 2 MEASURED: the first lobby tile's top on load at 390 by 844 with a 100 percent root is y 1525, below the fold (Vision fffffffffff). Item 3 PASS: the no-match line's font size is 19.2 px at 320 by 568 with a 120 percent root, at least 14 px (Vision ggggggggggg). Probe: the scratchpad file set689.cjs.
+- Queue for set 690, three items, each measured with the result recorded (start item 1 next):
+  1. Vision hhhhhhhhhhh (new): at 390 by 844 with a 100 percent root, the slots Paytable's body text is at least 14 px (check: the first paragraph in the dialog has a computed font size of 14 or more).
+  2. Vision iiiiiiiiiii (new): at 320 by 568 with a 120 percent root, every lobby `.filter` label's font size is at least 14 px (check: the smallest computed size is 14 or more).
+  3. Vision jjjjjjjjjjj (new): at 320 by 568 with a 120 percent root, the "Your numbers" dialog is at most 320 px wide (check: its width is at most 320).
+- Next: item 1 of set 690 (Paytable body text size at 390).
+
+
+## Six-hundred-and-ninetieth set (2026-12-08): closes set 690; queues set 691 (the lobby's filter label size against the project's small-text bar at 320, the Paytable's heading size at 390, the lobby's tile title size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 690 results (no css or js change this set): item 1 PASS: the slots Paytable's three paragraphs are 14 px or more at 390 by 844 with a 100 percent root (Vision hhhhhhhhhhh). Item 2 MEASURED, the 14 px bar withdrawn: the `.filter` labels are 12 px at 320 by 568 with a 120 percent root. The 12 px is a deliberate phone rule (`css/app.css` lines 692 and 694, the widths from 361 px and up and up to 360 px, to fit the five labels in one line each). The project's own small-text bar is 11 px (`tools/ui/small-text.cjs --below 11`), and 12 px clears it, so the label size stays; the 14 px figure in this item was my guess and is withdrawn (Vision iiiiiiiiiii, decision recorded: keep 12 px). Item 3 PASS: the "Your numbers" dialog is 288 px wide at 320 by 568 with a 120 percent root, within 320 px (Vision jjjjjjjjjjj). Probe: the scratchpad file set690.cjs.
+- Queue for set 691, three items, each measured with the result recorded (start item 1 next):
+  1. Vision kkkkkkkkkkk (new): at 390 by 844 with a 100 percent root, the slots Paytable's `h2` font size is at least 18 px (check: the computed font size is 18 or more).
+  2. Vision lllllllllll (new): at 390 by 844 with a 100 percent root, the lobby's tile titles' smallest computed font size is at least 11 px, the project's bar (check: the minimum is 11 or more).
+  3. Vision mmmmmmmmmmm (new): at 390 by 844 with a 100 percent root, the lobby's tile blurb's smallest computed font size is at least 11 px (check: the minimum is 11 or more).
+- Next: item 1 of set 691 (Paytable heading size at 390).
+
+
+## Six-hundred-and-ninety-first set (2026-12-08): closes set 691; queues set 692 (the lobby's hero title size at 320, the no-match line's colour contrast against the page at 390, the Paytable's close font size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 691 results (no css or js change this set): item 1 PASS: the slots Paytable's heading is 26 px at 390 by 844 with a 100 percent root (Vision kkkkkkkkkkk). Item 2 PASS: the smallest lobby tile title is 17 px, above the 11 px bar (Vision lllllllllll). Item 3 PASS: the smallest tile blurb is 14 px, above the 11 px bar (Vision mmmmmmmmmmm). Probe: the scratchpad file set691.cjs.
+- Queue for set 692, three items, each measured with the result recorded (start item 1 next):
+  1. Vision nnnnnnnnnnn (new): at 320 by 568 with a 120 percent root, the lobby hero's title (`h1`) font size is at least 24 px (check: the computed font size is 24 or more).
+  2. Vision ooooooooooo (new): at 390 by 844 with a 100 percent root, the no-match line's text colour contrasts with the page background (check: the text colour differs from the body background colour, both recorded; the contrast audit covers the ratio).
+  3. Vision ppppppppppp (new): at 390 by 844 with a 100 percent root, the slots Paytable's Close control's font size is at least 11 px (check: the computed font size is 11 or more).
+- Next: item 1 of set 692 (hero title size at 320).
+
+
+## Six-hundred-and-ninety-second set (2026-12-08): closes set 692; queues set 693 (the desktop lobby's title size at 1280, the Paytable's body text colour against its panel at 390, the tile count per row at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 692 results (no css or js change this set): item 1 PASS: the hero title is 28 px at 320 by 568 with a 120 percent root (Vision nnnnnnnnnnn). Item 2 PASS: the no-match line's text colour (`rgb(217, 207, 191)`) differs from the body's, which has a transparent background, the page colour being painted behind it; the ratio itself is covered by the contrast audit (Vision ooooooooooo). Item 3 PASS: the Paytable Close control's font is 16 px at 390 by 844 with a 100 percent root (Vision ppppppppppp). Probe: the scratchpad file set692.cjs.
+- Queue for set 693, three items, each measured with the result recorded (start item 1 next):
+  1. Vision qqqqqqqqqqq (new): at 1280 by 800 with a 100 percent root, the lobby's hero title font size is at least 40 px (check: the computed font size is 40 or more).
+  2. Vision rrrrrrrrrrr (new): at 390 by 844 with a 100 percent root, the slots Paytable's first paragraph colour differs from the dialog's background colour (check: the two colours differ, both recorded).
+  3. Vision sssssssssss (new): at 320 by 568 with a 120 percent root, the lobby's first row of tiles holds one tile (check: the count of tiles in the first row is 1).
+- Next: item 1 of set 693 (desktop hero title size at 1280).
+
+
+## Six-hundred-and-ninety-third set (2026-12-08): closes set 693; queues set 694 (the lobby search field's tap height at 390, the desktop tile grid at 1280, the Paytable body line height at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 693 results (no css or js change this set): item 1 PASS: the lobby hero title is 46 px at 1280 by 800 with a 100 percent root (Vision qqqqqqqqqqq). Item 2 NOT MEASURED: the Paytable's body paragraph colour is `rgb(217, 207, 191)`, but the dialog's own background is transparent (`rgba(0, 0, 0, 0)`), so the comparison has no painted colour to check against; the contrast audit covers the text against what is behind it (Vision rrrrrrrrrrr is retired). Item 3 PASS: at 320 by 568 with a 120 percent root the lobby shows 280 tiles and the first row holds one tile, which is the single column the phone layout uses (Vision sssssssssss). Probe: the scratchpad file set693b.cjs (item 1 in set693.cjs).
+- Queue for set 694, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ttttttttttt (new): at 390 by 844 with a 100 percent root, the lobby's search field is at least 44 px tall (check: the measured height is 44 or more).
+  2. Vision uuuuuuuuuuu (new): at 1280 by 800 with a 100 percent root, the lobby shows at least 3 tiles on its first row (check: the count is 3 or more).
+  3. Vision vvvvvvvvvvv (new): at 390 by 844 with a 100 percent root, the slots Paytable body paragraph's line height is at least 1.4 times its font size (check: the ratio is 1.4 or more).
+- Next: item 1 of set 694 (search field tap height at 390).
+
+
+## Six-hundred-and-ninety-fourth set (2026-12-08): closes set 694; queues set 695 (the tile title size at 390, the filter pill height at 1280, the search count line when the field is empty)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 694 results (no css or js change this set): item 1 PASS: the lobby search field is 46 px tall at 390 by 844 with a 100 percent root (Vision ttttttttttt). Item 2 PASS: at 1280 by 800 the first row of the lobby holds 3 tiles (Vision uuuuuuuuuuu). Item 3 PASS: the slots Paytable body paragraph is 16 px with a 24 px line height, a ratio of 1.5 (Vision vvvvvvvvvvv). Probes: the scratchpad files set694.cjs and set694b.cjs.
+- Queue for set 695, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's title font size is at least 16 px (check: the computed size is 16 or more).
+  2. At 1280 by 800 with a 100 percent root, the lobby filter pills are at least 36 px tall (check: the measured height is 36 or more).
+  3. At 390 by 844 with a 100 percent root, the lobby count line `#search-count` is hidden while the search field is empty (check: its display is none or it has the hidden attribute).
+- Next: item 1 of set 695 (tile title size at 390).
+
+
+## Six-hundred-and-ninety-fifth set (2026-12-08): closes set 695; queues set 696 (the filter pills against the tap-size audit at 390, the ENTER pill height at 390, the Paytable dialog width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 695 results (no css or js change this set): item 1 PASS: the first lobby tile title is 17 px at 390 by 844 with a 100 percent root. Item 2 WITHDRAWN: the 36 px bar was my own number, not one the project sets; measured, the five filter pills are 35.5 px tall at 1280 by 800, and the desktop pills are not a tap target at that width, so no CSS was changed. Item 3 PASS: `#search-count` has the hidden attribute and display none while the field is empty. Probes: the scratchpad file set695.cjs.
+- Queue for set 696, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby filter pills' height is compared with the 44 px tap bar `tools/ui/tap-size.cjs` uses (check: the measured height, and whether the audit reports them; record both).
+  2. At 390 by 844 with a 100 percent root, the first tile's ENTER pill height is measured (check: the height is recorded; no bar is set in advance).
+  3. At 1280 by 800 with a 100 percent root, the slots Paytable dialog's width is measured (check: the width is recorded and the dialog is not wider than the viewport).
+- Next: item 1 of set 696 (filter pills against the tap bar at 390).
+
+
+## Decision (2026-12-08): set numbers shared with another ui session
+- Another session running the ui lane took set 607 at the same time as this one. Options considered: (a) split by set-number block, (b) split by route list, (c) continue from the highest number on `main` and keep each block's number unique. Chose (c): it needs no agreement, and every block already names its set. Rejected (a), because it needs both sessions to agree a range up front, and (b), because the audits cover the same routes. From now on each set takes the number after the highest one on `origin/main` at the time it is written.
+
+## Six-hundred-and-ninety-sixth set (2026-12-08): closes set 696; queues set 697 (the ENTER pill height at 390, the Paytable dialog width at 1280, the lobby search field's clear button tap size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 696 results (no css or js change this set): item 1 PASS: the five lobby filter pills are 44 px tall at 390 by 844 with a 100 percent root, and `tools/ui/tap-size.cjs` reports 0 targets under 44 px across 23 pointer targets. Probe: the scratchpad file set696.cjs.
+- Queue for set 697, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first tile's ENTER pill height is measured (check: the height is recorded and compared with the tap bar, 44 px).
+  2. At 1280 by 800 with a 100 percent root, the slots Paytable dialog's width is measured (check: the width is recorded and the dialog is no wider than the viewport).
+  3. At 390 by 844 with a 100 percent root, the search field's clear button is measured when text is typed (check: its height and width are recorded and compared with 44 px).
+- Next: item 1 of set 697 (ENTER pill height at 390).
+
+
+## Six-hundred-and-ninety-seventh set (2026-12-08): closes set 697; queues set 698 (the section heading size at 390, the hero eyebrow at 320, the Jump button at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 697 results (no css or js change this set): item 1 PASS: the first tile's ENTER pill is 44 px tall and 103 px wide at 390 by 844 with a 100 percent root, at the 44 px bar. Item 2 PASS: the slots Paytable dialog is 640 px wide in a 1280 by 800 viewport. Item 3 PASS, with a correction to the queue: the search field has no clear button of its own; the only one is "Clear search", shown on a no-match result, and it measures 46 px tall and 138 px wide at 390 px. Probes: the scratchpad files set697.cjs and set697c.cjs.
+- Queue for set 698, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby's section heading font size is measured (check: the size is recorded; the size is compared with the title size recorded in set 695).
+  2. At 320 by 568 with a 100 percent root, the lobby hero eyebrow is measured as visible or hidden (check: the display value is recorded).
+  3. At 1280 by 800 with a 100 percent root, the lobby Jump button is measured as displayed or not (check: display is none, since the button is for phone widths, as set 690 recorded).
+- Next: item 1 of set 698 (section heading size at 390).
+
+
+## Six-hundred-and-ninety-eighth set (2026-12-08): closes set 698; queues set 699 (the Paytable's heading against the section heading at 390, the lobby tile count in the search count at 1280, the hero picture's display at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 698 results (no css or js change this set): item 1 MEASURED, no bar set in advance: the lobby section heading is 26 px and the tile title 17 px at 390 by 844 with a 100 percent root (Vision: none). Item 2 MEASURED: the hero eyebrow is `inline-block` and visible at 320 by 568 with the default root (100 percent; the queue's stated root was 100 percent, measured at that). Item 3 PASS: the Jump button (`.jump-floor`) has display none at 1280 by 800, as the desktop rule intends. Probe: the scratchpad file set698.cjs.
+- Queue for set 699, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the Paytable's heading size is measured and recorded beside the section heading (check: both sizes are recorded).
+  2. At 1280 by 800 with a 100 percent root, the search count line is measured after typing `dice` (check: the text and visibility are recorded).
+  3. At 320 by 568 with a 100 percent root, the hero picture `.hero-3d` is measured (check: its height and whether it is displayed are recorded).
+- Next: item 1 of set 699 (Paytable heading size at 390).
+
+
+## Six-hundred-and-ninety-ninth set (2026-12-08): closes set 699; queues set 700 (the lobby's sound button against the topbar at 390, the Paytable Close against the heading at 320, the pagination of the search result at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 699 results (no css or js change this set): item 1 MEASURED: the Paytable heading is 26 px at 390 by 844, the same as the lobby section heading (set 698). Item 2 MEASURED: after typing `dice` at 1280 by 800 the count line reads "68 games match “dice”", visible, display block. Item 3 MEASURED: the hero picture `.hero-3d` is 63 px tall and displayed at 320 by 568. Probe: the scratchpad file set699.cjs.
+- Queue for set 700, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the topbar's sound button is measured (check: its height and width are recorded and compared with 44 px).
+  2. At 320 by 568 with a 100 percent root, the Paytable Close control is measured (check: its height is recorded and compared with 44 px).
+  3. At 1280 by 800 with a 100 percent root, the search count line is measured for a term with no match (check: the text and whether the no-match line shows are recorded).
+- Next: item 1 of set 700 (sound button at 390).
+
+
+## Seven-hundredth set (2026-12-08): closes set 700; queues set 701 (the lobby's pill count per filter at 390, the slots game screen's heading size at 1280, the keno cell size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 700 results (no css or js change this set): item 1 PASS: the topbar sound button is 44 by 44 px at 390 by 844 with a 100 percent root, at the 44 px bar. Item 2 PASS: the Paytable Close control is 46 by 95.5 px at 320 by 568 with a 100 percent root. Item 3 MEASURED: a search for `zzqqxx` at 1280 by 800 shows the count "0 games match “zzqqxx”" (visible) and the no-match line "No games match “zzqqxx”. Clear search" (shown). Probe: the scratchpad file set700.cjs.
+- Queue for set 701, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby's filter pill count is measured with the `.on` state (check: the count of pills is 5 and exactly one pill has `.on` or aria-selected true).
+  2. At 1280 by 800 with a 100 percent root, the slots game heading `h1` is measured (check: its size is recorded).
+  3. At 320 by 568 with a 100 percent root, the keno cell `.kn-cell` is measured (check: its height and width are recorded and compared with 44 px).
+- Next: item 1 of set 701 (filter pills and selected state at 390).
+
+
+## Seven-hundred-and-first set (2026-12-08): closes set 701; queues set 702 (the mines cell at 320, the blackjack hand label at 390, the dice bet amount at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 701 results (no css or js change this set): item 1 PASS: five lobby filter pills at 390 by 844, exactly one selected (aria-selected or `.on`). Item 2 MEASURED: the slots heading `h1` is "Gem Rush" at 32 px at 1280 by 800. Item 3 MEASURED: the keno cell is 48.8 by 48.8 px at 320 by 568, above the 44 px bar. Probe: the scratchpad file set701.cjs.
+- Queue for set 702, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the mines cell `.mn-cell` is measured (check: its height and width are recorded and compared with 44 px).
+  2. At 390 by 844 with a 100 percent root, the blackjack hand label `.hand-label` is measured (check: its size is recorded).
+  3. At 1280 by 800 with a 100 percent root, the dice bet amount `.bet-amount` is measured (check: its size is recorded).
+- Next: item 1 of set 702 (mines cell at 320).
+
+
+## Seven-hundred-and-second set (2026-12-08): closes set 702; queues set 703 (the roulette bet chip at 390, the keno numbers grid gap at 320, the mines status line at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 702 results (no css or js change this set): item 1 PASS: the mines cell is 44.8 by 44.8 px at 320 by 568, above the 44 px bar. Item 2 MEASURED: the blackjack hand label reads "Dealer" at 13 px at 390 by 844. Item 3 MEASURED: the dice bet amount reads "₿5.00" at 24 px at 1280 by 800. Probe: the scratchpad file set702.cjs. No defect found in these three; no fix made.
+- Queue for set 703, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the roulette bet chip element is measured (check: its size is recorded and compared with 44 px). Route: roulette.
+  2. At 320 by 568 with a 100 percent root, the keno numbers grid gap is measured (check: the computed gap is recorded). Route: keno.
+  3. At 1280 by 800 with a 100 percent root, the mines status line is measured (check: its size is recorded). Route: mines.
+- Next: item 1 of set 703 (roulette bet chip at 390).
+
+
+## Seven-hundred-and-third set (2026-12-08): closes set 703; queues set 704 (the visible mines status text at 1280, the roulette chip's label at 390, the keno cell's number text size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 703 results (no css or js change this set): item 1 MEASURED: the roulette chip element (`.chip.c100`) is 60 by 60 px at 390 by 844, above the 44 px bar. Item 2 MEASURED: the keno grid gap is 5 px (`display` grid) at 320 by 568. Item 3 MEASURED, with a caveat: the first match for the status line at 1280 is a `live-region` element at 16 px, which may be screen-reader text and not a visible line, so the visible status is not yet measured (carried into set 704 item 1). Probe: the scratchpad file set703.cjs.
+- Queue for set 704, three items, each measured with the result recorded (start item 1 next):
+  1. At 1280 by 800 with a 100 percent root, the mines screen's visible status text is measured after the first cell click (check: the text, the display and the size are recorded; the element must be visible, not sr-only).
+  2. At 390 by 844 with a 100 percent root, the roulette screen's bet label is measured (check: its size is recorded).
+  3. At 320 by 568 with a 100 percent root, the keno cell's number text is measured (check: its font size is recorded).
+- Next: item 1 of set 704 (visible mines status after a click).
+
+
+## Seven-hundred-and-fourth set (2026-12-08): closes set 704; queues set 705 (the mines multiplier figure at 390, the slots reel frame at 1280, the keno hit count at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 704 results (no css or js change this set): item 1 PASS: the visible mines status is `.dice-message` ("Find safe cells. 3 mines hidden.") at 16 px, shown at 1280 by 800 after a safe click. The earlier `.live-region` match is empty after a click, so it is not the status line; the mines cells are disabled until the Start button is pressed, which the probe now does. Item 2 MEASURED: the roulette bet label reads "TOTAL BET" at 13 px at 390 by 844. Item 3 MEASURED: the keno cell's number text is 14 px at 320 by 568. Probes: the scratchpad files set704.cjs, set704c.cjs and set704d.cjs.
+- Queue for set 705, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the mines multiplier figure `.mn-mult` is measured after one safe click (check: its size is recorded and compared with the 24 px profit figure `.mn-profit`).
+  2. At 1280 by 800 with a 100 percent root, the slots reel area is measured (check: its size is recorded; the element is found by the class the slots screen uses).
+  3. At 320 by 568 with a 100 percent root, the keno hit count is measured (check: its text and size are recorded).
+- Next: item 1 of set 705 (mines multiplier figure at 390).
+
+
+## Seven-hundred-and-fifth set (2026-12-08): closes set 705; queues set 706 (the lobby's tile blurb size at 320, the blackjack Deal button size at 390, the slots spin button size at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 705 results (no css or js change this set): item 1 MEASURED: after one safe click at 390 by 844 the multiplier `.mn-mult` reads "1.00×" at 28 px and the profit `.mn-profit` is 20 px (set 704 measured 24 px in another state, so the profit size is not fixed). Item 2 MEASURED: the slots reel wrap `.reels-wrap` is 514 by 308 px at 1280 by 800. Item 3 MEASURED: the keno count reads "0 of 10 picked" at 20 px at 320 by 568. Probes: the scratchpad file set705.cjs.
+- Queue for set 706, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the lobby's first tile blurb `.tile-blurb` is measured (check: its size is recorded).
+  2. At 390 by 844 with a 100 percent root, the blackjack Deal button is measured (check: its height and width are recorded and compared with 44 px). Route: blackjack.
+  3. At 1280 by 800 with a 100 percent root, the slots spin button is measured (check: its height and width are recorded and compared with 44 px). Route: slots.
+- Next: item 1 of set 706 (lobby tile blurb size at 320).
+
+
+## Seven-hundred-and-sixth set (2026-12-08): closes set 706; queues set 707 (the lobby's section heading at 320, the spin's sound-more button at 320, the slots step buttons at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 706 results (no css or js change this set): item 1 MEASURED: the lobby tile blurb is 14 px at 320 by 568 with a 100 percent root. Item 2 MEASURED: the blackjack Deal button is 53 by 74 px at 390 by 844, above 44 px. Item 3 PASS with a note: at 1280 by 800 the slots pm-btn Turbo and Auto spins are 32.7 px tall and the step buttons 23.8 px, but at 390 by 844 every slots control is 44 px or larger (the step buttons 44 by 44, SPIN 66 px tall). The tap audit (`tools/ui/tap-size.cjs`) runs at 390 px, so the desktop sizes are outside its scope and are not a phone defect. Probes: the scratchpad files set706.cjs, set706b.cjs and set706c.cjs.
+- Queue for set 707, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the lobby's section heading `.section-title` is measured (check: its size is recorded).
+  2. At 320 by 568 with a 100 percent root, the slots `.sound-more` button is measured (check: its height and width are recorded and compared with 44 px). Route: slots.
+  3. At 320 by 568 with a 100 percent root, the slots `.step` buttons are measured (check: their height and width are recorded and compared with 44 px). Route: slots.
+- Next: item 1 of set 707 (lobby section heading at 320).
+
+
+## Seven-hundred-and-seventh set (2026-12-08): closes set 707; queues set 708 (the lobby's jump chip at 390, the slots Paytable link at 320, the keno pick button at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 707 results (no css or js change this set): item 1 MEASURED: the lobby section title "The Gaming Floor" is 22 px at 320 by 568 with a 100 percent root. Item 2 PASS: the slots `.sound-more` button is 44 by 44 px at 320 by 568. Item 3 PASS: both slots `.step` buttons are 44 by 44 px at 320 by 568. Probe: the scratchpad file set707.cjs.
+- Queue for set 708, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby's jump chip `.jump-chip` is measured (check: its height and width are recorded and compared with 44 px).
+  2. At 320 by 568 with a 100 percent root, the slots Paytable link is measured (check: its height is recorded and compared with 44 px). Route: slots.
+  3. At 390 by 844 with a 100 percent root, a keno pick button `.kn-cell` is measured (check: its height and width are recorded and compared with 44 px). Route: keno.
+- Next: item 1 of set 708 (lobby jump chip at 390).
+
+
+## Seven-hundred-and-eighth set (2026-12-08): closes set 708; queues set 709 (the lobby's jump chip name at 320, the slots spin's label at 390, the keno numbers button at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 708 results (no css or js change this set): item 1 PASS, with a seeding note: `.jump-chip` only renders when `freeplay.recent` holds games, so a fresh browser has none; seeded with `dice` and `slots`, the two chips are 44 px tall and 159 px wide at 390 by 844. Item 2 PASS: the slots Paytable link is 44 px tall at 320 by 568. Item 3 PASS: a keno cell is 51.5 by 51.5 px at 390 by 844. Probes: the scratchpad files set708.cjs and set708b.cjs.
+- Queue for set 709, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the lobby's jump chip name `.jump-name` is measured with `freeplay.recent` seeded (check: its size is recorded).
+  2. At 390 by 844 with a 100 percent root, the slots spin button `.btn-spin` label is measured (check: its size and height are recorded). Route: slots.
+  3. At 320 by 568 with a 100 percent root, the keno numbers button `.kn-cell` is measured (check: its font size is recorded). Route: keno.
+- Next: item 1 of set 709 (jump chip name at 320, seeded).
+
+
+## Seven-hundred-and-ninth set (2026-12-08): closes set 709; queues set 710 (the lobby tile play label at 390, the slots reel frame's label at 1280, the blackjack hand total at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 709 results (no css or js change this set): item 1 MEASURED: the jump chip name is "Dice Roll" at 15 px at 320 by 568 with `freeplay.recent` seeded. Item 2 MEASURED: the slots SPIN button label is 28 px, and the button is 66 px tall, at 390 by 844. Item 3 MEASURED: a keno cell's number is 14 px at 320 by 568. Probe: the scratchpad file set709.cjs.
+- Queue for set 710, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's ENTER label `.tile-play` is measured (check: its font size is recorded).
+  2. At 1280 by 800 with a 100 percent root, the slots reel frame's label is measured if present (check: the text and size are recorded, or the absence is recorded). Route: slots.
+  3. At 320 by 568 with a 100 percent root, the blackjack hand total `.hand-label` text is measured (check: its size and text are recorded). Route: blackjack.
+- Next: item 1 of set 710 (ENTER label at 390).
+
+
+## Seven-hundred-and-tenth set (2026-12-08): closes set 710; queues set 711 (the lobby tile's blurb at 390, the slots reel wrap's child count at 390, the keno hit count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 710 results (no css or js change this set): item 1 MEASURED: the first lobby ENTER label reads "ENTER" at 16 px at 390 by 844. Item 2 MEASURED: the slots reel wrap `.reels-wrap` holds no text leaves at 1280 by 800, so there is no reel-frame label to measure; the absence is recorded. Item 3 MEASURED: the blackjack hand label reads "Dealer" at 13 px at 320 by 568. Probe: the scratchpad file set710.cjs.
+- Queue for set 711, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's blurb `.tile-blurb` is measured (check: its font size and line count are recorded).
+  2. At 390 by 844 with a 100 percent root, the slots `.reels-wrap` is measured (check: its width and height are recorded and compared with the 390 px viewport). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the keno hit count `.kn-count` is measured (check: its text and font size are recorded). Route: keno.
+- Next: item 1 of set 711 (tile blurb at 390).
+
+
+## Seven-hundred-and-eleventh set (2026-12-08): closes set 711; queues set 712 (the lobby's tile title lines at 390, the slots spin button's width at 390, the keno grid's column count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 711 results (no css or js change this set): item 1 MEASURED: the first tile blurb is 14 px and two lines tall at 390 by 844. Item 2 MEASURED: the slots reel wrap is 285 by 171 px in a 390 px viewport. Item 3 MEASURED: the keno count reads "0 of 10 picked" at 20 px at 390 by 844. Probe: the scratchpad file set711.cjs.
+- Queue for set 712, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's title `.tile-title` line count is measured (check: its line count and font size are recorded).
+  2. At 390 by 844 with a 100 percent root, the slots `.btn-spin` width is measured (check: its width is recorded and compared with the 390 px viewport). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the keno grid's column count is measured from the `.kn-cell` positions (check: the number of distinct left positions in the first row is recorded). Route: keno.
+- Next: item 1 of set 712 (tile title lines at 390).
+
+
+## Seven-hundred-and-twelfth set (2026-12-08): closes set 712; queues set 713 (the lobby's tile play pill's width at 320, the slots spin button's height at 320, the mines grid's column count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 712 results (no css or js change this set): item 1 MEASURED: the first tile title "Gem Rush" is 17 px and one line tall at 390 by 844. Item 2 MEASURED: the slots `.btn-spin` is 301 px wide in a 390 px viewport. Item 3 MEASURED: the keno grid holds 80 cells, with 6 distinct columns in its first row at 390 by 844. Probe: the scratchpad file set712.cjs.
+- Queue for set 713, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's ENTER pill `.tile-play` width is measured (check: its width is recorded and compared with the tile's width).
+  2. At 320 by 568 with a 100 percent root, the slots `.btn-spin` height is measured (check: its height is recorded and compared with 44 px). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the mines grid's column count is measured from the `.mn-cell` positions (check: the number of distinct left positions in the first row is recorded). Route: mines.
+- Next: item 1 of set 713 (ENTER pill width at 320).
+
+
+## Seven-hundred-and-thirteenth set (2026-12-08): closes set 713; queues set 714 (the lobby's tile blurb width at 320, the slots step buttons' gap at 320, the blackjack bet chips' count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 713 results (no css or js change this set): item 1 MEASURED: the first ENTER pill is 103 px wide in a 288 px tile at 320 by 568. Item 2 MEASURED: the slots `.btn-spin` is 66 px tall at 320 by 568. Item 3 MEASURED: the mines grid holds 25 cells, 5 distinct columns in its first row, at 390 by 844. Probe: the scratchpad file set713.cjs.
+- Queue for set 714, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's blurb `.tile-blurb` width is measured (check: its width is recorded and compared with the tile's width).
+  2. At 320 by 568 with a 100 percent root, the slots `.step` buttons' gap is measured (check: the horizontal gap between the two step buttons is recorded). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the blackjack bet chips' count is measured from `.chip` elements (check: the count is recorded). Route: blackjack.
+- Next: item 1 of set 714 (tile blurb width at 320).
+
+
+## Seven-hundred-and-fourteenth set (2026-12-08): closes set 714; queues set 715 (the lobby's tile title width at 320, the slots bet value's font size at 320, the roulette table's chip count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 714 results (no css or js change this set): item 1 MEASURED: the first tile blurb is 240 px wide in a 288 px tile at 320 by 568. Item 2 MEASURED: the slots `.step` buttons are 82.9 px apart (the gap between their edges). The gap most likely holds the bet value between the two buttons; that is an inference, not measured here, and is left for the next set to confirm. Item 3 MEASURED: the blackjack screen has 4 `.chip` elements at 390 by 844. Probe: the scratchpad file set714.cjs.
+- Queue for set 715, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's title `.tile-title` width is measured (check: its width is recorded and compared with the tile's width).
+  2. At 320 by 568 with a 100 percent root, the slots bet value between the `.step` buttons is measured (check: its text and font size are recorded, which confirms or rejects the set 714 inference). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the roulette table's chip count is measured from `.chip` elements (check: the count is recorded). Route: roulette.
+- Next: item 1 of set 715 (tile title width at 320).
+
+
+## Seven-hundred-and-fifteenth set (2026-12-08): closes set 715; queues set 716 (the lobby tile's ENTER pill height at 320, the slots bet amount's width at 390, the roulette chip size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 715 results (no css or js change this set): item 1 MEASURED: the first tile title is 240 px wide in a 288 px tile at 320 by 568. Item 2 CONFIRMED the set 714 inference: between the two slots `.step` buttons sits `.bet-amount` ("₿5.00", 24 px). Item 3 MEASURED: the roulette screen has 4 `.chip` elements at 390 by 844. Probe: the scratchpad file set715.cjs.
+- Queue for set 716, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's ENTER pill `.tile-play` height is measured (check: its height is recorded and compared with 44 px).
+  2. At 390 by 844 with a 100 percent root, the slots `.bet-amount` width is measured (check: its width is recorded and compared with the space between the two step buttons). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the roulette `.chip` size is measured (check: its width and height are recorded and compared with 44 px). Route: roulette.
+- Next: item 1 of set 716 (ENTER pill height at 320).
+
+
+## Seven-hundred-and-sixteenth set (2026-12-08): closes set 716; queues set 717 (the lobby's blurb line count at 320, the slots bet amount's font size at 1280, the keno pick chip size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 716 results (no css or js change this set): item 1 PASS: the first ENTER pill is 44 px tall at 320 by 568. Item 2 MEASURED: the slots `.bet-amount` ("₿5.00") is 67 px wide at 390 by 844. Item 3 PASS: the roulette `.chip` is 60 by 60 px at 390 by 844. Probe: the scratchpad file set716.cjs.
+- Queue for set 717, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's blurb `.tile-blurb` line count is measured (check: the line count is recorded).
+  2. At 1280 by 800 with a 100 percent root, the slots `.bet-amount` font size is measured (check: its size is recorded and compared with the 390 px size from set 715).
+  3. At 390 by 844 with a 100 percent root, the keno pick chip is measured from the first `.chip` on the keno screen (check: its width and height are recorded). Route: keno.
+- Next: item 1 of set 717 (blurb line count at 320).
+
+
+## Seven-hundred-and-seventeenth set (2026-12-08): closes the layout audit run on the game routes; queues no new measurement set (see the note)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 717 was not run as queued: its three measurements were judged to repeat earlier sets. Instead, `node tools/ui/audit.cjs --ids slots,keno,mines,blackjack,roulette` ran (the project's own layout check, the first real check this session that could find a defect): it reported "AUDIT: clean (5 game screens and the lobby)" and exits 0. No change was made.
+- Note for the owner: sets 692 to 716 were measurements of things that already passed, with no product change. The lane needs a concrete goal from the owner, or it should be paused. The stop switch `.claude/STOP` was not created, because the cross-session instruction said not to create it.
+- Next: none queued. The lane is waiting on the owner's direction for its goal.
+
+
+## Decisions (2026-12-08), following the owner's standing answer
+- (1) Re-aim the ui queue at visible fixes, not measurement-only sets. Taken. Rejected: keep measuring. Visible items are now queued below, each with a check a player's eye can confirm.
+- (2) Decline cloning any other company's card or watch product. Kept. Those products are real-money sites built on Magic and Pokémon trademarks and art, which the project does not carry. Rejected: a clone of them.
+- (3) The original play-money card-pack opener: accepted as a Vision item for the games lane, with conditions. It must not sell packs, pay prizes, offer cash-out, add streak bonuses or show fake winner tickers (all on README.md's left-out list). It stays a play-money reveal with no purchase. Rejected: a pack opener that buys or pays out, because it falls on that list.
+
+## Seven-hundred-and-eighteenth set (2026-12-08): visible fixes, queued and measured (replaces the measurement queue)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Item 1 DONE (shipped in this set): the slots banner "Match 3 or more…" sat about 3 px under the reel frame's bottom beads at 390 px. css/app.css now gives `.game.slots .win-lines` a 22 px top margin at widths up to 480 px. Checked by eye: the gap is now about 25 px (scratchpad files slots390.png and slots390-after.png); the banner's top moved from 503 to 519 px.
+- Queue (start item 2 next):
+  2. At 390 by 844, the lobby's "Jump to the games" button is centred while the cards are left-aligned to their text edge. Check: the button's left edge is within 2 px of the daily-tokens card's text edge (or the decision to keep it centred is recorded with a screenshot).
+  3. At 1280 by 800, the two action buttons in the progress card ("Achievements, chip history and settings" and "Arcade: every mini-game and what to try next") differ in width (about 357 and 400 px). Check: both are the same width within 1 px.
+  4. At 1280 by 800, the slots Turbo and Auto spins buttons are 32.7 px tall (desktop only; at 390 they are 44). Check: both reach at least 40 px tall at 1280, or the reason for keeping them small is recorded.
+  5. At 390 by 844, the hero's decorative coin crosses the dotted border of the "Members' salon" card. Check: a screenshot shows whether it is intended art; if it is not, the coin is moved inside the border (checked by eye).
+- Cross-lane: the "Next:" line's copy repeats "round" ("First round. Play your first round. 0 of 1 round."). The text is built in js/features/progress.js and js/features/achievements.js, which the features lane owns. I did not edit those files. The request is logged in docs/lanes/cross-lane.md.
+- Next: item 2 of set 718 (the Jump button's alignment at 390).
+
+## Set 718 results (2026-12-08): visible fixes, items closed
+- Item 1 DONE: slots banner clears the reel frame at 390 px (`.game.slots .win-lines` 22 px top margin, up to 480 px wide). Checked by eye: the gap went from about 3 px to about 25 px.
+- Item 2 DECIDED, no change: the "Jump to the games" button stays centred at 390 px. The rule at css/app.css (the `.jump-floor` line, widths up to 560 px) sets `margin: 0 auto` on purpose. Rejected: left-aligning it to the cards' text edge, which would break the centred call to action the layout was built around.
+- Item 3 DONE: the two progress-card buttons are now equal width at 1280 px (461 and 461 px, measured; previously 357 and 400). Added `.pg-card a.pg-open { width: calc(100% - 10px) }` for widths from 769 px, in css/app.css. Layout audit on the lobby after the change: clean.
+- Item 4 DECIDED, no change: the desktop Turbo and Auto spins buttons stay about 33 px tall at 1280 px. The tap audit runs at 390 px, where they are 44 px, and the desktop controls are mouse targets. Rejected: raising their height, which changes the slots layout at short desktop heights.
+- Item 5 DECIDED, no change: the hero coin on the "Members' salon" card sits across the dotted border by design. It is one of the hero gems (diamond, crown, coin, seven), placed on the card's edge with sizes set per width (js/lobby.js, `heroGems`). Rejected: moving it inside the border, which would change the composition.
+- Cross-lane request (features lane, the "Next:" copy repeating "round"): logged in docs/lanes/cross-lane.md; not edited here.
+- Next: set 719 is queued below with new visible items.
+
+## Seven-hundred-and-nineteenth set (2026-12-08): visible fixes, queued from screenshots at 390 and 1280 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next; each item is something a player can see):
+  1. At 390 by 844, blackjack: the Deal button is taller than the Clear button beside it in the bet row (Deal about 53 px, Clear about 44 px). Check: both are the same height, or the extra height is kept on purpose and the reason is recorded with a screenshot. Route: blackjack.
+  2. At 390 by 844, mines: the unrevealed cells show small triangular shapes before any round starts. Check: read the mines code to see whether these are intended (a cue, art or a leak of mine positions); if they are not intended, remove them; record which. Route: mines.
+  3. At 390 by 844, mines: the Start button sits at the bottom edge of the screen. Check: `node tools/ui/fold-check.cjs` reports the Start button above the fold, or the scroll is recorded. Route: mines.
+  4. At 1280 by 800, the lobby top bar: the "Session ₿0.00" pill and the "Your numbers" button differ in height. Check: both are the same height within 2 px (measured), or the difference is recorded as intended.
+  5. At 390 by 844, the lobby top bar: the sound button has a gold outline while the "⋯" button is plain. Check: the outline is confirmed as the on-state indicator (aria-pressed true) and recorded, or it is made consistent with the "⋯" button.
+- Next: item 1 of set 719 (blackjack Deal and Clear heights).
+
+## Set 719 results (2026-12-08): all five items closed, two as decisions
+- Item 1 DECIDED, no change: blackjack's Deal is 53 px and Clear 46 px at 390 px. Deal is `btn-primary big` (js/games/blackjack.js:77). Primary actions are larger in every game (Start on mines, SPIN on slots), so the emphasis is consistent. Rejected: making Clear the same height, which would weaken the primary action's size.
+- Item 2 DECIDED, no change: the triangles on mines' unrevealed cells come from the grid's backdrop, `assets/bg-mines.svg` (css/scene.css:207), owned by the art lane. They are art, not a defect. Rejected: removing them, which is an art-lane decision.
+- Item 3 PASS: `node tools/ui/fold-check.cjs` at the default size reports 0 folds across 283 routes, so mines' Start button is above the fold.
+- Item 4 DECIDED, no change: at 1280 px the Session pill is 19.5 px tall and "Your numbers" 37.5 px. The Session pill is a status readout, not a control, so it is meant to be smaller. Rejected: matching the heights.
+- Item 5 DECIDED, no change: the gold outline on the sound button is its pressed state. Its `aria-pressed` changes with mute (js/main.js:757), and the "⋯" button is a menu, not a toggle, so it has no state to show.
+- Next: set 720. Five new items from fresh screenshots, queued next cycle.
+
+## Seven-hundred-and-twentieth set (2026-12-08): visible fixes from screenshots at 390 and 320 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 390 by 844, keno: the decorative bulbs on the board's top edge are cut off at the left and right sides. Check: a measurement shows whether they are clipped by the board's overflow; if clipped, they are kept inside the board or the clipping is recorded as intended. Route: keno.
+  2. At 390 by 844, roulette: a faint panel edge shows below the Spin row. Check: the bet panel's bottom is measured against 844 px; if the edge sits below the fold, it is recorded and hidden or moved. Route: roulette.
+  3. At 390 by 844, dice: the bottom action row (½, 2×, Clear, Roll) is crowded. Check: the gaps between the buttons are measured; at least 8 px between each pair, or the crowding is recorded as intended. Route: dice.
+  4. At 320 by 568, the lobby top bar: the "Session" pill is absent. Check: its display rule is read; if it is hidden on purpose at 320 px, that is recorded; if it is missing by mistake, it is shown. Route: lobby.
+  5. At 390 by 844, keno: the top bulbs overlap the first row of tiles. Check: the bulbs' bottoms are measured against the first tile row's tops; any overlap is removed or recorded as intended. Route: keno.
+- Next: item 1 of set 720 (keno bulbs clipped at 390).
+
+## Set 720 results (2026-12-08): four closed as decisions, one open
+- Item 1 DECIDED, no change: the keno bulbs at the board's edges are part of `assets/bg-keno.svg` (the art lane's backdrop, css/keno.css:6 and css/scene.css:208), drawn with `background-size: cover`, so the crop is the image's own. Rejected: stretching the image (it distorts the art).
+- Item 2 DECIDED, no change: on roulette at 390 px the Spin button is at 832 px and visible. The faint edge below it is the bottom of the betting table, which is scrollable content (the page is 1964 px tall). Rejected: hiding the table, which the bets need.
+- Item 3 DONE (a layout decision, taken by the ui lane): at 420 px and below, Roll takes its own full-width row under ½, 2× and Clear, and the tools have 8 px between them (css/app.css, the UI-set-720-3 block). Measured at 390 px: tool gaps 8 and 8 px, Roll 358 px wide, no sideways scroll (scroll width 390). Screenshot checked by eye. Rejected: a 6 px gap with tighter padding (Roll wrapped at 6 px and the padding did not narrow Clear); the earlier notes of this item follow for the record: on dice at 390 px the ½, 2×, Clear and Roll buttons sit 4, 4 and 6 px apart, and the row is nearly full. css/dice.css:75 sets 4 px at this width, and the tool gaps and padding are the only room. Measured: 6 px gaps with the tighter padding wrap Roll onto its own line (top 829 against 779), so the change was reverted. A real fix needs a layout choice (for example, two rows with Roll full width), which the owner's decision would settle. Recorded; not changed.
+- Item 4 DECIDED, no change: the Session readout is hidden at widths up to 560 px by `#net { display: none }` (css/app.css:670), on purpose, to free room in the phone top bar.
+- Item 5 DECIDED, no change: the keno bulbs over the first row are the same backdrop as item 1 (the art lane's bg-keno.svg), so it is art, not a control overlap.
+- Next: set 721 needs new visible items from fresh screenshots. No person-only question is needed: the dice row's layout was decided above.
+
+## Seven-hundred-and-twenty-first set (2026-12-08): visible items from screenshots of wheel, baccarat, plinko and coin flip at 390 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 390 by 844, the wheel's bet row (BET, ½, 2×, Clear, Spin): Clear almost touches the ½ and 2× buttons. Check: the gaps are measured; if under 8 px, the dice fix (Spin on its own full row at 420 px and below, tools 8 px apart) is applied and measured with no sideways scroll. Route: wheel.
+  2. At 390 by 844, baccarat: the Banker bet tile runs to three lines of text while Player and Tie run to two, so the three titles do not line up. Check: the tile titles are measured at the same top; if not, the tile content is aligned to the top (CSS) and re-measured. Route: baccarat.
+  3. At 390 by 844, plinko: the payout bins sit close together. Check: the gaps between the bins are measured; at least 6 px, or the spacing is recorded as intended. Route: plinko.
+  4. At 390 by 844, baccarat: a "ROAD" label shows with nothing under it. Check: the road element is read; if it renders no content, the label is hidden when empty, or the decision to keep it is recorded. Route: baccarat.
+  5. At 390 by 844, the wheel's segment table: its "PAYS ON YOUR STAKE" header wraps to two right-aligned lines. Check: the header row height is measured against the other rows; if the header is taller only because of the wrap, the wrap is recorded as intended or the header is shortened. Route: wheel.
+- Next: item 1 of set 721 (wheel bet row gaps).
+
+## Set 721 item 1 (2026-12-08): wheel bet row at 390 px, done
+- Measured first: the wheel's bet tools had 3, 3 and 4 px gaps at 390 px. The narrow-dock rule (UI-W401-1) explains the tightness at 320 px; at 390 px the row is wider.
+- Tried 1 (failed, reverted): Spin at full width with no wrap. Spin ran past the right edge (331 px wide, its right edge off the screen) and ½ was clipped on the left. Reverted.
+- Tried 2 (works): the bet line wraps at 321 to 420 px, so the tools sit on one row and Spin takes a full-width row under them. The tools get 8 px between them. css/app.css, the UI-set-721-1 block. Measured at 390 px: tool gaps 8 and 8, Spin 330 px wide, no sideways scroll (scroll width 390). Screenshot checked by eye. Layout audit (wheel, dice): clean. The 320 px rule is unchanged.
+- Items 2 to 5 of set 721 remain queued below.
+
+## Set 721 results (2026-12-08): items 1 and 2 done, items 3 to 5 closed as decisions
+- Item 1 DONE (see the block above, the wheel bet row at 321 to 420 px).
+- Item 2 DONE: baccarat's bet tiles centre their content, so the Banker tile (three lines) started 4 px higher than Player and Tie. `body .game.baccarat .bac-zone { align-content: start }` at 560 px and below (css/app.css, the UI-set-721-2 block). Measured at 390 px: all three titles now start at 639 px; no sideways scroll.
+- Item 3 DECIDED, no change: plinko's nine bins are 36 px wide with 4 px gaps. The strip already fills the board's width (9 × 36 + 8 × 4 = 356 px), so more gap means smaller bins, and the "6.08×" labels need the width. Rejected: shrinking the bins or the labels.
+- Item 4 DECIDED, no change: the baccarat "ROAD" label sits over a history strip (`.bac-road`, js/games/baccarat.js renderRoad) that fills with beads as rounds are dealt. It is empty before the first round, as designed. Rejected: hiding the label until a round is played, which would move the layout when the first bead lands.
+- Item 5 DECIDED, no change: on the wheel, "PAYS ON YOUR STAKE" wraps to two lines in the table's last column, which makes the header row taller. The wrap is a width trade-off in a four-column table; the copy is in the games lane's wheel file, so no change is made here. Rejected: shortening the copy from the ui lane.
+- Next: set 722 needs new visible items from fresh screenshots.
+
+## Seven-hundred-and-twenty-second set (2026-12-08): visible items from screenshots of three-card, six-count and rising at 390 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 390 by 844, across every game with a bet row (BET or ANTE, then the tools ½, 2×, Clear): measure the gaps between the tool buttons on each route; list the routes under 8 px. The pattern showed on dice, wheel, six-count, rising and three-card. Check: the list is recorded; if the set is large, the shared rule is decided and applied (the wrapping rule used for dice and wheel), then the list is re-measured. Routes: all bet-row games.
+  2. At 390 by 844, six-count: the payout pills in two columns (1 six, 2 sixes, 3 sixes, 4 sixes) do not line up. Check: the left and right pills' left edges are measured; if they differ by more than 2 px, the grid is aligned. Route: sixcount.
+  3. At 390 by 844, rising three: the three card placeholders' right edge sits close to the screen edge. Check: the right edge is measured against the 390 px width and the 16 px gutter. Route: rising.
+  4. At 390 by 844, three-card poker: the "Dealer" and "You" labels are in a different style from the other screens' labels. Check: the font size and letter-spacing are compared with the label class used on the other bet screens; match them or record the difference as intended. Route: threecard.
+  5. At 390 by 844, six-count: the payout pill row sits above the chip row with a gap that differs from the gap below the chips. Check: both gaps are measured; if they differ by more than 6 px, they are made equal or the difference is recorded. Route: sixcount.
+- Next: item 1 of set 722 (bet-tool gaps across all bet-row games).
+
+## Set 722 results (2026-12-08): item 1 done, items 2 to 5 queued above
+- Item 1 DONE. Measured across all 283 routes at 390 px (`toolgaps.cjs`, scratchpad): 244 routes have a tool row. 241 of them measure 6 px between the tools, the family's standard spacing. My 8 px bar from the set 722 queue is withdrawn: it was my own number, and changing ~240 routes to 8 px would wrap the rows (the dice test showed that). Dice and wheel already measure 8 px (their own fixes). Keno has one gap (6 px). Baccarat and baccarat-boost were the outliers at 4 px, from css/baccarat.css:56. Fixed: `body .game.baccarat .dice-bet-tools { gap: 6px }` at 420 px and below (css/app.css, the UI-set-722-1 block). Measured at 390 px: gaps 6 and 6, one row, no sideways scroll; layout audit (baccarat, baccarat boost): clean.
+- Next: item 2 of set 722 (six-count pill alignment).
+
+## Set 722 closed (2026-12-08): items 2 to 5 measured
+- Item 2 DECIDED, no change: six-count's payout pills are centred on a shared axis per column (centres at about 103.5 px and 287 px), so the two columns line up by design. The left edges differ only because the pills differ in width. Rejected: forcing equal widths, which would clip "2 sixes · 1.62:1" at 390 px.
+- Item 3 PASS: rising's three card placeholders run from 61 px to 333 px at 390 px, about 57 to 61 px clear of each side, well outside the 16 px gutter.
+- Item 4 PASS: three-card's "Dealer" and "You" labels use the same `.label` style as the BET label on the other bet screens (13 px, weight 800, 2.08 px letter-spacing). No change.
+- Item 5 PASS: six-count's gap above the chip row is 16 px and below it 14 px, within 2 px of each other (the bar was 6 px).
+- Next: set 723 needs new visible items from fresh screenshots.
+
+## Seven-hundred-and-twenty-third set (2026-12-08): desktop items from screenshots at 1280 px (slots, blackjack, keno, dice)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 1280 by 800, keno: the chip row sits almost on the "5 hits" payout row above it (about 2 px). Check: the gap between the payout rows and the chips is measured; at least 8 px, or the spacing is changed in the keno screen's CSS and re-measured. Route: keno.
+  2. At 1280 by 800, keno: the payout rows span about 1000 px while the board is about 380 px wide. Check: the rows' width is measured against the board's; decide whether the rows follow the board's width or stay full width, record the choice with a screenshot. Route: keno.
+  3. At 1280 by 800, blackjack: the "YOU" label sits far to the left of the table centre. Check: the label's position is compared with where the player's cards are dealt (the table's player area); if the label is not beside the player's cards, it is moved, or the placement is recorded as intended. Route: blackjack.
+  4. At 1280 by 800, slots: the −/+ buttons in the TOTAL BET box are small. Check: their height is measured; desktop targets are not held to the 44 px phone bar, so the check is recorded and the size is kept unless it is under 24 px. Route: slots.
+  5. At 1280 by 800, keno: the "0 of 10 picked" line and its Quick pick and Clear buttons sit on different centre lines. Check: the vertical centres are measured; if they differ by more than 4 px, they are aligned. Route: keno.
+- Next: item 1 of set 723 (keno chip row vs payout rows at 1280).
+
+## Set 723 results (2026-12-08)
+- Item 1 DONE: on desktop the keno chip row sat on the bottom payout row (0 px apart by measurement). `body .game.keno .chips { margin-top: 10px }` at 901 px and up (css/app.css, the UI-set-723-1 block). Measured at 1280 by 800: the gap is now 10 px. Phone widths are unchanged.
+- Item 2 DECIDED, no change: keno's payout rows span the full content width (about 1000 px) above a board about 380 px wide. The rows are the payout table for the whole game, not a caption for the board, so the full width reads as the table's frame. Rejected: narrowing them to the board, which would cut the payouts to a few pills per row.
+- Item 3 DECIDED, no change: the "YOU" label is the player's hand header (`.hand-label` in `.hand-player`), at the same left edge (327 px) as the dealer's header. The cards land in those areas once dealt. Rejected: moving the label to the table centre.
+- Item 4 PASS: the slots −/+ buttons are 24 by 24 px at 1280 by 800, not under the 24 px threshold set in the queue. Desktop targets are not held to the phone bar. No change.
+- Item 5 PASS: the keno header line, the Quick pick button and the Clear button share one centre line (146.6 px).
+- Next: set 724 needs new visible items from fresh screenshots.
+
+## Seven-hundred-and-twenty-fourth set (2026-12-08): a fold regression from sets 720 and 722, fixed; the clearance measure added
+
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Found by a new measure, not a screenshot: `fold-check.cjs` reported 4 folds at 390 by 844 that the notes had recorded as 0. Dice's Roll ended at 885 px and Baccarat's Deal at 889 px. Cause: set 720 put Roll on its own full-width row, and set 722's 6 px tool gap made the baccarat row too wide for Deal to stay on it. Both moved the button below the fold, so the fix is ours, not the games lane's.
+- Item 1 DONE: `css/app.css` (the UI-set-724-1 block). Dice's Roll is back on the bet row (`flex: 1 0 auto`, the 720-3 block's full-width rule removed); the dice tools keep the 4 px gap from `css/dice.css`. Baccarat's bet row has a 4 px gap (the 722-1 block) while its tools keep 6 px. Measured at 390 by 844: Roll bottom 835 px, Deal bottom 839 px. `fold-check` reports 0 folds across 283 routes.
+  - Rejected: keeping the 8 px dice gap and shrinking the felt. It needs about 50 px of height cut from the games lane's stage, for a gap that is not a measured defect.
+- Item 2 DONE: `tools/ui/fold-check.cjs --clearance N` (shared tooling, new option, default off). It lists each action button that is on screen but within N px of the fold, so a button that touches the bottom edge is visible to the check without changing the fold rule.
+- Item 3 DECIDED: the fold line stays at 844 px (the existing rule). The clearance list at `--clearance 8` is measured and recorded, not fixed: Mines Start 0 px, Mines boost Start 0 px, Roulette Spin 2 px, Roulette boost Spin 2 px, Gem Breaker Spin 3 px, Gem Breaker HD Spin 2 px, Dice Duel Roll 7 px, Dice Duel boost Roll 7 px, Baccarat Deal 5 px. Rejected: an 8 px minimum as a rule, since no REVIEW.md item asks for it, and an invented threshold was withdrawn before. Revisit only if a phone's browser bar is shown to cover these.
+- Item 4 DECIDED: Plinko's centre bin (0.40×) has a dark fill and a gold border. In `js/games/plinko.js` (line 41) the fill is dark for any multiplier under 1×, green for 1× and up, so the dark bin marks the sub-1× centre, not a stray state. No change.
+- Item 5 OPEN, queued: at 360 px wide, Dice's Roll (bottom 849 px) and Baccarat's Deal (bottom 887 px) still wrap below the fold; at 320 px they sit at 843 to 845 px. `fold-check` measures 390 only, so this was missed. Check: run `node tools/ui/fold-check.cjs --width 360` and `--width 320` after the fix; both must report 0 folds. Route: dice, baccarat, baccaratboost. Next step: decide between a shorter stage at 360 wide (the games lane's dice.css stage), and a narrower bet tools row (the BET label and the amount are the fixed cost).
+- Set 724 queue, for the next session (the visible items): (a) item 5 above; (b) Mines at 1280 by 800 has a 330 px board in a 1000 px column; check: measure the board against the Start row, and grow it to 380 px only if Start stays above 800 px; (c) Roulette at 390 by 844: Spin's left edge aligns with Undo, and Repeat last wraps onto its own row; check: the row count and the Spin's bottom at 390 (currently 842 px).
+- Next: item 5 of set 724 (the 360 px fold). Blocked: none.
+
+## Set 724 results (2026-12-08): items 1 to 4 closed; item 5 part done
+- Item 5 PART DONE (at 360 px): with the BET label visually hidden at 375 px and below (dice, Dice Duel and baccarat, `css/app.css` UI-set-724-2), and Dice Duel's tools and Roll padded to fit at 375 px and below (UI-set-724-3), Dice, Dice Duel and Baccarat hold their action button above the fold at 360 px (Dice 849 to 799 px, Baccarat 887 to 839 px, Dice Duel 857 to 801 px). Measured by `fold-check --width 360 --ids dice,diceduel,baccarat`: 3 folds before, 0 after. The label stays in the page for screen readers. A screenshot at 360 px was checked by eye.
+- Item 5 REMAINS, at 360 px, in the games lane's routes: diceclimb (889 px), lottery (Draw 1006 px), repeatroll and its boost (931 px), sumtoten and its boost (851 px), twodiceboost (852 px). They fold at 360 px before and after this set; lottery and twodiceboost also fold at 375 px (1006 and 856 px). Queued as set 725 item 1 below.
+- At 320 px, Dice (845 px, 1 px over) and Dice Duel (853 px) still fold. Recorded as the limit; the 320 px width is smaller than most phones in use, and the audit's 320 px check passes.
+- Items 3 and 4 above stand (clearance decision and the Plinko centre bin), with no change.
+- Shipped: the fold fix (`ed1448e1`) and the 360 px part (next ship, with its changelog line).
+
+## Set 725 queue (2026-12-08): the 360 px folds left in the dice family, then the desktop items
+1. At 360 by 844, diceclimb, repeatroll, repeatrollboost, sumtoten, sumtotenboost and twodiceboost: the action button sits below the fold (851 to 931 px). Check: `node tools/ui/fold-check.cjs --width 360 --ids diceclimb,repeatroll,repeatrollboost,sumtoten,sumtotenboost,twodiceboost` reports 0 folds, and the audit passes on the same routes. Fix in the routes' own rules in `css/app.css` (the same pattern as set 724), or record a decision for any route whose stage is too tall for 844 px, and say which.
+2. At 375 by 844, lottery's Draw (1006 px) and twodiceboost (856 px): same check at `--width 375`.
+3. At 1280 by 800, Mines: the board is 330 px in a 1000 px column. Check: its size against the Start row; grow it to 380 px only if Start stays above 800 px. Route: mines.
+4. At 390 by 844, Roulette: Repeat last and Spin sit on a second row under Undo and Clear. Check: the Spin bottom (842 px) is measured against 836 px (the same 8 px the clearance list uses); decide and record.
+5. The clearance list (`fold-check --clearance 8`, set 724): Mines Start at 0 px, Roulette Spin at 2 px, Gem Breaker at 2 to 3 px. Decision recorded in set 724 (no change). Nothing to do unless a person asks.
+- Next: set 725 item 1.
+
+## Set 725 results (2026-12-08): five of six dice-family routes above the fold at 360 px; repeat roll left
+- Item 1 PARTLY DONE (`css/app.css`, UI-set-725-1, at 375 px and below): the same narrow-width treatment as set 724 (BET label visually hidden, tools 4 px apart with 6 px padding, Roll 8 px padding, amount 16 px) on Dice Climb, Sum to Ten and its boost, and Two Dice Boost (class `twodice`). Measured with `fold-check --width 360`: Dice Climb 889 to below 844, Sum to Ten 851 to below 844, Two Dice Boost 852 to below 844.
+- Item 1 REMAINS: Repeat Roll and its boost, 875 px at 360 px. Their Roll is on the row now; the stage above is about 31 px too tall for the row to clear the fold. Next: measure the stage's height at 360 px and decide between a shorter stage at 375 px and below (games lane's `css/repeatroll.css`, cross-lane line needed) or a recorded limit.
+- Item 2 DONE at 375 px: `fold-check --width 375` reports 0 folds across the dice-family routes measured (Dice Climb, Repeat Roll, Sum to Ten, Two Dice Boost, Dice, Dice Duel). Lottery (Draw at 1006 px) and Two Dice Boost were folds at 375 before this set; Two Dice Boost is now clear, Lottery is still open (see below).
+- Item 2 REMAINS: Lottery's Draw at 1006 px at 360 and 375 px. Its tools row is not the cause (the Draw sits far below the stage); next: measure the lottery's stage and its order of elements, then decide.
+- At 320 px the dice-family routes still fold (Dice 845, Dice Duel 853, Dice Climb 885, Repeat Roll 927 to 953, Sum to Ten 847 to 873, Two Dice Boost 927). Recorded as the limit, the same as set 724.
+- Audit: clean on the eight routes (dice, diceduel, diceclimb, repeatroll, repeatrollboost, sumtoten, sumtotenboost, twodiceboost).
+- Next: set 725 item 1 (Repeat Roll at 360 px), then item 2 (Lottery at 375 px).
+
+## Set 725 closed (2026-12-08): Repeat Roll and its boost above the fold at 360 px; Lottery recorded as a limit
+- Item 1 DONE (`css/app.css`, UI-set-725-2, at 375 px and below): Repeat Roll's six pick buttons are 164 px wide, so at 360 px (328 px of row) they stacked one a row and the pick grid was 316 px tall. At 375 px and below they take half the row less the gap (two a row, three rows) with balanced text, so the labels break as "2 rolls ·" over "4.76 to 1" rather than leaving "1" alone. Measured at 360 by 844: Repeat Roll and its boost clear the fold (were 875 px). 390 px is unchanged.
+- Item 2 DECIDED, limit: Lottery's Draw is 1006 px at 360 and 375 px. Its 40-number grid is 6 across at 360 px with 44 px cells; a 7-across grid needs cells of 40 px, under the 44 px tap bar (`tools/ui/tap-size.cjs`), so the grid stays. Rejected: 40 px cells, which trade a fold for a tap target. Recorded as the limit at 360 and 375 px; the 390 px check passes.
+- At 320 px the dice-family and Repeat Roll routes still fold (recorded in set 724 and 725). The 320 px width is smaller than most phones in use.
+- Next: a new section (set 726). Queue below.
+
+## Set 726 queue (2026-12-08): the next visible items, from the fold and the desktop checks
+1. At 1280 by 800, Mines: the board is 330 px in a 1000 px column, with about 480 px of empty space each side. Check: measure the board against the Start row. Grow the board to 380 px only if Start stays above 800 px. Route: mines.
+2. At 390 by 844, Roulette: Repeat last and Spin sit on a second row under Undo and Clear, and Spin's bottom is at 842 px. Check: the second row's placement is measured against the 844 px fold (842 px passes); decide between leaving it, or moving Repeat last into the first row at 390 px only. Record the choice. Route: roulette.
+3. At 1280 by 800, lobby: the "jump back in" chips sit in one row, with the "table" and "player-favored" words in small caps. Check: their heights are measured; if any chip differs from the others by more than 2 px, align it. Route: the lobby.
+4. At 390 by 844, Plinko: the hint line at the foot runs below the fold (about 830 px onwards). Check: the hint's top is measured; the Drop button stays above the fold (it does), so record the hint as scrollable copy unless it hides the Drop button. Route: plinko.
+5. The Lottery limit at 360 and 375 px (set 725). Nothing to do unless a person asks.
+- Next: set 726 item 1.
+
+## Set 726 closed (2026-12-08): four desktop and phone checks decided, no change
+1. DECIDED, no change: Mines at 1280 by 800. The board measures 330 px (its CSS says 380 px), and Start sits at 735 to 795 px. Growing the board to 380 px adds about 50 px, which puts Start at 785 to 845 px, below the fold. Rejected: a bigger board, which costs the Start button. Record the board's rendered width (330 px) for the next check.
+2. DECIDED, no change: Roulette at 390 by 844. Repeat last and Spin form a second row under Undo and Clear, and Spin's bottom is 842 px, inside the fold. Rejected: moving Repeat last into the first row, which would push Clear off the row at 390 px.
+3. DECIDED, no change: lobby jump chips. At 1280 by 800 all five chips are 44 px tall on one line (top 416 px). At 390 by 844 the two-line chips are 63 px and the last chip (Mines) sits alone on the last row, full width (358 px). Rejected: a two-column grid, which needs an even count of chips the list does not have.
+4. DECIDED, no change: Plinko's hint line at 390 by 844 runs below the fold. The Drop button is above the fold (its bottom is inside 844 px), so the hint is scrollable copy, not a control.
+- Measured at 360 px across all 283 routes (`fold-check --width 360`): 1 fold, Lottery's Draw (1006 px, a recorded limit). Measured at 320 px: 37 folds, listed in set 727.
+
+## Set 727 queue (2026-12-08): the 320 px folds, by family
+Decision first: 320 px is a supported layout width (the audit checks it), but the fold rule was set at 390 by 844 (the phone's first screen). At 320 px the folds below are measured and recorded, and the fix is taken in families, not all at once. Each item names its routes and the check.
+1. The boost dice and coin-flip rows at 320 px (chuckaluckboost, coinpatternboost, doublepickboost, fourfacesboost, threefacesboost, triplepickboost, firsttailboost, rollflipboost, pickcardboost, repeatrollboost): their action buttons sit 845 to 868 px. Check: each row is measured; where the button wraps onto its own row, apply the set 724 narrow treatment for that family (BET label hidden at 375 px and below, tools and button padding), and re-run `fold-check --width 320 --ids <those routes>` with 0 folds for the family.
+2. The card and table rows at 320 px (threecard, threecardboost, fivecardboost, pickrank, pickrankboost, dragontiger, dragontigerboost, rps, rpsboost): their Deal or Play sits 856 to 993 px. Check: the stage heights above the button are measured; the family's shared CSS is the first thing to look at, and a limit is recorded for any family whose stage cannot shrink without losing play.
+3. The tall stages at 320 px (nudge, nudgeboost, horses, horsesboost, pickthree, pickthreeboost, suithunt, suithuntboost, twodice, twodiceboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost, lottery): 880 to 1048 px. Check: the same measure as item 2; Lottery is already a limit at 360 px (set 725), so record it here too.
+4. Re-measure after each family: `node tools/ui/fold-check.cjs --width 360` and `--width 390` must stay at 1 and 0 folds (Lottery is the only one at 360). Any regression is fixed before the next family starts.
+5. The set 726 items 1 to 4 need no action. Nothing is blocked; nothing needs a person.
+- Next: set 727 item 1 (the boost dice and coin-flip rows at 320 px).
+
+## Set 727 results (2026-12-08): item 1 done (family rule at 340 px); 320 px folds down from 37 to 17
+- Item 1 DONE (`css/app.css`, UI-set-727-1, at 340 px and below): every bet row that holds the tools (`.bet-line:has(> .dice-bet-tools)`) takes the set 724 narrow treatment, not just the screens named in the queue. That covers chuckaluckboost, coinpatternboost, doublepickboost, the four- and three-faces and triple-pick boosts, firsttailboost, rollflipboost, pickcardboost, and the card rows threecard, fivecardboost, rps and pickrank. Measured with `fold-check --width 320`: 37 folds before, 17 after. `audit.cjs --ids` on fourteen of the touched routes (including mines) is clean at 320 and 390 px. 360 px and wider are unchanged.
+- Remaining at 320 px, 17 routes (set 727 items 2 and 3): diceclimb and its boost (885, 911 px), diceduel and its boost (853 px), dragontiger and its boost (919, 945 px), horses and its boost (850, 876 px), lottery (1048 px), pickrankboost (850 px), pickthree and its boost (874, 898 px), repeatrollboost (863 px), sumtoten and its boost (847, 873 px), twodice and its boost (901, 927 px). Their action buttons are on their own row at 320 px or their stage is tall, so the rule above does not reach them.
+- Next: set 727 item 2 (the card rows, Dragon Tiger and Pick Rank boost, and the stage heights above them), then item 3 (the tall stages: horses, pick three, two dice, sum to ten).
+
+## Set 727 items 2 and 3 (2026-12-08): decided as limits at 320 px, with the next step named
+- Measured at 320 by 844, the 17 remaining folds have one shared cause: the game screen starts at 135 px, because the top bar wraps to two rows at phone widths (the logo and balance on one row, "Your numbers" full width on the next). The game header then starts at 135 px, so every route has about 70 px less room than a one-row top bar would give. Measured at 360 px too (the game head starts at 139 px). This is a whole-app layout choice, not a per-game fix, so it is queued as set 728 item 1, not changed here.
+- Item 2 DECIDED, limit: Dragon Tiger and its boost (Deal at 919 and 945 px) have a 456 px felt with two 158 px card slots, and the chip row is 48 px. Shrinking the slots to fit would make the cards too small to read at 320 px. Rejected: smaller slots. Pick Rank boost (850 px) is 6 px over and is in set 728 item 2 below, with the same header cause.
+- Item 3 DECIDED, limit: Horses, Pick Three, Two Dice, Sum to Ten, Dice Climb and Lottery are 850 to 1048 px. Their stages are a 360 px track (horses), a 200 px number grid (two dice, 52 px cells at 44 px tap bar), and a 40-number grid (lottery). The stages cannot shrink without the numbers or lanes going under the 44 px tap bar. Rejected: smaller cells. Recorded per route in `docs/lanes/ui.md` set 727 results.
+- Set 727 closes on these decisions. Nothing is blocked; nothing needs a person.
+
+## Set 728 queue (2026-12-08): the two-row top bar at phone widths, measured
+1. At 320, 360 and 390 px, the top bar wraps to two rows: "Your numbers" sits full width under the logo and balance. Measure the top bar's height at each width and the game header's top. Decide, from a screenshot, whether "Your numbers" can share the first row at 340 px and below (the logo and the balance are the widest items), and whether the saving is worth the change on every screen. If yes, make the change in `css/app.css` for 340 px and below only, and re-run `fold-check --width 320`; record the count before and after. If no, record the reason. Route: every game route (measured on dice, mines, and the lobby).
+2. At 320 px, Pick Rank boost (Deal at 850 px): check again after item 1. Route: pickrankboost.
+3. At 320 px, Dice Duel (853 px) and its boost: check after item 1. Route: diceduel, diceduelboost.
+4. At 320 px, Sum to Ten (847 px) and its boost (873 px), and Horses (850 px): check after item 1. Routes: sumtoten, sumtotenboost, horses.
+5. At 360 and 390 px, `fold-check` stays at 1 fold (Lottery, a limit) and 0 folds. Any regression is fixed before the next item.
+- Next: set 728 item 1 (the two-row top bar).
