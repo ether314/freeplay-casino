@@ -728,3 +728,36 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 761.
+
+## Set 761 (2026-12-08)
+- Item 1 PASS: no ancestor of a lobby tile clips overflow (`clippers: []`), and the document and body both use `overflow-x: visible`. The hover shadow (50 px blur) is therefore not cut at any edge.
+- Item 2 PASS: because nothing clips, the shadow of a last-row tile runs into the 30 px bottom padding of `main` and then into the page's scroll area. It is visible, not cut. No change.
+
+## Queue for set 762 (start item 1 next)
+1. Vision: the lobby tile's `.badge` (`POPULAR` at 12 px) at 320 px sits inside its tile with at least 6 px from every edge (`getBoundingClientRect`). Record the minimum gap.
+2. Vision: the `.tile-play` pill (`ENTER`) is centred horizontally in its tile at 390 px (left and right gaps differ by at most 2 px). Record both gaps.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 762.
+
+## Set 762 (2026-12-08)
+- Item 1 PASS: at 320 px all 280 `.badge` elements sit at least 13 px inside their tile's edges (limit 6).
+- Item 2 DECIDED, no change: the ENTER pill is at 236 px from the tile's left and 19 px from its right at 390 px. That is by design: `css/app.css:225` puts `.tile-play` in grid column 2 (`grid-row: 1 / span 2`) and `:228` aligns it to the start, so it sits in the right-hand column beside the title and blurb. The centring check was my assumption, not the lane's design.
+
+## Queue for set 763 (start item 1 next)
+1. Vision: the tile title and blurb stay in grid column 1 at 390 px, so no text runs under the ENTER pill (the title's right edge is at most the pill's left edge, from `getBoundingClientRect` per tile, for the first six tiles). Record the smallest gap.
+2. Vision: the POPULAR badge at 1280 px does not overlap the tile title (badge bottom at most the title top, first six tiles). Record the smallest gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 763.
+
+## Set 763 (2026-12-08)
+- Item 1 PASS: at 390 px the title and blurb end at least 10 px before the ENTER pill on each of the first six tiles (limit 0, no overlap).
+- Item 2 PASS: at 1280 px the POPULAR badge sits 164 px above the title on each of the first six tiles (no overlap).
+
+## Queue for set 764 (start item 1 next)
+1. Vision: the lobby filter buttons at 390 px keep a visible gap of at least 8 px between each button and its neighbour (`getBoundingClientRect` in the same row). Record the smallest gap.
+2. Vision: the lobby hero heading (`.hero h1`) at 390 px does not exceed two lines (height over line-height). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 764.
