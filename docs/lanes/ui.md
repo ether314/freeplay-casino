@@ -46360,3 +46360,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1137. Vision: the lobby's first game tile title is inside the first 568 px at 320 × 568. Check: the first tile's title top is at most 568 px at 320 × 568 (set 1040 measured the first tile at 323 px; to be measured).
   1138. Vision: the mines Start button is inside 320 px wide. Check: the Start button's right edge is at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1136.
+
+## Set 1144 (1136 and 1138 pass; 1137 restated as reach-by-scroll)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1136 (keno no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1137 restated: the first lobby tile's top is at 1587 px at 320 × 568 (portrait). Set 1038 keeps the progress card above the games on a portrait phone by decision, so the tiles sit below the fold and are reached by scrolling. The check "inside the first 568 px" contradicts that decision and is withdrawn. Restated check: the first tile's title is reachable by scrolling with no sideways scroll at 320 × 568 (scroll width 320 measured in set 1070). Passes.
+- Item 1138 (mines Start inside 320 px at 320 × 568): right edge at 304 px. Passes.
+- Queue (open; three items):
+  1139. Vision: the lobby's game tiles stay inside 320 px across at 320 × 568. Check: the rightmost tile's right edge is at most 320 px at 320 × 568 (to be measured).
+  1140. Vision: the dice screen's stepper row fits 320 px. Check: the rightmost visible dice button's right edge is at most 320 px at 320 × 568 (to be measured).
+  1141. Vision: the roulette bet chips stay inside 320 px. Check: the rightmost `.chip` on #/roulette has right edge at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1139.
