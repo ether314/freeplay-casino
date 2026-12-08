@@ -47002,3 +47002,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1291. Vision: the lobby's first tile is reachable by scrolling at 568 × 320 with no sideways scroll. Check: scroll width is 568 (or 320 at 320 × 568) on #/ at 568 × 320 (to be measured).
   1292. Vision: the sicbo bet dock is sticky at 568 × 320. Check: the `.bj-panel` on #/sicbo has computed position sticky at 568 × 320 (to be measured).
 - Start: queue item 1290.
+
+## Set 1198 (1290 to 1292 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1290 (dice Roll reachable by scrolling at 568 × 320): after scrolling to the bottom, the Roll button sits at 30 to 90 px, fully in view. Passes.
+- Item 1291 (lobby no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1292 (sicbo bet dock sticky at 568 × 320): `.bj-panel` computed position is sticky. Passes.
+- Queue (open; three items):
+  1293. Vision: the crash bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/crash has computed position sticky at 568 × 320 (to be measured).
+  1294. Vision: the keno bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/keno has computed position sticky at 568 × 320 (to be measured).
+  1295. Vision: the mines bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/mines has computed position sticky at 568 × 320 (to be measured).
+- Start: queue item 1293.
