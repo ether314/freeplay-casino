@@ -43906,3 +43906,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   562. Vision: the "Your numbers" dialog's top edge is on screen below the sticky top bar at 390 (not hidden under it). Check: dialog `top` is at least the top bar's bottom edge.
   563. Vision: each tile's "ENTER" cue (`.tile-play`) is `aria-hidden`, so a screen reader reads the game name once. Check: every `.tile-play` has `aria-hidden="true"`, at 390.
 - Start: queue item 561 (Slots Paytable name).
+
+## Set 937 (queue items 561 to 563 measured; a finding at 562; queue refilled)
+
+- Item 561 (the Slots Paytable has an accessible name at 390): "Gem Rush paytable" (`aria-label`). Passes.
+- Item 562 (the "Your numbers" dialog is clear of the top bar at 390): the dialog's top is at 42 px, under the bar's bottom at 117 px. The dialog is a modal drawn above the bar, so this alone is not a fault. The check then found a real problem: the Close button's top is at 1304 px, below the fold, so a phone user opens the dialog and sees no Close control. It is reachable by scrolling inside the dialog body (the dialog body scrolls, item 521) and by Escape (item 485). The criterion is failed as written and the gap is recorded as item 564, a change.
+- Item 563 (every ENTER cue is hidden from screen readers): 287 of 287 `.tile-play` are `aria-hidden`. Passes.
+- Queue (open; three items):
+  564. Change: the "Your numbers" dialog's Close button stays on screen at 390 (a sticky footer, or a Close in the dialog header), so the player can close it without scrolling to the bottom. Files: the dialog's CSS in css/app.css (and js/ui.js only if the markup needs a footer). Check: at 390 the Close button's bounding box lies inside the viewport when the dialog opens, and `elementFromPoint` at its centre is the button.
+  565. Vision: the Paytable dialog (Slots) has its Close button on screen at 390 on open, under the same rule as item 564. Check: as 564, on the Slots Paytable.
+  566. Vision: the dialog's scroll position resets to the top when the dialog reopens at 390. Check: scroll the body down, close, reopen: `scrollTop` is 0.
+- Start: queue item 564 (Close on screen in "Your numbers").
