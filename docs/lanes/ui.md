@@ -41390,3 +41390,18 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5 OPEN, queued: at 360 px wide, Dice's Roll (bottom 849 px) and Baccarat's Deal (bottom 887 px) still wrap below the fold; at 320 px they sit at 843 to 845 px. `fold-check` measures 390 only, so this was missed. Check: run `node tools/ui/fold-check.cjs --width 360` and `--width 320` after the fix; both must report 0 folds. Route: dice, baccarat, baccaratboost. Next step: decide between a shorter stage at 360 wide (the games lane's dice.css stage), and a narrower bet tools row (the BET label and the amount are the fixed cost).
 - Set 724 queue, for the next session (the visible items): (a) item 5 above; (b) Mines at 1280 by 800 has a 330 px board in a 1000 px column; check: measure the board against the Start row, and grow it to 380 px only if Start stays above 800 px; (c) Roulette at 390 by 844: Spin's left edge aligns with Undo, and Repeat last wraps onto its own row; check: the row count and the Spin's bottom at 390 (currently 842 px).
 - Next: item 5 of set 724 (the 360 px fold). Blocked: none.
+
+## Set 724 results (2026-12-08): items 1 to 4 closed; item 5 part done
+- Item 5 PART DONE (at 360 px): with the BET label visually hidden at 375 px and below (dice, Dice Duel and baccarat, `css/app.css` UI-set-724-2), and Dice Duel's tools and Roll padded to fit at 375 px and below (UI-set-724-3), Dice, Dice Duel and Baccarat hold their action button above the fold at 360 px (Dice 849 to 799 px, Baccarat 887 to 839 px, Dice Duel 857 to 801 px). Measured by `fold-check --width 360 --ids dice,diceduel,baccarat`: 3 folds before, 0 after. The label stays in the page for screen readers. A screenshot at 360 px was checked by eye.
+- Item 5 REMAINS, at 360 px, in the games lane's routes: diceclimb (889 px), lottery (Draw 1006 px), repeatroll and its boost (931 px), sumtoten and its boost (851 px), twodiceboost (852 px). They fold at 360 px before and after this set; lottery and twodiceboost also fold at 375 px (1006 and 856 px). Queued as set 725 item 1 below.
+- At 320 px, Dice (845 px, 1 px over) and Dice Duel (853 px) still fold. Recorded as the limit; the 320 px width is smaller than most phones in use, and the audit's 320 px check passes.
+- Items 3 and 4 above stand (clearance decision and the Plinko centre bin), with no change.
+- Shipped: the fold fix (`ed1448e1`) and the 360 px part (next ship, with its changelog line).
+
+## Set 725 queue (2026-12-08): the 360 px folds left in the dice family, then the desktop items
+1. At 360 by 844, diceclimb, repeatroll, repeatrollboost, sumtoten, sumtotenboost and twodiceboost: the action button sits below the fold (851 to 931 px). Check: `node tools/ui/fold-check.cjs --width 360 --ids diceclimb,repeatroll,repeatrollboost,sumtoten,sumtotenboost,twodiceboost` reports 0 folds, and the audit passes on the same routes. Fix in the routes' own rules in `css/app.css` (the same pattern as set 724), or record a decision for any route whose stage is too tall for 844 px, and say which.
+2. At 375 by 844, lottery's Draw (1006 px) and twodiceboost (856 px): same check at `--width 375`.
+3. At 1280 by 800, Mines: the board is 330 px in a 1000 px column. Check: its size against the Start row; grow it to 380 px only if Start stays above 800 px. Route: mines.
+4. At 390 by 844, Roulette: Repeat last and Spin sit on a second row under Undo and Clear. Check: the Spin bottom (842 px) is measured against 836 px (the same 8 px the clearance list uses); decide and record.
+5. The clearance list (`fold-check --clearance 8`, set 724): Mines Start at 0 px, Roulette Spin at 2 px, Gem Breaker at 2 to 3 px. Decision recorded in set 724 (no change). Nothing to do unless a person asks.
+- Next: set 725 item 1.

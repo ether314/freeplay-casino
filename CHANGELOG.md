@@ -2,6 +2,7 @@
 
 - Dice's Roll and Baccarat's Deal had moved to their own row and fell 41 to 45 px below the phone's first screen. Roll sits on the bet row again, and the baccarat bet row has 4 px between its items, so Deal fits.
 - Dice's small buttons keep their 4 px gap; the wider 8 px gap that had pushed Roll down is withdrawn.
+- At 360 px and 375 px wide the BET label is hidden on dice, Dice Duel and baccarat (it stays in the page for screen readers), so Roll and Deal stay on the bet row. Dice Duel's tools are a little tighter at 375 px and below.
 
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 
