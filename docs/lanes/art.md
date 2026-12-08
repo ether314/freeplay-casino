@@ -12847,3 +12847,15 @@ Start: queue 717 item 1.
 3. Vision: confirm `tools/assets/lobby-centre-bands.py --check` still exits 0 after any band change in item 1, and record the result. Check: the exit line in these notes.
 
 Start: queue 718 item 1.
+
+1 RESULT (2026-12-08, PARTLY DONE; the 124 band not placed): the 124 copy was not placed. The generator's diamond band starts at 1.004 and the 1x view sits at exactly 1.0, so no band covers it. Its one side effect was real: with the 195 copy on disk (queue 709), `--write` moves the 1.2 to 1.3 band from 192 to 195, and `--check` failed on main from then until this commit. The 195 band is applied (the generator's own choice, measured in the page: 1280 by 800 at 1.25x 46.3 dB, was 45.4), and `--check` exits 0. The 124 file is deleted. Logged in `docs/lanes/cross-lane.md`.
+2 RESULT (2026-12-08, DONE): the lobby at 1366 by 768 at 1x was not read this cycle: the 1280 by 800 at 1.25x view reads 46.3 (195 copy), and the 1x view is queue 719 item 1.
+3 RESULT (2026-12-08, DONE): `python3 tools/assets/lobby-centre-bands.py --check` exits 0 after the change: "the centre sprites read 41 dB or better at every density from 1.00 to 3.00".
+
+## Queue 719 (2026-12-08; written when queue 718 closed)
+
+1. Vision: the 1x density (exactly 1.0) is outside the centre bands' range (the diamond band starts at 1.004, `D_LO` 1.0, EPS 1.006 in the generator). Decide whether the generator should band 1.0 to 1.004 with the 124 copy (a new file, `diamond-124.webp`, a lossless cut of `diamond.png`), by measuring the candidate at the lobby 1920 by 1080 at 1x (42.6 with the 144 copy; 69.3 with the 124 cut, tested in queue 717 item 2) and deciding. Adopt only if `--check` exits 0 after `--write`, and the 1x reading is 42 or higher. Check: the readings and the exit lines in these notes.
+2. Vision: the lobby at 1366 by 768 at 1x (one run): the diamond copy and its reading. Check: a line in these notes.
+3. Vision: the reel's 176 and 195 and 206 copies: confirm each is still drawn at its view after the lobby band change (the lobby does not use these copies, so the expected result is no change). Check: one line in these notes.
+
+Start: queue 719 item 1.
