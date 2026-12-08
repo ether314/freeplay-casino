@@ -12412,3 +12412,17 @@ Start: queue 679 item 1.
 3. Vision: the crown's reel srcset in js/games/slots.js lines 283 to 285: the 154 copy is the only one at the desktop reel box that the 1200 by 780 at 1.3x view draws; list which view draws it and whether a second box exists at 1280 by 800 at 1.25x and 1.5x (a single `machine-draws` run). Check: the list in these notes.
 
 Start: queue 680 item 1.
+
+## Queue 680 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, NO CHANGE). The box, measured first: `spin-gem-384.webp` is drawn at 574 by 86 device px at 540 by 640 at 1.3x (slots), and reads 41.0 dB there (NEAR). Lossless at 574 by 86: 67.7 dB at 47,168 bytes (+30,978 over the current file). q98: 38.8 dB at 17,132 bytes (UNDER). q95: 38.6 dB at 13,152 bytes (UNDER). Only lossless holds 42 dB, and it is over the budget, so the copy stays. (The earlier 390-view figure, 423 by 82, is a different box and does not carry to this view.)
+2 RESULT (2026-12-08, DONE, measurement; slots and slotsboost at 320 by 568 at 2x): `stage-gem-portrait.webp` (the base cover copy) 41.4 dB at 887 by 1365 and 41.4 at 884 by 1361 (NEAR, new to these notes: the copy is drawn at this phone size and is under 42); `logo-gem-rush-320.webp` 43.1 dB at 291 by 73; `logo-gem-rush-boost-320.webp` 42.5 dB at 291 by 73; `reel-velvet.webp` 43.9 dB at 438 by 438; `lightbar-640.webp` 44.8 dB at 437 by 18. Every line at or above 39 dB (one copy under in the run's exit is not in this list).
+3 RESULT (2026-12-08, DONE, answered from the sweep): the crown-154 copy is drawn at 1200 by 780 at 1.3x only, of the views swept in queues 675 and 679 (390 by 844 at 1.25x, 1280 by 800 at 1x, 1440 by 900 at 1.5x, 1366 by 768 at 1.19x: none). It is the reel strip's srcset entry for that box; no other view needs it.
+
+## Queue 681 (2026-12-08; written when queue 680 closed)
+
+1. Vision: `stage-gem-portrait.webp` (NEAR, 41.4 dB at 887 by 1365 at 320 by 568 at 2x, slots): a lossless or q98 cut at its box (`alt-copy-test.py stage-gem-portrait.webp stage-gem-portrait.png slots 320x568@2 --size 887x1365 --quality lossless`, then q98), adopted only at 42 dB or better at every view it draws and within 2,048 bytes of the current file. Check: the verdict lines in these notes.
+2. Vision: the logo 320 copies (`logo-gem-rush-320.webp` 43.1 dB, `logo-gem-rush-boost-320.webp` 42.5 dB, both at 291 by 73 at 320 by 568 at 2x) have a second box in the phone band (360 by 640 at 1.25x) read once each. Check: a second row in the table for each, or "not drawn" with the sweep.
+3. Vision: queue 679 item 1's crown-154 is closed as drawn at one box (queue 680 item 3); the next THIN name in the table (after `crown-154.webp` leaves the line, if it does) gets its second real reading. Check: the THIN line's next name shows a second reading at a different box.
+
+Start: queue 681 item 1.
