@@ -1,4 +1,4 @@
-// Pack Rip's cards: 81 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (colour, body, a feature).
+// Pack Rip's cards: 81 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (color, body, a feature).
 // Nothing here is taken from any other card game: the names and the drawings are this project's own. The art lane can replace
 // `creatureSvg` with better pictures later; the rest of the game only calls it.
 // Each entry: [name, hue, body, feature]. body 0 round, 1 tall, 2 wide, 3 teardrop, 4 spiky. feature 0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo.
@@ -49,7 +49,7 @@ const BODY = [
   'M50 22l9 10 13-4 1 14 13 6-9 11 4 14-15 1-8 12-8-12-15-1 4-14-9-11 13-6 1-14 13 4z',
 ];
 
-// the feature drawn behind the body; `c` is the feature colour, `d` a darker one
+// the feature drawn behind the body; `c` is the feature color, `d` a darker one
 const FEATURE = [
   (c) => `<path d="M30 34 24 12 42 28zM70 34 76 12 58 28z" fill="${c}"/>`,
   (c) => `<path d="M34 30c-8-4-10-14-6-22 4 8 12 10 14 16zM66 30c8-4 10-14 6-22-4 8-12 10-14 16z" fill="${c}"/>`,

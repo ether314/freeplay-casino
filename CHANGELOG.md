@@ -1,3 +1,7 @@
+## Games lane: Gap Fill, a spread game (NEW)
+
+- Three different numbers are drawn from 1 to 9 and lit on a number line, with the two gaps between neighbors labeled. The smaller gap pays: 1 pays 0.2×, 2 pays 1×, 3 pays 4×, 4 (only 1, 5 and 9) pays 9.84×. Return 96.0000%, exact over all 84 draws (`node tools/simulate-gapfill.mjs`). **Gap Fill Boost** (player-favored) pays 14.88× for a gap of 4 and returns 102.0000%. Also: the games lane's new games use American spelling in their text ("neighbors", "color").
+
 ## Games lane: Compass Pick, a pick-a-direction game (NEW)
 
 - Pick one of eight compass directions, then a needle spins and lands on one. An exact hit pays 4×, one step away 1.2×, two steps away 0.64×, further loses. The circle looks the same from every direction, so no pick is better than another and every pick returns exactly 96.0000% (`node tools/simulate-compasspick.mjs`). **Compass Pick Boost** (player-favored) pays 4.48× for an exact hit and returns 102.0000%. Your last pick is remembered in this browser. With reduced motion the needle does not turn.
@@ -18,9 +22,9 @@
 
 - Two cards turn over: a prize card and a multiplier card, each drawn on its own from a strip of ten. The pay is prize times multiplier (blank prizes pay nothing; the best pair is 24×, 1 in 100). Return 96.0000%, exact over all 100 pairs (`node tools/simulate-multiplierduo.mjs`). **Multiplier Duo Boost** (player-favored) raises the top prize to ×2.7 (best pair 27×) and returns 102.0000%.
 
-## Games lane: Ring Echo, a neighbour-bonus ring (NEW)
+## Games lane: Ring Echo, a neighbor-bonus ring (NEW)
 
-- A ring of 12 segments under a pointer. The ring turns, and a stop pays the segment's value plus half of each neighbour's: one big segment (4.36×) with its neighbours echoing half (2.18× and a little more), small segments elsewhere. Return 96.0000%, exact over the 12 stops (`node tools/simulate-ringecho.mjs`). **Ring Echo Boost** (player-favored) makes the big segment 4.72× and returns 102.0000%. With reduced motion the ring does not turn.
+- A ring of 12 segments under a pointer. The ring turns, and a stop pays the segment's value plus half of each neighbor's: one big segment (4.36×) with its neighbors echoing half (2.18× and a little more), small segments elsewhere. Return 96.0000%, exact over the 12 stops (`node tools/simulate-ringecho.mjs`). **Ring Echo Boost** (player-favored) makes the big segment 4.72× and returns 102.0000%. With reduced motion the ring does not turn.
 
 ## Games lane: Domino Chain, a domino-matching game (NEW)
 

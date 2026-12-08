@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Gap Fill and Gap Fill Boost (`#/gapfill`, `#/gapfillboost`, games lane, 2026-12-08): three numbers light up one by one on the number line and the gaps are labeled; checked headless only (three distinct numbers lit, labels right, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
+
 - [ ] Compass Pick and Compass Pick Boost (`#/compasspick`, `#/compasspickboost`, games lane, 2026-12-08): the needle spins and slows onto a direction, the landing lights up and your pick keeps its ring; checked headless only (the needle points at the landing, the wallet equals the math's pay for every pick, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `spin`, `click`, `cashout`, `tier`, `lose`).
 
 - [ ] Color Runs and Color Runs Boost (`#/colorruns`, `#/colorrunsboost`, games lane, 2026-12-08): the seven gems arrive one by one and a bar under each run lights up; checked headless only (the run bars match the runs, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
@@ -50,7 +52,7 @@ open for anyone to check later, but they no longer block work.
 
 - [ ] Multiplier Duo and Multiplier Duo Boost (`#/multiplierduo`, `#/multiplierduoboost`, games lane, 2026-12-08): the prize card and then the multiplier card turn over; checked headless only (each card matches its strip, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
 
-- [ ] Ring Echo and Ring Echo Boost (`#/ringecho`, `#/ringechoboost`, games lane, 2026-12-08): the ring turns and slows onto the stop, the stop lights and its neighbours are underlined; checked headless only (the lit segment is under the pointer, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `spin`, `stop`, `click`, `cashout`, `tier`).
+- [ ] Ring Echo and Ring Echo Boost (`#/ringecho`, `#/ringechoboost`, games lane, 2026-12-08): the ring turns and slows onto the stop, the stop lights and its neighbors are underlined; checked headless only (the lit segment is under the pointer, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `spin`, `stop`, `click`, `cashout`, `tier`).
 
 - [ ] Domino Chain and Domino Chain Boost (`#/dominochain`, `#/dominochainboost`, games lane, 2026-12-08): the three dominoes arrive one by one and the joined ends glow; checked headless only (the wallet equals the math's pay for the dominoes on screen, layout, contrast, keyboard, sideways phone). A person should watch a few deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
 
