@@ -12128,7 +12128,17 @@ Queue 657 (2026-12-08; written when queue 656 closed):
 2. Vision: the THIN line is compared row by row against the last table (not by count) and the net change written here. Check: the list of names that entered and left, in these notes.
 3. Vision: the crest's 2.75 to 2.8 band (453 to 460 px container) sweep, 430 to 470 px at 2.8 dppx, carried from queue 656 item 1. Check: a table of widths and containers in these notes.
 
-Start: queue 657 item 1.
+Done (2026-12-08, queue 657):
+1. Parked (kind 1, two attempts). crown-224.webp (193 px box; js/lobby.js line 56 is its <picture> source list: the 1.2 to 1.6 dppx source needs 360 px or more wide and 501 px or more tall; its one reading is at 650x460@1.85, a height the named source does not match, so another source draws it). Attempts: 1280x800@1.4 on lobby and slotsboost: not drawn. Next session: find which source list entry names crown-224 for 460 px tall windows (grep the js/lobby.js line for the crown srcset entries), then measure at that window.
+2. Done. The THIN lists compared row by row against 9a4a58b3c: entered crown-224.webp and diamond-222.webp (both new rows from the queue 656 report's views); left logo-gem-rush-boost-484.webp. Net count 21 to 22.
+3. Carried to queue 658 item 3 (the crest 2.75 to 2.8 band sweep).
+
+Queue 658 (2026-12-08; written when queue 657 closed):
+1. Vision: diamond-222.webp (the new THIN row, drawn at 650x460@1.85 with one reading) gets its second in-band reading, with the js/lobby.js or css band named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: crown-224.webp's source is identified (queue 657 item 1 next step) and measured at that window. Check: a reading, or the attempt recorded.
+3. Vision: the crest's 2.75 to 2.8 band sweep (430 to 470 px at 2.8 dppx, lobby scrolled), carried from queue 656 item 1. Check: a table of widths and containers in these notes.
+
+Start: queue 658 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
