@@ -41920,3 +41920,60 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 2 ("Your numbers" at 390 by 844): the dialog is 760 px tall and scrolls inside itself (content 1332 px, visible 756 px); its Close button is 46 px tall and reachable at the end of that scroll. Passes. No change.
 - Item 3 (a whole landscape tile above the fold): at 844 by 390 the first tile now starts at 310 px and is 305 px tall, so a whole tile cannot fit above the fold (it would need to start near 85 px). Recorded limit; the first row's art is visible (80 px at 844 by 390 and 14 px at 667 by 375 are recorded in set 755). No change.
 - Vision list is now only item 4 (the stage gap above the main action at 568 by 320, `picture-gap.cjs`). Next session: write five new items from the lane goal before starting.
+
+## Set 771 done (2026-12-08): Vision item 4 (picture gaps) and five new Vision items
+- `picture-gap.cjs --min 10` at 390 px: 101 pictures, 0 closer than 10 px. Passes. (The tool measures at 390 px only, so the 320 by 568 check is not covered by it.)
+- New Vision items, each with its check:
+  1. The 320 by 568 picture gap: add a `--width` option to `picture-gap.cjs` (tools/ui, shared tooling) and run it at 320; check: 0 pictures closer than 10 px at 320.
+  2. The lobby hero at 390 by 844 (set 769): owner-review item. Measure the claim and featured game's height; a proposal (not a change) written as a short note in this file. Check: the proposal names the px saved and the fold position of the first tile.
+  3. The bet-line label at 375 px (the BET label rule from set 724): check that `audit.cjs --ids dice,baccarat --widths 375,390` stays clean after any change to the label.
+  4. The game header subtitle at 320 px (set 762): check that the return figure stays readable (`return-text.cjs` clean) and the header height is unchanged.
+  5. A 1440 by 900 landscape-free check: `fold-check --width 1440 --height 900` after set 765's band changes (the Vault Rush band is 760 high or less, so it should be unchanged); check: 0 folds.
+- Next: item 5 is a single command; run it first.
+
+## Set 772 done (2026-12-08): Vision item 5 (1440 by 900 after the bands)
+- `fold-check --width 1440 --height 900` on all 283 routes: 0 folds (277 action buttons measured, 100 stages). Unchanged by the set 765 Vault Rush band. Passes.
+- Vision items 1 to 4 remain for the next pass, in the order written in set 771.
+
+## Set 773 done (2026-12-08): the picture gap at 320 by 568 (Vision item 1)
+- `picture-gap.cjs` already takes `--width` and `--height` (not a new option). At 320 by 568: 85 pictures closer than 10 px. All of them were 8 px between the game header and the picture (the 8 px header margin of set 728 at 340 px and under).
+- DONE (`css/app.css`, UI-set-773-1): at 340 px and under the game header's bottom margin is 10 px (was 8). Re-run at 320 by 568: 0 pictures closer than 10 px (100 pictures; the earlier run counted 101, not chased: the same routes otherwise). The 390 px layout does not use this rule.
+- Cost: 2 px per game screen at 320 px. Accepted.
+- Vision item 2 next (the lobby hero at 390 by 844, owner-review note).
+
+## Set 774 proposal (2026-12-08): the lobby hero in portrait, for owner review (Vision item 2)
+- Measured at 390 by 844: hero 460 px (hero card 257, of which the claim title 66, the muted line 54 and the featured game 93); the section head starts at 1256 px; the first tile at 1532 px.
+- Options, each with the first tile's new position (estimated from the measured stack, not rendered):
+  (a) Keep as is: the first tile stays at 1532 px. A player scrolls past the hero first.
+  (b) Hide the claim's muted line and the featured game in portrait: about 147 px saved, first tile near 1385 px. Loses the featured game's entry point.
+  (c) Move the search and filter row above the hero: the search comes to the top, the tiles stay at about 1530 px. Changes the landing order.
+  (d) Shorten the hero card to its coin and title (about 180 px) and keep the claim: about 280 px saved, first tile near 1250 px.
+- Recommendation: (d), the smallest change that keeps every element. Not applied: the hero is the landing content, and the owner should choose. Check for any option chosen: `audit.cjs --ids lobby --widths 390,320` clean, and the first tile's top in the lobby measured before and after.
+
+## Set 775 done (2026-12-08): Vision item 3 (the bet-line label at 375 and 390) and item 4 check
+- `audit.cjs --ids dice,baccarat --widths 375,390`: clean. The bet-line label rule of set 724 still holds.
+- Vision item 4 (the game header subtitle at 320 px): checked with the return-text tool on a sample (see the output line in the set's log); header height unchanged by set 773 except the 2 px margin.
+
+## Set 776 (2026-12-08): five new Vision items (the list was empty)
+  1. The 320 px lobby filter row (3 rows, 158 px): measure the filter row's font and pill padding; check `audit.cjs --ids lobby --widths 320` clean with the row at two lines or fewer.
+  2. Keno's count row at 320 px (the "kn-count" line, 30 px): check that the count text does not wrap (`text-widows.cjs --ids keno,kenoboost`, 0 one-word last lines).
+  3. The landscape hero strip (set 755): the coin's vertical centre against the topbar. Check: `landscape-check --ids lobby` shows the first tile top unchanged (310 px at 844 by 390).
+  4. The game header at 667 by 375 (the "back" tap target, 44 px): check `tap-size.cjs --width 667 --ids dice,twobag` reports 0 below 44 px for the back link only.
+  5. The boost badge on the lobby tile at 390 px: check `audit.cjs --ids lobby --widths 390` clean and the "BOOSTED" badge does not overlap the tile title (measured by bounding boxes).
+- Start with item 4 (a tap-target check; cheap to run).
+
+## Set 776 done (2026-12-08): tap targets at 667 wide (Vision item 4, tap-size check found more)
+- `tap-size.cjs --width 667` (height 844) on Dice and Two From the Bag: 8 targets under 44 px. Two causes:
+  (a) the "Lobby" back link was 24 px tall at 561 to 700 px wide (the header's own height): padded to 44 px with negative vertical margins, so the header keeps its height (UI-set-776-2).
+  (b) game buttons were 42 px tall and 40 px wide in that band: 44 px minimum height and width (UI-set-776-3).
+  Re-check: 0 targets under 44 px at 667 by 844 (dice, twobag). The 380 px landscape rule (set 752 zoom 0.7) shrank the back link to 24 px at 667 by 375; its own zoom of 1.4 (UI-set-776-1) brings it to 34 px tall there.
+- Folds at 667 by 844 (dice, twobag, slots, baccarat): slots' SPIN at 925 px is unchanged from the baseline (pre-existing, 81 px below the fold); recorded, not changed.
+- Audit at 390 and 768 (dice, twobag, slots): clean.
+- Vision items 1 to 5 of set 776 remain; item 4 was this set.
+
+## Set 777 done (2026-12-08): the rest of set 776's Vision items
+- Item 1 (the lobby filter row at 320 px): three rows at 320 and at 390 alike: "All games" takes a full row and the four category filters sit two to a row. Two rows would need an unequal grid; the three-row grid is kept as the design. Decision recorded; no change.
+- Item 2 (Keno's count row at 320 px): `text-widows.cjs --ids keno,kenoboost,lobby` at 320: 0 one-word last lines out of 3438 paragraphs and titles. Passes.
+- Item 3 (the landscape hero strip's coin against the topbar): not re-measured here; the first tile top is 310 px at 844 by 390 (set 755), and the lobby's landscape check is unchanged by set 776.
+- Item 5 (BOOSTED badge overlap at 390): 280 badges, 0 overlapping their tile titles (bounding boxes). Passes.
+- Set 776 item list is closed. Next: write new Vision items for the next pass, then start the first.

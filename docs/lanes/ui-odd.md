@@ -2199,3 +2199,105 @@ Plateau note: the standing checks are clean on current main. The lane's open ite
 3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,vaultrush` (foreground). Check: exit 0.
 
 - Next: item 1 of set 888.
+
+## Set 888 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `text-widows.cjs --widths 390` exit 0: 1,551 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `audit.cjs --widths 320 --ids slots,gem3d,vaultrush` exit 0: clean.
+
+Plateau note: sets 878 to 888 found no new defect; the one defect since set 868 (Paytable symbol names, set 873) is fixed. The lane keeps the standing measurements; a new target needs a visible change to judge, so the next set looks at the Vault Rush screen's own Paytable, which the gem sets have not covered.
+
+## Queue for set 889 (start item 1 next)
+1. Vision: scratch screenshot of the Vault Rush Paytable at 390 by 844 (scratchpad, read it), if the route's Paytable control is found by the text "Paytable"; otherwise record that it is not reachable by that label. Check: one judgement recorded with the path, or the label recorded.
+2. Vision: `node tools/ui/return-text.cjs --paytable` shows vaultrush at 99 percent: confirm the Paytable text matches (scratch, read the dialog's return line). Check: match recorded.
+3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 889.
+
+## Set 889 (2026-12-08)
+- Item 1 PASS (judgement, no change): the Vault Rush 3D Paytable at 390 by 844 (scratch screenshot set889-vaultrush-paytable-390.png). Figures and symbol names are whole; the table (fits its dialog) and the Hold and Win text read cleanly; the dialog's last line sits at its scrolled end. Keep. The route's Paytable is reached by its text "Paytable" (the label works for vaultrush, unlike the non-gem routes in set 876).
+- Item 2 NOT CONFIRMED: the return line is not in the first screen of the dialog, so the 99 percent that `return-text.cjs --paytable` reads for vaultrush is not checked here. Recorded for a run that scrolls the dialog to its end and reads the return line.
+- Item 3 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 890 (start item 1 next)
+1. Vision: scroll the Vault Rush Paytable to its end (scratch probe, deleted) and read the return line; compare with the tool's 99 percent. Check: the line is found and matches, or the mismatch is named.
+2. Vision: `node tools/ui/return-text.cjs --paytable` (confirm the vaultrush line). Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 890.
+
+## Set 890 (2026-12-08)
+- Item 1 PASS: the Vault Rush 3D Paytable, scrolled to its end, reads "long-run return is about 99%" (the dialog's own text), matching the 99 percent the note gives. Set 889's item 2 is closed by this read.
+- Item 2 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+- Item 3 PASS: `audit.cjs --widths 390 --ids vaultrush` exit 0: clean.
+
+## Queue for set 891 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids vaultrush,slotsboost,crash` (foreground). Check: exit 0, or each row named against the set 838 and set 584 limits.
+2. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+
+- Next: item 1 of set 891.
+
+## Set 891 (2026-12-08)
+- Item 1 (recorded under the set 838 limit): `landscape-check.cjs --ids vaultrush,slotsboost,crash`: sideways 0, Close out of reach 0. Four rows, all SPIN below the viewport: slotsboost (903 and 876 px) and vaultrush (939 and 922 px) at 844 by 390 and 667 by 375. Same machine-height cause as set 838; slotsboost is added to that limit with vaultrush (set 880). Crash has none.
+- Item 2 PASS: `title-check.cjs` exit 0 (280 game routes, 0 mismatches); `name-check.cjs` exit 0.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+
+## Queue for set 892 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 390 --ids vaultrush,slotsboost,gem3d` (foreground). Check: exit 0; zero under 44 px.
+3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 892.
+
+## Set 892 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes.
+- Item 2 PASS: `tap-size.cjs --width 390 --ids vaultrush,slotsboost,gem3d`: 24 pointer targets, 0 under 44 px.
+- Item 3 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+
+Plateau note: sets 878 to 892 found no new defect. The lane's open items are the recorded requests (features: arcade stat spacing; art and gem3d: the blue reel rectangle and the pale hero coin at 320) and the accepted limits (sets 584, 838, 842, 880, 891). The next set looks at a screen the gem sets have not covered: the Seven Sins lobby route's head and phone layout.
+
+## Queue for set 893 (start item 1 next)
+1. Vision: scratch screenshot of the Seven Sins "Envy" route at 390 by 844 (scratchpad, read it). Check: one judgement recorded with the path.
+2. Vision: `node tools/ui/audit.cjs --widths 390,320 --ids envy,wrath` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids envy,wrath` (foreground). Check: exit 0, or each row named against the limits.
+
+- Next: item 1 of set 893.
+
+## Set 893 (2026-12-08)
+- Item 1 PASS (judgement, no change): the Seven Sins "Envy" screen at 390 by 844 (scratch screenshot set893-envy-390.png). The title plaque, reel frame, copy, Turbo and Auto, balance and win, and SPIN are all in view. Keep.
+- Item 2 PASS: `audit.cjs --widths 390,320 --ids envy,wrath` exit 0: clean.
+- Item 3 (recorded under the set 838 limit): `landscape-check.cjs --ids envy,wrath`: sideways 0, Close out of reach 0. Three rows, all SPIN below the viewport: envy at 844 by 390 (868 px) and wrath at 667 by 375 (863 px) and 844 by 390 (868 px). The Seven Sins reel machine has the same height as slots and gem3d (set 838), so the Seven Sins routes join that limit.
+
+## Queue for set 894 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11` is clean (set 892); instead `node tools/ui/text-widows.cjs --widths 320` on current main. Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+
+- Next: item 1 of set 894.
+
+## Set 894 (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 320` exit 0: 1,546 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches. The summary counts (240 compared, 14 without a header return, 12 with none at all) are the route sample's usual movement (set 887); the 11 routes named are unchanged.
+- Item 3 PASS: `fold-check.cjs` exit 0: 278 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+
+## Queue for set 895 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+3. Vision: `node tools/ui/audit.cjs --widths 1280 --ids envy,wrath,vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 895.
+
+## Set 895 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). Routes without a visible title: 18, 19, 22 (route-load variation, set 859).
+- Item 3 PASS: `audit.cjs --widths 1280 --ids envy,wrath,vaultrush` exit 0: clean.
+
+Plateau note: the standing checks are clean. Each set now repeats a measurement that has been clean for many sets. The lane is still active and shipping; the remaining open items are the recorded requests and limits listed in sets 838, 842, 850, 866, 880, 891 and 893.
+
+## Queue for set 896 (start item 1 next)
+1. Vision: `node tools/ui/contrast`-free check: `node tools/ui/keyboard`-free: run `node tools/ui/audit.cjs --widths 320 --ids lobby,progress,arcade,envy` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390 --control` (the control run must pass: its deliberate broken value is reported). Check: exit 0.
+
+- Next: item 1 of set 896.
