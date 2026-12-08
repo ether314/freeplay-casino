@@ -2401,3 +2401,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
 
 - Next: item 1 of set 904.
+
+## Set 904 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390` exit 0: 9 arcade routes, no overflow, no "null".
+
+## Queue for set 905 (start item 1 next)
+1. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids slots,gem3d,dice,progress` (foreground). Check: exit 0.
+
+- Next: item 1 of set 905.
