@@ -1,5 +1,8 @@
 # UI lane notes
 
+weekly figure: not visible (this session cannot read the usage display)
+five-hour figure: not visible
+
 Owns: `index.html`, `css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js`.
 Rules for running unattended: "Working unattended" in `docs/lanes/README.md`. Audit: `node tools/ui/audit.cjs`. Ship: `node tools/lane/ship.cjs --smoke <routes>`.
 
@@ -41778,3 +41781,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 746 done (2026-12-08): full fold checks at 1280 by 800, 2560 by 1440 and 1024 by 768
 - Each on all 283 routes: 0 folds (278, 278 and 277 action buttons measured; 101 stages each). No change needed.
 - Set 747 next: `node tools/ui/landscape-check.cjs` (a phone held sideways, 844 by 390 and 667 by 375), then `node tools/ui/text-widows.cjs`. Record each finding and its fix or limit; the first finding is the next change.
+
+## Set 747 done (2026-12-08): phone held sideways and text widows
+- `landscape-check.cjs` at 844 by 390 and 667 by 375 on 568 screens: sideways scroll 0, dialogs opened 596 with Close out of reach 0. 495 main action buttons sit below the viewport. That is the tool's recorded height limit (a 375 to 390 px tall viewport cannot hold a 500 to 970 px screen); recorded, not fixed.
+- `text-widows.cjs` on 284 screens and the lobby at 390, 1280 and 320 px: 4652 paragraphs and titles measured, 0 one-word last lines. No change.
+- Set 748 next: in landscape, find which of the 495 main buttons sit within 60 px of the viewport bottom (the nearest to fitting), and add a landscape zoom only to those, the same zoom-band pattern as set 743 (`@media (orientation: landscape) and (max-height: 400px)`). Check: `landscape-check.cjs` (sideways 0, Close 0) and `audit.cjs --ids <routes> --widths 390` clean. A screen that cannot fit even when zoomed to 0.7 stays a recorded limit.
