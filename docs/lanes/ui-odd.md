@@ -2263,3 +2263,15 @@ Plateau note: sets 878 to 892 found no new defect. The lane's open items are the
 3. Vision: `node tools/ui/landscape-check.cjs --ids envy,wrath` (foreground). Check: exit 0, or each row named against the limits.
 
 - Next: item 1 of set 893.
+
+## Set 893 (2026-12-08)
+- Item 1 PASS (judgement, no change): the Seven Sins "Envy" screen at 390 by 844 (scratch screenshot set893-envy-390.png). The title plaque, reel frame, copy, Turbo and Auto, balance and win, and SPIN are all in view. Keep.
+- Item 2 PASS: `audit.cjs --widths 390,320 --ids envy,wrath` exit 0: clean.
+- Item 3 (recorded under the set 838 limit): `landscape-check.cjs --ids envy,wrath`: sideways 0, Close out of reach 0. Three rows, all SPIN below the viewport: envy at 844 by 390 (868 px) and wrath at 667 by 375 (863 px) and 844 by 390 (868 px). The Seven Sins reel machine has the same height as slots and gem3d (set 838), so the Seven Sins routes join that limit.
+
+## Queue for set 894 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11` is clean (set 892); instead `node tools/ui/text-widows.cjs --widths 320` on current main. Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+
+- Next: item 1 of set 894.
