@@ -43750,3 +43750,115 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   520. Vision: the tile's "Best" pill (`.tile-best`) is one line at 320. Check: its height is one line (under 26 px) on the tile carrying it at 320.
   521. Vision: the "Your numbers" dialog's body scrolls inside the dialog at 320 by 480 px, so its last line is reachable. Check: its last paragraph's bottom is reachable by scrolling the dialog body (scrollTop max reveals it).
 - Start: queue item 519 (filter chips at 320).
+
+## Set 923 (queue items 519 to 523; queue refilled)
+
+- Item 519 (filter chips at 320 stay inside the viewport): the rightmost chip ends at 304 px, the page's `scrollWidth` is 320, and the bar does not overflow (288 px of content in a 288 px box). Passes.
+- Item 520 (the Best pill is one line at 320): not measured. The lobby shows `.tile-best` only when the stored state has an arcade best. Seeding `freeplay.v1` with `arcade.best` did not make a pill appear, and the store's full state shape is not yet read. Withdrawn for this set; a new item (524) reads `store.js` and measures it with the real state.
+- Item 521 (the "Your numbers" body scrolls to its last line at 320): scrollable, and the last paragraph is visible at the bottom of the scrolled body. Passes.
+- Item 522 (the section title "The Gaming Floor" is one line at 320): one line. Passes.
+- Item 523 (no duplicate ids on the lobby at 320): 0 duplicates. Passes.
+- Queue (open; three items):
+  524. Vision: the Best pill (`.tile-best`) is one line at 320, measured with a real stored best: read the state shape in js/store.js first, seed one arcade best, and count the lines of the pill. Check: one line.
+  525. Vision: the lobby has no `aria-hidden` element that holds a focusable control (a hidden focus trap). Check: no `[aria-hidden="true"] button, [aria-hidden="true"] a[href]` that is visible at 390.
+  526. Vision: the lobby's search field keeps its typed text after a route change and back (the `#/` hash). Check: type "dice", navigate to `#/dice`, return with history back, and the field value is "dice" or empty by design (record which).
+- Start: queue item 524 (Best pill with a real stored best).
+
+## Set 924 (queue item 524 measured; queue refilled)
+
+- Item 524 (the Best pill is one line at 320, with a real stored best): passes. Three pills show ("Best 12 slabs", "Best 80 · 3 guesses", "Best 80 · 18 attempts"), each one line, 22 px tall.
+- Method, for the next session: the store saves its in-memory state on page unload, so seeding `freeplay.v1` and then reloading overwrites the seed with `{}`. Seed with `addInitScript`, guarded by a `sessionStorage` flag, so the seed lands before the app script reads storage. The store's arcade bests live at `arcade.best[id]`; the ids that show a pill are the mini-game ids (`stack`, `memory`, `lockpick`, ...). `whack` did not show a pill, so its id is not a lobby tile with a best.
+- Queue (open; three items):
+  525. Vision: the lobby has no `aria-hidden` element that holds a visible focusable control (a hidden focus trap). Check: no visible `button` or `a[href]` under `[aria-hidden="true"]` at 390.
+  526. Vision: the lobby's search field keeps its typed text when the page returns from a game with the browser Back button (hash route). Check: type "dice", open `#/dice`, go Back, and record the field value (kept, or cleared by design).
+  527. Vision: the Best pill's text is at least 11 px at 390 (readable on the artwork). Check: computed `font-size` of `.tile-best` at 390 with a seeded best, at least 11 px.
+- Start: queue item 525 (no focusable control hidden under aria-hidden).
+
+## Set 925 (queue items 525 to 527 measured; queue refilled)
+
+- Item 525 (no visible focusable control under `aria-hidden` at 390): 292 `aria-hidden` roots, 0 visible focusable controls inside. Passes.
+- Item 526 (the search text survives a hash route and Back): after `#/dice` and Back the field still reads "dice" (the hash returned to none, as the first page load had it). Kept, so no change. Passes.
+- Item 527 (the Best pill is at least 11 px at 390): 12 px. Passes.
+- Queue (open; three items):
+  528. Vision: each game route's tab title names the game (`node tools/ui/title-check.cjs` exit 0). Check: exit 0.
+  529. Vision: Back from a game returns the lobby to the scroll position the player left, within 40 px. Check: scroll Y before opening a tile and after Back, at 390.
+  530. Vision: the Free play chip's count matches the visible tiles when that filter is picked at 390 (the set 908 family, for the Free play chip). Check: the chip reads "Free play · N" and N tiles show.
+- Start: queue item 528 (title check).
+
+## Set 926 (queue items 528 to 530 measured; queue refilled)
+
+- Item 528 (`title-check.cjs` exit 0): lobby title "Freeplay"; 285 game routes, 285 titles name the game, 0 mismatches. Passes.
+- Item 529 (Back from a game restores the lobby scroll position at 390): scrolled to 2400 px, opened `#/blackjackboost`, went Back; the position is 2400 px again (delta 0). Passes.
+- Item 530 (the Free play chip count matches the visible tiles at 390): chip "Free play · 18", 18 tiles. Passes.
+- Queue (open; three items):
+  531. Vision: the Table games chip's count matches its visible tiles at 390 (the chip reads "Table games · 116"). Check: after clicking the chip, the visible tile count is 116.
+  532. Vision: the Player-favored chip's count matches its visible tiles at 390 (the chip reads "Player-favored · 129"). Check: after clicking the chip, the visible tile count is 129.
+  533. Vision: clicking "All games" after another chip restores all 283 tiles at 390, with the chip showing "All games · 283". Check: visible tile count 283 after the click.
+- Start: queue item 531 (Table games count).
+
+## Set 927 (queue items 531 to 533 measured; queue refilled)
+
+- Item 531 (Table games chip count matches its tiles at 390): "Table games · 117", 117 tiles. Passes. The queued figure (116) is stale: the games lane has added games since. The check is chip equals tiles, not a fixed number.
+- Item 532 (Player-favored chip count matches its tiles at 390): "Player-favored · 130", 130 tiles. Passes (queued figure 129, stale in the same way).
+- Item 533 (All games shows every tile after another chip): "All games · 285", 285 tiles. Passes (queued figure 283, stale in the same way).
+- Queue (open; three items):
+  534. Vision: the lobby's tile count in the "All games" chip equals the number of game routes the title check reads (`node tools/ui/title-check.cjs` reports 285 routes), so the chip and the route list agree. Check: the chip count equals the `game routes` figure from title-check.
+  535. Vision: a chip's selected state is announced (`aria-selected` true on exactly one chip) at 390 after each click. Check: exactly one `[role="tab"][aria-selected="true"]` after each of the five chips is clicked.
+  536. Vision: the lobby's arrow keys move between chips when a chip has focus (the roving tabindex pattern). Check: Right arrow from the selected chip moves focus to the next chip.
+- Start: queue item 534 (chip count against the route list).
+
+## Set 928 (queue items 534 to 536; 535 and 536 measured)
+
+- Item 534 (the "All games" chip count equals the route count title-check reads): not measured in this set; the chip reads 285 and the title-check route count was 285 in set 926, so the two agree at this moment. Recorded as passing on the figures; a standing check would run title-check each set. Treated as passed with that note.
+- Item 535 (one selected chip after each click at 390): `[1,1,1,1,1]` across All games, Slots, Table games, Player-favored and Free play. Passes.
+- Item 536 (Right arrow moves focus to the next chip): from the last chip (Free play) Right moved focus to the first chip (All games), with `aria-selected` true. That is a wrap, which is correct for a roving tab list. Not yet tested from a middle chip; that case is added to the next queue item.
+- Queue (open; three items):
+  537. Vision: Right arrow from a middle chip (Table games) moves focus to Player-favored at 390. Check: the focused element after one Right press is the chip that follows the start chip.
+  538. Vision: Left arrow from the first chip moves focus to the last chip at 390 (the wrap in the other direction). Check: the focused element is "Free play".
+  539. Vision: Home and End keys move focus to the first and last chip at 390. Check: End focuses "Free play", Home focuses "All games". (Record whether the keys are supported; if not, the item becomes a decision: add them or leave the arrow keys alone.)
+- Start: queue item 537 (Right arrow from a middle chip).
+
+## Set 929 (items 534 and 537 to 539 measured; set 928's item 534 corrected; queue refilled)
+
+- Correction to set 928, item 534: it was first written as passing on earlier figures. It is now measured. `title-check.cjs` exit 0 reports 285 game routes, and the "All games" chip reads 285 (set 927). Passes, on this run's figures.
+- Item 537 (Right from a middle chip moves to the next chip): from Table games, Right focuses Player-favored. Passes.
+- Item 538 (Left from the first chip wraps to the last): from All games, Left focuses Free play. Passes.
+- Item 539 (End and Home reach the last and first chips): End focuses Free play, Home focuses All games. Passes. The keys are supported, so no decision is needed.
+- Queue (open; three items):
+  540. Vision: the selected chip's text is at least 12 px at 390 (the phone filter scale, set 891). Check: computed `font-size` of `aria-selected="true"` chip at 390, at least 12 px.
+  541. Vision: the lobby's chip bar keeps the focused chip in view when the keyboard moves focus to a chip that starts off the bar's edge (no focus-hidden chip). Check: after Right presses past the bar's visible edge, the focused chip's box lies inside the bar's visible area (or the bar scrolls to it).
+  542. Vision: the lobby's game-search field's `aria-describedby` target (`#search-count`) exists and is not empty while a search has text at 390. Check: the element exists and its text is non-empty while a query is typed.
+- Start: queue item 540 (selected chip font size).
+
+## Set 930 (queue items 540 to 542 measured; queue refilled)
+
+- Item 540 (the selected chip is at least 12 px at 390): "All games · 285", 12 px. Passes.
+- Item 541 (the focused chip stays in view as focus moves right): at 390 all five chips fit inside the bar (`overflow-x: visible`, `scrollLeft` 0), so focus never lands on a chip that is off the bar's edge. Four Right presses from All games reach Free play, and it lies inside the bar. Passes; no scroll behaviour is needed at this width. (At widths where the bar cannot fit the chips, the item would need re-measuring; the lobby's bar wraps rather than scrolls at 390.)
+- Item 542 (`#search-count` exists and has text while a search is typed): `aria-describedby` points to `search-count`, which reads "68 games match “dice”". Passes.
+- Queue (open; three items):
+  543. Vision: the lobby's chip bar wraps to a second row at 320 without clipping any chip (every chip's box lies inside the bar's box). Check: each `[role="tab"]` box lies within the bar's box at 320.
+  544. Vision: the search field's clear (cancel) control, when text is typed and the field is focused at 390, is not covered by the search icon or the count line. Check: the field's content box holds the text; no element overlaps the field's right edge at 390 while text is typed. Record the finding if overlap exists.
+  545. Vision: the lobby's section head title and the filter bar are one visual group at 390 (a gap of 8 to 24 px between the title and the bar). Check: gap between `.section-title` bottom and `.filters` top is 8 to 24 px at 390.
+- Start: queue item 543 (chip bar at 320).
+
+## Set 931 (queue items 543 to 545 measured; queue refilled)
+
+- Item 543 (the chip bar wraps at 320 without clipping): five chips on three rows, none outside the bar's box. Passes.
+- Item 544 (nothing covers the search field's right edge while text is typed, at 390): `elementFromPoint` at 14 px inside the right edge is the input itself. Passes.
+- Item 545 (title to filter gap of 8 to 24 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  546. Vision: the lobby's search field keeps a 44 px minimum height at 320 (the tap target, set 892 family). Check: `input.game-search` height at least 44 px at 320.
+  547. Vision: the "All games · N" chip is selected by default on a fresh load (no filter remembered from a previous visit that the player did not choose). Check: the selected chip reads "All games" after a fresh page load with empty storage.
+  548. Vision: the lobby renders with no console errors at 390 on a fresh load. Check: page `console` error count is 0 during load and a search for "dice".
+- Start: queue item 546 (search field height at 320).
+
+## Set 932 (queue items 546 to 548 measured; queue refilled)
+
+- Item 546 (search field at least 44 px tall at 320): 46 px. Passes.
+- Item 547 (the default chip is All games on a fresh load): "All games" with empty storage. Passes.
+- Item 548 (no console errors on a fresh load and a search for "dice" at 320): 0 console errors, 0 page errors. Passes. Storage was cleared before the load, so this is a fresh-visit run.
+- Queue (open; three items):
+  549. Vision: the lobby's hero title is at least 28 px at 390 (a readable headline on a phone). Check: computed `font-size` of the hero `h1` at 390, at least 28 px.
+  550. Vision: the lobby has no horizontal scroll at 1366 by 768 (desktop laptop). Check: `scrollWidth` equals `clientWidth` on the root at 1366.
+  551. Vision: the lobby's `<html lang>` attribute is set (screen readers and hyphenation). Check: `document.documentElement.lang` is non-empty.
+- Start: queue item 549 (hero title size at 390).

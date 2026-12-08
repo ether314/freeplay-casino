@@ -65,3 +65,5 @@ docs/lanes/reports/q671-logo484.txt
 docs/lanes/reports/q672-diamond224.txt
 # q673-logoboost288.txt: queue 673 (boost logo 288 at 1200x780@1.3: a second real box, 224x56 px)
 docs/lanes/reports/q673-logoboost288.txt
+# q674-logo224.txt: queue 674 (logo 224 at two narrow in-band slots windows: UNDER at 560x700@1.3, NEAR at 540x640@1.25)
+docs/lanes/reports/q674-logo224.txt
