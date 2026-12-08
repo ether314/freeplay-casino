@@ -46081,3 +46081,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1071. Vision: the keno Play button is inside the 390 × 844 viewport. Check: the Play button's bottom is at most 844 px at 390 × 844 (to be measured).
   1072. Vision: the blackjack bet chips stay on one row at 390 × 844. Check: the four `.chip` buttons share one top edge at 390 × 844 (to be measured).
 - Start: queue item 1070.
+
+## Set 1121 (1070 to 1072 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1070 (lobby has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1071 (keno Play inside the 390 × 844 viewport): the Play button's bottom is at 832 px. Passes.
+- Item 1072 (blackjack chips on one row at 390 × 844): the four chips share one top edge (546 px). Passes.
+- Queue (open; three items):
+  1073. Vision: the mines screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/mines at 320 × 568 (to be measured).
+  1074. Vision: the crash screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/crash at 320 × 568 (to be measured).
+  1075. Vision: the blackjack screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/blackjack at 320 × 568 (to be measured).
+- Start: queue item 1073.
