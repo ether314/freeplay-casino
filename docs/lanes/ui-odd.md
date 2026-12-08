@@ -1880,3 +1880,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0; count recorded.
 
 - Next: item 1 of set 862.
+
+## Set 862 (2026-12-08)
+- Item 1 (checked, request still open): no commit since set 850 touches `js/features/arcade.js`, so the arcade stat-line spacing request stands. The UI lane's own commits since then (5f8ed320, 13a84854, cea2df6c, 5e76ee39, 6c0580f4) touch `css/minigames.css` and `css/app.css` for the arcade tag, the progress headings and the 12 px floor; none changes the arcade stat-line gaps. No change here.
+- Item 2 (checked, no change): the hero coin has no commit since set 850. The art lane's recent commits (ccbb4df7, 039e703f, 9f359225, 49cc9c66, f7450971) are the roulette wheel, the Gem Rush backdrop, the five-coin TOTAL BET stack and the SPIN and BOOST faces, not the hero coin.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+
+## Queue for set 863 (start item 1 next)
+1. Vision: `node tools/ui/text-widows.cjs --widths 320` on current main. Check: exit 0; count recorded.
+2. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade,lobby` (foreground). Check: exit 0, or each row named and judged against set 584 and set 838.
+3. Vision: `node tools/ui/focus-return.cjs` (main has moved since set 855). Check: exit 0.
+
+- Next: item 1 of set 863.
