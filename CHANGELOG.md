@@ -1,3 +1,8 @@
+## UI lane: the Dice and Baccarat action buttons are back above the fold at 390 by 844 px
+
+- Dice's Roll and Baccarat's Deal had moved to their own row and fell 41 to 45 px below the phone's first screen. Roll sits on the bet row again, and the baccarat bet row has 4 px between its items, so Deal fits.
+- Dice's small buttons keep their 4 px gap; the wider 8 px gap that had pushed Roll down is withdrawn.
+
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 
 On the Gem Rush and Vault Rush tiles in the lobby, the centre diamond and the centre crown took a picture only a few percent larger than the size they are drawn at on many screens (a laptop at 105 to 110 percent zoom, a 125 or 150 percent display, a 2.25 times phone), and a picture that close to its drawn size reads 34 to 41 dB against the original (the target is 41). The crown was under at about a fifth of the screen densities from 1.0 to 3.0 times and the diamond at about a sixth. Eleven generated bands now pick a better picture for exactly those densities (the diamond at 1.004 to 1.093 times takes a 160 px copy where it took the 136 px one, which read as low as 36.2 dB; the crown at 1.2 times takes 160 where it took 144, 40.0 before), and every density from 1.0 to 3.0 reads 41 dB or better on windows 340 pixels wide and up; the page loads 2 to 11 KB more on those screens, and 17 KB more on a few densities near 2.3 times. The small tilted gems at the sides were already fine: the check that flagged them measured their tilted outline instead of their drawn size. A new `tools/playtest/lobby-symbol-sweep.cjs` reads the lobby's symbol pictures in a real browser across windows and densities.
