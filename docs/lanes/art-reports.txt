@@ -59,3 +59,5 @@ docs/lanes/reports/q656-logo484.txt
 docs/lanes/reports/q661-boost560.txt
 # q670-crown.txt: queue 670 (crown-224 and diamond-222 on the reel strip at 650x700@1.85: a second view of the same box)
 docs/lanes/reports/q670-crown.txt
+# q671-logo484.txt: queue 671 (base logo 484 at two short in-band windows, 700x480@1.9 and 650x460@1.85, slots)
+docs/lanes/reports/q671-logo484.txt
