@@ -1,0 +1,20 @@
+/* Zigzag (games lane): six bars of heights 1 to 6; the bars where the direction changes are marked with a triangle. */
+.zigzag { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.zigzag .game-head { width: 100%; }
+.zz-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; width: 100%; max-width: 372px; height: 214px; padding: 12px 10px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.zz-bar { position: relative; height: calc(var(--h, 1) * 28px + 12px); min-height: 12px; display: flex; align-items: flex-start; justify-content: center; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #ffe9a8, #d2a24a); color: #1b1230; transition: height 0.25s; }
+.zz-bar b { margin-top: 4px; font-family: var(--display); font-size: 18px; }
+.zz-bar.empty { height: 14px; background: rgba(255, 255, 255, 0.06); border: 1px dashed var(--line); }
+.zz-mark { position: absolute; left: 0; right: 0; top: -22px; text-align: center; font-size: 15px; font-weight: 800; color: var(--gold2); }
+.zz-bar.turn { background: linear-gradient(180deg, #ffc2dc, #ff8fbf); box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 143, 191, 0.8); }
+.zz-board.done[data-turns='0'] .zz-bar { background: linear-gradient(180deg, #bff0d4, #5fcf92); }
+@media (prefers-reduced-motion: reduce) { .zz-bar { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .zigzag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .zigzag .game-head { grid-column: 1 / -1; }
+  .zigzag .zz-board { grid-column: 1; grid-row: 2 / span 3; height: 190px; }
+  .zigzag .zz-bar { height: calc(var(--h, 1) * 24px + 10px); }
+  .zigzag .dice-message, .zigzag .bj-panel, .zigzag .hint { grid-column: 2; width: 100%; margin: 0; }
+  .zigzag .hint { display: none; }
+  .zigzag .bj-panel { gap: 6px; }
+}
