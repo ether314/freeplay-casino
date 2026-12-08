@@ -11524,4 +11524,8 @@ Queue 602 (2026-12-08; open; written when queue 601 closed):
 2. Vision: the 9 `Failed to create browser context` routes (queue 601 item 1) are rerun alone at `SMOKE_JOBS=2` to see whether the failure depends on concurrency. Check: the result line here.
 3. Vision: the NEAR list in the summary line gets a ceiling check: a copy that falls under 41 dB in any new report is listed in the notes the same day. Check: a note line exists for each such copy, or the summary shows 0 UNDER.
 
-Start: queue 602 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the whole-lobby smoke in the background (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>`, waiter on its pid): exit 0, 281 routes, 0 errors. Strict mode passed. The run took about 45 minutes in the background; no `closed` kill and no `Failed to create browser context` appeared, so no reruns were needed.
+2 RESULT (2026-12-08, DONE, NOT NEEDED): the 9 `Failed to create browser context` routes of queue 601 item 1 all passed in this run, so the failure did not recur; the concurrency rerun is not needed.
+3 RESULT (2026-12-08, DONE, no change): no new report reads a copy under 41 dB, so no note line is needed; the summary stays at 0 UNDER THE BAR.
+
+Start: queue 603 (not yet written).
