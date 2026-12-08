@@ -56,10 +56,16 @@ def reading(report, name):
 
 
 def run(name, route, view, report):
+    # queue 620 item 2: a machine-draws run spins until a win draws the copy, and a run can end without drawing it
+    # (queue 619 item 6); the same view is run again, up to three times in all, before the copy is called not drawn
     env = dict(os.environ, REPORT=report, VIEWS=view, ROUTES=route)
-    subprocess.run(["node", os.path.join(ROOT, "tools", "playtest", "machine-draws.cjs")], env=env, cwd=ROOT,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
-    return reading(report, name)
+    for attempt in range(3):
+        subprocess.run(["node", os.path.join(ROOT, "tools", "playtest", "machine-draws.cjs")], env=env, cwd=ROOT,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+        vals = reading(report, name)
+        if vals:
+            return vals
+    return vals
 
 
 def main():
