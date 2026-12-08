@@ -1289,3 +1289,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 812.
+
+## Set 812 (2026-12-08)
+- Item 1 PASS: the badge's letter-spacing is 1.68 px at 12 px (0.14em), against a limit of 0.04em; its source text is already uppercase (`POPULAR`).
+- Item 2 PASS: the badge text is one line at 390 px, measured with a Range. The first reading of 2 lines came from the badge's padding (the same error as the ENTER pill in set 762), and is discarded.
+
+## Queue for set 813 (start item 1 next)
+1. Vision: the lobby's `.hero-eyebrow` ("MEMBERS' SALON") at 390 px is one text line (Range rects, not box height). Record the count.
+2. Vision: the `.claim p` note at 390 px is at most 4 text lines (Range rects). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 813.
