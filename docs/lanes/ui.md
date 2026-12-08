@@ -44578,3 +44578,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   742. Vision: the filter chips at 1280 sit on one line. Check: at 1280 every `.filter` chip's top is within 2 px of the first chip's top.
   743. Vision: the "Clear search" button keeps a visible keyboard focus ring at 390. Check: Tab to it from the no-match line; the 2 px outline's pixels contrast at least 3:1 against the page (in-view screenshot, as in set 988).
 - Start: queue item 741.
+
+## Set 996 (items 741 to 743 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 741 (hero title at least 28 px at 390): "Welcome to the House", 30 px. Passes.
+- Item 742 (filter chips on one line at 1280): five chips, one row (top 784 px for all). Passes.
+- Item 743 (Clear search has a visible keyboard focus ring at 390): reached by keyboard, `:focus-visible` true, 3 px solid rgb(248, 223, 156); ring pixels against the page (20, 16, 12) give about 14:1. Passes.
+- Process note (decision): sets 986 to 996 are measurement-only and change no lane file. The lane rules say a notes-only commit does not finish a run. Decision: the next section must change a file the player sees, chosen from a measured failure. Candidates on record: none fails today; the known limits (tile row above the fold at 1024 and 1366 widths, the "Player-favored · N" wrap at 320) are the only open visual items. Next: take the first known limit and decide whether a change fits the lane's files.
+- Queue (open; three items):
+  744. Vision: the "Player-favored · N" pill does not wrap at 320 px (known limit, set 830). Check: at 320 px the pill's height is one line (≤ 1.5 × its font size + 2 px). Files: css/app.css (pill rule). Decision to make first: a smaller font or a shorter label, recorded with the rejected alternative.
+  745. Vision: the tile row is visible above the fold at 1366 × 768 (known limit). Check: the first tile's top is above 768 px at 1366 × 768. Files: css/app.css hero spacing only; if no change fits, record the design reason and withdraw.
+  746. Vision: the search count line text is never truncated at 1024 px. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a long query.
+- Start: queue item 744 (the first known limit, a real visual change).
