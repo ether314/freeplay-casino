@@ -597,3 +597,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 749.
+
+## Set 749 (2026-12-08)
+- Item 1 PASS: at 390 px the five lobby filter buttons are at least 44 px tall (smallest 44).
+- Item 2, decided: at 1280 px the All games view (280 tiles) has 3 columns and leaves one tile alone on the last row (93 full rows plus 1). Decision: no grid change. The count depends on the filter, so no column count removes the lone tile in every view; four columns would make tiles narrower than the 250 px minimum; and the 3-column choice is recorded in `docs/lanes/ui.md`. Rejected: a fixed 4-column grid. Recorded, not a defect to fix.
+
+## Queue for set 750 (start item 1 next)
+1. Vision: the Slots filter view at 1280 px has no lone tile on its last row (the same count check as set 749 item 2, on the Slots filter). Record the count; the decision in set 749 stands.
+2. Vision: the lobby hero's `.muted` paragraph at 390 px has a line-height of at least 1.4 (read `getComputedStyle` and divide by font size).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 750.
