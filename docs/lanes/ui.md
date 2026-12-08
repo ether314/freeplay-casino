@@ -45202,3 +45202,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   869. Vision: the lobby filter row's chips keep one row at 568 × 320 with no chip label broken across lines. Check: every chip at 568 × 320 is 44 px tall (set 1043 measured 44).
   870. Vision: the progress card's two link buttons keep 44 px tall at 568 × 320. Check: each `.pg-open` is at least 44 px tall at 568 × 320.
 - Start: queue item 868.
+
+## Set 1046 (items 868 to 870 measured; all pass; the queue is guards again)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 868 (no sideways scroll at 390 × 844): document scroll width minus viewport is 0. Passes.
+- Item 869 (chips one row, 44 px, at 568 × 320): every chip 44 px. Passes.
+- Item 870 (each progress-card link at least 44 px at 568 × 320): shortest `.pg-open` 46 px (70 px at 390 × 844). Passes.
+- Process note (again): sets 1037 to 1046 are mostly guards. The real fixes in this stretch were the desktop games-first move (set 1039), the landscape first tile (set 1041) and its chip regression (set 1043). The next real section should be a screenshot review of a route not yet reviewed at 568 × 320 (a narrow landscape phone), since that is where set 1041 found the faults.
+- Queue (open; three items):
+  871. Vision: the lobby at 568 × 320 has the first tile's title on screen. Check: the first `a.tile` top is less than 320 − 80 = 240 px at 568 × 320 (measured 323 now; a real gap).
+  872. Vision: the game screens' main action at 568 × 320 is on screen for the dice route. Check: `Roll` bottom ≤ 320 px at 568 × 320 on #/dice (to be measured).
+  873. Vision: the lobby's Your numbers button stays 44 px tall at 568 × 320. Check: `Your numbers` height ≥ 44 px at 568 × 320 (to be measured).
+- Start: queue item 871.
