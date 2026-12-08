@@ -1043,7 +1043,8 @@ body .bac-zone-odds { text-wrap: balance; }
 
 @media (min-width: 1024px) and (max-height: 860px) { .game.symbols .ck-picks > .ck-num { height: 140px; } }
 
-@media (min-width: 1024px) and (max-height: 860px) { body .kn-screen { width: min(380px, 100%); gap: 8px; } }
+/* Set 1092 (item 994): the keno column was 380 px, but the 80-cell board is 411 px wide at 1024 by 768, so the board ran 31 px past the bet dock and message. The column now matches the board (412 px). */
+@media (min-width: 1024px) and (max-height: 860px) { body .kn-screen { width: min(412px, 100%); gap: 8px; } body .game.keno .bj-panel > .bet-line { width: min(100%, 412px); box-sizing: border-box; } }
 
 @media (min-width: 1024px) and (max-height: 800px) { body .game .ck-die[style*="width:84px"] { width: 80px !important; height: 80px !important; font-size: 60px !important; } }
 

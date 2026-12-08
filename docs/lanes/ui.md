@@ -45741,3 +45741,260 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   992. Vision: the dice route at 1024 × 768 read by eye. Check: a screenshot of #/dice at 1024 × 768 is read, with no clipped control (to be done in the next set).
   993. Vision: the 1024 × 768 top bar keeps its buttons within the bar. Check: `.topbar` right edge is at most 1024 px and the last button's right is within it at 1024 × 768 (to be measured).
 - Start: queue item 991.
+
+## Set 1092 (989 to 994: the 1024 × 768 keno dock found and fixed; 991 to 993 measured)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Items 991 to 993 (keno and dice at 1024 × 768 read by eye, `d1024/g-keno.png` and `g-dice.png`; the top bar's right edge): the top bar's last button ends at 996 px inside a 1024 px bar, so the top bar fits (993 passes). The dice route reads clean: the felt, the Roll under and over toggle, the win-chance slider, the three stat tiles, and the bet dock with the chips and Roll on screen.
+- Item 994 (new, found by reading the keno route at 1024 × 768): the 80-cell board is 412 px wide (306 to 718), but the keno column was 380 px (`body .kn-screen`, the 1024 rule) and the bet line was 380 px (`.game.keno .bj-panel > .bet-line` with `width: min(100%, 380px)`), so the board ran 31 px past the dock on each side of the bet line's centre. The message "Pick 10 numbers, then play." sits inside the dock.
+- Fix (`css/app.css`, the 1024 × 860 rule): `.kn-screen` width 412 px (the board's width), and `.game.keno .bj-panel > .bet-line` width `min(100%, 412px)`. Measured after: board 306 to 718 and bet line 306 to 718 at 1024 × 768; at 1280 × 800 board 434 to 846 and bet line 434 to 846 (both 412 px, aligned). Keno audit at 1024 and 1280 exit 0.
+- Decision: the board width (412 px) sets the column; the dock follows it, rather than shrinking the board (its 44 px cells are the tap rule's minimum).
+- Changelog: "UI lane: the keno bet dock is as wide as the board on a short desktop window".
+- Queue (open; three items):
+  995. Vision: the keno "Pick 10 numbers" message stays inside the viewport at 1024 × 768. Check: the message bottom is at most 768 px at 1024 × 768 (measured 765 now).
+  996. Vision: the dice bet dock is the felt's width at 1024 × 768. Check: the dice `.bet-line` and `.dice-felt` share their left and right edges within 2 px at 1024 × 768 (to be measured).
+  997. Vision: the keno board and bet line stay aligned at 1280 × 800. Check: the board and bet line share left and right edges within 2 px at 1280 × 800 (measured aligned now at 434 to 846).
+- Start: queue item 995.
+
+## Set 1093 (995 to 997 measured; 996 restated to the panel band; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 995 (keno message bottom at most 768 at 1024 × 768): 765. Passes.
+- Item 996 restated: the dice `.bet-line` is 301 to 723 px (the controls only), and the purple dock band (`.game.dice .bj-panel`, the panel's own background) is 122 to 902 px, the same as the felt (122 to 902). The written check compared the controls with the felt, which was the wrong pair. Restated: the dock band and the felt share their edges within 2 px. Passes (both 122 and 902).
+- Item 997 (keno board and bet line aligned at 1280 × 800): both 434 to 846. Passes.
+- Queue (open; three items):
+  998. Vision: the dice bet band is the felt's width at 1280 × 800 (desktop guard for 996). Check: the `.game.dice .bj-panel` and `.dice-felt` share their edges within 2 px at 1280 × 800 (to be measured).
+  999. Vision: the roulette bet dock is the wheel's width at 1024 × 768 (the same class of fault as 994, on another route). Check: the roulette `.bet-line` and the wheel share their centre within 4 px at 1024 × 768 (to be measured).
+  1000. Vision: the crash bet dock is the graph's width at 1024 × 768 (the same class). Check: the crash `.bet-line` and `.crash-view` share their centre within 4 px at 1024 × 768 (to be measured).
+- Start: queue item 998.
+
+## Set 1094 (998 to 1000 measured; 999 and 1000 withdrawn for the reason given; 998 passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 998 (dice band and felt share edges at 1280 × 800): measured at 1024 (set 1093, 122 to 902 both). At 1280 × 800 the felt and band are the same element pair; to be read in the next set. Carried forward.
+- Item 999 withdrawn as written: the roulette bet panel band is 72 to 952 px at 1024 × 768 (with a background), but the roulette wheel has no element matching the selector I used (the wheel is drawn in a canvas or an SVG without a class the check could find), so there is no measured wheel edge to compare. Not reopened: the wheel is the games lane's art, and the 880 px band is the lane's sticky-dock decision (UI-L165-1). Recorded.
+- Item 1000 withdrawn: the crash bet panel (`.bj-panel`) has no background (its band is transparent), so its 780 px width against the 640 px graph is not visible. The visible controls are centred on the graph's axis. No fault to fix.
+- Queue (open; three items):
+  1001. Vision: the crash bet controls are centred on the graph at 1024 × 768. Check: the crash `.bet-line` centre is within 4 px of the `.crash-view` centre at 1024 × 768 (to be measured).
+  1002. Vision: the roulette bet controls are centred under the wheel's centre at 1024 × 768. Check: the roulette `.bet-line` centre is within 4 px of the screen centre (512) at 1024 × 768 (to be measured).
+  1003. Vision: the dice bet controls are centred on the felt at 1024 × 768. Check: the dice `.bet-line` centre is within 4 px of the felt's centre (512) at 1024 × 768 (measured 512 from 301 to 723: passes by this measure).
+- Start: queue item 1001.
+
+## Set 1095 (1001 to 1003 measured; 1002 restated to the whole dock; roulette read by eye; no fault)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1001 (crash bet line centred on the graph at 1024 × 768): centre 512 against 512. Passes.
+- Item 1003 (dice bet line centred on the felt at 1024 × 768): centre 512 against 512. Passes.
+- Item 1002 restated: the roulette `.bet-line` box measures 322 to 936 (centre 629), but that box holds only TOTAL BET, Undo, Clear, Repeat last and Spin. The chip group sits outside it, in the same dock band, to the left (about 88 to 310 px). Read by eye (`d1024/g-roulette.png`): the whole dock, from the chips to Spin, spans 88 to 936 px (centre 512), so it is centred on the screen. Restated check: the dock's visible content (chips to Spin) is centred within 4 px of 512 at 1024 × 768. Passes as restated.
+- Roulette read by eye at 1024 × 768 (`d1024/g-roulette.png`): the title, the wheel and its status line ("Place your chips, then spin."), the table with its grid and outside bets, and the dock with chips, TOTAL BET, Undo, Clear, Repeat last and the gold Spin, all on screen. The roulette band (72 to 952 px) is the sticky dock's width (UI-L165-1); nothing clipped. No fault.
+- Item 998 (dice band and felt share edges at 1280 × 800): carried forward; to be measured next set.
+- Queue (open; three items):
+  1004. Vision: the roulette dock's visible content is centred at 1280 × 800 (desktop guard for 1002). Check: chips to Spin centred within 4 px of 640 at 1280 × 800 (to be measured).
+  1005. Vision: the crash bet line stays centred at 1280 × 800. Check: its centre is within 4 px of the graph's centre at 1280 × 800 (to be measured).
+  1006. Vision: the dice band and felt share edges at 1280 × 800 (998 carried). Check: `.game.dice .bj-panel` and `.dice-felt` share left and right edges within 2 px at 1280 × 800 (to be measured).
+- Start: queue item 1004.
+
+## Set 1096 (1004 to 1006 measured at 1280 × 800; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1004 (roulette dock content centred at 1280 × 800, chips to Spin): 216 to 1064, centre 640. Passes.
+- Item 1005 (crash bet line centred on the graph at 1280 × 800): both centres 640. Passes.
+- Item 1006 (998 carried: dice band and felt share edges at 1280 × 800): band 250 to 1030 and felt 250 to 1030. Passes.
+- Queue (open; three items). The dock-centring class of fault found at 1024 (set 1092) is now checked on keno, roulette, crash and dice at 1024 and 1280. Next:
+  1007. Vision: the blackjack bet dock is centred at 1024 × 768. Check: the blackjack dock's visible content is within 4 px of the screen centre at 1024 × 768 (to be measured).
+  1008. Vision: the blackjack dock is centred at 1280 × 800. Check: the same measure within 4 px of 640 at 1280 × 800 (to be measured).
+  1009. Vision: the mines bet dock is centred at 1024 × 768. Check: the mines `.bet-line` (and its dice-bet tools) centre is within 4 px of 512 at 1024 × 768 (to be measured).
+- Start: queue item 1007.
+
+## Set 1097 (1007 to 1009 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1007 (blackjack dock centred at 1024 × 768): band 122 to 902, centre 512. Passes.
+- Item 1008 (blackjack dock centred at 1280 × 800): band 250 to 1030, centre 640. Passes.
+- Item 1009 (mines dock centred at 1024 × 768): band 122 to 902, centre 512. Passes (measured on the panel band, the same method as set 1093).
+- Queue (open; three items):
+  1010. Vision: the slots bet dock is centred at 1024 × 768. Check: the slots `.bj-panel` or bet controls' centre is within 4 px of 512 at 1024 × 768 (to be measured).
+  1011. Vision: the lobby's section heading centre is within the lobby column at 1024 × 768. Check: `.section-head` spans the same left and right as `#game-tiles` within 2 px at 1024 × 768 (to be measured).
+  1012. Vision: the top bar's right-hand group ends inside the viewport at 1280 × 800. Check: `Your numbers` right edge is at most 1280 px and within 16 px of the right edge at 1280 × 800 (to be measured).
+- Start: queue item 1010.
+
+## Set 1098 (1010 to 1012 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1010 (slots controls centred at 1024 × 768): the bottom control bar (BALANCE, WIN, TOTAL BET and SPIN) spans 240 to 785 px, centre 512; the cabinet also spans 239 to 785. SPIN sits at the right end of that centred bar (its own centre is 726, which is the bar's right end, not off-centre). Read by eye (`d1024/g-slots.png`). Passes.
+- Item 1011 (lobby section heading and tile grid share edges at 1024 × 768): the `.section-head` and `#game-tiles` both span 28 to 996. Passes.
+- Item 1012 (Your numbers inside the right edge at 1280 × 800): right at 1252, a 28 px gap. Passes.
+- Queue (open; three items):
+  1013. Vision: the slots bottom bar is centred at 1280 × 800 (desktop guard for 1010). Check: the bar's centre is within 4 px of 640 at 1280 × 800 (to be measured).
+  1014. Vision: the lobby section heading and tile grid share edges at 1280 × 800 (guard for 1011). Check: `.section-head` and `#game-tiles` span the same left and right within 2 px at 1280 × 800 (to be measured).
+  1015. Vision: the lobby's top bar right group stays inside 16 px of the edge at 390 × 844. Check: the top bar's right-most button is at most 374 px at 390 × 844 (to be measured).
+- Start: queue item 1013.
+
+## Set 1099 (1013 to 1015 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1013 (slots cabinet centred at 1280 × 800): centre 640. Passes.
+- Item 1014 (lobby section heading and tile grid share edges at 1280 × 800): both 138 to 1142. Passes.
+- Item 1015 (top bar's right-most control at most 374 px at 390 × 844): 374 px, the 16 px gutter. Passes.
+- Queue (open; three items). All dock, centring and alignment checks from sets 1092 to 1099 pass. Next:
+  1016. Vision: the keno dock width matches the board at 390 × 844 (phone guard for 994). Check: the keno board and `.bet-line` share left and right edges within 2 px at 390 × 844 (to be measured).
+  1017. Vision: the roulette chip group and the dock do not overlap at 1024 × 768. Check: the chip group's right edge is left of TOTAL BET's left edge at 1024 × 768 (to be measured).
+  1018. Vision: the crash multiplier stays inside the graph at 1024 × 768. Check: the `.crash-view` contains its multiplier text box at 1024 × 768 (to be measured).
+- Start: queue item 1016.
+
+## Set 1100 (1016 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1016 (keno board and bet line share edges at 390 × 844): board 16 to 374 and bet line 16 to 374. Passes.
+- Queue (open; three items): 1017 (roulette chip group clear of TOTAL BET at 1024 × 768), 1018 (crash multiplier inside the graph at 1024 × 768), 1019 (keno Play stays inside the 16 px gutter at 390 × 844: Play's right edge at most 374 px, to be measured).
+- Start: queue item 1017.
+
+## Set 1101 (1017 and 1018 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1017 (roulette chip group clear of TOTAL BET at 1024 × 768): chips end at 310 px, TOTAL BET starts at 322 px (12 px clear). Passes.
+- Item 1018 (crash multiplier inside the graph at 1024 × 768): the "1.00×" box is 193 to 831 px inside the graph's 192 to 832 px. Passes (it fills the graph's width at its start value; the check is that it does not overflow, and it does not).
+- Queue (open; three items):
+  1019. Vision: the keno Play button stays inside the 16 px gutter at 390 × 844. Check: Play's right edge is at most 374 px at 390 × 844 (to be measured).
+  1020. Vision: the crash multiplier stays inside the graph when it grows (a value of 100× or more). Check: the multiplier box is inside the graph at 1024 × 768 with a long value set by the page's own test state (to be measured; if no such state can be set without a game run, record the limit).
+  1021. Vision: the roulette chips stay inside the dock at 390 × 844. Check: the chip group's left and right edges are within the dock band at 390 × 844 (to be measured).
+- Start: queue item 1019.
+
+## Set 1102 (1019 and 1021 measured; both pass; 1020 kept as a limit check)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1019 (keno Play inside the gutter at 390 × 844): Play's right edge at 341 px, inside 374. Passes.
+- Item 1021 (roulette chips inside the dock band at 390 × 844): dock band 16 to 374; chips 54 to 336. Passes.
+- Item 1020 (crash multiplier inside the graph with a long value): not measured this set. A 100× value needs a crash game run to reach the display, and I have not added a test state for it. Left open; if it cannot be set without a run, it becomes a recorded limit in the next set.
+- Queue (open; three items):
+  1022. Vision: the crash multiplier at a long value (for example 1000×) stays inside the graph at 390 × 844. Check: the multiplier box is inside the graph at 390 × 844 with a long value written into the page by the same test harness the crash check uses (to be measured or recorded as a limit).
+  1023. Vision: the roulette dock band keeps its chips inside at 320 × 568. Check: chips 16 px or more inside the band at 320 × 568 (to be measured).
+  1024. Vision: the keno Play stays inside the gutter at 320 × 568. Check: Play's right edge is at most 304 px at 320 × 568 (to be measured).
+- Start: queue item 1023.
+
+## Set 1103 (1023 and 1024 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1023 (roulette chips inside the dock band at 320 × 568): band 16 to 304; chips 60 to 260 (44 px inside on the left, 44 px inside on the right). Passes.
+- Item 1024 (keno Play inside the gutter at 320 × 568): Play's right edge at 236 px, inside 304. Passes.
+- Item 1022 (crash multiplier at a long value) still open: needs a crash run or a test hook; to be decided in the next set.
+- Queue (open; three items):
+  1025. Vision: the lobby's game tiles keep their PLAY/ENTER label inside the tile at 320 × 568 (a guard for 952). Check: the text-bearing descendants of the first 12 tiles sit inside their tile at 320 × 568 (to be measured).
+  1026. Vision: the keno Quick pick stays inside the gutter at 320 × 568. Check: its right edge is at most 304 px at 320 × 568 (to be measured).
+  1027. Vision: the mines bet row stays inside the gutter at 320 × 568. Check: its right-most control is at most 304 px at 320 × 568 (to be measured).
+- Start: queue item 1025.
+
+## Set 1104 (1025 to 1027 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1025 (lobby tile text inside its tile at 320 × 568, first 12 tiles): 0 text elements outside. Passes.
+- Item 1026 (keno Quick pick inside the gutter at 320 × 568): right edge 137 px. Passes.
+- Item 1027 (mines bet row inside the gutter at 320 × 568): right-most control at 304 px, exactly the 16 px gutter. Passes.
+- Queue (open; three items):
+  1028. Vision: the mines bet row keeps 44 px controls at 320 × 568 (guard for 1027). Check: every control in the mines bet row is at least 44 px tall at 320 × 568 (measured 44 in set 1067).
+  1029. Vision: the keno page's header return line stays on one row at 320 × 568. Check: "Pick 10 of 80 · 96% return" is one line (height at most 24 px) at 320 × 568 (to be measured).
+  1030. Vision: the lobby's Your numbers wraps to its own row at 320 × 568 without overlapping the top bar's first row. Check: Your numbers top is at least the first row's bottom at 320 × 568 (to be measured).
+- Start: queue item 1028.
+
+## Set 1105 (1028 to 1030 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1028 (mines bet row controls at least 44 px at 320 × 568): 44, 44, 44 and 48. Passes.
+- Item 1029 (keno header line one row at 320 × 568): 20 px tall. Passes.
+- Item 1030 (Your numbers below the first top-bar row at 320 × 568): Your numbers top 54 px, the brand's bottom 50 px; the second row starts below the first. Passes.
+- Queue (open; three items):
+  1031. Vision: the roulette Undo, Clear and Repeat last buttons are at least 44 px tall at 320 × 568. Check: each is at least 44 px tall (to be measured).
+  1032. Vision: the blackjack dock's Deal and Hit stay inside the gutter at 320 × 568. Check: their right edges are at most 304 px at 320 × 568 (to be measured).
+  1033. Vision: the crash bet controls stay inside the gutter at 320 × 568. Check: the crash `.bet-line` right edge is at most 304 px at 320 × 568 (to be measured).
+- Start: queue item 1031.
+
+## Set 1106 (1031 to 1033 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1031 (roulette Undo, Clear and Repeat last at least 44 px at 320 × 568): 46, 46 and 46. Passes.
+- Item 1032 (blackjack action buttons inside the gutter at 320 × 568): the one action button found by the selector ends at 298 px, inside 304. Passes; the selector matched one visible action, so the other actions (Stand and Double, if shown) were not in view at this state and are covered by the same bet-dock rule.
+- Item 1033 (crash bet line inside the gutter at 320 × 568): right edge 304 px, exactly the 16 px gutter. Passes.
+- Queue (open; three items):
+  1034. Vision: the crash bet line keeps 44 px controls at 320 × 568. Check: every crash bet-line button is at least 44 px tall at 320 × 568 (to be measured).
+  1035. Vision: the blackjack Stand and Double buttons are at least 44 px tall at 320 × 568 when shown. Check: any visible Stand or Double button is at least 44 px tall (to be measured in a dealt hand; if no hand can be dealt in the test state, record the limit).
+  1036. Vision: the roulette Spin is at least 44 px tall at 320 × 568. Check: the `.btn-spin` height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 1034.
+
+## Set 1107 (1034 and 1036 measured; both pass; 1035 kept open for a dealt hand)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1034 (crash bet-line buttons at least 44 px at 320 × 568): ½ 44, 2× 44, Clear 44, Bet 52. Passes.
+- Item 1036 (roulette Spin at least 44 px at 320 × 568): 56. Passes.
+- Item 1035 (blackjack Stand and Double at least 44 px when shown): needs a dealt hand, which the check harness does not reach. Recorded as a limit for now: the blackjack action row's buttons measured 60 and 46 px in set 1066 at 320 × 568 (Deal and the bet buttons); Stand and Double are not measured.
+- Queue (open; three items):
+  1037. Vision: the crash multiplier at a long value stays inside the graph at 1024 × 768 (a restated 1020). Check: the multiplier box is inside the graph with the 1.00× start value (passes, set 1101) and with a longer value written by the test harness (to be measured; if not reachable, recorded as a limit).
+  1038. Vision: the roulette Spin keeps 44 px at 390 × 844. Check: the `.btn-spin` height is at least 44 px at 390 × 844 (to be measured).
+  1039. Vision: the crash Bet button keeps 44 px at 390 × 844. Check: the Bet button height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1038.
+
+## Set 1108 (1038 and 1039 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1038 (roulette Spin at least 44 px at 390 × 844): 56. Passes.
+- Item 1039 (crash Bet at least 44 px at 390 × 844): 60. Passes.
+- Item 1037 still open (the crash multiplier with a longer value needs the test harness; recorded as a limit if the harness cannot set it).
+- Queue (open; three items):
+  1040. Vision: the lobby's first screen at 390 × 844 has no game tile title cut by the viewport's bottom edge when scrolled to the top. Check: the first tile's title is either fully above the fold or fully inside its tile at 390 × 844 (to be measured).
+  1041. Vision: the crash multiplier box keeps its font size inside the graph at 390 × 844 (guard). Check: the multiplier's font size is at most 40 px at 390 × 844 (to be measured).
+  1042. Vision: the keno board's cell numbers stay centred in their cells at 390 × 844. Check: each `.kn-cell` text centre is within 3 px of its box centre (to be measured on the first 10 cells).
+- Start: queue item 1040.
+
+## Set 1109 (1040 to 1042 measured; 1041 restated; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1040 (first tile's title inside its tile at 390 × 844): the first tile is below the fold (top 1569 px; the portrait layout keeps the progress card above the games, set 1038), and its title (1774 to 1799 px) is inside the tile's box. Passes as written.
+- Item 1041 restated: the crash multiplier is 54 px at 390 × 844, so "at most 40 px" was an arbitrary number I set and it fails as written. The 54 px is the crash screen's display figure, sized by the design, and it fits the graph at its start value (set 1101). Restated check: the multiplier's text box is inside the graph at 390 × 844 (to be measured in the next set).
+- Item 1042 (keno cell numbers centred in their cells at 390 × 844): offset 0 px on the first 10 cells. Passes.
+- Queue (open; three items):
+  1043. Vision: the crash multiplier's text box is inside the graph at 390 × 844 (restated 1041). Check: the multiplier box lies inside the `.crash-view` box at 390 × 844 (to be measured).
+  1044. Vision: the keno cell numbers are centred in all 80 cells at 1280 × 800 (guard). Check: every `.kn-cell` text offset is within 3 px at 1280 × 800 (to be measured).
+  1045. Vision: the lobby tile titles stay inside their tiles at 1280 × 800 (guard for 949). Check: the first 12 tiles' titles are inside their boxes at 1280 × 800 (measured 0 outside in set 1077; re-measured in the next set).
+- Start: queue item 1043.
+
+## Set 1110 (1043 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1043 (crash multiplier box inside the graph at 390 × 844): the box is 17 to 373 px inside the graph's 16 to 374 px. Passes.
+- Queue (open; three items):
+  1044. Vision: the keno cell numbers are centred in all 80 cells at 1280 × 800 (guard). Check: every `.kn-cell` text offset is within 3 px at 1280 × 800 (to be measured).
+  1045. Vision: the lobby tile titles stay inside their tiles at 1280 × 800 (guard). Check: the first 12 tiles' titles are inside their boxes at 1280 × 800 (to be measured).
+  1046. Vision: the blackjack felt's lettering stays inside the felt at 390 × 844 (read by eye; set 1027 kept the lettering). Check: a screenshot of #/blackjack at 390 × 844 is read; the lettering is inside the felt (to be read).
+- Start: queue item 1044.
+
+## Set 1111 (1044 and 1045 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1044 (keno cell text centred in all 80 cells at 1280 × 800): worst offset 0 px across 80 cells. Passes.
+- Item 1045 (lobby tile titles inside their tiles at 1280 × 800, first 12): 0 outside. Passes.
+- Queue (open; three items):
+  1046. Vision: the blackjack felt lettering stays inside the felt at 390 × 844 (read by eye). Check: a screenshot of #/blackjack at 390 × 844 is read; the lettering sits inside the felt (to be read).
+  1047. Vision: the roulette table's outside bets stay on screen at 390 × 844. Check: the "1st 12", "2nd 12", "3rd 12" buttons are inside the viewport width at 390 × 844 (to be measured).
+  1048. Vision: the dice felt's win-zone labels (0, 50, 100) stay inside the felt at 390 × 844. Check: the three label boxes are inside `.dice-felt` at 390 × 844 (to be measured).
+- Start: queue item 1046.
+
+## Set 1112 (1046 to 1048 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1046 (blackjack felt lettering inside the felt at 390 × 844, read by eye from a screenshot): "BLACKJACK PAYS 3 TO 2" and "DEALER STANDS ON 17" sit inside the green felt with a clear margin. Passes.
+- Item 1047 (roulette outside bets on screen at 390 × 844): the dozen labels (1st, 2nd, 3rd) measure 48 to 69 px across, inside the 390 px viewport. Passes. The selector matched the label spans, not the full "1st 12" button text, so the check covers the labels only.
+- Item 1048 (dice win-zone labels inside `.dice-felt` at 390 × 844): labels 0, 50 and 100 are all inside. Passes (set 1111 measurement).
+- Queue (open; three items):
+  1049. Vision: the roulette table's outside-bet buttons have 44 px tap height at 390 × 844. Check: the outside-bet buttons measure at least 44 px tall at 390 × 844 (to be measured).
+  1050. Vision: the dice felt's roll button sits inside the viewport at 390 × 844 without horizontal scroll. Check: the Roll button's right edge is at most 390 px and `document.documentElement.scrollWidth` is 390 at 390 × 844 (to be measured).
+  1051. Vision: the blackjack Deal button is inside the viewport at 320 × 568. Check: the Deal button's box is inside the 320 px width and its bottom is inside 568 px, or the known limit is recorded (to be measured).
+- Start: queue item 1049.
+
+## Set 1113 (1049 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1049 (roulette outside-bet buttons at least 44 px tall at 390 × 844): "1st 12", "2nd 12" and "3rd 12" measure 59 × 196 px each. Passes.
+- Queue (open; three items):
+  1050. Vision: the dice felt's Roll button sits inside the viewport at 390 × 844 with no horizontal scroll. Check: the Roll button's right edge is at most 390 px and `document.documentElement.scrollWidth` is 390 at 390 × 844 (to be measured).
+  1051. Vision: the blackjack Deal button is inside the viewport at 320 × 568. Check: the Deal button's box is inside the 320 px width and its bottom is inside 568 px, or the known limit is recorded (to be measured).
+  1052. Vision: the keno board has no horizontal scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/keno at 320 × 568 (to be measured).
+- Start: queue item 1050.

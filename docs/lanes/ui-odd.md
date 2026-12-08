@@ -3429,4 +3429,34 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
 3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1002.
+## Set 1002 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 311 screens, contrast 626, keyboard 312, arcade HUD 9, clean.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 314 routes, 0 closer than 10 px; `title-check.cjs` exit 0.
+- Item 3 PASS: `close-box.cjs --widths 390` exit 0: 359 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 1003 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+
+## Set 1003 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 320`: 3866 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 PASS: `fold-check.cjs` exit 0: 316 routes, 0 folds.
+
+## Queue for set 1004 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` and `node tools/ui/small-text.cjs --below 11` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --control`. Check: exit 0.
+
+## Set 1004 result (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0; `small-text.cjs --below 11` exit 0: 0 text elements under 11 px on 317 routes.
+- Item 2 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+- Item 3 PASS: `arcade-hud.cjs --control` exit 0 (positive control reported).
+
+## Queue for set 1005 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast12.txt` (foreground, about four minutes). Check: exit 0; a recurrence goes under Blocked.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1005.
