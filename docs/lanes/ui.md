@@ -44041,3 +44041,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   600. Vision: the lobby has no duplicate tile names (two tiles reading the same game name). Check: the set of `.tile-title` texts has no duplicates among the 289 tiles.
   601. Vision: each game route's Back link (or the top bar's home control) returns to the lobby at 390. Check: from `#/dice`, the home control reaches `#/` or the lobby root.
 - Start: queue item 599 (tile tops below the top bar).
+
+## Set 949 (items 599 to 601 measured; queue refilled)
+
+- Item 599 (a tile scrolled to the top stays reachable below the bar at 390): the tile sits at 140 px (below the 117 px bar), 294 px of it visible, and the element at its edge is the tile. Passes.
+- Item 600 (no duplicate tile names): 289 tiles, 0 duplicate names. Passes.
+- Item 601 (a game screen has a way back to the lobby): "← Lobby" links to `#/`. Passes on the link target; the click itself is covered by the existing route tests.
+- Queue (open; three items):
+  602. Vision: the lobby's game tiles have a unique `href` (`#/<id>`) so every tile opens its own game. Check: 289 tiles, 289 distinct hrefs.
+  603. Vision: the "← Lobby" link on a game screen is at least 44 px tall at 390 (tap target). Check: its bounding box height is at least 44 px at 390 on `#/dice`.
+  604. Vision: the lobby's `#/` route renders the same tile count after a reload as before (no tiles lost on reload). Check: tile count is 289 before and after a reload at 390.
+- Start: queue item 602 (unique tile hrefs).
