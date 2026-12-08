@@ -12357,3 +12357,19 @@ Start: queue 676 item 1.
 3. Vision: the lowest-reading list for every copy in the 1.25 to 1.34 phone band (the css/scene.css line 368 and 421 rules), read at 360, 390 and 430 wide at 1.25x, recorded as one line per copy. Check: each band copy has a line in these notes with its lowest reading at those widths.
 
 Start: queue 677 item 1.
+
+## Queue 677 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, measurement; no copy changed). The light bar's drawn box (`machine-draws.cjs`, slotsboost, `100% 100%`), with the copy and its reading:
+- 320 by 568 at 2x: 437 by 18 device px, `lightbar-640.webp`, 44.8 dB.
+- 360 by 640 at 1.25x: 321 by 11, `lightbar-448.webp`, 46.6 dB.
+- 390 by 844 at 1.25x: 355 by 11, `lightbar-448.webp`, 45.8 dB.
+- 430 by 932 at 1.25x: 403 by 11, `lightbar-448.webp`, 44.4 dB.
+- 540 by 640 at 1.3x: 553 by 12, `lightbar-448.webp`, 37.9 dB UNDER (the only view under the bar).
+So the current 448 copy passes at 360 to 430 wide; the failure is at the wide end of the phone band (553 device px). The bar's box is 0.8 times the viewport width at 1.25 to 1.3x, so the band's width splits the copies.
+Band-split test (new, the 553 cut as a second copy for the wide end): 580 by 800 at 1.3x reads 42.3 dB (PASS, 4,468 bytes); 510 by 700 at 1.25x reads 39.7 dB (UNDER). So a single 553 copy covers the wide end only from about 540 to 580 wide, and a split would need a break between 510 and 540, measured at each width. That is a decision with more copies than one, so the item stays parked under Blocked (queue 676 item 1), with these readings added to its evidence.
+
+## Queue 677 (open items, kept)
+
+2. Vision: the THIN diff against 47543fb3f, row by row, after this table (no regeneration here: the table is unchanged). Check: the diff in these notes, or "no change" with the reason.
+3. Vision: the lowest-reading list for every copy in the 1.25 to 1.34 phone band (the css/scene.css line 368 and 421 rules), read at 360, 390 and 430 wide at 1.25x, one line per copy. Check: each band copy has a line in these notes with its lowest reading at those widths.
