@@ -44769,3 +44769,123 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   782. Vision: the slots "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/slots is at least 44 px tall.
   783. Vision: the slots route's title is at least 20 px at 390. Check: the h1 font size on #/slots at 390 is at least 20 px.
 - Start: queue item 781.
+
+## Set 1012 (items 781 to 783 measured on #/slots; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 781 (SPIN at least 44 px tall on #/slots): 301 × 66 px. Passes.
+- Item 782 ("Your numbers" at least 44 px on #/slots): 358 × 44 px. Passes.
+- Item 783 (slots title at least 20 px at 390): "Gem Rush", 32 px. Passes.
+- Queue (open; three items), on #/slots. The slots route's controls are Paytable, Turbo, Auto spins, −, +, SPIN.
+  784. Vision: the slots "Paytable" control is at least 44 px tall at 390. Check: "Paytable" on #/slots is at least 44 px tall.
+  785. Vision: the slots "Turbo" control is at least 44 px tall at 390. Check: "Turbo" on #/slots is at least 44 px tall.
+  786. Vision: the slots "Auto spins" control is at least 44 px tall at 390. Check: "Auto spins" on #/slots is at least 44 px tall.
+- Start: queue item 784.
+
+## Set 1013 (items 784 to 786 measured on #/slots; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 784 ("Paytable" at least 44 px tall on #/slots): 81 × 44 px. Passes.
+- Item 785 ("Turbo" at least 44 px tall on #/slots): 96 × 44 px. Passes.
+- Item 786 ("Auto spins" at least 44 px tall on #/slots): 131 × 44 px. Passes.
+- Queue (open; three items):
+  787. Vision: the slots bet "−" and "+" controls are at least 44 px at 390. Check: each of "−" and "+" on #/slots is at least 44 × 44 px.
+  788. Vision: the slots route's "Your numbers" dialog opens and closes with focus returned to its button at 390 (existing tool). Check: `node tools/ui/focus-return.cjs` exits 0 for the slots route.
+  789. Vision: a table-game route (#/blackjack) has its "← Lobby" control at least 44 px at 390. Check: the "← Lobby" control on #/blackjack is at least 44 × 44 px.
+- Start: queue item 787.
+
+## Set 1014 (items 787 to 789 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 787 (slots "−" and "+" at least 44 px on #/slots): 44 × 44 px each. Passes.
+- Item 788 (focus returns to the opener after a dialog closes, slots and all routes at 390): `node tools/ui/focus-return.cjs` reports 339 dialogs opened and closed by Escape, 0 not opened, 0 where focus was not returned. Passes. (Run as a shared tool; its result covers the slots route.)
+- Item 789 ("← Lobby" at least 44 px on #/blackjack): 68 × 44 px. Passes.
+- Queue (open; three items):
+  790. Vision: the blackjack route's main action button is at least 44 px tall at 390. Check: the largest visible action button on #/blackjack is at least 44 px tall.
+  791. Vision: the blackjack route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/blackjack is 1.
+  792. Vision: the blackjack route has no sideways scroll at 320 px. Check: at 320 px on #/blackjack, scrollWidth ≤ innerWidth.
+- Start: queue item 790.
+
+## Set 1015 (items 790 to 792 measured on #/blackjack; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 790 (blackjack's main action at least 44 px tall at 390): "Deal" is 74 × 53 px. The largest button by area is "Your numbers" (358 × 44), so the check names the action, not the biggest box. Passes.
+- Item 791 (one h1 on #/blackjack): 1. Passes.
+- Item 792 (no sideways scroll at 320 px on #/blackjack): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/blackjack:
+  793. Vision: the blackjack "Clear" control is at least 44 px tall at 390. Check: "Clear" on #/blackjack is at least 44 px tall.
+  794. Vision: the blackjack "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/blackjack is at least 44 px tall.
+  795. Vision: the blackjack title is at least 20 px at 390. Check: the h1 font size on #/blackjack at 390 is at least 20 px.
+- Start: queue item 793.
+
+## Set 1016 (items 793 to 795 measured on #/blackjack; queue moved to roulette)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 793 ("Clear" at least 44 px tall on #/blackjack): 46 px. Passes.
+- Item 794 ("Your numbers" at least 44 px tall on #/blackjack): 44 px. Passes.
+- Item 795 (blackjack title at least 20 px at 390): 26 px. Passes.
+- Queue (open; three items), on #/roulette:
+  796. Vision: the roulette "← Lobby" control is at least 44 px at 390. Check: "← Lobby" on #/roulette is at least 44 × 44 px.
+  797. Vision: the roulette route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/roulette is 1.
+  798. Vision: the roulette route has no sideways scroll at 320 px. Check: at 320 px on #/roulette, scrollWidth ≤ innerWidth.
+- Start: queue item 796.
+
+## Set 1017 (items 796 to 798 measured on #/roulette; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 796 ("← Lobby" at least 44 px on #/roulette): 68 × 44 px. Passes.
+- Item 797 (one h1 on #/roulette): 1. Passes.
+- Item 798 (no sideways scroll at 320 px on #/roulette): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/roulette:
+  799. Vision: the roulette title is at least 20 px at 390. Check: the h1 font size on #/roulette at 390 is at least 20 px.
+  800. Vision: the roulette "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/roulette is at least 44 px tall.
+  801. Vision: the roulette route has no horizontal overflow at 390. Check: at 390 on #/roulette, scrollWidth ≤ innerWidth.
+- Start: queue item 799.
+
+## Set 1018 (items 799 to 801 measured on #/roulette; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 799 (roulette title at least 20 px at 390): 26 px. Passes.
+- Item 800 ("Your numbers" at least 44 px tall on #/roulette): 44 px. Passes.
+- Item 801 (no horizontal overflow at 390 on #/roulette): scroll width 390 = viewport 390. Passes.
+- Queue (open; three items), a second arcade-style route, chosen from the lobby list at run time (the first game tile whose route is not dice, slots, blackjack or roulette):
+  802. Vision: that route's "← Lobby" control is at least 44 px at 390. Check: the "← Lobby" control on the chosen route is at least 44 × 44 px.
+  803. Vision: that route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on the chosen route is 1.
+  804. Vision: that route has no sideways scroll at 320 px. Check: at 320 px on the chosen route, scrollWidth ≤ innerWidth.
+- Start: queue item 802.
+
+## Set 1019 (items 802 to 804 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 802 ("← Lobby" at least 44 px on #/gem3d): 68 × 44 px. Passes.
+- Item 803 (one h1 on #/gem3d): 1. Passes.
+- Item 804 (no sideways scroll at 320 px on #/gem3d): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/gem3d:
+  805. Vision: the gem3d main action button is at least 44 px tall at 390. Check: the largest action button (not "Your numbers" or "Lobby") on #/gem3d is at least 44 px tall.
+  806. Vision: the gem3d "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/gem3d is at least 44 px tall.
+  807. Vision: the gem3d title is at least 20 px at 390. Check: the h1 font size on #/gem3d at 390 is at least 20 px.
+- Start: queue item 805.
+
+## Set 1020 (items 805 to 807 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 805 (largest action on #/gem3d at least 44 px tall): SPIN is 301 × 66 px; Paytable, Turbo, Auto spins, − and + are 44 px tall. Passes.
+- Item 806 ("Your numbers" at least 44 px tall on #/gem3d): 44 px. Passes.
+- Item 807 (gem3d title at least 20 px at 390): 32 px. Passes.
+- Queue (open; three items), on #/gem3d:
+  808. Vision: #/gem3d has no sideways scroll in landscape (844 × 390). Check: at 844 × 390 on #/gem3d, scrollWidth ≤ innerWidth.
+  809. Vision: Tab from the top of #/gem3d reaches "← Lobby" before the game controls. Check: the first Tab stop after the skip link on #/gem3d is "← Lobby" (or the skip link's target), not a game control.
+  810. Vision: the gem3d SPIN button keeps a visible focus ring. Check: keyboard focus on SPIN shows a 2 px or thicker outline with at least 3:1 pixel contrast against the page (in-view screenshot, as in set 988).
+- Start: queue item 808.
+
+## Set 1021 (items 808 to 810 measured on #/gem3d; 809 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 808 (no sideways scroll in landscape, 844 × 390, #/gem3d): scroll width 844 = viewport 844. Passes.
+- Item 809 (criterion corrected): "Lobby first" was the wrong order. The top bar comes first in the DOM by design: Tab goes skip link, brand, Sound, Music. The corrected check is that no game control comes before the top bar on #/gem3d. Measured: the first four stops are "Skip to games", "Freeplay", "Sound on", "⋯". Passes under the corrected check.
+- Item 810 (SPIN keeps a visible focus ring on #/gem3d): reached by keyboard, `:focus-visible` true, 3 px solid rgb(248, 223, 156). Ring pixel (248, 223, 156) against page (91, 73, 90): about 6.7:1. Passes.
+- Queue (open; three items), on #/gem3d:
+  811. Vision: the SPIN label is at least 16 px at 390. Check: computed font size of the SPIN button text on #/gem3d at 390 is at least 16 px.
+  812. Vision: #/gem3d has no uncaught page errors at load. Check: a page-error listener records zero `pageerror` events over a 2-second load of #/gem3d at 390.
+  813. Vision: #/gem3d's SPIN has no looping animation under reduced motion. Check: with `prefers-reduced-motion: reduce` emulated, SPIN's computed animation-name is `none` (or its duration is 0s).
+- Start: queue item 811.

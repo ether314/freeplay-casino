@@ -3288,4 +3288,24 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard11.txt`. Check: exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 988.
+## Set 988 result (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: 602 screens at 390 and 1280 px, clean.
+- Item 2 PASS: `audit.cjs keyboard` exit 0: 300 screens, clean.
+- Item 3 PASS: `fold-check.cjs` exit 0: 302 routes, 0 folds.
+
+## Queue for set 989 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/focus-return.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/arcade-hud.cjs --control`. Check: exit 0.
+
+## Set 989 result (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `focus-return.cjs` exit 0.
+- Item 2 PASS: `tap-size.cjs --width 320`: 3733 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `arcade-hud.cjs --control` exit 0 (positive control reported).
+
+## Queue for set 990 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/dialog-widows.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 990.
