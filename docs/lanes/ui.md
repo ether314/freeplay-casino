@@ -42700,3 +42700,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   182. The lobby filter row's selected state survives a search and clear (set 849 analog): choose Table games, type "dice", clear: the filter stays "Table games · 115". Check: the selected filter text after clearing.
   183. Lobby tiles' Enter on a Player-favored tile opens the game (a second category than set 828 item 60's Slots). Check: hash equals the tile's href.
 - Start: queue item 179 (scroll on Enter).
+
+## Set 848 (2026-12-08): queue items 179 to 183 settled
+- Item 179 (Enter on a filter at 390, row on screen): scroll change 0 px. Passes.
+- Item 180 (Escape in a Paytable returns focus to its opener): covered by `focus-return.cjs` (299 dialogs at 390, 1280 and 1024, zero failures, sets 816, 823 and 824). Passes by that check; no separate probe.
+- Item 181 (native clear of the search at 390): with "Table games" selected, the native clear (an empty `input` event) shows 115 tiles, the Table games count. The item's "281" assumed "All games" was selected; the correct result for the selected filter is 115. Passes.
+- Item 182 (filter survives a search and a clear): "Table games · 115" is still selected after the clear. Passes.
+- Item 183 (Enter on a Player-favored tile at 390): hash `#/blackjackboost`, the tile's own href. Passes.
+- Queue (five new, each with its check):
+  184. The Escape-from-tile path (set 828 / set 829 item 59) at 480 by 800: focus returns to the search with its text kept. Check: value kept, focus on the search.
+  185. Each filter's count label is correct after a clear (the counts never change; set 823 item 55 decision). Check: the five labels read 281, 20, 115, 128, 18.
+  186. Tab order from a tile at 1280 moves to the next tile, not the search (the grid is a list of links). Check: the next focused element after a tile is the next tile.
+  187. Shift+Tab from the first tile goes back to the search box (or the last filter), not out of the page. Check: the focused element is the search box or a filter.
+  188. The lobby's skip link at 480 by 800 still moves focus into `main` (set 827 item 77 at 390). Check: focus inside main after Enter.
+- Start: queue item 184 (Escape from a tile at 480).
+
+## Set 849 (2026-12-08): queue items 184 to 188 settled
+- Item 184 (Escape from a tile at 480): focus returns to the search with "dice" kept. Passes.
+- Item 185 (filter labels after a clear): 281, 20, 115, 128, 18. Passes.
+- Item 186 (Tab from a tile at 1280): the next focused element is the next tile (`#/gem3d` after `#/slots`). Passes.
+- Item 187 (Shift+Tab from the first tile): focus goes to the search box. Passes.
+- Item 188 (skip link at 480): focus lands inside `main`. Passes.
+- Queue (five new, each with its check):
+  189. Lobby focus order on a phone (390 by 844): the first Tab goes to the skip link, the second to the search or the first filter, and the grid follows (a probe reads the first five focus stops). Check: the five stops are in the designed order.
+  190. The search box's clear state when empty: no clear control is shown (the native clear appears only with text). Check: no visible clear control with an empty box.
+  191. The lobby's tiles have a visible hover state at 390 (touch): no hover is expected; check that `:active` changes the tile (press feedback). Check: a `:active` style change (or recorded as none).
+  192. The lobby's no-match message is removed from the tab order (it holds no focusable control). Check: no focusable element inside the message.
+  193. The lobby audit's keyboard mode at 390 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean. Check: exit 0.
+- Start: queue item 189 (focus order on a phone).
