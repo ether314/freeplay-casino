@@ -43701,3 +43701,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   503. Vision: the no-match message is announced to screen readers (`role="status"` or `aria-live`) after a search with no results at 390. Check: attribute present on `.no-match` after a search for "zzqqxx".
   504. Vision: the section head count matches the visible tile count after a search for "dice" at 390. Check: count text equals the number of tiles not hidden.
 - Start: queue item 502 (jump link hidden at 1024).
+
+## Set 919 (queue items 502 to 504 measured; queue refilled)
+
+- Item 502 (jump link hidden at 1024): `display: none`. Passes.
+- Item 503 (no-match message is announced): `aria-live="polite"` on `.no-match`. Passes.
+- Item 504 (section head count matches the visible tiles after a search): withdrawn. The header counts ("All games · 283", "Slots · 20") are category totals by design, not search results. The search for "dice" shows 68 tiles, and nothing on the page states that number. The check compared the wrong figures. The real gap is that a search shows no match count, so it becomes item 505.
+- Queue (open; three items):
+  505. Vision: while a search has text, the section head shows the match count (for example "68 matches") in place of the category total, and the count returns when the search is cleared. Files: js/lobby.js, css/app.css (only if the new text needs a style). Check: after searching "dice" at 390 the head reads "68 matches", and after clearing it reads "All games · 283" again.
+  506. Vision: the search field's clear control (native `type="search"` cancel) is at least 44 px tall at 390 or it is replaced by a visible text button with a 44 px target. Check: measured on the cancel button or the replacement at 390 while text is entered.
+  507. Vision: the tiles' title and blurb are not clipped at 320 (no `text-overflow` ellipsis or hidden overflow on `.tile-blurb`). Check: scrollHeight equals clientHeight on each `.tile-blurb` at 320, or the title shows in full (`scrollWidth` at most `clientWidth`).
+- Start: queue item 505 (search match count in the section head).
