@@ -904,3 +904,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 777.
+
+## Set 777 (2026-12-08)
+- Item 1 PASS by reading (play money, one Spin pressed on slots): while spinning, `.btn-spin` is disabled, keeps opacity 1 and the same art face (`assets/machine/spin-gem-384.webp`), and its label colour is rgb(58, 32, 0). The disabled state does not dim the label, so its pixels match the rest state, which `audit.cjs contrast` (set 745) measures. Not pixel-measured in the spinning state itself; recorded as covered by that audit.
+- Item 2 PASS: the slots `.hint` is 2 lines at 390 px (limit 3).
+
+## Queue for set 778 (start item 1 next)
+1. Vision: the game screen's balance readout (`.balance` or the BALANCE label's value) at 390 px is not clipped (scrollWidth at most clientWidth). Record both.
+2. Vision: the Spin button's width at 390 px is at least 120 px (the primary action must not shrink on phones). Record its width.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 778.
