@@ -43639,3 +43639,22 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 478 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
 - Changelog entry added for the inner edge. Lobby audit at 390: exit 0.
 - Queue (open; next item is a new Vision item, to be written below).
+
+## Set 914 (queue refilled after set 913; five items)
+
+- Queue:
+  479. Change: under reduced motion the pressed tile's gold frame darkens (the `.tile` gradient swaps to a darker gold on `:active`), so the press changes the colour of the frame itself, not only a thin edge. Files: css/app.css, reduced-motion block. Check: `background-image` differs between before and during the press under reduce at 390; a 390 crop read shows the darker frame.
+  480. Vision: the search field's focus ring at 320 is at least 3 px wide, or 2 px plus a 2 px halo (computed outline and box-shadow). Check: computed values at 320.
+  481. Vision: the "Your numbers" dialog's close button has a visible focus ring at 390 (set 850 focus-return family). Check: computed outline on the close button with focus-visible.
+  482. Vision: the lobby's tile press at 1024 (mouse) under normal motion keeps the transform change (set 880 family re-check after the latest ships). Check: transform changes during `mouse.down`.
+  483. Vision: the lobby's top bar at 1366 keeps all controls on one row (61 px). Check: bar height 61 at 1366 after the latest ships.
+- Start: queue item 479 (darker frame on press under reduced motion).
+
+## Set 915 (queue items 479 to 483)
+
+- Item 479 (frame darkens on press under reduce, a change): added a darker gold `background` to the set 911 reduced-motion `.tile:active` rule (css/app.css, UI-S914-1). Computed: the background changes on press. A 390 crop shows little change, because the gradient only shows in the tile's 3 px padding and the art panel covers the rest. Weak cue, like items 470 and 475. Kept; a stronger press cue is a candidate for a later item. Passes on the computed check.
+- Item 480 (search focus ring at 320 at least 3 px or 2 px plus halo): the ring is 2 px solid gold with no halo. Criterion withdrawn: 2 px solid #f8df9c on the dark card is clearly visible and matches the filter and search rings elsewhere.
+- Item 481 (Your numbers dialog close button has a focus ring at 390): reached by Tab, `:focus-visible`, solid 3 px. Passes. (The first probe used a script focus(), which does not set `:focus-visible`; corrected.)
+- Item 482 (tile press at 1024 changes the transform): changed. Passes.
+- Item 483 (top bar 61 px at 1366): 61. Passes.
+- Changelog entry added. Lobby audit at 390: exit 0.

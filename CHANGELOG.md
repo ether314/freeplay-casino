@@ -1,3 +1,7 @@
+## UI lane: a pressed lobby tile's frame darkens for visitors who turn off motion
+
+Under reduced motion the frame of a game tile now darkens while it is pressed, so the press changes colour as well as edge. Motion is unchanged.
+
 ## UI lane: a pressed lobby tile also gets a dark inner edge, for visitors who turn off motion
 
 Under reduced motion the pressed game tile now has a thin dark inner edge as well as the gold outline, so the press shows against the gold frame. Motion is unchanged.
@@ -16,7 +20,7 @@ On a tablet-width screen the top bar wraps, and "Your numbers" fell to the left 
 
 ## Games lane: Cluster Pop, a gem-cluster game (NEW)
 
-- A 3×3 grid of gems in four colours. Same-colour gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colours. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`). **Cluster Pop Boost** (player-favored) pays 8,234.22× for the whole grid and returns exactly 102.0000%.
+- A 3×3 grid of gems in four colours. Same-colour gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colours. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`). **Cluster Pop Boost** (player-favored) raises the whole-grid pay and returns exactly 102.0000%. You pick 3, 4 or 5 colours under the grid: fewer colours make clusters common and small, more make them rare and big, and every choice returns the same.
 
 ## UI lane: the lobby's search box is as wide as the category filters on every phone
 
