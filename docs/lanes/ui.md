@@ -42129,3 +42129,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   5. Small-text count at 390 after the filter and link changes: `small-text.cjs --below 11` on the lobby; record the count against the earlier one.
 - Start item 1.
 - Item 1 done (2026-12-08): `return-text.cjs --lobby` 280 tiles, 254 stating a return, 241 compared with the header, 4 with the note, mismatches 0 (exit 0). `--paytable --ids dice,slots,twobag`: Paytables opened 1, returns checked 0 (no figure to compare), mismatches 0 (exit 0). Weak spot recorded: the Paytable check compared no figures, so it proves the dialog still opens, not that its returns match. Next: item 2, focus return at 390 px.
+- Item 2 done: `focus-return.cjs` at 390 px, 297 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned (exit 0).
+- Item 3 done: `text-widows.cjs --widths 768 --ids lobby,dice,slots,twobag,keno` (the tool takes --widths, not --width), 1151 paragraphs and titles, 0 one-word last lines (exit 0).
+- Item 4 done: `audit.cjs keyboard --ids lobby,dice`, KEYBOARD clean, 2 screens (exit 0). Limit: only two screens; the whole-lobby keyboard pass is not yet run.
+- Item 5 done: `small-text.cjs --below 11 --ids lobby,dice`, 0 text elements under 11 px at 390 px (exit 0). No earlier figure is recorded in these notes, so this is a baseline, not a change.
+- Vision list: items 1 to 5 done. Next: write five new Vision items from the lane goal, then start the first.
