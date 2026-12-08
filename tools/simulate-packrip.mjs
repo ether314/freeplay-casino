@@ -49,7 +49,7 @@ for (const tier of TIERS) {
   const ok = exactM === Math.round(TARGET_RETURN * 1e6) && Math.abs(z) <= 4.5 && Math.abs(roundedMean - exact) <= 5 * se + 1e-9;
   if (!ok) fail++;
   console.log(`${tier.name} (stake ${tier.stake / 100}): exact ${(exact * 100).toFixed(4)}%  played ${(mean * 100).toFixed(4)}% ± ${(se * 100).toFixed(4)}  z ${z.toFixed(2)}  paid-in-cents ${(roundedMean * 100).toFixed(4)}%  ${ok ? 'ok' : 'FAIL'}`);
-  console.log('  packs holding at least one: ' + RARITIES.map((r, i) => `${r.name} 1 in ${oneIn(chanceAtLeastOne(tier, i))} (played 1 in ${seen[i] ? Math.round(N / seen[i]) : '∞'})`).join(', '));
+  console.log('  packs holding at least one: ' + RARITIES.map((r, i) => `${r.name} ${chanceAtLeastOne(tier, i) > 0.5 ? (chanceAtLeastOne(tier, i) * 100).toFixed(1) + '%' : '1 in ' + oneIn(chanceAtLeastOne(tier, i))} (played ${seen[i] / N > 0.5 ? ((seen[i] / N) * 100).toFixed(1) + '%' : '1 in ' + (seen[i] ? Math.round(N / seen[i]) : '∞')})`).join(', '));
 }
 console.log(fail ? `\n${fail} tier(s) FAILED` : '\nevery tier returns exactly 96.0000%');
 process.exit(fail ? 1 : 0);

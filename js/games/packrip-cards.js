@@ -61,6 +61,11 @@ export function creatureSvg(c) {
   const belly = `hsl(${(c.hue + 20) % 360} 70% 80%)`;
   const feat = `hsl(${(c.hue + 40) % 360} 75% 62%)`;
   const glow = c.rarity >= 4 ? `<circle cx="50" cy="52" r="46" fill="hsl(${c.hue} 90% 70%)" opacity=".22"/>` : '';
+  // a marking chosen by the creature's number: spots, stripes, cheeks or a plain coat
+  const mk = c.id % 4;
+  const mark = mk === 0 ? `<circle cx="38" cy="${c.body === 1 ? 62 : 40}" r="3.2" fill="${dark}" opacity=".35"/><circle cx="64" cy="${c.body === 1 ? 70 : 44}" r="4" fill="${dark}" opacity=".35"/><circle cx="56" cy="30" r="2.4" fill="${dark}" opacity=".35"/>`
+    : mk === 1 ? `<path d="M30 40q20-8 40 0M28 50q22-8 44 0" stroke="${dark}" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round"/>`
+    : mk === 2 ? `<circle cx="32" cy="${c.body === 1 ? 52 : 62}" r="5" fill="#ff8aa8" opacity=".55"/><circle cx="68" cy="${c.body === 1 ? 52 : 62}" r="5" fill="#ff8aa8" opacity=".55"/>` : '';
   // the eyes sit higher on tall bodies
   const ey = c.body === 1 ? 42 : c.body === 2 ? 56 : 50;
   return (
@@ -68,6 +73,7 @@ export function creatureSvg(c) {
     glow +
     FEATURE[c.feature](feat) +
     `<path d="${BODY[c.body]}" fill="${body}" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    mark +
     `<ellipse cx="50" cy="${ey + 14}" rx="13" ry="9" fill="${belly}" opacity=".9"/>` +
     `<circle cx="40" cy="${ey}" r="6" fill="#fff"/><circle cx="60" cy="${ey}" r="6" fill="#fff"/>` +
     `<circle cx="41.5" cy="${ey + 1}" r="3" fill="#1b1230"/><circle cx="61.5" cy="${ey + 1}" r="3" fill="#1b1230"/>` +
