@@ -530,3 +530,16 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 2. Ship any change with `node tools/lane/ship.cjs --smoke slots,gem3d,dice`; a notes-only pass ships without `--smoke`.
 
 - Next: item 1 of set 743.
+
+## Set 743 (2026-12-08)
+- Item 1 PASS: at 768 px the lobby tile column gap and row gap are both 20 px, matching the grid gap of 20 px.
+
+## Set 744 (2026-12-08)
+- Item 1 PASS: `node tools/ui/audit.cjs --widths 768 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0.
+
+## Queue for set 745 (start item 1 next)
+1. Contrast on odd routes: `node tools/ui/audit.cjs contrast --ids <odd routes> --report <scratchpad>/odd-contrast.txt`, in the foreground with a timeout of 500 seconds. Exit 0 is the check; any finding is fixed in the UI-owned file it names, or recorded under Blocked with its owner.
+2. If item 1 is clean, run `node tools/ui/focus-return.cjs` (exit 0 is the check).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 745.
