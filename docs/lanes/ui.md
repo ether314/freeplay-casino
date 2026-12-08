@@ -44243,3 +44243,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   656. Vision: the lobby's images with real content (not art) have `alt` text at 390. Check: every `img` without `alt=""` has a non-empty `alt`.
   657. Vision: the lobby's `title` tooltips on icon buttons do not duplicate their accessible names (no empty name relying on title alone). Check: each top-bar button has a non-empty `aria-label` or visible text.
 - Start: queue item 655 (no interactive element under aria-hidden).
+
+## Set 967 (items 655 to 657 measured; queue refilled)
+
+- Item 655 (no interactive element under an `aria-hidden` ancestor at 390): 309 visible interactive elements, 0 under `aria-hidden`. Passes.
+- Item 656 (every content image has alt text): the lobby has one `img` outside the tiles without a non-empty alt: `img.coin-ico` (assets/symbols/coin.svg) in the balance pill, which carries `alt=""`. It sits beside the figure "₿100.00", which is already text, so the icon is decorative and the empty alt is correct. Passes.
+- Item 657 (every top-bar control has a name): 0 unnamed. Passes.
+- Queue (open; three items):
+  658. Vision: the balance pill's text reads the same at 390 and at 1280 (the same figure in one format, "₿100.00"). Check: the pill text is identical at both widths.
+  659. Vision: the lobby's `lang`-specific number formatting is consistent: the tile counts use a thousands separator when over 999 (none yet; record the rule). Check: `toLocaleString` is used for the counts shown (search the lobby code) and the rendered count has the separator at 1000 or more, if any count exceeds 999.
+  660. Vision: the lobby's top bar does not show the balance twice at 390 (the pill and the session pill are distinct: "₿100.00" and "Session ₿0.00"). Check: the two figures differ in label, and no figure text repeats within the top bar.
+- Start: queue item 658 (balance format at two widths).
