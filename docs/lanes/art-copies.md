@@ -6,6 +6,8 @@ Summary: 120 copies, lowest reading 41.3 dB, 5 NEAR THE BAR, 0 UNDER THE BAR (qu
 
 Copies whose files changed since the reference: crest-gem-288.webp, crest-gem-320.webp, crown-128.webp, logo-gem-rush-512.webp, logo-gem-rush-boost-512.webp, spin-gem-128.webp.
 
+Byte budget, the copies read at each density (one file per copy, the sizes on disk): 1x: 51 copies, 606 KB; 1.5x: 24 copies, 520 KB; 2x: 35 copies, 818 KB; 3x and up: 41 copies, 1,846 KB.
+
 | Copy | Lowest reading | Where | Readings |
 |---|---|---|---|
 | `amethyst-128.webp` | 42.0 dB | 117x117 px, slots 1440x900@1, img, ref amethyst.png | 4 |
@@ -398,3 +400,33 @@ Copies whose files changed since the reference: crest-gem-288.webp, crest-gem-32
 - `79127fc4a` `crest-gem-288.webp`: art lane: crest-gem-288.webp re-encoded (384 master at quality 98: 43.3 dB at the 309 px b
 - `cf7b68198` `logo-gem-rush-512.webp`, `logo-gem-rush-boost-512.webp`: art lane: logo 512 copies (logo-gem-rush and -boost) now hold the 640 px lossless pictures
 - `eabf71c95` `crest-gem-320.webp`: art lane: crest-gem-320.webp re-encoded (384 px master at quality 98: 42.9 dB at the 338 p
+
+## Lossless copies over 100 KB (27)
+
+- `gemrush-plaque-band-416-lossless.webp` (104,328 bytes, assets/machine): no reading in these reports
+- `gemrush-plaque-band-424-lossless.webp` (108,160 bytes, assets/machine): no reading in these reports
+- `gemrush-plaque-band-480-lossless.webp` (130,540 bytes, assets/machine): no reading in these reports
+- `gemrush-plaque-boost.webp` (128,972 bytes, assets/machine): no reading in these reports
+- `gemrush-plaque.webp` (131,588 bytes, assets/machine): no reading in these reports
+- `logo-gem-rush-896.webp` (109,276 bytes, assets/machine): no reading in these reports
+- `roulette-wheel.webp` (186,696 bytes, assets/machine): lowest reading 73.8 dB
+- `spin-gem-460.webp` (105,678 bytes, assets/machine): no reading in these reports
+- `spin-gem-500.webp` (127,304 bytes, assets/machine): no reading in these reports
+- `spin-gem-552.webp` (155,076 bytes, assets/machine): no reading in these reports
+- `spin-gem-bar-1060.webp` (103,378 bytes, assets/machine): no reading in these reports
+- `spin-gem-bar-1290.webp` (137,442 bytes, assets/machine): no reading in these reports
+- `spin-gem-bar-1500.webp` (159,310 bytes, assets/machine): no reading in these reports
+- `spin-gem-bar-1780.webp` (198,022 bytes, assets/machine): no reading in these reports
+- `spin-gem-bar-2100.webp` (277,194 bytes, assets/machine): no reading in these reports
+- `spin-gem-bar-2400.webp` (323,014 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-460.webp` (111,036 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-500.webp` (135,168 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-552.webp` (160,338 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-bar-1060.webp` (108,384 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-bar-1290.webp` (146,292 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-bar-1500.webp` (170,046 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-bar-1780.webp` (209,058 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-bar-2100.webp` (292,894 bytes, assets/machine): no reading in these reports
+- `spin-gem-boost-bar-2400.webp` (343,698 bytes, assets/machine): no reading in these reports
+- `tile-gem-rush-462.webp` (142,064 bytes, assets/machine): lowest reading 45.9 dB
+- `tile-gem-rush.webp` (209,808 bytes, assets/machine): lowest reading 69.5 dB

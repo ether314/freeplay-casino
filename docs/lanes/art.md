@@ -11545,4 +11545,12 @@ Queue 604 (2026-12-08; open; written when queue 603 closed):
 
 1 RESULT (2026-12-08, DONE, PASS, no change): `tile-gem-rush-462.webp` at the lobby's 844 by 390 at 3x box (413 by 413 px, the copy at 462 px): lossless 45.9 dB at 142 KB (kept); q98 34.7 dB at 53 KB and q95 34.6 dB at 42 KB, both under the bar (alpha rule, queue 589 item 3). The file is unchanged.
 
-Start: queue 604 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` adds a byte budget to the summary line: the copies read at each density, one file each, with their sizes on disk: 1x 606 KB (51 copies), 1.5x 520 KB (24), 2x 818 KB (35), 3x and up 1,846 KB (41).
+3 RESULT (2026-12-08, DONE, PASS): `art-copies.md` has a section `## Lossless copies over 100 KB (27)`, one line per copy with its size and its lowest reading where a report has one. 24 of the 27 have no reading in the seven reports (the game-screen band and plaque copies are not drawn on the lobby or the sweeps used).
+
+Queue 605 (2026-12-08; open; written when queue 604 closed):
+1. The 24 lossless copies with no reading (queue 604 item 3): find the route that draws each one, from the CSS and the JS (`grep` the file name), and record the route in the table. Check: each of the 24 lines names its route, or says `not referenced` (a copy nothing draws is a candidate for deletion, recorded here, not deleted).
+2. Vision: `gemrush-plaque-band-416-lossless.webp` (104 KB): if its PNG master exists, test a q95 copy with `alt-copy-test.py` at the box it is drawn at. Check: the table here, and the adoption rule of queue 596.
+3. Vision: `copies-list.py` marks the lossless copies that nothing references as UNREFERENCED in their line. Check: the marker appears for any copy with no reference in `css/` or `js/`.
+
+Start: queue 605 item 1.
