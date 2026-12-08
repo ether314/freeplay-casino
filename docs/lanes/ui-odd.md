@@ -2237,3 +2237,15 @@ Plateau note: sets 878 to 888 found no new defect; the one defect since set 868 
 3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
 
 - Next: item 1 of set 891.
+
+## Set 891 (2026-12-08)
+- Item 1 (recorded under the set 838 limit): `landscape-check.cjs --ids vaultrush,slotsboost,crash`: sideways 0, Close out of reach 0. Four rows, all SPIN below the viewport: slotsboost (903 and 876 px) and vaultrush (939 and 922 px) at 844 by 390 and 667 by 375. Same machine-height cause as set 838; slotsboost is added to that limit with vaultrush (set 880). Crash has none.
+- Item 2 PASS: `title-check.cjs` exit 0 (280 game routes, 0 mismatches); `name-check.cjs` exit 0.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+
+## Queue for set 892 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 390 --ids vaultrush,slotsboost,gem3d` (foreground). Check: exit 0; zero under 44 px.
+3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 892.
