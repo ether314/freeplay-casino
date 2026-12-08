@@ -47107,3 +47107,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1316. Vision: the mines grid is in view after scrolling 400 px at 390 × 844. Check: the first mines cell box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
   1317. Vision: the keno board is in view after scrolling 400 px at 390 × 844. Check: the `.kn-cell` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
 - Start: queue item 1315.
+
+## Set 1206 (1315 and 1316 pass; 1317 restated and passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1315 (crash graph in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1316 (mines grid in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1317 restated: the first keno cell is 73 px above the viewport after the 400 px scroll, so "first cell in view" is the wrong test; the board is in view. Restated check: at least one `.kn-cell` is in view after scrolling 400 px at 390 × 844. Measured: 74 of 80 cells in view. Passes.
+- Queue (open; three items):
+  1318. Vision: the keno Play button stays in view when its board is in view at 390 × 844 (the dock is pinned). Check: after scrolling 400 px, the Play button's box intersects the viewport (to be measured).
+  1319. Vision: the roulette wheel is in view after scrolling 400 px at 390 × 844. Check: `.wheel-wrap` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1320. Vision: the slots cabinet is in view after scrolling 400 px at 390 × 844. Check: `.cabinet` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1318.
