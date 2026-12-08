@@ -42052,3 +42052,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 789 done (2026-12-08): Vision item 2 (the tap sweep at 901 px, the band edge)
 - `tap-size.cjs --width 901`: 96 targets under 44 px out of 3522. They are the same desktop zoom-band classes recorded in set 788 (slot family plus and minus and link, arcade back links, marbles picks, step buttons). No target at 901 px comes from the 561 to 1100 px bands' edge, so the widened bands leave no gap at 901. Recorded limit; no change.
 - Next: Vision item 3 (the lobby tile and BOOSTED badge at 768 by 1024).
+
+## Set 790 done (2026-12-08): Vision item 3 (lobby badges at 768 by 1024)
+- 280 BOOSTED and other badges measured at 768 by 1024 against their tile titles (bounding boxes): 0 overlaps. Passes; no change.
+- Next: Vision item 4 (the roulette board at 844 by 390, the landscape zoom band, tap count).
