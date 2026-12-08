@@ -6,14 +6,14 @@
   "budget_by_density_kb": {
     "3x and up": 2505.6,
     "1x": 606.1,
-    "2x": 1667.4,
+    "2x": 1841.3,
     "1.5x": 519.7
   },
   "budget_by_route_kb": {
     "slots": 1097.7,
     "slotsboost": 1701.4,
     "gem3d": 169.7,
-    "lobby": 1943.7
+    "lobby": 1987.6
   },
   "stale_copies": [
     "crown-128.webp",
