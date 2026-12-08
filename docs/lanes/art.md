@@ -12248,7 +12248,17 @@ Queue 669 (2026-12-08; written when queue 668 closed):
 2. Vision: a window from the rule in item 1 that gives 104 css px at 2.0 dppx or 2.15 dppx, measured for crown-224 or diamond-222 with machine-draws. Check: a reading, or the attempt recorded.
 3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 62d11a21a. Check: the diff in these notes.
 
-Start: queue 669 item 1.
+Done (2026-12-08, queue 669):
+1. Done (the rule). A reel's CSS width is one fifth of the .reels grid (css/app.css 325: grid-template-columns repeat(5, 1fr)), and a reel is 3:1 in height (css/app.css 327: aspect-ratio 1 / 3). At 650x460 the reels grid is about 520 CSS px wide, so the reel is 104 CSS px (the symbol inside it is padded 6%). The window sets the grid width; the device ratio does not change the CSS width.
+2. Parked (kind 1, six attempts: queues 666, 668 and 669). crown-224 and diamond-222 are drawn only at 650x460@1.85 among the windows tried. A window with a 104 CSS px reel at another device ratio would need a 520 CSS px reels grid at that window; 650x460@2.15 and 650x460@2 did not draw them (the same grid width, other ratios). Next session: find the window whose reels grid is 520 CSS px wide at a dppx other than 1.85 (the stage width rule), or accept the single reading (44.6 and 44.0 dB) and record it as the only reading.
+3. Carried to queue 670 item 3.
+
+Queue 670 (2026-12-08; written when queue 669 closed):
+1. Vision: the stage's width rule (the .reels grid's CSS width as the window changes: the .stage's max-width or the reels' width in css/app.css and css/scene.css), written as a table of the reels grid width at four windows. Check: the table in these notes.
+2. Vision: the window from item 1 whose reels grid is about 520 CSS px wide at 2.0 or 2.15 dppx, measured for crown-224 or diamond-222. Check: a reading, or the attempt recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against df9b5cb95. Check: the diff in these notes.
+
+Start: queue 670 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
