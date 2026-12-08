@@ -12258,7 +12258,17 @@ Queue 670 (2026-12-08; written when queue 669 closed):
 2. Vision: the window from item 1 whose reels grid is about 520 CSS px wide at 2.0 or 2.15 dppx, measured for crown-224 or diamond-222. Check: a reading, or the attempt recorded.
 3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against df9b5cb95. Check: the diff in these notes.
 
-Start: queue 670 item 1.
+Done (2026-12-08, queue 670):
+1. Done. The reels grid's CSS width (the .reels element) at six windows: 390x844@2: 285; 650x460@1.85: 522; 768x1024@2: 626; 1024x768@1.5: 514; 1280x800@1: 514; 1440x900@1.5: 586. A reel is a fifth of it: 57, 104, 125, 103, 103, 117 CSS px. The grid width is set by the window's width, not its device ratio (650 wide gives 522 at both 1.85 and 2).
+2. Done. The reel strip copies have a second view: 650x700@1.85 (same 522 px grid, taller window) draws crown-224.webp at 193 device px (44.6 dB) and diamond-222.webp at 193 device px (44.0 dB), the same numbers as the first reading (same copy, same box). Report q670-crown.txt, listed, dated. Both rows now show two readings; the gate exits 0; 180 copies from 29 reports; THIN 19. Note for later sessions: the second view repeats the first box and therefore the first number; it is a repeat, not an independent measurement of a new box.
+3. Carried to queue 671 item 3.
+
+Queue 671 (2026-12-08; written when queue 670 closed):
+1. Vision: the THIN diff against da2ae6d6a (row by row, the names that entered and left), written here. Check: the diff in these notes.
+2. Vision: the next THIN name (the first entry of the THIN line, logo-gem-rush-484.webp) gets its second in-band reading, with its band named from css/scene.css (grep the copy name). Check: its row shows two readings and the gate exits 0.
+3. Vision: the lane notes' 'Blocked' items for the reel copies (crown-224, diamond-222) are reduced to one line each pointing at queue 670 (they are no longer parked). Check: the Blocked section names queue 670 for both.
+
+Start: queue 671 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 

@@ -57,3 +57,5 @@ docs/lanes/reports/q655-crest.txt
 docs/lanes/reports/q656-logo484.txt
 # q661-boost560.txt: queue 661 (boost SPIN 560, landscape band, 844x390@2.5)
 docs/lanes/reports/q661-boost560.txt
+# q670-crown.txt: queue 670 (crown-224 and diamond-222 on the reel strip at 650x700@1.85: a second view of the same box)
+docs/lanes/reports/q670-crown.txt
