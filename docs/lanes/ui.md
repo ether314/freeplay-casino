@@ -44615,3 +44615,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   747. Vision: at 320 px, the wrapped filter chips in each row are equal height and no chip overflows its cell. Check: at 320 px, the chips in each row of `.filters` have equal heights, and every chip's scrollWidth ≤ its clientWidth.
   748. Vision: the hero card at heights up to 800 px is no taller than 230 px at 1024 px and wider (a short-screen rule in the house pattern, css/app.css near line 1238). Check: `.hero-card` height at 1366 × 768 is at most 230 px, and the hero text still shows its title and first line of the paragraph (no clipping). Measured saving before any change: 281 px to be confirmed.
 - Start: queue item 746.
+
+## Set 999 (items 746 and 747 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 746 (count line not truncated at 1024 px with a long query): scrollWidth 968 = clientWidth 968; one line (21 px). Passes.
+- Item 747 (equal chip heights per row, no overflow, at 320 px): three rows; each row has one height (44 px, 44 px, 50 px) and no chip overflows its cell. Passes.
+- Queue (open; three items):
+  748. Vision: the hero card at 1366 × 768 is at most 230 px tall with its title and paragraph unclipped (set 998). Check: `.hero-card` height at 1366 × 768 is at most 230 px; the `.hero-text` scrollHeight is at most its clientHeight.
+  749. Vision: the count line's colour is the same with results and with zero results (one muted colour, no change in tone). Check: computed `color` of `#search-count` at 390 with "a" and with a no-match query is the same.
+  750. Vision: the filter chip counts use tabular figures, so a chip does not change width as its count changes. Check: at 390, every `.filter` computed `font-variant-numeric` includes `tabular-nums`; if not, record the chip widths before and after a query and decide.
+- Start: queue item 749.
