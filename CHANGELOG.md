@@ -1,3 +1,7 @@
+## Games lane: Compass Pick, a pick-a-direction game (NEW)
+
+- Pick one of eight compass directions, then a needle spins and lands on one. An exact hit pays 4×, one step away 1.2×, two steps away 0.64×, further loses. The circle looks the same from every direction, so no pick is better than another and every pick returns exactly 96.0000% (`node tools/simulate-compasspick.mjs`). **Compass Pick Boost** (player-favored) pays 4.48× for an exact hit and returns 102.0000%. Your last pick is remembered in this browser. With reduced motion the needle does not turn.
+
 ## Games lane: Color Runs, a run-counting game (NEW)
 
 - Seven gems in a row, three colors. A run is a block of neighboring gems of one color, drawn as a bar under the gems; the fewer runs, the more it pays (1 run 180.64× down to 7 runs nothing). Return 96.0000%, exact over all 2,187 rows (`node tools/simulate-colorruns.mjs`). **Color Runs Boost** (player-favored) pays 224.38× for one run and returns 102.0000%. Spelling: the games lane's game text uses American spelling, so Cluster Pop's "colour" wording was changed to "color" too.

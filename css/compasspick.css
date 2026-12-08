@@ -1,0 +1,25 @@
+/* Compass Pick (games lane): eight direction buttons around a circle with a needle in the middle. */
+.compasspick { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.compasspick .game-head { width: 100%; }
+.cp2-compass { position: relative; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(60, 40, 90, 0.8), rgba(8, 6, 10, 0.7)); border: 2px solid var(--line); }
+.cp2-dir { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; border: 2px solid var(--line); background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font: inherit; font-weight: 800; font-size: 14px; transform: rotate(var(--a)) translateY(-90px) rotate(calc(-1 * var(--a))); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
+.cp2-dir[aria-checked='true'] { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold), 0 4px 8px rgba(0, 0, 0, 0.45); }
+.cp2-dir.hit { background: linear-gradient(180deg, #ffe9a8, #f2c75c); box-shadow: 0 0 0 3px #fff, 0 0 16px rgba(255, 220, 120, 0.9); }
+.cp2-dir.near[aria-checked='true'] { background: linear-gradient(180deg, #e7dcff, #c9b6ff); }
+.cp2-dir:disabled { opacity: 0.85; }
+.cp2-dir:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+.cp2-needle { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+.cp2-needle i { position: absolute; left: 50%; top: 52px; width: 6px; height: 68px; margin-left: -3px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #ff5d6c, #c1202f); clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+.cp2-hub { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #c28a2a); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+@media (max-width: 360px) { .cp2-compass { width: 236px; height: 236px; } .cp2-dir { width: 44px; height: 44px; margin: -22px 0 0 -22px; transform: rotate(var(--a)) translateY(-88px) rotate(calc(-1 * var(--a))); font-size: 13px; } .cp2-needle i { top: 48px; height: 66px; } }
+@media (prefers-reduced-motion: reduce) { .cp2-needle { transition: none !important; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .compasspick { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .compasspick .game-head { grid-column: 1 / -1; }
+  .compasspick .cp2-compass { grid-column: 1; grid-row: 2 / span 3; width: 212px; height: 212px; }
+  .compasspick .cp2-dir { width: 44px; height: 44px; margin: -22px 0 0 -22px; transform: rotate(var(--a)) translateY(-80px) rotate(calc(-1 * var(--a))); }
+  .compasspick .cp2-needle i { top: 38px; height: 62px; }
+  .compasspick .dice-message, .compasspick .bj-panel, .compasspick .hint { grid-column: 2; width: 100%; margin: 0; }
+  .compasspick .hint { display: none; }
+  .compasspick .bj-panel { gap: 6px; }
+}

@@ -3188,4 +3188,34 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 978.
+## Set 978 result (2026-12-08)
+- Item 1: `audit.cjs all` exit 1 once: contrast on `blackjack@390` (three lines: "Deal" on the hint, "₿50" on its chip, "Place your bet" on the hand). Not reproduced: `contrast --ids blackjack` alone is clean on two runs, and a second full contrast run is clean (594 screens). With set 977 this is the second full-run contrast flake, both on the table-game screens where a canvas or a moving hand sits behind the text. Decision: a load-sensitive sampling flake in the audit, not a defect (the screens show the text on its own button). No code change. The rule stays: a recurrence in two full runs in a row goes under Blocked.
+- Item 2 PASS: `tap-size.cjs --width 390`: 3653 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `dialog-widows.cjs` exit 0.
+
+## Queue for set 979 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+## Set 979 result (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0; `title-check.cjs` exit 0.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 300 routes, 0 closer than 10 px.
+- Item 3 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two below-viewport rows are the accepted set 838 and set 584 limits.
+
+## Queue for set 980 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all12.txt` (foreground, about eight minutes). Check: exit 0; a recurrence goes under Blocked.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+
+## Set 980 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 297 screens, contrast 598, keyboard 298, arcade HUD 9, clean. The set 977 and 978 contrast lines did not recur.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+
+## Queue for set 981 (start item 1 next)
+1. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 981.
