@@ -12961,3 +12961,13 @@ Start: queue 727 item 1.
 
 1 RESULT (2026-12-08, DONE; sensitivity of the 448 copy at 1.3x): 452 by 640 (446 by 12 px): 41.4 dB; 455 by 640 (449 by 12 px): 41.2 dB; 458 by 640 (452 by 12 px): 41.2 dB. With 443 px at 41.8 (queue 724 notes), the copy reads 41.2 to 41.8 for boxes of 443 to 452 px: a gentle curve, not a cliff. The decision in queue 726 item 2 stands: an exact match reads 61 and any other width reads about 41 to 42 across this range, so a width split is not a fix for the copy alone.
 2 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 390,540` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+3 RESULT (2026-12-08, DONE; carried from queue 726): no copy changed this cycle, so the UNDER count is the one in the table from queue 716 (5 UNDER, 18 NEAR of 205 copies); the lightbar-448 row is one of those UNDER rows.
+
+## Queue 728 (2026-12-08; written when queue 727 closed)
+
+1. Vision: read the table's UNDER rows in `docs/lanes/art-copies.md` (the five from the gate), and record each name and its headline reading in these notes, one line each. Check: five lines in the notes, each with its reading.
+2. Vision: read the tail of `docs/lanes/cross-lane.md` for any reply from the ui lane about the lightbar question (queue 726 item 2). If none, record "no reply" with the date; the decision stays. Check: the line in the notes.
+3. Vision: the layout guard for the lobby after the lightbar and diamond changes: `node tools/ui/audit.cjs --ids lobby --widths 1280,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 728 item 1.
