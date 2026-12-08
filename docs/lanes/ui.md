@@ -44442,3 +44442,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   710. Vision: the search field's `aria-describedby` points to an element that exists on every lobby load (the count line is always in the DOM since set 982). Check: `document.getElementById('search-count')` is non-null at 390 at rest.
   711. Vision: the count line keeps its 21 px reserved height when the window is resized from 390 to 1280 and back (no jump after a resize). Check: the count line height is 21 px at both widths.
 - Start: queue item 709 (no count line on game routes).
+
+## Set 985 (items 709 to 711 measured; queue refilled)
+
+- Item 709 (the count line is lobby-only): absent on `#/dice`. Passes.
+- Item 710 (the count line is in the DOM at rest on the lobby, so `aria-describedby` resolves): present. Passes.
+- Item 711 (the reserved height holds across a resize): 21 px at 1280 and 21 px at 390. Passes.
+- Queue (open; three items):
+  712. Vision: the lobby's search row (field plus Clear) keeps a 44 px tap height for the field at 390 and at 1280 (the field is at least 44 px at both). Check: `input.game-search` height is at least 44 px at 390 and 1280.
+  713. Vision: the games grid column does not stretch the search field beyond the grid's width at 1280 (the field's width equals the grid's width within 4 px). Check: the search field width equals the tile grid width within 4 px at 1280.
+  714. Vision: the search field's left edge aligns with the section head's left edge at 390 (no ragged left margin between the title and the search). Check: the search field's left equals the `.section-title` left within 2 px at 390.
+- Start: queue item 712 (search field tap height).
