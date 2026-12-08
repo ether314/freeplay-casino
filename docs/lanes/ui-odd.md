@@ -3,6 +3,8 @@
 Owner: the ui session that takes the odd-numbered routes (`node tools/ui/audit.cjs list`, lines 1, 3, 5 and so on).
 The other ui session keeps `docs/lanes/ui.md` and the even routes.
 
+Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
+
 ## Blocked
 
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
@@ -3589,4 +3591,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1018.
+## Set 1018 result (2026-12-08, re-run on the merged tree after the user's "continue")
+- Item 1 PASS: `return-text.cjs --paytable` exit 0: 316 routes, 43 Paytable returns checked, 0 mismatches.
+- Item 2 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px across 317 routes.
+
+## Queue for set 1019 (three items, each with its check; start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` on the merged tree. Check: at most two game-title font sizes per width, exit 0.
+2. Vision: `node tools/ui/arcade-hud.cjs --control` on the merged tree. Check: exit 0 only because the control report catches the deliberate overflow.
+3. Vision: `node tools/ui/title-check.cjs` on the merged tree. Check: exit 0 (every game route's tab title names its lobby tile).
+
+- Next: item 1 of set 1019 (`title-sizes.cjs`).
