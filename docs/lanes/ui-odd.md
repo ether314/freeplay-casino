@@ -2523,3 +2523,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 914.
+
+## Set 914 (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes, all clean (run in the foreground, about eight minutes, inside the ten-minute limit).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 915 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844` (portrait long edge) on the lobby and two game screens. Check: exit 0 or only accepted limits.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 915.
