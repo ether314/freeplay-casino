@@ -44637,3 +44637,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   751. Vision: the no-match line is at least 14 px at 390. Check: computed font size of `.no-match` at 390 is at least 14 px.
   752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
 - Start: queue item 748 (the hero compaction is the one candidate with a real visible change; decide the height in the lane notes before editing css/app.css).
+
+## Set 1001 (item 748 withdrawn; hero title overflow checked and not changed; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 748 (hero card at 1366 × 768 at most 230 px): withdrawn. The hero's height is set by the claim column beside the card (the grid stretches both to the claim's 281 px), so padding on `.hero-card` changes nothing (tested: 281 px with 22/28 px card padding). Padding on `.claim` 22 to 14 px saves 16 px (281 to 265 px), and the tile still starts at 913 px, far below 768 px. The 161 px needed is the features lane's progress card (set 998). Not reachable from the ui lane's files.
+- Hero title overflow (scrollHeight 3 to 6 px above clientHeight at 320 to 1366 px): checked and not a fault. With everything else hidden, the gradient ink starts at 199 px and ends at 251 px in both the original and a padded version, which sits inside the original box (196 to 259 px). The overflow is empty line-box space below the glyphs. A padding change would add 2 px of height and no visible ink, so it is rejected. No change made.
+- Queue (open; three items):
+  751. Vision: the no-match line is at least 14 px at 390. Check: computed font size of `.no-match` at 390 is at least 14 px.
+  752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
+  753. Vision: the hero paragraph is at least 16 px at 390. Check: computed font size of `.hero p` at 390 is at least 16 px.
+- Start: queue item 751.
