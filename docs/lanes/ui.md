@@ -46408,3 +46408,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1149. Vision: the pickthree bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/pickthree is at least 44 px tall at 390 × 844 (to be measured).
   1150. Vision: the blackjack bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/blackjack is at least 44 px tall at 390 × 844 (to be measured).
 - Start: queue item 1148.
+
+## Set 1148 (1148 to 1150 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1148 (sicbo bet buttons at least 44 px at 390 × 844): 8 buttons, smallest 44 px. Passes, exactly on the floor.
+- Item 1149 (pickthree bet buttons at least 44 px at 390 × 844): 8 buttons, smallest 44 px. Passes, exactly on the floor.
+- Item 1150 (blackjack bet buttons at least 44 px at 390 × 844): 6 buttons, smallest 46 px. Passes.
+- Queue (open; three items):
+  1151. Vision: the sicbo screen has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/sicbo at 390 × 844 (to be measured).
+  1152. Vision: the pickthree screen has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/pickthree at 390 × 844 (to be measured).
+  1153. Vision: the blackjack screen has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/blackjack at 390 × 844 (to be measured).
+- Start: queue item 1151.
+
+## Set 1149 (1151 to 1153 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1151 (sicbo no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1152 (pickthree no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1153 (blackjack no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Queue (open; three items):
+  1154. Vision: the sicbo screen has no sideways scroll at 320 × 568. Check: scroll width is 320 on #/sicbo at 320 × 568 (to be measured).
+  1155. Vision: the pickthree screen has no sideways scroll at 320 × 568. Check: scroll width is 320 on #/pickthree at 320 × 568 (to be measured).
+  1156. Vision: the lobby has no sideways scroll at 390 × 844 with the tiles' full width. Check: scroll width is 390 on #/ at 390 × 844 (to be measured).
+- Start: queue item 1154.

@@ -76,6 +76,12 @@ server.listen(0, '127.0.0.1', async () => {
     check(labels.every((l) => /^View .+, (Common|Uncommon|Rare|Epic|Legend|Mythic), pays [\d.]+ times$/.test(l)), 'each revealed card names itself, its rarity and its pay to a screen reader');
     await page.locator('.pr-pip.on').first().click();
     check(/You hold (1 copy|\d+ copies)\./.test(await page.locator('.modal').innerText()), 'the card viewer says how many copies you hold');
+    const t0 = await page.locator('.modal h2, .modal .modal-title, [role="dialog"] h2').first().innerText();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const t1 = await page.locator('.modal h2, .modal .modal-title, [role="dialog"] h2').first().innerText();
+    await page.getByRole('button', { name: 'Previous', exact: true }).click();
+    const t2 = await page.locator('.modal h2, .modal .modal-title, [role="dialog"] h2').first().innerText();
+    check(t1 !== '' && t2 === t0 && (t1 !== t0 || cards.length > 1), 'the card viewer steps Next and Previous through the pack: ' + [t0, t1, t2].join(' | '));
     await page.keyboard.press('Escape');
     check(/pays|Pack total/.test(await page.locator('.dice-message').getAttribute('aria-live') === 'polite' ? await page.locator('.dice-message').innerText() : ''), 'the result line is a polite live region');
     const order = cards.map((c) => RANK[c.rarity[0].toUpperCase() + c.rarity.slice(1)]);
