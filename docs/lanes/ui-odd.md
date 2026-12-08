@@ -1603,3 +1603,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: one desktop judgement at 1280 by 800 on the lobby hero: screenshot in scratchpad (dpr 1), read it, and write one concrete change or a recorded decision. Check: the judgement is in the notes, with the screenshot path.
 
 - Next: item 1 of set 840.
+
+## Set 840 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on all 284 routes (slots and gem3d included).
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: 9 arcade routes, no overflow, no "null".
+- Item 3 PASS (judgement, no change): the lobby at 1280 by 800 (scratch screenshot, /tmp scratchpad set840-lobby-1280.png). The hero, the daily-token card and the progress card line up, and the two progress columns share baselines. Decision: the gaming-floor filter row is cut at the fold on purpose, as the invitation to scroll. Kept.
+
+## Queue for set 841 (start item 1 next)
+1. Vision: `node tools/ui/text-widows.cjs --widths 1280`. Check: exit 0 or each widow named and fixed in its rule (the commit names the rule). Record the count.
+2. Vision: `node tools/ui/return-text.cjs --lobby`. Check: exit 0; every lobby tile's "N% return" matches its note. Record the count of tiles checked.
+3. Vision: `node tools/ui/audit.cjs keyboard --report $SCRATCH/keyboard.txt` run in the foreground with a timeout of 580 s. Check: exit 0; any unreached control named with its route, then fixed or recorded.
+
+- Next: item 1 of set 841.
