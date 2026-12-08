@@ -41844,3 +41844,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - `landscape-check --viewports 568x320` on 284 screens: sideways 0, Close out of reach 0 (298 dialogs opened), main action below the viewport 247.
 - Recorded limit: at 320 px of height a 300 to 450 px screen cannot show its main action without a zoom near 0.6 (taps about 27 px). Rejected: the same zoom bands as 667 by 375 would make the taps unusable at this height. The count is the height limit, not a regression; no CSS change.
 - Set 757 next (Vision item 3): the first-run hint text at 667 by 375 (check: `fold-check --width 667 --height 375` on the lobby and three games, and the hint's bottom above the footer).
+
+## Set 757 done (2026-12-08): Vision item 3, the layout at 667 by 375
+- `fold-check --width 667 --height 375 --ids lobby,dice,slots,twobag`: the lobby, Dice and Two From the Bag pass. Slots' Spin sits at 876 px (501 px over): the tall reel screen, a recorded height limit at this size; no CSS change.
+- The first-run hint text was not a fold problem at this size (the hint is below the stage on the three passing routes). No change.
+
+## Set 758 done (2026-12-08): Vision item 5, "Your numbers" in landscape
+- The landscape check opened 596 dialogs at 844 by 390 and 667 by 375: Close out of reach 0 in both. The check passes; no change.
+- Set 759 next: the Vision list has item 4 (arcade HUD in landscape) with the features lane (cross-lane note, set 750). With items 1, 2, 3 and 5 done, write five new Vision items from the lane goal (portrait: the first-run hint at 320 px; the slots tall reel at 390 by 844; the stage gap above the main action at 568 by 320; the lobby filter row at 320 px; the "Your numbers" header at 390 by 844) and start the first.
