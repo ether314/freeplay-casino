@@ -45189,3 +45189,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   866. Vision: at 390 × 844 the games heading is within two screens of the top. Check: `.section-head` top is less than 1688 px at 390 × 844 (measured about 1500 now).
   867. Vision: the lobby search field keeps a 44 px tap height at 667 × 375. Check: `.game-search` height is at least 44 px at 667 × 375 (measured 44 now).
 - Start: queue item 865.
+
+## Set 1045 (items 865 to 867 measured; all pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 865 (at 568 × 320 the filter row shows it scrolls): the chip past the row's right edge (row right 551 px) starts at 441 px, inside the row, so the next chip is visibly cut at the edge. Passes.
+- Item 866 (games heading within two screens at 390 × 844): `.section-head` top at 1263 px, under 1688. Passes.
+- Item 867 (search field at least 44 px at 667 × 375): 44 px. Passes.
+- Note on the 667 × 375 reading in this set's script: the "first chip past the edge" reading there (left 634, row right 647) comes from a chip whose box crosses the row's edge by about 10 px; the row does not scroll at that width (set 1043 measured scroll width equal to client width). Not a fault to fix: the chips fit, and the box edge is the row's padding. Recorded so the next reader does not chase it.
+- Queue (open; three items):
+  868. Vision: the lobby at 390 × 844 has no sideways scroll with the filter row wrapping. Check: document scroll width equals the viewport at 390 × 844 (measured 0 in set 1038; a guard).
+  869. Vision: the lobby filter row's chips keep one row at 568 × 320 with no chip label broken across lines. Check: every chip at 568 × 320 is 44 px tall (set 1043 measured 44).
+  870. Vision: the progress card's two link buttons keep 44 px tall at 568 × 320. Check: each `.pg-open` is at least 44 px tall at 568 × 320.
+- Start: queue item 868.
