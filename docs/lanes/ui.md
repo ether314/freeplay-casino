@@ -45988,3 +45988,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1050. Vision: the dice felt's roll button sits inside the viewport at 390 × 844 without horizontal scroll. Check: the Roll button's right edge is at most 390 px and `document.documentElement.scrollWidth` is 390 at 390 × 844 (to be measured).
   1051. Vision: the blackjack Deal button is inside the viewport at 320 × 568. Check: the Deal button's box is inside the 320 px width and its bottom is inside 568 px, or the known limit is recorded (to be measured).
 - Start: queue item 1049.
+
+## Set 1113 (1049 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1049 (roulette outside-bet buttons at least 44 px tall at 390 × 844): "1st 12", "2nd 12" and "3rd 12" measure 59 × 196 px each. Passes.
+- Queue (open; three items):
+  1050. Vision: the dice felt's Roll button sits inside the viewport at 390 × 844 with no horizontal scroll. Check: the Roll button's right edge is at most 390 px and `document.documentElement.scrollWidth` is 390 at 390 × 844 (to be measured).
+  1051. Vision: the blackjack Deal button is inside the viewport at 320 × 568. Check: the Deal button's box is inside the 320 px width and its bottom is inside 568 px, or the known limit is recorded (to be measured).
+  1052. Vision: the keno board has no horizontal scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/keno at 320 × 568 (to be measured).
+- Start: queue item 1050.
