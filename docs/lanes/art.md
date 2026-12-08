@@ -12640,3 +12640,11 @@ Start: queue 700 item 1.
 ## Queue 700 results (2026-12-08)
 
 1 RESULT (2026-12-08, DONE, REJECTED candidate; report `reports/q700-diamond288-slots.txt`): the slots route at 1920 by 1080 at 1.9x draws `diamond-288.webp` at 278 px and reads 41.5 dB (NEAR). A lossless 278 cut from `diamond.png` reads 72.0 dB there, but the same single file at the lobby reads 41.7 dB at 2.155x (drawn 267 px; was 42.9) and 40.8 dB UNDER at 2.19x (drawn 272 px; was 42.0). One file serves both, so the 278 cut is rejected and the 288 file is restored unchanged. Decision: keep the 288 file; the slots NEAR (41.5) stays recorded until a slots-only copy is possible (item 3 of queue 701).
+
+## Queue 701 (2026-12-08; written when queue 700 closed)
+
+1. Vision: the crown's 1.4x view (box 162, 41.5 NEAR) is kept on the 174 file (queue 697 item 1). Write that as a stated rule in `tools/assets/lobby-centre-bands.py`: a density that reads 41 to 42 is NEAR and is kept, not banded, and the generator's `--check` says so. Check: `python3 tools/assets/lobby-centre-bands.py --check` exits 0 and the rule line is in these notes.
+2. Vision: re-measure `tools/assets/tile-gem-rush-231.py` as written (queue 696 item 3) against the adopted `assets/machine/tile-gem-rush-231.webp` at the 1.5x view (1280 by 720 and 1440 by 900). Keep the adopted file unless the re-run reads higher at both views. Check: the two readings in these notes.
+3. Vision: a slots-only `diamond` copy for the slots route's 1.86 to 2.01x band (queue 700 item 1: 41.5 NEAR at 278 px, where a 278 cut reads 72.0). Only if the slots reel can take a different file per density without changing the lobby's `diamond-288.webp`. Check: the slots reading at 1920 by 1080 at 1.9x is 42 or higher and the lobby readings at 2.155x and 2.19x are unchanged (42.9 and 42.0).
+
+Start: queue 701 item 1.
