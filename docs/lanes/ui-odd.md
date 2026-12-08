@@ -3016,9 +3016,35 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 961.
-1. Vision: write a screenshot diff (`tools/ui/shot-diff.cjs`, committed) that saves a 390 px screenshot of each game route to the scratchpad and reports the routes whose pixels changed since the previous run. Check: a run on the same tree reports 0 changes.
-2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
-3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+## Set 961 result (2026-12-08)
+- Item 1 (queue) PASS: `tap-size.cjs --width 390`: 3515 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `dialog-widows.cjs` exit 0 (303 dialogs, 0 one-word last lines).
+- Item 3 PASS: `name-check.cjs` exit 0.
+- The screenshot diff stays parked (see Blocked above).
 
-- Next: item 1 of set 961.
+## Queue for set 962 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+## Set 962 result (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0; `title-check.cjs` exit 0.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 286 routes, 0 closer than 10 px.
+- Item 3 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two main-action rows below the viewport are the accepted set 838 and set 584 limits.
+
+## Queue for set 963 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all8.txt` after the next merge (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+
+## Set 963 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 283 screens, contrast 570, keyboard 284, arcade HUD 9, clean.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+
+## Queue for set 964 (start item 1 next)
+1. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/close-box.cjs --widths 390` in the foreground (about half the 320 and 390 run). Check: exit 0.
+
+- Next: item 1 of set 964.

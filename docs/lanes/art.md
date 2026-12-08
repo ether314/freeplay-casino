@@ -12278,7 +12278,28 @@ Queue 672 (2026-12-08; written when queue 671 closed):
 2. Vision: the next THIN name (the first entry of the THIN line, diamond-224.webp) gets its second in-band reading, with the band named first from css/ or js/ (grep the name). Check: its row shows two readings and the gate exits 0.
 3. Vision: the probe-versus-machine-draws finding (queue 660 item 2) is checked against queue 665's selector output: the crest's 3.5 dppx readings name their element (the selector in the report). Check: the selector for the crest's 440x900@3.5 reading is written here, or the attempt is recorded.
 
-Start: queue 672 item 2.
+Done (2026-12-08, queue 672):
+1. Not done in this queue (the THIN diff is run after the table is committed; carried to queue 673 item 1).
+2. Done (a repeat). diamond-224.webp (the lobby centre diamond, band 1.4 to 1.55 dppx with a height of 501 px or more, css/js lobby.js line 78): drawn at 1920x1000@1.4 at 174 device px, 47.6 dB, the same box and number as the first reading at 1920x1080@1.4. Report q672-diamond224.txt, listed, dated. Two windows at 1.45 and 1.5 dppx (1440x900@1.5, 1366x768@1.45) and 1600x900@1.45 drew nothing. The row now shows two reports; the copy is unchanged. Note: the second view repeats the first box, so it repeats the number; the copy is still a single real reading (47.6 dB).
+3. Carried to queue 673 item 3.
+Gate: the copies gate needs the 10-minute foreground limit (timeout 590 with the Bash tool's timeout 600000); a run cut at 115 seconds exits 124 and proves nothing. The gate passed on the full run: 'check ok: docs/lanes/art-copies.json matches the regenerated totals', exit 0.
+
+Queue 673 (2026-12-08; written when queue 672 closed):
+1. Vision: the THIN diff against e2411942d, row by row, after queue 673's table regeneration. Check: the diff in these notes.
+2. Vision: the next THIN name (the first entry of the THIN line after diamond-224 leaves it) gets its second real in-band reading (a different box, not a repeat). Check: its row shows a second reading at a different box and the gate exits 0.
+3. Vision: the gate's runtime (the full run, timed) recorded in the lane notes under the README gate note, so the next session knows the foreground limit. Check: the time in these notes.
+
+Done (2026-12-08, queue 673):
+1. Done (THIN diff). Against e2411942d: logo-gem-rush-boost-288.webp left THIN (a second real box); diamond-224 left in queue 672; no names entered. THIN 17 to 15 across this table regeneration and the last (the diff is row by row; recorded here, not by count).
+2. Done. logo-gem-rush-boost-288.webp (band: slotsboost default 1x image-set and css/scene.css 373 and 381 bands): second real reading at 1200x780@1.3 = 46.6 dB at a 224x56 px box (the first was 44.4 dB at 246x62, 1920x1080@1). Report q673-logoboost288.txt, listed, dated. The row shows three readings, lowest 44.4 dB. The copy is unchanged; the gate exits 0; 181 copies from 32 reports.
+3. Done. The copies gate, timed on the full foreground run: 1 minute 55 seconds (real), exit 0. The earlier 4-minute estimate was wrong; the 115-second cut in queue 672 was the only failure, and the 590-second limit is enough. Recorded for the README gate note.
+
+Queue 674 (2026-12-08; written when queue 673 closed):
+1. Vision: the next THIN name (the first entry of the THIN line: logo-gem-rush-224.webp) gets its second real in-band reading (a different box from its first, found from its band rule in css/scene.css, grep the name). Check: its row shows a second reading at a different box and the gate exits 0.
+2. Vision: the THIN line's next name (logo-gem-rush-boost-224.webp, second in the line) gets the same treatment if item 1 closes. Check: its row shows a second real reading.
+3. Vision: the THIN count and the row-by-row diff against 29de8654c after the next regeneration are written here. Check: the diff in these notes.
+
+Start: queue 674 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
