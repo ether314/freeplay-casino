@@ -1091,3 +1091,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 794.
+
+## Set 794 (2026-12-08)
+- Item 1 PASS: a keyboard-focused search field shows a solid 2 px gold outline (rgb(248, 223, 156)).
+- Item 2 PASS: the search field's font is 16 px at 390 px, so phones do not zoom on focus.
+
+## Queue for set 795 (start item 1 next)
+1. Vision: the lobby's `.hero-card` at 390 px keeps its text (the eyebrow, `h1`, and paragraph) inside its box (no element's bottom edge past the card's bottom). Record the largest overflow, if any.
+2. Vision: the lobby's hero `h1` at 390 px uses a font size of at least 28 px (the hero's title size). Record the size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 795.
