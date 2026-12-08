@@ -45067,3 +45067,68 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   846. Vision: keno's board fits in the first screen at 390 × 844 (the grid's bottom at or above the sticky bet line's top). Check: the keno grid's bottom ≤ the bet line's top at 390 × 844.
   847. Vision: keno's pays row is on screen at 390 × 844. Check: `.kn-pays` top is less than 844 px at 390 × 844 with the page at scroll 0.
 - Start: queue item 845.
+
+## Set 1036 (keno at 390 × 844 measured; 845 to 847 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measured on #/keno at 390 × 844, scroll 0 (script in the scratchpad, `keno846.cjs`): board `.kn-board` 315 to 1125 px (810 px tall); sticky bet line 769 to 844 px; pays row `.kn-pays` 1219 to 1307 px.
+- Item 845 (Play no more than two screens down at 390 × 667) withdrawn: it would reverse UI-W336 (set 1035) without a new reason; the sticky bet line is the reason Play sits low on short phones, and that decision stands.
+- Item 846 (board fits above the bet line at 390 × 844) withdrawn: the board is 810 px, and the bet line starts at 769 px. Closing the gap means shrinking the board's cells, which breaks the 44 px tap-target rule. Rejected, the same way as the shrunk board in set 1034.
+- Item 847 (pays row on screen at 390 × 844) withdrawn: the pays row sits below the board at 1219 px, so it is on screen only after the board is shrunk. Same reason as 846.
+- Queue (open; three items):
+  848. Vision: keno's pays row is reachable within two screens at 390 × 844 (no more than 2 × 844 = 1688 px). Check: `.kn-pays` top at 390 × 844 is at most 1688 px (measured 1219). A guard against a layout change that pushes the pays row further down.
+  849. Vision: keno's Play button stays on screen with the sticky bet line at 390 × 844. Check: `Play` bottom ≤ 844 px at 390 × 844 (measured 832). A guard for the sticky dock.
+  850. Vision: keno's board cells keep 44 px tap targets at 390 × 844. Check: every `.kn-board` cell measures at least 44 × 44 px at 390 × 844. Not yet measured; if it fails, record the cell size and the cause in this set.
+- Start: queue item 850.
+
+## Set 1037 (queue 848 to 850 measured; all pass as guards; no visible fault found on keno's phone layout)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 848 (pays row within two screens at 390 × 844): `.kn-pays` top 1219 px against a limit of 1688. Passes.
+- Item 849 (Play on screen with the sticky bet line at 390 × 844): Play bottom 832 px against 844. Passes.
+- Item 850 (every board cell at least 44 px at 390 × 844): all 80 `.kn-cell` at 51.5 × 51.5 px; none under 44. Passes.
+- Process note: sets 1033 to 1037 are measurement sets with no shipped change to a player-visible file. Keno at 390 × 844 shows no fault; the open issues are the recorded limits (mines and crash at short heights, UI-W336 for keno at short heights), each a decision the lane has already made. The next real improvement has to come from a screenshot review of a route not yet reviewed this way, not from another guard.
+- Queue (open; three items, all guards, all pass today):
+  Keep these as regression guards for keno (848 to 850). The next section is a screenshot review (`shots --after`) of the lobby's own tiles at 390 × 844, which has not been reviewed since the feature lane's progress card moved; its first finding will be a new item with a check.
+- Start: the screenshot review of the lobby at 390 × 844.
+
+## Set 1038 (lobby screenshot review at 390 × 844 and 320 × 844; no fault found; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Review: two screenshots at 390 × 844 (`shots --ids lobby --widths 390`): top (top bar, Your numbers, hero "Welcome to the House", daily tokens card, Jump to the games, progress card start) and scrolled (progress card links, Gaming Floor heading, filter chips, search, first tile). Read at full resolution.
+- Measured, not guessed (`lobby851.cjs`): the filter chips and headings use Cinzel (display face); the progress card's two link buttons use the system body face at 16 px. This is the lobby's two-face system, not a fault. Recorded as a decision: buttons and body text use the body face; chips and headings use the display face (set 1038).
+- Measured overflow: the filter chips, the progress-card links and the progress card have scrollWidth equal to clientWidth at 390 and 320 (no clipping); document scroll width equals the viewport (no sideways scroll).
+- Decision kept: the hero's coin sits on the dashed frame as decoration (art lane's coin; the title and copy are clear of it).
+- Queue (open; three items):
+  851. Vision: lobby at 1280 × 800 has its first tile on screen, as the phone review shows at 390. Check: the first `a.tile` top is less than 800 px at 1280 × 800 (the notes record a known limit at 1366 × 768 and 1024 × 768, from the progress card; this checks 1280 × 800).
+  852. Vision: the progress card's link buttons do not clip their labels at 320 px. Check: each `.pg-open` has scrollWidth ≤ clientWidth at 320 × 844 (measured now: 242 ≤ 242; this item is a guard that a later layout change keeps).
+  853. Vision: the lobby's hero copy keeps at least 16 px from the coin at 390 × 844. Check: the coin's bounding box does not overlap the hero's paragraph box (decoration checked by measurement, not by eye).
+- Start: queue item 851.
+
+## Set 1039 (item 851: the first tile on a short desktop window; the games move above the progress card)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measured before (`lobby1280.cjs`): first `a.tile` at 929 to 1254 px at 1280 × 800, so the first tile was below the fold. The known limits at 1366 × 768 and 1024 × 768 were the same cause.
+- Decision: extend the existing short-landscape move (UI-V9dd-1, js/lobby.js) to a short desktop window, `(min-width: 900px) and (max-height: 820px)`. The progress card goes after the games in the DOM, so keyboard order follows the screen, as the precedent does.
+- Rejected: a two-column lobby for desktop (the progress card belongs to the features lane, and a column changes its width and every card's layout); shrinking the hero (its art is the lobby's first impression).
+- Measured after (`lobby851b.cjs`): first tile at 590 to 915 px at 1280 × 800 and at 1366 × 768 (passes, top < 800), 590 to 958 at 1024 × 768 (top 590 is less than 768, so the first tile's top is on screen), 929 at 1280 × 1000 (unchanged: taller than the rule), and 1549 at 390 × 844 (unchanged: portrait phones keep the card above the games; the progress card is in the phone section at 390, a recorded decision in set 1038).
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 320,390,1024,1280` exits 0 (clean).
+- Changelog: "UI lane: the games come first on a short desktop window".
+- Queue (open; three items):
+  854. Vision: the first tile is on screen at 1024 × 768 (top edge, measured 590). Check: the first `a.tile` top is less than 768 px at 1024 × 768. Passes now; a guard.
+  855. Vision: on a short desktop window the progress card still reaches keyboard users after the games. Check: in DOM order, the first `.tile` precedes `.pg-open` at 1280 × 800.
+  856. Vision: at 1280 × 1000 the first tile is on screen (top 929 measured). Check: the first `a.tile` top is less than 1000 px at 1280 × 1000 (passes now).
+- Start: queue item 854.
+
+## Set 1040 (items 853 to 856 measured; 853 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 853 (hero coin at least 16 px from the hero paragraph) withdrawn: the coin is drawn in the 3D hero's canvas (`.hero-3d`), not as a DOM box. The `.hero-gems` fallback is not rendered in this run, so the check had nothing to measure. A pixel check would need the canvas read back, which the lobby audit does not do. Decision: the coin is art (the art lane's), and the hero copy is clear of it by eye in set 1038.
+- Item 854 (first tile top under 768 at 1024 × 768): 590. Passes.
+- Item 855 (first `.tile` precedes `.pg-open` in DOM order at 1280 × 800): true. Passes; keyboard order matches the screen after the move in set 1039.
+- Item 856 (first tile top under 1000 at 1280 × 1000): 929 (set 1039). Passes.
+- Queue (open; three items, each run with an existing tool):
+  857. Vision: the lobby has no one-word last line at 320, 390 and 1280 px. Check: `node tools/ui/text-widows.cjs` reports zero for the lobby's text and titles (exit 0 on the lobby rows).
+  858. Vision: the lobby has no element below the fold on a 390 × 844 phone that is a main action. Check: `node tools/ui/fold-check.cjs` reports no lobby line.
+  859. Vision: the lobby holds at 844 × 390 (a phone held sideways) with no sideways scroll and a reachable first tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exits 0.
+- Start: queue item 857.

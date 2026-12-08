@@ -1,3 +1,7 @@
+## Games lane: Balance Beam, a seesaw game (NEW)
+
+- Six chips numbered 1 to 6 are split three and three onto the pans of a seesaw. The beam tips toward the heavier pan, and the pay grows with the difference: 1 pays 0.1×, 3 pays 0.4×, 5 pays 1×, 7 pays 2×, 9 (1-2-3 against 4-5-6) pays 4.1×. Return 96.0000%, exact over all 20 splits (`node tools/simulate-balancebeam.mjs`). **Balance Beam Boost** (player-favored) pays 4.7× for a difference of 9 and returns 102.0000%. With reduced motion the beam does not swing.
+
 ## Games lane: Cycle Count, a loop-counting game (NEW)
 
 - Five tiles numbered 1 to 5 are dealt into five slots. Follow the tiles (slot 1 holds a tile, go to that slot, and so on) and the slots split into cycles: loops, drawn as colored chains such as 2 → 5 → 2. More cycles pay more (1 cycle 0.2× up to 5 cycles, every tile in its own slot, 25.4×). Return 96.0000%, exact over all 120 arrangements (`node tools/simulate-cyclecount.mjs`). **Cycle Count Boost** (player-favored) pays 32.6× for five cycles and returns 102.0000%.
@@ -41,6 +45,10 @@
 ## Games lane: Domino Chain, a domino-matching game (NEW)
 
 - Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
+
+## UI lane: the games come first on a short desktop window
+
+On a desktop window up to 820 px tall (for example 1280 by 800 or 1366 by 768), the progress card now sits below the game tiles, as it already did on a short landscape phone. The first tile moved from 929 px down to 590 px at 1280 by 800. Portrait phones and taller windows keep the card above the games.
 
 ## UI lane: the Crash bet stays on screen on a short phone
 

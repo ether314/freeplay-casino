@@ -641,8 +641,9 @@ export function mount(root, ctx) {
   );
 
   // UI-V9dd-1: on a short landscape phone (a phone held sideways) the games come before the progress card, so the games are nearer the top.
+  // Set 1039 (item 851): the same move on a short desktop window (900 px wide or more, 820 px tall or less), where the first tile sat 929 px down at 1280 by 800.
   // The card moves in the DOM, not only in CSS, so the keyboard order follows what is on screen. Portrait keeps the card above the games.
-  const shortLandscape = matchMedia('(orientation: landscape) and (max-height: 500px)');
+  const shortLandscape = matchMedia('((orientation: landscape) and (max-height: 500px)), ((min-width: 900px) and (max-height: 820px))');
   const placeProgress = () => {
     const sec = root.querySelector('.lobby');
     const sh = sec?.querySelector('.section-head');
