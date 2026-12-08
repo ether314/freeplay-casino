@@ -42700,3 +42700,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   182. The lobby filter row's selected state survives a search and clear (set 849 analog): choose Table games, type "dice", clear: the filter stays "Table games · 115". Check: the selected filter text after clearing.
   183. Lobby tiles' Enter on a Player-favored tile opens the game (a second category than set 828 item 60's Slots). Check: hash equals the tile's href.
 - Start: queue item 179 (scroll on Enter).
+
+## Set 848 (2026-12-08): queue items 179 to 183 settled
+- Item 179 (Enter on a filter at 390, row on screen): scroll change 0 px. Passes.
+- Item 180 (Escape in a Paytable returns focus to its opener): covered by `focus-return.cjs` (299 dialogs at 390, 1280 and 1024, zero failures, sets 816, 823 and 824). Passes by that check; no separate probe.
+- Item 181 (native clear of the search at 390): with "Table games" selected, the native clear (an empty `input` event) shows 115 tiles, the Table games count. The item's "281" assumed "All games" was selected; the correct result for the selected filter is 115. Passes.
+- Item 182 (filter survives a search and a clear): "Table games · 115" is still selected after the clear. Passes.
+- Item 183 (Enter on a Player-favored tile at 390): hash `#/blackjackboost`, the tile's own href. Passes.
+- Queue (five new, each with its check):
+  184. The Escape-from-tile path (set 828 / set 829 item 59) at 480 by 800: focus returns to the search with its text kept. Check: value kept, focus on the search.
+  185. Each filter's count label is correct after a clear (the counts never change; set 823 item 55 decision). Check: the five labels read 281, 20, 115, 128, 18.
+  186. Tab order from a tile at 1280 moves to the next tile, not the search (the grid is a list of links). Check: the next focused element after a tile is the next tile.
+  187. Shift+Tab from the first tile goes back to the search box (or the last filter), not out of the page. Check: the focused element is the search box or a filter.
+  188. The lobby's skip link at 480 by 800 still moves focus into `main` (set 827 item 77 at 390). Check: focus inside main after Enter.
+- Start: queue item 184 (Escape from a tile at 480).
