@@ -1379,3 +1379,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 820.
+
+## Set 820 (2026-12-08)
+- Item 1 measured, no change: the progress card is 315 px tall at 1280 by 900 (my target of 200 px was a guess for the features lane's decision; the number is recorded for them, see Blocked).
+- Item 2 DECIDED, by design: the gap above the progress card is 26 px and the gap below it is 79 px. The 79 px holds the "The Gaming Floor" section heading (`.lobby > .section-head`, `margin-top: 24px`, `css/app.css:767`) above the filter bar. The unequal gaps are the section heading, not an error. My equal-gap check did not allow for the heading.
+
+## Queue for set 821 (start item 1 next)
+1. Vision: the "The Gaming Floor" section heading (`.section-head`) at 1280 by 900 sits 24 px below the progress card's bottom (its top minus the card's bottom). Record the gap; the margin rule says 24 px.
+2. Vision: the section heading's text is one line at 1280 px (Range rects). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 821.
