@@ -1,3 +1,7 @@
+## Games lane: Zigzag, a direction-change game (NEW)
+
+- Six bars of heights 1 to 6 appear in a random order. Every bar where the row changes direction (higher or lower than both neighbors) is a turn, and is marked. Fewer turns pay more: no turns 20.4×, one turn 4×, two turns 1×, three 0.5×, four 0.2×. Return 96.0000%, exact over all 720 orders (`node tools/simulate-zigzag.mjs`). **Zigzag Boost** (player-favored) pays 42× for no turns and returns 102.0000%.
+
 ## Games lane: Gap Fill, a spread game (NEW)
 
 - Three different numbers are drawn from 1 to 9 and lit on a number line, with the two gaps between neighbors labeled. The smaller gap pays: 1 pays 0.2×, 2 pays 1×, 3 pays 4×, 4 (only 1, 5 and 9) pays 9.84×. Return 96.0000%, exact over all 84 draws (`node tools/simulate-gapfill.mjs`). **Gap Fill Boost** (player-favored) pays 14.88× for a gap of 4 and returns 102.0000%. Also: the games lane's new games use American spelling in their text ("neighbors", "color").
