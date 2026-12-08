@@ -41471,3 +41471,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Remaining at 320 px, 12 routes: diceclimb and its boost (877, 903 px), Dragon Tiger and its boost (907, 933 px), Horses boost (864 px), Lottery (1040 px), Pick Three and its boost (862, 886 px), Repeat Roll boost (855 px), Sum to Ten boost (865 px), Two Dice and its boost (889, 915 px). Recorded as limits in set 727 (the stages are too tall to shrink without the numbers or cards going under the 44 px tap bar).
 - At 360 and 390 px, the fold stays at 1 (Lottery, a limit) and 0 (checked in set 726 and after this change). The 340 px rule does not reach them.
 - Next: set 729 (below), with the 320 px list reduced to the routes that can be fixed without a tap-bar breach.
+
+## Set 729 queue (2026-12-08): the 12 routes left at 320 px, sorted by what can move
+1. Horses boost (864 px, 20 px over): the six lanes are 38 px tall, and they are not tap targets. Check: at 340 px and below the lanes go to 34 px (`css/app.css`), which saves 24 px; `fold-check --width 320 --ids horses,horsesboost` shows 0 folds and the lanes' text stays inside them (audit). Route: horsesboost.
+2. Repeat Roll boost (855 px, 11 px over): the pick grid's top margin is 14 px. Check: at 340 px and below the `.rr-picks` margin is 8 px; `fold-check --width 320 --ids repeatrollboost,repeatroll` shows 0 folds. Route: repeatrollboost.
+3. Sum to Ten boost (865 px, 21 px over): measure the stage above the action button (the picks and dice panel); decide between a smaller pick grid cell (not under the 44 px tap bar) and a recorded limit. Route: sumtotenboost.
+4. Dice Climb and its boost (877, 903 px): measure the stage; the dice are 60 px and the climb rungs are not tap targets, so the rung spacing is the first candidate. Decide and record. Routes: diceclimb, diceclimbboost.
+5. Two Dice and its boost (889, 915 px), Pick Three and its boost (862, 886 px), Dragon Tiger and its boost (907, 933 px), Lottery (1040 px): measured as limits in set 727 (the number grids are 44 px tap targets, and the cards are the stage). Recorded again here so the next pass does not re-measure them. No change.
+6. At 360 and 390 px, `fold-check` stays at 1 (Lottery) and 0 folds. Any change above is checked at both widths before it ships.
+- Next: set 729 item 1 (Horses boost).
