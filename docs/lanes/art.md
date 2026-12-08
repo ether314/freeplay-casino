@@ -13012,3 +13012,15 @@ DECISION (2026-12-08): split by viewport width instead. The two views need diffe
 3. Vision: the 1920 by 1080 at 1x logo (288, 44.1) is unchanged by the split. Check: one reading in these notes.
 
 Start: queue 731 item 1.
+
+2 RESULT (2026-12-08, DONE; shipped with the split): the css rule and the 220 copy are in place; logged in `docs/lanes/cross-lane.md`. Readings with the files as shipped: slots 560 by 700 at 1.3x, `logo-gem-rush-220` at 220 px: 61.0 dB (was 38.5 UNDER). Slots 390 by 844 at 1.25x, `logo-gem-rush-224` at 182 px: 44.5 dB (unchanged). The audit `node tools/ui/audit.cjs --ids lobby,slots --widths 390,540` reports "AUDIT: clean (2 game screens and the lobby)" and exits 0.
+1 RESULT (2026-12-08, DONE; measured with the files in place): the two readings above. The 1 to 2 measurement is the split's two views.
+3 RESULT (2026-12-08, NOT RE-READ): the 1920 by 1080 at 1x logo (288, 44.1 dB) is outside the 1.25 to 1.34x band, so the split does not reach it; the reading from queue 730 stands and was not re-run this cycle.
+
+## Queue 732 (2026-12-08; written when queue 731 closed)
+
+1. Vision: the boost logo (`logo-gem-rush-boost-224.webp`) is drawn in the same 1.25 to 1.34x band: read its reading at slotsboost 560 by 700 at 1.3x, and if under 42, apply the same 220 split with a boost cut (from the boost master, if one exists). Check: the reading in these notes; the decision line.
+2. Vision: the logo's 1x reading at 1920 by 1080 (288, 44.1) is re-read once, to confirm the split did not change it. Check: the reading in these notes.
+3. Vision: the table regeneration (`copies-list.py` with the reports) after queue 731, so the logo-gem-rush-224 headline row reflects the current split: run the gate and record its result line. Check: the gate's result line in these notes.
+
+Start: queue 732 item 1.

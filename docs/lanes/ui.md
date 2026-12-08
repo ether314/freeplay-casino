@@ -46918,3 +46918,40 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1270. Vision: the dice felt's right edge is inside 568 px at 568 × 320. Check: `.dice-felt` right edge is at most 568 px at 568 × 320 (to be measured).
   1271. Vision: the lobby's hero card's right edge is inside 568 px at 568 × 320. Check: `.hero-card` right edge is at most 568 px at 568 × 320 (to be measured).
 - Start: queue item 1269.
+
+## Set 1191 (1269 to 1271 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1269 (blackjack bet panel inside 568 px at 568 × 320): rightmost button edge at 449 px. Passes.
+- Item 1270 (dice felt inside 568 px at 568 × 320): felt right edge at 551 px. Passes.
+- Item 1271 (lobby hero card inside 568 px at 568 × 320): right edge at 551 px. Passes.
+- Queue (open; three items):
+  1272. Vision: the dice win-zone track's right edge is inside 568 px at 568 × 320 (the SVG, set 1133's track). Check: the `.dice-felt svg` right edge is at most 568 px at 568 × 320 (to be measured).
+  1273. Vision: the roulette wheel's right edge is inside 568 px at 568 × 320. Check: `.wheel-wrap` right edge is at most 568 px at 568 × 320 (to be measured).
+  1274. Vision: the keno's Your numbers button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+- Start: queue item 1272.
+
+## Set 1192 (1272 to 1274 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Owner's "resume all lanes" (relayed from the manager session) arrived while this lane was already running after "continue". No `.claude/STOP` existed in this checkout, and the tree was clean, so nothing was deleted.
+- Item 1272 (dice track inside 568 px at 568 × 320): SVG right edge at 523 px. Passes.
+- Item 1273 (roulette wheel inside 568 px at 568 × 320): wheel right edge at 177 px. Passes.
+- Item 1274 (keno "Your numbers" at least 36 px at 568 × 320): 36 px, the tablet band's floor. Passes.
+- Queue (open; three items):
+  1275. Vision: the mines "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1276. Vision: the sicbo "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1277. Vision: the pickthree "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+- Start: queue item 1275.
+
+## Set 1193 (1275 to 1277 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1275 (mines "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Item 1276 (sicbo "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Item 1277 (pickthree "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Queue (open; three items):
+  1278. Vision: the lobby's first tile is at least 44 px wide at 390 × 844. Check: the first `#game-tiles a.tile` is at least 44 px wide at 390 × 844 (to be measured).
+  1279. Vision: the crash "Your numbers" button is inside 568 px wide at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
+  1280. Vision: the blackjack chips' top edge is inside 320 px tall at 568 × 320. Check: the chips' bottom is at most 320 px at 568 × 320, or the known limit is recorded (to be measured; expected to fail as a height limit, like set 1051).
+- Start: queue item 1278.
