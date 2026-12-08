@@ -126,3 +126,4 @@
 .pr-odds h3:focus { outline: none; }
 .pr-binder-wrap > p.small { margin: 3px 0; }
 .pr-view .pr-art svg { max-height: 220px; }
+.pr-face .pr-new.pr-dupe { background: rgba(27, 18, 48, 0.78); color: #fff; font-weight: 700; letter-spacing: 0.02em; }

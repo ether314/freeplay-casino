@@ -274,6 +274,19 @@ server.listen(0, '127.0.0.1', async () => {
     await bp.getByRole('button', { name: 'Binder' }).click();
     check(berrors.length === 0 && await bp.locator('.pr-binder').count() === 1, 'with storage blocked the pack plays and the Binder opens' + (berrors.length ? ': ' + berrors[0] : ''));
     await bc.close();
+    // a card you already own says how many you now have (all 81 seeded once, so every pull is a repeat)
+    const rc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await rc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 81 }, (_, i) => [i, 1])))));
+    const rp = await rc.newPage();
+    await rp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await rp.waitForSelector('.pr-pack');
+    await rp.locator('.pr-pack').click();
+    await rp.waitForSelector('.pr-card', { timeout: 5000 });
+    await rp.locator('.pr-card').click();
+    await rp.waitForSelector('.pr-card .pr-dupe', { timeout: 5000 });
+    check(/^×2 owned$/.test(await rp.locator('.pr-card .pr-dupe').innerText()) && await rp.locator('.pr-card .pr-new:not(.pr-dupe)').count() === 0, 'a repeat card shows "×2 owned" and no NEW tag');
+    await rc.close();
+
     // desktop width: a revealed pack keeps the page inside the window and the main button in view
     const wc = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const wp = await wc.newPage();
