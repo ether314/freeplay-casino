@@ -45043,3 +45043,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   840. Vision: the mines screen at 320 × 640 has no sideways scroll. Check: scrollWidth ≤ innerWidth at 320 × 640 on #/mines.
   841. Vision: the mines stats row keeps its two tiles side by side at 390 × 844. Check: the two `.mn-readout` tiles have the same top at 390 × 844.
 - Start: queue item 839.
+
+## Set 1034 (items 839 to 841 measured on mines; queue refilled with keno)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 839 (mines hint reachable by scroll at 390 × 667, below the top bar): after scrolling to the hint its top is at 465 px (top bar 117 px). Passes.
+- Item 840 (no sideways scroll at 320 × 640 on mines): scroll width 320 = viewport 320. Passes.
+- Item 841 (the two mines stats tiles sit side by side at 390 × 844): both tops at 217 px, 175 px wide, grid display. Passes. (A first reading of -1 came from resizing the viewport without a reload; the reload reading is the valid one.)
+- Queue (open; three items), on keno, which has the same bottom-bet layout as crash and mines and was not measured at short heights:
+  842. Vision: keno's Play button is on screen at 320 × 640 (fold 640). Check: `Play` on #/keno at 320 × 640 has bottom ≤ 640 px.
+  843. Vision: keno's Play button is on screen at 390 × 667. Check: `Play` on #/keno at 390 × 667 has bottom ≤ 667 px.
+  844. Vision: keno's Play button is on screen at 390 × 844 (regression guard). Check: `Play` on #/keno at 390 × 844 has bottom ≤ 844 px.
+- Start: queue item 842.
