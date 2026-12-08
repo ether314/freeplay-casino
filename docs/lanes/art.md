@@ -12971,3 +12971,20 @@ Start: queue 727 item 1.
 3. Vision: the layout guard for the lobby after the lightbar and diamond changes: `node tools/ui/audit.cjs --ids lobby --widths 1280,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 728 item 1.
+
+1 RESULT (2026-12-08, DONE; the five UNDER rows of `docs/lanes/art-copies.md`, headline readings):
+- `lightbar-448.webp`: 37.4 dB (575 by 12 px, slots 560 by 700 at 1.3x; the phone band, queue 726 decision).
+- `logo-gem-rush-224.webp`: 38.5 dB (220 by 55 px, slots 560 by 700 at 1.3x, contain).
+- `spin-gem-boost-384.webp`: 40.7 dB (574 by 86 px, slotsboost 540 by 640 at 1.3x, parked in queue 700's list).
+- `stage-gem-portrait-512.webp`: 39.6 dB (712 by 1096 px, slots 560 by 700 at 1.3x, cover; parked, queue 677 item 3).
+- `tile-gem-rush-240.webp`: 40.9 dB, STALE ROW: the file was removed from the repo in commit e13a2bdd5 (queue 695) and nothing draws it, so the row should be dropped at the next table regeneration (the gate reads reports, so this is a note for the next session, not a gate failure).
+2 RESULT (2026-12-08, DONE): the tail of `docs/lanes/cross-lane.md` has no reply from the ui lane about the lightbar question (queue 726 item 2). The decision stands and is unchanged.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1280,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 729 (2026-12-08; written when queue 728 closed)
+
+1. Vision: regenerate the copy table once the stale `tile-gem-rush-240.webp` row is dropped: check whether `copies-list.py` skips a removed file on its own, and if not, note the cause in the notes. Check: the gate's result line in these notes.
+2. Vision: the logo-gem-rush-224 UNDER at 38.5 dB (slots 560 by 700 at 1.3x, contain): a measurement only: one line on what draws the 220 by 55 box and whether a 220 cut (the logo's own master, `logo-gem-rush.png`) already exists in the table's NEAR rows. Check: the line in the notes.
+3. Vision: the lobby at 1280 by 800 and 390 by 844 after queue 729 items 1 and 2, one audit run, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 729 item 1.
