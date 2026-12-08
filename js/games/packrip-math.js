@@ -5,7 +5,7 @@
 // multiples. The cards are shown rarest last, which does not change the sum.
 //
 // Multiples are whole hundredths of the stake, weights are whole ten-thousandths, so the exact return is an integer
-// count of millionths and every tier returns exactly 96.0000% (see returnMillionths).
+// count of millionths and every tier returns exactly 102.0000% (see returnMillionths).
 export const SLOTS = 5;
 export const WEIGHT_TOTAL = 10000;
 
@@ -28,11 +28,11 @@ export const TIERS = [
     stake: 100, // ₿1.00
     blurb: 'Gentle odds',
     slots: [
-      [8796, 1109, 90, 5, 0, 0],
-      [8796, 1109, 90, 5, 0, 0],
-      [8796, 1109, 90, 5, 0, 0],
-      [0, 5903, 3971, 120, 6, 0],
-      [0, 0, 8909, 1000, 90, 1],
+      [8791, 1103, 100, 6, 0, 0],
+      [8791, 1103, 100, 6, 0, 0],
+      [8791, 1103, 100, 6, 0, 0],
+      [0, 3846, 6006, 140, 8, 0],
+      [0, 0, 8899, 1000, 100, 1],
     ],
   },
   {
@@ -41,11 +41,11 @@ export const TIERS = [
     stake: 500, // ₿5.00
     blurb: 'Bolder odds',
     slots: [
-      [8579, 1283, 130, 8, 0, 0],
-      [8579, 1283, 130, 8, 0, 0],
-      [8579, 1283, 130, 8, 0, 0],
-      [0, 7886, 1900, 200, 14, 0],
-      [0, 0, 9287, 550, 160, 3],
+      [8554, 1308, 130, 8, 0, 0],
+      [8554, 1308, 130, 8, 0, 0],
+      [8554, 1308, 130, 8, 0, 0],
+      [0, 6516, 3249, 220, 15, 0],
+      [0, 0, 9127, 700, 170, 3],
     ],
   },
   {
@@ -54,16 +54,16 @@ export const TIERS = [
     stake: 2500, // ₿25.00
     blurb: 'Chase the top card',
     slots: [
-      [9025, 910, 60, 5, 0, 0],
-      [9025, 910, 60, 5, 0, 0],
-      [9025, 910, 60, 5, 0, 0],
-      [0, 6890, 3000, 100, 10, 0],
-      [0, 0, 9371, 511, 110, 8],
+      [9020, 904, 70, 6, 0, 0],
+      [9020, 904, 70, 6, 0, 0],
+      [9020, 904, 70, 6, 0, 0],
+      [0, 4478, 5400, 110, 12, 0],
+      [0, 0, 9422, 450, 120, 8],
     ],
   },
 ];
 
-export const TARGET_RETURN = 0.96;
+export const TARGET_RETURN = 1.02;
 
 export const tierById = (id) => TIERS.find((t) => t.id === id) || TIERS[0];
 
@@ -88,7 +88,7 @@ export const packTotal = (rarities) => rarities.reduce((sum, r) => sum + RARITIE
 /** Units returned for a stake in units (a whole number of ₿1.00) and a drawn pack. Whole cents for whole-dollar stakes. */
 export const returnFor = (stake, rarities) => Math.round((stake * packTotal(rarities)) / 100);
 
-/** Exact expected return of a tier, in millionths of the stake (960000 is 96%). Expectation adds across slots, so no enumeration is needed. */
+/** Exact expected return of a tier, in millionths of the stake (1020000 is 102%). Expectation adds across slots, so no enumeration is needed. */
 export function returnMillionths(tier) {
   let total = 0;
   for (const w of tier.slots) w.forEach((wt, i) => (total += wt * RARITIES[i].x));

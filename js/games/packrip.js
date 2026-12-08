@@ -1,5 +1,5 @@
 // Pack Rip: pick a pack, pay its stake, tear it open (drag across the top, or tap) and flip the five cards one at a time, rarest last.
-// Each card has a pay as a multiple of the stake; the pack pays the stake times the sum of its cards' multiples. Return 96.0000% on
+// Each card has a pay as a multiple of the stake; the pack pays the stake times the sum of its cards' multiples. Return 102.0000% on
 // every tier, exact (js/games/packrip-math.js, proved in tools/simulate-packrip.mjs). The cards are a collection for show: they have
 // no value outside the game and nothing leaves it. With reduced motion on, the tear drag and the foil shimmer are skipped and the
 // cards just flip.
@@ -366,7 +366,7 @@ export function mount(root, ctx) {
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Rarity' }), h('th', { text: 'Pays' }), h('th', { text: 'Cards' }))), h('tbody', {}, rarityRows)),
         h('p', { class: 'muted small', text: 'Which creature of a rarity you get is random and changes nothing: every card of a rarity pays the same. Each slot below is drawn on its own from these odds. Slot 4 never holds a common; slot 5 never holds a common or an uncommon.' }),
         tierBlocks,
-        h('p', { class: 'honest', text: `Long-run return is 96%: on average a pack pays back ₿96 for every ₿100 wagered, in every tier. There is no pity timer and no hidden boost, each pack is independent. Any single session swings far from that.` }),
+        h('p', { class: 'honest', text: `Long-run return is 102%: on average a pack pays back ₿102 for every ₿100 wagered, in every tier, so the house loses money here over time. There is no pity timer and no hidden boost, each pack is independent. Any single session swings far from that.` }),
         h('p', { class: 'muted small', text: 'The cards are a collection for show. They have no value outside this game and cannot be sold, traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -397,14 +397,14 @@ export function mount(root, ctx) {
   showPack();
   root.append(
     h('section', { class: 'game packrip' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pack Rip' }), h('span', { class: 'muted small', text: '5 cards · 96% return' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pack Rip' }), h('span', { class: 'muted small', text: '5 cards · 102% return' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       tierRow,
       stage,
       pips,
       totalEl,
       message,
       h('div', { class: 'pr-actions' }, mainBtn, allBtn, binderBtn),
-      h('p', { class: 'hint', text: `Five cards a pack, rarest last. Each card pays a multiple of your stake; the pack pays their sum. A 96% return on every pack; the odds are in the Paytable.` }),
+      h('p', { class: 'hint', text: `Five cards a pack, rarest last. Each card pays a multiple of your stake; the pack pays their sum. A 102% return on every pack; the odds are in the Paytable.` }),
     ),
   );
 
