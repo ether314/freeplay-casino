@@ -46106,3 +46106,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1077. Vision: the dice screen has no sideways scroll at 390 × 844 and the felt stays inside the viewport. Check: scroll width is 390 and `.dice-felt` right edge is at most 390 px at 390 × 844 (to be measured).
   1078. Vision: the slots screen's reel frame stays inside the viewport at 390 × 844. Check: the `.reels` or `.slots-cabinet` right edge is at most 390 px and its left edge at least 0 at 390 × 844 (to be measured; the selector is to be confirmed).
 - Start: queue item 1076.
+
+## Set 1123 (1076 to 1078 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1122: item 1076's check was written with a wrong note ("measured in set 1117's neighbour"). The roulette 320 × 568 figure was measured in set 1053 (scroll width 320) and is re-measured here.
+- Item 1076 (roulette no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1077 (dice no sideways scroll at 390 × 844, felt inside the viewport): scroll width 390; `.dice-felt` right edge at 374 px. Passes.
+- Item 1078 (slots reel frame inside the viewport at 390 × 844): the cabinet spans 29 to 361 px and the reel wrap spans 53 to 337 px, both inside 390 px. Passes. The selector matched class names containing "reel" and "cabinet".
+- Queue (open; three items):
+  1079. Vision: the mines screen has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/mines at 390 × 844 (to be measured).
+  1080. Vision: the keno board's right edge is inside the 390 × 844 viewport. Check: the `.kn-board` (or the board's outermost box) right edge is at most 390 px at 390 × 844 (to be measured; the selector is to be confirmed).
+  1081. Vision: the crash graph's right edge is inside the 390 × 844 viewport. Check: `.crash-view` right edge is at most 390 px at 390 × 844 (to be measured).
+- Start: queue item 1079.
