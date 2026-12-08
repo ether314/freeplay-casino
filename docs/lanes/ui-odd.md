@@ -2313,3 +2313,15 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids gem3d,slotsboost,envy,wrath` (foreground). Check: exit 0.
 
 - Next: item 1 of set 897.
+
+## Set 897 (2026-12-08)
+- Item 1 PASS: `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 2 PASS: `landscape-check.cjs --ids progress,arcade` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0 (4 screens).
+- Item 3 PASS: `audit.cjs --widths 390 --ids gem3d,slotsboost,envy,wrath` exit 0: clean.
+
+## Queue for set 898 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs --widths 320` is not a flag; use `node tools/ui/focus-return.cjs` (standing). Instead: `node tools/ui/small-text.cjs --below 11` (standing). Check: exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 320 --ids progress,arcade,envy` (foreground). Check: exit 0; zero under 44 px.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,roulette,crash` (foreground). Check: exit 0.
+
+- Next: item 1 of set 898.
