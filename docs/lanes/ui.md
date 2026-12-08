@@ -41175,3 +41175,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 1280 by 800 with a 100 percent root, the slots reel frame's label is measured if present (check: the text and size are recorded, or the absence is recorded). Route: slots.
   3. At 320 by 568 with a 100 percent root, the blackjack hand total `.hand-label` text is measured (check: its size and text are recorded). Route: blackjack.
 - Next: item 1 of set 710 (ENTER label at 390).
+
+
+## Seven-hundred-and-tenth set (2026-12-08): closes set 710; queues set 711 (the lobby tile's blurb at 390, the slots reel wrap's child count at 390, the keno hit count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 710 results (no css or js change this set): item 1 MEASURED: the first lobby ENTER label reads "ENTER" at 16 px at 390 by 844. Item 2 MEASURED: the slots reel wrap `.reels-wrap` holds no text leaves at 1280 by 800, so there is no reel-frame label to measure; the absence is recorded. Item 3 MEASURED: the blackjack hand label reads "Dealer" at 13 px at 320 by 568. Probe: the scratchpad file set710.cjs.
+- Queue for set 711, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's blurb `.tile-blurb` is measured (check: its font size and line count are recorded).
+  2. At 390 by 844 with a 100 percent root, the slots `.reels-wrap` is measured (check: its width and height are recorded and compared with the 390 px viewport). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the keno hit count `.kn-count` is measured (check: its text and font size are recorded). Route: keno.
+- Next: item 1 of set 711 (tile blurb at 390).
