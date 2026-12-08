@@ -51,5 +51,15 @@ for (const tier of TIERS) {
   console.log(`${tier.name} (stake ${tier.stake / 100}): exact ${(exact * 100).toFixed(4)}%  played ${(mean * 100).toFixed(4)}% ± ${(se * 100).toFixed(4)}  z ${z.toFixed(2)}  paid-in-cents ${(roundedMean * 100).toFixed(4)}%  ${ok ? 'ok' : 'FAIL'}`);
   console.log('  packs holding at least one: ' + RARITIES.map((r, i) => `${r.name} ${chanceAtLeastOne(tier, i) > 0.5 ? (chanceAtLeastOne(tier, i) * 100).toFixed(1) + '%' : '1 in ' + oneIn(chanceAtLeastOne(tier, i))} (played ${seen[i] / N > 0.5 ? ((seen[i] / N) * 100).toFixed(1) + '%' : '1 in ' + (seen[i] ? Math.round(N / seen[i]) : '∞')})`).join(', '));
 }
+// the Binder's rarity-complete rule, on a binder holding every epic but one
+import { CREATURES, creaturesOf, completesRarity } from '../js/games/packrip-cards.js';
+{
+  const epics = creaturesOf(3);
+  const binder = {};
+  epics.slice(1).forEach((c) => (binder[c.id] = 1));
+  const ok = completesRarity(binder, epics[0]) && !completesRarity(binder, epics[1]) && !completesRarity(binder, creaturesOf(2)[0]) && CREATURES.length === 57;
+  if (!ok) fail++;
+  console.log(`Binder completion rule: ${ok ? 'ok' : 'FAIL'}`);
+}
 console.log(fail ? `\n${fail} tier(s) FAILED` : '\nevery tier returns exactly 102.0000%');
 process.exit(fail ? 1 : 0);

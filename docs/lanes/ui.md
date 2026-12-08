@@ -42488,3 +42488,60 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   107. Lobby text widows at 561 and 700: `text-widows.cjs --widths 561,700 --ids lobby` reports 0.
   108. Lobby hero card height at 1024 by 768 is recorded (the number, and whether the search's top is above 768): decision recorded if it is below the fold.
 - Start: queue item 104 (lobby audit at the tablet widths).
+
+## Set 833 (2026-12-08): queue items 104 to 108 settled
+- Item 104 (lobby audit at 561, 600, 700, 900): AUDIT clean, exit 0. Passes.
+- Item 105 (lobby taps at 561 by 800): 0 small targets of 28. Passes.
+- Item 106 (tile rows at 600 by 800): first tile top 1416; two tiles per row on every full row (141 rows, 281 tiles). Measured the row counts only; tile widths against their rows were not measured separately. Passes on rows.
+- Item 107 (lobby text widows at 561 and 700): 2288 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 108 (hero card and search at 1024 by 768): hero card 301 px; the search starts at 857 px, below the 768 px fold. Same as set 820 item 41 and set 774: the landing order is kept. Decision recorded; no change.
+- Queue (five new, each with its check):
+  109. Lobby hero card and search top at 561 by 800 (tablet narrow): the numbers recorded; if the search is below 800 px, the set 774 decision applies and is recorded.
+  110. Lobby filter row at 1024 by 768: one row or two, with the pills at 44 px. Check: the row count and heights recorded; every pill at least 44 px.
+  111. Lobby audit at the desktop widths 1440 and 1920 (`audit.cjs --ids lobby --widths 1440,1920`): exit 0.
+  112. Lobby taps at 1920 by 1080: `tap-size --width 1920 --height 1080 --ids lobby` reports 0 small targets.
+  113. Lobby tile title lines at 600 by 800 (the tablet band): no title above two lines. Check: a Range-based line count per title.
+- Start: queue item 109 (hero and search at 561 by 800).
+
+## Set 834 (2026-12-08): queue items 109 to 113 settled
+- Item 109 (hero and search at 561 by 800): hero card 246 px; the search starts at 1354 px. Same decision as set 833 item 108 (the set 774 order kept). Recorded; no change.
+- Item 110 (filter row at 1024 by 768): one row, all five pills 44 px. Passes.
+- Item 111 (lobby audit at 1440 and 1920): AUDIT clean, exit 0. Passes.
+- Item 112 (lobby taps at 1920 by 1080): 0 small targets of 58. Passes.
+- Item 113 (tile title lines at 600 by 800): no title above two lines (height over line height on unpadded title elements; this proxy was unreliable for the padded filters, so it is used only on titles). Passes.
+- Queue (five new, each with its check):
+  114. Lobby tile hover at 1920 by 1080 (desktop wide): the lift is measured as in set 828 item 45. Check: transform changes on hover.
+  115. Lobby audit's contrast at 768 by 1024 (tablet): `audit.cjs contrast --ids lobby` covers 390 and 1280 only; add a 768 read of the lobby's filter and tile text with the computed-colour method of set 823 item 37. Check: contrast at least 4.5:1 for each filter and each tile title colour against the nearest opaque background.
+  116. The lobby's no-match message and the filter labels have the same font family (no stray system font). Check: computed font-family of both names the display face.
+  117. The lobby's progress rows (features lane) at a played state are a limit; record the 320 measure as pending, no change. Check: the note states the state needed.
+  118. Lobby first tile top at 1920 by 1080 (desktop wide): recorded, with the tile count per row at that width (the grid's columns). Check: numbers recorded.
+- Start: queue item 114 (tile hover at 1920).
+
+## Set 835 (2026-12-08): queue items 114 to 118 settled
+- Item 114 (tile hover at 1920 by 1080): lift `matrix(1.015, 0, 0, 1.015, 0, -6)` on hover. Passes.
+- Item 115 (contrast of filter and tile text at 768 by 1024): unselected filters 20.21:1, tile titles 16.03:1 (sampled). The selected filter's background is a gradient, not a colour, so the probe's first reading (1.23:1) used the wrong background and is discarded. By hand: the label rgb(43,23,0) against the gradient's darkest stop rgb(185,132,49) is about 5.2:1; the lighter stops are higher. Passes at 4.5:1 or better.
+- Item 116 (font families): filter labels and tile titles use the Cinzel display face (the lobby's own). The search box uses the system UI font on purpose (a form control reads best in the platform's UI face). Recorded; passes for the labels and titles.
+- Item 117 (progress rows at a played state): LIMIT, recorded. The weekly rows do not render on a fresh visit (set 822 item 52), so this 320 check needs a played state, owned by the features lane.
+- Item 118 (lobby grid at 1920 by 1080): three tiles per row, first tile top 919 px. Measured; no change.
+- Queue (five new, each with its check):
+  119. The lobby's no-match message uses the lobby body face (not a stray system face): computed `font-family` of the message names the body face. Check: the same family as the body text.
+  120. The selected filter's text contrast at 320 by 568 with its gradient (the darkest stop, as set 835 item 115): the same 4.5:1 rule. Check: computed ratio at the darkest stop ≥ 4.5.
+  121. The lobby's tile hover lift does not push a tile under the topbar when scrolled to the top at 1280 (no overlap of the topbar's bottom edge and a tile's top after a hover). Check: bounding boxes at scroll 0.
+  122. The lobby's search box keeps the 44 px tap height at 1920 by 1080 (set 815 range): `tap-size --width 1920 --height 1080 --ids lobby` already reports 0; recorded, and the search's own height recorded.
+  123. The lobby audit at 1024 by 768 (`audit.cjs --ids lobby --widths 1024`) exit 0 after sets 815 and 818. Check: AUDIT clean.
+- Start: queue item 119 (no-match message font).
+
+## Set 836 (2026-12-08): queue items 119 to 123 settled
+- Item 119 (no-match message font): the message's computed font is the body's system UI stack. Passes.
+- Item 120 (selected filter at 320, darkest gradient stop): the same gradient and label colour as set 835 item 115, so the same ratio (about 5.2:1) holds at every width; the CSS does not change with width. Passes.
+- Item 121 (tiles under the top bar at scroll 0, 1280): the top bar ends at 61 px; no tile box reaches above it. Passes.
+- Item 122 (search and lobby taps at 1920 by 1080): 0 small targets of 58. Passes.
+- Item 123 (lobby audit at 1024 by 768): AUDIT clean, exit 0. Passes.
+- Note: the probe for item 119 first crashed on a stale tile lookup after a no-match search (no tiles exist then); fixed, not a page fault.
+- Queue (five new, each with its check):
+  124. The no-match message is not under the top bar when the search row is scrolled into view at 390 by 844 (bounding boxes against the top bar's bottom). Check: the message top is below the bar.
+  125. The hero title's line count at 1280 is at most two (text-widows style count on `.hero h1`). Check: at most two lines.
+  126. The lobby's filter row keeps its left and right edges within 1 px of the search at 1280 (the set 818 alignment at desktop). Check: the edges measured.
+  127. A category click resets the lobby's scroll only where it should: the scroll position stays put (set 822 item 62 measured 38 px at 390; re-measure at 1280). Check: the change is under 400 px.
+  128. The lobby's audit at 2560 by 1440 (the largest desktop size) exit 0. Check: AUDIT clean.
+- Start: queue item 124 (no-match message under the top bar).

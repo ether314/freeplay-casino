@@ -9,7 +9,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from './packrip-math.js';
-import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg } from './packrip-cards.js';
+import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity } from './packrip-cards.js';
 
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
 const EMBLEM = { sprout: '❦', ember: '✹', prism: '◆' }; // a mark per tier, on the pack and on the card backs
@@ -60,6 +60,7 @@ export function mount(root, ctx) {
   let phase = 'ready'; // ready | tearing | deck | done
   let busy = false;
   let dead = false;
+  const recent = []; // this visit's own pack totals, newest first
   let pending = null; // { tier, stake, cards, idx, settled }
   const offSpace = onSpace(() => primary());
   const timers = new Set();
@@ -248,6 +249,7 @@ export function mount(root, ctx) {
     // is this creature new to the binder?
     const binder = readBinder();
     const fresh = !binder[card.creature.id];
+    const completes = completesRarity(binder, card.creature);
     binder[card.creature.id] = (binder[card.creature.id] || 0) + 1;
     writeBinder(binder);
     const face = faceCard(card, fresh ? 'is-new' : '');
@@ -260,6 +262,7 @@ export function mount(root, ctx) {
     el.dataset.rarity = RARITY_IDS[r];
     el.setAttribute('aria-label', `${card.creature.name}, ${RARITIES[r].name}, pays ${mult(r)} times`);
     flipSound(r, fast);
+    if (completes) toast(`Binder: every ${RARITIES[r].name} card found!`);
     pending.idx = i + 1;
     const shown = pending.cards.slice(0, pending.idx);
     const sumX = shown.reduce((a, c) => a + RARITIES[c.rarity].x, 0);
@@ -316,7 +319,9 @@ export function mount(root, ctx) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (dead) return;
-    totalEl.textContent = `Pack total ×${total.toFixed(2)}`;
+    recent.unshift(total);
+    recent.length = Math.min(recent.length, 5);
+    totalEl.textContent = `Pack total ×${total.toFixed(2)}` + (recent.length > 1 ? ` · your last packs: ${recent.slice(1).map((x) => '×' + x.toFixed(2)).join(', ')}` : '');
     mainBtn.textContent = 'Rip another';
     allBtn.hidden = true;
     binderBtn.hidden = false;
@@ -389,10 +394,17 @@ export function mount(root, ctx) {
       }
       return cell;
     });
+    // a rarity filter: All, or one rarity
+    const grid = h('div', { class: 'pr-binder' }, cells);
+    const filterBtns = ['All', ...RARITIES.map((r) => r.name)].map((label, k) =>
+      h('button', { class: 'pr-filter' + (k === 0 ? ' on' : ''), 'aria-pressed': k === 0 ? 'true' : 'false', text: label, onclick: () => {
+        filterBtns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+        cells.forEach((cell, n) => { cell.hidden = k !== 0 && CREATURES[n].rarity !== k - 1; });
+      } }));
     modal({
       title: `Binder: ${owned} of ${CREATURES.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), h('div', { class: 'pr-binder' }, cells), h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, filterBtns), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
