@@ -1,3 +1,7 @@
+## UI lane: the lobby's category filters are 44 px tall on a desktop
+
+On a desktop-width window the filter pills were 36 px tall. They are now 44 px, matching the narrower bands. They still sit on one row at 1440 wide.
+
 ## UI lane: the lobby search box is 44 px tall on a phone held sideways
 
 The search box was 38 px tall when the phone is held sideways. It is now 44 px, the same touch height as the rest of the lobby's controls. The layout and the tile positions do not change.
