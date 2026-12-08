@@ -45132,3 +45132,21 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   858. Vision: the lobby has no element below the fold on a 390 × 844 phone that is a main action. Check: `node tools/ui/fold-check.cjs` reports no lobby line.
   859. Vision: the lobby holds at 844 × 390 (a phone held sideways) with no sideways scroll and a reachable first tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exits 0.
 - Start: queue item 857.
+
+## Set 1041 (items 857 to 859 passed; 860 found and fixed: the first tile on a phone held sideways)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 857 (no one-word last lines, lobby included): `text-widows.cjs` exit 0, 0 one-word last lines across 5,058 paragraphs and titles. Passes.
+- Item 858 (no main action below the fold at 390 × 844 on the lobby): `fold-check.cjs` exit 0, 0 folds of 304 action buttons. Passes.
+- Item 859 (lobby at phone landscape: no sideways scroll, reachable first tile): `landscape-check.cjs --ids lobby` exit 0; sideways 0. Passes.
+- Item 860 (first tile on screen at 667 × 375, measured 417 before). The stack above the tiles: top bar 0 to 58, hero 80 to 176, heading and two-row filter bar 200 to 338, count line 340 to 361, search 365 to 409, then the tiles at 417. Fixed by:
+  - the filter chips on one row that scrolls sideways (`.filters`, flex nowrap, overflow-x auto): 52 px saved, chips stay 44 px;
+  - "The Gaming Floor" visually hidden (still a heading for screen readers): 42 px saved.
+  The first tile is now at 332 px at 667 × 375 (passes, under 340). At 844 × 390 it moved from 356 to 314 px.
+- Decisions: (a) the chips scroll sideways rather than wrapping, because a second row costs 52 px and the phone's height is the limit; the scrolling row is keyboard-reachable; (b) the heading is hidden on this one screen size only, and it stays in the accessibility tree; rejected: shrinking the chips below 44 px (tap rule), and removing the search (a control).
+- Changelog: "UI lane: the first game tile shows sooner on a phone held sideways". Audit: `audit.cjs --ids lobby --widths 320,390,1024,1280` exit 0.
+- Queue (open; three items):
+  861. Vision: the filter chips on a phone held sideways are all reachable by scrolling the row. Check: at 667 × 375, the last chip's right edge is reachable after scrolling `.filters` to its end (scrollWidth > clientWidth and the last chip ends within the scroller's scroll range).
+  862. Vision: the hidden "The Gaming Floor" heading is not visible at 667 × 375 but is still in the accessibility tree. Check: the `.section-title` box is 1 × 1 px and its text content is "The Gaming Floor".
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861.
