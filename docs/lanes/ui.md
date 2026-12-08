@@ -41324,3 +41324,9 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. At 390 by 844, baccarat: a "ROAD" label shows with nothing under it. Check: the road element is read; if it renders no content, the label is hidden when empty, or the decision to keep it is recorded. Route: baccarat.
   5. At 390 by 844, the wheel's segment table: its "PAYS ON YOUR STAKE" header wraps to two right-aligned lines. Check: the header row height is measured against the other rows; if the header is taller only because of the wrap, the wrap is recorded as intended or the header is shortened. Route: wheel.
 - Next: item 1 of set 721 (wheel bet row gaps).
+
+## Set 721 item 1 (2026-12-08): wheel bet row at 390 px, done
+- Measured first: the wheel's bet tools had 3, 3 and 4 px gaps at 390 px. The narrow-dock rule (UI-W401-1) explains the tightness at 320 px; at 390 px the row is wider.
+- Tried 1 (failed, reverted): Spin at full width with no wrap. Spin ran past the right edge (331 px wide, its right edge off the screen) and ½ was clipped on the left. Reverted.
+- Tried 2 (works): the bet line wraps at 321 to 420 px, so the tools sit on one row and Spin takes a full-width row under them. The tools get 8 px between them. css/app.css, the UI-set-721-1 block. Measured at 390 px: tool gaps 8 and 8, Spin 330 px wide, no sideways scroll (scroll width 390). Screenshot checked by eye. Layout audit (wheel, dice): clean. The 320 px rule is unchanged.
+- Items 2 to 5 of set 721 remain queued below.
