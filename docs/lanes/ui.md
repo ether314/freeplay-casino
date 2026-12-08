@@ -44757,3 +44757,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   779. Vision: the slots route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/slots is 1.
   780. Vision: the slots route has no sideways scroll at 320 px. Check: at 320 px on #/slots, scrollWidth ≤ innerWidth.
 - Start: queue item 778.
+
+## Set 1011 (items 778 to 780 measured on #/slots; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 778 ("← Lobby" at least 44 px on #/slots): 68 × 44 px. Passes.
+- Item 779 (one h1 on #/slots): 1. Passes.
+- Item 780 (no sideways scroll at 320 px on #/slots): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/slots:
+  781. Vision: the slots spin button is at least 44 px tall at 390. Check: the main spin/action button on #/slots is at least 44 px tall (measure the largest button labelled spin, bet or play).
+  782. Vision: the slots "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/slots is at least 44 px tall.
+  783. Vision: the slots route's title is at least 20 px at 390. Check: the h1 font size on #/slots at 390 is at least 20 px.
+- Start: queue item 781.
