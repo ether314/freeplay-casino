@@ -44063,3 +44063,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   606. Vision: the lobby's lists of chips (`[role="tablist"]`) have an accessible name at 390. Check: the tablist has `aria-label` or `aria-labelledby` non-empty.
   607. Vision: every lobby image-free element with `role="img"` has an accessible name. Check: each `[role="img"]` has `aria-label` or `aria-labelledby` non-empty on the lobby at 390.
 - Start: queue item 605 (heading levels).
+
+## Set 951 (items 605 to 607 measured; queue refilled)
+
+- Item 605 (heading levels never skip on the lobby at 390): 2 headings, 0 level skips. Passes.
+- Item 606 (the chip tablist has an accessible name): 1 tablist, named. Passes.
+- Item 607 (every `role="img"` has a name): the lobby has no `role="img"` elements, so 0 are unnamed. Passes, vacuously; the decorative art is `aria-hidden` or has no role (see items 515 and 592).
+- Queue (open; three items):
+  608. Vision: the lobby's `<main>` landmark exists once at 390 (a landmark for keyboard and screen reader users). Check: exactly one `main` or `[role="main"]`.
+  609. Vision: the lobby has a `<nav>` or navigation landmark for the top bar, or the top bar is a `header`. Check: a `header` or `[role="banner"]` exists at 390.
+  610. Vision: the skip link (if present) targets an element that exists and takes focus. Check: each `a[href^="#"]` skip link's target exists in the DOM at 390.
+- Start: queue item 608 (one main landmark).
