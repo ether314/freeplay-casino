@@ -11683,7 +11683,9 @@ Queue 618 (2026-12-08; written when queue 617 closed):
 
 1 RESULT (2026-12-08, DONE, PASS, DECISION): `docs/lanes/reports/q618-boost408.txt` is the queue 615 edge run (1920 by 1080 at 1.9, 2.05 and 2.1 on `slotsboost`), listed in `art-reports.txt` and dated by its file time (1796711219). The list now holds nine reports, not eight: the 408 copy needed a line, and no existing report could carry it without losing readings. Decision recorded here; the queue 614 check that the folder holds exactly eight is superseded. The table has a line for `spin-gem-boost-408-q95.webp`: 41.0 dB at 2.1x, NEAR THE BAR, its bands named. The gate passes: 129 copies, 8 NEAR, 0 UNDER.
 
-Queue 618 open items: 2 and 3 (above). Item 4 (added):
+2 RESULT (2026-12-08, DONE, PASS): the three runs are merged into `docs/lanes/reports/q618-second-views.txt` (the q614 boost and lobby sweeps and the q615 edge run; the q618-boost408 file is replaced by it, so the list stays at nine). Dated by the earliest run (1796710980), conservative. The table now shows: `spin-gem-boost-904` with four readings (lowest 41.9 dB at 390 by 844 at 4x; no longer THIN); `tile-gem-rush-240` with two (41.8 dB at 1280 by 720 at 1.5x and 1440 by 900 at 1.5x; no longer THIN); `spin-gem-boost-408-q95` at 41.0 dB (2.1x, NEAR). Gate passes: 137 copies, 8 NEAR, 0 UNDER. The merged file also adds copies read at more views, so the copy count went from 129 to 137.
+
+Queue 618 open items: 3 (above). Item 4 (added):
 4. Vision: a 440 by 236 q95 copy of the 408 boost SPIN for the 1.9 to 2.1 span, measured at 1920 by 1080 at 1.9x and 2.05x (`alt-copy-test.py ... --size 440x236 --quality 95`). Adopt only at 42 dB or better at both views and no more than 2 KB bigger than 22,294 bytes; otherwise no-change. Check: a result line here.
 
-Start: queue 618 item 2.
+Start: queue 618 item 3.
