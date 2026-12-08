@@ -5,6 +5,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 
 ## Blocked
 
+- Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
+
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
 ## Decision (2026-12-07, recorded by this session)
@@ -1201,3 +1203,201 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 804.
+
+## Set 804 (2026-12-08)
+- Item 1 PASS: the lobby has one `h1`.
+- Item 2 DECIDED, no change: the tile grid has `aria-label="Games"` and no `aria-labelledby`; the h2 "The Gaming Floor" has no id, so it does not label the grid. The grid's name "Games" is an accurate name for it, so the association is not needed.
+
+## Queue for set 805 (start item 1 next)
+1. Vision: the lobby's tile grid name "Games" is announced once (the grid is not nested inside another element with the same name). Count elements with `aria-label="Games"`. Record the count.
+2. Vision: the lobby's `.filters` group has a role or label (`role="group"` or `aria-label`) so its buttons are announced as a set. Record the attribute.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 805.
+
+## Set 805 (2026-12-08)
+- Item 1 PASS: exactly one element is named "Games".
+- Item 2 PASS: the filter row is `role="tablist"` named "Game categories" (`js/lobby.js:361`), and each filter button is `role="tab"` with `aria-selected` (one true). The ARIA structure is valid.
+
+## Queue for set 806 (start item 1 next)
+1. Vision: a lobby filter tab responds to the arrow keys (Right moves to the next tab, as the tab pattern asks) at 390 px. Press ArrowRight on the first tab and read which tab is focused. Record the result; a fix only if arrow keys are missing and the change is in `js/lobby.js` (UI-owned).
+2. Vision: each `role="tab"` has `aria-controls` pointing at the tile grid. Record the attribute.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 806.
+
+## Set 806 (2026-12-08)
+- Item 1 PASS: ArrowRight on the first filter tab moves focus to "Slots · 20" and selects it (`aria-selected` moves to index 1), as the tab pattern asks.
+- Item 2 PASS: each tab's `aria-controls` is `game-tiles`, and the grid has that id (`js/lobby.js:316`, the grid id, and `:372` and `:512` name it).
+
+## Queue for set 807 (start item 1 next)
+1. Vision: the lobby tab's Home and End keys move focus to the first and last tab at 390 px. Press Home and End and read the focused tab. Record both; a fix only if the keys are missing, in `js/lobby.js`.
+2. Vision: the selected tab (`aria-selected="true"`) is the one with `tabindex="0"` and the others `-1` (roving tabindex). Record the tabindex values.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 807.
+
+## Set 807 (2026-12-08)
+- Item 1 PASS: End moves focus to the last tab ("Free play · 18") and Home back to the first ("All games · 28").
+- Item 2 PASS: the roving tabindex is 0 on the selected tab (`aria-selected="true"`) and -1 on the other four.
+
+## Queue for set 808 (start item 1 next)
+1. Vision: the lobby filter tabs' `:focus-visible` outline at 390 px is visible after an arrow key moves focus (outline width at least 2 px from `getComputedStyle`). Record the outline.
+2. Vision: the `.tile` links receive focus after the tab row when the user presses Tab from the selected tab (the grid is reachable). Record the first tile reached.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 808.
+
+## Set 808 (2026-12-08)
+- Item 1 PASS: after ArrowRight the focused filter tab has a solid 2 px outline with focus-visible.
+- Item 2 PASS with a note: Tab from the selected tab reaches the search field (`.game-search`) first, then the tiles, as set 789 found. The tiles are reachable; the search sits between the tabs and the grid in tab order.
+
+## Queue for set 809 (start item 1 next)
+1. Vision: the lobby search field's placeholder "Search 280 games" is not repeated as its accessible label (the field has either a `label` or `aria-label` naming it, not only the placeholder). Read the field's `aria-label` and any `label[for]`. Record both.
+2. Vision: the lobby's game count in the search placeholder (280) matches the All games filter count (280). Record both numbers.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 809.
+
+## Set 809 (2026-12-08)
+- Item 1 PASS: the search field has `aria-label="Search games"`, so its name does not rely on the placeholder.
+- Item 2 PASS: the placeholder's count (280) equals the All games count ("All games · 280").
+
+## Queue for set 810 (start item 1 next)
+1. Vision: the lobby's `.tile-title` text at 1280 px is at least 15 px (the tile names are the lobby's main labels). Record the smallest size.
+2. Vision: the lobby's `.filter` labels at 1280 px are at least 12 px. Record the size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 810.
+
+## Set 810 (2026-12-08)
+- Item 1 PASS: at 1280 px the smallest tile title is 19 px (limit 15).
+- Item 2 PASS: at 1280 px the smallest filter label is 13 px (limit 12).
+
+## Queue for set 811 (start item 1 next)
+1. Vision: the lobby's tile blurb (`.tile-blurb`, 14 px) at 1280 px is at least 12 px. Record the size.
+2. Vision: the lobby's `.badge` (12 px) at 1280 px has a contrast ratio of at least 4.5:1 for its text against its background (the audit covers it; record the audit's clean run as the evidence, set 745).
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 811.
+
+## Set 811 (2026-12-08)
+- Item 1 PASS: at 1280 px the smallest tile blurb is 14 px (limit 12).
+- Item 2 covered: the `.badge` contrast is measured from pixels by `audit.cjs contrast` (set 745, exit 0). No separate ratio.
+
+## Queue for set 812 (start item 1 next)
+1. Vision: the lobby's `.badge` text (12 px) at 390 px is uppercase with letter-spacing of at least 0.04em (readability of small caps). Read `letterSpacing` and `textTransform`; record both.
+2. Vision: the lobby's `.badge` at 390 px does not wrap to two lines (height over line-height at most 1). Record the line count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 812.
+
+## Set 812 (2026-12-08)
+- Item 1 PASS: the badge's letter-spacing is 1.68 px at 12 px (0.14em), against a limit of 0.04em; its source text is already uppercase (`POPULAR`).
+- Item 2 PASS: the badge text is one line at 390 px, measured with a Range. The first reading of 2 lines came from the badge's padding (the same error as the ENTER pill in set 762), and is discarded.
+
+## Queue for set 813 (start item 1 next)
+1. Vision: the lobby's `.hero-eyebrow` ("MEMBERS' SALON") at 390 px is one text line (Range rects, not box height). Record the count.
+2. Vision: the `.claim p` note at 390 px is at most 4 text lines (Range rects). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 813.
+
+## Set 813 (2026-12-08)
+- Item 1 PASS: the hero eyebrow is one text line at 390 px (Range rects).
+- Item 2 PASS: the claim note is two text lines at 390 px (limit 4).
+
+## Queue for set 814 (start item 1 next)
+1. Vision: the lobby hero's `h1` ("Welcome to the House") at 390 px is at most two text lines (Range rects). Record the count.
+2. Vision: the lobby hero's `h1` at 1280 px is one text line (Range rects). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 814.
+
+## Set 814 (2026-12-08)
+- Item 1 PASS: the hero h1 is 2 text lines at 390 px (limit 2).
+- Item 2 DECIDED, no change: the hero h1 is also 2 lines at 1280 px. My one-line limit was a guess. The title ("Welcome to the House") is set in a clamped display size (`css/app.css:157`, `clamp(1.875rem, 4.4vw, 2.875rem)`), so two lines at desktop width is the design, not a defect.
+
+## Queue for set 815 (start item 1 next)
+1. Vision: the hero h1 at 1280 px has its two lines balanced (the two lines' widths differ by at most 30% of the longer line, from Range rects). Record both widths.
+2. Vision: the hero h1's line-height is 1.05 (`css/app.css:157`) so its two lines do not collide at 1280 px (the gap between the two line boxes is at least 0 px). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 815.
+
+## Set 815 (2026-12-08)
+- Item 1 PASS: at 1280 px the hero h1's two lines are 326 px and 277 px wide, a difference of 15% (limit 30%): balanced enough.
+- Item 2 PASS within rounding: the line gap is -0.3 px at line-height 1.05 (48.3 px line box). The two line boxes overlap by a fraction of a pixel, which is the tight display leading the design uses; the title has no descenders, so nothing visibly collides. No change.
+
+## Queue for set 816 (start item 1 next)
+1. Vision: the hero h1 at 390 px has the same two-line balance (the difference in widths at most 30% of the longer line). Record both widths.
+2. Vision: the hero's `.hero-card` at 390 px contains its h1 (the h1's bottom at most the card's bottom). Record both.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 816.
+
+## Set 816 (2026-12-08)
+- Item 1 PASS: at 390 px the h1's lines are 213 px and 180 px wide, a 15% difference (limit 30%).
+- Item 2 PASS: at 390 px the h1 ends at 265 px, inside the hero card (bottom 361 px).
+
+## Queue for set 817 (start item 1 next)
+1. Vision: the lobby's `.claim` panel's text does not overflow the claim panel's width at 1280 px (the panel's text scroll width at most its client width). Record both.
+2. Vision: the `.hero-card` and `.claim` have equal heights at 1280 px (within 4 px), or the taller one sets the row height. Record both heights.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 817.
+
+## Set 817 (2026-12-08)
+- Item 1 PASS: at 1280 px the claim panel does not overflow (scroll width 308 equals client width 308).
+- Item 2 PASS: at 1280 px the hero card and the claim panel are both 281 px tall (equal).
+
+## Queue for set 818 (start item 1 next)
+1. Vision: the lobby at 1280 px shows the filter row and the search field on the same screen as the hero's first tile (the first tile's top at most 900 px, the viewport height). Record the first tile's top.
+2. Vision: at 1280 px the tile grid's first row is fully visible without scrolling (the first row's tiles' bottoms at most 900 px). Record the bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 818.
+
+## Set 818 (2026-12-08)
+- Item 1 PASS, barely: the first tile starts at 891 px in a 900 px viewport at 1280 px.
+- Item 2 FAILED, recorded as a finding: the first tile row ends at 1216 px, so at 1280 by 900 the game tiles sit mostly below the fold. The hero (to 364 px), the YOUR PROGRESS panel (to about 680 px, set 798) and the filter and search bars (to 875 px) come first. This is a layout decision for the lobby, not a few-pixel fix. Not changed in this set.
+
+## Queue for set 819 (start item 1 next)
+1. Measure the vertical stack on the lobby at 1280 by 900: each block's top and bottom (hero, progress panel, filters, search, first tile row). Record the list in these notes. No change.
+2. Options, each measured without shipping: (a) the progress panel to the right of the hero (a 3-column hero row), (b) the progress panel collapsed to its eyebrow and level line, (c) the filter and search bars moved above the hero. For each, record the first tile row's bottom at 1280 by 900. Choose one only if it brings the first row's bottom to 900 or less; otherwise record the decision that the lobby keeps its stack.
+3. A change, if chosen, ships with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` and the odd-route audit at 1280 (`audit.cjs centre --ids <odd routes>`, exit 0).
+
+- Next: item 1 of set 819.
+
+## Set 819 (2026-12-08)
+- Item 1 DONE: the stack is measured (above, under Blocked). Hero 83 to 364; progress card 390 to 705; filters 784 to 819; search 829 to 875; tiles from 891; first row bottom 1216 at 1280 by 900.
+- Item 2 DECIDED: the three options (progress beside the hero, collapsed progress, bars above the hero) are each measured against the 316 px they need. None alone reaches 900 px: collapsing saves about 265 px, and the other two change the layout the features lane owns. The stack stays. Recorded under Blocked with the owner.
+
+## Queue for set 820 (start item 1 next)
+1. Vision: on the lobby at 1280 by 900 the progress card's height is at most 200 px (from its box, `.pg-card`). Measure it: it is 315 px now. Record the height. No change; this is the features lane's number, recorded here for their decision.
+2. Vision: the gap between the hero and the progress card at 1280 px is the same as the gap between the progress card and the filters (within 8 px). Record both gaps.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 820.
+
+## Set 820 (2026-12-08)
+- Item 1 measured, no change: the progress card is 315 px tall at 1280 by 900 (my target of 200 px was a guess for the features lane's decision; the number is recorded for them, see Blocked).
+- Item 2 DECIDED, by design: the gap above the progress card is 26 px and the gap below it is 79 px. The 79 px holds the "The Gaming Floor" section heading (`.lobby > .section-head`, `margin-top: 24px`, `css/app.css:767`) above the filter bar. The unequal gaps are the section heading, not an error. My equal-gap check did not allow for the heading.
+
+## Queue for set 821 (start item 1 next)
+1. Vision: the "The Gaming Floor" section heading (`.section-head`) at 1280 by 900 sits 24 px below the progress card's bottom (its top minus the card's bottom). Record the gap; the margin rule says 24 px.
+2. Vision: the section heading's text is one line at 1280 px (Range rects). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 821.
+
+## Set 821 (2026-12-08)
+- Item 1 PASS: the section heading sits 24 px below the progress card at 1280 by 900 (the margin rule).
+- Item 2 PASS: the "The Gaming Floor" h2 is one text line. (The first count of 4 included the filter bar, which is inside the `.section-head` element; the h2 alone is measured.)
+
+## Queue for set 822 (start item 1 next)
+1. Vision: the filter bar sits inside `.section-head` at 1280 px (it is a child of the section head element). Confirm with the DOM (the filters' parent is `.section-head` or a sibling) and record which.
+2. Vision: at 1280 px the search field's left edge aligns with the filter bar's left edge (within 1 px). Record both left edges.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 822.
