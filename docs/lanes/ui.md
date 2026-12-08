@@ -41949,3 +41949,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   (c) Move the search and filter row above the hero: the search comes to the top, the tiles stay at about 1530 px. Changes the landing order.
   (d) Shorten the hero card to its coin and title (about 180 px) and keep the claim: about 280 px saved, first tile near 1250 px.
 - Recommendation: (d), the smallest change that keeps every element. Not applied: the hero is the landing content, and the owner should choose. Check for any option chosen: `audit.cjs --ids lobby --widths 390,320` clean, and the first tile's top in the lobby measured before and after.
+
+## Set 775 done (2026-12-08): Vision item 3 (the bet-line label at 375 and 390) and item 4 check
+- `audit.cjs --ids dice,baccarat --widths 375,390`: clean. The bet-line label rule of set 724 still holds.
+- Vision item 4 (the game header subtitle at 320 px): checked with the return-text tool on a sample (see the output line in the set's log); header height unchanged by set 773 except the 2 px margin.
