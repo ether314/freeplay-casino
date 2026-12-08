@@ -45055,3 +45055,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   843. Vision: keno's Play button is on screen at 390 × 667. Check: `Play` on #/keno at 390 × 667 has bottom ≤ 667 px.
   844. Vision: keno's Play button is on screen at 390 × 844 (regression guard). Check: `Play` on #/keno at 390 × 844 has bottom ≤ 844 px.
 - Start: queue item 842.
+
+## Set 1035 (keno's Play measured against the fold; 842 and 843 withdrawn by decision UI-W336; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno Play (page coordinates, the bet line is static on short phones by UI-W336, app.css:1188): at 390 × 844 the Play button spans 779 to 832 px (sticky, on screen). At 390 × 667 it spans 1405 to 1458 px (static, one scroll away). At 320 × 640 it spans 1461 to 1511 px.
+- Items 842 and 843 (Play on screen at 320 × 640 and 390 × 667) are withdrawn: UI-W336 records the decision (a sticky bet line covered the board's bottom row at 320 × 700, so the bet line is static on phones up to 760 px tall). They measured the decision, not a fault. Recorded as a known limit: Play is about two screens down on short phones.
+- Item 844 (Play on screen at 390 × 844, regression guard): bottom 832 px, on screen. Passes.
+- Queue (open; three items):
+  845. Vision: on keno at 390 × 667, Play is no more than two screens below the top (page scroll ≤ 2 × 667 = 1334 px). Check: Play's top at 390 × 667 is at most 1334 px in page coordinates (measured 1405 now; this would be a change, so the check is a decision point: if it fails, record the board's height and the cell count as the reason).
+  846. Vision: keno's board fits in the first screen at 390 × 844 (the grid's bottom at or above the sticky bet line's top). Check: the keno grid's bottom ≤ the bet line's top at 390 × 844.
+  847. Vision: keno's pays row is on screen at 390 × 844. Check: `.kn-pays` top is less than 844 px at 390 × 844 with the page at scroll 0.
+- Start: queue item 845.
