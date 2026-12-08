@@ -47071,3 +47071,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1307. Vision: blackjack's Deal is reachable with its bet bar at 390 × 844 after scrolling to the bottom. Check: the Deal button's centre is hit by the button itself at 390 × 844 (to be measured).
   1308. Vision: the slots SPIN is reachable at 390 × 844 after scrolling to the bottom. Check: the SPIN button's centre is hit by the button itself at 390 × 844 (to be measured).
 - Start: queue item 1306.
+
+## Set 1203 (1306 to 1308 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1306 (dice Roll reachable at the page bottom at 390 × 844): centre hit by the button. Passes.
+- Item 1307 (blackjack Deal reachable at the page bottom at 390 × 844): centre hit by the button. Passes.
+- Item 1308 (slots SPIN reachable at the page bottom at 390 × 844): centre hit by the button. Passes.
+- Queue (open; three items):
+  1309. Vision: the lobby's last tile is reachable at the page bottom at 390 × 844. Check: the last `#game-tiles` tile's centre is hit by the tile after scrolling to the bottom (to be measured).
+  1310. Vision: the top bar's "Your numbers" is reachable after scrolling on a chip game at 390 × 844. Check: the button's centre is hit by the button with the page scrolled 400 px (to be measured).
+  1311. Vision: the sound toggle is reachable after scrolling on the crash screen at 390 × 844. Check: the Sound button's centre is hit by the button with the page scrolled 400 px (to be measured).
+- Start: queue item 1309.
