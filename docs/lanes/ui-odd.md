@@ -838,3 +838,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 771.
+
+## Set 771 (2026-12-08)
+- Item 1 PASS: at 320 px the badge and ENTER pill on the first six tiles are 229.7 to 232.5 px apart (no overlap).
+- Item 2 PASS: the lobby's headings run h1 then h2, with no skipped level.
+
+## Queue for set 772 (start item 1 next)
+1. Vision: the lobby's `aria-label` or accessible name on each `.tile` link is the tile's title (read `getAttribute('aria-label')` or the link's text for the first six tiles). Record each name; change only if an accessible name is missing.
+2. Vision: every `.filter` button has a text label (no empty buttons). Count the empty ones.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 772.
