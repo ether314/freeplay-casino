@@ -12178,7 +12178,17 @@ Queue 662 (2026-12-08; written when queue 661 closed):
 2. Vision: the crown-224 box trace (queue 661 item 1, carried): machine-draws prints the element's selector per line (a one-line change in the report) so the element that draws crown-224 is named. Check: the selector in these notes.
 3. Vision: lobby-boxes.cjs from the scratchpad probe, with a usage note, in tools/playtest (queue 661 item 3, carried). Check: the file exists and prints one line per window.
 
-Start: queue 662 item 1.
+Done (2026-12-08, queue 662):
+1. Done. spin-gem-boost-560.webp, default candidates at 844x390@2.5 (master spin-gem-boost.png, cut at 560x300): lossless 99.0 dB PASS 164,190 bytes (NO, 131,342 over); q98 43.0 dB PASS 53,376 bytes (NO, 20,528 over); q95 42.5 dB PASS 40,988 bytes (NO, 8,140 over). The current copy (about 32,848 bytes, 41.9 to 42.1 dB, NEAR) stays. Decision: each candidate that reaches 42 dB costs more bytes than the 2,048-byte budget allows, so the NEAR copy is kept; the NEAR flag stays in the table. The copy is restored (git status clean).
+2. Carried to queue 663 item 1.
+3. Carried to queue 663 item 2.
+
+Queue 663 (2026-12-08; written when queue 662 closed):
+1. Vision: the crown-224 box trace (queue 661 item 1, carried): machine-draws prints the element's selector per reading (a one-line change to the report's output, in tools/playtest/machine-draws.cjs, which keeps every option working), so the element that draws crown-224 is named. Check: the selector in these notes.
+2. Vision: tools/playtest/lobby-boxes.cjs from the scratchpad probe (queue 652 and 660), with a usage line, so the box measurement is repeatable. Check: the file exists and prints one line per window.
+3. Vision: the THIN line (21 rows) is re-read at the next table regeneration, with the row-by-row diff against da35c5222. Check: the diff in these notes.
+
+Start: queue 663 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
