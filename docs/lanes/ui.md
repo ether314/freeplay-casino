@@ -46906,3 +46906,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1267. Vision: the sicbo bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/sicbo is at most 568 px at 568 × 320 (to be measured).
   1268. Vision: the pickthree bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/pickthree is at most 568 px at 568 × 320 (to be measured).
 - Start: queue item 1266.
+
+## Set 1190 (1266 to 1268 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1266 (crash graph right edge inside 568 px at 568 × 320): right edge at 551 px. Passes.
+- Item 1267 (sicbo bet panel inside 568 px at 568 × 320): rightmost button edge at 506 px. Passes.
+- Item 1268 (pickthree bet panel inside 568 px at 568 × 320): rightmost button edge at 498 px. Passes.
+- Queue (open; three items):
+  1269. Vision: the blackjack bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/blackjack is at most 568 px at 568 × 320 (to be measured).
+  1270. Vision: the dice felt's right edge is inside 568 px at 568 × 320. Check: `.dice-felt` right edge is at most 568 px at 568 × 320 (to be measured).
+  1271. Vision: the lobby's hero card's right edge is inside 568 px at 568 × 320. Check: `.hero-card` right edge is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1269.
