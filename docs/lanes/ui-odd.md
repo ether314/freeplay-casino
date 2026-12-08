@@ -2815,4 +2815,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844 --ids lobby,slots` after the next merge. Check: sideways 0, Close out of reach 0.
 3. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 941.
+## Set 941 result (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0; `tap-size.cjs --width 320`: 3478 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `landscape-check.cjs --viewports 390x844 --ids lobby,slots` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 3 PASS: `title-sizes.cjs` exit 0.
+
+## Queue for set 942 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/fold-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+3. Vision: `node tools/ui/arcade-hud.cjs --control`. Check: exit 0.
+
+- Next: item 1 of set 942.
