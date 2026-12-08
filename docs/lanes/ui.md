@@ -44476,3 +44476,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   719. Vision: the placeholder reaches 4.5:1 against the pixels behind the field at 390 (not 3:1; placeholder text is body-size). Check: sample the pixels behind the placeholder glyphs in a screenshot; contrast at least 4.5:1.
   720. Vision: the focus ring on the search field is visible at 390 (2 px gold, offset 2 px per css/app.css:973). Check: focus the field with the keyboard, screenshot; the outline pixels differ from the background by at least 3:1.
 - Start: queue item 718.
+
+## Set 988 (items 716 to 720 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Method note: a full-page screenshot painted the page background transparent (alpha 0), so pixel readings came back black. Pixel checks use an in-view screenshot (scrollIntoView, then viewport coordinates) and read the canvas in a second page.
+- Item 716 (the search field border is visible at 390): width 1 px, border rgba(218, 178, 98, 0.6). Pixel readings: border (136, 110, 67) against page (21, 11, 15): 4.01:1. Passes the 3:1 non-text rule.
+- Item 717 (placeholder at least 3:1 at 390): provisional from the computed colour; confirmed by item 719.
+- Item 718 (the field border reaches 3:1 against the page at 390): 4.01:1 measured from pixels. Passes.
+- Item 719 (the placeholder reaches 4.5:1 against the field's background at 390): placeholder #d9cfbf against the sampled field pixel (34, 25, 29): 11.13:1; against the page pixel (21, 11, 15): 12.54:1. Passes.
+- Item 720 (the focus ring is visible at 390 after keyboard focus): Tab reaches the field, `:focus-visible` is true, the outline is solid 2 px rgb(248, 223, 156). Ring pixels (248, 223, 156) against page (21, 11, 15): about 14.7:1. Passes.
+- Queue (open; three items):
+  721. Vision: the count line at 320 fits on one line. Check: at 320 px, `#search-count` scrollWidth is at most its clientWidth, and its height is one line (≤ 1.5em + 2 px) with the field filled with "a".
+  722. Vision: the no-match line at 320 shows no clipped text. Check: at 320 px with a query that matches nothing, the no-match element's scrollHeight is at most its clientHeight, and its scrollWidth at most its clientWidth.
+  723. Vision: the lobby title has no one-word last line at 320 px (the text-widows tool's lobby result). Check: `node tools/ui/text-widows.cjs` reports zero lobby titles at 320.
+- Start: queue item 721.
