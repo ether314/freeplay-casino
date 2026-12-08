@@ -282,7 +282,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   const srcset = SHARP_AT_1X.has(file)
     ? `${file === 'crown' ? `${base}-57.webp 57w, ` : ''}${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-143.webp 143w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${file === 'crown' ? `${base}-110.webp 110w, ${base}-111.webp 111w,${base}-114.webp 114w, ${base}-115.webp 115w, ${base}-116.webp 116w, ${base}-117.webp 117w,${base}-118.webp 118w, ${base}-119.webp 119w, ${base}-120.webp 120w, ${base}-121.webp 121w, ${base}-122.webp 122w, ${base}-123.webp 123w, ${base}-124.webp 124w, ${base}-126.webp 126w, ${base}-146.webp 146w, ${base}-154.webp 154w, ${base}-220.webp 220w, ` : ''}${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
     : file === 'diamond'
-      ? `${base}-57.webp 57w, ${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-143.webp 143w, ${base}-144.webp 144w, ${base}-176.webp 176w, ${base}-192.webp 192w, ${base}-220.webp 220w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+      ? `${base}-57.webp 57w, ${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-143.webp 143w, ${base}-144.webp 144w, ${base}-176.webp 176w, ${base}-192.webp 192w, ${base}-195.webp 195w, ${base}-206.webp 206w, ${base}-220.webp 220w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
       : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
