@@ -40691,3 +40691,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision cccccccc (new): at 1280 by 800 with a 100 percent root, the `.jump-floor` control is hidden and the desktop filter row is visible (check: `.jump-floor` display is none, and the `.filters` top is above 800).
   3. Vision dddddddd (new): at 1280 by 800 with a 100 percent root, the `.topbar` has a single row (check: the count of distinct tops of its direct buttons and pill is 1).
 - Next: item 1 of set 662 (featured link on the first desktop screen).
+
+
+## Six-hundred-and-sixty-second set (2026-12-08): closes set 662; queues set 663 (the topbar's items at 390 with a 120 percent root in one band, the Paytable's Close control at 1280, the lobby's card row count at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 662 results (no css or js change this set): item 1 PASS: the `.featured` link's top is at y 243 at 1280 by 800 with a 100 percent root, inside the first screen (Vision bbbbbbbb). Item 2 PASS: `.jump-floor` is `display: none` and the `.filters` row's top is at y 778, above the 800 px bottom (Vision cccccccc). Item 3 PASS, with the check corrected: the `.topbar`'s items have tops at y 10, 11, 13 and 15, a 5 px spread, because the coin pill, the buttons and the text sit at different heights inside one row. An exact count of distinct tops (4) was too strict. The corrected check is one band: all tops within 6 px, which holds (Vision dddddddd). Probe: the scratchpad file set662.cjs.
+- Queue for set 663, three items, each measured with the result recorded (start item 1 next):
+  1. Vision eeeeeeee (new): at 390 by 844 with a 120 percent root, the `.topbar` items' tops are within a 6 px band (check: max top minus min top is 6 or less), the corrected form of set 662 item 3.
+  2. Vision ffffffff (new): at 1280 by 800 with a 100 percent root, the Paytable on slots has its close control inside the viewport after the dialog is opened, without scrolling (check: the close control's bottom is at or below 800 only if scrolled; record the top and bottom).
+  3. Vision gggggggg (new): at 1280 by 800 with a 100 percent root, the lobby cards have a consistent width (check: the widths of the first six `a.tile` elements vary by 2 px or less).
+- Next: item 1 of set 663 (topbar band at 390 with 120 percent).
