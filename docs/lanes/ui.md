@@ -41235,3 +41235,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the slots `.bet-amount` width is measured (check: its width is recorded and compared with the space between the two step buttons). Route: slots.
   3. At 390 by 844 with a 100 percent root, the roulette `.chip` size is measured (check: its width and height are recorded and compared with 44 px). Route: roulette.
 - Next: item 1 of set 716 (ENTER pill height at 320).
+
+
+## Seven-hundred-and-sixteenth set (2026-12-08): closes set 716; queues set 717 (the lobby's blurb line count at 320, the slots bet amount's font size at 1280, the keno pick chip size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 716 results (no css or js change this set): item 1 PASS: the first ENTER pill is 44 px tall at 320 by 568. Item 2 MEASURED: the slots `.bet-amount` ("₿5.00") is 67 px wide at 390 by 844. Item 3 PASS: the roulette `.chip` is 60 by 60 px at 390 by 844. Probe: the scratchpad file set716.cjs.
+- Queue for set 717, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's blurb `.tile-blurb` line count is measured (check: the line count is recorded).
+  2. At 1280 by 800 with a 100 percent root, the slots `.bet-amount` font size is measured (check: its size is recorded and compared with the 390 px size from set 715).
+  3. At 390 by 844 with a 100 percent root, the keno pick chip is measured from the first `.chip` on the keno screen (check: its width and height are recorded). Route: keno.
+- Next: item 1 of set 717 (blurb line count at 320).
