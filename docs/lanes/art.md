@@ -12835,3 +12835,15 @@ Start: queue 716 item 1.
 3. Vision: the layout guard for the lobby at 390 and 1280 after the reel changes this cycle: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`, three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 717 item 1.
+
+1 RESULT (2026-12-08, DONE): the lobby's 2.155x diamond reads 42.9 dB (`diamond-288` at 267 px) and the 2.19x reads 42.0 dB (`diamond-288` at 272 px). Both hold after this cycle's reel changes.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+2 RESULT (2026-12-08, TESTED, not yet adopted): a 124 px lossless cut of the diamond master, swapped in under the 144 name (restored byte for byte, `cmp` verified), reads 69.3 dB at lobby 1920 by 1080 at 1x, against 42.6 for the 144 copy. The 144 file is also drawn elsewhere (the reel's srcset names `144w`), so the cut must go in a new file name, `diamond-124.webp`, reached by a band in the lobby's centre table (`js/lobby.js`, the ui lane's file: a cross-lane change). Queue 718 item 1 takes that step.
+
+## Queue 718 (2026-12-08; written when queue 717 closed)
+
+1. Vision: add `assets/symbols-3d/webp/diamond-124.webp` (a lossless 124 cut of `diamond.png`) and a band for the lobby's diamond centre sprite at the 1x densities where the box is 124 px (`tools/assets/lobby-centre-bands.py` generates the band; check that it picks the new file only at the 124 px box). Check: `--check` exits 0, and the lobby reading at 1920 by 1080 at 1x is 42 or higher, with the 1.25x and 2.155x readings unchanged (45.4, 42.9). Cross-lane for the ui lane: log it in `docs/lanes/cross-lane.md`.
+2. Vision: the lobby's 1280 by 800 at 1.25x reads the 192 copy at 155 px (45.4); check whether the 1366 by 768 at 1x view reads the same copy (one run) before any band changes. Check: a reading in these notes.
+3. Vision: confirm `tools/assets/lobby-centre-bands.py --check` still exits 0 after any band change in item 1, and record the result. Check: the exit line in these notes.
+
+Start: queue 718 item 1.
