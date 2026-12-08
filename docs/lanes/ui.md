@@ -41348,3 +41348,7 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. At 390 by 844, three-card poker: the "Dealer" and "You" labels are in a different style from the other screens' labels. Check: the font size and letter-spacing are compared with the label class used on the other bet screens; match them or record the difference as intended. Route: threecard.
   5. At 390 by 844, six-count: the payout pill row sits above the chip row with a gap that differs from the gap below the chips. Check: both gaps are measured; if they differ by more than 6 px, they are made equal or the difference is recorded. Route: sixcount.
 - Next: item 1 of set 722 (bet-tool gaps across all bet-row games).
+
+## Set 722 results (2026-12-08): item 1 done, items 2 to 5 queued above
+- Item 1 DONE. Measured across all 283 routes at 390 px (`toolgaps.cjs`, scratchpad): 244 routes have a tool row. 241 of them measure 6 px between the tools, the family's standard spacing. My 8 px bar from the set 722 queue is withdrawn: it was my own number, and changing ~240 routes to 8 px would wrap the rows (the dice test showed that). Dice and wheel already measure 8 px (their own fixes). Keno has one gap (6 px). Baccarat and baccarat-boost were the outliers at 4 px, from css/baccarat.css:56. Fixed: `body .game.baccarat .dice-bet-tools { gap: 6px }` at 420 px and below (css/app.css, the UI-set-722-1 block). Measured at 390 px: gaps 6 and 6, one row, no sideways scroll; layout audit (baccarat, baccarat boost): clean.
+- Next: item 2 of set 722 (six-count pill alignment).
