@@ -41359,3 +41359,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4 PASS: three-card's "Dealer" and "You" labels use the same `.label` style as the BET label on the other bet screens (13 px, weight 800, 2.08 px letter-spacing). No change.
 - Item 5 PASS: six-count's gap above the chip row is 16 px and below it 14 px, within 2 px of each other (the bar was 6 px).
 - Next: set 723 needs new visible items from fresh screenshots.
+
+## Seven-hundred-and-twenty-third set (2026-12-08): desktop items from screenshots at 1280 px (slots, blackjack, keno, dice)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 1280 by 800, keno: the chip row sits almost on the "5 hits" payout row above it (about 2 px). Check: the gap between the payout rows and the chips is measured; at least 8 px, or the spacing is changed in the keno screen's CSS and re-measured. Route: keno.
+  2. At 1280 by 800, keno: the payout rows span about 1000 px while the board is about 380 px wide. Check: the rows' width is measured against the board's; decide whether the rows follow the board's width or stay full width, record the choice with a screenshot. Route: keno.
+  3. At 1280 by 800, blackjack: the "YOU" label sits far to the left of the table centre. Check: the label's position is compared with where the player's cards are dealt (the table's player area); if the label is not beside the player's cards, it is moved, or the placement is recorded as intended. Route: blackjack.
+  4. At 1280 by 800, slots: the −/+ buttons in the TOTAL BET box are small. Check: their height is measured; desktop targets are not held to the 44 px phone bar, so the check is recorded and the size is kept unless it is under 24 px. Route: slots.
+  5. At 1280 by 800, keno: the "0 of 10 picked" line and its Quick pick and Clear buttons sit on different centre lines. Check: the vertical centres are measured; if they differ by more than 4 px, they are aligned. Route: keno.
+- Next: item 1 of set 723 (keno chip row vs payout rows at 1280).
