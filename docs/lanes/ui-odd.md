@@ -3168,4 +3168,24 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 976.
+## Set 976 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 296 routes, 0 closer than 10 px; `name-check.cjs` exit 0.
+- Item 2 PASS: `title-check.cjs` exit 0.
+- Item 3 PASS: `fold-check.cjs` exit 0: 296 routes, 0 folds.
+
+## Queue for set 977 (start item 1 next)
+1. Vision: `node tools/ui/contrast` via `audit.cjs contrast --report <scratchpad>/contrast8.txt` after the next merge (foreground, about four minutes). Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard8.txt` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+
+## Set 977 result (2026-12-08)
+- Item 1: `audit.cjs contrast` exit 1 once: two lines on `blackjackboost@1280` ("Deal" measured dark on a canvas behind it; "For adults (18+)." measured over the chips box). Not reproduced: the route alone is clean, and a second full contrast run is clean (594 screens). A screenshot at 1280 by 900 shows the Deal label dark on its gold button, legible; the footer line sits below the fold there. Decision: the same flake pattern as set 971 (the audit samples the canvas above the control under load). No code change. If it repeats in two full runs, park it under Blocked with this evidence.
+- Item 2 PASS: `audit.cjs keyboard` exit 0: 296 screens, clean.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 0 mismatches (13 screens with no return on screen, the set 842 limit).
+
+## Queue for set 978 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all11.txt` (foreground, about eight minutes). Check: exit 0; a recurrence of the set 977 contrast lines goes under Blocked.
+2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 978.

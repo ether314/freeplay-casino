@@ -44309,3 +44309,147 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   674. Vision: the top bar's z-index is above the hero's 3D canvas at 390 (the canvas never draws over the bar). Check: the bar's z-index exceeds the `.hero-3d` z-index (`.topbar` 20, `.hero-3d` 1 at the desktop rule).
   675. Vision: the topbar's brand text and sound button do not change position when the bar is sticky (no shift at the scroll boundary). Check: the brand's left and top are equal at scroll 0 and scroll 1500 at 390.
 - Start: queue item 673 (top bar height on scroll).
+
+## Set 973 (items 673 to 675 measured; queue refilled)
+
+- Item 673 (the top bar's height is the same at scroll 0 and scroll 1500 at 390): 117 px both. Passes.
+- Item 674 (the bar is above the hero coin): bar z-index 20, `.hero-3d` z-index 1. Passes.
+- Item 675 (the brand does not move at the sticky boundary): at (16, 10) both at scroll 0 and scroll 1500. Passes.
+- Queue (open; three items):
+  676. Vision: the lobby's sticky bar does not cover a focused control when Tab moves focus to it at 390 (the browser scrolls a focused control clear of the bar). Check: after Tab moves focus to a control below the hero (the search field), its top is at least the bar's bottom (117 px) at 390.
+  677. Vision: the "Jump to the games" link's smooth scroll lands the section head below the bar (not under it) at 390. Check: after the jump, the `.section-head` top is at least the bar's bottom (117 px) (or `scroll-margin-top` covers the bar).
+  678. Vision: the skip link's target scrolls the first tile below the bar at 390. Check: after activating "Skip to games", the focused tile's top is at least 117 px.
+- Start: queue item 676 (focused control clear of the bar).
+
+## Set 974 (items 676 to 678 measured; queue refilled)
+
+- Item 676 (a focused control is clear of the sticky bar at 390): the search field's top is 470 px, below the bar's 117 px bottom. Passes.
+- Item 677 (the "Jump to the games" link lands the section head below the bar): the section head's top is at 140 px, below 117 px. Passes.
+- Item 678 (the skip link lands a tile below the bar): the focused tile's top is at 338 px, below 117 px. Passes.
+- Queue (open; three items):
+  679. Vision: the smooth scroll of "Jump to the games" finishes within 1 s at 390 (the lobby does not keep scrolling after the jump). Check: `scrollY` is unchanged between 1 s and 2 s after the click.
+  680. Vision: on a phone held sideways (844 by 390), the top bar stays a single row (no second row of pills or controls). Check: the `.topbar` height at 844 by 390 is at most 103 px (the set 527 landscape figure).
+  681. Vision: on a tablet (768 by 1024), the top bar keeps every control inside the viewport width. Check: no `.topbar` control's right edge is past 768.
+- Start: queue item 679 (jump scroll settles).
+
+## Set 975 (items 679 to 681 measured; queue refilled)
+
+- Item 679 (the jump scroll settles within 1 s): `scrollY` is 1104 at 1 s and at 2 s. Passes.
+- Item 680 (the top bar stays one row on a sideways phone, 844 by 390): 49 px tall, well under the 103 px bound. Passes.
+- Item 681 (the top bar fits the tablet width, 768 by 1024): no control past the edge; the rightmost ends at 745 of 768 px. Passes.
+- Queue (open; three items):
+  682. Vision: the lobby's tile hover does not run on touch devices (the `@media (hover: hover)` guard), so a tap does not leave a lifted tile behind at 390. Check: with touch emulation, a tap on a tile leaves its `transform` as `none` after the tap ends.
+  683. Vision: the lobby's `Escape` on a dialog closes it and returns focus to the control that opened it at 390 (item 485 family, at phone width). Check: focus returns to "Your numbers" after Escape at 390.
+  684. Vision: the lobby's focus ring on the tiles is visible at 390 when focused with the keyboard (the ring is the same weight as the chip ring). Check: a keyboard-focused tile has a computed outline of at least 2 px at 390.
+- Start: queue item 682 (touch tap leaves no lift).
+
+## Set 976 (items 682 to 684 measured; queue refilled)
+
+- Item 682 (a tap does not leave a tile lifted on touch): with touch emulation the hover media query is `false`; a tap opens `#/blackjackboost`, and after Back the tile's transform is `none`. Passes.
+- Item 683 (Escape in "Your numbers" returns focus to its opener at 390): focus is on the "Your numbers" button. Passes.
+- Item 684 (a keyboard-focused tile has a visible ring at 390): 3 px solid outline on the tile reached from the search field. Passes.
+- Queue (open; three items):
+  685. Vision: the lobby's `Your numbers` button has a visible focus ring at 390 when reached by Tab (the top-bar icon buttons carry the same 2 px or 3 px ring). Check: a keyboard-focused "Your numbers" has an outline at least 2 px.
+  686. Vision: the lobby's filter chip is announced with its count in its accessible name (so a screen reader hears "Slots, 20"). Check: each chip's text includes its count, so its name carries the number.
+  687. Vision: the lobby's game-search has a visible label or an accessible name that does not depend only on the placeholder (the search has `aria-label` "Search games"). Check: the input's `aria-label` is non-empty at 390.
+- Start: queue item 685 (Your numbers focus ring).
+
+## Set 977 (items 685 to 687 measured; queue refilled)
+
+- Item 685 (the "Your numbers" button has a focus ring at 390): reached by Tab, outline 3 px. Passes.
+- Item 686 (each filter chip's name carries its count): "All games · 295", "Slots · 20", "Table games · 122", so a screen reader hears the number. Passes.
+- Item 687 (the search field has a non-placeholder name): `aria-label` "Search games". Passes.
+- Queue (open; three items):
+  688. Vision: the lobby's chip counts update when the games list grows (a new game in the catalogue changes the All games figure without a reload). Check: the "All games" count equals the number of `a.tile` elements after a reload (already matches at every set; record the check as a standing guard). Check: count equals tile count at 390.
+  689. Vision: the lobby's tile press cue (the `:active` transform) is 1 px or more of travel at 390 under normal motion. Check: `transform` during press is not `none` at 390 (the set 880 family).
+  690. Vision: the lobby loads without any failed network request for its own assets at 390 (no 404). Check: no response with status 404 or higher during a fresh load.
+- Start: queue item 688 (chip count equals tiles).
+
+## Set 978 (items 688 to 690 measured; queue refilled)
+
+- Item 688 (the All games count equals the tile count after a reload): 295 and 295. Passes. Standing guard: it passes at every set since the chips were added.
+- Item 689 (the tile press changes the transform under normal motion at 390): `matrix(0.985, 0, 0, 0.985, 0, -1)` during the press. Passes.
+- Item 690 (no failed request on a fresh load at 390): 0 responses with status 400 or above. Passes.
+- Queue (open; three items):
+  691. Vision: the lobby's largest image asset (the hero's 3D coin or the first tile art) loads in under 2 s on a fresh load at 390 (no stalled art). Check: the hero card is visible and the first `div.art` has children within 2 s of the load event.
+  692. Vision: the lobby uses no `console.warn` on load at 390. Check: zero `warning` console messages during a fresh load.
+  693. Vision: the lobby's page title updates on a game route and returns to "Freeplay" on the lobby (the title does not stick on the last game). Check: after `#/dice` the title names Dice, and after `#/` it reads "Freeplay".
+- Start: queue item 691 (hero and first art within 2 s).
+
+## Set 979 (items 691 to 693 measured; 691 corrected; 692 logged to the art lane; queue refilled)
+
+- Item 691 (the hero and the first tile art are in place within 2 s of load): the hero card is visible at 443 ms. The first tile art is not in the DOM at load (it renders lazily as its tile nears the viewport, as item 596 found), so the load-time art part does not apply. Hero part passes; the art part is measured on scroll (item 596, 500 ms). Corrected.
+- Item 692 (no console warnings on load): 8 warnings, all `THREE.GLTFLoader: Missing min/max properties for accessor POSITION`. They come from the 3D assets, which the art lane owns. Logged in docs/lanes/cross-lane.md for the art lane; not changed by ui. The item fails as written and is left for the art lane.
+- Item 693 (the page title follows the route): "Dice Roll · Freeplay" on `#/dice`, "Freeplay" on `#/`. Passes.
+- Queue (open; three items):
+  694. Vision: the lobby's hero card is visible at 390 within 1 s of load (the standing check of 691's hero part, kept as a guard). Check: `.hero-card` visible within 1000 ms of a fresh load.
+  695. Vision: after a scroll through the grid, every visible tile has its art (no tile in view stays empty). Check: after scrolling the grid by 700 px steps, every tile whose frame is in the viewport has a `.art` with children.
+  696. Vision: the lobby's `h1` is visible at 390 without scrolling (the hero title is above the fold). Check: `h1` top is below the bar's bottom and above 844.
+- Start: queue item 694 (hero visible within 1 s).
+
+## Set 980 (items 694 to 696 measured; queue refilled)
+
+- Item 694 (the hero card is visible within 1 s of load at 390): 364 ms. Passes.
+- Item 696 (the h1 is above the fold, below the bar): top 196 px, bottom 259 px, with the bar at 117 px and the viewport at 844 px. Passes.
+- Item 695 (tiles in view after a scroll have their art): one tile in view at the final scroll position, with its art. Passes on that sample of one. A wider sample would be stronger; the next queue item widens it.
+- Queue (open; three items):
+  697. Vision: every tile in view has its art after a full scroll through the grid (a wider sample than 695): at least 10 tiles in view across the scroll, none empty at 390. Check: count tiles in view at each 700 px step; sum the in-view tiles, and the empty-art count is 0.
+  698. Vision: the lobby's `#/` route after a game and back shows the same tile count and the same chip selection (state survives the round trip). Check: select "Slots", open a game, go back: "Slots" is selected and 20 tiles show.
+  699. Vision: the lobby keeps the chip selection after the search is cleared and the page is scrolled (no reset on scroll). Check: select "Table games", scroll 1000 px, and the selected chip is still "Table games" at 390.
+- Start: queue item 697 (wider art sample).
+
+## Set 981 (items 697 to 699 measured; queue refilled)
+
+- Item 697 (every tile in view has its art across a full scroll): 151 distinct tiles came into view while scrolling the grid in 700 px steps, and none was empty when first seen. Passes. (Each tile was checked once, at the first step it appeared.)
+- Item 698 (the chip survives a game round trip): "Slots" is still selected after `#/dice` and Back, with 20 tiles. Passes.
+- Item 699 (the chip survives scrolling): "Table games" is still selected at scroll 1000 px. Passes.
+- Queue (open; three items):
+  700. Vision: the lobby's section head stays readable when a chip count has three digits (for example "All games · 295" at 390 fits one line). Check: the chip labels with the largest count fit one line each at 320 (chip text height at most one line).
+  701. Vision: the search field's count line does not shift the tile grid when it appears (the grid's top does not jump by more than 2 px when the count line first shows). Check: the first tile's top before and after typing the first character is within 2 px, or the count line is above the field (the layout ordering from UI-W428-1 keeps the grid still).
+  702. Vision: the lobby's Escape key clears no chip selection (Escape is for the search and dialogs only). Check: with "Slots" selected and focus on the body, Escape leaves "Slots" selected.
+- Start: queue item 700 (chip labels one line at 320).
+
+## Set 982 (items 697 to 699 measured; 700 known limit; 701 a change; queue refilled)
+
+- Item 697 (done in set 981, recorded there): passes.
+- Item 698 and 699: recorded in set 981 (passes).
+- Item 700 (chip labels one line at 320): the Player-favored chip wraps to two lines at 320 (the chip bar's layout: `[1,1,1,2,1]` lines). This is the accepted limit from set 830 ("Player-favored · 128" wraps at 320), not a new fault. Recorded as known, not changed.
+- Item 701 (typing does not shift the grid): first measured with viewport coordinates, which the focus scroll confounded; re-measured in page coordinates: the grid moved 29 px when the first letter was typed (the count line appeared above the grid). Change, UI-S940-1, js/lobby.js and css/app.css: the count line keeps its place (`visibility` toggled, not `hidden`) and holds one line of height (`min-height: 1.5em`, 21 px). After the change the grid stays at 1549 px before and after typing, the line is 21 px when hidden and when shown, and the live-region states from set 960 still hold (matches `polite`, zero `off`). The lobby audit at 390 is clean. Changelog entry added.
+- Item 702 (Escape keeps the chip selected): "Slots" stays selected. Passes.
+- Queue (open; three items):
+  703. Vision: the count line, now always present, is not read by a screen reader when it is empty (`visibility: hidden` removes it from the accessibility tree). Check: with an empty query the count line is `visibility: hidden` and has no text.
+  704. Vision: the count line's fade-in animation (`.search-count:not([hidden])`) still runs when the line first shows, now that `hidden` is no longer used. Check: a computed `animation-name` on the count line is `search-count-in` once a query is typed. If not, change the rule to `[style*="visible"]` or a class.
+  705. Vision: the no-match and count lines do not overlap at 390 when both show (the count sits above the field, the no-match line below the chips). Check: their boxes do not intersect with a zero-result query at 390.
+- Start: queue item 703 (empty count line is hidden from assistive tech).
+
+## Set 983 (items 703 and 704 measured; 704 a fix; queue refilled)
+
+- Item 703 (the empty count line is hidden from assistive technology): `visibility: hidden` with no text at rest. Passes.
+- Item 704 (the count line's fade still plays when text first shows): the change in set 982 had made the fade rule match at page load (`:not([hidden])` always true), so the fade ran once while the line was invisible and did not replay. Fix, css/app.css: the rule now matches `:not([style*="hidden"])`, which is false at rest and true once the line is shown. Measured: no animation at rest; when "dice" is typed the animation is `search-count-in` and opacity starts at 0 (fading in). Passes.
+- Queue (open; three items):
+  706. Vision: the count line's animation does not run under reduced motion (the reduced-motion block turns the fade off). Check: with `prefers-reduced-motion: reduce`, the animation name on the count line is `none` after typing (or the fade is removed by the reduced-motion rule).
+  707. Vision: the no-match line and the count line do not overlap at 390 with a zero-result query (both can show). Check: their bounding boxes do not intersect.
+  708. Vision: the count line's text is at least 12 px at 390 (the 14 px rule holds). Check: computed `font-size` of `#search-count` at 390 is at least 12 px.
+- Start: queue item 706 (reduced motion stops the count fade).
+
+## Set 984 (items 706 to 708 measured; 706 a fix; queue refilled)
+
+- Item 706 (the count fade is off under reduced motion): it was still running (`search-count-in`). Fix, css/app.css, UI-S941-1: a reduced-motion rule sets `animation: none` on the shown count line. Measured: `none`. Passes. The lobby audit at 390 is clean.
+- Item 707 (the count line and the no-match line do not overlap at 390 with a zero-result query): count bottom 808 px, no-match top 880 px. Passes.
+- Item 708 (the count line text is at least 12 px at 390): 14 px. Passes.
+- Queue (open; three items):
+  709. Vision: the count line's fade does not run on the game screens (the count line exists only on the lobby). Check: on `#/dice` there is no `#search-count` element (the lobby-only element is not present on a game route).
+  710. Vision: the search field's `aria-describedby` points to an element that exists on every lobby load (the count line is always in the DOM since set 982). Check: `document.getElementById('search-count')` is non-null at 390 at rest.
+  711. Vision: the count line keeps its 21 px reserved height when the window is resized from 390 to 1280 and back (no jump after a resize). Check: the count line height is 21 px at both widths.
+- Start: queue item 709 (no count line on game routes).
+
+## Set 985 (items 709 to 711 measured; queue refilled)
+
+- Item 709 (the count line is lobby-only): absent on `#/dice`. Passes.
+- Item 710 (the count line is in the DOM at rest on the lobby, so `aria-describedby` resolves): present. Passes.
+- Item 711 (the reserved height holds across a resize): 21 px at 1280 and 21 px at 390. Passes.
+- Queue (open; three items):
+  712. Vision: the lobby's search row (field plus Clear) keeps a 44 px tap height for the field at 390 and at 1280 (the field is at least 44 px at both). Check: `input.game-search` height is at least 44 px at 390 and 1280.
+  713. Vision: the games grid column does not stretch the search field beyond the grid's width at 1280 (the field's width equals the grid's width within 4 px). Check: the search field width equals the tile grid width within 4 px at 1280.
+  714. Vision: the search field's left edge aligns with the section head's left edge at 390 (no ragged left margin between the title and the search). Check: the search field's left equals the `.section-title` left within 2 px at 390.
+- Start: queue item 712 (search field tap height).

@@ -26,6 +26,10 @@
 
 - Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
 
+## UI lane: typing in the search no longer pushes the games down
+
+- The line above the search field that counts the matches keeps its space while it is empty, so the first letter typed no longer moves the games down by about 29 px (UI-S940-1).
+
 ## UI lane: a search with no matches is announced once
 
 - With no matches, a screen reader now hears the "No games match" line once. The count line above the field still shows "0 games match", but it no longer repeats the same message aloud (UI-S939-1).
