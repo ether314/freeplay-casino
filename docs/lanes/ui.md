@@ -46203,3 +46203,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1101. Vision: the blackjack Deal button's bottom is inside the 390 × 844 viewport. Check: the Deal button's bottom is at most 844 px at 390 × 844 (Deal top 620 px, 53 px tall; to be measured).
   1102. Vision: the keno Play button's bottom is inside the 390 × 844 viewport (set 1070 measured 832 px). Check: the Play button's bottom is at most 844 px at 390 × 844 (to be re-measured in the next set).
 - Start: queue item 1100.
+
+## Set 1131 (1100 to 1102 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1100 (dice Roll bottom inside 390 × 844): bottom at 835 px. Passes.
+- Item 1101 (blackjack Deal bottom inside 390 × 844): bottom at 673 px. Passes.
+- Item 1102 (keno Play bottom inside 390 × 844): bottom at 832 px. Passes.
+- Queue (open; three items):
+  1103. Vision: the crash Bet button's bottom is inside the 390 × 844 viewport. Check: the Bet button's bottom is at most 844 px at 390 × 844 (Bet top 681 px, 60 px tall; to be measured).
+  1104. Vision: the mines Start button's bottom is inside 390 × 844 with a margin of at least 8 px. Check: the Start button's bottom is at most 836 px at 390 × 844 (set 1090 measured its top at 784 px and set 1055 its bottom at 844 px, so this fails today; a fix is a layout decision, recorded when measured).
+  1105. Vision: the roulette first bet button's bottom is inside 390 × 844 with a margin of at least 8 px. Check: its bottom is at most 836 px at 390 × 844 (top at 828 px, so this fails today; to be measured).
+- Start: queue item 1103.
