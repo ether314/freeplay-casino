@@ -2175,3 +2175,15 @@ Plateau note: the standing checks are clean on current main. The lane's open ite
 3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
 
 - Next: item 1 of set 886.
+
+## Set 886 (2026-12-08)
+- Item 1 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids progress,arcade,lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (6 screens). Exit 1 only from the lobby's first-tile rows, the accepted limit from set 584. The first tile now starts higher than it did in set 584 (310 px at 844 by 390, against 483 px; 361 px at 667 by 375, against 786 px), because the landscape hero is shorter after the hero line-height and card changes in earlier sets. The limit still stands; the row is shorter.
+- Item 3 PASS: `title-sizes.cjs` exit 0: two title sizes per width. Routes without a visible title: 19, 18, 19 (route-load variation, set 859).
+
+## Queue for set 887 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids lobby,progress,arcade` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/name-check.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 887.
