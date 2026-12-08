@@ -41314,3 +41314,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4 DECIDED, no change: the Session readout is hidden at widths up to 560 px by `#net { display: none }` (css/app.css:670), on purpose, to free room in the phone top bar.
 - Item 5 DECIDED, no change: the keno bulbs over the first row are the same backdrop as item 1 (the art lane's bg-keno.svg), so it is art, not a control overlap.
 - Next: set 721 needs new visible items from fresh screenshots. No person-only question is needed: the dice row's layout was decided above.
+
+## Seven-hundred-and-twenty-first set (2026-12-08): visible items from screenshots of wheel, baccarat, plinko and coin flip at 390 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 390 by 844, the wheel's bet row (BET, ½, 2×, Clear, Spin): Clear almost touches the ½ and 2× buttons. Check: the gaps are measured; if under 8 px, the dice fix (Spin on its own full row at 420 px and below, tools 8 px apart) is applied and measured with no sideways scroll. Route: wheel.
+  2. At 390 by 844, baccarat: the Banker bet tile runs to three lines of text while Player and Tie run to two, so the three titles do not line up. Check: the tile titles are measured at the same top; if not, the tile content is aligned to the top (CSS) and re-measured. Route: baccarat.
+  3. At 390 by 844, plinko: the payout bins sit close together. Check: the gaps between the bins are measured; at least 6 px, or the spacing is recorded as intended. Route: plinko.
+  4. At 390 by 844, baccarat: a "ROAD" label shows with nothing under it. Check: the road element is read; if it renders no content, the label is hidden when empty, or the decision to keep it is recorded. Route: baccarat.
+  5. At 390 by 844, the wheel's segment table: its "PAYS ON YOUR STAKE" header wraps to two right-aligned lines. Check: the header row height is measured against the other rows; if the header is taller only because of the wrap, the wrap is recorded as intended or the header is shortened. Route: wheel.
+- Next: item 1 of set 721 (wheel bet row gaps).
