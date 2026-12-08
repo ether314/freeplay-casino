@@ -44386,3 +44386,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   695. Vision: after a scroll through the grid, every visible tile has its art (no tile in view stays empty). Check: after scrolling the grid by 700 px steps, every tile whose frame is in the viewport has a `.art` with children.
   696. Vision: the lobby's `h1` is visible at 390 without scrolling (the hero title is above the fold). Check: `h1` top is below the bar's bottom and above 844.
 - Start: queue item 694 (hero visible within 1 s).
+
+## Set 980 (items 694 to 696 measured; queue refilled)
+
+- Item 694 (the hero card is visible within 1 s of load at 390): 364 ms. Passes.
+- Item 696 (the h1 is above the fold, below the bar): top 196 px, bottom 259 px, with the bar at 117 px and the viewport at 844 px. Passes.
+- Item 695 (tiles in view after a scroll have their art): one tile in view at the final scroll position, with its art. Passes on that sample of one. A wider sample would be stronger; the next queue item widens it.
+- Queue (open; three items):
+  697. Vision: every tile in view has its art after a full scroll through the grid (a wider sample than 695): at least 10 tiles in view across the scroll, none empty at 390. Check: count tiles in view at each 700 px step; sum the in-view tiles, and the empty-art count is 0.
+  698. Vision: the lobby's `#/` route after a game and back shows the same tile count and the same chip selection (state survives the round trip). Check: select "Slots", open a game, go back: "Slots" is selected and 20 tiles show.
+  699. Vision: the lobby keeps the chip selection after the search is cleared and the page is scrolled (no reset on scroll). Check: select "Table games", scroll 1000 px, and the selected chip is still "Table games" at 390.
+- Start: queue item 697 (wider art sample).
