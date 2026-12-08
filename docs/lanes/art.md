@@ -11863,4 +11863,15 @@ Queue 631 (2026-12-08; written when queue 630 closed):
 2. Vision: the byte trade-off of the 2100 bar (lossless 277 KB against lossy at 108 to 118 KB, both under 42 dB, finding 2 of queue 630) is recorded in the table's line for each bar copy. Check: the bar copy lines name the lossy reading and bytes.
 3. Vision: the `spin-gem-14578.webp` naming (a width and height run together, finding A of queue 630): record the decision to keep the name, with the reason (renaming touches a gem3d srcset and gains no pixels). Check: a decision line here.
 
-Start: queue 631 item 1.
+1 BLOCKED (2026-12-08, kind 2/build: no tool yet): a border-image measurement needs the browser's slicing and repeat rules (`border-image-slice`, `-width` and `-repeat`, `css/scene.css` lines 310 to 328). `machine-draws.cjs` handles `background-size` and `img` only (lines 60 to 118). Design: screenshot the `.plaque` at each view with its border drawn and the rest of the page hidden, and compare with the PNG master drawn through the same slices at the same box, at the page background. Tried: read the tool's drawn-box code; no build yet. Next lane item: build it in `tools/playtest/plaque-draws.cjs` (its own file, not a change to `machine-draws.cjs`), then measure the 416 plaque at 390 by 844 at 2.7x.
+2 DECISION (2026-12-08, DONE): the candidate readings for the bar copies are recorded here (queue 630 item 2), not in the table, because the table lists the files on disk. The shipped bar copies' lines name their lossless readings (50.8 and 51.2 dB at 3x). No table change.
+3 DECISION (2026-12-08, DONE): `spin-gem-14578.webp` keeps its name. Its name is the width and height run together (145 by 78), and a rename touches a gem3d srcset and gains no pixels. Recorded; no change.
+
+Queue 631 open: item 1 (parked above, blocked). Start: queue 632 (below).
+
+Queue 632 (2026-12-08; written when queue 631 closed):
+1. Vision: `alt-copy-test.py` prints the sRGB alpha note: a copy with transparency is measured on the page background, so a candidate's alpha loss shows in the dB. Check: a run on the 2100 bar prints the background it composites on.
+2. Vision: the `diamond-192.webp` NEAR flag (finding B, queue 630): re-measure the copy at its lowest view (slots 1440 by 900 at 1.5x, the table's reading) in a listed report to see whether the reading is current. Check: a line in the table with its date, and the NEAR flag kept or cleared.
+3. Vision: `copies-list.py` lists each copy's newest reading date next to its lowest reading, so a reader sees how old a reading is. Check: the table line names a date for each copy.
+
+Start: queue 632 item 2.
