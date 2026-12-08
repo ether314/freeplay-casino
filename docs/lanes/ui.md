@@ -41269,3 +41269,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. At 390 by 844, the hero's decorative coin crosses the dotted border of the "Members' salon" card. Check: a screenshot shows whether it is intended art; if it is not, the coin is moved inside the border (checked by eye).
 - Cross-lane: the "Next:" line's copy repeats "round" ("First round. Play your first round. 0 of 1 round."). The text is built in js/features/progress.js and js/features/achievements.js, which the features lane owns. I did not edit those files. The request is logged in docs/lanes/cross-lane.md.
 - Next: item 2 of set 718 (the Jump button's alignment at 390).
+
+## Set 718 results (2026-12-08): visible fixes, items closed
+- Item 1 DONE: slots banner clears the reel frame at 390 px (`.game.slots .win-lines` 22 px top margin, up to 480 px wide). Checked by eye: the gap went from about 3 px to about 25 px.
+- Item 2 DECIDED, no change: the "Jump to the games" button stays centred at 390 px. The rule at css/app.css (the `.jump-floor` line, widths up to 560 px) sets `margin: 0 auto` on purpose. Rejected: left-aligning it to the cards' text edge, which would break the centred call to action the layout was built around.
+- Item 3 DONE: the two progress-card buttons are now equal width at 1280 px (461 and 461 px, measured; previously 357 and 400). Added `.pg-card a.pg-open { width: calc(100% - 10px) }` for widths from 769 px, in css/app.css. Layout audit on the lobby after the change: clean.
+- Item 4 DECIDED, no change: the desktop Turbo and Auto spins buttons stay about 33 px tall at 1280 px. The tap audit runs at 390 px, where they are 44 px, and the desktop controls are mouse targets. Rejected: raising their height, which changes the slots layout at short desktop heights.
+- Item 5 DECIDED, no change: the hero coin on the "Members' salon" card sits across the dotted border by design. It is one of the hero gems (diamond, crown, coin, seven), placed on the card's edge with sizes set per width (js/lobby.js, `heroGems`). Rejected: moving it inside the border, which would change the composition.
+- Cross-lane request (features lane, the "Next:" copy repeating "round"): logged in docs/lanes/cross-lane.md; not edited here.
+- Next: set 719 is queued below with new visible items.
