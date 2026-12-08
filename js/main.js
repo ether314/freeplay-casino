@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'balancebeam', name: 'Balance Beam', cat: 'table', badge: 'NEW', blurb: 'Six chips on a seesaw · lopsided pays more · 96% return', mod: lazy('./games/balancebeam.js'), art: lobby.artPickThree },
+  { id: 'balancebeamboost', name: 'Balance Beam Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six chips on a seesaw · difference 9 pays 4.7× · 102% return', mod: lazy('./games/balancebeam-boost.js'), art: lobby.artPickThree },
   { id: 'cyclecount', name: 'Cycle Count', cat: 'table', badge: 'NEW', blurb: 'Five tiles in five slots · follow the loops · more cycles pay more · 96% return', mod: lazy('./games/cyclecount.js'), art: lobby.artPickThree },
   { id: 'cyclecountboost', name: 'Cycle Count Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five tiles in five slots · five cycles pay 32.6× · 102% return', mod: lazy('./games/cyclecount-boost.js'), art: lobby.artPickThree },
   { id: 'tangle', name: 'Tangle', cat: 'table', badge: 'NEW', blurb: 'Five shuffled tiles · count the tangles · extremes pay 27.5× · 96% return', mod: lazy('./games/tangle.js'), art: lobby.artPickThree },
@@ -480,6 +482,8 @@ TRACK_FOR.gapfill = 'lounge';
 TRACK_FOR.zigzag = 'lounge';
 TRACK_FOR.tangle = 'lounge';
 TRACK_FOR.cyclecount = 'lounge';
+TRACK_FOR.balancebeam = 'lounge';
+TRACK_FOR.balancebeamboost = 'lounge';
 TRACK_FOR.cyclecountboost = 'lounge';
 TRACK_FOR.tangleboost = 'lounge';
 TRACK_FOR.zigzagboost = 'lounge';
