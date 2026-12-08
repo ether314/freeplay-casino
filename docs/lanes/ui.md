@@ -40721,3 +40721,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision llllllll (new): at 390 by 844 with a 120 percent root, the Paytable on dice has no Close control, and the check is recorded as not applicable: the route has no Paytable (check: the count of Paytable buttons on dice is 0, so the route is listed as having none).
   3. Vision mmmmmmmm (new): at 1280 by 800 with a 100 percent root, the lobby's `.hero` and `.claim` are side by side (check: the `.claim` left is at or beyond the `.hero-text` right).
 - Next: item 1 of set 665 (featured link width at 390).
+
+
+## Six-hundred-and-sixty-fifth set (2026-12-08): closes set 665; queues set 666 (the featured link's bottom edge at 390, the Paytable count on the slots route at 320, the hero's text width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 665 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the `.featured` link is 324 px wide against the hero's 358 px, inside the 40 px band (Vision kkkkkkkk). Item 2 MEASURED (dice has no Paytable): 0 Paytable buttons on the dice route at 390 by 844 with a 120 percent root, so the route is recorded as having none (Vision llllllll). Item 3 PASS: at 1280 by 800 with a 100 percent root the `.claim` card starts at x 832, beside the hero text, which ends at x 537 (Vision mmmmmmmm). Probe: the scratchpad file set665.cjs.
+- Queue for set 666, three items, each measured with the result recorded (start item 1 next):
+  1. Vision nnnnnnnn (new): at 390 by 844 with a 100 percent root, the `.featured` link's bottom is above the progress card's top (check: the bottom is at or above the `.pg-card` top, both measured).
+  2. Vision oooooooo (new): at 320 by 568 with a 120 percent root, the Paytable on slots has its title and body text inside the dialog's width (check: no `h2` or paragraph in the dialog is wider than the dialog's clientWidth plus 1).
+  3. Vision pppppppp (new): at 1280 by 800 with a 100 percent root, the `.hero-3d` box is inside the `.hero` box (check: contained, both measured).
+- Next: item 1 of set 666 (featured link above the progress card at 390).
