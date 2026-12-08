@@ -11505,4 +11505,7 @@ Queue 600 (2026-12-08; open; written when queue 599 closed):
 2. Vision: `alt-copy-test.py --report FILE` writes its table to a file as well as stdout. Check: the file holds the same rows as stdout.
 3. Vision: the next NEAR copy with a master after `tile-gem-rush-240` (the list in `art-copies.md`). Check: a result line here.
 
-Start: queue 600 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `copies-list.py` ignores a report made before a copy's file last changed. The table now shows `spin-gem-128.webp` at 47.9 dB and `crown-128.webp` at 45.1 dB (their current lowest views). The NEAR list lost exactly those two copies (checked by diffing the names against the committed table); the NEAR line count fell from 22 to 19 because their per-view rows went with them.
+2 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py ... --report FILE` writes the same table to FILE (checked: the file holds the rows printed to stdout).
+
+Start: queue 600 item 3.

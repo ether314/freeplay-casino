@@ -8,6 +8,7 @@ Usage (from the repo root):
     ROUTE   the route to measure on, e.g. lobby or slots
     VIEW    the view, e.g. 360x800@4, or a comma list (390x844@4,430x932@4): each candidate is measured at each view
     --size  the copy's pixel size if it is not the master's (default: the master's)
+    --report FILE  also write the table to FILE
     --pooled  cut the candidates from the pooled truth of the master (stage-gem.png), as machine-draws measures that copy
 
 For each candidate (lossless, q98, q95, all written from the master at the chosen size) it swaps the copy in, measures it with
@@ -94,11 +95,16 @@ def main():
     finally:
         shutil.copy2(os.path.join(backup, name), copy_path)
         print(f"restored {name}")
-    print(f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}:")
+    lines = [f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}:"]
     for label, v, nbytes, low in rows:
         verdict = "not drawn at this view" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
         read = "-" if low is None else f"{low:.1f} dB"
-        print(f"  {label:9} {v:>10}  {nbytes:>8,} bytes  {read:>10}  {verdict}")
+        lines.append(f"  {label:9} {v:>10}  {nbytes:>8,} bytes  {read:>10}  {verdict}")
+    print("\n".join(lines))
+    # queue 600 item 2: --report FILE keeps the same rows in a file, so a candidate run stays with the lane's notes
+    if "--report" in args:
+        with open(args[args.index("--report") + 1], "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
     return 0
 
 
