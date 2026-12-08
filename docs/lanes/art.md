@@ -12310,3 +12310,22 @@ Start: queue 674 item 1.
 - Rejected, with the measurement: the 480 master nine-sliced to the box (the band copies read 29.30 and 32.86 dB, the same as a one-step resample, so no copy could pass); an element screenshot (it holds the gem bezels and page layers: 6.7 to 18.7 dB).
 - Gate: a plaque copy change runs `tools/playtest/plaque-draws.sh` before it ships. The art copies table does not list plaques (they are not in a listed report).
 - Blocked: nothing open for the plaque. (The queue 631 item 1 block is resolved by this tool, queue 638.)
+
+## Queue 674 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, NO CHANGE; the copy stays at 224x56, lossless, 15,864 bytes, UNDER at 560x700@1.3). Candidates for `logo-gem-rush-224.webp`, read at both views:
+- lossless 224x56 (the current file): 38.5 dB at 560x700@1.3 (UNDER), 41.0 at 540x640@1.25 (NEAR). Verdict NO.
+- q98 224x56: 34.6 dB at 560x700@1.3 (UNDER), 9,644 bytes. Verdict NO.
+- q95 224x56: 34.5 dB at 560x700@1.3 (UNDER), 8,836 bytes. Verdict NO.
+- 1:1 lossless cut at 220x55 (the drawn box): 61.0 dB at 560x700@1.3 (PASS), but 41.5 dB at 540x640@1.25 (UNDER the 42 floor). Verdict NO. Adoption was reverted before anything shipped: the earlier note that it was ADOPT used one view and is withdrawn here.
+Decision: the one-view ADOPT was wrong, because the rule needs every view that draws the copy. Rejected: the 220x55 cut (fails at 540x640@1.25). The copy stays as it is, and its band is the open item in queue 675 item 1 (a size scan at both views).
+
+## Queue 675 (2026-12-08; written when queue 674 closed)
+
+1. Vision: `logo-gem-rush-224.webp` gets a size scan at both of its views, 560x700@1.3 and 540x640@1.25 (the 1:1 cut at 220x55 passes the first and fails the second at 41.5 dB, so a size in between, or the box's own size at 540x640, may hold both). Run `python3 tools/assets/alt-copy-test.py logo-gem-rush-224.webp logo-gem-rush.png slots 540x640@1.25 --size WxH --quality lossless` for each size from 216x54 to 224x56 (2 px steps), and keep the first size that reads 42 dB or better at 540x640@1.25 and then at 560x700@1.3 (run it for each view), at 2,048 bytes or less over the current file. Check: the verdict lines for each size in these notes, and the gate exits 0 if a copy is adopted.
+2. Vision: `logo-gem-rush-boost-224.webp` gets the same two-view treatment if item 1 closes (its second real in-band reading, from its band rule in css/scene.css; grep the name). Check: its row shows a second reading at a different box and the gate exits 0.
+3. Vision: the THIN diff against 47543fb3f, row by row, after queue 674's table commit ships. Check: the diff in these notes.
+
+If item 1 finds no size that holds both views, park `logo-gem-rush-224.webp` under "Blocked" as `Tried:` with the table of readings above (two failed attempts at the same thing), and take item 2.
+
+Start: queue 675 item 1.
