@@ -42502,3 +42502,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   112. Lobby taps at 1920 by 1080: `tap-size --width 1920 --height 1080 --ids lobby` reports 0 small targets.
   113. Lobby tile title lines at 600 by 800 (the tablet band): no title above two lines. Check: a Range-based line count per title.
 - Start: queue item 109 (hero and search at 561 by 800).
+
+## Set 834 (2026-12-08): queue items 109 to 113 settled
+- Item 109 (hero and search at 561 by 800): hero card 246 px; the search starts at 1354 px. Same decision as set 833 item 108 (the set 774 order kept). Recorded; no change.
+- Item 110 (filter row at 1024 by 768): one row, all five pills 44 px. Passes.
+- Item 111 (lobby audit at 1440 and 1920): AUDIT clean, exit 0. Passes.
+- Item 112 (lobby taps at 1920 by 1080): 0 small targets of 58. Passes.
+- Item 113 (tile title lines at 600 by 800): no title above two lines (height over line height on unpadded title elements; this proxy was unreliable for the padded filters, so it is used only on titles). Passes.
+- Queue (five new, each with its check):
+  114. Lobby tile hover at 1920 by 1080 (desktop wide): the lift is measured as in set 828 item 45. Check: transform changes on hover.
+  115. Lobby audit's contrast at 768 by 1024 (tablet): `audit.cjs contrast --ids lobby` covers 390 and 1280 only; add a 768 read of the lobby's filter and tile text with the computed-colour method of set 823 item 37. Check: contrast at least 4.5:1 for each filter and each tile title colour against the nearest opaque background.
+  116. The lobby's no-match message and the filter labels have the same font family (no stray system font). Check: computed font-family of both names the display face.
+  117. The lobby's progress rows (features lane) at a played state are a limit; record the 320 measure as pending, no change. Check: the note states the state needed.
+  118. Lobby first tile top at 1920 by 1080 (desktop wide): recorded, with the tile count per row at that width (the grid's columns). Check: numbers recorded.
+- Start: queue item 114 (tile hover at 1920).
