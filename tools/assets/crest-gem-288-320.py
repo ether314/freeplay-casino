@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# queue 586 item 2 (art lane, 2026-12-08): assets/machine/crest-gem-320.webp is now the 384 px master re-encoded at quality 98 (42.9 dB at the 338 px box on 390 by 844 at 4x; this script's 320 copy read 40.1). Do not re-run this script without re-measuring that copy.
 """The lobby crest's 2x and 3x base copies for wide tiles: crest-gem-288.webp (2x) and crest-gem-320.webp (3x), and their Boost twins
 (art lane, queue 407 item 14).
 
