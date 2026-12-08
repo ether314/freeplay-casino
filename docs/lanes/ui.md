@@ -41752,3 +41752,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (`css/app.css`, UI-set-743-3): Gem Stack's Drop was 880 px at 720 high (and 880 at 800). Zoom 0.7 up to 760 px high (Drop at 710 px; the canvas is 262 px wide, the smallest of this set, and recorded as the cost) and zoom 0.85 from 761 to 860 px high. Measured: 0 folds at 720 and 800 px high; the audit is clean.
 - Decision: the 0.7 zoom is the lowest in the set. Rejected: a 0.8 zoom, which leaves Drop at 767 px (47 px over). The owner can ask for a larger canvas with a taller window.
 - Remaining from the set 743 queue: item 4 (Bingo's Call at 892 px at 800 high and 720 high). Next: set 743 item 4.
+
+## Set 743 item 4 done (2026-12-08): Bingo above the fold at 720 and 800 px high
+- DONE (`css/app.css`, UI-set-743-4): Bingo's Call was at 892 px at 720 high and 892 at 800. Zoom 0.72 up to 760 px high (Call at about 700 px) and 0.85 from 761 to 860 px high. Measured: 0 folds at 720 and 800 px high; the audit is clean.
+- The first selector also names `.bg-screen`, which does not exist on the page; it is harmless and left as is. Recorded so the next pass can remove it.
+- Set 743 items 1 to 5 are now all done or decided. Next: re-run the full 1280 by 720 fold check (expected: Vault Rush and Vault Rush Boost, the recorded limit, are the only folds), then set 744 from the next short-window finds.
