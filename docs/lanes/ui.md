@@ -41538,3 +41538,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 3. DECIDED, no change: three card poker's Dealer and You labels align to the hand box's content edge (52 px, the same as the hand box's left edge), and the card slots are centred in the hand. Rejected: aligning the labels to the first slot, which would put the label inside the box's inner padding and off the hand's edge.
 4. DECIDED, no change: blackjack at 390 by 844 is clean. The Deal button is taller than Clear (the primary action is larger by design, the decision from set 701's standing answer), and the hint's last line is "on average.", not a one-word widow.
 - Next: set 733, to be queued at the next ship from fresh screenshots of the lobby at 390 px and of two arcade mini-games.
+
+## Set 733 queue (2026-12-08): visible items from the lobby at 390 px, scrolled to the gaming floor
+1. At 390 by 844, the filter pills: "Slots · 20" and "Table games · 115" share a row, and "Player-favored · 127" and "Free play · 18" share the next, with unequal widths. Check: the four pill widths are measured; if the two pills in a row differ by more than 8 px, make each row's pills equal (a 1fr grid per row). Route: the lobby.
+2. At 390 by 844, the search field ("Search 280 games") and the filter pills: the field's height is measured against the pill height (44 px tap bar). Check: the field is 44 px or taller and its outline matches the pills' radius; if not, align them. Route: the lobby.
+3. At 390 by 844, the two hub buttons ("Achievements, chip history and settings" and "Arcade: every mini-game and what to try next") break onto two lines with the text left-aligned. Check: the labels' line breaks are balanced (`text-wrap: balance`) and the two buttons have equal heights; if not, balance them. Route: the lobby.
+4. At 390 by 844, the POPULAR tile's illustration (a crown in a gold frame, a diamond and a fan): the frame's centre is measured against the tile's centre. Check: within 4 px, or the illustration is recentred; the art itself is the art lane's, so only the placement changes. Route: the lobby.
+5. The set 730 and 731 limits: no change.
+- Next: set 733 item 1 (the filter pills' widths).
