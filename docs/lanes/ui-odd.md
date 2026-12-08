@@ -663,3 +663,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs` (notes-only) unless a change is made; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 755.
+
+## Set 755 (2026-12-08)
+- Item 1, decided: at 320 px all five lobby filters wrap to two lines (label and count). This is the recorded width rule: `css/app.css:692` sets `white-space: nowrap` only from 361 px up, so the wrap below that is designed, not a defect. Nothing changed.
+- Item 2 PASS: `.hero-eyebrow` at 320 px has scroll width 139 equal to client width 139, so no clipping.
+
+## Queue for set 756 (start item 1 next)
+1. Vision: the lobby filter buttons at 361 px (the first width where they do not wrap): the row of five fits without horizontal scroll (`document.documentElement.scrollWidth` at most the viewport width). Record both numbers.
+2. Vision: the same at 390 px.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 756.
