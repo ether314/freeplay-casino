@@ -11437,4 +11437,8 @@ Queue 593 (2026-12-08; open; written when queue 592 closed): the art lane's own 
 2. Vision: a desktop 1x check for the copies changed in queues 586 to 591 (`VIEWS=1280x800@1,1440x900@1,1920x1080@1`, game screens). Check: MIN_DB at or above 41 for those copies, or each one under it listed with its reason.
 3. Vision: confirm the 390 by 844 at 2x (the common phone) for the same copies (`VIEWS=390x844@2`). Check: MIN_DB at or above 41, or each one under it listed with its reason.
 
-Start: queue 593 item 2.
+2 RESULT (2026-12-08, DONE, PASS): desktop 1x (`VIEWS=1280x800@1,1440x900@1,1920x1080@1 ROUTES=slots,slotsboost,gem3d`): MIN_DB 41.1 over 78 readings. No reading under 41 dB.
+3 RESULT (2026-12-08, DONE, PASS): phone 2x (`VIEWS=390x844@2 ROUTES=slots,slotsboost,gem3d,lobby`): MIN_DB 41.4 over 37 readings. No reading under 41 dB.
+Item 1 (the generated `art-copies.md`) is next; the notes still list it as queue 593 item 1.
+
+Start: queue 593 item 1.
