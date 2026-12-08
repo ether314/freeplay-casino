@@ -46930,3 +46930,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1273. Vision: the roulette wheel's right edge is inside 568 px at 568 × 320. Check: `.wheel-wrap` right edge is at most 568 px at 568 × 320 (to be measured).
   1274. Vision: the keno's Your numbers button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
 - Start: queue item 1272.
+
+## Set 1192 (1272 to 1274 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Owner's "resume all lanes" (relayed from the manager session) arrived while this lane was already running after "continue". No `.claude/STOP` existed in this checkout, and the tree was clean, so nothing was deleted.
+- Item 1272 (dice track inside 568 px at 568 × 320): SVG right edge at 523 px. Passes.
+- Item 1273 (roulette wheel inside 568 px at 568 × 320): wheel right edge at 177 px. Passes.
+- Item 1274 (keno "Your numbers" at least 36 px at 568 × 320): 36 px, the tablet band's floor. Passes.
+- Queue (open; three items):
+  1275. Vision: the mines "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1276. Vision: the sicbo "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1277. Vision: the pickthree "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+- Start: queue item 1275.
