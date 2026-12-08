@@ -40821,3 +40821,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ppppppppp (new): at 1280 by 800 with a 100 percent root, the no-match line's text reads "No games match" after a search for "zzzzz" (check: the text starts with "No games match").
   3. Vision qqqqqqqqq (new): at 390 by 844 with a 100 percent root, the dice route's `h1` reads "Dice Roll" (check: the text equals the dice tile title, measured).
 - Next: item 1 of set 675 (filter pills inside their block at 320).
+
+
+## Six-hundred-and-seventy-fifth set (2026-12-08): closes set 675; queues set 676 (the lobby's first tile name at 390 with a 120 percent root, the Slots Paytable's heading against its body at 1280, the search field's text colour after typing)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 675 results (no css or js change this set): item 1 PASS: all 5 filter pills are inside the `.filters` block at 320 by 568 with a 120 percent root (Vision ooooooooo). Item 2 PASS: the no-match line reads "No games match “zzzzz”. Clear search" at 1280 by 800 (Vision ppppppppp). Item 3 PASS: the dice `h1` reads "Dice Roll" at 390 by 844 (Vision qqqqqqqqq). Probe: the scratchpad file set675.cjs.
+- Queue for set 676, three items, each measured with the result recorded (start item 1 next):
+  1. Vision rrrrrrrrr (new): at 390 by 844 with a 120 percent root, the first lobby tile's name (`.tile-title`) is inside the tile's box (check: the title's left and right are inside the tile's left and right).
+  2. Vision sssssssss (new): at 1280 by 800 with a 100 percent root, the slots Paytable's `h2` and the first paragraph after it are not overlapping (check: no overlap, both measured).
+  3. Vision ttttttttt (new): at 1280 by 800 with a 100 percent root, the search field's typed text is readable: the input's `color` differs from its `background-color` (check: the two colours are different, with the typed text set).
+- Next: item 1 of set 676 (first tile name inside its tile at 390).
