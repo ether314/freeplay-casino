@@ -43588,3 +43588,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   467. Vision: the lobby's `tools/ui/arcade-hud.cjs` (the arcade stat boxes, lobby-linked routes) exits 0. Check: exit 0.
   468. Vision: the lobby's `tools/ui/audit.cjs --ids lobby --widths 320,1920` exits 0 after the last ships. Check: exit 0.
 - Start: queue item 464 (picture gap at 390).
+
+## Set 909 (queue items 464 to 468)
+
+- Item 464 (`picture-gap.cjs --min 10`): 101 pictures, 0 closer than 10 px. Passes.
+- Item 465 (`text-widows.cjs --widths 390,1280 --ids lobby`): 2,304 blocks, 0 one-word last lines. Passes.
+- Item 466 (`fold-check.cjs`): 286 routes, 0 folds, 0 gaps outside the band. Passes.
+- Item 467 (`arcade-hud.cjs`): no overflow or null text on the nine arcade routes at 390. Passes.
+- Item 468 (`audit.cjs --ids lobby --widths 320,1920`): clean, exit 0. Passes.
+- Queue (five; item 469 is the first). Mostly checks so far; 469 and 470 change css/app.css:
+  469. Change: the lobby hero's `.hero-3d` at 561 to 899 px sits inside the card (set 881 measured 13 px over the right edge at 900). Set the phone-and-tablet offset so the overhang is at most 2% at 900. Check: overhang at 900 at most 2%, screenshot read at 900 shows the coin clear of the dotted frame, audit lobby 900 exit 0.
+  470. Change: the tile press (`.tile:active`) has a 2px inset ring under reduced motion as well as the shadow change, so the press reads at a glance. Check: box-shadow changes under reduce (already true) and the ring is visible in a 390 screenshot.
+  471. Vision: the lobby's `tools/ui/landscape-check.cjs --viewports 320x568` exits 0 after the last ships. Check: exit 0 or recorded limits.
+  472. Vision: the lobby's `tools/ui/focus-return.cjs --width 390 --height 844` exits 0. Check: exit 0.
+  473. Vision: the lobby's contrast audit at 1920 after the last ships (`audit.cjs contrast --ids lobby` covers 390 and 1280 only; record the 1920 reading by hand for the hero text). Check: hero text colour against the card at 1920 recorded.
+- Start: queue item 469 (hero overhang at 900).
