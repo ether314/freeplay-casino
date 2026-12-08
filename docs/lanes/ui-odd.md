@@ -2498,3 +2498,16 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 912.
+
+## Set 912 (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: no overflow or "null" text on 9 arcade routes.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Note: `small-text.cjs` measures at 390 only (set 909 result stands for 390).
+
+## Queue for set 913 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` after the next merge from another lane. Check: exit 0, at most two title sizes per width.
+2. Vision: `node tools/ui/contrast` in the background (`node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt`, about four minutes, waited on with one exit wait). Check: exit 0 or only accepted limits.
+3. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+
+- Next: item 1 of set 913.
