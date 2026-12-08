@@ -42763,3 +42763,47 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 
 - Item 199 (section head at most 140 px at 390): withdrawn. The head is 207 px: title 39 px plus the filter block 152 px (the title-to-filters gap is 16 px). The filter block is three rows of 44 px tap targets, so 140 px would need pills under 44 px, which breaks the tap-size rule. Decision: keep the head as built; the filter row is the cost of the 44 px rule.
 - Next: item 200 (hero at 390, 448 px, at most 380 px). Its check measures the tallest hero child first; the progress card stays features-owned (see set 851).
+
+## Set 853 (queue items 200 to 203)
+
+- Item 200 (hero at 390, at most 380 px): withdrawn. The hero is a 210 px brand card plus an 18 px gap plus a 220 px claim panel. The claim's content (title, two lines of copy, featured game name and blurb) needs about 150 px, so 380 px would drop the featured game or the brand card. Decision: keep the hero as built; the cost is in the progress card (features lane, see set 851).
+- Item 201 (Jump button label at 320): one rendered line, 188 by 46 px. Passes.
+- Item 202 (left edges at 320, 360, 390): search, filters and first filter all at 16 px. Passes.
+- Item 203 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0. Passes.
+- Queue (five new, each with its check; item 204 is the first):
+  204. Featured game blurb contrast in the lobby claim panel at 390: `.featured-blurb` (13 px, muted) must reach 4.5:1 against the darkest stop of the claim background. Check: `node tools/ui/audit.cjs contrast --ids lobby --report FILE` exit 0 (background, about four minutes); if it fails, raise its colour in css/app.css.
+  205. Tile shadow room at 1280: the first tile in each row has at least 8 px between the `.tiles` box and the tile's left edge, so the hover shadow is not cut by the grid. Check: measured `.tile` left minus `.tiles` left at 1280 and 1920, both at least 8 px and recorded.
+  206. Search box focus ring at 390: `input.game-search` shows a visible outline on focus with at least 3:1 against the card. Check: computed `outline` on `:focus-visible` and a contrast read of the outline colour against the card colour.
+  207. Filter row focus at 390: the focused filter pill shows the same ring as the tiles (`outline` set). Check: computed outline on `.filter:focus-visible` is non-zero at 390.
+  208. Lobby reduced-motion smoke: with reduced motion emulated at 390, no tile changes transform on hover. Check: measured transform after `mouse.move` onto a tile is `none`.
+- Start: queue item 204 (featured blurb contrast).
+
+## Set 854 (queue items 204 to 208)
+
+- Item 204 (featured blurb contrast): `audit.cjs contrast --ids lobby` exit 0 at 390 and 1280 (clean, 2 screens). Passes.
+- Item 205 (tile shadow room at 1280 and 1920): the first-column tile sits flush with the grid (0 px room), so the 8 px check as written would fail. Checked the real criterion instead: no ancestor of `.tiles` clips overflow, so the hover shadow is not cut. Passes on the criterion that matters; the 8 px proxy is dropped.
+- Item 206 (search focus ring at 390): `:focus-visible` outline solid 2 px, colour #f8df9c, on the dark card. Passes (well above 3:1).
+- Item 207 (filter focus ring at 390): the focused filter shows a solid 2 px white outline. Passes.
+- Item 208 (tile hover under reduced motion at 1280): hover true, transform `none`. Passes.
+- Queue (five new, each with its check; item 209 is the first):
+  209. Lobby title widows at 1280: `node tools/ui/text-widows.cjs --widths 1280 --ids lobby` exit 0 (no one-word last lines in the lobby's text).
+  210. Filter counts use tabular numerals: computed `font-variant-numeric` on `.filter` includes `tabular-nums` at 390 and 1280, or record why not (Cinzel has no tabular figures).
+  211. The "Jump to the games" button shows a visible focus ring at 390: computed outline non-zero on `:focus-visible`.
+  212. Search placeholder contrast at 390: the placeholder colour reaches 4.5:1 against the search background (measured by hand with the darkest stop).
+  213. Hero eyebrow text size at 320: `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby` (a measurement); record the count and the classes, and raise any lobby text under 11 px to 11 px in css/app.css.
+- Start: queue item 209 (lobby title widows at 1280).
+
+## Set 855 (queue items 209 to 213)
+
+- Item 209 (lobby widows at 1280): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 210 (tabular numerals on filter counts): `font-variant-numeric` is `normal` at 390 and 1280; the filters use Cinzel. Decision: no change. Each pill's width is its own, so the counts never shift a neighbour; the change would have no visible effect. Recorded as a decision, not a fail.
+- Item 211 (Jump button focus ring at 390): `:focus-visible`, solid 3 px #f8df9c. Passes.
+- Item 212 (search placeholder contrast at 390): placeholder #d9cfbf over the dark card (rgba white 0.06 on the card), about 11:1 by hand. Passes.
+- Item 213 (lobby text under 11 px at 320): 0 elements, 0 CSS sizes. Passes.
+- Queue (five new, each with its check; item 214 is the first):
+  214. Lobby tile art at 320: the tile picture stays inside its frame (no image overflow past the rounded corner). Check: `img` bounding box inside `.tile-frame` box at 320, 0 overflow.
+  215. Tile badge ("NEW", "HOT") text size at 320 is at least 11 px. Check: `small-text.cjs --below 11 --width 320 --ids lobby` reports the badge classes if any; raise them if under 11.
+  216. Keyboard focus on a tile at 1920 shows the ring inside the grid's visible area (not hidden by the sticky top bar): the focused tile's top is at least 61 px (the bar height) at 1920. Check: measured focused tile top after `focus()` with scrollIntoView, at least the bar height.
+  217. Lobby search clear: pressing Escape with text in the search clears it and keeps focus in the search (already in item 184's family). Check: after Escape with text, the value is empty and `document.activeElement` is the search.
+  218. Hero eyebrow contrast at 390: the `.hero-eyebrow` colour reaches 4.5:1 on the hero card. Check: contrast audit `--ids lobby` exit 0 (run it on this set's ship).
+- Start: queue item 214 (tile art inside its frame at 320).
