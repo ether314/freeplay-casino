@@ -2642,4 +2642,16 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots,gem3d,vaultrush` after the next merge. Check: exit 0 or only accepted limits.
 3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 924.
+## Set 924 result (2026-12-08)
+- Finding: `audit.cjs all` exit 1 at 390 px, 24 layout findings: `div.pr-back` on pickcolor, pickrank, picksuit, plus3, threecolor and their boost forms spilled 76 px past the 16px gutter. Cause: `.pr-slot` (unstyled, in js/games/pickcolor.js and siblings) had no size or position, so the absolutely placed back (inline 76 by 108 px) was placed against the page.
+- Decision: size `.pr-slot` to 76 by 108 px and make it the containing block, in css/app.css (UI-O924-1). Rejected: a Pack Rip card size (146 by 207 px), because these backs are inline 76 by 108 px.
+- Shipped as 22f12d31. Smoke on pickcolor, plus3, threecolor, picksuit, pickrank, dice, slots passed. Audit on the eight pick routes at 320 and 390 is clean; the full `audit.cjs all` is clean (layout 281, contrast 566, keyboard 282, arcade HUD 9).
+- `landscape-check.cjs --ids lobby,slots,gem3d,vaultrush` exit 1 from accepted limits only (SPIN below the fold on reel games, set 838; lobby first tile, set 584).
+- Not yet recorded: a CHANGELOG line for UI-O924-1 (the notes write was denied once; retry pending).
+
+## Queue for set 925 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: sideways 0, Close out of reach 0, only accepted limits.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 925.

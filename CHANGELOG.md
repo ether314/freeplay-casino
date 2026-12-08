@@ -21,6 +21,10 @@ The filter pills (All games, Table games and the rest) were 36 px tall at 768 wi
 
 On a phone in portrait the welcome card's top and bottom padding is 16 px, down from 22 px. Every line of text is unchanged, and the first game tile moves up from 1532 px to 1520 px at 390 by 844.
 
+## UI lane: the pick games' card backs stay inside the phone margin
+
+- On a phone (390 px wide), the face-down cards in Pick Color, Pick Rank, Pick Suit, Plus 3, Three Colors and their boost versions reached 76 px past the 16 px side margin. They now sit inside it (css/app.css).
+
 ## UI lane: Gem Rush Paytable names wrap at spaces on a phone, not mid-word
 
 - At 320 to 533 px wide, the Paytable's name column no longer breaks a symbol name in the middle of a word (for example "Amethyst" or "Star"). Names wrap at spaces, and the figures stay whole (css/scene.css).
