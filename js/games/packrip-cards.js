@@ -85,3 +85,9 @@ export function creatureSvg(c) {
     `</svg>`
   );
 }
+
+/** True when pulling `creature` (not yet in `binder`, a map of creature id to count) completes its rarity. */
+export function completesRarity(binder, creature) {
+  if (binder[creature.id]) return false;
+  return creaturesOf(creature.rarity).every((c) => c.id === creature.id || binder[c.id]);
+}
