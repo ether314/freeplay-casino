@@ -41651,3 +41651,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. At 390 by 844, Baccarat: the ROAD label and its pills are centred on one axis (within 3 px). Route: baccarat.
 5. At 390 by 844, Mines: the Multiplier and Profit boxes are equal width (within 2 px). Route: mines.
 - Next: set 739 item 1.
+
+## Set 739 item 1 closed (2026-12-08): PASS
+- `text-widows.cjs --ids pickrank,dragontiger` (1728 paragraphs and titles at 1280, 390 and 320 px): 0 one-word last lines. No change.
+- Next: set 739 item 2 (Plinko's note at 390 px).
