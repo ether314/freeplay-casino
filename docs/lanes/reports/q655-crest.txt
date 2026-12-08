@@ -1,0 +1,17 @@
+== lobby at 440x900 at 3.5x: 15 machine pictures drawn, 15 copies
+== lobby at 460x900 at 3.5x: 15 machine pictures drawn, 15 copies
+   reel-velvet-1024.webp at 1407x1407 px (lobby 440x900@3.5, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   crest-gem.webp at 338x338 px (lobby 440x900@3.5, contain, ref crest-gem.png): 42.8 dB
+   blackjack-card.webp at 475x565 px (lobby 440x900@3.5, 100% 100%, ref blackjack-card.png): 44.1 dB
+   blackjack-card.webp at 467x561 px (lobby 440x900@3.5, 100% 100%, ref blackjack-card.png): 45.3 dB
+   roulette-wheel.webp at 630x630 px (lobby 440x900@3.5, contain, ref roulette-wheel.png): 73.8 dB
+   tile-gem-rush.webp at 540x540 px (lobby 440x900@3.5, img, ref tile-gem-rush.png): 69.6 dB
+   crown.webp at 322x322 px (lobby 440x900@3.5, img, ref crown.png): 60.2 dB
+   diamond.webp at 434x434 px (lobby 440x900@3.5, img, ref diamond.png): 60.3 dB
+   seven.webp at 322x322 px (lobby 440x900@3.5, img, ref seven.png): 60.8 dB
+   coin.webp at 322x322 px (lobby 440x900@3.5, img, ref coin.png): 59.9 dB
+   crown.webp at 406x406 px (lobby 440x900@3.5, img, ref crown.png): 60.0 dB
+   reel-velvet-1024.webp at 1477x1477 px (lobby 460x900@3.5, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   crest-gem.webp at 354x354 px (lobby 460x900@3.5, contain, ref crest-gem.png): 42.6 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (13 pairs; 0 masters with no PNG skipped)
+MIN_DB 42.6 over 13 readings

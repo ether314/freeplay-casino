@@ -51,3 +51,5 @@ docs/lanes/reports/q645-logo384.txt
 docs/lanes/reports/q646-spin304.txt
 # q649-coinstack.txt: queue 649 (coin stack 1x at a second in-band phone view, 360x800@4)
 docs/lanes/reports/q649-coinstack.txt
+# q655-crest.txt: queue 655 (crest-gem at the 3.5 dppx band, 440x900 and 460x900 lobby windows)
+docs/lanes/reports/q655-crest.txt
