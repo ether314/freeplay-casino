@@ -12148,7 +12148,17 @@ Queue 659 (2026-12-08; written when queue 658 closed):
 2. Vision: the probe and machine-draws disagreement on Boost containers (queue 658 item 3) is written as a one-paragraph finding in docs/lanes/art.md (what each measures, which to trust for crest). Check: the paragraph exists.
 3. Vision: the THIN count is re-read after queue 659 and recorded, with the row-by-row diff. Check: the diff in these notes.
 
-Start: queue 659 item 1.
+Done (2026-12-08, queue 659):
+1. Parked (kind 1, more than two attempts): crown-224.webp is drawn through the browser's srcset choice for the crown img (js/lobby.js sharpImg: the candidates 174, 180, 192, 224 and so on), so its copy depends on the crown's displayed box, which the windows we measured do not reproduce. Attempts: 1280x800@1.4 on lobby and slotsboost (not drawn); 700x500@1.85 and 720x520@1.85 on lobby and slotsboost (not drawn). The one reading stands: 44.6 dB at 650x460@1.85 (193 px box). Next session: measure the crown img's displayed box at 650x460@1.85 (the probe in queue 652 style), then find the window where that box repeats.
+2. Carried to queue 660 item 2 (the paragraph on the probe and machine-draws disagreement).
+3. Carried to queue 660 item 3.
+
+Queue 660 (2026-12-08; written when queue 659 closed):
+1. Vision: the displayed box of the crown img at 650x460@1.85 (queue 659 item 1's next step), measured with a probe in the scratchpad, recorded here. Check: the box in device px, and the window that gives the same box.
+2. Vision: a one-paragraph finding in docs/lanes/art.md: the Boost container probe (queue 652) and machine-draws disagree on the 3.5 dppx crest windows (queue 655 and 658); which one to trust for the crest, and why. Check: the paragraph exists.
+3. Vision: the THIN count is re-read after queue 660 and recorded, with the row-by-row diff against 7fa2f7860. Check: the diff in these notes.
+
+Start: queue 660 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
