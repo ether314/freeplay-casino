@@ -58,3 +58,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 390 px: `node tools/ui/audit.cjs --widths 390 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 704 (odd routes at 360 and 412 px).
+
+## Set 704 (2026-12-08)
+- Item 1 PASS: `audit --widths 360,412 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd704a.txt`).
+- Item 2 PASS: `audit centre --ids <odd routes>` printed `CENTRE: clean (142 screens at 1280 px; 124 against their controls, 16 against their game column, 2 not measured: no game section)`, exit 0 (scratchpad `odd704b.txt`).
+- Item 3 PASS: `audit --widths 390 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd704c.txt`).
+
+## Queue for set 705 (three items, each with its check; start item 1 next)
+1. Odd routes at 320 px: `node tools/ui/audit.cjs --widths 320 --ids <odd routes>` exits 0.
+2. Odd routes keyboard re-check after the set 703 fixes: `node tools/ui/audit.cjs keyboard --ids <odd routes>` exits 0.
+3. Odd routes at 1024 and 1366 px: `node tools/ui/audit.cjs --widths 1024,1366 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 705 (odd routes at 320 px).
