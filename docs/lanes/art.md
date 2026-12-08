@@ -12568,3 +12568,18 @@ Start: queue 692 item 1.
 3. Vision: the lobby's density split (the single-file block behind diamond-288, the 160 family and diamond-192): read `js/lobby.js` near line 55 and the centre rule in `css/scene.css`, and write one decision line: a per-density copy is possible with one more `srcset` candidate, or it is not, with the reason. Check: the decision line in these notes.
 
 Start: queue 693 item 1.
+
+1 RESULT (2026-12-08, DONE, notes only; queue 693 item 1). The five UNDER copies and their state:
+- `lightbar-448.webp` 37.4 dB at 575 by 12 (slots 560 by 700 at 1.3x): parked under Blocked (queue 676 item 1; its 553 and 640 cuts each fail a view). The lowest view has moved since (the table now reads 575 by 12 on slots, the earlier note read 553 by 12 on slotsboost).
+- `logo-gem-rush-224.webp` 38.5 dB at 220 by 55 (slots 560 by 700 at 1.3x): parked under Blocked (queue 675 item 1).
+- `spin-gem-boost-384.webp` 40.7 dB at 574 by 86 (slotsboost 540 by 640 at 1.3x): byte-blocked (queue 678 item 2 and 682 item 3: lossless holds, over budget; lossy under).
+- `stage-gem-portrait-512.webp` 39.6 dB at 712 by 1096 (slots 560 by 700 at 1.3x, cover): NOT yet recorded in these notes as UNDER (its entries were at 627 by 966 at 390 and 360 wide, 40.5 dB, queue 677 item 3). Queue 694 item 1.
+- `tile-gem-rush-240.webp` 40.9 dB at 224 by 224 (lobby 1600 by 900 at 1.45x): NOT yet recorded in these notes. Queue 694 item 2.
+
+## Queue 694 (2026-12-08; written when queue 693 item 1 closed)
+
+1. Vision: `stage-gem-portrait-512.webp` at 712 by 1096 (slots 560 by 700 at 1.3x, cover): a lossless cut from `stage-gem-portrait.png` at that box, then its views from the table's per-view rows (the awk block). Adopted only at 42 dB or better at every view and within 2,048 bytes; else byte-blocked, with the bytes in these notes. Check: a verdict per view.
+2. Vision: `tile-gem-rush-240.webp` at 224 by 224 (lobby 1600 by 900 at 1.45x): the lossless 224 cut from `tile-gem-rush.png` at that box, then its other views from the per-view rows. Same rule. Check: a verdict per view.
+3. Vision: queue 693 item 3 (the lobby density decision): read `js/lobby.js` near line 55 and the centre rule in `css/scene.css`; one decision line in these notes. Check: the decision line.
+
+Start: queue 694 item 1.
