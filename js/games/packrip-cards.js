@@ -1,4 +1,4 @@
-// Pack Rip's cards: 57 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (colour, body, a feature).
+// Pack Rip's cards: 81 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (colour, body, a feature).
 // Nothing here is taken from any other card game: the names and the drawings are this project's own. The art lane can replace
 // `creatureSvg` with better pictures later; the rest of the game only calls it.
 // Each entry: [name, hue, body, feature]. body 0 round, 1 tall, 2 wide, 3 teardrop, 4 spiky. feature 0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo.
@@ -9,23 +9,27 @@ const LIST = {
     ['Pebblekin', 40, 0, 5], ['Sootsprite', 270, 4, 4], ['Marshpip', 160, 1, 6], ['Tumblebug', 55, 2, 5],
     ['Cloverhog', 120, 2, 0], ['Drizzlefin', 210, 3, 6], ['Bramblet', 18, 4, 1], ['Wispcap', 300, 0, 5],
     ['Nettlemouse', 75, 0, 0], ['Gigglegrub', 90, 3, 5], ['Plumeowl', 240, 1, 2], ['Rustbeetle', 20, 2, 1],
+    ['Cloudkit', 205, 0, 2], ['Pipwhistle', 60, 3, 6], ['Dandelgrub', 52, 1, 5], ['Soggytoad', 130, 2, 4],
+    ['Windsnail', 185, 0, 5], ['Crumblepaw', 30, 2, 0], ['Twiglet', 100, 4, 3], ['Hushmoth', 280, 1, 2],
   ],
   uncommon: [
     ['Lanternewt', 50, 3, 4], ['Quillfox', 22, 4, 0], ['Brinehound', 200, 1, 0], ['Mirthmole', 330, 2, 5],
     ['Glimmerfrog', 145, 0, 6], ['Hollowbat', 265, 1, 2], ['Dunefawn', 35, 3, 3], ['Frostpaw', 190, 2, 0],
     ['Cobblebear', 25, 2, 1], ['Reedheron', 95, 1, 5], ['Thornbuck', 85, 4, 3], ['Ashotter', 0, 3, 6],
     ['Cindertortoise', 8, 2, 5], ['Larkspur Fox', 290, 3, 0], ['Gullwing', 200, 0, 2],
+    ['Galeram', 195, 1, 1], ['Prismfinch', 320, 0, 2], ['Mosswhale', 140, 2, 6], ['Embermare', 14, 1, 3], ['Skywren', 215, 3, 2], ['Briarhound', 100, 4, 0],
   ],
   rare: [
     ['Emberstag', 15, 1, 3], ['Tidecaller', 205, 3, 6], ['Stormfinch', 225, 0, 2], ['Moonmoth', 255, 1, 2],
     ['Runehare', 300, 3, 0], ['Gilded Crane', 45, 1, 5], ['Amberlynx', 32, 2, 0], ['Mistwolf', 215, 4, 0],
     ['Jadeserpent', 150, 3, 5], ['Opalmoth', 310, 1, 2],
+    ['Zephyrstag', 190, 1, 3], ['Thunderlynx', 55, 2, 0], ['Dewdrake', 175, 3, 1], ['Quillbear', 28, 4, 0],
   ],
   epic: [
-    ['Solwyrm', 40, 3, 1], ['Duskphoenix', 350, 1, 2], ['Glacierhart', 185, 1, 3], ['Thornaur', 110, 4, 1], ['Voidpuma', 275, 2, 0], ['Coralstag', 5, 1, 3],
+    ['Solwyrm', 40, 3, 1], ['Duskphoenix', 350, 1, 2], ['Glacierhart', 185, 1, 3], ['Thornaur', 110, 4, 1], ['Voidpuma', 275, 2, 0], ['Coralstag', 5, 1, 3], ['Cirruswyrm', 200, 3, 2], ['Magmaboar', 10, 2, 1], ['Starlitowl', 250, 1, 7],
   ],
-  legend: [['Eclipse Drake', 280, 4, 2], ['Aurora Whale', 170, 2, 6], ['Sunforge Lion', 30, 2, 5], ['Tempest Roc', 220, 1, 2]],
-  mythic: [['The Hollow King', 262, 1, 7], ['Genesis Wyrm', 48, 3, 7]],
+  legend: [['Eclipse Drake', 280, 4, 2], ['Aurora Whale', 170, 2, 6], ['Sunforge Lion', 30, 2, 5], ['Tempest Roc', 220, 1, 2], ['Cloudleviathan', 210, 3, 6], ['Dawnphoenix', 20, 1, 2]],
+  mythic: [['The Hollow King', 262, 1, 7], ['Genesis Wyrm', 48, 3, 7], ['The Skyreach Sovereign', 195, 1, 7]],
 };
 
 /** Every creature as { id, name, rarity (index into RARITIES), hue, body, feature }. */

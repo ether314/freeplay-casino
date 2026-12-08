@@ -11998,7 +11998,17 @@ Queue 644 (2026-12-08; written when queue 643 closed):
 2. Vision: the THIN count falls to 23 after item 1. Check: the summary line says 23 after the regeneration.
 3. Vision: docs/lanes/art-copies.md notes the copy count per listed report (21 reports, 176 copies) at the top of the summary, so the table's scope is visible without this file. Check: the summary's first line names the report count.
 
-Start: queue 644 item 1.
+Done (2026-12-08, queue 644):
+1. Done. spin-gem-boost-192.webp: a second reading at 1440x960@1.4 = 44.9 dB (194 px box; report q644-boost192.txt, listed, dated). Its first reading, 47.3 dB at 1440x900@1.5, stands. The copy is unchanged; the row no longer carries THIN. Two views were measured and drew nothing (1280x800@1 and 1024x768@1.25 draw the 128 copy; 1440x900@1 and 1920x1080@1 draw no 192). The 1440x960@1.4 draw is the only in-band view found.
+2. Recorded, check not met. The THIN count is still 24 (grep counts 24 rows, the summary agrees). The count did not fall by one as this copy left THIN; I did not trace which copy entered the count in the same regeneration. Next session: count the rows, not the expected number.
+3. Done in item 1: the gate exits 0 ('check ok: docs/lanes/art-copies.json matches the regenerated totals'); 177 copies from 22 reports; 141 of 177 read at two or more views.
+
+Queue 645 (2026-12-08; written when queue 644 closed):
+1. Vision: trace the THIN count change: list the THIN rows of the previous commit's art-copies.md against this one, and write the copy that entered or left THIN. Check: the difference is written in these notes, with the two counts.
+2. Vision: the next THIN copy in the summary's THIN line (the fourth entry, the first unlisted THIN name in the new summary) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+3. Vision: the plaque's reading (docs/lanes/art.md, Gem Rush plaque section) is run once more at the lobby-side plaque views if one exists. Check: either one line of dB per view or a note that the plaque is not drawn on the lobby.
+
+Start: queue 645 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 

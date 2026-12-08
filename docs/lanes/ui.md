@@ -42863,3 +42863,47 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   233. Search box height at 1280: 44 px or more. Check: measured height (tap target bar).
   234. Lobby first-screen at 390 by 844: the search box is at least partly visible above the fold after the hero if the progress card is collapsed. Check: this is a limit (the card is above the search, see set 851). Record the value; no change.
 - Start: queue item 230 (hero overhang bound).
+
+## Set 860 (queue items 230 to 233)
+
+- Item 230 (hero overhang at most 5% of the card): 1.3% at 320, 1.4% at 390, 1.5% at 768. Passes.
+- Item 231 (tile titles at most two lines at 390, first 60): 0 over two lines. Passes.
+- Item 232 (filter pills on one row at 1280): 5 pills, 1 row, 44 px tall. Passes.
+- Item 233 (search box at least 44 px tall at 1280): 46 px. Passes.
+- Queue (five new; item 235 is the first; 234 stays a recorded limit):
+  234. (Limit, recorded in set 851) the progress card sits above the search at every width; no change.
+  235. Tile title and blurb both sit inside the tile at 320 (no blurb clipped): the blurb's `scrollHeight` at most its `clientHeight` plus 1 px over the first 60 tiles. Check: 0 clipped blurbs, recorded.
+  236. Lobby keyboard mode at 390 after the last ship (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0.
+  237. Lobby layout audit (`audit.cjs --ids lobby --widths 320,390,1280`): exit 0 after the last ship, recorded.
+  238. Filter count text stays one line at 320 (no wrap of "Player-favored · 128" beyond the set 830 limit): record the line count per pill; the one known two-line pill is the accepted limit.
+- Start: queue item 235 (tile blurb clipping at 320).
+
+## Set 861 (queue items 234 to 238)
+
+- Item 234: recorded limit (set 851); no change.
+- Item 235 (tile blurbs not clipped at 320, first 60): 0 clipped. Passes.
+- Item 236 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0. Passes.
+- Item 237 (`audit.cjs --ids lobby --widths 320,390,1280`): clean, exit 0. Passes.
+- Item 238 (filter pill lines at 320): four pills on one line; "Player-favored · 128" on two (the accepted limit from set 830). Passes as the recorded limit.
+- Queue (five new; item 239 is the first):
+  239. Lobby title and hero text at 1920: no one-word last line in the hero paragraph. Check: `text-widows.cjs --widths 1920 --ids lobby` exit 0 (if the tool takes that width; otherwise 1280 recorded).
+  240. Tile hover at 1920 keeps the tile inside its grid cell (no overlap with the next tile's left edge). Check: hovered tile's right edge is at most the next tile's left edge, measured at 1920.
+  241. The lobby search has a clear visual state when filled with text (the value is visible, contrast at least 4.5:1 for the typed text). Check: colour of `input.game-search` text against its background at 390 with a typed value (by hand, darkest stop).
+  242. Lobby first tile focus with keyboard at 390 scrolls the tile into view without hiding it behind the sticky bar. Check: focused tile top at least the bar bottom (117 px at 390) after `focus()` with scrollIntoView.
+  243. The Jump button's label at 390 stays one line when the page is zoomed to 200% (a 640 CSS px viewport). Check: one rendered line at 640 wide.
+- Start: queue item 239 (hero paragraph widows at 1920).
+
+## Set 862 (queue items 239 to 243)
+
+- Item 239 (hero widows at 1920): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 240 (hovered tile stays in its cell at 1920): right edge 1121, next tile left 1141, gap 20 px. Passes.
+- Item 241 (typed search text contrast at 390): text #fffaf2 on the dark card (white 6% over the card), about 16:1 by hand. Passes.
+- Item 242 (focused tile clears the sticky bar at 390): tile top 346 px, bar bottom 117 px. Passes.
+- Item 243 (Jump label one line at 640): the Jump button is hidden at 640 px (phone-only, max-width 560), so no label is shown and no wrap can happen. Passes vacuously; the 200% check is recorded as not applicable to the desktop layout.
+- Queue (five new; item 244 is the first):
+  244. Search clear on Escape at 320 with the value empty: Escape does nothing and focus stays in the search. Check: value stays empty, focus on `game-search`.
+  245. Tile hover shadow at 390 does not overlap the filter row above (the first row of tiles starts below the filters with at least 16 px). Check: first tile top minus the filters' bottom is at least 16 px at 390.
+  246. Lobby at 1280: the section title and the filters share one row (no wrap). Check: the section title's top equals the first filter's top within 2 px.
+  247. The lobby filter row scrolls nothing sideways at 320 (`.filters` scrollWidth equals clientWidth). Check: no sideways scroll on `.filters` at 320.
+  248. Lobby tile count label matches the filter count when a filter is selected: the search-count text and the selected filter agree (Table games = 115). Check: the count text after clicking Table games reads 115.
+- Start: queue item 244 (search Escape at 320).
