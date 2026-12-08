@@ -1749,3 +1749,15 @@ Plateau note: the odd-route audits are clean across these sets. The open items a
 3. Vision: `node tools/ui/text-widows.cjs --widths 390` on current main. Check: exit 0 (no one-word last lines on the progress and arcade pages).
 
 - Next: item 1 of set 852.
+
+## Set 852 (2026-12-08)
+- Item 1 PASS (judgement, no change): "Your numbers" at 390 by 844 (scratch screenshot set852-progress-390.png). The cards stack cleanly and the header and back link share a left edge. Keep.
+- Item 2 PASS (judgement, same request as set 850 item 2): the arcade page at 390 by 844 (scratch screenshot set852-arcade-390.png). Its stat stack has uneven gaps (about 30 px between the unclassed lines and about 45 px before the checkbox). The fix is markup in js/features/arcade.js (features lane). Recorded, not changed.
+- Item 3 PASS: `text-widows.cjs --widths 390` exit 0: 1,551 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 853 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade` (foreground). Check: exit 0, or each row named and judged.
+2. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0; the count recorded.
+3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0; the count recorded.
+
+- Next: item 1 of set 853.
