@@ -57,7 +57,7 @@ import { CREATURES, creaturesOf, completesRarity } from '../js/games/packrip-car
   const epics = creaturesOf(3);
   const binder = {};
   epics.slice(1).forEach((c) => (binder[c.id] = 1));
-  const ok = completesRarity(binder, epics[0]) && !completesRarity(binder, epics[1]) && !completesRarity(binder, creaturesOf(2)[0]) && CREATURES.length === 57;
+  const ok = completesRarity(binder, epics[0]) && !completesRarity(binder, epics[1]) && !completesRarity(binder, creaturesOf(2)[0]) && CREATURES.length === 81;
   if (!ok) fail++;
   console.log(`Binder completion rule: ${ok ? 'ok' : 'FAIL'}`);
 }
