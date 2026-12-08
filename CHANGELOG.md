@@ -3,7 +3,7 @@
 The filter pills (All games, Table games and the rest) were 36 px tall at 768 wide. They are now 44 px, the same touch height the phone and the wider tablet bands already use. The rows still sit as they did, three rows in all, and the games start about 24 px lower.
 ## Games lane: Pack Rip, a play-money trading-card pack game (NEW)
 
-- Pick a Sprout (₿1.00), Ember (₿5.00) or Prism (₿25.00) pack, tear it open (drag across the top, or tap) and flip the five cards one at a time, rarest last. Each card pays a multiple of the stake (common 0.05× up to mythic 100×); the pack pays the sum. 46 original creatures, a Binder to look at the ones you have found, and the odds of every slot in the Paytable. Every tier returns exactly 96.0000% (`node tools/simulate-packrip.mjs`). Cards are for show: no value, no cash-out, no pity timer. Reduced motion skips the tear and the foil and just flips the cards.
+- Pick a Sprout (₿1.00), Ember (₿5.00) or Prism (₿25.00) pack, tear it open (drag across the top, or tap) and flip the five cards one at a time, rarest last. Each card pays a multiple of the stake (common 0.05× up to mythic 100×); the pack pays the sum. 46 original creatures, a Binder to look at the ones you have found, and the odds of every slot in the Paytable. Every tier returns exactly 96.0000% (`node tools/simulate-packrip.mjs`). Cards are for show: no value, no cash-out, no pity timer. Reduced motion skips the tear and the foil and just flips the cards. Tap a revealed card, or a found one in the Binder, to see it full size with the foil following your pointer.
 
 ## UI lane: the lobby's welcome card is 12 px shorter on a phone, so the first game tile is nearer the top
 

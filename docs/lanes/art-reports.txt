@@ -9,4 +9,4 @@ docs/lanes/reports/q594-devices.txt
 docs/lanes/reports/q596-spin128.txt
 docs/lanes/reports/q617-lobby1x.txt
 docs/lanes/reports/q612-amethyst.txt
-docs/lanes/reports/q618-boost408.txt
+docs/lanes/reports/q618-second-views.txt

@@ -82,6 +82,13 @@ server.listen(0, '127.0.0.1', async () => {
     const small = await page.$$eval('.packrip button, .packrip a.back, .pr-pack, .pr-card', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24), h: Math.round(e.getBoundingClientRect().height), w: Math.round(e.getBoundingClientRect().width) })).filter((e) => e.h < 44));
     check(small.length === 0, `every control is at least 44 px tall${small.length ? ' (' + JSON.stringify(small) + ')' : ''}`);
 
+    // a revealed card opens full size
+    await page.locator('.pr-pip.on').last().click();
+    await page.waitForSelector('[role="dialog"] .pr-face.big');
+    await page.screenshot({ path: path.join(outDir, 'packrip-view-390.png') });
+    await page.keyboard.press('Escape');
+    check(await page.locator('[role="dialog"]').count() === 0, 'a tapped card opens in a viewer and Escape closes it');
+
     // dialogs
     await page.getByRole('button', { name: 'Paytable' }).click();
     await page.waitForSelector('[role="dialog"]');
