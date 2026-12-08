@@ -45741,3 +45741,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   992. Vision: the dice route at 1024 × 768 read by eye. Check: a screenshot of #/dice at 1024 × 768 is read, with no clipped control (to be done in the next set).
   993. Vision: the 1024 × 768 top bar keeps its buttons within the bar. Check: `.topbar` right edge is at most 1024 px and the last button's right is within it at 1024 × 768 (to be measured).
 - Start: queue item 991.
+
+## Set 1092 (989 to 994: the 1024 × 768 keno dock found and fixed; 991 to 993 measured)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Items 991 to 993 (keno and dice at 1024 × 768 read by eye, `d1024/g-keno.png` and `g-dice.png`; the top bar's right edge): the top bar's last button ends at 996 px inside a 1024 px bar, so the top bar fits (993 passes). The dice route reads clean: the felt, the Roll under and over toggle, the win-chance slider, the three stat tiles, and the bet dock with the chips and Roll on screen.
+- Item 994 (new, found by reading the keno route at 1024 × 768): the 80-cell board is 412 px wide (306 to 718), but the keno column was 380 px (`body .kn-screen`, the 1024 rule) and the bet line was 380 px (`.game.keno .bj-panel > .bet-line` with `width: min(100%, 380px)`), so the board ran 31 px past the dock on each side of the bet line's centre. The message "Pick 10 numbers, then play." sits inside the dock.
+- Fix (`css/app.css`, the 1024 × 860 rule): `.kn-screen` width 412 px (the board's width), and `.game.keno .bj-panel > .bet-line` width `min(100%, 412px)`. Measured after: board 306 to 718 and bet line 306 to 718 at 1024 × 768; at 1280 × 800 board 434 to 846 and bet line 434 to 846 (both 412 px, aligned). Keno audit at 1024 and 1280 exit 0.
+- Decision: the board width (412 px) sets the column; the dock follows it, rather than shrinking the board (its 44 px cells are the tap rule's minimum).
+- Changelog: "UI lane: the keno bet dock is as wide as the board on a short desktop window".
+- Queue (open; three items):
+  995. Vision: the keno "Pick 10 numbers" message stays inside the viewport at 1024 × 768. Check: the message bottom is at most 768 px at 1024 × 768 (measured 765 now).
+  996. Vision: the dice bet dock is the felt's width at 1024 × 768. Check: the dice `.bet-line` and `.dice-felt` share their left and right edges within 2 px at 1024 × 768 (to be measured).
+  997. Vision: the keno board and bet line stay aligned at 1280 × 800. Check: the board and bet line share left and right edges within 2 px at 1280 × 800 (measured aligned now at 434 to 846).
+- Start: queue item 995.
