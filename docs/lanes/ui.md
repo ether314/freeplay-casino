@@ -41670,3 +41670,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Gem Swap (gemswap) at 390 by 844: the Spin button is above the fold and the board's width is at least 280 px. Route: gemswap.
 5. Slots at 320 by 844: no horizontal scroll (scroll width equals 320) on slots and keno. Route: slots, keno.
 - Next: set 740 item 1 (slots' Spin clearance).
+
+## Set 740 results (2026-12-08): partly measured
+- Items 1 and 3 (fold part): `fold-check --width 390 --ids slots,keno,coinflip,gemswap` reports 0 folds; the three routes with a matched action button are above the fold. The exact Spin bottom on slots is not printed by the tool; the clearance decision from set 724 stands. Item 3's pill equality is not yet measured.
+- Item 2 PASS (tap bar): `tap-size.cjs --width 390 --ids keno,coinflip`: 101 pointer targets, 0 under 44 px. The dock's BET and ½ and 2× centre line is not yet measured.
+- Item 4 NOT MEASURED: `fold-check` matched 3 of 4 routes' action buttons. Gem Swap (gemswap) is the route without a matched button in its action list, so it is not measured by the fold check. Next: find its button label and add it to the list in `tools/ui/fold-check.cjs` (the same way set 724 added Drop and Buy card), then measure.
+- Item 5 not yet measured.
+- Next: set 740 item 3 (Coin Flip's side pills) and the Gem Swap button label.
