@@ -41145,3 +41145,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the slots `.sound-more` button is measured (check: its height and width are recorded and compared with 44 px). Route: slots.
   3. At 320 by 568 with a 100 percent root, the slots `.step` buttons are measured (check: their height and width are recorded and compared with 44 px). Route: slots.
 - Next: item 1 of set 707 (lobby section heading at 320).
+
+
+## Seven-hundred-and-seventh set (2026-12-08): closes set 707; queues set 708 (the lobby's jump chip at 390, the slots Paytable link at 320, the keno pick button at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 707 results (no css or js change this set): item 1 MEASURED: the lobby section title "The Gaming Floor" is 22 px at 320 by 568 with a 100 percent root. Item 2 PASS: the slots `.sound-more` button is 44 by 44 px at 320 by 568. Item 3 PASS: both slots `.step` buttons are 44 by 44 px at 320 by 568. Probe: the scratchpad file set707.cjs.
+- Queue for set 708, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby's jump chip `.jump-chip` is measured (check: its height and width are recorded and compared with 44 px).
+  2. At 320 by 568 with a 100 percent root, the slots Paytable link is measured (check: its height is recorded and compared with 44 px). Route: slots.
+  3. At 390 by 844 with a 100 percent root, a keno pick button `.kn-cell` is measured (check: its height and width are recorded and compared with 44 px). Route: keno.
+- Next: item 1 of set 708 (lobby jump chip at 390).
