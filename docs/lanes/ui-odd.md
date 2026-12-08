@@ -2461,3 +2461,16 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,crash,roulette,vaultrush` (foreground). Check: exit 0.
 
 - Next: item 1 of set 909.
+
+## Set 909 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0: 280 tiles, 280 headings compared, 0 mismatches.
+- Item 2 PASS: `fold-check.cjs` exit 0: 283 routes, 278 action buttons measured, 0 folds, 0 stage gaps outside 8 to 24 px.
+- Item 3 PASS: `audit.cjs --widths 390 --ids dice,crash,roulette,vaultrush` exit 0: clean.
+- Extra: `small-text.cjs --below 11` 0 of 284 routes; `text-widows.cjs --widths 320` 0 one-word last lines of 1554.
+
+## Queue for set 910 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` on current main; read any phone-width target under 44 px on the routes it names. Check: report names no phone-width failure, or a fix is queued.
+2. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/title-check.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 910.
