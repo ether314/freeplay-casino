@@ -43851,3 +43851,47 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   547. Vision: the "All games · N" chip is selected by default on a fresh load (no filter remembered from a previous visit that the player did not choose). Check: the selected chip reads "All games" after a fresh page load with empty storage.
   548. Vision: the lobby renders with no console errors at 390 on a fresh load. Check: page `console` error count is 0 during load and a search for "dice".
 - Start: queue item 546 (search field height at 320).
+
+## Set 932 (queue items 546 to 548 measured; queue refilled)
+
+- Item 546 (search field at least 44 px tall at 320): 46 px. Passes.
+- Item 547 (the default chip is All games on a fresh load): "All games" with empty storage. Passes.
+- Item 548 (no console errors on a fresh load and a search for "dice" at 320): 0 console errors, 0 page errors. Passes. Storage was cleared before the load, so this is a fresh-visit run.
+- Queue (open; three items):
+  549. Vision: the lobby's hero title is at least 28 px at 390 (a readable headline on a phone). Check: computed `font-size` of the hero `h1` at 390, at least 28 px.
+  550. Vision: the lobby has no horizontal scroll at 1366 by 768 (desktop laptop). Check: `scrollWidth` equals `clientWidth` on the root at 1366.
+  551. Vision: the lobby's `<html lang>` attribute is set (screen readers and hyphenation). Check: `document.documentElement.lang` is non-empty.
+- Start: queue item 549 (hero title size at 390).
+
+## Set 933 (queue items 549 to 551 measured; queue refilled)
+
+- Item 549 (hero title at least 28 px at 390): "Welcome to the House", 30 px. Passes.
+- Item 550 (no horizontal scroll at 1366 by 768): `scrollWidth` 1366 equals `clientWidth` 1366. Passes.
+- Item 551 (`<html lang>` is set): `en`. Passes.
+- Queue (open; three items):
+  552. Vision: the lobby's `<title>` is "Freeplay" and the tab title does not change on a fresh load (no stray flash of another title). Check: `document.title` is "Freeplay" after load at 390.
+  553. Vision: the lobby's images and SVG art elements do not cause layout shift after load: `document.body` height is the same 1 s and 3 s after load at 390 (no late reflow). Check: height difference of at most 2 px.
+  554. Vision: the lobby's first paint shows the hero card within 1500 ms on a fresh load at 390 (DOMContentLoaded and first hero element). Check: `.hero-card` is in the DOM and visible 1500 ms after navigation starts.
+- Start: queue item 552 (document title on fresh load).
+
+## Set 934 (queue items 552 to 554 measured; queue refilled)
+
+- Item 552 (the title is "Freeplay" on a fresh load): "Freeplay" at DOMContentLoaded and after load. Passes.
+- Item 553 (no late reflow after load at 390): body height 91613 px at 1.2 s and at 3.2 s, difference 0. Passes.
+- Item 554 (the hero card is visible within 1500 ms of a fresh load at 390): visible after 318 ms. Passes.
+- Queue (open; three items):
+  555. Vision: the lobby's game-search placeholder fits on one line at 320 ("Search 285 games (press /)"). Check: the input's text does not wrap or clip (its placeholder width is at most the input's content width at 320).
+  556. Vision: the lobby's Play buttons (`.tile-play`) are not the only way to open a game: the whole tile is a link (`a.tile`) with a name, so a tile is one tab stop. Check: each `a.tile` has a non-empty accessible name at 390 (sampled count of 283 with names).
+  557. Vision: pressing "/" focuses the search field (the placeholder promises it, "press /"). Check: after a keydown of "/" with focus on the body, `document.activeElement` is the search input at 390.
+- Start: queue item 555 (placeholder fits at 320).
+
+## Set 935 (queue items 555 to 557 measured; queue refilled)
+
+- Item 555 (the search placeholder fits on one line at 320): the placeholder at 320 reads "Search 287 games" (the shorter form at narrow widths; the "(press /)" hint is not in it at 320). Its text is 145 px in a 222 px content box. Passes. The queued wording was from a wider width; the check is fit, not the exact words.
+- Item 556 (every tile is a named link): 287 `a.tile`, 287 with a name. Passes. (The queued count of 283 is stale; the games lane keeps adding games.)
+- Item 557 ("/" focuses the search field): with focus on the body, "/" puts focus on `input.game-search`. Passes.
+- Queue (open; three items):
+  558. Vision: pressing "/" while the search field already has focus types a "/" into it (no focus jump, no swallowed key). Check: after "/" with the field focused, its value ends with "/" at 390.
+  559. Vision: pressing Escape in a dialog does not also clear the search field underneath. Check: open "Your numbers", press Escape, and the field value is unchanged (set "dice" first).
+  560. Vision: the lobby's tile count in the "Your numbers" dialog is not required; the dialog's first heading names the dialog at 390. Check: the dialog has an `aria-labelledby` that resolves to a non-empty heading.
+- Start: queue item 558 ("/" typed in the field).
