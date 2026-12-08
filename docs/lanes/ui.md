@@ -46179,3 +46179,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1095. Vision: the crash graph's top is inside the first screen at 390 × 844. Check: `.crash-view` top is at most 844 px at 390 × 844 (to be measured).
   1096. Vision: the mines grid's top is inside the first screen at 390 × 844. Check: the first mines cell's top is at most 844 px at 390 × 844 (to be measured).
 - Start: queue item 1094.
+
+## Set 1129 (1094 to 1096 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1094 (keno board top inside the first screen at 390 × 844): first cell top at 327 px. Passes.
+- Item 1095 (crash graph top inside the first screen at 390 × 844): `.crash-view` top at 217 px. Passes.
+- Item 1096 (mines grid top inside the first screen at 390 × 844): first cell top at 316 px. Passes.
+- Queue (open; three items):
+  1097. Vision: the roulette table's top is inside the first screen at 390 × 844. Check: the first roulette game button's top is at most 844 px at 390 × 844 (set 1085 measured 648 px; to be re-measured as the table's own top).
+  1098. Vision: the blackjack felt's top is inside the first screen at 390 × 844. Check: `.felt` top is at most 844 px at 390 × 844 (to be measured).
+  1099. Vision: the slots cabinet's top is inside the first screen at 390 × 844. Check: `.cabinet` (or the slots cabinet box) top is at most 844 px at 390 × 844 (to be measured; set 1078 measured its x-range only).
+- Start: queue item 1097.
