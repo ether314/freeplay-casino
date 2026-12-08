@@ -42027,3 +42027,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 785 done (2026-12-08): Vision item 2 (Keno at 667 by 844)
 - `fold-check --width 667 --height 844 --ids keno,kenoboost`: 0 folds. The 1064 px board sits above the main action at this width. No change.
 - Next: Vision item 4 (the landscape lobby filter row at 844 by 390: rows and the search's position).
+
+## Set 786 done (2026-12-08): Vision items 4 and 5
+- Item 4 (the landscape lobby at 844 by 390): the filter row fits in one row, the search sits at 264 px, the first tile at 310 px. Search is above the first tile. Passes; no change.
+- Item 5 ("Your numbers" at 561 px wide): the Close button is 46 px tall and 95 px wide, and the dialog scrolls inside itself, so Close is reachable at its end. Passes; no change.
+- All five Vision items of set 782 are closed. Next: write five new Vision items from the lane goal and start the first.
