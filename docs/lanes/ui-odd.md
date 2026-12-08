@@ -2437,3 +2437,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids progress,arcade` (foreground). Check: exit 0.
 
 - Next: item 1 of set 907.
+
+## Set 907 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids progress,arcade` exit 0: clean.
+
+## Queue for set 908 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+2. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+3. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 908.
