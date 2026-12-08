@@ -12218,7 +12218,17 @@ Queue 666 (2026-12-08; written when queue 665 closed):
 2. Vision: diamond-222's second reading the same way (the same strip, the same box). Check: a second reading, or the attempts recorded.
 3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 4e76ce24d. Check: the diff in these notes.
 
-Start: queue 666 item 1.
+Done (2026-12-08, queue 666):
+1. Parked (kind 1, four attempts). crown-224.webp: the reel strip (div.strip) at 650x460@1.85 is its only reading. Attempts on slotsboost, none drew it: 1440x900@1.5, 1280x800@1.5, 620x440@1.85, 680x480@1.85. Next session: find the strip's sizing rule in js/games/slots-boost.js or css/ (grep 'strip' and the reel's width), so the window that sets a 193 px symbol box is computed, not guessed.
+2. Parked, same reason: diamond-222.webp (same strip, same four attempts, none drew it).
+3. Carried to queue 667 item 3.
+
+Queue 667 (2026-12-08; written when queue 666 closed):
+1. Vision: the strip's sizing rule found (grep 'strip' in js/games/slots-boost.js and css/scene.css, and the reel symbol size used for the 193 px box), written here with the rule's inputs. Check: the rule and its inputs in these notes.
+2. Vision: from the rule in item 1, one window that gives a 193 device px symbol box is computed and measured. Check: a reading for crown-224 or diamond-222 at that window, or the attempt recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against f96499e9c. Check: the diff in these notes.
+
+Start: queue 667 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
