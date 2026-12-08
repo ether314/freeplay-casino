@@ -12088,7 +12088,17 @@ Queue 653 (2026-12-08; written when queue 652 closed):
 2. Vision: the probe script (scratchpad) becomes tools/playtest/lobby-widths.cjs if queue 653 item 1 uses it, so it is repeatable. Check: the file exists and prints one line per window.
 3. Vision: the THIN count is re-read after queue 653 and recorded. Check: the count line in these notes.
 
-Start: queue 653 item 1.
+Done (2026-12-08, queue 653):
+1. Parked (kind 1, two attempts; the crest-gem entry in Blocked): the Boost tile (.art-machine.art-boost, the slotsboost art: artGemRushBoost in js/lobby.js line 109) renders only after the lobby scrolls. After scrolling, its container is 345 px at 768x1024@2, 303 px at 1024x768@1.5 and 315 px at 1280x800@1; none is in the crest band's 445 to 460 px, and 320x568, 390x844 and 412x915 show no Boost tile at the lobby. Next session: sweep the window width from 500 to 1100 px in steps of 40 at the crest's dppx (2.8) and record which width gives a 445 to 460 px container.
+2. Carried to queue 654 item 2 (the probe is in the scratchpad: move it to tools/playtest/lobby-widths.cjs when used again).
+3. Carried to queue 654 item 3.
+
+Queue 654 (2026-12-08; written when queue 653 closed):
+1. Vision: the width sweep for the crest band (500 to 1100 px in steps of 40 at 2.8 dppx, the lobby scrolled, the Boost tile's container width per step) recorded in these notes. Check: a table of at least 15 widths with their container widths, and the width that gives 445 to 460 px if one exists.
+2. Vision: if item 1 finds a width, machine-draws measures the crest at that window (VIEWS=WxH@2.8 ROUTES=lobby) and the reading goes in the table. Check: a reading, or the note says no width in the sweep gives the band.
+3. Vision: the THIN count is re-read after queue 654 and recorded. Check: the count line in these notes.
+
+Start: queue 654 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
