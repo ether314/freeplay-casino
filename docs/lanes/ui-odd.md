@@ -696,3 +696,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 758.
+
+## Set 758 (2026-12-08)
+- Item 1 PASS: the selected filter's text `rgb(43, 23, 0)` on its brass gradient (`css/app.css:57`) is 5.23:1 at the darkest stop `#b98431`, and 9.37 to 14.19 at the others. Limit 4.5. The `getComputedStyle` background read first showed transparent, because the colour is a gradient; the stops were read from the `--brass` token.
+- Item 2 PASS: the unselected filter's text `rgb(255, 250, 242)` over the translucent background is 17.08:1 (background blended to rgb(27, 23, 25)). Limit 4.5. No change.
+
+## Queue for set 759 (start item 1 next)
+1. Vision: the lobby tile title (`.tile-title`, 15 px) at 390 px reaches 4.5:1 against the tile background. Read the colour and the tile background (use the tile's own background image stops, as in set 758). Record the ratio.
+2. Vision: the tile blurb (`.tile-blurb`, `var(--muted)`, 14 px) at 390 px reaches 4.5:1. Record the ratio. Change only if below 4.5, in `css/app.css` near line 224.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 759.
