@@ -43974,3 +43974,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   582. Vision: the lobby's game tiles show their art at the same height in each row at 390 (no tile in a row is taller than its neighbours). Check: tile heights in one grid row are equal within 2 px at 390.
   583. Vision: the games grid has no empty cell at the end of the last row at 390 (the tiles fill the row; or the last row is a designed partial row). Check: the last row's tile count and the column count are recorded; no gap wider than one tile.
 - Start: queue item 581 (dialog gutter at 320).
+
+## Set 943 (items 581 to 583 measured; queue refilled)
+
+- Item 581 (the "Your numbers" dialog keeps a gutter at 320): 16 px left and 16 px right. Passes.
+- Item 582 (tiles in one row have equal heights): at 390 the grid is one column, so every row holds one tile and the check is trivially true there. Measured at 1280 instead: 3 columns, 96 rows, 0 mixed rows. Passes.
+- Item 583 (no gap wider than one tile at the end of the grid): at 390 one column, no gap. At 1280, 287 tiles in 3 columns leaves the last row with 2 tiles, one empty cell, a gap of one tile. Passes.
+- Queue (open; three items):
+  584. Vision: at 1280 the tile grid's last row is not a lone tile (the lone-tile rule of sets 845 and 1100 holds for every width the grid has 3 or more columns). Check: at 1280 the last row holds at least 2 tiles, or the grid is in a width where the lone-tile rule applies.
+  585. Vision: the tile grid keeps the same tile width across rows at 1280 (no column narrower than its neighbours). Check: tile widths at 1280 are equal within 2 px.
+  586. Vision: the lobby's tile titles do not overlap the tile's ENTER cue at 1280 (no overlap of `.tile-title` and `.tile-play` boxes). Check: no overlapping box pairs in one tile.
+- Start: queue item 584 (last-row lone tile at 1280).
