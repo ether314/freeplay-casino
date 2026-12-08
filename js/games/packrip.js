@@ -359,6 +359,12 @@ export function mount(root, ctx) {
   }
 
   // ---- dialogs ----
+  function rarestLine(binder) {
+    const found = CREATURES.filter((c) => binder[c.id]);
+    if (!found.length) return 'Rarest card found: none yet.';
+    const top = found.reduce((a, c) => (c.rarity > a.rarity ? c : a));
+    return `Rarest card found: ${top.name}, ${RARITIES[top.rarity].name}.`;
+  }
   function heldText(c) { const n = readBinder()[c.id] || 0; return n === 0 ? 'none yet' : n === 1 ? '1 copy' : `${n} copies`; }
   function showCard(card) {
     const c = card.creature;
@@ -438,7 +444,7 @@ export function mount(root, ctx) {
     modal({
       title: `Binder: ${owned} of ${CREATURES.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
