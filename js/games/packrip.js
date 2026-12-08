@@ -272,6 +272,7 @@ export function mount(root, ctx) {
     writeBinder(binder);
     const face = faceCard(card, fresh ? 'is-new' : '');
     if (fresh) face.append(h('span', { class: 'pr-new', text: 'NEW' }));
+    else face.append(h('span', { class: 'pr-new pr-dupe', text: `×${binder[card.creature.id]} owned` }));
     el.querySelector('.pr-flip').append(face);
     el.classList.remove('charging');
     el.classList.add('flipped');
