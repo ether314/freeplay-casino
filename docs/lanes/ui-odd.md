@@ -2301,3 +2301,15 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390 --control` (the control run must pass: its deliberate broken value is reported). Check: exit 0.
 
 - Next: item 1 of set 896.
+
+## Set 896 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 320 --ids lobby,progress,arcade,envy` exit 0: clean (4 screens and the lobby).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390 --control` exit 0: the positive control reports the deliberately long value, so the check is detecting overflow.
+
+## Queue for set 897 (start item 1 next)
+1. Vision: `node tools/ui/title-check.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids gem3d,slotsboost,envy,wrath` (foreground). Check: exit 0.
+
+- Next: item 1 of set 897.
