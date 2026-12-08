@@ -143,10 +143,10 @@ server.listen(0, '127.0.0.1', async () => {
     const haveShown = await page.locator('.pr-bind.have:not([hidden])').count();
     check(haveShown === 0 && missShown === 81 - Number((/(\d+) of 81/.exec(bt) || [])[1]), 'Missing only hides every found card: ' + missShown + ' shown');
     await page.getByRole('button', { name: 'Missing only' }).click();
-    await page.getByRole('button', { name: 'Most pulled first' }).click();
+    await page.getByRole('button', { name: 'Most pulled', exact: true }).click();
     const sortOk = await page.evaluate(() => { const cs = [...document.querySelectorAll('.pr-bind')]; const n = (c) => Number((c.querySelector('i') || {}).textContent?.slice(1)) || (c.classList.contains('have') ? 1 : 0); const first = cs.find((c) => c.style.order === '0'); return !!first && cs.every((c) => n(first) >= n(c)); });
-    check(sortOk, 'Most pulled first puts a most-pulled card first');
-    await page.getByRole('button', { name: 'Most pulled first' }).click();
+    check(sortOk, 'Most pulled puts a most-pulled card first');
+    await page.getByRole('button', { name: 'Most pulled', exact: true }).click();
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 

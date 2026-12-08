@@ -450,7 +450,7 @@ export function mount(root, ctx) {
       missingOnly = !missingOnly; missBtn.classList.toggle('on', missingOnly); missBtn.setAttribute('aria-pressed', missingOnly ? 'true' : 'false'); applyFilter();
     } });
     let byPulls = false;
-    const sortBtn = h('button', { class: 'pr-filter pr-sort', 'aria-pressed': 'false', text: 'Most pulled first', onclick: () => {
+    const sortBtn = h('button', { class: 'pr-filter pr-sort', 'aria-pressed': 'false', text: 'Most pulled', onclick: () => {
       byPulls = !byPulls; sortBtn.classList.toggle('on', byPulls); sortBtn.setAttribute('aria-pressed', byPulls ? 'true' : 'false');
       const order = CREATURES.map((c, n) => n).sort((x, y) => (binder[CREATURES[y].id] || 0) - (binder[CREATURES[x].id] || 0) || x - y);
       cells.forEach((cell, n) => { cell.style.order = byPulls ? String(order.indexOf(n)) : ''; });
