@@ -41953,3 +41953,20 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 775 done (2026-12-08): Vision item 3 (the bet-line label at 375 and 390) and item 4 check
 - `audit.cjs --ids dice,baccarat --widths 375,390`: clean. The bet-line label rule of set 724 still holds.
 - Vision item 4 (the game header subtitle at 320 px): checked with the return-text tool on a sample (see the output line in the set's log); header height unchanged by set 773 except the 2 px margin.
+
+## Set 776 (2026-12-08): five new Vision items (the list was empty)
+  1. The 320 px lobby filter row (3 rows, 158 px): measure the filter row's font and pill padding; check `audit.cjs --ids lobby --widths 320` clean with the row at two lines or fewer.
+  2. Keno's count row at 320 px (the "kn-count" line, 30 px): check that the count text does not wrap (`text-widows.cjs --ids keno,kenoboost`, 0 one-word last lines).
+  3. The landscape hero strip (set 755): the coin's vertical centre against the topbar. Check: `landscape-check --ids lobby` shows the first tile top unchanged (310 px at 844 by 390).
+  4. The game header at 667 by 375 (the "back" tap target, 44 px): check `tap-size.cjs --width 667 --ids dice,twobag` reports 0 below 44 px for the back link only.
+  5. The boost badge on the lobby tile at 390 px: check `audit.cjs --ids lobby --widths 390` clean and the "BOOSTED" badge does not overlap the tile title (measured by bounding boxes).
+- Start with item 4 (a tap-target check; cheap to run).
+
+## Set 776 done (2026-12-08): tap targets at 667 wide (Vision item 4, tap-size check found more)
+- `tap-size.cjs --width 667` (height 844) on Dice and Two From the Bag: 8 targets under 44 px. Two causes:
+  (a) the "Lobby" back link was 24 px tall at 561 to 700 px wide (the header's own height): padded to 44 px with negative vertical margins, so the header keeps its height (UI-set-776-2).
+  (b) game buttons were 42 px tall and 40 px wide in that band: 44 px minimum height and width (UI-set-776-3).
+  Re-check: 0 targets under 44 px at 667 by 844 (dice, twobag). The 380 px landscape rule (set 752 zoom 0.7) shrank the back link to 24 px at 667 by 375; its own zoom of 1.4 (UI-set-776-1) brings it to 34 px tall there.
+- Folds at 667 by 844 (dice, twobag, slots, baccarat): slots' SPIN at 925 px is unchanged from the baseline (pre-existing, 81 px below the fold); recorded, not changed.
+- Audit at 390 and 768 (dice, twobag, slots): clean.
+- Vision items 1 to 5 of set 776 remain; item 4 was this set.

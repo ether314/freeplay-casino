@@ -1,3 +1,7 @@
+## UI lane: the Lobby link and the game buttons are 44 px tall on a 667 px wide screen
+
+- On a screen 561 to 700 px wide, the "Lobby" link was 24 px tall and the game buttons 42 px tall, under the 44 px tap size. Both are now 44 px (the link keeps its header height). Phone widths are unchanged.
+
 ## UI lane: Vault Rush and Vault Rush Boost show their SPIN button on a 1280 by 720 window
 
 - The SPIN button was 246 to 262 px below the bottom of a 720 px tall window. The stage is now zoomed to 0.65 in windows 760 px high or less (the button is 48 px tall, as before). Taller windows are unchanged.
