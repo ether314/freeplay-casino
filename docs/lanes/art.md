@@ -11717,3 +11717,16 @@ Queue 620 (2026-12-08; written when queue 619 closed):
 3. Vision: measure `crown-288` in the lobby at the band that draws it (about 2.15 to 2.19 density, `js/lobby.js` line 48), into a listed report dated after the copy's commit (8c4adcd04). Check: a lobby reading at 42 dB or better for `crown-288.webp` in the table.
 
 Start: queue 620 item 1.
+
+## Queue 620 results (2026-12-08)
+
+1 RESULT (DONE, NO CHANGE): `diamond-288.webp` lossless candidate re-measured at 1920 by 1080 at 1.9x: 41.7 dB at 30,060 bytes (verdict NO, under 42). The lossy candidates stay under 42 too (q98 40.8, q95 40.5). The diamond copy stays at 41.5 dB, NEAR THE BAR.
+2 RESULT (DONE, PASS): `alt-copy-test.py` retries a view up to three times when a run ends without drawing the copy. Check: the diamond q98 run printed "not drawn" in queue 619 and gave 40.8 dB on the retry.
+3 RESULT (OPEN, NOT DRAWN): `crown-288.webp` is not drawn in the lobby at 1280 by 800 at 2.15x or 1440 by 900 at 2.17x (30 readings, none for the crown). The lobby's centre copies follow the ratio ranges in `js/lobby.js` line 48 (for `crown/c`: 2.1508 to 2.1595 for crown-288), which are ratios of the drawn box, not plain densities, so the viewport that draws it is not yet known. Next: queue 621 item 1.
+
+Queue 621 (2026-12-08; written when queue 620 closed):
+1. Vision: work out the lobby viewport that draws `crown-288.webp` from the ratio range in `js/lobby.js` line 48 (the centre tile's drawn box over its copy), and measure it. Check: a line in a listed report, dated after commit 8c4adcd04, naming the copy at 42 dB or better, or a note that the lobby draws it at no viewport measured.
+2. Vision: the diamond-288 copy's other views (the lobby, if it draws it at a viewport in the `js/lobby.js` diamond ranges). Check: a reading here; the copy stays unless a lossless candidate reads 42 dB or better there and within 2 KB.
+3. Vision: `copies-list.py` names the copies whose only reading is at a view the lobby or a game draws by ratio rather than density, so a gap like crown-288's is visible in the table. Check: the summary names crown-288 and diamond-288 under a "ratio-drawn" note.
+
+Start: queue 621 item 1.
