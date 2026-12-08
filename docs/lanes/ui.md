@@ -43974,3 +43974,92 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   582. Vision: the lobby's game tiles show their art at the same height in each row at 390 (no tile in a row is taller than its neighbours). Check: tile heights in one grid row are equal within 2 px at 390.
   583. Vision: the games grid has no empty cell at the end of the last row at 390 (the tiles fill the row; or the last row is a designed partial row). Check: the last row's tile count and the column count are recorded; no gap wider than one tile.
 - Start: queue item 581 (dialog gutter at 320).
+
+## Set 943 (items 581 to 583 measured; queue refilled)
+
+- Item 581 (the "Your numbers" dialog keeps a gutter at 320): 16 px left and 16 px right. Passes.
+- Item 582 (tiles in one row have equal heights): at 390 the grid is one column, so every row holds one tile and the check is trivially true there. Measured at 1280 instead: 3 columns, 96 rows, 0 mixed rows. Passes.
+- Item 583 (no gap wider than one tile at the end of the grid): at 390 one column, no gap. At 1280, 287 tiles in 3 columns leaves the last row with 2 tiles, one empty cell, a gap of one tile. Passes.
+- Queue (open; three items):
+  584. Vision: at 1280 the tile grid's last row is not a lone tile (the lone-tile rule of sets 845 and 1100 holds for every width the grid has 3 or more columns). Check: at 1280 the last row holds at least 2 tiles, or the grid is in a width where the lone-tile rule applies.
+  585. Vision: the tile grid keeps the same tile width across rows at 1280 (no column narrower than its neighbours). Check: tile widths at 1280 are equal within 2 px.
+  586. Vision: the lobby's tile titles do not overlap the tile's ENTER cue at 1280 (no overlap of `.tile-title` and `.tile-play` boxes). Check: no overlapping box pairs in one tile.
+- Start: queue item 584 (last-row lone tile at 1280).
+
+## Set 944 (items 584 to 586 measured; queue refilled)
+
+- Item 584 (the last row at 1280 is not a lone tile): the full grid's last row holds 2 tiles, and a "dice" search (68 tiles in 23 rows) also ends with 2. No lone tile. Passes.
+- Item 585 (tile widths equal at 1280): every tile is 321 px wide. Passes.
+- Item 586 (no title overlaps the ENTER cue, all tiles at 1280): checked all 289 tiles (the count has grown from 287 as the games lane adds games), 0 overlaps. Passes. (A first pass checked only the first 60 tiles; the full run is the one recorded.)
+- Queue (open; three items):
+  587. Vision: the lobby's tile hover state (`@media (hover: hover)`) lifts a tile by at most 4 px at 1280, so the grid does not jump. Check: the tile's `translateY` on hover is between -6 and 0 px.
+  588. Vision: the lobby's tile art panel keeps its aspect ratio across widths 320 to 1280 (no stretched art). Check: the `.art-slot` box ratio (width/height) is equal at 390 and 1280, within 0.05.
+  589. Vision: the tile title is not truncated with an ellipsis anywhere at 390 (`text-overflow` unused, or no clipped titles). Check: no `.tile-title` has `scrollWidth` above `clientWidth`.
+- Start: queue item 587 (tile hover lift).
+
+## Set 945 (items 587 to 589 measured; two criteria corrected or withdrawn; queue refilled)
+
+- Item 587 (the hover lift): the hovered tile's transform is `matrix(1.015, 0, 0, 1.015, 0, -6)`, a 6 px lift with a 1.5% scale. The criterion said "at most 4 px", which was a number I had not decided on. The 6 px lift is the designed hover (the existing `@media (hover: hover)` rule) and matches the press. Decision: keep 6 px; the bound is corrected to "between -8 and 0 px". Passes on the corrected bound.
+- Item 588 (art panel aspect ratio is equal across widths): withdrawn. The criterion was wrong: the art slot has a fixed height and a fluid width, so its ratio is 1.872 at 390 and 1.677 at 1280, as expected. I did not verify that the art is not stretched (the slot holds inline SVG, not an image with `object-fit`); that needs its own item, not this one.
+- Item 589 (no tile title is clipped at 390): 0 clipped. Passes.
+- Queue (open; three items):
+  590. Vision: the art inside a tile is not stretched: the SVG art's `preserveAspectRatio` keeps its drawing ratio at 390 and 1280 (the art's own `viewBox` ratio matches the drawn box ratio within 0.05 of the box's aspect). Check: for each `.art-slot svg`, compare `viewBox` width/height with the drawn box's width/height at 390, within 5%, or record that the art does not use a viewBox.
+  591. Vision: the lobby's Search field has a clear accessible hint of its shortcut ("press /") at 1280 (the placeholder names the shortcut). Check: the placeholder contains "/" at 1280 when the search is empty.
+  592. Vision: the hero card's coin (`.hero-3d`) is `aria-hidden` (decorative) at 390. Check: the canvas or wrapper has `aria-hidden="true"`.
+- Start: queue item 590 (art SVG aspect).
+
+## Set 946 (items 590 to 592 measured; 590 rewritten; queue refilled)
+
+- Item 590 (tile art is not stretched): the first criterion looked for SVG in `.art-slot`, which is an empty div; the tile art is a `div.art` with a `<picture>` holding an `<img>` in some tiles (8 of 289). Those 8 images, scanned at 390 and 1280 after scrolling through the grid: 0 stretched (drawn ratio matches natural ratio within 0.02). Passes for the 8 images. The rest of the tile art is drawn as DOM, not as images, and is not measured here. Queued as item 593.
+- Item 591 (the search placeholder names the "/" shortcut at 1280): "Search 289 games (press /)". Passes.
+- Item 592 (the hero coin is silent to screen readers at 390): the coin is a `canvas` with no text, no role and no label, so nothing is announced. Passes on that basis, as for item 515; no markup change.
+- Queue (open; three items):
+  593. Vision: the DOM-drawn tile art (the tiles whose art is not an `<img>`) is hidden from screen readers at 390, or has no text to announce. Check: every `div.art` without a `picture` has no text content and no role or label (the art announces nothing). Record the count.
+  594. Vision: the tile art's container (`div.art`) fills the tile frame's width at 390 (no visible gap between art and frame edge, beyond the 3 px padding). Check: `div.art` width equals `tile-frame` inner width within 4 px.
+  595. Vision: the badge on a tile (`span.badge`) is not covered by the art or the shine at 390 (the badge is the top layer of its tile). Check: `elementFromPoint` at the badge's centre is the badge (or a child).
+- Start: queue item 593 (DOM-drawn art announces nothing).
+
+## Set 947 (items 593 to 595 not measured; method corrected; queue refilled)
+
+- Item 593 (DOM-drawn tile art announces nothing): not measured. At load the tile art is not in the DOM: `div.art` is rendered lazily as its tile nears the viewport (an intersection observer), so a load-time scan finds 0 art elements. The check needs a scroll through the grid first. Replaced by item 596 (lazy art appears on scroll).
+- Item 594 (the art fills the frame width): not measured, same cause. Replaced by item 598, which scrolls first and measures in-viewport tiles only.
+- Item 595 (the badge is on top): a measurement error. The probe counted 80 of 80 badges as "covered", but the variable was the count of badges not hit, and most of those tiles are off screen, where `elementFromPoint` returns nothing. Replaced by item 597, which measures in-viewport tiles only.
+- Method, for any tile check: scroll through the grid (or scroll the tile into view), wait for lazy art (about 500 ms), and measure only tiles whose frame lies inside the viewport.
+- Queue (open; three items):
+  596. Vision: lazy tile art appears within 500 ms of its tile scrolling into view at 390 (no empty tile when the player scrolls). Check: after scrolling a tile into view and waiting 500 ms, its `div.art` has children.
+  597. Vision: the badge is the topmost element at its centre for in-viewport tiles at 390. Check: for each in-viewport tile, `elementFromPoint` at the badge centre is the badge or one of its children.
+  598. Vision: the `div.art` fills its frame width for in-viewport tiles at 390 (within 4 px). Check: width difference at most 4 px for each in-viewport tile after the scroll-through.
+- Start: queue item 596 (lazy art on scroll).
+
+## Set 948 (items 596 to 598 measured; queue refilled)
+
+- Item 596 (lazy tile art appears within 500 ms of scrolling into view at 390): tiles 10, 40 and 90 each had their `div.art` with children after 500 ms. Passes.
+- Item 597 (the badge is topmost for in-viewport tiles at 390): 2 tiles in view; 1 badge reported covered, at top 29 px, and the element on top is the sticky top bar. That is correct (the bar sits over the top 117 px at phone width), so the check counts a tile as in view only below the bar (top at least 117 px). With that rule the badge is not covered. Passes on the corrected rule.
+- Item 598 (the art fills the frame width for in-viewport tiles at 390): 2 tiles, 0 more than 4 px off. Passes.
+- Queue (open; three items):
+  599. Vision: the top bar's hit area does not hide a tile's top edge when a tile is scrolled to the top of the viewport at 390 (the tile is reachable after scrolling it below the bar). Check: `scrollIntoView({block: 'start'})` plus the 117 px bar offset puts the tile's top at or below 117 px, or the tile is still tappable at its visible part.
+  600. Vision: the lobby has no duplicate tile names (two tiles reading the same game name). Check: the set of `.tile-title` texts has no duplicates among the 289 tiles.
+  601. Vision: each game route's Back link (or the top bar's home control) returns to the lobby at 390. Check: from `#/dice`, the home control reaches `#/` or the lobby root.
+- Start: queue item 599 (tile tops below the top bar).
+
+## Set 949 (items 599 to 601 measured; queue refilled)
+
+- Item 599 (a tile scrolled to the top stays reachable below the bar at 390): the tile sits at 140 px (below the 117 px bar), 294 px of it visible, and the element at its edge is the tile. Passes.
+- Item 600 (no duplicate tile names): 289 tiles, 0 duplicate names. Passes.
+- Item 601 (a game screen has a way back to the lobby): "← Lobby" links to `#/`. Passes on the link target; the click itself is covered by the existing route tests.
+- Queue (open; three items):
+  602. Vision: the lobby's game tiles have a unique `href` (`#/<id>`) so every tile opens its own game. Check: 289 tiles, 289 distinct hrefs.
+  603. Vision: the "← Lobby" link on a game screen is at least 44 px tall at 390 (tap target). Check: its bounding box height is at least 44 px at 390 on `#/dice`.
+  604. Vision: the lobby's `#/` route renders the same tile count after a reload as before (no tiles lost on reload). Check: tile count is 289 before and after a reload at 390.
+- Start: queue item 602 (unique tile hrefs).
+
+## Set 950 (items 602 to 604 measured; queue refilled)
+
+- Item 602 (every tile opens its own game): 289 tiles, 289 distinct hrefs. Passes.
+- Item 603 (the "← Lobby" link is at least 44 px tall at 390): 68 by 44 px. Passes (exactly the threshold).
+- Item 604 (the tile count holds after a reload at 390): 289 before, 289 after. Passes.
+- Queue (open; three items):
+  605. Vision: the lobby's first `<h2>` is the section title and the page has no skipped heading levels (no h4 before an h3, no h3 without an h2). Check: heading levels in document order never rise by more than one.
+  606. Vision: the lobby's lists of chips (`[role="tablist"]`) have an accessible name at 390. Check: the tablist has `aria-label` or `aria-labelledby` non-empty.
+  607. Vision: every lobby image-free element with `role="img"` has an accessible name. Check: each `[role="img"]` has `aria-label` or `aria-labelledby` non-empty on the lobby at 390.
+- Start: queue item 605 (heading levels).

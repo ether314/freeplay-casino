@@ -12399,3 +12399,44 @@ Start: queue 678 item 1.
 3. Vision: the phone-band rules at 320 by 568 at 2x (the first narrow window) are read once for each copy in the band, as a one-line table in these notes (copy, box, dB). Check: the table has a line per band copy.
 
 Start: queue 679 item 1.
+
+## Queue 679 results (2026-12-08)
+
+1 RESULT (2026-12-08, PARKED under Blocked as one attempt at four views; no copy changed). `crown-154.webp` is drawn only at 1200 by 780 at 1.3x (its first reading, 43.4 dB). At 390 by 844 at 1.25x, 1280 by 800 at 1x, 1440 by 900 at 1.5x and 1366 by 768 at 1.19x (slotsboost), `machine-draws` lists no crown-154 line: the copy is not drawn there, so no second box exists in the sweep. Would unblock: a view where the reel strip draws the 154 copy (a `sizes` or band rule in css/scene.css or js/games/slots.js, the crown's srcset), measured first. Not a person's choice.
+2 RESULT (2026-12-08, NO CHANGE; one of the two views invalid). `spin-gem-384.webp`, master `spin-gem.png`: at 390 by 844 at 1.25x, a lossless 423 by 82 cut reads 53.9 dB at 33,074 bytes (+16,884 over the current file), so the bytes fail. The 540 by 640 at 1.3x reading (39.7 dB) is NOT a valid verdict: I sized the candidate to the 390 box and did not measure the 540 box first, so it is withdrawn. The copy stays (NEAR, 42.0 dB at 423 by 82).
+
+## Queue 680 (2026-12-08; written when queue 679 closed)
+
+1. Vision: `spin-gem-384.webp` at the 540 by 640 at 1.3x box: measure the box first (`ROUTES=slots VIEWS=540x640@1.3 REPORT=<scratchpad file> node tools/playtest/machine-draws.cjs`, grep `spin-gem-384`), then run the lossless candidate at THAT size (`alt-copy-test.py spin-gem-384.webp spin-gem.png slots 540x640@1.3 --size WxH --quality lossless`). Check: the box and the verdict line in these notes.
+2. Vision: the phone-band table at 320 by 568 at 2x (queue 679 item 3, carried from queue 678): one line per band copy (copy, drawn box, dB) from one `machine-draws.cjs` run at 320 by 568 at 2x on slots and slotsboost. Check: a line per band copy in these notes.
+3. Vision: the crown's reel srcset in js/games/slots.js lines 283 to 285: the 154 copy is the only one at the desktop reel box that the 1200 by 780 at 1.3x view draws; list which view draws it and whether a second box exists at 1280 by 800 at 1.25x and 1.5x (a single `machine-draws` run). Check: the list in these notes.
+
+Start: queue 680 item 1.
+
+## Queue 680 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, NO CHANGE). The box, measured first: `spin-gem-384.webp` is drawn at 574 by 86 device px at 540 by 640 at 1.3x (slots), and reads 41.0 dB there (NEAR). Lossless at 574 by 86: 67.7 dB at 47,168 bytes (+30,978 over the current file). q98: 38.8 dB at 17,132 bytes (UNDER). q95: 38.6 dB at 13,152 bytes (UNDER). Only lossless holds 42 dB, and it is over the budget, so the copy stays. (The earlier 390-view figure, 423 by 82, is a different box and does not carry to this view.)
+2 RESULT (2026-12-08, DONE, measurement; slots and slotsboost at 320 by 568 at 2x): `stage-gem-portrait.webp` (the base cover copy) 41.4 dB at 887 by 1365 and 41.4 at 884 by 1361 (NEAR, new to these notes: the copy is drawn at this phone size and is under 42); `logo-gem-rush-320.webp` 43.1 dB at 291 by 73; `logo-gem-rush-boost-320.webp` 42.5 dB at 291 by 73; `reel-velvet.webp` 43.9 dB at 438 by 438; `lightbar-640.webp` 44.8 dB at 437 by 18. Every line at or above 39 dB (one copy under in the run's exit is not in this list).
+3 RESULT (2026-12-08, DONE, answered from the sweep): the crown-154 copy is drawn at 1200 by 780 at 1.3x only, of the views swept in queues 675 and 679 (390 by 844 at 1.25x, 1280 by 800 at 1x, 1440 by 900 at 1.5x, 1366 by 768 at 1.19x: none). It is the reel strip's srcset entry for that box; no other view needs it.
+
+## Queue 681 (2026-12-08; written when queue 680 closed)
+
+1. Vision: `stage-gem-portrait.webp` (NEAR, 41.4 dB at 887 by 1365 at 320 by 568 at 2x, slots): a lossless or q98 cut at its box (`alt-copy-test.py stage-gem-portrait.webp stage-gem-portrait.png slots 320x568@2 --size 887x1365 --quality lossless`, then q98), adopted only at 42 dB or better at every view it draws and within 2,048 bytes of the current file. Check: the verdict lines in these notes.
+2. Vision: the logo 320 copies (`logo-gem-rush-320.webp` 43.1 dB, `logo-gem-rush-boost-320.webp` 42.5 dB, both at 291 by 73 at 320 by 568 at 2x) have a second box in the phone band (360 by 640 at 1.25x) read once each. Check: a second row in the table for each, or "not drawn" with the sweep.
+3. Vision: queue 679 item 1's crown-154 is closed as drawn at one box (queue 680 item 3); the next THIN name in the table (after `crown-154.webp` leaves the line, if it does) gets its second real reading. Check: the THIN line's next name shows a second reading at a different box.
+
+Start: queue 681 item 1.
+
+## Queue 681 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, NO CHANGE). `stage-gem-portrait.webp` at its 887 by 1365 box (320 by 568 at 2x): lossless 1,156,772 bytes at 51.3 dB (+1,073,884 over the current file); q98 222,922 bytes at 42.9 dB (+140,034). Both pass the dB and fail the budget, so the copy stays (NEAR, 41.4 dB).
+2 RESULT (2026-12-08, DONE, measurement): `logo-gem-rush-320.webp` and `logo-gem-rush-boost-320.webp` are not drawn at 360 by 640 at 1.25x (slots and slotsboost; the sweep prints no line for either). Their one reading stays the 320 by 568 at 2x row (43.1 and 42.5 dB). Nothing to add.
+3 RESULT (2026-12-08, DONE, gate ok): the next THIN name after crown-154 was `spin-gem-boost-384.webp`. A second real reading, at its phone box: 376 by 82 device px at 390 by 844 at 1.25x (slotsboost), 41.9 dB NEAR. Report `q681-boost384.txt`, listed and dated. The row shows two readings; its lowest is still 40.7 dB UNDER (574 by 86 at 540 by 640 at 1.3x). The copy stays (queue 678 item 2: lossless holds at both boxes but is over budget; lossy under). The table: 196 copies from 35 reports, gate exits 0, 16 NEAR and 5 UNDER.
+
+## Queue 682 (2026-12-08; written when queue 681 closed)
+
+1. Vision: the NEAR list (16 copies in the summary line) gets one line in these notes each: the copy, its lowest reading and box, and the bytes its nearest passing candidate would add (from the queue results above, or "untested"). No measurement. Check: 16 lines in these notes.
+2. Vision: `spin-gem-384.webp` gets its second real reading at its phone box (423 by 82 at 390 by 844 at 1.25x, slots): `ROUTES=slots VIEWS=390x844@1.25 REPORT=docs/lanes/reports/q682-spin384.txt node tools/playtest/machine-draws.cjs`, then list it in art-reports.txt and art-report-dates.txt, regenerate and run the gate. Check: the row shows two readings at different boxes and the gate exits 0.
+3. Vision: `spin-gem-boost-384.webp` (UNDER 40.7 at 574 by 86) has one candidate not yet tried: a q99 lossy cut at 574 by 86 (between q98 at 38.8 for the sister copy and lossless at 67.7). Test with `alt-copy-test.py spin-gem-boost-384.webp spin-gem-boost.png slotsboost 540x640@1.3 --size 574x86 --quality 99`. Adopt only at 42 dB or better and 2,048 bytes or less over the current file. Check: the verdict line in these notes.
+
+Start: queue 682 item 1.
