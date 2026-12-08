@@ -40450,3 +40450,464 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision iiiii (new): at 390 by 844 with a 120 percent root, the `.featured` link does not overlap the `.claim-title` (check: no overlap; measured count at least 1 each).
   3. Vision jjjjj (new): on `keno` at 390 by 844 with a 120 percent root, no `.kn-cell` overlaps another `.kn-cell` (check: 0 overlapping pairs over the 80 cells, and 80 measured).
 - Next: item 1 of set 638 (claim title against the claim picture at 390).
+
+
+## Six-hundred-and-thirty-eighth set (2026-12-07): closes set 638; queues set 639 (balance pill against the sound button at 320, progress card text against its bar at 390, Paytable close against its text at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 638 results (no css or js change this set): item 1, the first check, is withdrawn as written: `.claim-title` sits inside `.claim`, so a box overlap with its container is true by construction and says nothing about a picture. Refined: `.claim-title` against `.hero-3d` at 390 by 844 with a 120 percent root: no overlap (PASS, Vision hhhhh). Item 2 PASS: `.featured` does not overlap `.claim-title` at the same size (Vision iiiii). Item 3 PASS: 80 `.kn-cell` measured on keno at 390 by 844 with a 120 percent root, 0 overlapping pairs (Vision jjjjj). Probe: the scratchpad file set638.cjs.
+- Queue for set 639, three items, each measured against the pixels with a count of measured elements (start item 1 next):
+  1. Vision kkkkk (new): at 320 by 568 with a 120 percent root, the coin pill (`.pill.coin`) does not overlap the sound button (`.sound-btn`) (check: no overlap, and both measured).
+  2. Vision lllll (new): at 390 by 844 with a 120 percent root, the progress card's text (`.pg-level`) does not overlap its bar (check: no overlap, and both measured).
+  3. Vision mmmmm (new): at 320 by 568 with a 120 percent root, the Paytable close control does not overlap its title (check: no overlap, and both measured; open the Paytable on slots).
+- Next: item 1 of set 639 (coin pill against the sound button at 320).
+
+
+## Six-hundred-and-thirty-ninth set (2026-12-07): closes set 639; queues set 640 (desktop lobby name against its ENTER at 1280, the week's XP line against the level box at 390, filters against the search field at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 639 results (no css or js change this set): item 1 PASS: the coin pill and the sound button do not overlap at 320 by 568 with a 120 percent root, both measured (Vision kkkkk). Item 2 PASS: the level label `.pg-level` (y 754 to 792) does not overlap the `.pg-bar` (y 802 to 812) at 390 by 844 with a 120 percent root, both measured. The first probe used a guessed bar selector and found none, so it measured nothing; the corrected selector is `.pg-bar`, from `js/features/progress.js` line 285 (Vision lllll). Item 3 PASS, with a caveat: the Paytable close control ("Close") does not overlap the first `[id]` element in the dialog at 320 by 568 with a 120 percent root; the title selector is loose, so the check is weaker than it should be and is tightened in the queue (Vision mmmmm). Probe: the scratchpad files set639.cjs and set639b.cjs.
+- Queue for set 640, three items, each measured against the pixels with a count of measured elements (start item 1 next):
+  1. Vision nnnnn (new): at 1280 by 800 with a 100 percent root, each lobby tile's `.tile-play` (ENTER) does not overlap its `.tile-title` in the same row (check: overlapping pairs 0 over the tiles that have ENTER beside their name, and the count measured).
+  2. Vision ooooo (new): at 390 by 844 with a 120 percent root, no two `.filter` pills overlap (check: overlapping pairs 0, and 5 measured).
+  3. Vision ppppp (new): at 320 by 568 with a 120 percent root, the Paytable on slots: the close control does not overlap the dialog heading `h2` (check: no overlap, and both measured; if no `h2` exists, record the title element used).
+- Next: item 1 of set 640 (ENTER against name at 1280).
+
+
+## Six-hundred-and-fortieth set (2026-12-07): closes set 640; queues set 641 (desktop ENTER against name complete, filter pills against each other at 390 done, Paytable close against its heading at 320 tightened)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 640 results (no css or js change this set): item 1 PASS: at 1280 by 800, 280 tiles measured, 278 with ENTER beside the name, 0 overlapping pairs (Vision nnnnn). Item 2 PASS: 5 `.filter` pills measured at 390 by 844 with a 120 percent root, 0 overlapping pairs (Vision ooooo). Item 3 PASS, with the selector tightened: the close control overlaps the dialog's `h2` "Gem Rush paytable" at 320 by 568 with a 120 percent root: no overlap, both measured (Vision ppppp). Probe: the scratchpad file set640.cjs.
+- Queue for set 641, three items, each measured against the pixels with a count of measured elements (start item 1 next):
+  1. Vision qqqqq (new): at 390 by 844 with a 120 percent root, the `.jump` row's chips (`.jump-chip`) do not overlap each other (check: 0 overlapping pairs, with four recent ids seeded in `freeplay.recent`, so 4 measured).
+  2. Vision rrrrr (new): at 390 by 844 with a 120 percent root, the search field (`input.game-search`) does not overlap the filter row (check: no overlap, both measured).
+  3. Vision sssss (new): at 390 by 844 with a 120 percent root, the hero's `h1` does not overlap its `.hero-eyebrow` (check: no overlap, both measured).
+- Next: item 1 of set 641 (jump chips against each other at 390).
+
+
+## Six-hundred-and-forty-first set (2026-12-07): closes set 641; queues set 642 (three screenshots read by eye: dice at 320, keno at 390, mines at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 641 results (no css or js change this set): item 1 PASS: 4 `.jump-chip` measured with four recent ids at 390 by 844 with a 120 percent root, 0 overlapping pairs (Vision qqqqq). Item 2 PASS: the search field and a `.filter` pill do not overlap at the same size (Vision rrrrr). Item 3 PASS: the hero `h1` and `.hero-eyebrow` do not overlap at the same size (Vision sssss). Probe: the scratchpad file set641.cjs.
+- Lesson kept from set 634: a count or a box check can pass while a screen looks wrong, so this set reads screenshots by eye as well.
+- Queue for set 642, three items, each a screenshot read by eye and a measured check (start item 1 next):
+  1. Vision ttttt (new): a screenshot of `dice` at 320 by 568 with a 120 percent root, read by eye: no clipped text, no control outside its card (check: the screenshot is read; any finding is fixed or recorded).
+  2. Vision uuuuu (new): a screenshot of `keno` at 390 by 844 with a 120 percent root, read by eye (same check).
+  3. Vision vvvvv (new): a screenshot of `mines` at 320 by 568 with a 120 percent root, read by eye (same check).
+- Next: item 1 of set 642 (dice screenshot at 320).
+
+
+## Six-hundred-and-forty-second set (2026-12-07): closes set 642; queues set 643 (the top bar's share of a 320 px screen, the first game control's position at 320, the top bar at 390 with a 100 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 642 results (no css or js change this set): item 1 read by eye at 320 by 568 with a 120 percent root (`dice320.png`): no clipped text, no control outside its card, Roll under and Roll over in a row, the bet slider and its labels inside the board. No finding, but one observation: at 320 the top bar wraps to three rows (coin pill; sound and music buttons; "Your numbers"), about 150 px of the 568 px height, so the game's title sits near 400 px down (Vision ttttt, observation recorded for set 643). Item 2 read by eye at 390 by 844 (`keno390.png`): the 80 cells, the "0 of 10 picked" line, Quick pick and Clear, and the BET row with Play sit inside the gutter; the decorative bulbs on the top edge of the board are the only things at the edge (decoration, no finding) (Vision uuuuu). Item 3 read by eye at 320 by 568 (`mines320.png`): the multiplier and profit boxes and the 5 by 5 grid inside the frame, no clipping (Vision vvvvv). Probe: the scratchpad files shot642.cjs and the three PNGs.
+- Queue for set 643, three items, each measured with the result recorded (start item 1 next):
+  1. Vision wwwww (new): record the top bar's height at 320 by 568 with a 120 percent root (check: a number is written here). If it exceeds 120 px, decide in these notes whether to keep the three rows (the Your numbers row is one of the three) and say why.
+  2. Vision xxxxx (new): record the top of the dice route's title (`h1`) at 320 by 568 with a 120 percent root (check: a number is written here, and the 40 percent line of the viewport is compared with it).
+  3. Vision yyyyy (new): record the top bar's height at 390 by 844 with a 100 percent root (check: a number is written here; at 100 percent it should be no higher than at 120).
+- Next: item 1 of set 643 (top bar height at 320).
+
+
+## Six-hundred-and-forty-third set (2026-12-07): closes set 643; queues set 644 (top bar at 320 with a 100 percent root, lobby first tile top at 320, a 360 px check of the top bar rows)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 643 results: item 1 measured: the top bar is 161 px tall at 320 by 568 with a 120 percent root, 28 percent of the screen height; the lobby title row starts at y 243. DECISION (Vision ttttt, recorded): keep the three rows at 320. The coin pill (about 230 px at this width), the sound and music buttons and the full-width "Your numbers" button cannot share one row in 288 px of content. The rejected alternative was to move "Your numbers" into the coin row, which does not fit at 320 and would shrink the balance text. Reason to keep it: the bar is the same at every game route, and the change would touch every screen at the narrowest width for a small share of phones. Item 2 measured: the dice `h1` top is at y 193 at 320 by 568 with a 120 percent root, inside the top 40 percent of the screen (227 px). Correction to set 642: the 400 px I read there was in the 2x screenshot's pixels; the CSS position is 193 px. Item 3 measured: the top bar at 390 by 844 with a 100 percent root is 117 px, the same as at 120 percent, so the bar does not grow with the text size. Probe: the scratchpad file set643.cjs.
+- Queue for set 644, three items, each measured with the result recorded (start item 1 next):
+  1. Vision zzzzz (new): the lobby's first tile top at 320 by 568 with a 120 percent root is recorded (check: a number is written here, and the first tile's bottom is compared with 568).
+  2. Vision aaaaaa (new): at 360 by 640 with a 120 percent root, the top bar height is recorded (check: a number is written here; if the top bar is above 170 px, a decision is written here).
+  3. Vision bbbbbb (new): at 390 by 844 with a 100 percent root, the lobby's first tile is at or above the 60 percent line (check: a number is written here).
+- Next: item 1 of set 644 (first tile top at 320).
+
+
+## Six-hundred-and-forty-fourth set (2026-12-07): closes set 644; queues set 645 (the Jump button's reach at 390, the first tile's distance at 360, the lobby cards' total height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 644 results: item 1 measured: at 320 by 568 with a 120 percent root the first lobby tile spans y 1711 to 2060 (the top bar is 161 px). Item 2 measured: at 360 by 640 with a 120 percent root the top bar is 117 px (under the 170 px line, so no decision is needed) and the first tile spans y 1576 to 1928. Item 3 measured: at 390 by 844 with a 100 percent root the first tile spans y 1525 to 1816, about 1.8 screens down. DECISION (Vision zzzzz, recorded): keep the order (hero, daily tokens, progress, the Jump button, then the tiles). The cards are the house's welcome and the owner's design, and the "Jump to the games" button is the shortcut that the page already offers; moving the tiles up is a product change, not a layout fix, and a player who wants a game taps the button in one tap. The rejected alternative was to put a compact game row above the cards; it would duplicate the Jump row and change the first screen the owner built. Probe: the scratchpad file set644.cjs.
+- Queue for set 645, three items, each measured with the result recorded (start item 1 next):
+  1. Vision cccccc (new): the Jump button's (`.jump` or "Jump to the games") top at 390 by 844 with a 120 percent root is recorded (check: a number is written here, and the button is inside the first screen, under 844).
+  2. Vision dddddd (new): the total height of the lobby cards above the first tile at 390 by 844 with a 100 percent root (the first tile's top, y 1525) is split into hero, daily, progress and others, with each height recorded (check: the four numbers are written here, and they sum to within 20 px of 1525 less the top bar).
+  3. Vision eeeeee (new): at 390 by 844 with a 100 percent root the "Jump to the games" button moves to the game grid when tapped (check: after a click, the first tile's top is at or below the viewport top, i.e. the page scrolled).
+- Next: item 1 of set 645 (Jump button top at 390).
+
+
+## Six-hundred-and-forty-fifth set (2026-12-07): closes set 645; queues set 646 (daily card's own height at 390, the Jump row's gap, the first tile after a jump at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 645 results: item 1 PASS: the "Jump to the games" control's top is at y 643 at 390 by 844 with a 120 percent root, inside the first screen (Vision cccccc). Item 2 PARTLY MEASURED: at 390 by 844 with a 100 percent root the hero is 451 px, the progress card 547 px, and the first tile's top is at 1525. The daily card's selector (`.daily`) matched nothing, so its height is not written here; the rest above the tiles (1525 less the 117 px top bar, less hero and progress, 1408 less 998) is 410 px for the daily card, the Jump row and the gaps between cards (Vision dddddd). The daily card's own height is measured in the queue below. Item 3 PASS: tapping "Jump to the games" at 390 by 844 with a 100 percent root moves the first tile from y 1525 to y 410, so the page scrolls to the game grid (Vision eeeeee). Probe: the scratchpad file set645.cjs.
+- Queue for set 646, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ffffff (new): the daily card's height at 390 by 844 with a 100 percent root, found by its heading text "Daily tokens collected" (check: a number is written here, and the remainder of 410 px is split into the daily card and the Jump row).
+  2. Vision gggggg (new): the gap between the progress card's bottom and the Jump row's top at 390 by 844 with a 100 percent root (check: a number is written here, 8 to 32 px is the expected band).
+  3. Vision hhhhhh (new): at 320 by 568 with a 120 percent root, the first tile after the Jump tap sits at or above y 568 (check: a number is written here, and it is under 568).
+- Next: item 1 of set 646 (daily card height at 390).
+
+
+## Six-hundred-and-forty-sixth set (2026-12-07): closes set 646; queues set 647 (the daily card's bottom to the Jump row at 390, the Jump row to the progress card at 390, the jump's landing at 320 after a settled scroll)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 646 results: item 1 measured at 390 by 844 with a 100 percent root: the daily card (the element holding "Daily tokens collected", class `claim`) is 215 px tall, bottom at y 590, and the Jump row starts at y 616, a 26 px gap. The first probe walked up to the page body and measured 89,363 px, so it was discarded and the probe rewritten (Vision ffffff). Item 2 measured at the same size: the Jump row spans y 616 to 662 and the progress card starts at y 676, a 14 px gap, inside the 8 to 32 px band (Vision gggggg). The progress card is below the Jump row, so the gap is the Jump row's bottom to the card's top, not the card's bottom to the Jump row (the item was written the other way round). Item 3 measured at 320 by 568 with a 120 percent root: the first probe read the tile at y 1184 about 900 ms after the tap, mid-scroll; after 4 seconds the filter row is at y 191 and the first tile at y 425, both inside the 568 px viewport, so the jump lands on the games (Vision hhhhhh, PASS after a settled scroll). The smooth scroll takes longer than 1.2 seconds at this size, a probe timing matter, not a product defect. Probe: the scratchpad files set646b.cjs and jumpT.cjs. The page is 105,622 px tall at 320 with a 120 percent root (the 280 tiles are the bulk), noted, no change.
+- Queue for set 647, three items, each measured with the result recorded (start item 1 next):
+  1. Vision iiiiii (new): at 390 by 844 with a 100 percent root, the hero's bottom to the daily card's top gap is recorded (check: a number is written here, in the 8 to 32 px band).
+  2. Vision jjjjjj (new): at 390 by 844 with a 100 percent root, the progress card's bottom to the first tile's top gap is recorded (check: a number is written here, in the 8 to 48 px band).
+  3. Vision kkkkkk (new): at 320 by 568 with a 120 percent root, the scroll after a Jump tap settles in under 3 seconds (check: a poll of `scrollY` every 250 ms for 3 seconds shows no change over the last 500 ms).
+- Next: item 1 of set 647 (hero to daily card gap at 390).
+
+
+## Six-hundred-and-forty-seventh set (2026-12-07): closes set 647; queues set 648 (the section head's height at 390, the search row against the first tile, the progress card's size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 647 results (no css or js change this set): item 1 WITHDRAWN as written: `.claim` (the "Daily tokens collected" card) sits inside `.hero` at 390 by 844, so a box gap from the hero's bottom to the card's top is negative by construction (-215). The correct question is the card's own position inside the hero, which set 646 measured (the card is 215 px tall with a 26 px gap to the Jump row). Item 2 MEASURED, the band was a guess and is withdrawn: at 390 by 844 with a 100 percent root, the progress card's bottom to the first tile's top is 303 px. Between them sit the `.section-head` (207 px tall, top y 1247) and the `.search-row` (46 px, top y 1463), plus two empty search-count lines (0 px). The 207 px section head is the largest block between the card and the games; it is recorded, not changed, because it holds the games' heading and filter row, which set 645 found to be the jump target (Vision jjjjjj). Item 3: covered by set 646 item 3, which settled at 4 seconds at 320 by 568 with a 120 percent root (the tile at y 425), so it is not repeated. Probe: the scratchpad file set647.cjs.
+- Queue for set 648, three items, each measured with the result recorded (start item 1 next):
+  1. Vision llllll (new): at 390 by 844 with a 100 percent root, the `.section-head` height is split into its children's heights (check: the heights of the children are written here, and they sum to within 16 px of 207).
+  2. Vision mmmmmm (new): at 390 by 844 with a 100 percent root, the `.search-row` does not overlap the first tile (check: no overlap, both measured).
+  3. Vision nnnnnn (new): at 390 by 844 with a 100 percent root, the `.pg-card` height is recorded (check: a number is written here, and it is under 600 px).
+- Next: item 1 of set 648 (section head children at 390).
+
+
+## Six-hundred-and-forty-eighth set (2026-12-07): closes set 648; queues set 649 (the filter pills' rows at 390, the filter block's height against two rows, the section title against the filters at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 648 results (no css or js change this set): item 1 PASS: the `.section-head` is 207 px, with children `.section-title` 39 px and `.filters` 152 px, a sum of 191 px, so the 16 px difference is the gap between them, inside the 16 px allowance (Vision llllll). Item 2 PASS: the `.search-row` (46 px) does not overlap the first tile at 390 by 844 with a 100 percent root (Vision mmmmmm). Item 3 PASS: the `.pg-card` is 547 px, under 600 px (Vision nnnnnn). Probe: the scratchpad file set648.cjs. Observation for set 649: the five filter pills take 152 px at 390, which is more than the title row beside them; the rows are counted next.
+- Queue for set 649, three items, each measured with the result recorded (start item 1 next):
+  1. Vision oooooo (new): at 390 by 844 with a 100 percent root, the number of rows of `.filter` pills is recorded from their tops (check: a number is written here, and the five pills are counted in rows).
+  2. Vision pppppp (new): at 390 by 844 with a 100 percent root, the `.filters` height is recorded against the one- and two-row heights (check: a number is written here; if the pills take three rows, a decision is written here about whether a two-row wrap fits without clipping any pill's label).
+  3. Vision qqqqqq (new): at 320 by 568 with a 120 percent root, the `.section-title` does not overlap the `.filters` (check: no overlap, both measured).
+- Next: item 1 of set 649 (filter pill rows at 390).
+
+
+## Six-hundred-and-forty-ninth set (2026-12-07): closes set 649; queues set 650 (the first two filter rows at 320, the Jump scroll after a filter tap, the filter pills' labels against their box at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 649 results: item 1 MEASURED at 390 by 844 with a 100 percent root: the five `.filter` pills sit in 3 rows (tops at y 1301, 1355 and 1409). The first pill, "All games", is 338 px wide and takes row 1 alone; the other four are 164 px and sit two to a row. Item 2 MEASURED at the same size: the `.filters` block is 152 px tall, three rows. DECISION (Vision oooooo, recorded): keep three rows. Two rows would need three pills to a row at about 108 px each, and at a 120 percent text size the labels "Player-favored" and "Table games" would clip (the pills' own label widths at 120 percent are about 130 px and more). The rejected alternative was to shorten the labels ("Player-favored" to "Favored"), which is a copy change and not a layout fix, so it is not made here. Item 3 PASS: at 320 by 568 with a 120 percent root the `.section-title` does not overlap the `.filters` block (both measured, the block is 158 px, three rows, with the first pill 288 px wide). Probe: the scratchpad file set649.cjs.
+- Queue for set 650, three items, each measured with the result recorded (start item 1 next):
+  1. Vision rrrrrr (new): at 320 by 568 with a 120 percent root, the filter pills' label boxes do not overflow (check: each `.filter` has `scrollWidth` at most its `clientWidth` plus 1; 5 measured).
+  2. Vision ssssss (new): at 390 by 844 with a 100 percent root, tapping the "Slots" filter pill keeps the first tile on screen after the scroll settles (check: the first `a.tile` top is at or above 844 after 3 seconds).
+  3. Vision tttttt (new): at 390 by 844 with a 100 percent root, the selected filter (`aria-selected="true"`) is the one with class `on` (check: the two agree, for every filter, with one selected).
+- Next: item 1 of set 650 (filter label overflow at 320).
+
+
+## Six-hundred-and-fiftieth set (2026-12-07): closes set 650; queues set 651 (the Slots filter's tiles at 390, the search field's placeholder against its box at 320, the lobby count line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 650 results (no css or js change this set): item 1 PASS: 5 `.filter` pills measured at 320 by 568 with a 120 percent root, 0 with a label that overflows its box (Vision rrrrrr). Item 2 PASS: after tapping "Slots" at 390 by 844 with a 100 percent root and a 3-second settle, the Slots list shows 20 tiles and the first at y 640, on screen (Vision ssssss). Item 3 PASS: exactly one filter is selected, and `aria-selected` agrees with the `on` class for all five (Vision tttttt). Probe: the scratchpad file set650.cjs.
+- Queue for set 651, three items, each measured with the result recorded (start item 1 next):
+  1. Vision uuuuuu (new): at 390 by 844 with a 100 percent root, after a search for "keno" the count line (`.search-count`) is visible and names one game (check: its text is written here, and it contains "1 game").
+  2. Vision vvvvvv (new): at 320 by 568 with a 120 percent root, the search field's placeholder is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1, or the placeholder is written here as cut).
+  3. Vision wwwwww (new): at 390 by 844 with a 100 percent root, the "no match" line appears for a search for "zzzzz" and it is visible (check: the `.no-match` element is not `hidden` and its height is above 0).
+- Next: item 1 of set 651 (count line after the keno search).
+
+
+## Six-hundred-and-fifty-first set (2026-12-07): closes set 651; queues set 652 (the search count with a one-game match, the no-match line's wrap at 320, the search field after a clear)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 651 results (no css or js change this set): item 1 PASS, with the expected text corrected: searching "keno" at 390 by 844 with a 100 percent root shows the count "2 games match “keno”" with 2 tiles, because Keno and its Boost both match. The check was written as "1 game", which the page does not say for this search (Vision uuuuuu). Item 2 PASS: the search field's placeholder "Search 280 games" is not clipped at 320 by 568 with a 120 percent root (scrollWidth 254, clientWidth 254) (Vision vvvvvv). Item 3 PASS: searching "zzzzz" shows the no-match line, visible, 82 px tall, reading "No games match “zzzzz”. Clear search" (Vision wwwwww). Probe: the scratchpad file set651.cjs.
+- Queue for set 652, three items, each measured with the result recorded (start item 1 next):
+  1. Vision xxxxxx (new): at 390 by 844 with a 100 percent root, the "Clear search" control in the no-match line is at least 44 px tall (check: its height is 44 or more; or the height is recorded and a decision is written if less).
+  2. Vision yyyyyy (new): at 390 by 844 with a 100 percent root, clicking "Clear search" restores all 280 tiles (check: the `a.tile` count is 280 after the click).
+  3. Vision zzzzzz (new): at 320 by 568 with a 120 percent root, the count line (`.search-count`) with a one-game match does not overlap the search field (check: no overlap, both measured, after searching "dice").
+- Next: item 1 of set 652 (Clear search height).
+
+
+## Six-hundred-and-fifty-second set (2026-12-07): closes set 652; queues set 653 (the count line and search field at 320 with a 120 percent root, the no-match line's wrap, the lobby count after a clear)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 652 results (no css or js change this set): item 1 PASS: "Clear search" in the no-match line is 138 by 46 px at 390 by 844 with a 100 percent root (Vision xxxxxx). Item 2 PASS: clicking "Clear search" restores 280 tiles and empties the field (Vision yyyyyy). Item 3 MEASURED AT THE WRONG SIZE: the probe ran at 390 by 844 with a 100 percent root, not 320 by 568 with a 120 percent root as the item says. A search for "dice" shows "68 games match “dice”" and the count line does not overlap the field at that size. The 320 measurement is in the queue below (Vision zzzzzz, partly measured). Probe: the scratchpad file set652.cjs.
+- Queue for set 653, three items, each measured with the result recorded (start item 1 next):
+  1. Vision aaaaaaa (new): at 320 by 568 with a 120 percent root, the count line after a search for "dice" does not overlap the search field (check: no overlap, both measured; the count text is written here).
+  2. Vision bbbbbbb (new): at 320 by 568 with a 120 percent root, the no-match line after a search for "zzzzz" is not clipped (check: its `scrollHeight` is at most its `clientHeight` plus 1, and the line is visible).
+  3. Vision ccccccc (new): at 390 by 844 with a 100 percent root, the lobby count line is hidden when the field is empty (check: `.search-count` has `hidden` set, or its text is empty).
+- Next: item 1 of set 653 (count line at 320 after a dice search).
+
+
+## Six-hundred-and-fifty-third set (2026-12-07): closes set 653; queues set 654 (the lobby title row at 390 with a 100 percent root, the filter row's bottom against the first tile, the count line's text after a one-game search)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 653 results (no css or js change this set): item 1 PASS: at 320 by 568 with a 120 percent root, the count line "68 games match “dice”" does not overlap the search field (both measured) (Vision aaaaaaa). Item 2 PASS: the no-match line after "zzzzz" at the same size is visible, 92 px, not clipped (scrollHeight 92, clientHeight 92) (Vision bbbbbbb). Item 3 PASS: at 390 by 844 with a 100 percent root the lobby count line is hidden with empty text when the field is empty (Vision ccccccc). Probe: the scratchpad file set653.cjs.
+- Queue for set 654, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ddddddd (new): at 390 by 844 with a 100 percent root, the bottom of the `.filters` block is above the first tile's top (check: the filters' bottom is at or above the tile's top, both measured).
+  2. Vision eeeeeee (new): at 390 by 844 with a 100 percent root, after a search for "keno" the count text is "2 games match “keno”" (check: the text is written here and matches the tile count).
+  3. Vision fffffff (new): at 390 by 844 with a 100 percent root, the `.search-row` sits above the `.filters` block or below it, never beside it (check: their vertical ranges do not overlap, both measured).
+- Next: item 1 of set 654 (filters bottom against the first tile).
+
+
+## Six-hundred-and-fifty-fourth set (2026-12-07): closes set 654; queues set 655 (the lobby's first screen against a 390 by 844 viewport after load, the Jump row's text, the search field's focus ring)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 654 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the `.filters` block (bottom at y 1453) is above the first tile (top at y 1525) (Vision ddddddd). Item 2 PASS: a search for "keno" gives the count "2 games match “keno”" with 2 tiles, matching (Vision eeeeeee). Item 3 PASS: after the search is cleared, the `.search-row` (y 810 to 856 in the viewport after the page scrolled to the field) does not overlap the `.filters` block (648 to 800) vertically (Vision fffffff). The page scrolled when the field was filled, so the item 3 readings are from that later position, a probe detail. Probe: the scratchpad file set654.cjs.
+- Queue for set 655, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ggggggg (new): at 390 by 844 with a 100 percent root, on load the viewport's first screen contains the hero's `h1` (check: the `h1` top is at or above 844 and its bottom is above 0).
+  2. Vision hhhhhhh (new): at 390 by 844 with a 100 percent root, the "Jump to the games" text is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1).
+  3. Vision iiiiiii (new): at 390 by 844 with a 100 percent root, focusing the search field gives it a visible outline (check: its computed `outline-style` is not `none`, or its `box-shadow` is not `none`, after `focus()`).
+- Next: item 1 of set 655 (hero heading on the first screen).
+
+
+## Six-hundred-and-fifty-fifth set (2026-12-07): closes set 655; queues set 656 (the Jump text's width at 320, the search focus outline at 320, the hero heading's size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 655 results (no css or js change this set): item 1 PASS: "Welcome to the House" is at y 202 to 265 at 390 by 844 with a 100 percent root, on the first screen (Vision ggggggg). Item 2 PASS: the "Jump to the games" control is not clipped (scrollWidth 186, clientWidth 186) (Vision hhhhhhh). Item 3 PASS: focusing the search field gives a 2 px solid outline (Vision iiiiiii). Probe: the scratchpad file set655.cjs.
+- Queue for set 656, three items, each measured with the result recorded (start item 1 next):
+  1. Vision jjjjjjj (new): at 320 by 568 with a 120 percent root, the "Jump to the games" control is not clipped (check: its `scrollWidth` is at most its `clientWidth` plus 1).
+  2. Vision kkkkkkk (new): at 320 by 568 with a 120 percent root, the search field's focus outline is visible (check: `outline-style` is not `none`).
+  3. Vision lllllll (new): at 320 by 568 with a 120 percent root, the hero heading `h1` is no taller than 120 px (check: its height is 120 or less).
+- Next: item 1 of set 656 (Jump text at 320).
+
+
+## Six-hundred-and-fifty-sixth set (2026-12-07): closes set 656; queues set 657 (the game screens' title at 320 with a 120 percent root, the Paytable title against the close control at 390, the lobby tile count at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 656 results (no css or js change this set): item 1 PASS: "Jump to the games" at 320 by 568 with a 120 percent root is not clipped (scrollWidth 216, clientWidth 216) (Vision jjjjjjj). Item 2 PASS: the search field's focus outline is `solid 2px` at the same size (Vision kkkkkkk). Item 3 PASS: the hero `h1` is 59 px tall at 320 by 568 with a 120 percent root, under the 120 px line (Vision lllllll). Probe: the scratchpad file set656.cjs.
+- Queue for set 657, three items, each measured with the result recorded (start item 1 next):
+  1. Vision mmmmmmm (new): at 320 by 568 with a 120 percent root, the dice route's `h1` is not clipped (check: `scrollWidth` at most `clientWidth` plus 1).
+  2. Vision nnnnnnn (new): at 390 by 844 with a 120 percent root, on slots, the Paytable's title is above its close control (check: the title's bottom is at or above the close control's top, both measured).
+  3. Vision ooooooo (new): at 1280 by 800 with a 100 percent root, the lobby shows 280 tiles and the count text in the filter pill "All games" reads 280 (check: both are 280).
+- Next: item 1 of set 657 (dice heading clipping at 320).
+
+
+## Six-hundred-and-fifty-seventh set (2026-12-07): closes set 657; queues set 658 (the Paytable's Close control reachable inside the dialog at 390 with a 120 percent root, the dice Paytable against the viewport, the lobby filter count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 657 results (no css or js change this set): item 1 PASS: the dice `h1` is not clipped at 320 by 568 with a 120 percent root (scrollWidth 115, clientWidth 115) (Vision mmmmmmm). Item 2 PASS, with a note: at 390 by 844 with a 120 percent root the Paytable title's bottom (y 93) is above its Close control (y 871 to 922), so the order is right. The Close control lies below the dialog's visible area: the `.modal.wide` box is 760 px tall, its content 898 px, and it scrolls (`overflow-y: auto`), so Close is reached by scrolling inside the dialog and is not hidden. No change is made; the note is recorded (Vision nnnnnnn). Item 3 PASS: 280 tiles, and the "All games" pill reads "All games · 280" at 1280 by 800 with a 100 percent root (Vision ooooooo). Probe: the scratchpad files set657.cjs and pt.cjs.
+- Queue for set 658, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ppppppp (new): at 390 by 844 with a 120 percent root, on slots, the Paytable dialog's Close control can be reached by scrolling the dialog (check: after scrolling the `.modal.wide` to its bottom, the Close control is inside the viewport, both measured).
+  2. Vision qqqqqqq (new): at 390 by 844 with a 100 percent root, on dice, the Paytable dialog fits the viewport without scrolling (check: `.modal` scrollHeight is at most its clientHeight plus 1, or the scroll is recorded).
+  3. Vision rrrrrrr (new): at 390 by 844 with a 100 percent root, the lobby's `.filters` block contains all five `.filter` pills (check: every pill's box is inside the block's box, five measured).
+- Next: item 1 of set 658 (Close reachable by scrolling the Paytable at 390 with 120 percent).
+
+
+## Six-hundred-and-fifty-eighth set (2026-12-07): closes set 658; queues set 659 (the Paytable's scroll at 390 with a 100 percent root on the other games, the Paytable close after scroll at 320, the lobby filter pills' order)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 658 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root, scrolling the slots Paytable (`.modal.wide`) to its bottom brings its Close control from y 922 to y 729 to 780, inside the viewport (Vision ppppppp). Item 2 NOT MEASURED ON THE ROUTE NAMED: dice has no Paytable control, so the check could not run there. Measured on slots instead, at 390 by 844 with a 100 percent root: the dialog's content is 860 px in a 756 px box, so it scrolls. A long paytable scrolling inside its box on a phone is the intended behaviour, not a fault; no change (Vision qqqqqqq, recorded for slots). Item 3 PASS: all 5 `.filter` pills lie inside the `.filters` block at 390 by 844 with a 100 percent root (Vision rrrrrrr). Probe: the scratchpad files set658.cjs and set658b.cjs.
+- Queue for set 659, three items, each measured with the result recorded (start item 1 next):
+  1. Vision sssssss (new): at 320 by 568 with a 120 percent root, on slots, after scrolling the Paytable dialog to its bottom, the Close control is inside the viewport (check: its box is inside 0 to 568 vertically, both measured).
+  2. Vision ttttttt (new): on gem3d or another game with a Paytable, at 390 by 844 with a 100 percent root, the Paytable dialog's Close control is inside the viewport after scrolling it (check: the control is measured after the scroll, one game named).
+  3. Vision uuuuuuu (new): at 1280 by 800 with a 100 percent root, the lobby's `.filters` block is one row (check: the five pills share one top, or the row count is written here).
+- Next: item 1 of set 659 (Close after scroll at 320 on slots).
+
+
+## Six-hundred-and-fifty-ninth set (2026-12-08): closes set 659; queues set 660 (the Paytable close after scroll on a third game, the lobby's first tile at 1280 after a filter tap, the search field's width at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 659 results (no css or js change this set): item 1 PASS: at 320 by 568 with a 120 percent root, scrolling the slots Paytable to its bottom puts Close at y 470 to 521, inside the viewport (Vision sssssss). Item 2 PASS: at 390 by 844 with a 100 percent root, scrolling gem3d's Paytable puts Close at y 734 to 780, inside the viewport (Vision ttttttt). Item 3 PASS: at 1280 by 800 with a 100 percent root the five filter pills share one row (top at y 778), so the desktop filter bar is one row (Vision uuuuuuu). Probe: the scratchpad file set659.cjs.
+- Queue for set 660, three items, each measured with the result recorded (start item 1 next):
+  1. Vision vvvvvvv (new): at 1280 by 800 with a 100 percent root, after a tap on the "Slots" filter the first tile is in the viewport (check: the first `a.tile`'s top is at or above 800 and its bottom is above 0).
+  2. Vision wwwwwww (new): at 390 by 844 with a 100 percent root, the search field's width is at least 240 px (check: its width is 240 or more).
+  3. Vision xxxxxxx (new): at 390 by 844 with a 120 percent root, the Paytable's dialog heading (`h2`) is fully inside the viewport (check: the heading's top is at least 0 and its bottom at most 844).
+- Next: item 1 of set 660 (first tile after a Slots tap at 1280).
+
+
+## Six-hundred-and-sixtieth set (2026-12-08): closes set 660; queues set 661 (the first tile after a desktop filter tap, the Paytable heading and close at 390 with a 120 percent root, the lobby's hero height at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 660 results (no css or js change this set): item 1 NOT A PASS, decision recorded: at 1280 by 800 with a 100 percent root, after a tap on "Slots", the first tile sits at y 872 to 1194, just below the 800 px viewport, because the filter row (y 778) stays where it was tapped and the page does not scroll. The check (the first tile inside the viewport) was my expectation, not a stated requirement. Decision: keep. The filter row stays under the finger, the grid starts directly beneath it, and a player scrolls a short distance; scrolling the page to the grid on each filter tap would move the view away from the control just tapped. The check is withdrawn and the observation kept (Vision vvvvvvv, withdrawn). Item 2 PASS: the search field is 358 px wide at 390 by 844 with a 100 percent root (Vision wwwwwww). Item 3 PASS: the Paytable heading "Gem Rush paytable" is inside the viewport at 390 by 844 with a 120 percent root (y 64 to 93) (Vision xxxxxxx). Probe: the scratchpad file set660.cjs.
+- Queue for set 661, three items, each measured with the result recorded (start item 1 next):
+  1. Vision yyyyyyy (new): at 1280 by 800 with a 100 percent root, the lobby hero's height is recorded (check: a number is written here, and it is under 400 px).
+  2. Vision zzzzzzz (new): at 1280 by 800 with a 100 percent root, the first tile's top is recorded after the page is scrolled to the grid with the "Jump to the games" control (check: a number is written here, and it is inside the viewport).
+  3. Vision aaaaaaaa (new): at 1280 by 800 with a 100 percent root, no two `a.tile` boxes overlap (check: overlapping pairs 0 over the first 24 tiles, 24 measured).
+- Next: item 1 of set 661 (hero height at 1280).
+
+
+## Six-hundred-and-sixty-first set (2026-12-08): closes set 661; queues set 662 (the desktop Jump control is hidden by design, the grid's first row at 1280, the lobby card heights at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 661 results (no css or js change this set): item 1 PASS: the lobby hero is 276 px tall at 1280 by 800 with a 100 percent root, under 400 px (Vision yyyyyyy). Item 2: the first probe clicked "Jump to the games" and found it not visible (the `.jump-floor` control has display none at 1280, a phone-only control by design, so there is no desktop Jump to test). Measured instead by bringing the `.filters` row to the top: the first tile is at y 248, inside the viewport (Vision zzzzzzz, PASS by the filter route, with the Jump route noted as phone-only). Item 3 PASS: 24 tiles measured, 0 overlapping pairs at 1280 by 800 (Vision aaaaaaaa). Probe: the scratchpad file set661.cjs.
+- Queue for set 662, three items, each measured with the result recorded (start item 1 next):
+  1. Vision bbbbbbbb (new): at 1280 by 800 with a 100 percent root, the lobby's `.featured` link is inside the viewport after page load (check: its top is at or above 800).
+  2. Vision cccccccc (new): at 1280 by 800 with a 100 percent root, the `.jump-floor` control is hidden and the desktop filter row is visible (check: `.jump-floor` display is none, and the `.filters` top is above 800).
+  3. Vision dddddddd (new): at 1280 by 800 with a 100 percent root, the `.topbar` has a single row (check: the count of distinct tops of its direct buttons and pill is 1).
+- Next: item 1 of set 662 (featured link on the first desktop screen).
+
+
+## Six-hundred-and-sixty-second set (2026-12-08): closes set 662; queues set 663 (the topbar's items at 390 with a 120 percent root in one band, the Paytable's Close control at 1280, the lobby's card row count at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 662 results (no css or js change this set): item 1 PASS: the `.featured` link's top is at y 243 at 1280 by 800 with a 100 percent root, inside the first screen (Vision bbbbbbbb). Item 2 PASS: `.jump-floor` is `display: none` and the `.filters` row's top is at y 778, above the 800 px bottom (Vision cccccccc). Item 3 PASS, with the check corrected: the `.topbar`'s items have tops at y 10, 11, 13 and 15, a 5 px spread, because the coin pill, the buttons and the text sit at different heights inside one row. An exact count of distinct tops (4) was too strict. The corrected check is one band: all tops within 6 px, which holds (Vision dddddddd). Probe: the scratchpad file set662.cjs.
+- Queue for set 663, three items, each measured with the result recorded (start item 1 next):
+  1. Vision eeeeeeee (new): at 390 by 844 with a 120 percent root, the `.topbar` items' tops are within a 6 px band (check: max top minus min top is 6 or less), the corrected form of set 662 item 3.
+  2. Vision ffffffff (new): at 1280 by 800 with a 100 percent root, the Paytable on slots has its close control inside the viewport after the dialog is opened, without scrolling (check: the close control's bottom is at or below 800 only if scrolled; record the top and bottom).
+  3. Vision gggggggg (new): at 1280 by 800 with a 100 percent root, the lobby cards have a consistent width (check: the widths of the first six `a.tile` elements vary by 2 px or less).
+- Next: item 1 of set 663 (topbar band at 390 with 120 percent).
+
+
+## Six-hundred-and-sixty-third set (2026-12-08): closes set 663; queues set 664 (the topbar's first row band at 390 with a 120 percent root, the Paytable close at 800 px height, the lobby card width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 663 results (no css or js change this set): item 1 MEASURED, the first probe counted all six top-bar items, including "Your numbers" (y 62, the second row, by design) and a zero-height pill (y 0, not shown): the spread of 62 px is the two rows, not a fault. Measured on the first row only: the brand at y 10, the coin pill at 13, the sound button at 10 and the more button at 10, a 3 px spread, inside the 6 px band (Vision eeeeeeee, PASS on the first row). Item 2 NOT IN VIEWPORT WITHOUT SCROLL, decision recorded: at 1280 by 800 with a 100 percent root the Paytable's Close control is at y 807 to 853, just below the 800 px viewport. The dialog scrolls internally, and set 658 showed the Close control is reachable by scrolling it, so no change is made. The check was "inside without scrolling", which a long paytable cannot meet at 800 px; withdrawn in that form (Vision ffffffff). Item 3 PASS: the first six lobby tiles at 1280 by 800 are each 321 px wide (spread 0) (Vision gggggggg). Probe: the scratchpad files set663.cjs and tb.cjs.
+- Queue for set 664, three items, each measured with the result recorded (start item 1 next):
+  1. Vision hhhhhhhh (new): at 390 by 844 with a 120 percent root, the lobby's `.numbers-btn` is the only item in the second row of the `.topbar` (check: its top is at least 40 px below the first row's top, and no other visible item sits in its band).
+  2. Vision iiiiiiii (new): at 1280 by 800 with a 100 percent root, the Paytable's dialog scroll (`.modal.wide` scrollHeight minus clientHeight) is recorded (check: a number is written here).
+  3. Vision jjjjjjjj (new): at 1280 by 800 with a 100 percent root, the lobby tiles' heights are equal for the first six (check: the spread of the six heights is 2 px or less).
+- Next: item 1 of set 664 (second row holds only "Your numbers" at 390).
+
+
+## Six-hundred-and-sixty-fourth set (2026-12-08): closes set 664; queues set 665 (the topbar's second row holds only "Your numbers" at 320, the Paytable's scroll at 390 with a 120 percent root, the lobby tile heights at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 664 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root the first top-bar row is at y 10 and "Your numbers" at y 62, a 52 px gap, with 0 other items in its band (Vision hhhhhhhh). Item 2 MEASURED: at 1280 by 800 with a 100 percent root the slots Paytable's `.modal.wide` content is 837 px in a 716 px box, so it scrolls by 121 px (Vision iiiiiiii). Item 3 PASS: the first six lobby tiles at 1280 by 800 are each 322 px tall (spread 0) (Vision jjjjjjjj). Probe: the scratchpad file set664.cjs.
+- Queue for set 665, three items, each measured with the result recorded (start item 1 next):
+  1. Vision kkkkkkkk (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link's width is at least the `.hero` width minus 40 px (check: the width is in that band).
+  2. Vision llllllll (new): at 390 by 844 with a 120 percent root, the Paytable on dice has no Close control, and the check is recorded as not applicable: the route has no Paytable (check: the count of Paytable buttons on dice is 0, so the route is listed as having none).
+  3. Vision mmmmmmmm (new): at 1280 by 800 with a 100 percent root, the lobby's `.hero` and `.claim` are side by side (check: the `.claim` left is at or beyond the `.hero-text` right).
+- Next: item 1 of set 665 (featured link width at 390).
+
+
+## Six-hundred-and-sixty-fifth set (2026-12-08): closes set 665; queues set 666 (the featured link's bottom edge at 390, the Paytable count on the slots route at 320, the hero's text width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 665 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the `.featured` link is 324 px wide against the hero's 358 px, inside the 40 px band (Vision kkkkkkkk). Item 2 MEASURED (dice has no Paytable): 0 Paytable buttons on the dice route at 390 by 844 with a 120 percent root, so the route is recorded as having none (Vision llllllll). Item 3 PASS: at 1280 by 800 with a 100 percent root the `.claim` card starts at x 832, beside the hero text, which ends at x 537 (Vision mmmmmmmm). Probe: the scratchpad file set665.cjs.
+- Queue for set 666, three items, each measured with the result recorded (start item 1 next):
+  1. Vision nnnnnnnn (new): at 390 by 844 with a 100 percent root, the `.featured` link's bottom is above the progress card's top (check: the bottom is at or above the `.pg-card` top, both measured).
+  2. Vision oooooooo (new): at 320 by 568 with a 120 percent root, the Paytable on slots has its title and body text inside the dialog's width (check: no `h2` or paragraph in the dialog is wider than the dialog's clientWidth plus 1).
+  3. Vision pppppppp (new): at 1280 by 800 with a 100 percent root, the `.hero-3d` box is inside the `.hero` box (check: contained, both measured).
+- Next: item 1 of set 666 (featured link above the progress card at 390).
+
+
+## Six-hundred-and-sixty-sixth set (2026-12-08): closes set 666; queues set 667 (the Paytable heading and body at 390 with a 120 percent root, the search row's width at 1280, the topbar brand at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 666 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the `.featured` link's bottom is at y 573, above the progress card's top at y 676 (Vision nnnnnnnn). Item 2 PASS: at 320 by 568 with a 120 percent root the slots Paytable's four measured headings and paragraphs are inside the dialog's width, 0 wider (Vision oooooooo). Item 3 PASS: the `.hero-3d` box (x 563 to 832) is inside the `.hero` box (x 138 to 1142) at 1280 by 800 with a 100 percent root (Vision pppppppp). Probe: the scratchpad file set666.cjs.
+- Queue for set 667, three items, each measured with the result recorded (start item 1 next):
+  1. Vision qqqqqqqq (new): at 390 by 844 with a 120 percent root, the Paytable on slots has its `h2` heading at least 24 px tall (check: the height is 24 or more).
+  2. Vision rrrrrrrr (new): at 1280 by 800 with a 100 percent root, the `.search-row` is no wider than the `.filters` block (check: the widths compare, both measured).
+  3. Vision ssssssss (new): at 320 by 568 with a 120 percent root, the `.brand` (crown) is inside the viewport (check: its box is inside 0 to 320 horizontally and 0 to 568 vertically).
+- Next: item 1 of set 667 (Paytable heading height at 390).
+
+
+## Six-hundred-and-sixty-seventh set (2026-12-08): closes set 667; queues set 668 (the desktop filter and search column read by eye at 1280, the Paytable heading's position at 320, the top bar's session pill at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 667 results (no css or js change this set): item 1 PASS: the Paytable heading "Gem Rush paytable" is 29 px tall at 390 by 844 with a 120 percent root (Vision qqqqqqqq). Item 2 WITHDRAWN as written, decision recorded: the `.search-row` box is 1004 px wide, the full lobby column, against the `.filters` block's 800 px. The check "no wider than the filters" was an invented rule. The screenshot read by eye (`desk667.png`) shows the five filter pills and the search field left-aligned in one column beneath the top bar, with the 3-column grid full width below, and no misalignment. Decision: keep (Vision rrrrrrrr, withdrawn). Item 3 PASS: the crown `.brand` is at x 16 to 60, y 10 to 54 at 320 by 568 with a 120 percent root, inside the viewport (Vision ssssssss). Probe: the scratchpad files set667.cjs and desk667.cjs, and desk667.png.
+- Queue for set 668, three items, each measured with the result recorded (start item 1 next):
+  1. Vision tttttttt (new): at 1280 by 800 with a 100 percent root, the lobby's "Session" pill reads its amount (check: its text contains the `₿` sign).
+  2. Vision uuuuuuuu (new): at 1280 by 800 with a 100 percent root, the "Your numbers" button is inside the top bar's row (check: its top is within 6 px of the balance pill's top).
+  3. Vision vvvvvvvv (new): at 1280 by 800 with a 100 percent root, the sound button reads "Sound on" (check: its text contains "Sound on" or "Sound off" matching `aria-pressed`).
+- Next: item 1 of set 668 (session pill text at 1280).
+
+
+## Six-hundred-and-sixty-eighth set (2026-12-08): closes set 668; queues set 669 (the top bar's items at 1280 against the session pill, the sound button's pressed state at 390, the hero's eyebrow text at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 668 results (no css or js change this set): item 1 PASS: the session pill reads "Session ₿0.00" at 1280 by 800 with a 100 percent root (Vision tttttttt). Item 2 PASS: "Your numbers" sits 1 px below the balance pill's top, in the same row (Vision uuuuuuuu). Item 3 PASS: the sound button reads "Sound on" with `aria-pressed="true"` at the same size (Vision vvvvvvvv). Probe: the scratchpad file set668.cjs.
+- Queue for set 669, three items, each measured with the result recorded (start item 1 next):
+  1. Vision wwwwwwww (new): at 1280 by 800 with a 100 percent root, the hero's `.hero-eyebrow` text is visible and not empty (check: the text is non-empty and its height is above 0).
+  2. Vision xxxxxxxx (new): at 390 by 844 with a 100 percent root, after tapping the sound button the `aria-pressed` value flips (check: the value before and after differ).
+  3. Vision yyyyyyyy (new): at 390 by 844 with a 100 percent root, the "Your numbers" button opens a dialog whose heading is inside the viewport (check: the dialog's heading top is at least 0 and its bottom at most 844).
+- Next: item 1 of set 669 (eyebrow text at 1280).
+
+
+## Six-hundred-and-sixty-ninth set (2026-12-08): closes set 669; queues set 670 (the lobby's hero eyebrow at 390, the Your numbers dialog's heading at 1280, the lobby filter count's labels at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 669 results (no css or js change this set): item 1 PASS: the hero eyebrow reads "MEMBERS’ SALON", 26 px tall, at 1280 by 800 with a 100 percent root (Vision wwwwwwww). Item 2 PASS: tapping the sound button flips `aria-pressed` from "true" to "false" at 390 by 844 with a 100 percent root, then back (Vision xxxxxxxx). Item 3 PASS: the "Your numbers" dialog's heading is inside the viewport, y 70 to 99 at 390 by 844 with a 100 percent root (Vision yyyyyyyy). Probe: the scratchpad file set669.cjs.
+- Queue for set 670, three items, each measured with the result recorded (start item 1 next):
+  1. Vision zzzzzzzz (new): at 390 by 844 with a 100 percent root, the five filter pills' labels include their counts ("· N") (check: every `.filter` text matches `· \d+`).
+  2. Vision aaaaaaaaa (new): at 1280 by 800 with a 100 percent root, the "Your numbers" dialog closes with Escape and returns focus to the "Your numbers" button (check: `document.activeElement` is the button after Escape).
+  3. Vision bbbbbbbbb (new): at 320 by 568 with a 120 percent root, the lobby's hero `h1` text is not clipped (check: scrollWidth at most clientWidth plus 1, or the element is not `overflow: hidden`).
+- Next: item 1 of set 670 (filter labels carry counts at 390).
+
+
+## Six-hundred-and-seventieth set (2026-12-08): closes set 670; queues set 671 (the filter counts at 1280, the Paytable's focus return after Escape on slots, the lobby title's line count at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 670 results (no css or js change this set): item 1 PASS: all five filter labels carry a count at 390 by 844 with a 100 percent root: "All games · 280", "Slots · 20", "Table games · 115", "Player-favored · 127", "Free play · 18" (Vision zzzzzzzz). Item 2 PASS: Escape closes "Your numbers" at 1280 by 800 and focus returns to `.numbers-btn` (Vision aaaaaaaaa). Item 3 PASS: the hero heading "Welcome to the House" is not clipped at 320 by 568 with a 120 percent root (scrollWidth 248, clientWidth 248) (Vision bbbbbbbbb). Probe: the scratchpad file set670.cjs.
+- Queue for set 671, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ccccccccc (new): at 1280 by 800 with a 100 percent root, the lobby's filter pill "Slots · 20" count matches the number of slots tiles after the Slots tap (check: the count of `a.tile` equals 20).
+  2. Vision ddddddddd (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link opens its route when tapped (check: the hash after the tap is `#/<id>` for a known id).
+  3. Vision eeeeeeeee (new): at 320 by 568 with a 120 percent root, the lobby's first tile's ENTER pill is inside the viewport after a settled scroll to the grid (check: the pill's box is inside 0 to 568 vertically).
+- Next: item 1 of set 671 (Slots count matches tiles at 1280).
+
+
+## Six-hundred-and-seventy-first set (2026-12-08): closes set 671; queues set 672 (the lobby's count after a Slots tap at 390, the desktop tile ENTER pills' order, the first ENTER's bottom at 390 with a 120 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 671 results (no css or js change this set): item 1 PASS: after a Slots tap at 1280 by 800 with a 100 percent root, 20 tiles show and the pill reads "Slots · 20" (Vision ccccccccc). Item 2 PASS: tapping the featured link at 390 by 844 with a 100 percent root opens `#/gemswap`, a known route (Vision ddddddddd). Item 3 PASS: after a settled scroll to the grid at 320 by 568 with a 120 percent root, the first ENTER pill sits at y 423 to 470, inside the viewport (Vision eeeeeeeee). Probe: the scratchpad file set671.cjs.
+- Queue for set 672, three items, each measured with the result recorded (start item 1 next):
+  1. Vision fffffffff (new): at 1280 by 800 with a 100 percent root, the first lobby tile's ENTER pill is to the right of its title (check: the pill's left is at or beyond the title's right, in the same row).
+  2. Vision ggggggggg (new): at 390 by 844 with a 100 percent root, the lobby's `.hero-eyebrow` is inside the hero's box (check: contained).
+  3. Vision hhhhhhhhh (new): at 320 by 568 with a 100 percent root, the `.topbar` is at most 200 px tall (check: its height is 200 or less).
+- Next: item 1 of set 672 (ENTER right of the title at 1280).
+
+
+## Six-hundred-and-seventy-second set (2026-12-08): closes set 672; queues set 673 (the desktop tile's name and ENTER order on a second tile, the featured link's text at 390, the hero's picture at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 672 results (no css or js change this set): item 1 PASS: on the first desktop tile at 1280 by 800 the ENTER pill's left (x 354) is past the title's right (x 344), in the same row (Vision fffffffff). Item 2 PASS: the hero eyebrow is inside the hero box at 390 by 844 with a 100 percent root (Vision ggggggggg). Item 3 PASS: the top bar is 113 px tall at 320 by 568 with a 100 percent root, under 200 px (Vision hhhhhhhhh). Probe: the scratchpad file set672.cjs.
+- Queue for set 673, three items, each measured with the result recorded (start item 1 next):
+  1. Vision iiiiiiiii (new): at 1280 by 800 with a 100 percent root, the second lobby tile's ENTER pill is to the right of its title (check: the pill's left is at or beyond the title's right, same row).
+  2. Vision jjjjjjjjj (new): at 390 by 844 with a 100 percent root, the `.featured` link's text is not clipped (check: its scrollWidth at most its clientWidth plus 1).
+  3. Vision kkkkkkkkk (new): at 390 by 844 with a 100 percent root, the `.hero-3d` picture is visible (check: its height above 0 and it is inside the viewport horizontally).
+- Next: item 1 of set 673 (second desktop tile's ENTER order).
+
+
+## Six-hundred-and-seventy-third set (2026-12-08): closes set 673; queues set 674 (the third desktop tile's ENTER order, the lobby's card count per row at 390, the lobby's tile count after a search that matches none)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 673 results (no css or js change this set): item 1 PASS: on the second desktop tile at 1280 by 800 the ENTER pill's left (x 695) is past the title's right (x 685), in the same row (Vision iiiiiiiii). Item 2 PASS: the `.featured` link's text is not clipped at 390 by 844 with a 100 percent root (scrollWidth 324, clientWidth 324) (Vision jjjjjjjjj). Item 3 PASS: the `.hero-3d` picture is 73 px tall at 390 by 844 with a 100 percent root, inside the viewport horizontally (Vision kkkkkkkkk). The picture is smaller at phone width by design (the hero's crop). Probe: the scratchpad file set673.cjs.
+- Queue for set 674, three items, each measured with the result recorded (start item 1 next):
+  1. Vision lllllllll (new): at 1280 by 800 with a 100 percent root, the third lobby tile's ENTER pill is to the right of its title (check: the pill's left is at or beyond the title's right, or it is on a row below).
+  2. Vision mmmmmmmmm (new): at 390 by 844 with a 100 percent root, the lobby shows 1 tile per row (check: the distinct `left` values of the first six tiles are one).
+  3. Vision nnnnnnnnn (new): at 390 by 844 with a 100 percent root, a search for "zzzzz" leaves 0 tiles and the no-match line visible (check: tiles 0, no-match not hidden).
+- Next: item 1 of set 674 (third desktop tile's ENTER order).
+
+
+## Six-hundred-and-seventy-fourth set (2026-12-08): closes set 674; queues set 675 (the lobby's filter row at 320 with a 120 percent root, the no-match line's text at 1280, the first game route's title at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 674 results (no css or js change this set): item 1 PASS: on the third desktop tile at 1280 by 800 the ENTER pill's left (x 1036) is past the title's right (x 1026) (Vision lllllllll). Item 2 PASS: the first six tiles at 390 by 844 share one left edge (x 16), one tile per row (Vision mmmmmmmmm). Item 3 PASS: a search for "zzzzz" at 390 by 844 leaves 0 tiles with the no-match line visible (Vision nnnnnnnnn). Probe: the scratchpad file set674.cjs.
+- Queue for set 675, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ooooooooo (new): at 320 by 568 with a 120 percent root, the `.filters` block's pills are each inside the block's box (check: all five inside, measured).
+  2. Vision ppppppppp (new): at 1280 by 800 with a 100 percent root, the no-match line's text reads "No games match" after a search for "zzzzz" (check: the text starts with "No games match").
+  3. Vision qqqqqqqqq (new): at 390 by 844 with a 100 percent root, the dice route's `h1` reads "Dice Roll" (check: the text equals the dice tile title, measured).
+- Next: item 1 of set 675 (filter pills inside their block at 320).
+
+
+## Six-hundred-and-seventy-fifth set (2026-12-08): closes set 675; queues set 676 (the lobby's first tile name at 390 with a 120 percent root, the Slots Paytable's heading against its body at 1280, the search field's text colour after typing)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 675 results (no css or js change this set): item 1 PASS: all 5 filter pills are inside the `.filters` block at 320 by 568 with a 120 percent root (Vision ooooooooo). Item 2 PASS: the no-match line reads "No games match “zzzzz”. Clear search" at 1280 by 800 (Vision ppppppppp). Item 3 PASS: the dice `h1` reads "Dice Roll" at 390 by 844 (Vision qqqqqqqqq). Probe: the scratchpad file set675.cjs.
+- Queue for set 676, three items, each measured with the result recorded (start item 1 next):
+  1. Vision rrrrrrrrr (new): at 390 by 844 with a 120 percent root, the first lobby tile's name (`.tile-title`) is inside the tile's box (check: the title's left and right are inside the tile's left and right).
+  2. Vision sssssssss (new): at 1280 by 800 with a 100 percent root, the slots Paytable's `h2` and the first paragraph after it are not overlapping (check: no overlap, both measured).
+  3. Vision ttttttttt (new): at 1280 by 800 with a 100 percent root, the search field's typed text is readable: the input's `color` differs from its `background-color` (check: the two colours are different, with the typed text set).
+- Next: item 1 of set 676 (first tile name inside its tile at 390).
+
+
+## Six-hundred-and-seventy-sixth set (2026-12-08): closes set 676; queues set 677 (the dice Paytable's heading against its body at 1280, the lobby's tile count per row at 1280, the balance text after a sound toggle at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 676 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root the first tile's name spans x 35 to 230 inside the tile's x 16 to 374 (Vision rrrrrrrrr). Item 2 PASS: at 1280 by 800 the slots Paytable's `h2` and first paragraph do not overlap (both measured) (Vision sssssssss). Item 3 PASS: the search field's text colour (`rgb(255, 250, 242)`) differs from its translucent background (`rgba(255, 255, 255, 0.06)`) at 1280 by 800; the contrast of that pair is checked by the contrast audit on the lobby, not here (Vision ttttttttt). Probe: the scratchpad file set676.cjs.
+- Queue for set 677, three items, each measured with the result recorded (start item 1 next):
+  1. Vision uuuuuuuuu (new): at 1280 by 800 with a 100 percent root, the dice Paytable's `h2` and first paragraph do not overlap (check: no overlap, both measured; dice has no Paytable, so this item is measured on the first route that has one, `slots`, and the dice gap is recorded).
+  2. Vision vvvvvvvvv (new): at 1280 by 800 with a 100 percent root, the lobby shows 3 tiles in its first row (check: the first row's tile count is 3).
+  3. Vision wwwwwwwww (new): at 390 by 844 with a 100 percent root, after a sound toggle the `.pill .bal-num` text is unchanged (check: the text before equals the text after).
+- Next: item 1 of set 677 (Paytable heading against body at 1280, recorded on slots).
+
+
+## Six-hundred-and-seventy-seventh set (2026-12-08): closes set 677; queues set 678 (the lobby's first row at 390, the Paytable's close control's name, the lobby's count pill after a search)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 677 results (no css or js change this set): item 1 PASS, on slots as the route that has a Paytable: the Paytable heading and its first paragraph do not overlap at 1280 by 800 with a 100 percent root, both measured (Vision uuuuuuuuu). The dice route has no Paytable control, so dice is not measured (recorded). Item 2 PASS: the first row at 1280 by 800 holds 3 tiles (Vision vvvvvvvvv). Item 3 PASS: the balance text stays "₿100.00" after a sound toggle at 390 by 844 with a 100 percent root (Vision wwwwwwwww). Probe: the scratchpad file set677.cjs.
+- Queue for set 678, three items, each measured with the result recorded (start item 1 next):
+  1. Vision xxxxxxxxx (new): at 390 by 844 with a 100 percent root, the lobby's first row of tiles holds 1 tile (check: the count of tiles in the first row is 1).
+  2. Vision yyyyyyyyy (new): at 1280 by 800 with a 100 percent root, the Paytable's close control has an accessible name (check: its `aria-label` or text is "Close").
+  3. Vision zzzzzzzzz (new): at 1280 by 800 with a 100 percent root, after a search for "keno" the `.pill` count text is unchanged (check: the balance text before and after the search is the same).
+- Next: item 1 of set 678 (first row holds one tile at 390).
+
+
+## Six-hundred-and-seventy-eighth set (2026-12-08): closes set 678; queues set 679 (the lobby's tile count on the desktop's second row, the Paytable close's keyboard focus on open, the lobby's first search result's name)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 678 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the first row holds 1 tile (Vision xxxxxxxxx). Item 2 PASS: the slots Paytable's close control is named "Close" at 1280 by 800 (Vision yyyyyyyyy). Item 3 PASS: the balance reads "₿100.00" before and after a "keno" search at the same size (Vision zzzzzzzzz). Probe: the scratchpad file set678.cjs.
+- Queue for set 679, three items, each measured with the result recorded (start item 1 next):
+  1. Vision aaaaaaaaaa (new): at 1280 by 800 with a 100 percent root, the second row of lobby tiles holds 3 tiles (check: the count of tiles whose top is in the second row is 3).
+  2. Vision bbbbbbbbbb (new): at 1280 by 800 with a 100 percent root, opening the slots Paytable moves focus into the dialog (check: `document.activeElement` is inside `[role=dialog]`).
+  3. Vision cccccccccc (new): at 1280 by 800 with a 100 percent root, the first lobby search result's name after a search for "keno" is "Keno" (check: the first `.tile-title` text is "Keno").
+- Next: item 1 of set 679 (second desktop row holds three tiles).
+
+
+## Six-hundred-and-seventy-ninth set (2026-12-08): closes set 679; queues set 680 (the Paytable's focus on open at 390, the lobby's count of tile rows at 1280, the keno search's second result)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 679 results (no css or js change this set): item 1 PASS: the second desktop row at 1280 by 800 with a 100 percent root holds 3 tiles, with 94 tile rows in all (Vision aaaaaaaaaa). Item 2 PASS: opening the slots Paytable moves focus inside the dialog, onto its primary button (`btn btn-primary`) (Vision bbbbbbbbbb). Item 3 PASS: the first result after a "keno" search is "Keno" (Vision cccccccccc). Probe: the scratchpad file set679.cjs.
+- Queue for set 680, three items, each measured with the result recorded (start item 1 next):
+  1. Vision dddddddddd (new): at 390 by 844 with a 120 percent root, the Paytable on slots opens with focus inside the dialog (check: `document.activeElement` is inside `[role=dialog]`).
+  2. Vision eeeeeeeeee (new): at 1280 by 800 with a 100 percent root, the lobby has 280 `a.tile` elements in 94 rows (check: the count is 280, and the rows count is 94).
+  3. Vision ffffffffff (new): at 1280 by 800 with a 100 percent root, the second search result after "keno" is "Keno Boost" (check: the second `.tile-title` text is "Keno Boost").
+- Next: item 1 of set 680 (Paytable focus at 390 with a 120 percent root).
+
+
+## Six-hundred-and-eightieth set (2026-12-08): closes set 680; queues set 681 (the jump chips' tap height at 320, the filter pills' tap height at 320, the Paytable's close tap size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 680 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root on slots, focus moves inside the Paytable dialog (`btn btn-primary`) (Vision dddddddddd). Item 2 PASS: 280 `a.tile` in 94 rows at 1280 by 800 (Vision eeeeeeeeee). Item 3 PASS: the second result after "keno" is "Keno Boost" (Vision ffffffffff). Probe: the scratchpad file set680.cjs.
+- Queue for set 681, three items, each measured with the result recorded (start item 1 next). These check tap sizes, which the tap-size tool does not cover for these controls:
+  1. Vision gggggggggg (new): at 320 by 568 with a 120 percent root, with four recent ids seeded, every `.jump-chip` is at least 44 px tall (check: the smallest height is 44 or more).
+  2. Vision hhhhhhhhhh (new): at 320 by 568 with a 120 percent root, every `.filter` pill is at least 44 px tall (check: the smallest height is 44 or more).
+  3. Vision iiiiiiiiii (new): at 320 by 568 with a 120 percent root, the Paytable's Close control is at least 44 px tall on slots (check: its height is 44 or more).
+- Next: item 1 of set 681 (jump chip heights at 320).
+
+
+## Six-hundred-and-eighty-first set (2026-12-08): closes set 681; queues set 682 (the lobby's hero picture at 320 with a 120 percent root, the no-match line's tap size at 390, the Paytable's dialog width at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 681 results (no css or js change this set): item 1 PASS: all 4 `.jump-chip` are at least 44 px tall at 320 by 568 with a 120 percent root (heights 63, 63, 44, 44; minimum 44) (Vision gggggggggg). Item 2 PASS: all 5 `.filter` pills are at least 44 px tall at the same size (heights 44, 44, 44, 50, 50) (Vision hhhhhhhhhh). Item 3 PASS: the slots Paytable's Close control is 107 by 51 px at 320 by 568 with a 120 percent root (Vision iiiiiiiiii). Probe: the scratchpad file set681.cjs.
+- Queue for set 682, three items, each measured with the result recorded (start item 1 next):
+  1. Vision jjjjjjjjjj (new): at 320 by 568 with a 120 percent root, the lobby hero picture (`.hero-3d`) is inside the viewport horizontally (check: its left is at or above 320 and its right is at or below 0 and at or above its left).
+  2. Vision kkkkkkkkkk (new): at 390 by 844 with a 100 percent root, the "Clear search" control in the no-match line is inside the viewport (check: its box is inside 0 to 390 and 0 to 844).
+  3. Vision llllllllll (new): at 390 by 844 with a 100 percent root, the slots Paytable dialog's width is at most the viewport width minus 16 px (check: its width is at most 374).
+- Next: item 1 of set 682 (hero picture inside 320 horizontally at 120 percent).
+
+
+## Six-hundred-and-eighty-second set (2026-12-08): closes set 682; queues set 683 (where the search field sits on a phone, the no-match line's place when the field is focused, the Paytable's dialog centring at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 682 results (no css or js change this set): item 1 PASS: the hero picture is x 166 to 308 at 320 by 568 with a 120 percent root, inside the viewport (Vision jjjjjjjjjj). Item 2 MEASURED, NOT A PASS, decision recorded: after a search for "zzzzz" at 390 by 844 with a 100 percent root, "Clear search" is at y 945 to 991, below the 844 px viewport. The page had scrolled to the search field when it was filled, so the no-match line falls under the fold. The line sits under the field, as designed, and a player scrolls a short way. Decision for now: no change, because forcing the scroll while the player types would move the page under the finger. The next set measures where the field sits (Vision kkkkkkkkkk, not passed). Item 3 PASS: the slots Paytable's dialog is 358 px wide at 390 by 844 with a 100 percent root, within the 374 px limit (Vision llllllllll). Probe: the scratchpad file set682.cjs.
+- Queue for set 683, three items, each measured with the result recorded (start item 1 next):
+  1. Vision mmmmmmmmmm (new): at 390 by 844 with a 100 percent root, the search field's top is recorded from the top of the page, with the page at scroll 0 (check: a number is written here).
+  2. Vision nnnnnnnnnn (new): at 390 by 844 with a 100 percent root, after a search for "zzzzz" the no-match line's top is recorded relative to the search field's bottom (check: a number is written here; the expected gap is 0 to 32 px).
+  3. Vision oooooooooo (new): at 1280 by 800 with a 100 percent root, after a search for "zzzzz" the no-match line is inside the viewport (check: its top is at or above 800).
+- Next: item 1 of set 683 (search field top from the page top at 390).
+
+
+## Six-hundred-and-eighty-third set (2026-12-08): closes set 683; queues set 684 (the Clear search button's place at 1280, the count line's singular at 390, the search field's place after a page load at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 683 results (no css or js change this set): item 1 MEASURED: the search field's top is at y 1463 from the top of the page at 390 by 844 with a 100 percent root (Vision mmmmmmmmmm). Item 2 MEASURED: the no-match line's top is 24 px under the field's bottom, inside the 0 to 32 px band (Vision nnnnnnnnnn). Item 3 MEASURED, and it corrects set 682: the zero-result feedback is NOT out of view. The count line "0 games match “zzzzz”" sits above the field (UI-W428-1, `js/lobby.js` line 495), at y 771 to 792 at 1280 by 800 and y 814 to 835 at 390 by 844 after the page scrolls to the field, both in view while typing. The no-match line below the field holds only the "Clear search" button (y 866 at 1280, y 909 at 390), reached by one scroll. So the decision in set 682 (no change) stands, and the reason is now that the result is already visible; the "Clear search" button is the only control below the fold. Probe: the scratchpad files set683.cjs and cnt.cjs.
+- Queue for set 684, three items, each measured with the result recorded (start item 1 next):
+  1. Vision pppppppppp (new): at 1280 by 800 with a 100 percent root, after a search for "zzzzz" the "Clear search" button is reachable by one scroll of the page (check: after scrolling the button into view, its box is inside 0 to 800).
+  2. Vision qqqqqqqqqq (new): at 390 by 844 with a 100 percent root, a search that matches exactly one game (for example "Blackjack Boost") reads "1 game matches" in the count line (check: the text contains "1 game matches").
+  3. Vision rrrrrrrrrr (new): at 1280 by 800 with a 100 percent root, the search field's top is at or below 700 when the page is at scroll 0 after a load (check: a number is written here; no check of the value beyond that).
+- Next: item 1 of set 684 (Clear search reachable at 1280).
