@@ -46597,3 +46597,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1193. Vision: the blackjack top bar's "Your numbers" button is inside 390 px at 390 × 844. Check: its right edge is at most 390 px at 390 × 844 (to be measured).
   1194. Vision: the progress card's level text does not clip at 320 × 568. Check: the `.pg-level` scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1192.
+
+## Set 1164 (1192 to 1194 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1192 (lobby no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1193 (blackjack "Your numbers" inside 390 px at 390 × 844): right edge at 374 px. Passes.
+- Item 1194 (level text not clipped at 320 × 568): `.pg-level` scroll width 229, client width 229. Passes.
+- Queue (open; three items):
+  1195. Vision: the lobby's recent-games row has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/ at 390 × 844 with the recent row shown (set 1156 and 1162 measured 390; re-check after any recent row is present).
+  1196. Vision: the lobby's game tile count is the same on the first and second load (no duplicate tiles). Check: the number of `#game-tiles` children is the same after two reloads at 390 × 844 (to be measured).
+  1197. Vision: the blackjack bet panel's top is inside the first screen at 390 × 844. Check: the first `.bj-panel` element's top is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1195.
