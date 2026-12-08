@@ -41414,3 +41414,17 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - At 320 px the dice-family routes still fold (Dice 845, Dice Duel 853, Dice Climb 885, Repeat Roll 927 to 953, Sum to Ten 847 to 873, Two Dice Boost 927). Recorded as the limit, the same as set 724.
 - Audit: clean on the eight routes (dice, diceduel, diceclimb, repeatroll, repeatrollboost, sumtoten, sumtotenboost, twodiceboost).
 - Next: set 725 item 1 (Repeat Roll at 360 px), then item 2 (Lottery at 375 px).
+
+## Set 725 closed (2026-12-08): Repeat Roll and its boost above the fold at 360 px; Lottery recorded as a limit
+- Item 1 DONE (`css/app.css`, UI-set-725-2, at 375 px and below): Repeat Roll's six pick buttons are 164 px wide, so at 360 px (328 px of row) they stacked one a row and the pick grid was 316 px tall. At 375 px and below they take half the row less the gap (two a row, three rows) with balanced text, so the labels break as "2 rolls ·" over "4.76 to 1" rather than leaving "1" alone. Measured at 360 by 844: Repeat Roll and its boost clear the fold (were 875 px). 390 px is unchanged.
+- Item 2 DECIDED, limit: Lottery's Draw is 1006 px at 360 and 375 px. Its 40-number grid is 6 across at 360 px with 44 px cells; a 7-across grid needs cells of 40 px, under the 44 px tap bar (`tools/ui/tap-size.cjs`), so the grid stays. Rejected: 40 px cells, which trade a fold for a tap target. Recorded as the limit at 360 and 375 px; the 390 px check passes.
+- At 320 px the dice-family and Repeat Roll routes still fold (recorded in set 724 and 725). The 320 px width is smaller than most phones in use.
+- Next: a new section (set 726). Queue below.
+
+## Set 726 queue (2026-12-08): the next visible items, from the fold and the desktop checks
+1. At 1280 by 800, Mines: the board is 330 px in a 1000 px column, with about 480 px of empty space each side. Check: measure the board against the Start row. Grow the board to 380 px only if Start stays above 800 px. Route: mines.
+2. At 390 by 844, Roulette: Repeat last and Spin sit on a second row under Undo and Clear, and Spin's bottom is at 842 px. Check: the second row's placement is measured against the 844 px fold (842 px passes); decide between leaving it, or moving Repeat last into the first row at 390 px only. Record the choice. Route: roulette.
+3. At 1280 by 800, lobby: the "jump back in" chips sit in one row, with the "table" and "player-favored" words in small caps. Check: their heights are measured; if any chip differs from the others by more than 2 px, align it. Route: the lobby.
+4. At 390 by 844, Plinko: the hint line at the foot runs below the fold (about 830 px onwards). Check: the hint's top is measured; the Drop button stays above the fold (it does), so record the hint as scrollable copy unless it hides the Drop button. Route: plinko.
+5. The Lottery limit at 360 and 375 px (set 725). Nothing to do unless a person asks.
+- Next: set 726 item 1.

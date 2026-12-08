@@ -4,6 +4,7 @@
 - Dice's small buttons keep their 4 px gap; the wider 8 px gap that had pushed Roll down is withdrawn.
 - At 360 px and 375 px wide the BET label is hidden on dice, Dice Duel and baccarat (it stays in the page for screen readers), so Roll and Deal stay on the bet row. Dice Duel's tools are a little tighter at 375 px and below.
 - At 375 px and below, Dice Climb, Sum to Ten and its boost, and Two Dice Boost keep their Roll on the bet row above the fold, the same way as Dice Duel.
+- At 375 px and below, Repeat Roll's six pick buttons sit two a row, so the pick grid is shorter and Roll stays above the fold; the labels break evenly.
 
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 
