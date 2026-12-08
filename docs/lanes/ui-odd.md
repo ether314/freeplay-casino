@@ -274,3 +274,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision iiii (new): the Paytable dialog title (`.modal h2`) is at least 18 px at 390 by 844 on `slots` and `blackjack`.
 
 - Next: item 1 of set 722 (lobby tile blurb font size at 390).
+
+## Set 722 (2026-12-08)
+- Item 1 PASS: the first six lobby tile blurbs are 14 px at 390 by 844 (floor 13; scratchpad `set722.cjs`).
+- Item 2 PASS: the game hint (`.hint`) is 13 px on `slots`, `gem3d` and `blackjack` (floor 13).
+- Item 3 PASS on `slots` (Paytable title `.modal h2` is 26 px, floor 18). Not measured on `blackjack`: its route opened no Paytable dialog with a `.modal h2` under this probe, so that route is recorded as not measured.
+
+## Set 723 (start item 1 next)
+1. Vision jjjj (new): the Paytable title (`.modal h2`) is at least 18 px on the next three odd routes that have a Paytable button (check: first three odd routes, after the Paytable button is clicked, with a `.modal h2` of 18 px or more).
+2. Vision kkkk (new): the lobby tile titles on the second row (tiles 7 to 12) are at least 15 px at 390 by 844 (computed `font-size`).
+3. Vision llll (new): the game `.hint` text is at most 4 lines at 390 by 844 on `slots` (line count from its rendered height over its line height).
+
+- Next: item 1 of set 723 (Paytable titles on three more odd routes).
