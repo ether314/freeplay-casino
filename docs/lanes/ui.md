@@ -40841,3 +40841,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision vvvvvvvvv (new): at 1280 by 800 with a 100 percent root, the lobby shows 3 tiles in its first row (check: the first row's tile count is 3).
   3. Vision wwwwwwwww (new): at 390 by 844 with a 100 percent root, after a sound toggle the `.pill .bal-num` text is unchanged (check: the text before equals the text after).
 - Next: item 1 of set 677 (Paytable heading against body at 1280, recorded on slots).
+
+
+## Six-hundred-and-seventy-seventh set (2026-12-08): closes set 677; queues set 678 (the lobby's first row at 390, the Paytable's close control's name, the lobby's count pill after a search)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 677 results (no css or js change this set): item 1 PASS, on slots as the route that has a Paytable: the Paytable heading and its first paragraph do not overlap at 1280 by 800 with a 100 percent root, both measured (Vision uuuuuuuuu). The dice route has no Paytable control, so dice is not measured (recorded). Item 2 PASS: the first row at 1280 by 800 holds 3 tiles (Vision vvvvvvvvv). Item 3 PASS: the balance text stays "₿100.00" after a sound toggle at 390 by 844 with a 100 percent root (Vision wwwwwwwww). Probe: the scratchpad file set677.cjs.
+- Queue for set 678, three items, each measured with the result recorded (start item 1 next):
+  1. Vision xxxxxxxxx (new): at 390 by 844 with a 100 percent root, the lobby's first row of tiles holds 1 tile (check: the count of tiles in the first row is 1).
+  2. Vision yyyyyyyyy (new): at 1280 by 800 with a 100 percent root, the Paytable's close control has an accessible name (check: its `aria-label` or text is "Close").
+  3. Vision zzzzzzzzz (new): at 1280 by 800 with a 100 percent root, after a search for "keno" the `.pill` count text is unchanged (check: the balance text before and after the search is the same).
+- Next: item 1 of set 678 (first row holds one tile at 390).
