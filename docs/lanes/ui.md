@@ -42922,3 +42922,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   252. The filter selected state is announced: the selected filter has `aria-selected="true"` and exactly one tab is `tabindex="0"`. Check: DOM read after clicking Slots.
   253. The lobby's hero card and claim panel share a left edge at 390 (within 1 px). Check: measured left edges at 390.
 - Start: queue item 249 (section head gap at 1280).
+
+## Set 864 (queue items 249 to 253)
+
+- Item 249 (title to filter gap at 1280, at least 12 px): 16 px. Passes.
+- Item 250 (tiles two equal columns at 768): 2 columns, four widths all 351 px. Passes.
+- Item 251 (placeholder carries the count at 390): "Search 281 games". Passes.
+- Item 252 (selected filter announced, one tab stop): after Slots, `aria-selected="true"` on "Slots · 20" only, one tab stop. Passes.
+- Item 253 (hero card and claim share a left edge at 390): 16 and 16. Passes.
+- Queue (five new; item 254 is the first):
+  254. Lobby tiles at 1024: two-column and three-column breakpoints do not leave a lone last tile (the rule at 860 px). Check: `.tiles > .tile:last-child` grid column and count at 1024 and 900, recorded.
+  255. Lobby filters at 1024: the pills keep 44 px tap height on tablet-landscape (the 810 rule). Check: all five pills at least 44 px tall at 1024 by 768.
+  256. Lobby search at 1024 by 768: 44 px or more tall. Check: measured search height.
+  257. Jump button hidden above 560 px (phone-only), so the desktop lobby has no stray button: check `display: none` at 768 and 1280. Check: computed display is none at both widths.
+  258. Lobby keyboard mode at 768 (`audit.cjs keyboard --ids lobby --widths 768`): KEYBOARD clean. Check: exit 0.
+- Start: queue item 254 (tile breakpoints at 1024 and 900).
