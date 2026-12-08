@@ -44901,3 +44901,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   815. Vision: the gem3d title stays on one line at 320 px. Check: the h1 on #/gem3d at 320 px has a height no greater than 1.3 × its font size.
   816. Vision: the lobby's first tile name is at least 16 px at 390 (the first tile is the first in the list). Check: computed font size of the first `a.tile .tile-title` at 390, after scrolling to it, is at least 16 px. Note: this is a lobby check, not a game check (tile titles were 17 px in set 991).
 - Start: queue item 814.
+
+## Set 1023 (items 814 and 816 measured; 815 withdrawn with its cause; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 814 (no uncaught page errors on the lobby at 320 px, 2-second load): 0 `pageerror` events. Passes.
+- Item 815 (gem3d title on one line at 320 px): withdrawn. The gem3d `h1` ("Gem Rush 3D") is a visually hidden heading: position absolute, 1 × 1 px, overflow hidden, at 320 and 390 alike. The visible title is a graphic, not this text. The check measured the hidden box, so it measures nothing about the layout. The pattern is kept on purpose so screen readers still get the route's heading.
+- Item 816 (first lobby tile title at least 16 px at 390): 17 px. Passes.
+- Queue (open; three items):
+  817. Vision: the slots h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/slots at 320 px has a bounding box at least 24 px tall and 100 px wide.
+  818. Vision: the dice h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/dice at 320 px has a bounding box at least 24 px tall and 100 px wide.
+  819. Vision: the gem3d heading's text stays available to screen readers. Check: `document.querySelector('h1').textContent` on #/gem3d is "Gem Rush 3D".
+- Start: queue item 817.
