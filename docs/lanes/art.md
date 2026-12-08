@@ -11923,4 +11923,14 @@ Queue 636 (2026-12-08; written when queue 635 closed):
 2. Vision: `copies-list.py` writes the count of copies read at two or more views into the summary, so the progress of second views is visible. Check: the summary line carries the count.
 3. Vision: the lane notes' Blocked item for the plaque (queue 631 item 1) gets its first step, a `tools/playtest/plaque-draws.cjs` skeleton that loads the page and finds `.plaque` elements and their computed border-image, printing each plaque's box and slice (no dB yet). Check: the script runs and prints one line per plaque on slots at 390 by 844 at 2x.
 
-Start: queue 636 item 2 (small), then item 1.
+Done (2026-12-08):
+1. Done. spin-gem-boost-440.webp read at 840x400@3.2 = 48.5 dB and 840x600@2.8 = 50.7 dB (report q636-boost440.txt, listed, dated). It is no longer THIN at either band; the copy is unchanged.
+2. Done. The summary in art-copies.md reads "Read at two or more views: 131 of 174 copies."
+3. Done (skeleton). tools/playtest/plaque-draws.cjs prints each Gem Rush plaque's box, border, slice and source at ROUTE=slots, VIEW=390x844@2: one plaque, 467x145 px, border 18px, source gemrush-plaque-band-304-lossless.webp. No dB yet; the reference for the plaque's border-image is still to be chosen (queue 637 item 1).
+
+Queue 637 (2026-12-08; written when queue 636 closed):
+1. Vision: give plaque-draws.cjs a dB reading per plaque, against the lossless band copy it draws, at 390x844@2 and 1280x800@1. Check: the script prints one dB line per plaque at both views and exits 0 with no page error.
+2. Vision: record the plaque copy's band (the source file) in the Blocked item for queue 631, so the reading can follow the copy's commit. Check: the Blocked bullet names the file and its commit.
+3. Vision: the THIN line in art-copies.md no longer lists spin-gem-boost-440. Check: grep -c 'spin-gem-boost-440' in the THIN part of the table is 0 after regeneration.
+
+Start: queue 637 item 1.
