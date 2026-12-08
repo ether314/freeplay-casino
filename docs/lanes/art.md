@@ -11963,4 +11963,14 @@ Queue 640 (2026-12-08; written when queue 639 closed):
 2. Vision: the base plaque's 480 px master (gemrush-plaque.png) is compared with the Boost master's 9-slice to find how far the Boost plate sits from the base plate at each view (a measurement, no change). Check: one dB line per view in these notes.
 3. Vision: plaque-draws.sh runs at 320x568@2 (the narrowest phone) to see the smallest band. Check: exit 0 at 320x568@2 on slots and slotsboost, one line per route.
 
-Start: queue 640 item 1.
+Done (2026-12-08, queue 640):
+1. Done. The lossy guard is in tools/playtest/plaque-draws.sh: it writes a q80 webp of band-304 to a temporary folder, reads it in place of the copy (COPY), and exits 0 only if the reading is UNDER 42 dB. Current run: 27.65 dB, "guard: the q80 copy is UNDER 42, as it must be", exit 0.
+2. Dropped (decision). Base against Boost at each view would compare one plate with another under one reference; the reference is the plate's own master, so the number would not say how far the Boost plate sits from the base plate. Rejected: a new reference for both plates, which is art work with no check to gain. Recorded so no later session retries it.
+3. Done. 320x568@2: slots 99.00 dB (band-304, 21,789 ring pixels), slotsboost 99.00 dB (boost-band-296, 20,852). Exit 0 on both. The plate draws at the same 467x145 px box at 320 as at 390, so no narrower band exists.
+
+Queue 641 (2026-12-08; written when queue 640 closed):
+1. Vision: a short section in docs/lanes/art.md, "Gem Rush plaque", with the copies, their bands, the master for each, and the one command that reads them, so the next session finds the plaque reading without this history. Check: the section names the script and each band copy, and tools/playtest/plaque-draws.sh is named in it.
+2. Vision: the plaque reading in the Blocked list is removed (it is no longer blocked, queue 638). Check: grep "queue 631 item 1" in the Blocked bullets returns no open item.
+3. Vision: the next THIN copy by bytes (the top of the THIN line in docs/lanes/art-copies.md after queue 636) gets its second reading at a view it is not yet read at. Check: its row in art-copies.md shows two readings, newest dated today.
+
+Start: queue 641 item 1.

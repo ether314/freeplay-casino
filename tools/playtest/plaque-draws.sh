@@ -11,4 +11,13 @@ for route in slots slotsboost; do
     [ "$code" -ne 0 ] && status=1
   done
 done
+# the lossy guard (queue 640 item 1): a q80 webp of a band copy must read under 42 dB, so the reading can still tell a lossy copy from a lossless one
+guard_dir=$(mktemp -d)
+python3 -I -c "
+from PIL import Image
+Image.open('assets/machine/gemrush-plaque-band-304-lossless.webp').convert('RGBA').save('$guard_dir/lossy-304-q80.webp', quality=80, method=6)" || status=1
+guard=$(COPY="$guard_dir/lossy-304-q80.webp" node tools/playtest/plaque-draws.cjs); gcode=$?
+rm -rf "$guard_dir"
+printf '%s\n' "$guard"
+if [ "$gcode" -eq 1 ] && printf '%s' "$guard" | grep -q 'UNDER 42'; then echo "guard: the q80 copy is UNDER 42, as it must be"; else echo "guard: FAILED, the q80 copy was not caught"; status=1; fi
 exit $status
