@@ -12,6 +12,7 @@ import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOn
 import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg } from './packrip-cards.js';
 
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
+const TIER_KEY = 'freeplay.packrip.tier.v1';
 const readBinder = () => {
   try {
     const v = JSON.parse(localStorage.getItem(BINDER_KEY) || '{}');
@@ -54,6 +55,7 @@ function faceCard(card, extra = '') {
 export function mount(root, ctx) {
   const { store } = ctx;
   let tier = TIERS[0];
+  try { tier = TIERS.find((t) => t.id === localStorage.getItem(TIER_KEY)) || TIERS[0]; } catch { /* storage blocked: Sprout */ }
   let phase = 'ready'; // ready | tearing | deck | done
   let busy = false;
   let dead = false;
@@ -145,6 +147,7 @@ export function mount(root, ctx) {
   function pickTier(t) {
     if (busy || phase !== 'ready') return;
     tier = t;
+    try { localStorage.setItem(TIER_KEY, t.id); } catch { /* blocked storage: the choice is just not remembered */ }
     tierBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.tier === t.id ? 'true' : 'false'));
     sfx('chip');
     showPack();
