@@ -1,3 +1,7 @@
+## Games lane: Tangle, an inversion-counting game (NEW)
+
+- Five tiles numbered 1 to 5 are shuffled into a row. Each pair standing in the wrong order is an inversion, shown as a tag (for example 4>2). A row in order (0 inversions) or exactly backwards (10) pays 27.5×; one or nine pays 3×, and the pay falls toward the middle. Return 96.0000%, exact over all 120 orders (`node tools/simulate-tangle.mjs`). **Tangle Boost** (player-favored) pays 31.1× at the extremes and returns 102.0000%.
+
 ## Games lane: Zigzag, a direction-change game (NEW)
 
 - Six bars of heights 1 to 6 appear in a random order. Every bar where the row changes direction (higher or lower than both neighbors) is a turn, and is marked. Fewer turns pay more: no turns 20.4×, one turn 4×, two turns 1×, three 0.5×, four 0.2×. Return 96.0000%, exact over all 720 orders (`node tools/simulate-zigzag.mjs`). **Zigzag Boost** (player-favored) pays 42× for no turns and returns 102.0000%.
