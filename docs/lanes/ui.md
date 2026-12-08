@@ -41708,3 +41708,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Lobby at 1024 by 768: 94 tile rows. Within each row the ENTER pills' bottoms differ by at most 2.8 px; 46 rows differ by more than 1 px and none by more than 3 px. At 1280 px (set 734) the rows are exact. The spread comes from the tiles' fractional heights at this width, not from a misplaced pill.
 - Rejected: pinning each tile to a fixed height, which would clip the longer title lines at 1024 px (the set 697 and 735 rule that titles keep their lines). Recorded as measured; the 3 px spread is below the eye's threshold for a row of pills and the set 734 check at 1280 px stays exact.
 - Set 741 closes (items 1 to 5 done). Next: a new section, set 742, queued at the next ship. Candidates: the lobby's hero at 1024 by 768 (the picture's placement), the Dice Roll screen's bet row at 768 px width, and the Sum to Ten dice row at 1024 px.
+
+## Set 742 queue and results (2026-12-08)
+1. PASS: the lobby hero at 1024 by 768: the picture (431 to 685 px, 85 to 362 px) lies inside the hero card (28 to 996 px, 83 to 364 px). No change.
+2. Not yet measured: the Dice Roll bet row at 768 px width (no bet-row wrap; the Roll button is in the row, set 724's rules are scoped to 340 px and below). Route: dice.
+3. Not yet measured: Sum to Ten's dice row at 1024 by 768 (the five dice per row fit the stage, with no horizontal scroll). Route: sumtoten.
+4. Not yet measured: the progress card at 768 by 1024 (the two columns of lines do not overlap). Route: the lobby.
+5. Not yet measured: fold check at 768 by 1024 for the eight most-used games (`fold-check --width 768 --height 1024`), 0 folds expected; any fold is recorded with its cause.
+- Next: set 742 item 2 (Dice Roll at 768 px).
