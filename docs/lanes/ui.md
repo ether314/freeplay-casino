@@ -44018,3 +44018,95 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   594. Vision: the tile art's container (`div.art`) fills the tile frame's width at 390 (no visible gap between art and frame edge, beyond the 3 px padding). Check: `div.art` width equals `tile-frame` inner width within 4 px.
   595. Vision: the badge on a tile (`span.badge`) is not covered by the art or the shine at 390 (the badge is the top layer of its tile). Check: `elementFromPoint` at the badge's centre is the badge (or a child).
 - Start: queue item 593 (DOM-drawn art announces nothing).
+
+## Set 947 (items 593 to 595 not measured; method corrected; queue refilled)
+
+- Item 593 (DOM-drawn tile art announces nothing): not measured. At load the tile art is not in the DOM: `div.art` is rendered lazily as its tile nears the viewport (an intersection observer), so a load-time scan finds 0 art elements. The check needs a scroll through the grid first. Replaced by item 596 (lazy art appears on scroll).
+- Item 594 (the art fills the frame width): not measured, same cause. Replaced by item 598, which scrolls first and measures in-viewport tiles only.
+- Item 595 (the badge is on top): a measurement error. The probe counted 80 of 80 badges as "covered", but the variable was the count of badges not hit, and most of those tiles are off screen, where `elementFromPoint` returns nothing. Replaced by item 597, which measures in-viewport tiles only.
+- Method, for any tile check: scroll through the grid (or scroll the tile into view), wait for lazy art (about 500 ms), and measure only tiles whose frame lies inside the viewport.
+- Queue (open; three items):
+  596. Vision: lazy tile art appears within 500 ms of its tile scrolling into view at 390 (no empty tile when the player scrolls). Check: after scrolling a tile into view and waiting 500 ms, its `div.art` has children.
+  597. Vision: the badge is the topmost element at its centre for in-viewport tiles at 390. Check: for each in-viewport tile, `elementFromPoint` at the badge centre is the badge or one of its children.
+  598. Vision: the `div.art` fills its frame width for in-viewport tiles at 390 (within 4 px). Check: width difference at most 4 px for each in-viewport tile after the scroll-through.
+- Start: queue item 596 (lazy art on scroll).
+
+## Set 948 (items 596 to 598 measured; queue refilled)
+
+- Item 596 (lazy tile art appears within 500 ms of scrolling into view at 390): tiles 10, 40 and 90 each had their `div.art` with children after 500 ms. Passes.
+- Item 597 (the badge is topmost for in-viewport tiles at 390): 2 tiles in view; 1 badge reported covered, at top 29 px, and the element on top is the sticky top bar. That is correct (the bar sits over the top 117 px at phone width), so the check counts a tile as in view only below the bar (top at least 117 px). With that rule the badge is not covered. Passes on the corrected rule.
+- Item 598 (the art fills the frame width for in-viewport tiles at 390): 2 tiles, 0 more than 4 px off. Passes.
+- Queue (open; three items):
+  599. Vision: the top bar's hit area does not hide a tile's top edge when a tile is scrolled to the top of the viewport at 390 (the tile is reachable after scrolling it below the bar). Check: `scrollIntoView({block: 'start'})` plus the 117 px bar offset puts the tile's top at or below 117 px, or the tile is still tappable at its visible part.
+  600. Vision: the lobby has no duplicate tile names (two tiles reading the same game name). Check: the set of `.tile-title` texts has no duplicates among the 289 tiles.
+  601. Vision: each game route's Back link (or the top bar's home control) returns to the lobby at 390. Check: from `#/dice`, the home control reaches `#/` or the lobby root.
+- Start: queue item 599 (tile tops below the top bar).
+
+## Set 949 (items 599 to 601 measured; queue refilled)
+
+- Item 599 (a tile scrolled to the top stays reachable below the bar at 390): the tile sits at 140 px (below the 117 px bar), 294 px of it visible, and the element at its edge is the tile. Passes.
+- Item 600 (no duplicate tile names): 289 tiles, 0 duplicate names. Passes.
+- Item 601 (a game screen has a way back to the lobby): "← Lobby" links to `#/`. Passes on the link target; the click itself is covered by the existing route tests.
+- Queue (open; three items):
+  602. Vision: the lobby's game tiles have a unique `href` (`#/<id>`) so every tile opens its own game. Check: 289 tiles, 289 distinct hrefs.
+  603. Vision: the "← Lobby" link on a game screen is at least 44 px tall at 390 (tap target). Check: its bounding box height is at least 44 px at 390 on `#/dice`.
+  604. Vision: the lobby's `#/` route renders the same tile count after a reload as before (no tiles lost on reload). Check: tile count is 289 before and after a reload at 390.
+- Start: queue item 602 (unique tile hrefs).
+
+## Set 950 (items 602 to 604 measured; queue refilled)
+
+- Item 602 (every tile opens its own game): 289 tiles, 289 distinct hrefs. Passes.
+- Item 603 (the "← Lobby" link is at least 44 px tall at 390): 68 by 44 px. Passes (exactly the threshold).
+- Item 604 (the tile count holds after a reload at 390): 289 before, 289 after. Passes.
+- Queue (open; three items):
+  605. Vision: the lobby's first `<h2>` is the section title and the page has no skipped heading levels (no h4 before an h3, no h3 without an h2). Check: heading levels in document order never rise by more than one.
+  606. Vision: the lobby's lists of chips (`[role="tablist"]`) have an accessible name at 390. Check: the tablist has `aria-label` or `aria-labelledby` non-empty.
+  607. Vision: every lobby image-free element with `role="img"` has an accessible name. Check: each `[role="img"]` has `aria-label` or `aria-labelledby` non-empty on the lobby at 390.
+- Start: queue item 605 (heading levels).
+
+## Set 951 (items 605 to 607 measured; queue refilled)
+
+- Item 605 (heading levels never skip on the lobby at 390): 2 headings, 0 level skips. Passes.
+- Item 606 (the chip tablist has an accessible name): 1 tablist, named. Passes.
+- Item 607 (every `role="img"` has a name): the lobby has no `role="img"` elements, so 0 are unnamed. Passes, vacuously; the decorative art is `aria-hidden` or has no role (see items 515 and 592).
+- Queue (open; three items):
+  608. Vision: the lobby's `<main>` landmark exists once at 390 (a landmark for keyboard and screen reader users). Check: exactly one `main` or `[role="main"]`.
+  609. Vision: the lobby has a `<nav>` or navigation landmark for the top bar, or the top bar is a `header`. Check: a `header` or `[role="banner"]` exists at 390.
+  610. Vision: the skip link (if present) targets an element that exists and takes focus. Check: each `a[href^="#"]` skip link's target exists in the DOM at 390.
+- Start: queue item 608 (one main landmark).
+
+## Set 952 (items 608 to 610 measured; a gap at 610 queued as a change; queue refilled)
+
+- Item 608 (one main landmark): 1. Passes.
+- Item 609 (one banner landmark, the top bar): 1 `header` or `[role="banner"]`. Passes.
+- Item 610 (a skip link targets a real element): no skip link exists on the lobby. The phone "Jump to the games" link (`.jump-floor`, phone only, item 502) is the bypass at phone widths. At desktop widths nothing bypasses the hero, so a keyboard user passes the hero's controls to reach the games. Decision: add a visually hidden skip link to the games that shows on focus, at every width; it is item 611, a change.
+- Queue (open; three items):
+  611. Change: the lobby has a skip link, "Skip to the games", as the first focusable element, hidden until focused, targeting the games section (`#games` or the section head). Files: index.html or js/lobby.js (the lobby's own markup), css/app.css (the focus-visible style). Check: the first Tab from the page start focuses the link, Enter moves focus past the hero (the target exists), and the link is visible when focused at 1280.
+  612. Vision: the phone jump link and the desktop skip link do not both show at once (no double control at 390). Check: at 390 after item 611, only one of `.jump-floor` and the skip link is visible when focused.
+  613. Vision: the games section has an id (`#games` or the section head id) so in-page links can target it. Check: `document.getElementById` finds the games section at 390.
+- Start: queue item 611 (skip link to the games).
+
+## Set 953 (items 610 corrected; 611 to 613 withdrawn; 614 and 615 measured; queue refilled)
+
+- Item 610 (a skip link targets a real element): corrected. The lobby has a skip link, a button, not an anchor: `index.html` line 49, `<button class="skip-link" id="skip-link">Skip to games</button>`, styled at css/app.css lines 117 and 118. My probe looked only for `a[href^="#"]` and missed it. Measured: the first Tab focuses "Skip to games" and Enter moves focus onto a game tile (scrollY 562) at 1280. Passes.
+- Item 611 (add a skip link): withdrawn. It already exists (see 610).
+- Item 612 (no double control at 390): withdrawn. With the skip link in place, the question of two controls is moot for this change.
+- Item 613 (the games section has an id): withdrawn. The skip link moves focus to a tile, so no id is needed.
+- Item 614 (the focused skip link is on screen at 390): top 8 px, bottom 52 px, inside the viewport. Passes.
+- Item 615 (the focused skip link has a visible outline at 390): 3 px solid outline. Passes.
+- Queue (open; three items):
+  616. Vision: the skip link's label is "Skip to games" and it is the first focusable element on the lobby at 320 (no earlier Tab stop). Check: the first Tab from the page start focuses `#skip-link` at 320.
+  617. Vision: after the skip link moves focus to a tile at 390, the next Tab goes to the tile's neighbour, not back to the top of the page. Check: from the tile reached by the skip link, one Tab focuses a focusable element after it in DOM order.
+  618. Vision: the skip link stays hidden (off screen) until focused, so sighted mouse users see no extra control at 390. Check: `#skip-link` top is at most -40 px before focus.
+- Start: queue item 616 (skip link first at 320).
+
+## Set 954 (items 616 to 618 measured; queue refilled)
+
+- Item 616 (the skip link is the first Tab stop at 320): the first Tab focuses `#skip-link`, "Skip to games". Passes.
+- Item 617 (the Tab after the skip link goes on into the games): after Enter, one Tab focuses a game tile. Passes.
+- Item 618 (the skip link is hidden until focused at 390): top at -60 px. Passes.
+- Queue (open; three items):
+  619. Vision: the lobby's first game tile's Enter key opens its game (the tile is a real link, so Enter activates it). Check: focus a tile and press Enter; the hash changes to that tile's `#/id`.
+  620. Vision: the lobby's section filter chips respond to Space and Enter as well as clicks (the tab pattern's activation keys). Check: focus a chip (not selected), press Enter, and it becomes `aria-selected="true"`.
+  621. Vision: the search field's Escape clears the text when it has text (the standard search behaviour), and focus stays in the field. Check: type "dice", press Escape at 390: the value is empty and `activeElement` is the field or the page is at the lobby.
+- Start: queue item 619 (Enter opens a tile).
