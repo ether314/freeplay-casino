@@ -46918,3 +46918,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1270. Vision: the dice felt's right edge is inside 568 px at 568 × 320. Check: `.dice-felt` right edge is at most 568 px at 568 × 320 (to be measured).
   1271. Vision: the lobby's hero card's right edge is inside 568 px at 568 × 320. Check: `.hero-card` right edge is at most 568 px at 568 × 320 (to be measured).
 - Start: queue item 1269.
+
+## Set 1191 (1269 to 1271 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1269 (blackjack bet panel inside 568 px at 568 × 320): rightmost button edge at 449 px. Passes.
+- Item 1270 (dice felt inside 568 px at 568 × 320): felt right edge at 551 px. Passes.
+- Item 1271 (lobby hero card inside 568 px at 568 × 320): right edge at 551 px. Passes.
+- Queue (open; three items):
+  1272. Vision: the dice win-zone track's right edge is inside 568 px at 568 × 320 (the SVG, set 1133's track). Check: the `.dice-felt svg` right edge is at most 568 px at 568 × 320 (to be measured).
+  1273. Vision: the roulette wheel's right edge is inside 568 px at 568 × 320. Check: `.wheel-wrap` right edge is at most 568 px at 568 × 320 (to be measured).
+  1274. Vision: the keno's Your numbers button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+- Start: queue item 1272.

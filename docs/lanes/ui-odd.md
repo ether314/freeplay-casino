@@ -3601,4 +3601,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/arcade-hud.cjs --control` on the merged tree. Check: exit 0 only because the control report catches the deliberate overflow.
 3. Vision: `node tools/ui/title-check.cjs` on the merged tree. Check: exit 0 (every game route's tab title names its lobby tile).
 
-- Next: item 1 of set 1019 (`title-sizes.cjs`).
+## Set 1019 result (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0: 2 title sizes per width (320, 390, 1280). The 19 to 21 routes it lists with "no visible .game-head h1" are a visually hidden heading (`<h1 class="sr">` in `js/ui.js`, `game-head`), so they are not a gap.
+- Item 2 PASS: `arcade-hud.cjs --control` exit 0: the positive control reported its deliberate long value.
+- Item 3 PASS: `title-check.cjs` exit 0: 313 game routes, 0 mismatches. Also `name-check.cjs` exit 0: 313 tiles, 304 exact and 9 by containment, 0 mismatches.
+
+## Queue for set 1020 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/fold-check.cjs` (last swept at set 1015). Check: exit 0.
+2. `node tools/ui/picture-gap.cjs --min 10` (last swept at set 1016). Check: exit 0.
+3. `node tools/ui/dialog-widows.cjs` (last swept at set 1016). Check: exit 0.
+
+- Next: item 1 of set 1020 (`fold-check.cjs`).
