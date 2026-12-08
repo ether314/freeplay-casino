@@ -2325,3 +2325,15 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,roulette,crash` (foreground). Check: exit 0.
 
 - Next: item 1 of set 898.
+
+## Set 898 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes. (The first draft of this queue wrote a `--widths` flag for dialog widows, which that tool does not take; the standing check ran instead.)
+- Item 2 PASS: `tap-size.cjs --width 320 --ids progress,arcade,envy`: 36 pointer targets, 0 under 44 px.
+- Item 3 PASS: `audit.cjs --widths 390 --ids dice,roulette,crash` exit 0: clean.
+
+## Queue for set 899 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 899.
