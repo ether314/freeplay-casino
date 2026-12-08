@@ -11626,4 +11626,9 @@ Queue 612 (2026-12-08; open; written when queue 611 closed):
 2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` marks a copy THIN when one report reads it. 58 copy lines carry the mark (the table shows them, so thin evidence is visible; the per-view rows are not marked).
 3 RESULT (2026-12-08, DONE, PASS): `amethyst-288.webp` (THIN, read at 430 by 932 at 4x only, 45.1 dB) measured at a second view, 390 by 844 at 4x on `slots`: 48.2 dB at 228 by 228 px. Both above 41; no change.
 
-Start: queue 612 item 2 is done; queue 613 is next (not yet written).
+Queue 613 (2026-12-08; open; written when queue 612 closed):
+1. The three lowest THIN copies (queue 612 item 2) measured at a second view each, with `REPORT` on their route. Check: three result lines here; any reading under 41 is listed with its candidate test (the alpha rule and the 2 KB rule of queue 596).
+2. `docs/lanes/art-reports.txt` lists the current report files, one per line, and `tools/assets/check-copy-table.sh` runs `copies-list.py --check` on them, so the table check is one command. Check: the script exits 0 on the committed files.
+3. Vision: the lane's ship step runs `check-copy-table.sh` before a copy change is merged (a note in `docs/lanes/art.md`, not a change to `ship.cjs`). Check: the note exists and names the script.
+
+Start: queue 613 item 1.
