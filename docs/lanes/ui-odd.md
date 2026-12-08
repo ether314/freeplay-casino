@@ -286,3 +286,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision llll (new): the game `.hint` text is at most 4 lines at 390 by 844 on `slots` (line count from its rendered height over its line height).
 
 - Next: item 1 of set 723 (Paytable titles on three more odd routes).
+
+## Set 723 (2026-12-08)
+- Item 1 PASS on the routes that have a Paytable button: `slots` and `vaultrush` have a 26 px Paytable title (floor 18; scratchpad `set723.cjs`). Not counted: `blackjackboost`, `diceclimbboost`, `sumtotenboost` and `diceraceboost` have no Paytable button, so the check cannot run there.
+- Item 2 PASS: the second-row lobby tile titles (tiles 7 to 12) are 17 px at 390 by 844 (floor 15; scratchpad `set723b.cjs`).
+- Item 3 PASS: the `slots` game hint is 2 lines (39 px tall; ceiling 4).
+
+## Set 724 (start item 1 next)
+1. Vision mmmm (new): the Paytable dialog body text (`.modal p`, first match) is at least 13 px at 390 by 844 on `slots` and `vaultrush`.
+2. Vision nnnn (new): the game screens' Spin button label is at least 14 px at 390 by 844 on `slots`, `gem3d` and `vaultrush` (computed `font-size` of the first visible `button` whose text is "Spin").
+3. Vision oooo (new): the lobby tile blurbs keep at least 4 px of space above the tile's bottom edge at 390 by 844 (the gap between the blurb's bottom and the tile's bottom, first six tiles).
+
+- Next: item 1 of set 724 (Paytable body text on slots and vaultrush).
