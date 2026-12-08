@@ -43170,3 +43170,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   327. Lobby visual at 900 (the boundary): screenshot read.
   328. Lobby visual at 1366 by 768: screenshot read, the search-below-fold limit recorded in words.
 - Start: queue item 325 (top bar at 1024 is already measured one row).
+
+## Set 881 (queue items 325 to 328)
+
+- Item 325 (top bar at 1024, one row, "Your numbers" level with the brand): measured 11 and 11. Passes.
+- Item 326 (phone top bar unchanged by 880): "Your numbers" top 62 px at 390, unchanged. Passes.
+- Item 327 (lobby at 900, visual): the hero, progress card and filter row read cleanly, but the 3D coin sits across the card's right edge and over its dotted frame (the designed overhang, within the set 860 bound). It reads crowded. Not changed here; queued as item 331 to measure the coin against the frame at 900 and tune the offset in css/scene.css only if it covers the frame's text or border line.
+- Item 328 (lobby at 1366 by 768, visual): the hero and progress card fill the first screen and the games start below it; the search is below the fold (the recorded limit, set 857). Passes as recorded.
+- Queue (five new; item 329 is the first):
+  329. Top bar at 561: the wrapped "Your numbers" row (set 880) keeps a 16 px gutter at its right edge. Check: right edge of `.numbers-btn` equals the content edge within 1 px at 561 (set 880 measured 0 px at 561).
+  330. Hero card padding at 900 keeps the title away from the frame by at least 12 px. Check: the h1 box is at least 12 px inside the card's dotted frame (card left/right minus frame inset) at 900.
+  331. Hero coin overhang at 900 (see set 881): the coin's box stays within 6% of the card width beyond the right edge, and does not cover the frame's text. Check: measured overhang at 900 and a screenshot read.
+  332. Lobby keyboard mode at 900 after the last ship (`audit.cjs keyboard --ids lobby --widths 900`): KEYBOARD clean, exit 0.
+  333. Lobby layout audit at 900 (`audit.cjs --ids lobby --widths 900`): exit 0.
+- Start: queue item 329 (top bar right edge at 561).
