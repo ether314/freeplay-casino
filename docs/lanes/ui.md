@@ -41085,3 +41085,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 1280 by 800 with a 100 percent root, the slots game heading `h1` is measured (check: its size is recorded).
   3. At 320 by 568 with a 100 percent root, the keno cell `.kn-cell` is measured (check: its height and width are recorded and compared with 44 px).
 - Next: item 1 of set 701 (filter pills and selected state at 390).
+
+
+## Seven-hundred-and-first set (2026-12-08): closes set 701; queues set 702 (the mines cell at 320, the blackjack hand label at 390, the dice bet amount at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 701 results (no css or js change this set): item 1 PASS: five lobby filter pills at 390 by 844, exactly one selected (aria-selected or `.on`). Item 2 MEASURED: the slots heading `h1` is "Gem Rush" at 32 px at 1280 by 800. Item 3 MEASURED: the keno cell is 48.8 by 48.8 px at 320 by 568, above the 44 px bar. Probe: the scratchpad file set701.cjs.
+- Queue for set 702, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the mines cell `.mn-cell` is measured (check: its height and width are recorded and compared with 44 px).
+  2. At 390 by 844 with a 100 percent root, the blackjack hand label `.hand-label` is measured (check: its size is recorded).
+  3. At 1280 by 800 with a 100 percent root, the dice bet amount `.bet-amount` is measured (check: its size is recorded).
+- Next: item 1 of set 702 (mines cell at 320).
