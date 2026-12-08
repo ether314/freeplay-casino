@@ -2724,4 +2724,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
 3. Vision: `node tools/ui/arcade-hud.cjs --control`. Check: exit 0 (the deliberate fault is reported).
 
-- Next: item 1 of set 932.
+## Set 932 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px; `fold-check.cjs` exit 0: 0 folds.
+- Item 2 PASS: `text-widows.cjs --widths 320`: 1551 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `arcade-hud.cjs --control` exit 0 (positive control reported).
+
+## Queue for set 933 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,dice` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: sideways 0, Close out of reach 0, only accepted limits.
+
+- Next: item 1 of set 933.
