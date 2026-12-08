@@ -1,3 +1,7 @@
+## UI lane: the lobby hero's italic line has 1.5 line spacing at every phone height
+
+The line under the lobby's hero title had 1.4 spacing on a tall phone and 1.35 on a short one; it now has 1.5 on both, so its lines breathe. The layout at 320 and 390 px is unchanged in the audit.
+
 ## UI lane: the lobby's hero note ("Today's allowance…") has 1.5 line spacing at phone widths
 
 The note under the lobby's hero title had 1.35 line spacing; it now has 1.5, the WCAG minimum for body text, so its lines breathe. The layout at 320 and 390 px is unchanged in the audit.

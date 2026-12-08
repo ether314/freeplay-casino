@@ -620,3 +620,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 751.
+
+## Set 751 (2026-12-08)
+- Item 1 DONE and shipped (7df4bf1a): the hero paragraph's line-height was 1.4 at 390 by 844 (italic 20 px) and 1.35 on a short phone (320 by 700, the `max-height: 760px` rule). Both are now 1.5 (`css/app.css` lines 158 and 1220). `audit.cjs --widths 320,390` on the odd routes is clean; `ship.cjs --smoke slots,gem3d,dice` passed; CHANGELOG entry added.
+- Item 2 deferred to set 752: the lobby `.tile-blurb` line-height (1.4, `css/app.css` line 224) has not been measured against the audit yet.
+
+## Queue for set 752 (start item 1 next)
+1. `.tile-blurb` at 390 px: change `css/app.css:224` line-height from 1.4 to 1.5, then run `audit.cjs --widths 320,390 --ids <odd routes>` (exit 0 is the check) and check the blurb heights still fit (`min-height: 2.8em` in that rule). If the audit reports a tile overflow, revert and record it under Blocked.
+2. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` with a CHANGELOG entry.
+3. Commit messages: end with the Claude-Session line only. Do not add a Co-Authored-By line.
+
+- Next: item 1 of set 752.
