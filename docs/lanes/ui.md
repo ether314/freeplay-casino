@@ -41871,3 +41871,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 762 decided (2026-12-08): the game header at 320 px is essential
 - Dice's header at 320 px (66 px): the "← Lobby" link (44 px, the tap target), the title "Dice Roll" beside it (24 px), and the subtitle "1 to 100 · 96% return" on its own row (20 px). Each is needed (the link is the 44 px tap target; the subtitle is the return figure the audit checks). Decision: no change. The 320 by 568 cause is the header plus the stage, as set 760 recorded.
 - Set 763 next: the Keno board at 320 px (the 1064 px `kn-screen`, the tallest screen in set 759). Measure its children and heights, and find whether its board can use fewer rows at 320 px without changing its return. Check: `fold-check --width 320 --height 568 --ids keno,kenoboost` (the main action's bottom), and `audit.cjs --ids keno --widths 320,390` clean. A change to the Keno board is a layout change only; the odds and return text must stay (`return-text.cjs`).
+
+## Set 763 decided (2026-12-08): the Keno board at 320 px is a recorded limit
+- Keno at 320 px: the count row and the two buttons (86 px), then an 880 px board of 80 cells of 49 px in five columns (16 rows). The main action sits near 1459 px.
+- Options measured by arithmetic: six columns (44 px cells) would save about 200 px and still leave the main action near 1250 px, far over the 568 px fold. Eight columns would be 33 px cells, below the 44 px tap bar. Decision: no change. Recorded limit at 320 by 568; the board stays as it is.
+- Set 764 next: the 390 by 844 portrait is the target size and is clean (set 753: 0 folds). Use the next section for a real screen check instead of a height limit: take the audit's six widths (`audit.cjs`) on the lobby and five games touched in sets 744 to 752, and record whether any new finding came from the bands. Check: `node tools/ui/audit.cjs --ids lobby,bingo,gemstack,twobag,dice,keno --widths 390,320,768` clean (or each finding recorded).
+
+## Set 764 done (2026-12-08): the audit on the lobby and six games at 390, 320 and 768 px
+- `audit.cjs --ids lobby,bingo,gemstack,twobag,dice,keno --widths 390,320,768`: clean (6 game screens and the lobby). No new finding from the bands of sets 744 to 752.
+- Queue for the next session (each with its check):
+  1. The 667 by 375 limit (set 752 notes): the remaining 94 non-boost routes sit 80 to 605 px over; check `landscape-check --viewports 667x375`, record the count per class.
+  2. The Vault Rush 1280 by 720 limit (art lane's `css/bonus.css`): decide with the art lane whether the zoom band from set 743 can apply; check `fold-check --width 1280 --height 720 --ids vaultrush,vaultboost`.
+  3. A 768 by 1024 tablet portrait pass: `fold-check --width 768 --height 1024` on all routes, record the count, fix one shared cause if it is a single element.
+  4. The features lane's arcade landscape rule (cross-lane note in `docs/lanes/cross-lane.md`): check once the features lane ships it, with `landscape-check --ids echo,lockpick,memory,reaction --viewports 844x390`.
