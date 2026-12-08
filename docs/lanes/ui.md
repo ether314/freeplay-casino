@@ -42587,3 +42587,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   142. Lobby text widows at 1280 by 720: `text-widows.cjs --widths 1280 --ids lobby` (with the height flag if the tool has one). Check: 0 one-word last lines.
   143. The lobby's first tile top at 1280 by 720 is recorded (the short-laptop fold). Check: the number recorded; no change unless the first tile is above the fold and a hero change is decided.
 - Start: queue item 139 (keyboard reach at 1920).
+
+## Set 840 (2026-12-08): queue items 139 to 143 settled; corrections to set 839
+- Correction to set 839 item 136: the keyboard mode does take widths (`--widths`, default 1280; its help says so). Re-run at 2560: KEYBOARD clean, 1 screen, exit 0. Passes. Set 839's "not measured" was wrong.
+- Item 139 (keyboard reach at 1920, `audit.cjs keyboard --ids lobby --widths 1920`): KEYBOARD clean, exit 0. Passes.
+- Item 140 (lobby audit at 1280 by 720): the audit takes widths, not heights; it ran at its own default height (900 px in the probe). AUDIT clean, exit 0. Passes at 1280 wide; the 720 height itself is not covered by this item.
+- Item 141 (lobby taps at 1280 by 720): 0 small targets of 40. Passes.
+- Item 142 (widows at 1280): the widows tool takes widths, not heights; it ran at its own default height. 0 one-word last lines of 1144. Passes at 1280 wide.
+- Item 143 (first tile at 1280 by 720): the first tile top is 919 px, below the 720 fold, as at 800 and 900 tall; the hero (301 px) and the search (857 px) come first. The set 774 order holds. Recorded; no change.
+- Queue (five new, each with its check):
+  144. The lobby's audit and widows at a short laptop height: add a `--height` option to `tools/ui/text-widows.cjs` and `tools/ui/audit.cjs` (shared tooling: say so in the commit; keep the existing options). Check: `text-widows --widths 1280 --height 720 --ids lobby` runs and reports 0.
+  145. Lobby keyboard reach at 1280 by 720 via the same option once item 144 is in. Check: KEYBOARD clean.
+  146. Lobby taps at 390 by 664 (the shortest common phone in portrait): `tap-size --width 390 --height 664 --ids lobby` reports 0 small targets. Check: 0.
+  147. Lobby first tile top at 390 by 664: recorded with the fold; no change unless a decision is needed. Check: numbers recorded.
+  148. Lobby contrast at 390 by 664 is the same palette as 390 by 844 (fixed CSS); recorded as holding. Check: sampled ratio unchanged.
+- Start: queue item 144 (add a height option to the two tools).
