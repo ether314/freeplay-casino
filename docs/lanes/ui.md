@@ -43364,3 +43364,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   392. Vision: the tile heights in a row are equal at 1280 (no ragged row). Check: first three tile heights equal within 1 px.
   393. Vision: the lobby's first screen shows the progress card's title "YOUR PROGRESS" at 390. Check: the eyebrow's top is below 844 only if the card is beneath the fold (recorded; the card is above the games, so it shows at the top).
 - Start: queue item 389 (eyebrow font size at 320).
+
+## Set 894 (Vision items 389 to 393)
+
+- Item 389 (hero eyebrow at least 11 px at 320): 12 px. Passes.
+- Item 390 (ENTER label one line at 320): 1 line. Passes.
+- Item 391 (tile blurbs at most two lines at 390, first 60): 0 over two lines. Passes.
+- Item 392 (first three tile heights equal at 1280): 325, 325, 325. Passes.
+- Item 393 (progress eyebrow position at 1280): 435 px from the top of the page, above the games; recorded.
+- Queue (five new; item 394 is the first):
+  394. Vision: the lobby's tile hover at 1280 keeps the title colour (set 813 family). Check: colour unchanged on hover (done in set 876 family for 1280; re-check at 768).
+  395. Vision: the hero's 3D coin does not overlap the "Daily tokens collected" title at 900. Check: boxes do not intersect the card's h2/`.claim-title`.
+  396. Vision: the lobby search has a visible border at 390 (the field edge is visible against the card). Check: computed border colour and width recorded.
+  397. Vision: the lobby filter pills have a visible border in the unselected state at 390 (the edges are visible). Check: computed border colour and width.
+  398. Vision: the lobby's skip link becomes visible on focus at 390 (it is off-screen until focused). Check: its box is inside the viewport after focus.
+- Start: queue item 394 (title colour on hover at 768).
