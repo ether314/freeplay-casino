@@ -43862,3 +43862,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   550. Vision: the lobby has no horizontal scroll at 1366 by 768 (desktop laptop). Check: `scrollWidth` equals `clientWidth` on the root at 1366.
   551. Vision: the lobby's `<html lang>` attribute is set (screen readers and hyphenation). Check: `document.documentElement.lang` is non-empty.
 - Start: queue item 549 (hero title size at 390).
+
+## Set 933 (queue items 549 to 551 measured; queue refilled)
+
+- Item 549 (hero title at least 28 px at 390): "Welcome to the House", 30 px. Passes.
+- Item 550 (no horizontal scroll at 1366 by 768): `scrollWidth` 1366 equals `clientWidth` 1366. Passes.
+- Item 551 (`<html lang>` is set): `en`. Passes.
+- Queue (open; three items):
+  552. Vision: the lobby's `<title>` is "Freeplay" and the tab title does not change on a fresh load (no stray flash of another title). Check: `document.title` is "Freeplay" after load at 390.
+  553. Vision: the lobby's images and SVG art elements do not cause layout shift after load: `document.body` height is the same 1 s and 3 s after load at 390 (no late reflow). Check: height difference of at most 2 px.
+  554. Vision: the lobby's first paint shows the hero card within 1500 ms on a fresh load at 390 (DOMContentLoaded and first hero element). Check: `.hero-card` is in the DOM and visible 1500 ms after navigation starts.
+- Start: queue item 552 (document title on fresh load).
