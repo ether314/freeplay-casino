@@ -42176,3 +42176,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Whole-lobby small text under 11 px at 390 px, background: `small-text.cjs --below 11` on every route. Check: the count and the classes are recorded; any class under 11 px that is a body text is fixed or decided.
   5. Return-text exit codes for the full runs: re-run item 5's Paytable sweep with the exit captured to a file. Check: the file's last line reads DONE exit=0, or names the mismatch.
 - Start: Vision item 1 (Vault Rush's missing note return).
+
+## Set 809 (2026-12-08): set 808 items 1, 2 and 5 done; queue refilled
+- Item 1 (Vault Rush's missing note return): the tool cannot read it. `return-text` takes a route's note from the page body text before its Paytable opens; Vault Rush's "about 99%" appears only inside the dialog, and the README row (line 44, 99.0499% exact) is never read. Hand check: the Paytable's "about 99%" agrees with 99.0499% at the Paytable's precision. Passes by hand; the tool gap is recorded as a new queue item below.
+- Item 2 (the three Paytables with no figure to compare, from the full sweep): gem3d 101% against README line 279 (101.0000%, same paytable as Gem Rush); slots 101% against README line 42 (101.0000% exact); vaultrush 99% against line 44 (99.0499% exact). All three agree. Decision: no change. The tool gap is the same as item 1.
+- Item 5 (Paytable sweep with the exit captured): `return-text --paytable` DONE exit=0 over 283 routes, 14 opened, 11 checked, 0 mismatches. This replaces set 808's uncaptured run.
+- Queue (open items, each with its check):
+  3. (set 808 item 3) Lobby tile and filter touch targets at 768 by 1024: `tap-size --width 768 --height 1024 --ids lobby` reports 0 small targets.
+  4. (set 808 item 4) Whole-route small text under 11 px at 390 px, background: `small-text.cjs --below 11` on every route; record the count and the classes; fix or decide each body-text class.
+  5. Lobby landscape PLAY at 667 by 375: `landscape-check --ids lobby` prints the first tile's PLAY bottom at 666 px against a 375 px viewport. Decide: a zoom or a shorter hero band in the 667 by 375 query (set 752 pattern), with the tile tops and PLAY bottom measured before and after. Check: PLAY bottom at or under 375 px, and `landscape-check --ids lobby` exits 0 (it now does).
+  6. `return-text` reads a route's note from the README table (by the game's name) as well as from the page, so Vault Rush and the Gem Rush routes compare without a hand check. Check: `return-text --paytable --ids vaultrush,gem3d,slots` reports 3 compared figures and 0 "NO NOTE RETURN" lines. Shared tooling: say so in the commit.
+- Start: queue item 3 (lobby tap sizes at 768 by 1024).
