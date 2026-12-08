@@ -41888,3 +41888,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 765 done (2026-12-08): the tablet portrait fold check at 768 by 1024 (queue item 3)
 - `fold-check --width 768 --height 1024` on all 283 routes: 0 folds (278 action buttons measured, 101 stages). No change.
 - Queue item 3 is done. Queue item 1 (667 by 375 limit, 94 routes) and item 2 (Vault Rush at 1280 by 720) are next; item 4 waits on the features lane.
+
+## Set 766 done (2026-12-08): Vault Rush above the fold on a 1280 by 720 window (queue item 2)
+- Before: SPIN at 966 px (Vault Rush Boost) and 982 px (Vault Rush), 246 to 262 px below the fold. The art lane's zoom in `css/bonus.css` begins at 761 px high, so it did not apply at 720.
+- Options measured on SPIN (absolute zoom): 0.75 = 766 px, 0.65 = 681 px (48 px tall), 0.6 = 638 px (44 px tall). Chosen: 0.65 (the smallest zoom that keeps the 48 px button), in `css/app.css` (the ui lane's file, so the art lane's file is not touched).
+- DONE (`css/app.css`, UI-set-766-1): 901 px wide and 760 px high or less, `.stage.vault` zoom 0.65. Check: `fold-check --width 1280 --height 720 --ids vaultrush,vaultboost`: 0 folds (was 2). Above 760 px high the art lane's rules apply unchanged.
+- Queue item 2 is done. Next: item 1 (the 94 routes at 667 by 375).
