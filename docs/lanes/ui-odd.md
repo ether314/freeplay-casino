@@ -1856,3 +1856,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/audit.cjs contrast --report $SCRATCH/contrast.txt` (about four minutes, foreground, timeout 580 s). Check: exit 0 on current main.
 
 - Next: item 1 of set 860.
+
+## Set 860 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390 --ids arcade,progress`: 28 pointer targets, 0 under 44 px.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids slots,gem3d,dice`: sideways 0, Close out of reach 0, 6 screens. The only rows are the four SPIN-below limits on slots and gem3d at 844 by 390 and 667 by 375, recorded in set 838. Dice has none.
+- Item 3 PASS: `audit.cjs contrast` exit 0: clean on 564 screens at 390 and 1280 px.
+
+## Queue for set 861 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 861.
