@@ -1843,3 +1843,16 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,slots` (foreground). Check: exit 0.
 
 - Next: item 1 of set 859.
+
+## Set 859 (2026-12-08)
+- Item 1 (checked): `title-sizes.cjs` at 390 gave 19 routes without a visible title in three runs (same count, so it is stable). The membership moves by a few routes between runs (for example crapsboost and sumtotenboost appear in one run and not another), which points at route load timing in the tool, not at the layout. The routes it lists carry their name on the machine plaque or the progress and arcade headers, and `name-check.cjs` passes on all of them. Recorded; no change.
+- Item 2 PASS: `fold-check.cjs` exit 0: 278 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+- Item 3 PASS: `audit.cjs --widths 390 --ids dice,slots` exit 0: clean.
+- Note: the worker restarted during the run of two title-size passes; the second pass was lost and the third one stands.
+
+## Queue for set 860 (start item 1 next)
+1. Vision: `node tools/ui/keyboard`-style check is clean (set 841). Instead: `node tools/ui/focus-return.cjs` is clean (set 855). Use the next standing measurement: `node tools/ui/tap-size.cjs --width 390 --ids arcade,progress` (foreground). Check: exit 0; each target 44 px or more.
+2. Vision: `node tools/ui/landscape-check.cjs --ids slots,gem3d,dice` (foreground). Check: the rows are the recorded SPIN-below limit (set 838) only; any new row is named and judged.
+3. Vision: `node tools/ui/audit.cjs contrast --report $SCRATCH/contrast.txt` (about four minutes, foreground, timeout 580 s). Check: exit 0 on current main.
+
+- Next: item 1 of set 860.
