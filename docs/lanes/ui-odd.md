@@ -2249,3 +2249,17 @@ Plateau note: sets 878 to 888 found no new defect; the one defect since set 868 
 3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
 
 - Next: item 1 of set 892.
+
+## Set 892 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes.
+- Item 2 PASS: `tap-size.cjs --width 390 --ids vaultrush,slotsboost,gem3d`: 24 pointer targets, 0 under 44 px.
+- Item 3 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+
+Plateau note: sets 878 to 892 found no new defect. The lane's open items are the recorded requests (features: arcade stat spacing; art and gem3d: the blue reel rectangle and the pale hero coin at 320) and the accepted limits (sets 584, 838, 842, 880, 891). The next set looks at a screen the gem sets have not covered: the Seven Sins lobby route's head and phone layout.
+
+## Queue for set 893 (start item 1 next)
+1. Vision: scratch screenshot of the Seven Sins "Envy" route at 390 by 844 (scratchpad, read it). Check: one judgement recorded with the path.
+2. Vision: `node tools/ui/audit.cjs --widths 390,320 --ids envy,wrath` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids envy,wrath` (foreground). Check: exit 0, or each row named against the limits.
+
+- Next: item 1 of set 893.
