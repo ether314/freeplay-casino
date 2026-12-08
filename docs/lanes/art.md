@@ -12542,3 +12542,15 @@ Queue 690 item 3 (spin-sheen-boost-48) is next.
 3. Vision: correct the queue 690 correction line in this file's entries (the count is 201 copies from 61 reports) in the table's own summary text on the next regeneration, by reading the Summary line and writing it into the next entry. Check: the next entry names the same count as the table.
 
 Start: queue 691 item 1.
+
+1 RESULT (2026-12-08, DONE, gate ok; queue 691 item 1): `stage-gem.webp` now has further real readings at two boxes: slots 1280 by 800 at 1.5x (1507 by 942 and 1503 by 940 device px) and slots 1440 by 900 at 1.25x (1381 by 863 and 1378 by 861), each 41.3 dB. The copy stays NEAR (41.3), as the byte finding of queue 624 says (no q-level under budget reaches 42). Report `q691-stagegem.txt`, listed and dated. The table: 201 copies from 62 reports, gate exits 0.
+Queue 691 item 2 (spin-gem-boost-560) is next.
+(Note on the entry above: the stage-gem report also drew three 160 copies at the same two views, which I did not list. They read NEAR, and the table's NEAR count went from 13 to 16 with this report: amethyst-160 41.4 dB at 154 px (slots 1280 by 800 at 1.5x) and 42.9 at 147 px (1440 by 900 at 1.25x); emerald-160 41.7 at 154 px (1280 by 800 at 1.5x) and 42.9 at 146 px (1440 by 900 at 1.25x); crown-160 41.6 at 147 px (1440 by 900 at 1.25x). Their NEAR views are queue 692 item 1.)
+
+## Queue 692 (2026-12-08; written when queue 691 closed)
+
+1. Vision: the 160 family that went NEAR (`amethyst-160.webp`, `emerald-160.webp`, `crown-160.webp`): the 154 lossless cut at the 1280 by 800 at 1.5x view and the 147 cut at 1440 by 900 at 1.25x, each tested with `alt-copy-test.py NAME MASTER slots VIEW --size WxH --quality lossless`, one file per copy: the single 154 cut must hold at the 147 view too (the same single-file rule as the 224 copies; test it at both). Adopt only at 42 dB or better at every view and within 2,048 bytes; otherwise park. Check: a verdict per copy per view in these notes.
+2. Vision: `spin-gem-boost-560.webp` (NEAR 41.9 at 346 by 185, slotsboost 844 by 390 at 2.5x): the lossless 346 by 185 cut at that box, then its other views from the per-view rows (awk block). Check: a verdict per view.
+3. Vision: `spin-gem-304-q95.webp` (NEAR in the table at slots 1440 by 960 at 1.5x): one real look at its box from a listed report, adopted or parked on the same rule. Check: a verdict or a reading in these notes.
+
+Start: queue 692 item 1.
