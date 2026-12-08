@@ -41920,3 +41920,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 2 ("Your numbers" at 390 by 844): the dialog is 760 px tall and scrolls inside itself (content 1332 px, visible 756 px); its Close button is 46 px tall and reachable at the end of that scroll. Passes. No change.
 - Item 3 (a whole landscape tile above the fold): at 844 by 390 the first tile now starts at 310 px and is 305 px tall, so a whole tile cannot fit above the fold (it would need to start near 85 px). Recorded limit; the first row's art is visible (80 px at 844 by 390 and 14 px at 667 by 375 are recorded in set 755). No change.
 - Vision list is now only item 4 (the stage gap above the main action at 568 by 320, `picture-gap.cjs`). Next session: write five new items from the lane goal before starting.
+
+## Set 771 done (2026-12-08): Vision item 4 (picture gaps) and five new Vision items
+- `picture-gap.cjs --min 10` at 390 px: 101 pictures, 0 closer than 10 px. Passes. (The tool measures at 390 px only, so the 320 by 568 check is not covered by it.)
+- New Vision items, each with its check:
+  1. The 320 by 568 picture gap: add a `--width` option to `picture-gap.cjs` (tools/ui, shared tooling) and run it at 320; check: 0 pictures closer than 10 px at 320.
+  2. The lobby hero at 390 by 844 (set 769): owner-review item. Measure the claim and featured game's height; a proposal (not a change) written as a short note in this file. Check: the proposal names the px saved and the fold position of the first tile.
+  3. The bet-line label at 375 px (the BET label rule from set 724): check that `audit.cjs --ids dice,baccarat --widths 375,390` stays clean after any change to the label.
+  4. The game header subtitle at 320 px (set 762): check that the return figure stays readable (`return-text.cjs` clean) and the header height is unchanged.
+  5. A 1440 by 900 landscape-free check: `fold-check --width 1440 --height 900` after set 765's band changes (the Vault Rush band is 760 high or less, so it should be unchanged); check: 0 folds.
+- Next: item 5 is a single command; run it first.
