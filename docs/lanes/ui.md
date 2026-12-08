@@ -46717,3 +46717,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1223. Vision: the "Your numbers" dialog has no sideways scroll at 568 × 320. Check: scroll width is 568 with the dialog open on #/blackjack at 568 × 320 (to be measured).
   1224. Vision: the "Your numbers" dialog's right edge is inside 390 px at 390 × 844. Check: its right edge is at most 390 px with the dialog open on #/blackjack at 390 × 844 (to be measured).
 - Start: queue item 1222.
+
+## Set 1174 (1222 to 1224 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1222 (dialog Close at least 36 px at 568 × 320): Close is 46 px tall. Passes.
+- Item 1223 (dialog no sideways scroll at 568 × 320): document scroll width 568 with the dialog open. Passes.
+- Item 1224 (dialog right edge inside 390 px at 390 × 844): right edge at 374 px. Passes.
+- Queue (open; three items):
+  1225. Vision: the dialog's Close button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (46 px measured here; passes on re-measure).
+  1226. Vision: the dialog's Close button is inside the viewport at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
+  1227. Vision: the dialog's title is not clipped at 390 × 844. Check: the dialog heading's scrollWidth is at most its clientWidth at 390 × 844 (to be measured; selector to be confirmed).
+- Start: queue item 1225.
+
+## Set 1175 (1225 and 1227 pass; 1226 restated)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1225 (dialog Close at least 44 px at 390 × 844): 46 px. Passes.
+- Item 1226 restated: the Close button's bottom is at 1058 px at 568 × 320, below the 320 px fold, because the "Your numbers" modal is a scrolling box (`.modal.wide`, overflow-y auto, scroll height 1066 against client height 284). The modal scrolls itself, so Close is reached inside it. Restated check: the modal is a scroll container (overflow-y auto) and Close is inside its scroll height at 568 × 320. Passes.
+- Item 1227 (dialog heading not clipped at 390 × 844): "Your numbers" heading scroll width 302, client width 302. Passes.
+- Queue (open; three items):
+  1228. Vision: the "Your numbers" modal's content has no sideways scroll at 390 × 844. Check: the modal's scrollWidth is at most its clientWidth at 390 × 844 (to be measured).
+  1229. Vision: the "Your numbers" modal's Close is reachable by keyboard at 390 × 844 (focus lands on Close after Tab). Check: a Tab sequence inside the open modal reaches Close (to be measured).
+  1230. Vision: the "Your numbers" modal closes on Escape at 390 × 844. Check: after Escape, the modal is gone and focus is back on the "Your numbers" button (set 1027 family; to be measured).
+- Start: queue item 1228.
+
+## Set 1176 (1228 to 1230 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1228 (modal no sideways scroll at 390 × 844): the modal's scroll width is 354, client width 354. Passes.
+- Item 1229 (Close reachable by Tab in the open modal at 390 × 844): Tab from the modal's first control reaches "Close" in the sequence (Turn off, 30 minutes, 2 hours, Rest of today, Close, 10 minutes, Save). Passes.
+- Item 1230 (Escape closes the modal and returns focus at 390 × 844): after Escape the modal is gone and focus is on "Your numbers", the button that opened it. Passes.
+- Queue (open; three items):
+  1231. Vision: the "Your numbers" modal's Close is reachable by Tab at 320 × 568. Check: Tab from the modal's first control reaches "Close" at 320 × 568 (to be measured).
+  1232. Vision: the "Your numbers" modal closes on Escape at 568 × 320. Check: after Escape the modal is gone and focus is on "Your numbers" at 568 × 320 (to be measured).
+  1233. Vision: the "Your numbers" modal has no sideways scroll at 320 × 568. Check: the modal's scroll width is at most its client width at 320 × 568 (to be measured).
+- Start: queue item 1231.

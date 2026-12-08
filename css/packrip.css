@@ -80,7 +80,7 @@
 .pr-actions [hidden] { display: none; }
 
 /* card viewer */
-.pr-view { position: relative; width: 190px; height: 270px; margin: 0 auto; }
+.pr-view { position: relative; width: 190px; height: 270px; margin: 0 auto 12px; }
 .pr-face.big { position: absolute; inset: 0; }
 .pr-pip[role='button'], .pr-bind[role='button'] { cursor: pointer; }
 .pr-pip[role='button']:focus-visible, .pr-bind[role='button']:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
@@ -125,3 +125,4 @@
 .pr-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .pr-odds h3:focus { outline: none; }
 .pr-binder-wrap > p.small { margin: 3px 0; }
+.pr-view .pr-art svg { max-height: 220px; }
