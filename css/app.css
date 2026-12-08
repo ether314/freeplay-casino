@@ -1092,6 +1092,8 @@ body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
 @media (max-width: 560px) { body .game.baccarat .bac-zone { align-content: start; } }
 /* UI-set-722-1: baccarat's bet tools sat 4 px apart at 390 px (css/baccarat.css:56 sets 4 px at this width); the family's standard is 6 px (about 240 routes measured), so baccarat matches it. */
 @media (max-width: 420px) { body .game.baccarat .dice-bet-tools { gap: 6px; } }
+/* UI-set-723-1: on desktop the keno chip row sat on the bottom payout row (0 px apart); a 10 px top margin separates them. Phone widths are unchanged. */
+@media (min-width: 901px) { body .game.keno .chips { margin-top: 10px; } }
 /* UI-set-720-3: at 390 px the dice bet row (BET, ½, 2×, Clear, Roll) ran in one nearly full line, with 4 px between the small buttons. At 420 px and below, Roll takes its own full-width row under the tools, and the tools get 8 px between them (as the mines and coin flip rows already do at 340 px). */
 @media (max-width: 420px) { body .game.dice .dice-bet-tools { gap: 8px; } body .game.dice .bet-line > .btn-primary { flex: 1 0 100%; } }
 @media (max-width: 340px) { .game.mines .chips .chip { width: 44px; height: 44px; font-size: 12px; } .game.mines .bet-line { gap: 6px; } .game.mines .dice-bet-tools { gap: 4px; } .game.mines .dice-bet-tools .btn { padding: 8px 6px; } .game.mines .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }

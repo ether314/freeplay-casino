@@ -41369,3 +41369,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. At 1280 by 800, slots: the −/+ buttons in the TOTAL BET box are small. Check: their height is measured; desktop targets are not held to the 44 px phone bar, so the check is recorded and the size is kept unless it is under 24 px. Route: slots.
   5. At 1280 by 800, keno: the "0 of 10 picked" line and its Quick pick and Clear buttons sit on different centre lines. Check: the vertical centres are measured; if they differ by more than 4 px, they are aligned. Route: keno.
 - Next: item 1 of set 723 (keno chip row vs payout rows at 1280).
+
+## Set 723 results (2026-12-08)
+- Item 1 DONE: on desktop the keno chip row sat on the bottom payout row (0 px apart by measurement). `body .game.keno .chips { margin-top: 10px }` at 901 px and up (css/app.css, the UI-set-723-1 block). Measured at 1280 by 800: the gap is now 10 px. Phone widths are unchanged.
+- Item 2 DECIDED, no change: keno's payout rows span the full content width (about 1000 px) above a board about 380 px wide. The rows are the payout table for the whole game, not a caption for the board, so the full width reads as the table's frame. Rejected: narrowing them to the board, which would cut the payouts to a few pills per row.
+- Item 3 DECIDED, no change: the "YOU" label is the player's hand header (`.hand-label` in `.hand-player`), at the same left edge (327 px) as the dealer's header. The cards land in those areas once dealt. Rejected: moving the label to the table centre.
+- Item 4 PASS: the slots −/+ buttons are 24 by 24 px at 1280 by 800, not under the 24 px threshold set in the queue. Desktop targets are not held to the phone bar. No change.
+- Item 5 PASS: the keno header line, the Quick pick button and the Clear button share one centre line (146.6 px).
+- Next: set 724 needs new visible items from fresh screenshots.
