@@ -3668,4 +3668,15 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/picture-gap.cjs --min 10` (last swept at set 1016; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
 3. `node tools/ui/focus-return.cjs` (last swept at set 1018; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
 
-- Next: item 1 of set 1025 (blackjack sequence test).
+## Set 1025 result (2026-12-08)
+- Item 1 DONE (Blocked item, sequence test): `--ids baccarat,blackjack,blackjackboost` in forward and reverse order. Blackjack is not below the viewport in either order. The one row below in both is `baccarat` (Deal bottom 686 px), a known table-game case. So route order does not reproduce the blackjack reading in a three-route run. The full-run recurrence is still unexplained and stays under Blocked.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 of 316 routes, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+
+## Queue for set 1026 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (prefix test): run `landscape-check.cjs --viewports 667x375` on every route up to and including `blackjackboost` in the `audit.cjs list` order (`--ids` with that prefix). Check: the blackjack rows are present or absent, recorded either way.
+2. `node tools/ui/arcade-hud.cjs --widths 320,390` (last swept at set 1017; skip if nothing under `js/minigames/` or `css/minigames.css` changed). Check: exit 0.
+3. `node tools/ui/return-text.cjs --paytable` (last swept at set 1018; skip if nothing under `js/games/` changed). Check: exit 0.
+
+- Next: item 1 of set 1026 (prefix test to blackjack).
