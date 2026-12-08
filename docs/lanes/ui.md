@@ -44221,3 +44221,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   650. Vision: the sound control's visible label or icon matches its `aria-pressed` state (a muted state looks muted). Check: the control's text or class differs between pressed and not pressed at 390.
   651. Vision: the top bar's controls keep their 44 px tap height at 390. Check: every `.topbar button` and `.topbar a` is at least 44 px tall at 390 (the tap target rule).
 - Start: queue item 649 (menu aria-expanded toggles).
+
+## Set 965 (items 649 to 651 measured; queue refilled)
+
+- Item 649 (the menu's `aria-expanded` follows open and close): false when closed, true after the click, false again after Escape. Passes.
+- Item 650 (the sound control's visible label matches its state): "Sound on" when on, "Sound off" when muted (`aria-pressed` false). Passes. Noted, not changed: the control carries both a state label and `aria-pressed`, which says the same thing twice. A screen reader reads "Sound, toggle button, pressed" while the text reads "Sound off" when pressed is false, so the two can seem to disagree. A candidate for a later item (name the control "Sound" and let `aria-pressed` carry the state, or drop `aria-pressed`).
+- Item 651 (top-bar controls keep a 44 px tap height at 390): 4 visible controls, none under 44 px. Passes.
+- Queue (open; three items):
+  652. Vision: the sound control's accessible name and visible label agree at 390 (the candidate noted in set 965): either the name includes the state, or `aria-pressed` is removed and the label carries the state. Check: the name the accessibility tree reports includes "on" or "off" and matches the visible text.
+  653. Vision: the top bar's brand text and the lobby title do not repeat the same wording at 390 (the top bar "Freeplay" and the page title "Freeplay" are the same name: check the h1 differs from the brand). Check: the h1 text is not identical to the brand text.
+  654. Vision: the lobby's footer or legal line, if any, is not hidden from keyboard users (no `display:none` on a focusable link). Check: every visible `a[href]` on the lobby is in the tab order (`tabIndex >= 0`).
+- Start: queue item 652 (sound name agrees with the label).
