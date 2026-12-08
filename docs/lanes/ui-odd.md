@@ -1445,3 +1445,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 826.
+
+## Set 826 (2026-12-08)
+- Item 1 PASS (as recorded): at 1280 px 3 columns and a lone tile on the last row of All games (280 = 93 x 3 + 1), the set 749 decision.
+- Item 2 PASS (as recorded): at 1024 px 3 columns, the same lone last-row tile.
+
+## Queue for set 827 (start item 1 next)
+1. Vision: the lobby's `.tile` links at 390 px each have a tap height of at least 44 px (`getBoundingClientRect`, first six tiles). Record the smallest height.
+2. Vision: the lobby's `.tile` links at 390 px each have a tap width of at least 44 px. Record the smallest width.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 827.
