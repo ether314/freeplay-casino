@@ -1954,3 +1954,16 @@ Plateau note: the standing measurements are clean on current main. Sets 859 to 8
 3. Vision (lobby filters): `node tools/ui/audit.cjs --widths 390 --ids lobby` (foreground). Check: exit 0.
 
 - Next: item 1 of set 868.
+
+## Set 868 (2026-12-08)
+- Item 1 FOUND A DEFECT, FIXED (shipped as adf80058, UI-O868-1): the Gem Rush Paytable at 390 broke its figures mid-number (x26352.19 showed as x26352.1 and 9; x12.24 as x12.2 and 4; x396.86 as x396.8 and 6). The cause is the set 703 rule (css/scene.css, max-width 533 px) that sets `overflow-wrap: anywhere` on every cell, added to stop a sideways scroll. The fix keeps the wrap for the symbol-name column only and sets the figure columns (3 to 5) to `white-space: nowrap`. Measured after: the table is 322 px inside a 354 px dialog at 390, and 268 px inside 284 px at 320, with no sideways scroll; the figures are one line each (scratch screenshot set868-gemrush-paytable-390-after.png). Audit `--widths 320,390 --ids slots,gem3d` exit 0; `dialog-widows` exit 0; `ship --smoke slots,gem3d,dice` passed. CHANGELOG entry added.
+- Note on the probe: the first pass counted 38 "two-line" cells by a 30 px height threshold; those were icon rows (43 px), so the threshold was wrong. The cells' `white-space` and the screenshot are the checks that count.
+- Item 2 (not run in this set): the Gem Rush boost variant shares the class `gem-paytable gem-boost`, so the same rule applies; set 869 checks it.
+- Item 3 (not run in this set): lobby audit at 390 is set 869 item 3.
+
+## Queue for set 869 (start item 1 next)
+1. Vision: the Gem Rush BOOST Paytable at 390 by 844 (scratch probe: open it on the boost route, read the screenshot). Check: no figure splits across two lines; the table fits the dialog (scratch measure); one judgement recorded with the path.
+2. Vision: scratch screenshot of the lobby tile grid at 390 by 844, scrolled to the first tile row (read it). Check: one judgement recorded.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids lobby` (foreground). Check: exit 0.
+
+- Next: item 1 of set 869.
