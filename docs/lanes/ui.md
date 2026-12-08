@@ -44243,3 +44243,58 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   656. Vision: the lobby's images with real content (not art) have `alt` text at 390. Check: every `img` without `alt=""` has a non-empty `alt`.
   657. Vision: the lobby's `title` tooltips on icon buttons do not duplicate their accessible names (no empty name relying on title alone). Check: each top-bar button has a non-empty `aria-label` or visible text.
 - Start: queue item 655 (no interactive element under aria-hidden).
+
+## Set 967 (items 655 to 657 measured; queue refilled)
+
+- Item 655 (no interactive element under an `aria-hidden` ancestor at 390): 309 visible interactive elements, 0 under `aria-hidden`. Passes.
+- Item 656 (every content image has alt text): the lobby has one `img` outside the tiles without a non-empty alt: `img.coin-ico` (assets/symbols/coin.svg) in the balance pill, which carries `alt=""`. It sits beside the figure "₿100.00", which is already text, so the icon is decorative and the empty alt is correct. Passes.
+- Item 657 (every top-bar control has a name): 0 unnamed. Passes.
+- Queue (open; three items):
+  658. Vision: the balance pill's text reads the same at 390 and at 1280 (the same figure in one format, "₿100.00"). Check: the pill text is identical at both widths.
+  659. Vision: the lobby's `lang`-specific number formatting is consistent: the tile counts use a thousands separator when over 999 (none yet; record the rule). Check: `toLocaleString` is used for the counts shown (search the lobby code) and the rendered count has the separator at 1000 or more, if any count exceeds 999.
+  660. Vision: the lobby's top bar does not show the balance twice at 390 (the pill and the session pill are distinct: "₿100.00" and "Session ₿0.00"). Check: the two figures differ in label, and no figure text repeats within the top bar.
+- Start: queue item 658 (balance format at two widths).
+
+## Set 968 (items 658 to 660 measured; queue refilled)
+
+- Item 658 (the balance pill text is the same at 390 and 1280): "Balance ₿100.00" and "Session ₿0.00" at both widths. Passes.
+- Item 659 (thousands separators on counts that reach 1,000): not applicable yet. No lobby count reaches 1,000 (the largest is the 291 games total, and the chip counts are plain numbers). The only formatted figure is the Best pill, which uses `toLocaleString('en-US')` (js/lobby.js line 439). Rule for later: any new count shown at 1,000 or more uses `toLocaleString('en-US')`.
+- Item 660 (the two top-bar figures are distinct and do not repeat): "Balance ₿100.00" and "Session ₿0.00", 0 repeats. Passes.
+- Queue (open; three items):
+  661. Vision: the lobby's game-count figures (chip counts and "games match") use the same numeral form at 390 (plain digits, no commas below 1,000). Check: the chip counts are digits without separators at 390 (all counts under 1,000).
+  662. Vision: the top bar's balance figure never shows a negative sign or an empty value (a balance of zero reads "₿0.00"). Check: with an empty store the balance pill reads "₿0.00" not "NaN" or "₿" alone; read the value from the balance code path.
+  663. Vision: the lobby's `Session ₿0.00` pill updates from zero without a layout jump at 390 (its width is fixed or min-width). Check: the pill's width is the same at `₿0.00` and at a larger value like `₿123.45`, within 2 px (the measured tabular figures, UI-S938-1 family).
+- Start: queue item 661 (chip count numerals).
+
+## Set 969 (items 661 to 663; 663 not measured; queue refilled)
+
+- Item 661 (chip counts are plain digits below 1,000 at 390): "293", "20", "121", "134", "18" (the All games count is now 293, the games lane keeps adding). Passes.
+- Item 662 (the balance never shows NaN or an empty value): on a fresh store the pills read "Balance ₿100.00" and "Session ₿0.00", with no NaN. Passes on that path. The zero-balance path was not reached (a fresh store starts at ₿100.00), so it is not claimed.
+- Item 663 (the session pill keeps its width as its value grows): not measured. My first selector matched no pill (0 px), and comparing two values needs a session with a non-zero result, which a fresh store does not have. Withdrawn for this set; a later item can seed one with `addInitScript` (the method in set 924).
+- Queue (open; three items):
+  664. Vision: the balance pill and the session pill are the same height at 390 (a row of pills, not a stepped row). Check: both `.topbar .pill` have equal heights (within 1 px).
+  665. Vision: the top bar's pill row does not wrap onto a second line at 1280 (one row at desktop width). Check: all `.topbar .pill` share one top value at 1280.
+  666. Vision: the session pill's text is readable at 390 (at least 12 px). Check: the session pill's font-size is at least 12 px at 390.
+- Start: queue item 664 (pill heights equal at 390).
+
+## Set 970 (items 664 to 666 settled; queue refilled)
+
+- Item 664 (balance and session pills the same height at 390): withdrawn. The session pill is `display: none` at 560 px and below (`#net { display: none; }`, the phone rule), a decision recorded in UI-V9-3 (2026-12-02), so there is no second pill to compare on a phone. The balance pill is 38 px.
+- Item 665 (the pills share one top at 1280): the criterion is withdrawn. The two pills are centred on one axis by design (item 474): the balance pill's top is 10 px and the session pill's is 15 px, and both centres are at 30 px. The check looked at tops, and the design is centres.
+- Item 666 (the session pill text is at least 12 px at 390): not applicable. The session pill is hidden on phones (see 664).
+- Queue (open; three items):
+  667. Vision: the balance pill's text is at least 12 px at 390. Check: computed font-size of the visible balance pill at 390, at least 12 px.
+  668. Vision: the balance pill is visible at 320 without covering the sound toggle or the menu button (no overlap of boxes). Check: the balance pill's box does not intersect `.sound-btn` or the menu button at 320.
+  669. Vision: the top bar keeps every visible control inside the viewport width at 320 (no control runs past the right edge). Check: every visible `.topbar` control's right edge is at most the viewport width at 320.
+- Start: queue item 667 (balance text size at 390).
+
+## Set 971 (items 667 to 669 measured; queue refilled)
+
+- Item 667 (the balance text is at least 12 px at 390): "Balance ₿100.00", 16 px. Passes.
+- Item 668 (the balance pill does not overlap the sound toggle or the menu at 320): no overlaps. Passes.
+- Item 669 (no top-bar control runs past the right edge at 320): 0 controls past the viewport width of 320. Passes.
+- Queue (open; three items):
+  670. Vision: the top bar's controls keep a 16 px gutter from the viewport edge at 390 (the first and last visible control sit at least 8 px in). Check: the leftmost and rightmost visible top-bar controls are at least 8 px from the viewport edges at 390.
+  671. Vision: the top bar's sticky state keeps its background opaque at 390 while scrolling (text behind the bar is not visible through it). Check: the `.topbar` computed background-color alpha is 1 (or a solid gradient) at 390.
+  672. Vision: the top bar has a visible bottom edge or shadow when scrolled at 390 (a separation from content below). Check: the `.topbar` `box-shadow` or border-bottom is not `none` at 390.
+- Start: queue item 670 (top bar gutter at 390).
