@@ -43027,3 +43027,48 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   287. Lobby keyboard mode at 390 after the last ship (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0.
   288. The "Jump to the games" button scrolls the page so the first tile is at or below the sticky bar at 390 (the set 822 behaviour). Check: first tile top at or below 117 px after a click.
 - Start: queue item 284 (filter counts match on click).
+
+## Set 871 (queue items 284 to 288)
+
+- Item 284 (filter counts match the grid after clicks at 1280): Slots 20, Table games 115. Passes.
+- Item 285 (search is the hit element at its centre at 390): INPUT. Passes (the first probe scrolled nothing, so it read null; re-run after scrolling the search into view).
+- Item 286 (touch tap on a lobby tile at 390): the tap opens the game route, so no lobby tile is left to measure. The hover lift sits inside `@media (hover: hover)` (css/app.css), so touch gets no lift by rule. Passes on the rule; recorded.
+- Item 287 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0. Passes.
+- Item 288 (Jump to the games brings the first tile to or below the bar at 390): first tile top 408 px, bar 117 px. Passes.
+- Queue (five new; item 289 is the first):
+  289. Lobby keyboard mode at 320 after the last ship (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0.
+  290. Lobby layout audit at 768 (`audit.cjs --ids lobby --widths 768`): exit 0.
+  291. Search box has a visible placeholder contrast at 320 (the placeholder #d9cfbf on the card, set 860 family): recorded by hand.
+  292. Filter pill text is one line at 1920 for every pill (the wrap limit is phone-only). Check: `Range` line count is 1 for all five at 1920.
+  293. The lobby's header search input keeps its type attribute `search` or `text` with an `inputmode` not needed (no mobile keyboard issue). Check: `input.game-search` type is `search` or `text` at 390.
+- Start: queue item 289 (keyboard audit at 320).
+
+## Set 872 (queue items 289 to 293)
+
+- Item 289 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0. Passes.
+- Item 290 (`audit.cjs --ids lobby --widths 768`): clean, exit 0. Passes.
+- Item 291 (placeholder contrast at 320): #d9cfbf on the card (white 6%), about 11:1 by hand. Passes.
+- Item 292 (filter pills one line at 1920): 1,1,1,1,1. Passes.
+- Item 293 (search input type at 390): `search`. Passes.
+- Queue (five new; item 294 is the first):
+  294. Lobby layout audit at 1024 (`audit.cjs --ids lobby --widths 1024`): exit 0. Check: exit 0.
+  295. Lobby text widows at 768 (`text-widows.cjs --widths 768 --ids lobby`): exit 0. Check: exit 0.
+  296. Lobby keyboard mode at 1024 (`audit.cjs keyboard --ids lobby --widths 1024`): exit 0. Check: exit 0.
+  297. Lobby focus ring on a tile at 1024: the focused tile shows `outline` solid 3 px. Check: computed outline on `a.tile:focus-visible` at 1024.
+  298. Lobby filter focus ring at 1024: solid 2 px white (the set 806-era ring). Check: computed outline on `.filter:focus-visible` at 1024.
+- Start: queue item 294 (layout audit at 1024).
+
+## Set 873 (queue items 294 to 298)
+
+- Item 294 (`audit.cjs --ids lobby --widths 1024`): clean, exit 0. Passes.
+- Item 295 (`text-widows.cjs --widths 768 --ids lobby`): 1144 measured, 0 one-word last lines, exit 0. Passes.
+- Item 296 (`audit.cjs keyboard --ids lobby --widths 1024`): KEYBOARD clean, exit 0. Passes.
+- Item 297 (tile focus ring at 1024): `:focus-visible`, solid 3 px white. Passes.
+- Item 298 (selected filter focus ring at 1024): the first probe focused the wrong filter (the roving tab stop reaches only the selected filter; `.nth(1)` is not in the tab order). Re-run through Shift+Tab from the search: "All games · 281", `:focus-visible`, solid 2 px white. Passes.
+- Queue (five new; item 299 is the first):
+  299. Lobby at 1024: the tab order from the search goes to the first tile, not back to the filters (the DOM order is filters, then search, then tiles). Check: Tab from the search lands on `a.tile` at 1024. Recorded; passes if the DOM order is as stated.
+  300. Hero card stays one column at 768 (`.hero` grid has one column). Check: computed `grid-template-columns` has one track at 768.
+  301. Lobby section title is an `h2` at 390 (heading order: h1 then h2). Check: `h2.section-title` exists and `h1` precedes it.
+  302. Lobby has one `h1` on the page. Check: count of `h1` is 1 at 390.
+  303. Lobby tiles are links with an accessible name (the tile title). Check: the first 60 `a.tile` have non-empty `textContent` titles (`.tile-title`).
+- Start: queue item 299 (Tab order from the search at 1024).

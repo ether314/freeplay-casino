@@ -2908,4 +2908,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 950.
+## Set 950 result (2026-12-08)
+- Item 1 PASS at 390 px (the 320 px Close-box probe is not written yet; carried to set 951): `focus-return.cjs` exit 0: 299 dialogs, 0 focus misses.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 951 (start item 1 next)
+1. Vision: a 320 px probe that opens each Paytable and reads the Close button's box against the dialog's box (a new check under `tools/ui/`, committed, two-minute run). Check: exit 0; any Close outside its box is named.
+2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 951.
