@@ -2361,3 +2361,17 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/tap-size.cjs --width 1280 --ids progress,arcade` (desktop measurement, recorded, not a failure per set 881). Check: exit 0 (the tool always exits 0; read the count).
 
 - Next: item 1 of set 901.
+
+## Set 901 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0.
+- Item 2 PASS: `audit.cjs --widths 1280 --ids gem3d,slotsboost,envy` exit 0: clean.
+- Item 3 (recorded, desktop measurement per set 881): `tap-size.cjs --width 1280 --ids progress,arcade`: 45 pointer targets, 5 under 44 px. A desktop mouse target, not a phone touch target; the phone widths for these two routes are 0 under 44 px (set 846 and set 860). Not changed.
+
+Plateau note: sets 878 to 901 found no new defect beyond the Paytable fixes of sets 868 and 873. The open items are the recorded requests and limits (see sets 838, 842, 850, 866, 880, 891, 893, 900).
+
+## Queue for set 902 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+2. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids lobby,progress,arcade` (foreground). Check: exit 0.
+
+- Next: item 1 of set 902.
