@@ -992,3 +992,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 785.
+
+## Set 785 (2026-12-08)
+- Item 1 PASS: at 768 px the zone buttons share one row (spread 0).
+- Item 2 PASS: at 768 px by 1000 the Deal button ends at 757 px, inside the viewport.
+
+## Queue for set 786 (start item 1 next)
+1. Vision: the lobby's `.tile` count per filter view is shown in each filter label (the number after the dot matches the tiles rendered for that filter). Check Slots (20) and Free play (18): tiles rendered equal the label count. Record both.
+2. Vision: the Table games filter label (115) matches the rendered table-game tile count. Record it.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 786.
