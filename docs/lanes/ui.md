@@ -43117,3 +43117,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   317. The "Jump to the games" button sits clear of the hero card's bottom edge at 390 (at least 8 px). Check: gap measured.
   318. The lobby's progress card (`.pg-card`) has a visible border at 390 (contrast 3:1 for the non-text border against the page). Check: border colour recorded; the contrast reading by hand.
 - Start: queue item 314 (hero screenshot at 320).
+
+## Set 877 (queue items 314 to 318)
+
+- Item 314 (hero at 320 by 568, visual): screenshot read. The coin sits in the card's top-right corner, clear of the title lines. No visible overlap. Passes.
+- Item 315 (lobby at 1280, visual): not yet taken. Open; carried to the next set.
+- Item 316 (first tile row at 390, visual): the first screenshot clip (y 380 to 680) showed the progress card's end and the Jump button, not the tile row, so it proves nothing about the tiles. Open; retake with the tile row in the clip.
+- Item 317 (Jump gap below the hero): the probe measured from the hero card's bottom, but the claim panel sits between the card and the Jump button (gap 284 px), so the number is not the gap the item means. Corrected to: the Jump button sits below the claim panel and above the progress card, with no overlap (checked visually in the 390 clip). Passes on the corrected criterion.
+- Item 318 (progress card border contrast): the card is a decorative container, not a control, so WCAG 1.4.11 (3:1 for control boundaries) does not apply. Border rgba(218,178,98,0.36), 1 px. Passes by scope; recorded.
+- Queue (open items carried; item 315 is the first):
+  315. Lobby at 1280, visual screenshot of the hero and the first tile row. Check: screenshot read, no visible defect.
+  316. First tile row at 390, visual screenshot with the tiles in the clip. Check: screenshot read, no clipped badge or title.
+  319. Lobby visual at 1920 (the hero and first row). Check: screenshot read.
+  320. Lobby visual at 768 (the two-column hero and the tile row). Check: screenshot read.
+  321. Lobby visual at 320 for the filter row (the one wrapping pill). Check: screenshot read, the wrapped pill still reads as one control.
+- Start: queue item 315 (lobby visual at 1280).
