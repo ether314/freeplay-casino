@@ -469,3 +469,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke baccaratboost,baccarat,dice,slots`.
 
 - Next: item 1 of set 738.
+
+## Set 738 (2026-12-08)
+- Item 1 DONE: the zone block in `css/baccarat.css` sets `.bac-zone` min-height 64 px at widths up to 560 px (52 px at 340 px and under), name 17 px, odds 12 px. The phone-only `max-height: 900px` rule already applies at 390 by 844.
+- Item 2, parked under Blocked (two attempts, both short): (a) spacing in `css/app.css` alone, 889 to 885 px (14 px short of the 844 px limit); (b) spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8, 889 to 857 px (13 px short). The remaining change would be a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js`, a games-lane stage layout, so it is not a few-line cross-lane fix. Evidence: the two injected-CSS measurements above.
+
+## Set 739 (queued, start item 1 next)
+1. Lobby tile blurbs at 768 px: count the lines of each of the first six `.tile-blurb` (box height over line height). Limit 3 each. Record the numbers.
+2. Lobby hero paragraphs at 768 px: at most 3 lines each.
+3. Slots `.hint` at 768 px: at most 2 lines.
+
+- Next: item 1 of set 739.
