@@ -85,6 +85,12 @@
 .pr-pip[role='button'], .pr-bind[role='button'] { cursor: pointer; }
 .pr-pip[role='button']:focus-visible, .pr-bind[role='button']:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
 
+/* binder filter */
+.pr-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pr-filter { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 700; }
+.pr-filter.on { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.pr-bind[hidden] { display: none; }
+
 /* paytable and binder */
 .pr-paytable table { width: 100%; border-collapse: collapse; margin: 8px 0; }
 .pr-paytable th, .pr-paytable td { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--line); }

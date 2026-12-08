@@ -58,6 +58,9 @@ def reading(report, name):
     return vals
 
 
+RUNS = {}  # queue 634 item 3: the run that drew each copy at each view (None: not drawn after three runs)
+
+
 def run(name, route, view, report):
     # queue 620 item 2: a machine-draws run spins until a win draws the copy, and a run can end without drawing it
     # (queue 619 item 6); the same view is run again, up to three times in all, before the copy is called not drawn
@@ -67,7 +70,10 @@ def run(name, route, view, report):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
         vals = reading(report, name)
         if vals:
+            # queue 634 item 3: the run that drew the copy is named in the row (a row drawn on a later run says so)
+            RUNS[(name, view)] = attempt + 1
             return vals
+    RUNS[(name, view)] = None
     return vals
 
 
@@ -129,7 +135,10 @@ def main():
         print(f"restored {name}")
     lines = [f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}" + (f", unsharp {sharpen[0]}/{sharpen[1]}%" if sharpen else "") + ("" if resample == "LANCZOS" else f", {resample.lower()}") + ":"]
     for label, v, nbytes, low in rows:
-        verdict = "not drawn at this view" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
+        n = RUNS.get((name, v))
+        verdict = ("not drawn after 3 runs" if n is None else "PASS" if low >= TARGET else "UNDER THE BAR")
+        if n and n > 1:
+            verdict += f" (drawn on run {n})"
         read = "-" if low is None else f"{low:.1f} dB"
         lines.append(f"  {label:9} {v:>10}  {nbytes:>8,} bytes  {read:>10}  {verdict}")
     # queue 619 item 1 and 3: one ADOPT or NO per candidate, from both rules (queue 596): 42 dB or better at every view that draws

@@ -11901,4 +11901,14 @@ Queue 634 (2026-12-08; written when queue 633 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): the 2100 SPIN bars at 736 by 414 at 3.2x (1964 by 211 px; `docs/lanes/reports/q634-bar2100.txt`, listed): `spin-gem-bar-2100.webp` 49.5 dB, `spin-gem-boost-bar-2100.webp` 49.8 dB. Both have two readings now (the 3x run at 50.8 and 51.2 dB, and this one), so neither is THIN.
 
-Queue 634 open: items 2 and 3. Start: queue 634 item 2.
+2 RESULT (2026-12-08, DONE, PASS): the NEAR line of the table summary carries the THIN count ("THIN count beside the NEAR flags: 51 copies read by one report only"). Gate passes: 172 copies, 17 reports.
+3 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py` names the run that drew each candidate: a row drawn on the first run has no suffix, a row drawn later reads "drawn on run N", and a row never drawn reads "not drawn after 3 runs" (the verdict then says NO). Checked on the 408 lossless candidate at 1.9x (drawn on run 1, 53.2 dB).
+
+Queue 634 closed. Next: queue 635 (below).
+
+Queue 635 (2026-12-08; written when queue 634 closed):
+1. Vision: the THIN copies left (51) get their second readings in order of bytes, the next three after the 2100 bars: `coin-stack-40`'s family is done; take `amethyst-224`, `bars-224` and `crest-gem-128` (the largest remaining by bytes) at a second view each. Check: a second reading in a listed report, or a note that no second view is drawn.
+2. Vision: `copies-list.py`'s THIN line names the copies by bytes (largest first), so the next target is the top line. Check: the summary's THIN line starts with the largest copy.
+3. Vision: the 17 listed reports get one line each in `docs/lanes/art-reports.txt`'s header comments, naming the queue that made them. Check: each listed report has its queue in a comment line.
+
+Start: queue 635 item 2 (a small tool change first, then item 1).
