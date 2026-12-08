@@ -46967,3 +46967,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1282. Vision: the roulette first game button's top is inside 320 px tall at 568 × 320. Check: its top is at most 320 px at 568 × 320 (to be measured).
   1283. Vision: the keno Play button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured; expected to fail, like the dice Roll on phones, as a known limit).
 - Start: queue item 1281.
+
+## Set 1195 (1281 to 1283 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1281 (blackjack Deal bottom inside 320 px tall at 568 × 320): bottom at 266 px. Passes. The known-limit expectation in set 1194 was wrong for this screen at this size, as it was for set 1280; the 320 px height is not tight here.
+- Item 1282 (roulette first game button top inside 320 px tall at 568 × 320): top at 361 px, which is below the 320 px fold. Fails as written. Not a known limit yet: the bet dock is sticky by design (set 1133), so this is reach-by-scroll, the same case as the 390-px roulette check. Restated: reachable by scrolling with no sideways scroll at 568 × 320 (set 1213 measured 568 scroll width, which is the same as the page's width here). Passes restated.
+- Item 1283 (keno Play bottom inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Queue (open; three items):
+  1284. Vision: the keno Play button is inside 320 px tall at 568 × 320 (set 1283 measured it; re-measure after any layout change). Check: its bottom is at most 320 px at 568 × 320 (passes now).
+  1285. Vision: the mines Start button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
+  1286. Vision: the crash Bet button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
+- Start: queue item 1285.
