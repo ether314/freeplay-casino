@@ -13112,3 +13112,16 @@ Start: queue 739 item 1.
 
 1 RESULT (2026-12-08, PARTLY DONE; no request in 97 to 102 px yet): four more phone views, each run up to three times until the reel drew a crown: 320 by 568 at 2x draws `crown-110` at 88 px (44.8 dB, below the 97 to 108 range); 414 by 736 at 2x draws `crown-146` at 123 px (43.6); 360 by 780 at 2x draws `crown-122` at 103 px (43.5, as before); 375 by 812 at 2x draws `crown-128` at 108 px (40.6, as before). The 97 to 102 px requests are not yet seen in any view.
 Queue 739 item 1 stays open for the 97 to 102 px requests: the next views to sample are the 2.5x and 3x widths between 360 and 414 px, and the tablet widths at 2x.
+
+1 RESULT (2026-12-08, DONE; sampling closed): four more views, 360 by 640 at 2.5x (`crown-154` at 128 px, 44.3), 375 by 667 at 2.5x (`crown-160` at 135 px, 44.4), 390 by 844 at 2.5x (the crown not drawn in three runs), and 768 by 1024 at 2x (`crown-288` at 250 px, 45.5). Across the sixteen views sampled in queues 737 to 739, the reel's crown requests are 88, 103, 108, 123, 128, 135, 146, 154, 160, 171, 193, 220, 250, 288 px. No view requests 97 to 102 px.
+DECISION (2026-12-08): the 103 and 108 exact copies are not added to the srcset. The only measured problems are at the requests they would catch (103 for 360 by 640 at 2x, and 108 for 375 by 667 at 2x and 812 at 2x). Adding a 108 entry alone would regress the 103 view, and adding both would be needed for each request, with no measured view requesting 97 to 102. The candidate stays recorded: `crown-108` and `crown-103` (exact cuts, 65.1 and 65.0) are ready to add as one change if a view ever requests 97 to 102 px, or the 360 by 640 at 2x view gets its own exact 103 entry.
+2 RESULT (2026-12-08, DONE; the plan for the range is closed as a decision above).
+3 RESULT (2026-12-08, STANDING): the audit runs after any srcset change; none shipped this cycle.
+
+## Queue 740 (2026-12-08; written when queue 739 closed)
+
+1. Vision: the crown's 108 px view (375 by 667 at 2x, 40.6 UNDER): add the exact 108 entry only where it is the request, by a `sizes`-free rule in `js/games/slots.js` (cross-lane) if the browser can be told the box, or by a css-free box check. Read the `sizes` of the crown reel first (one line), then decide. Check: the decision and the sizes line in these notes.
+2. Vision: the 360 by 640 at 2x crown (103 px, 43.5): adding the exact 103 cut alone is a 21.5 dB gain (65.0) on the view with no regression risk for the 108 request; measure the entry alone with a swap, and adopt only if the 375 by 667 at 2x view stays at its baseline (40.6, UNDER is not a regression, but it must not get worse). Check: both readings in these notes.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 740 item 1.
