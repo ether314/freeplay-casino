@@ -41894,3 +41894,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Options measured on SPIN (absolute zoom): 0.75 = 766 px, 0.65 = 681 px (48 px tall), 0.6 = 638 px (44 px tall). Chosen: 0.65 (the smallest zoom that keeps the 48 px button), in `css/app.css` (the ui lane's file, so the art lane's file is not touched).
 - DONE (`css/app.css`, UI-set-766-1): 901 px wide and 760 px high or less, `.stage.vault` zoom 0.65. Check: `fold-check --width 1280 --height 720 --ids vaultrush,vaultboost`: 0 folds (was 2). Above 760 px high the art lane's rules apply unchanged.
 - Queue item 2 is done. Next: item 1 (the 94 routes at 667 by 375).
+
+## Set 767 recorded (2026-12-08): queue item 1 closed as limits; the queue is now Vision items
+- Queue item 1 (the 94 non-boost routes at 667 by 375 that sit 80 to 605 px over): these are the tall screens (the arcade, the table and the boards). A zoom to fit them would be 0.5 to 0.6 (taps 22 to 29 px). Recorded limit, as set 752 said. No change.
+- Queue item 4 waits on the features lane (cross-lane note, set 750).
+- Vision list for the next session (each with its check):
+  1. The lobby filter row at 320 px: `fold-check` does not cover it; check `audit.cjs --ids lobby --widths 320` clean with the filter row at two lines or fewer.
+  2. The "Your numbers" header at 390 by 844: the header is stacked by design (set 728 notes); check that its close button stays at 44 px (`tap-size.cjs --width 390 --ids numbers` if the route exists, otherwise the dialog).
+  3. Tile art at 667 by 375 in the lobby (the first row now starts at 361 px; set 755): check that a whole tile fits above the fold after the filter row is compacted in the same band.
+  4. The stage gap above the main action at 568 by 320 (set 756): `picture-gap.cjs --min 10` at 320 by 568 where the stage has a picture.
+  5. The Vault Rush zoom at 901 to 1000 px wide and 761 to 800 px high (set 766 band and the art lane's 761 to 920 band overlap): `fold-check --width 1000 --height 780 --ids vaultrush,vaultboost` to confirm the two zoom rules do not fight.
+- Start with item 5 (a quick overlap check). Its result goes here.
