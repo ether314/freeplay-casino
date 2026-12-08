@@ -105,3 +105,19 @@ docs/lanes/reports/q687-emerald224b.txt
 docs/lanes/reports/q687-emerald224c.txt
 # q687-emerald224d: queue 687 (emerald 224 220 cut re-measured after its commit, part d)
 docs/lanes/reports/q687-emerald224d.txt
+# q688-amethyst224a: queue 688 (amethyst 224 re-measured after its commit, part a)
+docs/lanes/reports/q688-amethyst224a.txt
+# q688-amethyst224b: queue 688 (amethyst 224 re-measured after its commit, part b)
+docs/lanes/reports/q688-amethyst224b.txt
+# q688-amethyst224c: queue 688 (amethyst 224 re-measured after its commit, part c)
+docs/lanes/reports/q688-amethyst224c.txt
+# q688-amethyst224d: queue 688 (amethyst 224 re-measured after its commit, part d)
+docs/lanes/reports/q688-amethyst224d.txt
+# q688-topaz224a: queue 688 (topaz 224 re-measured after its commit, part a)
+docs/lanes/reports/q688-topaz224a.txt
+# q688-topaz224b: queue 688 (topaz 224 re-measured after its commit, part b)
+docs/lanes/reports/q688-topaz224b.txt
+# q688-topaz224c: queue 688 (topaz 224 re-measured after its commit, part c)
+docs/lanes/reports/q688-topaz224c.txt
+# q688-topaz224d: queue 688 (topaz 224 re-measured after its commit, part d)
+docs/lanes/reports/q688-topaz224d.txt

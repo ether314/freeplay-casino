@@ -12503,3 +12503,6 @@ The table: 199 copies from 52 reports, gate exits 0, 13 NEAR and 5 UNDER.
 3. Vision: `diamond-288.webp` (NEAR 41.5 at 278 by 278, slotsboost 1920 by 1080 at 1.9x; 19 views) is the largest NEAR set: first list its views by box, then test the 278 cut at the NEAR view. Check: the box list in these notes and one verdict line.
 
 Start: queue 688 item 1.
+
+1 RESULT (2026-12-08, DONE, gate ok): `amethyst-224.webp` and `topaz-224.webp` re-measured after their commits, at their 11 views each (`q688-amethyst224a` to `d` and `q688-topaz224a` to `d`, listed and dated). Every reading equals its pre-commit value: the lowest is amethyst 42.8 dB at 1440 by 960 at 1.4x (boost and slots) and topaz 43.5 dB at the same box; the rest are 44.6 to 71 dB. Both copies stay adopted. The table: 199 copies from 60 reports, gate exits 0, 13 NEAR and 5 UNDER.
+Queue 688 items 2 and 3 are next (diamond-192, diamond-288), as written above.
