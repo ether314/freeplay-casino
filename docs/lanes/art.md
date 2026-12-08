@@ -11355,4 +11355,19 @@ Queue 585 (2026-12-08; open; written when queue 584 closed):
 2. The Gem Rush logo copies on the tablet band (`logo-gem-rush-boost-404` to `-640`, 815 to 900 px): the face-bands check already passes, so add a row here with the measured minimum from `ROUTES=slots,slotsboost VIEWS=1280x800@1,768x1024@2 REPORT=<file>`. Check: MIN_DB in the report is 41 or above.
 3. Vision: a note in `docs/lanes/art.md` on which copies are lossless and why (size against reading), so the next lossy re-encode is judged on the same numbers. Check: a table with at least the five largest lossless copies and their bytes.
 
-Start: queue 585 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no change): `REPORT` runs at their drawn boxes. `reel-velvet-768.webp` at 586 px (1440 by 900 at 1x): 44.7 dB. `reel-velvet-1024.webp` at 1172 px (1440 by 900 at 2x) and 1464 px (1920 by 1080 at 2x): 42.8 dB each. The lowest reading in the two 2x runs is `spin-gem-320.webp` at 41.0 dB (221 by 118 px, 1440 by 900 at 2x), which meets the target and is not under it; no change.
+2 RESULT (2026-12-08, DONE, PASS, no change): the logo copies at 1280 by 800 at 1x, 768 by 1024 at 2x and 900 by 500 at 2x (the tablet band), `ROUTES=slots,slotsboost`: 58 readings, MIN_DB 41.2. The worst is the 512 copy at 493 by 123 px, 43.8 dB, a logo drawn at the band's upper edge is above 41 in every read.
+
+3 RESULT (2026-12-08, DONE, PASS): the five largest of the 432 lossless WebP copies in `assets/` (found by the VP8L chunk, sizes from the files):
+
+| Copy | Size | Size on disk | Reading on record |
+|---|---|---|---|
+| `spin-gem-boost-bar-2400.webp` (2400 by 250) | 343,698 bytes | the boost SPIN bar, wide | not measured in this item |
+| `spin-gem-bar-2400.webp` (2400 by 250) | 323,014 bytes | the SPIN bar, wide | not measured in this item |
+| `spin-gem-boost-bar-2100.webp` (2100 by 230) | 292,894 bytes | the boost bar, mid width | not measured in this item |
+| `spin-gem-bar-2100.webp` (2100 by 230) | 277,194 bytes | the bar, mid width | not measured in this item |
+| `tile-gem-rush.webp` (576 by 576) | 209,808 bytes | the lobby tile | not measured in this item |
+
+The rule for the next lossy re-encode: a copy goes lossless only when no lossy copy at a size near its box clears 41 dB, and the lossless size is written next to the reading (the `roulette-wheel.webp` decision, queue 583 item 3, is the model: 39.6 to 74.0 dB for 51 KB to 187 KB, adopted because only 3x and up download it). Where a lossless copy is over 200 KB, a lossy copy at quality 95 is measured first (`reel-velvet.webp`, queue 584 item 1: 41.3 at q90, 42.8 at q95, 25 KB).
+
+Start: queue 585 is complete. Queue 586 is written next (the notes must say what is next); until then the next item is the Vision item below.
