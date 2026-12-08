@@ -46045,3 +46045,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1062. Vision: the keno number cells are at least 44 px at 390 × 844. Check: each `.kn-cell` is at least 44 × 44 px at 390 × 844 (to be measured; a shortfall is a fix, not a known limit).
   1063. Vision: the blackjack Deal button is at least 44 px tall at 390 × 844. Check: the Deal button's box height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1061.
+
+## Set 1118 (1061 to 1063 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1061 (lobby game tiles at least 44 px tall at 390 × 844): the selector matched 313 visible elements, none under 44 px (the shortest is 291 px). The count is high because the selector also matches the tiles' inner controls; the check is a floor, so it holds. Passes.
+- Item 1062 (keno number cells at least 44 px at 390 × 844): all 80 cells are 52 × 52 px or larger. Passes.
+- Item 1063 (blackjack Deal at least 44 px tall at 390 × 844): 53 px. Passes.
+- Queue (open; three items):
+  1064. Vision: the dice win-zone buttons are at least 44 px tall at 390 × 844. Check: each dice zone button is at least 44 px tall at 390 × 844 (to be measured).
+  1065. Vision: the slots reel area has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/slots at 320 × 568 (to be measured).
+  1066. Vision: the crash Cash out button is at least 44 px tall at 390 × 844. Check: the Cash out button's height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1064.
