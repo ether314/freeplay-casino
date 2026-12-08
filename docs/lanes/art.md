@@ -12785,3 +12785,15 @@ Start: queue 711 item 1.
 3. Vision: the reel layout guard, `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280`, after queue 713 items 1 and 2 (three-minute limit, foreground). Check: exit 0, or each finding named here.
 
 Start: queue 713 item 1.
+
+3 RESULT (2026-12-08, DONE; the table rows completed): 1600 by 900 at 1.9x, `diamond-288` at 223 px: 48.4 dB; 1440 by 900 at 2x, `diamond-288` at 234 px: 47.0 dB. The diamond table in queue 712 item 3 is now complete for every view read in these notes.
+2 RESULT (2026-12-08, DONE; no change): the 176 cut on the lobby view at 1280 by 800 at 1.25x reads 42.7 dB, against 45.4 for the 192 copy the lobby draws. It passes, but reads lower, so the lobby keeps `diamond-192` (the test swapped the 176 cut in under the 192 name and restored the original byte for byte, `cmp` verified).
+1 RESULT (2026-12-08, DONE): the reel layout guard after queue 713 items 1 and 2: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280` reports "AUDIT: clean (2 game screens and the lobby)" and exits 0.
+
+## Queue 714 (2026-12-08; written when queue 713 closed)
+
+1. Vision: the lobby's diamond at 1920 by 1080 at 1x and 1280 by 800 at 1.5x (views not in these notes): one run each, with the file the lobby draws and its reading. Check: a reading per view in these notes.
+2. Vision: the bytes of the reel's diamond set now (176, 192, 195, 206, 220, 288 and the 224, 222, 144, 143 and 95 copies): a table of byte sizes in these notes, and a sum, so the next session knows the total the diamond costs on the reel. Check: the table with the sum.
+3. Vision: a layout guard for the lobby and the boost route at 320 px: `node tools/ui/audit.cjs --ids slotsboost,lobby --widths 320`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 714 item 1.
