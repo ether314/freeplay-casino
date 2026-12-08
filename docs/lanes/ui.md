@@ -44733,3 +44733,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   773. Vision: the dice route's "Roll under" and "Roll over" toggles are at least 44 px tall at 390. Check: both toggles on #/dice are at least 44 px tall (measured 46 px in set 1007's probe).
   774. Vision: the dice route has no sideways scroll at 320 px. Check: at 320 px on #/dice, document.documentElement.scrollWidth is at most innerWidth.
 - Start: queue item 772.
+
+## Set 1009 (items 772 to 774 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 772 (Roll label at least 16 px at 390, #/dice): 20 px. Passes.
+- Item 773 (Roll under and Roll over at least 44 px tall at 390, #/dice): 46 px and 46 px. Passes.
+- Item 774 (no sideways scroll at 320 px, #/dice): scroll width 320 = viewport width 320. Passes.
+- Queue (open; three items):
+  775. Vision: the dice route's "Clear" button is at least 44 px tall at 390. Check: "Clear" on #/dice is at least 44 px tall. (Measured 44 px in set 1007's probe; the check reruns it.)
+  776. Vision: the dice route's "Play money" note is at least 12 px at 390. Check: computed font size of the "Play money" text on #/dice is at least 12 px.
+  777. Vision: the dice route has exactly one h1 at 390 (one page heading for screen readers). Check: `document.querySelectorAll('h1').length` on #/dice is 1.
+- Start: queue item 775.
