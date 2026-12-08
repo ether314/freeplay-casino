@@ -44697,3 +44697,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   764. Vision: the game-screen "back" control is a 44 px tap target at 390 on the first game route. Check: `a.back` (or its game-head equivalent) is at least 44 px tall and wide.
   765. Vision: the first game route's main action button is inside the 390 × 844 viewport without scrolling. Check: `node tools/ui/fold-check.cjs` reports no game for the first route, or records it as a known limit with its height.
 - Start: queue item 763.
+
+## Set 1006 (items 763 to 765 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 763 (game header title at least 20 px at 390, first route #/dice): "Dice Roll", 26 px. Passes.
+- Item 764 (back control at least 44 px at 390, #/dice): "← Lobby" is 68 × 44 px. Passes.
+- Item 765 (no main action button below the fold at 390 × 844): `node tools/ui/fold-check.cjs` ran over 302 routes: 295 action buttons measured, 0 folds, 100 stages measured, 0 gaps outside the 8 to 24 px band. Passes.
+- Queue (open; three items):
+  766. Vision: the dice route's Paytable control is a 44 px tap target at 390. Check: the Paytable button on #/dice is at least 44 px tall and wide.
+  767. Vision: the dice route's return line ("102% return") is at least 12 px at 390. Check: computed font size of the return text in the game header on #/dice is at least 12 px.
+  768. Vision: the dice route's "Your numbers" button is a 44 px tap target at 390. Check: the "Your numbers" control on #/dice is at least 44 px tall.
+- Start: queue item 766.
+
+## Set 1007 (items 766 to 768 measured; 766 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 766 (criterion corrected): the dice route has no Paytable control at all (its visible controls are Roll under, Roll over, the ₿1/₿5/₿10/₿50 add chips, Halve, Double, Clear, Roll, Your numbers, ← Lobby). The corrected check is the dice route's main "Roll" button at 390: 84 × 56 px, at least 44 px. Passes.
+- Item 767 (return line at least 12 px at 390, #/dice): "1 to 100 · 96% return", 13 px. Passes.
+- Item 768 ("Your numbers" at least 44 px tall at 390, #/dice): 358 × 44 px. Passes.
+- Queue (open; three items):
+  769. Vision: the dice route's Halve and Double bet buttons are at least 44 px at 390. Check: "Halve bet" and "Double bet" on #/dice are each at least 44 × 44 px. (Measured already at 44 × 44 px; the check runs again in the next section.)
+  770. Vision: the dice route's add-bet chips (₿1, ₿5, ₿10, ₿50) are at least 44 px at 390. Check: each "Add ₿…" chip on #/dice is at least 44 × 44 px. (Measured already at 48 × 48 px.)
+  771. Vision: the dice route's title and return line do not overlap at 320 px. Check: at 320 px on #/dice, the title element's bottom is at or above the return line's top.
+- Start: queue item 769 (a re-run on the same route, then 771, the first real layout check at 320 px).
+
+## Set 1008 (items 769 to 771 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 769 (Halve and Double bet at least 44 px at 390, #/dice): "½" and "2×" are 44 × 44 px. Passes.
+- Item 770 (add-bet chips at least 44 px at 390, #/dice): ₿1, ₿5, ₿10, ₿50 are 48 × 48 px. Passes.
+- Item 771 (title and return line do not overlap at 320 px, #/dice): "Dice Roll" ends at 161 px, the return line starts at 173 px; the page scroll width is 320 px (no sideways scroll). Passes.
+- Queue (open; three items):
+  772. Vision: the dice route's Roll button label is at least 16 px at 390. Check: computed font size of the "Roll" button on #/dice at 390 is at least 16 px.
+  773. Vision: the dice route's "Roll under" and "Roll over" toggles are at least 44 px tall at 390. Check: both toggles on #/dice are at least 44 px tall (measured 46 px in set 1007's probe).
+  774. Vision: the dice route has no sideways scroll at 320 px. Check: at 320 px on #/dice, document.documentElement.scrollWidth is at most innerWidth.
+- Start: queue item 772.
