@@ -42090,3 +42090,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 796 done (2026-12-08): Vision item 5 (the lobby first tile at 320 by 568, measured)
 - First tile top 1538 px, tile 334 px tall, visible art 0 px. Matches set 759 and the portrait lobby finding of set 769 (the hero is the first screen in portrait). Recorded measurement; no change.
 - Set 792 closed. Next: five new Vision items from the lane goal, then start the first.
+
+## Set 797 (2026-12-08): five new Vision items (the list was empty)
+  1. The 1024 tap sweep after sets 788 to 795 (`tap-size.cjs --width 1024`): record the new count and the route families still small. (Started in this set.)
+  2. The bet step buttons (`button.step`, 26 to 27 px) at 1024: check the classes' CSS, and whether a 44 px step fits the slot family's bet row without a fold (`fold-check --width 1024 --height 768 --ids slots,dice`).
+  3. The 561 to 900 Keno board (31 px cells, the recorded limit of set 793): decide whether a 44 px board at 561 to 900 with a shorter Play row is possible (`fold-check --width 768 --height 1024 --ids keno` 0 folds is the gate).
+  4. The 390 by 844 lobby hero (the owner-review item of set 774): if the owner has not replied, keep it as the recorded option (d) and make no change.
+  5. The full tap sweep at 1440 wide (desktop): `tap-size.cjs --width 1440`, count per route family, to record the desktop baseline for the lane.
+- Start item 1.
+
+## Set 798 done (2026-12-08): Vision item 1 (the 1024 tap sweep after sets 788 to 795)
+- `tap-size.cjs --width 1024`: 261 (set 788) to 76 under 44 px out of 3522.
+- Remaining at 1024 (desktop zoom bands at 901 px and wider, recorded): bet step buttons (28 at 26 to 27 px), plus and minus (about 26), marbles picks (5, 35 px), the back link on three routes (58 by 37 px). Not changed.
+- DONE (UI-set-797-1): the lobby filter pills are 44 px tall at 901 to 1100 px wide (the lobby's own targets: 0 under 44 px at 1024). Phone audit for the lobby at 390 and 320: clean.
+- Next: Vision item 2 (the step buttons at 1024, the slot family's bet row).

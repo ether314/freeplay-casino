@@ -1522,3 +1522,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 901px) and (max-width: 1100px) { body a.mg-back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -4px; } }
 /* UI-set-795-1: at 901 to 1100 px wide the game text links (the Paytable link on the slot family) were 26 px tall. They are padded to 44 px with negative vertical margins, so the layout keeps its height. */
 @media (min-width: 901px) and (max-width: 1100px) { body .game .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -9px; } }
+/* UI-set-797-1: at 901 to 1100 px wide the lobby's filter pills were 36 px tall, under the 44 px tap bar. They are 44 px tall in that band. */
+@media (min-width: 901px) and (max-width: 1100px) { body .filter { min-height: 44px; } }
