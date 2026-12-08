@@ -118,3 +118,14 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Measure the fold: `node tools/ui/fold-check.cjs` (a measurement). Record the games whose main action sits below the fold at 390 by 844.
 
 - Next: item 1 of set 709 (small-text measurement).
+
+## Set 709 (2026-12-08)
+- Item 1 measured: `node tools/ui/small-text.cjs --below 11` printed `text elements under 11px at 390 px: 0 across 0 of 284 routes`, exit 0. No offender, so item 2 has nothing to fix; it is recorded as no change.
+- Item 3 measured: `node tools/ui/fold-check.cjs` printed `routes 283; action buttons measured 277; folds 0; stages measured 101; gaps above the stage outside the band 0`, exit 0. No fold, no change.
+
+## Queue for set 710 (three checks not yet run; start item 1 next)
+1. Lobby hero title is at most two lines at 1280 px: Range line count on `.hero h1` is 2 or fewer, at 1280 by 800 with a 100 percent root.
+2. Odd routes at tablet widths: `node tools/ui/audit.cjs --widths 600,700 --ids <odd routes>` exits 0.
+3. Tap sizes at 390 px on every route: `node tools/ui/tap-size.cjs --width 390` exits 0.
+
+- Next: item 1 of set 710 (lobby hero title at 1280 px).
