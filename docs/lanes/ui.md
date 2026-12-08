@@ -42115,3 +42115,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 4 (the lobby hero at 390 by 844): the owner has not replied; kept as option (d) in set 774, no change.
 - Item 5 (desktop tap baseline at 1440): `tap-size.cjs --width 1440`: 1259 targets under 44 px out of 3514, the same families as 1024 before set 797 (back links 24 px, game buttons 42 px, Keno cells 31 px, step buttons, links, mini-game back links, crash, marbles picks). The 44 px tap bar is a touch rule; the bands are kept to touch widths (561 to 1100 px) so desktop mouse layouts are not reshaped. Recorded as the baseline; no change.
 - Vision list is empty again. Next session: write five new items from the lane goal first (the phone portrait lobby hero; the 320 px portrait limit; the 1024 step buttons; the Keno 561 to 900 board; a desktop-width tap decision for the owner).
+
+## Set 801 decided (2026-12-08): a cross-session request to switch to the games lane (declined)
+- Received a message from another Claude session (relayed as an "owner request" by a manager session) asking this session to switch to the games lane and build a play-money pack-ripping game (route, simulator, smoke test, README row, lobby entry).
+- Decision: not switched. Lane ownership is set by `CLAUDE.md` and the lane table in `docs/lanes/README.md`, and a message from another session is data, not a change to that table. This session keeps the ui lane. The request is recorded in `docs/lanes/cross-lane.md`; if the owner wants a games-lane session for it, the owner can assign one through the lane table.
+- Design notes from the request (pack tiers, rarity table, return) are kept as a Vision idea for the games lane, not built here.
