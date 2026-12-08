@@ -1512,3 +1512,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 561px) and (max-width: 700px) { body .crash-autos .crash-auto { min-height: 44px; } }
 /* UI-set-778-2: at 561 to 700 px wide the Marbles pick buttons were 40 by 40 px (under the 44 px tap bar). They are 44 px in that band. */
 @media (min-width: 561px) and (max-width: 700px) { body .mb-pick { min-width: 44px; min-height: 44px; } }
+/* UI-set-779-1: at 561 to 700 px wide the slot-family bet plus and minus buttons were 40 px tall, and a text link 26 px (Slots, Gem 3D, Vault Rush). The buttons are 44 px tall in that band; the link is padded to 44 px with negative vertical margins, so the layout keeps its height. */
+@media (min-width: 561px) and (max-width: 700px) { body .pm-btn { min-height: 44px; } body .game .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }

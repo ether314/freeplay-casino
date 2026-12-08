@@ -41990,3 +41990,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Side effect, recorded: Marbles' "Start race" at 667 by 844 moves from 973 to 977 px (a fold that predates this set; the picks are 4 px taller). Not changed.
 - Audit at 390 and 320 for crash and marbles: clean.
 - Queue item 2 next (slot family's 3 targets at 667 wide).
+
+## Set 780 done (2026-12-08): queue item 2 (the slot family's targets at 667 wide)
+- The three per-route misses were the bet plus and minus buttons (40 px tall) and a text link (26 px tall) on Slots, Gem 3D and Vault Rush. In the 561 to 700 band (UI-set-779-1) the buttons are 44 px tall, and the link is padded to 44 px with negative margins, so its layout height is kept.
+- Re-check at 667 wide: 0 targets under 44 px on those three routes.
+- Folds at 667 by 844 are pre-existing and unchanged in kind: Slots SPIN 925 to 927 px, Vault Rush 971 to 973 px, Gem 3D 973 to 975 px (the 2 to 4 px added by the 44 px buttons). Recorded, not changed: these tall reel screens need a height band of their own, which is a separate decision.
+- Audit at 390 and 320 for slots: clean.
+- Queue item 3 next (mb-pick targets) is already done by set 779 (marbles). Queue item 4 (the top-bar sound button wrap at 667) needs a decision; record it and take the next Vision item.
