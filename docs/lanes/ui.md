@@ -44660,3 +44660,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   755. Vision: the top-bar balance figure is at least 16 px at 390, so it reads at a glance. Check: computed font size of the balance figure in `.topbar` at 390 is at least 16 px.
   756. Vision: the Add button under the balance has a 44 px tap target at 390 (the one refill, per CLAUDE.md). Check: its bounding box is at least 44 px tall and 44 px wide at 390.
 - Start: queue item 754.
+
+## Set 1003 (items 754 to 756 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 754 (lobby footer text at least 12 px at 390): the two footer text lines ("For adults (18+).", "Play money") are 13 px. Passes.
+- Item 755 (top-bar balance at least 16 px at 390): "₿52.99" is 16 px. Passes.
+- Item 756 (the Add button is a 44 px tap target at 390): the Add button exists only while the purse is under DAILY_COINS (js/store.js:206), so the default purse (₿52.99) hides it. Measured with a seeded purse of ₿10.00 (seed written once per session by addInitScript; the store reads it on load): "Add ₿100.00" is 324 × 46 px. Passes. The seed method is the one from set 524; it is recorded here so the next run can reuse it.
+- Queue (open; three items):
+  757. Vision: the Add button text is at least 14 px at 390 (seeded purse). Check: computed font size of the Add button at 390 with a purse under ₿100.00 is at least 14 px.
+  758. Vision: the top-bar "Session" figure is at least 12 px at 390. Check: computed font size of the "Session ₿…" figure at 390 is at least 12 px.
+  759. Vision: the claim card's amount figure is at least 18 px at 390 (seeded purse). Check: computed font size of the claim card's balance figure at 390 is at least 18 px.
+- Start: queue item 757.
