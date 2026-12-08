@@ -3268,4 +3268,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 986.
+## Set 986 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3613 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 302 routes, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 987 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` and `node tools/ui/title-sizes.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 987.
