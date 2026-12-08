@@ -1190,3 +1190,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 803.
+
+## Set 803 (2026-12-08)
+- Item 1 PASS: the lobby's headings run h1 "Welcome to the House" then h2 "The Gaming Floor", with no skipped level.
+- Item 2 PASS: the progress card has no inner heading but an aria-label "Your progress", so it is announced as a named region.
+
+## Queue for set 804 (start item 1 next)
+1. Vision: the lobby's `h1` "Welcome to the House" is the only `h1` on the lobby (count `h1` elements). Record the count.
+2. Vision: the lobby's `h2` "The Gaming Floor" labels the tile grid (the grid has an `aria-labelledby` or sits under it). Record the association.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 804.
