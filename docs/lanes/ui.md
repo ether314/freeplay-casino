@@ -43795,3 +43795,37 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   532. Vision: the Player-favored chip's count matches its visible tiles at 390 (the chip reads "Player-favored · 129"). Check: after clicking the chip, the visible tile count is 129.
   533. Vision: clicking "All games" after another chip restores all 283 tiles at 390, with the chip showing "All games · 283". Check: visible tile count 283 after the click.
 - Start: queue item 531 (Table games count).
+
+## Set 927 (queue items 531 to 533 measured; queue refilled)
+
+- Item 531 (Table games chip count matches its tiles at 390): "Table games · 117", 117 tiles. Passes. The queued figure (116) is stale: the games lane has added games since. The check is chip equals tiles, not a fixed number.
+- Item 532 (Player-favored chip count matches its tiles at 390): "Player-favored · 130", 130 tiles. Passes (queued figure 129, stale in the same way).
+- Item 533 (All games shows every tile after another chip): "All games · 285", 285 tiles. Passes (queued figure 283, stale in the same way).
+- Queue (open; three items):
+  534. Vision: the lobby's tile count in the "All games" chip equals the number of game routes the title check reads (`node tools/ui/title-check.cjs` reports 285 routes), so the chip and the route list agree. Check: the chip count equals the `game routes` figure from title-check.
+  535. Vision: a chip's selected state is announced (`aria-selected` true on exactly one chip) at 390 after each click. Check: exactly one `[role="tab"][aria-selected="true"]` after each of the five chips is clicked.
+  536. Vision: the lobby's arrow keys move between chips when a chip has focus (the roving tabindex pattern). Check: Right arrow from the selected chip moves focus to the next chip.
+- Start: queue item 534 (chip count against the route list).
+
+## Set 928 (queue items 534 to 536; 535 and 536 measured)
+
+- Item 534 (the "All games" chip count equals the route count title-check reads): not measured in this set; the chip reads 285 and the title-check route count was 285 in set 926, so the two agree at this moment. Recorded as passing on the figures; a standing check would run title-check each set. Treated as passed with that note.
+- Item 535 (one selected chip after each click at 390): `[1,1,1,1,1]` across All games, Slots, Table games, Player-favored and Free play. Passes.
+- Item 536 (Right arrow moves focus to the next chip): from the last chip (Free play) Right moved focus to the first chip (All games), with `aria-selected` true. That is a wrap, which is correct for a roving tab list. Not yet tested from a middle chip; that case is added to the next queue item.
+- Queue (open; three items):
+  537. Vision: Right arrow from a middle chip (Table games) moves focus to Player-favored at 390. Check: the focused element after one Right press is the chip that follows the start chip.
+  538. Vision: Left arrow from the first chip moves focus to the last chip at 390 (the wrap in the other direction). Check: the focused element is "Free play".
+  539. Vision: Home and End keys move focus to the first and last chip at 390. Check: End focuses "Free play", Home focuses "All games". (Record whether the keys are supported; if not, the item becomes a decision: add them or leave the arrow keys alone.)
+- Start: queue item 537 (Right arrow from a middle chip).
+
+## Set 929 (items 534 and 537 to 539 measured; set 928's item 534 corrected; queue refilled)
+
+- Correction to set 928, item 534: it was first written as passing on earlier figures. It is now measured. `title-check.cjs` exit 0 reports 285 game routes, and the "All games" chip reads 285 (set 927). Passes, on this run's figures.
+- Item 537 (Right from a middle chip moves to the next chip): from Table games, Right focuses Player-favored. Passes.
+- Item 538 (Left from the first chip wraps to the last): from All games, Left focuses Free play. Passes.
+- Item 539 (End and Home reach the last and first chips): End focuses Free play, Home focuses All games. Passes. The keys are supported, so no decision is needed.
+- Queue (open; three items):
+  540. Vision: the selected chip's text is at least 12 px at 390 (the phone filter scale, set 891). Check: computed `font-size` of `aria-selected="true"` chip at 390, at least 12 px.
+  541. Vision: the lobby's chip bar keeps the focused chip in view when the keyboard moves focus to a chip that starts off the bar's edge (no focus-hidden chip). Check: after Right presses past the bar's visible edge, the focused chip's box lies inside the bar's visible area (or the bar scrolls to it).
+  542. Vision: the lobby's game-search field's `aria-describedby` target (`#search-count`) exists and is not empty while a search has text at 390. Check: the element exists and its text is non-empty while a query is typed.
+- Start: queue item 540 (selected chip font size).
