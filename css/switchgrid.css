@@ -1,0 +1,20 @@
+/* Switch Grid (games lane): a 4 by 4 grid of lights; the game presses cells in turn and the lights toggle. */
+.switchgrid { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.switchgrid .game-head { width: 100%; }
+.sg-board { padding: 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.sg-grid { display: grid; grid-template-columns: repeat(4, 52px); grid-auto-rows: 52px; gap: 5px; }
+.sg-cell { border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 2px solid var(--line); transition: background 0.25s, box-shadow 0.25s, transform 0.15s; }
+.sg-cell.on { background: radial-gradient(circle at 35% 30%, #fff3c4, #f2c75c); border-color: #fff; box-shadow: 0 0 14px rgba(255, 220, 120, 0.85); }
+.sg-cell.press { transform: scale(0.88); border-color: #ff8fbf; box-shadow: 0 0 0 3px #ff8fbf; }
+.sg-count { margin-top: 8px; min-height: 22px; text-align: center; font-family: var(--display); font-size: 17px; color: var(--gold2); }
+@media (max-width: 360px) { .sg-grid { grid-template-columns: repeat(4, 50px); grid-auto-rows: 50px; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .sg-cell { transition: none; } .sg-cell.press { transform: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .switchgrid { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .switchgrid .game-head { grid-column: 1 / -1; }
+  .switchgrid .sg-board { grid-column: 1; grid-row: 2 / span 3; }
+  .switchgrid .sg-grid { grid-template-columns: repeat(4, 46px); grid-auto-rows: 46px; gap: 4px; }
+  .switchgrid .dice-message, .switchgrid .bj-panel, .switchgrid .hint { grid-column: 2; width: 100%; margin: 0; }
+  .switchgrid .hint { display: none; }
+  .switchgrid .bj-panel { gap: 6px; }
+}
