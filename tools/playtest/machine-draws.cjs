@@ -73,7 +73,13 @@ const DRAWN = () => {
     }
     const r = i.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
-    out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: r.width * DPR, bh: r.height * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
+    // queue 573 item 55 (art lane, 2026-12-06): the bounding rectangle of a tilted picture is wider than the picture (a 92 px lobby sprite tilted 10 degrees reads 106.6 px), but the browser
+    // draws the copy at the layout size times the scale of the transforms (a rotation does not scale), so the box is the computed width and height times the product of the transforms'
+    // scales up the tree. A picture with no transform has the same box as before.
+    let sc = 1; for (let n = i; n && n.nodeType === 1; n = n.parentElement) { const t = getComputedStyle(n).transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } }
+    const cs = getComputedStyle(i), lw = parseFloat(cs.width), lh = parseFloat(cs.height), tilted = Math.abs(r.width - lw * sc) > 0.5 || Math.abs(r.height - lh * sc) > 0.5;
+    const bw = tilted && lw > 0 ? lw * sc : r.width, bh = tilted && lh > 0 ? lh * sc : r.height;
+    out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: bw * DPR, bh: bh * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
   }
   return out;
 };
