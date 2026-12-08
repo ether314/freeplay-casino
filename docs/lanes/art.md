@@ -12078,7 +12078,17 @@ Queue 652 (2026-12-08; written when queue 651 closed):
 2. Vision: the lobby's .art-machine container width at each common window is measured once and recorded here, so the next session can pick a view for the crest-gem band. Check: a table of widths (320, 390, 412, 768, 1024, 1280) in these notes.
 3. Vision: the THIN count is re-read after queue 652 and recorded. Check: the count line in these notes.
 
-Start: queue 652 item 2 (it informs item 1).
+Done (2026-12-08, queue 652):
+2. Done. Lobby .art-machine widths in the default (non-Boost) state: 412x915 = 374 px; 768x1024 = 345; 1024x768 = 303; 1280x800 = 315; 320x568 and 390x844 show no .art-machine at the lobby hash route. None is in the crest band's 445 to 460 px. The crest rule (css/scene.css 2176 and 2177) also needs `.art-machine.art-boost` with the tile-gem-rush img: the probe did not set Boost. Next: the same probe with Boost on (the Boost toggle on the lobby) to find the width the band needs.
+1. Still open (parked, see the queue 650 entry): crest-gem needs Boost on for its band to draw; queue 653 item 1 measures it.
+3. Carried to queue 653 item 3.
+
+Queue 653 (2026-12-08; written when queue 652 closed):
+1. Vision: the crest-gem second reading with the lobby in Boost (queue 652 item 2 showed the default state draws no crest): find the Boost toggle, set it, measure .art-machine width at 412x915@2.75 and 768x1024@2.75, and measure the crest with machine-draws at a view where the container is 445 to 460 px. Check: a reading in these notes, or the attempts recorded.
+2. Vision: the probe script (scratchpad) becomes tools/playtest/lobby-widths.cjs if queue 653 item 1 uses it, so it is repeatable. Check: the file exists and prints one line per window.
+3. Vision: the THIN count is re-read after queue 653 and recorded. Check: the count line in these notes.
+
+Start: queue 653 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
