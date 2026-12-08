@@ -11812,4 +11812,15 @@ Queue 627 (2026-12-08; written when queue 626 closed):
 2. Vision: the layout audit (`node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`) after the same change, in the foreground with a three-minute limit. Check: exit 0 or each finding named here.
 3. Vision: the stage-gem-portrait NEAR copy (41.4 dB): record the decision (kept, the 2 KB rule) in the NEAR table; this is recorded, not measured again. Check: the row in the table above names queue 627 as the last review.
 
-Start: queue 627 item 1.
+1 RESULT (2026-12-08, DONE, PASS): whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background with PROGRESS): exit 0, 282 routes, 0 errors; every route reads "errors": "none".
+2 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`: exit 0, "AUDIT: clean (4 game screens and the lobby)".
+3 DONE (2026-12-08): the stage-gem-portrait row in the NEAR table is the decision record; last review queue 627 item 3.
+
+Queue 627 closed. Next: queue 628 (to be written).
+
+Queue 628 (2026-12-08; written when queue 627 closed; usage figures not visible, so the lane continues):
+1. Vision: the 408 boost SPIN (`spin-gem-boost-408-q95.webp`, NEAR at 41.0 dB) is drawn at exactly 2x on a 1920 by 1080 window, where its CSS band is 1.92 to 2.0 or 2.1 to 2.49 (queue 615 item 3 found 2.0 itself is outside the 560 band). Measure the exact 2x view and a 1366 by 768 at 2x, so the band it is drawn in has a reading. Check: a result line here with the dB at each view, and the table's line for the copy names the new view.
+2. Vision: the `copies-list.py` summary counts THIN copies (read by one report only), so a thin reading is visible without reading the table. Check: the summary line gives the THIN count and names them.
+3. Vision: the `spin-sheen-boost-48.webp` known gap: decide and record whether a PNG master can be made from `spin-sheen-boost.webp` at 48 px (it is a lossy copy with no master). Check: a decision line here with the reason; no copy change unless a master is found.
+
+Start: queue 628 item 1.
