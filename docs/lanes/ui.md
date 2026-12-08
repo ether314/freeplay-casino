@@ -44254,3 +44254,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   659. Vision: the lobby's `lang`-specific number formatting is consistent: the tile counts use a thousands separator when over 999 (none yet; record the rule). Check: `toLocaleString` is used for the counts shown (search the lobby code) and the rendered count has the separator at 1000 or more, if any count exceeds 999.
   660. Vision: the lobby's top bar does not show the balance twice at 390 (the pill and the session pill are distinct: "₿100.00" and "Session ₿0.00"). Check: the two figures differ in label, and no figure text repeats within the top bar.
 - Start: queue item 658 (balance format at two widths).
+
+## Set 968 (items 658 to 660 measured; queue refilled)
+
+- Item 658 (the balance pill text is the same at 390 and 1280): "Balance ₿100.00" and "Session ₿0.00" at both widths. Passes.
+- Item 659 (thousands separators on counts that reach 1,000): not applicable yet. No lobby count reaches 1,000 (the largest is the 291 games total, and the chip counts are plain numbers). The only formatted figure is the Best pill, which uses `toLocaleString('en-US')` (js/lobby.js line 439). Rule for later: any new count shown at 1,000 or more uses `toLocaleString('en-US')`.
+- Item 660 (the two top-bar figures are distinct and do not repeat): "Balance ₿100.00" and "Session ₿0.00", 0 repeats. Passes.
+- Queue (open; three items):
+  661. Vision: the lobby's game-count figures (chip counts and "games match") use the same numeral form at 390 (plain digits, no commas below 1,000). Check: the chip counts are digits without separators at 390 (all counts under 1,000).
+  662. Vision: the top bar's balance figure never shows a negative sign or an empty value (a balance of zero reads "₿0.00"). Check: with an empty store the balance pill reads "₿0.00" not "NaN" or "₿" alone; read the value from the balance code path.
+  663. Vision: the lobby's `Session ₿0.00` pill updates from zero without a layout jump at 390 (its width is fixed or min-width). Check: the pill's width is the same at `₿0.00` and at a larger value like `₿123.45`, within 2 px (the measured tabular figures, UI-S938-1 family).
+- Start: queue item 661 (chip count numerals).
