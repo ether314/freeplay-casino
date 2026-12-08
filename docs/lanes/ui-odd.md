@@ -3318,4 +3318,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots` after the next merge. Check: only the accepted limits.
 3. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 991.
+## Set 991 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 303 screens, contrast 610, keyboard 304, arcade HUD 9, clean.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --viewports 667x375 --ids lobby,slots`: sideways 0, Close out of reach 0; the two rows are slots SPIN (set 838) and the lobby first tile (set 584).
+- Item 3 PASS: `title-check.cjs` exit 0.
+
+## Queue for set 992 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 992.
