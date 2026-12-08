@@ -642,3 +642,13 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` when a change is made; notes-only otherwise.
 
 - Next: item 1 of set 753.
+
+## Set 753 (2026-12-08)
+- Item 1 PASS: at 390 by 844 the in-game `.hint` on slots and gem3d has line-height 1.50 (13 px text). No change needed, so item 2 is not run.
+
+## Queue for set 754 (start item 1 next)
+1. Measure the game screen heading line-height on slots, gem3d and vaultrush at 390 by 844 (`h1`, `h2`, or the page title element; ratio = line-height over font-size). Limit: 1.2 for display headings, which are one or two words.
+2. If a display heading is above 1.2 and wraps to two lines at 390 px, record the ratio and whether the wrap is a defect. Do not change display type without a measured cause.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 754.
