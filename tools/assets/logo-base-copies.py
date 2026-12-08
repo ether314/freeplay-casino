@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# queue 587 item 1 (art lane, 2026-12-08): assets/machine/logo-gem-rush-512.webp and logo-gem-rush-boost-512.webp now hold the 640 px lossless copies (the same pictures as logo-gem-rush-640 and -boost-640; 47.2 and 47.7 dB at the 582 px box on 390 by 844 at 4x, where the 512 copy read 39.9 and 39.6). Do not re-run this script without re-measuring those two files.
 """The base Gem Rush logo's copies (queue 320 item 2, art lane, 2026-12-03; sizes changed in queue 325 item 2 to the drawn boxes: 146 to 246 device px at 1x, 291 to 493 at 2x, 437 to 739 at 3x).
 
 Writes assets/machine/logo-gem-rush-{288,512,896}.webp from assets/machine/logo-gem-rush.png (the shipped master, 1024 by 256).
