@@ -794,3 +794,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 767.
+
+## Set 767 (2026-12-08)
+- Item 1 PASS: at 1024 px the lobby shows 3 tile columns; the All games remainder of one tile on the last row (280 tiles) is expected and recorded.
+- Item 2 DECIDED, no stack: at 768 px the hero stays two columns, with the card and claim panel side by side (both 127 to 408 px). The check I queued assumed stacking; the design at 768 is side by side, and the grid keeps them apart. Nothing changed.
+
+## Queue for set 768 (start item 1 next)
+1. Vision: the hero at 390 px stacks the card above the claim panel with a gap of at least 12 px (`getBoundingClientRect`: the claim top minus the card bottom). Record the gap.
+2. Vision: at 390 px the claim panel's text (`.claim p`) is not clipped (scrollHeight at most clientHeight of the panel).
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 768.
