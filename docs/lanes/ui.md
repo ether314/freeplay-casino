@@ -41703,3 +41703,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 741 item 4 closed (2026-12-08): PASS
 - Roulette at 320 px: the four chips are on one row (1 row, 52 px wide each), with no horizontal scroll (scroll width 320). No change.
 - Next: set 741 item 5 (the lobby's ENTER pills at 1024 by 768).
+
+## Set 741 item 5 closed (2026-12-08): decided, no change
+- Lobby at 1024 by 768: 94 tile rows. Within each row the ENTER pills' bottoms differ by at most 2.8 px; 46 rows differ by more than 1 px and none by more than 3 px. At 1280 px (set 734) the rows are exact. The spread comes from the tiles' fractional heights at this width, not from a misplaced pill.
+- Rejected: pinning each tile to a fixed height, which would clip the longer title lines at 1024 px (the set 697 and 735 rule that titles keep their lines). Recorded as measured; the 3 px spread is below the eye's threshold for a row of pills and the set 734 check at 1280 px stays exact.
+- Set 741 closes (items 1 to 5 done). Next: a new section, set 742, queued at the next ship. Candidates: the lobby's hero at 1024 by 768 (the picture's placement), the Dice Roll screen's bet row at 768 px width, and the Sum to Ten dice row at 1024 px.
