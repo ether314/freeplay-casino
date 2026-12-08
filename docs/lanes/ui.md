@@ -40731,3 +40731,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision oooooooo (new): at 320 by 568 with a 120 percent root, the Paytable on slots has its title and body text inside the dialog's width (check: no `h2` or paragraph in the dialog is wider than the dialog's clientWidth plus 1).
   3. Vision pppppppp (new): at 1280 by 800 with a 100 percent root, the `.hero-3d` box is inside the `.hero` box (check: contained, both measured).
 - Next: item 1 of set 666 (featured link above the progress card at 390).
+
+
+## Six-hundred-and-sixty-sixth set (2026-12-08): closes set 666; queues set 667 (the Paytable heading and body at 390 with a 120 percent root, the search row's width at 1280, the topbar brand at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 666 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the `.featured` link's bottom is at y 573, above the progress card's top at y 676 (Vision nnnnnnnn). Item 2 PASS: at 320 by 568 with a 120 percent root the slots Paytable's four measured headings and paragraphs are inside the dialog's width, 0 wider (Vision oooooooo). Item 3 PASS: the `.hero-3d` box (x 563 to 832) is inside the `.hero` box (x 138 to 1142) at 1280 by 800 with a 100 percent root (Vision pppppppp). Probe: the scratchpad file set666.cjs.
+- Queue for set 667, three items, each measured with the result recorded (start item 1 next):
+  1. Vision qqqqqqqq (new): at 390 by 844 with a 120 percent root, the Paytable on slots has its `h2` heading at least 24 px tall (check: the height is 24 or more).
+  2. Vision rrrrrrrr (new): at 1280 by 800 with a 100 percent root, the `.search-row` is no wider than the `.filters` block (check: the widths compare, both measured).
+  3. Vision ssssssss (new): at 320 by 568 with a 120 percent root, the `.brand` (crown) is inside the viewport (check: its box is inside 0 to 320 horizontally and 0 to 568 vertically).
+- Next: item 1 of set 667 (Paytable heading height at 390).
