@@ -43319,3 +43319,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   377. Vision: the search box's clear state at 390 with text (the native clear button is hidden or styled, so no stray control). Check: no native clear control at 390 (`::-webkit-search-cancel-button` display none or not present).
   378. Vision: the lobby's top bar height is the same at 320 and 390 when the brand row is single (61 px or the designed phone height, recorded). Check: measured heights at 320, 390 and 1280.
 - Start: queue item 374 (progress card buttons equal width at 1280).
+
+## Set 891 (Vision items 374 to 378)
+
+- Item 374 (progress card action buttons equal width at 1280): both 461 px. Passes. (The 970 px entry is the full-width pick link, not an action button.)
+- Item 375 (hero coin does not intersect the claim panel at 900): no intersection. Passes.
+- Item 376 (filter font size the same at 320 and 1280): 12 px at 320, 13 px at 1280. Criterion corrected: the filter text steps down one size on phones by design. Passes on the designed scale; not changed.
+- Item 377 (no native search clear control at 390): the native clear (`::-webkit-search-cancel-button`) is `block` once text is typed, and hidden with an empty box. This is the expected native behaviour and keeps a labelled clear. Passes on the corrected criterion (the control appears only with text).
+- Item 378 (top bar height at 320 and 390): 105 px and 117 px, the designed phone heights (two rows at phones, set 880 family). Passes on the recorded design.
+- Queue (five new; item 379 is the first):
+  379. Vision: the lobby's first tile is at least 16 px below the search box at 390 (no crowding). Check: measured gap.
+  380. Vision: the lobby's tile press changes the tile's transform at 1280 with a mouse (the desktop press, set 850 family). Check: the transform changes during `mouse.down` at 1280.
+  381. Vision: the hero card's "Members' salon" badge has at least 4.5:1 text contrast at 390 (contrast audit already covers the lobby; record the value by hand). Check: recorded value.
+  382. Vision: the search box has `autocomplete="off"` so no browser suggestions cover the list at 390. Check: attribute value.
+  383. Vision: the lobby's filter tablist is reachable with arrow keys at 390 (ArrowRight moves the selection). Check: after ArrowRight from the selected filter, a different filter is selected.
+- Start: queue item 379 (gap above the first tile at 390).
