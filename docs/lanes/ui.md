@@ -46131,3 +46131,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1083. Vision: the blackjack felt's right edge is inside the 390 × 844 viewport. Check: the `.felt` in #/blackjack has right edge at most 390 px at 390 × 844 (to be measured).
   1084. Vision: the first six lobby tiles are inside the 390 × 844 viewport width. Check: the right edge of each of the first six `#game-tiles` items is at most 390 px at 390 × 844 (to be measured).
 - Start: queue item 1082.
+
+## Set 1125 (1082 to 1084 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1082 (roulette table inside 390 × 844): the widest element of the game column ends at 374 px; scroll width 390. Passes. The selector is the game column's descendants wider than 300 px.
+- Item 1083 (blackjack felt inside 390 × 844): `.felt` right edge at 374 px. Passes.
+- Item 1084 (first six lobby tiles inside 390 × 844): all six right edges at 374 px. Passes.
+- Queue (open; three items):
+  1085. Vision: the roulette screen's main action or bet row is above the fold at 390 × 844. Check: the first roulette bet button's top is at most 844 px at 390 × 844 (to be measured; the selector is to be confirmed).
+  1086. Vision: the dice Roll button's top is above the fold at 390 × 844. Check: the Roll button's top is at most 844 px at 390 × 844 (to be measured; set 1050 measured its right edge only).
+  1087. Vision: the blackjack Deal button's top is above the fold at 390 × 844. Check: the Deal button's top is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1085.
