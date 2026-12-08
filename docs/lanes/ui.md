@@ -44793,3 +44793,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   788. Vision: the slots route's "Your numbers" dialog opens and closes with focus returned to its button at 390 (existing tool). Check: `node tools/ui/focus-return.cjs` exits 0 for the slots route.
   789. Vision: a table-game route (#/blackjack) has its "← Lobby" control at least 44 px at 390. Check: the "← Lobby" control on #/blackjack is at least 44 × 44 px.
 - Start: queue item 787.
+
+## Set 1014 (items 787 to 789 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 787 (slots "−" and "+" at least 44 px on #/slots): 44 × 44 px each. Passes.
+- Item 788 (focus returns to the opener after a dialog closes, slots and all routes at 390): `node tools/ui/focus-return.cjs` reports 339 dialogs opened and closed by Escape, 0 not opened, 0 where focus was not returned. Passes. (Run as a shared tool; its result covers the slots route.)
+- Item 789 ("← Lobby" at least 44 px on #/blackjack): 68 × 44 px. Passes.
+- Queue (open; three items):
+  790. Vision: the blackjack route's main action button is at least 44 px tall at 390. Check: the largest visible action button on #/blackjack is at least 44 px tall.
+  791. Vision: the blackjack route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/blackjack is 1.
+  792. Vision: the blackjack route has no sideways scroll at 320 px. Check: at 320 px on #/blackjack, scrollWidth ≤ innerWidth.
+- Start: queue item 790.
