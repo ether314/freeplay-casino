@@ -41296,3 +41296,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4 DECIDED, no change: at 1280 px the Session pill is 19.5 px tall and "Your numbers" 37.5 px. The Session pill is a status readout, not a control, so it is meant to be smaller. Rejected: matching the heights.
 - Item 5 DECIDED, no change: the gold outline on the sound button is its pressed state. Its `aria-pressed` changes with mute (js/main.js:757), and the "⋯" button is a menu, not a toggle, so it has no state to show.
 - Next: set 720. Five new items from fresh screenshots, queued next cycle.
+
+## Seven-hundred-and-twentieth set (2026-12-08): visible fixes from screenshots at 390 and 320 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 390 by 844, keno: the decorative bulbs on the board's top edge are cut off at the left and right sides. Check: a measurement shows whether they are clipped by the board's overflow; if clipped, they are kept inside the board or the clipping is recorded as intended. Route: keno.
+  2. At 390 by 844, roulette: a faint panel edge shows below the Spin row. Check: the bet panel's bottom is measured against 844 px; if the edge sits below the fold, it is recorded and hidden or moved. Route: roulette.
+  3. At 390 by 844, dice: the bottom action row (½, 2×, Clear, Roll) is crowded. Check: the gaps between the buttons are measured; at least 8 px between each pair, or the crowding is recorded as intended. Route: dice.
+  4. At 320 by 568, the lobby top bar: the "Session" pill is absent. Check: its display rule is read; if it is hidden on purpose at 320 px, that is recorded; if it is missing by mistake, it is shown. Route: lobby.
+  5. At 390 by 844, keno: the top bulbs overlap the first row of tiles. Check: the bulbs' bottoms are measured against the first tile row's tops; any overlap is removed or recorded as intended. Route: keno.
+- Next: item 1 of set 720 (keno bulbs clipped at 390).
