@@ -4,6 +4,7 @@
 //   2. play: millions of packs from a seeded generator, the return measured against the exact figure. A tier passes when the
 //      measured return is within 4.5 standard errors of the exact one (a seeded run is repeatable, so this never flakes).
 // Usage: node tools/simulate-packrip.mjs [packsPerTier]      default 4,000,000 per tier; exits 1 on any failure.
+import { chanceTotalAtLeast, medianTotal } from '../js/games/packrip-math.js';
 import { TIERS, RARITIES, SLOTS, WEIGHT_TOTAL, TARGET_RETURN, weightsOk, returnMillionths, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from '../js/games/packrip-math.js';
 
 const N = Number(process.argv[2]) || 4_000_000;
@@ -43,6 +44,27 @@ for (const tier of TIERS) {
     for (const r of has) seen[r]++;
   }
   const mean = sum / N;
+  // the Paytable's "at least the stake" and "at least 5 times" chances, exact against played
+  const back = { stake: 0, five: 0 };
+  {
+    const r2 = rng(0x51ed270b ^ tier.stake);
+    for (let i = 0; i < N; i++) { const x = packTotal(drawPack(tier, r2)); if (x >= 100) back.stake++; if (x >= 500) back.five++; }
+  }
+  {
+    // the median: the exact one must split the played packs about in half
+    const r3 = rng(0x7f4a7c15 ^ tier.stake), med = medianTotal(tier);
+    let below = 0;
+    for (let i = 0; i < N; i++) if (packTotal(drawPack(tier, r3)) <= med) below++;
+    const okM = below / N >= 0.5 - 0.005;
+    if (!okM) fail++;
+    console.log(`  median pack x${(med / 100).toFixed(2)}: ${(below / N * 100).toFixed(1)}% of played packs at or below it  ${okM ? 'ok' : 'FAIL'}`);
+  }
+  for (const [k, at] of [['stake', 100], ['five', 500]]) {
+    const exactP = chanceTotalAtLeast(tier, at), seenP = back[k] / N, seP = Math.sqrt(exactP * (1 - exactP) / N);
+    const okP = Math.abs(seenP - exactP) <= 4.5 * seP + 1e-12;
+    if (!okP) fail++;
+    console.log(`  chance of at least ${at / 100}x the stake: exact ${(exactP * 100).toFixed(3)}%  played ${(seenP * 100).toFixed(3)}%  ${okP ? 'ok' : 'FAIL'}`);
+  }
   const se = Math.sqrt((sumSq / N - mean * mean) / N);
   const z = (mean - exact) / se;
   const roundedMean = paid / (N * tier.stake);
