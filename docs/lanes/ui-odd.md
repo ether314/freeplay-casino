@@ -1566,3 +1566,16 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/landscape-check.cjs --ids slots,gem3d`. Check: no sideways scroll and no dialog Close out of reach. Record the result.
 
 - Next: item 1 of set 837.
+
+## Set 837 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `tap-size.cjs --width 320 --ids slots`: 8 pointer targets, 0 under 44 px.
+- Item 3 FAIL (finding, parked): `landscape-check.cjs --ids slots,gem3d` exit 1. Sideways 0 and Close out of reach 0, but SPIN ends below the viewport at 844 by 390 (slots 911 px, gem3d 976 px) and at 667 by 375 (slots 921, gem3d 973). Not a recorded limit: the table games' BELOW rows are the only accepted ones.
+- Blocked (kind 2, Tried): sticky dock for the slots and gem3d HUD in landscape (`.game.slots .hud { position: sticky; bottom: 0 }` inside the 430 px landscape query). Evidence: SPIN still at 911 px on 844 by 390 because the HUD is the last child of `.game`, so sticky has no room to pin. Reverted, no CSS shipped. Second attempt: see set 838.
+
+## Queue for set 838 (start item 1 next)
+1. Vision: measure the stack above the slots SPIN at 844 by 390 (reel frame, machine header, the `.game-head` and any `.hud` margins) with `getBoundingClientRect` on each block, and record the heights. Check: the numbers are recorded; no CSS change in this item.
+2. Vision: in the 430 px landscape query, shrink the reel frame height for `.game.slots` and gem3d (the smallest change that brings SPIN up to 390 px). Check: `landscape-check.cjs --ids slots,gem3d` exit 0, and the portrait layout unchanged in `audit.cjs --ids slots,gem3d --widths 390` (exit 0).
+3. Vision: ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` once items 1 and 2 pass.
+
+- Next: item 1 of set 838.
