@@ -1355,3 +1355,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 818.
+
+## Set 818 (2026-12-08)
+- Item 1 PASS, barely: the first tile starts at 891 px in a 900 px viewport at 1280 px.
+- Item 2 FAILED, recorded as a finding: the first tile row ends at 1216 px, so at 1280 by 900 the game tiles sit mostly below the fold. The hero (to 364 px), the YOUR PROGRESS panel (to about 680 px, set 798) and the filter and search bars (to 875 px) come first. This is a layout decision for the lobby, not a few-pixel fix. Not changed in this set.
+
+## Queue for set 819 (start item 1 next)
+1. Measure the vertical stack on the lobby at 1280 by 900: each block's top and bottom (hero, progress panel, filters, search, first tile row). Record the list in these notes. No change.
+2. Options, each measured without shipping: (a) the progress panel to the right of the hero (a 3-column hero row), (b) the progress panel collapsed to its eyebrow and level line, (c) the filter and search bars moved above the hero. For each, record the first tile row's bottom at 1280 by 900. Choose one only if it brings the first row's bottom to 900 or less; otherwise record the decision that the lobby keeps its stack.
+3. A change, if chosen, ships with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` and the odd-route audit at 1280 (`audit.cjs centre --ids <odd routes>`, exit 0).
+
+- Next: item 1 of set 819.
