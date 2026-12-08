@@ -586,3 +586,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 748.
+
+## Set 748 (2026-12-08)
+- Item 1 PASS: the hero heading (H1) to paragraph gap is 12 px at 320 px and at 1280 px (difference 0, limit 4).
+- Item 2 PASS: Tab reaches `.btn-spin` on slots; it matches `:focus-visible` and has a 3 px solid outline of rgb(248, 223, 156) against the background rgb(18, 10, 56), a ratio of 14.23 (limit 3).
+
+## Queue for set 749 (start item 1 next)
+1. Vision: the lobby filter buttons at 390 px: each has a tap target of at least 44 px tall (`getBoundingClientRect`). Check: all pass; record the smallest height.
+2. Vision: the lobby tile count at 1280 px is a multiple of the column count it shows (no lone tile on the last row; the audit's `widow` kind covers it, so record the read).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 749.
