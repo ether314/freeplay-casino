@@ -419,7 +419,7 @@ export function mount(root, ctx) {
       totalEl,
       message,
       h('div', { class: 'pr-actions' }, mainBtn, allBtn, binderBtn),
-      h('p', { class: 'hint', text: `Five cards a pack, rarest last. Each card pays a multiple of your stake; the pack pays their sum. A 102% return on every pack; the odds are in the Paytable.` }),
+      h('p', { class: 'hint', text: `Five cards a pack, rarest last. Each card pays a multiple of your stake; the pack pays their sum. A 102% return on every pack; the odds are in the Paytable. Space rips and flips.` }),
     ),
   );
 
