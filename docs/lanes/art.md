@@ -12037,7 +12037,17 @@ Queue 648 (2026-12-08; written when queue 647 closed):
 2. Vision: if q98 or q95 is ADOPT (42 dB or better and within 2,048 bytes of 19,006), the copy is replaced in assets/machine and shipped with its own commit and smoke test; if NO, the notes say why. Check: either a commit that changes the copy, or the notes record NO for both.
 3. Vision: the next THIN name after spin-gem-boost-304-q100 gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
 
-Start: queue 648 item 1.
+Done (2026-12-08, queue 648):
+1. Done. spin-gem-boost-304-q100.webp, default candidates at 1920x1080@1.5 (master spin-gem-boost.png, cut at 304x163): lossless 52.9 dB PASS 47,140 bytes (NO, 28,134 bytes over); q98 41.1 dB PASS 16,940 bytes (NO, under 42); q95 40.9 dB UNDER 13,110 bytes (NO). The current q100 copy (19,006 bytes, 41.2 dB, NEAR) stays. Decision: no candidate meets both rules (42 dB, and within 2,048 bytes), so the copy is kept as it is; the NEAR flag stays in the table.
+2. Done: the verdicts are the NO branch of item 2; the copy is unchanged; git status clean.
+3. Carried to queue 649 item 3.
+
+Queue 649 (2026-12-08; written when queue 648 closed):
+1. Vision: the next THIN name after spin-gem-boost-304-q100 (the sixth entry of the summary's THIN line) gets its second in-band reading, with the css/scene.css rule named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the NEAR copies table in art.md lists spin-gem-boost-304-q100 with its three candidate verdicts (queue 648), so no session retries them. Check: the table row names the three verdicts.
+3. Vision: the lane notes record the run's date for the plaque reading (queue 646 item 3, carried). Check: the Gem Rush plaque section names the last run's date.
+
+Start: queue 649 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
