@@ -43681,3 +43681,23 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   490. Vision: the `.jump-floor` link at 390 has a tap target at least 44 px tall. Check: bounding box height at least 44 px at 390.
   491. Vision: the Paytable dialog's Close button at 390 has a tap target at least 44 px tall. Check: bounding box height at least 44 px after opening a Paytable at 390.
 - Start: queue item 490 (jump link tap target at 390).
+
+## Set 918 (queue items 490 to 501; 490 to 501 measured; queue refilled)
+
+- Item 490 (jump link tap target at least 44 px tall at 390): 188 by 46 px. Passes.
+- Item 491 (Paytable Close tap target at least 44 px tall at 390): Slots, 95 by 46 px. Passes. Dice has no Paytable trigger, so it is not checked there.
+- Item 492 (no-match Clear button tap target at least 44 px tall at 390): 138 by 46 px. Passes.
+- Item 493 (filter pills at least 44 px tall at 390): five pills, minimum 44 px. Passes.
+- Item 494 (jump link is one text line at 320): one text line, 46 px. Passes. (A first probe counted lines from the height and was not reliable; the count uses Range client rects.)
+- Item 495 (tile images carry width and height attributes): withdrawn. The tiles have no `img` or canvas; the art is drawn in 283 `.art-slot` elements, all with a size. The check did not apply.
+- Item 496 (every top-bar control has an accessible name at 390): 0 unnamed. Passes.
+- Item 497 (tile title at least 14 px at 390): 17 px. Passes.
+- Item 498 (tile blurb at least 12 px at 390): 14 px. Passes.
+- Item 499 (search field at least 16 px at 390, so iOS does not zoom on focus): 16 px. Passes.
+- Item 500 (top bar stays at the top after scrolling to 1000 px at 390): top 0. Passes.
+- Item 501 (no-match message at least 14 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  502. Vision: the phone-only `.jump-floor` link is hidden at 1024 (display none). Check: computed `display` at 1024 is `none`.
+  503. Vision: the no-match message is announced to screen readers (`role="status"` or `aria-live`) after a search with no results at 390. Check: attribute present on `.no-match` after a search for "zzqqxx".
+  504. Vision: the section head count matches the visible tile count after a search for "dice" at 390. Check: count text equals the number of tiles not hidden.
+- Start: queue item 502 (jump link hidden at 1024).
