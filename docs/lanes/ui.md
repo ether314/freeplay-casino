@@ -44937,3 +44937,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   824. Vision: the lobby title "Welcome to the House" is an h1 or h2 at 390. Check: the lobby's hero title element is present and its text is "Welcome to the House".
   825. Vision: no route in a sample of five (dice, slots, blackjack, roulette, gem3d) has a visible heading box smaller than 20 px tall, except where the heading is visually hidden on purpose (1 × 1 px). Check: at 390, each sample's `h1` is either 1 × 1 px (hidden by design) or at least 20 px tall.
 - Start: queue item 823.
+
+## Set 1026 (items 823 to 825 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 823 (dice h1 reads "Dice Roll"): "Dice Roll". Passes.
+- Item 824 (lobby hero title is a heading reading "Welcome to the House"): an h1, "Welcome to the House". Passes.
+- Item 825 (headings on five sampled routes are either hidden on purpose at 1 × 1 px or at least 20 px tall): dice 136 × 29; slots 1 × 1 (hidden, by design); blackjack 144 × 29; roulette 277 × 29; gem3d 1 × 1 (hidden, by design). Passes.
+- Queue (open; three items):
+  826. Vision: the roulette route's title is at least 20 px tall at 390 (visible, not hidden). Check: the roulette h1 at 390 is at least 20 px tall (measured 29 px in set 1025's probe).
+  827. Vision: the blackjack route's title is at least 20 px tall at 390 (visible). Check: the blackjack h1 at 390 is at least 20 px tall (measured 29 px).
+  828. Vision: the lobby hero title is at least 28 px font size at 390 (visible hero). Check: computed font size of the lobby h1 at 390 is at least 28 px (measured 30 px in set 1002).
+- Start: queue item 826.
