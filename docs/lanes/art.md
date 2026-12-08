@@ -11448,4 +11448,12 @@ Queue 594 (2026-12-08; open; written when queue 593 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): the lobby devices sweep with a report (`REPORT=... VIEWS=devices ROUTES=lobby`): 149 readings, MIN_DB 41.3, none under 41 dB. `docs/lanes/art-copies.md` is regenerated with this report added (the table now covers the desktop and tablet sizes).
 
-Start: queue 594 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` adds a row per view for each copy read at more than one view (`at <route> <view>`), each with its own lowest reading and flag. Check: `art-copies.md` now has 263 per-view rows across the 120 copies; a copy read at two views shows both.
+3 RESULT (2026-12-08, DONE): `docs/lanes/art-copies.md` is the record of every copy's reading, so a lossy re-encode is judged against it, not against memory. The table is regenerated from the REPORT files; a copy's line changes only when a new report reads it.
+
+Queue 595 (2026-12-08; open; written when queue 594 closed):
+1. `tools/assets/lossless-audit.py --report <devices report>`: every lossless copy over 100 KB shows its lowest reading. Check: the 27 copies each show a reading (or are listed as not drawn in the report), and the output exits 0.
+2. Copies within 1 dB of the bar: `copies-list.py` marks any copy whose lowest reading is under 42 dB as NEAR THE BAR, so the next re-encode starts from the closest ones. Check: the flag appears in `art-copies.md` for the copies under 42 dB, and the copies named in the notes (portrait backdrop 41.4, spin-gem-384-q95 41.2) carry it.
+3. Vision: name the next art-lane target from the table (the lowest copy not yet settled in the notes) and record it here. Check: the target and its reading are written in this section.
+
+Start: queue 595 item 1.
