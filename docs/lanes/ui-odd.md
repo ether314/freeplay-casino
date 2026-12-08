@@ -11,6 +11,8 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
+- Tried (2026-12-08, sets 1021 and 1024): the full `landscape-check.cjs --viewports 667x375` run reports `blackjack` and `blackjackboost` with Deal bottom 647 px (viewport 375) in the runs at sets 1021 and 1024, but not at 1023. Run alone (`--ids blackjack,blackjackboost`), on the current tree and on the commit before `64ec2d5c`, both show 0 rows below the viewport. So a fresh load fits; the full run reads it differently, probably from route order in the check. Evidence: the isolated runs and the full-run rows in the set 1021, 1023 and 1024 results. Unblocks: a sequence test (the set 1025 item 1). Decision: no change to blackjack's layout. The check's sequencing is shared tooling (`tools/ui/landscape-check.cjs`), which this lane may change, but it stays unchanged until the sequence test says what it is.
+
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
 - Routes: this session runs only the odd-numbered routes (142 of 283). The other session runs the even ones.
@@ -3653,12 +3655,17 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 PASS: `title-check.cjs` exit 0: 313 game routes, 0 mismatches.
 
 ## Vision (from set 1023)
-2. Explain the two-row drift in the 667 by 375 landscape count (107 earlier, 105 now). Diffed: the two routes are `blackjack` and `blackjackboost`, Deal bottom 647 px (viewport 375) in the earlier run, now above the fold. Ruled out: the bet-dock sticky rule in `64ec2d5c` (it covers crash, keno, mines, sicbo and pickthree only, not blackjack); the logo width split (`f1d67ffd`, `5614401e`, `ebc0b471`, which touches the slots boost logo only). Not settled: a 270 px shift is too large for either. Bisect (run on 2026-12-08 after the restart): `landscape-check.cjs --viewports 667x375 --ids blackjack,blackjackboost` exits 0 with 0 rows below the viewport, on the commit before `64ec2d5c` (scratch worktree) and on the current tree. Both give the same result, so no layout change moved blackjack. Conclusion: the set 1021 reading (647 px) is a measurement flake, not a regression; the set 1023 full run agrees with the isolated runs. Under the flakes rule, a recurrence on two full runs goes under Blocked; this one has not recurred.
+2. Explain the two-row drift in the 667 by 375 landscape count (107 earlier, 105 now). Diffed: the two routes are `blackjack` and `blackjackboost`, Deal bottom 647 px (viewport 375) in the earlier run, now above the fold. Ruled out: the bet-dock sticky rule in `64ec2d5c` (it covers crash, keno, mines, sicbo and pickthree only, not blackjack); the logo width split (`f1d67ffd`, `5614401e`, `ebc0b471`, which touches the slots boost logo only). Not settled: a 270 px shift is too large for either. Bisect (run on 2026-12-08 after the restart): `landscape-check.cjs --viewports 667x375 --ids blackjack,blackjackboost` exits 0 with 0 rows below the viewport, on the commit before `64ec2d5c` (scratch worktree) and on the current tree. Both give the same result, so no layout change moved blackjack. Conclusion: the set 1021 reading (647 px) is a measurement flake, not a regression; the set 1023 full run agrees with the isolated runs. It recurred in the set 1024 full run, so it is now under Blocked.
 
-## Queue for set 1024 (three items, each with its check; start item 1 next)
+## Set 1024 result (2026-12-08)
+- Item 1 DONE, recorded as a recurrence: full `landscape-check.cjs --viewports 667x375` exit 1 (sideways 0, Close out of reach 0, 106 main actions below the viewport). The blackjack rows came back (Deal bottom 647 px). Parked under Blocked with the evidence.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 779 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 1025 (three items, each with its check; start item 1 next)
 Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
-1. `node tools/ui/landscape-check.cjs --viewports 667x375` (background or foreground, whichever fits): the full run, to see whether blackjack's two rows recur. Check: the blackjack rows are either absent or recorded as a recurrence.
-2. `node tools/ui/dialog-widows.cjs`. Check: exit 0 (skip if nothing under `js/ui.js`, `css/` or game files changed since set 1020).
-3. `node tools/ui/name-check.cjs`. Check: exit 0 (skip if nothing under `js/games/` or `index.html` changed since set 1019).
+1. Blocked item (blackjack sequence): `node tools/ui/landscape-check.cjs --viewports 667x375 --ids baccarat,blackjack,blackjackboost`, then the same ids in reverse order. Check: blackjack's Deal bottom is the same in both orders, which says whether the route before it matters.
+2. `node tools/ui/picture-gap.cjs --min 10` (last swept at set 1016; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1018; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
 
-- Next: item 1 of set 1024 (drift check).
+- Next: item 1 of set 1025 (blackjack sequence test).
