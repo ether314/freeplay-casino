@@ -65,6 +65,13 @@ def bands_of(name):
                     if cond not in found:
                         found.append(cond)
             i += 1
+    # queue 623 item 3: the lobby's CENTRE_BANDS in js/lobby.js name a copy by density range ([min, max, 'crown-288'])
+    lobby = os.path.join(ROOT, "js", "lobby.js")
+    if os.path.exists(lobby):
+        stem = name[:-5] if name.endswith(".webp") else name
+        for lo, hi, file in re.findall(r"\[\s*([\d.]+),\s*([\d.]+),\s*'([^']+)'\s*\]", open(lobby, encoding="utf-8").read()):
+            if file == stem:
+                found.append(f"lobby density {lo} to {hi} (js/lobby.js CENTRE_BANDS)")
     return found
 
 # queue 617 item 4 (art lane, 2026-12-08): times come from git, not the checkout. A fresh clone gives every file the same
@@ -198,7 +205,8 @@ def main():
     # queue 619 item 2: the NEAR copies are named in the summary, not only counted
     near_names = sorted(n for n in best if TARGET <= best[n][0] < TARGET + 1)
     if near_names:
-        summary += f"\n\nNEAR THE BAR (under 42 dB): {', '.join(near_names)}."
+        # queue 622 item 2: each NEAR copy is named with the view that gives its lowest reading
+        summary += "\n\nNEAR THE BAR (under 42 dB), lowest view of each: " + "; ".join(f"{n} at {(re.search(r'[a-z0-9]+ \d+x\d+@[\d.]+', best[n][1]) or re.search(r'.*', '')).group(0)}" for n in near_names) + "."
     if changed:
         summary += f"\n\nCopies whose files changed since the reference: {', '.join(changed)}."
     if served:

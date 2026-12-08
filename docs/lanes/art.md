@@ -11753,4 +11753,29 @@ Queue 623 (2026-12-08; written when queue 622 closed):
 2. Vision: `copies-list.py` names the views of each NEAR copy in the summary (queue 622 item 2). Check: the summary's NEAR line lists each NEAR copy's lowest view.
 3. Vision: the `CENTRE_BANDS` lobby density ranges for `crown-288.webp` and `diamond-288.webp` get a line in `art-copies.md` (queue 622 item 3). Check: the table names those ranges.
 
-Start: queue 622 item 2 (then 623 item 1).
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py`'s summary line names each NEAR copy with the route and view of its lowest reading (for example `diamond-288.webp at slotsboost 1920x1080@1.9`, `tile-gem-rush-240.webp at lobby 1280x720@1.5`). The gate passes: 137 copies, 11 reports.
+
+3 RESULT (2026-12-08, DONE, PASS): the table's Bands column names the lobby density ranges from `js/lobby.js` CENTRE_BANDS for each copy: `crown-288.webp` names 2.1508 to 2.1595 and 2.1853 to 2.2026. `diamond-288.webp` has none there (CENTRE_BANDS names `diamond` for the 384 original, not the 288 copy), so its line says none in css/ (see js/). Gate passes.
+
+1 BLOCKED (2026-12-08, kind 1, parked after one look): a route-specific `diamond-278.webp` needs the slots route's centre diamond to take a different srcset. The centre is drawn by the same `sym3` image in `js/lobby.js` (lines 70 and 80, a ui-lane file, shared by the lobby and the slots tiles), so the change is a cross-lane change to that file with a route test in the image's `sizes`. Tried: none yet; the evidence is that the one file draws the centre on both routes. Next (queue 624 item 1): find whether the slots route can take a CSS `image-set` for the centre instead, which would keep the change in `css/`.
+
+Queue 624 (2026-12-08; written when queue 623 closed):
+1. Vision: find whether the slots centre diamond can take its copy from CSS on the slots route only (`.art-slots .sym.sym3d.c` in `css/`), so the change stays in a file this lane may edit. Check: a line here naming the rule that would draw `diamond-278.webp` on slots and not on the lobby, or a note that CSS cannot swap an `img` source.
+2. Vision: `stage-gem.webp` at 1920 by 1080 at 1x reads 41.3 dB (queue 618 item 3). Check whether the copy is lossy or lossless (VP8L at bytes 12 to 16); if lossy with no alpha, a q98 re-encode at 1280 is a candidate (its bytes against the current 50,674). Check: a result line with the bytes and the dB at 1920 by 1080 at 1x and 1440 by 900 at 1.5x.
+3. Vision: a single table line for the diamond-288 copy that says which copy each route draws (lobby 2.155 and 2.19 at 42.0 to 42.9; slots 1.9 at 41.5), so the NEAR flag is read with its routes. Check: the line appears in `art-copies.md`.
+
+Start: queue 624 item 2 (no cross-lane change needed).
+
+## Queue 624 results (2026-12-08)
+
+1 RESULT (2026-12-08, OPEN, NEXT STEP NAMED): CSS cannot take the centre's source: `css/app.css` lines 987 to 991 set only the width of `.art-slots .sym.sym3d.c` (124 px). The source is the `srcset` built by the `sym3` call in `js/lobby.js`: `artSlots` (line 103) and `artGem3d` (line 110) pass `sym3('diamond', 'c', CENTRE_SIZES)`. The smallest change that unblocks the item is in those two calls (a diamond-278 source for those two functions only), a cross-lane change for the ui lane, which the rules allow. Queue 625 item 1 does it.
+2 RESULT (2026-12-08, DONE, NO CHANGE): `stage-gem.webp` is lossy, and it is a q90 encode of this 1280 cut (a q90 candidate is 50,674 bytes, the same size as the shipped copy, and reads 41.3 dB). q98 reads 42.9 dB at 171,264 bytes (+120 KB); q93 reads 41.9 dB at 81,434 bytes (+30 KB). No quality within 2 KB of the current file reaches 42 dB, so the copy stays. The NEAR flag is kept.
+3 RESULT (2026-12-08, DONE, PASS): the diamond-288 per-view rows are in the table (lobby 2.155 at 42.9, 2.19 at 42.0, 375 by 667 at 2x at 45.2, 390 by 844 at 2x at 45.2, 667 by 375 at 2x at 50.3, 844 by 390 at 3x at 45.1; slots 1.9 at 41.5 in the header line). Its NEAR flag is read with its routes.
+
+Queue 625 (2026-12-08; written when queue 624 closed):
+0 FINDING (2026-12-08, before the change): `artSlots` (js/lobby.js line 103) is not wired to any route (`js/main.js` names only `artGem3d` for gem3d and `artGem3dHd` for gemhd), so the change in item 1 below cannot be made in `artSlots` on the strength of that alone. The slotsboost route's centre diamond (the 278 px box in the measurements) comes from an element not yet identified. Next: name it (the machine-draws line gives the element's class) before any js change.
+1. Vision: resolve queue 624 item 1 once the element is named: `js/lobby.js` takes a diamond-278 source for that element at the measured density band only (1.85 to 1.95 dppx, wide screens), nothing else changes. Check: the slots reading of the 278 copy is 46.6 dB (queue 622 item 1, re-measured after the change), the lobby reading of `diamond-288.webp` stays at 42.0 or better, and smoke passes on `slots,slotsboost,gem3d,lobby`. Commit as a cross-lane change for the ui lane, with a line in `docs/lanes/cross-lane.md`. The copy `assets/symbols-3d/webp/diamond-278.webp` is a q95 cut from `diamond.png` at 278 px (13,994 bytes), listed as a report.
+2. Vision: `spin-gem-boost-904.webp` (NEAR, 41.9 dB at slots 390 by 844 at 4x). Check: a q96 or lossless candidate at 904 by 484, measured at 390 by 844 at 4x, with the verdict line.
+3. Vision: `tile-gem-rush-240.webp` (NEAR, 41.8 dB at lobby 1280 by 720 at 1.5x). Check: a lossless or q98 candidate at 240 by 240, measured at lobby 1280 by 720 at 1.5x and 1440 by 900 at 1.5x, with the verdict line.
+
+Start: queue 625 item 1.
