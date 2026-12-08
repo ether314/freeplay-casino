@@ -1036,3 +1036,36 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 789.
+
+## Set 789 (2026-12-08)
+- Item 1 PASS: a keyboard-focused lobby filter shows a solid 2 px white outline (`rgb(255, 255, 255)`) with focus-visible.
+- Item 2 PASS with a note: the Tab order from the lobby's first control is the search field (`INPUT`), then the tiles in lobby order (Gem Rush, Gem Rush 3D, Vault Rush, Blackjack, Blackjack Boost, Dice Climb, Dice Climb Boost, Sum to Ten, Sum to Ten Boost, Dice Race, Dice Race Boost). The filters sit before the search field in the DOM, so a Tab through them comes first. The order is sensible; nothing changed.
+
+## Queue for set 790 (start item 1 next)
+1. Vision: the lobby search field (`.game-search`) at 390 px has a placeholder that names a search target, and its height is at least 44 px. Record both.
+2. Vision: the search field's clear control (if present) has an accessible name. Record its name or that it does not exist.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 790.
+
+## Set 790 (2026-12-08)
+- Item 1 PASS: the lobby search field at 390 px has the placeholder "Search 280 games" and is 46 px tall (limit 44).
+- Item 2 PASS by absence: no clear button sits beside the search field, so there is no clear control to name.
+
+## Queue for set 791 (start item 1 next)
+1. Vision: typing a search term in the lobby field narrows the tiles to matches (type "Gem" and count the visible `.tile` elements; the count is less than 280 and every visible tile's title contains "gem"). Record the count.
+2. Vision: a search with no match shows an empty-state message (type "zzzz" and read the lobby text). Record the message, or that none appears.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 791.
+
+## Set 791 (2026-12-08)
+- Item 1 PASS: typing "Gem" narrows the lobby to 12 tiles, every one of which contains "gem".
+- Item 2 PASS: typing "zzzz" shows 0 tiles and the message "No games match “zzzz”."
+
+## Queue for set 792 (start item 1 next)
+1. Vision: the "No games match" message at 320 px fits its box without clipping (scrollWidth at most clientWidth on its element). Record the result.
+2. Vision: the search text `Gem` typed at 390 px keeps the filter row visible (the filters remain below the search field and above the tiles). Record the vertical order of the search, filters and first tile.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 792.
