@@ -1640,3 +1640,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: judge the lobby at 390 by 844 (scratch screenshot): hero, progress card and tile grid. Check: one concrete change or a recorded decision in the notes, with the screenshot path.
 
 - Next: item 1 of set 843.
+
+## Set 843 (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: clean on 564 screens at 390 and 1280 px.
+- Item 2 PASS: `fold-check.cjs` exit 0: 276 action buttons measured, 0 below the fold; 100 stages measured, 0 gaps outside the 8 to 24 px band.
+- Item 3 (judgement, no change): the lobby at 390 by 844 (scratch screenshot set843-lobby-390.png in the scratchpad). The hero, daily-token card, "Jump to the games" and progress card stack cleanly. One observation for the art lane, not changed here: a decorative coin sits across the hero's dotted frame at the top right (about 265 to 315 px by 145 to 200 px). It touches no text. Decision: keep.
+
+## Queue for set 844 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390 --ids lobby`. Check: exit 0; every tap target 44 px or more, and "Jump to the games" and the "Your numbers" button are named in the output.
+2. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids lobby` (foreground, timeout 580 s). Check: exit 0.
+3. Vision: measure the hero coin's box against the hero text box at 390 (getBoundingClientRect; scratch probe, deleted after). Check: the coin and the text boxes do not overlap; record the numbers.
+
+- Next: item 1 of set 844.
