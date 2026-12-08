@@ -44364,3 +44364,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   689. Vision: the lobby's tile press cue (the `:active` transform) is 1 px or more of travel at 390 under normal motion. Check: `transform` during press is not `none` at 390 (the set 880 family).
   690. Vision: the lobby loads without any failed network request for its own assets at 390 (no 404). Check: no response with status 404 or higher during a fresh load.
 - Start: queue item 688 (chip count equals tiles).
+
+## Set 978 (items 688 to 690 measured; queue refilled)
+
+- Item 688 (the All games count equals the tile count after a reload): 295 and 295. Passes. Standing guard: it passes at every set since the chips were added.
+- Item 689 (the tile press changes the transform under normal motion at 390): `matrix(0.985, 0, 0, 0.985, 0, -1)` during the press. Passes.
+- Item 690 (no failed request on a fresh load at 390): 0 responses with status 400 or above. Passes.
+- Queue (open; three items):
+  691. Vision: the lobby's largest image asset (the hero's 3D coin or the first tile art) loads in under 2 s on a fresh load at 390 (no stalled art). Check: the hero card is visible and the first `div.art` has children within 2 s of the load event.
+  692. Vision: the lobby uses no `console.warn` on load at 390. Check: zero `warning` console messages during a fresh load.
+  693. Vision: the lobby's page title updates on a game route and returns to "Freeplay" on the lobby (the title does not stick on the last game). Check: after `#/dice` the title names Dice, and after `#/` it reads "Freeplay".
+- Start: queue item 691 (hero and first art within 2 s).
