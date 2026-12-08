@@ -41621,3 +41621,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. At 390 by 844, the Achievements screen (#/achievements or its link from the progress card): the back link and the title share a centre line within 3 px, as on game screens. Check: measured; if not, align it. Route: achievements (confirm the id with `audit.cjs list` first).
 5. At 390 by 844, the "Your numbers" screen: the Close button is above the fold and inside 16 px gutters. Check: measured. Route: the "Your numbers" dialog opened from any game.
 - Next: set 737 item 1 (the lobby ENTER pills at 320).
+
+## Set 737 items 1 and 2 closed (2026-12-08): PASS, no change
+- Item 1 PASS: the lobby audit at 320 px is clean (exit 0), and no tile's title box overlaps its ENTER pill (280 tiles, 0 overlaps).
+- Item 2 PASS: at 320 px the hero is 16 to 304 px wide, and both the title (H1) and the eyebrow lie inside it.
+- Next: set 737 item 3 (the "Today's pick" line at 390 px).
