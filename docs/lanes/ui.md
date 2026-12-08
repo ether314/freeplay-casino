@@ -43873,3 +43873,93 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   553. Vision: the lobby's images and SVG art elements do not cause layout shift after load: `document.body` height is the same 1 s and 3 s after load at 390 (no late reflow). Check: height difference of at most 2 px.
   554. Vision: the lobby's first paint shows the hero card within 1500 ms on a fresh load at 390 (DOMContentLoaded and first hero element). Check: `.hero-card` is in the DOM and visible 1500 ms after navigation starts.
 - Start: queue item 552 (document title on fresh load).
+
+## Set 934 (queue items 552 to 554 measured; queue refilled)
+
+- Item 552 (the title is "Freeplay" on a fresh load): "Freeplay" at DOMContentLoaded and after load. Passes.
+- Item 553 (no late reflow after load at 390): body height 91613 px at 1.2 s and at 3.2 s, difference 0. Passes.
+- Item 554 (the hero card is visible within 1500 ms of a fresh load at 390): visible after 318 ms. Passes.
+- Queue (open; three items):
+  555. Vision: the lobby's game-search placeholder fits on one line at 320 ("Search 285 games (press /)"). Check: the input's text does not wrap or clip (its placeholder width is at most the input's content width at 320).
+  556. Vision: the lobby's Play buttons (`.tile-play`) are not the only way to open a game: the whole tile is a link (`a.tile`) with a name, so a tile is one tab stop. Check: each `a.tile` has a non-empty accessible name at 390 (sampled count of 283 with names).
+  557. Vision: pressing "/" focuses the search field (the placeholder promises it, "press /"). Check: after a keydown of "/" with focus on the body, `document.activeElement` is the search input at 390.
+- Start: queue item 555 (placeholder fits at 320).
+
+## Set 935 (queue items 555 to 557 measured; queue refilled)
+
+- Item 555 (the search placeholder fits on one line at 320): the placeholder at 320 reads "Search 287 games" (the shorter form at narrow widths; the "(press /)" hint is not in it at 320). Its text is 145 px in a 222 px content box. Passes. The queued wording was from a wider width; the check is fit, not the exact words.
+- Item 556 (every tile is a named link): 287 `a.tile`, 287 with a name. Passes. (The queued count of 283 is stale; the games lane keeps adding games.)
+- Item 557 ("/" focuses the search field): with focus on the body, "/" puts focus on `input.game-search`. Passes.
+- Queue (open; three items):
+  558. Vision: pressing "/" while the search field already has focus types a "/" into it (no focus jump, no swallowed key). Check: after "/" with the field focused, its value ends with "/" at 390.
+  559. Vision: pressing Escape in a dialog does not also clear the search field underneath. Check: open "Your numbers", press Escape, and the field value is unchanged (set "dice" first).
+  560. Vision: the lobby's tile count in the "Your numbers" dialog is not required; the dialog's first heading names the dialog at 390. Check: the dialog has an `aria-labelledby` that resolves to a non-empty heading.
+- Start: queue item 558 ("/" typed in the field).
+
+## Set 936 (queue items 558 to 560 measured; queue refilled)
+
+- Item 558 ("/" with the search field focused types a "/"): the value is "/" and the field keeps focus. Passes.
+- Item 559 (Escape in "Your numbers" leaves the search text alone): the field still reads "dice". Passes.
+- Item 560 (the "Your numbers" dialog has an accessible name): the check looked for `aria-labelledby` and found none, but the dialog has `aria-label="Your numbers"`, which is a valid accessible name. The check was stricter than the requirement. Passes, with the check corrected to "has a non-empty accessible name".
+- Queue (open; three items):
+  561. Vision: the Paytable dialog of Slots has an accessible name at 390 (`aria-label` or `aria-labelledby` non-empty). Check: the open dialog's name is non-empty.
+  562. Vision: the "Your numbers" dialog's top edge is on screen below the sticky top bar at 390 (not hidden under it). Check: dialog `top` is at least the top bar's bottom edge.
+  563. Vision: each tile's "ENTER" cue (`.tile-play`) is `aria-hidden`, so a screen reader reads the game name once. Check: every `.tile-play` has `aria-hidden="true"`, at 390.
+- Start: queue item 561 (Slots Paytable name).
+
+## Set 937 (queue items 561 to 563 measured; a finding at 562; queue refilled)
+
+- Item 561 (the Slots Paytable has an accessible name at 390): "Gem Rush paytable" (`aria-label`). Passes.
+- Item 562 (the "Your numbers" dialog is clear of the top bar at 390): the dialog's top is at 42 px, under the bar's bottom at 117 px. The dialog is a modal drawn above the bar, so this alone is not a fault. The check then found a real problem: the Close button's top is at 1304 px, below the fold, so a phone user opens the dialog and sees no Close control. It is reachable by scrolling inside the dialog body (the dialog body scrolls, item 521) and by Escape (item 485). The criterion is failed as written and the gap is recorded as item 564, a change.
+- Item 563 (every ENTER cue is hidden from screen readers): 287 of 287 `.tile-play` are `aria-hidden`. Passes.
+- Queue (open; three items):
+  564. Change: the "Your numbers" dialog's Close button stays on screen at 390 (a sticky footer, or a Close in the dialog header), so the player can close it without scrolling to the bottom. Files: the dialog's CSS in css/app.css (and js/ui.js only if the markup needs a footer). Check: at 390 the Close button's bounding box lies inside the viewport when the dialog opens, and `elementFromPoint` at its centre is the button.
+  565. Vision: the Paytable dialog (Slots) has its Close button on screen at 390 on open, under the same rule as item 564. Check: as 564, on the Slots Paytable.
+  566. Vision: the dialog's scroll position resets to the top when the dialog reopens at 390. Check: scroll the body down, close, reopen: `scrollTop` is 0.
+- Start: queue item 564 (Close on screen in "Your numbers").
+
+## Set 938 (items 564 and 565 withdrawn by design; items 566 to 568 measured; queue refilled)
+
+- Item 564 (the "Your numbers" Close stays on screen at 390): withdrawn. The Close row is static by design: the rule at css/app.css line 1267 (`.modal .modal-actions { position: static }`, UI-W38-1, from the forty-third set) makes every dialog's action row follow its text, so the reader sees the whole text at rest. An earlier sticky row covered the last lines of text, which is why it was changed. The decision stands: the Close sits under the text, and two other ways out stay available, Escape (item 485) and a tap on the backdrop (item 567). A header Close would add a second control for the same action; rejected.
+- Item 565 (the Slots Paytable Close on screen at 390): withdrawn for the same reason (one rule covers every dialog).
+- Item 566 (the dialog reopens at the top): `scrollTop` is 0 after scrolling to 500 px, closing and reopening. Passes.
+- Item 567 (a tap on the backdrop closes "Your numbers"): the dialog is gone after a tap at (20, 800). Passes.
+- Item 568 (no sideways overflow inside the dialog at 320): `scrollWidth` 284 equals `clientWidth` 284. Passes.
+- Queue (open; three items):
+  569. Vision: the backdrop of an open dialog blocks taps on the page underneath (no tap reaches a tile through the backdrop at 390). Check: `elementFromPoint` at a tile's centre with the dialog open is inside the backdrop.
+  570. Vision: the dialog's heading ("Your numbers") is one line at 320 (`text-wrap: balance`, set 2026 family). Check: the h2 is at most two lines at 320; record the count.
+  571. Vision: opening a second dialog from inside the first (for example a Paytable from "Your numbers") stacks it above the first, and closing the second leaves the first open. Check: the first dialog is still in the DOM and its focus returns to the control in the first dialog.
+- Start: queue item 569 (backdrop blocks taps).
+
+## Set 939 (items 569 to 571 measured; queue refilled)
+
+- Item 569 (the open dialog's backdrop takes taps over the page): at a visible tile's centre (195, 285) at 390, the element is the tile before the dialog opens and the backdrop after. Passes. (Two earlier probes picked a tile off screen or scrolled the page away, and were not used.)
+- Item 570 (the "Your numbers" heading is one line at 320): one line. Passes.
+- Item 571 (a Paytable opened from inside "Your numbers" stacks above it and returns focus): withdrawn. "Your numbers" has no Paytable link, so no nested dialog path exists. The Paytable is opened from a game screen only.
+- Queue (open; three items):
+  572. Vision: the "Your numbers" stat values use tabular figures (`font-variant-numeric: tabular-nums`), so the digits align in a column at 390. Check: computed `font-variant-numeric` on each stat value includes `tabular-nums`.
+  573. Vision: when "Your numbers" opens, focus lands inside the dialog on its first control, not on the page behind it (keyboard users start in the dialog). Check: `document.activeElement` is inside `[role="dialog"]` right after opening at 390.
+  574. Vision: the phone's `.jump-floor` link is visible to screen readers (no `aria-hidden` on it or an ancestor) at 390. Check: `closest('[aria-hidden="true"]')` is null for the jump link.
+- Start: queue item 572 (tabular figures in the stat values).
+
+## Set 940 (items 572 to 574 measured; 572 a change; queue refilled)
+
+- Item 572 (the "Your numbers" figures use tabular digits): none of the 12 value cells did (the first probe looked for the wrong elements, `dd` and `strong`; the values are `td` in a table). Change: `font-variant-numeric: tabular-nums` on `.numbers td` (css/app.css line 518, UI-S938-1). Now 12 of 12. Changelog entry added. The lobby audit at 390 is clean (exit 0).
+- Item 573 (focus lands inside "Your numbers" on open): `document.activeElement` is inside the dialog (its first control, the Save button of the progress row). Passes.
+- Item 574 (the jump link is visible to screen readers): not under `aria-hidden`. Passes.
+- Queue (open; three items):
+  575. Vision: the "Your numbers" figures are right-aligned in both columns at 390 (`text-align: right` on `.numbers td`, present). Check: each value cell's `text-align` is `right`.
+  576. Vision: the balance figure is shown with two decimals in every place it appears on the lobby (the "₿100.00" format). Check: the top-bar balance pill text matches `₿\d+\.\d{2}`.
+  577. Vision: the lobby's top-bar balance pill is labelled for screen readers (name includes "balance" or the amount). Check: the element's accessible name is non-empty and contains "₿" or "balance" at 390.
+- Start: queue item 575 (value alignment in Your numbers).
+
+## Set 941 (items 575 to 577 measured; queue refilled)
+
+- Item 575 (every "Your numbers" value cell is right-aligned at 390): 12 of 12. Passes.
+- Item 576 (the balance figures show two decimals): "₿100.00" and "Session ₿0.00". Passes.
+- Item 577 (the balance pill has an accessible name): withdrawn. The balance is static text in a span, not a control; a screen reader reads it in place, so a separate name would only repeat it. The criterion for a name applies to controls.
+- Queue (open; three items):
+  578. Vision: the "Your numbers" dialog's table rows have a bottom rule (`.numbers tr`) that stays inside the dialog's width at 320 (no rule runs past the dialog edge). Check: each `tr`'s box lies inside the dialog's box at 320.
+  579. Vision: the dialog's table does not wrap a value onto two lines at 320 (every value cell is one line). Check: each value cell's text is one line at 320.
+  580. Vision: the lobby's balance pill has a readable size at 390 (at least 12 px). Check: computed `font-size` of the balance text at 390, at least 12 px.
+- Start: queue item 578 (table rules inside the dialog at 320).
