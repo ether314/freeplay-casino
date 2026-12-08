@@ -43145,3 +43145,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   322. Count-agnostic check: the search placeholder count equals the All games count at 390 (both current). Check: placeholder number equals the filter label number.
   323. Count-agnostic check: the filtered tile count equals the Table games label number at 1280. Check: after clicking Table games, tile count equals its label number.
 - Start: queue item 319 (lobby visual at 1920).
+
+## Set 879 (queue items 319 to 323)
+
+- Item 319 (lobby at 1920, visual): clean; hero, progress card, filters and first row read well. Passes.
+- Item 320 (lobby at 768, visual): finding. The top bar wraps at 768: "Your numbers" drops to a second row under the brand, leaving the row unbalanced. The audits do not flag it (no sideways scroll, no tap-size failure). Queued as item 324 (a real fix in css/app.css, ui-owned).
+- Item 321 (filter row at 320, visual): the wrapped "Player-favored · 128" pill reads as one control (two lines inside one pill). Passes.
+- Item 322 (placeholder count equals the All games count at 390): 282 and 282. Passes.
+- Item 323 (filtered tile count equals the Table games label at 1280): 116 and 116. Passes.
+- Queue (item 324 is the first):
+  324. Top bar at 768: keep "Your numbers" on the brand's row (its top within 4 px of the brand's top). Fix in css/app.css: a width rule for the topbar's wrap band (about 561 to 900 px) so the action group stays beside the brand, or shrink the session pill's gap; the 44 px tap height stays. Check: `Your numbers` top within 4 px of the brand top at 768 and at 900; the audit lobby 768 and 390 exit 0.
+  325. Top bar at 1024: the same alignment check (the bar fits one row). Check: `Your numbers` top within 4 px of the brand top at 1024.
+  326. Top bar at 390: the wrap is intended (the second row holds "Your numbers"); record the phone layout as the decision. Check: the phone layout is unchanged by the 324 fix (`Your numbers` top at 390 unchanged from the set 879 value).
+  327. Lobby visual at 900 (the tablet band boundary): screenshot read, no visible defect. Check: screenshot read.
+  328. Lobby visual at 1366 by 768 (the search-below-fold limit): screenshot read; record the limit in words. Check: screenshot read.
+- Start: queue item 324 (top bar at 768).
