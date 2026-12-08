@@ -44853,3 +44853,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   803. Vision: that route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on the chosen route is 1.
   804. Vision: that route has no sideways scroll at 320 px. Check: at 320 px on the chosen route, scrollWidth ≤ innerWidth.
 - Start: queue item 802.
+
+## Set 1019 (items 802 to 804 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 802 ("← Lobby" at least 44 px on #/gem3d): 68 × 44 px. Passes.
+- Item 803 (one h1 on #/gem3d): 1. Passes.
+- Item 804 (no sideways scroll at 320 px on #/gem3d): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/gem3d:
+  805. Vision: the gem3d main action button is at least 44 px tall at 390. Check: the largest action button (not "Your numbers" or "Lobby") on #/gem3d is at least 44 px tall.
+  806. Vision: the gem3d "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/gem3d is at least 44 px tall.
+  807. Vision: the gem3d title is at least 20 px at 390. Check: the h1 font size on #/gem3d at 390 is at least 20 px.
+- Start: queue item 805.
