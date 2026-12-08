@@ -12724,3 +12724,15 @@ Start: queue 706 item 1.
 3. Vision: a lossless 176 cut of the diamond, tested at 1440 by 900 at 1.5x only after item 1 shows the 192 copy is the one drawn there. Adopt only if that view reads 42 or higher and no other view it is picked at drops below its baseline. Check: the readings in these notes; revert and delete the file on a fail.
 
 Start: queue 707 item 1.
+
+1 RESULT (2026-12-08, DONE): the copy the browser picks, by view: 1280 by 800 at 2x, box 206 px: `diamond-220` (41.2 NEAR); 1440 by 900 at 1.5x and 1600 by 900 at 1.5x, box 176 px: `diamond-192` (41.2 NEAR both).
+2 RESULT (2026-12-08, DONE): the 1600 by 900 at 1.5x view is measured alone: `diamond-192` at 176 px, 41.2 dB. The four-view run in queue 706 dropped its line, so views that matter are measured singly.
+3 RESULT (2026-12-08, DONE; ADOPTED, cross-lane, commit 1ee9f6100, logged in `docs/lanes/cross-lane.md`): a lossless 176 cut, `assets/symbols-3d/webp/diamond-176.webp` (13,288 bytes, from `diamond.png`), with `176w` in the diamond reel's srcset in `js/games/slots.js`. 1440 by 900 at 1.5x: 71.0 dB (was 41.2). 1600 by 900 at 1.5x: 71.0 dB (was 41.2). The 1366 by 768 and 1280 by 800 views at 1.5x draw no diamond. The 176 file is smaller than the 192 copy it replaces at these boxes; the byte total is in the cross-lane log.
+
+## Queue 708 (2026-12-08; written when queue 707 closed)
+
+1. Vision: the 1280 by 800 at 2x NEAR (41.2, box 206, drawn from `diamond-220`). The 206 candidate of queue 704 failed at 1280 by 800 at 1.9x (box 195) because the browser then picked the 206 cut for 195 px. Add both a 195 and a 206 cut in the srcset, measured singly at 1280 by 800 at 1.9x (must stay at or above its baseline, 43.4) and at 1280 by 800 at 2x (must read 42 or higher). Revert and delete both files on a fail. Check: both readings in these notes.
+2. Vision: the reel layout guard after the diamond srcset changes this cycle: `node tools/ui/audit.cjs --ids slots --widths 390,1280` in the foreground, three-minute limit. Check: exit 0, or each finding named here with its cause.
+3. Vision: the diamond reel's 220 copy at 1366 by 768 at 2x (41.2 NEAR, box 206 px, queue 702 item 2) is the same NEAR box as item 1's 206 view; once item 1 settles, record whether the same pair covers it. Check: one line in these notes.
+
+Start: queue 708 item 1.
