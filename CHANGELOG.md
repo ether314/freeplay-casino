@@ -46,6 +46,10 @@
 
 - Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
 
+## UI lane: the games come first on a short desktop window
+
+On a desktop window up to 820 px tall (for example 1280 by 800 or 1366 by 768), the progress card now sits below the game tiles, as it already did on a short landscape phone. The first tile moved from 929 px down to 590 px at 1280 by 800. Portrait phones and taller windows keep the card above the games.
+
 ## UI lane: the Crash bet stays on screen on a short phone
 
 - On a phone up to 700 px tall the Crash graph is shorter, so the Bet button sits above the fold at 320 by 640 (it was 42 px below it). The multiplier stays large and readable, and phones taller than 700 px are unchanged. On the smallest phone, 320 by 568, Bet is still below the fold.
