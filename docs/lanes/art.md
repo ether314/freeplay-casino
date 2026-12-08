@@ -12426,3 +12426,17 @@ Start: queue 680 item 1.
 3. Vision: queue 679 item 1's crown-154 is closed as drawn at one box (queue 680 item 3); the next THIN name in the table (after `crown-154.webp` leaves the line, if it does) gets its second real reading. Check: the THIN line's next name shows a second reading at a different box.
 
 Start: queue 681 item 1.
+
+## Queue 681 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, NO CHANGE). `stage-gem-portrait.webp` at its 887 by 1365 box (320 by 568 at 2x): lossless 1,156,772 bytes at 51.3 dB (+1,073,884 over the current file); q98 222,922 bytes at 42.9 dB (+140,034). Both pass the dB and fail the budget, so the copy stays (NEAR, 41.4 dB).
+2 RESULT (2026-12-08, DONE, measurement): `logo-gem-rush-320.webp` and `logo-gem-rush-boost-320.webp` are not drawn at 360 by 640 at 1.25x (slots and slotsboost; the sweep prints no line for either). Their one reading stays the 320 by 568 at 2x row (43.1 and 42.5 dB). Nothing to add.
+3 RESULT (2026-12-08, DONE, gate ok): the next THIN name after crown-154 was `spin-gem-boost-384.webp`. A second real reading, at its phone box: 376 by 82 device px at 390 by 844 at 1.25x (slotsboost), 41.9 dB NEAR. Report `q681-boost384.txt`, listed and dated. The row shows two readings; its lowest is still 40.7 dB UNDER (574 by 86 at 540 by 640 at 1.3x). The copy stays (queue 678 item 2: lossless holds at both boxes but is over budget; lossy under). The table: 196 copies from 35 reports, gate exits 0, 16 NEAR and 5 UNDER.
+
+## Queue 682 (2026-12-08; written when queue 681 closed)
+
+1. Vision: the NEAR list (16 copies in the summary line) gets one line in these notes each: the copy, its lowest reading and box, and the bytes its nearest passing candidate would add (from the queue results above, or "untested"). No measurement. Check: 16 lines in these notes.
+2. Vision: `spin-gem-384.webp` gets its second real reading at its phone box (423 by 82 at 390 by 844 at 1.25x, slots): `ROUTES=slots VIEWS=390x844@1.25 REPORT=docs/lanes/reports/q682-spin384.txt node tools/playtest/machine-draws.cjs`, then list it in art-reports.txt and art-report-dates.txt, regenerate and run the gate. Check: the row shows two readings at different boxes and the gate exits 0.
+3. Vision: `spin-gem-boost-384.webp` (UNDER 40.7 at 574 by 86) has one candidate not yet tried: a q99 lossy cut at 574 by 86 (between q98 at 38.8 for the sister copy and lossless at 67.7). Test with `alt-copy-test.py spin-gem-boost-384.webp spin-gem-boost.png slotsboost 540x640@1.3 --size 574x86 --quality 99`. Adopt only at 42 dB or better and 2,048 bytes or less over the current file. Check: the verdict line in these notes.
+
+Start: queue 682 item 1.
