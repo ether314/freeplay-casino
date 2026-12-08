@@ -40831,3 +40831,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision sssssssss (new): at 1280 by 800 with a 100 percent root, the slots Paytable's `h2` and the first paragraph after it are not overlapping (check: no overlap, both measured).
   3. Vision ttttttttt (new): at 1280 by 800 with a 100 percent root, the search field's typed text is readable: the input's `color` differs from its `background-color` (check: the two colours are different, with the typed text set).
 - Next: item 1 of set 676 (first tile name inside its tile at 390).
+
+
+## Six-hundred-and-seventy-sixth set (2026-12-08): closes set 676; queues set 677 (the dice Paytable's heading against its body at 1280, the lobby's tile count per row at 1280, the balance text after a sound toggle at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 676 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root the first tile's name spans x 35 to 230 inside the tile's x 16 to 374 (Vision rrrrrrrrr). Item 2 PASS: at 1280 by 800 the slots Paytable's `h2` and first paragraph do not overlap (both measured) (Vision sssssssss). Item 3 PASS: the search field's text colour (`rgb(255, 250, 242)`) differs from its translucent background (`rgba(255, 255, 255, 0.06)`) at 1280 by 800; the contrast of that pair is checked by the contrast audit on the lobby, not here (Vision ttttttttt). Probe: the scratchpad file set676.cjs.
+- Queue for set 677, three items, each measured with the result recorded (start item 1 next):
+  1. Vision uuuuuuuuu (new): at 1280 by 800 with a 100 percent root, the dice Paytable's `h2` and first paragraph do not overlap (check: no overlap, both measured; dice has no Paytable, so this item is measured on the first route that has one, `slots`, and the dice gap is recorded).
+  2. Vision vvvvvvvvv (new): at 1280 by 800 with a 100 percent root, the lobby shows 3 tiles in its first row (check: the first row's tile count is 3).
+  3. Vision wwwwwwwww (new): at 390 by 844 with a 100 percent root, after a sound toggle the `.pill .bal-num` text is unchanged (check: the text before equals the text after).
+- Next: item 1 of set 677 (Paytable heading against body at 1280, recorded on slots).
