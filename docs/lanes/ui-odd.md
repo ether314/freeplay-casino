@@ -631,3 +631,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Commit messages: end with the Claude-Session line only. Do not add a Co-Authored-By line.
 
 - Next: item 1 of set 752.
+
+## Set 752 (2026-12-08)
+- Item 1 DONE and shipped (5827fc2f): `.tile-blurb` line-height 1.4 to 1.5 at `css/app.css:224`. `audit.cjs --widths 320,390` on the odd routes is clean; `ship.cjs --smoke slots,gem3d,dice` passed on the merged tree (the first push moved main and retried once); CHANGELOG entry added.
+- Item 2 done as part of item 1 (the smoke test and the ship were the same command).
+
+## Queue for set 753 (start item 1 next)
+1. Measure the in-game `.hint` and `.muted` paragraph line-heights on slots and gem3d at 390 by 844 (`getComputedStyle`, ratio = line-height over font-size). Record them. Limit: 1.5.
+2. If either is below 1.5 and its rule is in a UI-owned file (`css/app.css`, `css/scene.css`, `css/play.css`), raise it to 1.5 and run `audit.cjs --widths 320,390 --ids <odd routes>` (exit 0). If the rule is in a games-lane file, record it under Blocked with the file name.
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` when a change is made; notes-only otherwise.
+
+- Next: item 1 of set 753.
