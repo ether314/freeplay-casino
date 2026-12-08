@@ -11784,7 +11784,19 @@ Queue 626 (2026-12-08; written when queue 625 closed):
 1 RESULT (2026-12-08, DONE, NO CHANGE): lossless cuts of `tile-gem-rush.png` at 240 by 240 under four filters, at lobby 1280 by 720 and 1440 by 900 at 1.5x: LANCZOS 40,054 bytes at 41.8 dB (the current file); BICUBIC 37,086 bytes at 40.0 dB; HAMMING 37,072 bytes at 37.2 dB; BOX 38,348 bytes at 35.4 dB. LANCZOS stays the best of the four, so the filter is not the limit at 240. The copy stays at 41.8 dB, NEAR THE BAR.
 2 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py --filter LANCZOS|BICUBIC|HAMMING|BOX` sets the resample; the header line names a non-default filter. `--quality lossless` tests the lossless cut alone (the earlier `--quality 99` runs were lossy and fail the alpha rule; they are not the filter result).
 
-Start: queue 626 item 3.
+3 RESULT (2026-12-08, DONE): the NEAR copies and the candidate tests already run on each (so none is retested without a reason):
+
+| Copy (NEAR, 2026-12-08) | Tests already run | Outcome |
+|---|---|---|
+| `diamond-288.webp` (41.5 dB, slots 1.9x) | q619 item 6 (q98 40.8, q95 40.5 at 1.9x); q620 item 1 (lossless 41.7); q622 item 1 (278 re-cut: slots 46.6 dB, lobby 39.9 to 41.7) | kept: the lobby reads 42.0 to 42.9 with the 288 copy |
+| `spin-gem-boost-408-q95.webp` (41.0 dB, 2.1x) | q615 item 4 (lossless, q98, q95 at 1.9 and 2.05); q616 item 1 (unsharp: 40.4 to 41.2); q617 item 1 (q96 24,344 B, q97 25,472 B); q618 item 4 (440 q95 26,296 B at 41.5 dB) | kept: no candidate within 2 KB at 42 dB |
+| `spin-gem-boost-904.webp` (41.9 dB, slots 390x844@4) | q597 item 1; q625 item 2 (lossless 51.0, q98 43.2 at +59 KB, q95 42.5 at +28 KB) | kept: every passing candidate is over 2 KB |
+| `spin-sheen-boost-48.webp` (41.3 dB, known gap) | q596 item 2 (no PNG master in `assets/machine`, so the reference is the lossy webp itself) | kept: no master to re-cut from |
+| `stage-gem-portrait.webp` (41.4 dB, slots 360x800@4) | q588 item 1 (780 master q98 42.8 dB at 187 KB; 1024 copy q95 43.1 dB at 190 KB; current 83 KB 41.4 dB) | kept: passing candidates are over 2 KB |
+| `stage-gem.webp` (41.3 dB, 1920x1080@1) | q618 item 3; q624 item 2 (the copy is a q90 encode: q90 50,674 B at 41.3; q93 81,434 B at 41.9; q98 171,264 B at 42.9) | kept: no quality within 2 KB reaches 42 dB |
+| `tile-gem-rush-240.webp` (41.8 dB, lobby 1.5x) | q625 item 3 (the current lossless cut, 40,054 B at 41.8; q98 and q95 fail the alpha rule); q626 item 1 (BICUBIC 40.0, HAMMING 37.2, BOX 35.4) | kept: LANCZOS lossless is the best of the four |
+
+Queue 626 is closed. Start: queue 627 item 1.
 
 0a FINDING (2026-12-08, element named): the slotsboost route's centre diamond is a reel symbol, drawn by `spriteImg` in `js/games/slots.js` (line 200 on; the reel `bands` sizes at line 218, and the diamond `srcset` built from `assets/symbols-3d/webp/diamond-288.webp` and its rungs). `slots` and `slotsboost` both take it from the same builder, not from `artGemRush`/`artGemRushBoost` (`gemRushTile` draws the `tile-gem-rush` image), and `artSlots` is not wired to any route. So the element is a games-lane file: `js/games/slots.js`, a cross-lane change for the games lane.
 0b PLAN (2026-12-08): the rung would be a `diamond-278.webp 278w` candidate in the diamond srcset. Its side effect is that every density where the reel asks for 224 to 278 device px would also take the 278 copy, not only 1.85 to 1.95 dppx, so the change needs measuring at each band the diamond is drawn at (slots and slotsboost, desktop and phone), not only at 1.9. That is the next step; until it is measured the copy is not used. Status: BLOCKED (kind 1: the element is in another lane's file and the change has side effects across densities). Tried: named the element; read the sizing clauses (which are long and tuned); no change made.
