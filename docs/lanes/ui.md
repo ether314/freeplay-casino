@@ -43244,3 +43244,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   352. Lobby filter pills at 1920 keep 44 px heights. Check: all five `.filter` heights at least 44 px at 1920.
   353. Lobby search box at 1920 is 44 px or taller. Check: measured height at 1920.
 - Start: queue item 349 (search focus ring at 1366).
+
+## Set 886 (queue items 349 to 353)
+
+- Item 349 (search focus ring at 1366): `:focus-visible`, solid 2 px. Passes.
+- Item 350 (tile focus ring at 1366): `:focus-visible`, solid 3 px. Passes.
+- Item 351 (`audit.cjs keyboard --ids lobby --widths 1920`): KEYBOARD clean, exit 0. Passes.
+- Item 352 (filter pills at 1920, at least 44 px): 44 each. Passes.
+- Item 353 (search at 1920, at least 44 px): 46. Passes.
+- Queue (five new; item 354 is the first):
+  354. Lobby visual at 1024 (the hero and the first tile row) after the last ships: screenshot read, no visible defect. Check: screenshot read.
+  355. Lobby keyboard mode at 2560 (`audit.cjs keyboard --ids lobby --widths 2560`): exit 0. Check: exit 0.
+  356. Lobby layout audit at 2560 (`audit.cjs --ids lobby --widths 2560`): exit 0. Check: exit 0.
+  357. Tile grid at 2560 keeps equal tile widths within 1 px across the first nine tiles. Check: measured widths.
+  358. Lobby filters at 2560 keep one row and 44 px heights. Check: pill heights and row count.
+- Start: queue item 354 (visual at 1024).
