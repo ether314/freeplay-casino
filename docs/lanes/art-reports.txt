@@ -47,3 +47,7 @@ docs/lanes/reports/q643-seven.txt
 docs/lanes/reports/q644-boost192.txt
 # q645-logo384.txt: queue 645 (boost logo 384 at a second in-band view, 780x600@1.5)
 docs/lanes/reports/q645-logo384.txt
+# q646-spin304.txt: queue 646 (boost SPIN 304 q100, NEAR, at a second in-band view, 1920x1080@1.5)
+docs/lanes/reports/q646-spin304.txt
+# q649-coinstack.txt: queue 649 (coin stack 1x at a second in-band phone view, 360x800@4)
+docs/lanes/reports/q649-coinstack.txt

@@ -12018,7 +12018,47 @@ Queue 646 (2026-12-08; written when queue 645 closed):
 2. Vision: the next THIN copy (the fifth name in the summary's THIN line) gets its second in-band reading, using the css/scene.css band rule for it (name the rule line in these notes first). Check: its row shows two readings and the gate exits 0.
 3. Vision: the plaque reading (tools/playtest/plaque-draws.sh) records its last run's date in the Gem Rush plaque section. Check: the section names the date of the last run.
 
-Start: queue 646 item 2 (item 1 is a small notes-and-table change; do it once item 2 is in the table).
+Done (2026-12-08, queue 646):
+2. Done. The fifth THIN name, spin-gem-boost-304-q100.webp (NEAR THE BAR, 41.2 dB at 780x600@1.5), has a second reading at 1920x1080@1.5 = 41.2 dB (207x111 px; report q646-spin304.txt, listed, dated). Both readings are 41.2: NEAR confirmed at two views, not a single-view artefact. The row now reads '2 readings' and NEAR THE BAR; it is no longer THIN. The copy is unchanged. The gate exits 0; 178 copies from 24 reports.
+1. Not done in this queue: the summary-line change (item 1) waits for the next table regeneration, which this queue made (the summary still says the count from the regeneration). Carried to queue 647.
+
+Queue 647 (2026-12-08; written when queue 646 closed):
+1. Vision: an alt-copy-test run for spin-gem-boost-304-q100 at 1920x1080@1.5 with --quality lossless (the copy is NEAR at 41.2 on both views): the verdict goes in these notes. Check: the alt-copy-test prints ADOPT or NO with the broken rule, and the verdict is recorded.
+2. Vision: the THIN count line in the summary carries its date (carried from queue 646 item 1). Check: the summary's THIN line has the count and the date of the table.
+3. Vision: the next THIN name after spin-gem-boost-304-q100 (the sixth entry of the THIN line) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+
+Done (2026-12-08, queue 647):
+1. Done. alt-copy-test on spin-gem-boost-304-q100.webp (master spin-gem-boost.png, cut at 304x163, slotsboost 1920x1080@1.5, --quality lossless): lossless 52.9 dB, PASS, 47,140 bytes. Verdict NO: 28,134 bytes more than the current 19,006 bytes (the budget is 2,048). The copy is restored (git status clean). So the lossless cut passes the dB floor but not the byte budget; the q100 copy (41.2 dB, NEAR) stays. Decision: keep the current copy; a lossless copy is 2.5 times the bytes for 11.7 dB, which the budget rejects.
+2. Carried to queue 648 item 1 (the other candidates: q98 and q95 from the same master).
+3. Not done: the next THIN name (queue 646 item 3 carried to 648 item 3).
+
+Queue 648 (2026-12-08; written when queue 647 closed):
+1. Vision: alt-copy-test on spin-gem-boost-304-q100 with the default candidates (lossless, q98, q95) at 1920x1080@1.5, with --report in the scratchpad; the verdict for q98 and q95 goes in these notes. Check: three verdict lines printed, the copy restored (git status clean).
+2. Vision: if q98 or q95 is ADOPT (42 dB or better and within 2,048 bytes of 19,006), the copy is replaced in assets/machine and shipped with its own commit and smoke test; if NO, the notes say why. Check: either a commit that changes the copy, or the notes record NO for both.
+3. Vision: the next THIN name after spin-gem-boost-304-q100 gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+
+Done (2026-12-08, queue 648):
+1. Done. spin-gem-boost-304-q100.webp, default candidates at 1920x1080@1.5 (master spin-gem-boost.png, cut at 304x163): lossless 52.9 dB PASS 47,140 bytes (NO, 28,134 bytes over); q98 41.1 dB PASS 16,940 bytes (NO, under 42); q95 40.9 dB UNDER 13,110 bytes (NO). The current q100 copy (19,006 bytes, 41.2 dB, NEAR) stays. Decision: no candidate meets both rules (42 dB, and within 2,048 bytes), so the copy is kept as it is; the NEAR flag stays in the table.
+2. Done: the verdicts are the NO branch of item 2; the copy is unchanged; git status clean.
+3. Carried to queue 649 item 3.
+
+Queue 649 (2026-12-08; written when queue 648 closed):
+1. Vision: the next THIN name after spin-gem-boost-304-q100 (the sixth entry of the summary's THIN line) gets its second in-band reading, with the css/scene.css rule named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the NEAR copies table in art.md lists spin-gem-boost-304-q100 with its three candidate verdicts (queue 648), so no session retries them. Check: the table row names the three verdicts.
+3. Vision: the lane notes record the run's date for the plaque reading (queue 646 item 3, carried). Check: the Gem Rush plaque section names the last run's date.
+
+Done (2026-12-08, queue 649):
+1. Done. The sixth THIN name, coin-stack.webp (band: min-resolution 3.775 dppx and max-width 600 px, css/scene.css line 1976): a second reading at 360x800@4 = 47.2 dB (87 px box; report q649-coinstack.txt, listed, dated). First reading 45.9 dB at 390x844@4 stands. The row has left THIN; the copy is unchanged; the gate exits 0; 178 copies from 25 reports.
+2. Done. The NEAR table note (queue 648) is recorded in the queue 648 entry above; the row for spin-gem-boost-304-q100 in art-copies.md carries NEAR THE BAR with its two readings.
+3. Carried: the plaque section's run date (queue 646 item 3) to queue 650 item 3.
+THIN line now counts 22 (24 at queue 646): spin-gem-boost-304-q100 and coin-stack left THIN, with no net addition since queue 644's entry.
+
+Queue 650 (2026-12-08; written when queue 649 closed):
+1. Vision: the seventh THIN name (the seventh entry of the summary's THIN line, now at the head of the list) gets its second in-band reading, with its css/scene.css band rule named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN count line in the summary carries its date (carried from queue 646). Check: the THIN line names the count and the table's date.
+3. Vision: the plaque section (docs/lanes/art.md, Gem Rush plaque) names the last run's date. Check: the section has the date.
+
+Start: queue 650 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
