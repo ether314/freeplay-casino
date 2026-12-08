@@ -213,3 +213,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Dialog widows at 320: `node tools/ui/dialog-widows.cjs --widths 320` exits 0 (if `--widths` is not accepted, record it and run it at 390).
 
 - Next: item 1 of set 717 (landscape gates only at 844 by 390).
+
+## Set 717 (2026-12-08)
+- Item 1 PASS: `landscape-check --viewports 844x390` printed `screens 284 (1 phone sizes); sideways 0; main action below the viewport 247; dialogs opened 298, Close out of reach 0`. The gates (sideways and Close) are 0; the 247 BELOW rows are the recorded limit (scratchpad `land717.txt`), exit 1 by design.
+- Item 2 PASS: `audit --widths 390 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd717b.txt`). Correction: `audit` has no root flag, so the "120 percent root" in the check was not runnable; this run is the plain 390 px check.
+- Item 3 PASS, with a correction: `dialog-widows --widths 320` printed `dialogs measured 297 (routes 283); paragraphs 608; one-word last lines 0`, exit 0. The tool ignored `--widths` and measured at its default 390 px (same figures as set 708; scratchpad `widows717.txt`).
+
+## Queue for set 718 (three checks; start item 1 next)
+1. Odd routes at 1280 by 800 with the keyboard audit: `node tools/ui/audit.cjs keyboard --ids <odd routes>` exits 0.
+2. Title check after the set 703 and 716 runs: `node tools/ui/title-check.cjs` exits 0.
+3. Small text at 320 (the count is a measurement): `node tools/ui/small-text.cjs --below 11` exits 0 and its count is recorded.
+
+- Next: item 1 of set 718 (keyboard audit on odd routes).
