@@ -41480,3 +41480,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 5. Two Dice and its boost (889, 915 px), Pick Three and its boost (862, 886 px), Dragon Tiger and its boost (907, 933 px), Lottery (1040 px): measured as limits in set 727 (the number grids are 44 px tap targets, and the cards are the stage). Recorded again here so the next pass does not re-measure them. No change.
 6. At 360 and 390 px, `fold-check` stays at 1 (Lottery) and 0 folds. Any change above is checked at both widths before it ships.
 - Next: set 729 item 1 (Horses boost).
+
+## Set 729 results (2026-12-08): items 1 and 2 done; 320 px folds from 12 to 10
+- Item 1 DONE (`css/app.css`, UI-set-729-1, at 340 px and below): the Horse Race track's gaps go from 8 to 4 px and its padding from 14 to 12 px. The rule needs `body .hr-track`: horses.css loads after app.css, so a plain selector loses (found on the first try, which did nothing). Horses boost now clears the fold at 320 px (864 to below 844).
+- Item 2 DONE (UI-set-729-2): Repeat Roll's pick grid has 8 px above and below at 340 px and below (14 px inline), and its pick buttons 8 px of padding top and bottom (were 12). Repeat Roll boost: 855 px to below 844. Tap heights stay above 44 px.
+- Items 3 to 6: Sum to Ten boost (865 px), Dice Climb and its boost, and the number-grid and card routes remain as set 729 says. 320 px: 10 folds now (diceclimb, diceclimbboost, dragontiger, dragontigerboost, lottery, pickthree, pickthreeboost, sumtotenboost, twodice, twodiceboost).
+- Audit clean on repeatroll, repeatrollboost, horses and horsesboost at 320 and 390 px. 360 and 390 px are unchanged by these rules (all are scoped to 340 px and below).
+- Next: set 729 item 3 (Sum to Ten boost, 21 px over).
