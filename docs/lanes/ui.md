@@ -41514,3 +41514,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Small text at 390 px: `node tools/ui/small-text.cjs --below 11`, and the names of the classes it reports. Decide per class: raise the size (if it is a visible label) or record it as art or decoration. Measurement only if the classes are already accepted.
 5. Lottery at 360 and 375 px (set 725 limit): re-measure the grid's cell size against the 44 px tap bar; if the cells are still 44 px, the limit stands and is restated; no change.
 - Next: set 731 item 2 (the fold sweep at 390 and 360).
+
+## Set 731 results (2026-12-08): all five items checked, no change needed
+1. Tap bar at 320 px (`tap-size.cjs --width 320` on pickthree, pickthreeboost, twodice, sumtoten, sumtotenboost, diceclimb, diceclimbboost, slots, mines, repeatroll): 149 pointer targets, 0 under 44 px. PASS.
+2. Fold sweep: `fold-check --width 390`: 0 folds across 283 routes. `--width 360`: 1 fold, Lottery (a recorded limit). PASS.
+3. Whole-lobby layout audit (`audit.cjs`, 280 game screens and the lobby): AUDIT clean, exit 0. PASS.
+4. Small text at 390 px (`small-text.cjs --below 11`): 0 text elements under 11 px across 284 routes. PASS.
+5. Lottery at 360 px: the number cells measure 44 px tall (the tap bar), so the limit stands as recorded in set 725. No change.
+- The 320 px folds stay at six (the card-number routes and Dragon Tiger, plus Lottery), recorded in set 730.
+- Next: a new section (set 732) from fresh screenshots at 390 px, queued in the notes at the next ship.
