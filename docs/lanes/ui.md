@@ -42081,3 +42081,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Before: the arcade back links were 36 px tall at 901 to 1100 px wide (11 targets at 1024).
 - DONE (UI-set-793-1): 44 px tall with -4 px vertical margins at 901 to 1100 px wide. Echo, Memory and Reaction at 1024 by 768: 0 targets under 44 px for the six arcade routes checked, and 0 folds. The arcade's layout height is unchanged.
 - Next: Vision item 3 (the slot family's plus and minus buttons at 1024, the desktop zoom band).
+
+## Set 795 done (2026-12-08): Vision items 3 and 4 (slot family at 1024)
+- Item 4 (the Paytable link, 26 px at 901 to 1100 px): padded to 44 px with negative margins (UI-set-795-1). On Slots at 1024 the link no longer appears among the small targets. Folds at 1024 by 768 (slots, Vault Rush, Vault Rush Boost, dice): 0.
+- Item 3 (the plus and minus buttons at 1024, 26 to 35 px): decided, recorded limit. Widening the plus and minus rule past 900 px pushed Vault Rush SPIN to 774 px (set 788). The remaining slot-family targets at 1024 are the bet step buttons (26 to 27 px) and plus and minus (30 to 35 px) in the desktop zoom band; their size comes from that zoom. Not changed.
+- Next: the remaining Vision items of set 792 are 5 (the lobby first row at 320 by 568, a measurement only). Then write five new items.

@@ -1520,3 +1520,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 901px) and (max-width: 1100px) { body .kn-board { grid-template-columns: repeat(8, 44px); } body .kn-cell { width: 44px; height: 44px; } }
 /* UI-set-793-1: at 901 to 1100 px wide the arcade mini-games' back links were 36 px tall, under the 44 px tap bar. They are 44 px tall; negative vertical margins keep the screen's layout height. */
 @media (min-width: 901px) and (max-width: 1100px) { body a.mg-back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -4px; } }
+/* UI-set-795-1: at 901 to 1100 px wide the game text links (the Paytable link on the slot family) were 26 px tall. They are padded to 44 px with negative vertical margins, so the layout keeps its height. */
+@media (min-width: 901px) and (max-width: 1100px) { body .game .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -9px; } }
