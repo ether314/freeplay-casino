@@ -43042,3 +43042,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   292. Filter pill text is one line at 1920 for every pill (the wrap limit is phone-only). Check: `Range` line count is 1 for all five at 1920.
   293. The lobby's header search input keeps its type attribute `search` or `text` with an `inputmode` not needed (no mobile keyboard issue). Check: `input.game-search` type is `search` or `text` at 390.
 - Start: queue item 289 (keyboard audit at 320).
+
+## Set 872 (queue items 289 to 293)
+
+- Item 289 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0. Passes.
+- Item 290 (`audit.cjs --ids lobby --widths 768`): clean, exit 0. Passes.
+- Item 291 (placeholder contrast at 320): #d9cfbf on the card (white 6%), about 11:1 by hand. Passes.
+- Item 292 (filter pills one line at 1920): 1,1,1,1,1. Passes.
+- Item 293 (search input type at 390): `search`. Passes.
+- Queue (five new; item 294 is the first):
+  294. Lobby layout audit at 1024 (`audit.cjs --ids lobby --widths 1024`): exit 0. Check: exit 0.
+  295. Lobby text widows at 768 (`text-widows.cjs --widths 768 --ids lobby`): exit 0. Check: exit 0.
+  296. Lobby keyboard mode at 1024 (`audit.cjs keyboard --ids lobby --widths 1024`): exit 0. Check: exit 0.
+  297. Lobby focus ring on a tile at 1024: the focused tile shows `outline` solid 3 px. Check: computed outline on `a.tile:focus-visible` at 1024.
+  298. Lobby filter focus ring at 1024: solid 2 px white (the set 806-era ring). Check: computed outline on `.filter:focus-visible` at 1024.
+- Start: queue item 294 (layout audit at 1024).
