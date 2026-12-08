@@ -44074,3 +44074,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   609. Vision: the lobby has a `<nav>` or navigation landmark for the top bar, or the top bar is a `header`. Check: a `header` or `[role="banner"]` exists at 390.
   610. Vision: the skip link (if present) targets an element that exists and takes focus. Check: each `a[href^="#"]` skip link's target exists in the DOM at 390.
 - Start: queue item 608 (one main landmark).
+
+## Set 952 (items 608 to 610 measured; a gap at 610 queued as a change; queue refilled)
+
+- Item 608 (one main landmark): 1. Passes.
+- Item 609 (one banner landmark, the top bar): 1 `header` or `[role="banner"]`. Passes.
+- Item 610 (a skip link targets a real element): no skip link exists on the lobby. The phone "Jump to the games" link (`.jump-floor`, phone only, item 502) is the bypass at phone widths. At desktop widths nothing bypasses the hero, so a keyboard user passes the hero's controls to reach the games. Decision: add a visually hidden skip link to the games that shows on focus, at every width; it is item 611, a change.
+- Queue (open; three items):
+  611. Change: the lobby has a skip link, "Skip to the games", as the first focusable element, hidden until focused, targeting the games section (`#games` or the section head). Files: index.html or js/lobby.js (the lobby's own markup), css/app.css (the focus-visible style). Check: the first Tab from the page start focuses the link, Enter moves focus past the hero (the target exists), and the link is visible when focused at 1280.
+  612. Vision: the phone jump link and the desktop skip link do not both show at once (no double control at 390). Check: at 390 after item 611, only one of `.jump-floor` and the skip link is visible when focused.
+  613. Vision: the games section has an id (`#games` or the section head id) so in-page links can target it. Check: `document.getElementById` finds the games section at 390.
+- Start: queue item 611 (skip link to the games).
