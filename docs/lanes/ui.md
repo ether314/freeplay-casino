@@ -43917,3 +43917,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   565. Vision: the Paytable dialog (Slots) has its Close button on screen at 390 on open, under the same rule as item 564. Check: as 564, on the Slots Paytable.
   566. Vision: the dialog's scroll position resets to the top when the dialog reopens at 390. Check: scroll the body down, close, reopen: `scrollTop` is 0.
 - Start: queue item 564 (Close on screen in "Your numbers").
+
+## Set 938 (items 564 and 565 withdrawn by design; items 566 to 568 measured; queue refilled)
+
+- Item 564 (the "Your numbers" Close stays on screen at 390): withdrawn. The Close row is static by design: the rule at css/app.css line 1267 (`.modal .modal-actions { position: static }`, UI-W38-1, from the forty-third set) makes every dialog's action row follow its text, so the reader sees the whole text at rest. An earlier sticky row covered the last lines of text, which is why it was changed. The decision stands: the Close sits under the text, and two other ways out stay available, Escape (item 485) and a tap on the backdrop (item 567). A header Close would add a second control for the same action; rejected.
+- Item 565 (the Slots Paytable Close on screen at 390): withdrawn for the same reason (one rule covers every dialog).
+- Item 566 (the dialog reopens at the top): `scrollTop` is 0 after scrolling to 500 px, closing and reopening. Passes.
+- Item 567 (a tap on the backdrop closes "Your numbers"): the dialog is gone after a tap at (20, 800). Passes.
+- Item 568 (no sideways overflow inside the dialog at 320): `scrollWidth` 284 equals `clientWidth` 284. Passes.
+- Queue (open; three items):
+  569. Vision: the backdrop of an open dialog blocks taps on the page underneath (no tap reaches a tile through the backdrop at 390). Check: `elementFromPoint` at a tile's centre with the dialog open is inside the backdrop.
+  570. Vision: the dialog's heading ("Your numbers") is one line at 320 (`text-wrap: balance`, set 2026 family). Check: the h2 is at most two lines at 320; record the count.
+  571. Vision: opening a second dialog from inside the first (for example a Paytable from "Your numbers") stacks it above the first, and closing the second leaves the first open. Check: the first dialog is still in the DOM and its focus returns to the control in the first dialog.
+- Start: queue item 569 (backdrop blocks taps).
