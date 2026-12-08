@@ -45162,3 +45162,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   862b. Vision: at 390 × 844 the filter row still wraps to a grid (the sideways scroll rule does not apply in portrait). Check: `.filters` is not nowrap at 390 × 844 (flex-wrap is wrap).
   863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
 - Start: queue item 861b.
+
+## Set 1043 (861b found a regression I made in set 1041; fixed; first tile at 323 px)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Found at 568 × 320 (a narrow landscape phone), by measuring 861b: the flex row let the five chips shrink to fit, and each wrapped to 73 px tall (the labels broke onto two lines). Not visible at 667 × 375, where the chips fit at full width.
+- Fix: `.filters > .filter { flex: 0 0 auto }` on the short-landscape rule, so the chips keep their width and the row scrolls sideways. Measured: chips 44 px tall, one line each, row scroll width 740 against 534 visible at 568 × 320.
+- Also measured after the fix: the first tile at 667 × 375 is at 323 px (was 332; the chips are 44 px tall now). `landscape-check.cjs --ids lobby` exit 0 (sideways 0); lobby audit at 320, 390, 1024, 1280 exit 0.
+- Item 861b restated: at 568 × 320 the row scrolls sideways (scroll width 740, client 534) and the last chip is reachable. Passes as restated.
+- Changelog: the entry of set 1041 stands (its wording, a chip row that scrolls, matches the fix).
+- Queue (open; three items):
+  862b. Vision: at 390 × 844 the filter row still wraps (the nowrap rule does not apply in portrait). Check: `.filters` computed flex-wrap is `wrap` at 390 × 844.
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 in set 1041).
+  864. Vision: no filter chip is taller than 44 px at any landscape size on the lobby. Check: every `.filters > .filter` is 44 px or less in height at 667 × 375, 568 × 320 and 844 × 390.
+- Start: queue item 862b.

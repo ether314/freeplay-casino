@@ -1512,6 +1512,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
    visually (still read by screen readers, the lane's usual pattern for headings), 42 px saved. The tile then starts at 323 px. Rejected: shrinking the chips below 44 px. */
 @media (min-width: 561px) and (max-height: 420px) {
   body .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  body .filters > .filter { flex: 0 0 auto; }
   body .section-head > .section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* UI-set-765-1: on a 1280 by 720 window Vault Rush and Vault Rush Boost had their SPIN at 966 to 982 px (the art lane's zoom in css/bonus.css starts at 761 px high, so it did not apply). From 901 px wide and 760 px high or less the stage is zoomed to 0.65: SPIN at 681 px, and its button stays 48 px tall. */
