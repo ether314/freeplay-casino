@@ -41909,3 +41909,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 768 done (2026-12-08): Vision item 5, the Vault Rush zoom bands do not overlap
 - `fold-check --width 1000 --height 780` and `--height 760` on Vault Rush and Vault Rush Boost: 0 folds both. The set 766 band (760 px high or less) and the art lane's band (761 to 920 px high) cannot both apply, because their heights do not overlap. No change.
 - Next Vision item: item 1 (the lobby filter row at 320 px), the first of the list in set 767.
+
+## Set 769 decided (2026-12-08): Vision item 1, the lobby in portrait (filter row and the first tile)
+- The lobby filter row at 320 px: 5 filters in 3 rows (158 px tall), audit clean. The filter row is not the constraint: the whole top of the lobby is.
+- Measured in portrait: at 320 by 568 the hero is 467 px tall and the first game tile starts at 1538 px; at 390 by 844 the hero is 460 px and the first tile starts at 1532 px. A phone player scrolls past the hero (with its claim and featured game) before the first game row.
+- Decision: no change in this set. The hero is the lobby's landing content, and its height was set by earlier sets (hero typography and the coin). Changing it to bring the tiles up would alter the landing page's design, which the owner should judge. Recorded for owner review in the lane notes (not a person-only blocker: the lane's other items continue).
+- Next Vision items: 2 (the Your-numbers header at 390 by 844) and 3 (the landscape tile art after the filter row). Item 4 stays on the list.
