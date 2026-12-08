@@ -1676,3 +1676,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/focus-return.cjs` after set 836's run: re-run on the progress page's "Your numbers" only, if the tool allows; else record that the full run from set 836 still stands. Check: exit 0.
 
 - Next: item 1 of set 846.
+
+## Set 846 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390 --ids progress,arcade,slots,gem3d,dice`: 56 pointer targets, 0 under 44 px.
+- Item 2 PASS: `audit.cjs --widths 390 --ids progress,arcade` exit 0: clean.
+- Item 3 PASS: `focus-return.cjs` re-run on current main, exit 0: 297 dialogs, 0 without focus returned to the opener.
+
+## Queue for set 847 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 1280 --ids slots,gem3d,dice,progress` (foreground, timeout 580 s). Check: exit 0 (layout at desktop width for the odd-route screens).
+2. Vision: scratch screenshot of the slots Paytable at 1280 by 800 (dpr 1, scratchpad, read it). Check: one judgement in the notes with the path, and one concrete change if the reel or paytable columns read poorly.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` (the standing measurement, about one minute). Check: exit 0 again after main's latest changes.
+
+- Next: item 1 of set 847.
