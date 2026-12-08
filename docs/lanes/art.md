@@ -11988,7 +11988,17 @@ Queue 643 (2026-12-08; written when queue 642 closed):
 2. Vision: the THIN count in the summary falls by one per second reading; record the count before and after in these notes. Check: the count line in art-copies.md is 31 after item 1 (it was 32).
 3. Vision: the gate's --check takes about four minutes now, so the lane notes record its runtime. Check: a line in these notes gives the runtime from a timed run.
 
-Start: queue 643 item 1.
+Done (2026-12-08, queue 643):
+1. Done. seven-288.webp read at a second lobby view: 1440x900@2.5 = 51.6 dB at a 230 px box (report q643-seven.txt, listed, dated). Its first reading, 51.2 dB at 412x915@2.625 (242 px), stands. The table row now shows three readings; the copy is unchanged. The gate exits 0.
+2. Recorded, check not met as written. The THIN count in the summary is 24, not 32 (the 32 in queue 642's note was a stale count), so queue 643 item 2's check ('31') has no meaning. The count now is 24 copies read by one report only; the next session takes 24 as the baseline. The summary reads 'Read at two or more views: 140 of 176 copies.'
+3. Measured: copies-list.py with 21 listed reports takes about two minutes; check-copy-table.sh takes about the same. (It is not four minutes.) Recorded here so no session waits on a longer run.
+
+Queue 644 (2026-12-08; written when queue 643 closed):
+1. Vision: the next THIN copy in the summary's THIN line (the third entry, spin-gem-boost-192.webp) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN count falls to 23 after item 1. Check: the summary line says 23 after the regeneration.
+3. Vision: docs/lanes/art-copies.md notes the copy count per listed report (21 reports, 176 copies) at the top of the summary, so the table's scope is visible without this file. Check: the summary's first line names the report count.
+
+Start: queue 644 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
