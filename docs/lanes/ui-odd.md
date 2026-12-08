@@ -1401,3 +1401,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 822.
+
+## Set 822 (2026-12-08)
+- Item 1 PASS: the filter bar's parent is `div.section-head`, so the filters are part of the section head.
+- Item 2 PASS: the filter bar and the search field both start at 138 px at 1280 px (aligned).
+
+## Queue for set 823 (start item 1 next)
+1. Vision: the search row (`.search-row`) at 1280 px is the same width as the tile grid (its right edge within 2 px of the grid's right edge). Record both right edges.
+2. Vision: at 390 px the search row is full width minus the 16 px gutter on each side (left and right within 1 px of 16 px). Record both gutters.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 823.
