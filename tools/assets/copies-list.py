@@ -40,7 +40,14 @@ def main():
     if "--since" in args:
         i = args.index("--since")
         del args[i:i + 2]
+    check = "--check" in args  # queue 610 item 1: regenerate into a temporary folder and compare the sidecar with the committed one
+    args = [a for a in args if a != "--check"]
     out, reports = args[0], args[1:]
+    committed = os.path.splitext(out)[0] + ".json"
+    if check:
+        import tempfile
+        tmp = tempfile.mkdtemp(prefix="copies-check-")
+        out = os.path.join(tmp, os.path.basename(out))
     best = {}
     count = {}
     served_by_route = {}  # queue 608 item 3
@@ -154,6 +161,14 @@ def main():
     with open(os.path.splitext(out)[0] + ".json", "w", encoding="utf-8") as f:
         json.dump(sidecar, f, indent=2)
         f.write("\n")
+    if check:
+        fresh = open(os.path.splitext(out)[0] + ".json", encoding="utf-8").read()
+        old_text = open(committed, encoding="utf-8").read() if os.path.exists(committed) else ""
+        if fresh != old_text:
+            print(f"CHECK FAILED: {os.path.relpath(committed, ROOT)} does not match the regenerated totals")
+            return 1
+        print(f"check ok: {os.path.relpath(committed, ROOT)} matches the regenerated totals")
+        return 0
     print(f"wrote {os.path.normpath(out)}: {len(best)} copies from {len(reports)} reports")
     return 0
 

@@ -11594,4 +11594,6 @@ Queue 610 (2026-12-08; open; written when queue 609 closed):
 2. Vision: the stale readings (the 39.9 dB logo at queue 587, and any other reading made before its file changed) are listed in `art-copies.md` as STALE, with the file's change commit. Check: the logo 512 line is marked STALE.
 3. Vision: the portrait backdrop (41.4 dB, lossy, 83 KB, the largest slots copy) gets a test on the 4x phone box with the `--pooled`-style check if it has a pooled reference. Check: a line in this section with the test's rows, or a note that no pooled reference exists.
 
-Start: queue 610 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `copies-list.py ... --check` regenerates into a temporary folder and compares the sidecar with `docs/lanes/art-copies.json`: `check ok` with exit 0 on the current files; with the copy count edited to 121 in the JSON, `CHECK FAILED` with exit 1. The committed files were restored; only the script changed.
+
+Start: queue 610 item 2.
