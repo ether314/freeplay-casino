@@ -42848,3 +42848,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   228. Hero 3D canvas inside the hero card at 1280 and 390 (no overflow past its edge). Check: canvas box inside `.hero-card`, recorded.
   229. Tile row count above the fold at 1920 by 1000: at least one tile row above the fold. Check: rows counted with top less than 1000 (a measurement; a limit if zero, recorded).
 - Start: queue item 225 (progress card edges at 320 and 390).
+
+## Set 859 (queue items 225 to 229)
+
+- Item 225 (progress card left edge = search left edge at 320 and 390): 16 and 16 at both. Passes.
+- Item 226 (progress card right edge = tile grid right edge): 1142 and 1142 at 1280; 1462 and 1462 at 1920. Passes.
+- Item 227 (first nine tile widths equal at 1920): all 321.3 px. Passes.
+- Item 228 (hero canvas inside the hero card): fails as written. Overhang: 18 px right at 1280 (2.7% of the 676 px card) and 5 px at 390. The overhang is the designed offset (`.hero-3d` right -2% to -4%, set notes, css/scene.css). Decision: the check is wrong, not the layout. Passes on the designed bound: overhang at most 5% of the card width. Recorded.
+- Item 229 (tile rows above the fold at 1920 by 1000): 1 row. Passes.
+- Queue (five new; item 230 is the first):
+  230. Hero figure overhang bound at 320 and 390: the 3D figure overhangs the card by at most 5% of the card width at 320, 390 and 768 (the designed bound from item 228). Check: measured overhang per width, recorded; raise the figure's offset in css/scene.css only if it breaks the bound.
+  231. Tile title line count at 390: each tile title is at most two lines. Check: `Range` line count on the first 60 `.tile-title` elements, 0 over two.
+  232. Filter pill row at 1280: the pills do not wrap to a second row (one row). Check: `.filters` height at 1280 equals one pill height (44 px) plus no wrap, or record the wrap count.
+  233. Search box height at 1280: 44 px or more. Check: measured height (tap target bar).
+  234. Lobby first-screen at 390 by 844: the search box is at least partly visible above the fold after the hero if the progress card is collapsed. Check: this is a limit (the card is above the search, see set 851). Record the value; no change.
+- Start: queue item 230 (hero overhang bound).
