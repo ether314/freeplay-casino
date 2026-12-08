@@ -40932,3 +40932,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision wwwwwwwwww (new): at 1280 by 800 with a 100 percent root, after a click on the "Slots" filter then "All games", the lobby shows 280 tiles (check: the count of `a.tile` is 280).
   3. Vision xxxxxxxxxx (new): at 390 by 844 with a 100 percent root, after a load the `.hero` title (`h1`) is inside the first screen (check: its top is at or above 844 and its bottom above 0).
 - Next: item 1 of set 686 (filters bottom at 320 with a 120 percent root).
+
+
+## Six-hundred-and-eighty-sixth set (2026-12-08): closes set 686; queues set 687 (the filter row's bottom in the document at 320, the lobby's Slots then All games at 390, the hero's title after a load at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 686 results (no css or js change this set): item 1 MEASURED: the `.filters` block's bottom is at y 1615 from the top of the page at 320 by 568 with a 120 percent root, the same in the viewport at scroll 0 (Vision vvvvvvvvvv). Item 2 PASS: after "Slots" then "All games" at 1280 by 800 with a 100 percent root, the lobby shows 280 tiles (Vision wwwwwwwwww). Item 3 PASS: the hero title is at y 202 to 265 on load at 390 by 844 with a 100 percent root, on the first screen (Vision xxxxxxxxxx). Probe: the scratchpad file set686.cjs.
+- Queue for set 687, three items, each measured with the result recorded (start item 1 next):
+  1. Vision yyyyyyyyyy (new): at 1280 by 800 with a 100 percent root, the lobby's `.hero` is recorded from the top of the page (check: a number is written here).
+  2. Vision zzzzzzzzzz (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link is inside the first screen after a load (check: its top is at or above 844).
+  3. Vision aaaaaaaaaaa (new): at 320 by 568 with a 120 percent root, the no-match line's "Clear search" control is at least 44 px tall after a search for "zzzzz" (check: its height is 44 or more).
+- Next: item 1 of set 687 (hero top at 1280).
