@@ -11848,4 +11848,9 @@ Queue 630 (2026-12-08; written when queue 629 closed):
 2. Vision: the 2100 bar is 277 KB lossless and reads 50.8 dB, 9 dB over the bar. The alpha rule says lossy copies with alpha read 33 to 36 dB, so one candidate (q98 cut at 2100 from `spin-gem-bar.png`) is measured to confirm the rule holds for this copy. Check: one verdict line here; adopt only under the verdict rule.
 3. Vision: the plaque copies (`gemrush-plaque*.webp`, no reading) get the route that draws them from the Bands column, and one reading each. Check: a reading or "not drawn at any CSS band" for each.
 
-Start: queue 630 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the SPIN bar widths by window band (`css/scene.css` lines 638 to 649, windows 601 to 760 px wide, by density): one view each on slots and slotsboost at 680 by 400: 1060 at 1.5x 51.0 and 51.5 dB; 1290 at 2x 48.4 and 48.7 dB; 1500 at 2.3x 47.5 and 48.0 dB; 1780 at 2.7x 48.4 and 48.8 dB; 2400 at 3.7x 49.6 and 49.7 dB. All pass (`docs/lanes/reports/q630-bands.txt`, listed). The table is 172 copies from 15 reports.
+  FINDING A: `spin-gem-14578.webp` is a 145 by 78 px copy (its name is the width and height run together), drawn by gem3d at 155 by 83 px (41.8 dB, from `q629-coin40.txt`). It is NEAR and lossy (11,758 bytes). Its name is not a bug, but it does not follow the width suffix rule, so a rename is a later decision.
+  FINDING B: `diamond-192.webp` reads 43.5 dB at slots 680 by 400 at 1.5x (165 px) in this run; its NEAR flag comes from an older listed report, the lowest reading in the table. Not changed.
+2 and 3 open (below).
+
+Queue 630 open: items 2 and 3. Start: queue 630 item 2.
