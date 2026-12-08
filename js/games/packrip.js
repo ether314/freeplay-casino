@@ -63,7 +63,7 @@ export function mount(root, ctx) {
   let pending = null; // { tier, stake, cards, idx, settled }
   const offSpace = onSpace(() => primary());
   const timers = new Set();
-  const wait = (ms) => new Promise((ok) => { const t = setTimeout(() => { timers.delete(t); ok(); }, reducedMotion() ? Math.min(ms, 40) : ms); timers.add(t); });
+  const wait = (ms) => new Promise((ok) => { const t = setTimeout(() => { timers.delete(t); ok(); }, reducedMotion() ? Math.min(ms, 40) : store.turboOn() ? Math.round(ms / 2) : ms); timers.add(t); });
 
   // ---- pieces of the screen ----
   const message = h('div', { class: 'dice-message', text: 'Pick a pack, then tear it open.' });
