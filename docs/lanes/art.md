@@ -11578,6 +11578,11 @@ Queue 608 (2026-12-08; open; written when queue 607 closed):
 
 1 RESULT (2026-12-08, DONE, PASS, decisions recorded; no copy changed): the five largest served at 3x and up (the budget line): `tile-gem-rush.webp` 210 KB lossless, 69.5 dB (queue 586, 590: lossy 35.5 and 35.7 dB, rejected); `roulette-wheel.webp` 187 KB lossless, 73.8 dB (queue 583 item 3); `tile-gem-rush-462.webp` 142 KB lossless, 45.9 dB (queue 604 item 1: lossy 34.6 and 34.7, rejected); `reel-velvet-1024.webp` 102 KB, 42.8 dB (already lossy, quality 90: the 1024 copy is kept at its reading); `roulette-wheel-384.webp` 91 KB lossless, 42.2 dB (queue 582 item 3: the smallest lossless copy that clears 41 dB at the 1.5x to 2.99x boxes).
 2 RESULT (2026-12-08, DONE): person-only item added to `REVIEW.md` (the 4x crest, logo and tile edges on a real phone), starting `Person-only:`, unchecked. It does not block the lane.
-3 (queue 608 item 3, Vision): not started; it is the next item.
+3 RESULT (2026-12-08, DONE, PASS): the summary line now carries a byte budget by route (one file per copy, counted once across the densities the copy is drawn at): lobby 61 copies, 1,944 KB; slots 54 copies, 1,142 KB; slotsboost 15 copies, 326 KB; gem3d 8 copies, 170 KB.
 
-Start: queue 608 item 3.
+Queue 609 (2026-12-08; open; written when queue 608 closed):
+1. The lobby is the largest route (1,944 KB): list its five largest copies with size and lowest reading, and say for each whether a lossy copy has been tested or is a recorded decision. Check: a line per copy here; no copy changes without a test.
+2. The slots route (1,142 KB): the same review for its five largest copies. Check: a line per copy here.
+3. Vision: `copies-list.py` writes the byte budget as a JSON sidecar (`docs/lanes/art-copies.json`) so a later check can compare budgets without parsing the table. Check: the file exists and its per-route totals match the summary line.
+
+Start: queue 609 item 1.
