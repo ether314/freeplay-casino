@@ -46240,3 +46240,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1108. Vision: the blackjack chip row is wholly inside the 390 × 844 viewport. Check: every `.chip` bottom is at most 844 px at 390 × 844 (chips at 546 px top, to be measured).
   1109. Vision: the crash Bet button is reachable at 320 × 568 by scrolling with no sideways scroll. Check: scroll width is 320 on #/crash at 320 × 568 (set 1074 measured 320; re-check).
 - Start: queue item 1107.
+
+## Set 1134 (1107 to 1109 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1107 (roulette no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1108 (blackjack chips wholly inside 390 × 844): lowest chip bottom at 606 px. Passes.
+- Item 1109 (crash no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Queue (open; three items):
+  1110. Vision: the keno cells' text is not clipped at 320 × 568. Check: each `.kn-cell` has scrollWidth at most its clientWidth on #/keno at 320 × 568 (to be measured).
+  1111. Vision: the dice screen's Roll button is wholly inside the 320 × 568 viewport width. Check: the Roll button's right edge is at most 320 px at 320 × 568 (to be measured).
+  1112. Vision: the mines grid cells keep 44 px at 320 × 568. Check: every mines cell is at least 44 × 44 px at 320 × 568 (to be measured; a shortfall is a fix).
+- Start: queue item 1110.
