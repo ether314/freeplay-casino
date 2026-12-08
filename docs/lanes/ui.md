@@ -42023,3 +42023,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 784 done (2026-12-08): Vision item 1 (the tap sweep at 320 px)
 - `tap-size.cjs --width 320` on all routes: 3474 targets checked, 0 under 44 px. The smallest phone width passes.
 - Next: Vision item 2 (Keno and its 1064 px board at 667 wide, `fold-check --width 667 --height 844 --ids keno`).
+
+## Set 785 done (2026-12-08): Vision item 2 (Keno at 667 by 844)
+- `fold-check --width 667 --height 844 --ids keno,kenoboost`: 0 folds. The 1064 px board sits above the main action at this width. No change.
+- Next: Vision item 4 (the landscape lobby filter row at 844 by 390: rows and the search's position).
