@@ -46894,3 +46894,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1264. Vision: the keno board's right edge is inside 568 px at 568 × 320. Check: the rightmost `.kn-cell` edge is at most 568 px at 568 × 320 (to be measured).
   1265. Vision: the mines grid's right edge is inside 568 px at 568 × 320. Check: the rightmost mines cell edge is at most 568 px at 568 × 320 (to be measured).
 - Start: queue item 1263.
+
+## Set 1189 (1263 to 1265 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1263 (slots SPIN right edge inside 568 px at 568 × 320): right edge at 517 px. Passes.
+- Item 1264 (keno board right edge inside 568 px at 568 × 320): rightmost cell edge at 532 px. Passes.
+- Item 1265 (mines grid right edge inside 568 px at 568 × 320): rightmost cell edge at 386 px. Passes.
+- Queue (open; three items):
+  1266. Vision: the crash graph's right edge is inside 568 px at 568 × 320. Check: `.crash-view` right edge is at most 568 px at 568 × 320 (to be measured).
+  1267. Vision: the sicbo bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/sicbo is at most 568 px at 568 × 320 (to be measured).
+  1268. Vision: the pickthree bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/pickthree is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1266.
