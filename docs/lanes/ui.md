@@ -42516,3 +42516,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   117. The lobby's progress rows (features lane) at a played state are a limit; record the 320 measure as pending, no change. Check: the note states the state needed.
   118. Lobby first tile top at 1920 by 1080 (desktop wide): recorded, with the tile count per row at that width (the grid's columns). Check: numbers recorded.
 - Start: queue item 114 (tile hover at 1920).
+
+## Set 835 (2026-12-08): queue items 114 to 118 settled
+- Item 114 (tile hover at 1920 by 1080): lift `matrix(1.015, 0, 0, 1.015, 0, -6)` on hover. Passes.
+- Item 115 (contrast of filter and tile text at 768 by 1024): unselected filters 20.21:1, tile titles 16.03:1 (sampled). The selected filter's background is a gradient, not a colour, so the probe's first reading (1.23:1) used the wrong background and is discarded. By hand: the label rgb(43,23,0) against the gradient's darkest stop rgb(185,132,49) is about 5.2:1; the lighter stops are higher. Passes at 4.5:1 or better.
+- Item 116 (font families): filter labels and tile titles use the Cinzel display face (the lobby's own). The search box uses the system UI font on purpose (a form control reads best in the platform's UI face). Recorded; passes for the labels and titles.
+- Item 117 (progress rows at a played state): LIMIT, recorded. The weekly rows do not render on a fresh visit (set 822 item 52), so this 320 check needs a played state, owned by the features lane.
+- Item 118 (lobby grid at 1920 by 1080): three tiles per row, first tile top 919 px. Measured; no change.
+- Queue (five new, each with its check):
+  119. The lobby's no-match message uses the lobby body face (not a stray system face): computed `font-family` of the message names the body face. Check: the same family as the body text.
+  120. The selected filter's text contrast at 320 by 568 with its gradient (the darkest stop, as set 835 item 115): the same 4.5:1 rule. Check: computed ratio at the darkest stop ≥ 4.5.
+  121. The lobby's tile hover lift does not push a tile under the topbar when scrolled to the top at 1280 (no overlap of the topbar's bottom edge and a tile's top after a hover). Check: bounding boxes at scroll 0.
+  122. The lobby's search box keeps the 44 px tap height at 1920 by 1080 (set 815 range): `tap-size --width 1920 --height 1080 --ids lobby` already reports 0; recorded, and the search's own height recorded.
+  123. The lobby audit at 1024 by 768 (`audit.cjs --ids lobby --widths 1024`) exit 0 after sets 815 and 818. Check: AUDIT clean.
+- Start: queue item 119 (no-match message font).
