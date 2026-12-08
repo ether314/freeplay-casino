@@ -11681,4 +11681,9 @@ Queue 618 (2026-12-08; written when queue 617 closed):
 2. Vision: `spin-gem-boost-904` and `tile-gem-rush-240` (both THIN) get their second readings in a listed report: 904 at 390 by 844 at 3x (43.0 dB, queue 614) and tile-240 at 1440 by 900 at 1.5x (41.8 dB, queue 614). Check: each copy's table line shows two readings, or loses the THIN mark.
 3. Vision: the two `stage-gem` NEAR copies (41.3 and 41.4 dB) get a band check at the density band that draws each in the table's Bands column, the way queue 615 item 3 did for the boost SPIN. Check: a result line here with the dB at each band, and the table's NEAR count.
 
-Start: queue 618 item 1.
+1 RESULT (2026-12-08, DONE, PASS, DECISION): `docs/lanes/reports/q618-boost408.txt` is the queue 615 edge run (1920 by 1080 at 1.9, 2.05 and 2.1 on `slotsboost`), listed in `art-reports.txt` and dated by its file time (1796711219). The list now holds nine reports, not eight: the 408 copy needed a line, and no existing report could carry it without losing readings. Decision recorded here; the queue 614 check that the folder holds exactly eight is superseded. The table has a line for `spin-gem-boost-408-q95.webp`: 41.0 dB at 2.1x, NEAR THE BAR, its bands named. The gate passes: 129 copies, 8 NEAR, 0 UNDER.
+
+Queue 618 open items: 2 and 3 (above). Item 4 (added):
+4. Vision: a 440 by 236 q95 copy of the 408 boost SPIN for the 1.9 to 2.1 span, measured at 1920 by 1080 at 1.9x and 2.05x (`alt-copy-test.py ... --size 440x236 --quality 95`). Adopt only at 42 dB or better at both views and no more than 2 KB bigger than 22,294 bytes; otherwise no-change. Check: a result line here.
+
+Start: queue 618 item 2.

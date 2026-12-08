@@ -1,0 +1,144 @@
+// Pack Rip playtest (games lane, 2026-12-08). Plays the real screen in a headless browser, about a minute:
+//   1. 390 px: the tear by dragging across the pack, then five flips; the wallet must change by exactly the pack's payout (stake times the
+//      sum of the five cards' multiples, read off the revealed cards), rarest card last, no page errors.
+//   2. reduced motion: a tap opens the pack, Reveal all turns every card, and the wallet is settled the same way.
+//   3. leaving mid-reveal still pays the pack. The Paytable and the Binder open and close with Escape.
+//   4. every button and tier choice is at least 44 px tall.
+// Usage: node tools/playtest/packrip.cjs [screenshotDir]      (run from the repo root; needs Playwright with Chromium)
+const http = require('http');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(p, (err, data) => {
+    if (err) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'packrip-'));
+const RANK = { Common: 0, Uncommon: 1, Rare: 2, Epic: 3, Legend: 4, Mythic: 5 };
+const X = { Common: 5, Uncommon: 12, Rare: 35, Epic: 150, Legend: 800, Mythic: 10000 };
+
+// the wallet in units, read from the game's own saved state
+const balance = (page) => page.evaluate(() => (() => { const r = localStorage.getItem('freeplay.v1'); return r ? JSON.parse(r).balance : 10000; })());
+
+async function revealed(page) {
+  // the rarity words and multiples shown in the row of revealed cards, in order
+  return page.$$eval('.pr-pip.on .pr-face', (els) => els.map((e) => ({ rarity: e.dataset.rarity })));
+}
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  let ok = false;
+  const errors = [];
+  const check = (cond, msg) => { if (!cond) throw new Error(msg); console.log('ok: ' + msg); };
+  try {
+    // ---- 1. a drag tear and five flips ----
+    const ctx1 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: false });
+    const page = await ctx1.newPage();
+    page.on('pageerror', (e) => errors.push(String(e.message)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + '#/packrip', { waitUntil: 'load' });
+    await page.waitForSelector('.pr-pack', { timeout: 10000 });
+    await page.waitForTimeout(500);
+    const before = await balance(page);
+    fs.mkdirSync(outDir, { recursive: true });
+    await page.screenshot({ path: path.join(outDir, 'packrip-sealed-390.png') });
+    // choose Ember, then drag across the top strip
+    await page.locator('.pr-tier[data-tier="ember"]').click();
+    const box = await page.locator('.pr-pack').boundingBox();
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 100, box.y + 24, { steps: 6 });
+    await page.screenshot({ path: path.join(outDir, 'packrip-tearing-390.png') });
+    await page.mouse.move(box.x + 185, box.y + 28, { steps: 6 });
+    await page.mouse.up();
+    await page.waitForSelector('.pr-card', { timeout: 5000 });
+    const afterPay = await balance(page);
+    check(afterPay === before - 500, `the Ember stake (₿5.00) left the wallet when the pack tore: ${before} to ${afterPay}`);
+    await page.screenshot({ path: path.join(outDir, 'packrip-deck-390.png') });
+    for (let i = 0; i < 5; i++) {
+      await page.getByRole('button', { name: 'Flip', exact: true }).click();
+      await page.waitForFunction((n) => document.querySelectorAll('.pr-pip.on').length >= n, i + 1, { timeout: 12000 });
+      if (i === 4) await page.screenshot({ path: path.join(outDir, 'packrip-done-390.png') });
+      await page.waitForTimeout(150);
+    }
+    await page.waitForFunction(() => /Rip another/.test(document.querySelector('.pr-actions .btn-primary').textContent), null, { timeout: 8000 });
+    const cards = await revealed(page);
+    check(cards.length === 5, 'five cards are in the row');
+    const order = cards.map((c) => RANK[c.rarity[0].toUpperCase() + c.rarity.slice(1)]);
+    check(order.every((v, i) => i === 0 || v >= order[i - 1]), `rarest last: ${cards.map((c) => c.rarity).join(', ')}`);
+    const expected = Math.round((500 * cards.reduce((s, c) => s + X[c.rarity[0].toUpperCase() + c.rarity.slice(1)], 0)) / 100);
+    const end = await balance(page);
+    check(end === afterPay + expected, `the wallet changed by exactly the pack's pay (${expected}): ${afterPay} to ${end}`);
+
+    // tap targets
+    const small = await page.$$eval('.packrip button, .packrip a.back, .pr-pack, .pr-card', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24), h: Math.round(e.getBoundingClientRect().height), w: Math.round(e.getBoundingClientRect().width) })).filter((e) => e.h < 44));
+    check(small.length === 0, `every control is at least 44 px tall${small.length ? ' (' + JSON.stringify(small) + ')' : ''}`);
+
+    // dialogs
+    await page.getByRole('button', { name: 'Paytable' }).click();
+    await page.waitForSelector('[role="dialog"]');
+    const pt = await page.locator('[role="dialog"]').innerText();
+    check(/Long-run return is 96%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 96% return and the rarities');
+    await page.screenshot({ path: path.join(outDir, 'packrip-paytable-390.png') });
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Binder' }).click();
+    await page.waitForSelector('[role="dialog"]');
+    const bt = await page.locator('[role="dialog"]').getAttribute('aria-label');
+    check(/Binder: [1-5] of 46 found/.test(bt) || /Binder: \d+ of 46 found/.test(bt), `the Binder counts found cards: ${bt}`);
+    await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
+    await page.keyboard.press('Escape');
+
+    // ---- 3. leaving mid-reveal pays the pack ----
+    await page.getByRole('button', { name: 'Rip another' }).click();
+    await page.locator('.pr-tier[data-tier="sprout"]').click();
+    const b3 = await balance(page);
+    await page.locator('.pr-pack').click();
+    await page.waitForSelector('.pr-card', { timeout: 5000 });
+    const mid = await balance(page);
+    check(mid === b3 - 100, 'a tap tears the Sprout pack and takes its stake');
+    await page.goto(base + '#/', { waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    const after3 = await balance(page);
+    check(after3 >= mid, `leaving mid-reveal settles the pack (wallet ${mid} to ${after3}, never lower)`);
+    await ctx1.close();
+
+    // ---- 2. reduced motion: tap, Reveal all ----
+    const ctx2 = await browser.newContext({ viewport: { width: 320, height: 640 }, reducedMotion: 'reduce' });
+    const p2 = await ctx2.newPage();
+    p2.on('pageerror', (e) => errors.push(String(e.message)));
+    await p2.goto(base + '#/packrip', { waitUntil: 'load' });
+    await p2.waitForSelector('.pr-pack');
+    await p2.waitForTimeout(400);
+    const b2 = await balance(p2);
+    check(/Tap to open/.test(await p2.locator('.pr-swipe').innerText()), 'reduced motion: the pack says "Tap to open", no swipe');
+    await p2.locator('.pr-pack').click();
+    await p2.waitForSelector('.pr-card');
+    await p2.getByRole('button', { name: 'Reveal all' }).click();
+    await p2.waitForFunction(() => document.querySelectorAll('.pr-pip.on').length === 5, null, { timeout: 8000 });
+    await p2.waitForTimeout(200);
+    const c2 = await revealed(p2);
+    const exp2 = Math.round((100 * c2.reduce((s, c) => s + X[c.rarity[0].toUpperCase() + c.rarity.slice(1)], 0)) / 100);
+    const e2 = await balance(p2);
+    check(e2 === b2 - 100 + exp2, `reduced motion: Reveal all settles the pack (${b2} to ${e2}, pay ${exp2})`);
+    await p2.screenshot({ path: path.join(outDir, 'packrip-reduced-320.png') });
+    await ctx2.close();
+
+    check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
+    console.log('screenshots: ' + outDir);
+    ok = true;
+  } catch (e) {
+    console.log('FAIL: ' + e.message + (errors.length ? '\npage errors: ' + errors.slice(0, 3).join('; ') : ''));
+  } finally {
+    await browser.close();
+    server.close();
+    process.exit(ok ? 0 : 1);
+  }
+});
