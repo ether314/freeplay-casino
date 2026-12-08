@@ -394,3 +394,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision mmmmm (new): the Paytable `.modal p` text is at most 6 lines at 320 by 568 on `slots` (text range line count of the first paragraph).
 
 - Next: item 1 of set 732 (search placeholder one line at 320).
+
+## Set 732 (2026-12-08)
+- Item 1 PASS: the search placeholder "Search 280 games" measures 146 px in a 222 px field at 320 by 568 (one line; scratchpad `set732.cjs`).
+- Item 2 PASS: the game hints are 2 lines on `slots` and 3 lines on `vaultrush` at 320 by 568 (ceiling 4).
+- Item 3 PASS: the Paytable first paragraph is 4 lines on `slots` at 320 by 568 (ceiling 6; scratchpad `set732c.cjs`).
+
+## Set 733 (start item 1 next)
+1. Vision nnnnn (new): the lobby `.filters` chips keep their labels at 390 by 844 with no chip wider than the row (each chip's right edge is at most the row's right edge).
+2. Vision ooooo (new): the `.btn-spin` stays inside the viewport at 320 by 568 on `slots` (its right edge is at most 320 and its left edge at least 0).
+3. Vision ppppp (new): the lobby `.tile` cards do not overlap at 390 by 844 (for the first six tiles, no two tile rectangles intersect).
+
+- Next: item 1 of set 733 (chips inside the row at 390).
