@@ -12098,7 +12098,17 @@ Queue 654 (2026-12-08; written when queue 653 closed):
 2. Vision: if item 1 finds a width, machine-draws measures the crest at that window (VIEWS=WxH@2.8 ROUTES=lobby) and the reading goes in the table. Check: a reading, or the note says no width in the sweep gives the band.
 3. Vision: the THIN count is re-read after queue 654 and recorded. Check: the count line in these notes.
 
-Start: queue 654 item 1.
+Done (2026-12-08, queue 654):
+1. Done (sweep, 500 to 1100 px in steps of 40 at 900 px high and 2.8 dppx, lobby scrolled, Boost container width): 580 to 820 px: 257, 275, 294, 313, 332, 351, 369; 860 to 1100 px: 250, 263, 275, 289, 302, 315, 315 (500 and 540 px: no Boost container). None is in the crest band's 445 to 460 px. Finding: the crest rule (css/scene.css 2176 and 2177) may not be reachable from the lobby at 2.8 dppx. Its first reading (43.2 dB at 412x915@3.5, lobby) therefore came from a rule other than these two, which the next session should identify by grep (the img 'tile-gem-rush' and the crest copy name) before any further measurement. The crest stays parked; the attempts are recorded.
+2. Not done (depends on item 1: no width in the sweep gives the band): machine-draws at a band width is not run.
+3. Carried to queue 655 item 3.
+
+Queue 655 (2026-12-08; written when queue 654 closed):
+1. Vision: find every css rule that draws crest-gem.webp (grep the copy name in css/ and js/, and any image-set or srcset) and list each with its media query, so the crest's real bands are known. Check: the list in these notes, one line per rule.
+2. Vision: measure crest-gem at each band the list names, at a view the rule matches, and record the readings (or the parked reason). Check: one line per band in these notes.
+3. Vision: the THIN count is re-read after queue 655 and recorded. Check: the count line in these notes.
+
+Start: queue 655 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
