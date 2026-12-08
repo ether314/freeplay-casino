@@ -46155,3 +46155,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1089. Vision: the crash Bet button's top is above the fold at 390 × 844. Check: the Bet button's top is at most 844 px at 390 × 844 (to be measured).
   1090. Vision: the mines Start button's top is above the fold at 390 × 844 (set 1055 measured its bottom only). Check: the Start button's top is at most 844 px at 390 × 844 (to be measured).
 - Start: queue item 1088.
+
+## Set 1127 (1088 to 1090 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1088 (keno Play top above the fold at 390 × 844): top at 779 px. Passes.
+- Item 1089 (crash Bet top above the fold at 390 × 844): top at 681 px. Passes.
+- Item 1090 (mines Start top above the fold at 390 × 844): top at 784 px. Passes.
+- Queue (open; three items):
+  1091. Vision: the top bar's "Your numbers" button is inside the 390 × 844 viewport. Check: its top and bottom are inside 0 to 844 px and its right edge is at most 390 px at 390 × 844 (to be measured).
+  1092. Vision: the lobby hero title is inside the first screen at 390 × 844. Check: the hero title's top is at most 844 px at 390 × 844 (to be measured).
+  1093. Vision: the dice felt's top is inside the first screen at 390 × 844. Check: `.dice-felt` top is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1091.
