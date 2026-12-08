@@ -41115,3 +41115,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the roulette screen's bet label is measured (check: its size is recorded).
   3. At 320 by 568 with a 100 percent root, the keno cell's number text is measured (check: its font size is recorded).
 - Next: item 1 of set 704 (visible mines status after a click).
+
+
+## Seven-hundred-and-fourth set (2026-12-08): closes set 704; queues set 705 (the mines multiplier figure at 390, the slots reel frame at 1280, the keno hit count at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 704 results (no css or js change this set): item 1 PASS: the visible mines status is `.dice-message` ("Find safe cells. 3 mines hidden.") at 16 px, shown at 1280 by 800 after a safe click. The earlier `.live-region` match is empty after a click, so it is not the status line; the mines cells are disabled until the Start button is pressed, which the probe now does. Item 2 MEASURED: the roulette bet label reads "TOTAL BET" at 13 px at 390 by 844. Item 3 MEASURED: the keno cell's number text is 14 px at 320 by 568. Probes: the scratchpad files set704.cjs, set704c.cjs and set704d.cjs.
+- Queue for set 705, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the mines multiplier figure `.mn-mult` is measured after one safe click (check: its size is recorded and compared with the 24 px profit figure `.mn-profit`).
+  2. At 1280 by 800 with a 100 percent root, the slots reel area is measured (check: its size is recorded; the element is found by the class the slots screen uses).
+  3. At 320 by 568 with a 100 percent root, the keno hit count is measured (check: its text and size are recorded).
+- Next: item 1 of set 705 (mines multiplier figure at 390).
