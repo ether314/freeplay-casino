@@ -1,3 +1,7 @@
+## Games lane: Cycle Count, a loop-counting game (NEW)
+
+- Five tiles numbered 1 to 5 are dealt into five slots. Follow the tiles (slot 1 holds a tile, go to that slot, and so on) and the slots split into cycles: loops, drawn as colored chains such as 2 → 5 → 2. More cycles pay more (1 cycle 0.2× up to 5 cycles, every tile in its own slot, 25.4×). Return 96.0000%, exact over all 120 arrangements (`node tools/simulate-cyclecount.mjs`). **Cycle Count Boost** (player-favored) pays 32.6× for five cycles and returns 102.0000%.
+
 ## Games lane: Tangle, an inversion-counting game (NEW)
 
 - Five tiles numbered 1 to 5 are shuffled into a row. Each pair standing in the wrong order is an inversion, shown as a tag (for example 4>2). A row in order (0 inversions) or exactly backwards (10) pays 27.5×; one or nine pays 3×, and the pay falls toward the middle. Return 96.0000%, exact over all 120 orders (`node tools/simulate-tangle.mjs`). **Tangle Boost** (player-favored) pays 31.1× at the extremes and returns 102.0000%.
