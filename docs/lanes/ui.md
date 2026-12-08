@@ -43229,3 +43229,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   347. The lobby's `h1` is the only h1 at 1366 and the section title is an `h2` at 1366. Check: counts 1 and 1.
   348. Lobby skip link at 1366 is the first Tab stop (set 868 family at 1280). Check: first Tab from the document is `.skip-link`.
 - Start: queue item 344 (keyboard audit at 1366).
+
+## Set 885 (queue items 344 to 348)
+
+- Item 344 (`audit.cjs keyboard --ids lobby --widths 1366`): KEYBOARD clean, exit 0. Passes.
+- Item 345 (`audit.cjs --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Item 346 (`text-widows.cjs --widths 1366 --ids lobby`): exit 0. Passes.
+- Item 347 (one h1, one section h2 at 1366): 1 and 1. Passes.
+- Item 348 (first Tab from the document at 1366): `skip-link`. Passes.
+- Queue (five new; item 349 is the first):
+  349. Lobby focus ring on the search at 1366 (`:focus-visible` outline solid, at least 2 px). Check: computed outline on `input.game-search:focus-visible` at 1366.
+  350. Lobby tile focus ring at 1366 (solid 3 px, the set 877 family). Check: computed outline on `a.tile:focus-visible` at 1366.
+  351. Lobby keyboard mode at 1920 (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
+  352. Lobby filter pills at 1920 keep 44 px heights. Check: all five `.filter` heights at least 44 px at 1920.
+  353. Lobby search box at 1920 is 44 px or taller. Check: measured height at 1920.
+- Start: queue item 349 (search focus ring at 1366).
