@@ -12440,3 +12440,34 @@ Start: queue 681 item 1.
 3. Vision: `spin-gem-boost-384.webp` (UNDER 40.7 at 574 by 86) has one candidate not yet tried: a q99 lossy cut at 574 by 86 (between q98 at 38.8 for the sister copy and lossless at 67.7). Test with `alt-copy-test.py spin-gem-boost-384.webp spin-gem-boost.png slotsboost 540x640@1.3 --size 574x86 --quality 99`. Adopt only at 42 dB or better and 2,048 bytes or less over the current file. Check: the verdict line in these notes.
 
 Start: queue 682 item 1.
+
+## Queue 682 results (2026-12-08)
+
+2 RESULT (2026-12-08, DONE, gate ok): `spin-gem-384.webp` has a second real box at its phone size, 376 by 82 device px at 390 by 844 at 1.25x (slots): 42.3 dB PASS (report `q682-spin384.txt`, listed). Its three readings now give a lowest of 41.0 dB NEAR at 596 by 86 (560 by 700 at 1.3x). The table: 196 copies from 36 reports, gate exits 0, 16 NEAR and 5 UNDER.
+3 RESULT (2026-12-08, NO CHANGE): `spin-gem-boost-384.webp` at 540 by 640 at 1.3x, a q99 cut at 574 by 86: 38.7 dB UNDER at 18,842 bytes (+2,614 over the current file, which is over the budget as well). Lossy at q98 and q99 both read under 42 at this box, so the copy stays (UNDER 40.7).
+
+1 RESULT (2026-12-08, DONE, notes only): the 16 NEAR copies, lowest reading and box from the table, and the nearest candidate's byte cost where these notes record one (otherwise untested):
+- `amethyst-224.webp` 41.4 dB at 220 by 220, slotsboost 1440 by 960 at 1.5x. Untested.
+- `crown-174.webp` 41.5 dB at 162 by 162, lobby 1920 by 1080 at 1.4x. Untested.
+- `diamond-192.webp` 41.2 dB at 176 by 176, slots 1440 by 900 at 1.5x. Untested.
+- `diamond-288.webp` 41.5 dB at 278 by 278, slotsboost 1920 by 1080 at 1.9x. Untested.
+- `emerald-224.webp` 41.3 dB at 220 by 220, slotsboost 1920 by 1080 at 1.5x. Untested.
+- `logo-gem-rush-boost-224.webp` 41.0 dB at 212 by 53, slotsboost 540 by 640 at 1.3x. Untested as a cut (queue 675 item 2 read it).
+- `spin-gem-14578.webp` 41.8 dB at 155 by 83, gem3d 1440 by 900 at 1.4x. Untested.
+- `spin-gem-384.webp` 41.0 dB at 596 by 86, slots 560 by 700 at 1.3x. Lossless at 574 by 86 holds 67.7 dB and is 30,978 bytes over (queue 680).
+- `spin-gem-boost-304-q100.webp` 41.2 dB at 207 by 111, slotsboost 780 by 600 at 1.5x. Every 42 dB candidate was over budget (queue 596 era, recorded in the copy's row).
+- `spin-gem-boost-408-q95.webp` 41.0 dB at 290 by 155, slotsboost 1920 by 1080 at 2.1x. Untested.
+- `spin-gem-boost-560.webp` 41.9 dB at 346 by 185, slotsboost 844 by 390 at 2.5x. Every 42 dB candidate over budget (queue 596 era).
+- `spin-gem-boost-904.webp` 41.9 dB at 1202 by 264, slotsboost 390 by 844 at 4x. Untested.
+- `spin-sheen-boost-48.webp` 41.3 dB at 47 by 95, slotsboost 1440 by 900 at 1x. Known gap: no PNG master; blur not modelled (queue 596 item 2).
+- `stage-gem-portrait.webp` 41.4 dB at 887 by 1365 at 320 by 568 at 2x (the lowest view in the table is 1834 by 2821 at 360 by 800 at 4x). Lossless and q98 over budget (queue 681 item 1).
+- `stage-gem.webp` 41.3 dB at 1380 by 862, slots 1920 by 1080 at 1x. q93 +30 KB reads 41.9; q98 +120 KB reads 42.9 (queue 624 item 2).
+- `topaz-224.webp` 41.7 dB at 220 by 220, slotsboost 1920 by 1080 at 1.5x. Untested.
+
+## Queue 683 (2026-12-08; written when queue 682 closed)
+
+1. Vision: the untested NEAR copies with a cut at their box (`alt-copy-test.py NAME MASTER ROUTE VIEW --size WxH --quality lossless`): `amethyst-224`, `topaz-224`, `emerald-224` (all 220 by 220 at 1.5x), one per run, adopted only at 42 dB or better and 2,048 bytes or less over. Check: the verdict line for each in these notes.
+2. Vision: `spin-gem-14578.webp` (THIN and NEAR, 41.8 dB at 155 by 83, gem3d 1440 by 900 at 1.4x) gets a second real box in the gem3d route. Check: a second row in the table.
+3. Vision: `spin-gem-boost-904.webp` (41.9 dB at 1202 by 264 on a 390 by 844 phone at 4x) gets its lossless cut at that box from `spin-gem-boost-960.png`. Check: the verdict line and bytes against the budget.
+
+Start: queue 683 item 1.
