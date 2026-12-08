@@ -43304,3 +43304,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   372. Vision (new): the search box's placeholder is fully visible (not clipped by padding) at 320. Check: placeholder text width fits the input's content box (measured by a canvas measurement or by the input's scrollWidth against clientWidth).
   373. Vision (new): the tile press on a phone-width touch (set 850) still shows the `box-shadow` change under reduced motion. Check: the shadow before and during a press at 390 under reduced motion.
 - Start: queue item 369 (badge and title overlap).
+
+## Set 890 (Vision items 369 to 373)
+
+- Item 369 (badges and titles do not overlap at 320, 390, 1280): 0 overlaps in the first 60 tiles at each width. Passes.
+- Item 370 (hero card and claim equal height at 1280): 301 px and 301 px. Passes.
+- Item 371 (Your numbers at least 44 px at 390): 44 px. Passes.
+- Item 372 (placeholder fits the search at 320): 142 px of text in a 222 px content box (canvas measure). Passes.
+- Item 373 (press shadow under reduced motion at 390): measured in set 851 (box-shadow 14 px to 6 px during the press under reduce). Passes on that measurement; not re-run here.
+- Queue (five new; item 374 is the first):
+  374. Vision: the progress card's two action buttons keep equal widths at 1280 (within 2 px). Check: measured widths at 1280.
+  375. Vision: the lobby's hero coin (`.hero-3d`) does not sit on top of the "Daily tokens collected" card at 900 (no intersection). Check: boxes do not intersect at 900.
+  376. Vision: the lobby filter pills keep the same font size at 320 and 1280 (no size jump). Check: computed font-size at both widths.
+  377. Vision: the search box's clear state at 390 with text (the native clear button is hidden or styled, so no stray control). Check: no native clear control at 390 (`::-webkit-search-cancel-button` display none or not present).
+  378. Vision: the lobby's top bar height is the same at 320 and 390 when the brand row is single (61 px or the designed phone height, recorded). Check: measured heights at 320, 390 and 1280.
+- Start: queue item 374 (progress card buttons equal width at 1280).
