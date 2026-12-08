@@ -42019,3 +42019,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (UI-set-782-1): roulette spots 44 px wide in the 561 to 900 band: 72 to 0 at 768. Roulette at 667 is the recorded zoom limit (decision B, set 781), unchanged: 94 small targets there.
 - Checks: `fold-check --width 768 --height 1024` on roulette, rouletteboost, dice, slots: 0 folds. `audit.cjs --ids roulette --widths 768,390`: clean.
 - Vision items of set 782 items 2 to 5 remain; item 1 (the tap sweep at 320) is next.
+
+## Set 784 done (2026-12-08): Vision item 1 (the tap sweep at 320 px)
+- `tap-size.cjs --width 320` on all routes: 3474 targets checked, 0 under 44 px. The smallest phone width passes.
+- Next: Vision item 2 (Keno and its 1064 px board at 667 wide, `fold-check --width 667 --height 844 --ids keno`).
