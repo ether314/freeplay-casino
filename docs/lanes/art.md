@@ -11345,4 +11345,6 @@ Queue 584 (2026-12-08; open; written when queue 583 closed):
 2. Re-run `node tools/ui/audit.cjs --ids lobby --widths 320,390` after the roulette 576 lossless change (`ccbb4df72`) to confirm no layout effect. Check: exit 0, or each finding listed with its cause here.
 3. Vision: a `tools/assets/` generator that writes every machine copy's PSNR table to one report file, so a future queue does not re-run the device sweep by hand. Check: the report file lists all 148 pairs with the same readings.
 
-Start: queue 584 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `assets/machine/reel-velvet.webp` is re-encoded from the 512 px master `reel-velvet.png` at quality 95 (method 6), up from quality 90 (10.5 KB to 25.6 KB). At the lobby's 631 px box at 1440 by 900 at 2x, the readings are: q90 41.3 dB (before), q95 42.8 dB (adopted), lossless 99.0 dB at 241 KB. Lossless was rejected: 23 times the size for 56 dB the target does not ask for. q95 clears the 41 dB target with 1.8 dB to spare for 15 KB. The 1x and 1.25x to 2x rules in `css/scene.css` use the same copy, so they gain as well; the 1024 and 768 copies are unchanged.
+
+Start: queue 584 item 2.

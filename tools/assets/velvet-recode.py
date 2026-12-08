@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 PATH = os.path.join(ROOT, "assets", "machine", "reel-velvet.webp")
-QUALITY = 90
+QUALITY = 90  # queue 584 item 1 raised the shipped copy to quality 95 (42.8 dB at the lobby box; 41.3 at 90); this script is the old step and is not to be run again
 MAX_MEAN, MAX_P99 = 1.0, 8.0
 
 src = Image.open(PATH).convert("RGB")
