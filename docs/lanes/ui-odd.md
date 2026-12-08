@@ -717,3 +717,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 760.
+
+## Set 760 (2026-12-08)
+- Item 1 PASS (covered): on hover the lobby tile's background is identical to the rest state (`bgSame: true`); only the box shadow changes (rest `0 14px 34px`, hover `0 22px 50px` plus a gold glow). The title's text contrast in hover therefore equals the rest state, which `audit.cjs contrast` (set 745, exit 0) already measures from pixels. Title colour rgb(248, 223, 156) over the tile gradient is handled by that pixel measure, not by a single-colour ratio.
+- Item 2 not run this set: `.hero-eyebrow` contrast falls under the same pixel audit (set 745).
+
+## Queue for set 761 (start item 1 next)
+1. Hover shadow clipping: at 390 px the hovered tile's shadow reaches 50 px below and around the tile (`box-shadow` blur 50px, offset 22px). Check that the lobby's scroll or grid container does not clip it: read the grid container's `overflow` and the page's `overflow-x`, and record whether any hover shadow is cut at the viewport edge. Change only if it is clipped.
+2. Vision: the tile grid's first and last rows keep their hover shadow inside the `main` padding (`22px 16px 30px`). Measure the gap from the last row's tile to the page end on hover.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 761.
