@@ -41809,3 +41809,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Decision: the fix belongs in `css/minigames.css` (features lane: the stage and HUD heights). The ui lane leaves these four as a recorded limit at 844 by 390, with the measurements above.
 - Cross-lane request: written as a line in `docs/lanes/cross-lane.md` for the features lane (the stage and HUD heights in landscape, e.g. a `max-height: 420px` band that shrinks `.mg-stage`).
 - Set 751 next: the 667 by 375 limit (249 rows across the whole lobby). Measure the most common stacks (game screen header, stage, action row) at 667 by 375 and find the largest single cause before deciding a rule.
+
+## Set 751 done (2026-12-08): the top bar on one row in a phone held sideways
+- Measured at 667 by 375: the top bar wrapped to two rows (107 px), so each game's main action sat 40 to 60 px lower. Probe: Draw on Two From the Bag 384 px, Spin on Two Reel 434 px.
+- First try (nowrap alone, 58 px) fixed the height but caused sideways scroll on 284 routes at 667 by 375 (68 px wider than the screen). Rejected.
+- DONE (`css/app.css`, UI-set-751-1): from 561 px wide and 420 px high or less the top bar stays on one row, with padding 4 px and the brand name at 14 px. Re-run of `landscape-check` on all 283 routes: sideways 0, Close out of reach 0, main action below the viewport 238 (was 448): 71 at 844 by 390 (the four arcade limits of set 750 among them), 167 at 667 by 375.
+- Probe at 561 and 600 px wide: no overflow with the same rule.
+- Set 752 next: the 667 by 375 rows still below (167): the next largest stack after the top bar is the game's own `tw-reels`/ball rows and the odds row (`ck-pays`). Measure which game class has the most rows below and pick one shared fix in its own file; check = `landscape-check --viewports 667x375` with the count down and sideways 0.
