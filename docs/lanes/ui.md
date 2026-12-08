@@ -41576,3 +41576,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 734 closed (2026-12-08): item 4 PASS, the set is done
 - Item 4 PASS: at 1280 by 800 all 280 ENTER pills sit in rows, and each row's pills share one bottom edge (row bottoms 1140, 1485, 1830, 2175, 2520, 2865 px for the rows measured). `title-check.cjs` exits 0: 280 of 280 game titles name their game, 0 mismatches. No change.
 - Next: the next section, numbered after the highest set in this file (another ui session also logs sets, so check the top of the file before numbering). Start from the lobby or a game screen at 390 px, with a fresh screenshot.
+
+## Decision (2026-12-08): the owner's card-pack and watch-box request, and the set 724 check-in
+- Cloning other companies' card-pack or watch-box sites: DECLINED. They are real-money products, and the Magic and Pokémon names and art are someone else's trademarks. No clone is built.
+- Play-money opener: the README's left-out list is buying tokens, redeeming, fake winner tickers, jackpot counters and streak bonuses. An original opener with no brand names, where the player opens a box or pack for a play-money prize, fits that list, so it is kept. Logged as a games-lane Vision item in `docs/lanes/cross-lane.md` (the ui lane does not write the games lane's notes). Rejected: dropping it, since it does not break the list.
+- The check-in asked for set 724. Set 724 was already run and shipped (the fold fix at 390 px, the commit `ed1448e1`), and sets 725 to 734 followed. Nothing is re-run.
