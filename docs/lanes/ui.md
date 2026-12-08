@@ -43840,3 +43840,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   544. Vision: the search field's clear (cancel) control, when text is typed and the field is focused at 390, is not covered by the search icon or the count line. Check: the field's content box holds the text; no element overlaps the field's right edge at 390 while text is typed. Record the finding if overlap exists.
   545. Vision: the lobby's section head title and the filter bar are one visual group at 390 (a gap of 8 to 24 px between the title and the bar). Check: gap between `.section-title` bottom and `.filters` top is 8 to 24 px at 390.
 - Start: queue item 543 (chip bar at 320).
+
+## Set 931 (queue items 543 to 545 measured; queue refilled)
+
+- Item 543 (the chip bar wraps at 320 without clipping): five chips on three rows, none outside the bar's box. Passes.
+- Item 544 (nothing covers the search field's right edge while text is typed, at 390): `elementFromPoint` at 14 px inside the right edge is the input itself. Passes.
+- Item 545 (title to filter gap of 8 to 24 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  546. Vision: the lobby's search field keeps a 44 px minimum height at 320 (the tap target, set 892 family). Check: `input.game-search` height at least 44 px at 320.
+  547. Vision: the "All games · N" chip is selected by default on a fresh load (no filter remembered from a previous visit that the player did not choose). Check: the selected chip reads "All games" after a fresh page load with empty storage.
+  548. Vision: the lobby renders with no console errors at 390 on a fresh load. Check: page `console` error count is 0 during load and a search for "dice".
+- Start: queue item 546 (search field height at 320).
