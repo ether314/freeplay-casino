@@ -196,6 +196,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await ctx.close();
       for (const d of drawn.filter((d) => d.unloaded)) notLoaded.push(`${d.f} (${label} ${size}@${dpr})`);
       const copies = drawn.filter((d) => !d.unloaded && /\.webp$/.test(d.f));
+      for (const d of drawn.filter((d) => !d.unloaded && !/\.webp$/.test(d.f))) console.log(`   NOT MEASURED (queue 709 item 1, not a .webp name): ${d.f} at ${d.bw}x${d.bh} px (${label} ${size} at ${dpr}x, sel ${d.sel || '?'})`);
       console.log(`== ${label} at ${size} at ${dpr}x: ${drawn.length} machine pictures drawn, ${copies.length} copies`);
       for (const d of copies) {
         const key = `${d.f} ${Math.round(d.bw)}x${Math.round(d.bh)} ${d.size}`;

@@ -12748,3 +12748,15 @@ Start: queue 708 item 1.
 3. Vision: the reel layout guard: `node tools/ui/audit.cjs --ids slots --widths 390,1280` in the foreground, three-minute limit. Check: exit 0, or each finding named here.
 
 Start: queue 709 item 1.
+
+1 RESULT (2026-12-08, DONE; `tools/playtest/machine-draws.cjs` changed, shared tooling): the measurer now prints each drawn picture it does not measure (a non-.webp name), with its box and its reel. The "dropped diamond" of queue 708 was a run where the reel showed no diamond: the reel symbols are random per run, so a view shows a diamond on some runs only. The 1280 by 800 at 1.9x view has a stable baseline when the diamond is drawn: `diamond-220` at 195 px, 43.4 dB (reproduced).
+2 RESULT (2026-12-08, DONE; ADOPTED, cross-lane, logged in `docs/lanes/cross-lane.md`): the 195 and 206 cuts, each measured singly on the runs that drew the diamond. 1280 by 800 at 1.9x (box 195): 70.7 dB (was 43.4). 1280 by 800 at 2x (box 206): 70.9 (was 41.2). 1366 by 768 at 2x (box 206): 70.9 (was 41.2). The 2x and 1.9x views are the only ones measured for these sizes; the 1366 view was NEAR at 41.2 before.
+3 RESULT: waits on the reel layout guard, run after this commit (see queue 710).
+
+## Queue 710 (2026-12-08; written when queue 709 closed)
+
+1. Vision: the reel layout guard after this cycle's srcset changes: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280`, in the foreground with a three-minute limit. Check: exit 0, or each finding named here with its cause.
+2. Vision: the diamond reel's remaining NEAR reading, the 288 copy at 1920 by 1080 at 1.9x (41.5, box 278 px, from queue 700): a 278 candidate was rejected for the lobby (queue 700), so measure the lobby's 2.155x and 2.19x views again with any new candidate before the slots view. Check: the readings at all three views in these notes, or a rejection line.
+3. Vision: the 1600 by 900 at 1.5x diamond reading (41.2 NEAR, `diamond-176` now adopted, queue 707): measure it again to confirm the 176 copy is the one drawn there. Check: the copy name and reading in these notes.
+
+Start: queue 710 item 1.
