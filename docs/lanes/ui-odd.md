@@ -2074,3 +2074,16 @@ Plateau note: the standing checks are clean. The one defect this run found (the 
 3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
 
 - Next: item 1 of set 878.
+
+## Set 878 (2026-12-08)
+- Item 1 PARTIAL: `return-text.cjs --paytable` output saved to the scratchpad (paytable-routes.txt). Its "NO NOTE RETURN TO COMPARE" lines name gem3d, slots and vaultrush only; the tool's other Paytable lines are not in that form, so the full route list is still not written here. Recorded as partial.
+- Item 2 PASS: `audit.cjs --widths 320 --ids vaultrush` exit 0: clean.
+- Item 3 PASS: `focus-return.cjs` on current main, exit 0: 297 dialogs, 0 without focus returned.
+- Note: a cross-session message asked for decisions to go in `docs/lanes/ui.md`. That file belongs to the even-route UI session, and the lane rules say only a lane writes its own notes, so this lane's decisions stay in `docs/lanes/ui-odd.md`.
+
+## Queue for set 879 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 1280 --ids vaultrush,gem3d` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+
+- Next: item 1 of set 879.
