@@ -1904,3 +1904,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/picture-gap.cjs --min 10` is clean (set 861). Instead: `node tools/ui/fold-check.cjs` on current main. Check: exit 0, folds 0.
 
 - Next: item 1 of set 864.
+
+## Set 864 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on all 284 routes. (The `--widths` option named in the first draft of this queue does not exist for that tool; the check runs at 390 px only.)
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: 9 arcade routes, no overflow, no "null".
+- Item 3 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+
+## Queue for set 865 (start item 1 next)
+1. Vision: `node tools/ui/keyboard`-style reach check: `node tools/ui/audit.cjs keyboard --report $SCRATCH/keyboard-865.txt` on current main (about two minutes, foreground). Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids progress,arcade,slots,gem3d` (foreground, timeout 580 s). Check: exit 0.
+3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+
+- Next: item 1 of set 865.
