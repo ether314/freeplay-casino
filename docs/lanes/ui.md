@@ -41639,3 +41639,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 3. PASS by the set 734 check: `text-widows.cjs` reports no one-word last line on the screen's hint.
 4. Not yet measured: Pick Rank (`pickrank`) at 390 by 844, from the screenshot taken for this set. Next: its Deal button and card slots are checked the same way (its fold is recorded at 320 px only, set 727).
 - Next: set 738 item 4 (Pick Rank at 390 px).
+
+## Set 738 closed (2026-12-08): Pick a Rank at 390 by 844 passes; no change
+4. PASS: Pick a Rank: no fold (Deal is inside 844 px, fold-check), and no pointer target under 44 px (22 targets checked, tap-size 0). The two rank rows are centred (7 over 6). The odds pills ("Both cards your rank · 211.16:1" and "Anything else · lose") each sit on their own centred line. No change.
+- Set 738 closes. Next: a new section (set 739), queued at the next ship. Candidate pool: the Pick a Rank hint's last line at 390 px ("Anything else loses. The return is 96.00% on average.") was checked by eye only, so text-widows should be run on pickrank; the remaining 390 px game screens not yet reviewed are the mini-games from set 736 and the table games (roulette Repeat last row, plinko hint).
