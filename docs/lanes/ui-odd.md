@@ -574,3 +574,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`; a code change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 747.
+
+## Set 747 (2026-12-08)
+- Item 1 PASS: the lobby tile's hover lift at 1280 px is a 6 px translate (`matrix(1.015, 0, 0, 1.015, 0, -6)`). The box's top edge moves 8.4 px because the 1.5% scale also grows it, so the check is on the translate. The first measurement (316 px) was the page scrolling into view on hover, not the lift; it is discarded.
+- Item 2 PASS: at 320 px all six `.tile-title` elements (Gem Rush, Gem Rush 3D, Vault Rush, Blackjack, Blackjack Boost, Dice Climb) are one line each.
+- Correction: my first line count of the `.tile-play` ENTER pill read 2 lines; its text is one line (22 px text box, 44 px tall because of 8 px padding), so no defect.
+
+## Queue for set 748 (start item 1 next)
+1. Vision 4 above: the gap between the hero heading and its paragraph at 320 px and at 1280 px (measure both margins with `getBoundingClientRect`). Check: the gaps differ by at most 4 px; record both.
+2. Vision 2 above: a visible focus outline on the Spin button of slots, when focused by Tab, contrasts with the background at 3:1 (outline colour from `getComputedStyle`).
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 748.
