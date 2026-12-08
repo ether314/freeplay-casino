@@ -44276,3 +44276,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   665. Vision: the top bar's pill row does not wrap onto a second line at 1280 (one row at desktop width). Check: all `.topbar .pill` share one top value at 1280.
   666. Vision: the session pill's text is readable at 390 (at least 12 px). Check: the session pill's font-size is at least 12 px at 390.
 - Start: queue item 664 (pill heights equal at 390).
+
+## Set 970 (items 664 to 666 settled; queue refilled)
+
+- Item 664 (balance and session pills the same height at 390): withdrawn. The session pill is `display: none` at 560 px and below (`#net { display: none; }`, the phone rule), a decision recorded in UI-V9-3 (2026-12-02), so there is no second pill to compare on a phone. The balance pill is 38 px.
+- Item 665 (the pills share one top at 1280): the criterion is withdrawn. The two pills are centred on one axis by design (item 474): the balance pill's top is 10 px and the session pill's is 15 px, and both centres are at 30 px. The check looked at tops, and the design is centres.
+- Item 666 (the session pill text is at least 12 px at 390): not applicable. The session pill is hidden on phones (see 664).
+- Queue (open; three items):
+  667. Vision: the balance pill's text is at least 12 px at 390. Check: computed font-size of the visible balance pill at 390, at least 12 px.
+  668. Vision: the balance pill is visible at 320 without covering the sound toggle or the menu button (no overlap of boxes). Check: the balance pill's box does not intersect `.sound-btn` or the menu button at 320.
+  669. Vision: the top bar keeps every visible control inside the viewport width at 320 (no control runs past the right edge). Check: every visible `.topbar` control's right edge is at most the viewport width at 320.
+- Start: queue item 667 (balance text size at 390).
