@@ -11515,4 +11515,13 @@ Queue 601 (2026-12-08; open; written when queue 600 closed):
 2. Regenerate `docs/lanes/art-copies.md` from every phone, desktop and devices report of queues 586 to 600, so the table reflects all the copy changes. Check: `copies-list.py` reports the same count of copies, and the NEAR count matches the list in item 3.
 3. Vision: `copies-list.py` writes a short summary line at the top of `art-copies.md`: the count of copies, the lowest reading, and the NEAR and UNDER counts. Check: the summary line appears and matches the table.
 
-Start: queue 601 item 1.
+1 RESULT (2026-12-08, PARTLY DONE; the rerun is clean): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` run in the foreground hit my 590-second limit at 281 routes (exit 124), so its JSON was cut short; 40 of those 281 entries show the browser closed (the kill), and 9 of them show `Failed to create browser context` (the browser could not start a context under the load, not a page error). The 40 were rerun on their own (`GAMES=<the 40> SMOKE_JOBS=6`): 41 routes, 0 errors. The whole-lobby run is not yet complete in one pass, because it needs more time than a foreground run allows: next time run it in the background with `PROGRESS=<file>` and the waiter, as the lane rules say (queue 602 item 1).
+2 RESULT (2026-12-08, DONE): `copies-list.py` regenerated `docs/lanes/art-copies.md` from the seven reports made after the last copy changes (the phone, desktop and devices sweeps of queues 592 to 598). The older reports (queues 582 to 587) read copies that have changed since, so they are not in the table; the table is the record of the current files. 120 copies.
+3 RESULT (2026-12-08, DONE): the summary line is at the top of `art-copies.md`: 120 copies, lowest 41.3 dB, 5 NEAR THE BAR, 0 UNDER THE BAR.
+
+Queue 602 (2026-12-08; open; written when queue 601 closed):
+1. Whole-lobby smoke in the background, as the rules say: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file> node tools/playtest/smoke.cjs` with `.git/lane-waiting` and a waiter. Check: the progress file has one line per route, the run finishes, and every error is listed here with its route (a `Target page ... closed` error is a kill and must be rerun, not counted).
+2. Vision: the 9 `Failed to create browser context` routes (queue 601 item 1) are rerun alone at `SMOKE_JOBS=2` to see whether the failure depends on concurrency. Check: the result line here.
+3. Vision: the NEAR list in the summary line gets a ceiling check: a copy that falls under 41 dB in any new report is listed in the notes the same day. Check: a note line exists for each such copy, or the summary shows 0 UNDER.
+
+Start: queue 602 item 1.
