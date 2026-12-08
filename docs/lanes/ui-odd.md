@@ -2785,4 +2785,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
 
-- Next: item 1 of set 938.
+## Set 938 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px; `fold-check.cjs` exit 0: 0 folds.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 PASS: `text-widows.cjs --widths 390,1280`: 3110 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 939 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all5.txt` after the next merge (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 939.
