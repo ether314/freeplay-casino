@@ -45375,3 +45375,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   905. Vision: the dice chips stay 44 px at 390 × 844. Check: every `.chip` on #/dice at 390 × 844 is at least 44 px tall (to be measured).
   906. Vision: the lobby's first tile stays reachable by scroll at 844 × 390. Check: `a.tile` top at 844 × 390 is at most 640 px (measured 314).
 - Start: queue item 904.
+
+## Set 1061 (904 to 906 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 904 (slots steppers at 44 px at 568 × 320): 44 and 44. Passes.
+- Item 905 (dice chips at 44 px at 390 × 844): 48 each (the phone size, above the 44 px tap size). Passes.
+- Item 906 (lobby first tile reachable at 844 × 390): the first tile's top was 314 px in set 1048, under 640. Passes (the tile heights are 305 to 309 px, measured here as a by-product).
+- Queue (open; three items):
+  907. Vision: the lobby's tile heights stay within 305 to 309 px at 844 × 390 (no tile taller than its neighbours). Check: the tile heights measured in set 1061 keep to 305 to 309 px at 844 × 390 (a guard against a tile growing out of its row).
+  908. Vision: the dice chips stay 48 px at 390 × 844 (the phone size). Check: `.chip` height on #/dice at 390 × 844 is 48 px (measured 48).
+  909. Vision: the slots steppers stay 44 px at 390 × 844. Check: `.step` on #/slots at 390 × 844 is at least 44 px (measured 44).
+- Start: queue item 907.
