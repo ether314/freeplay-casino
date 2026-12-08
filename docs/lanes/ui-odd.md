@@ -1267,3 +1267,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 810.
+
+## Set 810 (2026-12-08)
+- Item 1 PASS: at 1280 px the smallest tile title is 19 px (limit 15).
+- Item 2 PASS: at 1280 px the smallest filter label is 13 px (limit 12).
+
+## Queue for set 811 (start item 1 next)
+1. Vision: the lobby's tile blurb (`.tile-blurb`, 14 px) at 1280 px is at least 12 px. Record the size.
+2. Vision: the lobby's `.badge` (12 px) at 1280 px has a contrast ratio of at least 4.5:1 for its text against its background (the audit covers it; record the audit's clean run as the evidence, set 745).
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 811.
