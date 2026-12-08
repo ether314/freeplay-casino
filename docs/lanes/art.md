@@ -11604,4 +11604,6 @@ Queue 611 (2026-12-08; open; written when queue 610 closed):
 2. Vision: run the whole-lobby smoke again after the queue 606 to 610 changes (the spin orphans were removed in queue 605): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>` in the background with a waiter. Check: exit 0, and the error list recorded here.
 3. Vision: `alt-copy-test.py` accepts `--pooled`-style references automatically for any copy whose name is in the pooled list in `copies-list.py`, so the next test on `stage-gem` needs no flag. Check: the list exists and a test on `stage-gem.webp` runs without `--pooled`.
 
-Start: queue 611 item 2.
+2 RESULT (2026-12-08, DONE, PASS): the whole-lobby smoke after the queue 605 to 610 changes, in the background (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>`, waiter on its pid): exit 0, 281 routes, 0 errors, strict mode passed. No rerun needed.
+
+Start: queue 611 item 1.
