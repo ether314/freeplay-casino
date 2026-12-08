@@ -12542,3 +12542,6 @@ Queue 690 item 3 (spin-sheen-boost-48) is next.
 3. Vision: correct the queue 690 correction line in this file's entries (the count is 201 copies from 61 reports) in the table's own summary text on the next regeneration, by reading the Summary line and writing it into the next entry. Check: the next entry names the same count as the table.
 
 Start: queue 691 item 1.
+
+1 RESULT (2026-12-08, DONE, gate ok; queue 691 item 1): `stage-gem.webp` now has further real readings at two boxes: slots 1280 by 800 at 1.5x (1507 by 942 and 1503 by 940 device px) and slots 1440 by 900 at 1.25x (1381 by 863 and 1378 by 861), each 41.3 dB. The copy stays NEAR (41.3), as the byte finding of queue 624 says (no q-level under budget reaches 42). Report `q691-stagegem.txt`, listed and dated. The table: 201 copies from 62 reports, gate exits 0.
+Queue 691 item 2 (spin-gem-boost-560) is next.
