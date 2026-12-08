@@ -11403,4 +11403,13 @@ Queue 590 (2026-12-08; open; written when queue 589 closed):
 2. Run the `phones4x` sweep on the lobby to close the crest family: `VIEWS=phones4x ROUTES=lobby REPORT=...` should show MIN_DB at or above 41 (queue 588 item 2 was measured on 360 only). Check: the report's MIN_DB and the list here.
 3. Vision: `alt-copy-test.py` takes several views at once (a comma list), so one run covers a copy's phone and tablet boxes. Check: the table has one row per candidate per view.
 
-Start: queue 590 item 1.
+1 RESULT (2026-12-08, DONE, PASS, decision confirmed): `alt-copy-test.py tile-gem-rush.webp tile-gem-rush.png lobby 360x800@4 --size 576x576`: lossless 99.0 dB at 210 KB; q98 35.7 dB at 78 KB; q95 35.5 dB at 62 KB. Lossy rejected for the tile (alpha rule, queue 589 item 3); the file is unchanged.
+2 RESULT (2026-12-08, DONE, PASS, covered by queue 588): the `phones4x` lobby run after the crest fix (`VIEWS=phones4x ROUTES=lobby`, all three phones) reported MIN_DB 42.6 over 15 readings. Nothing to add.
+3 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py` takes a comma list of views (`360x800@4,390x844@4`); one row per candidate per view. A view where the copy is not drawn is reported as `not drawn at this view`. Checked on `crest-gem-288.webp`: lossless 44.3 dB at 360 by 800, not drawn at 390 by 844.
+
+Queue 591 (2026-12-08; open; written when queue 590 closed):
+1. Re-check the alpha rule on the logo: run `alt-copy-test.py logo-gem-rush-512.webp logo-gem-rush.png slots 390x844@4 --size 512x128` and the boost copy, to confirm the 34.8 and 35.1 dB lossy results and record the lossless and q95 numbers too. Check: the table; no change to the files unless a candidate passes at 41 dB and is smaller than the current copy.
+2. Vision: a short section in `docs/lanes/art.md` on how the crest, logo, tile and bar copies were settled, one line each (the copy, its final file, its reading and bytes). Check: the section lists each of the copies named in queues 586 to 590.
+3. Vision: the 2x copies of the spin bar (`spin-gem-384-q95.webp`, 41.2 dB at 900 by 500 at 2x, the lowest reading seen) against a q98 copy of the same size. Check: the alt-copy-test table at 900x500@2 and 768x1024@2.
+
+Start: queue 591 item 1.
