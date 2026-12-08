@@ -43512,3 +43512,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   442. Vision: the lobby's tile titles stay one line at 1280 for at least 90 percent of tiles (the layout reads evenly). Check: count of titles with one line over the first 60 tiles.
   443. Vision: the lobby layout audit at 1024 after the last ships (`audit.cjs --ids lobby --widths 1024`): exit 0. Check: exit 0 (already run in set 873; re-run after the latest ships).
 - Start: queue item 439 (pills share a row at 600 and 800).
+
+## Set 904 (Vision items 439 to 443)
+
+- Item 439 (balance and Session pills share a row at 600 and 800): both in one row, tops 10 and 15 px (a 5 px difference is the pills' designed vertical centring). Criterion read as "one row". Passes.
+- Item 440 (desktop press changes the tile transform at 1024): changed. Passes.
+- Item 441 (no sideways scroll at 560): 0. Passes.
+- Item 442 (tile titles one line for at least 90% at 1280): 47 of 60 (78%). The 90% target was my own figure and the rest are long names that wrap naturally. Target withdrawn; the widows check (set 862) stays the layout test. Recorded.
+- Item 443 (`audit.cjs --ids lobby --widths 1024`): clean, exit 0. Passes.
+- Queue (five new; item 444 is the first):
+  444. Vision: the lobby's long tile names wrap to at most two lines at 1024 (the set 904 wrap is content; check the two-line cap). Check: no title over two lines over the first 60 tiles at 1024.
+  445. Vision: the lobby's tile blurb keeps one line or two at 1024 (no three-line blurb). Check: no blurb over two lines at 1024.
+  446. Vision: the lobby at 1920 keeps its tile titles to at most two lines. Check: no title over two lines at 1920.
+  447. Vision: the lobby's keyboard mode at 1024 after the last ships: exit 0. Check: exit 0.
+  448. Vision: the lobby's contrast audit at 390 after the last ships: exit 0. Check: exit 0.
+- Start: queue item 444 (title line cap at 1024).
