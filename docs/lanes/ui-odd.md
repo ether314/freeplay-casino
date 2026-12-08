@@ -2982,4 +2982,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844 --ids lobby,slots` after the next merge. Check: only the accepted limits.
 3. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast6.txt` after the next merge (foreground, about four minutes). Check: exit 0.
 
-- Next: item 1 of set 958.
+## Set 958 result (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0 (303 dialogs, 0 one-word last lines); `title-sizes.cjs` exit 0.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --viewports 390x844 --ids lobby,slots`: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 3 PASS: `audit.cjs contrast` exit 0: 570 screens at 390 and 1280 px, clean.
+
+## Queue for set 959 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard6.txt` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 959.

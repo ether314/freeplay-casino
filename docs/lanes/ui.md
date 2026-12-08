@@ -43603,3 +43603,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   472. Vision: the lobby's `tools/ui/focus-return.cjs --width 390 --height 844` exits 0. Check: exit 0.
   473. Vision: the lobby's contrast audit at 1920 after the last ships (`audit.cjs contrast --ids lobby` covers 390 and 1280 only; record the 1920 reading by hand for the hero text). Check: hero text colour against the card at 1920 recorded.
 - Start: queue item 469 (hero overhang at 900).
+
+## Set 910 (queue item 469: hero coin overhang, a change)
+
+- Item 469 (hero coin overhang at 900 at most 2%): changed `.hero-3d` default `right: -3%` to `-1%` in css/scene.css (UI-S909-1). Measured overhang: 900 px 0.6%, 1024 px 0.7%, 1280 px 0.7%, 390 px 1.4% (phones keep their own -2% rule, unchanged). Screenshot at 900 read: the coin sits inside the dotted frame. Lobby audit at 900 and 1280: exit 0. Passes. Decision: default -1% rather than a width band, because the overhang was the same at every desktop width (about 2.7% at 1024 and 1280 too), so one offset is the smallest change. Rejected: a width-specific rule, which would need a new band with no gain.
+- Changelog entry added.
+- Queue (items 470 to 473 stand; 470 is next).
+
+## Set 911 (queue item 470: tile press cue under reduced motion, a change)
+
+- Item 470 (press cue under reduced motion): added `.tile:active { outline: 2px solid rgba(227,180,94,0.85); outline-offset: 3px }` inside the reduced-motion block (css/app.css, UI-S910-1). Measured under reduce at 390: outline `none` before, `solid 2px` during the press; shadow change kept. Lobby audit at 390: exit 0. Passes.
+- Honest note: the gold outline sits next to the tile's own gold frame and blends with it in a 390 screenshot; the cue is real (computed) but weak. Kept rather than reverted, because the press is otherwise shadow-only under reduce. A stronger cue (a darker inner ring) is a candidate for a later Vision item.
+- Changelog entry added.
+- Queue (items 471 to 473 stand; 471 is next).
