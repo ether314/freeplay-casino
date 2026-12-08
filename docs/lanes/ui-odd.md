@@ -1991,3 +1991,15 @@ Plateau note: the standing measurements are clean on current main. Sets 859 to 8
 3. Vision: `node tools/ui/focus-return.cjs` on current main (main moved since set 867). Check: exit 0.
 
 - Next: item 1 of set 871.
+
+## Set 871 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px.
+- Item 3 PASS: `focus-return.cjs` on current main, exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 872 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+
+- Next: item 1 of set 872.
