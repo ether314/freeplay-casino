@@ -41716,3 +41716,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Not yet measured: the progress card at 768 by 1024 (the two columns of lines do not overlap). Route: the lobby.
 5. Not yet measured: fold check at 768 by 1024 for the eight most-used games (`fold-check --width 768 --height 1024`), 0 folds expected; any fold is recorded with its cause.
 - Next: set 742 item 2 (Dice Roll at 768 px).
+
+## Set 742 items 2 and 5 closed (2026-12-08): PASS, no change
+- Item 2 PASS: Dice at 768 by 1024: Roll sits on the bet row (same row as the tools), with no horizontal scroll (scroll width 768), and its bottom is at 883 px, inside the 1024 px fold.
+- Item 5 PASS: `fold-check --width 768 --height 1024` on dice, sumtoten, keno, blackjack, roulette, slots, mines and baccarat: 8 of 8 action buttons measured, 0 folds. This covers item 3 for Sum to Ten (no fold at this size; its dice row is inside the stage with no scroll).
+- Items 3 (Sum to Ten's dice row, no scroll) is covered by the fold check and the scroll width on the same route; item 4 (progress card at 768 by 1024) not yet measured.
+- Next: set 742 item 4 (the progress card at 768 by 1024).
