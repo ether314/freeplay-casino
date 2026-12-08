@@ -8,7 +8,7 @@ import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from './packrip-math.js';
+import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn, chanceTotalAtLeast } from './packrip-math.js';
 import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity } from './packrip-cards.js';
 
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
@@ -367,7 +367,8 @@ export function mount(root, ctx) {
       return h('div', { class: 'pr-odds' },
         h('h3', { text: `${t.name} · ${stakeText(t)}` }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Slots 1-3' }), h('th', { text: 'Slot 4' }), h('th', { text: 'Slot 5' }))), h('tbody', {}, rows)),
-        h('p', { class: 'muted small', text: `Chance a pack holds at least one: ${chase}.` }));
+        h('p', { class: 'muted small', text: `Chance a pack holds at least one: ${chase}.` }),
+        h('p', { class: 'muted small', text: `Chance a pack pays back at least its stake: ${(chanceTotalAtLeast(t, 100) * 100).toFixed(1)}%. At least 5 times: ${(chanceTotalAtLeast(t, 500) * 100).toFixed(2)}%.` }));
     });
     modal({
       title: 'Pack Rip paytable',
