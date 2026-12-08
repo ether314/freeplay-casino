@@ -1,0 +1,22 @@
+/* Cycle Count (games lane): five numbered slots with the tile each holds, and a chain under them for every cycle. */
+.cyclecount { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cyclecount .game-head { width: 100%; }
+.cc-board { width: 100%; max-width: 372px; padding: 12px 10px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.cc-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.cc-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cc-slot small { font-weight: 800; font-size: 12px; color: var(--muted); }
+.cc-tile { width: 100%; aspect-ratio: 3 / 4; max-height: 76px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font-family: var(--display); font-size: 32px; font-weight: 800; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
+.cc-tile.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.cc-tile.k0 { background: linear-gradient(180deg, #ffe9a8, #f2c75c); } .cc-tile.k1 { background: linear-gradient(180deg, #bfe0ff, #7fb8f5); } .cc-tile.k2 { background: linear-gradient(180deg, #c8f2d8, #7fdca8); } .cc-tile.k3 { background: linear-gradient(180deg, #ffc9d3, #ff8b95); } .cc-tile.k4 { background: linear-gradient(180deg, #dccaff, #b08cff); }
+.cc-chains { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 28px; }
+.cc-chain { padding: 2px 10px; border-radius: 12px; font-weight: 800; font-size: 14px; color: #1b1230; }
+.cc-chain.k0 { background: #f2c75c; } .cc-chain.k1 { background: #7fb8f5; } .cc-chain.k2 { background: #7fdca8; } .cc-chain.k3 { background: #ff8b95; } .cc-chain.k4 { background: #b08cff; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .cyclecount { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .cyclecount .game-head { grid-column: 1 / -1; }
+  .cyclecount .cc-board { grid-column: 1; grid-row: 2 / span 3; }
+  .cyclecount .cc-tile { max-height: 58px; font-size: 26px; }
+  .cyclecount .dice-message, .cyclecount .bj-panel, .cyclecount .hint { grid-column: 2; width: 100%; margin: 0; }
+  .cyclecount .hint { display: none; }
+  .cyclecount .bj-panel { gap: 6px; }
+}
