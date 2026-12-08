@@ -12946,3 +12946,15 @@ So the 448 copy holds to about 440 device px (about a 425 to 435 px viewport at 
 3. Vision: the lightbar's table rows after item 2 (`copies-list.py`): the UNDER count drops, and the lightbar-448 row stays as recorded. Check: the count in these notes.
 
 Start: queue 726 item 1.
+
+1 RESULT (2026-12-08, DONE; three exact-width cuts measured by swapping each in under the 448 name, restored byte for byte, `cmp` verified): 443 by 12 at 450 by 640 at 1.3x: 61.4 dB (was 41.8). 504 by 12 at 500 by 640 at 1.3x: 61.7 dB (was 39.2). 553 by 12 at 540 by 640 at 1.3x: 61.6 dB (was 37.9). The cuts are 3,898, 4,188 and 4,468 bytes; none is added to the repository.
+2 DECIDED (2026-12-08, no css change; cross-lane question logged in `docs/lanes/cross-lane.md`): the width split cannot hold a fluid box. The 448 copy reads 43.4 at a 406 px box (0.91 times), 41.8 at 443 (0.99 times), and 61.4 at an exact 443, so the reading falls to about 42 at a 1% downscale and a copy per viewport would need a width for nearly every pixel. The art lane keeps `lightbar-448.webp` and records the UNDER range (about 460 to 540 viewport px at 1.3x, 37.9 to 39.2 dB) as known. The choice between a fixed-width bar and a full-width bar is the ui lane's.
+3 RESULT: waits on item 2's answer from the ui lane; the copies-list count is unchanged at this cycle (no copy changed).
+
+## Queue 727 (2026-12-08; written when queue 726 closed)
+
+1. Vision: measure the sensitivity the decision rests on: the 448 copy at 1.3x at three boxes between 443 and 453 device px (one run each, from viewports whose bar draws each), to see the reading at 0.5% and 2% steps. Check: the three readings in these notes, and the decision line kept or revised.
+2. Vision: the layout guard for the phone band after this cycle (no css changed, so a standing check): `node tools/ui/audit.cjs --ids slotsboost --widths 390,540` in the foreground, three-minute limit. Check: exit 0, or each finding named here.
+3. Vision: `copies-list.py` UNDER count against the lightbar row, one reading (the table stays as queue 716 left it). Check: the row's status in these notes.
+
+Start: queue 727 item 1.
