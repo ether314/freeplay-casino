@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush roulette wheel is sharper on a phone at 3 times the screen density
+
+On a phone at 3 times the screen density the lobby's roulette wheel was drawn from a lossy copy that read as low as 39.6 dB against the original (the target is 41). The copy at that density is now lossless, so it matches the original. The file is 136 KB larger, and only screens at 3 times the density and above download it.
+
 ## Art lane: the Gem Rush backdrop on a phone is sharper
 
 The crystal backdrop behind the Gem Rush slot on a phone at 2 times the screen density and up was saved with a little too much compression, so it read 40.6 dB against the original at every phone size (the target is 41). It is saved at quality 92 now and reads 41.4 dB at six phone screens, including 390 by 844 at 3 times and 412 by 915 at 3.5 times, for 24 KB more on the first load.
