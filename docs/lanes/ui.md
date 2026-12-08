@@ -46859,3 +46859,26 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1257. Vision: the mines Start button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
   1258. Vision: the keno Play button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
 - Start: queue item 1256.
+
+## Set 1186 (lane resumed; 1256 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Resumed on the owner's "continue": `.claude/STOP` removed, no USAGE-PAUSE file, `origin/main` at the same commit as this branch (`ee2270ba`) with a clean tree.
+- Item 1256 (slots SPIN at least 44 px tall at 568 × 320): 66 px. Passes.
+- Queue (open; three items):
+  1257. Vision: the mines Start button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+  1258. Vision: the keno Play button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+  1259. Vision: the crash Bet button is inside 568 px wide at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1257.
+
+## Set 1187 (1257 to 1259 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1257 (mines Start at least 44 px at 568 × 320): 60 px. Passes.
+- Item 1258 (keno Play at least 44 px at 568 × 320): 60 px. Passes.
+- Item 1259 (crash Bet right edge inside 568 px at 568 × 320): right edge at 530 px. Passes.
+- Queue (open; three items):
+  1260. Vision: the blackjack Deal button is inside 568 px wide at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
+  1261. Vision: the roulette Spin button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+  1262. Vision: the dice Clear button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+- Start: queue item 1260.
