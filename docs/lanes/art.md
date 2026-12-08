@@ -12665,3 +12665,11 @@ Start: queue 702 item 1 (read only).
 
 2 RESULT (2026-12-08, DONE; from the queue 700 report `reports/q700-diamond288-slots.txt`, same view, no new run): slots 1920 by 1080 at 1.9x: amethyst-288 42.8 dB, topaz-288 43.5, emerald-288 43.0, ruby-288 44.0 (all drawn at 278 px). All four at or above 42.
 3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` reports "AUDIT: clean" and exits 0.
+
+## Queue 703 (2026-12-08; written when queue 702 closed)
+
+1. Vision: the diamond reel at 1.86x (drawn 272 px) reads 42.0 with the 288 file (baseline, queue 702 item 1). A 272 lossless cut from `assets/symbols-3d/diamond.png`, as a srcset entry in the diamond branch of `js/games/slots.js` only, is tested in the same way: its readings at 1920 by 1080 at 1.86x and 1.9x and at 1600 by 900 at 1.9x. Adopt only if all three are 42 or higher and no view drops below its baseline. Check: the three readings in these notes; revert and delete the file on a fail.
+2. Vision: sweep the reel's diamond at slots views not yet read in these notes: 1280 by 800 at 1.9x, 1920 by 1080 at 2x and 1366 by 768 at 2x (the 220 file reads 41.2 at 206 px there, queue 702 item 1). Check: a reading for each view in these notes; any under 41 becomes a Vision item with its box.
+3. Vision: the layout guard for the slots reels: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280` in the foreground (a time limit of three minutes). Check: exit 0, or each finding named here with its cause.
+
+Start: queue 703 item 1.
