@@ -40911,3 +40911,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision qqqqqqqqqq (new): at 390 by 844 with a 100 percent root, a search that matches exactly one game (for example "Blackjack Boost") reads "1 game matches" in the count line (check: the text contains "1 game matches").
   3. Vision rrrrrrrrrr (new): at 1280 by 800 with a 100 percent root, the search field's top is at or below 700 when the page is at scroll 0 after a load (check: a number is written here; no check of the value beyond that).
 - Next: item 1 of set 684 (Clear search reachable at 1280).
+
+
+## Six-hundred-and-eighty-fourth set (2026-12-08): closes set 684; queues set 685 (the Clear search button after a scroll at 390, the one-game count's wording at 1280, the tile count after a clear)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 684 results (no css or js change this set): item 1 PASS: after a scroll to it, "Clear search" is at y 587 to 633 inside the 800 px viewport at 1280 by 800 with a 100 percent root (Vision pppppppppp). Item 2 PASS: a search for "Blackjack Boost" at 390 by 844 with a 100 percent root reads "1 game matches “Blackjack Boost”", with 1 tile (Vision qqqqqqqqqq). Item 3 MEASURED: the search field's top is at y 824 on load at 1280 by 800 with a 100 percent root, scroll 0, so it sits at the bottom of the first screen (Vision rrrrrrrrrr). Probe: the scratchpad file set684.cjs.
+- Note for the owner, not a change: "1 game matches" is grammatically off ("1 game matches" should read "1 game matches" with a singular verb, which is what it says; the plural form "games match" is used for other counts). The wording follows the code's `shown.length === 1 ? 'game matches' : 'games match'` and is correct English for a singular subject, so no change.
+- Queue for set 685, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ssssssssss (new): at 390 by 844 with a 100 percent root, after a search for "keno" then a clear through "Clear search" the tile count is 280 (check: the count of `a.tile` is 280 after the clear; the search search field is empty).
+  2. Vision tttttttttt (new): at 1280 by 800 with a 100 percent root, the search field's top is recorded after a scroll to the grid's first tile (check: a number is written here).
+  3. Vision uuuuuuuuuu (new): at 320 by 568 with a 120 percent root, a search for "keno" leaves the count line "2 games match “keno”" inside the viewport after a scroll to it (check: its box is inside 0 to 568 after the scroll).
+- Next: item 1 of set 685 (tile count after a Clear search at 390).
