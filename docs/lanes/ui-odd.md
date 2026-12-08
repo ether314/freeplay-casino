@@ -1892,3 +1892,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/focus-return.cjs` (main has moved since set 855). Check: exit 0.
 
 - Next: item 1 of set 863.
+
+## Set 863 (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 320`: 1,551 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids progress,arcade,lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (6 screens). The only rows are the lobby's first-tile rows at 844 by 390 and 667 by 375, the accepted limit from set 584.
+- Item 3 PASS: `focus-return.cjs` on current main, exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 864 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11 --widths 320` is not a flag the tool takes; use `node tools/ui/small-text.cjs --below 11` (390 px, the standing measure) on current main. Check: exit 0; count recorded.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` is clean (set 861). Instead: `node tools/ui/fold-check.cjs` on current main. Check: exit 0, folds 0.
+
+- Next: item 1 of set 864.
