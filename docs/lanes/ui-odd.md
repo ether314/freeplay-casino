@@ -3636,4 +3636,15 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. Vision 1 above: `node tools/ui/landscape-check.cjs --viewports 844x390` (background, one wait). Check: family counts written here.
 3. `node tools/ui/return-text.cjs --lobby`. Check: exit 0 (each lobby tile's "N% return" matches its note).
 
-- Next: item 1 of set 1022 (`text-widows.cjs`).
+## Set 1022 result (2026-12-08)
+- Item 1 PASS: `text-widows.cjs` exit 0 at 390, 1280 and 320 px: 1711 to 1713 paragraphs and titles per width, 0 one-word last lines. (The first background run was lost to a container restart; each width was re-run in the foreground.)
+- Vision 1 DONE: `landscape-check.cjs --viewports 844x390`: 317 screens, sideways 0, Close out of reach 0, main action below the viewport 71. By family, from the 71 rows: pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10, heads or rps (Play) 4, draw games (Draw) 3, cherry scatter (Spin) 2, coin flip (Flip) 1. The counts are the same as the 178-row run at both heights, so the 667 by 375 rows are the same families. Decision unchanged (set 1021): accepted height limit.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 313 lobby tiles, 287 state a return, 274 compared with the header, 4 with the note, 0 mismatches. 11 screens with no return at all (the known set from set 842).
+
+## Queue for set 1023 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/landscape-check.cjs --viewports 667x375` (background, one wait). Check: family counts written here, and the sideways and Close counts stay at 0.
+2. `node tools/ui/audit.cjs --widths 320,390 --ids <odd routes>` (the odd list from `audit.cjs list`, every second line from line 1). Check: exit 0.
+3. `node tools/ui/title-check.cjs`. Check: exit 0.
+
+- Next: item 1 of set 1023 (`landscape-check.cjs --viewports 667x375`).
