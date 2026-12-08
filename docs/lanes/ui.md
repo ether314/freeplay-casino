@@ -46753,3 +46753,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1232. Vision: the "Your numbers" modal closes on Escape at 568 × 320. Check: after Escape the modal is gone and focus is on "Your numbers" at 568 × 320 (to be measured).
   1233. Vision: the "Your numbers" modal has no sideways scroll at 320 × 568. Check: the modal's scroll width is at most its client width at 320 × 568 (to be measured).
 - Start: queue item 1231.
+
+## Set 1177 (1231 to 1233 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1231 (Close reachable by Tab at 320 × 568): the sequence reaches "Close" after "Rest of today". Passes.
+- Item 1232 (Escape closes and returns focus at 568 × 320): the modal is closed and focus is on "Your numbers". Passes.
+- Item 1233 (modal no sideways scroll at 320 × 568): scroll width 284 equals client width 284. Passes.
+- Queue (open; three items):
+  1234. Vision: the "Your numbers" modal keeps its heading and close button on screen when it opens at 320 × 568 (the heading's top is inside the viewport). Check: the modal heading's top is at least 0 and at most 568 px at 320 × 568 (to be measured).
+  1235. Vision: the "Your numbers" modal's list of time limits has no clipped label at 390 × 844. Check: each visible button text inside the modal has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1236. Vision: the "Your numbers" modal's backdrop covers the full viewport at 390 × 844. Check: the `.modal-backdrop` box covers 0 to 390 px by 0 to 844 px while open (to be measured).
+- Start: queue item 1234.
