@@ -1,0 +1,37 @@
+== slotsboost at 844x390 at 2.5x: 32 machine pictures drawn, 31 copies
+== slotsboost at 800x360 at 2.5x: 32 machine pictures drawn, 31 copies
+   stage-gem-tablet.webp: skipped (a master with no PNG: its own webp is the only reference, so it is not measured)  slotsboost 844x390@2.5
+   stage-gem-tablet.webp: skipped (a master with no PNG: its own webp is the only reference, so it is not measured)  slotsboost 844x390@2.5
+   logo-gem-rush-boost-896.webp at 616x154 px (slotsboost 844x390@2.5, contain, ref logo-gem-rush-boost.png): 53.5 dB
+   reel-glass.webp at 1731x1038 px (slotsboost 844x390@2.5, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-1024.webp at 1732x1732 px (slotsboost 844x390@2.5, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   lightbar.webp at 1731x22 px (slotsboost 844x390@2.5, 100% 100%, ref lightbar.png): 51.1 dB
+   glow-ring.webp at 416x166 px (slotsboost 844x390@2.5, 100% 100%, ref glow-ring.png): 58.0 dB
+   coin-stack-3-96.webp at 74x74 px (slotsboost 844x390@2.5, contain, ref coin-stack-3.webp): 53.5 dB
+   spin-gem-boost-560.webp at 346x185 px (slotsboost 844x390@2.5, 100% 100%, ref spin-gem-boost.png): 41.9 dB
+   spin-sheen-boost-128.webp at 145x296 px (slotsboost 844x390@2.5, 100% 100%, blur 5.0 px, ref spin-sheen-boost.webp): 52.3 dB
+   emerald.webp at 346x346 px (slotsboost 844x390@2.5, img, ref emerald.png): 59.8 dB
+   star.webp at 346x346 px (slotsboost 844x390@2.5, img, ref star.png): 61.8 dB
+   topaz.webp at 346x346 px (slotsboost 844x390@2.5, img, ref topaz.png): 60.1 dB
+   crown.webp at 346x346 px (slotsboost 844x390@2.5, img, ref crown.png): 60.1 dB
+   diamond.webp at 346x346 px (slotsboost 844x390@2.5, img, ref diamond.png): 60.4 dB
+   amethyst.webp at 346x346 px (slotsboost 844x390@2.5, img, ref amethyst.png): 60.1 dB
+   bars.webp at 346x346 px (slotsboost 844x390@2.5, img, ref bars.png): 61.8 dB
+   ruby.webp at 346x346 px (slotsboost 844x390@2.5, img, ref ruby.png): 59.9 dB
+   stage-gem-tablet.webp: skipped (a master with no PNG: its own webp is the only reference, so it is not measured)  slotsboost 800x360@2.5
+   stage-gem-tablet.webp: skipped (a master with no PNG: its own webp is the only reference, so it is not measured)  slotsboost 800x360@2.5
+   logo-gem-rush-boost-896.webp at 605x151 px (slotsboost 800x360@2.5, contain, ref logo-gem-rush-boost.png): 53.7 dB
+   reel-glass.webp at 1635x982 px (slotsboost 800x360@2.5, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-1024.webp at 1635x1635 px (slotsboost 800x360@2.5, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   lightbar.webp at 1635x23 px (slotsboost 800x360@2.5, 100% 100%, ref lightbar.png): 51.0 dB
+   glow-ring.webp at 386x166 px (slotsboost 800x360@2.5, 100% 100%, ref glow-ring.png): 58.0 dB
+   bars.webp at 327x327 px (slotsboost 800x360@2.5, img, ref bars.png): 61.8 dB
+   seven-gem.webp: skipped (a master with no PNG: its own webp is the only reference, so it is not measured)  slotsboost 800x360@2.5
+   ruby.webp at 327x327 px (slotsboost 800x360@2.5, img, ref ruby.png): 59.8 dB
+   crown.webp at 327x327 px (slotsboost 800x360@2.5, img, ref crown.png): 60.1 dB
+   emerald.webp at 327x327 px (slotsboost 800x360@2.5, img, ref emerald.png): 59.9 dB
+   amethyst.webp at 327x327 px (slotsboost 800x360@2.5, img, ref amethyst.png): 60.1 dB
+   topaz.webp at 327x327 px (slotsboost 800x360@2.5, img, ref topaz.png): 60.1 dB
+   star.webp at 327x327 px (slotsboost 800x360@2.5, img, ref star.png): 61.8 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (28 pairs; 5 masters with no PNG skipped)
+MIN_DB 41.9 over 28 readings

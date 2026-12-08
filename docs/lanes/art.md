@@ -12168,7 +12168,17 @@ Queue 661 (2026-12-08; written when queue 660 closed):
 2. Vision: the THIN line is at 22 with no change; pick the next THIN name (the third entry of the line) and measure its second in-band reading. Check: its row shows two readings and the gate exits 0.
 3. Vision: the probe (scratchpad q652/q660) becomes tools/playtest/lobby-boxes.cjs with a one-line usage note, so the next session can repeat the box measurement. Check: the file exists and prints one line per window.
 
-Start: queue 661 item 2 (item 1 needs a small change to machine-draws, and item 2 is the same work as the THIN lines so far).
+Done (2026-12-08, queue 661):
+1. Not done (carried to queue 662 item 2, the box trace in machine-draws).
+2. Done. spin-gem-boost-560.webp (THIN, third entry): second reading at 844x390@2.5 = 41.9 dB (346x185 px; report q661-boost560.txt, listed, dated). The first reading (42.1 dB at 390x844@2) stands. Both readings are at or just under the 42 floor: the row is NEAR THE BAR, no longer THIN. The copy is unchanged. The gate exits 0; 180 copies from 28 reports; THIN count 21.
+3. Carried to queue 662 item 3.
+
+Queue 662 (2026-12-08; written when queue 661 closed):
+1. Vision: the candidate test for spin-gem-boost-560 (NEAR at 41.9 and 42.1): alt-copy-test with the default candidates at 844x390@2.5 and --size set to the copy's pixel size (see the size line in this queue's ship). Check: three verdict lines, the copy restored (git status clean), and the verdict in these notes.
+2. Vision: the crown-224 box trace (queue 661 item 1, carried): machine-draws prints the element's selector per line (a one-line change in the report) so the element that draws crown-224 is named. Check: the selector in these notes.
+3. Vision: lobby-boxes.cjs from the scratchpad probe, with a usage note, in tools/playtest (queue 661 item 3, carried). Check: the file exists and prints one line per window.
+
+Start: queue 662 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
