@@ -41205,3 +41205,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the slots `.btn-spin` height is measured (check: its height is recorded and compared with 44 px). Route: slots.
   3. At 390 by 844 with a 100 percent root, the mines grid's column count is measured from the `.mn-cell` positions (check: the number of distinct left positions in the first row is recorded). Route: mines.
 - Next: item 1 of set 713 (ENTER pill width at 320).
+
+
+## Seven-hundred-and-thirteenth set (2026-12-08): closes set 713; queues set 714 (the lobby's tile blurb width at 320, the slots step buttons' gap at 320, the blackjack bet chips' count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 713 results (no css or js change this set): item 1 MEASURED: the first ENTER pill is 103 px wide in a 288 px tile at 320 by 568. Item 2 MEASURED: the slots `.btn-spin` is 66 px tall at 320 by 568. Item 3 MEASURED: the mines grid holds 25 cells, 5 distinct columns in its first row, at 390 by 844. Probe: the scratchpad file set713.cjs.
+- Queue for set 714, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's blurb `.tile-blurb` width is measured (check: its width is recorded and compared with the tile's width).
+  2. At 320 by 568 with a 100 percent root, the slots `.step` buttons' gap is measured (check: the horizontal gap between the two step buttons is recorded). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the blackjack bet chips' count is measured from `.chip` elements (check: the count is recorded). Route: blackjack.
+- Next: item 1 of set 714 (tile blurb width at 320).
