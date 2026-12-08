@@ -1212,3 +1212,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 805.
+
+## Set 805 (2026-12-08)
+- Item 1 PASS: exactly one element is named "Games".
+- Item 2 PASS: the filter row is `role="tablist"` named "Game categories" (`js/lobby.js:361`), and each filter button is `role="tab"` with `aria-selected` (one true). The ARIA structure is valid.
+
+## Queue for set 806 (start item 1 next)
+1. Vision: a lobby filter tab responds to the arrow keys (Right moves to the next tab, as the tab pattern asks) at 390 px. Press ArrowRight on the first tab and read which tab is focused. Record the result; a fix only if arrow keys are missing and the change is in `js/lobby.js` (UI-owned).
+2. Vision: each `role="tab"` has `aria-controls` pointing at the tile grid. Record the attribute.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 806.
