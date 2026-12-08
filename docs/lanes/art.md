@@ -12385,3 +12385,17 @@ Band-split test (new, the 553 cut as a second copy for the wide end): 580 by 800
 3. Vision: the THIN line and the rows agree in the regenerated table (item 2's finding): regenerate with `python3 tools/assets/copies-list.py docs/lanes/art-copies.md <reports> --since f37133765` and check that the line names every row whose flag says THIN. Check: the grep of THIN rows against the line in these notes.
 
 Start: queue 678 item 1.
+
+## Queue 678 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, NO CHANGE; the copy stays at 44,038 bytes-class, UNDER budget rule). `stage-gem-portrait-512.webp` at 627 by 966, master `stage-gem-portrait.png`: lossless 575,596 bytes at 390 by 844 at 1.25x (50.3 dB) and 360 by 640 at 1.25x (51.1 dB), 531,558 bytes over. q98 at 390 wide: 42.6 dB at 104,020 bytes (+59,982). q95 at 390 wide: 42.2 dB at 71,524 bytes (+27,486). Every candidate that reaches 42 dB is over the 2,048-byte budget, so the copy stays (NEAR, 40.5 dB at its lowest in the band). Same finding as the other NEAR copies: the dB passes and the bytes do not.
+2 RESULT (2026-12-08, DONE, NO CHANGE): `spin-gem-boost-384.webp` (master `spin-gem-boost.png`). Lossless at 423 by 82 (390 by 844 at 1.25x) reads 54.0 dB at 34,108 bytes (+17,880 over the current file); lossless at 574 by 86 (540 by 640 at 1.3x) reads 67.5 dB at 48,198 bytes (+31,970). q95 fails at both views: 38.1 dB at 423 by 82 and 38.3 dB at 574 by 86 (lossy with alpha, as the notes warn). Only lossless passes, and it is over the budget, so the copy stays (UNDER 40.7 at 574 by 86). This is a byte decision for a person-free call later: the budget (2,048 bytes) stays as the rule.
+3 RESULT (2026-12-08, DONE, measurement): the THIN line and the rows agree in the current table: 16 rows flagged THIN, and the line names the same 16. The disagreement in queue 677 item 2 was in the older table (47543fb3f); the regenerated table has no disagreement.
+
+## Queue 679 (2026-12-08; written when queue 678 closed)
+
+1. Vision: `crown-154.webp` (THIN, one reading at 1200 by 780 at 1.3x, 43.4 dB) gets a second real box in the phone band: `python3 tools/assets/machine-draws` is not a script; run `ROUTES=slotsboost VIEWS=390x844@1.25 REPORT=<file> node tools/playtest/machine-draws.cjs` and grep `crown-154`. Check: a second row in the table at a different box, and the gate exits 0 after regeneration.
+2. Vision: `spin-gem-384.webp` (NEAR at 42.0 dB at 423 by 82, 390 by 844 at 1.25x) gets a lossless cut at 423x82 from `spin-gem.png` (`python3 tools/assets/alt-copy-test.py spin-gem-384.webp spin-gem.png slots 390x844@1.25 --size 423x82 --quality lossless`) and the same at 540 by 640 at 1.3x. Check: the verdict lines, and the bytes against the 2,048-byte budget.
+3. Vision: the phone-band rules at 320 by 568 at 2x (the first narrow window) are read once for each copy in the band, as a one-line table in these notes (copy, box, dB). Check: the table has a line per band copy.
+
+Start: queue 679 item 1.
