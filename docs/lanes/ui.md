@@ -40962,3 +40962,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision fffffffffff (new): at 390 by 844 with a 100 percent root, the first tile's top on load is recorded (check: a number is written here; it is above 844 on load, as set 644 found).
   3. Vision ggggggggggg (new): at 320 by 568 with a 120 percent root, the no-match line's font size is at least 14 px after a search for "zzzzz" (check: the computed font size is 14 or more).
 - Next: item 1 of set 689 (featured link's column at 1280).
+
+
+## Six-hundred-and-eighty-ninth set (2026-12-08): closes set 689; queues set 690 (the Paytable's text size at 390, the lobby's filter count labels at 320, the Your numbers dialog's width at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 689 results (no css or js change this set): item 1 PASS: at 1280 by 800 with a 100 percent root the `.featured` link's left (x 855) is at or beyond the hero text's right (x 537) (Vision eeeeeeeeeee). Item 2 MEASURED: the first lobby tile's top on load at 390 by 844 with a 100 percent root is y 1525, below the fold (Vision fffffffffff). Item 3 PASS: the no-match line's font size is 19.2 px at 320 by 568 with a 120 percent root, at least 14 px (Vision ggggggggggg). Probe: the scratchpad file set689.cjs.
+- Queue for set 690, three items, each measured with the result recorded (start item 1 next):
+  1. Vision hhhhhhhhhhh (new): at 390 by 844 with a 100 percent root, the slots Paytable's body text is at least 14 px (check: the first paragraph in the dialog has a computed font size of 14 or more).
+  2. Vision iiiiiiiiiii (new): at 320 by 568 with a 120 percent root, every lobby `.filter` label's font size is at least 14 px (check: the smallest computed size is 14 or more).
+  3. Vision jjjjjjjjjjj (new): at 320 by 568 with a 120 percent root, the "Your numbers" dialog is at most 320 px wide (check: its width is at most 320).
+- Next: item 1 of set 690 (Paytable body text size at 390).
