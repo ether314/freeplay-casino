@@ -40791,3 +40791,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ggggggggg (new): at 390 by 844 with a 100 percent root, the lobby's `.hero-eyebrow` is inside the hero's box (check: contained).
   3. Vision hhhhhhhhh (new): at 320 by 568 with a 100 percent root, the `.topbar` is at most 200 px tall (check: its height is 200 or less).
 - Next: item 1 of set 672 (ENTER right of the title at 1280).
+
+
+## Six-hundred-and-seventy-second set (2026-12-08): closes set 672; queues set 673 (the desktop tile's name and ENTER order on a second tile, the featured link's text at 390, the hero's picture at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 672 results (no css or js change this set): item 1 PASS: on the first desktop tile at 1280 by 800 the ENTER pill's left (x 354) is past the title's right (x 344), in the same row (Vision fffffffff). Item 2 PASS: the hero eyebrow is inside the hero box at 390 by 844 with a 100 percent root (Vision ggggggggg). Item 3 PASS: the top bar is 113 px tall at 320 by 568 with a 100 percent root, under 200 px (Vision hhhhhhhhh). Probe: the scratchpad file set672.cjs.
+- Queue for set 673, three items, each measured with the result recorded (start item 1 next):
+  1. Vision iiiiiiiii (new): at 1280 by 800 with a 100 percent root, the second lobby tile's ENTER pill is to the right of its title (check: the pill's left is at or beyond the title's right, same row).
+  2. Vision jjjjjjjjj (new): at 390 by 844 with a 100 percent root, the `.featured` link's text is not clipped (check: its scrollWidth at most its clientWidth plus 1).
+  3. Vision kkkkkkkkk (new): at 390 by 844 with a 100 percent root, the `.hero-3d` picture is visible (check: its height above 0 and it is inside the viewport horizontally).
+- Next: item 1 of set 673 (second desktop tile's ENTER order).
