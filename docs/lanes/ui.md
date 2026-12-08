@@ -42982,3 +42982,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   272. Lobby tile count after clearing a search returns to 281 at 1280. Check: tiles count 281 after Escape (empty) following a query.
   273. The hero eyebrow text is at least 11 px at 390 (set 855 covered 320; re-check at 390). Check: `small-text.cjs --below 11 --width 390 --ids lobby` reports 0.
 - Start: queue item 269 (Tab order to Clear search).
+
+## Set 868 (queue items 269 to 273)
+
+- Item 269 (Tab from the search reaches "Clear search"): one Tab. Passes.
+- Item 270 (Enter on "Clear search" restores the list): value empty, 281 tiles. Passes.
+- Item 271 (featured link focus ring at 390): `:focus-visible`, solid 2 px. Passes.
+- Item 272 (count returns to 281 after clearing a query at 1280): 281. Passes.
+- Item 273 (lobby text under 11 px at 390): 0 elements. Passes.
+- Queue (five new; item 274 is the first):
+  274. Lobby keyboard mode at 1280 after the last ship (`audit.cjs keyboard --ids lobby --widths 1280`): KEYBOARD clean, exit 0. Check: exit 0.
+  275. Lobby layout audit at 1920 (`audit.cjs --ids lobby --widths 1920`): clean. Check: exit 0.
+  276. Filter selection with the keyboard: ArrowRight from "All games" selects "Slots" and moves focus to it, and Enter is not needed. Check: `aria-selected` on Slots after one ArrowRight.
+  277. Search clear state after typing then clearing by Backspace keeps the full list at 390. Check: 281 tiles after clearing by keyboard.
+  278. Lobby text widows at 390 after the last ship (`text-widows.cjs --widths 390 --ids lobby`): exit 0.
+- Start: queue item 274 (keyboard audit at 1280).
