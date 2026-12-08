@@ -8,6 +8,8 @@ Copies whose files changed since the reference: crest-gem-288.webp, crest-gem-32
 
 Byte budget, the copies read at each density (one file per copy, the sizes on disk): 1x: 51 copies, 606 KB; 1.5x: 24 copies, 520 KB; 2x: 35 copies, 818 KB; 3x and up: 41 copies, 1,846 KB.
 
+Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 61 copies, 1,944 KB; slots: 54 copies, 1,142 KB; slotsboost: 15 copies, 326 KB.
+
 | Copy | Lowest reading | Where | Readings |
 |---|---|---|---|
 | `amethyst-128.webp` | 42.0 dB | 117x117 px, slots 1440x900@1, img, ref amethyst.png | 4 |
