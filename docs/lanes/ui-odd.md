@@ -805,3 +805,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 768.
+
+## Set 768 (2026-12-08)
+- Item 1 PASS: at 390 px the claim panel sits 18 px below the hero card (stacked, limit 12).
+- Item 2 PASS: at 390 px the claim panel is not clipped (scroll height 218 equals client height 218).
+
+## Queue for set 769 (start item 1 next)
+1. Vision: at 390 px the hero card's `.hero h1` and `.hero p` do not wrap an orphan word (the last line of each has at least two words, from `Range` rects). Record the result for each.
+2. Vision: at 390 px the `.hero-eyebrow` pill (the top badge of the hero) keeps 8 px or more from the hero card's top edge. Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 769.
