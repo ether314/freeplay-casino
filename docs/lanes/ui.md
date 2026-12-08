@@ -41816,3 +41816,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (`css/app.css`, UI-set-751-1): from 561 px wide and 420 px high or less the top bar stays on one row, with padding 4 px and the brand name at 14 px. Re-run of `landscape-check` on all 283 routes: sideways 0, Close out of reach 0, main action below the viewport 238 (was 448): 71 at 844 by 390 (the four arcade limits of set 750 among them), 167 at 667 by 375.
 - Probe at 561 and 600 px wide: no overflow with the same rule.
 - Set 752 next: the 667 by 375 rows still below (167): the next largest stack after the top bar is the game's own `tw-reels`/ball rows and the odds row (`ck-pays`). Measure which game class has the most rows below and pick one shared fix in its own file; check = `landscape-check --viewports 667x375` with the count down and sideways 0.
+
+## Set 752 done (2026-12-08): the 667 by 375 landscape rows (88 routes within 40 px)
+- After set 751 the 667 by 375 landscape check had 167 main actions below the fold: 88 of them within 40 px (44 game classes, all already zoomed by sets 748 and 749, which were not enough at this height). 94 non-boost routes in total; the rest sat 80 to 605 px over (a height limit, recorded).
+- Probe on the main button (absolute zoom): 0.75 left 376 to 415 px; 0.7 left 357 to 395 px; 0.65 left 321 to 372 px.
+- DONE (`css/app.css`, UI-set-752-1): from 561 px wide and 380 px high or less, the 42 classes that clear at 0.7 are zoomed to 0.7, and the 6 that sit lower (Five Card, Stardouble, Plus Three, Red Dog, Star Pair, Walk) to 0.65. The 844 by 390 band (390 px) is not affected.
+- Re-run of `landscape-check --viewports 667x375` on the 88 routes: sideways 0, Close out of reach 0, main action below the viewport 0 (was 88).
+- Recorded cost: taps are about 31 px in this band (0.7 of a 44 to 48 px button; 0.65 for six games is about 29 px). Rejected: leaving these games below the fold.
+- Set 753 next: the 94 non-boost routes with a height limit (80 to 605 px over) at 667 by 375 are listed in the set 752 probe; the remaining rows are the arcade and table limits. Next: check that the 380 px band does not change any route in the lobby or the other lanes' screens (`audit.cjs --ids lobby,dice,slots --widths 390,320` clean), then record which of the remaining rows is a layout change in its own file.
