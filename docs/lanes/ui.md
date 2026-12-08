@@ -43557,3 +43557,49 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   457. Vision: the lobby's name-check (`tools/ui/name-check.cjs`) exits 0 after the last ships. Check: exit 0.
   458. Vision: the lobby's title-check (`tools/ui/title-check.cjs`) exits 0 after the last ships. Check: exit 0.
 - Start: queue item 454 (focus return on Your numbers).
+
+## Set 907 (queue items 454 to 458)
+
+- Item 454 (`tools/ui/focus-return.cjs`): 303 dialogs closed with Escape, 0 with focus lost. Exit 0. Passes.
+- Item 455 (Jump at 320 brings the first tile below the bar): tile top 420, bar bottom 105. Passes.
+- Item 456 (filter and search stay in sync at 390): Slots 20 and 20 tiles after clearing the search. Passes.
+- Item 457 (`tools/ui/name-check.cjs`): exit 0. Passes.
+- Item 458 (`tools/ui/title-check.cjs`): exit 0. Passes.
+- Queue (five new; item 459 is the first):
+  459. Vision: the lobby's `tools/ui/return-text.cjs --lobby` exits 0 after the last ships (the "N% return" tile copy matches its note). Check: exit 0.
+  460. Vision: the lobby's `tools/ui/small-text.cjs --below 11 --width 320 --ids lobby` reports 0 after the last ships. Check: 0.
+  461. Vision: the lobby's `tools/ui/dialog-widows.cjs` exits 0 after the last ships. Check: exit 0.
+  462. Vision: the lobby's `tools/ui/focus-return.cjs` at 320 exits 0 (the phone width). Check: exit 0.
+  463. Vision: the lobby's `tools/ui/landscape-check.cjs --ids lobby` exits 0 after the last ships (the 844 by 390 and 667 by 375 landscape bands). Check: exit 0.
+- Start: queue item 459 (return text on the lobby).
+
+## Set 908 (queue items 459 to 463)
+
+- Item 459 (`return-text.cjs --lobby`): exit 0 (283 tiles, 257 stating a return, 244 compared with the header, 4 with the note). Passes.
+- Item 460 (`small-text.cjs --below 11 --width 320 --ids lobby`): 0 elements. Passes.
+- Item 461 (`dialog-widows.cjs`): 303 dialogs, 630 paragraphs, 0 one-word last lines. Passes.
+- Item 462 (`focus-return.cjs --width 320 --height 568`): 303 dialogs closed by Escape, focus returned in all. Passes.
+- Item 463 (`landscape-check.cjs --ids lobby`): sideways 0, main action below the viewport 0, Close out of reach 0. Exit 0. Passes.
+- Usage figures: not visible to this lane (see the top of this file); the lane continues under the rule.
+- Queue (five new; item 464 is the first):
+  464. Vision: the lobby's `tools/ui/picture-gap.cjs --min 10` exits 0 after the last ships (the gap above and below each game picture at 390). Check: exit 0.
+  465. Vision: the lobby's `tools/ui/text-widows.cjs --widths 390,1280 --ids lobby` exits 0 after the last ships. Check: exit 0.
+  466. Vision: the lobby's `tools/ui/fold-check.cjs` exits 0 or prints only recorded limits after the last ships. Check: output compared with the recorded limits (the Slots SPIN height limit, set 813 family).
+  467. Vision: the lobby's `tools/ui/arcade-hud.cjs` (the arcade stat boxes, lobby-linked routes) exits 0. Check: exit 0.
+  468. Vision: the lobby's `tools/ui/audit.cjs --ids lobby --widths 320,1920` exits 0 after the last ships. Check: exit 0.
+- Start: queue item 464 (picture gap at 390).
+
+## Set 909 (queue items 464 to 468)
+
+- Item 464 (`picture-gap.cjs --min 10`): 101 pictures, 0 closer than 10 px. Passes.
+- Item 465 (`text-widows.cjs --widths 390,1280 --ids lobby`): 2,304 blocks, 0 one-word last lines. Passes.
+- Item 466 (`fold-check.cjs`): 286 routes, 0 folds, 0 gaps outside the band. Passes.
+- Item 467 (`arcade-hud.cjs`): no overflow or null text on the nine arcade routes at 390. Passes.
+- Item 468 (`audit.cjs --ids lobby --widths 320,1920`): clean, exit 0. Passes.
+- Queue (five; item 469 is the first). Mostly checks so far; 469 and 470 change css/app.css:
+  469. Change: the lobby hero's `.hero-3d` at 561 to 899 px sits inside the card (set 881 measured 13 px over the right edge at 900). Set the phone-and-tablet offset so the overhang is at most 2% at 900. Check: overhang at 900 at most 2%, screenshot read at 900 shows the coin clear of the dotted frame, audit lobby 900 exit 0.
+  470. Change: the tile press (`.tile:active`) has a 2px inset ring under reduced motion as well as the shadow change, so the press reads at a glance. Check: box-shadow changes under reduce (already true) and the ring is visible in a 390 screenshot.
+  471. Vision: the lobby's `tools/ui/landscape-check.cjs --viewports 320x568` exits 0 after the last ships. Check: exit 0 or recorded limits.
+  472. Vision: the lobby's `tools/ui/focus-return.cjs --width 390 --height 844` exits 0. Check: exit 0.
+  473. Vision: the lobby's contrast audit at 1920 after the last ships (`audit.cjs contrast --ids lobby` covers 390 and 1280 only; record the 1920 reading by hand for the hero text). Check: hero text colour against the card at 1920 recorded.
+- Start: queue item 469 (hero overhang at 900).
