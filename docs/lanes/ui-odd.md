@@ -1434,3 +1434,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 825.
+
+## Set 825 (2026-12-08)
+- Item 1 PASS: at 768 px the grid has 2 columns and the last row is full (2 tiles; 280 divides by 2, so no lone tile).
+- Item 2 PASS: at 320 px the grid has 1 column.
+
+## Queue for set 826 (start item 1 next)
+1. Vision: at 1280 px the tile grid's column count is 3 and the last row of the All games view holds one tile (280 = 93 x 3 + 1). This is the recorded lone-tile case from set 749; re-check it still holds after the sets since (record the count).
+2. Vision: at 1024 px the tile grid has 3 columns (record the count, and the last row's count).
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 826.
