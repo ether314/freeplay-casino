@@ -1,3 +1,7 @@
+## UI lane: Vault Rush and Vault Rush Boost show their SPIN button on a 1280 by 720 window
+
+- The SPIN button was 246 to 262 px below the bottom of a 720 px tall window. The stage is now zoomed to 0.65 in windows 760 px high or less (the button is 48 px tall, as before). Taller windows are unchanged.
+
 ## UI lane: the Gem Rush Paytable keeps its figures whole on a phone
 
 On a phone (up to 533 px wide), the Paytable's figures broke mid-number: a top prize of 26352.19 showed as 26352.1 and 9 on two lines. The symbol names still wrap; the figure columns now stay on one line. Both fit at 320 and 390 px with no sideways scroll.
