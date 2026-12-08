@@ -11812,4 +11812,8 @@ Queue 627 (2026-12-08; written when queue 626 closed):
 2. Vision: the layout audit (`node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`) after the same change, in the foreground with a three-minute limit. Check: exit 0 or each finding named here.
 3. Vision: the stage-gem-portrait NEAR copy (41.4 dB): record the decision (kept, the 2 KB rule) in the NEAR table; this is recorded, not measured again. Check: the row in the table above names queue 627 as the last review.
 
-Start: queue 627 item 1.
+1 RESULT (2026-12-08, DONE, PASS): whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background with PROGRESS): exit 0, 282 routes, 0 errors; every route reads "errors": "none".
+2 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`: exit 0, "AUDIT: clean (4 game screens and the lobby)".
+3 DONE (2026-12-08): the stage-gem-portrait row in the NEAR table is the decision record; last review queue 627 item 3.
+
+Queue 627 closed. Next: queue 628 (to be written).
