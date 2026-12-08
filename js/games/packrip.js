@@ -266,6 +266,11 @@ export function mount(root, ctx) {
     const pip = pips.children[i];
     pip.replaceChildren(faceCard(card, 'mini'));
     pip.classList.add('on');
+    pip.setAttribute('role', 'button');
+    pip.setAttribute('tabindex', '0');
+    pip.setAttribute('aria-label', `View ${card.creature.name}`);
+    pip.onclick = () => showCard(card);
+    pip.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showCard(card); } };
     if (pending.idx < SLOTS) {
       showDeck();
       busy = false;
@@ -325,6 +330,20 @@ export function mount(root, ctx) {
   }
 
   // ---- dialogs ----
+  function showCard(card) {
+    const c = card.creature;
+    const big = faceCard(card, 'big');
+    const wrap = h('div', { class: 'pr-view', style: '--mx:50%;--my:50%' }, big);
+    if (!reducedMotion()) {
+      wrap.addEventListener('pointermove', (e) => {
+        const r = wrap.getBoundingClientRect();
+        wrap.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(0) + '%');
+        wrap.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(0) + '%');
+      });
+    }
+    modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. A collection card: no value outside this game.` })), actions: [{ label: 'Close', value: true, primary: true }] });
+  }
+
   function showPaytable() {
     const rarityRows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), h('td', { text: `×${mult(i)}` }), h('td', { text: String(creaturesOf(i).length) })));
     const tierBlocks = TIERS.map((t) => {
@@ -356,6 +375,12 @@ export function mount(root, ctx) {
     const cells = CREATURES.map((c) => {
       const n = binder[c.id] || 0;
       const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet' }, svgBox(c), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
+      if (n) {
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('tabindex', '0');
+        cell.onclick = () => showCard({ rarity: c.rarity, creature: c });
+        cell.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showCard({ rarity: c.rarity, creature: c }); } };
+      }
       return cell;
     });
     modal({

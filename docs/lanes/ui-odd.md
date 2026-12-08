@@ -2547,3 +2547,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 916.
+
+## Set 916 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0 (297 dialogs, 0 one-word last lines); `small-text.cjs --below 11` exit 0 (0 text elements under 11 px at 390 px).
+- Item 2 PASS: `tap-size.cjs --width 320`: 3395 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `title-check.cjs` exit 0: 280 game routes, 0 mismatches.
+
+## Queue for set 917 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/fold-check.cjs` after the next merge from another lane. Check: both exit 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+3. Vision: `node tools/ui/arcade-hud.cjs --control` (the check must report the deliberate fault and pass). Check: exit 0.
+
+- Next: item 1 of set 917.
