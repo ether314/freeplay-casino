@@ -1036,3 +1036,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 789.
+
+## Set 789 (2026-12-08)
+- Item 1 PASS: a keyboard-focused lobby filter shows a solid 2 px white outline (`rgb(255, 255, 255)`) with focus-visible.
+- Item 2 PASS with a note: the Tab order from the lobby's first control is the search field (`INPUT`), then the tiles in lobby order (Gem Rush, Gem Rush 3D, Vault Rush, Blackjack, Blackjack Boost, Dice Climb, Dice Climb Boost, Sum to Ten, Sum to Ten Boost, Dice Race, Dice Race Boost). The filters sit before the search field in the DOM, so a Tab through them comes first. The order is sensible; nothing changed.
+
+## Queue for set 790 (start item 1 next)
+1. Vision: the lobby search field (`.game-search`) at 390 px has a placeholder that names a search target, and its height is at least 44 px. Record both.
+2. Vision: the search field's clear control (if present) has an accessible name. Record its name or that it does not exist.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 790.
