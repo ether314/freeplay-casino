@@ -3008,7 +3008,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 - Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
 - Sets 909 to 960 remain clean apart from set 924 (fixed in 22f12d31). The Vision list still has no item that finds a new defect on the current checks, so the next real step is a new check that looks at something the audit does not measure. Candidate for set 961: a per-route screenshot diff at 390 px against the last shipped set, to see visual change that no current check reads.
 
-## Queue for set 961 (start item 1 next)
+## Blocked (set 961, parked after two tries)
+- Tried: a per-route screenshot diff at 390 px (`tools/ui/shot-diff.cjs`, not committed). Attempt 1, byte comparison of two runs on the same tree: dice and slots "changed". Attempt 2, pixel tolerance (over 0.5% of pixels differing by more than 16 in a channel): dice 1.35%, slots 4.04%. Attempt 3, all CSS animations and transitions frozen before each shot: dice 1.83%, slots 3.68%. The same tree differs between runs, so the idle state of the dice and reels changes on load (game state, not CSS). Decision: the file was deleted, not committed, because a check that fails on an unchanged tree is worse than none. Unblocks: a seeded or idle-frozen state for the dice and reel games (a games-lane change), or a per-game mask list. Not a person-only item.
+
+## Queue for set 961 (replaced: item 1 is now the next Vision item)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 961.
 1. Vision: write a screenshot diff (`tools/ui/shot-diff.cjs`, committed) that saves a 390 px screenshot of each game route to the scratchpad and reports the routes whose pixels changed since the previous run. Check: a run on the same tree reports 0 changes.
 2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
