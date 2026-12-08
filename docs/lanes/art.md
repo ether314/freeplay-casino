@@ -11886,4 +11886,6 @@ Queue 633 (2026-12-08; written when queue 632 closed):
 2. Vision: the listed reports are checked for use: each listed report must be the newest source of at least one copy's reading, or it is named for removal. Check: a line per report here, naming the copies it is the newest source for.
 3. Vision: the table's Readings column sorts copies by their newest date, so the oldest-read copies come first in the table. Check: the table order is by date within each group.
 
-Start: queue 633 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the largest THIN copy by bytes is `spin-gem-boost-bar-2400.webp` (343,698 bytes; `spin-gem-bar-2400.webp` is second, 323,014). A second view, 736 by 414 at 3.7x (`docs/lanes/reports/q633-bar2400.txt`, listed): `spin-gem-bar-2400.webp` 49.6 dB and `spin-gem-boost-bar-2400.webp` 49.7 dB at 2271 by 244 px, both no longer THIN. The table is 172 copies from 16 reports.
+
+Queue 633 open: items 2 and 3. Start: queue 633 item 2.
