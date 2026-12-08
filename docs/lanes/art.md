@@ -12859,3 +12859,15 @@ Start: queue 718 item 1.
 3. Vision: the reel's 176 and 195 and 206 copies: confirm each is still drawn at its view after the lobby band change (the lobby does not use these copies, so the expected result is no change). Check: one line in these notes.
 
 Start: queue 719 item 1.
+
+1 DECIDED (2026-12-08, no change): the 1x lobby diamond stays on the 144 copy (42.6 dB, passing). The 124 cut reads 69.3 there, but adopting it needs the generator's band range to start at 1.0 (its `EPS` puts the first band at 1.004), a change to the generator's rule for every centre sprite. That is not taken this cycle: 42.6 clears the bar, and the rule change would touch the crown's bands too. Revisit only if the 1x reading falls under 42.
+2 RESULT (2026-12-08, DONE): the lobby at 1366 by 768 at 1x draws `diamond-144` at 124 px, 42.6 dB (the same copy and reading as at 1920 by 1080 at 1x).
+3 RESULT (2026-12-08, DONE; the reel copies still draw at their views): 1440 by 900 at 1.5x `diamond-176` 71.0 dB; 1280 by 800 at 1.9x `diamond-195` 70.7 dB; 1280 by 800 at 2x `diamond-206` 70.9 dB. No change from the earlier readings.
+
+## Queue 720 (2026-12-08; written when queue 719 closed)
+
+1. Vision: the lobby's 1x diamond (42.6, close to the bar) is watched, not changed (queue 719 item 1). Re-read it once in the next cycle as a standing check. Check: the reading in these notes.
+2. Vision: the lobby's 1280 by 800 at 2x diamond (not read this cycle: the lobby uses the 220 or 288 copy there; one run). Check: the copy and reading in these notes.
+3. Vision: a layout guard on the lobby at 1366 by 768, after the 195 band change: `node tools/ui/audit.cjs --ids lobby --widths 1366,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 720 item 2.
