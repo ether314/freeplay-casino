@@ -772,3 +772,102 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 765.
+
+## Set 765 (2026-12-08)
+- Item 1 PASS (re-read): the hero is a two-column grid (`css/app.css` hero rule: 676 px hero card and 310 px claim panel). Measured as one block it runs from 138 px to 1142 px at 1280 px, so the gutter is 138 px on each side (limit 16). My first reading covered only the card and looked off-centre; it is centred.
+- Item 2 PASS: 3 tile columns at both 1280 px and 1536 px, the recorded design.
+
+## Queue for set 766 (start item 1 next)
+1. Vision: the hero's two columns at 1024 px (between the phone and desktop breakpoints) do not overlap (card right edge at most the claim panel's left edge). Record both edges.
+2. Vision: the claim panel's text (`.claim p`, now 1.5 line-height) at 1024 px sits inside its panel (text bottom at most the panel's bottom). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 766.
+
+## Set 766 (2026-12-08)
+- Item 1 PASS: at 1024 px the hero card's right edge is 668 px and the claim panel's left edge is 686 px (18 px gap, no overlap).
+- Item 2 PASS: at 1024 px the claim text's bottom is 234 px, inside the panel whose bottom is 364 px.
+
+## Queue for set 767 (start item 1 next)
+1. Vision: the lobby at 1024 px has the same tile column count as the recorded design (3 columns at 1280 px, measured in set 765). Record the count at 1024 px and whether any single tile sits alone on the last row (the total count is 280 in All games, so a remainder of 1 is expected: record it).
+2. Vision: the lobby's hero at 768 px keeps the claim panel below the card (no side-by-side overlap). Record both bottoms and tops.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 767.
+
+## Set 767 (2026-12-08)
+- Item 1 PASS: at 1024 px the lobby shows 3 tile columns; the All games remainder of one tile on the last row (280 tiles) is expected and recorded.
+- Item 2 DECIDED, no stack: at 768 px the hero stays two columns, with the card and claim panel side by side (both 127 to 408 px). The check I queued assumed stacking; the design at 768 is side by side, and the grid keeps them apart. Nothing changed.
+
+## Queue for set 768 (start item 1 next)
+1. Vision: the hero at 390 px stacks the card above the claim panel with a gap of at least 12 px (`getBoundingClientRect`: the claim top minus the card bottom). Record the gap.
+2. Vision: at 390 px the claim panel's text (`.claim p`) is not clipped (scrollHeight at most clientHeight of the panel).
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 768.
+
+## Set 768 (2026-12-08)
+- Item 1 PASS: at 390 px the claim panel sits 18 px below the hero card (stacked, limit 12).
+- Item 2 PASS: at 390 px the claim panel is not clipped (scroll height 218 equals client height 218).
+
+## Queue for set 769 (start item 1 next)
+1. Vision: at 390 px the hero card's `.hero h1` and `.hero p` do not wrap an orphan word (the last line of each has at least two words, from `Range` rects). Record the result for each.
+2. Vision: at 390 px the `.hero-eyebrow` pill (the top badge of the hero) keeps 8 px or more from the hero card's top edge. Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 769.
+
+## Set 769 (2026-12-08)
+- Item 1 covered: `text-widows.cjs` (set 736, 390 px) found 0 one-word last lines across 4,646 paragraphs and titles, including the hero's `h1` and `p`.
+- Item 2 PASS: at 390 px the `.hero-eyebrow` ("MEMBERS' SALON") sits 25 px below the hero card's top edge (limit 8).
+
+## Queue for set 770 (start item 1 next)
+1. Vision: the lobby's `.filter.on` (selected) pill at 1280 px has the same height as the unselected pills (`getBoundingClientRect`). Record both heights.
+2. Vision: the tile's `.tile-play` (ENTER) pill has the same height on every one of the first six tiles at 390 px. Record the heights.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 770.
+
+## Set 770 (2026-12-08)
+- Item 1 PASS: at 1280 px the selected and unselected filters are both 35.5 px tall (no change in height when selected).
+- Item 2 PASS: at 390 px the ENTER pills on the first six tiles are all 44 px tall.
+
+## Queue for set 771 (start item 1 next)
+1. Vision: the lobby's `.tile-play` pill and the `.badge` do not overlap at 320 px (the minimum distance between their rects is at least 0 for the first six tiles). Record the smallest distance.
+2. Vision: the page's first-paint heading order is h1 then the tile names (no skipped heading level in the lobby). Read `document.querySelectorAll('h1,h2,h3')` tag order and record it.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 771.
+
+## Set 771 (2026-12-08)
+- Item 1 PASS: at 320 px the badge and ENTER pill on the first six tiles are 229.7 to 232.5 px apart (no overlap).
+- Item 2 PASS: the lobby's headings run h1 then h2, with no skipped level.
+
+## Queue for set 772 (start item 1 next)
+1. Vision: the lobby's `aria-label` or accessible name on each `.tile` link is the tile's title (read `getAttribute('aria-label')` or the link's text for the first six tiles). Record each name; change only if an accessible name is missing.
+2. Vision: every `.filter` button has a text label (no empty buttons). Count the empty ones.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 772.
+
+## Set 772 (2026-12-08)
+- Item 1 DECIDED, no change: the lobby tiles are links with no `aria-label`, so each accessible name is its full text (for example "POPULAR Gem Rush 5 reels · 10 lines · wild ENTER"). The game title is in it, so the name identifies the game. The verbosity is a judgment, and adding an `aria-label` would be a markup change in `js/lobby.js` (UI-owned) worth its own item, not a fix here.
+- Item 2 PASS: all five lobby filters have text, none empty.
+
+## Queue for set 773 (start item 1 next)
+1. Vision: the lobby's tile link `title` attribute (if any) at 390 px does not repeat the title twice. Read `getAttribute('title')` for the first six tiles; record the values.
+2. Vision: a tile's accessible name starts with its game title (not the badge) for the first six tiles, or the badge is hidden from the name with `aria-hidden`. Record whether the badge is in the name.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 773.
+
+## Set 773 (2026-12-08)
+- Item 1 PASS: none of the first six lobby tiles has a `title` attribute, so the title is not repeated.
+- Item 2 DECIDED, no change: the badges (POPULAR, CLASSIC, BOOSTED, and so on) are not `aria-hidden`, so each name begins with the badge. The badge is information (it says why a tile is featured), so it stays in the name. Recorded as a decision.
+
+## Queue for set 774 (start item 1 next)
+1. Vision: each lobby tile's `.tile-blurb` is not repeated in the name twice (the name contains the blurb text once). Read the first six tile names and count repeated phrases; record the count.
+2. Vision: the lobby's `main` landmark exists once (`document.querySelectorAll('main').length === 1`). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 774.
