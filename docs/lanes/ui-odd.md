@@ -2101,3 +2101,15 @@ Plateau note: the standing checks are clean. The lane's open items are the recor
 3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
 
 - Next: item 1 of set 880.
+
+## Set 880 (2026-12-08)
+- Item 1 (recorded under the set 838 limit): `landscape-check.cjs --ids vaultrush,gem3d,crash`: sideways 0, Close out of reach 0. Four rows, all SPIN below the viewport: gem3d (964 and 924 px) and vaultrush (939 and 922 px) at 844 by 390 and 667 by 375. These are the machine layout's height, the same cause as set 838 for slots and gem3d (the stage follows the width). vaultrush is added to that limit. Crash has none.
+- Item 2 PASS: `name-check.cjs` exit 0.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px.
+
+## Queue for set 881 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,vaultrush,gem3d` (foreground). Check: exit 0 (desktop tap targets).
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
+
+- Next: item 1 of set 881.
