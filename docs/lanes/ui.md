@@ -42658,3 +42658,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   167. Lobby small text at 480: `small-text.cjs --below 11 --width 480 --ids lobby` reports 0. Check: 0.
   168. Lobby first tile top at 480 and 600 recorded with the one-tile-or-two-per-row count (the seam's grid). Check: numbers recorded.
 - Start: queue item 164 (taps at 600).
+
+## Set 845 (2026-12-08): queue items 164 to 168 settled
+- Item 164 (lobby taps at 600 by 800): 0 small targets of 28. Passes.
+- Item 165 (lobby audit at 600 and 700): AUDIT clean, exit 0. Passes.
+- Item 166 (widows at 480 and 600): 0 one-word last lines of 2288. Passes.
+- Item 167 (small text at 480): 0 text elements under 11 px. Passes.
+- Item 168 (seam grid, recorded): 480 by 800 one tile per row, first tile 1395 px, 281 rows; 600 by 800 two per row, first tile 1416 px, 141 rows. Recorded; no change.
+- Queue (five new, each with its check):
+  169. Lobby keyboard reach at 480 and 600 (`audit.cjs keyboard --ids lobby --widths 480,600`): KEYBOARD clean. Check: exit 0.
+  170. Lobby contrast at the tablet seam is the same fixed palette; sample the filter and title ratios at 600 by 800 with the set 835 method. Check: each sampled ratio ≥ 4.5.
+  171. Lobby focus rings at 480 by 800 on a filter and a tile (outline ≥ 2 px). Check: both outlines measured.
+  172. The lobby's no-match message at 480 is inside the viewport after scrolling it into view (the set 830 item 91 method). Check: inside the viewport.
+  173. The lobby's section title at 480 and 600 fits (no clipping: `scrollWidth` ≤ `clientWidth`). Check: 0 clipped.
+- Start: queue item 169 (keyboard reach at the seam).
