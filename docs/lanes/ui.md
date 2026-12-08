@@ -41567,3 +41567,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 734 item 1 closed (2026-12-08): the 320 px lobby passes
 - `text-widows.cjs` (1280, 390 and 320 px; 4659 paragraphs and titles): 0 one-word last lines, exit 0. The lobby audit at 320 and 360 px is clean (exit 0). No change.
 - Next: set 734 item 2 (the progress card's buttons at 390 px).
+
+## Set 734 items 2 and 3 closed (2026-12-08): PASS, no change
+- Item 2 PASS: the progress card's two buttons are 70 px tall each and equal width (314 px at 390 px, 244 px at 320 px), with 25 px below them in the card on both widths, and neither button's text is clipped (`scrollHeight` within `clientHeight`). No change.
+- Item 3 PASS: the hero eyebrow and the hero title's H1 share a left edge (38 px at 390 px). No change.
+- Next: set 734 item 4 (the ENTER pills' baselines at 1280 px, with title-check).
