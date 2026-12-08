@@ -46835,3 +46835,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1251. Vision: the blackjack bet chips are at least 44 px at 568 × 320. Check: each `.chip` on #/blackjack is at least 44 × 44 px at 568 × 320 (to be measured).
   1252. Vision: the crash Bet button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
 - Start: queue item 1250.
+
+## Set 1184 (1250 to 1252 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1250 (every lobby tile at least 44 px tall at 568 × 320): 313 tiles, shortest 304 px. Passes.
+- Item 1251 (blackjack chips at least 44 px at 568 × 320): all four 44 px. Passes.
+- Item 1252 (crash Bet at least 44 px tall at 568 × 320): 60 px. Passes.
+- Queue (open; three items):
+  1253. Vision: the lobby's tile titles are not clipped at 568 × 320. Check: each of the 313 tile titles has scrollWidth at most its clientWidth at 568 × 320 (to be measured).
+  1254. Vision: the roulette chips are at least 44 px at 568 × 320. Check: each `.chip` on #/roulette is at least 44 px at 568 × 320 (to be measured).
+  1255. Vision: the dice Roll buttons are at least 44 px tall at 568 × 320. Check: "Roll under" and "Roll over" are at least 44 px tall at 568 × 320 (to be measured).
+- Start: queue item 1253.
