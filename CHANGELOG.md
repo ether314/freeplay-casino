@@ -1,3 +1,7 @@
+## UI lane: the lobby's category filters line up with the search box on a phone
+
+On a phone the filter row stopped 19 px short of the search box at its right edge. The filters now fill their row, so both edges line up at 320, 390 and 768 wide.
+
 ## UI lane: the lobby's category filters are 44 px tall on a desktop
 
 On a desktop-width window the filter pills were 36 px tall. They are now 44 px, matching the narrower bands. They still sit on one row at 1440 wide.

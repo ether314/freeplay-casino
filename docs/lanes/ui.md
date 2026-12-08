@@ -42276,3 +42276,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   32. The lobby's 3D hero canvas sits inside its card at 390 by 844 (bounding boxes, both edges). Check: 0 px outside the card.
   33. `focus-return.cjs` at 1280 (desktop): if the tool takes no width, a probe opens each Paytable on the dice route at 1280 and presses Escape; focus returns to the opener. Check: 0 failures.
 - Start: queue item 29 (tile pills and titles).
+
+## Set 818 (2026-12-08): queue items 29 to 33 settled; one fix
+- Item 29 (tile pills and titles at 390 and 768): 281 tiles, 0 overlaps. Limit: only one tile carries a pill on a fresh visit (pills appear after play), so the play-state overlap is not measured. Passes on the state measured.
+- Item 30 (Close reach at 375 by 667): Close out of reach 0 across 6 dialogs. Passes. The exit 1 is three main action buttons below the viewport on dice, slots and vaultrush: the tall-screen limit already recorded.
+- Item 31 (search and filter right edges): FIXED. At 390 the search ended at 374 px and the filter grid at 355 px (grid 339 px wide inside a 358 px row: no width rule at phone widths). Fix: `css/app.css` appended `@media (max-width: 560px) { body .filters { width: 100%; } }`. After: both edges 304 (320), 374 (390) and 745 (768). `audit --ids lobby --widths 320,390,768` clean. Changelog entry added. At 1280 the search row is narrower by design; not a finding.
+- Item 32 (3D hero canvas inside its card at 390): the canvas box runs 5 px past the card's right edge and 2 px above its top. The card has `overflow: hidden`, so the overhang is clipped and not visible; the box cannot show the coin art's own extent. Decision: no change; recorded.
+- Item 33 (focus return at 1280 for "Your numbers" and each Paytable): `focus-return.cjs` (desktop width not a flag, so this ran at its default 390): 299 dialogs opened and closed by Escape, 0 failures. The 1280 variant was not run; recorded as not done.
+- Queue: empty again. Next: write five new items (set 818 follow-up), then start the first.
+- Queue (five new, each with its check):
+  34. The lobby search box's left edge against the section title's left edge at 390 and 1280 (within 1 px): one probe reading both left edges; if off, align in the owning rule.
+  35. `focus-return.cjs` takes a `--width` flag (shared ui tool; say so in the commit) and runs at 1280 by 800: exit 0 with the dialog count recorded.
+  36. The lobby search box's keyboard focus ring at 390: its outline width is 2 px or more (computed style on focus), and the ring is not clipped by its parent (bounding box inside the row).
+  37. The "No games match" empty-state message at 390 and 1280 has a text colour at 4.5:1 or better against its background (computed colours, the same rule the contrast audit uses).
+  38. The lobby filter pills at 1280 keep one row per the set 815 decision (five on one row, 44 px): `filter-rows` probe at 1280 reports 1 row.
+- Start: queue item 34 (search and title left edges).
