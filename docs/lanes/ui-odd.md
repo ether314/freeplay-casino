@@ -3002,4 +3002,39 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
 
-- Next: item 1 of set 960.
+## Set 960 result (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 390,1280`: 3119 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+- Sets 909 to 960 remain clean apart from set 924 (fixed in 22f12d31). The Vision list still has no item that finds a new defect on the current checks, so the next real step is a new check that looks at something the audit does not measure. Candidate for set 961: a per-route screenshot diff at 390 px against the last shipped set, to see visual change that no current check reads.
+
+## Blocked (set 961, parked after two tries)
+- Tried: a per-route screenshot diff at 390 px (`tools/ui/shot-diff.cjs`, not committed). Attempt 1, byte comparison of two runs on the same tree: dice and slots "changed". Attempt 2, pixel tolerance (over 0.5% of pixels differing by more than 16 in a channel): dice 1.35%, slots 4.04%. Attempt 3, all CSS animations and transitions frozen before each shot: dice 1.83%, slots 3.68%. The same tree differs between runs, so the idle state of the dice and reels changes on load (game state, not CSS). Decision: the file was deleted, not committed, because a check that fails on an unchanged tree is worse than none. Unblocks: a seeded or idle-frozen state for the dice and reel games (a games-lane change), or a per-game mask list. Not a person-only item.
+
+## Queue for set 961 (replaced: item 1 is now the next Vision item)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+## Set 961 result (2026-12-08)
+- Item 1 (queue) PASS: `tap-size.cjs --width 390`: 3515 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `dialog-widows.cjs` exit 0 (303 dialogs, 0 one-word last lines).
+- Item 3 PASS: `name-check.cjs` exit 0.
+- The screenshot diff stays parked (see Blocked above).
+
+## Queue for set 962 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+## Set 962 result (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0; `title-check.cjs` exit 0.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 286 routes, 0 closer than 10 px.
+- Item 3 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two main-action rows below the viewport are the accepted set 838 and set 584 limits.
+
+## Queue for set 963 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all8.txt` after the next merge (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 963.

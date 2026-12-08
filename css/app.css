@@ -581,7 +581,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile:active { outline: 2px solid rgba(227, 180, 94, 0.85); outline-offset: 3px; } /* UI-S910-1: under reduced motion the press is shadow only; a gold outline makes it read at a glance */
+  .tile:active { outline: 2px solid rgba(227, 180, 94, 0.85); outline-offset: 3px; box-shadow: inset 0 0 0 2px rgba(8, 6, 10, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5); background: linear-gradient(145deg, #c9a24a, #6e4a18 32%, #2a1a0a 58%, #9a7030 84%, #c9a24a); } /* UI-S914-1: the frame itself darkens on press, so the press changes colour as well as edge */ /* UI-S910-1: under reduced motion the press is shadow only; a gold outline makes it read at a glance */
   .tile:hover, .tile:focus-visible { transform: none; } /* UI-W202b-2: the keyboard focus lift (UI-W200b) is motion too; the ring stays */
   .tile:hover .shine { transform: translateX(-120%); }
   body .filter:active:not(:disabled) { transform: none; } /* UI-V9cq-2: the 2px press drop is motion too; the colour change stays */

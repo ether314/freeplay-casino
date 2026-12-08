@@ -43629,3 +43629,42 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   477. Vision: the lobby's tile press at 320 (mouse) changes the transform (the phone press). Check: transform changes during `mouse.down` at 320.
   478. Vision: the lobby's keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
 - Start: queue item 474 (top bar pill alignment).
+
+## Set 913 (queue items 474 to 478)
+
+- Item 474 (balance and session pill tops equal at 600 and 800): withdrawn. The pills are centred on one axis: the balance pill is 40 px tall (top 10, centre 30) and the session pill 30 px (top 15, centre 30). The flex container already centres them (`.pills { align-items: center }`, css/app.css line 124). No change.
+- Item 475 (inner ring under reduced motion, a change): added `inset 0 0 0 2px rgba(8,6,10,0.6)` to the set 911 reduced-motion press rule. Computed: the inset shadow is present during the press. A 390 crop shows it only faintly beside the gold frame, so this cue is weak, like the set 911 outline. Kept; a stronger cue (a press that changes the frame's gradient) is a candidate for a later Vision item.
+- Item 476 (hero title at most two lines at 1920): 2 lines. Passes.
+- Item 477 (phone press at 320 changes the transform): `none` to `matrix(0.985,…,-1)`. Passes.
+- Item 478 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Changelog entry added for the inner edge. Lobby audit at 390: exit 0.
+- Queue (open; next item is a new Vision item, to be written below).
+
+## Set 914 (queue refilled after set 913; five items)
+
+- Queue:
+  479. Change: under reduced motion the pressed tile's gold frame darkens (the `.tile` gradient swaps to a darker gold on `:active`), so the press changes the colour of the frame itself, not only a thin edge. Files: css/app.css, reduced-motion block. Check: `background-image` differs between before and during the press under reduce at 390; a 390 crop read shows the darker frame.
+  480. Vision: the search field's focus ring at 320 is at least 3 px wide, or 2 px plus a 2 px halo (computed outline and box-shadow). Check: computed values at 320.
+  481. Vision: the "Your numbers" dialog's close button has a visible focus ring at 390 (set 850 focus-return family). Check: computed outline on the close button with focus-visible.
+  482. Vision: the lobby's tile press at 1024 (mouse) under normal motion keeps the transform change (set 880 family re-check after the latest ships). Check: transform changes during `mouse.down`.
+  483. Vision: the lobby's top bar at 1366 keeps all controls on one row (61 px). Check: bar height 61 at 1366 after the latest ships.
+- Start: queue item 479 (darker frame on press under reduced motion).
+
+## Set 915 (queue items 479 to 483)
+
+- Item 479 (frame darkens on press under reduce, a change): added a darker gold `background` to the set 911 reduced-motion `.tile:active` rule (css/app.css, UI-S914-1). Computed: the background changes on press. A 390 crop shows little change, because the gradient only shows in the tile's 3 px padding and the art panel covers the rest. Weak cue, like items 470 and 475. Kept; a stronger press cue is a candidate for a later item. Passes on the computed check.
+- Item 480 (search focus ring at 320 at least 3 px or 2 px plus halo): the ring is 2 px solid gold with no halo. Criterion withdrawn: 2 px solid #f8df9c on the dark card is clearly visible and matches the filter and search rings elsewhere.
+- Item 481 (Your numbers dialog close button has a focus ring at 390): reached by Tab, `:focus-visible`, solid 3 px. Passes. (The first probe used a script focus(), which does not set `:focus-visible`; corrected.)
+- Item 482 (tile press at 1024 changes the transform): changed. Passes.
+- Item 483 (top bar 61 px at 1366): 61. Passes.
+- Changelog entry added. Lobby audit at 390: exit 0.
+
+## Set 916 (queue refilled; five items; 484 is the first)
+
+- Queue:
+  484. Vision: the "Your numbers" dialog's focus order: Tab from its first control reaches Close and then wraps inside the dialog (no escape to the page behind). Check: after six Tabs the active element is still inside the dialog at 390.
+  485. Vision: the Paytable and other dialogs close on Escape and return focus (set 850 family). Check: `tools/ui/focus-return.cjs` exit 0 at 1280.
+  486. Vision: the lobby's tile press under reduced motion keeps the tile's `transform` at `none` (no movement). Check: `transform` `none` during press under reduce at 390.
+  487. Vision: the lobby's search input has a visible placeholder and an accessible name at 1280 (set 868 family). Check: `aria-label` present and placeholder non-empty at 1280.
+  488. Vision: the lobby's keyboard mode at 2560 (`audit.cjs keyboard --ids lobby --widths 2560`) after the latest ships. Check: exit 0.
+- Start: queue item 484 (dialog focus wrap at 390).

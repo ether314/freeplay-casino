@@ -14,6 +14,19 @@ export const PAYS = { 2: 0.1, 3: 0.4, 4: 1, 5: 2.5, 6: 6, 7: 20, 8: 100, 9: 4302
 /** Of the 262,144 grids, how many hold at least one cluster of this size or bigger (checked by enumeration in tools/simulate-clusterpop.mjs). */
 export const GRIDS_WITH_AT_LEAST = { 2: 252532, 3: 166804, 4: 71620, 5: 24628, 6: 6592, 7: 1264, 8: 112, 9: 4 };
 
+/** The pays for each colour count (3, 4 or 5 colours): `pays` for the 96% game, `boost` for the 102% Boost. The whole-grid pay (size 9) is solved so each set
+ * returns exactly 96.0000% or 102.0000% over all its 3^9, 4^9 or 5^9 grids (tools/simulate-clusterpop.mjs); `withAtLeast` counts the grids with a cluster
+ * of at least that size, also checked by enumeration there. */
+export const SETS = {
+  3: { colors: 3, pays: { 2: 0.05, 3: 0.2, 4: 0.5, 5: 1, 6: 2.5, 7: 8, 8: 40, 9: 703.36 }, boost: { 2: 0.05, 3: 0.2, 4: 0.5, 5: 1, 6: 2.5, 7: 8, 8: 40, 9: 1097.02 },
+    withAtLeast: { 2: 19437, 3: 16257, 4: 9633, 5: 4473, 6: 1641, 7: 441, 8: 57, 9: 3 } },
+  4: { colors: 4, pays: { 2: 0.1, 3: 0.4, 4: 1, 5: 2.5, 6: 6, 7: 20, 8: 100, 9: 4302.06 }, boost: { 2: 0.1, 3: 0.4, 4: 1, 5: 2.5, 6: 6, 7: 20, 8: 100, 9: 8234.22 },
+    withAtLeast: { 2: 252532, 3: 166804, 4: 71620, 5: 24628, 6: 6592, 7: 1264, 8: 112, 9: 4 } },
+  5: { colors: 5, pays: { 2: 0.1, 3: 0.4, 4: 1.5, 5: 4, 6: 12, 7: 50, 8: 600, 9: 64811.2 }, boost: { 2: 0.1, 3: 0.4, 4: 1.5, 5: 4, 6: 12, 7: 50, 8: 600, 9: 88248.7 },
+    withAtLeast: { 2: 1810305, 3: 950905, 4: 319625, 5: 87545, 6: 18425, 7: 2745, 8: 185, 9: 5 } },
+};
+export const gridCount = (colors) => colors ** CELLS;
+
 /** The Boost pays: the same grid and clusters, the whole-grid pay raised to 8,234.22 for an exact 102.0000% return. */
 export const BOOST_PAYS = { ...PAYS, 9: 8234.22 };
 
@@ -27,9 +40,9 @@ const NEIGHBOURS = Array.from({ length: CELLS }, (_, i) => {
 });
 
 /** The grid number 0..262,143 as an array of nine colours (0..3), cell 0 first. */
-export function gridFromNumber(n) {
+export function gridFromNumber(n, colors = COLORS) {
   const g = [];
-  for (let i = 0; i < CELLS; i++) { g.push(n % COLORS); n = Math.floor(n / COLORS); }
+  for (let i = 0; i < CELLS; i++) { g.push(n % colors); n = Math.floor(n / colors); }
   return g;
 }
 
