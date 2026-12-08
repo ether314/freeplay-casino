@@ -41757,3 +41757,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (`css/app.css`, UI-set-743-4): Bingo's Call was at 892 px at 720 high and 892 at 800. Zoom 0.72 up to 760 px high (Call at about 700 px) and 0.85 from 761 to 860 px high. Measured: 0 folds at 720 and 800 px high; the audit is clean.
 - The first selector also names `.bg-screen`, which does not exist on the page; it is harmless and left as is. Recorded so the next pass can remove it.
 - Set 743 items 1 to 5 are now all done or decided. Next: re-run the full 1280 by 720 fold check (expected: Vault Rush and Vault Rush Boost, the recorded limit, are the only folds), then set 744 from the next short-window finds.
+
+## Set 743 closed (2026-12-08): the 1280 by 720 fold check is down from five folds to two
+- `fold-check --width 1280 --height 720` on all 283 routes: 2 folds, both Vault Rush and Vault Rush Boost (the art lane's recorded limit, `css/bonus.css`). Before this set: 5 (Plinko, Gem Breaker, Gem Stack, Bingo, Vault Rush and Vault Rush Boost). The other fixes are in `css/app.css` under UI-set-743-1 to 743-4, each scoped to 901 px and wider with a height band.
+- Set 744 next: the same full check at 1366 by 768 and 1440 by 900 (the two most common laptop sizes), in that order, recording each fold and its fix or limit.
