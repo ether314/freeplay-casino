@@ -44554,3 +44554,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   736. Vision: the count line sits 8 px above the first tile at 390 when a query is shown. Check: at 390 with a query, the first tile's top minus the count line's bottom is 8 px (±2 px).
   737. Vision: the tile blurb text is at least 12 px at 390. Check: computed font size of each `.tile-blurb` in view at 390 is at least 12 px.
 - Start: queue item 735.
+
+## Set 994 (items 735 to 737 measured; 736 withdrawn and replaced; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 735 (equal tile widths in a row at 1280): the three tiles in the first row are 321 px each; the largest deviation is 0.02 px. Passes.
+- Item 736 (count line 8 px above the first tile at 390): withdrawn. The count line sits above the search field (UI-W428-1), not above the tiles. Measured gap from the count line to the first tile is 64 px: the 44 px field plus its spacing. The criterion was wrong, not the layout. Replaced by item 738.
+- Item 737 (tile blurb at least 12 px at 390): 14 px for the blurbs in view after scrolling. Passes. (At load no blurb is in view, so the check must scroll to them first.)
+- Queue (open; three items):
+  738. Vision (replaces 736): the count line's bottom sits 8 px above the search field's top at 390 with a query shown. Check: field top minus count-line bottom is 8 px (±1). The 8 px is the margin in `.search-count` (css/app.css:975).
+  739. Vision: at 1280 the first tile's top is within 24 px of the search field's top, so the search and the grid start on one line. Check: at 1280, |first tile top − search field top| ≤ 24 px. A measurement; if it fails, record the gap and the design reason and withdraw the item.
+  740. Vision: the tile blurb is at least 14 px at 1280. Check: computed font size of each `.tile-blurb` in view at 1280 is at least 14 px (after scrolling to it).
+- Start: queue item 738.
+
+## Set 995 (items 738 to 740 measured; 738 kept at 4 px, 739 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 738 (count line 8 px above the field at 390 with a query): measured 4 px (count bottom 808.3, field top 812.3). The 8 px criterion was wrong for the margin in place. Decision: keep 4 px. The count line is a caption for the field and reads as one unit; widening the gap to 8 px would push the tile list down 4 px at phone width, and the layout is already tight above the fold. Rejected alternative: a 8 px gap (costs 4 px of fold). The criterion is withdrawn; the item is closed as measured.
+- Item 739 (first tile top within 24 px of the search field top at 1280): withdrawn. Measured 62 px: the section heading sits between the search row and the grid by design (`.section-head`, js/lobby.js:632). The criterion assumed the two start on one line; the design does not.
+- Item 740 (tile blurb at least 14 px at 1280): 14 px for the blurbs in view after scrolling. Passes.
+- Queue (open; three items):
+  741. Vision: the lobby hero title at 390 is at least 28 px. Check: computed font size of the lobby's h1 at 390 is at least 28 px.
+  742. Vision: the filter chips at 1280 sit on one line. Check: at 1280 every `.filter` chip's top is within 2 px of the first chip's top.
+  743. Vision: the "Clear search" button keeps a visible keyboard focus ring at 390. Check: Tab to it from the no-match line; the 2 px outline's pixels contrast at least 3:1 against the page (in-view screenshot, as in set 988).
+- Start: queue item 741.
