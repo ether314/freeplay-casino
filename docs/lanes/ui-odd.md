@@ -1928,3 +1928,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: scratch screenshot of gem3d at 390 by 844 (scratchpad, read it). Check: one judgement recorded with the path, and one concrete change or a recorded decision.
 
 - Next: item 1 of set 866.
+
+## Set 866 (2026-12-08)
+- Item 1 PASS (measured): the gem3d Paytable at 320 by 640: the dialog box is 16 to 304 px wide and 32 to 608 px tall, inside the viewport; no sideways scroll (document width 320); Close after the dialog scrolls to its end is at 544 to 590 px, inside the box.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 (judgement, recorded for the gem3d and art lanes, no change): gem3d at 390 by 844 (scratch screenshot set866-gem3d-390.png). Reels, copy, HUD and SPIN are all in view, and SPIN sits at the fold, which is the intended cue. A thin blue rectangle sits inside the reel frame. A DOM probe finds no outline, focus or border on any element (focus is on the body), so the rectangle is painted inside the 3D canvas, not by CSS. Not a UI-lane fix; recorded for the gem3d owner.
+
+## Queue for set 867 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 1280 --ids progress,arcade,lobby` (foreground). Check: exit 0.
+
+- Next: item 1 of set 867.
