@@ -41655,3 +41655,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 739 item 1 closed (2026-12-08): PASS
 - `text-widows.cjs --ids pickrank,dragontiger` (1728 paragraphs and titles at 1280, 390 and 320 px): 0 one-word last lines. No change.
 - Next: set 739 item 2 (Plinko's note at 390 px).
+
+## Set 739 results (2026-12-08): items 2 to 5 measured, no change
+- Item 2 PASS: `text-widows.cjs --ids plinko,mines,baccarat,roulette` (1749 paragraphs and titles): 0 one-word last lines.
+- Item 3 PASS (within the 2 px bar): roulette's "Undo" sits at 209 px and "Spin" at 207 px, both in the bet row's left column (2 px apart). "Repeat last" (85 px) sits on the second row's left edge, as set 732 decided.
+- Item 4 DECIDED, no change: baccarat's "ROAD" label centre is at 189 px against its row's centre at 195 px, 6 px apart, which is outside the 3 px bar. The cause is the label's trailing letter-spacing, which adds space after the last letter and moves the glyphs left of the box's centre. Rejected: a compensating padding, which would change a label's measured box for a glyph shift of 3 px. The label reads centred. Recorded as measured.
+- Item 5 PASS: Mines' Multiplier and Profit boxes are equal width (175 px each) at 390 px.
+- Set 739 closes. Next: a new section (set 740), queued at the next ship, from the games not yet checked at 390 px with fresh screenshots: slots, keno's bet row, coin flip and the Gem Swap screen.
