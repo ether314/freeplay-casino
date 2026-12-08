@@ -43712,3 +43712,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   506. Vision: the search field's clear control (native `type="search"` cancel) is at least 44 px tall at 390 or it is replaced by a visible text button with a 44 px target. Check: measured on the cancel button or the replacement at 390 while text is entered.
   507. Vision: the tiles' title and blurb are not clipped at 320 (no `text-overflow` ellipsis or hidden overflow on `.tile-blurb`). Check: scrollHeight equals clientHeight on each `.tile-blurb` at 320, or the title shows in full (`scrollWidth` at most `clientWidth`).
 - Start: queue item 505 (search match count in the section head).
+
+## Set 920 (queue items 505 to 510; queue refilled)
+
+- Item 505 (section head shows a match count during a search): withdrawn. The lobby already has a polite count line under the field, "68 games match “dice”" (`#search-count`, js/lobby.js lines 421 to 498, UI-W428-1 and UI-V9ar-1). The item rested on a wrong premise; the count is there.
+- Item 506 (search clear control at least 44 px tall at 390): withdrawn. The clear control is Chromium's native cancel button, drawn inside the 44 px search field. It is not a separate element, so there is no separate target to measure. The designed recovery control is the "Clear search" button on the no-match line (item 492, 138 by 46 px).
+- Item 507 (no tile title or blurb clipped at 320): 283 blurbs and 283 titles, 0 clipped. Passes.
+- Item 508 (Slots filter shows the chip's count of tiles): the chip reads "Slots · 20" and 20 tiles show. Passes.
+- Item 509 (clearing the no-match search returns focus to the field at 390): focus on `input.game-search`. Passes.
+- Item 510 (hovered tile keeps `transform` none under reduced motion at 1280): `none`. Passes.
+- Queue (open; three items):
+  511. Vision: the "Today's pick" pill on a tile fits on one line at 390 (`.tile-pick`). Check: its height is one line (under 24 px) on the tile that carries it at 390.
+  512. Vision: the jump link ("Jump to the games") moves focus to the section head after it scrolls, so a keyboard user is at the games. Files: js/lobby.js. Check: after activating the link at 390, `document.activeElement` is inside `.section-head`, or the link is removed from focus order by design (record which).
+  513. Vision: the "ENTER" cue on a tile (`.tile-play`) stays inside its tile frame at 1280. Check: its bounding box lies within `.tile-frame`'s box.
+- Start: queue item 511 (Today's pick pill on one line at 390).
