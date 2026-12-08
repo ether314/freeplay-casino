@@ -45276,3 +45276,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   884. Vision: the dice felt frame is not cut at its sides at 568 × 320. Check: `.dice-felt` left ≥ 0 and right ≤ 568 at 568 × 320 (measured 17 and 551: a guard).
   885. Vision: the slots Paytable link is on screen at 568 × 320. Check: `Paytable` link top is less than 320 at 568 × 320 on #/slots (to be measured).
 - Start: queue item 883.
+
+## Set 1052 (883 to 885 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 883 (blackjack's first action on screen at 568 × 320): "Deal" top 202, bottom 262. Passes.
+- Item 884 (dice felt inside the screen at 568 × 320): 17 to 551 px. Passes (a guard).
+- Item 885 (slots Paytable link on screen at 568 × 320): top 75, bottom 119. Passes.
+- The 568 × 320 review set (1050 to 1052) covers dice, slots, roulette, crash and blackjack. Known limits recorded: dice Roll below the fold (set 1047); lobby first tile at 323 px (set 1047). No new fault was found in the five routes at this size.
+- Queue (open; three items):
+  886. Vision: the lobby and the five reviewed routes keep a 16 px side gutter at 568 × 320. Check: the first and last visible control on each route are at least 16 px from the screen edges at 568 × 320 (to be measured).
+  887. Vision: the lobby's Your numbers button stays on screen at 568 × 320 (top ≥ 0, bottom ≤ 320). Check: its bottom is at most 320 px (measured top 11, bottom 47).
+  888. Vision: the top bar's coin balance stays on one line at 568 × 320. Check: the balance element's height is at most 40 px at 568 × 320 (to be measured).
+- Start: queue item 886.
