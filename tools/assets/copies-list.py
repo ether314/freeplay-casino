@@ -6,18 +6,28 @@ Usage (from the repo root):
 
 Each REPORT is a file written by `REPORT=<file> node tools/playtest/machine-draws.cjs`. The table has one row per copy: the lowest reading
 across the reports, the view it was read at, and how many readings there were. A copy is listed by its file name and its box. It is generated,
-so edit the reports, not the table. A copy's lowest reading is the lowest across every report given, so after a copy changes, leave out the reports made before the change (queue 596 item 3). Exits 0; a copy under 41 dB is marked UNDER THE BAR, and one under 42 dB NEAR THE BAR (queue 595 item 2), in the table.
+so edit the reports, not the table. A copy's lowest reading is the lowest across every report given, except that a report made before the copy's file last changed is ignored for that copy (queue 600 item 1; the file's modification time is the test). Exits 0; a copy under 41 dB is marked UNDER THE BAR, and one under 42 dB NEAR THE BAR (queue 595 item 2), in the table.
 """
 import os
 import re
 import sys
 
 TARGET = 41.0
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 # queue 598 item 2: copies whose reading cannot be tested with alt-copy-test.py yet, with the reason; shown in the table as KNOWN GAP
 KNOWN_GAPS = {
     "spin-sheen-boost-48.webp": "no PNG master in assets/machine (the reference is the lossy webp itself); blur not modelled (queue 596 item 2)",
 }
 LINE = re.compile(r"^\s*(\S+\.webp) at (\d+)x(\d+) px \((.*?)\): ([0-9.]+) dB")
+
+
+def copy_path(name):
+    """The file a copy name points at, in the asset folders (queue 600 item 1); None if it is not found."""
+    for sub in (("assets", "machine"), ("assets", "symbols-3d", "webp"), ("assets", "symbols-3d"), ("assets", "symbols")):
+        p = os.path.join(ROOT, *sub, name)
+        if os.path.exists(p):
+            return p
+    return None
 
 
 def main():
@@ -29,12 +39,17 @@ def main():
     count = {}
     per_view = {}  # queue 594 item 2: the lowest reading at each view a copy was read at
     for rep in reports:
+        rep_time = os.path.getmtime(rep)
         with open(rep, encoding="utf-8") as f:
             for line in f:
                 m = LINE.match(line)
                 if not m:
                     continue
                 name, w, h, where, db = m.group(1), m.group(2), m.group(3), m.group(4), float(m.group(5))
+                # queue 600 item 1: a reading made before the copy's file last changed says nothing about the file now
+                path = copy_path(name)
+                if path and os.path.getmtime(path) > rep_time:
+                    continue
                 count[name] = count.get(name, 0) + 1
                 label = f"{w}x{h} px, {where}"
                 view = where.split(",")[0]  # the view is the first part: "slots 390x844@4"
