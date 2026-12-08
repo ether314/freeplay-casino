@@ -827,3 +827,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 770.
+
+## Set 770 (2026-12-08)
+- Item 1 PASS: at 1280 px the selected and unselected filters are both 35.5 px tall (no change in height when selected).
+- Item 2 PASS: at 390 px the ENTER pills on the first six tiles are all 44 px tall.
+
+## Queue for set 771 (start item 1 next)
+1. Vision: the lobby's `.tile-play` pill and the `.badge` do not overlap at 320 px (the minimum distance between their rects is at least 0 for the first six tiles). Record the smallest distance.
+2. Vision: the page's first-paint heading order is h1 then the tile names (no skipped heading level in the lobby). Read `document.querySelectorAll('h1,h2,h3')` tag order and record it.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 771.
