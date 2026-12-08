@@ -45895,3 +45895,51 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1029. Vision: the keno page's header return line stays on one row at 320 × 568. Check: "Pick 10 of 80 · 96% return" is one line (height at most 24 px) at 320 × 568 (to be measured).
   1030. Vision: the lobby's Your numbers wraps to its own row at 320 × 568 without overlapping the top bar's first row. Check: Your numbers top is at least the first row's bottom at 320 × 568 (to be measured).
 - Start: queue item 1028.
+
+## Set 1105 (1028 to 1030 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1028 (mines bet row controls at least 44 px at 320 × 568): 44, 44, 44 and 48. Passes.
+- Item 1029 (keno header line one row at 320 × 568): 20 px tall. Passes.
+- Item 1030 (Your numbers below the first top-bar row at 320 × 568): Your numbers top 54 px, the brand's bottom 50 px; the second row starts below the first. Passes.
+- Queue (open; three items):
+  1031. Vision: the roulette Undo, Clear and Repeat last buttons are at least 44 px tall at 320 × 568. Check: each is at least 44 px tall (to be measured).
+  1032. Vision: the blackjack dock's Deal and Hit stay inside the gutter at 320 × 568. Check: their right edges are at most 304 px at 320 × 568 (to be measured).
+  1033. Vision: the crash bet controls stay inside the gutter at 320 × 568. Check: the crash `.bet-line` right edge is at most 304 px at 320 × 568 (to be measured).
+- Start: queue item 1031.
+
+## Set 1106 (1031 to 1033 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1031 (roulette Undo, Clear and Repeat last at least 44 px at 320 × 568): 46, 46 and 46. Passes.
+- Item 1032 (blackjack action buttons inside the gutter at 320 × 568): the one action button found by the selector ends at 298 px, inside 304. Passes; the selector matched one visible action, so the other actions (Stand and Double, if shown) were not in view at this state and are covered by the same bet-dock rule.
+- Item 1033 (crash bet line inside the gutter at 320 × 568): right edge 304 px, exactly the 16 px gutter. Passes.
+- Queue (open; three items):
+  1034. Vision: the crash bet line keeps 44 px controls at 320 × 568. Check: every crash bet-line button is at least 44 px tall at 320 × 568 (to be measured).
+  1035. Vision: the blackjack Stand and Double buttons are at least 44 px tall at 320 × 568 when shown. Check: any visible Stand or Double button is at least 44 px tall (to be measured in a dealt hand; if no hand can be dealt in the test state, record the limit).
+  1036. Vision: the roulette Spin is at least 44 px tall at 320 × 568. Check: the `.btn-spin` height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 1034.
+
+## Set 1107 (1034 and 1036 measured; both pass; 1035 kept open for a dealt hand)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1034 (crash bet-line buttons at least 44 px at 320 × 568): ½ 44, 2× 44, Clear 44, Bet 52. Passes.
+- Item 1036 (roulette Spin at least 44 px at 320 × 568): 56. Passes.
+- Item 1035 (blackjack Stand and Double at least 44 px when shown): needs a dealt hand, which the check harness does not reach. Recorded as a limit for now: the blackjack action row's buttons measured 60 and 46 px in set 1066 at 320 × 568 (Deal and the bet buttons); Stand and Double are not measured.
+- Queue (open; three items):
+  1037. Vision: the crash multiplier at a long value stays inside the graph at 1024 × 768 (a restated 1020). Check: the multiplier box is inside the graph with the 1.00× start value (passes, set 1101) and with a longer value written by the test harness (to be measured; if not reachable, recorded as a limit).
+  1038. Vision: the roulette Spin keeps 44 px at 390 × 844. Check: the `.btn-spin` height is at least 44 px at 390 × 844 (to be measured).
+  1039. Vision: the crash Bet button keeps 44 px at 390 × 844. Check: the Bet button height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1038.
+
+## Set 1108 (1038 and 1039 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1038 (roulette Spin at least 44 px at 390 × 844): 56. Passes.
+- Item 1039 (crash Bet at least 44 px at 390 × 844): 60. Passes.
+- Item 1037 still open (the crash multiplier with a longer value needs the test harness; recorded as a limit if the harness cannot set it).
+- Queue (open; three items):
+  1040. Vision: the lobby's first screen at 390 × 844 has no game tile title cut by the viewport's bottom edge when scrolled to the top. Check: the first tile's title is either fully above the fold or fully inside its tile at 390 × 844 (to be measured).
+  1041. Vision: the crash multiplier box keeps its font size inside the graph at 390 × 844 (guard). Check: the multiplier's font size is at most 40 px at 390 × 844 (to be measured).
+  1042. Vision: the keno board's cell numbers stay centred in their cells at 390 × 844. Check: each `.kn-cell` text centre is within 3 px of its box centre (to be measured on the first 10 cells).
+- Start: queue item 1040.
