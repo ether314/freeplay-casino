@@ -71,3 +71,5 @@ docs/lanes/reports/q674-logo224.txt
 docs/lanes/reports/q675-boost224.txt
 # q681-boost384: queue 681 (boost spin 384 at 390x844@1.25: a second real box, 376x82 px, 41.9 dB NEAR)
 docs/lanes/reports/q681-boost384.txt
+# q682-spin384: queue 682 (spin 384 at 390x844@1.25: a second real box, 376x82 px, 42.3 dB)
+docs/lanes/reports/q682-spin384.txt
