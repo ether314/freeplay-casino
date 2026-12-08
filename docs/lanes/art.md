@@ -11528,4 +11528,9 @@ Queue 602 (2026-12-08; open; written when queue 601 closed):
 2 RESULT (2026-12-08, DONE, NOT NEEDED): the 9 `Failed to create browser context` routes of queue 601 item 1 all passed in this run, so the failure did not recur; the concurrency rerun is not needed.
 3 RESULT (2026-12-08, DONE, no change): no new report reads a copy under 41 dB, so no note line is needed; the summary stays at 0 UNDER THE BAR.
 
-Start: queue 603 (not yet written).
+Queue 603 (2026-12-08; open; written when queue 602 closed):
+1. Layout audit of the screens whose copies changed in queues 586 to 600 (crests, logos, the spin 128 and crown 128 copies, the velvet): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d` in the foreground with a limit of three minutes or more. Check: `AUDIT: clean` with exit 0, or each finding listed here with its cause.
+2. Vision: `copies-list.py` lists, in the summary line, the copies whose file changed since queue 586 (from `git log` on the copy files). Check: the summary names them.
+3. Vision: a changes log at the bottom of `art-copies.md`: one line per commit that touched a copy file, with the commit's short hash and the copy. Check: the log has a line for each copy named in the settled list.
+
+Start: queue 603 item 1.
