@@ -11360,7 +11360,7 @@ Queue 585 (2026-12-08; open; written when queue 584 closed):
 
 3 RESULT (2026-12-08, DONE, PASS): the five largest of the 432 lossless WebP copies in `assets/` (found by the VP8L chunk, sizes from the files):
 
-| Copy | Size | Size on disk | Reading on record |
+| Copy | Size | What it is | Reading on record |
 |---|---|---|---|
 | `spin-gem-boost-bar-2400.webp` (2400 by 250) | 343,698 bytes | the boost SPIN bar, wide | not measured in this item |
 | `spin-gem-bar-2400.webp` (2400 by 250) | 323,014 bytes | the SPIN bar, wide | not measured in this item |
@@ -11370,4 +11370,10 @@ Queue 585 (2026-12-08; open; written when queue 584 closed):
 
 The rule for the next lossy re-encode: a copy goes lossless only when no lossy copy at a size near its box clears 41 dB, and the lossless size is written next to the reading (the `roulette-wheel.webp` decision, queue 583 item 3, is the model: 39.6 to 74.0 dB for 51 KB to 187 KB, adopted because only 3x and up download it). Where a lossless copy is over 200 KB, a lossy copy at quality 95 is measured first (`reel-velvet.webp`, queue 584 item 1: 41.3 at q90, 42.8 at q95, 25 KB).
 
-Start: queue 585 is complete. Queue 586 is written next (the notes must say what is next); until then the next item is the Vision item below.
+Start: queue 586 item 1.
+
+Queue 586 (2026-12-08; open; written when queue 585 closed):
+1. RESULT (2026-12-08, DONE, PASS, decision: keep lossless). The two 2400 SPIN bars (`spin-gem-bar-2400.webp`, 323 KB, and `spin-gem-boost-bar-2400.webp`, 344 KB) are used at 3.5x to 3.99x on 601 to 760 px phones. Their generator (`tools/assets/spin-bar-copies-350.py`) keeps a copy only when it reads 41 dB or better against `spin-gem.png` / `spin-gem-boost.png` at every one of 750 device boxes in the band. Measured with the generator's own functions: lossless as shipped reads 46.9 and 47.1 dB at its worst box. Lossy q95 is 105 KB and reads 40.0 and 39.7 dB; lossy q90 is 73 KB and reads 39.5 and 39.1; lossy q98 is 133 KB and reads 40.3 (the bar's hard edges fail first). No lossy copy clears 41 dB across the band, so the lossless copies stay. This also settles the item 3 question above: these bars are lossless because no lossy copy passes the band's rule.
+2. The lobby tile `tile-gem-rush.webp` (576 by 576, 210 KB lossless): test whether a q95 or q98 lossy copy clears 41 dB at its drawn boxes, with `REPORT` on `VIEWS=390x844@3,1280x800@2 ROUTES=lobby`, and record the sizes. Check: a row in these notes with the measured minimum per candidate; change the copy only if a lossy one clears 41 dB and saves at least 100 KB.
+2 RESULT (2026-12-08, DONE; the tile's lossy candidates failed, and the crest's fix is shipped): the lobby tile `tile-gem-rush.webp` (576 px, the 3.5x-and-up copy) is drawn at 617 px on 390 by 844 at 4x: lossless 69.5 dB; lossy q95 35.5 dB and q98 35.7 dB (both under the bar, so lossy is rejected). Keep lossless. While measuring, the 4x run showed `crest-gem-320.webp` at 40.1 dB (338 px box), under 41. Candidates at that box: the 384 master lossless 99.0 dB at 28.9 KB; a 352 lossless copy 49.1 dB at 29.0 KB; the 384 master at q98 42.9 dB at 16.9 KB. Adopted the q98 384 copy (3.8 KB more than before, 13.1 KB); the file keeps its 320 name, so `tools/assets/crest-gem-288-320.py` has a note not to re-run it. Measured minimum at the box after the change: 42.8 dB over 11 readings.
+3. Vision: `tools/assets/lossless-audit.py`, which lists every lossless WebP over 100 KB with its drawn-box reading (from a `REPORT` file) and whether a lossy copy at q95 would pass. Check: the script runs on the repo and prints the list, and exits 0.

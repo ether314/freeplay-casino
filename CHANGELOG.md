@@ -1,3 +1,7 @@
+## UI lane: the Gem Rush Paytable keeps its figures whole on a phone
+
+On a phone (up to 533 px wide), the Paytable's figures broke mid-number: a top prize of 26352.19 showed as 26352.1 and 9 on two lines. The symbol names still wrap; the figure columns now stay on one line. Both fit at 320 and 390 px with no sideways scroll.
+
 ## Art lane: the Gem Rush roulette wheel is sharper on a phone at 3 times the screen density
 
 On a phone at 3 times the screen density the lobby's roulette wheel was drawn from a lossy copy that read as low as 39.6 dB against the original (the target is 41). The copy at that density is now lossless, so it matches the original. The file is 136 KB larger, and only screens at 3 times the density and above download it.
