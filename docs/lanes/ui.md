@@ -45132,3 +45132,47 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   858. Vision: the lobby has no element below the fold on a 390 × 844 phone that is a main action. Check: `node tools/ui/fold-check.cjs` reports no lobby line.
   859. Vision: the lobby holds at 844 × 390 (a phone held sideways) with no sideways scroll and a reachable first tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exits 0.
 - Start: queue item 857.
+
+## Set 1041 (items 857 to 859 passed; 860 found and fixed: the first tile on a phone held sideways)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 857 (no one-word last lines, lobby included): `text-widows.cjs` exit 0, 0 one-word last lines across 5,058 paragraphs and titles. Passes.
+- Item 858 (no main action below the fold at 390 × 844 on the lobby): `fold-check.cjs` exit 0, 0 folds of 304 action buttons. Passes.
+- Item 859 (lobby at phone landscape: no sideways scroll, reachable first tile): `landscape-check.cjs --ids lobby` exit 0; sideways 0. Passes.
+- Item 860 (first tile on screen at 667 × 375, measured 417 before). The stack above the tiles: top bar 0 to 58, hero 80 to 176, heading and two-row filter bar 200 to 338, count line 340 to 361, search 365 to 409, then the tiles at 417. Fixed by:
+  - the filter chips on one row that scrolls sideways (`.filters`, flex nowrap, overflow-x auto): 52 px saved, chips stay 44 px;
+  - "The Gaming Floor" visually hidden (still a heading for screen readers): 42 px saved.
+  The first tile is now at 332 px at 667 × 375 (passes, under 340). At 844 × 390 it moved from 356 to 314 px.
+- Decisions: (a) the chips scroll sideways rather than wrapping, because a second row costs 52 px and the phone's height is the limit; the scrolling row is keyboard-reachable; (b) the heading is hidden on this one screen size only, and it stays in the accessibility tree; rejected: shrinking the chips below 44 px (tap rule), and removing the search (a control).
+- Changelog: "UI lane: the first game tile shows sooner on a phone held sideways". Audit: `audit.cjs --ids lobby --widths 320,390,1024,1280` exit 0.
+- Queue (open; three items):
+  861. Vision: the filter chips on a phone held sideways are all reachable by scrolling the row. Check: at 667 × 375, the last chip's right edge is reachable after scrolling `.filters` to its end (scrollWidth > clientWidth and the last chip ends within the scroller's scroll range).
+  862. Vision: the hidden "The Gaming Floor" heading is not visible at 667 × 375 but is still in the accessibility tree. Check: the `.section-title` box is 1 × 1 px and its text content is "The Gaming Floor".
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861.
+
+## Set 1042 (items 861 and 862 measured; two checks restated; 863 next)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 861: measured at 667 × 375, the five chips fit on one row: `scrollWidth` 627 equals `clientWidth` 627, so the sideways scroll is not used at this width. The last chip ends inside the row (`lastRightInScroller` true). The criterion "scrollWidth > clientWidth" was wrong for this width: the row needs to scroll only at narrower landscape widths. Restated: every chip is reachable at 667 × 375 without scrolling, and the row scrolls at 568 × 320 (to be measured in a later item). Passes as restated.
+- Item 862: `.section-title` box is 1 px wide and 4 px tall, clipped to nothing (`clip-path` inset 50 percent), and its text is "The Gaming Floor". The criterion said 1 × 1 px; the 4 px height is the title's line box, which the clip hides. Restated to: width 1 px, and the text still present. Passes as restated.
+- Decision: the sideways scroll on the filter row stays in place for narrower landscape phones; at 667 it is idle.
+- Queue (open; three items):
+  861b. Vision: at 568 × 320 (a narrow landscape phone) the filter row scrolls to its last chip. Check: `.filters` scrollWidth > clientWidth at 568 × 320, and the last chip is reachable after scrolling to the end.
+  862b. Vision: at 390 × 844 the filter row still wraps to a grid (the sideways scroll rule does not apply in portrait). Check: `.filters` is not nowrap at 390 × 844 (flex-wrap is wrap).
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861b.
+
+## Set 1043 (861b found a regression I made in set 1041; fixed; first tile at 323 px)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Found at 568 × 320 (a narrow landscape phone), by measuring 861b: the flex row let the five chips shrink to fit, and each wrapped to 73 px tall (the labels broke onto two lines). Not visible at 667 × 375, where the chips fit at full width.
+- Fix: `.filters > .filter { flex: 0 0 auto }` on the short-landscape rule, so the chips keep their width and the row scrolls sideways. Measured: chips 44 px tall, one line each, row scroll width 740 against 534 visible at 568 × 320.
+- Also measured after the fix: the first tile at 667 × 375 is at 323 px (was 332; the chips are 44 px tall now). `landscape-check.cjs --ids lobby` exit 0 (sideways 0); lobby audit at 320, 390, 1024, 1280 exit 0.
+- Item 861b restated: at 568 × 320 the row scrolls sideways (scroll width 740, client 534) and the last chip is reachable. Passes as restated.
+- Changelog: the entry of set 1041 stands (its wording, a chip row that scrolls, matches the fix).
+- Queue (open; three items):
+  862b. Vision: at 390 × 844 the filter row still wraps (the nowrap rule does not apply in portrait). Check: `.filters` computed flex-wrap is `wrap` at 390 × 844.
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 in set 1041).
+  864. Vision: no filter chip is taller than 44 px at any landscape size on the lobby. Check: every `.filters > .filter` is 44 px or less in height at 667 × 375, 568 × 320 and 844 × 390.
+- Start: queue item 862b.
