@@ -46540,3 +46540,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1182. Vision: the top bar's coin balance is at least 44 px tall at 390 × 844. Check: the `.bal-num` container's height is at least 44 px at 390 × 844 (to be measured; the container is to be confirmed).
   1183. Vision: the top bar's crown mark is not a tap target (aria-hidden) and does not clip at 320 × 568. Check: the crown element's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1181.
+
+## Set 1159 (1181 passes; 1182 withdrawn)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1181 (top bar Sound button at least 44 px tall at 390 × 844): 44 px. Passes.
+- Item 1182 withdrawn: the coin balance (`.bal-num`, 24 px tall in a 38 px box) is a readout, not a control, so the 44 px tap rule does not apply to it. Measured for the record: the readout is 24 px tall and the box around it 38 px.
+- Queue (open; three items):
+  1183. Vision: the top bar's crown mark does not clip at 320 × 568. Check: the crown element's scrollWidth is at most its clientWidth at 320 × 568 (aria-hidden decoration; to be measured).
+  1184. Vision: the top bar's "Your numbers" button is inside the viewport at 320 × 568. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+  1185. Vision: the top bar's coin balance is inside the viewport at 320 × 568. Check: the `.bal-num` right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1183.
