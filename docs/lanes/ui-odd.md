@@ -2413,3 +2413,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids slots,gem3d,dice,progress` (foreground). Check: exit 0.
 
 - Next: item 1 of set 905.
+
+## Set 905 (2026-12-08)
+- Item 1 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages, 0 gaps outside the band.
+- Item 2 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 3 PASS: `audit.cjs --widths 390,1280 --ids slots,gem3d,dice,progress` exit 0: clean.
+
+## Queue for set 906 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade,lobby` (foreground). Check: exit 0, or each row named (the lobby first-tile rows are the accepted limit, set 584).
+2. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 1280` on current main. Check: exit 0.
+
+- Next: item 1 of set 906.
