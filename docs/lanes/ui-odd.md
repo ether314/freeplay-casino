@@ -1003,3 +1003,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 786.
+
+## Set 786 (2026-12-08)
+- Item 1 PASS: at 1280 px the Slots filter (20) and Free play filter (18) show the same number of tiles as their labels.
+- Item 2 PASS: the Table games filter (115) shows 115 tiles.
+
+## Queue for set 787 (start item 1 next)
+1. Vision: the Player-favored filter (127) shows 127 tiles at 1280 px (click it, count `.tile` elements). Record the count.
+2. Vision: after selecting a filter, the tiles shown are in the same order as the All games view (the first tile of each filter appears earlier in All games). Record the check for Slots.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 787.
