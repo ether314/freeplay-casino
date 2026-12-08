@@ -44793,3 +44793,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   788. Vision: the slots route's "Your numbers" dialog opens and closes with focus returned to its button at 390 (existing tool). Check: `node tools/ui/focus-return.cjs` exits 0 for the slots route.
   789. Vision: a table-game route (#/blackjack) has its "← Lobby" control at least 44 px at 390. Check: the "← Lobby" control on #/blackjack is at least 44 × 44 px.
 - Start: queue item 787.
+
+## Set 1014 (items 787 to 789 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 787 (slots "−" and "+" at least 44 px on #/slots): 44 × 44 px each. Passes.
+- Item 788 (focus returns to the opener after a dialog closes, slots and all routes at 390): `node tools/ui/focus-return.cjs` reports 339 dialogs opened and closed by Escape, 0 not opened, 0 where focus was not returned. Passes. (Run as a shared tool; its result covers the slots route.)
+- Item 789 ("← Lobby" at least 44 px on #/blackjack): 68 × 44 px. Passes.
+- Queue (open; three items):
+  790. Vision: the blackjack route's main action button is at least 44 px tall at 390. Check: the largest visible action button on #/blackjack is at least 44 px tall.
+  791. Vision: the blackjack route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/blackjack is 1.
+  792. Vision: the blackjack route has no sideways scroll at 320 px. Check: at 320 px on #/blackjack, scrollWidth ≤ innerWidth.
+- Start: queue item 790.
+
+## Set 1015 (items 790 to 792 measured on #/blackjack; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 790 (blackjack's main action at least 44 px tall at 390): "Deal" is 74 × 53 px. The largest button by area is "Your numbers" (358 × 44), so the check names the action, not the biggest box. Passes.
+- Item 791 (one h1 on #/blackjack): 1. Passes.
+- Item 792 (no sideways scroll at 320 px on #/blackjack): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/blackjack:
+  793. Vision: the blackjack "Clear" control is at least 44 px tall at 390. Check: "Clear" on #/blackjack is at least 44 px tall.
+  794. Vision: the blackjack "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/blackjack is at least 44 px tall.
+  795. Vision: the blackjack title is at least 20 px at 390. Check: the h1 font size on #/blackjack at 390 is at least 20 px.
+- Start: queue item 793.
+
+## Set 1016 (items 793 to 795 measured on #/blackjack; queue moved to roulette)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 793 ("Clear" at least 44 px tall on #/blackjack): 46 px. Passes.
+- Item 794 ("Your numbers" at least 44 px tall on #/blackjack): 44 px. Passes.
+- Item 795 (blackjack title at least 20 px at 390): 26 px. Passes.
+- Queue (open; three items), on #/roulette:
+  796. Vision: the roulette "← Lobby" control is at least 44 px at 390. Check: "← Lobby" on #/roulette is at least 44 × 44 px.
+  797. Vision: the roulette route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/roulette is 1.
+  798. Vision: the roulette route has no sideways scroll at 320 px. Check: at 320 px on #/roulette, scrollWidth ≤ innerWidth.
+- Start: queue item 796.
