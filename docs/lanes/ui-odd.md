@@ -1615,3 +1615,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/audit.cjs keyboard --report $SCRATCH/keyboard.txt` run in the foreground with a timeout of 580 s. Check: exit 0; any unreached control named with its route, then fixed or recorded.
 
 - Next: item 1 of set 841.
+
+## Set 841 (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 1280` exit 0: 1,551 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 280 lobby tiles, 254 state a return, 241 compared with the header, 4 with the note, 0 mismatches. Finding: 13 screens whose tile states a return show no header return (for example sloth, wrath, slotsboost, vaultboost). Queued as set 842.
+- Item 3 PASS: `audit.cjs keyboard` exit 0: clean on 281 screens.
+
+## Queue for set 842 (start item 1 next)
+1. Vision: list the 13 "NO RETURN ON SCREEN" routes from `return-text.cjs --lobby`, and read one header's markup (slotsboost, wrath) to see whether a header return is the convention. Check: the list and the convention are recorded; decision written: add the header return to each of the 13, or record a reason per route.
+2. Vision: if the convention holds, add the header return to those screens as a copy change in each game's own file (the games lane files: cross-lane line in `docs/lanes/cross-lane.md`, named in the commit). Check: `return-text.cjs --lobby` reports 0 "NO RETURN ON SCREEN" rows for the changed routes, and mismatches stay 0.
+3. Vision: `node tools/ui/audit.cjs --ids slots,wrath,slotsboost,vaultboost --widths 320,390` exit 0. Ship with `node tools/lane/ship.cjs --smoke slots,wrath,slotsboost,dice` once items 1 and 2 pass.
+
+- Next: item 1 of set 842.
