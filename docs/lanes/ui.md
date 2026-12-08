@@ -46324,3 +46324,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1128. Vision: the dice "Roll under" and "Roll over" buttons are at least 44 px tall at 320 × 568. Check: both heights are at least 44 px at 320 × 568 (to be measured).
   1129. Vision: the crash graph's top edge is inside the 320 × 568 viewport. Check: `.crash-view` top is at most 568 px at 320 × 568 (to be measured).
 - Start: queue item 1127.
+
+## Set 1141 (1127 to 1129 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1127 (blackjack felt lettering inside the felt at 320 × 568, read by eye from a screenshot): "BLACKJACK PAYS 3 TO 2" sits inside the green felt, on the curve. Passes.
+- Item 1128 (dice Roll under and Roll over at least 44 px at 320 × 568): both 46 px. Passes.
+- Item 1129 (crash graph top inside 568 px at 320 × 568): top at 203 px. Passes.
+- Queue (open; three items):
+  1130. Vision: the lobby's hero title sits inside the first 568 px at 320 × 568. Check: the hero `h1` top is at most 568 px at 320 × 568 (to be measured).
+  1131. Vision: the roulette table's wheel is inside the 320 × 568 viewport width. Check: the `.wheel-wrap` box is inside 0 to 320 px at 320 × 568 (to be measured).
+  1132. Vision: the mines grid stays inside the 320 px width. Check: the rightmost mines cell's right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1130.
