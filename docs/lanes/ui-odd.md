@@ -2952,4 +2952,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
 
-- Next: item 1 of set 955.
+## Set 955 result (2026-12-08)
+- Item 1 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 287 routes.
+- Item 3 PASS: `text-widows.cjs --widths 320`: 1566 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 956 (start item 1 next)
+1. Vision: `node tools/ui/arcade-hud.cjs --control` after the next merge. Check: exit 0 (positive control reported).
+2. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/close-box.cjs` (320 and 390 default) after the next merge. Check: exit 0.
+
+- Next: item 1 of set 956.
