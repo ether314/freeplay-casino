@@ -44232,3 +44232,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   653. Vision: the top bar's brand text and the lobby title do not repeat the same wording at 390 (the top bar "Freeplay" and the page title "Freeplay" are the same name: check the h1 differs from the brand). Check: the h1 text is not identical to the brand text.
   654. Vision: the lobby's footer or legal line, if any, is not hidden from keyboard users (no `display:none` on a focusable link). Check: every visible `a[href]` on the lobby is in the tab order (`tabIndex >= 0`).
 - Start: queue item 652 (sound name agrees with the label).
+
+## Set 966 (item 652 withdrawn by an earlier decision; 653 and 654 measured; queue refilled)
+
+- Item 652 (the sound control's name agrees with its visible label): withdrawn, following the decision already in the code: js/main.js line 750, `'aria-label': 'Sound'` with `'aria-pressed'` and the comment "UI-W82-1: a constant name; the state is aria-pressed alone". The visible "Sound on"/"Sound off" text is a visual cue added on top. Strictly, the visible words "on" and "off" are not in the name, which is a small label-in-name gap. Changing it would reverse UI-W82-1 (the name would change with the state), so the decision stands and the gap is recorded here for the owner to weigh.
+- Item 653 (the h1 is not the same as the brand text): the h1 is "Welcome to the House" and the brand is "Freeplay". Passes.
+- Item 654 (every visible link is in the tab order at 390): 299 visible links, 0 out of tab order. Passes.
+- Queue (open; three items):
+  655. Vision: the lobby's `aria-hidden` decorative art does not hide any link or button (no interactive element under an `aria-hidden` ancestor) at 390. Check: no visible `a[href]` or `button` has an `aria-hidden="true"` ancestor.
+  656. Vision: the lobby's images with real content (not art) have `alt` text at 390. Check: every `img` without `alt=""` has a non-empty `alt`.
+  657. Vision: the lobby's `title` tooltips on icon buttons do not duplicate their accessible names (no empty name relying on title alone). Check: each top-bar button has a non-empty `aria-label` or visible text.
+- Start: queue item 655 (no interactive element under aria-hidden).
