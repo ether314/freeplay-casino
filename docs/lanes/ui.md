@@ -42144,3 +42144,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Landscape lobby hero strip at 844 by 390: the coin's centre against the topbar. Check: `landscape-check --ids lobby` shows the first tile at 310 px and no finding.
   5. Keno cells at 561 to 900 px: measure the tap size and the fold at 768 by 1024 first; change nothing until a board size keeps Play above the fold. Check: `tap-size.cjs --width 768` and `fold-check --width 768 --height 1024 --ids keno` both reported before any change.
 - Start: item 1 (the lobby filter row). Not started in this set; the next session takes it from here.
+
+## Set 806 (2026-12-08): Vision items 1 and 3 done
+- Item 1 (lobby filter row at 390 and 320; re-measured at 768): three rows at each, unchanged. Closed by the set 777 decision (All games on a full row, the four categories two to a row). Recorded; no change.
+- Item 3 (hero card padding at 390 by 844): `css/app.css` `@media (max-width: 560px) .hero-card` padding 22 px to 16 px top and bottom. Card 222 to 210 px; first tile 1532 to 1520 px; copy untouched. `audit --ids lobby --widths 390,320` clean; `return-text --lobby` 0 mismatches (exit 0 both). The 320 px tile top is unchanged (1538), because a different rule governs that width.
+- Next: item 2 (the whole-lobby keyboard pass in the background, one wait for its exit), then items 4 and 5.
