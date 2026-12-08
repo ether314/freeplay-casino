@@ -2375,3 +2375,15 @@ Plateau note: sets 878 to 901 found no new defect beyond the Paytable fixes of s
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids lobby,progress,arcade` (foreground). Check: exit 0.
 
 - Next: item 1 of set 902.
+
+## Set 902 (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). Routes without a visible title: 20, 19, 20 (route-load variation, set 859).
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches.
+- Item 3 PASS: `audit.cjs --widths 390 --ids lobby,progress,arcade` exit 0: clean.
+
+## Queue for set 903 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/contrast`-free standing check: `node tools/ui/audit.cjs --widths 320 --ids dice,crash,roulette` (foreground). Check: exit 0.
+
+- Next: item 1 of set 903.
