@@ -44408,3 +44408,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   701. Vision: the search field's count line does not shift the tile grid when it appears (the grid's top does not jump by more than 2 px when the count line first shows). Check: the first tile's top before and after typing the first character is within 2 px, or the count line is above the field (the layout ordering from UI-W428-1 keeps the grid still).
   702. Vision: the lobby's Escape key clears no chip selection (Escape is for the search and dialogs only). Check: with "Slots" selected and focus on the body, Escape leaves "Slots" selected.
 - Start: queue item 700 (chip labels one line at 320).
+
+## Set 982 (items 697 to 699 measured; 700 known limit; 701 a change; queue refilled)
+
+- Item 697 (done in set 981, recorded there): passes.
+- Item 698 and 699: recorded in set 981 (passes).
+- Item 700 (chip labels one line at 320): the Player-favored chip wraps to two lines at 320 (the chip bar's layout: `[1,1,1,2,1]` lines). This is the accepted limit from set 830 ("Player-favored · 128" wraps at 320), not a new fault. Recorded as known, not changed.
+- Item 701 (typing does not shift the grid): first measured with viewport coordinates, which the focus scroll confounded; re-measured in page coordinates: the grid moved 29 px when the first letter was typed (the count line appeared above the grid). Change, UI-S940-1, js/lobby.js and css/app.css: the count line keeps its place (`visibility` toggled, not `hidden`) and holds one line of height (`min-height: 1.5em`, 21 px). After the change the grid stays at 1549 px before and after typing, the line is 21 px when hidden and when shown, and the live-region states from set 960 still hold (matches `polite`, zero `off`). The lobby audit at 390 is clean. Changelog entry added.
+- Item 702 (Escape keeps the chip selected): "Slots" stays selected. Passes.
+- Queue (open; three items):
+  703. Vision: the count line, now always present, is not read by a screen reader when it is empty (`visibility: hidden` removes it from the accessibility tree). Check: with an empty query the count line is `visibility: hidden` and has no text.
+  704. Vision: the count line's fade-in animation (`.search-count:not([hidden])`) still runs when the line first shows, now that `hidden` is no longer used. Check: a computed `animation-name` on the count line is `search-count-in` once a query is typed. If not, change the rule to `[style*="visible"]` or a class.
+  705. Vision: the no-match and count lines do not overlap at 390 when both show (the count sits above the field, the no-match line below the chips). Check: their boxes do not intersect with a zero-result query at 390.
+- Start: queue item 703 (empty count line is hidden from assistive tech).
