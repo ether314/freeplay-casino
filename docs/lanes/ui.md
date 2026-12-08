@@ -42076,3 +42076,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (UI-set-792-1): 44 px cells in eight columns at 901 to 1100 px wide. At 1024 by 768: 0 folds and 0 targets under 44 px (Keno, Keno Boost). At 768 by 1024: 0 folds (baseline 0). At 667 by 844: 0 folds. Phone audit at 390 and 320: clean.
 - Recorded limit: at 561 to 900 px wide the Keno cells stay 31 px, because the eight-column board at 44 px pushes Play below the fold at 768 by 1024.
 - Next: Vision item 2 (the arcade back links at 1024).
+
+## Set 794 done (2026-12-08): Vision item 2 (the arcade back links at 1024)
+- Before: the arcade back links were 36 px tall at 901 to 1100 px wide (11 targets at 1024).
+- DONE (UI-set-793-1): 44 px tall with -4 px vertical margins at 901 to 1100 px wide. Echo, Memory and Reaction at 1024 by 768: 0 targets under 44 px for the six arcade routes checked, and 0 folds. The arcade's layout height is unchanged.
+- Next: Vision item 3 (the slot family's plus and minus buttons at 1024, the desktop zoom band).
