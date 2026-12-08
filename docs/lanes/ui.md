@@ -43851,3 +43851,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   547. Vision: the "All games · N" chip is selected by default on a fresh load (no filter remembered from a previous visit that the player did not choose). Check: the selected chip reads "All games" after a fresh page load with empty storage.
   548. Vision: the lobby renders with no console errors at 390 on a fresh load. Check: page `console` error count is 0 during load and a search for "dice".
 - Start: queue item 546 (search field height at 320).
+
+## Set 932 (queue items 546 to 548 measured; queue refilled)
+
+- Item 546 (search field at least 44 px tall at 320): 46 px. Passes.
+- Item 547 (the default chip is All games on a fresh load): "All games" with empty storage. Passes.
+- Item 548 (no console errors on a fresh load and a search for "dice" at 320): 0 console errors, 0 page errors. Passes. Storage was cleared before the load, so this is a fresh-visit run.
+- Queue (open; three items):
+  549. Vision: the lobby's hero title is at least 28 px at 390 (a readable headline on a phone). Check: computed `font-size` of the hero `h1` at 390, at least 28 px.
+  550. Vision: the lobby has no horizontal scroll at 1366 by 768 (desktop laptop). Check: `scrollWidth` equals `clientWidth` on the root at 1366.
+  551. Vision: the lobby's `<html lang>` attribute is set (screen readers and hyphenation). Check: `document.documentElement.lang` is non-empty.
+- Start: queue item 549 (hero title size at 390).
