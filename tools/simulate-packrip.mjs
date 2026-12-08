@@ -1,0 +1,55 @@
+// Pack Rip return check. Two parts, both with the rules from js/games/packrip-math.js, the code the game runs:
+//   1. exact: expectation adds across the five slots, so each tier's return is an integer count of millionths of the stake
+//      (960000 = 96.0000%). No sampling is involved.
+//   2. play: millions of packs from a seeded generator, the return measured against the exact figure. A tier passes when the
+//      measured return is within 4.5 standard errors of the exact one (a seeded run is repeatable, so this never flakes).
+// Usage: node tools/simulate-packrip.mjs [packsPerTier]      default 4,000,000 per tier; exits 1 on any failure.
+import { TIERS, RARITIES, SLOTS, WEIGHT_TOTAL, TARGET_RETURN, weightsOk, returnMillionths, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from '../js/games/packrip-math.js';
+
+const N = Number(process.argv[2]) || 4_000_000;
+let fail = 0;
+
+// xorshift32, seeded, uniform integers by rejection so there is no modulo bias
+function rng(seed) {
+  let x = seed >>> 0 || 1;
+  const next = () => {
+    x ^= x << 13; x >>>= 0;
+    x ^= x >>> 17;
+    x ^= x << 5; x >>>= 0;
+    return x;
+  };
+  return (n) => {
+    const limit = 0x100000000 - (0x100000000 % n);
+    let v;
+    do v = next(); while (v >= limit);
+    return v % n;
+  };
+}
+
+console.log(`Pack Rip: ${SLOTS} cards a pack, weights out of ${WEIGHT_TOTAL}, ${N.toLocaleString('en-US')} packs per tier\n`);
+for (const tier of TIERS) {
+  if (!weightsOk(tier)) { console.log(`${tier.name}: FAIL, a slot's weights do not add up to ${WEIGHT_TOTAL}`); fail++; continue; }
+  const exactM = returnMillionths(tier);
+  const exact = exactM / 1e6;
+  const randInt = rng(0x9e3779b9 ^ tier.stake);
+  let sum = 0, sumSq = 0, paid = 0;
+  const seen = RARITIES.map(() => 0); // packs holding at least one card of each rarity
+  for (let i = 0; i < N; i++) {
+    const pack = drawPack(tier, randInt);
+    const t = packTotal(pack) / 100; // in stakes
+    sum += t; sumSq += t * t;
+    paid += returnFor(tier.stake, pack); // in cents, rounded as the game pays
+    const has = new Set(pack);
+    for (const r of has) seen[r]++;
+  }
+  const mean = sum / N;
+  const se = Math.sqrt((sumSq / N - mean * mean) / N);
+  const z = (mean - exact) / se;
+  const roundedMean = paid / (N * tier.stake);
+  const ok = exactM === Math.round(TARGET_RETURN * 1e6) && Math.abs(z) <= 4.5 && Math.abs(roundedMean - exact) <= 5 * se + 1e-9;
+  if (!ok) fail++;
+  console.log(`${tier.name} (stake ${tier.stake / 100}): exact ${(exact * 100).toFixed(4)}%  played ${(mean * 100).toFixed(4)}% ± ${(se * 100).toFixed(4)}  z ${z.toFixed(2)}  paid-in-cents ${(roundedMean * 100).toFixed(4)}%  ${ok ? 'ok' : 'FAIL'}`);
+  console.log('  packs holding at least one: ' + RARITIES.map((r, i) => `${r.name} 1 in ${oneIn(chanceAtLeastOne(tier, i))} (played 1 in ${seen[i] ? Math.round(N / seen[i]) : '∞'})`).join(', '));
+}
+console.log(fail ? `\n${fail} tier(s) FAILED` : '\nevery tier returns exactly 96.0000%');
+process.exit(fail ? 1 : 0);

@@ -6,6 +6,39 @@ player-favored variants where they fit the existing pattern. For each new game: 
 `tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
 Done when each new game plays in the lobby and its simulator output matches the README claim.
 
+## Queue (top, owner request 2026-12-08): Pack Rip, a trading-card pack game
+
+Route `packrip`, name "Pack Rip", files `js/games/packrip.js`, `packrip-math.js`, `packrip-cards.js`, `css/packrip.css`, `tools/simulate-packrip.mjs`,
+`tools/playtest/packrip.cjs`. Sections, each shipped with `node tools/lane/ship.cjs --smoke packrip,dice,slots`:
+1. [done] Design note and simulator (`packrip-math.js`, `simulate-packrip.mjs`): every tier exactly 96.0000%, plus millions of packs played.
+2. Screen: tier pick, tear (drag or tap), one-at-a-time reveal rarest last, Paytable with the odds, binder, lobby entry (`badge: 'NEW'`), README row, CHANGELOG.
+3. Playtest `tools/playtest/packrip.cjs`, `return-text.cjs --paytable`, `audit.cjs --ids packrip` at 320 and 390 px.
+
+Hard rules from the manager session (kept here so the next session sees them):
+- Original IP only: no Pokemon name, logo, card layout, creature or art, anywhere. The theme is the "Glowfen": 46 original creatures drawn
+  as simple SVG. Ask the art lane for better art through `docs/lanes/cross-lane.md` later.
+- Play money only. The README exclusions stay: no buying packs or tokens, no cash-out, no prizes, no trade-in for anything real, no fake
+  winner ticker, no streak bonus. Cards are a collection for show with a payout multiple; nothing leaves the game. The Add button stays the only refill.
+- Honest odds: the odds are in the Paytable dialog and the return is a stated number the simulator proves. No hidden pity timer.
+- Mute and reduced motion are honored (reduced motion: no tear drag, no shimmer, the cards just flip). Existing sounds only.
+- Phone first: audit at 320 and 390 px, tap targets 44 px or more.
+
+Design (decided, alternatives rejected in brackets):
+- Three pack tiers with fixed stakes: Sprout ₿1.00, Ember ₿5.00, Prism ₿25.00. Every tier returns exactly 96.0000%; they differ in how
+  spread out the odds are (Mythic about 1 in 10,000 packs on Sprout, 1 in 3,333 on Ember, 1 in 1,250 on Prism). [Free stake chips: rejected, a tier is the
+  choice the owner asked for and a fixed stake keeps the Paytable odds per pack readable.]
+- Five cards a pack. Slots 1 to 3 are the body (mostly commons), slot 4 never a common, slot 5 the "rare slot" (never common or uncommon).
+  Slot weights are out of 10,000 and are the Paytable's numbers (see `TIERS` in `packrip-math.js`).
+- Six rarities and their pay as a multiple of the stake, the same in every tier: Common 0.05, Uncommon 0.12, Rare 0.35, Epic 1.5, Legend 8,
+  Mythic 100. The pack pays the stake times the SUM of its five multiples. Cards are shown rarest last; sorting does not change the sum.
+- 46 creatures: 16 common, 12 uncommon, 8 rare, 5 epic, 3 legend, 2 mythic. Which creature of a rarity shows is a uniform cosmetic pick.
+- Exactness: pays are whole hundredths and weights whole ten-thousandths, so each tier's return is an integer number of millionths (960000);
+  `returnMillionths` in the math file is exact, and `tools/simulate-packrip.mjs` also plays 4 million packs per tier from a seeded generator and
+  requires the measured return within 4.5 standard errors. Stakes are whole ₿ so every payout is a whole cent.
+- The wallet is settled when the last card flips, on Reveal all, or when the player leaves mid-reveal, so leaving never loses a pack.
+  [Paying at the rip: rejected, the wallet bar would give away the result before the flips.]
+- Cross-lane: the lobby tile needs a picture; a small `artPackRip` is added to `js/lobby.js` (ui lane's file) as a minimal change, logged in `docs/lanes/cross-lane.md`.
+
 ## Done
 
 LANE STOPPED ON PURPOSE (owner request, after the Stop hook kept re-prompting with nothing unblocked): this checkout has an untracked `.claude/STOP` file, the off switch that `tools/lane-keepalive.sh` documents. It is not committed, so it stops only this session. To run the lane again, delete `.claude/STOP` in this checkout. The next family and the art pictures are still open (see the backlog).

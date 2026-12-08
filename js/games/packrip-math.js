@@ -1,0 +1,107 @@
+// Pack Rip: pure rules and odds, no DOM, so tools/simulate-packrip.mjs can prove the return with the same code the game runs.
+//
+// A pack holds five cards. Each slot draws a rarity from its own weight table (weights out of 10,000), then one creature of that
+// rarity at random (cosmetic: every card of a rarity pays the same). The pack pays the stake times the SUM of its five cards'
+// multiples. The cards are shown rarest last, which does not change the sum.
+//
+// Multiples are whole hundredths of the stake, weights are whole ten-thousandths, so the exact return is an integer
+// count of millionths and every tier returns exactly 96.0000% (see returnMillionths).
+export const SLOTS = 5;
+export const WEIGHT_TOTAL = 10000;
+
+/** Rarity order, rarest last. `x` is the pay in hundredths of the stake (5 = 0.05 times the stake). */
+export const RARITIES = [
+  { id: 'common', name: 'Common', x: 5 },
+  { id: 'uncommon', name: 'Uncommon', x: 12 },
+  { id: 'rare', name: 'Rare', x: 35 },
+  { id: 'epic', name: 'Epic', x: 150 },
+  { id: 'legend', name: 'Legend', x: 800 },
+  { id: 'mythic', name: 'Mythic', x: 10000 },
+];
+
+// Weights per slot, in rarity order [common, uncommon, rare, epic, legend, mythic]. Slots 1 to 3 are the pack's body, slot 4 never
+// holds a common, slot 5 (the "rare slot") never holds a common or an uncommon.
+export const TIERS = [
+  {
+    id: 'sprout',
+    name: 'Sprout Pack',
+    stake: 100, // ₿1.00
+    blurb: 'Gentle odds',
+    slots: [
+      [8796, 1109, 90, 5, 0, 0],
+      [8796, 1109, 90, 5, 0, 0],
+      [8796, 1109, 90, 5, 0, 0],
+      [0, 5903, 3971, 120, 6, 0],
+      [0, 0, 8909, 1000, 90, 1],
+    ],
+  },
+  {
+    id: 'ember',
+    name: 'Ember Pack',
+    stake: 500, // ₿5.00
+    blurb: 'Bolder odds',
+    slots: [
+      [8579, 1283, 130, 8, 0, 0],
+      [8579, 1283, 130, 8, 0, 0],
+      [8579, 1283, 130, 8, 0, 0],
+      [0, 7886, 1900, 200, 14, 0],
+      [0, 0, 9287, 550, 160, 3],
+    ],
+  },
+  {
+    id: 'prism',
+    name: 'Prism Pack',
+    stake: 2500, // ₿25.00
+    blurb: 'Chase the top card',
+    slots: [
+      [9025, 910, 60, 5, 0, 0],
+      [9025, 910, 60, 5, 0, 0],
+      [9025, 910, 60, 5, 0, 0],
+      [0, 6890, 3000, 100, 10, 0],
+      [0, 0, 9371, 511, 110, 8],
+    ],
+  },
+];
+
+export const TARGET_RETURN = 0.96;
+
+export const tierById = (id) => TIERS.find((t) => t.id === id) || TIERS[0];
+
+/** Draw one rarity index from a slot's weight row; `randInt(n)` returns a uniform integer 0..n-1. */
+export function drawRarity(weights, randInt) {
+  let r = randInt(WEIGHT_TOTAL);
+  for (let i = 0; i < weights.length; i++) {
+    if (r < weights[i]) return i;
+    r -= weights[i];
+  }
+  throw new Error('weights do not add up to ' + WEIGHT_TOTAL);
+}
+
+/** The five rarity indexes of a pack, sorted so the rarest comes last (a stable order, ties keep their slot order). */
+export function drawPack(tier, randInt) {
+  return tier.slots.map((w) => drawRarity(w, randInt)).sort((a, b) => a - b);
+}
+
+/** The pack's total in hundredths of the stake. */
+export const packTotal = (rarities) => rarities.reduce((sum, r) => sum + RARITIES[r].x, 0);
+
+/** Units returned for a stake in units (a whole number of ₿1.00) and a drawn pack. Whole cents for whole-dollar stakes. */
+export const returnFor = (stake, rarities) => Math.round((stake * packTotal(rarities)) / 100);
+
+/** Exact expected return of a tier, in millionths of the stake (960000 is 96%). Expectation adds across slots, so no enumeration is needed. */
+export function returnMillionths(tier) {
+  let total = 0;
+  for (const w of tier.slots) w.forEach((wt, i) => (total += wt * RARITIES[i].x));
+  return total;
+}
+
+/** Exact check that every slot's weights add up to 10,000. */
+export const weightsOk = (tier) => tier.slots.length === SLOTS && tier.slots.every((w) => w.length === RARITIES.length && w.reduce((a, b) => a + b, 0) === WEIGHT_TOTAL);
+
+/** The chance (0..1) that a pack holds at least one card of this rarity index. */
+export function chanceAtLeastOne(tier, rarity) {
+  return 1 - tier.slots.reduce((p, w) => p * (1 - w[rarity] / WEIGHT_TOTAL), 1);
+}
+
+/** One in N packs, as a rounded whole number, for the Paytable. */
+export const oneIn = (p) => (p > 0 ? Math.round(1 / p) : Infinity);

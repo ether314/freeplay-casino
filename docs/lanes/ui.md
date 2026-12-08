@@ -42149,3 +42149,30 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 1 (lobby filter row at 390 and 320; re-measured at 768): three rows at each, unchanged. Closed by the set 777 decision (All games on a full row, the four categories two to a row). Recorded; no change.
 - Item 3 (hero card padding at 390 by 844): `css/app.css` `@media (max-width: 560px) .hero-card` padding 22 px to 16 px top and bottom. Card 222 to 210 px; first tile 1532 to 1520 px; copy untouched. `audit --ids lobby --widths 390,320` clean; `return-text --lobby` 0 mismatches (exit 0 both). The 320 px tile top is unchanged (1538), because a different rule governs that width.
 - Next: item 2 (the whole-lobby keyboard pass in the background, one wait for its exit), then items 4 and 5.
+
+## Set 807 (2026-12-08): Vision items 2, 4 and 5 done; five new Vision items
+- Item 2 (whole-lobby keyboard reach, background, one wait): `audit.cjs keyboard --report` KEYBOARD clean, 281 screens, DONE exit 0.
+- Item 4 (landscape lobby hero strip at 844 by 390): `landscape-check --ids lobby` first tile 310 px (unchanged), sideways 0, main action below 0, Close out of reach 0. Exit was 1 because the LOBBY measurement rows counted as findings; fixed in `tools/ui/landscape-check.cjs` (shared tooling: the exit code now counts only finding rows, and the LOBBY rows still print). Recorded in the commit message. Re-run: exit 0.
+- Item 5 (Keno cells at 561 to 900 px): measured before any change. Cells are 52 px at 390, 45 px at 768 and 44 px at 1024 (`.kn-cell`, unzoomed). `tap-size --width 768 --height 1024 --ids keno,kenoboost`: 0 small targets of 178; `fold-check` 0 folds. The "31 px at 561 to 900" limit in earlier notes is out of date: no change made, and the limit is withdrawn.
+- Note from the landscape run: slots at 667 by 375 and 844 by 390 has SPIN below the viewport (887 and 905 px). Recorded as a height limit for the games lane's tall screens; not a lobby item.
+- Vision list (five new, each with its check):
+  1. Slots SPIN below the viewport at 667 by 375 and 844 by 390: decide whether it is a height limit (record) or a zoom band (like set 748). Check: `landscape-check --ids slots,vaultrush`, with the decision recorded.
+  2. Keno cells at 600 px, unmeasured: `keno-cell`-style probe at 561, 600 and 700; if below 44 px, record it; if at 44 or more, withdraw the limit in full. Check: the measured sizes in the notes.
+  3. The lobby tile title against the BOOSTED badge at 768 by 1024 (bounding boxes, as set 777 item 5 did at 390). Check: 0 overlaps reported.
+  4. Contrast of the lobby at 390 and 1280 in the background, one wait: `audit.cjs contrast --report` restricted to the lobby if it takes an id, else the full run. Check: the lobby's lines pass, or each failing line is named with its colour pair.
+  5. Paytable return text across every route that has a Paytable control: `return-text --paytable` (all routes, background, one wait). Check: mismatches 0; the count opened is recorded.
+- Start: Vision item 1 (slots SPIN below the viewport at 667 by 375).
+
+## Set 808 (2026-12-08): Vision items 1 to 5 of set 807 done
+- Item 1 (slots SPIN below the viewport): decided as a recorded height limit, no change. Slots SPIN bottom 887 px at 667 by 375 and 905 px at 844 by 390; Vault Rush 934 and 941 px. The fold is 375 and 390 px, so the button sits 500 to 565 px below it. Bringing it up needs a zoom near 0.4, which puts every tap far below 44 px. The reels are the screen; the limit stands.
+- Item 2 (Keno cells at 561 to 900 px): measured 45 px at 561, 600, 700 and 900 (unzoomed). The limit recorded in earlier sets is withdrawn in full.
+- Item 3 (tile title against the BOOSTED badge at 768 by 1024): 280 tiles, 0 overlaps by text extent.
+- Item 4 (lobby contrast, background, one wait): `audit.cjs contrast --ids lobby` CONTRAST clean, 2 screens at 390 and 1280 px, DONE exit 0.
+- Item 5 (Paytable return text on every route with a Paytable control, background, one wait): 283 routes; 14 Paytables opened; 11 returns checked; mismatches 0; 3 with no figure to compare; 1 with no note return (vaultrush at 99%). The exit code was not captured in this run, so this item is recorded as "0 mismatches", not "exit 0". Re-run with the exit code captured if it matters.
+- Vision list (five new, each with its check):
+  1. Vault Rush's missing note return: the Paytable shows 99% and its note states none. Check: `return-text --paytable --ids vaultrush` compares a figure, and the figure is hand-checked against the rules.
+  2. The three Paytables with no figure to compare: list them with `return-text --paytable`, and for each, state whether a figure is on the screen. Check: the list is recorded in the notes with a decision per route.
+  3. Lobby filter and tile touch targets at 768 by 1024 on the tablet band (tap-size). Check: `tap-size --width 768 --height 1024 --ids lobby` reports 0 small targets.
+  4. Whole-lobby small text under 11 px at 390 px, background: `small-text.cjs --below 11` on every route. Check: the count and the classes are recorded; any class under 11 px that is a body text is fixed or decided.
+  5. Return-text exit codes for the full runs: re-run item 5's Paytable sweep with the exit captured to a file. Check: the file's last line reads DONE exit=0, or names the mismatch.
+- Start: Vision item 1 (Vault Rush's missing note return).
