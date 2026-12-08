@@ -11914,4 +11914,13 @@ Queue 635 (2026-12-08; written when queue 634 closed):
 2 RESULT (2026-12-08, DONE, PASS): the THIN line in the summary lists the largest copies first (the top name is `spin-gem-boost-bar-1780.webp`, 209 KB).
 1 RESULT (2026-12-08, DONE, PASS): second views for the SPIN bars 1060 to 1780 (`docs/lanes/reports/q635-bars.txt`, listed, on slots and slotsboost at 736 by 414 at 1.6, 1.9, 2.3 and 2.7x): 1060 at 1.6x 49.6 and 50.1 dB; 1290 at 1.9x 49.5 and 49.5 dB; 1500 at 2.3x 47.5 and 48.0 dB; 1780 at 2.7x 48.4 and 48.8 dB. All pass, and all four widths now have two readings, so none is THIN. The table is 172 copies from 18 reports.
 
-Queue 635 open: item 3. Start: queue 635 item 3.
+3 RESULT (2026-12-08, DONE, PASS): `docs/lanes/art-reports.txt` has a comment line before each of its 18 reports, naming the queue that made it (the gate reads the paths only, and passes).
+
+Queue 635 closed. Next: queue 636 (below).
+
+Queue 636 (2026-12-08; written when queue 635 closed):
+1. Vision: the THIN count is 33 now. The next THIN copies by bytes (the top of the THIN line) are the lossless plaques? No: the plaques are not measurable (queue 631). Take the top THIN copy that is an `img` (the spin 1500 bars were done in 635); find it from the THIN line and read it at a second view. Check: a second reading in a listed report.
+2. Vision: `copies-list.py` writes the count of copies read at two or more views into the summary, so the progress of second views is visible. Check: the summary line carries the count.
+3. Vision: the lane notes' Blocked item for the plaque (queue 631 item 1) gets its first step, a `tools/playtest/plaque-draws.cjs` skeleton that loads the page and finds `.plaque` elements and their computed border-image, printing each plaque's box and slice (no dB yet). Check: the script runs and prints one line per plaque on slots at 390 by 844 at 2x.
+
+Start: queue 636 item 2 (small), then item 1.
