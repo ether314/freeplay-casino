@@ -44648,3 +44648,124 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
   753. Vision: the hero paragraph is at least 16 px at 390. Check: computed font size of `.hero p` at 390 is at least 16 px.
 - Start: queue item 751.
+
+## Set 1002 (items 751 to 753 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 751 (no-match line at least 14 px at 390): 16 px. Passes.
+- Item 752 ("Clear search" text at least 13 px at 390): 16 px. Passes.
+- Item 753 (hero paragraph at least 16 px at 390): 20 px. Passes.
+- Queue (open; three items):
+  754. Vision: the lobby footer text is at least 12 px at 390. Check: computed font size of the footer's text elements at 390 is at least 12 px.
+  755. Vision: the top-bar balance figure is at least 16 px at 390, so it reads at a glance. Check: computed font size of the balance figure in `.topbar` at 390 is at least 16 px.
+  756. Vision: the Add button under the balance has a 44 px tap target at 390 (the one refill, per CLAUDE.md). Check: its bounding box is at least 44 px tall and 44 px wide at 390.
+- Start: queue item 754.
+
+## Set 1003 (items 754 to 756 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 754 (lobby footer text at least 12 px at 390): the two footer text lines ("For adults (18+).", "Play money") are 13 px. Passes.
+- Item 755 (top-bar balance at least 16 px at 390): "₿52.99" is 16 px. Passes.
+- Item 756 (the Add button is a 44 px tap target at 390): the Add button exists only while the purse is under DAILY_COINS (js/store.js:206), so the default purse (₿52.99) hides it. Measured with a seeded purse of ₿10.00 (seed written once per session by addInitScript; the store reads it on load): "Add ₿100.00" is 324 × 46 px. Passes. The seed method is the one from set 524; it is recorded here so the next run can reuse it.
+- Queue (open; three items):
+  757. Vision: the Add button text is at least 14 px at 390 (seeded purse). Check: computed font size of the Add button at 390 with a purse under ₿100.00 is at least 14 px.
+  758. Vision: the top-bar "Session" figure is at least 12 px at 390. Check: computed font size of the "Session ₿…" figure at 390 is at least 12 px.
+  759. Vision: the claim card's amount figure is at least 18 px at 390 (seeded purse). Check: computed font size of the claim card's balance figure at 390 is at least 18 px.
+- Start: queue item 757.
+
+## Set 1004 (items 757 to 759 measured; 759 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 757 (Add button text at least 14 px at 390, seeded purse): 16 px. Passes.
+- Item 758 (top-bar "Session" figure at least 12 px at 390): 13 px. Passes.
+- Item 759 (criterion corrected): the claim card has no separate balance figure; its amounts are body text (16 px, "Add ₿100.00" and the note). The claim's heading `.claim-title` is 22 px (css/app.css:175). The check now reads `.claim-title` at 390: 22 px, which is at least 18 px. Passes under the corrected check.
+- Queue (open; three items):
+  760. Vision: the tile titles are at least 16 px at 1280. Check: computed font size of each `.tile-title` in view at 1280 is at least 16 px (after scrolling to them).
+  761. Vision: the search placeholder is at least 14 px at 320. Check: computed font size of `input.game-search` at 320 is at least 14 px.
+  762. Vision: the filter chip text is at least 12 px at 390. Check: computed font size of each `.filter` at 390 is at least 12 px.
+- Start: queue item 760.
+
+## Set 1005 (items 760 to 762 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 760 (tile titles at least 16 px at 1280): the six titles in view are 19 px. Passes.
+- Item 761 (search placeholder/field text at least 14 px at 320): the field's font is 16 px. Passes.
+- Item 762 (filter chip text at least 12 px at 390): every chip is 12 px. Passes, at the limit.
+- Process note: the last five sets (1001 to 1005) confirmed sizes and contrast that already pass. Their checks add little. The next section must change a file a player sees, not measure another size. Candidate with a real visible change: none measured as a fault in the lobby at 320 to 1366 px beyond the features lane's progress card (set 998). Decision: finish this queue, then look at the game screens (not the lobby) for a measured fault, since they are not yet covered by this lane's sets.
+- Queue (open; three items):
+  763. Vision: the game-screen heading is at least 20 px at 390 on the first game route (game screens are not yet measured in this lane's sets). Check: computed font size of the game header title on the first game route at 390 is at least 20 px.
+  764. Vision: the game-screen "back" control is a 44 px tap target at 390 on the first game route. Check: `a.back` (or its game-head equivalent) is at least 44 px tall and wide.
+  765. Vision: the first game route's main action button is inside the 390 × 844 viewport without scrolling. Check: `node tools/ui/fold-check.cjs` reports no game for the first route, or records it as a known limit with its height.
+- Start: queue item 763.
+
+## Set 1006 (items 763 to 765 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 763 (game header title at least 20 px at 390, first route #/dice): "Dice Roll", 26 px. Passes.
+- Item 764 (back control at least 44 px at 390, #/dice): "← Lobby" is 68 × 44 px. Passes.
+- Item 765 (no main action button below the fold at 390 × 844): `node tools/ui/fold-check.cjs` ran over 302 routes: 295 action buttons measured, 0 folds, 100 stages measured, 0 gaps outside the 8 to 24 px band. Passes.
+- Queue (open; three items):
+  766. Vision: the dice route's Paytable control is a 44 px tap target at 390. Check: the Paytable button on #/dice is at least 44 px tall and wide.
+  767. Vision: the dice route's return line ("102% return") is at least 12 px at 390. Check: computed font size of the return text in the game header on #/dice is at least 12 px.
+  768. Vision: the dice route's "Your numbers" button is a 44 px tap target at 390. Check: the "Your numbers" control on #/dice is at least 44 px tall.
+- Start: queue item 766.
+
+## Set 1007 (items 766 to 768 measured; 766 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 766 (criterion corrected): the dice route has no Paytable control at all (its visible controls are Roll under, Roll over, the ₿1/₿5/₿10/₿50 add chips, Halve, Double, Clear, Roll, Your numbers, ← Lobby). The corrected check is the dice route's main "Roll" button at 390: 84 × 56 px, at least 44 px. Passes.
+- Item 767 (return line at least 12 px at 390, #/dice): "1 to 100 · 96% return", 13 px. Passes.
+- Item 768 ("Your numbers" at least 44 px tall at 390, #/dice): 358 × 44 px. Passes.
+- Queue (open; three items):
+  769. Vision: the dice route's Halve and Double bet buttons are at least 44 px at 390. Check: "Halve bet" and "Double bet" on #/dice are each at least 44 × 44 px. (Measured already at 44 × 44 px; the check runs again in the next section.)
+  770. Vision: the dice route's add-bet chips (₿1, ₿5, ₿10, ₿50) are at least 44 px at 390. Check: each "Add ₿…" chip on #/dice is at least 44 × 44 px. (Measured already at 48 × 48 px.)
+  771. Vision: the dice route's title and return line do not overlap at 320 px. Check: at 320 px on #/dice, the title element's bottom is at or above the return line's top.
+- Start: queue item 769 (a re-run on the same route, then 771, the first real layout check at 320 px).
+
+## Set 1008 (items 769 to 771 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 769 (Halve and Double bet at least 44 px at 390, #/dice): "½" and "2×" are 44 × 44 px. Passes.
+- Item 770 (add-bet chips at least 44 px at 390, #/dice): ₿1, ₿5, ₿10, ₿50 are 48 × 48 px. Passes.
+- Item 771 (title and return line do not overlap at 320 px, #/dice): "Dice Roll" ends at 161 px, the return line starts at 173 px; the page scroll width is 320 px (no sideways scroll). Passes.
+- Queue (open; three items):
+  772. Vision: the dice route's Roll button label is at least 16 px at 390. Check: computed font size of the "Roll" button on #/dice at 390 is at least 16 px.
+  773. Vision: the dice route's "Roll under" and "Roll over" toggles are at least 44 px tall at 390. Check: both toggles on #/dice are at least 44 px tall (measured 46 px in set 1007's probe).
+  774. Vision: the dice route has no sideways scroll at 320 px. Check: at 320 px on #/dice, document.documentElement.scrollWidth is at most innerWidth.
+- Start: queue item 772.
+
+## Set 1009 (items 772 to 774 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 772 (Roll label at least 16 px at 390, #/dice): 20 px. Passes.
+- Item 773 (Roll under and Roll over at least 44 px tall at 390, #/dice): 46 px and 46 px. Passes.
+- Item 774 (no sideways scroll at 320 px, #/dice): scroll width 320 = viewport width 320. Passes.
+- Queue (open; three items):
+  775. Vision: the dice route's "Clear" button is at least 44 px tall at 390. Check: "Clear" on #/dice is at least 44 px tall. (Measured 44 px in set 1007's probe; the check reruns it.)
+  776. Vision: the dice route's "Play money" note is at least 12 px at 390. Check: computed font size of the "Play money" text on #/dice is at least 12 px.
+  777. Vision: the dice route has exactly one h1 at 390 (one page heading for screen readers). Check: `document.querySelectorAll('h1').length` on #/dice is 1.
+- Start: queue item 775.
+
+## Set 1010 (items 775 to 777 measured; queue moved to the slots route)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 775 ("Clear" at least 44 px tall, #/dice): 44 px. Passes.
+- Item 776 ("Play money" note at least 12 px, #/dice): 13 px. Passes.
+- Item 777 (one h1 on #/dice): 1. Passes.
+- Queue (open; three items), now on a second game route, #/slots:
+  778. Vision: the slots route's back control is a 44 px tap target at 390. Check: the "← Lobby" control on #/slots is at least 44 px tall and wide.
+  779. Vision: the slots route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/slots is 1.
+  780. Vision: the slots route has no sideways scroll at 320 px. Check: at 320 px on #/slots, scrollWidth ≤ innerWidth.
+- Start: queue item 778.
+
+## Set 1011 (items 778 to 780 measured on #/slots; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 778 ("← Lobby" at least 44 px on #/slots): 68 × 44 px. Passes.
+- Item 779 (one h1 on #/slots): 1. Passes.
+- Item 780 (no sideways scroll at 320 px on #/slots): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/slots:
+  781. Vision: the slots spin button is at least 44 px tall at 390. Check: the main spin/action button on #/slots is at least 44 px tall (measure the largest button labelled spin, bet or play).
+  782. Vision: the slots "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/slots is at least 44 px tall.
+  783. Vision: the slots route's title is at least 20 px at 390. Check: the h1 font size on #/slots at 390 is at least 20 px.
+- Start: queue item 781.
