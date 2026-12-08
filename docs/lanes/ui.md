@@ -43985,3 +43985,25 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   585. Vision: the tile grid keeps the same tile width across rows at 1280 (no column narrower than its neighbours). Check: tile widths at 1280 are equal within 2 px.
   586. Vision: the lobby's tile titles do not overlap the tile's ENTER cue at 1280 (no overlap of `.tile-title` and `.tile-play` boxes). Check: no overlapping box pairs in one tile.
 - Start: queue item 584 (last-row lone tile at 1280).
+
+## Set 944 (items 584 to 586 measured; queue refilled)
+
+- Item 584 (the last row at 1280 is not a lone tile): the full grid's last row holds 2 tiles, and a "dice" search (68 tiles in 23 rows) also ends with 2. No lone tile. Passes.
+- Item 585 (tile widths equal at 1280): every tile is 321 px wide. Passes.
+- Item 586 (no title overlaps the ENTER cue, all tiles at 1280): checked all 289 tiles (the count has grown from 287 as the games lane adds games), 0 overlaps. Passes. (A first pass checked only the first 60 tiles; the full run is the one recorded.)
+- Queue (open; three items):
+  587. Vision: the lobby's tile hover state (`@media (hover: hover)`) lifts a tile by at most 4 px at 1280, so the grid does not jump. Check: the tile's `translateY` on hover is between -6 and 0 px.
+  588. Vision: the lobby's tile art panel keeps its aspect ratio across widths 320 to 1280 (no stretched art). Check: the `.art-slot` box ratio (width/height) is equal at 390 and 1280, within 0.05.
+  589. Vision: the tile title is not truncated with an ellipsis anywhere at 390 (`text-overflow` unused, or no clipped titles). Check: no `.tile-title` has `scrollWidth` above `clientWidth`.
+- Start: queue item 587 (tile hover lift).
+
+## Set 945 (items 587 to 589 measured; two criteria corrected or withdrawn; queue refilled)
+
+- Item 587 (the hover lift): the hovered tile's transform is `matrix(1.015, 0, 0, 1.015, 0, -6)`, a 6 px lift with a 1.5% scale. The criterion said "at most 4 px", which was a number I had not decided on. The 6 px lift is the designed hover (the existing `@media (hover: hover)` rule) and matches the press. Decision: keep 6 px; the bound is corrected to "between -8 and 0 px". Passes on the corrected bound.
+- Item 588 (art panel aspect ratio is equal across widths): withdrawn. The criterion was wrong: the art slot has a fixed height and a fluid width, so its ratio is 1.872 at 390 and 1.677 at 1280, as expected. I did not verify that the art is not stretched (the slot holds inline SVG, not an image with `object-fit`); that needs its own item, not this one.
+- Item 589 (no tile title is clipped at 390): 0 clipped. Passes.
+- Queue (open; three items):
+  590. Vision: the art inside a tile is not stretched: the SVG art's `preserveAspectRatio` keeps its drawing ratio at 390 and 1280 (the art's own `viewBox` ratio matches the drawn box ratio within 0.05 of the box's aspect). Check: for each `.art-slot svg`, compare `viewBox` width/height with the drawn box's width/height at 390, within 5%, or record that the art does not use a viewBox.
+  591. Vision: the lobby's Search field has a clear accessible hint of its shortcut ("press /") at 1280 (the placeholder names the shortcut). Check: the placeholder contains "/" at 1280 when the search is empty.
+  592. Vision: the hero card's coin (`.hero-3d`) is `aria-hidden` (decorative) at 390. Check: the canvas or wrapper has `aria-hidden="true"`.
+- Start: queue item 590 (art SVG aspect).
