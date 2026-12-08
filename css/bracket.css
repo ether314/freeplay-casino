@@ -1,0 +1,21 @@
+/* Bracket (games lane): eight seeded slots with the three rounds drawn under them; the bar where seeds 1 and 2 meet lights up. */
+.bracket { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bracket .game-head { width: 100%; }
+.br-board { width: 100%; max-width: 372px; padding: 12px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.br-slots, .br-rounds { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.br-slot { aspect-ratio: 3 / 4; max-height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font-family: var(--display); font-size: 22px; font-weight: 800; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
+.br-slot.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.br-slot.top.s1 { background: linear-gradient(180deg, #ffe9a8, #f2c75c); box-shadow: 0 0 12px rgba(255, 220, 120, 0.8); }
+.br-slot.top.s2 { background: linear-gradient(180deg, #bfe0ff, #7fb8f5); box-shadow: 0 0 12px rgba(127, 184, 245, 0.8); }
+.br-rounds { margin-top: 8px; row-gap: 4px; }
+.br-bar { height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 12px; font-weight: 800; }
+.br-bar.meet { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 12px rgba(255, 220, 120, 0.9); }
+@media (orientation: landscape) and (max-height: 430px) {
+  .bracket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .bracket .game-head { grid-column: 1 / -1; }
+  .bracket .br-board { grid-column: 1; grid-row: 2 / span 3; }
+  .bracket .br-slot { max-height: 52px; font-size: 18px; }
+  .bracket .dice-message, .bracket .bj-panel, .bracket .hint { grid-column: 2; width: 100%; margin: 0; }
+  .bracket .hint { display: none; }
+  .bracket .bj-panel { gap: 6px; }
+}
