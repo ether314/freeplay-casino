@@ -4,7 +4,7 @@
 //   CLOSE     the Close button of "Your numbers" or a Paytable cannot be brought into view by scrolling
 //             the dialog (checked after scrollIntoView, so a dialog that scrolls passes).
 // Usage: node tools/ui/landscape-check.cjs [--viewports 320x568]
-// Exits 1 when any row is printed. The BELOW rows of table games are recorded as limits in the lane notes,
+// Exits 1 when any finding row is printed (LOBBY rows are measurements and never fail the run). The BELOW rows of table games are recorded as limits in the lane notes,
 // not fixed by changing the game's layout.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -100,5 +100,6 @@ const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start
   rows.sort();
   for (const r of rows) console.log(r);
   console.log(`screens ${counts.screens} (${VIEWPORTS.length} phone sizes); sideways ${counts.sideways}; main action below the viewport ${counts.below}; dialogs opened ${counts.dialogs}, Close out of reach ${counts.close}`);
-  process.exit(rows.length ? 1 : 0);
+  const findings = rows.filter((r) => !r.startsWith('LOBBY')); // LOBBY rows are measurements, not findings
+  process.exit(findings.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });

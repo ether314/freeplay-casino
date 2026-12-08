@@ -42149,3 +42149,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 1 (lobby filter row at 390 and 320; re-measured at 768): three rows at each, unchanged. Closed by the set 777 decision (All games on a full row, the four categories two to a row). Recorded; no change.
 - Item 3 (hero card padding at 390 by 844): `css/app.css` `@media (max-width: 560px) .hero-card` padding 22 px to 16 px top and bottom. Card 222 to 210 px; first tile 1532 to 1520 px; copy untouched. `audit --ids lobby --widths 390,320` clean; `return-text --lobby` 0 mismatches (exit 0 both). The 320 px tile top is unchanged (1538), because a different rule governs that width.
 - Next: item 2 (the whole-lobby keyboard pass in the background, one wait for its exit), then items 4 and 5.
+
+## Set 807 (2026-12-08): Vision items 2, 4 and 5 done; five new Vision items
+- Item 2 (whole-lobby keyboard reach, background, one wait): `audit.cjs keyboard --report` KEYBOARD clean, 281 screens, DONE exit 0.
+- Item 4 (landscape lobby hero strip at 844 by 390): `landscape-check --ids lobby` first tile 310 px (unchanged), sideways 0, main action below 0, Close out of reach 0. Exit was 1 because the LOBBY measurement rows counted as findings; fixed in `tools/ui/landscape-check.cjs` (shared tooling: the exit code now counts only finding rows, and the LOBBY rows still print). Recorded in the commit message. Re-run: exit 0.
+- Item 5 (Keno cells at 561 to 900 px): measured before any change. Cells are 52 px at 390, 45 px at 768 and 44 px at 1024 (`.kn-cell`, unzoomed). `tap-size --width 768 --height 1024 --ids keno,kenoboost`: 0 small targets of 178; `fold-check` 0 folds. The "31 px at 561 to 900" limit in earlier notes is out of date: no change made, and the limit is withdrawn.
+- Note from the landscape run: slots at 667 by 375 and 844 by 390 has SPIN below the viewport (887 and 905 px). Recorded as a height limit for the games lane's tall screens; not a lobby item.
+- Vision list (five new, each with its check):
+  1. Slots SPIN below the viewport at 667 by 375 and 844 by 390: decide whether it is a height limit (record) or a zoom band (like set 748). Check: `landscape-check --ids slots,vaultrush`, with the decision recorded.
+  2. Keno cells at 600 px, unmeasured: `keno-cell`-style probe at 561, 600 and 700; if below 44 px, record it; if at 44 or more, withdraw the limit in full. Check: the measured sizes in the notes.
+  3. The lobby tile title against the BOOSTED badge at 768 by 1024 (bounding boxes, as set 777 item 5 did at 390). Check: 0 overlaps reported.
+  4. Contrast of the lobby at 390 and 1280 in the background, one wait: `audit.cjs contrast --report` restricted to the lobby if it takes an id, else the full run. Check: the lobby's lines pass, or each failing line is named with its colour pair.
+  5. Paytable return text across every route that has a Paytable control: `return-text --paytable` (all routes, background, one wait). Check: mismatches 0; the count opened is recorded.
+- Start: Vision item 1 (slots SPIN below the viewport at 667 by 375).
