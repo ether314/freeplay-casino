@@ -12712,3 +12712,15 @@ Start: queue 705 item 1.
 3. Vision: the boost route's layout guard at phone widths: `node tools/ui/audit.cjs --ids slotsboost --widths 320,390`, in the foreground with a time limit of three minutes. Check: exit 0, or each finding named here with its cause.
 
 Start: queue 706 item 1.
+
+1 RESULT (2026-12-08, DONE; `machine-draws.cjs`, slots): 1280 by 800 at 2x: diamond-220 at 206 px 41.2 dB (NEAR, kept by the queue 701 rule). 1440 by 900 at 1.5x: diamond-192 at 176 px 41.2 dB (NEAR, kept). Both are above 41, so neither is UNDER.
+2 RESULT (2026-12-08, DONE): 1920 by 1080 at 1.5x: diamond-220 at 220 px 71.5 dB. 1600 by 900 at 1.5x: the diamond is not listed; the run reports two masters with no PNG skipped, and the diamond's picked size there has no master the tool can read (the same limit noted in queue 703). That view is unread and stays so until the tool can name its master.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 320,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 707 (2026-12-08; written when queue 706 closed)
+
+1. Vision: the diamond's two NEAR views (41.2 at 206 px at 1280 by 800 at 2x, and 41.2 at 176 px at 1440 by 900 at 1.5x) are the lane's open readings. Measure the 176 and 206 sizes' neighbours on disk (`diamond-192.webp` and `diamond-220.webp` are the copies, `diamond-206` does not exist) and write which copy the browser picks at each box. Check: one line per view in these notes, naming the copy picked and the reading.
+2. Vision: add the master the 1600 by 900 at 1.5x diamond needs to `machine-draws.cjs`'s reference table (the file that the tool cannot name), so that view is measured. Check: a reading for 1600 by 900 at 1.5x in these notes.
+3. Vision: a lossless 176 cut of the diamond, tested at 1440 by 900 at 1.5x only after item 1 shows the 192 copy is the one drawn there. Adopt only if that view reads 42 or higher and no other view it is picked at drops below its baseline. Check: the readings in these notes; revert and delete the file on a fail.
+
+Start: queue 707 item 1.
