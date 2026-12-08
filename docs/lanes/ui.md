@@ -40901,3 +40901,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision nnnnnnnnnn (new): at 390 by 844 with a 100 percent root, after a search for "zzzzz" the no-match line's top is recorded relative to the search field's bottom (check: a number is written here; the expected gap is 0 to 32 px).
   3. Vision oooooooooo (new): at 1280 by 800 with a 100 percent root, after a search for "zzzzz" the no-match line is inside the viewport (check: its top is at or above 800).
 - Next: item 1 of set 683 (search field top from the page top at 390).
+
+
+## Six-hundred-and-eighty-third set (2026-12-08): closes set 683; queues set 684 (the Clear search button's place at 1280, the count line's singular at 390, the search field's place after a page load at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 683 results (no css or js change this set): item 1 MEASURED: the search field's top is at y 1463 from the top of the page at 390 by 844 with a 100 percent root (Vision mmmmmmmmmm). Item 2 MEASURED: the no-match line's top is 24 px under the field's bottom, inside the 0 to 32 px band (Vision nnnnnnnnnn). Item 3 MEASURED, and it corrects set 682: the zero-result feedback is NOT out of view. The count line "0 games match “zzzzz”" sits above the field (UI-W428-1, `js/lobby.js` line 495), at y 771 to 792 at 1280 by 800 and y 814 to 835 at 390 by 844 after the page scrolls to the field, both in view while typing. The no-match line below the field holds only the "Clear search" button (y 866 at 1280, y 909 at 390), reached by one scroll. So the decision in set 682 (no change) stands, and the reason is now that the result is already visible; the "Clear search" button is the only control below the fold. Probe: the scratchpad files set683.cjs and cnt.cjs.
+- Queue for set 684, three items, each measured with the result recorded (start item 1 next):
+  1. Vision pppppppppp (new): at 1280 by 800 with a 100 percent root, after a search for "zzzzz" the "Clear search" button is reachable by one scroll of the page (check: after scrolling the button into view, its box is inside 0 to 800).
+  2. Vision qqqqqqqqqq (new): at 390 by 844 with a 100 percent root, a search that matches exactly one game (for example "Blackjack Boost") reads "1 game matches" in the count line (check: the text contains "1 game matches").
+  3. Vision rrrrrrrrrr (new): at 1280 by 800 with a 100 percent root, the search field's top is at or below 700 when the page is at scroll 0 after a load (check: a number is written here; no check of the value beyond that).
+- Next: item 1 of set 684 (Clear search reachable at 1280).
