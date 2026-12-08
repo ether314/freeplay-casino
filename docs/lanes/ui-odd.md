@@ -1819,3 +1819,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids lobby`. Check: exit 0, or each row named (the lobby first-tile rows are the accepted limit from set 584).
 
 - Next: item 1 of set 857.
+
+## Set 857 (2026-12-08)
+- Item 1 PASS (measured): the phone topbar's "Your numbers" button at 390 spans 16 to 374 px, the same edges as the hero card (16 to 374 px): both gutters are 16 px. No change.
+- Item 2 PASS: `audit.cjs --widths 390,1280 --ids gem3d,slots` exit 0: clean.
+- Item 3 (recorded, same row category as set 584): `landscape-check.cjs --viewports 320x568 --ids lobby` exit 1 from one LOBBY row: the first tile starts at 1538 px (its PLAY bottom at 1853 px) on a 568 px viewport. Sideways 0, main action below the viewport 0, Close out of reach 0. The row comes from the lobby's order on a short portrait phone (hero, progress and filters above the first tile), the designed order. Decision: accepted like set 584's first-tile rows, not changed. Note: 320x568 is a portrait size; the check's landscape limit was recorded for 844 by 390 and 667 by 375.
+
+## Queue for set 858 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 320 --ids lobby` (narrow phone taps on the lobby). Check: exit 0; each target 44 px or more, or the reason recorded.
+2. Vision: `node tools/ui/title-sizes.cjs` on current main (two title sizes per width). Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0; count recorded.
+
+- Next: item 1 of set 858.
