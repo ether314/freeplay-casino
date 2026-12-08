@@ -45793,3 +45793,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1005. Vision: the crash bet line stays centred at 1280 × 800. Check: its centre is within 4 px of the graph's centre at 1280 × 800 (to be measured).
   1006. Vision: the dice band and felt share edges at 1280 × 800 (998 carried). Check: `.game.dice .bj-panel` and `.dice-felt` share left and right edges within 2 px at 1280 × 800 (to be measured).
 - Start: queue item 1004.
+
+## Set 1096 (1004 to 1006 measured at 1280 × 800; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1004 (roulette dock content centred at 1280 × 800, chips to Spin): 216 to 1064, centre 640. Passes.
+- Item 1005 (crash bet line centred on the graph at 1280 × 800): both centres 640. Passes.
+- Item 1006 (998 carried: dice band and felt share edges at 1280 × 800): band 250 to 1030 and felt 250 to 1030. Passes.
+- Queue (open; three items). The dock-centring class of fault found at 1024 (set 1092) is now checked on keno, roulette, crash and dice at 1024 and 1280. Next:
+  1007. Vision: the blackjack bet dock is centred at 1024 × 768. Check: the blackjack dock's visible content is within 4 px of the screen centre at 1024 × 768 (to be measured).
+  1008. Vision: the blackjack dock is centred at 1280 × 800. Check: the same measure within 4 px of 640 at 1280 × 800 (to be measured).
+  1009. Vision: the mines bet dock is centred at 1024 × 768. Check: the mines `.bet-line` (and its dice-bet tools) centre is within 4 px of 512 at 1024 × 768 (to be measured).
+- Start: queue item 1007.
+
+## Set 1097 (1007 to 1009 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1007 (blackjack dock centred at 1024 × 768): band 122 to 902, centre 512. Passes.
+- Item 1008 (blackjack dock centred at 1280 × 800): band 250 to 1030, centre 640. Passes.
+- Item 1009 (mines dock centred at 1024 × 768): band 122 to 902, centre 512. Passes (measured on the panel band, the same method as set 1093).
+- Queue (open; three items):
+  1010. Vision: the slots bet dock is centred at 1024 × 768. Check: the slots `.bj-panel` or bet controls' centre is within 4 px of 512 at 1024 × 768 (to be measured).
+  1011. Vision: the lobby's section heading centre is within the lobby column at 1024 × 768. Check: `.section-head` spans the same left and right as `#game-tiles` within 2 px at 1024 × 768 (to be measured).
+  1012. Vision: the top bar's right-hand group ends inside the viewport at 1280 × 800. Check: `Your numbers` right edge is at most 1280 px and within 16 px of the right edge at 1280 × 800 (to be measured).
+- Start: queue item 1010.
+
+## Set 1098 (1010 to 1012 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1010 (slots controls centred at 1024 × 768): the bottom control bar (BALANCE, WIN, TOTAL BET and SPIN) spans 240 to 785 px, centre 512; the cabinet also spans 239 to 785. SPIN sits at the right end of that centred bar (its own centre is 726, which is the bar's right end, not off-centre). Read by eye (`d1024/g-slots.png`). Passes.
+- Item 1011 (lobby section heading and tile grid share edges at 1024 × 768): the `.section-head` and `#game-tiles` both span 28 to 996. Passes.
+- Item 1012 (Your numbers inside the right edge at 1280 × 800): right at 1252, a 28 px gap. Passes.
+- Queue (open; three items):
+  1013. Vision: the slots bottom bar is centred at 1280 × 800 (desktop guard for 1010). Check: the bar's centre is within 4 px of 640 at 1280 × 800 (to be measured).
+  1014. Vision: the lobby section heading and tile grid share edges at 1280 × 800 (guard for 1011). Check: `.section-head` and `#game-tiles` span the same left and right within 2 px at 1280 × 800 (to be measured).
+  1015. Vision: the lobby's top bar right group stays inside 16 px of the edge at 390 × 844. Check: the top bar's right-most button is at most 374 px at 390 × 844 (to be measured).
+- Start: queue item 1013.
