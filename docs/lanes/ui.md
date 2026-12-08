@@ -45998,3 +45998,62 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1051. Vision: the blackjack Deal button is inside the viewport at 320 × 568. Check: the Deal button's box is inside the 320 px width and its bottom is inside 568 px, or the known limit is recorded (to be measured).
   1052. Vision: the keno board has no horizontal scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/keno at 320 × 568 (to be measured).
 - Start: queue item 1050.
+
+## Set 1114 (1050 passes; 1051 recorded as a known limit)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1050 (dice Roll button inside the viewport, no sideways scroll, at 390 × 844): the Roll button's right edge is at 191 px and the page's scroll width is 390. Passes.
+- Item 1051 (blackjack Deal button inside the viewport at 320 × 568): the Deal button sits at 224 to 298 px across (inside the 320 px width) but its bottom is at 598 px, 30 px below the 568 px fold. Recorded as a known limit, not fixed: the page scrolls vertically with no sideways scroll, the bet row sits above the fold on this height, and a fix would shrink the felt on every phone. Decision: accept it, as set 1047 accepted the dice Roll below the fold on a short phone. Reopen only if a phone height above 568 px shows the same fault.
+- Queue (open; three items):
+  1052. Vision: the keno board has no horizontal scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/keno at 320 × 568 (to be measured).
+  1053. Vision: the roulette table has no horizontal scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/roulette at 320 × 568 (to be measured).
+  1054. Vision: the crash graph's multiplier stays inside the graph at 320 × 568. Check: the multiplier's text box is inside `.crash-view` at 320 × 568 (to be measured).
+- Start: queue item 1052.
+
+## Set 1115 (1052 to 1054 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1052 (keno has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1053 (roulette has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1054 (crash multiplier inside the graph at 320 × 568): "1.00×" measures 17 to 303 px inside the graph's 16 to 304 px. Passes. The first selector matched nothing, so the check locates the text by its "1.00" pattern.
+- Queue (open; three items):
+  1055. Vision: the mines Start button sits inside the 390 × 844 viewport. Check: the Start button's bottom is at most 844 px at 390 × 844 (to be measured).
+  1056. Vision: the keno Play button is at least 44 px tall at 390 × 844. Check: the Play button's box height is at least 44 px at 390 × 844 (to be measured).
+  1057. Vision: the blackjack bet chips are at least 44 px and inside the 320 px width at 320 × 568. Check: each chip button is at least 44 × 44 px and its right edge is at most 320 px (to be measured).
+- Start: queue item 1055.
+
+## Set 1116 (1055 to 1057 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1055 (mines Start inside the 390 × 844 viewport): the Start button's bottom is at 844 px, on the fold line and inside it. Passes; it has no margin, so a future change that adds height above it will fail this check.
+- Item 1056 (keno Play at least 44 px tall at 390 × 844): 53 px. Passes.
+- Item 1057 (blackjack chips at least 44 px, inside 320 px at 320 × 568): each chip is 60 × 60 px and the rightmost edge is at 289 px. Passes.
+- Queue (open; three items):
+  1058. Vision: the top bar's icon buttons are at least 44 px tall at 390 × 844. Check: every visible `.topbar button` is at least 44 px tall at 390 × 844 (to be measured).
+  1059. Vision: the roulette bet chips are at least 44 px at 390 × 844. Check: each `.chip` on #/roulette is at least 44 × 44 px at 390 × 844 (to be measured).
+  1060. Vision: the dice screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/dice at 320 × 568 (to be measured).
+- Start: queue item 1058.
+
+## Set 1117 (1058 to 1060 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1058 (top bar icon buttons at least 44 px tall at 390 × 844): all three visible buttons are 44 px. Passes.
+- Item 1059 (roulette bet chips at least 44 px at 390 × 844): each chip is 60 × 60 px. Passes.
+- Item 1060 (dice has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Queue (open; three items):
+  1061. Vision: the lobby's game tiles are at least 44 px tall at 390 × 844. Check: every lobby tile link is at least 44 px tall at 390 × 844 (to be measured).
+  1062. Vision: the keno number cells are at least 44 px at 390 × 844. Check: each `.kn-cell` is at least 44 × 44 px at 390 × 844 (to be measured; a shortfall is a fix, not a known limit).
+  1063. Vision: the blackjack Deal button is at least 44 px tall at 390 × 844. Check: the Deal button's box height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1061.
+
+## Set 1118 (1061 to 1063 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1061 (lobby game tiles at least 44 px tall at 390 × 844): the selector matched 313 visible elements, none under 44 px (the shortest is 291 px). The count is high because the selector also matches the tiles' inner controls; the check is a floor, so it holds. Passes.
+- Item 1062 (keno number cells at least 44 px at 390 × 844): all 80 cells are 52 × 52 px or larger. Passes.
+- Item 1063 (blackjack Deal at least 44 px tall at 390 × 844): 53 px. Passes.
+- Queue (open; three items):
+  1064. Vision: the dice win-zone buttons are at least 44 px tall at 390 × 844. Check: each dice zone button is at least 44 px tall at 390 × 844 (to be measured).
+  1065. Vision: the slots reel area has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/slots at 320 × 568 (to be measured).
+  1066. Vision: the crash Cash out button is at least 44 px tall at 390 × 844. Check: the Cash out button's height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1064.
