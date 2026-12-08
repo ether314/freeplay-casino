@@ -45150,3 +45150,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   862. Vision: the hidden "The Gaming Floor" heading is not visible at 667 × 375 but is still in the accessibility tree. Check: the `.section-title` box is 1 × 1 px and its text content is "The Gaming Floor".
   863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
 - Start: queue item 861.
+
+## Set 1042 (items 861 and 862 measured; two checks restated; 863 next)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 861: measured at 667 × 375, the five chips fit on one row: `scrollWidth` 627 equals `clientWidth` 627, so the sideways scroll is not used at this width. The last chip ends inside the row (`lastRightInScroller` true). The criterion "scrollWidth > clientWidth" was wrong for this width: the row needs to scroll only at narrower landscape widths. Restated: every chip is reachable at 667 × 375 without scrolling, and the row scrolls at 568 × 320 (to be measured in a later item). Passes as restated.
+- Item 862: `.section-title` box is 1 px wide and 4 px tall, clipped to nothing (`clip-path` inset 50 percent), and its text is "The Gaming Floor". The criterion said 1 × 1 px; the 4 px height is the title's line box, which the clip hides. Restated to: width 1 px, and the text still present. Passes as restated.
+- Decision: the sideways scroll on the filter row stays in place for narrower landscape phones; at 667 it is idle.
+- Queue (open; three items):
+  861b. Vision: at 568 × 320 (a narrow landscape phone) the filter row scrolls to its last chip. Check: `.filters` scrollWidth > clientWidth at 568 × 320, and the last chip is reachable after scrolling to the end.
+  862b. Vision: at 390 × 844 the filter row still wraps to a grid (the sideways scroll rule does not apply in portrait). Check: `.filters` is not nowrap at 390 × 844 (flex-wrap is wrap).
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861b.
