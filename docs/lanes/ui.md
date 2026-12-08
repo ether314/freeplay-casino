@@ -42056,3 +42056,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 790 done (2026-12-08): Vision item 3 (lobby badges at 768 by 1024)
 - 280 BOOSTED and other badges measured at 768 by 1024 against their tile titles (bounding boxes): 0 overlaps. Passes; no change.
 - Next: Vision item 4 (the roulette board at 844 by 390, the landscape zoom band, tap count).
+
+## Set 791 done (2026-12-08): Vision items 4 and 5 of set 787
+- Item 4 (roulette at 844 by 390, tap count): 110 targets checked, 0 under 44 px. Passes.
+- Item 5 (the game header at 768 wide): the header is 29 px tall and the back link 44 px, the same on the earlier stylesheet, so the 561 to 1100 px bands did not change the header height. Passes.
+- Set 787 is closed. Next: five new Vision items, starting with the Keno board's 31 px cells at 1024 (a layout decision, recorded in set 788).
+
+## Set 792 (2026-12-08): five new Vision items
+  1. Keno's 31 px cells at 1024 by 768: measure the board's columns at 1024 and decide between a 44 px cell with a narrower board, or the recorded limit. Check: `tap-size.cjs --width 1024 --ids keno,kenoboost` count, and `fold-check --width 1024 --height 768 --ids keno` 0 folds.
+  2. The arcade back links (`a.mg-back` 87 by 36 px at 901 to 1024): check `tap-size.cjs --width 1024 --ids echo,memory,reaction` count goes to 0 without changing the arcade stage height.
+  3. The slot family's plus and minus buttons at 1024 (26 px, in the desktop zoom band): decide whether the 901 px zoom band should keep its zoom; check `tap-size.cjs --width 1024 --ids slots,vaultrush` count.
+  4. The `button.link` 81 by 26 px (14 targets at 901 to 1024): identify the link's route family and its CSS; check `tap-size.cjs --width 901 --ids slots` 0 under 44 px.
+  5. The 320 px portrait fold for the lobby tile rows: already a recorded limit (set 759); measure the lobby first-row top at 320 by 568 once more to record the number. Check: `lobby755`-style measurement noted in this file.
+- Start item 1.
