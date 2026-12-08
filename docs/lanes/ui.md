@@ -44132,3 +44132,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   626. Vision: the arrow keys wrap at the ends of the chip bar in both directions (Right from the last goes to the first; Left from the first goes to the last). Check: both wraps at 390 (measured earlier at 537 and 538, re-measured with automatic activation).
   627. Vision: the chip bar's selected chip keeps its gold style when focused and when not (the selected state is visible at rest). Check: the selected chip's computed `border-color` or `background` differs from an unselected chip's at 390.
 - Start: queue item 625 (count updates on arrow).
+
+## Set 957 (items 625 to 627 measured; queue refilled)
+
+- Item 625 (the tile count follows an arrow press within 300 ms at 390): first measured at 573 ms by polling from outside the page, which adds the test tool's own round trips. Measured inside the page with a `MutationObserver` instead: the tile list changes 79 ms after the arrow press. Passes. The 573 ms figure is not the lobby's latency.
+- Item 626 (the arrow keys wrap at both ends): from All games, Left focuses Free play, and Right from Free play focuses All games. Passes. (An earlier run used Slots as the start and was not a wrap test; this run starts at the first chip.)
+- Item 627 (the selected chip looks different at rest): the selected chip's border is `rgb(248, 223, 156)`; an unselected chip's is `rgba(218, 178, 98, 0.28)`. Passes.
+- Queue (open; three items):
+  628. Vision: the chip bar's selected chip keeps its selected look after a reload (the state is set from the stored filter or from "All games"), at 390. Check: after reload, the selected chip's border equals the selected border from item 627.
+  629. Vision: the count after a search and a chip are both correct: searching "dice" under "Slots" shows only Slots games that match. Check: the visible tile count is at most the Slots chip's count and every visible tile is a Slots game (or the search and chip combine as the design says; record which).
+  630. Vision: clearing a search while a chip is selected restores that chip's full tile list. Check: with "Slots" selected, search "dice" then clear: the visible tile count equals the Slots chip's count.
+- Start: queue item 628 (selected chip after reload).
