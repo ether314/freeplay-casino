@@ -508,3 +508,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke gem3d,slots,dice` once any change is made; a notes-only pass ships without `--smoke`.
 
 - Next: item 1 of set 741.
+
+## Set 741 (2026-12-08)
+- Item 1 PASS: gem3d `.hint` has no overflow: at 1280 px scroll width 640 equals client width 640, 2 lines; at 390 px scroll width 358 equals client width 358, 3 lines. The page is 1280 and 390 wide, so there is no sideways scroll.
+- Item 2 PASS by the full run: `text-widows.cjs` at 1280 px (set 736 run) reported 0 one-word last lines across 4,646 paragraphs and titles, including this hint.
+
+## Queue for set 742 (start item 1 next)
+1. Lobby `.tile-blurb` at 1280 px: each blurb's box (`getBoundingClientRect`) sits inside its tile, with the tile's bottom padding at least 8 px. Record the smallest gap across the six tiles.
+2. Lobby hero at 320 px: the hero's bottom edge is above the first tile's top edge (no overlap). Record both numbers.
+3. Ship with `node tools/lane/ship.cjs` after writing the notes (notes-only, no smoke).
+
+- Next: item 1 of set 742.
