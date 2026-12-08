@@ -11,6 +11,9 @@ export const GRIDS = COLORS ** CELLS;
 /** Pay (a multiple of the stake) for a cluster of this size. Size 9 is the whole grid in one colour, 1 grid in 65,536. */
 export const PAYS = { 2: 0.1, 3: 0.4, 4: 1, 5: 2.5, 6: 6, 7: 20, 8: 100, 9: 4302.06 };
 
+/** Of the 262,144 grids, how many hold at least one cluster of this size or bigger (checked by enumeration in tools/simulate-clusterpop.mjs). */
+export const GRIDS_WITH_AT_LEAST = { 2: 252532, 3: 166804, 4: 71620, 5: 24628, 6: 6592, 7: 1264, 8: 112, 9: 4 };
+
 /** The Boost pays: the same grid and clusters, the whole-grid pay raised to 8,234.22 for an exact 102.0000% return. */
 export const BOOST_PAYS = { ...PAYS, 9: 8234.22 };
 

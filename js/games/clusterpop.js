@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { PAYS, CELLS, COLORS, clusters, multipleFor, returnFor } from './clusterpop-math.js';
+import { PAYS, CELLS, COLORS, GRIDS, GRIDS_WITH_AT_LEAST, clusters, multipleFor, returnFor } from './clusterpop-math.js';
 
 const BASE = { pays: PAYS, title: 'Cluster Pop', pct: 96, allText: '4,302.06' };
 
@@ -15,6 +15,7 @@ const CHIPS = [100, 500, 1000, 5000];
 const GLYPH = ['●', '▲', '■', '◆'];
 const NAME = ['red', 'blue', 'green', 'gold'];
 const mult = (n) => String(n);
+const oddsText = (p) => (p >= 0.01 ? (p * 100).toFixed(2) + '%' : '1 in ' + Math.round(1 / p).toLocaleString('en-US'));
 
 export function mount(root, ctx) {
   return mountCluster(root, ctx, BASE);
@@ -78,6 +79,7 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     found.forEach((cl) => cl.cells.forEach((i) => cells[i].classList.add('hit')));
+    cells.forEach((c) => { if (!c.classList.contains('hit')) c.classList.add('lone'); }); // lone gems pay nothing, so they step back
     board.setAttribute('aria-label', 'Gem grid: ' + grid.map((c, i) => `${i + 1} ${NAME[c]}`).join(', '));
     const total = multipleFor(grid, pays);
     const best = found.reduce((m, c) => Math.max(m, c.size), 0);
@@ -102,12 +104,12 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
   }
 
   function showPaytable() {
-    const rows = Object.keys(pays).map((k) => h('tr', {}, h('td', { text: k === '9' ? '9 (the whole grid)' : k }), h('td', { text: `×${mult(pays[k])}` })));
+    const rows = Object.keys(pays).map((k) => h('tr', {}, h('td', { text: k === '9' ? '9 (the whole grid)' : k }), h('td', { text: `×${mult(pays[k])}` }), h('td', { text: oddsText(GRIDS_WITH_AT_LEAST[k] / GRIDS) })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'A cluster is two or more gems of one colour touching along a side (corners do not count). Every cluster on the grid pays by its size, as a multiple of your stake with the stake back inside it, and the clusters add up. A lone gem pays nothing.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Cluster size' }), h('th', { text: 'Pays' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Cluster size' }), h('th', { text: 'Pays' }), h('th', { text: 'Grids with one' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: 'Each of the nine gems is one of four colours, drawn on its own. The whole grid in one colour is 1 grid in 65,536.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 262,144 grids. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],

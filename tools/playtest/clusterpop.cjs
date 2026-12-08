@@ -35,7 +35,9 @@ server.listen(0, '127.0.0.1', async () => {
         const grid = await page.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
         const next = await balance(page);
         const expect = math.returnFor(500, grid, math[v.pays]) - 500;
-        if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
+        const hits = await page.locator('.cp-cell.hit').count(), lones = await page.locator('.cp-cell.lone').count();
+      if (hits + lones !== 9 || (expect + 500 > 0) !== (hits > 0)) throw new Error(`grid ${grid.join('')}: ${hits} hit and ${lones} lone cells do not match the pay`);
+      if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, 'clusterpop-390.png') });
       }
@@ -44,7 +46,8 @@ server.listen(0, '127.0.0.1', async () => {
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();
       await page.waitForSelector('[role="dialog"]');
-      check(new RegExp('Long-run return is ' + v.pct + '%').test(await page.locator('[role="dialog"]').innerText()), 'the Paytable states the ' + v.pct + '% return');
+      const ptx = await page.locator('[role="dialog"]').innerText();
+      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /Grids with one/.test(ptx) && /1 in 65,536/.test(ptx), 'the Paytable states the ' + v.pct + '% return and how often each cluster size appears');
       await page.keyboard.press('Escape');
     }
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
