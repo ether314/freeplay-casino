@@ -1807,3 +1807,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
 
 - Next: item 1 of set 856.
+
+## Set 856 (2026-12-08)
+- Item 1 PASS (measured): the gem3d Paytable at 390 by 844: the dialog box is 16 to 374 px wide and 42 to 802 px tall, inside the viewport; no sideways scroll (document width 390). Close is at 879 px at rest and at 734 to 780 px after the dialog scrolls to its end, inside the box.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches.
+
+## Queue for set 857 (start item 1 next)
+1. Vision: the phone topbar's "Your numbers" button at 390 by 844 (the second row, full width): measure its left and right against the 16 px side gutter (scratch probe, deleted). Check: both edges at 16 px (or the gutter the lobby uses); recorded; a change only if an edge is off.
+2. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids gem3d,slots` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids lobby`. Check: exit 0, or each row named (the lobby first-tile rows are the accepted limit from set 584).
+
+- Next: item 1 of set 857.
