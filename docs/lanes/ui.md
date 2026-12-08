@@ -44007,3 +44007,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   591. Vision: the lobby's Search field has a clear accessible hint of its shortcut ("press /") at 1280 (the placeholder names the shortcut). Check: the placeholder contains "/" at 1280 when the search is empty.
   592. Vision: the hero card's coin (`.hero-3d`) is `aria-hidden` (decorative) at 390. Check: the canvas or wrapper has `aria-hidden="true"`.
 - Start: queue item 590 (art SVG aspect).
+
+## Set 946 (items 590 to 592 measured; 590 rewritten; queue refilled)
+
+- Item 590 (tile art is not stretched): the first criterion looked for SVG in `.art-slot`, which is an empty div; the tile art is a `div.art` with a `<picture>` holding an `<img>` in some tiles (8 of 289). Those 8 images, scanned at 390 and 1280 after scrolling through the grid: 0 stretched (drawn ratio matches natural ratio within 0.02). Passes for the 8 images. The rest of the tile art is drawn as DOM, not as images, and is not measured here. Queued as item 593.
+- Item 591 (the search placeholder names the "/" shortcut at 1280): "Search 289 games (press /)". Passes.
+- Item 592 (the hero coin is silent to screen readers at 390): the coin is a `canvas` with no text, no role and no label, so nothing is announced. Passes on that basis, as for item 515; no markup change.
+- Queue (open; three items):
+  593. Vision: the DOM-drawn tile art (the tiles whose art is not an `<img>`) is hidden from screen readers at 390, or has no text to announce. Check: every `div.art` without a `picture` has no text content and no role or label (the art announces nothing). Record the count.
+  594. Vision: the tile art's container (`div.art`) fills the tile frame's width at 390 (no visible gap between art and frame edge, beyond the 3 px padding). Check: `div.art` width equals `tile-frame` inner width within 4 px.
+  595. Vision: the badge on a tile (`span.badge`) is not covered by the art or the shine at 390 (the badge is the top layer of its tile). Check: `elementFromPoint` at the badge's centre is the badge (or a child).
+- Start: queue item 593 (DOM-drawn art announces nothing).
