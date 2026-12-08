@@ -42229,3 +42229,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   17. Small text under 11 px at 320 by 568 on the lobby: `small-text.cjs --below 11 --width 320 --ids lobby`; if any body text is under 11 px, decide and fix or record.
   18. Lobby tap sizes at 1280 by 800 (desktop): `tap-size --width 1280 --height 800 --ids lobby`; any small target is fixed in the 1100-plus band with the set 797 pattern, or recorded.
 - Start: queue item 14 (text widows at 1280).
+
+## Set 814 (2026-12-08): queue items 14 to 18 done
+- Item 14 (text widows at 1280, five routes): 3462 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 15 (lobby keyboard reach after sets 810 and 812): `audit.cjs keyboard --ids lobby` clean (1 screen). Passes.
+- Item 16 (picture gap at 390 by 844, lobby, dice, slots): exit 0; 0 gaps closer than 10 px (dice above 12, below 10). Passes.
+- Item 17 (small text under 11 px at 320 by 568, lobby): 0 text elements under 11 px. Passes.
+- Item 18 (lobby taps at 1280 by 800): 0 small targets of 46. Passes.
+- Queue (five new, each with its check):
+  19. Lobby taps at 1440 by 900 (desktop): `tap-size --width 1440 --height 900 --ids lobby`; any small target is fixed in the 1100-plus band, or recorded with its size.
+  20. Unselected filter hover at 1280 (desktop): the computed border colour of a `.filter:not(.on)` changes on hover (UI-L153-1 gold edge), measured with a headless hover; if it does not change, fix the rule in `css/app.css`.
+  21. The lobby's first tile top and row count at 1024 by 768 and 1280 by 800 after set 810: record the numbers and check the tile grid has equal tiles per row except the last (one measurement script, saved under `tools/ui/` if it is kept).
+  22. Lobby game tiles at 768 by 1024: each tile's PLAY and title inside the tile frame (bounding boxes), 0 spill.
+  23. Lobby tile tab order at 1280: the Tab order goes left to right, top to bottom through the tiles (the keyboard pass reports reach, not order): a short probe reading the focused tile's href in sequence for the first twelve tiles.
+- Start: queue item 19 (lobby taps at 1440 by 900).
