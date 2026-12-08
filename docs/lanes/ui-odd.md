@@ -298,3 +298,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision oooo (new): the lobby tile blurbs keep at least 4 px of space above the tile's bottom edge at 390 by 844 (the gap between the blurb's bottom and the tile's bottom, first six tiles).
 
 - Next: item 1 of set 724 (Paytable body text on slots and vaultrush).
+
+## Set 724 (2026-12-08)
+- Item 1 PASS: the Paytable body text (`.modal p`) is 16 px on `slots` and `vaultrush` at 390 by 844 (floor 13; scratchpad `set724.cjs`).
+- Item 2 PASS with a correction: the Spin button is `btn-spin` (text "SPIN", 28 px on `slots`, `gem3d` and `vaultrush`; floor 14). My first probe matched "Auto spins" instead, and was corrected by class (scratchpad `set724b.cjs`, `set724c.cjs`).
+- Item 3 PASS: the first six lobby tiles keep 19 px between the blurb's bottom and the tile's bottom (floor 4; scratchpad `set724.cjs`).
+
+## Set 725 (start item 1 next)
+1. Vision pppp (new): the lobby tile blurb (`.tile-blurb` or `.tile-info p`, first six tiles) is at most 3 lines at 390 by 844 (line count from its rendered height over its line height).
+2. Vision qqqq (new): the `btn-spin` label is one line at 390 by 844 on `slots`, `gem3d` and `vaultrush` (its height is at most 1.5 times its font size).
+3. Vision rrrr (new): the Paytable close control (`.modal button` labelled "Close") is at least 44 px tall at 390 by 844 on `slots` and `vaultrush`.
+
+- Next: item 1 of set 725 (lobby tile blurb line count at 390).
