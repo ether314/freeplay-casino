@@ -44591,3 +44591,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   745. Vision: the tile row is visible above the fold at 1366 × 768 (known limit). Check: the first tile's top is above 768 px at 1366 × 768. Files: css/app.css hero spacing only; if no change fits, record the design reason and withdraw.
   746. Vision: the search count line text is never truncated at 1024 px. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a long query.
 - Start: queue item 744 (the first known limit, a real visual change).
+
+## Set 997 (item 744 measured and decided; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 744 (the "Player-favored · N" pill does not wrap at 320): withdrawn as a fix, decided to keep. Measured at 320 px: the filters are a two-column grid, each chip 139 px wide, text 12 px on an 18 px line. "Player-favored · 136" and "Free play · 18" wrap to two lines (chip 50 px; the other chips 44 px). Both wrapped chips are equal in height within their row, so the row does not look broken, and nothing overflows (scrollWidth equals clientWidth; no page overflow).
+- Rejected alternatives, with the measured cost: (a) a one-column filter list at 320 px fits the labels but adds about 5 rows of 44 px (about 70 px) above the tile list; (b) a smaller font or tighter letter-spacing and padding (tested: 12 px, letter-spacing 0.04 em, padding 6 px) does not bring the text inside 139 px; (c) a shorter label changes the category's name, which the games lane and the README use, so it is not a UI decision.
+- Decision: keep the two-line chips at 320 px. The check "one line at 320" is withdrawn; the replacement check is "wrapped chips in a row are the same height, and no chip overflows its cell" at 320 px.
+- Earlier "need" widths from a `nowrap` probe were not reliable on a box this narrow (they measured the box). Not used for any decision.
+- Queue (open; three items):
+  745. Vision: the tile row is visible above the fold at 1366 × 768 (known limit). Check: the first tile's top is above 768 px at 1366 × 768. Files: css/app.css hero spacing only; if no change fits, record the design reason and withdraw.
+  746. Vision: the count line text is not truncated at 1024 px with a long query. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a 60-character query.
+  747. Vision: at 320 px, the wrapped filter chips in each row are equal height and no chip overflows its cell. Check: at 320 px, the chips in each row of `.filters` have equal heights, and every chip's scrollWidth ≤ its clientWidth.
+- Start: queue item 745.
