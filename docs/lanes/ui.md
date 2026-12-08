@@ -43289,3 +43289,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   367. Lobby focus ring on the Jump button at 390 after the last ships: solid 3 px. Check: computed outline.
   368. Lobby small-text at 1280 (`small-text.cjs --below 11 --width 1280 --ids lobby`): 0 elements. Check: reports 0.
 - Start: queue item 364 (layout audit at 320).
+
+## Set 889 (queue items 364 to 368)
+
+- Item 364 (`audit.cjs --ids lobby --widths 320`): clean, exit 0. Passes.
+- Item 365 (`audit.cjs keyboard --ids lobby --widths 390`): clean, exit 0. Passes.
+- Item 366 (`text-widows.cjs --widths 320 --ids lobby`): exit 0. Passes.
+- Item 367 (Jump button focus ring at 390): `:focus-visible`, solid 3 px. Passes.
+- Item 368 (`small-text.cjs --below 11 --width 1280 --ids lobby`): 0 elements. Passes.
+- Queue (five new; item 369 is the first). Note for the lane: most recent sets have been verification passes on the lobby. The Vision list is empty of open ideas, so the next sets should take new Vision items below, not more re-checks of the same widths.
+  369. Vision (new): the tile's POPULAR and 3D badges do not cover the tile title at 320 (badge box and title box do not intersect). Check: no intersection of `.badge` and `.tile-title` at 320, 390 and 1280.
+  370. Vision (new): the lobby hero's "Daily tokens collected" card and the claim card have equal heights at 1280 (within 2 px). Check: measured heights.
+  371. Vision (new): the lobby "Your numbers" button is at least 44 px tall at 390 (the phone tap rule). Check: measured height at 390.
+  372. Vision (new): the search box's placeholder is fully visible (not clipped by padding) at 320. Check: placeholder text width fits the input's content box (measured by a canvas measurement or by the input's scrollWidth against clientWidth).
+  373. Vision (new): the tile press on a phone-width touch (set 850) still shows the `box-shadow` change under reduced motion. Check: the shadow before and during a press at 390 under reduced motion.
+- Start: queue item 369 (badge and title overlap).
