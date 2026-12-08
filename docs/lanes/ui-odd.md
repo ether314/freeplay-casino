@@ -2087,3 +2087,17 @@ Plateau note: the standing checks are clean. The one defect this run found (the 
 3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
 
 - Next: item 1 of set 879.
+
+## Set 879 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 1280 --ids vaultrush,gem3d` exit 0: clean.
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches.
+- Item 3 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). Routes without a visible title: 18, 19 and 20 (the usual route-load variation from set 859).
+
+Plateau note: the standing checks are clean. The lane's open items are the recorded requests (arcade stat spacing for the features lane; the blue reel rectangle for the gem3d and art owners; the hero coin at 320 for the art lane) and the accepted limits (sets 584, 838, 842). The Paytable judgements on non-gem routes are blocked by finding their control (set 876).
+
+## Queue for set 880 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids vaultrush,gem3d,crash` (foreground). Check: exit 0, or each row named against the set 838 limit.
+2. Vision: `node tools/ui/name-check.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
+
+- Next: item 1 of set 880.
