@@ -13134,4 +13134,13 @@ Next (queue 741, written 2026-12-08):
 2. Vision: if, and only if item 1 shows all three requests read at 42 or higher on the 110 copy, the 108 or 103 copies are not needed; if any reads under 41, add one exact copy for it, with a swap test on the views it would catch. Check: the readings and the swap result.
 3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 741 item 1.
+Usage: weekly figure: not visible; five-hour figure: not visible (this session cannot see the usage display).
+
+1 RESULT (2026-12-08, PARTLY DONE; no request found): one run per view, `ROUTES=slots`, 30 views at 2x and 3x from 320 to 920 px wide (16:9). The reel drew 14 crowns, at 88, 131, 148, 154, 163, 176, 177, 191, 199, 205, 219, 222, 233 and 248 px. None at 100.6, 101.8 or 101.9 px. A sweep of this size cannot prove the three are unreachable: a draw is random, so the next step is repeat runs at views whose reel ratio falls in the three crown bands (1.32599 to 1.33648, 1.34696 to 1.34737 and 1.53563 to 1.54613, `js/games/slots.js:40`); the ratio-to-viewport mapping is not yet derived, so the views to repeat are not yet chosen.
+2 RESULT (2026-12-08, OPEN): item 2 waits on item 1, so it is not decided here.
+NEW (2026-12-08, from the same sweep, measured, not yet in the queue): the gem logo at 2x in the 501 to 600 px widths draws `logo-gem-rush-320.webp` at 339 to 363 px, reading 38.7 (560 by 995), 37.3 (600 by 1066) dB, UNDER the bar; the lightbar copy `lightbar-640.webp` reads 38.1 to 39.2 dB at 813 to 956 px (the known lightbar block, queue 676 and the ui lane's decision, not this item). The 256 copies only cover 1.25 to 1.34 dppx (`css/scene.css`, queue 734), so 2x falls through to the 320 copy.
+Queue 742 (written 2026-12-08):
+1. Vision: a 2x copy for the logo's 501 to 600 px widths: measure `logo-gem-rush-320.webp` against `logo-gem-rush-384`-class copies at boxes 339, 350 and 363 px (2x, 560 by 995 and 600 by 1066), then cut the smallest lossless copy at or above 363 px that reads 42 or higher. Check: the readings at each box, in these notes, before and after the cut.
+2. Vision: the css rule for that band (`css/scene.css`, cross-lane for the ui lane, the 501 to 600 px at density 2), written like the 256 rule. Check: `node tools/playtest/machine-draws.cjs` on those two views reads 42 or higher, and `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exits 0.
+
+Start: queue 742 item 1.
