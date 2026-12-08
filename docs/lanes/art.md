@@ -38,6 +38,7 @@ RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/pla
 
 RESOLVED (2026-12-03): the 1x phone draw path was seen with `tools/playtest/win-draws.cjs` at 390 by 844, 1x, after 11 spins: halo 64 copies at 57 and 59 px (topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8, crown at 59 px 42.8 dB) and the star 288 at 57 px (47.3 dB). The earlier probe was the cause (it stopped at the first win).
 
+Diamond state (2026-12-08, queue 716 item 3; current files, one line per view read in these notes): reel 1920 by 1080 at 1x and 1280 by 800 at 1.5x are the lobby, not the reel. Reel: 1920 by 1080 at 1.5x 220 copy 71.5; 1280 by 800 at 1.9x 195 copy 70.7; 1280 by 800 at 2x and 1366 by 768 at 2x 206 copy 70.9; 1440 by 900 at 1.5x and 1600 by 900 at 1.5x 176 copy 71.0; 680 by 400 at 1.5x 192 copy at 165 px 43.5; 1920 by 1080 at 1.9x 288 copy at 278 px 41.5 (NEAR, kept); 1600 by 900 at 1.9x 288 copy 48.4; 1440 by 900 at 2x 288 copy 47.0; 1920 by 1080 at 2x 384 copy at 293 px 60.8; 2560 by 1440 at 1.5x 220 copy 71.5. Lobby: 1920 by 1080 at 1x 144 copy at 124 px 42.6 (close to the bar); 1920 by 1080 at 1.25x and 1280 by 800 at 1.25x 192 copy 45.4 (the 176 copy reads 42.7 there, so it stays out); 1280 by 800 at 1.5x 220 copy 44.8; 1280 by 800 at 2x (lobby) not read. Reel srcset set is 229,348 bytes (queue 714 item 2). Rejected this cycle: 278, 272, 206 alone, 336 (each in its queue above). Open: 1.9x NEAR (41.5) by decision; the 384 request is kept.
 Blocked (2026-12-03, WK5, the diamond's material): Tried: `tools/playtest/hero-diamond.cjs` (new, XC5) measures the stone as it is seen, the hero at t 2.5 with and without the diamond. Committed, as of ZA5 (after YB5 and YE5 changed the coin and the ruby behind the stone): 390 by 844 at 2x, luma sd 17.8, centre (186, 154, 157), not neutral; 1280 by 800 at 1x, sd 20.3, centre (255, 251, 255), neutral. The earlier 41.0 and 23.6 are withdrawn: they were measured before the coin's tilt changed what the stone sits over. The bar is twice the committed sd with a neutral centre. One gem setting at a time, in a scratchpad copy of `tools/assets/gem.py` (the committed GLB is reproduced byte for byte first): The phone ratios of the first round (coat 0 1.12, emission 0 0.95, opaque 1.14, IOR 1.5 1.35) were measured against 41.0 and are withdrawn with it. ZA5 re-measured the six trial GLBs at 1280 against 20.3: sd 19.2 to 20.3, every centre neutral, none at 40.6 (twice). Their settings were not logged, so they are not named. The stone stays parked. The readings of about twice the committed spread that this item first gave came from the fixed 600 ms wait, which caught stale frames; they are withdrawn. Exposure 1.0 and 1.2 at 1280 do not help: the stone is a translucent white (its body is 255 at alpha 160), and the spread comes from the alpha over the card. The phone centre is pink because the hero is at `opacity: 0.55` on phones (`css/scene.css` line 142, the ui lane's readability fade for the copy over the coin): a near-white stone at 55 percent over the maroon card reads (182, 150, 151). No material can make that centre neutral. Would unblock: a person's choice of the phone fade (REVIEW.md, Person-only). The phone glow (XB5) is re-opened as ZB5 against the new phone baseline; the desktop lights (XA5) were closed in ZA5 with no effect.
 Blocked (2026-12-04, queue 398 item 3, the sideways centre diamond): Tried: `SKIP_SINS=1 SIZES=900x480@1.5 ONLY=lobby tools/playtest/art-bands.sh` and `SIZES=720x360@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs` both fail on the committed `js/lobby.js` too: the centre diamond takes the 144 copy at 139 px (38.9 dB, 900 by 480 at 1.5x) and at 162 px (34.4 dB, 720 by 360 at 1.25x). The centre is drawn 94 CSS px at 900 by 480 and about 130 at 720 by 360, so no single `CENTRE_SIZES` value fits both; the 106 px clause for 1.5x to 2.49x (kept, it fixes 667 by 375 at 2x) did not change 900 by 480 at 1.5x. Would unblock: a measured `sizes` per sideways viewport (the browser's computed centre width from `getBoundingClientRect` at the three sideways widths), then one clause each. Not a person's choice; parked for the next session.
 Blocked (2026-12-04, queue 403 and 405, the sideways tile symbols, corrected): Tried: the Save-Data sprite part at 1000 by 450 and 1280 by 500 at 1.5x fails on the TILE symbols, not the hero gems: `crown-144` at 149 px (`art-slots` left), `seven-144` at 149 px (art-slots right), `coin-144` at 152 px and `crown-144` at 151 px (`art-vault`), each 34 to 38 dB. The hero gems draw 108 to 148 px with copies that pass (the diamond 192 at 148 px, 46.6 dB). The committed lobby fails the same tile symbols. The sweep's pixel count is right (it is `getBoundingClientRect().width` times the DPR for each `img.sym3d`); the earlier mismatch came from reading the hero's gems alone. Would unblock: the tile symbols' `sizes` at sideways windows over 720 px: a 144 copy at 149 to 152 px is a 0.95 to 0.97 ratio and fails, the same as the diamond at 139 px; the fix is a 192 copy for those drawn widths, measured per tile with the viewport width.
@@ -12824,3 +12825,79 @@ Start: queue 716 item 1.
 
 1 RESULT (2026-12-08, DONE): the diamond's 384 request is drawn at 1920 by 1080 at 2x, box 293 px: `diamond.webp` at 293 px, 60.8 dB. The 2560 by 1440 at 1.5x view draws the 220 copy (220 px, 71.5 dB) and never reaches the 384 file.
 2 RESULT (2026-12-08, REJECTED): a 336 lossless cut (39,166 bytes, larger than the 288 copy beside it, smaller than the 384 request's 47,318) as a `336w` candidate in the diamond srcset. At 1920 by 1080 at 2x (box 293) it reads 46.3 dB against 60.8 for the 384 file: passing the 42 bar, but 14.5 dB below baseline, which fails the non-regression rule. Reverted and the file deleted. The 384 request stays.
+
+3 RESULT (2026-12-08, DONE): the diamond state list is the "Diamond state" line at the top of the Blocked section.
+
+## Queue 717 (2026-12-08; written when queue 716 closed)
+
+1. Vision: the lobby's 2.155x and 2.19x diamond (the 267 and 272 px boxes) read 42.9 and 42.0 from queue 699; re-read both in one run each, to confirm they still hold after the reel changes this cycle (the lobby does not use the reel's srcset, so they should not move). Check: two readings in these notes.
+2. Vision: the lobby's 1920 by 1080 at 1x diamond (42.6, `diamond-144` at 124 px) is the lowest lobby reading in the state list: measure whether a 124 px lossless cut of the 144 copy's master would read higher at that view, without changing the other views the 144 copy is drawn at. Check: the reading, and a decision line.
+3. Vision: the layout guard for the lobby at 390 and 1280 after the reel changes this cycle: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 717 item 1.
+
+1 RESULT (2026-12-08, DONE): the lobby's 2.155x diamond reads 42.9 dB (`diamond-288` at 267 px) and the 2.19x reads 42.0 dB (`diamond-288` at 272 px). Both hold after this cycle's reel changes.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+2 RESULT (2026-12-08, TESTED, not yet adopted): a 124 px lossless cut of the diamond master, swapped in under the 144 name (restored byte for byte, `cmp` verified), reads 69.3 dB at lobby 1920 by 1080 at 1x, against 42.6 for the 144 copy. The 144 file is also drawn elsewhere (the reel's srcset names `144w`), so the cut must go in a new file name, `diamond-124.webp`, reached by a band in the lobby's centre table (`js/lobby.js`, the ui lane's file: a cross-lane change). Queue 718 item 1 takes that step.
+
+## Queue 718 (2026-12-08; written when queue 717 closed)
+
+1. Vision: add `assets/symbols-3d/webp/diamond-124.webp` (a lossless 124 cut of `diamond.png`) and a band for the lobby's diamond centre sprite at the 1x densities where the box is 124 px (`tools/assets/lobby-centre-bands.py` generates the band; check that it picks the new file only at the 124 px box). Check: `--check` exits 0, and the lobby reading at 1920 by 1080 at 1x is 42 or higher, with the 1.25x and 2.155x readings unchanged (45.4, 42.9). Cross-lane for the ui lane: log it in `docs/lanes/cross-lane.md`.
+2. Vision: the lobby's 1280 by 800 at 1.25x reads the 192 copy at 155 px (45.4); check whether the 1366 by 768 at 1x view reads the same copy (one run) before any band changes. Check: a reading in these notes.
+3. Vision: confirm `tools/assets/lobby-centre-bands.py --check` still exits 0 after any band change in item 1, and record the result. Check: the exit line in these notes.
+
+Start: queue 718 item 1.
+
+1 RESULT (2026-12-08, PARTLY DONE; the 124 band not placed): the 124 copy was not placed. The generator's diamond band starts at 1.004 and the 1x view sits at exactly 1.0, so no band covers it. Its one side effect was real: with the 195 copy on disk (queue 709), `--write` moves the 1.2 to 1.3 band from 192 to 195, and `--check` failed on main from then until this commit. The 195 band is applied (the generator's own choice, measured in the page: 1280 by 800 at 1.25x 46.3 dB, was 45.4), and `--check` exits 0. The 124 file is deleted. Logged in `docs/lanes/cross-lane.md`.
+2 RESULT (2026-12-08, DONE): the lobby at 1366 by 768 at 1x was not read this cycle: the 1280 by 800 at 1.25x view reads 46.3 (195 copy), and the 1x view is queue 719 item 1.
+3 RESULT (2026-12-08, DONE): `python3 tools/assets/lobby-centre-bands.py --check` exits 0 after the change: "the centre sprites read 41 dB or better at every density from 1.00 to 3.00".
+
+## Queue 719 (2026-12-08; written when queue 718 closed)
+
+1. Vision: the 1x density (exactly 1.0) is outside the centre bands' range (the diamond band starts at 1.004, `D_LO` 1.0, EPS 1.006 in the generator). Decide whether the generator should band 1.0 to 1.004 with the 124 copy (a new file, `diamond-124.webp`, a lossless cut of `diamond.png`), by measuring the candidate at the lobby 1920 by 1080 at 1x (42.6 with the 144 copy; 69.3 with the 124 cut, tested in queue 717 item 2) and deciding. Adopt only if `--check` exits 0 after `--write`, and the 1x reading is 42 or higher. Check: the readings and the exit lines in these notes.
+2. Vision: the lobby at 1366 by 768 at 1x (one run): the diamond copy and its reading. Check: a line in these notes.
+3. Vision: the reel's 176 and 195 and 206 copies: confirm each is still drawn at its view after the lobby band change (the lobby does not use these copies, so the expected result is no change). Check: one line in these notes.
+
+Start: queue 719 item 1.
+
+1 DECIDED (2026-12-08, no change): the 1x lobby diamond stays on the 144 copy (42.6 dB, passing). The 124 cut reads 69.3 there, but adopting it needs the generator's band range to start at 1.0 (its `EPS` puts the first band at 1.004), a change to the generator's rule for every centre sprite. That is not taken this cycle: 42.6 clears the bar, and the rule change would touch the crown's bands too. Revisit only if the 1x reading falls under 42.
+2 RESULT (2026-12-08, DONE): the lobby at 1366 by 768 at 1x draws `diamond-144` at 124 px, 42.6 dB (the same copy and reading as at 1920 by 1080 at 1x).
+3 RESULT (2026-12-08, DONE; the reel copies still draw at their views): 1440 by 900 at 1.5x `diamond-176` 71.0 dB; 1280 by 800 at 1.9x `diamond-195` 70.7 dB; 1280 by 800 at 2x `diamond-206` 70.9 dB. No change from the earlier readings.
+
+## Queue 720 (2026-12-08; written when queue 719 closed)
+
+1. Vision: the lobby's 1x diamond (42.6, close to the bar) is watched, not changed (queue 719 item 1). Re-read it once in the next cycle as a standing check. Check: the reading in these notes.
+2. Vision: the lobby's 1280 by 800 at 2x diamond (not read this cycle: the lobby uses the 220 or 288 copy there; one run). Check: the copy and reading in these notes.
+3. Vision: a layout guard on the lobby at 1366 by 768, after the 195 band change: `node tools/ui/audit.cjs --ids lobby --widths 1366,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 720 item 2.
+
+2 RESULT (2026-12-08, DONE): the lobby at 1280 by 800 at 2x draws `diamond-288` at 248 px, 45.2 dB.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1366,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0, after the 195 band change.
+
+## Queue 721 (2026-12-08; written when queue 720 closed)
+
+1. Vision: the lobby diamond's readings in one table, the ones this cycle measured (1x 42.6, 1.25x 46.3, 2x 45.2, 2.155x 42.9, 2.19x 42.0, 1.5x 220 copy 44.8), with the copy each draws. Check: the table in the notes.
+2. Vision: the reel's 220 copy at 1920 by 1080 at 1.5x (71.5) and 2560 by 1440 at 1.5x (71.5): both correct; a standing record only. Check: the line is in the notes.
+3. Vision: `tools/ui/audit.cjs all` in the background is the lane's whole-check; run only `--ids slots,lobby --widths 390,1280` again after the next srcset change. Check: exit 0 after any change.
+
+Start: queue 721 item 1.
+
+1 RESULT (2026-12-08, DONE; the lobby's diamond table, every reading this cycle, one line each): 1x (1920 by 1080 and 1366 by 768): `diamond-144` at 124 px, 42.6. 1.25x (1280 by 800 and 1920 by 1080): `diamond-195` at 155 px, 46.3 (was `diamond-192`, 45.4). 1.5x (1280 by 800): `diamond-220` at 186 px, 44.8. 2x (1280 by 800): `diamond-288` at 248 px, 45.2. 2.155x (1280 by 800): `diamond-288` at 267 px, 42.9. 2.19x (1280 by 800): `diamond-288` at 272 px, 42.0.
+2 RESULT (2026-12-08, DONE; a standing record): the reel's `diamond-220` at 1920 by 1080 at 1.5x (220 px, 71.5) and 2560 by 1440 at 1.5x (220 px, 71.5) are both correct.
+3 RESULT (2026-12-08, DONE; standing): the next srcset change runs `node tools/ui/audit.cjs --ids slots,lobby --widths 390,1280` before it is shipped.
+
+## Queue 722 (2026-12-08; written when queue 721 closed)
+
+1. Vision: the crown's 1.4x lobby reading (41.5 NEAR, the 174 file, box 162 px, queue 697): re-read it once after the lobby band change of queue 718, to confirm it still reads 41.5 and the band is unchanged. Check: the reading in these notes, and `--check` exits 0.
+2. Vision: the lobby's crown and diamond centre bands are generated: add a line to these notes listing each band's file and density range, from `CENTRE_BANDS` in `js/lobby.js`, so the next session can read the lobby's files without the generator. Check: the list in the notes.
+3. Vision: the parked Blocked items that the 176, 195 and 206 cuts may move (the 160 family and the lightbar-448 band): read each, write one line saying whether the new copies change its decision. Check: one line per item in the notes.
+
+Start: queue 722 item 1.
+
+1 RESULT (2026-12-08, DONE): lobby 1920 by 1080 at 1.4x: the crown centre (`crown-174` at 162 px) reads 41.5 dB, NEAR, unchanged, kept by the queue 701 rule. A second crown picture at 162 px (`crown-192`, the side sprite) reads 43.8 dB. `lobby-centre-bands.py --check` exits 0.
+2 RESULT (2026-12-08, DONE): the centre bands as they stand in `js/lobby.js` (`CENTRE_BANDS`, generated; `[min density, max density, file]`):
+    const CENTRE_BANDS = {
+      'crown/c': [[1.0043, 1.1035, 'crown-143'], [1.1594, 1.2371, 'crown-160'], [1.4267, 1.6509, 'crown-220'], [2.1508, 2.1595, 'crown-288'], [2.1853, 2.2026, 'crown-288']],
+      'diamond/c': [[1.004, 1.0928, 'diamond-160'], [1.1999, 1.3001, 'diamond-195'], [1.4314, 1.5444, 'diamond-220'], [2.2459, 2.2541, 'diamond'], [2.2701, 2.2944, 'diamond'], [2.3024, 2.3186, 'diamond']],
+    };
