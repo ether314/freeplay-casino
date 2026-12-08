@@ -1,0 +1,53 @@
+// Cluster Pop playtest (games lane, 2026-12-08), about 20 seconds: deals 12 grids at 390 px and checks, for each, that the wallet changed by
+// exactly what the game's own math pays for the colours on screen (stake and pay computed from the grid read off the page), and that the
+// Paytable states the 96% return. Usage: node tools/playtest/clusterpop.cjs [screenshotDir]   (run from the repo root; needs Playwright)
+const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+const { chromium } = require('playwright');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
+});
+const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'clusterpop-'));
+const balance = (page) => page.evaluate(() => { const r = localStorage.getItem('freeplay.v1'); return r ? JSON.parse(r).balance : 10000; });
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  let ok = false;
+  const errors = [];
+  const check = (c, m) => { if (!c) throw new Error(m); console.log('ok: ' + m); };
+  try {
+    const { returnFor } = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/clusterpop-math.js')).href);
+    const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage();
+    page.on('pageerror', (e) => errors.push(String(e.message)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + '#/clusterpop', { waitUntil: 'load' });
+    await page.waitForSelector('.cp-board');
+    await page.waitForTimeout(400);
+    fs.mkdirSync(outDir, { recursive: true });
+    let wallet = await balance(page);
+    for (let i = 0; i < 12; i++) {
+      await page.getByRole('button', { name: 'Deal', exact: true }).click();
+      await page.waitForFunction(() => /\.|!/.test(document.querySelector('.dice-message').textContent) && !document.querySelector('.dice-message').textContent.startsWith('Dealing') && document.querySelectorAll('.cp-cell.empty').length === 0, null, { timeout: 8000 });
+      await page.waitForFunction(() => !document.querySelector('.btn-primary.big').disabled, null, { timeout: 5000 });
+      const grid = await page.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
+      const next = await balance(page);
+      const expect = returnFor(500, grid) - 500;
+      if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
+      wallet = next;
+      if (i === 0) await page.screenshot({ path: path.join(outDir, 'clusterpop-390.png') });
+    }
+    console.log('ok: 12 deals, each wallet change equals the math\'s pay for the grid on screen');
+    const small = await page.$$eval('.clusterpop button, .clusterpop a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
+    check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
+    await page.getByRole('button', { name: 'Paytable' }).click();
+    await page.waitForSelector('[role="dialog"]');
+    check(/Long-run return is 96%/.test(await page.locator('[role="dialog"]').innerText()), 'the Paytable states the 96% return');
+    await page.keyboard.press('Escape');
+    check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
+    console.log('screenshots: ' + outDir);
+    ok = true;
+  } catch (e) {
+    console.log('FAIL: ' + e.message + (errors.length ? '\npage errors: ' + errors.slice(0, 2).join('; ') : ''));
+  } finally { await browser.close(); server.close(); process.exit(ok ? 0 : 1); }
+});
