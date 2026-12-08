@@ -46504,3 +46504,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1173. Vision: the lobby's hero title is not clipped at 320 × 568. Check: the `h1` scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
   1174. Vision: the crash multiplier's graph has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/crash at 390 × 844 (to be measured).
 - Start: queue item 1172.
+
+## Set 1156 (1172 to 1174 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1172 (top bar menu button at least 44 px wide at 320 × 568): the "Music, effects and volume" control (the `...` menu) is 44 px wide; the Sound button is 44 px. Passes.
+- Item 1173 (lobby hero `h1` not clipped at 320 × 568): scroll width 248, client width 248. Passes.
+- Item 1174 (crash no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Queue (open; three items):
+  1175. Vision: the lobby's section headings are not clipped at 390 × 844. Check: each visible `.section-title` has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1176. Vision: the keno's top bar "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (set 1125 measured 44 px; re-measure on #/keno).
+  1177. Vision: the roulette top bar's "Your numbers" button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1175.
