@@ -12772,3 +12772,5 @@ Start: queue 710 item 1.
 3. Vision: a measured table of the diamond reel's current reading at every slots view that draws it (the picks now: 176, 195, 206, 220, 192, 288, 384 and 'diamond.webp'), in these notes, one line each. Check: the table in these notes with a reading per row.
 
 Start: queue 711 item 1.
+
+1 CLOSED (2026-12-08, DECIDED, no change): the 278 candidate for the slots 1.9x view (41.5 NEAR, the 288 copy) is not retried. A 278 entry also takes the 272 box at 1.86x (queue 702: 40.8, UNDER, from 42.0), and a 272 companion costs 1.3 dB at 1600 by 900 (queue 703). A 41.5 reading is NEAR, kept by the queue 701 rule, and the gain (41.5 to about 70) does not justify another trade-off round while the 195 and 206 copies carry the other views.

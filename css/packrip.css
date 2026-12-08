@@ -120,3 +120,5 @@
   .pr-card.flipped .pr-back { display: none; }
   .pr-card .pr-face { transform: none; }
 }
+
+.pr-filter.done::after { content: ' ✓'; color: var(--gold); }

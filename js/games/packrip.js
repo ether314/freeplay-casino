@@ -438,7 +438,7 @@ export function mount(root, ctx) {
     let rarityPick = 0; let missingOnly = false;
     const applyFilter = () => cells.forEach((cell, n) => { cell.hidden = (rarityPick !== 0 && CREATURES[n].rarity !== rarityPick - 1) || (missingOnly && !!binder[CREATURES[n].id]); });
     const filterBtns = ['All', ...RARITIES.map((r) => r.name)].map((label, k) =>
-      h('button', { class: 'pr-filter' + (k === 0 ? ' on' : ''), 'aria-pressed': k === 0 ? 'true' : 'false', text: label, onclick: () => {
+      h('button', { class: 'pr-filter' + (k === 0 ? ' on' : '') + (k > 0 && creaturesOf(k - 1).every((c) => binder[c.id]) ? ' done' : ''), 'aria-pressed': k === 0 ? 'true' : 'false', ...(k > 0 && creaturesOf(k - 1).every((c) => binder[c.id]) ? { 'aria-label': `${label}, complete` } : {}), text: label, onclick: () => {
         filterBtns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
         rarityPick = k; applyFilter();
       } }));
