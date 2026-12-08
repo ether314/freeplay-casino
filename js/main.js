@@ -148,6 +148,8 @@ const GAMES = [
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
   { id: 'switchgrid', name: 'Switch Grid', cat: 'table', badge: 'NEW', blurb: 'A scrambled grid of lights · fewest presses to clear it · 96% return', mod: lazy('./games/switchgrid.js'), art: lobby.artPickBox },
   { id: 'switchgridboost', name: 'Switch Grid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · scrambled lights · a dark grid pays 421.82× · 102% return', mod: lazy('./games/switchgrid-boost.js'), art: lobby.artPickBox },
+  { id: 'geartrain', name: 'Gear Train', cat: 'table', badge: 'NEW', blurb: 'Three meshed gears · more turns to line up pays more · 96% return', mod: lazy('./games/geartrain.js'), art: lobby.artThreeDice },
+  { id: 'geartrainboost', name: 'Gear Train Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three meshed gears · long trains pay 9.39× · 102% return', mod: lazy('./games/geartrain-boost.js'), art: lobby.artThreeDice },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },
@@ -493,6 +495,8 @@ TRACK_FOR.bracket = 'lounge';
 TRACK_FOR.dialspread = 'lounge';
 TRACK_FOR.switchgrid = 'lounge';
 TRACK_FOR.switchgridboost = 'lounge';
+TRACK_FOR.geartrain = 'lounge';
+TRACK_FOR.geartrainboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
