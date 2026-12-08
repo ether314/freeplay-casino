@@ -45080,3 +45080,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   849. Vision: keno's Play button stays on screen with the sticky bet line at 390 × 844. Check: `Play` bottom ≤ 844 px at 390 × 844 (measured 832). A guard for the sticky dock.
   850. Vision: keno's board cells keep 44 px tap targets at 390 × 844. Check: every `.kn-board` cell measures at least 44 × 44 px at 390 × 844. Not yet measured; if it fails, record the cell size and the cause in this set.
 - Start: queue item 850.
+
+## Set 1037 (queue 848 to 850 measured; all pass as guards; no visible fault found on keno's phone layout)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 848 (pays row within two screens at 390 × 844): `.kn-pays` top 1219 px against a limit of 1688. Passes.
+- Item 849 (Play on screen with the sticky bet line at 390 × 844): Play bottom 832 px against 844. Passes.
+- Item 850 (every board cell at least 44 px at 390 × 844): all 80 `.kn-cell` at 51.5 × 51.5 px; none under 44. Passes.
+- Process note: sets 1033 to 1037 are measurement sets with no shipped change to a player-visible file. Keno at 390 × 844 shows no fault; the open issues are the recorded limits (mines and crash at short heights, UI-W336 for keno at short heights), each a decision the lane has already made. The next real improvement has to come from a screenshot review of a route not yet reviewed this way, not from another guard.
+- Queue (open; three items, all guards, all pass today):
+  Keep these as regression guards for keno (848 to 850). The next section is a screenshot review (`shots --after`) of the lobby's own tiles at 390 × 844, which has not been reviewed since the feature lane's progress card moved; its first finding will be a new item with a check.
+- Start: the screenshot review of the lobby at 390 × 844.
