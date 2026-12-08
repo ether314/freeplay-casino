@@ -1591,3 +1591,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/picture-gap.cjs --min 10` on the slots and gem3d screens at 390. Check: no gap under 10 px. Record the gaps.
 
 - Next: item 1 of set 839.
+
+## Set 839 (2026-12-08)
+- Item 1 FAIL (decision kept, no ship): a fixed-bottom SPIN dock for slots in landscape (scratch CSS, 844 by 390) brings SPIN to 304 to 378 px, but the dock covers the lower half of the reel window, so the reels are not readable. Rejected, as in set 838.
+- Item 2 PASS: `title-check.cjs` exit 0 (280 game routes, 0 mismatches); `name-check.cjs` exit 0 (271 exact, 9 by containment, 0 mismatches).
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+
+## Queue for set 840 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11` on the slots and gem3d screens at 390 px. Check: the count is recorded; any text under 11 px is raised in the rule that sets it (named in the commit), and `audit.cjs --ids slots,gem3d --widths 390` exits 0.
+2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0; record the stat-box count.
+3. Vision: one desktop judgement at 1280 by 800 on the lobby hero: screenshot in scratchpad (dpr 1), read it, and write one concrete change or a recorded decision. Check: the judgement is in the notes, with the screenshot path.
+
+- Next: item 1 of set 840.
