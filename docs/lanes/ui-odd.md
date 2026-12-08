@@ -3499,4 +3499,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/close-box.cjs --widths 320` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1009.
+## Set 1009 result (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `fold-check.cjs` exit 0: 316 routes, 0 folds.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 0 one-word last lines.
+- Item 3 PASS: `close-box.cjs --widths 320` exit 0: 363 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 1010 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/focus-return.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1010.
