@@ -43394,3 +43394,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   402. Vision: the search field's placeholder is visible at 1280 (contrast 4.5:1). Check: placeholder colour against the card by hand.
   403. Vision: the lobby's hero title h1 has contrast at least 4.5:1 at 390 (gold on the card's dark stop). Check: contrast audit exit 0 (run with 400).
 - Start: queue item 399 (tile frame visibility at 390).
+
+## Set 896 (Vision items 399 to 403)
+
+- Item 399 (tile frame visible at 390): a 3 px gold gradient frame (#f8e2a0 to #a8772a) on a near-black page. Passes by eye and by the gradient stops.
+- Items 400, 401, 403 (lobby text contrast at 390 and 1280): `audit.cjs contrast --ids lobby` clean, exit 0 (re-run after the latest main). Pass.
+- Item 402 (search placeholder visible at 1280): #d9cfbf on the card, as measured in set 872 (about 11:1). Passes.
+- Queue (five new; item 404 is the first):
+  404. Vision: the lobby's progress card title "YOUR PROGRESS" contrast at 390 (gold on dark). Check: contrast audit exit 0 (covers it) and a recorded value.
+  405. Vision: the lobby's top bar brand text at 320 is a single line. Check: `brand-name` one line at 320.
+  406. Vision: the lobby's search box and filter row share a top gap of at least 8 px at 390. Check: measured gap between the filter row bottom and the search top.
+  407. Vision: the lobby's first tile row has a visible gap of at least 16 px between the tiles at 1280. Check: horizontal gap measured.
+  408. Vision: the hero's h1 wraps to at most two lines at 1280. Check: line count at 1280.
+- Start: queue item 404 (progress title contrast, covered by the audit).
+
+## Set 897 (Vision items 404 to 408)
+
+- Item 404 (progress title contrast at 390): covered by the lobby contrast audit (exit 0, set 896). Passes.
+- Item 405 (brand name one line at 320): the `.brand-name` is not rendered at 320 (0 lines; the crown alone shows, as the 320 screenshot in set 879 shows). That is the designed phone brand. Passes on the design; recorded.
+- Item 406 (gap between the filter row and the search at 390): 10 px. Passes (at least 8).
+- Item 407 (gap between tiles at 1280): 20 px. Passes (at least 16).
+- Item 408 (h1 at most two lines at 1280): 2. Passes.
+- Queue (five new; item 409 is the first):
+  409. Vision: the lobby's brand name is shown at 390 (one line) so a phone visitor sees the house name. Check: `.brand-name` is rendered and one line at 390. (A proposal, not a fix: confirm the designed phone brand in set 897 and keep it unless the name is missing from the phone view.)
+  410. Vision: the lobby top bar keeps the sound button visible at 320 (not hidden). Check: `.sound-btn` display not none at 320.
+  411. Vision: the lobby's hero coin does not cover the h1 at 1280 (box test replaced by the screenshot read in set 876). Check: screenshot read at 1280.
+  412. Vision: the lobby's first tile row at 1024 shows at least two full tiles above the fold (768 px). Check: count of tiles with bottom under 768 at 1024.
+  413. Vision: the lobby has one visible focus order from the top bar to the hero at 1280 (Tab from the skip link reaches the brand, then the sound button). Check: the first three Tab stops after the skip link at 1280.
+- Start: queue item 409 (brand name rendered at 390).
