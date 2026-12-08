@@ -12886,3 +12886,11 @@ Start: queue 721 item 1.
 1 RESULT (2026-12-08, DONE; the lobby's diamond table, every reading this cycle, one line each): 1x (1920 by 1080 and 1366 by 768): `diamond-144` at 124 px, 42.6. 1.25x (1280 by 800 and 1920 by 1080): `diamond-195` at 155 px, 46.3 (was `diamond-192`, 45.4). 1.5x (1280 by 800): `diamond-220` at 186 px, 44.8. 2x (1280 by 800): `diamond-288` at 248 px, 45.2. 2.155x (1280 by 800): `diamond-288` at 267 px, 42.9. 2.19x (1280 by 800): `diamond-288` at 272 px, 42.0.
 2 RESULT (2026-12-08, DONE; a standing record): the reel's `diamond-220` at 1920 by 1080 at 1.5x (220 px, 71.5) and 2560 by 1440 at 1.5x (220 px, 71.5) are both correct.
 3 RESULT (2026-12-08, DONE; standing): the next srcset change runs `node tools/ui/audit.cjs --ids slots,lobby --widths 390,1280` before it is shipped.
+
+## Queue 722 (2026-12-08; written when queue 721 closed)
+
+1. Vision: the crown's 1.4x lobby reading (41.5 NEAR, the 174 file, box 162 px, queue 697): re-read it once after the lobby band change of queue 718, to confirm it still reads 41.5 and the band is unchanged. Check: the reading in these notes, and `--check` exits 0.
+2. Vision: the lobby's crown and diamond centre bands are generated: add a line to these notes listing each band's file and density range, from `CENTRE_BANDS` in `js/lobby.js`, so the next session can read the lobby's files without the generator. Check: the list in the notes.
+3. Vision: the parked Blocked items that the 176, 195 and 206 cuts may move (the 160 family and the lightbar-448 band): read each, write one line saying whether the new copies change its decision. Check: one line per item in the notes.
+
+Start: queue 722 item 1.
