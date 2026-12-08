@@ -2163,3 +2163,15 @@ Plateau note: the standing checks are clean on current main. The lane's open ite
 3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
 
 - Next: item 1 of set 885.
+
+## Set 885 (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: clean on 564 screens at 390 and 1280 px.
+- Item 2 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+
+## Queue for set 886 (start item 1 next)
+1. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade,lobby` (foreground). Check: exit 0, or each row named against the accepted limits (sets 584, 838).
+3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+
+- Next: item 1 of set 886.
