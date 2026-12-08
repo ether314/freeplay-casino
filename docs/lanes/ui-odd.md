@@ -816,3 +816,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 769.
+
+## Set 769 (2026-12-08)
+- Item 1 covered: `text-widows.cjs` (set 736, 390 px) found 0 one-word last lines across 4,646 paragraphs and titles, including the hero's `h1` and `p`.
+- Item 2 PASS: at 390 px the `.hero-eyebrow` ("MEMBERS' SALON") sits 25 px below the hero card's top edge (limit 8).
+
+## Queue for set 770 (start item 1 next)
+1. Vision: the lobby's `.filter.on` (selected) pill at 1280 px has the same height as the unselected pills (`getBoundingClientRect`). Record both heights.
+2. Vision: the tile's `.tile-play` (ENTER) pill has the same height on every one of the first six tiles at 390 px. Record the heights.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 770.
