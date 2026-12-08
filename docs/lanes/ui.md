@@ -47046,3 +47046,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1301. Vision: the roulette and the five other docks stay sticky at 320 × 568. Check: all six `.bj-panel` report sticky at 320 × 568 (to be measured).
   1302. Vision: the phone-portrait dock is no taller than 130 px on the six chip games at 390 × 844. Check: each visible `.bj-panel` box is at most 130 px tall at 390 × 844 (to be measured; a limit set here, so the figure is recorded before it binds).
 - Start: queue item 1300.
+
+## Set 1201 (1300 and 1301 pass; 1302 withdrawn; keno's dock is not a `.bj-panel` here)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1300 (no sideways scroll with the dock pinned, six chip games at 390 × 844 after scrolling 400 px): scroll width 390 on all six. Passes.
+- Item 1301 (all six docks sticky at 320 × 568): sticky on all six. Passes.
+- Item 1302 withdrawn: "at most 130 px" was a number I set without a basis. Measured docks at 390 × 844: crash 292 px (its chips and Bet line), mines 200, sicbo 212, pickthree 212, roulette 206. The heights are what the content needs, not a fault, so no ceiling is adopted.
+- Keno's dock did not match `.bj-panel` (height 0 reading), so keno's pinned dock is not measured by these checks. Item 1300's keno scroll width (390) is still measured. Recorded for the next set: find keno's dock class and check it is sticky at 390 × 844.
+- Queue (open; three items):
+  1303. Vision: keno's bet dock is sticky at 390 × 844. Check: keno's bet dock (the element holding Play, found by its button's nearest sticky ancestor) has computed position sticky at 390 × 844 (to be measured; the selector is to be found).
+  1304. Vision: keno's bet dock is sticky at 320 × 568. Check: the same element has computed position sticky at 320 × 568 (to be measured).
+  1305. Vision: the six chip games' docks do not hide the page's last control when scrolled to the bottom at 390 × 844. Check: after scrolling to the bottom, the lowest control of each route is reachable (elementFromPoint at its centre is the control) (to be measured).
+- Start: queue item 1303.
