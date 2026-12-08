@@ -1664,3 +1664,39 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/title-sizes.cjs`. Check: at most two title sizes per width (the tool's own rule); recorded.
 
 - Next: item 1 of set 845.
+
+## Set 845 (2026-12-08)
+- Item 1 PASS (no change): `.hero canvas` already has `pointer-events: none`. `elementFromPoint` on the heading's first line returns the H1 at 390 and at 1280 px. The canvas box overlap from set 844 is therefore not a click problem; the art stays.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0. Exit 1 only from the LOBBY rows (first tile row below the fold at 844 by 390 and 667 by 375): the accepted limit recorded in set 584.
+- Item 3 PASS: `title-sizes.cjs` exit 0: two title sizes per width (26 and 22.4 px at 390; 26 and 30.4 px at 1280). 19 routes have no visible `.game-head h1` (slot and Seven Sins screens, whose name is on the machine plaque; name-check passes for them).
+
+## Queue for set 846 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390 --ids progress,arcade,slots,gem3d,dice`. Check: exit 0; every tap target 44 px or more; the count per route is recorded.
+2. Vision: `node tools/ui/audit.cjs --widths 390 --ids progress,arcade` (foreground, timeout 580 s). Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after set 836's run: re-run on the progress page's "Your numbers" only, if the tool allows; else record that the full run from set 836 still stands. Check: exit 0.
+
+- Next: item 1 of set 846.
+
+## Set 846 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390 --ids progress,arcade,slots,gem3d,dice`: 56 pointer targets, 0 under 44 px.
+- Item 2 PASS: `audit.cjs --widths 390 --ids progress,arcade` exit 0: clean.
+- Item 3 PASS: `focus-return.cjs` re-run on current main, exit 0: 297 dialogs, 0 without focus returned to the opener.
+
+## Queue for set 847 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 1280 --ids slots,gem3d,dice,progress` (foreground, timeout 580 s). Check: exit 0 (layout at desktop width for the odd-route screens).
+2. Vision: scratch screenshot of the slots Paytable at 1280 by 800 (dpr 1, scratchpad, read it). Check: one judgement in the notes with the path, and one concrete change if the reel or paytable columns read poorly.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` (the standing measurement, about one minute). Check: exit 0 again after main's latest changes.
+
+- Next: item 1 of set 847.
+
+## Set 847 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 1280 --ids slots,gem3d,dice,progress` exit 0: clean.
+- Item 2 PASS (judgement, no change): the slots Paytable at 1280 by 800 (scratch screenshot set847-slots-paytable-1280.png in the scratchpad). The Ruby row looked dimmed at 600 ms; it is the row entrance animation (`gr-row-in`, scene.css:2243 to 2247). At 1.5 s all eight rows are at opacity 1. Decision: no change.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures of 283 routes (101 in set 835's run; the count moves with the routes that have a picture), 0 closer than 10 px.
+
+## Queue for set 848 (start item 1 next)
+1. Vision: scratch screenshot of the slots main screen at 1280 by 800 (scratchpad, read it). Check: one judgement in the notes with the path, and one concrete change or a recorded decision.
+2. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0, mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,dice` (foreground, timeout 580 s). Check: exit 0.
+
+- Next: item 1 of set 848.
