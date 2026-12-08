@@ -6,6 +6,7 @@
 // Usage: node tools/playtest/lobby-symbol-sweep.cjs
 // Env: WINDOWS (comma list of WxH, default 1280x800,1366x768,390x844,768x1024,700x900), DS (comma list of densities, default 1,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.5,1.6,1.7,1.75,1.8,2,2.25,2.5,2.625,2.75,3),
 //      MIN (dB, default 41), JOBS (default 4), ROUTE (default '' the lobby; a route id such as slots reads that screen's symbols instead).
+//      FLAT=1 hides WebGL from the page, so the lobby draws the flat hero's sprite gems (the fallback for a device with no 3D hero).
 //      BOXES=1 prints every pair read (the layout box of each tile kind at each window), not only the pairs under MIN.
 //      ASK=1 also prints each flagged pair's `sizes` string, srcset and the picture's source media, to find the clause that chose the copy.
 // Exits 1 when a pair reads under MIN, or no symbol picture was found.
@@ -20,7 +21,7 @@ const srv = http.createServer((q, s) => {
   s.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(s);
 });
-const MIN = +(process.env.MIN || 41), JOBS = +(process.env.JOBS || 4), ROUTE = process.env.ROUTE || '', ASK = process.env.ASK === '1', BOXES = process.env.BOXES === '1';
+const MIN = +(process.env.MIN || 41), JOBS = +(process.env.JOBS || 4), ROUTE = process.env.ROUTE || '', ASK = process.env.ASK === '1', BOXES = process.env.BOXES === '1', FLAT = process.env.FLAT === '1';
 const WINDOWS = (process.env.WINDOWS || '1280x800,1366x768,390x844,768x1024,700x900').split(',').map((s) => s.split('x').map(Number));
 const DS = (process.env.DS || '1,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.5,1.6,1.7,1.75,1.8,2,2.25,2.5,2.625,2.75,3').split(',').map(Number);
 srv.listen(0, '127.0.0.1', async () => {
@@ -30,6 +31,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const rows = []; const pageErrors = []; let n = 0;
   const run = async ({ W, H, d }) => {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: d });
+    if (FLAT) await ctx.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { return /webgl/i.test(t) ? null : g.call(this, t, ...r); }; });   // no WebGL: the lobby shows the flat hero's sprite gems
     const pg = await ctx.newPage();
     pg.on('pageerror', (e) => pageErrors.push(`${W}x${H}@${d}: ${e}`));
     await pg.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
@@ -46,11 +48,11 @@ srv.listen(0, '127.0.0.1', async () => {
         const pic = e.parentElement && e.parentElement.tagName === 'PICTURE' ? [...e.parentElement.querySelectorAll('source')].map((s) => `${s.media} => ${s.srcset}`) : [];
         const own = (n) => (n && n.className && n.className.baseVal === undefined ? String(n.className).trim().split(/\s+/).slice(0, 3).join('.') : '');
         const host = e.closest('.art, .hero, .crest, [class*="art-"]');
-        // the drawn box is the computed width times the scale of the transforms up the tree: a tilted sprite's bounding rectangle is wider than the picture (92 px tilted 10 degrees reads 106.6),
-        // and the browser draws the copy at the layout size (a rotation does not scale), so that is the box (the same rule as tools/playtest/machine-draws.cjs)
-        let sc = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const t = getComputedStyle(n).transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } }
+        // the drawn box: a tilted sprite's bounding rectangle is wider than the picture (92 px tilted 10 degrees reads 106.6), and the browser draws the copy at the layout size (a rotation does
+        // not scale), so a rectangle wider than the computed width times the scales up the tree (transform scale, `scale`, `zoom`) is read at that width (the rule of tools/playtest/machine-draws.cjs)
+        let sc = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n), t = c.transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } if (c.scale && c.scale !== 'none') sc *= parseFloat(c.scale) || 1; sc *= parseFloat(c.zoom) || 1; }
         const lw = parseFloat(getComputedStyle(e).width) * sc;
-        out.push({ file: src.split('/').pop().split('?')[0], css: lw > 0 ? lw : rc.width, cls: own(e), host: own(host), sizes: e.getAttribute('sizes') || '', srcset: e.getAttribute('srcset') || '', pic });
+        out.push({ file: src.split('/').pop().split('?')[0], css: lw > 0 && rc.width > lw + 0.5 ? lw : rc.width, cls: own(e), host: own(host), sizes: e.getAttribute('sizes') || '', srcset: e.getAttribute('srcset') || '', pic });
       }
       return out;
     });

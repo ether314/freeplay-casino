@@ -3,6 +3,7 @@
 // the width it is drawn at in device px (layout width times density, rounded), and scores each pair against the symbol's master with tools/assets/tablet-reel-bands.py --pairs
 // (the method of tools/assets/reel-bands.py). A pair under 41 dB is a failure.
 // Usage: node tools/playtest/tablet-reel.cjs        (about two minutes: four contexts at a time)
+//        PHONE=1 node tools/playtest/tablet-reel.cjs  (queue 573 item 83: a phone window, 320 to 600 px wide, 1x to 4x; the clause is PHONE_BOX and the box is the smaller of two lines)
 // Env: H (window height, default 1000; 390 reads a phone held sideways: the clause and the box are the same at every height from 320 up), WSTEP (width step in px, default 13; 601 and 900 are always read), DS (comma list of densities, default 1,1.1,1.25,1.5,1.75,2,2.25,2.5,3), IDS (routes, default slots,slotsboost), MIN (dB, default 41),
 //      BASELINE (1 serves js/games/slots.js without the tablet clause, what the game drew before queue 573 item 61), JOBS (default 4).
 // Exits 1 when a pair reads under MIN, or no reel symbol was found.
@@ -17,15 +18,17 @@ const srv = http.createServer((q, s) => {
   if (BASELINE && p === path.join(ROOT, 'js', 'games', 'slots.js')) {
     const src = fs.readFileSync(p, 'utf8');
     s.writeHead(200, { 'Content-Type': 'text/javascript' });
-    return s.end(src.replace(/const TABLET_BOX = `[^\n]*`;/, "const TABLET_BOX = '(max-width: 0px) 1px';"));
+    return s.end(src.replace(/const TABLET_BOX = `[^\n]*`;/, "const TABLET_BOX = '(max-width: 0px) 1px';").replace(/const PHONE_BOX = `[^\n]*`;/, "const PHONE_BOX = '(max-width: 0px) 1px';"));
   }
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); return s.end(); }
   s.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(s);
 });
-const H = +(process.env.H || 1000), WSTEP = +(process.env.WSTEP || 13), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
-const DS = (process.env.DS || '1,1.1,1.25,1.5,1.75,2,2.25,2.5,3').split(',').map(Number);
-const widths = []; for (let w = 601; w < 900; w += WSTEP) widths.push(w); widths.push(900);
+const PHONE = process.env.PHONE === '1';
+const H = +(process.env.H || (PHONE ? 800 : 1000)), WSTEP = +(process.env.WSTEP || (PHONE ? 11 : 13)), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
+const DS = (process.env.DS || (PHONE ? '1,1.25,1.5,2,2.25,2.625,3,3.5,4' : '1,1.1,1.25,1.5,1.75,2,2.25,2.5,3')).split(',').map(Number);
+const [W_LO, W_HI] = PHONE ? [320, 600] : [601, 900];
+const widths = []; for (let w = W_LO; w < W_HI; w += WSTEP) widths.push(w); widths.push(W_HI);
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
@@ -60,8 +63,9 @@ srv.listen(0, '127.0.0.1', async () => {
   const out = spawnSync('python3', [path.join(ROOT, 'tools', 'assets', 'tablet-reel-bands.py'), '--pairs'], { input: JSON.stringify(triples), encoding: 'utf8', maxBuffer: 1 << 26 });
   if (out.status) { console.log(out.stderr); process.exit(1); }
   const readings = JSON.parse(out.stdout);
-  // the layout box against the formula the `sizes` clause uses (0.17599 * width - 9.992, capped at 146.39)
-  let dev = 0; for (const x of idx) dev = Math.max(dev, Math.abs(x.css - Math.min(0.17599 * x.W - 9.992, 146.39)));
+  // the layout box against the formula the `sizes` clause uses (0.17599 * width - 9.992, capped at 146.39; on a phone the smaller of 0.188 * width - 16.3975 and the tablet line)
+  const formula = (W) => PHONE ? Math.min(0.188 * W - 16.3975, 0.17599 * W - 9.992) : Math.min(0.17599 * W - 9.992, 146.39);
+  let dev = 0; for (const x of idx) dev = Math.max(dev, Math.abs(x.css - formula(x.W)));
   console.log(`layout box against the formula: at most ${dev.toFixed(3)} px off`);
   let bad = 0, lowest = 99;
   readings.forEach((v, i) => { lowest = Math.min(lowest, v); if (!(v >= MIN)) { bad++; const x = idx[i]; console.log(`${x.id} ${x.sym} ${x.W}@${x.d}: ${x.file} at ${x.box} px: ${v} dB UNDER ${MIN}`); } });

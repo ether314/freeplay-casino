@@ -1,3 +1,31 @@
+## Art lane: the Gem Rush reel pictures are sharper on a phone, and the lobby tile on a 3.5x phone
+
+On a phone (a window up to 600 px wide), the Gem Rush reel asked for one of three fixed picture sizes, but the real size of each reel picture grows with the window (44 px at 320 wide, 57 at 390, 61 at 412, 64 at 430, 96 at 600), so a 412 px phone at 2.625 times drew the crown's picture at 160 px from a 154 px copy (37.2 dB against the original; the target is 41), and a 430 px phone at 3 times drew the diamond from a 192 px copy at 193 px (36.6 dB). The reel now asks for its own size plus a small margin (10 percent for the gems and the bars, 18 percent for the crown and the diamond, 5 percent for the star and the seven gem), the smallest margin that leaves no phone width from 320 to 600 and no screen density from 1x to 4x under 41 dB: in a real browser, 1,640 of 3,855 reel pairs read under 41 dB before and none of 3,848 after (lowest 41.9). On the 21 screens of the device matrix no reel picture reads under 41 dB any more; a 390 px phone at 3 times changes only the diamond (+3 KB), and a 412 px phone at 2.625 or 3.5 times loads the next larger copy for each symbol (+11 to +16 KB each; the queue has an item to take back the exact copies). The Gem Rush tile in the lobby takes its full-size picture on a 3.5x phone (38.9 dB before, 69.6 after).
+
+## UI lane: the lobby tiles' one-line descriptions have 1.5 line spacing
+
+The short description under each lobby tile's title had 1.4 spacing; it now has 1.5, so a two-line description breathes. The tiles keep their height and the layout at 320 and 390 px is unchanged in the audit.
+
+## UI lane: the lobby hero's italic line has 1.5 line spacing at every phone height
+
+The line under the lobby's hero title had 1.4 spacing on a tall phone and 1.35 on a short one; it now has 1.5 on both, so its lines breathe. The layout at 320 and 390 px is unchanged in the audit.
+
+## UI lane: the lobby's hero note ("Today's allowance…") has 1.5 line spacing at phone widths
+
+The note under the lobby's hero title had 1.35 line spacing; it now has 1.5, the WCAG minimum for body text, so its lines breathe. The layout at 320 and 390 px is unchanged in the audit.
+
+## UI lane: the Dice and Baccarat action buttons are back above the fold at 390 by 844 px
+
+- Dice's Roll and Baccarat's Deal had moved to their own row and fell 41 to 45 px below the phone's first screen. Roll sits on the bet row again, and the baccarat bet row has 4 px between its items, so Deal fits.
+- Dice's small buttons keep their 4 px gap; the wider 8 px gap that had pushed Roll down is withdrawn.
+- At 360 px and 375 px wide the BET label is hidden on dice, Dice Duel and baccarat (it stays in the page for screen readers), so Roll and Deal stay on the bet row. Dice Duel's tools are a little tighter at 375 px and below.
+- At 375 px and below, Dice Climb, Sum to Ten and its boost, and Two Dice Boost keep their Roll on the bet row above the fold, the same way as Dice Duel.
+- At 375 px and below, Repeat Roll's six pick buttons sit two a row, so the pick grid is shorter and Roll stays above the fold; the labels break evenly.
+- At 340 px and below, the bet row of the boost dice and coin-flip games (and the card games that share it) keeps its Roll, Flip or Deal above the fold: the BET label is still read by screen readers but is not shown, and the buttons are a little tighter.
+- At 340 px and below the top bar and the game header are a little tighter, so more game screens keep their action button above the fold (Dice Duel, Horses, Pick Rank boost and Sum to Ten now do).
+- At 340 px and below, the Horse Race track and Repeat Roll's pick grid are a little tighter, so Horse Race boost and Repeat Roll boost keep their action button above the fold.
+- At 340 px and below, Sum to Ten's and Dice Climb's pick buttons sit two a row, and Pick Three's number buttons are a little shorter (still above the tap size), so those screens keep their action button above the fold.
+
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 
 On the Gem Rush and Vault Rush tiles in the lobby, the centre diamond and the centre crown took a picture only a few percent larger than the size they are drawn at on many screens (a laptop at 105 to 110 percent zoom, a 125 or 150 percent display, a 2.25 times phone), and a picture that close to its drawn size reads 34 to 41 dB against the original (the target is 41). The crown was under at about a fifth of the screen densities from 1.0 to 3.0 times and the diamond at about a sixth. Eleven generated bands now pick a better picture for exactly those densities (the diamond at 1.004 to 1.093 times takes a 160 px copy where it took the 136 px one, which read as low as 36.2 dB; the crown at 1.2 times takes 160 where it took 144, 40.0 before), and every density from 1.0 to 3.0 reads 41 dB or better on windows 340 pixels wide and up; the page loads 2 to 11 KB more on those screens, and 17 KB more on a few densities near 2.3 times. The small tilted gems at the sides were already fine: the check that flagged them measured their tilted outline instead of their drawn size. A new `tools/playtest/lobby-symbol-sweep.cjs` reads the lobby's symbol pictures in a real browser across windows and densities.

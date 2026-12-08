@@ -7,7 +7,7 @@
 // background-size is applied (contain, cover, a size pair, or auto).
 // Usage: node tools/playtest/machine-draws.cjs
 // Env: ROUTES (route ids, comma list; '' is the lobby; default 'lobby,slots,slotsboost,gem3d'),
-//      VIEWS (WxH@DPR list; default '1280x800@1,1280x800@2,390x844@2,768x1024@2'; the last is the 601 to 900 px band).
+//      VIEWS (WxH@DPR list; default '1280x800@1,1280x800@2,390x844@2,768x1024@2'; the last is the 601 to 900 px band; 'devices' is the list of real screens below, 21 views, about 12 minutes).
 // Exits 1 if any copy reads under 39 dB or cannot be measured. A copy the idle pages never draw (a big-win picture) is not listed.
 // An unnumbered master with no PNG (a lossy webp the page draws as is) is listed as skipped: its own webp is the only reference, so it has no measure.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -20,7 +20,11 @@ const srv = http.createServer((q, s) => {
   fs.readFile(p, (e, d) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); s.end(d); });
 });
 const ROUTES = (process.env.ROUTES ?? 'lobby,slots,slotsboost,gem3d').split(',').map((r) => (r === 'lobby' ? '' : r));
-const VIEWS = (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2').split(',');
+// VIEWS=devices reads the screens people actually use (queue 573 item 82, art lane, 2026-12-08): phones upright (375 by 667 at 2x, 390 by 844 and 430 by 932 and 360 by 800 at 3x, 412 by 915 at 2.625x and 3.5x),
+// phones held sideways (844 by 390 at 3x, 915 by 412 at 2.625x, 667 by 375 at 2x), tablets (768 by 1024, 820 by 1180, 1024 by 1366 and 800 by 1280 at 2x), and laptops and desktops (1920 by 1080 at 1x and 2x, 1366 by 768 at 1x,
+// 1536 by 864 at 1.25x, 1280 by 720 at 1.5x, 1440 by 900 and 1512 by 982 at 2x, 2560 by 1440 at 1.5x)
+const DEVICES = '375x667@2,390x844@3,430x932@3,360x800@3,412x915@2.625,412x915@3.5,844x390@3,915x412@2.625,667x375@2,768x1024@2,820x1180@2,1024x1366@2,800x1280@2,1920x1080@1,1366x768@1,1536x864@1.25,1280x720@1.5,1440x900@2,1512x982@2,2560x1440@1.5,1920x1080@2';
+const VIEWS = (process.env.VIEWS === 'devices' ? DEVICES : (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2')).split(',');
 const STATE = process.env.STATE ?? ''; // lowbet: press Lower bet six times first, so the TOTAL BET stack shows one coin (the coin-stack-1 copies)
 const BAR = 39;
 const WIN = path.join(__dirname, 'win-psnr.py');
@@ -73,12 +77,12 @@ const DRAWN = () => {
     }
     const r = i.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
-    // queue 573 item 55 (art lane, 2026-12-06): the bounding rectangle of a tilted picture is wider than the picture (a 92 px lobby sprite tilted 10 degrees reads 106.6 px), but the browser
-    // draws the copy at the layout size times the scale of the transforms (a rotation does not scale), so the box is the computed width and height times the product of the transforms'
-    // scales up the tree. A picture with no transform has the same box as before.
-    let sc = 1; for (let n = i; n && n.nodeType === 1; n = n.parentElement) { const t = getComputedStyle(n).transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } }
-    const cs = getComputedStyle(i), lw = parseFloat(cs.width), lh = parseFloat(cs.height), tilted = Math.abs(r.width - lw * sc) > 0.5 || Math.abs(r.height - lh * sc) > 0.5;
-    const bw = tilted && lw > 0 ? lw * sc : r.width, bh = tilted && lh > 0 ? lh * sc : r.height;
+    // queue 573 item 55 (art lane, 2026-12-08): the bounding rectangle of a tilted picture is wider than the picture (a 92 px lobby sprite tilted 10 degrees reads 106.6 px), but the browser
+    // draws the copy at the layout size times the scale of the transforms (a rotation does not scale), so a rectangle wider than the computed size times the scales up the tree (transform
+    // scale, the `scale` property and CSS `zoom`, which the Gem Rush stage uses to fit the cabinet) is read at that size. A rectangle that is not wider is the box, as it always was.
+    let sc = 1; for (let n = i; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n), t = c.transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } if (c.scale && c.scale !== 'none') sc *= parseFloat(c.scale) || 1; sc *= parseFloat(c.zoom) || 1; }
+    const cs = getComputedStyle(i), lw = parseFloat(cs.width), lh = parseFloat(cs.height);
+    const bw = lw > 0 && r.width > lw * sc + 0.5 ? lw * sc : r.width, bh = lh > 0 && r.height > lh * sc + 0.5 ? lh * sc : r.height;
     out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: bw * DPR, bh: bh * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
   }
   return out;

@@ -14,6 +14,7 @@ Usage (from the repo root; needs Pillow and numpy; about two minutes):
     python3 tools/assets/tablet-reel-bands.py                  # prints, for each margin tried, the pairs under 41 dB and the mean oversize
     python3 tools/assets/tablet-reel-bands.py --check          # exits 1 when a pair reads under 41 dB at the margins in js/games/slots.js, or when slots.js does not use them
     python3 tools/assets/tablet-reel-bands.py --ks 1.05,1.06   # margins to try (every group at each)
+    python3 tools/assets/tablet-reel-bands.py --phone --ks 1.0,1.07   # the same for a phone window, 320 to 600 px wide, 1.0x to 4.0x (queue 573 item 83; PHONE_K in js/games/slots.js)
     echo '[["crown","crown-117.webp",110]]' | python3 tools/assets/tablet-reel-bands.py --pairs   # reads [symbol, file, drawn px] triples from stdin, prints the readings (for tools/playtest/tablet-reel.cjs)
 """
 import importlib.util
@@ -39,22 +40,41 @@ def box_css(w):
     return min(0.17599 * w - 9.992, 146.39)
 
 
-def k_in_slots():
+# queue 573 item 83 (phone window, 320 to 600 px wide, density 1.0x to 4.0x): the reel box is the smaller of two lines. A line fitted to 320 to 500 px is 0.18800 * width - 16.3975 (largest miss 0.05 px of 141 widths measured
+# at 320 to 600 on a step of 2, tools/playtest/phone-reel-box.cjs), and above 533 px the tablet line takes over (0.17599 * width - 9.992, the same box as a window 601 and wider).
+PHONE_W_LO, PHONE_W_HI = 320, 600
+PHONE_D_LO, PHONE_D_HI = 100, 400   # hundredths
+PHONE_LINES = ((0.188, 16.3975), (0.17599, 9.992))
+
+
+def phone_box_css(w):
+    return min(a * w - c for a, c in PHONE_LINES)
+
+
+MODES = {
+    'tablet': dict(w=(W_LO, W_HI), d=(D_LO, D_HI), box=box_css, const='TABLET_K'),
+    'phone': dict(w=(PHONE_W_LO, PHONE_W_HI), d=(PHONE_D_LO, PHONE_D_HI), box=phone_box_css, const='PHONE_K'),
+}
+
+
+def k_in_slots(mode='tablet'):
     src = open(os.path.join(ROOT, 'js', 'games', 'slots.js')).read()
-    m = re.search(r"const TABLET_K = file === 'crown' \|\| file === 'diamond' \? ([\d.]+) : file === 'star' \|\| file === 'seven-gem' \? ([\d.]+) : ([\d.]+);", src)
+    const = MODES[mode]['const']
+    m = re.search(r"const " + const + r" = file === 'crown' \|\| file === 'diamond' \? ([\d.]+) : file === 'star' \|\| file === 'seven-gem' \? ([\d.]+) : ([\d.]+);", src)
     if not m:
-        raise SystemExit('TABLET_K not found in js/games/slots.js')
+        raise SystemExit(const + ' not found in js/games/slots.js')
     cd, ss, gm = map(float, m.groups())
     return {**{s: gm for s in ('amethyst', 'emerald', 'topaz', 'ruby', 'bars')}, 'crown': cd, 'diamond': cd, 'star': ss, 'seven-gem': ss}
 
 
 def sim(args):
-    sym, k = args
+    mode, sym, k = args
+    m = MODES[mode]
     cands = LADDERS[sym]
     bad, tot, low, worst_at, over = 0, 0, 99.0, None, 0.0
-    for w in range(W_LO, W_HI + 1):
-        box = box_css(w)
-        for dk in range(D_LO, D_HI + 1):
+    for w in range(m['w'][0], m['w'][1] + 1):
+        box = m['box'](w)
+        for dk in range(m['d'][0], m['d'][1] + 1):
             d = dk / 100
             copy = rb.pick(cands, k * box * d)
             drawn = int(math.floor(box * d + 0.5))
@@ -65,7 +85,7 @@ def sim(args):
                 bad += 1
             if v < low:
                 low, worst_at = v, (w, d, copy, drawn)
-    return sym, k, bad, tot, round(low, 1), worst_at, over / tot
+    return sym, k, bad, tot, round(low, 1), worst_at, over / tot, mode
 
 
 def pairs():
@@ -75,7 +95,15 @@ def pairs():
         m = re.match(r'^' + re.escape(sym) + r'(?:-(\d+))?\.webp$', f)
         if not m:
             raise SystemExit(f'not a copy of {sym}: {f}')
-        out.append(round(rb.reading(sym, int(m.group(1)) if m.group(1) else 384, int(box)), 2))
+        w = int(m.group(1)) if m.group(1) else 384
+        own = os.path.join(rb.SYM, f'{sym}-{w}.png')   # a copy with its own render (diamond-512.png) is read against that render, as tools/playtest/machine-draws.cjs does (queue 573 item 80)
+        if m.group(1) and os.path.exists(own):
+            import numpy as np
+            from PIL import Image
+            mse = np.mean((rb.comp(Image.open(os.path.join(rb.SYM, 'webp', f)), int(box)) - rb.comp(Image.open(own), int(box))) ** 2)
+            out.append(99.0 if mse == 0 else round(10 * math.log10(255 * 255 / mse), 2))
+            continue
+        out.append(round(rb.reading(sym, w, int(box)), 2))
     print(json.dumps(out))
 
 
@@ -84,21 +112,28 @@ def main():
         return pairs()
     check = '--check' in sys.argv
     if check:
-        ks = k_in_slots()
-        jobs = [(s, ks[s]) for s in LADDERS]
+        jobs = []
+        for mode in MODES:
+            ks = k_in_slots(mode)
+            jobs += [(mode, s, ks[s]) for s in LADDERS]
     else:
+        modes = ['phone'] if '--phone' in sys.argv else ['tablet']
         tried = [float(x) for x in (sys.argv[sys.argv.index('--ks') + 1] if '--ks' in sys.argv else '1.0,1.04,1.06,1.07,1.1,1.14,1.15').split(',')]
-        jobs = [(s, k) for k in tried for s in LADDERS]
+        jobs = [(mode, s, k) for mode in modes for k in tried for s in LADDERS]
     with Pool(4) as p:
         res = p.map(sim, jobs)
     failed = False
-    for k in sorted({r[1] for r in res}):
-        rs = [r for r in res if r[1] == k]
-        print(f'k {k}: under {TARGET:g} dB {sum(r[2] for r in rs)} of {sum(r[3] for r in rs)} | mean oversize {sum(r[6] for r in rs) / len(rs):.2f}')
-        for r in rs:
-            if r[2]:
-                failed = True
-                print(f'    {r[0]}: {r[2]} under, lowest {r[4]} at (width, density, copy, drawn px) {r[5]}')
+    for mode in MODES:
+        rm = [r for r in res if r[7] == mode]
+        if not rm:
+            continue
+        for k in sorted({r[1] for r in rm}):
+            rs = [r for r in rm if r[1] == k]
+            print(f'{mode} k {k}: under {TARGET:g} dB {sum(r[2] for r in rs)} of {sum(r[3] for r in rs)} | mean oversize {sum(r[6] for r in rs) / len(rs):.2f}')
+            for r in rs:
+                if r[2]:
+                    failed = True
+                    print(f'    {r[0]}: {r[2]} under, lowest {r[4]} at (width, density, copy, drawn px) {r[5]}')
     if check:
         print('RESULT:', 'a pair reads under 41 dB at the margins in js/games/slots.js' if failed else f'no pair under 41 dB at the margins in js/games/slots.js ({sum(r[3] for r in res)} pairs, lowest {min(r[4] for r in res)})')
         sys.exit(1 if failed else 0)
