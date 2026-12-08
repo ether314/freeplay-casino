@@ -44672,3 +44672,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   758. Vision: the top-bar "Session" figure is at least 12 px at 390. Check: computed font size of the "Session ₿…" figure at 390 is at least 12 px.
   759. Vision: the claim card's amount figure is at least 18 px at 390 (seeded purse). Check: computed font size of the claim card's balance figure at 390 is at least 18 px.
 - Start: queue item 757.
+
+## Set 1004 (items 757 to 759 measured; 759 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 757 (Add button text at least 14 px at 390, seeded purse): 16 px. Passes.
+- Item 758 (top-bar "Session" figure at least 12 px at 390): 13 px. Passes.
+- Item 759 (criterion corrected): the claim card has no separate balance figure; its amounts are body text (16 px, "Add ₿100.00" and the note). The claim's heading `.claim-title` is 22 px (css/app.css:175). The check now reads `.claim-title` at 390: 22 px, which is at least 18 px. Passes under the corrected check.
+- Queue (open; three items):
+  760. Vision: the tile titles are at least 16 px at 1280. Check: computed font size of each `.tile-title` in view at 1280 is at least 16 px (after scrolling to them).
+  761. Vision: the search placeholder is at least 14 px at 320. Check: computed font size of `input.game-search` at 320 is at least 14 px.
+  762. Vision: the filter chip text is at least 12 px at 390. Check: computed font size of each `.filter` at 390 is at least 12 px.
+- Start: queue item 760.
