@@ -9,3 +9,13 @@
 .cp-cell.hit { transform: scale(1.06); box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255, 244, 190, 0.8); }
 @media (max-width: 360px) { .cp-board { grid-template-columns: repeat(3, 58px); grid-auto-rows: 58px; } .cp-cell { font-size: 31px; } }
 @media (prefers-reduced-motion: reduce) { .cp-cell { transition: none; } .cp-cell.hit { transform: none; } }
+
+/* a phone held sideways: the board sits left, the message and the bet controls right, so Deal stays in view */
+@media (orientation: landscape) and (max-height: 430px) {
+  .clusterpop { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .clusterpop .game-head { grid-column: 1 / -1; }
+  .clusterpop .cp-board { grid-column: 1; grid-row: 2 / span 4; }
+  .clusterpop .dice-message, .clusterpop .ck-pays, .clusterpop .bj-panel, .clusterpop .hint { grid-column: 2; width: 100%; margin: 0; }
+  .clusterpop .hint, .clusterpop .ck-pays { display: none; }
+  .clusterpop .bj-panel { gap: 6px; }
+}
