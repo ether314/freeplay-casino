@@ -10,6 +10,7 @@ Run from the repo root (needs Pillow):
     python3 tools/assets/spin-gem-tablet-copies.py
 """
 import os
+import sys
 from PIL import Image
 
 MASTERS = {
@@ -18,6 +19,11 @@ MASTERS = {
 }
 OUT_DIR = os.path.join('assets', 'machine')
 WIDTHS = (440,)  # queue 605 item 1: only 440 is drawn (css/scene.css); 460, 500 and 552 were unreferenced and are removed (git history has them)
+
+if "--check" in sys.argv:
+    # queue 607 item 3: prints the widths this script would write, and exits, so a re-run cannot add orphans unnoticed
+    print("widths:", ", ".join(map(str, WIDTHS)))
+    sys.exit(0)
 
 for stem, src in MASTERS.items():
     master = Image.open(src).convert('RGBa')
