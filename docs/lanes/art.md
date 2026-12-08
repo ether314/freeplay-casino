@@ -12268,7 +12268,17 @@ Queue 671 (2026-12-08; written when queue 670 closed):
 2. Vision: the next THIN name (the first entry of the THIN line, logo-gem-rush-484.webp) gets its second in-band reading, with its band named from css/scene.css (grep the copy name). Check: its row shows two readings and the gate exits 0.
 3. Vision: the lane notes' 'Blocked' items for the reel copies (crown-224, diamond-222) are reduced to one line each pointing at queue 670 (they are no longer parked). Check: the Blocked section names queue 670 for both.
 
-Start: queue 671 item 1.
+Done (2026-12-08, queue 671):
+1. Done. THIN diff against da2ae6d6a, row by row: crown-224.webp and diamond-222.webp left (queue 670's second view); nothing entered. 21 to 19.
+2. Done. logo-gem-rush-484.webp (the base logo, css/scene.css 388: 601 to 760 px wide, 500 px tall or less, 1.795 to 1.995 dppx): second and third readings at 700x480@1.9 = 47.7 dB (402 px box) and 650x460@1.85 = 49.8 dB (364 px box), slots. Report q671-logo484.txt, listed, dated. The first reading (46.2 dB at 736x414@1.9) stands; the row has left THIN; the copy is unchanged; the gate exits 0; 180 copies from 30 reports; THIN 18.
+3. Done. The Blocked lines for the reel copies: crown-224 and diamond-222 are no longer parked; their second views are queue 670 (650x700@1.85, the same box, so the same numbers). Their rows show two readings.
+
+Queue 672 (2026-12-08; written when queue 671 closed):
+1. Vision: the THIN diff against e2fa4366c, row by row, after queue 672's regeneration. Check: the diff in these notes.
+2. Vision: the next THIN name (the first entry of the THIN line, diamond-224.webp) gets its second in-band reading, with the band named first from css/ or js/ (grep the name). Check: its row shows two readings and the gate exits 0.
+3. Vision: the probe-versus-machine-draws finding (queue 660 item 2) is checked against queue 665's selector output: the crest's 3.5 dppx readings name their element (the selector in the report). Check: the selector for the crest's 440x900@3.5 reading is written here, or the attempt is recorded.
+
+Start: queue 672 item 2.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
