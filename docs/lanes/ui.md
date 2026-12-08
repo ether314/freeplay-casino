@@ -40801,3 +40801,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision jjjjjjjjj (new): at 390 by 844 with a 100 percent root, the `.featured` link's text is not clipped (check: its scrollWidth at most its clientWidth plus 1).
   3. Vision kkkkkkkkk (new): at 390 by 844 with a 100 percent root, the `.hero-3d` picture is visible (check: its height above 0 and it is inside the viewport horizontally).
 - Next: item 1 of set 673 (second desktop tile's ENTER order).
+
+
+## Six-hundred-and-seventy-third set (2026-12-08): closes set 673; queues set 674 (the third desktop tile's ENTER order, the lobby's card count per row at 390, the lobby's tile count after a search that matches none)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 673 results (no css or js change this set): item 1 PASS: on the second desktop tile at 1280 by 800 the ENTER pill's left (x 695) is past the title's right (x 685), in the same row (Vision iiiiiiiii). Item 2 PASS: the `.featured` link's text is not clipped at 390 by 844 with a 100 percent root (scrollWidth 324, clientWidth 324) (Vision jjjjjjjjj). Item 3 PASS: the `.hero-3d` picture is 73 px tall at 390 by 844 with a 100 percent root, inside the viewport horizontally (Vision kkkkkkkkk). The picture is smaller at phone width by design (the hero's crop). Probe: the scratchpad file set673.cjs.
+- Queue for set 674, three items, each measured with the result recorded (start item 1 next):
+  1. Vision lllllllll (new): at 1280 by 800 with a 100 percent root, the third lobby tile's ENTER pill is to the right of its title (check: the pill's left is at or beyond the title's right, or it is on a row below).
+  2. Vision mmmmmmmmm (new): at 390 by 844 with a 100 percent root, the lobby shows 1 tile per row (check: the distinct `left` values of the first six tiles are one).
+  3. Vision nnnnnnnnn (new): at 390 by 844 with a 100 percent root, a search for "zzzzz" leaves 0 tiles and the no-match line visible (check: tiles 0, no-match not hidden).
+- Next: item 1 of set 674 (third desktop tile's ENTER order).
