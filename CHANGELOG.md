@@ -1,3 +1,7 @@
+## UI lane: a lobby tile shows a gold outline while it is pressed, for visitors who turn off motion
+
+With reduced motion on, a press on a game tile changed only its shadow, which was easy to miss. The pressed tile now also shows a gold outline. Motion is unchanged.
+
 ## UI lane: the lobby's 3D coin stays inside the welcome card's frame from 900 px up
 
 On a tablet-width or small laptop screen the coin crossed the card's dotted frame on the right. It now sits inside it, with a small overhang that keeps the breakout look. Phones are unchanged.
