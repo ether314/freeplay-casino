@@ -54,9 +54,9 @@
 
 - Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
 
-## UI lane: the bet chips are 44 px tall on a phone held sideways
+## UI lane: the bet chips and steppers are 44 px tall on a phone held sideways
 
-On a phone held sideways, the bet chips were 40 px tall, below the 44 px tap size. They are 44 px now, so the bet dock grows by 4 px.
+On a phone held sideways, the bet chips were 40 px tall and the bet steppers (− and +) 34 px, both below the 44 px tap size. They are 44 px now, so the bet dock grows by a few pixels.
 
 ## UI lane: the first game tile shows sooner on a phone held sideways
 
