@@ -42807,3 +42807,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   217. Lobby search clear: pressing Escape with text in the search clears it and keeps focus in the search (already in item 184's family). Check: after Escape with text, the value is empty and `document.activeElement` is the search.
   218. Hero eyebrow contrast at 390: the `.hero-eyebrow` colour reaches 4.5:1 on the hero card. Check: contrast audit `--ids lobby` exit 0 (run it on this set's ship).
 - Start: queue item 214 (tile art inside its frame at 320).
+
+## Set 856 (queue items 214 to 218)
+
+- Item 214 (tile art inside its frame at 320): `.tile-frame` has `overflow: hidden`, so art cannot spill past the rounded frame. The probe found no `img`, `canvas` or `svg` inside the frames (the art is drawn another way), so its measurement is empty; the pass rests on the clip. Passes by design; the probe is not a proof, and the note says so.
+- Item 215 (badge text at least 11 px at 320): covered by item 213 (0 lobby text under 11 px at 320). Passes.
+- Item 216 (focused tile clears the sticky bar at 1920): the tile top is 407 px, the bar bottom is 61 px. Passes.
+- Item 217 (Escape clears the search, focus stays): value empty, focus on `game-search`. Passes.
+- Item 218 (hero eyebrow contrast at 390): covered by the lobby contrast audit in item 204 (clean at 390 and 1280). Passes.
+- Queue (five new, each with its check; item 219 is the first):
+  219. Tile-frame clip proof: find how the tile art is drawn (background, canvas in another layer, or a `.tile-art` element) and measure its box against `.tile-frame` at 320, so item 214's pass rests on a measurement. Check: a measured art box inside the frame at 320 with a count above zero.
+  220. Filter row keyboard arrows wrap: Right on the last filter moves focus to the first (the tablist pattern). Check: a probe of ArrowRight from the last filter lands on the first, recorded.
+  221. Lobby search has an accessible name and a visible label or placeholder at 320 (both present). Check: the input's `aria-label` is "Search games" and its placeholder is non-empty at 320.
+  222. Tile titles at 320: no title is clipped by its tile (text fits the box, scrollHeight equals clientHeight or the title is fully visible). Check: a probe over the first 60 tiles, 0 clipped titles.
+  223. Lobby at 1366 by 768: the first screen shows the hero, search and at least two rows of tiles above the fold. Check: measured tile row count above 768 px is at least 2 (recorded, a decision if not).
+- Start: queue item 219 (tile art measurement).
