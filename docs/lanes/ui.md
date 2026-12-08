@@ -44566,3 +44566,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   739. Vision: at 1280 the first tile's top is within 24 px of the search field's top, so the search and the grid start on one line. Check: at 1280, |first tile top − search field top| ≤ 24 px. A measurement; if it fails, record the gap and the design reason and withdraw the item.
   740. Vision: the tile blurb is at least 14 px at 1280. Check: computed font size of each `.tile-blurb` in view at 1280 is at least 14 px (after scrolling to it).
 - Start: queue item 738.
+
+## Set 995 (items 738 to 740 measured; 738 kept at 4 px, 739 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 738 (count line 8 px above the field at 390 with a query): measured 4 px (count bottom 808.3, field top 812.3). The 8 px criterion was wrong for the margin in place. Decision: keep 4 px. The count line is a caption for the field and reads as one unit; widening the gap to 8 px would push the tile list down 4 px at phone width, and the layout is already tight above the fold. Rejected alternative: a 8 px gap (costs 4 px of fold). The criterion is withdrawn; the item is closed as measured.
+- Item 739 (first tile top within 24 px of the search field top at 1280): withdrawn. Measured 62 px: the section heading sits between the search row and the grid by design (`.section-head`, js/lobby.js:632). The criterion assumed the two start on one line; the design does not.
+- Item 740 (tile blurb at least 14 px at 1280): 14 px for the blurbs in view after scrolling. Passes.
+- Queue (open; three items):
+  741. Vision: the lobby hero title at 390 is at least 28 px. Check: computed font size of the lobby's h1 at 390 is at least 28 px.
+  742. Vision: the filter chips at 1280 sit on one line. Check: at 1280 every `.filter` chip's top is within 2 px of the first chip's top.
+  743. Vision: the "Clear search" button keeps a visible keyboard focus ring at 390. Check: Tab to it from the no-match line; the 2 px outline's pixels contrast at least 3:1 against the page (in-view screenshot, as in set 988).
+- Start: queue item 741.
