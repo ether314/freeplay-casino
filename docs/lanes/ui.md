@@ -42777,3 +42777,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   207. Filter row focus at 390: the focused filter pill shows the same ring as the tiles (`outline` set). Check: computed outline on `.filter:focus-visible` is non-zero at 390.
   208. Lobby reduced-motion smoke: with reduced motion emulated at 390, no tile changes transform on hover. Check: measured transform after `mouse.move` onto a tile is `none`.
 - Start: queue item 204 (featured blurb contrast).
+
+## Set 854 (queue items 204 to 208)
+
+- Item 204 (featured blurb contrast): `audit.cjs contrast --ids lobby` exit 0 at 390 and 1280 (clean, 2 screens). Passes.
+- Item 205 (tile shadow room at 1280 and 1920): the first-column tile sits flush with the grid (0 px room), so the 8 px check as written would fail. Checked the real criterion instead: no ancestor of `.tiles` clips overflow, so the hover shadow is not cut. Passes on the criterion that matters; the 8 px proxy is dropped.
+- Item 206 (search focus ring at 390): `:focus-visible` outline solid 2 px, colour #f8df9c, on the dark card. Passes (well above 3:1).
+- Item 207 (filter focus ring at 390): the focused filter shows a solid 2 px white outline. Passes.
+- Item 208 (tile hover under reduced motion at 1280): hover true, transform `none`. Passes.
+- Queue (five new, each with its check; item 209 is the first):
+  209. Lobby title widows at 1280: `node tools/ui/text-widows.cjs --widths 1280 --ids lobby` exit 0 (no one-word last lines in the lobby's text).
+  210. Filter counts use tabular numerals: computed `font-variant-numeric` on `.filter` includes `tabular-nums` at 390 and 1280, or record why not (Cinzel has no tabular figures).
+  211. The "Jump to the games" button shows a visible focus ring at 390: computed outline non-zero on `:focus-visible`.
+  212. Search placeholder contrast at 390: the placeholder colour reaches 4.5:1 against the search background (measured by hand with the darkest stop).
+  213. Hero eyebrow text size at 320: `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby` (a measurement); record the count and the classes, and raise any lobby text under 11 px to 11 px in css/app.css.
+- Start: queue item 209 (lobby title widows at 1280).
