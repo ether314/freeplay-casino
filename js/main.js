@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'dominochain', name: 'Domino Chain', cat: 'table', badge: 'NEW', blurb: 'Three dominoes · rings and chains pay · 96% return', mod: lazy('./games/dominochain.js'), art: lobby.artTwoDice },
+  { id: 'dominochainboost', name: 'Domino Chain Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dominoes · a ring pays 39.27× · 102% return', mod: lazy('./games/dominochain-boost.js'), art: lobby.artTwoDice },
   { id: 'clusterpop', name: 'Cluster Pop', cat: 'table', badge: 'NEW', blurb: '3×3 gems · touching same colours pay · 96% return', mod: lazy('./games/clusterpop.js'), art: lobby.artPickThree },
   { id: 'clusterpopboost', name: 'Cluster Pop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · 3×3 gems · all nine of a colour pays 8,234.22× · 102% return', mod: lazy('./games/clusterpop-boost.js'), art: lobby.artPickThree },
   { id: 'packrip', name: 'Pack Rip', cat: 'bonus', badge: 'NEW', blurb: 'Player-favored · rip a pack · five cards, rarest last · 102% return', mod: lazy('./games/packrip.js'), art: lobby.artPackRip },
@@ -447,6 +449,8 @@ TRACK_FOR.dig = 'gem';
 TRACK_FOR.progress = 'progress';
 TRACK_FOR.packrip = 'lounge';
 TRACK_FOR.clusterpop = 'lounge';
+TRACK_FOR.dominochain = 'lounge';
+TRACK_FOR.dominochainboost = 'lounge';
 TRACK_FOR.clusterpopboost = 'lounge';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.twinboost = 'lounge';

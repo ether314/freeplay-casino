@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Domino Chain and Domino Chain Boost (`#/dominochain`, `#/dominochainboost`, games lane, 2026-12-08): the three dominoes arrive one by one and the joined ends glow; checked headless only (the wallet equals the math's pay for the dominoes on screen, layout, contrast, keyboard, sideways phone). A person should watch a few deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
+
 - [ ] Cluster Pop and Cluster Pop Boost (`#/clusterpop`, `#/clusterpopboost`, games lane, 2026-12-08): the gems arrive one by one, clusters light up and lone gems fade; checked headless only (the wallet equals the math's pay for the grid on screen, layout, contrast, keyboard, sideways phone). A person should watch a few deals on a real phone, in portrait and sideways, and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
 
 - [ ] Pack Rip (`#/packrip`, games lane, 2026-12-08): the tear drag, the card turn, the charge-up before an epic, legend or mythic card, and the foil shimmer were checked headless only (wallet, order, dialogs, layout); a person should watch them on a real phone and listen to the sounds (they reuse `scratch`, `tension`, `shimmer`, `tier` and `royal`).

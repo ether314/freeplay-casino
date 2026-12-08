@@ -43726,3 +43726,50 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   512. Vision: the jump link ("Jump to the games") moves focus to the section head after it scrolls, so a keyboard user is at the games. Files: js/lobby.js. Check: after activating the link at 390, `document.activeElement` is inside `.section-head`, or the link is removed from focus order by design (record which).
   513. Vision: the "ENTER" cue on a tile (`.tile-play`) stays inside its tile frame at 1280. Check: its bounding box lies within `.tile-frame`'s box.
 - Start: queue item 511 (Today's pick pill on one line at 390).
+
+## Set 921 (queue items 511 to 515; queue refilled)
+
+- Item 511 (the "Today's pick" pill is one line at 390): one pill, 24 px tall, a single line. Passes.
+- Item 512 (focus moves to the games after the jump link): withdrawn. Activating "Jump to the games" leaves focus on the jump button, and the next Tab reaches the search field and then the filters and tiles in order, so a keyboard user is not stranded. Moving focus to the section head would add a focus target on a heading for no gain. Decision recorded; no change.
+- Item 513 (the ENTER cue stays inside its tile at 1280): the cue is in `.tile-info` inside `a.tile` (the first probe looked for `.tile-frame`, which the cue is not inside). Against the whole tile: inside, 92 px of a 326 px tile. Passes.
+- Item 514 (one h1 at 390): one h1, "Welcome to the House". Passes.
+- Item 515 (tile art does not add screen-reader noise): the 283 `.art-slot` elements carry no text, label, role or alt. There is nothing for a screen reader to announce, so the criterion is met. Passes.
+- Queue (open; three items):
+  516. Vision: from the first search input at 1280, Tab reaches the first tile within 20 presses. Check: count the Tab presses until a `.tile` is focused, 20 or fewer.
+  517. Vision: the no-match Clear button is reachable by Tab right after the message at 390. Check: from the search input, Tab reaches `.no-match-clear` within three presses.
+  518. Vision: at 844 by 390 (a phone turned sideways) the lobby has no sideways scroll and the Jump link does not cover a tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exit 0.
+- Start: queue item 516 (Tab reaches the first tile within 20 presses at 1280).
+
+## Set 922 (queue items 516 to 518 measured; queue refilled)
+
+- Item 516 (Tab from the search field reaches a tile within 20 presses at 1280): one press. Passes.
+- Item 517 (the no-match Clear button is reached by Tab within three presses at 390): one press. Passes.
+- Item 518 (`landscape-check.cjs --ids lobby`): exit 0; sideways 0; main action below the viewport 0; Close out of reach 0. Passes. The report's first tile sits below the 375 px viewport at 667 by 375 (top 388 px). That is the expected position of the tiles below the hero in landscape, not a fault the check counts.
+- Queue (open; three items):
+  519. Vision: the filter chips at 320 are all visible without sideways page scroll: each chip's box lies inside the viewport, or the bar scrolls inside itself. Check: every `[role="tab"]` right edge at most 320 px, and the page's `scrollWidth` equals 320.
+  520. Vision: the tile's "Best" pill (`.tile-best`) is one line at 320. Check: its height is one line (under 26 px) on the tile carrying it at 320.
+  521. Vision: the "Your numbers" dialog's body scrolls inside the dialog at 320 by 480 px, so its last line is reachable. Check: its last paragraph's bottom is reachable by scrolling the dialog body (scrollTop max reveals it).
+- Start: queue item 519 (filter chips at 320).
+
+## Set 923 (queue items 519 to 523; queue refilled)
+
+- Item 519 (filter chips at 320 stay inside the viewport): the rightmost chip ends at 304 px, the page's `scrollWidth` is 320, and the bar does not overflow (288 px of content in a 288 px box). Passes.
+- Item 520 (the Best pill is one line at 320): not measured. The lobby shows `.tile-best` only when the stored state has an arcade best. Seeding `freeplay.v1` with `arcade.best` did not make a pill appear, and the store's full state shape is not yet read. Withdrawn for this set; a new item (524) reads `store.js` and measures it with the real state.
+- Item 521 (the "Your numbers" body scrolls to its last line at 320): scrollable, and the last paragraph is visible at the bottom of the scrolled body. Passes.
+- Item 522 (the section title "The Gaming Floor" is one line at 320): one line. Passes.
+- Item 523 (no duplicate ids on the lobby at 320): 0 duplicates. Passes.
+- Queue (open; three items):
+  524. Vision: the Best pill (`.tile-best`) is one line at 320, measured with a real stored best: read the state shape in js/store.js first, seed one arcade best, and count the lines of the pill. Check: one line.
+  525. Vision: the lobby has no `aria-hidden` element that holds a focusable control (a hidden focus trap). Check: no `[aria-hidden="true"] button, [aria-hidden="true"] a[href]` that is visible at 390.
+  526. Vision: the lobby's search field keeps its typed text after a route change and back (the `#/` hash). Check: type "dice", navigate to `#/dice`, return with history back, and the field value is "dice" or empty by design (record which).
+- Start: queue item 524 (Best pill with a real stored best).
+
+## Set 924 (queue item 524 measured; queue refilled)
+
+- Item 524 (the Best pill is one line at 320, with a real stored best): passes. Three pills show ("Best 12 slabs", "Best 80 · 3 guesses", "Best 80 · 18 attempts"), each one line, 22 px tall.
+- Method, for the next session: the store saves its in-memory state on page unload, so seeding `freeplay.v1` and then reloading overwrites the seed with `{}`. Seed with `addInitScript`, guarded by a `sessionStorage` flag, so the seed lands before the app script reads storage. The store's arcade bests live at `arcade.best[id]`; the ids that show a pill are the mini-game ids (`stack`, `memory`, `lockpick`, ...). `whack` did not show a pill, so its id is not a lobby tile with a best.
+- Queue (open; three items):
+  525. Vision: the lobby has no `aria-hidden` element that holds a visible focusable control (a hidden focus trap). Check: no visible `button` or `a[href]` under `[aria-hidden="true"]` at 390.
+  526. Vision: the lobby's search field keeps its typed text when the page returns from a game with the browser Back button (hash route). Check: type "dice", open `#/dice`, go Back, and record the field value (kept, or cleared by design).
+  527. Vision: the Best pill's text is at least 11 px at 390 (readable on the artwork). Check: computed `font-size` of `.tile-best` at 390 with a seeded best, at least 11 px.
+- Start: queue item 525 (no focusable control hidden under aria-hidden).
