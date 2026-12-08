@@ -3098,4 +3098,24 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
 
-- Next: item 1 of set 969.
+## Set 969 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 292 routes, 0 closer than 10 px; `title-check.cjs` exit 0.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 not run this set (carried into set 970).
+
+## Queue for set 970 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+## Set 970 result (2026-12-08)
+- Item 1 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two main-action rows below the viewport are the accepted set 838 and set 584 limits.
+- Item 2 PASS: `tap-size.cjs --width 390`: 3587 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 315 dialogs, 656 paragraphs, 0 one-word last lines.
+
+## Queue for set 971 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all9.txt` after the next merge (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 971.

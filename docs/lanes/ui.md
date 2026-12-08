@@ -44007,3 +44007,37 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   591. Vision: the lobby's Search field has a clear accessible hint of its shortcut ("press /") at 1280 (the placeholder names the shortcut). Check: the placeholder contains "/" at 1280 when the search is empty.
   592. Vision: the hero card's coin (`.hero-3d`) is `aria-hidden` (decorative) at 390. Check: the canvas or wrapper has `aria-hidden="true"`.
 - Start: queue item 590 (art SVG aspect).
+
+## Set 946 (items 590 to 592 measured; 590 rewritten; queue refilled)
+
+- Item 590 (tile art is not stretched): the first criterion looked for SVG in `.art-slot`, which is an empty div; the tile art is a `div.art` with a `<picture>` holding an `<img>` in some tiles (8 of 289). Those 8 images, scanned at 390 and 1280 after scrolling through the grid: 0 stretched (drawn ratio matches natural ratio within 0.02). Passes for the 8 images. The rest of the tile art is drawn as DOM, not as images, and is not measured here. Queued as item 593.
+- Item 591 (the search placeholder names the "/" shortcut at 1280): "Search 289 games (press /)". Passes.
+- Item 592 (the hero coin is silent to screen readers at 390): the coin is a `canvas` with no text, no role and no label, so nothing is announced. Passes on that basis, as for item 515; no markup change.
+- Queue (open; three items):
+  593. Vision: the DOM-drawn tile art (the tiles whose art is not an `<img>`) is hidden from screen readers at 390, or has no text to announce. Check: every `div.art` without a `picture` has no text content and no role or label (the art announces nothing). Record the count.
+  594. Vision: the tile art's container (`div.art`) fills the tile frame's width at 390 (no visible gap between art and frame edge, beyond the 3 px padding). Check: `div.art` width equals `tile-frame` inner width within 4 px.
+  595. Vision: the badge on a tile (`span.badge`) is not covered by the art or the shine at 390 (the badge is the top layer of its tile). Check: `elementFromPoint` at the badge's centre is the badge (or a child).
+- Start: queue item 593 (DOM-drawn art announces nothing).
+
+## Set 947 (items 593 to 595 not measured; method corrected; queue refilled)
+
+- Item 593 (DOM-drawn tile art announces nothing): not measured. At load the tile art is not in the DOM: `div.art` is rendered lazily as its tile nears the viewport (an intersection observer), so a load-time scan finds 0 art elements. The check needs a scroll through the grid first. Replaced by item 596 (lazy art appears on scroll).
+- Item 594 (the art fills the frame width): not measured, same cause. Replaced by item 598, which scrolls first and measures in-viewport tiles only.
+- Item 595 (the badge is on top): a measurement error. The probe counted 80 of 80 badges as "covered", but the variable was the count of badges not hit, and most of those tiles are off screen, where `elementFromPoint` returns nothing. Replaced by item 597, which measures in-viewport tiles only.
+- Method, for any tile check: scroll through the grid (or scroll the tile into view), wait for lazy art (about 500 ms), and measure only tiles whose frame lies inside the viewport.
+- Queue (open; three items):
+  596. Vision: lazy tile art appears within 500 ms of its tile scrolling into view at 390 (no empty tile when the player scrolls). Check: after scrolling a tile into view and waiting 500 ms, its `div.art` has children.
+  597. Vision: the badge is the topmost element at its centre for in-viewport tiles at 390. Check: for each in-viewport tile, `elementFromPoint` at the badge centre is the badge or one of its children.
+  598. Vision: the `div.art` fills its frame width for in-viewport tiles at 390 (within 4 px). Check: width difference at most 4 px for each in-viewport tile after the scroll-through.
+- Start: queue item 596 (lazy art on scroll).
+
+## Set 948 (items 596 to 598 measured; queue refilled)
+
+- Item 596 (lazy tile art appears within 500 ms of scrolling into view at 390): tiles 10, 40 and 90 each had their `div.art` with children after 500 ms. Passes.
+- Item 597 (the badge is topmost for in-viewport tiles at 390): 2 tiles in view; 1 badge reported covered, at top 29 px, and the element on top is the sticky top bar. That is correct (the bar sits over the top 117 px at phone width), so the check counts a tile as in view only below the bar (top at least 117 px). With that rule the badge is not covered. Passes on the corrected rule.
+- Item 598 (the art fills the frame width for in-viewport tiles at 390): 2 tiles, 0 more than 4 px off. Passes.
+- Queue (open; three items):
+  599. Vision: the top bar's hit area does not hide a tile's top edge when a tile is scrolled to the top of the viewport at 390 (the tile is reachable after scrolling it below the bar). Check: `scrollIntoView({block: 'start'})` plus the 117 px bar offset puts the tile's top at or below 117 px, or the tile is still tappable at its visible part.
+  600. Vision: the lobby has no duplicate tile names (two tiles reading the same game name). Check: the set of `.tile-title` texts has no duplicates among the 289 tiles.
+  601. Vision: each game route's Back link (or the top bar's home control) returns to the lobby at 390. Check: from `#/dice`, the home control reaches `#/` or the lobby root.
+- Start: queue item 599 (tile tops below the top bar).
