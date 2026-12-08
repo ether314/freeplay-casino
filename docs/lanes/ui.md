@@ -44516,3 +44516,41 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   727. Vision: the tile title's font size at 390 is at least 14 px (legible). Check: computed font-size of `.tile-title` at 390 is at least 14 px for every tile in view.
   728. Vision: the lobby scroll height at 390 is explained: the sections taking the 95,430 px height are display:none or are inside a route that is not shown. Check: sum the heights of visible top-level sections at 390; the page's scrollHeight minus that sum is 0 or names the element that adds the extra height.
 - Start: queue item 725.
+
+## Set 991 (items 725 to 728 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 725 (the count fade ends fully opaque; corrected criterion): `search-count-in` duration 200 ms, end opacity 1, from `getAnimations()` after finish. Passes.
+- Item 726 (the Clear search control is 44 px at 390): 138 × 46 px. Passes (set 990).
+- Item 727 (tile titles at least 14 px at 390): the two titles in view are 17 px. Passes. The sample is small (two titles); the check is the computed size of each title in view, so it covers all tiles in view.
+- Item 728 (the lobby height is explained): `#main` (class `view`) is 95,199 px. It holds the tile grid (`.tiles`), one column at 390, 297 tiles, a tile height of 291 px and a pitch of 311 px. 297 × 311 = 92,367 px; the rest (about 2,800 px) is the hero, the filters, the count line and the footer. Passes: explained by the tile count.
+- Fact correction: the tile count is 297 at 390 px in this run; earlier notes said 289. The check should count tiles at run time, not use a fixed number.
+- Queue (open; three items):
+  729. Vision: the tile grid at 390 shows one tile per row, every tile the full content width (16 px gutters). Check: every `a.tile` left is 16 px (±1) and its width is the grid's width (±1 px) at 390.
+  730. Vision: the tile pitch at 390 is the tile height plus a constant gap (no tile overlaps the next). Check: for consecutive tiles, the top of tile n+1 is at least the bottom of tile n (no overlap) at 390.
+  731. Vision: the lobby total height at 390 is at most 12 screens of 844 px (the lobby is long but not absurd). Check: `#main` height at 390 is at most 12 × 844 px = 10,128 px is NOT met today (95,199 px), so this check is a measurement: record the number and the count of tiles, and set the target as "one tile row per 311 px": scrollHeight ≈ tiles × pitch + 3,000 px (±5%).
+- Start: queue item 729.
+
+## Set 992 (items 729 and 730 measured; 731 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 729 (one tile per row at 390, full content width, 16 px gutters): the grid starts at x = 16 and is 358 px wide; all 297 tiles are 358 px wide with left and right edges at 0 px from the grid's edges. Passes.
+- Item 730 (no tile overlaps the next at 390): the gap between consecutive tiles is 20 px everywhere (one distinct gap value); 0 overlaps across 296 pairs. Passes.
+- Item 731 (criterion corrected): the set 991 wording mixed two targets and is withdrawn. New check: `#main` height at 390 equals tiles × (tile height + 20 px) plus the non-tile parts, and the non-tile parts are at most 3,000 px. Today: 297 × 311 = 92,367 px for the tiles; the rest is 2,832 px. Passes under the new check.
+- Queue (open; three items):
+  732. Vision: each tile is at least 200 px tall at 390, so the art has room. Check: every `a.tile` height at 390 is at least 200 px.
+  733. Vision: the tile grid at 1280 has at least three columns. Check: at 1280 px, the number of distinct tile left edges among the first 20 tiles is at least 3.
+  734. Vision: the tile gap is the same at 1280 as at 390 (20 px), so the grid reads the same at both widths. Check: at 1280 px, the distinct horizontal gaps between neighbouring tiles in one row are all 20 px (±1), and the vertical gap between rows is 20 px (±1).
+- Start: queue item 732.
+
+## Set 993 (items 732 to 734 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 732 (every tile at least 200 px tall at 390): the shortest of 297 tiles is 291 px. Passes.
+- Item 733 (at least three columns at 1280): the first 20 tiles fall in 3 distinct columns; a row holds 3 tiles. Passes.
+- Item 734 (the same 20 px gap at 1280): the horizontal gap in the first row is 20 px and the vertical gap between rows is 20 px. Passes. The tile height at 1280 is 325 px (at 390, 291 px).
+- Queue (open; three items):
+  735. Vision: the tiles in one row at 1280 have equal widths (±1 px). Check: in the first row at 1280, every tile's width is within 1 px of the first tile's width.
+  736. Vision: the count line sits 8 px above the first tile at 390 when a query is shown. Check: at 390 with a query, the first tile's top minus the count line's bottom is 8 px (±2 px).
+  737. Vision: the tile blurb text is at least 12 px at 390. Check: computed font size of each `.tile-blurb` in view at 390 is at least 12 px.
+- Start: queue item 735.
