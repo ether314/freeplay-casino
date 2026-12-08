@@ -44604,3 +44604,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   746. Vision: the count line text is not truncated at 1024 px with a long query. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a 60-character query.
   747. Vision: at 320 px, the wrapped filter chips in each row are equal height and no chip overflows its cell. Check: at 320 px, the chips in each row of `.filters` have equal heights, and every chip's scrollWidth ≤ its clientWidth.
 - Start: queue item 745.
+
+## Set 998 (item 745 withdrawn with its cause; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 745 (first tile above the fold at 1366 × 768): fails, measured. The first tile's top is at 929 px. Lobby blocks above it (page coordinates at 1366 × 768): the hero 83 to 364 px (281 px, margin 26 px); the progress card `section.pg-card` 390 to 705 px (315 px, margins 14 px both ways; features lane); the section heading 729 px (filters at 784 px); the first tile at 929 px.
+- Decision: withdrawn for the ui lane. The progress card is the features lane's block, and it is the request logged in set 851 (`docs/lanes/cross-lane.md`). A hero compaction at this height would save about 50 to 60 px (281 px to about 230 px, plus margin 26 px to 16 px), and 161 px is needed. Rejected: a hero compaction alone (cannot reach the target). The cause is now recorded here for the features lane to decide on the card's place or height.
+- Queue (open; three items):
+  746. Vision: the count line text is not truncated at 1024 px with a long query. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a 60-character query.
+  747. Vision: at 320 px, the wrapped filter chips in each row are equal height and no chip overflows its cell. Check: at 320 px, the chips in each row of `.filters` have equal heights, and every chip's scrollWidth ≤ its clientWidth.
+  748. Vision: the hero card at heights up to 800 px is no taller than 230 px at 1024 px and wider (a short-screen rule in the house pattern, css/app.css near line 1238). Check: `.hero-card` height at 1366 × 768 is at most 230 px, and the hero text still shows its title and first line of the paragraph (no clipping). Measured saving before any change: 281 px to be confirmed.
+- Start: queue item 746.
