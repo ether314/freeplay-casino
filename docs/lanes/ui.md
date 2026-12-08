@@ -47119,3 +47119,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1319. Vision: the roulette wheel is in view after scrolling 400 px at 390 × 844. Check: `.wheel-wrap` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
   1320. Vision: the slots cabinet is in view after scrolling 400 px at 390 × 844. Check: `.cabinet` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
 - Start: queue item 1318.
+
+## Set 1207 (1318 to 1320 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1318 (keno Play in view after scrolling 400 px at 390 × 844): in view with the dock pinned. Passes.
+- Item 1319 (roulette wheel in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1320 (slots cabinet in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Queue (open; three items):
+  1321. Vision: the mines Start is in view after scrolling 400 px at 390 × 844. Check: the Start button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1322. Vision: the crash Bet is in view after scrolling 400 px at 390 × 844. Check: the Bet button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1323. Vision: the sicbo bet panel is in view after scrolling 400 px at 390 × 844. Check: its first `.bj-panel` button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1321.
