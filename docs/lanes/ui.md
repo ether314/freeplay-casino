@@ -42104,3 +42104,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Remaining at 1024 (desktop zoom bands at 901 px and wider, recorded): bet step buttons (28 at 26 to 27 px), plus and minus (about 26), marbles picks (5, 35 px), the back link on three routes (58 by 37 px). Not changed.
 - DONE (UI-set-797-1): the lobby filter pills are 44 px tall at 901 to 1100 px wide (the lobby's own targets: 0 under 44 px at 1024). Phone audit for the lobby at 390 and 320: clean.
 - Next: Vision item 2 (the step buttons at 1024, the slot family's bet row).
+
+## Set 799 decided (2026-12-08): Vision item 2 (the step buttons at 1024)
+- `.step` is 34 px at full size (css/app.css line 300) and 44 px on phones (line 703). At 1024 the step buttons on Slots, Dice, Two From the Bag and Marbles measure 26 to 27 px, which is the desktop zoom of their screens, not the button rule.
+- Decision: no change. A compensating zoom would need the same per-screen arithmetic as the Keno and roulette limits, and the step's neighbours would move. Recorded limit: 2 to 4 step buttons per route at 1024 by 768.
+- Next: Vision item 3 (Keno at 561 to 900: recorded limit of set 793, a decision only).
