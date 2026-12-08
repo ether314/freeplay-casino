@@ -12700,3 +12700,15 @@ Start: queue 704 item 1.
 3. Vision: measure the `spin-sheen-boost-48` picture at the 1.15x box in the boost route, to have a current figure beside the recorded 40.4 to 43.2 range. Check: a reading in these notes.
 
 Start: queue 705 item 1.
+
+2 RESULT (2026-12-08, DONE; route count updated in the notes only): the lobby's whole-lobby smoke test covers 314 routes, not the 142 in the lane rules (queue 704 item 2, measured this cycle).
+3 RESULT (2026-12-08, DONE): `slotsboost` at 1440 by 820 at 1.15x draws `spin-sheen-boost-56.webp` at 53 by 109 px, reading 47.3 dB. The 48 copy is not picked at this view, so the gap is at the 1.285 to 1.29x views in `spin-sheen-boost-4999-lossless.py`, not here.
+1 CLOSED (2026-12-08, DECIDED, no re-run): the 206 diamond candidate is not retried. Queue 704 measured it at both views it touches: 70.9 at 1366 by 768 at 2x, but 41.2 at 1280 by 800 at 1.9x (down from 43.4). A retry would test the same pair again, so the 220 copy stays, and the 1366 reading of 41.2 is kept as NEAR under the queue 701 rule.
+
+## Queue 706 (2026-12-08; written when queue 705 closed)
+
+1. Vision: the diamond reel at 1280 by 800 at 2x and 1440 by 900 at 1.5x, views not yet read in these notes. Measure each with `machine-draws.cjs`. Check: a reading for each view in these notes; any under 41 becomes a Vision item with its box.
+2. Vision: the diamond reel at 1920 by 1080 at 1.5x and 1600 by 900 at 1.5x, also unread. Check: a reading for each view in these notes, the same rule as item 1.
+3. Vision: the boost route's layout guard at phone widths: `node tools/ui/audit.cjs --ids slotsboost --widths 320,390`, in the foreground with a time limit of three minutes. Check: exit 0, or each finding named here with its cause.
+
+Start: queue 706 item 1.
