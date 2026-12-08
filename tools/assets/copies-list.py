@@ -224,7 +224,7 @@ def main():
     near_names = sorted(n for n in best if TARGET <= best[n][0] < TARGET + 1)
     if near_names:
         # queue 622 item 2: each NEAR copy is named with the view that gives its lowest reading
-        summary += "\n\nNEAR THE BAR (under 42 dB), lowest view of each: " + "; ".join(f"{n} at {(re.search(r'[a-z0-9]+ \d+x\d+@[\d.]+', best[n][1]) or re.search(r'.*', '')).group(0)}" for n in near_names) + "."
+        summary += f"\n\nTHIN count beside the NEAR flags: {len(thin_names)} copies read by one report only." + "\n\nNEAR THE BAR (under 42 dB), lowest view of each: " + "; ".join(f"{n} at {(re.search(r'[a-z0-9]+ \d+x\d+@[\d.]+', best[n][1]) or re.search(r'.*', '')).group(0)}" for n in near_names) + "."
     if changed:
         summary += f"\n\nCopies whose files changed since the reference: {', '.join(changed)}."
     if served:
