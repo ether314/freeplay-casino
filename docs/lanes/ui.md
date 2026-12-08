@@ -42109,3 +42109,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - `.step` is 34 px at full size (css/app.css line 300) and 44 px on phones (line 703). At 1024 the step buttons on Slots, Dice, Two From the Bag and Marbles measure 26 to 27 px, which is the desktop zoom of their screens, not the button rule.
 - Decision: no change. A compensating zoom would need the same per-screen arithmetic as the Keno and roulette limits, and the step's neighbours would move. Recorded limit: 2 to 4 step buttons per route at 1024 by 768.
 - Next: Vision item 3 (Keno at 561 to 900: recorded limit of set 793, a decision only).
+
+## Set 800 done (2026-12-08): Vision items 3, 4 and 5 (decisions and the desktop baseline)
+- Item 3 (Keno at 561 to 900): decided, no change (set 793's limit: 44 px cells push Play below the fold at 768 by 1024).
+- Item 4 (the lobby hero at 390 by 844): the owner has not replied; kept as option (d) in set 774, no change.
+- Item 5 (desktop tap baseline at 1440): `tap-size.cjs --width 1440`: 1259 targets under 44 px out of 3514, the same families as 1024 before set 797 (back links 24 px, game buttons 42 px, Keno cells 31 px, step buttons, links, mini-game back links, crash, marbles picks). The 44 px tap bar is a touch rule; the bands are kept to touch widths (561 to 1100 px) so desktop mouse layouts are not reshaped. Recorded as the baseline; no change.
+- Vision list is empty again. Next session: write five new items from the lane goal first (the phone portrait lobby hero; the 320 px portrait limit; the 1024 step buttons; the Keno 561 to 900 board; a desktop-width tap decision for the owner).
