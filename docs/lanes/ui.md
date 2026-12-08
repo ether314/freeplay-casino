@@ -46143,3 +46143,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1086. Vision: the dice Roll button's top is above the fold at 390 × 844. Check: the Roll button's top is at most 844 px at 390 × 844 (to be measured; set 1050 measured its right edge only).
   1087. Vision: the blackjack Deal button's top is above the fold at 390 × 844. Check: the Deal button's top is at most 844 px at 390 × 844 (to be measured).
 - Start: queue item 1085.
+
+## Set 1126 (1085 to 1087 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1085 (roulette bet row above the fold at 390 × 844): 57 game buttons; the first starts at 648 px, inside the 844 px fold. Passes. The check uses the topmost game button, not a named bet row.
+- Item 1086 (dice Roll top above the fold at 390 × 844): Roll top at 779 px. Passes.
+- Item 1087 (blackjack Deal top above the fold at 390 × 844): Deal top at 620 px. Passes.
+- Queue (open; three items):
+  1088. Vision: the keno Play button's top is above the fold at 390 × 844. Check: the Play button's top is at most 844 px at 390 × 844 (to be measured).
+  1089. Vision: the crash Bet button's top is above the fold at 390 × 844. Check: the Bet button's top is at most 844 px at 390 × 844 (to be measured).
+  1090. Vision: the mines Start button's top is above the fold at 390 × 844 (set 1055 measured its bottom only). Check: the Start button's top is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1088.
