@@ -42573,3 +42573,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   137. Contrast of the lobby at 2560 is the same palette as 1280 (the CSS is fixed-colour): record the sample ratio from set 835 item 115 as holding at this width. Check: the sampled ratio is unchanged.
   138. The lobby's filter pills at 2560 by 1440 keep 44 px tall and one row (set 815 range). Check: 44 px and one row.
 - Start: queue item 134 (hero card at 2560).
+
+## Set 839 (2026-12-08): queue items 134 to 138 settled
+- Item 134 (hero and search at 2560 by 1440): hero card 301 px, search top 857 px, the same as at 1280 and 1440. The set 774 order holds. Recorded.
+- Item 135 (tile widths in the first row at 2560): 321, 321, 321 px; spread 0. Passes.
+- Item 136 (keyboard reach at 2560): NOT MEASURED. `audit.cjs keyboard` takes no width flag (it runs at 1280), so the 2560 run is not available; the 1280 run (set 816 item 15 and set 823) stands for the lobby. Recorded as a limit of the tool.
+- Item 137 (contrast at 2560): the palette is fixed CSS and does not change with width; the sampled ratios (set 835 item 115) hold. Not re-sampled at 2560; recorded.
+- Item 138 (filter pills at 2560): 44 px each, one row. Passes.
+- Queue (five new, each with its check):
+  139. The lobby's keyboard reach at 1920 by 1080 (`audit.cjs keyboard` at the default 1280 is the measured case; add a width flag to the keyboard probe if it is missing, as `focus-return` has `--width`). Check: KEYBOARD clean at 1920.
+  140. Lobby audit at 1280 by 720 (the short laptop): exit 0. Check: AUDIT clean.
+  141. Lobby taps at 1280 by 720 (short laptop): `tap-size --width 1280 --height 720 --ids lobby` reports 0 small targets. Check: 0.
+  142. Lobby text widows at 1280 by 720: `text-widows.cjs --widths 1280 --ids lobby` (with the height flag if the tool has one). Check: 0 one-word last lines.
+  143. The lobby's first tile top at 1280 by 720 is recorded (the short-laptop fold). Check: the number recorded; no change unless the first tile is above the fold and a hero change is decided.
+- Start: queue item 139 (keyboard reach at 1920).
