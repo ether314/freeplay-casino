@@ -1423,3 +1423,36 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 824.
+
+## Set 824 (2026-12-08)
+- Item 1 PASS: at 1024 px the search row and tile grid share edges (28 to 996 px).
+- Item 2 PASS: at 768 px the search row and tile grid share edges (23 to 745 px).
+
+## Queue for set 825 (start item 1 next)
+1. Vision: the lobby's tile grid at 768 px has a column count of 2 or 3 (the recorded design is 3 at 1280 px); record the count and whether the last row holds one tile (the remainder of 280 is expected).
+2. Vision: at 320 px the tile grid has one column (the tiles stack, no side-by-side overlap). Record the column count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 825.
+
+## Set 825 (2026-12-08)
+- Item 1 PASS: at 768 px the grid has 2 columns and the last row is full (2 tiles; 280 divides by 2, so no lone tile).
+- Item 2 PASS: at 320 px the grid has 1 column.
+
+## Queue for set 826 (start item 1 next)
+1. Vision: at 1280 px the tile grid's column count is 3 and the last row of the All games view holds one tile (280 = 93 x 3 + 1). This is the recorded lone-tile case from set 749; re-check it still holds after the sets since (record the count).
+2. Vision: at 1024 px the tile grid has 3 columns (record the count, and the last row's count).
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 826.
+
+## Set 826 (2026-12-08)
+- Item 1 PASS (as recorded): at 1280 px 3 columns and a lone tile on the last row of All games (280 = 93 x 3 + 1), the set 749 decision.
+- Item 2 PASS (as recorded): at 1024 px 3 columns, the same lone last-row tile.
+
+## Queue for set 827 (start item 1 next)
+1. Vision: the lobby's `.tile` links at 390 px each have a tap height of at least 44 px (`getBoundingClientRect`, first six tiles). Record the smallest height.
+2. Vision: the lobby's `.tile` links at 390 px each have a tap width of at least 44 px. Record the smallest width.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 827.
