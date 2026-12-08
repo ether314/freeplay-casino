@@ -45538,3 +45538,74 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   944. Vision: the keno Quick pick and Clear keep 44 px at 390 × 844. Check: both are at least 44 px tall at 390 × 844 (to be measured).
   945. Vision: the mines Multiplier and Profit tiles keep their side-by-side layout at 390 × 844 (guard for the restated 935 and 937). Check: the two tiles' widths sum to less than the stats row's width at 390 × 844 (to be measured).
 - Start: queue item 942.
+
+## Set 1075 (942, 944 and 945 checked; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 942 (lobby hero art inside the card at 390 × 844, read by eye, `hero390/lobby-390-1.png`): the coin sits on the dotted frame's top edge, inside the card; the title, the eyebrow and the copy are clear of it. Passes.
+- Item 944 (keno Quick pick and Clear at least 44 px at 390 × 844): 46 and 46. Passes.
+- Item 945 (mines Multiplier and Profit tiles side by side at 390 × 844): the stats row is 358 px wide; the two tiles are 175 px each (sum 350, with an 8 px gap). Side by side. Passes. This also settles the set 1071 restatement at 390 px; the 320 px DOM gap (`.mn-readout` count of one) remains a measurement gap, recorded in set 1072.
+- Queue (open; three items):
+  946. Vision: the lobby's Your numbers button is at least 44 px tall at 390 × 844 (guard). Check: the button's height is at least 44 px at 390 × 844 (to be measured; a phone rule sets `.icon-btn` 44 px).
+  947. Vision: the lobby's tile titles at 390 × 844 are inside their tiles (guard). Check: each `a.tile .tile-title` box is inside its tile's box (to be measured on the first 12 tiles).
+  948. Vision: the games heading (hidden at landscape only) is visible at 390 × 844. Check: `.section-title` at 390 × 844 has a width above 100 px (to be measured).
+- Start: queue item 946.
+
+## Set 1076 (946 to 948 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 946 (Your numbers at least 44 px at 390 × 844): 44. Passes.
+- Item 947 (tile titles inside their tiles, first 12 tiles at 390 × 844): 12 checked, 0 titles outside their tile. Passes.
+- Item 948 (the games heading visible at 390 × 844): `.section-title` 310 px wide. Passes.
+- Queue (open; three items):
+  949. Vision: the lobby tile titles stay inside their tiles at 1280 × 800 (desktop guard). Check: the first 12 tiles' titles are inside their boxes at 1280 × 800 (to be measured).
+  950. Vision: the lobby's filter chips stay 44 px tall at 1280 × 800 (desktop guard). Check: every `.filter` is at least 44 px tall at 1280 × 800 (to be measured).
+  951. Vision: the lobby's Your numbers button is at least 36 px tall at 1280 × 800 (the tablet and desktop top bar decision). Check: `.numbers-btn` height is at least 36 px at 1280 × 800 (to be measured).
+- Start: queue item 949.
+
+## Set 1077 (949 to 951 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 949 (tile titles inside their tiles at 1280 × 800): 12 checked, 0 outside. Passes.
+- Item 950 (filter chips at least 44 px at 1280 × 800): minimum 44. Passes.
+- Item 951 (Your numbers at least 36 px at 1280 × 800): 38. Passes.
+- Queue (open; three items):
+  952. Vision: the lobby's tile PLAY/ENTER label is inside the tile at 1280 × 800 (guard). Check: each of the first 12 tiles' text boxes (title and blurb) is inside its tile at 1280 × 800 (to be measured).
+  953. Vision: the lobby's first screen at 1280 × 800 shows the hero, the claim and the first tile row without overlap. Check: the first `a.tile` top is greater than the claim card's bottom at 1280 × 800 (to be measured).
+  954. Vision: the top bar's brand and balance stay on one row at 1280 × 800. Check: the balance element and the crown share one top (within 4 px) at 1280 × 800 (to be measured).
+- Start: queue item 952.
+
+## Set 1078 (952 and 953 measured; 952 restated to the text; 953 passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 952 restated: the first 12 tiles' text (title, blurb, and the ENTER label) is inside the tile. The descendants that extend past the tile edge are decoration only: `.art-rays` (157 px past each side) and `.shine` (375 px left, 381 px right), both clipped by the tile's own overflow. A first run that counted every descendant flagged all 12 tiles for that reason. Restated check: text-bearing descendants only. Passes as restated.
+- Item 953 (the first tile below the claim card at 1280 × 800): first tile top 590 px, claim card bottom 364 px. Passes.
+- Queue (open; three items):
+  954. Vision: the top bar's crown and balance share one row at 1280 × 800. Check: the balance element and the crown differ in top by at most 4 px at 1280 × 800 (to be measured).
+  955. Vision: the lobby's tile text (title and blurb) stays inside the tile at 390 × 844 (guard for the restated 952). Check: text-bearing descendants of the first 12 tiles are inside their tile at 390 × 844 (to be measured).
+  956. Vision: the lobby's art decoration is clipped by its tile (overflow hidden on `a.tile`). Check: `a.tile` computed overflow is hidden at 1280 × 800 (to be measured).
+- Start: queue item 954.
+
+## Set 1079 (954 and 956 measured; both pass; 956 restated to the ancestor that clips)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 954 (top bar children share one row at 1280 × 800): tops 10, 10, 11 and 11 px (within 4 px). Passes.
+- Item 956 restated: the tile itself is `overflow: visible`; the decoration is clipped one level down, by `.art` (overflow hidden) and by `.tile-frame` (overflow hidden). Restated check: the art decoration's clipping ancestor (`.tile-frame`) has overflow hidden at 1280 × 800. Passes as restated.
+- Queue (open; three items):
+  955. Vision: the lobby's tile text stays inside the tile at 390 × 844 (guard for 952). Check: text-bearing descendants of the first 12 tiles are inside their tile at 390 × 844 (to be measured).
+  957. Vision: the lobby's `.tile-frame` clips the tile art at 390 × 844. Check: `.tile-frame` computed overflow is hidden at 390 × 844 (to be measured).
+  958. Vision: the top bar's children share one row at 390 × 844. Check: their tops are within 4 px at 390 × 844 (to be measured; the 390 layout wraps Your numbers to its own row by design, so the check is restated to the brand, balance and buttons only).
+- Start: queue item 955.
+
+## Set 1080 (955 to 958 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 955 (tile text inside the tile at 390 × 844, first 12 tiles): 0 text elements outside. Passes.
+- Item 957 (`.tile-frame` clips the art at 390 × 844): computed overflow hidden. Passes.
+- Item 958 restated (brand, balance and buttons on one row at 390 × 844): tops 10, 13, 10, 10 and 10 px (within 4 px); Your numbers wraps to its own row at 62 px, by the phone design. Passes as restated.
+- Process note: sets 1062 to 1080 are reviews and measurements; the only code change in this run was the chip and stepper fix (set 1056 and 1059). The next real change needs a finding from a route not yet read at 1280 × 800 (desktop), where the games lane's stages were not reviewed this stretch.
+- Queue (open; three items):
+  959. Vision: a 1280 × 800 read by eye of the lobby's first screen (the hero, the claim, the first tile row). Check: a screenshot of the lobby at 1280 × 800 is read, with no overlap or clipped text; anything found is fixed or recorded here.
+  960. Vision: a 1280 × 800 read by eye of the dice route. Check: a screenshot of #/dice at 1280 × 800 is read, with no overlap or clipped control; anything found is fixed or recorded here.
+  961. Vision: a 1280 × 800 read by eye of the keno route. Check: a screenshot of #/keno at 1280 × 800 is read, with the same rule.
+- Start: queue item 959.
