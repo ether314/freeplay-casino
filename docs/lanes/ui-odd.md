@@ -1091,3 +1091,36 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 794.
+
+## Set 794 (2026-12-08)
+- Item 1 PASS: a keyboard-focused search field shows a solid 2 px gold outline (rgb(248, 223, 156)).
+- Item 2 PASS: the search field's font is 16 px at 390 px, so phones do not zoom on focus.
+
+## Queue for set 795 (start item 1 next)
+1. Vision: the lobby's `.hero-card` at 390 px keeps its text (the eyebrow, `h1`, and paragraph) inside its box (no element's bottom edge past the card's bottom). Record the largest overflow, if any.
+2. Vision: the lobby's hero `h1` at 390 px uses a font size of at least 28 px (the hero's title size). Record the size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 795.
+
+## Set 795 (2026-12-08)
+- Item 1 PASS: at 390 px the only element extending past the hero card's bottom (361 px) is `.hero-rays` (to 481 px), an empty decorative div. No text overflows; the rays are meant to extend past the card. Recorded, no change.
+- Item 2 PASS: the hero `h1` is 30 px at 390 px (limit 28).
+
+## Queue for set 796 (start item 1 next)
+1. Vision: the lobby hero's `.hero-rays` is `aria-hidden` or empty (no text is exposed to assistive technology from it). Read the attribute and text. Record both.
+2. Vision: the hero card's gradient or background does not reduce the hero paragraph's contrast below 4.5:1 at 390 px (the paragraph colour `#f1e7d6` against the card's background stops). Record the lightest and darkest stops' ratio.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 796.
+
+## Set 796 (2026-12-08)
+- Item 1 PASS: `.hero-rays` has no text and no `aria-hidden`. An empty div is ignored by assistive technology, so nothing is exposed; the attribute is not needed. No change.
+- Item 2 covered: the hero paragraph's contrast against the hero card's background is measured from pixels by `audit.cjs contrast` (set 745, exit 0, all screens at 390 and 1280 px). No separate ratio needed.
+
+## Queue for set 797 (start item 1 next)
+1. Vision: the lobby's `.claim` panel (the daily allowance note) at 1280 px sits beside the hero card with the same top edge (both `getBoundingClientRect().top` equal within 2 px). Record both tops.
+2. Vision: the lobby's tile grid starts below the hero at 1280 px with a gap of at least 16 px (`.tiles` top minus the hero's bottom). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 797.
