@@ -40952,3 +40952,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ccccccccccc (new): at 390 by 844 with a 100 percent root, the number of `a.tile` whose top is inside the first screen is recorded (check: a number is written here).
   3. Vision ddddddddddd (new): at 390 by 844 with a 100 percent root, the no-match line's font size is at least 14 px after a search for "zzzzz" (check: its computed font-size is 14 or more).
 - Next: item 1 of set 688 (hero bottom against featured top at 1280).
+
+
+## Six-hundred-and-eighty-eighth set (2026-12-08): closes set 688; queues set 689 (the featured link's column against the hero text at 1280, the first tile's top at 390 after a load, the Clear search font size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 688 results (no css or js change this set): item 1 WITHDRAWN as written: the `.featured` link sits inside the hero (the hero's bottom at y 359 is below the link's top at y 243 by construction, the same containment as set 638). The check is restated as the link's column: its left is at or beyond the `.hero-text` right at 1280 by 800, which set 665 already showed (the card starts at x 832, the text ends at x 537). Item 2 MEASURED: 0 lobby tiles start inside the first 844 px screen at 390 by 844 with a 100 percent root, so the first tile is below the fold on load, as set 644 recorded (Vision ccccccccccc). Item 3 PASS: the no-match line's font size is 16 px at 390 by 844 with a 100 percent root (Vision ddddddddddd). Probe: the scratchpad file set688.cjs.
+- Queue for set 689, three items, each measured with the result recorded (start item 1 next):
+  1. Vision eeeeeeeeeee (new): at 1280 by 800 with a 100 percent root, the `.featured` link's left is at or beyond the `.hero-text`'s right (check: both measured; the link's left is at or beyond the text's right).
+  2. Vision fffffffffff (new): at 390 by 844 with a 100 percent root, the first tile's top on load is recorded (check: a number is written here; it is above 844 on load, as set 644 found).
+  3. Vision ggggggggggg (new): at 320 by 568 with a 120 percent root, the no-match line's font size is at least 14 px after a search for "zzzzz" (check: the computed font size is 14 or more).
+- Next: item 1 of set 689 (featured link's column at 1280).
