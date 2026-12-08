@@ -2137,3 +2137,17 @@ Plateau note: the standing checks are clean. The lane's open items are the recor
 3. Vision: `node tools/ui/contrast`-free check: `node tools/ui/audit.cjs --widths 320,390 --ids lobby,progress,arcade` (foreground). Check: exit 0.
 
 - Next: item 1 of set 883.
+
+## Set 883 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids lobby,progress,arcade` exit 0: clean.
+
+Plateau note: the standing checks are clean on current main. The lane's open items are the recorded requests and limits in the notes (sets 838, 842, 850, 854, 866, 880). Next sets keep to the standing measurements until a visible change gives a new target.
+
+## Queue for set 884 (start item 1 next)
+1. Vision: `node tools/ui/keyboard`-style reach: `node tools/ui/audit.cjs keyboard --report $SCRATCH/keyboard-884.txt` (about two minutes, foreground). Check: exit 0.
+2. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+
+- Next: item 1 of set 884.
