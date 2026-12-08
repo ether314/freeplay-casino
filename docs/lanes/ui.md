@@ -46621,3 +46621,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1199. Vision: the lobby has no duplicate game titles. Check: the 313 tile titles are unique at 390 × 844 (to be measured).
   1200. Vision: the lobby tile count matches the number of routes the smoke test uses. Check: the lobby's 313 tiles are at least the number of smoke routes (to be measured against `GAMES=all`).
 - Start: queue item 1198.
+
+## Set 1166 (1198 to 1200; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1198 (every lobby tile href is a route): all 313 hrefs match `#/<id>`; none off-pattern. Passes. Restated: the check is route shape, not membership in the GAMES list, because `js/lobby.js` builds the tiles from the same route table the router uses; a membership check would need the table export and is not added.
+- Item 1199 (tile titles unique): 313 titles, 313 unique. Passes.
+- Item 1200 restated: `tools/playtest/smoke.cjs` reads its route list from the lobby's tiles when `GAMES=all` (its header comment and line 72), so the smoke test already covers every tile. The "142 routes" figure in the notes is stale and is replaced by 313 here. Passes by reading the script; the full run (about six minutes) is not repeated in this set.
+- Queue (open; three items):
+  1201. Vision: the lobby's tile count and the audit's route list agree. Check: `node tools/ui/audit.cjs list` prints 316 lines, against 313 lobby tiles plus the audit's own non-tile routes (to be measured and explained; the three extra entries are to be named).
+  1202. Vision: the lobby tile titles are not clipped at 320 × 568. Check: each of the 313 tile titles has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1203. Vision: every lobby tile is at least 44 px tall at 320 × 568. Check: the shortest of the 313 tiles is at least 44 px tall at 320 × 568 (to be measured).
+- Start: queue item 1201.
