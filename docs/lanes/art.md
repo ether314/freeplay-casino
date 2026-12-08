@@ -11828,3 +11828,13 @@ Queue 628 (2026-12-08; written when queue 627 closed; usage figures not visible,
 3 DECISION (2026-12-08): `spin-sheen-boost-48.webp` stays a known gap. No PNG master exists in `assets/machine` and no source is in the repo to cut one from; the copy is the only reference, so a re-cut would be measured against itself. Recorded; no copy change.
 
 Queue 628 closed. Next: queue 629 (to be written).
+
+Queue 629 (2026-12-08; written when queue 628 closed):
+1. RESULT (2026-12-08, DONE, PASS): second readings for the THIN coin copies (`docs/lanes/reports/q629-coins.txt`, listed; slots at 1440 by 900 at 1x, 390 by 844 at 2x, 1920 by 1080 at 1x): `coin-stack-3-32.webp` 48.6 dB at 24 px and 43.1 dB at 30 px; `coin-stack-3-64.webp` 48.6 dB at 60 px. `coin-stack-40.webp` is not drawn at any of the three views, so it stays THIN. The THIN count in the table summary goes from 45 to 42.
+2. Vision: `coin-stack-40.webp` is drawn at the TOTAL BET stack's 1x view. Find the view that draws it (the `coin-stack-40` band in `css/` by the `copies-list.py` Bands column) and measure it. Check: a reading in a listed report, or a note that no view in the CSS draws it.
+3. Vision: `copies-list.py` lists the copies referenced by code with no reading at all (not only the ones read once), so an unmeasured copy is visible in the summary. Check: the summary names the unread copies, and the count matches a grep of the copies in `css/` and `js/`.
+4. Vision: the 22 lossless copies over 100 KB that no lobby report reads (queue 595) get one game-screen reading each where a route draws them; record the ones not drawn. Check: the lossless section of `art-copies.md` names a reading or "not drawn" for each.
+
+2 RESULT (2026-12-08, DONE, PASS): `coin-stack-40.webp` is drawn by the TOTAL BET cell at density 1.32 to 1.49 on wide windows (`css/scene.css` line 1418 and 1432). Measured on gem3d at 1440 by 900 at 1.4x (33 by 33 px): 46.5 dB (`docs/lanes/reports/q629-coin40.txt`, listed). Two readings now (the earlier one at 1920 by 1080 at 1x, 48.3 dB), so the copy is no longer THIN. The table is 139 copies from 13 reports, THIN 43 (two new copies read once in this run).
+
+Queue 629 open: items 3 and 4. Start: queue 629 item 3.
