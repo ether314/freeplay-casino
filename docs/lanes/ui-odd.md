@@ -1278,3 +1278,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 811.
+
+## Set 811 (2026-12-08)
+- Item 1 PASS: at 1280 px the smallest tile blurb is 14 px (limit 12).
+- Item 2 covered: the `.badge` contrast is measured from pixels by `audit.cjs contrast` (set 745, exit 0). No separate ratio.
+
+## Queue for set 812 (start item 1 next)
+1. Vision: the lobby's `.badge` text (12 px) at 390 px is uppercase with letter-spacing of at least 0.04em (readability of small caps). Read `letterSpacing` and `textTransform`; record both.
+2. Vision: the lobby's `.badge` at 390 px does not wrap to two lines (height over line-height at most 1). Record the line count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 812.
