@@ -42745,3 +42745,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   197. Lobby keyboard mode at 320 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean. Check: exit 0.
   198. Lobby tile title line count at 1280 (`text-widows.cjs --widths 1280 --ids lobby`): no one-word last line. Check: exit 0.
 - Start: queue item 194 (reduced-motion press cue).
+
+## Set 851 (queue items 194 to 196)
+
+- Item 194 (press cue under reduced motion, tile): the press changes `box-shadow` from 14 px to 6 px depth with reduced motion on (movement is removed, depth is not). Passes, so no code change. Decision: the depth change is the non-motion cue.
+- Item 195 (filter press under reduced motion): border-color `rgba(218,178,98,0.28)` to `rgba(227,180,94,0.75)` and background change on `:active`. Passes.
+- Item 196 (search inside the first viewport): does NOT pass as written. Search top: 1460 px at 390, 1509 at 360, 1496 at 320 (all at 844 px high or 568 px at 320). Blocks above the search at 390: hero 448 px (top 139), Jump button 46 px, progress card (`section.pg-card`, 547 px; features lane owns it), section head (`.section-head`, 207 px; ui lane). Decision: the progress card is features-owned and stays in place; the ui lane compacts its own section head (queued as item 199). Logged in `docs/lanes/cross-lane.md` as a request to the features lane to collapse pg-card by default at phone widths. Not changed here.
+- Queue (five new, each with its check; item 199 is the first):
+  199. Section head at phone widths: measure the `.section-head` (207 px at 390) and cut its padding or the subtitle so it is at most 140 px, keeping the title and the Jump button. Files: css/app.css. Check: `.section-head` height at 390 at most 140, `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0, text-widows exit 0.
+  200. Hero height at 390: the hero is 448 px. Find the tallest hero child at 390 and cut it to at most 380 px total. Files: css/app.css. Check: `.hero` height at 390 at most 380, title and claim unchanged in text, audit lobby 390 exit 0.
+  201. Jump button at phone width: check that its label still fits at 320 without wrapping. Check: `text-widows.cjs --widths 320 --ids lobby` exit 0.
+  202. Search row at 360: confirm the search and the first filter share a left edge (within 1 px). Check: measured left edges at 360, recorded.
+  203. Lobby keyboard mode at 320 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean. Check: exit 0.
+- Start: queue item 199 (section head at phone widths).
