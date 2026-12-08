@@ -42758,3 +42758,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   202. Search row at 360: confirm the search and the first filter share a left edge (within 1 px). Check: measured left edges at 360, recorded.
   203. Lobby keyboard mode at 320 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean. Check: exit 0.
 - Start: queue item 199 (section head at phone widths).
+
+## Set 852 (queue item 199 withdrawn)
+
+- Item 199 (section head at most 140 px at 390): withdrawn. The head is 207 px: title 39 px plus the filter block 152 px (the title-to-filters gap is 16 px). The filter block is three rows of 44 px tap targets, so 140 px would need pills under 44 px, which breaks the tap-size rule. Decision: keep the head as built; the filter row is the cost of the 44 px rule.
+- Next: item 200 (hero at 390, 448 px, at most 380 px). Its check measures the tallest hero child first; the progress card stays features-owned (see set 851).
