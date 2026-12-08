@@ -12158,7 +12158,87 @@ Queue 660 (2026-12-08; written when queue 659 closed):
 2. Vision: a one-paragraph finding in docs/lanes/art.md: the Boost container probe (queue 652) and machine-draws disagree on the 3.5 dppx crest windows (queue 655 and 658); which one to trust for the crest, and why. Check: the paragraph exists.
 3. Vision: the THIN count is re-read after queue 660 and recorded, with the row-by-row diff against 7fa2f7860. Check: the diff in these notes.
 
-Start: queue 660 item 1.
+Done (2026-12-08, queue 660):
+1. Done (measurement). The crown img's displayed box, lobby, at the three windows (device px): 650x460@1.85: 180, 182, 182 (diamond 184); 700x500@1.85: 197 (crown), 215, 215 (diamond 236); 1280x800@1.4: 149, 162, 162 (diamond 180). None of the three windows shows a 193 px crown, the box machine-draws measured for crown-224 at 650x460@1.85 (queue 659). So the crown-224 reading came from a box the probe does not see (not the lobby's crown img). Recorded; crown-224 stays parked, with the lead that its box is 193 px and no crown img of the lobby is that size at these windows.
+2. Done (finding). Two methods disagree on the crest's Boost windows. The probe (queue 652, queue 654, queue 658: '.art-machine.art-boost' with its width) finds no Boost container at 430 to 470 px at 2.8 dppx, but machine-draws (queue 655) reads the crest at 3.5 dppx in 440x900 and 460x900 windows with boxes of 338 and 354 px. Which to trust for the crest: machine-draws, because it measures the copy the page draws (its element and its background-size, the way the page draws it), while the probe reads a class name (.art-boost) that the rule also needs but does not prove is on the drawn element. A probe reading of no container is therefore not proof that the copy is not drawn; the crest readings at 3.5 dppx stand.
+3. Done. THIN diff against 7fa2f7860, row by row: the lists differ by no names (the count is unchanged at 22).
+
+Queue 661 (2026-12-08; written when queue 660 closed):
+1. Vision: crown-224's box (193 px at 650x460@1.85) traced through machine-draws' own element (the report line gives the element's selector if it prints one, else a one-line change to the report to print it), so the element that draws it is named. Check: the selector named in these notes.
+2. Vision: the THIN line is at 22 with no change; pick the next THIN name (the third entry of the line) and measure its second in-band reading. Check: its row shows two readings and the gate exits 0.
+3. Vision: the probe (scratchpad q652/q660) becomes tools/playtest/lobby-boxes.cjs with a one-line usage note, so the next session can repeat the box measurement. Check: the file exists and prints one line per window.
+
+Done (2026-12-08, queue 661):
+1. Not done (carried to queue 662 item 2, the box trace in machine-draws).
+2. Done. spin-gem-boost-560.webp (THIN, third entry): second reading at 844x390@2.5 = 41.9 dB (346x185 px; report q661-boost560.txt, listed, dated). The first reading (42.1 dB at 390x844@2) stands. Both readings are at or just under the 42 floor: the row is NEAR THE BAR, no longer THIN. The copy is unchanged. The gate exits 0; 180 copies from 28 reports; THIN count 21.
+3. Carried to queue 662 item 3.
+
+Queue 662 (2026-12-08; written when queue 661 closed):
+1. Vision: the candidate test for spin-gem-boost-560 (NEAR at 41.9 and 42.1): alt-copy-test with the default candidates at 844x390@2.5 and --size set to the copy's pixel size (see the size line in this queue's ship). Check: three verdict lines, the copy restored (git status clean), and the verdict in these notes.
+2. Vision: the crown-224 box trace (queue 661 item 1, carried): machine-draws prints the element's selector per line (a one-line change in the report) so the element that draws crown-224 is named. Check: the selector in these notes.
+3. Vision: lobby-boxes.cjs from the scratchpad probe, with a usage note, in tools/playtest (queue 661 item 3, carried). Check: the file exists and prints one line per window.
+
+Done (2026-12-08, queue 662):
+1. Done. spin-gem-boost-560.webp, default candidates at 844x390@2.5 (master spin-gem-boost.png, cut at 560x300): lossless 99.0 dB PASS 164,190 bytes (NO, 131,342 over); q98 43.0 dB PASS 53,376 bytes (NO, 20,528 over); q95 42.5 dB PASS 40,988 bytes (NO, 8,140 over). The current copy (about 32,848 bytes, 41.9 to 42.1 dB, NEAR) stays. Decision: each candidate that reaches 42 dB costs more bytes than the 2,048-byte budget allows, so the NEAR copy is kept; the NEAR flag stays in the table. The copy is restored (git status clean).
+2. Carried to queue 663 item 1.
+3. Carried to queue 663 item 2.
+
+Queue 663 (2026-12-08; written when queue 662 closed):
+1. Vision: the crown-224 box trace (queue 661 item 1, carried): machine-draws prints the element's selector per reading (a one-line change to the report's output, in tools/playtest/machine-draws.cjs, which keeps every option working), so the element that draws crown-224 is named. Check: the selector in these notes.
+2. Vision: tools/playtest/lobby-boxes.cjs from the scratchpad probe (queue 652 and 660), with a usage line, so the box measurement is repeatable. Check: the file exists and prints one line per window.
+3. Vision: the THIN line (21 rows) is re-read at the next table regeneration, with the row-by-row diff against da35c5222. Check: the diff in these notes.
+
+Done (2026-12-08, queue 663):
+2. Done. tools/playtest/lobby-boxes.cjs: the lobby's Boost container widths in CSS px (the unit the container queries use) and the crown and diamond img boxes in device px, at the default windows or WINDOWS=WxH@DPR,... It prints one line per window and exits 0. Current run: Boost containers 345 (768x1024@2), 303 (1024x768@1.5), 315 (1280x800@1) CSS px, the same as queue 652; the crown img boxes 160 to 232 device px. Note: the queue 652 and 654 widths were CSS px too (the probe did not multiply by the device ratio), so those sweep results stand: no Boost container in the crest's 445 to 460 CSS px band between 430 and 1100 px.
+1. Carried to queue 664 item 1 (the machine-draws selector print).
+3. Carried to queue 664 item 3.
+
+Queue 664 (2026-12-08; written when queue 663 closed):
+1. Vision: machine-draws.cjs prints the element's selector for each reading (a one-line addition to its output, keeping every option working; the lane notes say the report line is unchanged for existing parsers, so the selector goes after the existing fields). Check: a run prints the selector on each line; the existing report format still parses in the copies table (the gate exits 0).
+2. Vision: the crown-224 box (193 device px at 650x460@1.85, queue 659) traced with the selector from item 1: the element that draws it is named here. Check: the selector in these notes, or the attempt recorded.
+3. Vision: the THIN line (21 rows) re-read at the next table regeneration, with the row-by-row diff against 5e2d82b17. Check: the diff in these notes.
+
+Done (2026-12-08, queue 664):
+1. Deferred (decision, not parked). The selector needs two changes: the in-page DRAWN record (machine-draws.cjs, which the in-page code builds from each element) and the parser that reads the report line (tools/assets/copies-list.py reads the line at machine-draws.cjs line 219's format). Doing one without the other breaks the gate. Queue 665 item 1 makes the parser tolerate an optional field first; the selector comes after it.
+2. Carried to queue 665 item 2 (the crown-224 selector follows from item 1).
+3. Carried to queue 665 item 3.
+
+Queue 665 (2026-12-08; written when queue 664 closed):
+1. Vision: tools/assets/copies-list.py reads an optional bracketed field after the dB value on a report line (for example '[sel: img.sym3d]'), so a later report with a selector still parses. Check: the gate exits 0 on the current reports, and a test line with the field parses (a one-line self-check in copies-list.py or a note of the check run).
+2. Vision: the DRAWN record in machine-draws.cjs gets the element's selector, printed as the bracketed field (item 1's format), so the crown-224 element is named (queue 659 and 664 item 2). Check: a run prints the field on at least one line; the gate exits 0 on that report.
+3. Vision: the THIN line (21 rows) re-read at the next table regeneration, with the row-by-row diff against 4e76ce24d. Check: the diff in these notes.
+
+Done (2026-12-08, queue 665):
+1. Done (already true, now proven). copies-list.py's LINE regex matches a prefix, so a trailing '[sel: ...]' field parses: a check on a line with and without the field gave the same copy name and dB (crown-224.webp, 44.6).
+2. Done. machine-draws.cjs prints each image record's element selector as '[sel: tag < parent]' after the dB value (DRAWN's selOf; the report format before the field is unchanged, and the parser accepts both). The check: slotsboost at 650x460@1.85 prints the field on seven lines. crown-224.webp and diamond-222.webp are both drawn by 'img < div.strip' (the slots reel strip, not the lobby): the element is named; the crown-224 mystery (queue 659) is the reel's copy at that window, which the lobby probe could not see. The reading (44.6 and 44.0 dB) stands; crown-224 is no longer 'parked': the element is known, and its lobby-window search was the wrong one.
+3. Carried to queue 666 item 3 (the THIN re-read).
+
+Queue 666 (2026-12-08; written when queue 665 closed):
+1. Vision: crown-224's second reading on the reel strip at another window in its band (the strip is div.strip on slotsboost; the copy's rule is the reel's, found by grep of 'crown-224' in js/games/slots.js or slots-boost.js, as the strip's box size decides it). Check: a second reading, or the attempts recorded.
+2. Vision: diamond-222's second reading the same way (the same strip, the same box). Check: a second reading, or the attempts recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 4e76ce24d. Check: the diff in these notes.
+
+Done (2026-12-08, queue 666):
+1. Parked (kind 1, four attempts). crown-224.webp: the reel strip (div.strip) at 650x460@1.85 is its only reading. Attempts on slotsboost, none drew it: 1440x900@1.5, 1280x800@1.5, 620x440@1.85, 680x480@1.85. Next session: find the strip's sizing rule in js/games/slots-boost.js or css/ (grep 'strip' and the reel's width), so the window that sets a 193 px symbol box is computed, not guessed.
+2. Parked, same reason: diamond-222.webp (same strip, same four attempts, none drew it).
+3. Carried to queue 667 item 3.
+
+Queue 667 (2026-12-08; written when queue 666 closed):
+1. Vision: the strip's sizing rule found (grep 'strip' in js/games/slots-boost.js and css/scene.css, and the reel symbol size used for the 193 px box), written here with the rule's inputs. Check: the rule and its inputs in these notes.
+2. Vision: from the rule in item 1, one window that gives a 193 device px symbol box is computed and measured. Check: a reading for crown-224 or diamond-222 at that window, or the attempt recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against f96499e9c. Check: the diff in these notes.
+
+Done (2026-12-08, queue 667):
+1. Done (the rule). The reel symbol (the strip's img, css/app.css 331 to 332: width 100% of the reel column, aspect 1, padding 6%) takes its copy from a srcset in js/games/slots.js (lines 283 to 285: candidates 57, 64, 95, 96, 143, 144, 160, 192, 220, 222, 224 and so on). The browser picks the smallest candidate at or above the displayed width times the device ratio. So crown-224 and diamond-222 are drawn when the reel symbol displays about 104 CSS px at 1.85 dppx (193 device px, 650x460). The reel column's width is the input: not yet traced (the sizes attribute and the reel's CSS width).
+2. Parked (kind 1, carried from queue 666): the second reading needs a window where the reel symbol displays about 104 CSS px at its dppx. The next step is item 2 below.
+3. Carried to queue 668 item 3.
+
+Queue 668 (2026-12-08; written when queue 667 closed):
+1. Vision: the reel column's CSS width at each window (lobby-boxes.cjs style: the strip img's CSS width on slotsboost at 390x844@2, 768x1024@2, 1024x768@1.5 and 1280x800@1), recorded here as a table. Check: a table of at least four windows with the strip img's CSS width.
+2. Vision: from the table in item 1, one window whose strip img is about 104 CSS px at its dppx is measured for crown-224 and diamond-222 with machine-draws. Check: a reading for either copy, or the attempt recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 215214090. Check: the diff in these notes.
+
+Start: queue 668 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 

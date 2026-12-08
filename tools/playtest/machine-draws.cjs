@@ -50,6 +50,8 @@ const WIN = path.join(__dirname, 'win-psnr.py');
 const DRAWN = () => {
   const out = [];
   const DPR = window.devicePixelRatio || 1;
+  // queue 664 item 1 (art lane): a short selector for the element, printed after the dB value so a copy's drawing element can be named: tag, its classes, and its parent's classes
+  const selOf = (el) => { const c = (e) => (e && e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''); return el.tagName.toLowerCase() + c(el) + (el.parentElement ? ' < ' + el.parentElement.tagName.toLowerCase() + c(el.parentElement) : ''); };
   // splits a computed background list at its top-level commas (an image-set's own commas stay inside)
   const topSplit = (s) => { const parts = []; let depth = 0, cur = ''; for (const ch of s) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && depth === 0) { parts.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) parts.push(cur.trim()); return parts; };
   const choose = (bg) => {
@@ -100,7 +102,7 @@ const DRAWN = () => {
     let sc = 1; for (let n = i; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n), t = c.transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } if (c.scale && c.scale !== 'none') sc *= parseFloat(c.scale) || 1; sc *= parseFloat(c.zoom) || 1; }
     const cs = getComputedStyle(i), lw = parseFloat(cs.width), lh = parseFloat(cs.height);
     const bw = lw > 0 && r.width > lw * sc + 0.5 ? lw * sc : r.width, bh = lh > 0 && r.height > lh * sc + 0.5 ? lh * sc : r.height;
-    out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: bw * DPR, bh: bh * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
+    out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: bw * DPR, bh: bh * DPR, size: 'img', rep: 'no-repeat', kind: 'img', sel: selOf(i) });
   }
   return out;
 };
@@ -216,7 +218,8 @@ srv.listen(0, '127.0.0.1', async () => {
     if (r.db < BAR) under++;
     const tile = items[i].rep && items[i].rep !== 'no-repeat' ? ', tiled' : '';
     const blur = items[i].blur ? `, blur ${items[i].blur.toFixed(1)} px` : '';
-    console.log(`   ${r.f} at ${r.box[0]}x${r.box[1]} px (${w}, ${items[i].size}${tile}${blur}, ref ${r.ref}): ${r.db.toFixed(1)} dB${flag}`);
+    const sel = items[i].sel ? ` [sel: ${items[i].sel}]` : '';
+    console.log(`   ${r.f} at ${r.box[0]}x${r.box[1]} px (${w}, ${items[i].size}${tile}${blur}, ref ${r.ref}): ${r.db.toFixed(1)} dB${flag}${sel}`);
   });
   for (const n of notLoaded) console.log(`   ${n}: NOT MEASURED (no chosen candidate at read time)`);
   for (const e of pageErrors) console.log(`page error: ${e}`);

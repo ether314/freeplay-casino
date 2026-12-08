@@ -55,3 +55,5 @@ docs/lanes/reports/q649-coinstack.txt
 docs/lanes/reports/q655-crest.txt
 # q656-logo484.txt: queue 656 (boost logo 484 at two short in-band windows, 700x480@1.9 and 650x460@1.85)
 docs/lanes/reports/q656-logo484.txt
+# q661-boost560.txt: queue 661 (boost SPIN 560, landscape band, 844x390@2.5)
+docs/lanes/reports/q661-boost560.txt

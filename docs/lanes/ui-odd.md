@@ -2942,4 +2942,34 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/return-text.cjs --lobby` after the next merge. Check: both exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 954.
+## Set 954 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 283 screens, contrast 570, keyboard 284, arcade HUD 9, clean.
+- Item 2 PASS: `title-check.cjs` exit 0; `return-text.cjs --lobby` exit 0: 0 mismatches. Screens with no return on screen grew from 11 to 13 (15 with no header return); the set 842 limit covers these new routes, and their figures are in the Paytable.
+- Item 3 PASS: `fold-check.cjs` exit 0: 286 routes, 0 folds.
+
+## Queue for set 955 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+
+## Set 955 result (2026-12-08)
+- Item 1 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 287 routes.
+- Item 3 PASS: `text-widows.cjs --widths 320`: 1566 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 956 (start item 1 next)
+1. Vision: `node tools/ui/arcade-hud.cjs --control` after the next merge. Check: exit 0 (positive control reported).
+2. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/close-box.cjs` (320 and 390 default) after the next merge. Check: exit 0.
+
+## Set 956 result (2026-12-08)
+- Item 1 PASS: `arcade-hud.cjs --control` exit 0 (positive control reported).
+- Item 2 PASS: `tap-size.cjs --width 320`: 3415 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `close-box.cjs` (320 and 390 px) exit 0: 606 dialogs, 0 Close outside its box or the viewport, 0 without a Close. This run takes more than ten minutes (606 dialogs at two widths), so it ran in the background with one wait for its exit. Record that for the next session: run it with `--widths 390` in the foreground (about half the work) or in the background.
+
+## Queue for set 957 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 957.
