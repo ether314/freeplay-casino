@@ -42602,3 +42602,59 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   147. Lobby first tile top at 390 by 664: recorded with the fold; no change unless a decision is needed. Check: numbers recorded.
   148. Lobby contrast at 390 by 664 is the same palette as 390 by 844 (fixed CSS); recorded as holding. Check: sampled ratio unchanged.
 - Start: queue item 144 (add a height option to the two tools).
+
+## Set 841 (2026-12-08): queue items 144 to 148 settled
+- Item 144 (height option): `text-widows.cjs` already takes `--height` (line 80): `--widths 1280 --height 720 --ids lobby` runs, 0 one-word last lines of 1144. No tool change needed for it. The audit has no height option: its probes hard-code a height in several places (900 px at lines 384, 462, 858, 863, 911), so adding one is not a small change. Not done; recorded as a limit: the audit covers widths only.
+- Item 145 (keyboard reach at 720 height): NOT MEASURED, because the keyboard mode has no height option (set 844 item 144 limit). Recorded.
+- Item 146 (lobby taps at 390 by 664): 0 small targets of 19. Passes.
+- Item 147 (first tile at 390 by 664): hero card 193 px; the search starts at 1434 px; the first tile at 1494 px; one tile per row (281 rows). Recorded; the set 774 order holds. No change.
+- Item 148 (contrast at 390 by 664): the palette is fixed CSS; the sampled ratios (set 835) hold. Not re-sampled at this height; recorded.
+- Queue (five new, each with its check):
+  149. Lobby first-tile and search positions at 390 by 844 against the set 806 hero padding (the numbers before and after 16 px padding): recorded in the notes once. Check: the card height 210 and the first tile 1520 are re-measured and match set 806.
+  150. Lobby taps at 360 by 740 (a common Android width): `tap-size --width 360 --height 740 --ids lobby` reports 0 small targets. Check: 0.
+  151. Lobby audit at 360 (widths): `audit.cjs --ids lobby --widths 360` exit 0. Check: AUDIT clean.
+  152. Lobby text widows at 360: `text-widows.cjs --widths 360 --ids lobby`. Check: 0.
+  153. Lobby small text at 360: `small-text.cjs --below 11 --width 360 --ids lobby`. Check: 0 text elements under 11 px.
+- Start: queue item 149 (re-measure the hero padding numbers).
+
+## Set 842 (2026-12-08): queue items 149 to 153 settled
+- Item 149 (390 by 844 hero after set 806): card 210 px, first tile 1520 px; matches set 806. Passes.
+- Item 150 (lobby taps at 360 by 740): 0 small targets of 20. Passes.
+- Item 151 (lobby audit at 360): AUDIT clean, exit 0. Passes.
+- Item 152 (lobby widows at 360): 0 one-word last lines of 1144. Passes.
+- Item 153 (lobby small text at 360): 0 text elements under 11 px. Passes.
+- Queue (five new, each with its check):
+  154. Lobby taps at 412 by 915 (a common large Android width): `tap-size --width 412 --height 915 --ids lobby` reports 0 small targets. Check: 0.
+  155. Lobby audit at 412: `audit.cjs --ids lobby --widths 412` exit 0. Check: AUDIT clean.
+  156. Lobby widows at 412: `text-widows.cjs --widths 412 --ids lobby`. Check: 0.
+  157. Lobby filter rows at 412 and 360: the row count recorded (set 777 says three rows at 320 and 390). Check: the numbers recorded; three rows at both.
+  158. Lobby search and filter right edges at 360 and 412 (within 1 px, the set 818 alignment). Check: equal right edges at both widths.
+- Start: queue item 154 (taps at 412 by 915).
+
+## Set 843 (2026-12-08): queue items 154 to 158 settled; one fix
+- Item 154 (lobby taps at 412 by 915): 0 small targets of 23. Passes.
+- Item 155 (lobby audit at 412): AUDIT clean, exit 0. Passes.
+- Item 156 (lobby widows at 412): 0 one-word last lines of 1144. Passes.
+- Item 157 (filter rows at 360 and 412): 3 rows at both. Passes.
+- Item 158 (search and filter right edges at 360 and 412): FIXED. At 412 the search ended at 376 px and the filters at 396 px: the search box was `min(360px, 100%)`, capped at 360 px, so on any phone wider than about 392 px it fell short of the full-width filter row. (At 390 it happened to fill its row, which is why set 818 looked right.) Fix: `css/app.css` appended `@media (max-width: 560px) { body .game-search { width: 100%; } }`. After: right edges equal at 320 (304), 360 (344), 390 (374), 412 (396) and 430 (414), with 3 filter rows each. Audit clean at 390 and 412; taps 0 small at 412. Changelog entry added. The 1280 desktop search keeps its 360 px box by design.
+- Queue (five new, each with its check):
+  159. Search and filter right edges at 480 and 600 (the phone-to-tablet seam, just past the new 560 px rule): equal within 1 px. Check: the two right edges measured at both widths.
+  160. Lobby audit at 480 and 540 (`audit.cjs --ids lobby --widths 480,540`): exit 0. Check: AUDIT clean.
+  161. Lobby taps at 480 by 800: `tap-size --width 480 --height 800 --ids lobby` reports 0 small targets. Check: 0.
+  162. The search box at 560 and 600 keeps its height at 44 px (the phone bar) so it does not shrink at the seam. Check: the search height measured.
+  163. Lobby filter rows at 480 and 540: the count recorded (the set 777 three-row design at phones; the tablet band may differ). Check: rows recorded; a change only if a row is clipped.
+- Start: queue item 159 (edges at the phone-to-tablet seam).
+
+## Set 844 (2026-12-08): queue items 159 to 163 settled
+- Item 159 (edges at the seam): search and filter right edges equal at 480 (464), 540 (524), 560 (543) and 600 (582). Passes.
+- Item 160 (lobby audit at 480 and 540): AUDIT clean, exit 0. Passes.
+- Item 161 (lobby taps at 480 by 800): 0 small targets of 22. Passes.
+- Item 162 (search height across the seam): 44 px at 480, 540 and 560; 46 px at 600 (the box grows, never shrinks). Passes.
+- Item 163 (filter rows at 480 to 600): 3 rows at each width. Recorded; passes.
+- Queue (five new, each with its check):
+  164. Lobby taps at 600 by 800 (the top of the seam band): `tap-size --width 600 --height 800 --ids lobby` reports 0 small targets. Check: 0.
+  165. Lobby audit at 600 and 700 (`audit.cjs --ids lobby --widths 600,700`): exit 0. Check: AUDIT clean.
+  166. Lobby text widows at 480 and 600: `text-widows.cjs --widths 480,600 --ids lobby` reports 0. Check: 0.
+  167. Lobby small text at 480: `small-text.cjs --below 11 --width 480 --ids lobby` reports 0. Check: 0.
+  168. Lobby first tile top at 480 and 600 recorded with the one-tile-or-two-per-row count (the seam's grid). Check: numbers recorded.
+- Start: queue item 164 (taps at 600).
