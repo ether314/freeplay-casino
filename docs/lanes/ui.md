@@ -42446,3 +42446,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   92. Each tile title fits its tile at 320 by 568 (`scrollWidth` ≤ `clientWidth` on the title elements, or on the tile when no title element). Check: 0 clipped titles.
   93. The section title "The Gaming Floor" fits at 320 by 568 (set 821 item 48 measured its size; this checks clipping). Check: `scrollWidth` ≤ `clientWidth`.
 - Start: queue item 89 (search placeholder fits at 320).
+
+## Set 830 (2026-12-08): queue items 89 to 93 settled
+- Item 89 (search placeholder at 320 by 568): "Search 281 games" needs 139 px of the 222 px available. Passes.
+- Item 90 (filter labels at 320): 0 of 5 clipped. Passes.
+- Item 91 (hero title at 320): 0 clipped. Passes.
+- Item 92 (tile titles at 320): 0 of 281 clipped. Passes.
+- Item 93 (section title at 320): 0 clipped. Passes.
+- Queue (five new, each with its check):
+  94. Each filter label stays on one line at 320 and 390 (the pill's text height is one line-height): a probe counting lines per pill. Check: 1 line each.
+  95. The search box keeps its top inside the viewport after focusing it at 390 by 844 (`scrollIntoView` does not push it out of view). Check: the search top and bottom are inside the viewport after focus.
+  96. Each tile title at 1280 fits on at most two lines (the line count distribution is recorded). Check: no title above two lines.
+  97. The hero title at 1280 fits its box (clipping, as set 830 item 91 did at 320). Check: `scrollWidth` ≤ `clientWidth`.
+  98. The lobby's tile titles keep a readable size at 320 (at least 12 px, the lobby's own floor). Check: the minimum title font size is 12 px or more.
+- Start: queue item 94 (filter labels on one line).
