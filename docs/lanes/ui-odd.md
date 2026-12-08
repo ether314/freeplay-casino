@@ -2511,3 +2511,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
 
 - Next: item 1 of set 913.
+
+## Set 913 (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0: at 1280, 283 routes, 2 sizes (26 px, 30.4 px); 20 routes without a visible title (accepted, set 859).
+- Item 2 PASS: `audit.cjs contrast` exit 0: 564 screens at 390 and 1280 px, clean.
+- Item 3 PASS: `text-widows.cjs --widths 390,1280`: 3099 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 914 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all.txt` in the background, waited on with one exit wait (about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` again after the next merge from another lane. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 914.
