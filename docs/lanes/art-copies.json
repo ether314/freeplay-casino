@@ -1,17 +1,17 @@
 {
-  "copies": 180,
-  "under_bar": 0,
-  "near_bar": 15,
-  "lowest_db": 41.0,
+  "copies": 181,
+  "under_bar": 1,
+  "near_bar": 14,
+  "lowest_db": 40.9,
   "budget_by_density_kb": {
     "3x and up": 4580.1,
     "1x": 606.1,
     "2x": 2909.9,
-    "1.5x": 1360.1
+    "1.5x": 1479.4
   },
   "budget_by_route_kb": {
     "slots": 3369.8,
-    "slotsboost": 3330.9,
+    "slotsboost": 3448.5,
     "gem3d": 214.0,
     "lobby": 2049.3
   },

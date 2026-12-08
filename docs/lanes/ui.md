@@ -43668,3 +43668,74 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   487. Vision: the lobby's search input has a visible placeholder and an accessible name at 1280 (set 868 family). Check: `aria-label` present and placeholder non-empty at 1280.
   488. Vision: the lobby's keyboard mode at 2560 (`audit.cjs keyboard --ids lobby --widths 2560`) after the latest ships. Check: exit 0.
 - Start: queue item 484 (dialog focus wrap at 390).
+
+## Set 917 (queue items 484 to 491; 484 to 489 measured)
+
+- Item 484 (dialog focus wraps inside "Your numbers" at 390): six Tabs from the dialog stay inside it (6 of 6). Passes.
+- Item 485 (dialogs close on Escape and return focus): `tools/ui/focus-return.cjs --width 1280 --height 900`: 303 closed by Escape, 0 not opened, 0 focus misses. Exit 0. Passes.
+- Item 486 (tile press under reduce keeps `transform` none at 390): `none` during press. Passes.
+- Item 487 (search input has an accessible name and a placeholder at 1280): aria-label "Search games", placeholder "Search 283 games (press /)". Passes.
+- Item 488 (`audit.cjs keyboard --ids lobby --widths 2560`): clean, exit 0. Passes.
+- Item 489 (Your numbers Close button tap target at least 44 px at 390): 95 by 46 px. Passes.
+- Queue (refilled; three open items):
+  490. Vision: the `.jump-floor` link at 390 has a tap target at least 44 px tall. Check: bounding box height at least 44 px at 390.
+  491. Vision: the Paytable dialog's Close button at 390 has a tap target at least 44 px tall. Check: bounding box height at least 44 px after opening a Paytable at 390.
+- Start: queue item 490 (jump link tap target at 390).
+
+## Set 918 (queue items 490 to 501; 490 to 501 measured; queue refilled)
+
+- Item 490 (jump link tap target at least 44 px tall at 390): 188 by 46 px. Passes.
+- Item 491 (Paytable Close tap target at least 44 px tall at 390): Slots, 95 by 46 px. Passes. Dice has no Paytable trigger, so it is not checked there.
+- Item 492 (no-match Clear button tap target at least 44 px tall at 390): 138 by 46 px. Passes.
+- Item 493 (filter pills at least 44 px tall at 390): five pills, minimum 44 px. Passes.
+- Item 494 (jump link is one text line at 320): one text line, 46 px. Passes. (A first probe counted lines from the height and was not reliable; the count uses Range client rects.)
+- Item 495 (tile images carry width and height attributes): withdrawn. The tiles have no `img` or canvas; the art is drawn in 283 `.art-slot` elements, all with a size. The check did not apply.
+- Item 496 (every top-bar control has an accessible name at 390): 0 unnamed. Passes.
+- Item 497 (tile title at least 14 px at 390): 17 px. Passes.
+- Item 498 (tile blurb at least 12 px at 390): 14 px. Passes.
+- Item 499 (search field at least 16 px at 390, so iOS does not zoom on focus): 16 px. Passes.
+- Item 500 (top bar stays at the top after scrolling to 1000 px at 390): top 0. Passes.
+- Item 501 (no-match message at least 14 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  502. Vision: the phone-only `.jump-floor` link is hidden at 1024 (display none). Check: computed `display` at 1024 is `none`.
+  503. Vision: the no-match message is announced to screen readers (`role="status"` or `aria-live`) after a search with no results at 390. Check: attribute present on `.no-match` after a search for "zzqqxx".
+  504. Vision: the section head count matches the visible tile count after a search for "dice" at 390. Check: count text equals the number of tiles not hidden.
+- Start: queue item 502 (jump link hidden at 1024).
+
+## Set 919 (queue items 502 to 504 measured; queue refilled)
+
+- Item 502 (jump link hidden at 1024): `display: none`. Passes.
+- Item 503 (no-match message is announced): `aria-live="polite"` on `.no-match`. Passes.
+- Item 504 (section head count matches the visible tiles after a search): withdrawn. The header counts ("All games · 283", "Slots · 20") are category totals by design, not search results. The search for "dice" shows 68 tiles, and nothing on the page states that number. The check compared the wrong figures. The real gap is that a search shows no match count, so it becomes item 505.
+- Queue (open; three items):
+  505. Vision: while a search has text, the section head shows the match count (for example "68 matches") in place of the category total, and the count returns when the search is cleared. Files: js/lobby.js, css/app.css (only if the new text needs a style). Check: after searching "dice" at 390 the head reads "68 matches", and after clearing it reads "All games · 283" again.
+  506. Vision: the search field's clear control (native `type="search"` cancel) is at least 44 px tall at 390 or it is replaced by a visible text button with a 44 px target. Check: measured on the cancel button or the replacement at 390 while text is entered.
+  507. Vision: the tiles' title and blurb are not clipped at 320 (no `text-overflow` ellipsis or hidden overflow on `.tile-blurb`). Check: scrollHeight equals clientHeight on each `.tile-blurb` at 320, or the title shows in full (`scrollWidth` at most `clientWidth`).
+- Start: queue item 505 (search match count in the section head).
+
+## Set 920 (queue items 505 to 510; queue refilled)
+
+- Item 505 (section head shows a match count during a search): withdrawn. The lobby already has a polite count line under the field, "68 games match “dice”" (`#search-count`, js/lobby.js lines 421 to 498, UI-W428-1 and UI-V9ar-1). The item rested on a wrong premise; the count is there.
+- Item 506 (search clear control at least 44 px tall at 390): withdrawn. The clear control is Chromium's native cancel button, drawn inside the 44 px search field. It is not a separate element, so there is no separate target to measure. The designed recovery control is the "Clear search" button on the no-match line (item 492, 138 by 46 px).
+- Item 507 (no tile title or blurb clipped at 320): 283 blurbs and 283 titles, 0 clipped. Passes.
+- Item 508 (Slots filter shows the chip's count of tiles): the chip reads "Slots · 20" and 20 tiles show. Passes.
+- Item 509 (clearing the no-match search returns focus to the field at 390): focus on `input.game-search`. Passes.
+- Item 510 (hovered tile keeps `transform` none under reduced motion at 1280): `none`. Passes.
+- Queue (open; three items):
+  511. Vision: the "Today's pick" pill on a tile fits on one line at 390 (`.tile-pick`). Check: its height is one line (under 24 px) on the tile that carries it at 390.
+  512. Vision: the jump link ("Jump to the games") moves focus to the section head after it scrolls, so a keyboard user is at the games. Files: js/lobby.js. Check: after activating the link at 390, `document.activeElement` is inside `.section-head`, or the link is removed from focus order by design (record which).
+  513. Vision: the "ENTER" cue on a tile (`.tile-play`) stays inside its tile frame at 1280. Check: its bounding box lies within `.tile-frame`'s box.
+- Start: queue item 511 (Today's pick pill on one line at 390).
+
+## Set 921 (queue items 511 to 515; queue refilled)
+
+- Item 511 (the "Today's pick" pill is one line at 390): one pill, 24 px tall, a single line. Passes.
+- Item 512 (focus moves to the games after the jump link): withdrawn. Activating "Jump to the games" leaves focus on the jump button, and the next Tab reaches the search field and then the filters and tiles in order, so a keyboard user is not stranded. Moving focus to the section head would add a focus target on a heading for no gain. Decision recorded; no change.
+- Item 513 (the ENTER cue stays inside its tile at 1280): the cue is in `.tile-info` inside `a.tile` (the first probe looked for `.tile-frame`, which the cue is not inside). Against the whole tile: inside, 92 px of a 326 px tile. Passes.
+- Item 514 (one h1 at 390): one h1, "Welcome to the House". Passes.
+- Item 515 (tile art does not add screen-reader noise): the 283 `.art-slot` elements carry no text, label, role or alt. There is nothing for a screen reader to announce, so the criterion is met. Passes.
+- Queue (open; three items):
+  516. Vision: from the first search input at 1280, Tab reaches the first tile within 20 presses. Check: count the Tab presses until a `.tile` is focused, 20 or fewer.
+  517. Vision: the no-match Clear button is reachable by Tab right after the message at 390. Check: from the search input, Tab reaches `.no-match-clear` within three presses.
+  518. Vision: at 844 by 390 (a phone turned sideways) the lobby has no sideways scroll and the Jump link does not cover a tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exit 0.
+- Start: queue item 516 (Tab reaches the first tile within 20 presses at 1280).
