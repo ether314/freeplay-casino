@@ -142,6 +142,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(base + '#/', { waitUntil: 'load' });
     await page.waitForTimeout(400);
     const after3 = await balance(page);
+    const rec = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).games);
+    check(rec.packrip && rec.packrip.rounds >= 2 && !Object.keys(rec).some((k) => k !== 'packrip' && rec[k].rounds > 0), 'every pack, including the one paid on leaving, is counted under Pack Rip in the stats');
     check(after3 >= mid, `leaving mid-reveal settles the pack (wallet ${mid} to ${after3}, never lower)`);
     await ctx1.close();
 
