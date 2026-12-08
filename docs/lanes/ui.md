@@ -41662,3 +41662,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 4 DECIDED, no change: baccarat's "ROAD" label centre is at 189 px against its row's centre at 195 px, 6 px apart, which is outside the 3 px bar. The cause is the label's trailing letter-spacing, which adds space after the last letter and moves the glyphs left of the box's centre. Rejected: a compensating padding, which would change a label's measured box for a glyph shift of 3 px. The label reads centred. Recorded as measured.
 - Item 5 PASS: Mines' Multiplier and Profit boxes are equal width (175 px each) at 390 px.
 - Set 739 closes. Next: a new section (set 740), queued at the next ship, from the games not yet checked at 390 px with fresh screenshots: slots, keno's bet row, coin flip and the Gem Swap screen.
+
+## Set 740 queue (2026-12-08): slots, keno's bet dock, coin flip and Gem Swap at 390 px
+1. Slots at 390 by 844: the Spin button's bottom is measured; it must be above 844 px and its clearance is recorded (set 724 clearance list). Route: slots.
+2. Keno at 390 by 844: the bottom dock's Play button is 44 px or taller, and the BET amount, ½ and 2× share one centre line within 3 px. Route: keno.
+3. Coin Flip at 390 by 844: the Heads and Tails side pills are equal height and width (within 2 px), and the Flip button is above the fold. Route: coinflip.
+4. Gem Swap (gemswap) at 390 by 844: the Spin button is above the fold and the board's width is at least 280 px. Route: gemswap.
+5. Slots at 320 by 844: no horizontal scroll (scroll width equals 320) on slots and keno. Route: slots, keno.
+- Next: set 740 item 1 (slots' Spin clearance).
