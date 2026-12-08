@@ -41045,3 +41045,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 1280 by 800 with a 100 percent root, the slots Paytable dialog's width is measured (check: the width is recorded and the dialog is no wider than the viewport).
   3. At 390 by 844 with a 100 percent root, the search field's clear button is measured when text is typed (check: its height and width are recorded and compared with 44 px).
 - Next: item 1 of set 697 (ENTER pill height at 390).
+
+
+## Six-hundred-and-ninety-seventh set (2026-12-08): closes set 697; queues set 698 (the section heading size at 390, the hero eyebrow at 320, the Jump button at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 697 results (no css or js change this set): item 1 PASS: the first tile's ENTER pill is 44 px tall and 103 px wide at 390 by 844 with a 100 percent root, at the 44 px bar. Item 2 PASS: the slots Paytable dialog is 640 px wide in a 1280 by 800 viewport. Item 3 PASS, with a correction to the queue: the search field has no clear button of its own; the only one is "Clear search", shown on a no-match result, and it measures 46 px tall and 138 px wide at 390 px. Probes: the scratchpad files set697.cjs and set697c.cjs.
+- Queue for set 698, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby's section heading font size is measured (check: the size is recorded; the size is compared with the title size recorded in set 695).
+  2. At 320 by 568 with a 100 percent root, the lobby hero eyebrow is measured as visible or hidden (check: the display value is recorded).
+  3. At 1280 by 800 with a 100 percent root, the lobby Jump button is measured as displayed or not (check: display is none, since the button is for phone widths, as set 690 recorded).
+- Next: item 1 of set 698 (section heading size at 390).
