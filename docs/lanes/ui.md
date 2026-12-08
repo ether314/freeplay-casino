@@ -45943,3 +45943,25 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1041. Vision: the crash multiplier box keeps its font size inside the graph at 390 × 844 (guard). Check: the multiplier's font size is at most 40 px at 390 × 844 (to be measured).
   1042. Vision: the keno board's cell numbers stay centred in their cells at 390 × 844. Check: each `.kn-cell` text centre is within 3 px of its box centre (to be measured on the first 10 cells).
 - Start: queue item 1040.
+
+## Set 1109 (1040 to 1042 measured; 1041 restated; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1040 (first tile's title inside its tile at 390 × 844): the first tile is below the fold (top 1569 px; the portrait layout keeps the progress card above the games, set 1038), and its title (1774 to 1799 px) is inside the tile's box. Passes as written.
+- Item 1041 restated: the crash multiplier is 54 px at 390 × 844, so "at most 40 px" was an arbitrary number I set and it fails as written. The 54 px is the crash screen's display figure, sized by the design, and it fits the graph at its start value (set 1101). Restated check: the multiplier's text box is inside the graph at 390 × 844 (to be measured in the next set).
+- Item 1042 (keno cell numbers centred in their cells at 390 × 844): offset 0 px on the first 10 cells. Passes.
+- Queue (open; three items):
+  1043. Vision: the crash multiplier's text box is inside the graph at 390 × 844 (restated 1041). Check: the multiplier box lies inside the `.crash-view` box at 390 × 844 (to be measured).
+  1044. Vision: the keno cell numbers are centred in all 80 cells at 1280 × 800 (guard). Check: every `.kn-cell` text offset is within 3 px at 1280 × 800 (to be measured).
+  1045. Vision: the lobby tile titles stay inside their tiles at 1280 × 800 (guard for 949). Check: the first 12 tiles' titles are inside their boxes at 1280 × 800 (measured 0 outside in set 1077; re-measured in the next set).
+- Start: queue item 1043.
+
+## Set 1110 (1043 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1043 (crash multiplier box inside the graph at 390 × 844): the box is 17 to 373 px inside the graph's 16 to 374 px. Passes.
+- Queue (open; three items):
+  1044. Vision: the keno cell numbers are centred in all 80 cells at 1280 × 800 (guard). Check: every `.kn-cell` text offset is within 3 px at 1280 × 800 (to be measured).
+  1045. Vision: the lobby tile titles stay inside their tiles at 1280 × 800 (guard). Check: the first 12 tiles' titles are inside their boxes at 1280 × 800 (to be measured).
+  1046. Vision: the blackjack felt's lettering stays inside the felt at 390 × 844 (read by eye; set 1027 kept the lettering). Check: a screenshot of #/blackjack at 390 × 844 is read; the lettering is inside the felt (to be read).
+- Start: queue item 1044.
