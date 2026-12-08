@@ -43795,3 +43795,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   532. Vision: the Player-favored chip's count matches its visible tiles at 390 (the chip reads "Player-favored · 129"). Check: after clicking the chip, the visible tile count is 129.
   533. Vision: clicking "All games" after another chip restores all 283 tiles at 390, with the chip showing "All games · 283". Check: visible tile count 283 after the click.
 - Start: queue item 531 (Table games count).
+
+## Set 927 (queue items 531 to 533 measured; queue refilled)
+
+- Item 531 (Table games chip count matches its tiles at 390): "Table games · 117", 117 tiles. Passes. The queued figure (116) is stale: the games lane has added games since. The check is chip equals tiles, not a fixed number.
+- Item 532 (Player-favored chip count matches its tiles at 390): "Player-favored · 130", 130 tiles. Passes (queued figure 129, stale in the same way).
+- Item 533 (All games shows every tile after another chip): "All games · 285", 285 tiles. Passes (queued figure 283, stale in the same way).
+- Queue (open; three items):
+  534. Vision: the lobby's tile count in the "All games" chip equals the number of game routes the title check reads (`node tools/ui/title-check.cjs` reports 285 routes), so the chip and the route list agree. Check: the chip count equals the `game routes` figure from title-check.
+  535. Vision: a chip's selected state is announced (`aria-selected` true on exactly one chip) at 390 after each click. Check: exactly one `[role="tab"][aria-selected="true"]` after each of the five chips is clicked.
+  536. Vision: the lobby's arrow keys move between chips when a chip has focus (the roving tabindex pattern). Check: Right arrow from the selected chip moves focus to the next chip.
+- Start: queue item 534 (chip count against the route list).
