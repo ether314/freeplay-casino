@@ -394,7 +394,7 @@ export function mount(root, ctx) {
       const cols = [t.slots[0], t.slots[3], t.slots[4]];
       const rows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), ...cols.map((w) => h('td', { text: pct(w[i]) }))));
       const chase = [3, 4, 5].map((i) => `${RARITIES[i].name} ${oneInText(chanceAtLeastOne(t, i))}`).join(' · ');
-      return h('div', { class: 'pr-odds' },
+      return h('div', { class: 'pr-odds', id: `pr-odds-${t.id}` },
         h('h3', { text: `${t.name} · ${stakeText(t)}` }),
         h('p', { class: 'muted small pr-opened', text: `Opened this visit: ${visit.byTier[t.id] || 0}.` }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Slots 1-3' }), h('th', { text: 'Slot 4' }), h('th', { text: 'Slot 5' }))), h('tbody', {}, rows)),
@@ -409,6 +409,10 @@ export function mount(root, ctx) {
         h('p', { class: 'muted', text: 'A pack holds five cards. A pack pays your stake times the sum of its five cards’ multiples, so a pack of five commons pays back about a quarter of the stake. Cards are shown rarest last.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Rarity' }), h('th', { text: 'Pays' }), h('th', { text: 'Cards' }))), h('tbody', {}, rarityRows)),
         h('p', { class: 'muted small', text: 'Which creature of a rarity you get is random and changes nothing: every card of a rarity pays the same. Each slot below is drawn on its own from these odds. Slot 4 never holds a common; slot 5 never holds a common or an uncommon.' }),
+        h('div', { class: 'pr-jump', role: 'group', 'aria-label': 'Jump to a tier' }, TIERS.map((t) => h('button', { class: 'pr-filter', text: t.name.replace(' Pack', ''), onclick: (e) => {
+          const target = e.currentTarget.closest('.pr-paytable').querySelector(`#pr-odds-${t.id}`);
+          if (target) { target.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }); const hd = target.querySelector('h3'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); } }
+        } }))),
         tierBlocks,
         h('p', { class: 'honest', text: `Long-run return is 102%: on average a pack pays back ₿102 for every ₿100 wagered, in every tier, so the house loses money here over time. There is no pity timer and no hidden boost, each pack is independent. Any single session swings far from that.` }),
         h('p', { class: 'muted small', text: 'The cards are a collection for show. They have no value outside this game and cannot be sold, traded or cashed out.' })),

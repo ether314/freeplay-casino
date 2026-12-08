@@ -122,3 +122,5 @@
 }
 
 .pr-filter.done::after { content: ' ✓'; color: var(--gold); }
+.pr-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pr-odds h3:focus { outline: none; }
