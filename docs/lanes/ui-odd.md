@@ -1467,3 +1467,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 828.
+
+## Set 828 (2026-12-08)
+- Item 1 covered by CSS: the tile lift is inside `@media (hover: hover)` (`css/app.css:226`), so a touch device never gets it. The tap also leaves the lobby for the game, so no lingering lift can be measured. No change.
+- Item 2 PASS: a touch tap on the first tile (`href="#/slots"`) navigates to `#/slots`.
+
+## Queue for set 829 (start item 1 next)
+1. Vision: the lobby's `.tile` focus outline at 390 px (keyboard focus on the first tile) is at least 2 px and visible against the tile gradient. Record the outline style and width.
+2. Vision: a tile's focus outline at 1280 px is not clipped by the grid (the outline's box is within the tile's parent box or the page). Record the result.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 829.
