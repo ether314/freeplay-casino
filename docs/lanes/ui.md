@@ -40681,3 +40681,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision zzzzzzz (new): at 1280 by 800 with a 100 percent root, the first tile's top is recorded after the page is scrolled to the grid with the "Jump to the games" control (check: a number is written here, and it is inside the viewport).
   3. Vision aaaaaaaa (new): at 1280 by 800 with a 100 percent root, no two `a.tile` boxes overlap (check: overlapping pairs 0 over the first 24 tiles, 24 measured).
 - Next: item 1 of set 661 (hero height at 1280).
+
+
+## Six-hundred-and-sixty-first set (2026-12-08): closes set 661; queues set 662 (the desktop Jump control is hidden by design, the grid's first row at 1280, the lobby card heights at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 661 results (no css or js change this set): item 1 PASS: the lobby hero is 276 px tall at 1280 by 800 with a 100 percent root, under 400 px (Vision yyyyyyy). Item 2: the first probe clicked "Jump to the games" and found it not visible (the `.jump-floor` control has display none at 1280, a phone-only control by design, so there is no desktop Jump to test). Measured instead by bringing the `.filters` row to the top: the first tile is at y 248, inside the viewport (Vision zzzzzzz, PASS by the filter route, with the Jump route noted as phone-only). Item 3 PASS: 24 tiles measured, 0 overlapping pairs at 1280 by 800 (Vision aaaaaaaa). Probe: the scratchpad file set661.cjs.
+- Queue for set 662, three items, each measured with the result recorded (start item 1 next):
+  1. Vision bbbbbbbb (new): at 1280 by 800 with a 100 percent root, the lobby's `.featured` link is inside the viewport after page load (check: its top is at or above 800).
+  2. Vision cccccccc (new): at 1280 by 800 with a 100 percent root, the `.jump-floor` control is hidden and the desktop filter row is visible (check: `.jump-floor` display is none, and the `.filters` top is above 800).
+  3. Vision dddddddd (new): at 1280 by 800 with a 100 percent root, the `.topbar` has a single row (check: the count of distinct tops of its direct buttons and pill is 1).
+- Next: item 1 of set 662 (featured link on the first desktop screen).
