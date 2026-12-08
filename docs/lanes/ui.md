@@ -42361,3 +42361,32 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   62. A category click keeps the scroll position near the grid at 390 by 844: scroll to the tiles, click a filter, read scrollY before and after; check: the change is under 400 px, or the decision is recorded.
   63. The lobby's first tile at 390 by 844 after a search with one match: the tile is the first in the grid and the grid's top sits under the search row (no gap above it larger than 24 px). Check: one probe reading the gap.
 - Start: queue item 59 (Escape on a tile).
+
+## Set 824 (2026-12-08): queue items 59 to 63 settled (worker restarted; server restarted on 8765)
+- Usage figures: not visible to this session (weekly and five-hour), as the notes' top line says; the 98% rule therefore does not stop the lane on a guess.
+- Item 59 (Escape on a focused tile): focus returns to the search, text "dice" kept. Passes.
+- Item 60 (Enter on a focused tile at 1280): the hash becomes the tile's href (#/slots). Passes.
+- Item 61 (arrow keys between filters): ArrowRight from "All games" moves focus to "Slots · 20", which becomes the selected filter (roving tabindex, UI-W70-1). Passes.
+- Item 62 (scroll after a category click at 390): with the filter row on screen, the click moves the page 38 px (under 400). The first attempt, which scrolled the page 718 px, was Playwright scrolling the filter into view before clicking, not the app. Passes.
+- Item 63 (gap above the first tile after a search, 390): "blackjack" gives 2 matches; the first tile sits 16 px below the search row (under 24). Passes.
+- Queue (five new, each with its check):
+  64. Arrow keys in the filter row wrap at its ends (ArrowLeft from the first filter lands on the last): a probe at 1280. Check: focus lands on the last filter; if it stops instead, record the choice.
+  65. Filter focus rings at 390 by 844: a focused filter's outline is 2 px or more and not clipped by its row. Check: computed outline on focus.
+  66. A category click while a search is typed keeps the search text (the box value after the click). Check: value unchanged; if cleared, record the decision.
+  67. Clearing a no-match search (Escape or delete) brings all 281 tiles back and removes the "No games match" message. Check: tile count 281 and the message absent.
+  68. The lobby's tile grid at 1024 by 768 keeps three tiles per row with the 44 px filters (set 815 range): tile count per row is 3 on every full row. Check: the probe from set 816 item 21 re-run.
+- Start: queue item 64 (filter arrow wrap).
+
+## Set 825 (2026-12-08): queue items 64 to 68 settled
+- Item 64 (ArrowLeft from the first filter at 1280): wraps to the last filter ("Free play · 18"). Passes.
+- Item 65 (filter focus ring at 390): solid 2 px outline, focus-visible true, inside its row. Passes.
+- Item 66 (category click with "dice" typed, at 390): the text stays "dice" and the grid shows 34 Table games matches. Passes.
+- Item 67 (clear a no-match search at 390): during the search 0 tiles and the message shown; after clearing, 281 tiles and the message hidden (0 visible). The message stays in the page, hidden. Passes. (First count included hidden elements, so it read 1; recounted on visible elements.)
+- Item 68 (tiles per row at 1024 by 768): 3 per row, 94 rows, every row full except the last. Passes (same as set 816 item 21).
+- Queue (five new, each with its check):
+  69. Every lobby tile's art is inside its frame at 1280 (bounding boxes of the frame's art element against the frame): 0 art elements outside the frame.
+  70. Every lobby tile badge's text sits inside its badge at 320 by 568 (text extent against the badge box): 0 overflows.
+  71. No broken images on the lobby at 390 by 844: every `img` has a non-zero naturalWidth (or is not an img). Check: 0 broken.
+  72. The selected category filter carries `aria-selected="true"` (or the roving pattern's selected state) and only one filter is selected: check: exactly one selected, matching the `.filter.on` class.
+  73. The lobby's search input has an accessible name (label, aria-label or placeholder-as-label): a probe reading the input's name. Check: non-empty name.
+- Start: queue item 69 (tile art inside frames).
