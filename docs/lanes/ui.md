@@ -41185,3 +41185,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the slots `.reels-wrap` is measured (check: its width and height are recorded and compared with the 390 px viewport). Route: slots.
   3. At 390 by 844 with a 100 percent root, the keno hit count `.kn-count` is measured (check: its text and font size are recorded). Route: keno.
 - Next: item 1 of set 711 (tile blurb at 390).
+
+
+## Seven-hundred-and-eleventh set (2026-12-08): closes set 711; queues set 712 (the lobby's tile title lines at 390, the slots spin button's width at 390, the keno grid's column count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 711 results (no css or js change this set): item 1 MEASURED: the first tile blurb is 14 px and two lines tall at 390 by 844. Item 2 MEASURED: the slots reel wrap is 285 by 171 px in a 390 px viewport. Item 3 MEASURED: the keno count reads "0 of 10 picked" at 20 px at 390 by 844. Probe: the scratchpad file set711.cjs.
+- Queue for set 712, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's title `.tile-title` line count is measured (check: its line count and font size are recorded).
+  2. At 390 by 844 with a 100 percent root, the slots `.btn-spin` width is measured (check: its width is recorded and compared with the 390 px viewport). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the keno grid's column count is measured from the `.kn-cell` positions (check: the number of distinct left positions in the first row is recorded). Route: keno.
+- Next: item 1 of set 712 (tile title lines at 390).
