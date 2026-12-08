@@ -42432,3 +42432,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   87. The dice route at 640 CSS px (200 percent of 1280) has no sideways scroll. Check: `document.documentElement.scrollWidth - innerWidth` is 0.
   88. After a search, the match count is announced: a live region reports the number of matches (or the limit is recorded). Check: a live region exists with the count text.
 - Start: queue item 84 (no-match announced).
+
+## Set 829 (2026-12-08): queue items 84 to 88 settled
+- Item 84 (no-match announced): the message sits in a `role="polite"` live region. Passes.
+- Item 85 (tile focus ring at 390): solid 3 px outline. Passes.
+- Item 86 (Enter on a tile at 390): hash `#/slots`. Passes.
+- Item 87 (dice at 640 CSS px): 0 sideways. Passes.
+- Item 88 (match count announced): a polite live region reads "68 games match “dice”". The stale "No games match" text in another region is `display: none`, so it is never shown or announced. Passes.
+- Queue (five new, each with its check):
+  89. The search placeholder "Search 281 games" fits its input at 320 by 568 (measured with the input's font and `measureText`, against the input's padding box). Check: text width ≤ box width.
+  90. Each filter label fits its pill at 320 by 568 without clipping (`scrollWidth` ≤ `clientWidth` on each `.filter`). Check: 0 clipped labels.
+  91. The hero title "Welcome to the House" fits its box at 320 by 568 (`scrollWidth` ≤ `clientWidth`). Check: 0 clipped.
+  92. Each tile title fits its tile at 320 by 568 (`scrollWidth` ≤ `clientWidth` on the title elements, or on the tile when no title element). Check: 0 clipped titles.
+  93. The section title "The Gaming Floor" fits at 320 by 568 (set 821 item 48 measured its size; this checks clipping). Check: `scrollWidth` ≤ `clientWidth`.
+- Start: queue item 89 (search placeholder fits at 320).
+
+## Set 830 (2026-12-08): queue items 89 to 93 settled
+- Item 89 (search placeholder at 320 by 568): "Search 281 games" needs 139 px of the 222 px available. Passes.
+- Item 90 (filter labels at 320): 0 of 5 clipped. Passes.
+- Item 91 (hero title at 320): 0 clipped. Passes.
+- Item 92 (tile titles at 320): 0 of 281 clipped. Passes.
+- Item 93 (section title at 320): 0 clipped. Passes.
+- Queue (five new, each with its check):
+  94. Each filter label stays on one line at 320 and 390 (the pill's text height is one line-height): a probe counting lines per pill. Check: 1 line each.
+  95. The search box keeps its top inside the viewport after focusing it at 390 by 844 (`scrollIntoView` does not push it out of view). Check: the search top and bottom are inside the viewport after focus.
+  96. Each tile title at 1280 fits on at most two lines (the line count distribution is recorded). Check: no title above two lines.
+  97. The hero title at 1280 fits its box (clipping, as set 830 item 91 did at 320). Check: `scrollWidth` ≤ `clientWidth`.
+  98. The lobby's tile titles keep a readable size at 320 (at least 12 px, the lobby's own floor). Check: the minimum title font size is 12 px or more.
+- Start: queue item 94 (filter labels on one line).
