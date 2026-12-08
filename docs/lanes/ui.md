@@ -44684,3 +44684,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   761. Vision: the search placeholder is at least 14 px at 320. Check: computed font size of `input.game-search` at 320 is at least 14 px.
   762. Vision: the filter chip text is at least 12 px at 390. Check: computed font size of each `.filter` at 390 is at least 12 px.
 - Start: queue item 760.
+
+## Set 1005 (items 760 to 762 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 760 (tile titles at least 16 px at 1280): the six titles in view are 19 px. Passes.
+- Item 761 (search placeholder/field text at least 14 px at 320): the field's font is 16 px. Passes.
+- Item 762 (filter chip text at least 12 px at 390): every chip is 12 px. Passes, at the limit.
+- Process note: the last five sets (1001 to 1005) confirmed sizes and contrast that already pass. Their checks add little. The next section must change a file a player sees, not measure another size. Candidate with a real visible change: none measured as a fault in the lobby at 320 to 1366 px beyond the features lane's progress card (set 998). Decision: finish this queue, then look at the game screens (not the lobby) for a measured fault, since they are not yet covered by this lane's sets.
+- Queue (open; three items):
+  763. Vision: the game-screen heading is at least 20 px at 390 on the first game route (game screens are not yet measured in this lane's sets). Check: computed font size of the game header title on the first game route at 390 is at least 20 px.
+  764. Vision: the game-screen "back" control is a 44 px tap target at 390 on the first game route. Check: `a.back` (or its game-head equivalent) is at least 44 px tall and wide.
+  765. Vision: the first game route's main action button is inside the 390 × 844 viewport without scrolling. Check: `node tools/ui/fold-check.cjs` reports no game for the first route, or records it as a known limit with its height.
+- Start: queue item 763.
