@@ -45250,3 +45250,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 879 (the "← Lobby" link on the dice screen is on screen at 568 × 320): top 66, bottom 128 (62 px tall, 95 px wide). Passes.
 - Queue (open; three items, all guards): 880 (dice Roll stays a known limit, check that the 568 × 320 record in set 1047 is still measured as 460), 881 (lobby Your numbers top under 24 px at 568 × 320, measured 11), 882 (first tile under 340 at 568 × 320 is a known limit; check the record: its top is 323 and the set 1047 note stands).
 - Start: queue item 880.
+
+## Set 1050 (screenshot review at 568 × 320, the section set 1048 pointed to; dice and slots read at 2×)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Shots (scratchpad `land568/`, 568 × 320 at 2×): dice, slots, roulette, blackjack, crash.
+- Dice (read): the top bar is one row (Lobby, the Dice Roll title, return text on the row below); the bet band is a straight-edged panel that starts mid-felt and runs to the bottom of the screen; its edges meet the rounded frame without a corner. The Roll button is the only gold control on screen and reads well. Decision: keep the band (it is the game's bet panel, and its straight edge is the panel, not a fault); no change. Known limit (set 1047): Roll is at 414 to 460 px in the 320 px window.
+- Slots (read): the Gem Rush plaque overlaps the reel frame's top edge on purpose (the sign hangs over the reels); the Paytable link is visible; the top bar is one row. No change.
+- Roulette, blackjack, crash: screenshots taken; read in the next set (the review is not finished, so this set does not close it).
+- Queue (open; three items):
+  880. Vision: the dice bet band's straight edges are inside the frame at 568 × 320 (no band edge crosses the frame's rounded corner). Check: the `.dice` bet panel's left and right edges are inside the felt frame's inner edge (measured in the next set).
+  881. Vision: the roulette route at 568 × 320 keeps its bet controls on screen with the sticky dock (check to be measured). Check: the roulette bet line's top is at least 40 px above 320 at 568 × 320 (to be measured).
+  882. Vision: the crash route at 568 × 320 keeps its multiplier visible (the graph's top at or above 180 px). Check: `.crash-view` top is less than 180 at 568 × 320 (to be measured).
+- Start: queue item 880.
