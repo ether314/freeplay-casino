@@ -45338,3 +45338,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   898. Vision: the lobby filter chips and the topbar controls are at least 44 px tall at 844 × 390. Check: every `.filter` and `.icon-btn` on the lobby is at least 44 px tall at 844 × 390 (to be measured; the top bar's icon buttons are 36 px by the recorded tablet decision, so this item may be withdrawn with that reason).
   899. Vision: the game screens' Lobby back link is at least 44 px tall at 568 × 320. Check: `.back` on #/dice is at least 44 px tall at 568 × 320 (to be measured; set 1053 showed it 62 px, so this is a guard).
 - Start: queue item 897.
+
+## Set 1058 (897 to 899 measured; 898 withdrawn on a recorded decision; 897 restated for slots)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 897 (bet controls at least 44 px at 568 × 320): blackjack's six buttons in the bet dock are all at least 44 px. Passes for blackjack. The slots check matched no button under `.bet-line button, .bj-panel button`: slots' controls sit in another container, so the slots part is not measured yet. Restated: measure slots' spin and bet controls by their own class in the next set.
+- Item 898 (lobby filter chips and top bar controls at least 44 px at 844 × 390): the filter chips pass (none listed under 44). The top bar's buttons are 36 to 40 px ("Sound on" 40, "⋯" 36, "Your numbers" 36). Withdrawn: the top bar's buttons between 561 and 1100 px wide are 36 px by the lane's recorded tablet decision (the tablet top bar notes: 36 px minimum, WCAG AA at 24 px, and 44 px would push "Your numbers" to a third row). Not reopened here.
+- Item 899 (the back link at least 44 px on dice at 568 × 320): the `.back` link is at least 44 px. Passes.
+- Queue (open; three items):
+  900. Vision: the slots spin and bet controls are at least 44 px tall at 568 × 320. Check: measured by slots' own control classes (to be read from the DOM in the next set), each at least 44 px.
+  901. Vision: the blackjack deal and action buttons keep 44 px at 390 × 844. Check: every button in the blackjack action row is at least 44 px tall at 390 × 844 (to be measured).
+  902. Vision: the lobby's Sound button stays on screen at 844 × 390 (top ≥ 0, bottom ≤ 390). Check: its bottom is at most 390 px (to be measured).
+- Start: queue item 900.
