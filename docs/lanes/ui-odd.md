@@ -1761,3 +1761,19 @@ Plateau note: the odd-route audits are clean across these sets. The open items a
 3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0; the count recorded.
 
 - Next: item 1 of set 853.
+
+## Set 853 (2026-12-08)
+- Item 1 PASS: `landscape-check.cjs --ids progress,arcade` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0 (4 screens).
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on all 284 routes.
+
+Plateau note: the standing audits are clean on current main, and the open items are recorded limits or requests (set 838, set 842, set 850). Five new Vision items are written below, from the lane goal, so the lane keeps a concrete next step.
+
+## Queue for set 854 (start item 1 next)
+1. Vision (focus): Tab to a lobby tile at 1280 and screenshot the keyboard focus ring (scratchpad, read it). Check: the ring is visible on the tile's art and text; the judgement and the path are recorded; one change if the ring is cut off by the tile's overflow.
+2. Vision (hover): hover a lobby tile at 1280 and screenshot the lift (scratchpad). Check: the lift stays inside the grid column and does not cover the tile above; judgement recorded.
+3. Vision (dialog): the Paytable dialog's Close button at 1280 relative to its title (scratchpad screenshot). Check: the Close sits on the title's line or below it, not clipped at the dialog's corner; judgement recorded.
+4. Vision (topbar): the Sound button's active ring at 390 (scratch screenshot of the topbar). Check: the ring is not clipped by the topbar's edge; judgement recorded.
+5. Vision (hero): the hero's dotted frame at 1280 (scratch screenshot of the hero only). Check: the frame's corners do not collide with the MEMBERS' SALON pill; judgement recorded.
+
+- Next: item 1 of set 854.
