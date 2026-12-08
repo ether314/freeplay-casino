@@ -42086,3 +42086,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 4 (the Paytable link, 26 px at 901 to 1100 px): padded to 44 px with negative margins (UI-set-795-1). On Slots at 1024 the link no longer appears among the small targets. Folds at 1024 by 768 (slots, Vault Rush, Vault Rush Boost, dice): 0.
 - Item 3 (the plus and minus buttons at 1024, 26 to 35 px): decided, recorded limit. Widening the plus and minus rule past 900 px pushed Vault Rush SPIN to 774 px (set 788). The remaining slot-family targets at 1024 are the bet step buttons (26 to 27 px) and plus and minus (30 to 35 px) in the desktop zoom band; their size comes from that zoom. Not changed.
 - Next: the remaining Vision items of set 792 are 5 (the lobby first row at 320 by 568, a measurement only). Then write five new items.
+
+## Set 796 done (2026-12-08): Vision item 5 (the lobby first tile at 320 by 568, measured)
+- First tile top 1538 px, tile 334 px tall, visible art 0 px. Matches set 759 and the portrait lobby finding of set 769 (the hero is the first screen in portrait). Recorded measurement; no change.
+- Set 792 closed. Next: five new Vision items from the lane goal, then start the first.
