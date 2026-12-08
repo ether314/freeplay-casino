@@ -494,6 +494,8 @@ export function mount(root, ctx) {
     noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
     countLine.hidden = !query; // UI-W428-1: a zero-result count shows too, above the field, so the player sees the result while typing
+    // UI-S939-1: on zero results the no-match line is the one announcement, so the count line stops being a live region (it stays visible)
+    countLine.setAttribute('aria-live', shown.length ? 'polite' : 'off');
     // UI-V9ar-1: with a category chip on, the count names it too ("in Slots"), like the no-match line
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}` : '';
   }
