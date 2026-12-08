@@ -12118,7 +12118,17 @@ Queue 656 (2026-12-08; written when queue 655 closed):
 2. Vision: the next THIN name in the summary (the first entry of the THIN line, logo-gem-rush-boost-484.webp) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
 3. Vision: the THIN count is re-read after queue 656 and recorded. Check: the count line in these notes.
 
-Start: queue 656 item 2 (item 1 is a sweep that can run in the background).
+Done (2026-12-08, queue 656):
+1. Not done: the crest's 2.75 to 2.8 band sweep (queue 656 item 1) is carried to queue 657 item 3 (it is lower value than the THIN work; the 3.5 readings stand).
+2. Done. logo-gem-rush-boost-484.webp (band: 601 to 760 px wide, 500 px tall or less, 1.795 to 1.995 dppx, css/scene.css 388): second and third readings at 700x480@1.9 = 48.2 dB (402 px box) and 650x460@1.85 = 50.0 dB (364 px box). Report q656-logo484.txt, listed, dated. The first reading (46.2 dB at 736x414@1.9) stands; the row has left THIN; the copy is unchanged; the gate exits 0; 180 copies from 27 reports.
+3. Done. The THIN count went from 21 to 22, not down: machine-draws reports every copy it draws on the views it is given, so the new report added rows (for example crown-224 entered THIN with one reading) while logo-gem-rush-boost-484 left. Recorded: the count is a table fact, not a per-copy trend; compare rows, not totals.
+
+Queue 657 (2026-12-08; written when queue 656 closed):
+1. Vision: the THIN line's new entrant (crown-224.webp, second in the line now) gets its second in-band reading, with its css band named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN line is compared row by row against the last table (not by count) and the net change written here. Check: the list of names that entered and left, in these notes.
+3. Vision: the crest's 2.75 to 2.8 band (453 to 460 px container) sweep, 430 to 470 px at 2.8 dppx, carried from queue 656 item 1. Check: a table of widths and containers in these notes.
+
+Start: queue 657 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
