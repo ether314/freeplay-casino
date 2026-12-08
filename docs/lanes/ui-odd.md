@@ -141,3 +141,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 1536 px: `node tools/ui/audit.cjs --widths 1536 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 711 (lobby hero title at 320 by 568).
+
+## Set 711 (2026-12-08)
+- Item 1 PASS: the lobby `h1` is 2 lines at 320 by 568 with a 120 percent root (scratchpad `set711.cjs`).
+- Item 2 PASS: the `.filters` row is 800 px scroll width in 800 px client width at 1280 by 800 (same probe).
+- Item 3 PASS: `audit --widths 1536 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd711c.txt`).
+
+## Queue for set 712 (three checks not yet run; start item 1 next)
+1. Lobby tile grid at 1536 px has at least four columns in its first row: the count of distinct `left` values among the first row's `a.tile` elements is 4 or more.
+2. Lobby search field at 320 by 568 with a 120 percent root is at least 44 px tall: its `input.game-search` height is 44 or more.
+3. Odd routes at 1920 px: `node tools/ui/audit.cjs --widths 1920 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 712 (lobby tile grid at 1536 px).
