@@ -42672,3 +42672,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   172. The lobby's no-match message at 480 is inside the viewport after scrolling it into view (the set 830 item 91 method). Check: inside the viewport.
   173. The lobby's section title at 480 and 600 fits (no clipping: `scrollWidth` ≤ `clientWidth`). Check: 0 clipped.
 - Start: queue item 169 (keyboard reach at the seam).
+
+## Set 846 (2026-12-08): queue items 169 to 173 settled
+- Item 169 (keyboard reach at 480 and 600): KEYBOARD clean, 2 screens, exit 0. Passes.
+- Item 170 (contrast at 600 by 800, the set 835 method): unselected filter 20.21:1, tile title 16.03:1. Passes.
+- Item 171 (focus rings at 480 by 800): filter solid 2 px, tile solid 3 px. Passes.
+- Item 172 (no-match message in view at 480): inside the viewport after scrolling to it. Passes.
+- Item 173 (section title at 480 and 600): fits, no clipping. Passes.
+- Queue (five new, each with its check):
+  174. Activating a filter with Enter at 1280 selects it (`.filter.on` moves to the pressed filter, and the grid count changes). Check: the selected filter is the pressed one.
+  175. Activating a filter with Space at 390 selects it (the same check). Check: as 174.
+  176. Enter in the lobby search box does not reload the page or change the hash (no form submit). Check: `location.hash` and a page load marker unchanged.
+  177. Home and End keys on the filter row, if handled: record which keys move focus; if none, record "Tab order only (roving arrows are handled, see set 824 item 61)". Check: the recorded behaviour, no code change unless a key is expected and missing.
+  178. The lobby search's clear behaviour with Escape at 480 by 800 (set 829 item 56 at 390) returns all 281 tiles. Check: 281 visible tiles after Escape.
+- Start: queue item 174 (Enter activates a filter).
