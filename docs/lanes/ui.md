@@ -44769,3 +44769,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   782. Vision: the slots "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/slots is at least 44 px tall.
   783. Vision: the slots route's title is at least 20 px at 390. Check: the h1 font size on #/slots at 390 is at least 20 px.
 - Start: queue item 781.
+
+## Set 1012 (items 781 to 783 measured on #/slots; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 781 (SPIN at least 44 px tall on #/slots): 301 × 66 px. Passes.
+- Item 782 ("Your numbers" at least 44 px on #/slots): 358 × 44 px. Passes.
+- Item 783 (slots title at least 20 px at 390): "Gem Rush", 32 px. Passes.
+- Queue (open; three items), on #/slots. The slots route's controls are Paytable, Turbo, Auto spins, −, +, SPIN.
+  784. Vision: the slots "Paytable" control is at least 44 px tall at 390. Check: "Paytable" on #/slots is at least 44 px tall.
+  785. Vision: the slots "Turbo" control is at least 44 px tall at 390. Check: "Turbo" on #/slots is at least 44 px tall.
+  786. Vision: the slots "Auto spins" control is at least 44 px tall at 390. Check: "Auto spins" on #/slots is at least 44 px tall.
+- Start: queue item 784.
