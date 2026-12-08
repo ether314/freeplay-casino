@@ -46432,3 +46432,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1155. Vision: the pickthree screen has no sideways scroll at 320 × 568. Check: scroll width is 320 on #/pickthree at 320 × 568 (to be measured).
   1156. Vision: the lobby has no sideways scroll at 390 × 844 with the tiles' full width. Check: scroll width is 390 on #/ at 390 × 844 (to be measured).
 - Start: queue item 1154.
+
+## Set 1150 (1154 to 1156 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1154 (sicbo no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1155 (pickthree no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1156 (lobby no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Queue (open; three items):
+  1157. Vision: the sicbo screen's bet buttons are at least 44 px tall at 320 × 568. Check: every visible `.bj-panel` button on #/sicbo is at least 44 px tall at 320 × 568 (to be measured).
+  1158. Vision: the pickthree bet buttons are at least 44 px tall at 320 × 568. Check: every visible `.bj-panel` button on #/pickthree is at least 44 px tall at 320 × 568 (to be measured).
+  1159. Vision: the blackjack bet buttons are at least 44 px tall at 320 × 568. Check: every visible `.bj-panel` button on #/blackjack is at least 44 px tall at 320 × 568 (to be measured).
+- Start: queue item 1157.
