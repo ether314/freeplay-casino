@@ -43452,3 +43452,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   422. Vision: the search placeholder text colour has at least 4.5:1 at 320 (by hand). Check: recorded value (same as set 891 family).
   423. Vision: the lobby's section head title has an underline accent that does not overlap the filter row at 390. Check: `.section-title::after` box bottom above the filter row top at 390.
 - Start: queue item 419 (tile title size at 390).
+
+## Set 900 (Vision items 419 to 423)
+
+- Item 419 (tile title size at 390): 17 px. Passes.
+- Item 420 (hero paragraph size at 390): 20 px. Passes.
+- Item 421 (Jump button hidden at 600 and 900): `display: none` at both. Passes.
+- Item 422 (placeholder contrast at 320, by hand): #d9cfbf on the card, about 11:1 (as set 872). Passes.
+- Item 423 (section title clear of the filter row at 390): the title box ends at 1282 px, the filter row starts at 1298 px. Passes (the underline is inside the title box).
+- Queue (five new; item 424 is the first):
+  424. Vision: the lobby's hero card border is visible at 390 (gold frame). Check: computed border colour and width.
+  425. Vision: the lobby's progress card has a readable title at 320 (`YOUR PROGRESS` at least 11 px). Check: computed font-size at 320.
+  426. Vision: the lobby's filter row has no focus trap (Tab moves out of the row). Check: Tab from the last filter goes to the tile grid or next control at 390.
+  427. Vision: the lobby's search input has a maximum length or none, with no layout break on a long query at 390 (a 200-character query keeps the layout). Check: sideways scroll 0 after typing a 200-character query at 390.
+  428. Vision: the lobby's tile grid has no sideways scroll at 320 with a 200-character search query. Check: sideways scroll 0.
+- Start: queue item 424 (hero card border at 390).
