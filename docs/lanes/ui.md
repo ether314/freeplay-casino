@@ -46033,3 +46033,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1059. Vision: the roulette bet chips are at least 44 px at 390 × 844. Check: each `.chip` on #/roulette is at least 44 × 44 px at 390 × 844 (to be measured).
   1060. Vision: the dice screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/dice at 320 × 568 (to be measured).
 - Start: queue item 1058.
+
+## Set 1117 (1058 to 1060 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1058 (top bar icon buttons at least 44 px tall at 390 × 844): all three visible buttons are 44 px. Passes.
+- Item 1059 (roulette bet chips at least 44 px at 390 × 844): each chip is 60 × 60 px. Passes.
+- Item 1060 (dice has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Queue (open; three items):
+  1061. Vision: the lobby's game tiles are at least 44 px tall at 390 × 844. Check: every lobby tile link is at least 44 px tall at 390 × 844 (to be measured).
+  1062. Vision: the keno number cells are at least 44 px at 390 × 844. Check: each `.kn-cell` is at least 44 × 44 px at 390 × 844 (to be measured; a shortfall is a fix, not a known limit).
+  1063. Vision: the blackjack Deal button is at least 44 px tall at 390 × 844. Check: the Deal button's box height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1061.
