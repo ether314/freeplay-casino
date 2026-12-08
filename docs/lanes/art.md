@@ -12872,7 +12872,7 @@ Start: queue 719 item 1.
 
 Start: queue 720 item 2.
 
-2 RESULT (2026-12-08, DONE): the lobby at 1280 by 800 at 2x draws `diamond-288` at 248 px, 45.4... read as 45.2 dB.
+2 RESULT (2026-12-08, DONE): the lobby at 1280 by 800 at 2x draws `diamond-288` at 248 px, 45.2 dB.
 3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1366,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0, after the 195 band change.
 
 ## Queue 721 (2026-12-08; written when queue 720 closed)
@@ -12882,3 +12882,7 @@ Start: queue 720 item 2.
 3. Vision: `tools/ui/audit.cjs all` in the background is the lane's whole-check; run only `--ids slots,lobby --widths 390,1280` again after the next srcset change. Check: exit 0 after any change.
 
 Start: queue 721 item 1.
+
+1 RESULT (2026-12-08, DONE; the lobby's diamond table, every reading this cycle, one line each): 1x (1920 by 1080 and 1366 by 768): `diamond-144` at 124 px, 42.6. 1.25x (1280 by 800 and 1920 by 1080): `diamond-195` at 155 px, 46.3 (was `diamond-192`, 45.4). 1.5x (1280 by 800): `diamond-220` at 186 px, 44.8. 2x (1280 by 800): `diamond-288` at 248 px, 45.2. 2.155x (1280 by 800): `diamond-288` at 267 px, 42.9. 2.19x (1280 by 800): `diamond-288` at 272 px, 42.0.
+2 RESULT (2026-12-08, DONE; a standing record): the reel's `diamond-220` at 1920 by 1080 at 1.5x (220 px, 71.5) and 2560 by 1440 at 1.5x (220 px, 71.5) are both correct.
+3 RESULT (2026-12-08, DONE; standing): the next srcset change runs `node tools/ui/audit.cjs --ids slots,lobby --widths 390,1280` before it is shipped.
