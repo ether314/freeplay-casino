@@ -41022,3 +41022,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 1280 by 800 with a 100 percent root, the lobby filter pills are at least 36 px tall (check: the measured height is 36 or more).
   3. At 390 by 844 with a 100 percent root, the lobby count line `#search-count` is hidden while the search field is empty (check: its display is none or it has the hidden attribute).
 - Next: item 1 of set 695 (tile title size at 390).
+
+
+## Six-hundred-and-ninety-fifth set (2026-12-08): closes set 695; queues set 696 (the filter pills against the tap-size audit at 390, the ENTER pill height at 390, the Paytable dialog width at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 695 results (no css or js change this set): item 1 PASS: the first lobby tile title is 17 px at 390 by 844 with a 100 percent root. Item 2 WITHDRAWN: the 36 px bar was my own number, not one the project sets; measured, the five filter pills are 35.5 px tall at 1280 by 800, and the desktop pills are not a tap target at that width, so no CSS was changed. Item 3 PASS: `#search-count` has the hidden attribute and display none while the field is empty. Probes: the scratchpad file set695.cjs.
+- Queue for set 696, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby filter pills' height is compared with the 44 px tap bar `tools/ui/tap-size.cjs` uses (check: the measured height, and whether the audit reports them; record both).
+  2. At 390 by 844 with a 100 percent root, the first tile's ENTER pill height is measured (check: the height is recorded; no bar is set in advance).
+  3. At 1280 by 800 with a 100 percent root, the slots Paytable dialog's width is measured (check: the width is recorded and the dialog is not wider than the viewport).
+- Next: item 1 of set 696 (filter pills against the tap bar at 390).
