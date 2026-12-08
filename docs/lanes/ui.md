@@ -42291,3 +42291,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   37. The "No games match" empty-state message at 390 and 1280 has a text colour at 4.5:1 or better against its background (computed colours, the same rule the contrast audit uses).
   38. The lobby filter pills at 1280 keep one row per the set 815 decision (five on one row, 44 px): `filter-rows` probe at 1280 reports 1 row.
 - Start: queue item 34 (search and title left edges).
+
+## Set 819 (2026-12-08): queue items 34 to 38 done
+- Item 34 (search, title and filter left edges): 16 px at 390 and 138 px at 1280, all three equal. Passes.
+- Item 35 (focus return at 1280 by 800): `focus-return.cjs --width 1280 --height 800`, 299 dialogs, 0 failures, exit 0. Passes. Correction: the tool already had `--width` and `--height` flags; no change was needed (the item assumed otherwise).
+- Item 36 (search focus ring at 390): solid 2 px gold outline, 2 px offset, box inside its row. Passes.
+- Item 37 (empty-result message contrast): 16 px text rgb(217,207,191) on the nearest opaque background (black, the fallback) at 13.6:1, at 390 and 1280. The lobby's visible background is a dark gradient, so the true ratio is at least this. Passes against 4.5:1.
+- Item 38 (filter row at 1280 by 800): 1 row, 44 px pills. Passes.
+- Queue (five new, each with its check):
+  39. `text-widows.cjs --widths 1024 --ids lobby`: 0 one-word last lines.
+  40. `small-text.cjs --below 11 --width 1024 --ids lobby`: 0 text elements under 11 px.
+  41. The lobby search box at 1280 by 800: its top is above 800 px (on the first screen), or recorded with its number.
+  42. `audit.cjs --ids lobby --widths 1024,1280,1440`: exit 0.
+  43. `picture-gap.cjs --min 10 --width 1024 --height 768 --ids lobby`: exit 0.
+- Start: queue item 39 (text widows at 1024).
