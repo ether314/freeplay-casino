@@ -8,12 +8,14 @@ Usage (from the repo root):
     ROUTE   the route to measure on, e.g. lobby or slots
     VIEW    the view, e.g. 360x800@4, or a comma list (390x844@4,430x932@4): each candidate is measured at each view
     --size  the copy's pixel size if it is not the master's (default: the master's)
+    --pooled  cut the candidates from the pooled truth of the master (stage-gem.png), as machine-draws measures that copy
 
 For each candidate (lossless, q98, q95, all written from the master at the chosen size) it swaps the copy in, measures it with
 tools/playtest/machine-draws.cjs at the view, prints the reading and the size, and puts the original back, even when a run fails.
 A candidate reading under 41 dB is reported as under the bar. Lossy copies with alpha read low (the logo and the tile measured 34.8 to 35.7 dB),
 so measure before adopting. This script changes the copy only for the duration of the test.
 """
+import importlib.util
 import os
 import re
 import shutil
@@ -57,6 +59,13 @@ def main():
         w, h = args[args.index("--size") + 1].split("x")
         size = (int(w), int(h))
     src = Image.open(os.path.join(MACHINE, master)).convert("RGBA")
+    if "--pooled" in args:
+        # queue 598 item 1: the 1x stage backdrop is measured against its pooled truth (machine-draws.cjs, queue 401 item 2), so the
+        # candidates must be cut from that truth too; a plain PNG cut has no caustic pools and reads low for that reason alone.
+        spec = importlib.util.spec_from_file_location("gp", os.path.join(ROOT, "tools", "assets", "stage-gem-1x-pooled.py"))
+        gp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gp)
+        src = gp.truth(os.path.join(MACHINE, master), True).convert("RGBA")
     size = size or src.size
     copy_path = os.path.join(MACHINE, name)
     backup = tempfile.mkdtemp(prefix="alt-copy-")
