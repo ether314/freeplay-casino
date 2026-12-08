@@ -45363,3 +45363,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   902. Vision: the lobby's Sound button stays on screen at 844 × 390. Check: its bottom is at most 390 px (to be measured; "Sound on" measured 40 px tall at 844 × 390 in set 1058).
   903. Vision: the slots bet stepper keeps 44 px at 390 × 844 (portrait). Check: `.step` is at least 44 px tall on #/slots at 390 × 844 (to be measured; the phone rule at max-width 560 sets 44).
 - Start: queue item 901.
+
+## Set 1060 (901 to 903 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 901 (blackjack buttons at least 44 px at 390 × 844): none under 44 (the action row included). Passes.
+- Item 902 (lobby Sound button on screen at 844 × 390): top 4, bottom 44, 40 px tall. Passes.
+- Item 903 (slots steppers at least 44 px at 390 × 844): both 44 px. Passes.
+- Queue (open; three items, guards on the fixes made in this stretch):
+  904. Vision: the slots steppers stay 44 px on a phone held sideways. Check: `.step` on #/slots at 568 × 320 is at least 44 px tall (set 1059 measured 44).
+  905. Vision: the dice chips stay 44 px at 390 × 844. Check: every `.chip` on #/dice at 390 × 844 is at least 44 px tall (to be measured).
+  906. Vision: the lobby's first tile stays reachable by scroll at 844 × 390. Check: `a.tile` top at 844 × 390 is at most 640 px (measured 314).
+- Start: queue item 904.
