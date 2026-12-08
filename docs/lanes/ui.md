@@ -41165,3 +41165,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the slots spin button `.btn-spin` label is measured (check: its size and height are recorded). Route: slots.
   3. At 320 by 568 with a 100 percent root, the keno numbers button `.kn-cell` is measured (check: its font size is recorded). Route: keno.
 - Next: item 1 of set 709 (jump chip name at 320, seeded).
+
+
+## Seven-hundred-and-ninth set (2026-12-08): closes set 709; queues set 710 (the lobby tile play label at 390, the slots reel frame's label at 1280, the blackjack hand total at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 709 results (no css or js change this set): item 1 MEASURED: the jump chip name is "Dice Roll" at 15 px at 320 by 568 with `freeplay.recent` seeded. Item 2 MEASURED: the slots SPIN button label is 28 px, and the button is 66 px tall, at 390 by 844. Item 3 MEASURED: a keno cell's number is 14 px at 320 by 568. Probe: the scratchpad file set709.cjs.
+- Queue for set 710, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's ENTER label `.tile-play` is measured (check: its font size is recorded).
+  2. At 1280 by 800 with a 100 percent root, the slots reel frame's label is measured if present (check: the text and size are recorded, or the absence is recorded). Route: slots.
+  3. At 320 by 568 with a 100 percent root, the blackjack hand total `.hand-label` text is measured (check: its size and text are recorded). Route: blackjack.
+- Next: item 1 of set 710 (ENTER label at 390).
