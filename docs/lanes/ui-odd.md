@@ -5,6 +5,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 
 ## Blocked
 
+- Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
+
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
 ## Decision (2026-12-07, recorded by this session)
@@ -1366,3 +1368,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. A change, if chosen, ships with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` and the odd-route audit at 1280 (`audit.cjs centre --ids <odd routes>`, exit 0).
 
 - Next: item 1 of set 819.
+
+## Set 819 (2026-12-08)
+- Item 1 DONE: the stack is measured (above, under Blocked). Hero 83 to 364; progress card 390 to 705; filters 784 to 819; search 829 to 875; tiles from 891; first row bottom 1216 at 1280 by 900.
+- Item 2 DECIDED: the three options (progress beside the hero, collapsed progress, bars above the hero) are each measured against the 316 px they need. None alone reaches 900 px: collapsing saves about 265 px, and the other two change the layout the features lane owns. The stack stays. Recorded under Blocked with the owner.
+
+## Queue for set 820 (start item 1 next)
+1. Vision: on the lobby at 1280 by 900 the progress card's height is at most 200 px (from its box, `.pg-card`). Measure it: it is 315 px now. Record the height. No change; this is the features lane's number, recorded here for their decision.
+2. Vision: the gap between the hero and the progress card at 1280 px is the same as the gap between the progress card and the filters (within 8 px). Record both gaps.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 820.
