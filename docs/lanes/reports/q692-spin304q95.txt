@@ -1,0 +1,21 @@
+== slots at 1440x960 at 1.5x: 32 machine pictures drawn, 31 copies
+   stage-gem.webp at 2070x1293 px (slots 1440x960@1.5, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 2065x1291 px (slots 1440x960@1.5, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-512.webp at 370x92 px (slots 1440x960@1.5, contain, ref logo-gem-rush.png): 52.4 dB
+   reel-glass.webp at 1098x659 px (slots 1440x960@1.5, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-1024.webp at 1098x1098 px (slots 1440x960@1.5, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   lightbar.webp at 1098x14 px (slots 1440x960@1.5, 100% 100%, ref lightbar.png): 51.6 dB
+   glow-ring-192.webp at 268x100 px (slots 1440x960@1.5, 100% 100%, ref glow-ring.png): 52.3 dB
+   coin-stack-3-48.webp at 45x45 px (slots 1440x960@1.5, contain, ref coin-stack-3.webp): 46.1 dB
+   spin-gem-304-q95.webp at 207x111 px (slots 1440x960@1.5, 100% 100%, ref spin-gem.png): 41.4 dB
+   spin-sheen-96.webp at 87x178 px (slots 1440x960@1.5, 100% 100%, blur 3.0 px, ref spin-sheen.png): 54.7 dB
+   ruby-224.webp at 220x220 px (slots 1440x960@1.5, img, ref ruby.png): 42.8 dB [sel: img < div.strip]
+   crown-220.webp at 220x220 px (slots 1440x960@1.5, img, ref crown.png): 68.3 dB [sel: img < div.strip]
+   topaz-224.webp at 220x220 px (slots 1440x960@1.5, img, ref topaz.png): 70.8 dB [sel: img < div.strip]
+   seven-gem-288.webp at 220x220 px (slots 1440x960@1.5, img, ref seven-gem.webp): 45.2 dB [sel: img < div.strip]
+   diamond-220.webp at 220x220 px (slots 1440x960@1.5, img, ref diamond.png): 71.5 dB [sel: img < div.strip]
+   amethyst-224.webp at 220x220 px (slots 1440x960@1.5, img, ref amethyst.png): 70.6 dB [sel: img < div.strip]
+   emerald-224.webp at 220x220 px (slots 1440x960@1.5, img, ref emerald.png): 71.0 dB [sel: img < div.strip]
+   bars-224.webp at 220x220 px (slots 1440x960@1.5, img, ref bars.png): 45.1 dB [sel: img < div.strip]
+RESULT: every measured machine copy at its drawn box at or above 39 dB (18 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.3 over 18 readings

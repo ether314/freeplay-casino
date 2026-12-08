@@ -12557,3 +12557,14 @@ Queue 691 item 2 (spin-gem-boost-560) is next.
 Start: queue 692 item 1.
 
 1 RESULT (2026-12-08, PARKED under Blocked after two single-file sizes per copy; no copy changed). The 160 family as in the Blocked line above. The files stay as they are (amethyst-160 and emerald-160 at 1280 by 800 are NEAR and fine at 1440 by 900; crown-160 is NEAR at 1440 by 900).
+
+2 RESULT (2026-12-08, NO CHANGE, byte finding; queue 692 item 2): `spin-gem-boost-560.webp` at 346 by 185 (844 by 390 at 2.5x): lossless 70.4 dB at 60,714 bytes (+27,866 over the current 32,848); q95 38.6 dB at 16,904 (UNDER). The copy stays (NEAR, 41.9).
+3 RESULT (2026-12-08, NO CHANGE, byte finding; queue 692 item 3): `spin-gem-304-q95.webp` at 207 by 111 (slots 1440 by 960 at 1.5x): reads 41.4 dB as drawn (`q692-spin304q95.txt`, listed). Lossless 207 by 111: 65.9 dB at 22,314 bytes (+9,214 over). The copy stays (NEAR). The table: 201 copies from 63 reports, gate exits 0, 16 NEAR and 5 UNDER.
+
+## Queue 693 (2026-12-08; written when queue 692 closed)
+
+1. Vision: the five UNDER copies, one line each in these notes (copy, lowest reading and box, its state: adopted, parked with its Blocked line, or byte-blocked), read from the table's UNDER line. No measurement. Check: five lines.
+2. Vision: `spin-gem-boost-904.webp` (NEAR 41.9 at 1202 by 264, slotsboost 390 by 844 at 4x): the lossless cut at its box from `spin-gem-boost-960.png`, then the bytes against the budget. Check: a verdict line.
+3. Vision: the lobby's density split (the single-file block behind diamond-288, the 160 family and diamond-192): read `js/lobby.js` near line 55 and the centre rule in `css/scene.css`, and write one decision line: a per-density copy is possible with one more `srcset` candidate, or it is not, with the reason. Check: the decision line in these notes.
+
+Start: queue 693 item 1.
