@@ -871,3 +871,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 774.
+
+## Set 774 (2026-12-08)
+- Item 1 PASS: none of the first six tile names repeats its blurb (0 repeats).
+- Item 2 PASS: the lobby has one `main` landmark.
+
+## Queue for set 775 (start item 1 next)
+1. Vision: a game screen (`#/slots`) has one `main` landmark and a `h1` naming the game. Record both counts.
+2. Vision: the game screen's primary action (`.btn-spin`) has an accessible name that says SPIN (not an icon only). Record its name.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 775.
