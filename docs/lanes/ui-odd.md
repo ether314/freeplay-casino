@@ -106,3 +106,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Dialog paragraphs have no one-word last line: `node tools/ui/dialog-widows.cjs` exits 0.
 
 - Next: item 1 of set 708 (title check).
+
+## Set 708 (2026-12-08)
+- Item 1 PASS: `node tools/ui/title-check.cjs` printed `lobby title "Freeplay"; game routes 280; titles naming the game 280; mismatches 0`, exit 0.
+- Item 2 PASS: `node tools/ui/focus-return.cjs` printed `dialogs opened and closed by Escape 297; not opened 0; focus not returned to the opener 0`, exit 0.
+- Item 3 PASS: `node tools/ui/dialog-widows.cjs` printed `dialogs measured 297 (routes 283); paragraphs 608; one-word last lines 0`, exit 0.
+
+## Queue for set 709 (a measurement and one real fix; start item 1 next)
+1. Measure the small text: `node tools/ui/small-text.cjs --below 11` (a measurement, exits 0). Record the classes and sizes it names, with the count.
+2. Fix the top offender if its file is UI-owned (`css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js`, `index.html`). Check: the same `small-text` run shows a lower count, and `node tools/ui/audit.cjs --widths 320,390 --ids <the routes it names>` exits 0. If the offender is in another lane's file, record it under Blocked in `docs/lanes/ui-odd.md` with its owner, and take item 3.
+3. Measure the fold: `node tools/ui/fold-check.cjs` (a measurement). Record the games whose main action sits below the fold at 390 by 844.
+
+- Next: item 1 of set 709 (small-text measurement).
