@@ -40811,3 +40811,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision mmmmmmmmm (new): at 390 by 844 with a 100 percent root, the lobby shows 1 tile per row (check: the distinct `left` values of the first six tiles are one).
   3. Vision nnnnnnnnn (new): at 390 by 844 with a 100 percent root, a search for "zzzzz" leaves 0 tiles and the no-match line visible (check: tiles 0, no-match not hidden).
 - Next: item 1 of set 674 (third desktop tile's ENTER order).
+
+
+## Six-hundred-and-seventy-fourth set (2026-12-08): closes set 674; queues set 675 (the lobby's filter row at 320 with a 120 percent root, the no-match line's text at 1280, the first game route's title at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 674 results (no css or js change this set): item 1 PASS: on the third desktop tile at 1280 by 800 the ENTER pill's left (x 1036) is past the title's right (x 1026) (Vision lllllllll). Item 2 PASS: the first six tiles at 390 by 844 share one left edge (x 16), one tile per row (Vision mmmmmmmmm). Item 3 PASS: a search for "zzzzz" at 390 by 844 leaves 0 tiles with the no-match line visible (Vision nnnnnnnnn). Probe: the scratchpad file set674.cjs.
+- Queue for set 675, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ooooooooo (new): at 320 by 568 with a 120 percent root, the `.filters` block's pills are each inside the block's box (check: all five inside, measured).
+  2. Vision ppppppppp (new): at 1280 by 800 with a 100 percent root, the no-match line's text reads "No games match" after a search for "zzzzz" (check: the text starts with "No games match").
+  3. Vision qqqqqqqqq (new): at 390 by 844 with a 100 percent root, the dice route's `h1` reads "Dice Roll" (check: the text equals the dice tile title, measured).
+- Next: item 1 of set 675 (filter pills inside their block at 320).
