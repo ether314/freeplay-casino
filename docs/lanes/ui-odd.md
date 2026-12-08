@@ -1146,3 +1146,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 799.
+
+## Set 799 (2026-12-08)
+- Item 1 PASS: at 390 px none of the progress panel's paragraphs ends its last line on a single word (counted per word from each text node's ranges, 0 found). A first heuristic that counted rectangles reported 2; it counted line boxes, not words, and is discarded.
+- Item 2 PASS: the progress panel's `.pg-open` button is 70 px tall at 390 px (limit 44).
+
+## Queue for set 800 (start item 1 next)
+1. Vision: the progress panel's chest line (`.pg-chest-card`) at 390 px is not clipped (scrollWidth at most clientWidth). Record both.
+2. Vision: the progress panel's level heading (`.pg-level`) at 320 px does not wrap to more than 2 lines. Record the line count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 800.
