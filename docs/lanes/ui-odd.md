@@ -783,3 +783,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 766.
+
+## Set 766 (2026-12-08)
+- Item 1 PASS: at 1024 px the hero card's right edge is 668 px and the claim panel's left edge is 686 px (18 px gap, no overlap).
+- Item 2 PASS: at 1024 px the claim text's bottom is 234 px, inside the panel whose bottom is 364 px.
+
+## Queue for set 767 (start item 1 next)
+1. Vision: the lobby at 1024 px has the same tile column count as the recorded design (3 columns at 1280 px, measured in set 765). Record the count at 1024 px and whether any single tile sits alone on the last row (the total count is 280 in All games, so a remainder of 1 is expected: record it).
+2. Vision: the lobby's hero at 768 px keeps the claim panel below the card (no side-by-side overlap). Record both bottoms and tops.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 767.
