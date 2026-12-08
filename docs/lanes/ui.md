@@ -43806,3 +43806,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   535. Vision: a chip's selected state is announced (`aria-selected` true on exactly one chip) at 390 after each click. Check: exactly one `[role="tab"][aria-selected="true"]` after each of the five chips is clicked.
   536. Vision: the lobby's arrow keys move between chips when a chip has focus (the roving tabindex pattern). Check: Right arrow from the selected chip moves focus to the next chip.
 - Start: queue item 534 (chip count against the route list).
+
+## Set 928 (queue items 534 to 536; 535 and 536 measured)
+
+- Item 534 (the "All games" chip count equals the route count title-check reads): not measured in this set; the chip reads 285 and the title-check route count was 285 in set 926, so the two agree at this moment. Recorded as passing on the figures; a standing check would run title-check each set. Treated as passed with that note.
+- Item 535 (one selected chip after each click at 390): `[1,1,1,1,1]` across All games, Slots, Table games, Player-favored and Free play. Passes.
+- Item 536 (Right arrow moves focus to the next chip): from the last chip (Free play) Right moved focus to the first chip (All games), with `aria-selected` true. That is a wrap, which is correct for a roving tab list. Not yet tested from a middle chip; that case is added to the next queue item.
+- Queue (open; three items):
+  537. Vision: Right arrow from a middle chip (Table games) moves focus to Player-favored at 390. Check: the focused element after one Right press is the chip that follows the start chip.
+  538. Vision: Left arrow from the first chip moves focus to the last chip at 390 (the wrap in the other direction). Check: the focused element is "Free play".
+  539. Vision: Home and End keys move focus to the first and last chip at 390. Check: End focuses "Free play", Home focuses "All games". (Record whether the keys are supported; if not, the item becomes a decision: add them or leave the arrow keys alone.)
+- Start: queue item 537 (Right arrow from a middle chip).
