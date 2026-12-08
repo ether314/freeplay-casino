@@ -1,0 +1,34 @@
+== lobby at 1280x800 at 2x: 24 machine pictures drawn, 24 copies
+== lobby at 1440x900 at 2.5x: 24 machine pictures drawn, 24 copies
+   reel-velvet.webp at 631x631 px (lobby 1280x800@2, cover, tiled, ref reel-velvet.png): 42.8 dB
+   crest-gem-240.webp at 151x151 px (lobby 1280x800@2, contain, ref crest-gem.png): 42.9 dB
+   blackjack-card-256.webp at 271x323 px (lobby 1280x800@2, 100% 100%, ref blackjack-card.png): 42.7 dB
+   blackjack-card-256.webp at 267x320 px (lobby 1280x800@2, 100% 100%, ref blackjack-card.png): 45.2 dB
+   roulette-wheel-384.webp at 360x360 px (lobby 1280x800@2, contain, ref roulette-wheel.png): 48.2 dB
+   crest-gem-boost-240.webp at 151x151 px (lobby 1280x800@2, contain, ref crest-gem-boost.png): 43.1 dB
+   tile-gem-rush-384.webp at 308x308 px (lobby 1280x800@2, img, ref tile-gem-rush.png): 48.3 dB
+   crown-256.webp at 184x184 px (lobby 1280x800@2, img, ref crown.png): 49.8 dB
+   diamond-288.webp at 248x248 px (lobby 1280x800@2, img, ref diamond.png): 45.2 dB
+   seven-256.webp at 184x184 px (lobby 1280x800@2, img, ref seven.png): 53.5 dB
+   coin-288.webp at 184x184 px (lobby 1280x800@2, img, ref coin.png): 52.0 dB
+   crown-256.webp at 232x232 px (lobby 1280x800@2, img, ref crown.png): 43.9 dB
+   emerald-288.webp at 184x184 px (lobby 1280x800@2, img, ref emerald.png): 51.5 dB
+   star-288.webp at 248x248 px (lobby 1280x800@2, img, ref star.png): 50.5 dB
+   topaz-288.webp at 184x184 px (lobby 1280x800@2, img, ref topaz.png): 51.6 dB
+   reel-velvet-1024.webp at 788x788 px (lobby 1440x900@2.5, cover, tiled, ref reel-velvet-1024.png): 44.6 dB
+   crest-gem-288.webp at 189x189 px (lobby 1440x900@2.5, contain, ref crest-gem.png): 46.5 dB
+   blackjack-card.webp at 339x404 px (lobby 1440x900@2.5, 100% 100%, ref blackjack-card.png): 47.3 dB
+   blackjack-card.webp at 333x400 px (lobby 1440x900@2.5, 100% 100%, ref blackjack-card.png): 47.2 dB
+   roulette-wheel-384.webp at 450x450 px (lobby 1440x900@2.5, contain, ref roulette-wheel.png): 43.1 dB
+   crest-gem-boost-288.webp at 189x189 px (lobby 1440x900@2.5, contain, ref crest-gem-boost.png): 43.4 dB
+   tile-gem-rush-462.webp at 385x385 px (lobby 1440x900@2.5, img, ref tile-gem-rush.png): 48.6 dB
+   crown.webp at 230x230 px (lobby 1440x900@2.5, img, ref crown.png): 60.7 dB
+   diamond.webp at 310x310 px (lobby 1440x900@2.5, img, ref diamond.png): 60.6 dB
+   seven-288.webp at 230x230 px (lobby 1440x900@2.5, img, ref seven.png): 51.6 dB
+   coin-288.webp at 230x230 px (lobby 1440x900@2.5, img, ref coin.png): 49.7 dB
+   crown.webp at 290x290 px (lobby 1440x900@2.5, img, ref crown.png): 60.4 dB
+   emerald-288.webp at 230x230 px (lobby 1440x900@2.5, img, ref emerald.png): 48.1 dB
+   star.webp at 310x310 px (lobby 1440x900@2.5, img, ref star.png): 61.8 dB
+   topaz-288.webp at 230x230 px (lobby 1440x900@2.5, img, ref topaz.png): 48.4 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (30 pairs; 0 masters with no PNG skipped)
+MIN_DB 42.7 over 30 readings

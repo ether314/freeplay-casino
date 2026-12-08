@@ -42792,3 +42792,48 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   212. Search placeholder contrast at 390: the placeholder colour reaches 4.5:1 against the search background (measured by hand with the darkest stop).
   213. Hero eyebrow text size at 320: `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby` (a measurement); record the count and the classes, and raise any lobby text under 11 px to 11 px in css/app.css.
 - Start: queue item 209 (lobby title widows at 1280).
+
+## Set 855 (queue items 209 to 213)
+
+- Item 209 (lobby widows at 1280): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 210 (tabular numerals on filter counts): `font-variant-numeric` is `normal` at 390 and 1280; the filters use Cinzel. Decision: no change. Each pill's width is its own, so the counts never shift a neighbour; the change would have no visible effect. Recorded as a decision, not a fail.
+- Item 211 (Jump button focus ring at 390): `:focus-visible`, solid 3 px #f8df9c. Passes.
+- Item 212 (search placeholder contrast at 390): placeholder #d9cfbf over the dark card (rgba white 0.06 on the card), about 11:1 by hand. Passes.
+- Item 213 (lobby text under 11 px at 320): 0 elements, 0 CSS sizes. Passes.
+- Queue (five new, each with its check; item 214 is the first):
+  214. Lobby tile art at 320: the tile picture stays inside its frame (no image overflow past the rounded corner). Check: `img` bounding box inside `.tile-frame` box at 320, 0 overflow.
+  215. Tile badge ("NEW", "HOT") text size at 320 is at least 11 px. Check: `small-text.cjs --below 11 --width 320 --ids lobby` reports the badge classes if any; raise them if under 11.
+  216. Keyboard focus on a tile at 1920 shows the ring inside the grid's visible area (not hidden by the sticky top bar): the focused tile's top is at least 61 px (the bar height) at 1920. Check: measured focused tile top after `focus()` with scrollIntoView, at least the bar height.
+  217. Lobby search clear: pressing Escape with text in the search clears it and keeps focus in the search (already in item 184's family). Check: after Escape with text, the value is empty and `document.activeElement` is the search.
+  218. Hero eyebrow contrast at 390: the `.hero-eyebrow` colour reaches 4.5:1 on the hero card. Check: contrast audit `--ids lobby` exit 0 (run it on this set's ship).
+- Start: queue item 214 (tile art inside its frame at 320).
+
+## Set 856 (queue items 214 to 218)
+
+- Item 214 (tile art inside its frame at 320): `.tile-frame` has `overflow: hidden`, so art cannot spill past the rounded frame. The probe found no `img`, `canvas` or `svg` inside the frames (the art is drawn another way), so its measurement is empty; the pass rests on the clip. Passes by design; the probe is not a proof, and the note says so.
+- Item 215 (badge text at least 11 px at 320): covered by item 213 (0 lobby text under 11 px at 320). Passes.
+- Item 216 (focused tile clears the sticky bar at 1920): the tile top is 407 px, the bar bottom is 61 px. Passes.
+- Item 217 (Escape clears the search, focus stays): value empty, focus on `game-search`. Passes.
+- Item 218 (hero eyebrow contrast at 390): covered by the lobby contrast audit in item 204 (clean at 390 and 1280). Passes.
+- Queue (five new, each with its check; item 219 is the first):
+  219. Tile-frame clip proof: find how the tile art is drawn (background, canvas in another layer, or a `.tile-art` element) and measure its box against `.tile-frame` at 320, so item 214's pass rests on a measurement. Check: a measured art box inside the frame at 320 with a count above zero.
+  220. Filter row keyboard arrows wrap: Right on the last filter moves focus to the first (the tablist pattern). Check: a probe of ArrowRight from the last filter lands on the first, recorded.
+  221. Lobby search has an accessible name and a visible label or placeholder at 320 (both present). Check: the input's `aria-label` is "Search games" and its placeholder is non-empty at 320.
+  222. Tile titles at 320: no title is clipped by its tile (text fits the box, scrollHeight equals clientHeight or the title is fully visible). Check: a probe over the first 60 tiles, 0 clipped titles.
+  223. Lobby at 1366 by 768: the first screen shows the hero, search and at least two rows of tiles above the fold. Check: measured tile row count above 768 px is at least 2 (recorded, a decision if not).
+- Start: queue item 219 (tile art measurement).
+
+## Set 857 (queue items 219 to 223)
+
+- Item 219 (tile art measured inside its frame at 320): `.art-slot` 282 by 188 sits inside `.tile-frame` 282 by 188. Passes with a measurement now. The `.shine` sweep sits outside the box on purpose and is clipped by the frame's `overflow: hidden`.
+- Item 220 (ArrowRight on the last filter wraps to the first): focus on "All games · 281". Passes.
+- Item 221 (search name and placeholder at 320 and 768): `aria-label` "Search games", placeholder "Search 281 games". Passes.
+- Item 222 (tile titles not clipped, first 60 tiles at 320): `.tile-title` checked on 60 tiles, 0 clipped. Passes (selector confirmed on `.tile-title`).
+- Item 223 (tile rows above the fold at 1366 by 768): 0 rows. FAILS. The hero, the progress card (`section.pg-card`, 547 px at 390, features lane) and the section head sit above the games. Cross-lane request logged in set 851 and not yet acted on. Tried: a ui-only change cannot move the progress card, since it is features-owned. Resolution (kind 1): make the smallest change that unblocks it, queued as item 224.
+- Queue (five new; item 224 is the first):
+  224. Cross-lane, minimal: find the `.pg-card` rule and its markup (features lane file, `js/features/progress.js` and `css/minigames.css` or the lobby insert). Make the smallest change that puts the card below the tile grid at widths up to 1280 px (or collapses it to its title row by default). Commit with `cross-lane change for the features lane:` and one line in `docs/lanes/cross-lane.md`. Check: item 223 passes (at least 2 tile rows above 768 px at 1366) and `ship.cjs --smoke dice,slots,<lobby>`; `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` if the change reaches every route.
+  225. Re-measure items 196 and 199 after 224: search top at 390 and section head height at 390; record the new numbers.
+  226. Tile count row above the fold at 390 by 844 after 224 (at least one full tile visible above the fold). Check: tile top at 390 by 844 below 844 becomes at most 844 minus tile height.
+  227. Lobby tiles grid at 1920: the three-column grid keeps tile widths equal within 1 px (no drift). Check: measured widths of the first 9 tiles.
+  228. The hero card's brand art (`.hero-3d` canvas) stays inside the hero card at 1280 (no overflow past its edge). Check: canvas box inside `.hero-card` at 1280 and 390.
+- Start: queue item 224 (cross-lane minimal change for the progress card).
