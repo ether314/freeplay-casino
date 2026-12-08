@@ -2867,4 +2867,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 946.
+## Set 946 result (2026-12-08)
+- Item 1 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots,gem3d,vaultrush`: sideways 0, Close out of reach 0; six main-action rows below the viewport are the four reel SPIN rows (set 838) and the two lobby rows (set 584). Exit 1 is that accepted result.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 947 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` and `node tools/ui/focus-return.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 947.
