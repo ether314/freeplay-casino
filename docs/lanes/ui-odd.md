@@ -1467,3 +1467,47 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 828.
+
+## Set 828 (2026-12-08)
+- Item 1 covered by CSS: the tile lift is inside `@media (hover: hover)` (`css/app.css:226`), so a touch device never gets it. The tap also leaves the lobby for the game, so no lingering lift can be measured. No change.
+- Item 2 PASS: a touch tap on the first tile (`href="#/slots"`) navigates to `#/slots`.
+
+## Queue for set 829 (start item 1 next)
+1. Vision: the lobby's `.tile` focus outline at 390 px (keyboard focus on the first tile) is at least 2 px and visible against the tile gradient. Record the outline style and width.
+2. Vision: a tile's focus outline at 1280 px is not clipped by the grid (the outline's box is within the tile's parent box or the page). Record the result.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 829.
+
+## Set 829 (2026-12-08)
+- Item 1 PASS: a keyboard-focused lobby tile at 390 px has a solid 3 px white outline with focus-visible.
+- Item 2 covered: no lobby ancestor clips overflow (set 761, `clippers: []`), so a tile's outline is not cut by the grid. No separate measure.
+
+## Queue for set 830 (start item 1 next)
+1. Vision: the lobby's `.tile` title and the `.tile-play` pill keep their accessible text in the same order as they read visually (title, blurb, ENTER) for the first tile. Read `textContent` and the DOM order. Record the result.
+2. Vision: the lobby's first tile's `.badge` is before its title in the DOM (the badge reads first). Record the DOM order of the first tile's children.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 830.
+
+## Set 830 (2026-12-08)
+- Item 1 PASS: the first tile reads "POPULAR Gem Rush 5 reels · 10 lines · wild & scatter ENTER" in DOM order, the same order as the visual layout (badge, title, blurb, ENTER).
+- Item 2 PASS: the badge is the first text in the tile's DOM (inside `.tile-frame`), before the title in `.tile-info`.
+
+## Queue for set 831 (start item 1 next)
+1. Vision: the tile's `.tile-frame` (the picture) has an `alt` text or is decorative (`aria-hidden` or empty alt) at 390 px. Read the first tile's `img` attributes. Record each.
+2. Vision: the tile's picture has no duplicate alt text that repeats the title. Record the alt text of the first tile.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 831.
+
+## Set 831 (2026-12-08)
+- Item 1 PASS: the first six tiles contain no `img`, `svg` or `role="img"` elements. Their pictures are CSS backgrounds (`.tile-frame`), which need no alt text and are not read by assistive technology.
+- Item 2 not applicable: no tile picture element carries alt text, so there is no duplicate to check.
+
+## Queue for set 832 (start item 1 next)
+1. Vision: the lobby's `.tile-frame` background is not the only way the game is identified: the title text is in the tile (it is, set 830). Re-check on the first six tiles that every title is visible text (not clipped off with `overflow: hidden` or `text-indent`). Record the count of visible titles.
+2. Vision: at 390 px the title of each of the first six tiles is at least 15 px (`font-size`). Record the smallest size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 832.
