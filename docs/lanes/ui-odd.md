@@ -1737,3 +1737,15 @@ Plateau note: the odd-route audits are clean across these sets. The open items a
 3. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` (standing audits) on current main. Check: both exit 0.
 
 - Next: item 1 of set 851.
+
+## Set 851 (2026-12-08)
+- Item 1 PASS (judgement): the lobby at 667 by 375 (scratch screenshot set851-lobby-667x375.png). The coin now reads whole, with its gem setting, inside the dotted frame. Nothing paints past the card's bottom edge. Keep.
+- Item 2 PASS: `audit.cjs --widths 390,1280 --ids lobby` exit 0: clean after the coin change (regression).
+- Item 3 PASS: `title-check.cjs` exit 0 (280 game routes, 0 mismatches); `name-check.cjs` exit 0.
+
+## Queue for set 852 (start item 1 next)
+1. Vision: scratch screenshot of "Your numbers" at 390 by 844 (scratchpad, read it). Check: one judgement in the notes with the path; one concrete change if a card or line reads poorly, else a recorded decision.
+2. Vision: scratch screenshot of the arcade page at 390 by 844 (scratchpad, read it). Check: the same, with its path; the stat-line spacing judged at phone width against set 850's notes.
+3. Vision: `node tools/ui/text-widows.cjs --widths 390` on current main. Check: exit 0 (no one-word last lines on the progress and arcade pages).
+
+- Next: item 1 of set 852.
