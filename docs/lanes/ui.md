@@ -44709,3 +44709,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   767. Vision: the dice route's return line ("102% return") is at least 12 px at 390. Check: computed font size of the return text in the game header on #/dice is at least 12 px.
   768. Vision: the dice route's "Your numbers" button is a 44 px tap target at 390. Check: the "Your numbers" control on #/dice is at least 44 px tall.
 - Start: queue item 766.
+
+## Set 1007 (items 766 to 768 measured; 766 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 766 (criterion corrected): the dice route has no Paytable control at all (its visible controls are Roll under, Roll over, the ₿1/₿5/₿10/₿50 add chips, Halve, Double, Clear, Roll, Your numbers, ← Lobby). The corrected check is the dice route's main "Roll" button at 390: 84 × 56 px, at least 44 px. Passes.
+- Item 767 (return line at least 12 px at 390, #/dice): "1 to 100 · 96% return", 13 px. Passes.
+- Item 768 ("Your numbers" at least 44 px tall at 390, #/dice): 358 × 44 px. Passes.
+- Queue (open; three items):
+  769. Vision: the dice route's Halve and Double bet buttons are at least 44 px at 390. Check: "Halve bet" and "Double bet" on #/dice are each at least 44 × 44 px. (Measured already at 44 × 44 px; the check runs again in the next section.)
+  770. Vision: the dice route's add-bet chips (₿1, ₿5, ₿10, ₿50) are at least 44 px at 390. Check: each "Add ₿…" chip on #/dice is at least 44 × 44 px. (Measured already at 48 × 48 px.)
+  771. Vision: the dice route's title and return line do not overlap at 320 px. Check: at 320 px on #/dice, the title element's bottom is at or above the return line's top.
+- Start: queue item 769 (a re-run on the same route, then 771, the first real layout check at 320 px).
