@@ -1,0 +1,20 @@
+/* Tangle (games lane): five numbered tiles in a row, with a tag for each pair standing the wrong way round. */
+.tangle { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tangle .game-head { width: 100%; }
+.tg-board { width: 100%; max-width: 372px; padding: 14px 10px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.tg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tg-tile { aspect-ratio: 3 / 4; max-height: 84px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font-family: var(--display); font-size: 34px; font-weight: 800; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
+.tg-tile.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.tg-tags { display: flex; flex-wrap: wrap; gap: 4px; min-height: 26px; margin-top: 10px; }
+.tg-tag { padding: 1px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.14); color: var(--text); font-weight: 800; font-size: 13px; }
+.tg-tag.ok { background: #5fcf92; color: #0c2a1a; }
+.tg-board.done[data-inv='0'] .tg-tile, .tg-board.done[data-inv='10'] .tg-tile { background: linear-gradient(180deg, #ffe9a8, #f2c75c); box-shadow: 0 0 14px rgba(255, 220, 120, 0.8); }
+@media (orientation: landscape) and (max-height: 430px) {
+  .tangle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .tangle .game-head { grid-column: 1 / -1; }
+  .tangle .tg-board { grid-column: 1; grid-row: 2 / span 3; }
+  .tangle .tg-tile { max-height: 64px; font-size: 28px; }
+  .tangle .dice-message, .tangle .bj-panel, .tangle .hint { grid-column: 2; width: 100%; margin: 0; }
+  .tangle .hint { display: none; }
+  .tangle .bj-panel { gap: 6px; }
+}
