@@ -37,3 +37,5 @@ docs/lanes/reports/q633-bar2400.txt
 docs/lanes/reports/q634-bar2100.txt
 # q635-bars.txt: queue 635 (SPIN bars 1060 to 1780 second views)
 docs/lanes/reports/q635-bars.txt
+# q636-boost440.txt: queue 636 (boost SPIN 440 at its two window bands)
+docs/lanes/reports/q636-boost440.txt

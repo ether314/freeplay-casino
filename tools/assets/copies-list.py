@@ -217,6 +217,9 @@ def main():
     named = set(re.findall(r"[A-Za-z0-9_.-]+\.webp", code_text))
     unread = sorted(n for n in named if n not in best and n in {os.path.basename(p) for p in __import__("glob").glob(os.path.join(ROOT, "assets", "**", "*.webp"), recursive=True)})
     summary += f"\n\nNamed by code but unread by the listed reports: {len(unread)}" + (f": {', '.join(unread)}." if unread else ".")
+    # queue 636 item 2: copies read at two or more views (the second-view progress)
+    two_views = sum(1 for n in best if len(per_view.get(n, {})) > 1)
+    summary += f"\n\nRead at two or more views: {two_views} of {len(best)} copies."
     # queue 628 item 2: the THIN copies (read by one report only) are counted and named in the summary
     # queue 635 item 2: the THIN copies are named largest first, so the top name is the next one to read again
     thin_names = sorted((n for n in best if len(reports_of.get(n, ())) == 1), key=lambda n: -(os.path.getsize(copy_path(n)) if copy_path(n) else 0))

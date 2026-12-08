@@ -1531,3 +1531,4 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 
 /* UI-O924-1: the card-back slots of the pick games (pickcolor, pickrank, picksuit, plus3, threecolor and their boost forms) had no size, so their absolutely placed backs (inline 76 by 108 px) were placed against the page and spilled past the 16px gutter at 390 px. Each slot is now the size of its back and the containing block for it. */
 .pr-slot { position: relative; width: 76px; height: 108px; flex: 0 0 auto; }
+@media (max-width: 560px) { body .game-search { width: 100%; } } /* UI-set-842-158: the search box stopped at 360 px wide, so on a phone wider than about 392 px it ended short of the filter row; it fills its row now */
