@@ -129,3 +129,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Tap sizes at 390 px on every route: `node tools/ui/tap-size.cjs --width 390` exits 0.
 
 - Next: item 1 of set 710 (lobby hero title at 1280 px).
+
+## Set 710 (2026-12-08)
+- Item 1 PASS: the lobby `h1` ("Welcome to the House") is 2 lines at 1280 by 800 with a 100 percent root (scratchpad `set710a.cjs`).
+- Item 2 PASS: `audit --widths 600,700 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd710b.txt`).
+- Item 3 PASS: `node tools/ui/tap-size.cjs --width 390` printed `pointer targets checked 3474; ...; a tap lands on a target under 44 px: 0`, exit 0 (scratchpad `tap710.txt`).
+
+## Queue for set 711 (three checks not yet run; start item 1 next)
+1. Lobby hero title at 320 by 568 with a 120 percent root: Range line count on the `h1` is 2 or fewer.
+2. Lobby filter row at 1280 by 800 has no sideways scroll: `.filters` `scrollWidth` is at most its `clientWidth`.
+3. Odd routes at 1536 px: `node tools/ui/audit.cjs --widths 1536 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 711 (lobby hero title at 320 by 568).
