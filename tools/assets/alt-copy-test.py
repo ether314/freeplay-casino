@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Tests candidate re-encodes of one machine copy at its drawn box, and restores the original (art lane, queue 589 item 2).
+
+Usage (from the repo root):
+  python3 tools/assets/alt-copy-test.py NAME MASTER ROUTE VIEW [--size WxH]
+    NAME    the copy in assets/machine, e.g. crest-gem-288.webp
+    MASTER  the master PNG in assets/machine it is cut from, e.g. crest-gem.png
+    ROUTE   the route to measure on, e.g. lobby or slots
+    VIEW    the view, e.g. 360x800@4
+    --size  the copy's pixel size if it is not the master's (default: the master's)
+
+For each candidate (lossless, q98, q95, all written from the master at the chosen size) it swaps the copy in, measures it with
+tools/playtest/machine-draws.cjs at the view, prints the reading and the size, and puts the original back, even when a run fails.
+A candidate reading under 41 dB is reported as under the bar. Lossy copies with alpha read low (the logo and the tile measured 34.8 to 35.7 dB),
+so measure before adopting. This script changes the copy only for the duration of the test.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+MACHINE = os.path.join(ROOT, "assets", "machine")
+TARGET = 41.0
+
+
+def reading(report, name):
+    vals = []
+    with open(report, encoding="utf-8") as f:
+        for line in f:
+            if name in line and " dB" in line:
+                m = re.search(r": ([0-9.]+) dB", line)
+                if m:
+                    vals.append(float(m.group(1)))
+    return vals
+
+
+def run(name, route, view, report):
+    env = dict(os.environ, REPORT=report, VIEWS=view, ROUTES=route)
+    subprocess.run(["node", os.path.join(ROOT, "tools", "playtest", "machine-draws.cjs")], env=env, cwd=ROOT,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+    return reading(report, name)
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) < 4:
+        print(__doc__)
+        return 2
+    name, master, route, view = args[:4]
+    size = None
+    if "--size" in args:
+        w, h = args[args.index("--size") + 1].split("x")
+        size = (int(w), int(h))
+    src = Image.open(os.path.join(MACHINE, master)).convert("RGBA")
+    size = size or src.size
+    copy_path = os.path.join(MACHINE, name)
+    backup = tempfile.mkdtemp(prefix="alt-copy-")
+    shutil.copy2(copy_path, os.path.join(backup, name))
+    rows = []
+    try:
+        for label, kw in (("lossless", {"lossless": True, "method": 6}), ("q98", {"quality": 98, "method": 6}), ("q95", {"quality": 95, "method": 6})):
+            out = os.path.join(backup, f"{label}.webp")
+            src.resize(size, Image.LANCZOS).save(out, "WEBP", **kw)
+            shutil.copy2(out, copy_path)
+            vals = run(name, route, view, os.path.join(backup, f"{label}.txt"))
+            low = min(vals) if vals else None
+            rows.append((label, os.path.getsize(out), low))
+    finally:
+        shutil.copy2(os.path.join(backup, name), copy_path)
+        print(f"restored {name}")
+    print(f"{name} at {route} {view}, candidates cut from {master} at {size[0]}x{size[1]}:")
+    for label, nbytes, low in rows:
+        verdict = "no reading" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
+        read = "no reading" if low is None else f"{low:.1f} dB"
+        print(f"  {label:9} {nbytes:>8,} bytes  {read:>10}  {verdict}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
