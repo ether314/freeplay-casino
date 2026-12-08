@@ -3569,4 +3569,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1016.
+## Set 1016 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 316 routes, 0 closer than 10 px; `name-check.cjs` exit 0.
+- Item 2 PASS: `tap-size.cjs --width 390`: 3867 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 779 paragraphs, 0 one-word last lines.
+
+## Queue for set 1017 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast13.txt` (foreground, about four minutes). Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard13.txt`. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1017.
