@@ -46276,3 +46276,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1117. Vision: the dice's stepper buttons are at least 44 px at 320 × 568. Check: every visible dice stepper (½, 2×) is at least 44 px tall at 320 × 568 (to be measured).
   1118. Vision: the slots SPIN button is at least 44 px tall at 320 × 568. Check: the SPIN height is at least 44 px at 320 × 568 (to be measured).
 - Start: queue item 1116.
+
+## Set 1137 (1116 to 1118 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1116 (crash multiplier text not clipped at 320 × 568): "1.00×" scrollWidth 286, clientWidth 286. Passes.
+- Item 1117 (dice steppers at least 44 px at 320 × 568): ½ and 2× are both 44 px. Passes.
+- Item 1118 (slots SPIN at least 44 px at 320 × 568): 66 px. Passes.
+- Queue (open; three items):
+  1119. Vision: the keno Play button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1120. Vision: the mines Start button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1121. Vision: the crash Bet button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 1119.
