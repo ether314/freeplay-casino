@@ -41095,3 +41095,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the blackjack hand label `.hand-label` is measured (check: its size is recorded).
   3. At 1280 by 800 with a 100 percent root, the dice bet amount `.bet-amount` is measured (check: its size is recorded).
 - Next: item 1 of set 702 (mines cell at 320).
+
+
+## Seven-hundred-and-second set (2026-12-08): closes set 702; queues set 703 (the roulette bet chip at 390, the keno numbers grid gap at 320, the mines status line at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 702 results (no css or js change this set): item 1 PASS: the mines cell is 44.8 by 44.8 px at 320 by 568, above the 44 px bar. Item 2 MEASURED: the blackjack hand label reads "Dealer" at 13 px at 390 by 844. Item 3 MEASURED: the dice bet amount reads "₿5.00" at 24 px at 1280 by 800. Probe: the scratchpad file set702.cjs. No defect found in these three; no fix made.
+- Queue for set 703, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the roulette bet chip element is measured (check: its size is recorded and compared with 44 px). Route: roulette.
+  2. At 320 by 568 with a 100 percent root, the keno numbers grid gap is measured (check: the computed gap is recorded). Route: keno.
+  3. At 1280 by 800 with a 100 percent root, the mines status line is measured (check: its size is recorded). Route: mines.
+- Next: item 1 of set 703 (roulette bet chip at 390).
