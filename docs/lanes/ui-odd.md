@@ -1245,3 +1245,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 808.
+
+## Set 808 (2026-12-08)
+- Item 1 PASS: after ArrowRight the focused filter tab has a solid 2 px outline with focus-visible.
+- Item 2 PASS with a note: Tab from the selected tab reaches the search field (`.game-search`) first, then the tiles, as set 789 found. The tiles are reachable; the search sits between the tabs and the grid in tab order.
+
+## Queue for set 809 (start item 1 next)
+1. Vision: the lobby search field's placeholder "Search 280 games" is not repeated as its accessible label (the field has either a `label` or `aria-label` naming it, not only the placeholder). Read the field's `aria-label` and any `label[for]`. Record both.
+2. Vision: the lobby's game count in the search placeholder (280) matches the All games filter count (280). Record both numbers.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 809.
