@@ -43027,3 +43027,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   287. Lobby keyboard mode at 390 after the last ship (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0.
   288. The "Jump to the games" button scrolls the page so the first tile is at or below the sticky bar at 390 (the set 822 behaviour). Check: first tile top at or below 117 px after a click.
 - Start: queue item 284 (filter counts match on click).
+
+## Set 871 (queue items 284 to 288)
+
+- Item 284 (filter counts match the grid after clicks at 1280): Slots 20, Table games 115. Passes.
+- Item 285 (search is the hit element at its centre at 390): INPUT. Passes (the first probe scrolled nothing, so it read null; re-run after scrolling the search into view).
+- Item 286 (touch tap on a lobby tile at 390): the tap opens the game route, so no lobby tile is left to measure. The hover lift sits inside `@media (hover: hover)` (css/app.css), so touch gets no lift by rule. Passes on the rule; recorded.
+- Item 287 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0. Passes.
+- Item 288 (Jump to the games brings the first tile to or below the bar at 390): first tile top 408 px, bar 117 px. Passes.
+- Queue (five new; item 289 is the first):
+  289. Lobby keyboard mode at 320 after the last ship (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0.
+  290. Lobby layout audit at 768 (`audit.cjs --ids lobby --widths 768`): exit 0.
+  291. Search box has a visible placeholder contrast at 320 (the placeholder #d9cfbf on the card, set 860 family): recorded by hand.
+  292. Filter pill text is one line at 1920 for every pill (the wrap limit is phone-only). Check: `Range` line count is 1 for all five at 1920.
+  293. The lobby's header search input keeps its type attribute `search` or `text` with an `inputmode` not needed (no mobile keyboard issue). Check: `input.game-search` type is `search` or `text` at 390.
+- Start: queue item 289 (keyboard audit at 320).
