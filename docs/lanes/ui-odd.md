@@ -2301,3 +2301,89 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390 --control` (the control run must pass: its deliberate broken value is reported). Check: exit 0.
 
 - Next: item 1 of set 896.
+
+## Set 896 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 320 --ids lobby,progress,arcade,envy` exit 0: clean (4 screens and the lobby).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390 --control` exit 0: the positive control reports the deliberately long value, so the check is detecting overflow.
+
+## Queue for set 897 (start item 1 next)
+1. Vision: `node tools/ui/title-check.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids progress,arcade` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids gem3d,slotsboost,envy,wrath` (foreground). Check: exit 0.
+
+- Next: item 1 of set 897.
+
+## Set 897 (2026-12-08)
+- Item 1 PASS: `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 2 PASS: `landscape-check.cjs --ids progress,arcade` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0 (4 screens).
+- Item 3 PASS: `audit.cjs --widths 390 --ids gem3d,slotsboost,envy,wrath` exit 0: clean.
+
+## Queue for set 898 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs --widths 320` is not a flag; use `node tools/ui/focus-return.cjs` (standing). Instead: `node tools/ui/small-text.cjs --below 11` (standing). Check: exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 320 --ids progress,arcade,envy` (foreground). Check: exit 0; zero under 44 px.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,roulette,crash` (foreground). Check: exit 0.
+
+- Next: item 1 of set 898.
+
+## Set 898 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes. (The first draft of this queue wrote a `--widths` flag for dialog widows, which that tool does not take; the standing check ran instead.)
+- Item 2 PASS: `tap-size.cjs --width 320 --ids progress,arcade,envy`: 36 pointer targets, 0 under 44 px.
+- Item 3 PASS: `audit.cjs --widths 390 --ids dice,roulette,crash` exit 0: clean.
+
+## Queue for set 899 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 899.
+
+## Set 899 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+
+## Queue for set 900 (start item 1 next)
+1. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 390` on current main. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids vaultrush,gem3d,envy` (foreground). Check: exit 0, or each row named against the set 838 limit.
+
+- Next: item 1 of set 900.
+
+## Set 900 (2026-12-08)
+- Item 1 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages, 0 gaps outside the band.
+- Item 2 PASS: `text-widows.cjs --widths 390` exit 0: 1,548 paragraphs and titles, 0 one-word last lines.
+- Item 3 (recorded under the set 838 limit): `landscape-check.cjs --ids vaultrush,gem3d,envy`: sideways 0, Close out of reach 0. Six rows, all SPIN below the viewport on the reel machines: envy (868 px at 844 by 390), gem3d (936 and 964 px), vaultrush (934 and 939 px). Same machine-height cause as set 838.
+
+## Queue for set 901 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs --widths 1280 --ids gem3d,slotsboost,envy` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/tap-size.cjs --width 1280 --ids progress,arcade` (desktop measurement, recorded, not a failure per set 881). Check: exit 0 (the tool always exits 0; read the count).
+
+- Next: item 1 of set 901.
+
+## Set 901 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0.
+- Item 2 PASS: `audit.cjs --widths 1280 --ids gem3d,slotsboost,envy` exit 0: clean.
+- Item 3 (recorded, desktop measurement per set 881): `tap-size.cjs --width 1280 --ids progress,arcade`: 45 pointer targets, 5 under 44 px. A desktop mouse target, not a phone touch target; the phone widths for these two routes are 0 under 44 px (set 846 and set 860). Not changed.
+
+Plateau note: sets 878 to 901 found no new defect beyond the Paytable fixes of sets 868 and 873. The open items are the recorded requests and limits (see sets 838, 842, 850, 866, 880, 891, 893, 900).
+
+## Queue for set 902 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+2. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids lobby,progress,arcade` (foreground). Check: exit 0.
+
+- Next: item 1 of set 902.
+
+## Set 902 (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). Routes without a visible title: 20, 19, 20 (route-load variation, set 859).
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches.
+- Item 3 PASS: `audit.cjs --widths 390 --ids lobby,progress,arcade` exit 0: clean.
+
+## Queue for set 903 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/contrast`-free standing check: `node tools/ui/audit.cjs --widths 320 --ids dice,crash,roulette` (foreground). Check: exit 0.
+
+- Next: item 1 of set 903.

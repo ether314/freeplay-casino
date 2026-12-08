@@ -41977,3 +41977,58 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 3 (the landscape hero strip's coin against the topbar): not re-measured here; the first tile top is 310 px at 844 by 390 (set 755), and the lobby's landscape check is unchanged by set 776.
 - Item 5 (BOOSTED badge overlap at 390): 280 badges, 0 overlapping their tile titles (bounding boxes). Passes.
 - Set 776 item list is closed. Next: write new Vision items for the next pass, then start the first.
+
+## Set 778 (2026-12-08): the 667 wide tap sweep (every route): recorded
+- `tap-size.cjs --width 667` on all routes: 151 targets under 44 px out of 3507 checked. By route: roulette and roulette boost 47 each (their number spots, 40 by 38 px), crash 5, marbles 5, slots and the other slot-family screens 3 each, mb-pick 5.
+- Roulette spots (72 of them): the `.rt-grid` is zoomed 0.7 at 561 to 700 px wide (`css/app.css` near line 639), so a 44 px spot is about 31 px on screen. A height override on the spot did not change the size (tried, reverted). Fixing it needs compensating zoom inside the fixed-row grid, which risks collisions. Recorded limit, not changed.
+- Audit note (outside the audit's game widths of 320 and 390): roulette at 667 wide shows the sound button on a second row of the top bar. The committed baseline shows the same, so it predates set 776. Not changed; recorded for the next pass as a top-bar design question (the sound button is 56 px tall on its own row).
+- Vision items for the next pass (five, each with its check): (1) the crash and marbles 44 px targets at 667 (`tap-size.cjs --width 667 --ids crash,marbles`); (2) the slot family's 3 targets each (`tap-size.cjs --width 667 --ids slots,vaultrush`); (3) the mb-pick targets (`tap-size.cjs --width 667 --ids` for the mb routes); (4) the top-bar wrap at 667 with the sound button (decision: keep two rows or move the sound button); (5) the roulette zoom at 561 to 700 (decision: whether the 0.7 zoom stays, with the taps at 31 px, or the board gets its own width).
+
+## Set 779 done (2026-12-08): queue item 1 (crash and marbles targets at 667 wide)
+- Crash auto-cash-out choices: 58 by 38 px at 561 to 700 px wide (the 44 px height is set only on phones). Now 44 px in that band (UI-set-778-1): crash and crash boost 0 small targets.
+- Marbles pick buttons: 40 by 40 px in that band. Now 44 px (UI-set-778-2): marbles 0 small targets.
+- Side effect, recorded: Marbles' "Start race" at 667 by 844 moves from 973 to 977 px (a fold that predates this set; the picks are 4 px taller). Not changed.
+- Audit at 390 and 320 for crash and marbles: clean.
+- Queue item 2 next (slot family's 3 targets at 667 wide).
+
+## Set 780 done (2026-12-08): queue item 2 (the slot family's targets at 667 wide)
+- The three per-route misses were the bet plus and minus buttons (40 px tall) and a text link (26 px tall) on Slots, Gem 3D and Vault Rush. In the 561 to 700 band (UI-set-779-1) the buttons are 44 px tall, and the link is padded to 44 px with negative margins, so its layout height is kept.
+- Re-check at 667 wide: 0 targets under 44 px on those three routes.
+- Folds at 667 by 844 are pre-existing and unchanged in kind: Slots SPIN 925 to 927 px, Vault Rush 971 to 973 px, Gem 3D 973 to 975 px (the 2 to 4 px added by the 44 px buttons). Recorded, not changed: these tall reel screens need a height band of their own, which is a separate decision.
+- Audit at 390 and 320 for slots: clean.
+- Queue item 3 next (mb-pick targets) is already done by set 779 (marbles). Queue item 4 (the top-bar sound button wrap at 667) needs a decision; record it and take the next Vision item.
+
+## Set 781 decided (2026-12-08): the two decisions left from set 778
+- Decision A (top bar at 561 to 700 px wide, the sound button on its own row): keep the two-row top bar. The second row holds the session figure and "Your numbers"; moving the sound button into the first row would push the balance off it at this width (the first row is brand and balance, about 290 px, and the sound button needs about 60 px more). The audit's game widths (320 and 390) do not include this width. Recorded, not changed.
+- Decision B (roulette at 561 to 700 px wide, the 0.7 zoom on its board): keep the zoom. The board is a fixed-row grid, so a compensating zoom on its spots would collide; the spots are about 31 px on screen there. Recorded as a limit; the owner may ask for a wider board, which is a layout change for later.
+- The set 778 queue is closed. Next: write five new Vision items from the lane goal and start the first.
+
+## Set 782 done (2026-12-08): Vision item 1, the tap sweep at 390 px on every route
+- `tap-size.cjs` (390 px): 3476 targets checked, 0 under 44 px. The phone gate holds.
+- Five new Vision items (each with its check):
+  1. The tap sweep at 320 px (`tap-size.cjs --width 320` on all routes): record the count and the route list; fix only the single shared cause if one exists.
+  2. The Keno count row and the 1064 px board at 667 wide (`fold-check --width 667 --height 844 --ids keno`): record the fold and whether a band like set 752's applies.
+  3. The tap sweep at 768 wide (`tap-size.cjs --width 768`): the tablet width the audit already checks; record any target under 44 px.
+  4. The lobby's landscape filter row at 844 by 390 (`audit`-style measurement of its rows): check the row count and that the search stays above the first tile.
+  5. The "Your numbers" dialog at 561 px wide (`focus-return.cjs` with a 561 viewport if it accepts one, else measure the close button): check Close is 44 px and reachable.
+- Start item 3 (tap sweep at 768), which the audit already covers at this width.
+
+## Set 783 done (2026-12-08): the tap sweep at 768 by 1024 (a tablet portrait width)
+- `tap-size.cjs --width 768` on all routes: 1105 targets under 44 px before this set. Most were the same classes that the 561 to 700 bands fixed (the back link 24 px, the game buttons 42 px, the plus and minus buttons, crash, marbles), because 768 is just past those bands.
+- DONE (UI-set-782-2, the band widened from 561 to 700 px to 561 to 900 px for back link, game buttons, crash, marbles picks and plus and minus buttons): 1105 to 72.
+- DONE (UI-set-782-1): roulette spots 44 px wide in the 561 to 900 band: 72 to 0 at 768. Roulette at 667 is the recorded zoom limit (decision B, set 781), unchanged: 94 small targets there.
+- Checks: `fold-check --width 768 --height 1024` on roulette, rouletteboost, dice, slots: 0 folds. `audit.cjs --ids roulette --widths 768,390`: clean.
+- Vision items of set 782 items 2 to 5 remain; item 1 (the tap sweep at 320) is next.
+
+## Set 784 done (2026-12-08): Vision item 1 (the tap sweep at 320 px)
+- `tap-size.cjs --width 320` on all routes: 3474 targets checked, 0 under 44 px. The smallest phone width passes.
+- Next: Vision item 2 (Keno and its 1064 px board at 667 wide, `fold-check --width 667 --height 844 --ids keno`).
+
+## Set 785 done (2026-12-08): Vision item 2 (Keno at 667 by 844)
+- `fold-check --width 667 --height 844 --ids keno,kenoboost`: 0 folds. The 1064 px board sits above the main action at this width. No change.
+- Next: Vision item 4 (the landscape lobby filter row at 844 by 390: rows and the search's position).
+
+## Set 786 done (2026-12-08): Vision items 4 and 5
+- Item 4 (the landscape lobby at 844 by 390): the filter row fits in one row, the search sits at 264 px, the first tile at 310 px. Search is above the first tile. Passes; no change.
+- Item 5 ("Your numbers" at 561 px wide): the Close button is 46 px tall and 95 px wide, and the dialog scrolls inside itself, so Close is reachable at its end. Passes; no change.
+- All five Vision items of set 782 are closed. Next: write five new Vision items from the lane goal and start the first.
