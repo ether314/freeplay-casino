@@ -99,7 +99,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.getByRole('button', { name: 'Binder' }).click();
     await page.waitForSelector('[role="dialog"]');
     const bt = await page.locator('[role="dialog"]').getAttribute('aria-label');
-    check(/Binder: [1-5] of 46 found/.test(bt) || /Binder: \d+ of 46 found/.test(bt), `the Binder counts found cards: ${bt}`);
+    check(/Binder: \d+ of 57 found/.test(bt), `the Binder counts found cards: ${bt}`);
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 

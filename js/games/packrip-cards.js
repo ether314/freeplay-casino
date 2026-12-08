@@ -1,4 +1,4 @@
-// Pack Rip's cards: 46 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (colour, body, a feature).
+// Pack Rip's cards: 57 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (colour, body, a feature).
 // Nothing here is taken from any other card game: the names and the drawings are this project's own. The art lane can replace
 // `creatureSvg` with better pictures later; the rest of the game only calls it.
 // Each entry: [name, hue, body, feature]. body 0 round, 1 tall, 2 wide, 3 teardrop, 4 spiky. feature 0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo.
@@ -8,20 +8,23 @@ const LIST = {
     ['Dewmoth', 170, 1, 2], ['Cinderwren', 12, 0, 2], ['Fernlet', 135, 3, 5], ['Gloamtoad', 250, 2, 4],
     ['Pebblekin', 40, 0, 5], ['Sootsprite', 270, 4, 4], ['Marshpip', 160, 1, 6], ['Tumblebug', 55, 2, 5],
     ['Cloverhog', 120, 2, 0], ['Drizzlefin', 210, 3, 6], ['Bramblet', 18, 4, 1], ['Wispcap', 300, 0, 5],
+    ['Nettlemouse', 75, 0, 0], ['Gigglegrub', 90, 3, 5], ['Plumeowl', 240, 1, 2], ['Rustbeetle', 20, 2, 1],
   ],
   uncommon: [
     ['Lanternewt', 50, 3, 4], ['Quillfox', 22, 4, 0], ['Brinehound', 200, 1, 0], ['Mirthmole', 330, 2, 5],
     ['Glimmerfrog', 145, 0, 6], ['Hollowbat', 265, 1, 2], ['Dunefawn', 35, 3, 3], ['Frostpaw', 190, 2, 0],
     ['Cobblebear', 25, 2, 1], ['Reedheron', 95, 1, 5], ['Thornbuck', 85, 4, 3], ['Ashotter', 0, 3, 6],
+    ['Cindertortoise', 8, 2, 5], ['Larkspur Fox', 290, 3, 0], ['Gullwing', 200, 0, 2],
   ],
   rare: [
     ['Emberstag', 15, 1, 3], ['Tidecaller', 205, 3, 6], ['Stormfinch', 225, 0, 2], ['Moonmoth', 255, 1, 2],
     ['Runehare', 300, 3, 0], ['Gilded Crane', 45, 1, 5], ['Amberlynx', 32, 2, 0], ['Mistwolf', 215, 4, 0],
+    ['Jadeserpent', 150, 3, 5], ['Opalmoth', 310, 1, 2],
   ],
   epic: [
-    ['Solwyrm', 40, 3, 1], ['Duskphoenix', 350, 1, 2], ['Glacierhart', 185, 1, 3], ['Thornaur', 110, 4, 1], ['Voidpuma', 275, 2, 0],
+    ['Solwyrm', 40, 3, 1], ['Duskphoenix', 350, 1, 2], ['Glacierhart', 185, 1, 3], ['Thornaur', 110, 4, 1], ['Voidpuma', 275, 2, 0], ['Coralstag', 5, 1, 3],
   ],
-  legend: [['Eclipse Drake', 280, 4, 2], ['Aurora Whale', 170, 2, 6], ['Sunforge Lion', 30, 2, 5]],
+  legend: [['Eclipse Drake', 280, 4, 2], ['Aurora Whale', 170, 2, 6], ['Sunforge Lion', 30, 2, 5], ['Tempest Roc', 220, 1, 2]],
   mythic: [['The Hollow King', 262, 1, 7], ['Genesis Wyrm', 48, 3, 7]],
 };
 

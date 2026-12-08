@@ -11730,3 +11730,16 @@ Queue 621 (2026-12-08; written when queue 620 closed):
 3. Vision: `copies-list.py` names the copies whose only reading is at a view the lobby or a game draws by ratio rather than density, so a gap like crown-288's is visible in the table. Check: the summary names crown-288 and diamond-288 under a "ratio-drawn" note.
 
 Start: queue 621 item 1.
+
+## Queue 621 results (2026-12-08)
+
+1 RESULT (DONE, PASS): the lobby's crown band is density-based: `js/lobby.js` line 48 lists `crown-288` for densities 2.1508 to 2.1595 and 2.1853 to 2.2026 (on windows 340 px and wider, 501 px high and up). The queue 620 viewport (2.15 exactly) sat just outside it. Measured (`REPORT=... VIEWS=1280x800@2.155,1280x800@2.19 ROUTES=lobby`, `docs/lanes/reports/q621-lobby-crown.txt`): `crown-288` at 250 px 45.5 dB (2.155) and 254 px 45.3 dB (2.19), both pass; `diamond-288` at 267 px 42.9 dB (2.155) and 272 px 42.0 dB (2.19), both pass. The lobby reads the diamond at 42 or better, so its NEAR reading is from the slots route at 1.9x only (41.5 dB, 278 px).
+2 RESULT (DONE, NO CHANGE): the diamond-288 copy stays. The lossless candidate reads 41.7 dB on slots at 1.9x (queue 620 item 1), so it fails the 42 bar there; the lobby is fine. The copy's NEAR flag is kept in the table because its slots reading is the lowest.
+3 DECISION (2026-12-08): the listed reports have no fixed count. A copy changed in a later commit needs a listed report dated after that commit, so the list grows with each measured run; the gate (`check-copy-table.sh`) is the check that matters, not the number. The queue 614 and 618 counts (eight, nine) are superseded. The table now holds 137 copies from 11 reports.
+
+Queue 622 (2026-12-08; written when queue 621 closed):
+1. Vision: `diamond-288.webp` on slots at 1.9x: the slots draws it at 278 px; a lossless re-cut at 278 px (not 288) from `diamond.png`, measured at the same view. Check: a result line here with its bytes and dB; adopt under the verdict rule only at 42 dB or better and within 2 KB of the current file.
+2. Vision: `copies-list.py` names the views a copy is drawn at in the summary, so the lobby and slots readings of a copy (such as diamond-288's 42.0 to 42.9 in the lobby and 41.5 on slots) are seen together. Check: the summary's NEAR line names the lowest view of each NEAR copy.
+3. Vision: the `CENTRE_BANDS` entries in `js/lobby.js` (crown and diamond) get a line in `art-copies.md` with the density range that draws each, from the table's Bands column. Check: the table names the lobby bands for `crown-288.webp` and `diamond-288.webp`.
+
+Start: queue 622 item 1.

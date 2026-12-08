@@ -2619,3 +2619,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
 
 - Next: item 1 of set 922.
+
+## Set 922 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0: 281 game routes, 0 mismatches.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `text-widows.cjs --widths 390,1280`: 3097 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 923 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` and `node tools/ui/focus-return.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 923.
