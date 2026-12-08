@@ -94,3 +94,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Heading names match their tiles: `node tools/ui/name-check.cjs` exits 0.
 
 - Next: item 1 of set 707 (contrast audit).
+
+## Set 707 (2026-12-08)
+- Item 1 PASS: `audit contrast --report` printed `CONTRAST: clean (564 screens at 390, 1280 px)`, exit 0 (scratchpad `contrast707.txt`).
+- Item 2 PASS: `node tools/ui/return-text.cjs` printed `routes 283; with a header return 243; body returns checked 271; other bets' figures 0; mismatches 0`, exit 0.
+- Item 3 PASS: `node tools/ui/name-check.cjs` exit 0; the two page headings it printed ("Arcade", "Your numbers") name their routes.
+
+## Queue for set 708 (three standing checks; start item 1 next)
+1. Browser tab titles name their games: `node tools/ui/title-check.cjs` exits 0.
+2. Focus returns after Escape: `node tools/ui/focus-return.cjs` exits 0.
+3. Dialog paragraphs have no one-word last line: `node tools/ui/dialog-widows.cjs` exits 0.
+
+- Next: item 1 of set 708 (title check).
