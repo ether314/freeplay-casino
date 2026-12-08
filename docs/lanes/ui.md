@@ -40651,3 +40651,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision qqqqqqq (new): at 390 by 844 with a 100 percent root, on dice, the Paytable dialog fits the viewport without scrolling (check: `.modal` scrollHeight is at most its clientHeight plus 1, or the scroll is recorded).
   3. Vision rrrrrrr (new): at 390 by 844 with a 100 percent root, the lobby's `.filters` block contains all five `.filter` pills (check: every pill's box is inside the block's box, five measured).
 - Next: item 1 of set 658 (Close reachable by scrolling the Paytable at 390 with 120 percent).
+
+
+## Six-hundred-and-fifty-eighth set (2026-12-07): closes set 658; queues set 659 (the Paytable's scroll at 390 with a 100 percent root on the other games, the Paytable close after scroll at 320, the lobby filter pills' order)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 658 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root, scrolling the slots Paytable (`.modal.wide`) to its bottom brings its Close control from y 922 to y 729 to 780, inside the viewport (Vision ppppppp). Item 2 NOT MEASURED ON THE ROUTE NAMED: dice has no Paytable control, so the check could not run there. Measured on slots instead, at 390 by 844 with a 100 percent root: the dialog's content is 860 px in a 756 px box, so it scrolls. A long paytable scrolling inside its box on a phone is the intended behaviour, not a fault; no change (Vision qqqqqqq, recorded for slots). Item 3 PASS: all 5 `.filter` pills lie inside the `.filters` block at 390 by 844 with a 100 percent root (Vision rrrrrrr). Probe: the scratchpad files set658.cjs and set658b.cjs.
+- Queue for set 659, three items, each measured with the result recorded (start item 1 next):
+  1. Vision sssssss (new): at 320 by 568 with a 120 percent root, on slots, after scrolling the Paytable dialog to its bottom, the Close control is inside the viewport (check: its box is inside 0 to 568 vertically, both measured).
+  2. Vision ttttttt (new): on gem3d or another game with a Paytable, at 390 by 844 with a 100 percent root, the Paytable dialog's Close control is inside the viewport after scrolling it (check: the control is measured after the scroll, one game named).
+  3. Vision uuuuuuu (new): at 1280 by 800 with a 100 percent root, the lobby's `.filters` block is one row (check: the five pills share one top, or the row count is written here).
+- Next: item 1 of set 659 (Close after scroll at 320 on slots).
