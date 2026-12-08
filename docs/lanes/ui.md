@@ -43773,3 +43773,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   526. Vision: the lobby's search field keeps its typed text when the page returns from a game with the browser Back button (hash route). Check: type "dice", open `#/dice`, go Back, and record the field value (kept, or cleared by design).
   527. Vision: the Best pill's text is at least 11 px at 390 (readable on the artwork). Check: computed `font-size` of `.tile-best` at 390 with a seeded best, at least 11 px.
 - Start: queue item 525 (no focusable control hidden under aria-hidden).
+
+## Set 925 (queue items 525 to 527 measured; queue refilled)
+
+- Item 525 (no visible focusable control under `aria-hidden` at 390): 292 `aria-hidden` roots, 0 visible focusable controls inside. Passes.
+- Item 526 (the search text survives a hash route and Back): after `#/dice` and Back the field still reads "dice" (the hash returned to none, as the first page load had it). Kept, so no change. Passes.
+- Item 527 (the Best pill is at least 11 px at 390): 12 px. Passes.
+- Queue (open; three items):
+  528. Vision: each game route's tab title names the game (`node tools/ui/title-check.cjs` exit 0). Check: exit 0.
+  529. Vision: Back from a game returns the lobby to the scroll position the player left, within 40 px. Check: scroll Y before opening a tile and after Back, at 390.
+  530. Vision: the Free play chip's count matches the visible tiles when that filter is picked at 390 (the set 908 family, for the Free play chip). Check: the chip reads "Free play · N" and N tiles show.
+- Start: queue item 528 (title check).
