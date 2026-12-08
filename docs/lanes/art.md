@@ -12871,3 +12871,14 @@ Start: queue 719 item 1.
 3. Vision: a layout guard on the lobby at 1366 by 768, after the 195 band change: `node tools/ui/audit.cjs --ids lobby --widths 1366,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 720 item 2.
+
+2 RESULT (2026-12-08, DONE): the lobby at 1280 by 800 at 2x draws `diamond-288` at 248 px, 45.4... read as 45.2 dB.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1366,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0, after the 195 band change.
+
+## Queue 721 (2026-12-08; written when queue 720 closed)
+
+1. Vision: the lobby diamond's readings in one table, the ones this cycle measured (1x 42.6, 1.25x 46.3, 2x 45.2, 2.155x 42.9, 2.19x 42.0, 1.5x 220 copy 44.8), with the copy each draws. Check: the table in the notes.
+2. Vision: the reel's 220 copy at 1920 by 1080 at 1.5x (71.5) and 2560 by 1440 at 1.5x (71.5): both correct; a standing record only. Check: the line is in the notes.
+3. Vision: `tools/ui/audit.cjs all` in the background is the lane's whole-check; run only `--ids slots,lobby --widths 390,1280` again after the next srcset change. Check: exit 0 after any change.
+
+Start: queue 721 item 1.
