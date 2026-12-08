@@ -12399,3 +12399,16 @@ Start: queue 678 item 1.
 3. Vision: the phone-band rules at 320 by 568 at 2x (the first narrow window) are read once for each copy in the band, as a one-line table in these notes (copy, box, dB). Check: the table has a line per band copy.
 
 Start: queue 679 item 1.
+
+## Queue 679 results (2026-12-08)
+
+1 RESULT (2026-12-08, PARKED under Blocked as one attempt at four views; no copy changed). `crown-154.webp` is drawn only at 1200 by 780 at 1.3x (its first reading, 43.4 dB). At 390 by 844 at 1.25x, 1280 by 800 at 1x, 1440 by 900 at 1.5x and 1366 by 768 at 1.19x (slotsboost), `machine-draws` lists no crown-154 line: the copy is not drawn there, so no second box exists in the sweep. Would unblock: a view where the reel strip draws the 154 copy (a `sizes` or band rule in css/scene.css or js/games/slots.js, the crown's srcset), measured first. Not a person's choice.
+2 RESULT (2026-12-08, NO CHANGE; one of the two views invalid). `spin-gem-384.webp`, master `spin-gem.png`: at 390 by 844 at 1.25x, a lossless 423 by 82 cut reads 53.9 dB at 33,074 bytes (+16,884 over the current file), so the bytes fail. The 540 by 640 at 1.3x reading (39.7 dB) is NOT a valid verdict: I sized the candidate to the 390 box and did not measure the 540 box first, so it is withdrawn. The copy stays (NEAR, 42.0 dB at 423 by 82).
+
+## Queue 680 (2026-12-08; written when queue 679 closed)
+
+1. Vision: `spin-gem-384.webp` at the 540 by 640 at 1.3x box: measure the box first (`ROUTES=slots VIEWS=540x640@1.3 REPORT=<scratchpad file> node tools/playtest/machine-draws.cjs`, grep `spin-gem-384`), then run the lossless candidate at THAT size (`alt-copy-test.py spin-gem-384.webp spin-gem.png slots 540x640@1.3 --size WxH --quality lossless`). Check: the box and the verdict line in these notes.
+2. Vision: the phone-band table at 320 by 568 at 2x (queue 679 item 3, carried from queue 678): one line per band copy (copy, drawn box, dB) from one `machine-draws.cjs` run at 320 by 568 at 2x on slots and slotsboost. Check: a line per band copy in these notes.
+3. Vision: the crown's reel srcset in js/games/slots.js lines 283 to 285: the 154 copy is the only one at the desktop reel box that the 1200 by 780 at 1.3x view draws; list which view draws it and whether a second box exists at 1280 by 800 at 1.25x and 1.5x (a single `machine-draws` run). Check: the list in these notes.
+
+Start: queue 680 item 1.
