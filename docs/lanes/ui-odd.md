@@ -1025,3 +1025,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 788.
+
+## Set 788 (2026-12-08)
+- Item 1 PASS: clicking each of the five filters in turn leaves exactly one `.filter.on` every time.
+- Item 2 PASS: at 390 px all five filters are 44 px tall, including after the Free play view is selected (the pill row does not change height).
+
+## Queue for set 789 (start item 1 next)
+1. Vision: the lobby filter row at 390 px has a visible focus outline when a filter gets keyboard focus (`outline` style and width from `getComputedStyle` after `focus()` with a keyboard Tab). Record the outline.
+2. Vision: the lobby tile links are reachable by Tab in order (the first six tab stops are the first six tiles' links, after the filters). Record the first six tab targets.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 789.
