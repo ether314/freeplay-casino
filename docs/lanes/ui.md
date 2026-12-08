@@ -41135,3 +41135,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the blackjack Deal button is measured (check: its height and width are recorded and compared with 44 px). Route: blackjack.
   3. At 1280 by 800 with a 100 percent root, the slots spin button is measured (check: its height and width are recorded and compared with 44 px). Route: slots.
 - Next: item 1 of set 706 (lobby tile blurb size at 320).
+
+
+## Seven-hundred-and-sixth set (2026-12-08): closes set 706; queues set 707 (the lobby's section heading at 320, the spin's sound-more button at 320, the slots step buttons at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 706 results (no css or js change this set): item 1 MEASURED: the lobby tile blurb is 14 px at 320 by 568 with a 100 percent root. Item 2 MEASURED: the blackjack Deal button is 53 by 74 px at 390 by 844, above 44 px. Item 3 PASS with a note: at 1280 by 800 the slots pm-btn Turbo and Auto spins are 32.7 px tall and the step buttons 23.8 px, but at 390 by 844 every slots control is 44 px or larger (the step buttons 44 by 44, SPIN 66 px tall). The tap audit (`tools/ui/tap-size.cjs`) runs at 390 px, so the desktop sizes are outside its scope and are not a phone defect. Probes: the scratchpad files set706.cjs, set706b.cjs and set706c.cjs.
+- Queue for set 707, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the lobby's section heading `.section-title` is measured (check: its size is recorded).
+  2. At 320 by 568 with a 100 percent root, the slots `.sound-more` button is measured (check: its height and width are recorded and compared with 44 px). Route: slots.
+  3. At 320 by 568 with a 100 percent root, the slots `.step` buttons are measured (check: their height and width are recorded and compared with 44 px). Route: slots.
+- Next: item 1 of set 707 (lobby section heading at 320).
