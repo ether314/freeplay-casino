@@ -21,6 +21,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 
 | Game | Rules | Honest long-run return |
 |---|---|---|
+| Zigzag | Six bars of heights 1 to 6 in a random order (all 720 orders equally likely). A turn is an inner bar higher than both neighbors or lower than both, so there are 0 to 4 turns. Fewer turns pay more: 0 turns 20.4× (2 orders, 1 in 360), 1 turn 4× (60), 2 turns 1× (236), 3 turns 0.5× (300), 4 turns 0.2× (122); stake back included | 96.0000% exact (`node tools/simulate-zigzag.mjs`, enumerates all 720 orders) |
+| Zigzag Boost (player-favored) | Zigzag with no turns paying 42× (the other pays unchanged) | 102.0000% exact (`node tools/simulate-zigzag.mjs`, enumerates all 720 orders) |
 | Gap Fill | Three different numbers are drawn from 1 to 9 (all 84 draws equally likely). Sorted, the smaller gap between neighbors pays: gap 1 (49 of 84 draws) 0.2×, gap 2 (25) 1×, gap 3 (9) 4×, gap 4 (only 1-5-9, 1 in 84) 9.84×; stake back included | 96.0000% exact (`node tools/simulate-gapfill.mjs`, enumerates all 84 draws) |
 | Gap Fill Boost (player-favored) | Gap Fill with a smallest gap of 4 paying 14.88× (the other pays unchanged) | 102.0000% exact (`node tools/simulate-gapfill.mjs`, enumerates all 84 draws) |
 | Compass Pick | Pick one of eight compass directions; a needle then lands on each direction 1 time in 8. The pay depends on the steps around the compass from your pick: exact hit 4× (1 in 8), one step away 1.2× (2 in 8), two steps 0.64× (2 in 8), three or four steps lose; stake back included. The circle looks the same from every direction, so every pick returns the same | 96.0000% exact for every pick (`node tools/simulate-compasspick.mjs`, enumerates all 8 picks and 8 landings) |
