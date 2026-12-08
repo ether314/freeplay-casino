@@ -41125,3 +41125,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 1280 by 800 with a 100 percent root, the slots reel area is measured (check: its size is recorded; the element is found by the class the slots screen uses).
   3. At 320 by 568 with a 100 percent root, the keno hit count is measured (check: its text and size are recorded).
 - Next: item 1 of set 705 (mines multiplier figure at 390).
+
+
+## Seven-hundred-and-fifth set (2026-12-08): closes set 705; queues set 706 (the lobby's tile blurb size at 320, the blackjack Deal button size at 390, the slots spin button size at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 705 results (no css or js change this set): item 1 MEASURED: after one safe click at 390 by 844 the multiplier `.mn-mult` reads "1.00×" at 28 px and the profit `.mn-profit` is 20 px (set 704 measured 24 px in another state, so the profit size is not fixed). Item 2 MEASURED: the slots reel wrap `.reels-wrap` is 514 by 308 px at 1280 by 800. Item 3 MEASURED: the keno count reads "0 of 10 picked" at 20 px at 320 by 568. Probes: the scratchpad file set705.cjs.
+- Queue for set 706, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the lobby's first tile blurb `.tile-blurb` is measured (check: its size is recorded).
+  2. At 390 by 844 with a 100 percent root, the blackjack Deal button is measured (check: its height and width are recorded and compared with 44 px). Route: blackjack.
+  3. At 1280 by 800 with a 100 percent root, the slots spin button is measured (check: its height and width are recorded and compared with 44 px). Route: slots.
+- Next: item 1 of set 706 (lobby tile blurb size at 320).
