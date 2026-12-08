@@ -46789,3 +46789,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1241. Vision: the "Your numbers" modal's Turn off button closes the limit without a confirm trap at 390 × 844. Check: after clicking Turn off, the modal's state changes and no confirm dialog is left open (to be measured).
   1242. Vision: the "Your numbers" modal's Save button is inside the 320 × 568 viewport width. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1240.
+
+## Set 1180 (1240 restated and measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1240 restated: the "10 minutes" entry in the Tab order is not a button. It is the "Reality check every" `<select>` (its options run "10 minutes" to "20 minutes", and its text reads as both), inside a label that is 65 px tall. The select itself is 44 px tall at 390 × 844. Passes.
+- Queue (open; three items):
+  1241. Vision: the "Reality check every" select is at least 44 px tall at 320 × 568. Check: the select's height is at least 44 px at 320 × 568 (to be measured).
+  1242. Vision: the "Your numbers" modal's Save button is inside the 320 × 568 viewport width. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+  1243. Vision: the "Turn off" action's button is not clipped at 320 × 568. Check: its scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1241.
