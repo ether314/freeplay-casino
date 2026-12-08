@@ -43616,3 +43616,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Honest note: the gold outline sits next to the tile's own gold frame and blends with it in a 390 screenshot; the cue is real (computed) but weak. Kept rather than reverted, because the press is otherwise shadow-only under reduce. A stronger cue (a darker inner ring) is a candidate for a later Vision item.
 - Changelog entry added.
 - Queue (items 471 to 473 stand; 471 is next).
+
+## Set 912 (queue items 471 to 473)
+
+- Item 471 (`landscape-check.cjs --viewports 320x568 --ids lobby`): sideways 0, main action below 0, Close out of reach 0. Exit 0. Passes.
+- Item 472 (`focus-return.cjs --width 390 --height 844`): 303 dialogs, focus returned in all. Exit 0. Passes.
+- Item 473 (hero text contrast at 1920, by hand): #f1e7d6 on the card (dark with a red radial at 50%), about 12:1. Passes.
+- Queue (five; item 474 is the first; 474 and 475 change css/app.css):
+  474. Change: the lobby top bar's balance pill and session pill share the same top (the 5 px centring difference from set 904). Align them with a single `align-self: center` rule on the topbar pills at 600 to 1100 px. Check: tops equal within 1 px at 600 and 800; audit lobby 600 and 800 exit 0.
+  475. Change: a stronger tile press cue under reduced motion: an inner 2 px darker ring (inset box-shadow) in addition to the set 911 outline, so the press reads on the gold frame. Check: computed box-shadow during press under reduce includes the inset ring, and a 390 screenshot read shows the ring.
+  476. Vision: the lobby's hero title at 1920 keeps two lines (the h1 is not one line at 1920). Check: `Range` line count on the h1 at 1920 at most 2.
+  477. Vision: the lobby's tile press at 320 (mouse) changes the transform (the phone press). Check: transform changes during `mouse.down` at 320.
+  478. Vision: the lobby's keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
+- Start: queue item 474 (top bar pill alignment).
