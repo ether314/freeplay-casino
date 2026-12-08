@@ -12228,7 +12228,17 @@ Queue 667 (2026-12-08; written when queue 666 closed):
 2. Vision: from the rule in item 1, one window that gives a 193 device px symbol box is computed and measured. Check: a reading for crown-224 or diamond-222 at that window, or the attempt recorded.
 3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against f96499e9c. Check: the diff in these notes.
 
-Start: queue 667 item 1.
+Done (2026-12-08, queue 667):
+1. Done (the rule). The reel symbol (the strip's img, css/app.css 331 to 332: width 100% of the reel column, aspect 1, padding 6%) takes its copy from a srcset in js/games/slots.js (lines 283 to 285: candidates 57, 64, 95, 96, 143, 144, 160, 192, 220, 222, 224 and so on). The browser picks the smallest candidate at or above the displayed width times the device ratio. So crown-224 and diamond-222 are drawn when the reel symbol displays about 104 CSS px at 1.85 dppx (193 device px, 650x460). The reel column's width is the input: not yet traced (the sizes attribute and the reel's CSS width).
+2. Parked (kind 1, carried from queue 666): the second reading needs a window where the reel symbol displays about 104 CSS px at its dppx. The next step is item 2 below.
+3. Carried to queue 668 item 3.
+
+Queue 668 (2026-12-08; written when queue 667 closed):
+1. Vision: the reel column's CSS width at each window (lobby-boxes.cjs style: the strip img's CSS width on slotsboost at 390x844@2, 768x1024@2, 1024x768@1.5 and 1280x800@1), recorded here as a table. Check: a table of at least four windows with the strip img's CSS width.
+2. Vision: from the table in item 1, one window whose strip img is about 104 CSS px at its dppx is measured for crown-224 and diamond-222 with machine-draws. Check: a reading for either copy, or the attempt recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 215214090. Check: the diff in these notes.
+
+Start: queue 668 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
