@@ -43012,3 +43012,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   282. Lobby first screen at 320 by 568 shows the hero card's title (h1) above the fold. Check: h1 top less than 568.
   283. The lobby's hero card remains readable at 1920 (text size at least 16 px on the hero paragraph). Check: computed font-size of the hero `p` at 1920.
 - Start: queue item 279 (search top at 1366 by 768).
+
+## Set 870 (queue items 279 to 283)
+
+- Item 279 (search top at 1366 by 768): 857 px down the page. Recorded limit (set 774 order: the search stays below the hero and the progress card). Measurement recorded, no change.
+- Item 280 (All games count matches the tiles at 1280): label 281, tiles 281. Passes.
+- Item 281 (tile titles not ellipsised at 1280): `text-overflow: clip`, not clipped. Passes.
+- Item 282 (h1 above the fold at 320 by 568): top 184 px, "Welcome to the House". Passes.
+- Item 283 (hero paragraph at least 16 px at 1920): 20 px. Passes.
+- Queue (five new; item 284 is the first):
+  284. Lobby section-head filter count labels at 1920 match the tile counts for Slots (20) and Table games (115): clicking each updates the grid to that count. Check: counts 20 and 115 after clicks.
+  285. The hero card's 3D canvas does not block pointer events on the search box at 390 (`elementFromPoint` at the search centre is the input or a descendant). Check: hit test returns the search input.
+  286. Tile hover at 390 with touch-only (no hover media): no hover lift on tap at 390. Check: `:hover` transform is `none` after a tap on a tile at 390 (touch emulation).
+  287. Lobby keyboard mode at 390 after the last ship (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0.
+  288. The "Jump to the games" button scrolls the page so the first tile is at or below the sticky bar at 390 (the set 822 behaviour). Check: first tile top at or below 117 px after a click.
+- Start: queue item 284 (filter counts match on click).
