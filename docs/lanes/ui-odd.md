@@ -2028,3 +2028,15 @@ Plateau note: the standing checks are clean. The one defect this run found (the 
 3. Vision: scratch screenshot of the Paytable of one non-gem game at 320 by 640 (for example dice), read it. Check: one judgement recorded with the path.
 
 - Next: item 1 of set 874.
+
+## Set 874 (2026-12-08)
+- Item 1 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids dice,crash,roulette` exit 0: clean.
+- Item 3 NOT DONE (recorded): the dice route has no Paytable control labelled "Paytable" (neither a button nor a text match opened a dialog in 8 s), and there is no js/games/dice.js; the route is built elsewhere. Not guessed further. Moved to set 875 item 3 with the route's file found first.
+
+## Queue for set 875 (start item 1 next)
+1. Vision: find the dice route's file (`grep -rl "dice" js/games/ js/*.js | head`) and its paytable control label. Check: the label and the file are recorded in the notes.
+2. Vision: scratch screenshot of the dice Paytable (or of the crash Paytable if dice has none) at 320 by 640, read it. Check: one judgement recorded with the path; the dialog box inside the viewport (measured).
+3. Vision: `node tools/ui/audit.cjs --widths 320 --ids dice,crash` (foreground). Check: exit 0.
+
+- Next: item 1 of set 875.
