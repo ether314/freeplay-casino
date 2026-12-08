@@ -43739,3 +43739,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   517. Vision: the no-match Clear button is reachable by Tab right after the message at 390. Check: from the search input, Tab reaches `.no-match-clear` within three presses.
   518. Vision: at 844 by 390 (a phone turned sideways) the lobby has no sideways scroll and the Jump link does not cover a tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exit 0.
 - Start: queue item 516 (Tab reaches the first tile within 20 presses at 1280).
+
+## Set 922 (queue items 516 to 518 measured; queue refilled)
+
+- Item 516 (Tab from the search field reaches a tile within 20 presses at 1280): one press. Passes.
+- Item 517 (the no-match Clear button is reached by Tab within three presses at 390): one press. Passes.
+- Item 518 (`landscape-check.cjs --ids lobby`): exit 0; sideways 0; main action below the viewport 0; Close out of reach 0. Passes. The report's first tile sits below the 375 px viewport at 667 by 375 (top 388 px). That is the expected position of the tiles below the hero in landscape, not a fault the check counts.
+- Queue (open; three items):
+  519. Vision: the filter chips at 320 are all visible without sideways page scroll: each chip's box lies inside the viewport, or the bar scrolls inside itself. Check: every `[role="tab"]` right edge at most 320 px, and the page's `scrollWidth` equals 320.
+  520. Vision: the tile's "Best" pill (`.tile-best`) is one line at 320. Check: its height is one line (under 26 px) on the tile carrying it at 320.
+  521. Vision: the "Your numbers" dialog's body scrolls inside the dialog at 320 by 480 px, so its last line is reachable. Check: its last paragraph's bottom is reachable by scrolling the dialog body (scrollTop max reveals it).
+- Start: queue item 519 (filter chips at 320).
