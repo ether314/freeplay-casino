@@ -12027,7 +12027,17 @@ Queue 647 (2026-12-08; written when queue 646 closed):
 2. Vision: the THIN count line in the summary carries its date (carried from queue 646 item 1). Check: the summary's THIN line has the count and the date of the table.
 3. Vision: the next THIN name after spin-gem-boost-304-q100 (the sixth entry of the THIN line) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
 
-Start: queue 647 item 1.
+Done (2026-12-08, queue 647):
+1. Done. alt-copy-test on spin-gem-boost-304-q100.webp (master spin-gem-boost.png, cut at 304x163, slotsboost 1920x1080@1.5, --quality lossless): lossless 52.9 dB, PASS, 47,140 bytes. Verdict NO: 28,134 bytes more than the current 19,006 bytes (the budget is 2,048). The copy is restored (git status clean). So the lossless cut passes the dB floor but not the byte budget; the q100 copy (41.2 dB, NEAR) stays. Decision: keep the current copy; a lossless copy is 2.5 times the bytes for 11.7 dB, which the budget rejects.
+2. Carried to queue 648 item 1 (the other candidates: q98 and q95 from the same master).
+3. Not done: the next THIN name (queue 646 item 3 carried to 648 item 3).
+
+Queue 648 (2026-12-08; written when queue 647 closed):
+1. Vision: alt-copy-test on spin-gem-boost-304-q100 with the default candidates (lossless, q98, q95) at 1920x1080@1.5, with --report in the scratchpad; the verdict for q98 and q95 goes in these notes. Check: three verdict lines printed, the copy restored (git status clean).
+2. Vision: if q98 or q95 is ADOPT (42 dB or better and within 2,048 bytes of 19,006), the copy is replaced in assets/machine and shipped with its own commit and smoke test; if NO, the notes say why. Check: either a commit that changes the copy, or the notes record NO for both.
+3. Vision: the next THIN name after spin-gem-boost-304-q100 gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+
+Start: queue 648 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
