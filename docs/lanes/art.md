@@ -11496,4 +11496,13 @@ Queue 599 (2026-12-08; open; written when queue 598 closed):
 2. Vision: `alt-copy-test.py` writes its table to a `--report FILE` as well as stdout, so a candidate run is kept with the lane's notes. Check: the file holds the same rows as stdout.
 3. Vision: the NEAR copies whose reference is a pooled picture (the stage backdrop, now tested with `--pooled`) — note in `art-copies.md` which copies need `--pooled`. Check: the table marks them.
 
-Start: queue 599 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no change): `tile-gem-rush-240.webp` (41.8 dB NEAR at 231 by 231 px, lobby 1280 by 720 at 1.5x; 40 KB lossless). The lossless candidate cut from `tile-gem-rush.png` at 240 is the same picture (40,054 bytes, 41.8 dB): the copy is already the best at that size. The lossy candidates read 33.3 and 33.4 dB (alpha rule). Passes; stays.
+
+Note for the table (not a copy result): `spin-gem-128.webp` and `crown-128.webp` still show their pre-change lowest readings (41.1 and 41.3) in `art-copies.md`, because `copies-list.py` keeps the lowest reading across every report it is given. Their current readings are 65.5 and 47.9 dB, and 45.1 and 65.5 dB. The fix is queue 600 item 1.
+
+Queue 600 (2026-12-08; open; written when queue 599 closed):
+1. `copies-list.py` drops a copy's readings from any report made before that copy's file last changed (a report is kept for a copy only if its file's mtime is not newer than the report's). Check: `spin-gem-128.webp` and `crown-128.webp` show their current readings in `art-copies.md`, and the NEAR count drops by two.
+2. Vision: `alt-copy-test.py --report FILE` writes its table to a file as well as stdout. Check: the file holds the same rows as stdout.
+3. Vision: the next NEAR copy with a master after `tile-gem-rush-240` (the list in `art-copies.md`). Check: a result line here.
+
+Start: queue 600 item 1.
