@@ -91,6 +91,9 @@ def when(path, first=False):
     if first and os.path.basename(path) in DATES:
         return DATES[os.path.basename(path)]
     rel = os.path.relpath(path, ROOT)
+    # queue 619 item 4: a copy changed in the working tree and not yet committed is dated by its file time (it is newer than any commit)
+    if not first and subprocess.run(["git", "diff", "--quiet", "--", rel], cwd=ROOT, check=False).returncode != 0:
+        return os.path.getmtime(path)
     args = ["git", "log", "--format=%ct", "--diff-filter=A", "--", rel] if first else ["git", "log", "-1", "--format=%ct", "--", rel]
     out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip().split("\n")
     out = [x for x in out if x]
@@ -192,6 +195,10 @@ def main():
     low = min((best[n][0] for n in best), default=0.0)
     summary = (f"Summary: {len(best)} copies, lowest reading {low:.1f} dB, {near} NEAR THE BAR, {under} UNDER THE BAR "
                f"(queue 601 item 3; the flags are per copy, the per-view rows are indented).")
+    # queue 619 item 2: the NEAR copies are named in the summary, not only counted
+    near_names = sorted(n for n in best if TARGET <= best[n][0] < TARGET + 1)
+    if near_names:
+        summary += f"\n\nNEAR THE BAR (under 42 dB): {', '.join(near_names)}."
     if changed:
         summary += f"\n\nCopies whose files changed since the reference: {', '.join(changed)}."
     if served:
