@@ -42187,3 +42187,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   5. Lobby landscape PLAY at 667 by 375: `landscape-check --ids lobby` prints the first tile's PLAY bottom at 666 px against a 375 px viewport. Decide: a zoom or a shorter hero band in the 667 by 375 query (set 752 pattern), with the tile tops and PLAY bottom measured before and after. Check: PLAY bottom at or under 375 px, and `landscape-check --ids lobby` exits 0 (it now does).
   6. `return-text` reads a route's note from the README table (by the game's name) as well as from the page, so Vault Rush and the Gem Rush routes compare without a hand check. Check: `return-text --paytable --ids vaultrush,gem3d,slots` reports 3 compared figures and 0 "NO NOTE RETURN" lines. Shared tooling: say so in the commit.
 - Start: queue item 3 (lobby tap sizes at 768 by 1024).
+
+## Set 810 (2026-12-08): queue item 3 done (lobby filter pills at 561 to 900 px)
+- Measured: `tap-size --width 768 --height 1024 --ids lobby` 1 small target: `button.filter` 722 by 36 px.
+- Change: `css/app.css` one rule, `body .filter { min-height: 44px }` at 561 to 900 px (the set 797 rule covered 901 to 1100 only). Filter pills now 44 px; three rows kept (set 777 decision).
+- Check after: tap-size 0 small targets; `audit --ids lobby --widths 768,390` clean; lobby games start about 24 px lower at 768 by 1024 (three rows of 8 px more each). Changelog entry added.
+- Next: queue item 4 (small text under 11 px on every route, background, one wait).

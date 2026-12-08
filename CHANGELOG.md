@@ -1,3 +1,7 @@
+## UI lane: the lobby's category filters are 44 px tall on a tablet (561 to 900 px wide)
+
+The filter pills (All games, Table games and the rest) were 36 px tall at 768 wide. They are now 44 px, the same touch height the phone and the wider tablet bands already use. The rows still sit as they did, three rows in all, and the games start about 24 px lower.
+
 ## UI lane: the lobby's welcome card is 12 px shorter on a phone, so the first game tile is nearer the top
 
 On a phone in portrait the welcome card's top and bottom padding is 16 px, down from 22 px. Every line of text is unchanged, and the first game tile moves up from 1532 px to 1520 px at 390 by 844.
