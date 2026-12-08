@@ -3579,4 +3579,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard13.txt`. Check: exit 0.
 3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1017.
+## Set 1017 result (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: 630 screens at 390 and 1280 px, clean.
+- Item 2 PASS: `audit.cjs keyboard` exit 0: 314 screens, clean.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes.
+
+## Queue for set 1018 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1018.
