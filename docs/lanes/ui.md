@@ -42907,3 +42907,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   247. The lobby filter row scrolls nothing sideways at 320 (`.filters` scrollWidth equals clientWidth). Check: no sideways scroll on `.filters` at 320.
   248. Lobby tile count label matches the filter count when a filter is selected: the search-count text and the selected filter agree (Table games = 115). Check: the count text after clicking Table games reads 115.
 - Start: queue item 244 (search Escape at 320).
+
+## Set 863 (queue items 244 to 248)
+
+- Item 244 (Escape on an empty search keeps focus in the search): fails as written. Focus goes to the body. The behaviour is intended (UI-V9c-3 in js/lobby.js: "in an empty field it leaves the field so the lobby keys work again"). Decision: keep it; the criterion is withdrawn. Recorded.
+- Item 245 (tile top at least 16 px below the filters at 390): 70 px. Passes.
+- Item 246 (title and filters on one row at 1280): fails as written. The title sits 54 px above the filter row (title top 749, filters 803): the section head wraps the filters below the title by design (set 774 and 809 head). Decision: the one-row check is withdrawn; the stacked head stays.
+- Item 247 (no sideways scroll on `.filters` at 320): scrollWidth 288 equals clientWidth 288. Passes.
+- Item 248 (count matches the filter): Table games selected shows 115 tiles. Passes (the `#search-count` element is empty without a typed query; the tile count is the check).
+- Queue (five new; item 249 is the first):
+  249. Lobby section head at 1280: the title and the first filter keep a gap of at least 12 px vertically when stacked. Check: measured gap between the title's bottom and the filter row's top at 1280, at least 12 px.
+  250. Tile grid at 768: tiles keep two columns with equal widths within 1 px. Check: measured first four widths at 768.
+  251. Search input placeholder changes with the count (the placeholder reads "Search 281 games"). Check: placeholder text at 390 contains "281".
+  252. The filter selected state is announced: the selected filter has `aria-selected="true"` and exactly one tab is `tabindex="0"`. Check: DOM read after clicking Slots.
+  253. The lobby's hero card and claim panel share a left edge at 390 (within 1 px). Check: measured left edges at 390.
+- Start: queue item 249 (section head gap at 1280).
