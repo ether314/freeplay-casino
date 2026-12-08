@@ -389,7 +389,7 @@ export function mount(root, ctx) {
     modal({
       title: `Binder: ${owned} of ${CREATURES.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-binder' }, cells), h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), h('div', { class: 'pr-binder' }, cells), h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
