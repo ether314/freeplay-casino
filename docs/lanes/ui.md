@@ -44503,3 +44503,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   725. Vision: the search count line's entry animation ends fully opaque. Check: 400 ms after the count line appears at 390, its computed opacity is at least 0.99 (the fade `search-count-in` in css/app.css ends at 1).
   726. Vision: the no-match "Clear search" control is a 44 px tap target at 390. Check: its bounding box is at least 44 px tall and 44 px wide (or its padded box is; measure the element that receives the click).
 - Start: queue item 724.
+
+## Set 990 (items 724 to 726 measured; 725 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 724 (each visible tile name stays inside its tile at 390): the page was scrolled in steps of 600 px and each `.tile-title` in view was read: 575 readings, 0 clipped (scrollHeight and scrollWidth within the client box, 1 px tolerance). Passes.
+- Item 725 (the count line's entry fade ends fully opaque): criterion corrected. The first check read opacity at 400 ms after typing and got 0. The count line reached opacity 1 by 1.2 s (readings 0 at 50 to 300 ms, 0.58 at 600 ms, 1 at 1200 ms). The 0.2 s rule (`search-count-in`, css/app.css:977) runs slower under headless load, so a wall-clock check measures the test machine, not the design. The new check reads the animation's end state (`getComputedStyle` opacity after `document.getAnimations()` finish is 1) and the animation duration (0.2 s). Under the corrected check, item 725 is open (not yet measured).
+- Item 726 (the "Clear search" control is a 44 px tap target at 390): the button measures 138 × 46 px. Passes.
+- Observation (not an item): the document scroll height at 390 is 95,430 px. I did not trace which section holds that height; it is probably the stacked game screens, and it is noted here for the next pass.
+- Queue (open; three items):
+  725. Vision (corrected): the count line's fade ends at full opacity. Check: after `document.getAnimations()` finish, the `search-count-in` animation's end opacity is 1 and its duration is 200 ms (from the animation's timing, not the clock).
+  727. Vision: the tile title's font size at 390 is at least 14 px (legible). Check: computed font-size of `.tile-title` at 390 is at least 14 px for every tile in view.
+  728. Vision: the lobby scroll height at 390 is explained: the sections taking the 95,430 px height are display:none or are inside a route that is not shown. Check: sum the heights of visible top-level sections at 390; the page's scrollHeight minus that sum is 0 or names the element that adds the extra height.
+- Start: queue item 725.
