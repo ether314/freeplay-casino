@@ -1,22 +1,23 @@
 {
   "copies": 137,
   "under_bar": 0,
-  "near_bar": 8,
+  "near_bar": 7,
   "lowest_db": 41.0,
   "budget_by_density_kb": {
-    "3x and up": 2549.7,
+    "3x and up": 2505.6,
     "1x": 606.1,
-    "2x": 1667.6,
+    "2x": 1667.4,
     "1.5x": 519.7
   },
   "budget_by_route_kb": {
-    "slots": 1141.8,
-    "slotsboost": 1701.6,
+    "slots": 1097.7,
+    "slotsboost": 1701.4,
     "gem3d": 169.7,
     "lobby": 1943.7
   },
   "stale_copies": [
     "crown-128.webp",
+    "crown-288.webp",
     "spin-gem-128.webp"
   ]
 }

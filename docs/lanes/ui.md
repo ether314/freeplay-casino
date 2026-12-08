@@ -42193,3 +42193,53 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Change: `css/app.css` one rule, `body .filter { min-height: 44px }` at 561 to 900 px (the set 797 rule covered 901 to 1100 only). Filter pills now 44 px; three rows kept (set 777 decision).
 - Check after: tap-size 0 small targets; `audit --ids lobby --widths 768,390` clean; lobby games start about 24 px lower at 768 by 1024 (three rows of 8 px more each). Changelog entry added.
 - Next: queue item 4 (small text under 11 px on every route, background, one wait).
+
+## Set 811 (2026-12-08): queue items 4 and 5 decided
+- Item 4 (small text under 11 px at 390 px on every route): `small-text.cjs --below 11` 0 text elements under 11 px across 285 routes, 0 CSS-size; DONE exit=0. Passes.
+- Item 5 (lobby landscape PLAY at 667 by 375): WITHDRAWN. The check cannot pass by design: the lobby is a scrolling list, and a tile about 300 px tall starts at 361 px on a 375 px viewport, so its PLAY button is below the fold for every tile in the list. The landscape check's main-action rule applies to the game screens, not to a lobby list. Decision: no change; the lobby keeps its list layout.
+- Queue (open items, each with its check):
+  6. (set 809 item 6) `return-text` reads a route's note from the README table as well as the page, so Vault Rush and the Gem Rush routes compare without a hand check. Check: `return-text --paytable --ids vaultrush,gem3d,slots` compares 3 figures with 0 "NO NOTE RETURN" lines. Shared tooling: say so in the commit.
+  7. Contrast on every game screen, background, one wait: `audit.cjs contrast --report <scratchpad file>`. Check: CONTRAST clean, or each failing line named with its colour pair and fixed in its file.
+  8. Lobby tap sizes at 844 by 390 (landscape band): `tap-size --width 844 --height 390 --ids lobby` reports 0 small targets; if not, fix the lobby's landscape rule in `css/app.css`.
+  9. Lobby tap sizes at 1024 by 768: `tap-size --width 1024 --height 768 --ids lobby` reports 0 small targets; if not, fix at the 901 to 1100 band (set 797 pattern).
+- Start: queue item 6 (return-text README notes).
+
+## Set 812 (2026-12-08): queue items 6 to 9 settled
+- Item 6 (`return-text` reads the README note): decided as a limit, no tool change. A route's README row needs a route-id to name mapping, and several rows share a name ("Gem Rush" covers three routes), so the match would be a guess. The three figures (gem3d, slots, vaultrush) were hand-checked in set 809 and agree with their rows. Recorded.
+- Item 7 (full contrast, every game screen, background, one wait): `audit.cjs contrast` CONTRAST clean, 566 screens at 390 and 1280 px, DONE exit=0. Passes.
+- Item 8 (lobby taps at 844 by 390): 1 small target, `input.game-search` 793 by 38 px. Fix: `css/app.css` appended rule, `body .game-search { min-height: 44px }` at 561 px and wider, max-height 420 px. After: 0 small targets; `audit --ids lobby --widths 390` clean; `landscape-check --ids lobby` sideways 0, below 0, Close 0. Changelog entry added.
+- Item 9 (lobby taps at 1024 by 768): 0 small targets (40 targets). Passes; no change.
+- Queue (open items, each with its check), refilled from the lane goal:
+  10. The lobby search box at 390 by 844 and 320 by 568: `tap-size --width 390 --height 844 --ids lobby` and `--width 320 --height 568` both report 0 small targets (the search is 44 px at phone width per set 776; confirm, do not assume).
+  11. Keno's board at 768 by 1024 after set 793 (cells 45 px): `tap-size --width 768 --height 1024 --ids keno,kenoboost` already 0; add the Keno Play button's bounding box to `fold-check` output at 768 by 1024 and record its bottom (must stay above 1024 px).
+  12. The lobby hero's landscape coin against the topbar at 844 by 390 (set 755 item 3): measure the coin's vertical centre against the topbar's centre; decided by a 4 px tolerance; no change unless it is off by more than that.
+  13. The Paytable dialogs' Close buttons at 320 by 568 (dialogs opened by `return-text --paytable`): `landscape-check`-style reach check at portrait 320: each Close inside the viewport. Check: `landscape-check --viewports 320x568 --ids lobby,dice,slots` reports Close out of reach 0.
+- Start: queue item 10 (lobby search taps at 390 and 320).
+
+## Set 813 (2026-12-08): queue items 10 to 13 settled; four checks run
+- Item 10 (lobby taps at 390 by 844 and 320 by 568): 0 small targets at both. Passes.
+- Item 11 (Keno's Play above the fold at 768 by 1024): Play bottom 956 px on keno and kenoboost (fold 1024). Passes.
+- Item 12 (landscape hero coin against the topbar at 844 by 390): WITHDRAWN. The coin's centre is 85 px and the topbar's is 25 px; the coin sits in the hero band directly under the topbar (card top 71 px), by design. The 4 px tolerance was my own, not a defect. No change.
+- Item 13 (Close reach at 320 by 568, lobby, dice, slots): Close out of reach 0 across 3 screens and 4 dialogs. Passes. The exit 1 is two main action buttons below the 320 by 568 viewport (dice and slots), the portrait height limit recorded in earlier sets; not a Close finding.
+- Four checks run (not queue items): `name-check` exit 0; `title-check` exit 0 (281 of 281 titles); `dialog-widows` exit 0 (299 dialogs, 0 one-word last lines); `landscape-check --viewports 390x844 --ids lobby,dice,slots,vaultrush` Close out of reach 0 (6 dialogs).
+- Queue (five new, each with its check):
+  14. `text-widows.cjs --ids lobby,dice,slots,vaultrush,keno` at 1280 (the tool takes --widths for the width band): 0 one-word last lines.
+  15. Keyboard reach for the lobby after the filter (set 810) and search (set 812) heights: `audit.cjs keyboard --ids lobby` clean.
+  16. Picture gap at 390 by 844 for the lobby and the three most-used routes: `picture-gap.cjs --min 10 --width 390 --height 844 --ids lobby,dice,slots` exit 0.
+  17. Small text under 11 px at 320 by 568 on the lobby: `small-text.cjs --below 11 --width 320 --ids lobby`; if any body text is under 11 px, decide and fix or record.
+  18. Lobby tap sizes at 1280 by 800 (desktop): `tap-size --width 1280 --height 800 --ids lobby`; any small target is fixed in the 1100-plus band with the set 797 pattern, or recorded.
+- Start: queue item 14 (text widows at 1280).
+
+## Set 814 (2026-12-08): queue items 14 to 18 done
+- Item 14 (text widows at 1280, five routes): 3462 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 15 (lobby keyboard reach after sets 810 and 812): `audit.cjs keyboard --ids lobby` clean (1 screen). Passes.
+- Item 16 (picture gap at 390 by 844, lobby, dice, slots): exit 0; 0 gaps closer than 10 px (dice above 12, below 10). Passes.
+- Item 17 (small text under 11 px at 320 by 568, lobby): 0 text elements under 11 px. Passes.
+- Item 18 (lobby taps at 1280 by 800): 0 small targets of 46. Passes.
+- Queue (five new, each with its check):
+  19. Lobby taps at 1440 by 900 (desktop): `tap-size --width 1440 --height 900 --ids lobby`; any small target is fixed in the 1100-plus band, or recorded with its size.
+  20. Unselected filter hover at 1280 (desktop): the computed border colour of a `.filter:not(.on)` changes on hover (UI-L153-1 gold edge), measured with a headless hover; if it does not change, fix the rule in `css/app.css`.
+  21. The lobby's first tile top and row count at 1024 by 768 and 1280 by 800 after set 810: record the numbers and check the tile grid has equal tiles per row except the last (one measurement script, saved under `tools/ui/` if it is kept).
+  22. Lobby game tiles at 768 by 1024: each tile's PLAY and title inside the tile frame (bounding boxes), 0 spill.
+  23. Lobby tile tab order at 1280: the Tab order goes left to right, top to bottom through the tiles (the keyboard pass reports reach, not order): a short probe reading the focused tile's href in sequence for the first twelve tiles.
+- Start: queue item 19 (lobby taps at 1440 by 900).

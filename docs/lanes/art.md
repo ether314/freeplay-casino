@@ -11685,7 +11685,35 @@ Queue 618 (2026-12-08; written when queue 617 closed):
 
 2 RESULT (2026-12-08, DONE, PASS): the three runs are merged into `docs/lanes/reports/q618-second-views.txt` (the q614 boost and lobby sweeps and the q615 edge run; the q618-boost408 file is replaced by it, so the list stays at nine). Dated by the earliest run (1796710980), conservative. The table now shows: `spin-gem-boost-904` with four readings (lowest 41.9 dB at 390 by 844 at 4x; no longer THIN); `tile-gem-rush-240` with two (41.8 dB at 1280 by 720 at 1.5x and 1440 by 900 at 1.5x; no longer THIN); `spin-gem-boost-408-q95` at 41.0 dB (2.1x, NEAR). Gate passes: 137 copies, 8 NEAR, 0 UNDER. The merged file also adds copies read at more views, so the copy count went from 129 to 137.
 
-Queue 618 open items: 3 (above). Item 4 (added):
+3 RESULT (2026-12-08, DONE, FINDING, NO CHANGE): `stage-gem.webp` (1280 px copy, pooled reference) at four slots views: 1280 by 800 at 1x, drawn 1005 by 628 px: 42.5 dB; 1920 by 1080 at 1x, drawn 1380 by 862 px: 41.3 dB; 1440 by 900 at 1.5x, drawn 1657 by 1036 px: 41.3 dB; 1920 by 1080 at 2x: not drawn (the 2x desktop uses `stage-gem-2x.webp`, which has no PNG master, so it is not measured). Cause: at 1920 by 1080 the copy is stretched 1.08 times, and at 1440 by 900 at 1.5x 1.3 times, so the 1280 copy has less detail than its box. The fix would be a larger copy at 1x desktops from 1366 wide, but that adds bytes, and the adoption rule allows only a 2 KB change. Decision: no change; the 41.3 dB stands, above the 41 dB floor. A larger copy would need its own byte decision (queue 618 item 5). The readings are in the notes only, not a listed report (the list holds nine).
+
+4 RESULT (2026-12-08, DONE, NO CHANGE): `alt-copy-test.py spin-gem-boost-408-q95.webp spin-gem-boost.png slotsboost 1920x1080@2.05,1920x1080@1.9 --size 440x236 --quality 95`: 26,296 bytes (+4,002 over the 22,294 of the current copy, over the 2 KB rule), 41.5 dB at 2.05x and 42.1 dB at 1.9x. Rejected on bytes; the current copy stays.
+5 RESULT (2026-12-08, DONE, NO CHANGE): `alt-copy-test.py stage-gem.webp stage-gem.png slots 1920x1080@1,1440x900@1.5 --size 1408x880 --pooled --quality 95`: 114,698 bytes against 50,674 for the current copy (+126 percent, against the 10 percent budget exception set before the measurement); 42.3 dB at both views. The dB passes and the bytes do not, so the current 1280 copy stays at 41.3 dB. The finding in item 3 stands.
+
+Queue 619 (2026-12-08; written when queue 618 closed):
+1. Vision: `alt-copy-test.py` prints a verdict that applies both rules, the dB (42 or better at every view) and the bytes (no more than 2 KB bigger than the current file), as ADOPT or NO, so a candidate's outcome is one line. Check: a run that fails one rule prints NO with the rule it broke.
+2. Vision: `copies-list.py`'s summary line names the NEAR copies (not only their count), so the notes can be checked against the table without reading it. Check: the summary names each NEAR copy, and the names match the table's NEAR lines.
+3. Vision: a `--max-extra-bytes N` option on `alt-copy-test.py` (default 2048) so the budget rule for a bigger copy (item 5 of queue 618 used 10 percent) is set on the command line and recorded in the output. Check: the option appears in the header, and the verdict uses it.
+
+Start: queue 619 item 1.
+
+5. Vision: a 1408 by 792 q95 copy of `stage-gem.png` for 1x desktops from 1366 to 1919 wide (the stretch at 1920 by 1080 is 1.08 times now). Its bytes against `stage-gem.webp`'s, and its reading at 1920 by 1080 at 1x and 1440 by 900 at 1.5x. Decision rule to record before measuring: adopt only if the reading is 42 dB or better at both views AND the increase is 10 percent or less of the current copy's bytes (a budget exception, recorded as such). Check: a result line here.
 4. Vision: a 440 by 236 q95 copy of the 408 boost SPIN for the 1.9 to 2.1 span, measured at 1920 by 1080 at 1.9x and 2.05x (`alt-copy-test.py ... --size 440x236 --quality 95`). Adopt only at 42 dB or better at both views and no more than 2 KB bigger than 22,294 bytes; otherwise no-change. Check: a result line here.
 
-Start: queue 618 item 3.
+Start: queue 618 item 4.
+
+## Queue 619 results (2026-12-08)
+
+1 RESULT (DONE, PASS): `alt-copy-test.py` prints one verdict per candidate, ADOPT or NO, with the rule it broke (42 dB or better at every view that draws it; no more than `--max-extra-bytes`, default 2,048, bigger than the current file). Checked on the 408 boost SPIN: the lossless, q98 and q95 candidates print NO with their reasons.
+2 RESULT (DONE, PASS): `copies-list.py` names the NEAR copies in its summary line, and the names match the table's NEAR lines.
+3 RESULT (DONE, PASS): `alt-copy-test.py --max-extra-bytes N` sets the byte budget on the command line; the rules line in its output names the budget used.
+4 RESULT (DONE, DECISION): a copy changed in the working tree and not yet committed is dated by its file time, not its last commit. Rule: a reading counts only if it was taken after the copy's last commit, so a copy change is committed, then measured, then listed. Session check: `crown-288` shows its old reading STALE after the change.
+5 RESULT (DONE, ADOPT): `assets/symbols-3d/webp/crown-288.webp` replaced by a lossless re-cut from `crown.png` at 288 by 288 (`alt-copy-test.py crown-288.webp crown.png slotsboost 1920x1080@1.9 --size 288x288`: lossless 44,932 bytes at 42.2 dB, verdict ADOPT, against the lossy copy's 45,168 bytes and 41.9 dB). Shipped (commit 8c4adcd04) with `ship.cjs --smoke lobby,slots,dice` (passed). `crown-288` is drawn in the lobby centre at densities about 2.15 to 2.19 (`js/lobby.js` line 48), so its 1.9x reading is one band; the lobby band is queue 620 item 3.
+6 RESULT (DONE, NO CHANGE): `diamond-288.webp` (41.5 dB at 1920 by 1080 at 1.9x, NEAR). The candidates from `diamond.png` at 288: q98 40.8 dB (17,054 bytes) and q95 40.5 dB (14,884 bytes) both under 42, lossless "not drawn at this view" (the win did not draw the copy in that run). The lossless candidate is not measured yet: queue 620 item 1.
+
+Queue 620 (2026-12-08; written when queue 619 closed):
+1. Vision: re-measure the `diamond-288` lossless candidate at 1920 by 1080 at 1.9x, with more spins, so the lossless reading exists. Check: a result line here; adopt under the verdict rule only if 42 dB or better and within 2 KB of the current file (`alt-copy-test.py diamond-288.webp diamond.png slotsboost 1920x1080@1.9 --size 288x288`).
+2. Vision: `alt-copy-test.py` retries the spin until the copy is drawn (as `win-draws.cjs` does), so "not drawn at this view" is rare and a verdict is produced without a manual rerun. Check: a run that printed "not drawn" in queue 619 item 6 gives a reading on the retry.
+3. Vision: measure `crown-288` in the lobby at the band that draws it (about 2.15 to 2.19 density, `js/lobby.js` line 48), into a listed report dated after the copy's commit (8c4adcd04). Check: a lobby reading at 42 dB or better for `crown-288.webp` in the table.
+
+Start: queue 620 item 1.
