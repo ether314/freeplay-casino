@@ -183,7 +183,9 @@ export function mount(root, ctx) {
     pending = { tier, stake: tier.stake, cards, idx: 0, settled: false };
     message.className = 'dice-message';
     message.textContent = 'Ripping…';
+    // a crinkling tear: three quick scratches
     sfx('scratch');
+    if (!reducedMotion()) [110, 230].forEach((ms) => timers.add(setTimeout(() => sfx('scratch'), ms)));
     pack.style.setProperty('--tear', '1');
     pack.classList.add('torn');
     await wait(520);
