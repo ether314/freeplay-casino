@@ -42262,3 +42262,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   27. "Jump to the games" at 320 by 568 is visible on the first screen (top under 568 px), or recorded as a limit with the number.
   28. The lobby's search results at 1280: the first result tile's top and the filter row's bottom are at least 8 px apart (no overlap). Check: bounding boxes in one probe.
 - Start: queue item 24 (empty search result at 390).
+
+## Set 817 (2026-12-08): queue items 24 to 28 settled
+- Item 24 (empty search at 390 by 844): "No games match “zzzz”." is shown, 16 px, centred (103 to 287 px). The search box sits at 1460 px and the message at 1559 px, about 100 px below it, so it is on the same screen as the box. Passes.
+- Item 25 (search clear button taps at 390): `tap-size` checks one search clear button and reports 0 small targets. Passes.
+- Item 26 (search box on the first screen at 390 by 844): the box is at 1460 px, so it is not on the first screen. Recorded as a decision: the search sits under the hero and the progress cards (the set 774 order), and moving it is the owner's option (c) in set 774. No change.
+- Item 27 ("Jump to the games" at 320 by 568): the button sits at 627 px, below the 568 px screen. This is the 320 px portrait limit already recorded (the hero is about 460 px tall). No change.
+- Item 28 (results at 1280 with a search, no overlap): the first result tile is 101 px below the filter row's bottom. Passes.
+- Queue (five new, each with its check):
+  29. Lobby tile pills at 390 and 768: the "Today's pick" pill, the "Best" pill and the tile title do not overlap one another (bounding boxes, text extent for the title). Check: 0 overlaps reported across all tiles at both widths.
+  30. Dialog Close reach at 375 by 667 (a short phone) for the lobby, dice, slots and vaultrush: `landscape-check --viewports 375x667 --ids lobby,dice,slots,vaultrush`, Close out of reach 0.
+  31. The lobby search box and the filter row share a right edge at 390 and 1280 (within 1 px). Check: one probe reading both right edges.
+  32. The lobby's 3D hero canvas sits inside its card at 390 by 844 (bounding boxes, both edges). Check: 0 px outside the card.
+  33. `focus-return.cjs` at 1280 (desktop): if the tool takes no width, a probe opens each Paytable on the dice route at 1280 and presses Escape; focus returns to the opener. Check: 0 failures.
+- Start: queue item 29 (tile pills and titles).
