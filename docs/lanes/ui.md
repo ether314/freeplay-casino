@@ -45001,3 +45001,69 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   834. Vision: crash at 320 × 640 read as an image. Check: 2x screenshot of #/crash at 320 × 640; record the first fault, or "no fault".
   835. Vision: mines at 390 × 844 read as an image. Check: 2x screenshot of #/mines at 390 × 844; record the first fault, or "no fault".
 - Start: queue item 833.
+
+## Set 1031 (screenshot reviews of keno, crash and mines; a real fault on crash fixed; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno at 390 × 844 (read as an image): clear. One decorative detail: a pink bulb on the top-left edge of the board is half outside the frame. Kept (decorative, no effect on use); recorded.
+- Crash at 320 × 640 (read as an image): the main action, Bet, sat below the fold. Measured: Bet 630 to 682 px at 320 × 640 and 320 × 568 (the fold is 640 and 568); the 390 × 844 layout clears it (681 to 741 px). Cause: the stack (graph 154 px, heading, auto cash-out row, chips, bet line) is taller than a short phone.
+- Rejected fixes, measured: (a) a sticky bet dock on portrait phones, as roulette has. It brings Bet into view but covers the multiplier ("1.00×") and the status line, which are the screen's main readout: worse. Reverted. (b) a narrower auto cash-out row: the row already fit on one line; no change. Reverted.
+- Fix (kept): at max-height 700 px the crash graph is 300 by 108 (was 300 by 160), `body .game.crash .crash-view` in css/app.css (UI-S1031-1). Measured: Bet 580 to 632 px at 320 × 640 (in view, 8 px clear); the multiplier and the graph read clearly (screenshot read as an image); 390 × 844 unchanged (681 to 741); the layout audit (`node tools/ui/audit.cjs --ids crash --widths 320,390`) is clean.
+- Known limit: 320 × 568 (the smallest phones) keeps Bet below the fold (Bet at 580 to 632 px, needs about 65 px more). Recorded, not changed: the only further saving would be the graph's heading or the chip size, each of which weakens the screen.
+- Queue (open; three items):
+  833. Vision: the mines screen at 390 × 844 read as an image (2x screenshot taken in set 1031's run; read it next). Check: no fault, or a fault with its measured position and CSS file.
+  834. Vision: keno's decorative bulb cut at the board's top-left edge: decide keep or clip the bulb inside the frame. Check: the bulb's bounding box is inside the board's box at 390 × 844 (or recorded as decorative with the reason).
+  835. Vision: crash at 320 × 568 is the recorded limit; re-check after any change to the chip or graph sizes. Check: Bet's bottom at 320 × 568 is at most 568 px, or the limit is restated with the measured figure.
+- Start: queue item 833.
+
+## Set 1032 (mines reviewed; a short-phone fault measured, not yet fixed; queue set)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 833 (mines at 390 × 844, read as an image): clean. The Start button's bottom sits exactly on the fold (gap 0 px), which the fold check counts as on screen. Recorded: no room for the home-indicator inset on phones; no change yet.
+- Mines at short phones (measured, a real fault): Start is below the fold at 390 × 667 (top 784, bottom 836 px; the fold is 667) and at 320 × 640 (778 to 826 px). Blocks at 390 × 667: game head 139 to 205 (66 px); stats and grid `.mn-screen` 217 to 604 (387 px; the grid `.mn-grid` is 264 px, 25 cells of 45 px); mine-count row `.dice-modes` 614 to 660 (46 px); bet panel `.bj-panel` 666 to 836 (170 px, chips, bet line, Start); hint 852 to 910.
+- Size of the gap: Start must come up about 177 px to clear 667 px with a margin. Smaller cells and tiles, a shorter header and a one-row bet panel together save about 100 px. That is not enough on its own.
+- Rejected: a sticky bet dock as on roulette. At this height the dock (170 px) would cover the bottom 5 rows of the grid, which is where the player picks cells. Rejected for the same reason as crash's dock in set 1031.
+- Decision: the fix needs a layout change for short phones, not a size tweak. Queue it as a section (836 to 838) with the measurements above; the next run starts with the bet panel's layout (one row for count, stake and Start at 667 px).
+- Queue (open; three items):
+  836. Vision: mines at 390 × 667: Start's bottom is at or above 659 px (8 px clear). Check: `Start` bottom ≤ 659 at 390 × 667 (measured 836 now). Files: css/app.css (max-height 700 rules for `.game.mines`).
+  837. Vision: mines at 320 × 640: Start's bottom is at or above 632 px. Check: `Start` bottom ≤ 632 at 320 × 640 (measured 826 now).
+  838. Vision: mines at 390 × 844 keeps Start at least 8 px above the fold after the change. Check: `Start` bottom ≤ 836 at 390 × 844 (measured 844 now).
+- Start: queue item 836.
+
+## Set 1033 (item 836 and 837 measured as infeasible by CSS; withdrawn with the reason; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Blocks at 390 × 667, from the DOM (not guessed): stats row `.mn-readout` 80 px; grid `.mn-grid` 264 px (25 cells at 44 to 45 px); message 24 px; mine-count row `.dice-modes` 46 px; chips 48 px; bet row 44 px; Start 52 px; the gaps add about 73 px. Total from the game head's top (139 px): Start's bottom at 836 px.
+- Why CSS cannot close the 177 px: the grid's floor is 264 px with 44 px cells (the tap-target rule, 44 px, is the reason the cells stay at 44). Everything above and below the grid, at its tightest, still needs about 110 px more than a 667 px viewport allows. Every row is a control the player uses (stats, mine count, stake, Start), so the only savings are removing rows, which means a DOM change.
+- Rejected options, measured in this set's reasoning: (a) cells at 36 px (saves 68 px, breaks the 44 px tap rule); (b) a sticky dock (170 px) covers the bottom five grid rows where the player picks cells; (c) hiding the mine-count row (removes a control the game needs).
+- Decision: withdraw items 836 and 837 as CSS fixes. Record the mines screen at 390 × 667 and 320 × 640 as a known limit: Start sits below the fold on phones shorter than about 840 px. A redesign (for example, the mine count in the stats row) is a DOM change for the games lane's mines file and is logged for that lane.
+- Item 838 (Start at most 836 px at 390 × 844): kept as a regression guard (measured 844; the fold check counts it on screen).
+- Queue (open; three items):
+  839. Vision: the mines hint below Start is reachable by scroll at 390 × 667 (it sits below the top bar when scrolled to). Check: after scrolling to the hint at 390 × 667, its top is at least 117 px (the top bar's height).
+  840. Vision: the mines screen at 320 × 640 has no sideways scroll. Check: scrollWidth ≤ innerWidth at 320 × 640 on #/mines.
+  841. Vision: the mines stats row keeps its two tiles side by side at 390 × 844. Check: the two `.mn-readout` tiles have the same top at 390 × 844.
+- Start: queue item 839.
+
+## Set 1034 (items 839 to 841 measured on mines; queue refilled with keno)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 839 (mines hint reachable by scroll at 390 × 667, below the top bar): after scrolling to the hint its top is at 465 px (top bar 117 px). Passes.
+- Item 840 (no sideways scroll at 320 × 640 on mines): scroll width 320 = viewport 320. Passes.
+- Item 841 (the two mines stats tiles sit side by side at 390 × 844): both tops at 217 px, 175 px wide, grid display. Passes. (A first reading of -1 came from resizing the viewport without a reload; the reload reading is the valid one.)
+- Queue (open; three items), on keno, which has the same bottom-bet layout as crash and mines and was not measured at short heights:
+  842. Vision: keno's Play button is on screen at 320 × 640 (fold 640). Check: `Play` on #/keno at 320 × 640 has bottom ≤ 640 px.
+  843. Vision: keno's Play button is on screen at 390 × 667. Check: `Play` on #/keno at 390 × 667 has bottom ≤ 667 px.
+  844. Vision: keno's Play button is on screen at 390 × 844 (regression guard). Check: `Play` on #/keno at 390 × 844 has bottom ≤ 844 px.
+- Start: queue item 842.
+
+## Set 1035 (keno's Play measured against the fold; 842 and 843 withdrawn by decision UI-W336; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno Play (page coordinates, the bet line is static on short phones by UI-W336, app.css:1188): at 390 × 844 the Play button spans 779 to 832 px (sticky, on screen). At 390 × 667 it spans 1405 to 1458 px (static, one scroll away). At 320 × 640 it spans 1461 to 1511 px.
+- Items 842 and 843 (Play on screen at 320 × 640 and 390 × 667) are withdrawn: UI-W336 records the decision (a sticky bet line covered the board's bottom row at 320 × 700, so the bet line is static on phones up to 760 px tall). They measured the decision, not a fault. Recorded as a known limit: Play is about two screens down on short phones.
+- Item 844 (Play on screen at 390 × 844, regression guard): bottom 832 px, on screen. Passes.
+- Queue (open; three items):
+  845. Vision: on keno at 390 × 667, Play is no more than two screens below the top (page scroll ≤ 2 × 667 = 1334 px). Check: Play's top at 390 × 667 is at most 1334 px in page coordinates (measured 1405 now; this would be a change, so the check is a decision point: if it fails, record the board's height and the cell count as the reason).
+  846. Vision: keno's board fits in the first screen at 390 × 844 (the grid's bottom at or above the sticky bet line's top). Check: the keno grid's bottom ≤ the bet line's top at 390 × 844.
+  847. Vision: keno's pays row is on screen at 390 × 844. Check: `.kn-pays` top is less than 844 px at 390 × 844 with the page at scroll 0.
+- Start: queue item 845.
