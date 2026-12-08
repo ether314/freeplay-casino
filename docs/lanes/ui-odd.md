@@ -3158,4 +3158,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
 3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 975.
+## Set 975 result (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+- Item 2 PASS: `text-widows.cjs --widths 390,1280`: 3229 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `close-box.cjs --widths 390` exit 0: 323 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 976 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/name-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 976.
