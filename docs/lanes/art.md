@@ -13085,3 +13085,30 @@ Start: queue 736 item 1.
 3. Vision: the lobby and slots audit after the logo change: `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540`, foreground, three-minute limit. Check: exit 0, or each finding named here.
 
 Start: queue 737 item 1.
+
+1 RESULT (2026-12-08, DONE; candidate found, not adopted): the reel crown at 375 by 667 at 2x draws `crown-128` at 108 px, 40.6 dB (UNDER). Two swap tests (the copy restored byte for byte, `cmp` verified, each run repeated until the crown was drawn): `crown-119` under the 128 name reads 41.2 (NEAR, not enough); an exact 108 lossless cut from `crown.png` reads 65.1 dB. The exact cut is the candidate. It needs a `108w` entry in the reel's crown srcset in `js/games/slots.js` (the games lane's file, cross-lane), and the requests between about 97 and 108 px would also pick it, so queue 738 measures those views before adoption.
+2 RESULT (2026-12-08, DONE): the 256 logo copies at slots 560 by 700 at 1.3x: base `logo-gem-rush-256` 44.4 dB (220 px); boost `logo-gem-rush-boost-256` 43.5 dB (220 px). Both hold.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540` reports "AUDIT: clean (3 game screens and the lobby)" and exits 0.
+
+## Queue 738 (2026-12-08; written when queue 737 closed)
+
+1. Vision: the crown's 108 px candidate (65.1 dB exact cut, queue 737 item 1): find the reel views whose sharp-srcset request falls between 97 and 108 px (one run per view with the reel's crown drawn, `ROUTES=slots` at the phone views 375 by 667 at 2x and 390 by 844 at 3x, and any view the crown is drawn at in that range), and list each with the copy it draws now. Check: one line per view in these notes.
+2. Vision: with the list from item 1, test `crown-108.webp` (the exact cut) under the 108w entry, one swap test per view it would be picked at, each reading at 42 or higher and no view below its baseline. Adopt only if all pass (cross-lane for the games lane: `js/games/slots.js`, logged in `docs/lanes/cross-lane.md`). Check: the readings in these notes.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 738 item 1.
+
+1 RESULT (2026-12-08, DONE; the views in the 97 to 108 px request range): 375 by 667 at 2x draws `crown-128` at 108 px (40.6 UNDER). 360 by 640 at 2x draws `crown-122` at 103 px (43.5). 390 by 844 at 3x draws `crown-220` at 171 px (47.4). 412 by 915 at 2.625x draws `crown-220` at 160 px (48.4). 430 by 932 at 3x draws `crown-288` at 193 px (50.9).
+2 RESULT (2026-12-08, PARTLY DONE; swap tests, each restored byte for byte with `cmp`): an exact 108 cut under the 128 name reads 65.1 at 375 by 667 at 2x. The same 108 cut under the 122 name reads 39.2 UNDER at 360 by 640 at 2x (a request of 103 px would pick a 108 file there: a 4.3 dB regression). An exact 103 cut under the 122 name reads 65.0 at 360 by 640 at 2x.
+DECISION (2026-12-08, no change): the exact cuts (103 and 108) are the right copies, but a srcset entry for each would also catch the requests just below 103 and 108 px, which were not measured (the dead zone of a 0.93 to 0.99 downscale again). Shipping only the 108 entry regresses 360 by 640 at 2x, so nothing is added. The fix is one exact copy per integer request the reel can make in the 97 to 110 px range, each measured at its view. Queue 739 takes the 97 to 102 px requests first.
+
+## Queue 739 (2026-12-08; written when queue 738 closed)
+
+1. Vision: the reel's requests of 97 to 102 px (the views that would take a 103 entry): find which copy each draws now, one run per view where the crown is drawn, and record the reading. Check: a reading per integer request in these notes, or the views that could not be drawn in three runs.
+2. Vision: the exact-cut plan for the 97 to 110 px range: one exact copy per integer request that a measured view draws (103 and 108 are the two known), measured at their own views with a swap test before any srcset change. Check: the list of copies needed, with the readings.
+3. Vision: the standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 739 item 1.
+
+1 RESULT (2026-12-08, PARTLY DONE; no request in 97 to 102 px yet): four more phone views, each run up to three times until the reel drew a crown: 320 by 568 at 2x draws `crown-110` at 88 px (44.8 dB, below the 97 to 108 range); 414 by 736 at 2x draws `crown-146` at 123 px (43.6); 360 by 780 at 2x draws `crown-122` at 103 px (43.5, as before); 375 by 812 at 2x draws `crown-128` at 108 px (40.6, as before). The 97 to 102 px requests are not yet seen in any view.
+Queue 739 item 1 stays open for the 97 to 102 px requests: the next views to sample are the 2.5x and 3x widths between 360 and 414 px, and the tablet widths at 2x.
