@@ -2213,3 +2213,15 @@ Plateau note: sets 878 to 888 found no new defect; the one defect since set 868 
 3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
 
 - Next: item 1 of set 889.
+
+## Set 889 (2026-12-08)
+- Item 1 PASS (judgement, no change): the Vault Rush 3D Paytable at 390 by 844 (scratch screenshot set889-vaultrush-paytable-390.png). Figures and symbol names are whole; the table (fits its dialog) and the Hold and Win text read cleanly; the dialog's last line sits at its scrolled end. Keep. The route's Paytable is reached by its text "Paytable" (the label works for vaultrush, unlike the non-gem routes in set 876).
+- Item 2 NOT CONFIRMED: the return line is not in the first screen of the dialog, so the 99 percent that `return-text.cjs --paytable` reads for vaultrush is not checked here. Recorded for a run that scrolls the dialog to its end and reads the return line.
+- Item 3 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 890 (start item 1 next)
+1. Vision: scroll the Vault Rush Paytable to its end (scratch probe, deleted) and read the return line; compare with the tool's 99 percent. Check: the line is found and matches, or the mismatch is named.
+2. Vision: `node tools/ui/return-text.cjs --paytable` (confirm the vaultrush line). Check: exit 0; mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 890.
