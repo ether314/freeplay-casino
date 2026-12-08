@@ -2583,3 +2583,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 919.
+
+## Set 919 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3470 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 299 dialogs, 617 paragraphs, 0 one-word last lines.
+
+## Queue for set 920 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0, at most two title sizes per width.
+2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 920.
