@@ -3002,4 +3002,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
 
-- Next: item 1 of set 960.
+## Set 960 result (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 390,1280`: 3119 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+- Sets 909 to 960 remain clean apart from set 924 (fixed in 22f12d31). The Vision list still has no item that finds a new defect on the current checks, so the next real step is a new check that looks at something the audit does not measure. Candidate for set 961: a per-route screenshot diff at 390 px against the last shipped set, to see visual change that no current check reads.
+
+## Queue for set 961 (start item 1 next)
+1. Vision: write a screenshot diff (`tools/ui/shot-diff.cjs`, committed) that saves a 390 px screenshot of each game route to the scratchpad and reports the routes whose pixels changed since the previous run. Check: a run on the same tree reports 0 changes.
+2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 961.
