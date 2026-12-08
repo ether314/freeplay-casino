@@ -41487,3 +41487,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Items 3 to 6: Sum to Ten boost (865 px), Dice Climb and its boost, and the number-grid and card routes remain as set 729 says. 320 px: 10 folds now (diceclimb, diceclimbboost, dragontiger, dragontigerboost, lottery, pickthree, pickthreeboost, sumtotenboost, twodice, twodiceboost).
 - Audit clean on repeatroll, repeatrollboost, horses and horsesboost at 320 and 390 px. 360 and 390 px are unchanged by these rules (all are scoped to 340 px and below).
 - Next: set 729 item 3 (Sum to Ten boost, 21 px over).
+
+## Set 729 item 3 results (2026-12-08): Sum to Ten and its boost above the fold at 320 px
+- DONE (`css/app.css`, UI-set-729-3, at 340 px and below): Sum to Ten's four pick buttons were a column (one a row, 208 px tall in the boost). At 340 px and below they are a two-column grid (`display: grid !important`, which the page's inline flex style needs). The buttons keep their 46 px height. Measured with `fold-check --width 320 --ids sumtoten,sumtotenboost`: 0 folds (the boost was 865 px). The audit is clean on both at 320 and 390 px, and a screenshot at 320 px was checked by eye: two-line labels, no overflow.
+- 320 px folds now 8: diceclimb and its boost, Dragon Tiger and its boost, Lottery, Pick Three and its boost, Two Dice and its boost. Items 4 (Dice Climb) and 5 (the number and card routes) are next, per set 729.
