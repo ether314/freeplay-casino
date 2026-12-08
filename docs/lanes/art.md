@@ -11553,4 +11553,11 @@ Queue 605 (2026-12-08; open; written when queue 604 closed):
 2. Vision: `gemrush-plaque-band-416-lossless.webp` (104 KB): if its PNG master exists, test a q95 copy with `alt-copy-test.py` at the box it is drawn at. Check: the table here, and the adoption rule of queue 596.
 3. Vision: `copies-list.py` marks the lossless copies that nothing references as UNREFERENCED in their line. Check: the marker appears for any copy with no reference in `css/` or `js/`.
 
-Start: queue 605 item 1.
+1 RESULT (2026-12-08, DONE, PASS): each of the 24 unread lossless copies was searched in `css/`, `js/`, `index.html` and `tools/playtest/`. 18 are referenced (the plaque bands, the 896 logo, the boost plaque, the SPIN and bar copies, in `css/scene.css`, read by `machine-draws.cjs` or `gem-rush-machine.cjs`). Six are NOT REFERENCED: `spin-gem-460`, `spin-gem-500`, `spin-gem-552` and their boost copies. `tools/assets/spin-gem-tablet-copies.py` wrote all four widths (440, 460, 500, 552); the CSS draws only 440. The six were removed with `git rm` (105 to 160 KB each, about 0.8 MB; restorable from git history), and the generator now writes 440 only, with a comment. Checks: no reference to the six in `css`, `js`, `index.html` or `tools/playtest`; `GAMES=slots,slotsboost SMOKE_JOBS=2` exit 0 (`slots` and `slotsboost` 0 errors).
+
+Queue 606 (2026-12-08; open; written when queue 605 closed):
+1. `gemrush-plaque-band-416-lossless.webp` (104 KB, drawn on the game screens): if `gemrush-plaque-band.png` (or its master) exists, test a q95 copy with `alt-copy-test.py` at the box it is drawn at. Check: the table here, and the adoption rule of queue 596.
+2. Vision: `copies-list.py` marks a copy UNREFERENCED in its line when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it (the check queue 605 item 3 asks for). Check: the marker appears for a test copy that is removed from a temporary copy of the tree.
+3. Vision: `spin-gem-tablet-copies.py --check` (or a note) so the next re-run does not add the orphans back. Check: the script's output lists only 440.
+
+Start: queue 606 item 1.
