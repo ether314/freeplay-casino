@@ -43184,3 +43184,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   332. Lobby keyboard mode at 900 after the last ship (`audit.cjs keyboard --ids lobby --widths 900`): KEYBOARD clean, exit 0.
   333. Lobby layout audit at 900 (`audit.cjs --ids lobby --widths 900`): exit 0.
 - Start: queue item 329 (top bar right edge at 561).
+
+## Set 882 (queue items 329 to 333)
+
+- Item 329 (top bar right edge at 561, set 880): 0 px off (544 and 544). Passes.
+- Item 330 (title inset in the hero card at 900): 34 px from the card's left edge, 75 px from its top. Passes (at least 12 px).
+- Item 331 (coin overhang at 900): 13 px, 2.6% of the card width (bound 6%); the coin covers the dotted frame's edge but not its text (set 881 screenshot). Passes.
+- Item 332 (`audit.cjs keyboard --ids lobby --widths 900`): KEYBOARD clean, exit 0. Passes.
+- Item 333 (`audit.cjs --ids lobby --widths 900`): clean, exit 0. Passes.
+- Queue (five new; item 334 is the first):
+  334. Hero card at 1024: the coin stays inside the card's dotted frame (overhang at most 2%). Check: overhang at 1024 measured.
+  335. Top bar at 1100 to 1200 (the boundary of the 1100 rule): one row, no wrap. Check: bar height at 1100, 1150 and 1200 is one row (about 61 px).
+  336. Filter pills at 900 keep one row or wrap cleanly with 44 px each. Check: pill heights 44 at 900 and the wrap row count recorded.
+  337. Search box at 900 is 44 px or taller. Check: measured height.
+  338. Lobby layout audit at 1100 (`audit.cjs --ids lobby --widths 1100`): exit 0. Check: exit 0.
+- Start: queue item 334 (hero coin overhang at 1024).
