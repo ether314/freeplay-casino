@@ -12620,3 +12620,19 @@ Start: queue 696 item 3 (smallest).
 3. Vision: the table's STALE rows (queue 683 note 3): a row whose flag reads STALE should show its current reading first, so a reader does not take the old number. Check: the amethyst or topaz row reads its current dB first in the regenerated table, or the rule written in these notes.
 
 Start: queue 697 item 1.
+
+1 RESULT (2026-12-08, DONE as a decision): the crown's 1.4x view (box 162) reads 41.5 NEAR with the 174 file. `lobby-centre-bands.py` bands only densities that read under 41, so it does not band 41.5 and the generator was not extended by hand. Decision: keep the 174 file for 1.4x (NEAR, not UNDER), and do not add a band until the rule is changed on purpose. The 162 test file was removed again.
+2 RESULT (2026-12-08, RESOLVED by queue 699): the diamond-288 single-file block at lobby 2.155 and 2.19 was an artifact of my own candidate tests. The page as drawn reads 42.9 dB at 267 px (2.155x) and 42.0 dB at 272 px (2.19x) (`reports/q699-diamond288.txt`). Both clear 42, so no band is needed.
+3 RESULT (2026-12-08, DONE): the STALE rule already holds. The table's headline dB is the current reading, and the STALE text marks only the older, ignored one. The gate (`check-copy-table.sh`) exits 0 on 205 copies from 71 reports: lowest 37.4 dB, 18 NEAR THE BAR, 5 UNDER THE BAR (the existing flags, not new ones from this cycle).
+
+## Queue 699 (2026-12-08; written when queue 697 closed)
+
+Measured the lobby diamond as drawn at 2.155 and 2.19 (q699). Committed the q699 report, the regenerated `art-copies.md`/`.json` and the report lists. Shipped with the gate at exit 0.
+
+## Queue 700 (2026-12-08; written when queue 699 closed)
+
+1. Vision: `diamond-288.webp` on the slots route at 1920 by 1080 at 1.9x (NEAR 41.5). Measure it as drawn at that view with `machine-draws.cjs`, then decide: a lossless 288 cut if it passes, or record it as NEAR with the figure. Check: the verdict at 1.9x in these notes and the gate exits 0.
+2. Vision: write the decision for the crown's 1.4x NEAR (41.5) into `lobby-centre-bands.py` as a stated rule (bands at 41 to 42 are NEAR and kept), so the next session does not reopen it. Check: the generator's `--check` exits 0.
+3. Vision: re-measure `tile-gem-rush-231.py` as written (queue 696 item 3) against the adopted 231 file, and keep the adopted file unless the re-run passes at its 231 box. Check: the two readings in these notes.
+
+Start: queue 700 item 1.
