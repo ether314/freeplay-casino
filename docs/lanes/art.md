@@ -12289,7 +12289,17 @@ Queue 673 (2026-12-08; written when queue 672 closed):
 2. Vision: the next THIN name (the first entry of the THIN line after diamond-224 leaves it) gets its second real in-band reading (a different box, not a repeat). Check: its row shows a second reading at a different box and the gate exits 0.
 3. Vision: the gate's runtime (the full run, timed) recorded in the lane notes under the README gate note, so the next session knows the foreground limit. Check: the time in these notes.
 
-Start: queue 673 item 2 (item 1 needs the table regenerated first).
+Done (2026-12-08, queue 673):
+1. Done (THIN diff). Against e2411942d: logo-gem-rush-boost-288.webp left THIN (a second real box); diamond-224 left in queue 672; no names entered. THIN 17 to 15 across this table regeneration and the last (the diff is row by row; recorded here, not by count).
+2. Done. logo-gem-rush-boost-288.webp (band: slotsboost default 1x image-set and css/scene.css 373 and 381 bands): second real reading at 1200x780@1.3 = 46.6 dB at a 224x56 px box (the first was 44.4 dB at 246x62, 1920x1080@1). Report q673-logoboost288.txt, listed, dated. The row shows three readings, lowest 44.4 dB. The copy is unchanged; the gate exits 0; 181 copies from 32 reports.
+3. Done. The copies gate, timed on the full foreground run: 1 minute 55 seconds (real), exit 0. The earlier 4-minute estimate was wrong; the 115-second cut in queue 672 was the only failure, and the 590-second limit is enough. Recorded for the README gate note.
+
+Queue 674 (2026-12-08; written when queue 673 closed):
+1. Vision: the next THIN name (the first entry of the THIN line: logo-gem-rush-224.webp) gets its second real in-band reading (a different box from its first, found from its band rule in css/scene.css, grep the name). Check: its row shows a second reading at a different box and the gate exits 0.
+2. Vision: the THIN line's next name (logo-gem-rush-boost-224.webp, second in the line) gets the same treatment if item 1 closes. Check: its row shows a second real reading.
+3. Vision: the THIN count and the row-by-row diff against 29de8654c after the next regeneration are written here. Check: the diff in these notes.
+
+Start: queue 674 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
