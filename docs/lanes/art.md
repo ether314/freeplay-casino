@@ -11337,4 +11337,12 @@ Next, queue 582 item 6 (new, from this result): the three-coin stack on portrait
 2 RESULT (2026-12-08, DECIDED, no change): the portrait backdrop at 3x (40.6 dB, four pairs). Measured: the drawn copy is the lossy `stage-gem-portrait.webp` (83 KB, 780 by 1200, the master's size); a lossless copy of the PNG master reads 99 dB at the drawn boxes, but weighs 935 KB, eleven times the lossy file, and a 3x phone would download it. Decided: keep the lossy file; it reads 40.6 to 41.4 depending on the method, 0.4 dB or less under the target on a cover-scaled backdrop, and the cost of 935 KB on every 3x phone is not justified by that. Recorded reason, not fixed.
 3 RESULT (2026-12-08, DONE, PASS; `assets/machine/roulette-wheel.webp` is now lossless, 187 KB, from `roulette-wheel.png`, generator `tools/assets/roulette-wheel-576.py` switched to lossless with a 200 KB limit): the 576 copy served at 3x and above now reads 74.0 dB at 540 px (390 by 844 at 3x, `machine-draws.cjs`), where the lossy copy read 39.6 dB. Cost: +136 KB, only on 3x-and-up screens and the default (no other rule uses it, `css/scene.css` line 1827 and the 2.99-and-under rules name the 384 and 256 copies). The 1.5x to 2.99x band still takes the 384 copy.
 
-Start: queue 583 item 4 (lobby device sweep, in the background), then item 5.
+4 RESULT (2026-12-08, DONE, PASS): `VIEWS=devices ROUTES=lobby node tools/playtest/machine-draws.cjs`, 148 pairs over five device sizes (1536x864@1.25, 1280x720@1.5, 1440x900@2 and the phones). Lowest reading 41.3 dB (`reel-velvet.webp` 631 px, 1440x900 at 2x), so every pair is at 41 dB or better; none needs a fix.
+5 RESULT (2026-12-08, DONE, PASS, no change): `tools/assets/tablet-face-bands.py --check` at the default of 4 workers exits 0 in this container; peak child resident memory 358 MB (`FB_WORKERS` default stays 4; the 2-worker default was not needed).
+
+Queue 584 (2026-12-08; open; written when queue 583 closed):
+1. The lobby's `reel-velvet.webp` at 2x (41.3 dB, the lowest of queue 583 item 4): measure whether a 1000 px copy would hold 41 dB at 631 px. Check: a measurement row in this file; change only if the copy is under 41 dB at the drawn box.
+2. Re-run `node tools/ui/audit.cjs --ids lobby --widths 320,390` after the roulette 576 lossless change (`ccbb4df72`) to confirm no layout effect. Check: exit 0, or each finding listed with its cause here.
+3. Vision: a `tools/assets/` generator that writes every machine copy's PSNR table to one report file, so a future queue does not re-run the device sweep by hand. Check: the report file lists all 148 pairs with the same readings.
+
+Start: queue 584 item 1.
