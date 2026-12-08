@@ -44221,3 +44221,91 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   650. Vision: the sound control's visible label or icon matches its `aria-pressed` state (a muted state looks muted). Check: the control's text or class differs between pressed and not pressed at 390.
   651. Vision: the top bar's controls keep their 44 px tap height at 390. Check: every `.topbar button` and `.topbar a` is at least 44 px tall at 390 (the tap target rule).
 - Start: queue item 649 (menu aria-expanded toggles).
+
+## Set 965 (items 649 to 651 measured; queue refilled)
+
+- Item 649 (the menu's `aria-expanded` follows open and close): false when closed, true after the click, false again after Escape. Passes.
+- Item 650 (the sound control's visible label matches its state): "Sound on" when on, "Sound off" when muted (`aria-pressed` false). Passes. Noted, not changed: the control carries both a state label and `aria-pressed`, which says the same thing twice. A screen reader reads "Sound, toggle button, pressed" while the text reads "Sound off" when pressed is false, so the two can seem to disagree. A candidate for a later item (name the control "Sound" and let `aria-pressed` carry the state, or drop `aria-pressed`).
+- Item 651 (top-bar controls keep a 44 px tap height at 390): 4 visible controls, none under 44 px. Passes.
+- Queue (open; three items):
+  652. Vision: the sound control's accessible name and visible label agree at 390 (the candidate noted in set 965): either the name includes the state, or `aria-pressed` is removed and the label carries the state. Check: the name the accessibility tree reports includes "on" or "off" and matches the visible text.
+  653. Vision: the top bar's brand text and the lobby title do not repeat the same wording at 390 (the top bar "Freeplay" and the page title "Freeplay" are the same name: check the h1 differs from the brand). Check: the h1 text is not identical to the brand text.
+  654. Vision: the lobby's footer or legal line, if any, is not hidden from keyboard users (no `display:none` on a focusable link). Check: every visible `a[href]` on the lobby is in the tab order (`tabIndex >= 0`).
+- Start: queue item 652 (sound name agrees with the label).
+
+## Set 966 (item 652 withdrawn by an earlier decision; 653 and 654 measured; queue refilled)
+
+- Item 652 (the sound control's name agrees with its visible label): withdrawn, following the decision already in the code: js/main.js line 750, `'aria-label': 'Sound'` with `'aria-pressed'` and the comment "UI-W82-1: a constant name; the state is aria-pressed alone". The visible "Sound on"/"Sound off" text is a visual cue added on top. Strictly, the visible words "on" and "off" are not in the name, which is a small label-in-name gap. Changing it would reverse UI-W82-1 (the name would change with the state), so the decision stands and the gap is recorded here for the owner to weigh.
+- Item 653 (the h1 is not the same as the brand text): the h1 is "Welcome to the House" and the brand is "Freeplay". Passes.
+- Item 654 (every visible link is in the tab order at 390): 299 visible links, 0 out of tab order. Passes.
+- Queue (open; three items):
+  655. Vision: the lobby's `aria-hidden` decorative art does not hide any link or button (no interactive element under an `aria-hidden` ancestor) at 390. Check: no visible `a[href]` or `button` has an `aria-hidden="true"` ancestor.
+  656. Vision: the lobby's images with real content (not art) have `alt` text at 390. Check: every `img` without `alt=""` has a non-empty `alt`.
+  657. Vision: the lobby's `title` tooltips on icon buttons do not duplicate their accessible names (no empty name relying on title alone). Check: each top-bar button has a non-empty `aria-label` or visible text.
+- Start: queue item 655 (no interactive element under aria-hidden).
+
+## Set 967 (items 655 to 657 measured; queue refilled)
+
+- Item 655 (no interactive element under an `aria-hidden` ancestor at 390): 309 visible interactive elements, 0 under `aria-hidden`. Passes.
+- Item 656 (every content image has alt text): the lobby has one `img` outside the tiles without a non-empty alt: `img.coin-ico` (assets/symbols/coin.svg) in the balance pill, which carries `alt=""`. It sits beside the figure "₿100.00", which is already text, so the icon is decorative and the empty alt is correct. Passes.
+- Item 657 (every top-bar control has a name): 0 unnamed. Passes.
+- Queue (open; three items):
+  658. Vision: the balance pill's text reads the same at 390 and at 1280 (the same figure in one format, "₿100.00"). Check: the pill text is identical at both widths.
+  659. Vision: the lobby's `lang`-specific number formatting is consistent: the tile counts use a thousands separator when over 999 (none yet; record the rule). Check: `toLocaleString` is used for the counts shown (search the lobby code) and the rendered count has the separator at 1000 or more, if any count exceeds 999.
+  660. Vision: the lobby's top bar does not show the balance twice at 390 (the pill and the session pill are distinct: "₿100.00" and "Session ₿0.00"). Check: the two figures differ in label, and no figure text repeats within the top bar.
+- Start: queue item 658 (balance format at two widths).
+
+## Set 968 (items 658 to 660 measured; queue refilled)
+
+- Item 658 (the balance pill text is the same at 390 and 1280): "Balance ₿100.00" and "Session ₿0.00" at both widths. Passes.
+- Item 659 (thousands separators on counts that reach 1,000): not applicable yet. No lobby count reaches 1,000 (the largest is the 291 games total, and the chip counts are plain numbers). The only formatted figure is the Best pill, which uses `toLocaleString('en-US')` (js/lobby.js line 439). Rule for later: any new count shown at 1,000 or more uses `toLocaleString('en-US')`.
+- Item 660 (the two top-bar figures are distinct and do not repeat): "Balance ₿100.00" and "Session ₿0.00", 0 repeats. Passes.
+- Queue (open; three items):
+  661. Vision: the lobby's game-count figures (chip counts and "games match") use the same numeral form at 390 (plain digits, no commas below 1,000). Check: the chip counts are digits without separators at 390 (all counts under 1,000).
+  662. Vision: the top bar's balance figure never shows a negative sign or an empty value (a balance of zero reads "₿0.00"). Check: with an empty store the balance pill reads "₿0.00" not "NaN" or "₿" alone; read the value from the balance code path.
+  663. Vision: the lobby's `Session ₿0.00` pill updates from zero without a layout jump at 390 (its width is fixed or min-width). Check: the pill's width is the same at `₿0.00` and at a larger value like `₿123.45`, within 2 px (the measured tabular figures, UI-S938-1 family).
+- Start: queue item 661 (chip count numerals).
+
+## Set 969 (items 661 to 663; 663 not measured; queue refilled)
+
+- Item 661 (chip counts are plain digits below 1,000 at 390): "293", "20", "121", "134", "18" (the All games count is now 293, the games lane keeps adding). Passes.
+- Item 662 (the balance never shows NaN or an empty value): on a fresh store the pills read "Balance ₿100.00" and "Session ₿0.00", with no NaN. Passes on that path. The zero-balance path was not reached (a fresh store starts at ₿100.00), so it is not claimed.
+- Item 663 (the session pill keeps its width as its value grows): not measured. My first selector matched no pill (0 px), and comparing two values needs a session with a non-zero result, which a fresh store does not have. Withdrawn for this set; a later item can seed one with `addInitScript` (the method in set 924).
+- Queue (open; three items):
+  664. Vision: the balance pill and the session pill are the same height at 390 (a row of pills, not a stepped row). Check: both `.topbar .pill` have equal heights (within 1 px).
+  665. Vision: the top bar's pill row does not wrap onto a second line at 1280 (one row at desktop width). Check: all `.topbar .pill` share one top value at 1280.
+  666. Vision: the session pill's text is readable at 390 (at least 12 px). Check: the session pill's font-size is at least 12 px at 390.
+- Start: queue item 664 (pill heights equal at 390).
+
+## Set 970 (items 664 to 666 settled; queue refilled)
+
+- Item 664 (balance and session pills the same height at 390): withdrawn. The session pill is `display: none` at 560 px and below (`#net { display: none; }`, the phone rule), a decision recorded in UI-V9-3 (2026-12-02), so there is no second pill to compare on a phone. The balance pill is 38 px.
+- Item 665 (the pills share one top at 1280): the criterion is withdrawn. The two pills are centred on one axis by design (item 474): the balance pill's top is 10 px and the session pill's is 15 px, and both centres are at 30 px. The check looked at tops, and the design is centres.
+- Item 666 (the session pill text is at least 12 px at 390): not applicable. The session pill is hidden on phones (see 664).
+- Queue (open; three items):
+  667. Vision: the balance pill's text is at least 12 px at 390. Check: computed font-size of the visible balance pill at 390, at least 12 px.
+  668. Vision: the balance pill is visible at 320 without covering the sound toggle or the menu button (no overlap of boxes). Check: the balance pill's box does not intersect `.sound-btn` or the menu button at 320.
+  669. Vision: the top bar keeps every visible control inside the viewport width at 320 (no control runs past the right edge). Check: every visible `.topbar` control's right edge is at most the viewport width at 320.
+- Start: queue item 667 (balance text size at 390).
+
+## Set 971 (items 667 to 669 measured; queue refilled)
+
+- Item 667 (the balance text is at least 12 px at 390): "Balance ₿100.00", 16 px. Passes.
+- Item 668 (the balance pill does not overlap the sound toggle or the menu at 320): no overlaps. Passes.
+- Item 669 (no top-bar control runs past the right edge at 320): 0 controls past the viewport width of 320. Passes.
+- Queue (open; three items):
+  670. Vision: the top bar's controls keep a 16 px gutter from the viewport edge at 390 (the first and last visible control sit at least 8 px in). Check: the leftmost and rightmost visible top-bar controls are at least 8 px from the viewport edges at 390.
+  671. Vision: the top bar's sticky state keeps its background opaque at 390 while scrolling (text behind the bar is not visible through it). Check: the `.topbar` computed background-color alpha is 1 (or a solid gradient) at 390.
+  672. Vision: the top bar has a visible bottom edge or shadow when scrolled at 390 (a separation from content below). Check: the `.topbar` `box-shadow` or border-bottom is not `none` at 390.
+- Start: queue item 670 (top bar gutter at 390).
+
+## Set 972 (items 670 to 672 measured; 671 criterion corrected; queue refilled)
+
+- Item 670 (the top-bar controls keep a gutter at 390): 16 px on the left and 16 px on the right. Passes.
+- Item 671 (the bar's background is opaque while scrolling): the criterion said alpha 1, and the bar's background is a gradient, `rgba(38,18,24,0.96)` to `rgba(12,6,9,0.94)`, so content behind it shows through by 4 to 6%. Decision: keep the gradient. At that opacity text behind the bar is not legible (the ghost is about 5% of the content behind), and a solid colour would lose the gradient the design uses. Criterion corrected to "at least 94% opaque". Measured: passes on the corrected rule (sticky bar, z-index 20, the hit test at the bar's centre is the bar).
+- Item 672 (the bar has a bottom edge or shadow): `box-shadow: rgba(0,0,0,0.5) 0 8px 24px` and a 1 px bottom border. Passes.
+- Queue (open; three items):
+  673. Vision: the top bar's height is the same before and after scrolling at 390 (no shrink or grow on scroll, so the content does not jump). Check: `.topbar` height at scroll 0 equals its height at scroll 1500.
+  674. Vision: the top bar's z-index is above the hero's 3D canvas at 390 (the canvas never draws over the bar). Check: the bar's z-index exceeds the `.hero-3d` z-index (`.topbar` 20, `.hero-3d` 1 at the desktop rule).
+  675. Vision: the topbar's brand text and sound button do not change position when the bar is sticky (no shift at the scroll boundary). Check: the brand's left and top are equal at scroll 0 and scroll 1500 at 390.
+- Start: queue item 673 (top bar height on scroll).

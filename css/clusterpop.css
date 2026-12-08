@@ -1,4 +1,4 @@
-/* Cluster Pop (games lane): a 3 by 3 board of gems; colour and shape both carry the colour. */
+/* Cluster Pop (games lane): a 3 by 3 board of gems; color and shape both carry the color. */
 .clusterpop { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .clusterpop .game-head { width: 100%; }
 .cp-board { display: grid; grid-template-columns: repeat(3, 62px); grid-auto-rows: 62px; gap: 6px; padding: 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
@@ -11,18 +11,18 @@
 @media (max-width: 360px) { .cp-board { grid-template-columns: repeat(3, 58px); grid-auto-rows: 58px; } .cp-cell { font-size: 31px; } }
 @media (prefers-reduced-motion: reduce) { .cp-cell { transition: none; } .cp-cell.hit { transform: none; } }
 
-/* the colour-count choice */
-.cp-colours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 360px; }
-.cp-colour { min-height: 44px; padding: 4px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 700; }
-.cp-colour[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.45); }
-.cp-colour:disabled { opacity: 0.6; }
+/* the color-count choice */
+.cp-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 360px; }
+.cp-color { min-height: 44px; padding: 4px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 700; }
+.cp-color[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.45); }
+.cp-color:disabled { opacity: 0.6; }
 
 /* a phone held sideways: the board sits left, the message and the bet controls right, so Deal stays in view */
 @media (orientation: landscape) and (max-height: 430px) {
   .clusterpop { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .clusterpop .game-head { grid-column: 1 / -1; }
   .clusterpop .cp-board { grid-column: 1; grid-row: 2 / span 4; }
-  .clusterpop .dice-message, .clusterpop .cp-colours, .clusterpop .bj-panel, .clusterpop .hint { grid-column: 2; width: 100%; margin: 0; }
+  .clusterpop .dice-message, .clusterpop .cp-colors, .clusterpop .bj-panel, .clusterpop .hint { grid-column: 2; width: 100%; margin: 0; }
   .clusterpop .hint { display: none; }
   .clusterpop .bj-panel { gap: 6px; }
 }

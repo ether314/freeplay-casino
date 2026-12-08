@@ -1,3 +1,7 @@
+## Games lane: Color Runs, a run-counting game (NEW)
+
+- Seven gems in a row, three colors. A run is a block of neighboring gems of one color, drawn as a bar under the gems; the fewer runs, the more it pays (1 run 180.64× down to 7 runs nothing). Return 96.0000%, exact over all 2,187 rows (`node tools/simulate-colorruns.mjs`). **Color Runs Boost** (player-favored) pays 224.38× for one run and returns 102.0000%. Spelling: the games lane's game text uses American spelling, so Cluster Pop's "colour" wording was changed to "color" too.
+
 ## Games lane: Orbit Match, a ring-alignment game (NEW)
 
 - Two rings of six symbols. The inner ring turns to the position where the most slots match the outer ring, the matches light up, and that count pays (2 matches 0.2× up to 6 matches 104.15×). Return 96.0004%, exact over all 16,777,216 pairs of rings (`node tools/simulate-orbitmatch.mjs`). **Orbit Match Boost** (player-favored) pays 145.52× for six matches and returns 101.9993%. With reduced motion the inner ring does not turn.
@@ -48,7 +52,7 @@ On a tablet-width screen the top bar wraps, and "Your numbers" fell to the left 
 
 ## Games lane: Cluster Pop, a gem-cluster game (NEW)
 
-- A 3×3 grid of gems in four colours. Same-colour gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colours. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`). **Cluster Pop Boost** (player-favored) raises the whole-grid pay and returns exactly 102.0000%. You pick 3, 4 or 5 colours under the grid: fewer colours make clusters common and small, more make them rare and big, and every choice returns the same.
+- A 3×3 grid of gems in four colors. Same-color gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colors. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`). **Cluster Pop Boost** (player-favored) raises the whole-grid pay and returns exactly 102.0000%. You pick 3, 4 or 5 colors under the grid: fewer colors make clusters common and small, more make them rare and big, and every choice returns the same.
 
 ## UI lane: the lobby's search box is as wide as the category filters on every phone
 
