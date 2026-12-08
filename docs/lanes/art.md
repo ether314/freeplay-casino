@@ -13085,3 +13085,15 @@ Start: queue 736 item 1.
 3. Vision: the lobby and slots audit after the logo change: `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540`, foreground, three-minute limit. Check: exit 0, or each finding named here.
 
 Start: queue 737 item 1.
+
+1 RESULT (2026-12-08, DONE; candidate found, not adopted): the reel crown at 375 by 667 at 2x draws `crown-128` at 108 px, 40.6 dB (UNDER). Two swap tests (the copy restored byte for byte, `cmp` verified, each run repeated until the crown was drawn): `crown-119` under the 128 name reads 41.2 (NEAR, not enough); an exact 108 lossless cut from `crown.png` reads 65.1 dB. The exact cut is the candidate. It needs a `108w` entry in the reel's crown srcset in `js/games/slots.js` (the games lane's file, cross-lane), and the requests between about 97 and 108 px would also pick it, so queue 738 measures those views before adoption.
+2 RESULT (2026-12-08, DONE): the 256 logo copies at slots 560 by 700 at 1.3x: base `logo-gem-rush-256` 44.4 dB (220 px); boost `logo-gem-rush-boost-256` 43.5 dB (220 px). Both hold.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540` reports "AUDIT: clean (3 game screens and the lobby)" and exits 0.
+
+## Queue 738 (2026-12-08; written when queue 737 closed)
+
+1. Vision: the crown's 108 px candidate (65.1 dB exact cut, queue 737 item 1): find the reel views whose sharp-srcset request falls between 97 and 108 px (one run per view with the reel's crown drawn, `ROUTES=slots` at the phone views 375 by 667 at 2x and 390 by 844 at 3x, and any view the crown is drawn at in that range), and list each with the copy it draws now. Check: one line per view in these notes.
+2. Vision: with the list from item 1, test `crown-108.webp` (the exact cut) under the 108w entry, one swap test per view it would be picked at, each reading at 42 or higher and no view below its baseline. Adopt only if all pass (cross-lane for the games lane: `js/games/slots.js`, logged in `docs/lanes/cross-lane.md`). Check: the readings in these notes.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 738 item 1.
