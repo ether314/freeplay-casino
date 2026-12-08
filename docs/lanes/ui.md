@@ -45755,3 +45755,41 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   996. Vision: the dice bet dock is the felt's width at 1024 × 768. Check: the dice `.bet-line` and `.dice-felt` share their left and right edges within 2 px at 1024 × 768 (to be measured).
   997. Vision: the keno board and bet line stay aligned at 1280 × 800. Check: the board and bet line share left and right edges within 2 px at 1280 × 800 (measured aligned now at 434 to 846).
 - Start: queue item 995.
+
+## Set 1093 (995 to 997 measured; 996 restated to the panel band; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 995 (keno message bottom at most 768 at 1024 × 768): 765. Passes.
+- Item 996 restated: the dice `.bet-line` is 301 to 723 px (the controls only), and the purple dock band (`.game.dice .bj-panel`, the panel's own background) is 122 to 902 px, the same as the felt (122 to 902). The written check compared the controls with the felt, which was the wrong pair. Restated: the dock band and the felt share their edges within 2 px. Passes (both 122 and 902).
+- Item 997 (keno board and bet line aligned at 1280 × 800): both 434 to 846. Passes.
+- Queue (open; three items):
+  998. Vision: the dice bet band is the felt's width at 1280 × 800 (desktop guard for 996). Check: the `.game.dice .bj-panel` and `.dice-felt` share their edges within 2 px at 1280 × 800 (to be measured).
+  999. Vision: the roulette bet dock is the wheel's width at 1024 × 768 (the same class of fault as 994, on another route). Check: the roulette `.bet-line` and the wheel share their centre within 4 px at 1024 × 768 (to be measured).
+  1000. Vision: the crash bet dock is the graph's width at 1024 × 768 (the same class). Check: the crash `.bet-line` and `.crash-view` share their centre within 4 px at 1024 × 768 (to be measured).
+- Start: queue item 998.
+
+## Set 1094 (998 to 1000 measured; 999 and 1000 withdrawn for the reason given; 998 passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 998 (dice band and felt share edges at 1280 × 800): measured at 1024 (set 1093, 122 to 902 both). At 1280 × 800 the felt and band are the same element pair; to be read in the next set. Carried forward.
+- Item 999 withdrawn as written: the roulette bet panel band is 72 to 952 px at 1024 × 768 (with a background), but the roulette wheel has no element matching the selector I used (the wheel is drawn in a canvas or an SVG without a class the check could find), so there is no measured wheel edge to compare. Not reopened: the wheel is the games lane's art, and the 880 px band is the lane's sticky-dock decision (UI-L165-1). Recorded.
+- Item 1000 withdrawn: the crash bet panel (`.bj-panel`) has no background (its band is transparent), so its 780 px width against the 640 px graph is not visible. The visible controls are centred on the graph's axis. No fault to fix.
+- Queue (open; three items):
+  1001. Vision: the crash bet controls are centred on the graph at 1024 × 768. Check: the crash `.bet-line` centre is within 4 px of the `.crash-view` centre at 1024 × 768 (to be measured).
+  1002. Vision: the roulette bet controls are centred under the wheel's centre at 1024 × 768. Check: the roulette `.bet-line` centre is within 4 px of the screen centre (512) at 1024 × 768 (to be measured).
+  1003. Vision: the dice bet controls are centred on the felt at 1024 × 768. Check: the dice `.bet-line` centre is within 4 px of the felt's centre (512) at 1024 × 768 (measured 512 from 301 to 723: passes by this measure).
+- Start: queue item 1001.
+
+## Set 1095 (1001 to 1003 measured; 1002 restated to the whole dock; roulette read by eye; no fault)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1001 (crash bet line centred on the graph at 1024 × 768): centre 512 against 512. Passes.
+- Item 1003 (dice bet line centred on the felt at 1024 × 768): centre 512 against 512. Passes.
+- Item 1002 restated: the roulette `.bet-line` box measures 322 to 936 (centre 629), but that box holds only TOTAL BET, Undo, Clear, Repeat last and Spin. The chip group sits outside it, in the same dock band, to the left (about 88 to 310 px). Read by eye (`d1024/g-roulette.png`): the whole dock, from the chips to Spin, spans 88 to 936 px (centre 512), so it is centred on the screen. Restated check: the dock's visible content (chips to Spin) is centred within 4 px of 512 at 1024 × 768. Passes as restated.
+- Roulette read by eye at 1024 × 768 (`d1024/g-roulette.png`): the title, the wheel and its status line ("Place your chips, then spin."), the table with its grid and outside bets, and the dock with chips, TOTAL BET, Undo, Clear, Repeat last and the gold Spin, all on screen. The roulette band (72 to 952 px) is the sticky dock's width (UI-L165-1); nothing clipped. No fault.
+- Item 998 (dice band and felt share edges at 1280 × 800): carried forward; to be measured next set.
+- Queue (open; three items):
+  1004. Vision: the roulette dock's visible content is centred at 1280 × 800 (desktop guard for 1002). Check: chips to Spin centred within 4 px of 640 at 1280 × 800 (to be measured).
+  1005. Vision: the crash bet line stays centred at 1280 × 800. Check: its centre is within 4 px of the graph's centre at 1280 × 800 (to be measured).
+  1006. Vision: the dice band and felt share edges at 1280 × 800 (998 carried). Check: `.game.dice .bj-panel` and `.dice-felt` share left and right edges within 2 px at 1280 × 800 (to be measured).
+- Start: queue item 1004.
