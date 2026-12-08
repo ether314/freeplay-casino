@@ -44052,3 +44052,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   603. Vision: the "← Lobby" link on a game screen is at least 44 px tall at 390 (tap target). Check: its bounding box height is at least 44 px at 390 on `#/dice`.
   604. Vision: the lobby's `#/` route renders the same tile count after a reload as before (no tiles lost on reload). Check: tile count is 289 before and after a reload at 390.
 - Start: queue item 602 (unique tile hrefs).
+
+## Set 950 (items 602 to 604 measured; queue refilled)
+
+- Item 602 (every tile opens its own game): 289 tiles, 289 distinct hrefs. Passes.
+- Item 603 (the "← Lobby" link is at least 44 px tall at 390): 68 by 44 px. Passes (exactly the threshold).
+- Item 604 (the tile count holds after a reload at 390): 289 before, 289 after. Passes.
+- Queue (open; three items):
+  605. Vision: the lobby's first `<h2>` is the section title and the page has no skipped heading levels (no h4 before an h3, no h3 without an h2). Check: heading levels in document order never rise by more than one.
+  606. Vision: the lobby's lists of chips (`[role="tablist"]`) have an accessible name at 390. Check: the tablist has `aria-label` or `aria-labelledby` non-empty.
+  607. Vision: every lobby image-free element with `role="img"` has an accessible name. Check: each `[role="img"]` has `aria-label` or `aria-labelledby` non-empty on the lobby at 390.
+- Start: queue item 605 (heading levels).
