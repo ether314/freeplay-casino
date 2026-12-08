@@ -11876,4 +11876,14 @@ Queue 632 (2026-12-08; written when queue 631 closed):
 
 2 RESULT (2026-12-08, DONE, CORRECTED, NO CHANGE): the queue 630 note said `diamond-192.webp`'s NEAR reading came from an older report. That was wrong: its lowest reading is from `docs/lanes/reports/q630-bars.txt` (listed, this session), 41.2 dB at slots 1440 by 900 at 1.5x (176 px). The re-run here (`q632-d192.txt`, not listed) did not draw the copy, which is the known draw-retry case. Candidates at 192 (`alt-copy-test.py diamond-192.webp diamond.png slots 1440x900@1.5 --size 192x192`): lossless 15,464 bytes at 41.5 dB; q98 9,074 bytes at 40.6 dB; q95 8,062 bytes at 40.4 dB. All NO under the verdict rule. The copy stays NEAR at 41.2 dB.
 
-Queue 632 open: item 1 and item 3. Start: queue 632 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py` prints its compositing background on every run: "composited on the page background (30, 20, 40), as machine-draws.cjs measures it" (the BG of `tools/playtest/win-psnr.py`). The 2100 bar check still reads 41.6 dB at q98.
+3 RESULT (2026-12-08, DONE, PASS): `copies-list.py` writes the newest reading's date in each row's Readings column (for example `5, newest 2026-12-08`), from the report dates file and each report's first commit. Gate passes: 172 copies, 15 reports.
+
+Queue 632 closed. Next: queue 633 (below).
+
+Queue 633 (2026-12-08; written when queue 632 closed):
+1. Vision: the THIN copies (42 with one reading) get a second reading where the largest of them is drawn: pick the largest THIN copy by bytes from the table and measure it at a view its bands name. Check: a second reading in a listed report, or the note says no second view is drawn.
+2. Vision: the listed reports are checked for use: each listed report must be the newest source of at least one copy's reading, or it is named for removal. Check: a line per report here, naming the copies it is the newest source for.
+3. Vision: the table's Readings column sorts copies by their newest date, so the oldest-read copies come first in the table. Check: the table order is by date within each group.
+
+Start: queue 633 item 1.

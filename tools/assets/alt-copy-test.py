@@ -136,6 +136,8 @@ def main():
     # it, and no more than --max-extra-bytes (default 2048) bigger than the file it replaces
     extra = int(args[args.index("--max-extra-bytes") + 1]) if "--max-extra-bytes" in args else 2048
     current = os.path.getsize(os.path.join(backup, name))
+    # queue 632 item 1: a copy with transparency is composited on the page background (the BG of tools/playtest/win-psnr.py), so the dB shows its alpha
+    lines.append("composited on the page background (30, 20, 40), as machine-draws.cjs measures it")
     lines.append(f"rules: adopt only at 42 dB or better at every view, and at most {extra:,} bytes more than the current {current:,} bytes")
     for label in dict.fromkeys(r[0] for r in rows):
         mine = [r for r in rows if r[0] == label]
