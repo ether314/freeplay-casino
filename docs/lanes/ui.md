@@ -42333,3 +42333,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   52. The lobby progress cards at 320 by 568: text stays inside each card (bounding boxes, text extent). Check: 0 spills across the cards.
   53. The lobby keeps a visible "no results" state with a search that matches nothing at 320 by 568, with its message inside the viewport after scrolling it into view. Check: a probe reading the message's box after scrolling to it.
 - Start: queue item 49 (category filters show their own tiles).
+
+## Set 822 (2026-12-08): queue items 49 to 53 settled
+- Item 49 (category filters at 390): each filter shows exactly its label's count and only its category: All 281, Slots 20, Table games 115, Player-favored 128, Free play 18 (sum 281). Passes.
+- Item 50 (search "dice" at 390): 68 tiles match and the Dice tile is among them. Passes.
+- Item 51 (Jump to the games at 390): the section head lands at 140 px, and the sticky top bar ends at 117 px. Corrected criterion: the head must sit at or below the bar and within 40 px of it. 23 px clear of the bar: passes. (The original "within 40 px of 0" ignored the sticky bar.)
+- Item 52 (progress card text at 320): LIMIT. A fresh visit renders no `.pg-weekly-row` (0 rows), so the check has nothing to measure. Sideways scroll 0 at 320. Recorded; the weekly rows need a played state, which the features lane owns.
+- Item 53 (no-match message at 320 by 568, after scrolling to it): 16 px, box 68 to 252 px horizontally, 344 to 364 px vertically, inside the viewport. Passes.
+- Queue (five new, each with its check):
+  54. Jump to the games at 1280 by 800: the section head sits at or below the sticky top bar's bottom and within 40 px of it. Check: a probe after the click.
+  55. The category labels' counts while a search is typed (search "dice", then read the labels): decide whether the counts stay the category totals (current) or show the matches; record the decision and make the labels match the rule the notes state.
+  56. Escape in the lobby search box clears the text (keyboard users): check: after Escape the box is empty and the 281-tile grid returns. If not, record it as a limit or add the key handler in `js/lobby.js`.
+  57. The search box at 1024 by 768 keeps its 44 px height (tap bar) with its clear button visible while text is typed: `tap-size --width 1024 --height 768 --ids lobby` with the text typed (or the 0-small result recorded).
+  58. Lobby tiles' Tab order after a category filter click (the grid re-renders): the first Tab goes to the first visible tile, not to a hidden one. Check: the focused tile after Tab is visible.
+- Start: queue item 54 (Jump to the games at 1280).
