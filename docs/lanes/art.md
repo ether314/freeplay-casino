@@ -11355,4 +11355,7 @@ Queue 585 (2026-12-08; open; written when queue 584 closed):
 2. The Gem Rush logo copies on the tablet band (`logo-gem-rush-boost-404` to `-640`, 815 to 900 px): the face-bands check already passes, so add a row here with the measured minimum from `ROUTES=slots,slotsboost VIEWS=1280x800@1,768x1024@2 REPORT=<file>`. Check: MIN_DB in the report is 41 or above.
 3. Vision: a note in `docs/lanes/art.md` on which copies are lossless and why (size against reading), so the next lossy re-encode is judged on the same numbers. Check: a table with at least the five largest lossless copies and their bytes.
 
-Start: queue 585 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no change): `REPORT` runs at their drawn boxes. `reel-velvet-768.webp` at 586 px (1440 by 900 at 1x): 44.7 dB. `reel-velvet-1024.webp` at 1172 px (1440 by 900 at 2x) and 1464 px (1920 by 1080 at 2x): 42.8 dB each. The lowest reading in the two 2x runs is `spin-gem-320.webp` at 41.0 dB (221 by 118 px, 1440 by 900 at 2x), which meets the target and is not under it; no change.
+2 RESULT (2026-12-08, DONE, PASS, no change): the logo copies at 1280 by 800 at 1x, 768 by 1024 at 2x and 900 by 500 at 2x (the tablet band), `ROUTES=slots,slotsboost`: 58 readings, MIN_DB 41.2. The worst is the 512 copy at 493 by 123 px, 43.8 dB, a logo drawn at the band's upper edge is above 41 in every read.
+
+Start: queue 585 item 3.
