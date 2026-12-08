@@ -45302,3 +45302,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   887. Vision: the lobby's Your numbers button stays on screen at 568 × 320 (top ≥ 0, bottom ≤ 320). Check: its bottom is at most 320 px (measured bottom 47).
   889. Vision: the dice route's first control row (the chip row) is on screen at 568 × 320. Check: the chips' top is less than 320 px at 568 × 320 (to be measured).
 - Start: queue item 886b.
+
+## Set 1054 (887 and 889 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 887 (lobby Your numbers bottom at most 320 at 568 × 320): bottom 47 px. Passes.
+- Item 889 (dice chip row top under 320 at 568 × 320): the ₿1 chip spans 200 to 240 px. Passes.
+- Queue (open; three items, all guards): 890 (dice bet line's Roll stays reachable by scroll at 568 × 320: Roll at 414 to 460 in set 1047, so it is one scroll away; check: Roll is scrollable into view, its top ≤ 2 × 320 = 640), 891 (lobby first tile reachable by scroll at 568 × 320: top 323, check top ≤ 640), 892 (the top bar's one-row layout at 568 × 320: top bar height ≤ 80 px; measured 66).
+- Start: queue item 890.
