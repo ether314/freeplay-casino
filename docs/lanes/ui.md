@@ -42686,3 +42686,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   177. Home and End keys on the filter row, if handled: record which keys move focus; if none, record "Tab order only (roving arrows are handled, see set 824 item 61)". Check: the recorded behaviour, no code change unless a key is expected and missing.
   178. The lobby search's clear behaviour with Escape at 480 by 800 (set 829 item 56 at 390) returns all 281 tiles. Check: 281 visible tiles after Escape.
 - Start: queue item 174 (Enter activates a filter).
+
+## Set 847 (2026-12-08): queue items 174 to 178 settled
+- Item 174 (Enter on a filter at 1280): "Table games · 115" becomes selected. Passes.
+- Item 175 (Space on a filter at 390): "Player-favored · 128" becomes selected. Passes.
+- Item 176 (Enter in the search box at 390): the page is not reloaded (a marker survives) and the hash is unchanged. Passes.
+- Item 177 (Home and End on the filter row at 1280): End goes to the last filter ("Free play · 18"), Home to the first ("All games · 281") (`js/lobby.js` line 345). Passes; the keys are handled.
+- Item 178 (Escape in the search at 480 by 800): 281 tiles return. Passes.
+- Queue (five new, each with its check):
+  179. Enter on a focused filter does not scroll the page away from the grid (scroll change under 400 px at 390). Check: scroll change measured.
+  180. Escape inside a Paytable dialog on the lobby's game (dice, at 390) closes it and returns focus to the Paytable button (the set 816 focus-return check covers it; this item checks the Escape path alone). Check: focus on the opener after Escape.
+  181. The search box's `type="search"` clear (the native ×) at 390 empties the grid as Escape does. Check: a synthetic `input` event with an empty value shows 281 tiles.
+  182. The lobby filter row's selected state survives a search and clear (set 849 analog): choose Table games, type "dice", clear: the filter stays "Table games · 115". Check: the selected filter text after clearing.
+  183. Lobby tiles' Enter on a Player-favored tile opens the game (a second category than set 828 item 60's Slots). Check: hash equals the tile's href.
+- Start: queue item 179 (scroll on Enter).
