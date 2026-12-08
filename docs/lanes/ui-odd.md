@@ -1124,3 +1124,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 797.
+
+## Set 797 (2026-12-08)
+- Item 1 PASS: at 1280 px the hero card and the claim panel share a top edge (83 px, difference 0).
+- Item 2 PASS with a corrected measure: the gap from the search field's bottom (875 px) to the tile grid's top (891 px) is 16 px (limit 16). My first measure, from the hero's bottom (364 px) to the tiles (891 px), was 527 px because the filter bar and search field sit between them. Filters end at 819 px.
+
+## Queue for set 798 (start item 1 next)
+1. Identify what fills the space between the hero's bottom (364 px) and the filter bar's top at 1280 px: list the visible sections (heading text and bounding boxes) in that band. Record the list. No change yet.
+2. If that band is a section with its own heading and it reads as a separate block, record it as the design; if it is empty space with no content, decide whether it is a defect (more than 80 px of empty band). Record the decision.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 798.
