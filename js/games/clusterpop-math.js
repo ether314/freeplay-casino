@@ -30,7 +30,7 @@ export const gridCount = (colors) => colors ** CELLS;
 /** The Boost pays: the same grid and clusters, the whole-grid pay raised to 8,234.22 for an exact 102.0000% return. */
 export const BOOST_PAYS = { ...PAYS, 9: 8234.22 };
 
-const NEIGHBOURS = Array.from({ length: CELLS }, (_, i) => {
+const NEIGHBORS = Array.from({ length: CELLS }, (_, i) => {
   const r = Math.floor(i / SIZE), c = i % SIZE, out = [];
   if (r > 0) out.push(i - SIZE);
   if (r < SIZE - 1) out.push(i + SIZE);
@@ -58,7 +58,7 @@ export function clusters(grid) {
     while (stack.length) {
       const k = stack.pop();
       cells.push(k);
-      for (const j of NEIGHBOURS[k]) if (!seen[j] && grid[j] === grid[k]) { seen[j] = true; stack.push(j); }
+      for (const j of NEIGHBORS[k]) if (!seen[j] && grid[j] === grid[k]) { seen[j] = true; stack.push(j); }
     }
     if (cells.length >= 2) out.push({ size: cells.length, cells: cells.sort((a, b) => a - b) });
   }
