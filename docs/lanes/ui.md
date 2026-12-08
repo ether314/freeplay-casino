@@ -46119,3 +46119,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1080. Vision: the keno board's right edge is inside the 390 × 844 viewport. Check: the `.kn-board` (or the board's outermost box) right edge is at most 390 px at 390 × 844 (to be measured; the selector is to be confirmed).
   1081. Vision: the crash graph's right edge is inside the 390 × 844 viewport. Check: `.crash-view` right edge is at most 390 px at 390 × 844 (to be measured).
 - Start: queue item 1079.
+
+## Set 1124 (1079 to 1081 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1079 (mines no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1080 (keno board inside 390 × 844): the 80 cells span 28 to 362 px. Passes. The check uses the cells' outer edges, since the board has no single box with that class.
+- Item 1081 (crash graph inside 390 × 844): `.crash-view` right edge at 374 px. Passes.
+- Queue (open; three items):
+  1082. Vision: the roulette table's right edge is inside the 390 × 844 viewport. Check: the outermost `.rt-` or roulette board box right edge is at most 390 px at 390 × 844 (to be measured; the selector is to be confirmed).
+  1083. Vision: the blackjack felt's right edge is inside the 390 × 844 viewport. Check: the `.felt` in #/blackjack has right edge at most 390 px at 390 × 844 (to be measured).
+  1084. Vision: the first six lobby tiles are inside the 390 × 844 viewport width. Check: the right edge of each of the first six `#game-tiles` items is at most 390 px at 390 × 844 (to be measured).
+- Start: queue item 1082.
