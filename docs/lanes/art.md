@@ -12673,3 +12673,19 @@ Start: queue 702 item 1 (read only).
 3. Vision: the layout guard for the slots reels: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280` in the foreground (a time limit of three minutes). Check: exit 0, or each finding named here with its cause.
 
 Start: queue 703 item 1.
+
+1 RESULT (2026-12-08, REJECTED; queue 703 item 1): a 272 lossless cut as a `272w` candidate in the diamond reel srcset (`js/games/slots.js`, diamond branch only). Readings with the candidate, against the 288 baseline: 1920 by 1080 at 1.86x (drawn 272): 72.3 (was 42.0, already passing); 1920 by 1080 at 1.9x (the 288 file is still picked at 278 px, since 278 is not in the srcset): 41.5, unchanged; 1600 by 900 at 1.9x (drawn 223, the 272 file picked): 47.1 (was 48.4). The 1600 view drops 1.3 dB, which breaks the rule written in queue 703 item 1 (no view below its baseline). The gain sits on a view that already passed, for about 28 KB more. Reverted, the 272 file deleted, the 288 file kept.
+Tool note: `machine-draws.cjs` cannot measure `diamond-224.webp` or other diamond sizes without a master, so a size the browser picks without a master is not listed. Measure a new size only at its own view, or add its master to the tool first.
+
+2 RESULT (2026-12-08, DONE; the diamond reel's current file, the 288 copy, and the 220 copy where the browser picks it): 1280 by 800 at 1.9x: diamond-220 at 195 px 43.4 dB; 1366 by 768 at 2x: diamond-220 at 206 px 41.2 dB (NEAR, kept by the rule of queue 701 item 1); 1920 by 1080 at 2x: diamond.webp at 293 px 60.8 dB (from queue 702); 1600 by 900 at 1.9x: 48.4 with the 288 file (from the baseline in queue 702). No view under 41.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280` reports "AUDIT: clean (2 game screens and the lobby)" and exits 0.
+
+## Queue 704 (2026-12-08; written when queue 703 closed)
+
+1. Vision: the diamond reel at 1366 by 768 at 2x reads 41.2 (NEAR, the 220 copy at 206 px). A lossless 206 cut, as a `206w` srcset entry in the diamond branch of `js/games/slots.js` only, is tested like queue 703: its reading at 1366 by 768 at 2x must be 42 or higher, and no other view it is picked at may drop below its baseline. Revert and delete the file on a fail. Check: the readings in these notes.
+2. Vision: the whole-lobby smoke test once, as its own item (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, run in the foreground with a time limit of nine minutes; the notes say it runs at most once every few hours). Check: the result line in these notes, with every route's status.
+3. Vision: a measure of the `spin-sheen-boost-48` gap (no PNG master, queue 694's known gap) for a cause that does not need a master: list which `CENTRE` or `SPIN` picture uses it and at which view, then record the view and the decision. Check: the decision line in these notes.
+
+Start: queue 704 item 1.
+
+1 RESULT (2026-12-08, REJECTED; queue 704 item 1): a 206 lossless cut as a `206w` candidate in the diamond reel srcset. 1366 by 768 at 2x (drawn 206): 70.9 (was 41.2, NEAR). 1280 by 800 at 1.9x (drawn 195, the 206 file picked): 41.2 (was 43.4, passing). The second view drops 2.2 dB below its baseline, which breaks the non-regression rule. Reverted, the 206 file deleted, the 220 and 288 copies kept. Pattern for the next attempt: a cut above a box it is picked for (206 at 195 px) reads lower than the copy it replaces, so a candidate must be measured at every box it is chosen for, before its one view.

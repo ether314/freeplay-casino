@@ -14,8 +14,10 @@ After changing files, hard-refresh the page (Ctrl+F5): a change after the `#` in
 
 ## Games
 
-Most games here pay the house's edge. Three **Player-favored** games (the lobby's "Player-favored" filter) return 102%
-on average, so the house loses money on them over time. They are there for fun and are marked as such.
+Most games here pay the house's edge, usually a 96% long-run return. The **Player-favored** games (the lobby's "Player-favored"
+filter, each marked in the table below) return about 102% on average, so the house loses money on them over time. They are
+there for fun and are marked as such. Every return in the table is a stated number that a simulator in `tools/` proves, exactly
+where the game can be enumerated.
 
 Every table and machine is now real 3D (Three.js) with an automatic flat fallback if WebGL is unavailable.
 
