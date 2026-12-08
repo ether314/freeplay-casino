@@ -11806,3 +11806,10 @@ Queue 626 is closed. Start: queue 627 item 1.
 3. Vision: `tile-gem-rush-240.webp` (NEAR, 41.8 dB at lobby 1280 by 720 at 1.5x). Check: a lossless or q98 candidate at 240 by 240, measured at lobby 1280 by 720 at 1.5x and 1440 by 900 at 1.5x, with the verdict line.
 
 Start: queue 625 item 1.
+
+Queue 627 (2026-12-08; written when queue 626 closed):
+1. Vision: the whole-lobby smoke after this session's copy change (`crown-288.webp`, commit 8c4adcd04): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>` in the background with a waiter on its pid. Check: exit 0, and the error count recorded here.
+2. Vision: the layout audit (`node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`) after the same change, in the foreground with a three-minute limit. Check: exit 0 or each finding named here.
+3. Vision: the stage-gem-portrait NEAR copy (41.4 dB): record the decision (kept, the 2 KB rule) in the NEAR table; this is recorded, not measured again. Check: the row in the table above names queue 627 as the last review.
+
+Start: queue 627 item 1.
