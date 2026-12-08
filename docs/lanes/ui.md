@@ -46943,3 +46943,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1276. Vision: the sicbo "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
   1277. Vision: the pickthree "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
 - Start: queue item 1275.
+
+## Set 1193 (1275 to 1277 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1275 (mines "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Item 1276 (sicbo "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Item 1277 (pickthree "Your numbers" at least 36 px at 568 × 320): 36 px. Passes.
+- Queue (open; three items):
+  1278. Vision: the lobby's first tile is at least 44 px wide at 390 × 844. Check: the first `#game-tiles a.tile` is at least 44 px wide at 390 × 844 (to be measured).
+  1279. Vision: the crash "Your numbers" button is inside 568 px wide at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
+  1280. Vision: the blackjack chips' top edge is inside 320 px tall at 568 × 320. Check: the chips' bottom is at most 320 px at 568 × 320, or the known limit is recorded (to be measured; expected to fail as a height limit, like set 1051).
+- Start: queue item 1278.
