@@ -45091,3 +45091,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue (open; three items, all guards, all pass today):
   Keep these as regression guards for keno (848 to 850). The next section is a screenshot review (`shots --after`) of the lobby's own tiles at 390 × 844, which has not been reviewed since the feature lane's progress card moved; its first finding will be a new item with a check.
 - Start: the screenshot review of the lobby at 390 × 844.
+
+## Set 1038 (lobby screenshot review at 390 × 844 and 320 × 844; no fault found; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Review: two screenshots at 390 × 844 (`shots --ids lobby --widths 390`): top (top bar, Your numbers, hero "Welcome to the House", daily tokens card, Jump to the games, progress card start) and scrolled (progress card links, Gaming Floor heading, filter chips, search, first tile). Read at full resolution.
+- Measured, not guessed (`lobby851.cjs`): the filter chips and headings use Cinzel (display face); the progress card's two link buttons use the system body face at 16 px. This is the lobby's two-face system, not a fault. Recorded as a decision: buttons and body text use the body face; chips and headings use the display face (set 1038).
+- Measured overflow: the filter chips, the progress-card links and the progress card have scrollWidth equal to clientWidth at 390 and 320 (no clipping); document scroll width equals the viewport (no sideways scroll).
+- Decision kept: the hero's coin sits on the dashed frame as decoration (art lane's coin; the title and copy are clear of it).
+- Queue (open; three items):
+  851. Vision: lobby at 1280 × 800 has its first tile on screen, as the phone review shows at 390. Check: the first `a.tile` top is less than 800 px at 1280 × 800 (the notes record a known limit at 1366 × 768 and 1024 × 768, from the progress card; this checks 1280 × 800).
+  852. Vision: the progress card's link buttons do not clip their labels at 320 px. Check: each `.pg-open` has scrollWidth ≤ clientWidth at 320 × 844 (measured now: 242 ≤ 242; this item is a guard that a later layout change keeps).
+  853. Vision: the lobby's hero copy keeps at least 16 px from the coin at 390 × 844. Check: the coin's bounding box does not overlap the hero's paragraph box (decoration checked by measurement, not by eye).
+- Start: queue item 851.
