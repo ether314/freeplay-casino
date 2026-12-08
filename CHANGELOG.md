@@ -1,3 +1,7 @@
+## UI lane: the lobby tiles' one-line descriptions have 1.5 line spacing
+
+The short description under each lobby tile's title had 1.4 spacing; it now has 1.5, so a two-line description breathes. The tiles keep their height and the layout at 320 and 390 px is unchanged in the audit.
+
 ## UI lane: the lobby hero's italic line has 1.5 line spacing at every phone height
 
 The line under the lobby's hero title had 1.4 spacing on a tall phone and 1.35 on a short one; it now has 1.5 on both, so its lines breathe. The layout at 320 and 390 px is unchanged in the audit.
