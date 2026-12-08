@@ -11817,3 +11817,10 @@ Queue 627 (2026-12-08; written when queue 626 closed):
 3 DONE (2026-12-08): the stage-gem-portrait row in the NEAR table is the decision record; last review queue 627 item 3.
 
 Queue 627 closed. Next: queue 628 (to be written).
+
+Queue 628 (2026-12-08; written when queue 627 closed; usage figures not visible, so the lane continues):
+1. Vision: the 408 boost SPIN (`spin-gem-boost-408-q95.webp`, NEAR at 41.0 dB) is drawn at exactly 2x on a 1920 by 1080 window, where its CSS band is 1.92 to 2.0 or 2.1 to 2.49 (queue 615 item 3 found 2.0 itself is outside the 560 band). Measure the exact 2x view and a 1366 by 768 at 2x, so the band it is drawn in has a reading. Check: a result line here with the dB at each view, and the table's line for the copy names the new view.
+2. Vision: the `copies-list.py` summary counts THIN copies (read by one report only), so a thin reading is visible without reading the table. Check: the summary line gives the THIN count and names them.
+3. Vision: the `spin-sheen-boost-48.webp` known gap: decide and record whether a PNG master can be made from `spin-sheen-boost.webp` at 48 px (it is a lossy copy with no master). Check: a decision line here with the reason; no copy change unless a master is found.
+
+Start: queue 628 item 1.
