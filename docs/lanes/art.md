@@ -12673,3 +12673,6 @@ Start: queue 702 item 1 (read only).
 3. Vision: the layout guard for the slots reels: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280` in the foreground (a time limit of three minutes). Check: exit 0, or each finding named here with its cause.
 
 Start: queue 703 item 1.
+
+1 RESULT (2026-12-08, REJECTED; queue 703 item 1): a 272 lossless cut as a `272w` candidate in the diamond reel srcset (`js/games/slots.js`, diamond branch only). Readings with the candidate, against the 288 baseline: 1920 by 1080 at 1.86x (drawn 272): 72.3 (was 42.0, already passing); 1920 by 1080 at 1.9x (the 288 file is still picked at 278 px, since 278 is not in the srcset): 41.5, unchanged; 1600 by 900 at 1.9x (drawn 223, the 272 file picked): 47.1 (was 48.4). The 1600 view drops 1.3 dB, which breaks the rule written in queue 703 item 1 (no view below its baseline). The gain sits on a view that already passed, for about 28 KB more. Reverted, the 272 file deleted, the 288 file kept.
+Tool note: `machine-draws.cjs` cannot measure `diamond-224.webp` or other diamond sizes without a master, so a size the browser picks without a master is not listed. Measure a new size only at its own view, or add its master to the tool first.
