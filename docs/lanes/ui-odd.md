@@ -358,3 +358,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision ddddd (new): the Paytable close control is at least 44 px tall at 320 by 568 on `vaultrush` (the `.modal button` labelled "Close").
 
 - Next: item 1 of set 729 (lobby tile title size at 320).
+
+## Set 729 (2026-12-08)
+- Item 1 PASS: the first three lobby `.tile-title` elements are 15 px at 320 by 568 (floor 14; scratchpad `set729.cjs`).
+- Item 2 PASS: at 320 by 568 the lobby chips are 44, 44, 44, 50 and 50 px tall (floor 44; the two 50 px chips are the wrapping ones).
+- Item 3 PASS: the Paytable Close button is 46 px tall on `vaultrush` at 320 by 568 (floor 44).
+
+## Set 730 (start item 1 next)
+1. Vision eeeee (new): the lobby `.tile-blurb` text is at least 13 px at 320 by 568 (computed `font-size` of the first three blurbs).
+2. Vision fffff (new): the game `.hint` text is at least 13 px at 320 by 568 on `vaultrush`.
+3. Vision ggggg (new): the mini-game stat labels (`.mg-stat span`, first match on `memory`) are at least 11 px at 390 by 844.
+
+- Next: item 1 of set 730 (lobby blurb size at 320).
