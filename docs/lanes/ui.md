@@ -42952,3 +42952,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   262. Lobby hover on a filter pill does not move it (the hover state is colour only, no transform, at 1280). Check: computed transform `none` after hover on a non-selected filter.
   263. Lobby tile art `alt` text is present for every tile image (screen readers). Check: `img` alt attributes non-empty for the first 60 tiles.
 - Start: queue item 259 (lone tile middle column at 1280).
+
+## Set 866 (queue items 259 to 263)
+
+- Item 259 (filtered lone tile in the middle column at 1280, Table games, 115 tiles): the last tile's left edge is the middle column's start (479 px). Passes.
+- Item 260 (filtered tile widths at 390): first and last both 358 px. Passes.
+- Item 261 (empty result message with "zzzz"): "No games match" shown. Passes.
+- Item 262 (filter pill transform on hover at 1280): `none`. Passes.
+- Item 263 (tile art alt text): the criterion as written (a non-empty alt) is wrong for decorative art. All tile images carry `alt=""` inside a link whose text names the game ("Gem Rush"), which is the correct form. Passes on the corrected criterion (alt present and empty on decorative art).
+- Queue (five new; item 264 is the first):
+  264. Empty result message keeps a focus-visible-safe state: no focusable control inside it (recorded in set 850 as item 192; re-check at 320). Check: 0 focusable controls inside the message at 320.
+  265. Tile names in the hero featured block link to the game: the `.featured` link's `href` is a game route. Check: href starts with `#/` and the route exists in the lobby list.
+  266. The progress card's "YOUR PROGRESS" eyebrow is a visible label at 390 (not clipped). Check: eyebrow box inside the card at 390.
+  267. The lobby skip link lands on `main` at 1280 (not only at 390). Check: after Enter on the skip link at 1280, focus is inside `main`.
+  268. Tile keyboard activation: Enter on a focused tile opens the game route. Check: after Enter, the hash starts with `#/`.
+- Start: queue item 264 (empty message at 320).
