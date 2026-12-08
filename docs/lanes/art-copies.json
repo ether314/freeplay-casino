@@ -1,8 +1,8 @@
 {
   "copies": 180,
-  "under_bar": 0,
-  "near_bar": 15,
-  "lowest_db": 41.0,
+  "under_bar": 1,
+  "near_bar": 14,
+  "lowest_db": 40.9,
   "budget_by_density_kb": {
     "3x and up": 4580.1,
     "1x": 606.1,

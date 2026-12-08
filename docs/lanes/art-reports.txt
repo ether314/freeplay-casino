@@ -61,3 +61,5 @@ docs/lanes/reports/q661-boost560.txt
 docs/lanes/reports/q670-crown.txt
 # q671-logo484.txt: queue 671 (base logo 484 at two short in-band windows, 700x480@1.9 and 650x460@1.85, slots)
 docs/lanes/reports/q671-logo484.txt
+# q672-diamond224.txt: queue 672 (lobby centre diamond 224 at 1920x1000@1.4: a repeat of the first box, the same 174 px)
+docs/lanes/reports/q672-diamond224.txt

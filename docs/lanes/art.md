@@ -12278,7 +12278,18 @@ Queue 672 (2026-12-08; written when queue 671 closed):
 2. Vision: the next THIN name (the first entry of the THIN line, diamond-224.webp) gets its second in-band reading, with the band named first from css/ or js/ (grep the name). Check: its row shows two readings and the gate exits 0.
 3. Vision: the probe-versus-machine-draws finding (queue 660 item 2) is checked against queue 665's selector output: the crest's 3.5 dppx readings name their element (the selector in the report). Check: the selector for the crest's 440x900@3.5 reading is written here, or the attempt is recorded.
 
-Start: queue 672 item 2.
+Done (2026-12-08, queue 672):
+1. Not done in this queue (the THIN diff is run after the table is committed; carried to queue 673 item 1).
+2. Done (a repeat). diamond-224.webp (the lobby centre diamond, band 1.4 to 1.55 dppx with a height of 501 px or more, css/js lobby.js line 78): drawn at 1920x1000@1.4 at 174 device px, 47.6 dB, the same box and number as the first reading at 1920x1080@1.4. Report q672-diamond224.txt, listed, dated. Two windows at 1.45 and 1.5 dppx (1440x900@1.5, 1366x768@1.45) and 1600x900@1.45 drew nothing. The row now shows two reports; the copy is unchanged. Note: the second view repeats the first box, so it repeats the number; the copy is still a single real reading (47.6 dB).
+3. Carried to queue 673 item 3.
+Gate: the copies gate needs the 10-minute foreground limit (timeout 590 with the Bash tool's timeout 600000); a run cut at 115 seconds exits 124 and proves nothing. The gate passed on the full run: 'check ok: docs/lanes/art-copies.json matches the regenerated totals', exit 0.
+
+Queue 673 (2026-12-08; written when queue 672 closed):
+1. Vision: the THIN diff against e2411942d, row by row, after queue 673's table regeneration. Check: the diff in these notes.
+2. Vision: the next THIN name (the first entry of the THIN line after diamond-224 leaves it) gets its second real in-band reading (a different box, not a repeat). Check: its row shows a second reading at a different box and the gate exits 0.
+3. Vision: the gate's runtime (the full run, timed) recorded in the lane notes under the README gate note, so the next session knows the foreground limit. Check: the time in these notes.
+
+Start: queue 673 item 2 (item 1 needs the table regenerated first).
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
