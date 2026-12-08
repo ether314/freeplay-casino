@@ -12,6 +12,7 @@ import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOn
 import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg } from './packrip-cards.js';
 
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
+const EMBLEM = { sprout: '❦', ember: '✹', prism: '◆' }; // a mark per tier, on the pack and on the card backs
 const TIER_KEY = 'freeplay.packrip.tier.v1';
 const readBinder = () => {
   try {
@@ -86,7 +87,7 @@ export function mount(root, ctx) {
   function buildPack() {
     const top = h('div', { class: 'pr-top' }, h('span', { class: 'pr-tearline' }), h('span', { class: 'pr-swipe', text: reducedMotion() ? 'Tap to open' : 'Swipe across to tear →' }));
     const body = h('div', { class: 'pr-bodypack' },
-      h('span', { class: 'pr-emblem', 'aria-hidden': 'true', text: '✦' }),
+      h('span', { class: 'pr-emblem', 'aria-hidden': 'true', text: EMBLEM[tier.id] }),
       h('b', { class: 'pr-packname', text: tier.name }),
       h('span', { class: 'pr-packsub', text: `5 cards · ${stakeText(tier)}` }));
     pack = h('div', { class: 'pr-pack', role: 'button', tabindex: '0', 'aria-label': `Rip open the ${tier.name} for ${stakeText(tier)}`, 'data-tier': tier.id }, top, body);
@@ -182,7 +183,9 @@ export function mount(root, ctx) {
     pending = { tier, stake: tier.stake, cards, idx: 0, settled: false };
     message.className = 'dice-message';
     message.textContent = 'Ripping…';
+    // a crinkling tear: three quick scratches
     sfx('scratch');
+    if (!reducedMotion()) [110, 230].forEach((ms) => timers.add(setTimeout(() => sfx('scratch'), ms)));
     pack.style.setProperty('--tear', '1');
     pack.classList.add('torn');
     await wait(520);
@@ -204,7 +207,7 @@ export function mount(root, ctx) {
   let cardEl = null;
   function showDeck() {
     const t = pending.tier;
-    const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-emblem', text: '✦' }));
+    const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-emblem', text: EMBLEM[t.id] }));
     cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id }, h('div', { class: 'pr-flip' }, back));
     cardEl.addEventListener('click', () => primary());
     cardEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); primary(); } });
@@ -389,7 +392,7 @@ export function mount(root, ctx) {
     modal({
       title: `Binder: ${owned} of ${CREATURES.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-binder' }, cells), h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), h('div', { class: 'pr-binder' }, cells), h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }

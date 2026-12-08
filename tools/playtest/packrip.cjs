@@ -100,6 +100,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('[role="dialog"]');
     const bt = await page.locator('[role="dialog"]').getAttribute('aria-label');
     check(/Binder: \d+ of 57 found/.test(bt), `the Binder counts found cards: ${bt}`);
+    check(/Common \d+\/20 · Uncommon \d+\/15/.test(await page.locator('.pr-progress').innerText()), 'the Binder shows progress by rarity');
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 

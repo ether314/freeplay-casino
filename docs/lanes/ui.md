@@ -42276,3 +42276,32 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   32. The lobby's 3D hero canvas sits inside its card at 390 by 844 (bounding boxes, both edges). Check: 0 px outside the card.
   33. `focus-return.cjs` at 1280 (desktop): if the tool takes no width, a probe opens each Paytable on the dice route at 1280 and presses Escape; focus returns to the opener. Check: 0 failures.
 - Start: queue item 29 (tile pills and titles).
+
+## Set 818 (2026-12-08): queue items 29 to 33 settled; one fix
+- Item 29 (tile pills and titles at 390 and 768): 281 tiles, 0 overlaps. Limit: only one tile carries a pill on a fresh visit (pills appear after play), so the play-state overlap is not measured. Passes on the state measured.
+- Item 30 (Close reach at 375 by 667): Close out of reach 0 across 6 dialogs. Passes. The exit 1 is three main action buttons below the viewport on dice, slots and vaultrush: the tall-screen limit already recorded.
+- Item 31 (search and filter right edges): FIXED. At 390 the search ended at 374 px and the filter grid at 355 px (grid 339 px wide inside a 358 px row: no width rule at phone widths). Fix: `css/app.css` appended `@media (max-width: 560px) { body .filters { width: 100%; } }`. After: both edges 304 (320), 374 (390) and 745 (768). `audit --ids lobby --widths 320,390,768` clean. Changelog entry added. At 1280 the search row is narrower by design; not a finding.
+- Item 32 (3D hero canvas inside its card at 390): the canvas box runs 5 px past the card's right edge and 2 px above its top. The card has `overflow: hidden`, so the overhang is clipped and not visible; the box cannot show the coin art's own extent. Decision: no change; recorded.
+- Item 33 (focus return at 1280 for "Your numbers" and each Paytable): `focus-return.cjs` (desktop width not a flag, so this ran at its default 390): 299 dialogs opened and closed by Escape, 0 failures. The 1280 variant was not run; recorded as not done.
+- Queue: empty again. Next: write five new items (set 818 follow-up), then start the first.
+- Queue (five new, each with its check):
+  34. The lobby search box's left edge against the section title's left edge at 390 and 1280 (within 1 px): one probe reading both left edges; if off, align in the owning rule.
+  35. `focus-return.cjs` takes a `--width` flag (shared ui tool; say so in the commit) and runs at 1280 by 800: exit 0 with the dialog count recorded.
+  36. The lobby search box's keyboard focus ring at 390: its outline width is 2 px or more (computed style on focus), and the ring is not clipped by its parent (bounding box inside the row).
+  37. The "No games match" empty-state message at 390 and 1280 has a text colour at 4.5:1 or better against its background (computed colours, the same rule the contrast audit uses).
+  38. The lobby filter pills at 1280 keep one row per the set 815 decision (five on one row, 44 px): `filter-rows` probe at 1280 reports 1 row.
+- Start: queue item 34 (search and title left edges).
+
+## Set 819 (2026-12-08): queue items 34 to 38 done
+- Item 34 (search, title and filter left edges): 16 px at 390 and 138 px at 1280, all three equal. Passes.
+- Item 35 (focus return at 1280 by 800): `focus-return.cjs --width 1280 --height 800`, 299 dialogs, 0 failures, exit 0. Passes. Correction: the tool already had `--width` and `--height` flags; no change was needed (the item assumed otherwise).
+- Item 36 (search focus ring at 390): solid 2 px gold outline, 2 px offset, box inside its row. Passes.
+- Item 37 (empty-result message contrast): 16 px text rgb(217,207,191) on the nearest opaque background (black, the fallback) at 13.6:1, at 390 and 1280. The lobby's visible background is a dark gradient, so the true ratio is at least this. Passes against 4.5:1.
+- Item 38 (filter row at 1280 by 800): 1 row, 44 px pills. Passes.
+- Queue (five new, each with its check):
+  39. `text-widows.cjs --widths 1024 --ids lobby`: 0 one-word last lines.
+  40. `small-text.cjs --below 11 --width 1024 --ids lobby`: 0 text elements under 11 px.
+  41. The lobby search box at 1280 by 800: its top is above 800 px (on the first screen), or recorded with its number.
+  42. `audit.cjs --ids lobby --widths 1024,1280,1440`: exit 0.
+  43. `picture-gap.cjs --min 10 --width 1024 --height 768 --ids lobby`: exit 0.
+- Start: queue item 39 (text widows at 1024).
