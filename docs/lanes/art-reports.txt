@@ -12,3 +12,8 @@ docs/lanes/reports/q612-amethyst.txt
 docs/lanes/reports/q618-second-views.txt
 docs/lanes/reports/q619-crown288.txt
 docs/lanes/reports/q621-lobby-crown.txt
+docs/lanes/reports/q629-coins.txt
+docs/lanes/reports/q629-coin40.txt
+docs/lanes/reports/q630-bars.txt
+docs/lanes/reports/q630-bands.txt
+docs/lanes/reports/q633-bar2400.txt

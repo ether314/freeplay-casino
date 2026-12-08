@@ -42361,3 +42361,116 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   62. A category click keeps the scroll position near the grid at 390 by 844: scroll to the tiles, click a filter, read scrollY before and after; check: the change is under 400 px, or the decision is recorded.
   63. The lobby's first tile at 390 by 844 after a search with one match: the tile is the first in the grid and the grid's top sits under the search row (no gap above it larger than 24 px). Check: one probe reading the gap.
 - Start: queue item 59 (Escape on a tile).
+
+## Set 824 (2026-12-08): queue items 59 to 63 settled (worker restarted; server restarted on 8765)
+- Usage figures: not visible to this session (weekly and five-hour), as the notes' top line says; the 98% rule therefore does not stop the lane on a guess.
+- Item 59 (Escape on a focused tile): focus returns to the search, text "dice" kept. Passes.
+- Item 60 (Enter on a focused tile at 1280): the hash becomes the tile's href (#/slots). Passes.
+- Item 61 (arrow keys between filters): ArrowRight from "All games" moves focus to "Slots · 20", which becomes the selected filter (roving tabindex, UI-W70-1). Passes.
+- Item 62 (scroll after a category click at 390): with the filter row on screen, the click moves the page 38 px (under 400). The first attempt, which scrolled the page 718 px, was Playwright scrolling the filter into view before clicking, not the app. Passes.
+- Item 63 (gap above the first tile after a search, 390): "blackjack" gives 2 matches; the first tile sits 16 px below the search row (under 24). Passes.
+- Queue (five new, each with its check):
+  64. Arrow keys in the filter row wrap at its ends (ArrowLeft from the first filter lands on the last): a probe at 1280. Check: focus lands on the last filter; if it stops instead, record the choice.
+  65. Filter focus rings at 390 by 844: a focused filter's outline is 2 px or more and not clipped by its row. Check: computed outline on focus.
+  66. A category click while a search is typed keeps the search text (the box value after the click). Check: value unchanged; if cleared, record the decision.
+  67. Clearing a no-match search (Escape or delete) brings all 281 tiles back and removes the "No games match" message. Check: tile count 281 and the message absent.
+  68. The lobby's tile grid at 1024 by 768 keeps three tiles per row with the 44 px filters (set 815 range): tile count per row is 3 on every full row. Check: the probe from set 816 item 21 re-run.
+- Start: queue item 64 (filter arrow wrap).
+
+## Set 825 (2026-12-08): queue items 64 to 68 settled
+- Item 64 (ArrowLeft from the first filter at 1280): wraps to the last filter ("Free play · 18"). Passes.
+- Item 65 (filter focus ring at 390): solid 2 px outline, focus-visible true, inside its row. Passes.
+- Item 66 (category click with "dice" typed, at 390): the text stays "dice" and the grid shows 34 Table games matches. Passes.
+- Item 67 (clear a no-match search at 390): during the search 0 tiles and the message shown; after clearing, 281 tiles and the message hidden (0 visible). The message stays in the page, hidden. Passes. (First count included hidden elements, so it read 1; recounted on visible elements.)
+- Item 68 (tiles per row at 1024 by 768): 3 per row, 94 rows, every row full except the last. Passes (same as set 816 item 21).
+- Queue (five new, each with its check):
+  69. Every lobby tile's art is inside its frame at 1280 (bounding boxes of the frame's art element against the frame): 0 art elements outside the frame.
+  70. Every lobby tile badge's text sits inside its badge at 320 by 568 (text extent against the badge box): 0 overflows.
+  71. No broken images on the lobby at 390 by 844: every `img` has a non-zero naturalWidth (or is not an img). Check: 0 broken.
+  72. The selected category filter carries `aria-selected="true"` (or the roving pattern's selected state) and only one filter is selected: check: exactly one selected, matching the `.filter.on` class.
+  73. The lobby's search input has an accessible name (label, aria-label or placeholder-as-label): a probe reading the input's name. Check: non-empty name.
+- Start: queue item 69 (tile art inside frames).
+
+## Set 826 (2026-12-08): queue items 69 to 73 settled
+- Item 69 (tile art inside its frame at 1280): 281 frames, 281 art elements, 0 outside. Passes.
+- Item 70 (badge text inside its badge at 320 by 568): 281 badges, 0 overflowing. Passes.
+- Item 71 (broken images on the lobby at 390): 1 image, 0 broken, 0 failed requests. Passes.
+- Item 72 (filter selected state): the filters are role "tab"; exactly one has `.on` and `aria-selected="true"`, before and after a click. Passes.
+- Item 73 (search box accessible name): `aria-label="Search games"`. Passes.
+- Queue (five new, each with its check):
+  74. Every lobby tile link has a non-empty accessible name at 390 (the link's text or aria-label): 281 of 281. Check: count of unnamed tiles is 0.
+  75. The lobby has exactly one h1 and no skipped heading level (h1 then h2): a probe reading the heading levels in order. Check: one h1; no level jumps of more than one.
+  76. The lobby has a `main` landmark containing the tiles, and the filter tablist has an accessible name. Check: `main` present; the tablist's name is non-empty.
+  77. The first Tab on a fresh lobby lands on the skip link, and Enter on it moves focus into the main content. Check: the skip link is focused first; focus lands inside `main` after Enter.
+  78. Tile link names at 320 by 568 are unique enough to tell apart: count tiles whose names are duplicates. Check: 0 duplicate names, or each duplicate recorded with its reason.
+- Start: queue item 74 (tile accessible names).
+
+## Set 827 (2026-12-08): queue items 74 to 78 settled
+- Item 74 (tile accessible names at 390): 281 tiles, 0 unnamed. Passes.
+- Item 75 (headings): one h1, 0 heading level jumps. Passes.
+- Item 76 (landmarks): `main` present; the filter tablist is named "Game categories". Passes.
+- Item 77 (skip link): the first Tab lands on "Skip to games"; Enter moves focus to a tile inside `main`. Passes.
+- Item 78 (duplicate tile names at 390): 0 duplicates across 281 tiles. Passes.
+- Queue (five new, each with its check):
+  79. Reduced motion (`prefers-reduced-motion: reduce`) at 1280: a hovered tile does not lift (computed transform stays `none`), and the hero rays have no running animation. Check: both computed values as stated.
+  80. Forced colours (`forced-colors: active`) at 390: a focused tile and a selected filter keep a visible outline. Check: computed outline style is not `none` on each.
+  81. Text zoom at 200% on the lobby at 1280 (`document.body.style.zoom = 2`): no sideways scroll. Check: scrollWidth minus innerWidth is 0.
+  82. The skip link also works at 1280: Enter lands focus inside `main`. Check: focus inside `main` after Enter.
+  83. The lobby hero's decorative layer (rays, gems) is `aria-hidden` or empty of text. Check: no visible text inside `.hero-rays` or `.hero-gems`.
+- Start: queue item 79 (reduced motion on the lobby).
+
+## Set 828 (2026-12-08): queue items 79 to 83 settled
+- Item 79 (reduced motion at 1280): hovered tile transform `none`; hero rays animation `none`. Passes.
+- Item 80 (forced colours, filter focus at 390): solid 2 px outline. Passes.
+- Item 81 (200 percent zoom reflow at 1280): the first probe (`body.style.zoom = 2`) showed 375 px sideways, but it is the wrong test: body zoom does not change the viewport, so media queries still see 1280 px and the two-row top bar stays off (its overflowing sound and numbers buttons and decorative layers are the cause). Re-measured by the reflow equivalent, a 640 CSS px viewport (1280 at 200 percent): 0 sideways; and 320 CSS px: 0. Passes by the correct method. Lesson recorded: do not use `body.style.zoom` for reflow checks.
+- Item 82 (skip link at 1280): Enter moves focus inside `main`. Passes.
+- Item 83 (hero decorative layers): `.hero-rays`, `.hero-gems`, `.hero-3d` hold no text (text length 0); not `aria-hidden`, but a screen reader has nothing to read. Passes.
+- Queue (five new, each with its check):
+  84. The "No games match" message is announced: it sits in a `role="status"` or `aria-live` region. Check: the attribute is present on the message or its container.
+  85. A focused tile at 390 by 844 has a visible outline of 2 px or more (the 1280 check of set 828 is the desktop case). Check: computed outline on focus.
+  86. Enter on a focused tile at 390 opens its game (the phone case of set 828 item 60). Check: hash equals the tile's href.
+  87. The dice route at 640 CSS px (200 percent of 1280) has no sideways scroll. Check: `document.documentElement.scrollWidth - innerWidth` is 0.
+  88. After a search, the match count is announced: a live region reports the number of matches (or the limit is recorded). Check: a live region exists with the count text.
+- Start: queue item 84 (no-match announced).
+
+## Set 829 (2026-12-08): queue items 84 to 88 settled
+- Item 84 (no-match announced): the message sits in a `role="polite"` live region. Passes.
+- Item 85 (tile focus ring at 390): solid 3 px outline. Passes.
+- Item 86 (Enter on a tile at 390): hash `#/slots`. Passes.
+- Item 87 (dice at 640 CSS px): 0 sideways. Passes.
+- Item 88 (match count announced): a polite live region reads "68 games match “dice”". The stale "No games match" text in another region is `display: none`, so it is never shown or announced. Passes.
+- Queue (five new, each with its check):
+  89. The search placeholder "Search 281 games" fits its input at 320 by 568 (measured with the input's font and `measureText`, against the input's padding box). Check: text width ≤ box width.
+  90. Each filter label fits its pill at 320 by 568 without clipping (`scrollWidth` ≤ `clientWidth` on each `.filter`). Check: 0 clipped labels.
+  91. The hero title "Welcome to the House" fits its box at 320 by 568 (`scrollWidth` ≤ `clientWidth`). Check: 0 clipped.
+  92. Each tile title fits its tile at 320 by 568 (`scrollWidth` ≤ `clientWidth` on the title elements, or on the tile when no title element). Check: 0 clipped titles.
+  93. The section title "The Gaming Floor" fits at 320 by 568 (set 821 item 48 measured its size; this checks clipping). Check: `scrollWidth` ≤ `clientWidth`.
+- Start: queue item 89 (search placeholder fits at 320).
+
+## Set 830 (2026-12-08): queue items 89 to 93 settled
+- Item 89 (search placeholder at 320 by 568): "Search 281 games" needs 139 px of the 222 px available. Passes.
+- Item 90 (filter labels at 320): 0 of 5 clipped. Passes.
+- Item 91 (hero title at 320): 0 clipped. Passes.
+- Item 92 (tile titles at 320): 0 of 281 clipped. Passes.
+- Item 93 (section title at 320): 0 clipped. Passes.
+- Queue (five new, each with its check):
+  94. Each filter label stays on one line at 320 and 390 (the pill's text height is one line-height): a probe counting lines per pill. Check: 1 line each.
+  95. The search box keeps its top inside the viewport after focusing it at 390 by 844 (`scrollIntoView` does not push it out of view). Check: the search top and bottom are inside the viewport after focus.
+  96. Each tile title at 1280 fits on at most two lines (the line count distribution is recorded). Check: no title above two lines.
+  97. The hero title at 1280 fits its box (clipping, as set 830 item 91 did at 320). Check: `scrollWidth` ≤ `clientWidth`.
+  98. The lobby's tile titles keep a readable size at 320 (at least 12 px, the lobby's own floor). Check: the minimum title font size is 12 px or more.
+- Start: queue item 94 (filter labels on one line).
+
+## Set 831 (2026-12-08): queue items 94 to 98 settled
+- Item 94 (filter labels on one line): mostly passes. Measured with a Range (distinct line boxes): at 390 and 1280 every label is one line. At 320, "Player-favored · 128" wraps to two lines and its pill is 50 px tall (still over the 44 px tap bar). Decision: keep the whole label, do not shorten it (copy), accept the two-line pill at 320 only. Recorded. (The first probe, which subtracted padding from the height, gave false two-line counts for every pill; discarded.)
+- Item 95 (search in view after focus at 390): the box's top and bottom sit inside the viewport. Passes.
+- Item 96 (tile titles at 1280): no title runs past two lines. Passes.
+- Item 97 (hero title at 1280 and 320 and 390): not clipped. Passes.
+- Item 98 (smallest tile title font): 15 px at 320, 17 px at 390, 19 px at 1280. Passes (12 px floor).
+- Queue (five new, each with its check):
+  99. The 320 "Player-favored · 128" pill's two lines are centred and inside its pill (text rectangles inside the pill box). Check: the range rectangles sit inside the pill.
+  100. Filter pill heights at 320 and 390 are at least 44 px (tap bar), as a single probe. Check: all five ≥ 44 px.
+  101. Lobby layout audit (`audit.cjs --ids lobby --widths 320,390,768,1280`) exits 0 after sets 818 and 830. Check: AUDIT clean.
+  102. Lobby tap sizes at 320 by 568 after set 818's filter width change: `tap-size --width 320 --height 568 --ids lobby` reports 0 small targets.
+  103. Keyboard reach on the lobby after the filter width change (set 818): `audit.cjs keyboard --ids lobby` clean.
+- Start: queue item 99 (two-line pill centring at 320).

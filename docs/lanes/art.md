@@ -11781,7 +11781,22 @@ Queue 626 (2026-12-08; written when queue 625 closed):
 2. Vision: `alt-copy-test.py` takes `--filter NAME` (LANCZOS by default; BICUBIC, HAMMING or BOX), so a resample choice is a command-line option, not an edit. Check: `--filter BICUBIC` writes its candidates with that filter (the rows change), and the default run prints the same rows as queue 625 item 3.
 3. Vision: `docs/lanes/art.md` gets one table of every NEAR copy with the candidate tests already run and their verdicts, so no candidate is retested. Check: the table lists each NEAR copy in `art-copies.md`, with its queue number.
 
-Start: queue 626 item 1.
+1 RESULT (2026-12-08, DONE, NO CHANGE): lossless cuts of `tile-gem-rush.png` at 240 by 240 under four filters, at lobby 1280 by 720 and 1440 by 900 at 1.5x: LANCZOS 40,054 bytes at 41.8 dB (the current file); BICUBIC 37,086 bytes at 40.0 dB; HAMMING 37,072 bytes at 37.2 dB; BOX 38,348 bytes at 35.4 dB. LANCZOS stays the best of the four, so the filter is not the limit at 240. The copy stays at 41.8 dB, NEAR THE BAR.
+2 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py --filter LANCZOS|BICUBIC|HAMMING|BOX` sets the resample; the header line names a non-default filter. `--quality lossless` tests the lossless cut alone (the earlier `--quality 99` runs were lossy and fail the alpha rule; they are not the filter result).
+
+3 RESULT (2026-12-08, DONE): the NEAR copies and the candidate tests already run on each (so none is retested without a reason):
+
+| Copy (NEAR, 2026-12-08) | Tests already run | Outcome |
+|---|---|---|
+| `diamond-288.webp` (41.5 dB, slots 1.9x) | q619 item 6 (q98 40.8, q95 40.5 at 1.9x); q620 item 1 (lossless 41.7); q622 item 1 (278 re-cut: slots 46.6 dB, lobby 39.9 to 41.7) | kept: the lobby reads 42.0 to 42.9 with the 288 copy |
+| `spin-gem-boost-408-q95.webp` (41.0 dB, 2.1x) | q615 item 4 (lossless, q98, q95 at 1.9 and 2.05); q616 item 1 (unsharp: 40.4 to 41.2); q617 item 1 (q96 24,344 B, q97 25,472 B); q618 item 4 (440 q95 26,296 B at 41.5 dB) | kept: no candidate within 2 KB at 42 dB |
+| `spin-gem-boost-904.webp` (41.9 dB, slots 390x844@4) | q597 item 1; q625 item 2 (lossless 51.0, q98 43.2 at +59 KB, q95 42.5 at +28 KB) | kept: every passing candidate is over 2 KB |
+| `spin-sheen-boost-48.webp` (41.3 dB, known gap) | q596 item 2 (no PNG master in `assets/machine`, so the reference is the lossy webp itself) | kept: no master to re-cut from |
+| `stage-gem-portrait.webp` (41.4 dB, slots 360x800@4) | q588 item 1 (780 master q98 42.8 dB at 187 KB; 1024 copy q95 43.1 dB at 190 KB; current 83 KB 41.4 dB) | kept: passing candidates are over 2 KB |
+| `stage-gem.webp` (41.3 dB, 1920x1080@1) | q618 item 3; q624 item 2 (the copy is a q90 encode: q90 50,674 B at 41.3; q93 81,434 B at 41.9; q98 171,264 B at 42.9) | kept: no quality within 2 KB reaches 42 dB |
+| `tile-gem-rush-240.webp` (41.8 dB, lobby 1.5x) | q625 item 3 (the current lossless cut, 40,054 B at 41.8; q98 and q95 fail the alpha rule); q626 item 1 (BICUBIC 40.0, HAMMING 37.2, BOX 35.4) | kept: LANCZOS lossless is the best of the four |
+
+Queue 626 is closed. Start: queue 627 item 1.
 
 0a FINDING (2026-12-08, element named): the slotsboost route's centre diamond is a reel symbol, drawn by `spriteImg` in `js/games/slots.js` (line 200 on; the reel `bands` sizes at line 218, and the diamond `srcset` built from `assets/symbols-3d/webp/diamond-288.webp` and its rungs). `slots` and `slotsboost` both take it from the same builder, not from `artGemRush`/`artGemRushBoost` (`gemRushTile` draws the `tile-gem-rush` image), and `artSlots` is not wired to any route. So the element is a games-lane file: `js/games/slots.js`, a cross-lane change for the games lane.
 0b PLAN (2026-12-08): the rung would be a `diamond-278.webp 278w` candidate in the diamond srcset. Its side effect is that every density where the reel asks for 224 to 278 device px would also take the 278 copy, not only 1.85 to 1.95 dppx, so the change needs measuring at each band the diamond is drawn at (slots and slotsboost, desktop and phone), not only at 1.9. That is the next step; until it is measured the copy is not used. Status: BLOCKED (kind 1: the element is in another lane's file and the change has side effects across densities). Tried: named the element; read the sizing clauses (which are long and tuned); no change made.
@@ -11791,3 +11806,97 @@ Start: queue 626 item 1.
 3. Vision: `tile-gem-rush-240.webp` (NEAR, 41.8 dB at lobby 1280 by 720 at 1.5x). Check: a lossless or q98 candidate at 240 by 240, measured at lobby 1280 by 720 at 1.5x and 1440 by 900 at 1.5x, with the verdict line.
 
 Start: queue 625 item 1.
+
+Queue 627 (2026-12-08; written when queue 626 closed):
+1. Vision: the whole-lobby smoke after this session's copy change (`crown-288.webp`, commit 8c4adcd04): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>` in the background with a waiter on its pid. Check: exit 0, and the error count recorded here.
+2. Vision: the layout audit (`node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`) after the same change, in the foreground with a three-minute limit. Check: exit 0 or each finding named here.
+3. Vision: the stage-gem-portrait NEAR copy (41.4 dB): record the decision (kept, the 2 KB rule) in the NEAR table; this is recorded, not measured again. Check: the row in the table above names queue 627 as the last review.
+
+1 RESULT (2026-12-08, DONE, PASS): whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background with PROGRESS): exit 0, 282 routes, 0 errors; every route reads "errors": "none".
+2 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d`: exit 0, "AUDIT: clean (4 game screens and the lobby)".
+3 DONE (2026-12-08): the stage-gem-portrait row in the NEAR table is the decision record; last review queue 627 item 3.
+
+Queue 627 closed. Next: queue 628 (to be written).
+
+Queue 628 (2026-12-08; written when queue 627 closed; usage figures not visible, so the lane continues):
+1. Vision: the 408 boost SPIN (`spin-gem-boost-408-q95.webp`, NEAR at 41.0 dB) is drawn at exactly 2x on a 1920 by 1080 window, where its CSS band is 1.92 to 2.0 or 2.1 to 2.49 (queue 615 item 3 found 2.0 itself is outside the 560 band). Measure the exact 2x view and a 1366 by 768 at 2x, so the band it is drawn in has a reading. Check: a result line here with the dB at each view, and the table's line for the copy names the new view.
+2. Vision: the `copies-list.py` summary counts THIN copies (read by one report only), so a thin reading is visible without reading the table. Check: the summary line gives the THIN count and names them.
+3. Vision: the `spin-sheen-boost-48.webp` known gap: decide and record whether a PNG master can be made from `spin-sheen-boost.webp` at 48 px (it is a lossy copy with no master). Check: a decision line here with the reason; no copy change unless a master is found.
+
+1 RESULT (2026-12-08, DONE, NO CHANGE): `spin-gem-boost-408-q95.webp` at exact 2x: 1920 by 1080 at 2x draws it at 276 by 148 px, 41.3 dB (32 readings in the run, MIN_DB 41.2); 1366 by 768 at 2x does not draw this copy. The copy stays NEAR at 41.0 to 41.3 dB across 1.9 to 2.1x.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` summary has a THIN line: 45 copies are read by one report only, named in the line. Gate passes.
+3 DECISION (2026-12-08): `spin-sheen-boost-48.webp` stays a known gap. No PNG master exists in `assets/machine` and no source is in the repo to cut one from; the copy is the only reference, so a re-cut would be measured against itself. Recorded; no copy change.
+
+Queue 628 closed. Next: queue 629 (to be written).
+
+Queue 629 (2026-12-08; written when queue 628 closed):
+1. RESULT (2026-12-08, DONE, PASS): second readings for the THIN coin copies (`docs/lanes/reports/q629-coins.txt`, listed; slots at 1440 by 900 at 1x, 390 by 844 at 2x, 1920 by 1080 at 1x): `coin-stack-3-32.webp` 48.6 dB at 24 px and 43.1 dB at 30 px; `coin-stack-3-64.webp` 48.6 dB at 60 px. `coin-stack-40.webp` is not drawn at any of the three views, so it stays THIN. The THIN count in the table summary goes from 45 to 42.
+2. Vision: `coin-stack-40.webp` is drawn at the TOTAL BET stack's 1x view. Find the view that draws it (the `coin-stack-40` band in `css/` by the `copies-list.py` Bands column) and measure it. Check: a reading in a listed report, or a note that no view in the CSS draws it.
+3. Vision: `copies-list.py` lists the copies referenced by code with no reading at all (not only the ones read once), so an unmeasured copy is visible in the summary. Check: the summary names the unread copies, and the count matches a grep of the copies in `css/` and `js/`.
+4. Vision: the 22 lossless copies over 100 KB that no lobby report reads (queue 595) get one game-screen reading each where a route draws them; record the ones not drawn. Check: the lossless section of `art-copies.md` names a reading or "not drawn" for each.
+
+2 RESULT (2026-12-08, DONE, PASS): `coin-stack-40.webp` is drawn by the TOTAL BET cell at density 1.32 to 1.49 on wide windows (`css/scene.css` line 1418 and 1432). Measured on gem3d at 1440 by 900 at 1.4x (33 by 33 px): 46.5 dB (`docs/lanes/reports/q629-coin40.txt`, listed). Two readings now (the earlier one at 1920 by 1080 at 1x, 48.3 dB), so the copy is no longer THIN. The table is 139 copies from 13 reports, THIN 43 (two new copies read once in this run).
+
+3 RESULT (2026-12-08, DONE, FINDING): `copies-list.py` summary now names the copies that code references (css/, js/, index.html) and that no listed report reads: 266 of them, the coin pile, halo and heap families among them. Many of these were measured by `tools/playtest/win-draws.cjs` and the 2026-12-03 sweeps, but those runs wrote no listed report, so the table cannot show them. Decision: the table stays limited to listed reports (the rule from queue 614); the gap is named, not closed. Queue 630 item 1 takes the largest family.
+
+4 RESULT (2026-12-08, DONE, PASS): the SPIN bar at 2100 (lossless, 277 KB) is drawn by slots and slotsboost at 736 by 414 at 3x (1841 by 198 px): `spin-gem-bar-2100.webp` 50.8 dB and `spin-gem-boost-bar-2100.webp` 51.2 dB (`docs/lanes/reports/q630-bars.txt`, listed; both THIN). The other bar widths (1060, 1290, 1500, 1780, 2400, and the boost set) and the plaque copies were not drawn at these two views; they are queue 630 item 1 and 3. The table is 149 copies from 14 reports.
+
+Queue 629 closed. Next: queue 630 (below).
+
+Queue 630 (2026-12-08; written when queue 629 closed):
+1. Vision: find the CSS band that draws each other SPIN bar width (1060, 1290, 1500, 1780, 2400, and the boost set) from its Bands column, and measure one view per band. Check: a reading per width in a listed report, or a note that no CSS band draws it.
+2. Vision: the 2100 bar is 277 KB lossless and reads 50.8 dB, 9 dB over the bar. The alpha rule says lossy copies with alpha read 33 to 36 dB, so one candidate (q98 cut at 2100 from `spin-gem-bar.png`) is measured to confirm the rule holds for this copy. Check: one verdict line here; adopt only under the verdict rule.
+3. Vision: the plaque copies (`gemrush-plaque*.webp`, no reading) get the route that draws them from the Bands column, and one reading each. Check: a reading or "not drawn at any CSS band" for each.
+
+1 RESULT (2026-12-08, DONE, PASS): the SPIN bar widths by window band (`css/scene.css` lines 638 to 649, windows 601 to 760 px wide, by density): one view each on slots and slotsboost at 680 by 400: 1060 at 1.5x 51.0 and 51.5 dB; 1290 at 2x 48.4 and 48.7 dB; 1500 at 2.3x 47.5 and 48.0 dB; 1780 at 2.7x 48.4 and 48.8 dB; 2400 at 3.7x 49.6 and 49.7 dB. All pass (`docs/lanes/reports/q630-bands.txt`, listed). The table is 172 copies from 15 reports.
+  FINDING A: `spin-gem-14578.webp` is a 145 by 78 px copy (its name is the width and height run together), drawn by gem3d at 155 by 83 px (41.8 dB, from `q629-coin40.txt`). It is NEAR and lossy (11,758 bytes). Its name is not a bug, but it does not follow the width suffix rule, so a rename is a later decision.
+  FINDING B: `diamond-192.webp` reads 43.5 dB at slots 680 by 400 at 1.5x (165 px) in this run; its NEAR flag comes from an older listed report, the lowest reading in the table. Not changed.
+2 and 3 open (below).
+
+2 RESULT (2026-12-08, DONE, NO CHANGE, FINDING): `spin-gem-bar-2100.webp` (lossless, 277,194 bytes, 50.8 dB) against `spin-gem.png` at 2100 by 230, drawn at 736 by 414 at 3x: lossy q98 108,598 bytes at 41.6 dB; q99 118,256 bytes at 41.7 dB. Both are under 42, so the verdict is NO and the lossless copy stays. The finding: the alpha rule's 33 to 36 dB range (queue 596) does not hold for this bar, which reads 41.6 to 41.7 dB lossy. The rule still decides adoption (42 dB), so no change. The byte trade-off (about 160 KB) is recorded here for a later decision.
+3 RESULT (2026-12-08, DONE, NOT MEASURABLE HERE): the plaque copies (`gemrush-plaque*.webp`) are CSS `border-image`s on `.machine-gem-rush .plaque` (`css/scene.css` lines 310 to 328, bands by density), not `img` elements. `machine-draws.cjs` measures `img` draws only, so one run at 1440 by 900 at 1x, 390 by 844 at 1.5x, 2.2x, 2.7x and 3x on slots and slotsboost (`docs/lanes/reports/` none; `q630-plaque.txt` is scratch) read no plaque line. A border-image needs its own measurement tool: queue 631 item 1.
+
+Queue 630 closed. Next: queue 631 (below).
+
+Queue 631 (2026-12-08; written when queue 630 closed):
+1. Vision: a measurement for the plaque border-images: a playtest script that screenshots the `.plaque` element at a view and compares it with its PNG master (or the lossless copy's own pixels where no master exists), reporting a dB per band. Check: a reading for `gemrush-plaque-band-416-lossless.webp` at 390 by 844 at 2.7x, in a listed report.
+2. Vision: the byte trade-off of the 2100 bar (lossless 277 KB against lossy at 108 to 118 KB, both under 42 dB, finding 2 of queue 630) is recorded in the table's line for each bar copy. Check: the bar copy lines name the lossy reading and bytes.
+3. Vision: the `spin-gem-14578.webp` naming (a width and height run together, finding A of queue 630): record the decision to keep the name, with the reason (renaming touches a gem3d srcset and gains no pixels). Check: a decision line here.
+
+1 BLOCKED (2026-12-08, kind 2/build: no tool yet): a border-image measurement needs the browser's slicing and repeat rules (`border-image-slice`, `-width` and `-repeat`, `css/scene.css` lines 310 to 328). `machine-draws.cjs` handles `background-size` and `img` only (lines 60 to 118). Design: screenshot the `.plaque` at each view with its border drawn and the rest of the page hidden, and compare with the PNG master drawn through the same slices at the same box, at the page background. Tried: read the tool's drawn-box code; no build yet. Next lane item: build it in `tools/playtest/plaque-draws.cjs` (its own file, not a change to `machine-draws.cjs`), then measure the 416 plaque at 390 by 844 at 2.7x.
+2 DECISION (2026-12-08, DONE): the candidate readings for the bar copies are recorded here (queue 630 item 2), not in the table, because the table lists the files on disk. The shipped bar copies' lines name their lossless readings (50.8 and 51.2 dB at 3x). No table change.
+3 DECISION (2026-12-08, DONE): `spin-gem-14578.webp` keeps its name. Its name is the width and height run together (145 by 78), and a rename touches a gem3d srcset and gains no pixels. Recorded; no change.
+
+Queue 631 open: item 1 (parked above, blocked). Start: queue 632 (below).
+
+Queue 632 (2026-12-08; written when queue 631 closed):
+1. Vision: `alt-copy-test.py` prints the sRGB alpha note: a copy with transparency is measured on the page background, so a candidate's alpha loss shows in the dB. Check: a run on the 2100 bar prints the background it composites on.
+2. Vision: the `diamond-192.webp` NEAR flag (finding B, queue 630): re-measure the copy at its lowest view (slots 1440 by 900 at 1.5x, the table's reading) in a listed report to see whether the reading is current. Check: a line in the table with its date, and the NEAR flag kept or cleared.
+3. Vision: `copies-list.py` lists each copy's newest reading date next to its lowest reading, so a reader sees how old a reading is. Check: the table line names a date for each copy.
+
+2 RESULT (2026-12-08, DONE, CORRECTED, NO CHANGE): the queue 630 note said `diamond-192.webp`'s NEAR reading came from an older report. That was wrong: its lowest reading is from `docs/lanes/reports/q630-bars.txt` (listed, this session), 41.2 dB at slots 1440 by 900 at 1.5x (176 px). The re-run here (`q632-d192.txt`, not listed) did not draw the copy, which is the known draw-retry case. Candidates at 192 (`alt-copy-test.py diamond-192.webp diamond.png slots 1440x900@1.5 --size 192x192`): lossless 15,464 bytes at 41.5 dB; q98 9,074 bytes at 40.6 dB; q95 8,062 bytes at 40.4 dB. All NO under the verdict rule. The copy stays NEAR at 41.2 dB.
+
+1 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py` prints its compositing background on every run: "composited on the page background (30, 20, 40), as machine-draws.cjs measures it" (the BG of `tools/playtest/win-psnr.py`). The 2100 bar check still reads 41.6 dB at q98.
+3 RESULT (2026-12-08, DONE, PASS): `copies-list.py` writes the newest reading's date in each row's Readings column (for example `5, newest 2026-12-08`), from the report dates file and each report's first commit. Gate passes: 172 copies, 15 reports.
+
+Queue 632 closed. Next: queue 633 (below).
+
+Queue 633 (2026-12-08; written when queue 632 closed):
+1. Vision: the THIN copies (42 with one reading) get a second reading where the largest of them is drawn: pick the largest THIN copy by bytes from the table and measure it at a view its bands name. Check: a second reading in a listed report, or the note says no second view is drawn.
+2. Vision: the listed reports are checked for use: each listed report must be the newest source of at least one copy's reading, or it is named for removal. Check: a line per report here, naming the copies it is the newest source for.
+3. Vision: the table's Readings column sorts copies by their newest date, so the oldest-read copies come first in the table. Check: the table order is by date within each group.
+
+1 RESULT (2026-12-08, DONE, PASS): the largest THIN copy by bytes is `spin-gem-boost-bar-2400.webp` (343,698 bytes; `spin-gem-bar-2400.webp` is second, 323,014). A second view, 736 by 414 at 3.7x (`docs/lanes/reports/q633-bar2400.txt`, listed): `spin-gem-bar-2400.webp` 49.6 dB and `spin-gem-boost-bar-2400.webp` 49.7 dB at 2271 by 244 px, both no longer THIN. The table is 172 copies from 16 reports.
+
+2 RESULT (2026-12-08, DONE, KEEP ALL REPORTS): the test "newest source for a copy" is the wrong test, because the table reports each copy's lowest reading, not its newest. Counted per listed report: 16 reports, and two (`q592-phones4x-lobby.txt`, `q596-spin128.txt`) are the newest source for no copy. Removing both changes 13 table lines (for example `crest-gem-288` 43.3 dB to 45.0 dB and `crest-gem-320` 42.6 to 43.7 dB without them), so both hold the lowest readings and stay. Decision: a listed report stays while it is the lowest source for any copy. Recorded; no list change.
+3 DECISION (2026-12-08, DECLINED): the table stays alphabetical. The newest date is in each row (queue 632 item 3), which is what a reader needs; sorting by date would split a copy's family across the table.
+4 NOTE: the THIN count is 55 (not 42 as queue 633 first wrote): the bar and coin runs read many copies for the first time, and each one-reading copy counts as THIN. The number is recorded in the summary line.
+
+Queue 633 closed. Next: queue 634 (below).
+
+Queue 634 (2026-12-08; written when queue 633 closed):
+1. Vision: the next THIN copy by bytes after the 2400 bars (the 2100 bars, `spin-gem-boost-bar-2100.webp` 292,894 bytes and `spin-gem-bar-2100.webp` 277,194 bytes, THIN with one reading at 3x): a second reading at 736 by 414 at 3.5x (the 2100 band is 3 to 3.49). Check: a second reading in a listed report, or the note says no view draws it.
+2. Vision: the THIN summary (55) gets its count in the NEAR line of the summary too, so a reader sees both flags together. Check: the summary line carries the THIN count next to the NEAR names.
+3. Vision: `alt-copy-test.py` retries a candidate run that prints "not drawn" once more with the same retry rule (queue 620 item 2) and names the retry count in its output. Check: a run that is not drawn prints "drawn on retry N" or "not drawn after 3 runs".
+
+Start: queue 634 item 1.

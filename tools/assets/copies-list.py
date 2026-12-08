@@ -12,6 +12,7 @@ so edit the reports, not the table. A copy's lowest reading is the lowest across
 import os
 import re
 import subprocess
+import time
 import sys
 
 TARGET = 41.0
@@ -171,7 +172,10 @@ def main():
         gap += " THIN: one report reads this copy" if len(reports_of.get(name, ())) == 1 else ""
         bands = bands_of(name)
         btxt = "; ".join(bands[:4]) + (f" (+{len(bands) - 4} more)" if len(bands) > 4 else "") if bands else "none in css/ (see js/)"
-        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} | {btxt} |")
+        # queue 632 item 3: the newest reading's date (the measurement date of the newest listed report that reads it)
+        newest = max((when(r, first=True) for r in reports_of.get(name, ())), default=None)
+        date = time.strftime("%Y-%m-%d", time.gmtime(newest)) if newest else "?"
+        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]}, newest {date} | {btxt} |")
         if len(per_view[name]) > 1:
             for view in sorted(per_view[name]):
                 vdb, vwhere = per_view[name][view]
@@ -202,6 +206,20 @@ def main():
     low = min((best[n][0] for n in best), default=0.0)
     summary = (f"Summary: {len(best)} copies, lowest reading {low:.1f} dB, {near} NEAR THE BAR, {under} UNDER THE BAR "
                f"(queue 601 item 3; the flags are per copy, the per-view rows are indented).")
+    # queue 629 item 3: the copies that code names (css/, js/, index.html) with no reading in any listed report
+    code_text = ""
+    for root_dir in ("css", "js"):
+        for dp, _, fns in os.walk(os.path.join(ROOT, root_dir)):
+            for fn in fns:
+                if fn.endswith((".css", ".js")):
+                    code_text += open(os.path.join(dp, fn), encoding="utf-8", errors="ignore").read()
+    code_text += open(os.path.join(ROOT, "index.html"), encoding="utf-8", errors="ignore").read()
+    named = set(re.findall(r"[A-Za-z0-9_.-]+\.webp", code_text))
+    unread = sorted(n for n in named if n not in best and n in {os.path.basename(p) for p in __import__("glob").glob(os.path.join(ROOT, "assets", "**", "*.webp"), recursive=True)})
+    summary += f"\n\nNamed by code but unread by the listed reports: {len(unread)}" + (f": {', '.join(unread)}." if unread else ".")
+    # queue 628 item 2: the THIN copies (read by one report only) are counted and named in the summary
+    thin_names = sorted(n for n in best if len(reports_of.get(n, ())) == 1)
+    summary += f"\n\nTHIN (one report reads them): {len(thin_names)}" + (f": {', '.join(thin_names)}." if thin_names else ".")
     # queue 619 item 2: the NEAR copies are named in the summary, not only counted
     near_names = sorted(n for n in best if TARGET <= best[n][0] < TARGET + 1)
     if near_names:
