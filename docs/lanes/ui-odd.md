@@ -2113,3 +2113,15 @@ Plateau note: the standing checks are clean. The lane's open items are the recor
 3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
 
 - Next: item 1 of set 881.
+
+## Set 881 (2026-12-08)
+- Item 1 (measured, recorded): `tap-size.cjs --width 1280 --ids lobby,vaultrush,gem3d` reports 17 small targets out of 62: filter buttons at 36 px tall, back links at 24 px, the step buttons at 26 to 27 px, and the link buttons at 26 px. The tool is written for phone widths (its header: "counts the tap targets under 44 px ... at 390 px") and exits 0 by design. The 44 px rule is a touch rule, so these are recorded as desktop measurements, not failures. The phone width is checked at set 860 and set 846 (zero under 44 px).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 99 pictures, 0 closer than 10 px. (The count moves with the route sample, as before.)
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390`: 9 arcade routes, no overflow, no "null".
+
+## Queue for set 882 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 390 --ids vaultrush,crash` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 1280` on current main. Check: exit 0.
+
+- Next: item 1 of set 882.
