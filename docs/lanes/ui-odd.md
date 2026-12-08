@@ -2287,3 +2287,17 @@ Plateau note: sets 878 to 892 found no new defect. The lane's open items are the
 3. Vision: `node tools/ui/audit.cjs --widths 1280 --ids envy,wrath,vaultrush` (foreground). Check: exit 0.
 
 - Next: item 1 of set 895.
+
+## Set 895 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). Routes without a visible title: 18, 19, 22 (route-load variation, set 859).
+- Item 3 PASS: `audit.cjs --widths 1280 --ids envy,wrath,vaultrush` exit 0: clean.
+
+Plateau note: the standing checks are clean. Each set now repeats a measurement that has been clean for many sets. The lane is still active and shipping; the remaining open items are the recorded requests and limits listed in sets 838, 842, 850, 866, 880, 891 and 893.
+
+## Queue for set 896 (start item 1 next)
+1. Vision: `node tools/ui/contrast`-free check: `node tools/ui/keyboard`-free: run `node tools/ui/audit.cjs --widths 320 --ids lobby,progress,arcade,envy` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390 --control` (the control run must pass: its deliberate broken value is reported). Check: exit 0.
+
+- Next: item 1 of set 896.
