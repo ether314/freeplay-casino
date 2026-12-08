@@ -41738,3 +41738,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Bingo (bingo) Call at 892 px (172 px over). Check: the card grid's height measured; the grid is the stage. Route: bingo.
 5. Gem Breaker (gembreaker) Launch at 832 px (112 px over). Check: the stage cap (56% of the height on phones) does not apply on desktop; a cap at 760 px of height is the candidate. Route: gembreaker.
 - Next: set 743 item 2 (Vault Rush).
+
+## Set 743 item 2 DECIDED, limit (2026-12-08): Vault Rush and Vault Rush Boost at 1280 by 720
+- The SPIN ends at 976 to 982 px in a 720 px window. The art lane already decided this (`css/bonus.css`, the comment above the 0.75 zoom rule, round 124 item YC): the stage is zoomed only from 761 px of height, because a 720 px window would need a zoom of about 0.65, which makes the Hold and Win coin values too small to read. That trade-off is the art lane's, and the rule is kept. No change here.
+- Recorded as a limit for short windows (720 px): the SPIN is below the fold, as on the 1280 by 720 check. A phone or a 768 px window is clear.
+
+## Set 743 item 5 done (2026-12-08): Gem Breaker above the fold at 720 and 800 px high (desktop)
+- DONE (`css/app.css`, UI-set-743-2): at 1280 wide, Gem Breaker's Launch was 832 px at 720 px high and also at 800 px high (the 800 case was found by re-measuring, not in the original queue). Zoom 0.8 at up to 760 px high and 0.85 from 761 to 860 px high brings Launch to 719 px and about 750 px. Measured with `fold-check --width 1280 --height 720` and `--height 800`: 0 folds on the route; the audit is clean on it. Taller windows are unchanged.
+- Note: the 0.8 zoom leaves Launch at 719 px at 720 high, 1 px inside the fold. It is recorded, not tuned further.
+- Remaining from the set 743 queue: items 3 (Gem Stack, Drop at 880 px at 720 high) and 4 (Bingo, Call at 892 px). Next: set 743 item 3.
