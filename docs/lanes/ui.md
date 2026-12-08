@@ -41428,3 +41428,19 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. At 390 by 844, Plinko: the hint line at the foot runs below the fold (about 830 px onwards). Check: the hint's top is measured; the Drop button stays above the fold (it does), so record the hint as scrollable copy unless it hides the Drop button. Route: plinko.
 5. The Lottery limit at 360 and 375 px (set 725). Nothing to do unless a person asks.
 - Next: set 726 item 1.
+
+## Set 726 closed (2026-12-08): four desktop and phone checks decided, no change
+1. DECIDED, no change: Mines at 1280 by 800. The board measures 330 px (its CSS says 380 px), and Start sits at 735 to 795 px. Growing the board to 380 px adds about 50 px, which puts Start at 785 to 845 px, below the fold. Rejected: a bigger board, which costs the Start button. Record the board's rendered width (330 px) for the next check.
+2. DECIDED, no change: Roulette at 390 by 844. Repeat last and Spin form a second row under Undo and Clear, and Spin's bottom is 842 px, inside the fold. Rejected: moving Repeat last into the first row, which would push Clear off the row at 390 px.
+3. DECIDED, no change: lobby jump chips. At 1280 by 800 all five chips are 44 px tall on one line (top 416 px). At 390 by 844 the two-line chips are 63 px and the last chip (Mines) sits alone on the last row, full width (358 px). Rejected: a two-column grid, which needs an even count of chips the list does not have.
+4. DECIDED, no change: Plinko's hint line at 390 by 844 runs below the fold. The Drop button is above the fold (its bottom is inside 844 px), so the hint is scrollable copy, not a control.
+- Measured at 360 px across all 283 routes (`fold-check --width 360`): 1 fold, Lottery's Draw (1006 px, a recorded limit). Measured at 320 px: 37 folds, listed in set 727.
+
+## Set 727 queue (2026-12-08): the 320 px folds, by family
+Decision first: 320 px is a supported layout width (the audit checks it), but the fold rule was set at 390 by 844 (the phone's first screen). At 320 px the folds below are measured and recorded, and the fix is taken in families, not all at once. Each item names its routes and the check.
+1. The boost dice and coin-flip rows at 320 px (chuckaluckboost, coinpatternboost, doublepickboost, fourfacesboost, threefacesboost, triplepickboost, firsttailboost, rollflipboost, pickcardboost, repeatrollboost): their action buttons sit 845 to 868 px. Check: each row is measured; where the button wraps onto its own row, apply the set 724 narrow treatment for that family (BET label hidden at 375 px and below, tools and button padding), and re-run `fold-check --width 320 --ids <those routes>` with 0 folds for the family.
+2. The card and table rows at 320 px (threecard, threecardboost, fivecardboost, pickrank, pickrankboost, dragontiger, dragontigerboost, rps, rpsboost): their Deal or Play sits 856 to 993 px. Check: the stage heights above the button are measured; the family's shared CSS is the first thing to look at, and a limit is recorded for any family whose stage cannot shrink without losing play.
+3. The tall stages at 320 px (nudge, nudgeboost, horses, horsesboost, pickthree, pickthreeboost, suithunt, suithuntboost, twodice, twodiceboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost, lottery): 880 to 1048 px. Check: the same measure as item 2; Lottery is already a limit at 360 px (set 725), so record it here too.
+4. Re-measure after each family: `node tools/ui/fold-check.cjs --width 360` and `--width 390` must stay at 1 and 0 folds (Lottery is the only one at 360). Any regression is fixed before the next family starts.
+5. The set 726 items 1 to 4 need no action. Nothing is blocked; nothing needs a person.
+- Next: set 727 item 1 (the boost dice and coin-flip rows at 320 px).
