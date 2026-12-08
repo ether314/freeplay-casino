@@ -73,3 +73,9 @@ docs/lanes/reports/q675-boost224.txt
 docs/lanes/reports/q681-boost384.txt
 # q682-spin384: queue 682 (spin 384 at 390x844@1.25: a second real box, 376x82 px, 42.3 dB)
 docs/lanes/reports/q682-spin384.txt
+# q683-amethyst224a: queue 683 (amethyst 224 lossless 220 cut, re-measured at its views, part a)
+docs/lanes/reports/q683-amethyst224a.txt
+# q683-amethyst224b: queue 683 (amethyst 224 lossless 220 cut, re-measured at its views, part b)
+docs/lanes/reports/q683-amethyst224b.txt
+# q683-amethyst224c: queue 683 (amethyst 224 lossless 220 cut, re-measured at its views, part c)
+docs/lanes/reports/q683-amethyst224c.txt

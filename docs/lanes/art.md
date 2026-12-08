@@ -12471,3 +12471,16 @@ Start: queue 682 item 1.
 3. Vision: `spin-gem-boost-904.webp` (41.9 dB at 1202 by 264 on a 390 by 844 phone at 4x) gets its lossless cut at that box from `spin-gem-boost-960.png`. Check: the verdict line and bytes against the budget.
 
 Start: queue 683 item 1.
+
+## Queue 683 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, ADOPTED for `amethyst-224.webp`; topaz-224 and emerald-224 tested at one view only, see below). The copy is drawn at 11 views (the table's per-view rows). The lossless 220 by 220 cut from `amethyst.png` (LANCZOS, method 6, the same as `alt-copy-test.py`) reads at every view: 1440 by 900 at 1.5x slots 47.2 dB; 650 by 460 at 1.85x slots and boost 44.6 dB; 680 by 400 at 1.5x 48.6 dB; 736 by 414 at 1.6x 45.1 dB; 1440 by 960 at 1.4x boost 42.8 dB (the lowest); 1440 by 960 at 1.5x boost 70.6 dB; 390 by 844 at 3x boost 48.3 dB (slots 48.3 too); 640 by 460 at 1.85x 45.1 dB; 650 by 700 at 1.85x 44.6 dB; 780 by 600 at 1.5x 45.1 dB. All at or above 42 dB. The file is 29,596 bytes, 836 bytes smaller than the 30,432-byte copy it replaces (within the 2,048-byte budget). Written at `assets/symbols-3d/webp/amethyst-224.webp`. Reports `q683-amethyst224a/b/c.txt` are listed and dated; the table is 199 copies from 39 reports, gate exits 0. The row's STALE tag is the old 41.4 dB reading from before the file changed, which the table ignores.
+Not yet adopted: `topaz-224.webp` and `emerald-224.webp`. Each passes at one view (topaz 1920 by 1080 at 1.5x boost: 70.8 dB; emerald 1920 by 1080 at 1.5x boost: 71.0 dB) and each has the same 11-view set as amethyst. Their remaining views are queue 684 item 1.
+
+## Queue 684 (2026-12-08; written when queue 683 item 1 adopted amethyst)
+
+1. Vision: `topaz-224.webp` and `emerald-224.webp` get the same 11-view test as amethyst (the per-view rows in art-copies.md; the lossless 220 cut from `topaz.png` and `emerald.png`, `alt-copy-test.py NAME MASTER ROUTE VIEW --size 220x220 --quality lossless` at each view), adopted only if every view reads 42 dB or better and the file is within 2,048 bytes of the current. Check: a verdict per view in these notes.
+2. Vision: the 16 NEAR copies not yet tested at a cut (queue 682's list, the "Untested" lines) get the same treatment, one copy per run, starting with `spin-gem-boost-408-q95.webp`'s box. Check: a verdict in these notes for each.
+3. Vision: the STALE tag rule in the table: a row that carries a STALE reading and a current one should say which reading is current in the row itself, so the next session does not read the STALE number as the copy's reading. Check: the amethyst row's text after the change, or the rule written in these notes.
+
+Start: queue 684 item 1.
