@@ -41930,3 +41930,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The game header subtitle at 320 px (set 762): check that the return figure stays readable (`return-text.cjs` clean) and the header height is unchanged.
   5. A 1440 by 900 landscape-free check: `fold-check --width 1440 --height 900` after set 765's band changes (the Vault Rush band is 760 high or less, so it should be unchanged); check: 0 folds.
 - Next: item 5 is a single command; run it first.
+
+## Set 772 done (2026-12-08): Vision item 5 (1440 by 900 after the bands)
+- `fold-check --width 1440 --height 900` on all 283 routes: 0 folds (277 action buttons measured, 100 stages). Unchanged by the set 765 Vault Rush band. Passes.
+- Vision items 1 to 4 remain for the next pass, in the order written in set 771.
