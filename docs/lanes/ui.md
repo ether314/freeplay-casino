@@ -41934,3 +41934,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 772 done (2026-12-08): Vision item 5 (1440 by 900 after the bands)
 - `fold-check --width 1440 --height 900` on all 283 routes: 0 folds (277 action buttons measured, 100 stages). Unchanged by the set 765 Vault Rush band. Passes.
 - Vision items 1 to 4 remain for the next pass, in the order written in set 771.
+
+## Set 773 done (2026-12-08): the picture gap at 320 by 568 (Vision item 1)
+- `picture-gap.cjs` already takes `--width` and `--height` (not a new option). At 320 by 568: 85 pictures closer than 10 px. All of them were 8 px between the game header and the picture (the 8 px header margin of set 728 at 340 px and under).
+- DONE (`css/app.css`, UI-set-773-1): at 340 px and under the game header's bottom margin is 10 px (was 8). Re-run at 320 by 568: 0 pictures closer than 10 px (100 pictures; the earlier run counted 101, not chased: the same routes otherwise). The 390 px layout does not use this rule.
+- Cost: 2 px per game screen at 320 px. Accepted.
+- Vision item 2 next (the lobby hero at 390 by 844, owner-review note).
