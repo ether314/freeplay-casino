@@ -1,3 +1,7 @@
+## Games lane: Ring Echo, a neighbour-bonus ring (NEW)
+
+- A ring of 12 segments under a pointer. The ring turns, and a stop pays the segment's value plus half of each neighbour's: one big segment (4.36×) with its neighbours echoing half (2.18× and a little more), small segments elsewhere. Return 96.0000%, exact over the 12 stops (`node tools/simulate-ringecho.mjs`). **Ring Echo Boost** (player-favored) makes the big segment 4.72× and returns 102.0000%. With reduced motion the ring does not turn.
+
 ## Games lane: Domino Chain, a domino-matching game (NEW)
 
 - Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
