@@ -43527,3 +43527,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   447. Vision: the lobby's keyboard mode at 1024 after the last ships: exit 0. Check: exit 0.
   448. Vision: the lobby's contrast audit at 390 after the last ships: exit 0. Check: exit 0.
 - Start: queue item 444 (title line cap at 1024).
+
+## Set 905 (queue items 444 to 448)
+
+- Item 444 (titles at most two lines at 1024): 0 over two in the first 60. Passes.
+- Item 445 (blurbs at most two lines at 1024): 0 over two. Passes.
+- Item 446 (titles at most two lines at 1920): 0 over two (the blurbs were also 0 at 1920). Passes.
+- Item 447 (`audit.cjs keyboard --ids lobby --widths 1024`): clean, exit 0. Passes.
+- Item 448 (`audit.cjs contrast --ids lobby`): clean at 390 and 1280, exit 0. Passes.
+- Queue (five new; item 449 is the first):
+  449. Vision: the lobby at 768 keeps the progress card's two action buttons on one row or two full rows without overflow. Check: both buttons inside the card at 768.
+  450. Vision: the lobby at 1366 keeps the top bar on one row (61 px). Check: bar height at 1366.
+  451. Vision: the lobby's tile press (mouse) at 1920 changes the transform. Check: transform changes during `mouse.down`.
+  452. Vision: the lobby's `Jump` button is not present in the DOM order before the search at 390 (it follows the hero, not the search). Check: `.jump-floor` index after the hero and before the progress card.
+  453. Vision: the lobby's `Your numbers` button opens its dialog at 390 (the dialog is reachable). Check: click opens a dialog element with role dialog.
+- Start: queue item 449 (progress buttons inside the card at 768).
