@@ -1047,3 +1047,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 790.
+
+## Set 790 (2026-12-08)
+- Item 1 PASS: the lobby search field at 390 px has the placeholder "Search 280 games" and is 46 px tall (limit 44).
+- Item 2 PASS by absence: no clear button sits beside the search field, so there is no clear control to name.
+
+## Queue for set 791 (start item 1 next)
+1. Vision: typing a search term in the lobby field narrows the tiles to matches (type "Gem" and count the visible `.tile` elements; the count is less than 280 and every visible tile's title contains "gem"). Record the count.
+2. Vision: a search with no match shows an empty-state message (type "zzzz" and read the lobby text). Record the message, or that none appears.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 791.
