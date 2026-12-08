@@ -12058,7 +12058,17 @@ Queue 650 (2026-12-08; written when queue 649 closed):
 2. Vision: the THIN count line in the summary carries its date (carried from queue 646). Check: the THIN line names the count and the table's date.
 3. Vision: the plaque section (docs/lanes/art.md, Gem Rush plaque) names the last run's date. Check: the section has the date.
 
-Start: queue 650 item 1.
+Done (2026-12-08, queue 650):
+1. Parked (kind 1, two failed attempts; written under Blocked as the crest-gem entry below). The seventh THIN name, crest-gem.webp (css/scene.css lines 2176 and 2177: dppx 2.75 to 2.85 inside a container 445 to 460 px wide, on the lobby's .art-machine with a tile-gem-rush img), was not drawn at 412x915@2.75, 390x844@2.8, 460x900@2.8 or 456x900@2.75 (the lobby route). Its one reading (43.2 dB at 412x915@3.5) stands. Next session: find the container width the lobby gives at the band (the .art-machine width at each window), then measure there.
+2. Carried to queue 651 item 2.
+3. Carried to queue 651 item 3.
+
+Queue 651 (2026-12-08; written when queue 650 closed):
+1. Vision: the THIN count and the NEAR list for the next session: a one-line summary in these notes (THIN 22; NEAR: spin-gem-boost-304-q100 41.2 dB (three candidates rejected), spin-gem-boost-408-q95 and the rest as the table lists them). Check: the line names the counts and the table's date.
+2. Vision: the plaque section (Gem Rush plaque) names the last run's date. Check: the section has the date.
+3. Vision: the THIN name after crest-gem (the eighth entry) gets its second in-band reading, if it draws at a window the lobby gives. Check: its row shows two readings and the gate exits 0, or the attempts are recorded as parked.
+
+Start: queue 651 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
