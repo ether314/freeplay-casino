@@ -13024,3 +13024,15 @@ Start: queue 731 item 1.
 3. Vision: the table regeneration (`copies-list.py` with the reports) after queue 731, so the logo-gem-rush-224 headline row reflects the current split: run the gate and record its result line. Check: the gate's result line in these notes.
 
 Start: queue 732 item 1.
+
+1 RESULT (2026-12-08, DONE): the boost logo (`logo-gem-rush-boost-224`) reads 37.4 dB UNDER at slotsboost 560 by 700 at 1.3x (220 by 55 px). Shipped the same split as the base logo (queue 731): `logo-gem-rush-boost-220.webp` (11,480 bytes, lossless from `logo-gem-rush-boost.png`) for 501 px and up in the band. Readings with the files as shipped: 560 by 700 at 1.3x: 61.5 dB; 390 by 844 at 1.25x (the 224 copy, 182 px): 44.9 before and after. The audit `node tools/ui/audit.cjs --ids slotsboost --widths 390,540` is clean (exit 0).
+2 RESULT (2026-12-08, NOT RUN this cycle): the 1x logo re-read (queue 732 item 2) waits for the next cycle.
+3 RESULT (2026-12-08, NOT RUN this cycle): the gate regeneration (queue 732 item 3) waits for the next cycle.
+
+## Queue 733 (2026-12-08; written when queue 732 closed)
+
+1. Vision: the 1920 by 1080 at 1x base logo (288, 44.1 dB) re-read once, to confirm the split did not move it (queue 732 item 2). Check: the reading in these notes.
+2. Vision: the copy gate (`docs/lanes/art-copies.md`, regenerated with `copies-list.py` on the listed reports), so the logo rows show the current split. Run the gate and record its result line. Check: the gate's line in these notes.
+3. Vision: the `logo-gem-rush-224` and `logo-gem-rush-boost-224` rows: after item 2, read whether the 224 copies still have a view in the band (the 390 px view, 44.5 and 44.9) so the next session knows they still serve. Check: one line each in these notes.
+
+Start: queue 733 item 1.
