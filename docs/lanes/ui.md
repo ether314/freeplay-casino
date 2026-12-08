@@ -46693,3 +46693,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1217. Vision: the sicbo screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/sicbo at 568 × 320 (to be measured).
   1218. Vision: the pickthree screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/pickthree at 568 × 320 (to be measured).
 - Start: queue item 1216.
+
+## Set 1172 (1216 to 1218 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1216 (slots no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1217 (sicbo no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1218 (pickthree no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1219. Vision: the lobby's Your-numbers panel opens at 568 × 320 inside the viewport. Check: the "Your numbers" dialog's right edge is at most 568 px at 568 × 320 (to be measured; the dialog is opened by its button).
+  1220. Vision: the blackjack "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+  1221. Vision: the crash "Your numbers" button is at least 36 px tall at 568 × 320. Check: its height is at least 36 px at 568 × 320 (to be measured).
+- Start: queue item 1219.
