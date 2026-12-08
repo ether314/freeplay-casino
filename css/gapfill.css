@@ -1,0 +1,19 @@
+/* Gap Fill (games lane): a number line of nine cells; the three drawn numbers light up and the gaps between them are labeled. */
+.gapfill { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.gapfill .game-head { width: 100%; }
+.gf-line { position: relative; width: 100%; max-width: 372px; padding: 16px 10px 30px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.gf-cells { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.gf-cell { aspect-ratio: 3 / 4; max-height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--text); font-family: var(--display); font-size: 20px; }
+.gf-cell.drawn { background: linear-gradient(180deg, #ffe9a8, #f2c75c); color: #1b1230; border-color: #fff; box-shadow: 0 0 14px rgba(255, 220, 120, 0.8); font-weight: 800; }
+.gf-gaps { position: absolute; left: 10px; right: 10px; bottom: 6px; height: 22px; }
+.gf-gap { position: absolute; transform: translateX(-50%); min-width: 22px; padding: 0 6px; height: 22px; line-height: 22px; text-align: center; border-radius: 11px; background: rgba(255, 255, 255, 0.14); color: var(--text); font-weight: 800; font-size: 13px; }
+.gf-gap.min { background: var(--gold); color: #1b1230; }
+@media (prefers-reduced-motion: reduce) { .gf-cell { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .gapfill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .gapfill .game-head { grid-column: 1 / -1; }
+  .gapfill .gf-line { grid-column: 1; grid-row: 2 / span 3; }
+  .gapfill .dice-message, .gapfill .bj-panel, .gapfill .hint { grid-column: 2; width: 100%; margin: 0; }
+  .gapfill .hint { display: none; }
+  .gapfill .bj-panel { gap: 6px; }
+}

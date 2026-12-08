@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'gapfill', name: 'Gap Fill', cat: 'table', badge: 'NEW', blurb: 'Three numbers from 1 to 9 · wider gaps pay more · 96% return', mod: lazy('./games/gapfill.js'), art: lobby.artPickThree },
+  { id: 'gapfillboost', name: 'Gap Fill Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three numbers from 1 to 9 · gap of 4 pays 14.88× · 102% return', mod: lazy('./games/gapfill-boost.js'), art: lobby.artPickThree },
   { id: 'compasspick', name: 'Compass Pick', cat: 'table', badge: 'NEW', blurb: 'Pick a direction · the needle lands · near pays · 96% return', mod: lazy('./games/compasspick.js'), art: lobby.artWheel },
   { id: 'compasspickboost', name: 'Compass Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · pick a direction · exact hit pays 4.48× · 102% return', mod: lazy('./games/compasspick-boost.js'), art: lobby.artWheel },
   { id: 'colorruns', name: 'Color Runs', cat: 'table', badge: 'NEW', blurb: 'Seven gems · fewer runs of one color pay more · 96% return', mod: lazy('./games/colorruns.js'), art: lobby.artPickThree },
@@ -156,7 +158,7 @@ const GAMES = [
   { id: 'tileflipboost', name: 'Tile Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip three of eight tiles · star pair 5.5× · 102% return', mod: lazy('./games/tileflip-boost.js'), art: lobby.artPickBox },
   { id: 'multiplierduo', name: 'Multiplier Duo', cat: 'table', badge: 'NEW', blurb: 'Prize card × multiplier card · up to 24× · 96% return', mod: lazy('./games/multiplierduo.js'), art: lobby.artPickBox },
   { id: 'multiplierduoboost', name: 'Multiplier Duo Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · prize × multiplier · up to 27× · 102% return', mod: lazy('./games/multiplierduo-boost.js'), art: lobby.artPickBox },
-  { id: 'ringecho', name: 'Ring Echo', cat: 'table', badge: 'NEW', blurb: '12-segment ring · neighbours echo · 96% return', mod: lazy('./games/ringecho.js'), art: lobby.artWheel },
+  { id: 'ringecho', name: 'Ring Echo', cat: 'table', badge: 'NEW', blurb: '12-segment ring · neighbors echo · 96% return', mod: lazy('./games/ringecho.js'), art: lobby.artWheel },
   { id: 'ringechoboost', name: 'Ring Echo Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · 12-segment ring · big segment 4.72× · 102% return', mod: lazy('./games/ringecho-boost.js'), art: lobby.artWheel },
   { id: 'dominochain', name: 'Domino Chain', cat: 'table', badge: 'NEW', blurb: 'Three dominoes · rings and chains pay · 96% return', mod: lazy('./games/dominochain.js'), art: lobby.artTwoDice },
   { id: 'dominochainboost', name: 'Domino Chain Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dominoes · a ring pays 39.27× · 102% return', mod: lazy('./games/dominochain-boost.js'), art: lobby.artTwoDice },
@@ -468,6 +470,8 @@ TRACK_FOR.tileflip = 'lounge';
 TRACK_FOR.orbitmatch = 'lounge';
 TRACK_FOR.colorruns = 'lounge';
 TRACK_FOR.compasspick = 'lounge';
+TRACK_FOR.gapfill = 'lounge';
+TRACK_FOR.gapfillboost = 'lounge';
 TRACK_FOR.compasspickboost = 'lounge';
 TRACK_FOR.colorrunsboost = 'lounge';
 TRACK_FOR.orbitmatchboost = 'lounge';
