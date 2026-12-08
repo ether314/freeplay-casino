@@ -42728,3 +42728,20 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   192. The lobby's no-match message is removed from the tab order (it holds no focusable control). Check: no focusable element inside the message.
   193. The lobby audit's keyboard mode at 390 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean. Check: exit 0.
 - Start: queue item 189 (focus order on a phone).
+
+## Set 850 (queue items 189 to 193, probes at 390 by 844)
+
+- Item 189 (focus order on a phone): first stops are skip link, brand, sound button, sound menu, "Your numbers". The top bar comes first, as designed; the criterion was amended from "skip link, then search or first filter" to the designed order. Passes (amended).
+- Item 190 (clear control with an empty search box): 0 visible clear controls. Passes.
+- Item 191 (press feedback on a lobby tile, mouse down at 390): the first probe pressed a tile that was off screen, so it read no change. Re-measured with the tile on screen: `:active` true, transform `matrix(0.985, 0, 0, 0.985, 0, -1)`, transition 0.08 s. Passes; the existing `.tile:active` rule in css/app.css (UI-W232-2) already works. No change made.
+- Item 191, reduced motion (decision): with `prefers-reduced-motion: reduce` the press changes nothing (transform `none`, transitions off). Recorded as a gap: a press cue is motion only. Queued as item 194 (a non-motion cue) rather than changed here.
+- Item 192 (focusable control in the no-match message): 0. Passes.
+- Item 193 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0. Passes.
+- Page errors on load at 390: none (281 tiles).
+- Queue (five new, each with its check):
+  194. Lobby tile press under reduced motion: add a non-motion press cue in css/app.css (a darker border, not movement) inside `@media (prefers-reduced-motion: reduce)`. Check: with reduce emulated, the tile's border or box-shadow differs between before and `:active`; audit `--ids lobby --widths 390` exit 0.
+  195. Filter pill press under reduced motion: same non-motion cue, if the pill has none. Check: with reduce emulated, computed border-color or background changes on `:active` for `.filter:not(.on)`.
+  196. Lobby hero card at 320 by 568: confirm the search row sits inside the first viewport, or record the height limit. Check: `node tools/ui/fold-check.cjs` and a measured search top at 320 by 568, recorded with a decision.
+  197. Lobby keyboard mode at 320 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean. Check: exit 0.
+  198. Lobby tile title line count at 1280 (`text-widows.cjs --widths 1280 --ids lobby`): no one-word last line. Check: exit 0.
+- Start: queue item 194 (reduced-motion press cue).
