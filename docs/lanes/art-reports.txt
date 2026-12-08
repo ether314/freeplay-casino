@@ -123,3 +123,5 @@ docs/lanes/reports/q688-topaz224c.txt
 docs/lanes/reports/q688-topaz224d.txt
 # q690-spin14578: queue 690 (spin 14578 on gem3d at 1280x800@1.5: a second real box, 145x78 px, 65.6 dB)
 docs/lanes/reports/q690-spin14578.txt
+# q691-stagegem: queue 691 (stage gem at slots 1280x800@1.5 and 1440x900@1.25: second and third real boxes, 41.3 dB each)
+docs/lanes/reports/q691-stagegem.txt
