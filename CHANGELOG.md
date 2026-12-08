@@ -1,3 +1,11 @@
+## UI lane: "Your numbers" sits at the right edge of the top bar's second row between 561 and 899 px
+
+On a tablet-width screen the top bar wraps, and "Your numbers" fell to the left of a row of its own. It now sits at the right edge of that row, so the wrap reads as designed. Phones and desktop widths are unchanged.
+
+## Games lane: Cluster Pop, a gem-cluster game (NEW)
+
+- A 3×3 grid of gems in four colours. Same-colour gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colours. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`). **Cluster Pop Boost** (player-favored) pays 8,234.22× for the whole grid and returns exactly 102.0000%.
+
 ## UI lane: the lobby's search box is as wide as the category filters on every phone
 
 On a phone wider than about 390 pixels the search box stopped short of the filter row on the right, because it was capped at 360 pixels. It now fills the row like the filters do, so both edges line up on phones from 320 to 430 pixels wide.

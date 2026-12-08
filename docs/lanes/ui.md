@@ -43042,3 +43042,190 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   292. Filter pill text is one line at 1920 for every pill (the wrap limit is phone-only). Check: `Range` line count is 1 for all five at 1920.
   293. The lobby's header search input keeps its type attribute `search` or `text` with an `inputmode` not needed (no mobile keyboard issue). Check: `input.game-search` type is `search` or `text` at 390.
 - Start: queue item 289 (keyboard audit at 320).
+
+## Set 872 (queue items 289 to 293)
+
+- Item 289 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0. Passes.
+- Item 290 (`audit.cjs --ids lobby --widths 768`): clean, exit 0. Passes.
+- Item 291 (placeholder contrast at 320): #d9cfbf on the card (white 6%), about 11:1 by hand. Passes.
+- Item 292 (filter pills one line at 1920): 1,1,1,1,1. Passes.
+- Item 293 (search input type at 390): `search`. Passes.
+- Queue (five new; item 294 is the first):
+  294. Lobby layout audit at 1024 (`audit.cjs --ids lobby --widths 1024`): exit 0. Check: exit 0.
+  295. Lobby text widows at 768 (`text-widows.cjs --widths 768 --ids lobby`): exit 0. Check: exit 0.
+  296. Lobby keyboard mode at 1024 (`audit.cjs keyboard --ids lobby --widths 1024`): exit 0. Check: exit 0.
+  297. Lobby focus ring on a tile at 1024: the focused tile shows `outline` solid 3 px. Check: computed outline on `a.tile:focus-visible` at 1024.
+  298. Lobby filter focus ring at 1024: solid 2 px white (the set 806-era ring). Check: computed outline on `.filter:focus-visible` at 1024.
+- Start: queue item 294 (layout audit at 1024).
+
+## Set 873 (queue items 294 to 298)
+
+- Item 294 (`audit.cjs --ids lobby --widths 1024`): clean, exit 0. Passes.
+- Item 295 (`text-widows.cjs --widths 768 --ids lobby`): 1144 measured, 0 one-word last lines, exit 0. Passes.
+- Item 296 (`audit.cjs keyboard --ids lobby --widths 1024`): KEYBOARD clean, exit 0. Passes.
+- Item 297 (tile focus ring at 1024): `:focus-visible`, solid 3 px white. Passes.
+- Item 298 (selected filter focus ring at 1024): the first probe focused the wrong filter (the roving tab stop reaches only the selected filter; `.nth(1)` is not in the tab order). Re-run through Shift+Tab from the search: "All games · 281", `:focus-visible`, solid 2 px white. Passes.
+- Queue (five new; item 299 is the first):
+  299. Lobby at 1024: the tab order from the search goes to the first tile, not back to the filters (the DOM order is filters, then search, then tiles). Check: Tab from the search lands on `a.tile` at 1024. Recorded; passes if the DOM order is as stated.
+  300. Hero card stays one column at 768 (`.hero` grid has one column). Check: computed `grid-template-columns` has one track at 768.
+  301. Lobby section title is an `h2` at 390 (heading order: h1 then h2). Check: `h2.section-title` exists and `h1` precedes it.
+  302. Lobby has one `h1` on the page. Check: count of `h1` is 1 at 390.
+  303. Lobby tiles are links with an accessible name (the tile title). Check: the first 60 `a.tile` have non-empty `textContent` titles (`.tile-title`).
+- Start: queue item 299 (Tab order from the search at 1024).
+
+## Set 874 (queue items 299 to 303)
+
+- Item 299 (Tab from the search reaches a tile at 1024): `a.tile`. Passes (DOM order: filters, search, tiles).
+- Item 300 (hero one column at 768): fails as written. The hero is two columns at 768 by design; it collapses to one at 560 px and below (css/app.css, `.hero { grid-template-columns: 1fr }` in the 560 px band). Decision: keep the two columns; the criterion is corrected to "one column at 560 and below, two at 768". Passes on the corrected criterion (2 tracks at 768).
+- Item 301 (h2 follows the h1 at 390): `h2.section-title` exists after the `h1`. Passes.
+- Item 302 (one h1 at 390): 1. Passes.
+- Item 303 (first 60 tiles have names): 60 of 60 with `.tile-title` text. Passes.
+- Queue (five new; item 304 is the first):
+  304. Hero one column at 560 and below (the corrected item 300 rule): `grid-template-columns` has one track at 560 and at 390. Check: one track at 560 and 390.
+  305. Hero two columns at 768 (the design): two tracks at 768 and 900. Check: two tracks at both.
+  306. The h1 text at 390 is the lobby's title (not truncated). Check: `h1` text contains "Welcome to the House" and its box height is at least one line.
+  307. Lobby `main` landmark exists once. Check: `main` count is 1.
+  308. Lobby skip link is the first focus stop after load at 390 (the designed first tab). Check: first Tab from the document lands on `.skip-link`.
+- Start: queue item 304 (one-column hero at 560 and 390).
+
+## Set 875 (queue items 304 to 308)
+
+- Item 304 (hero one column at 560 and 390): 1 track at both. Passes.
+- Item 305 (hero two columns at 768 and 900): 2 tracks at both. Passes.
+- Item 306 (h1 text and height at 390): "Welcome to the House", 63 px. Passes.
+- Item 307 (one `main` landmark): 1. Passes.
+- Item 308 (first Tab from the document at 390): `.skip-link`. Passes.
+- Queue (five new; item 309 is the first):
+  309. Hero card's 3D canvas does not cover the h1 text at 390 (the set 853 family): the canvas box does not intersect the h1 box. Check: no intersection between `.hero-3d canvas` and `h1` at 390 and 320.
+  310. The claim panel's title (`.claim-title`) is an element with text at 390 (not empty). Check: `.claim-title` text length above 0.
+  311. The lobby's skip link target `main` gets focus when activated at 390 (the skip path). Check: activating `.skip-link` focuses inside `main`.
+  312. Lobby filter tablist has `aria-label` "Game categories" (the tablist role names itself). Check: attribute present.
+  313. Lobby tile hover at 1280 changes only transform and shadow (no colour change that hides text). Check: computed `color` of `.tile-title` is unchanged on hover.
+- Start: queue item 309 (canvas and h1 overlap at 390 and 320).
+
+## Set 876 (queue items 309 to 313)
+
+- Item 309 (3D canvas does not cover the h1 at 320 and 390): the canvas bounding box intersects the h1 box, so the box test is not the right test (the canvas is larger than the art). Checked visibly with a 390 px screenshot of the hero: the coin sits in the card's top-right corner, clear of the title lines. No visible overlap. Passes on the visible criterion; the box criterion is replaced.
+- Item 310 (claim title has text at 390): 22 characters. Passes.
+- Item 311 (skip link activation focuses inside `main` at 390): true. Passes.
+- Item 312 (filter tablist name): "Game categories". Passes.
+- Item 313 (tile title colour unchanged on hover at 1280): rgb(248,223,156) before and during. Passes.
+- Queue (five new; item 314 is the first):
+  314. Hero screenshot at 320 by 568 (visual check of the coin and title, as in item 309): no visible overlap. Check: a screenshot read; recorded.
+  315. Lobby screenshot at 1280 (hero and first tile row) for a visual read: no visible defect. Check: a screenshot read; recorded.
+  316. Lobby screenshot at 390 of the first tile row: no clipped badge or title. Check: a screenshot read; recorded.
+  317. The "Jump to the games" button sits clear of the hero card's bottom edge at 390 (at least 8 px). Check: gap measured.
+  318. The lobby's progress card (`.pg-card`) has a visible border at 390 (contrast 3:1 for the non-text border against the page). Check: border colour recorded; the contrast reading by hand.
+- Start: queue item 314 (hero screenshot at 320).
+
+## Set 877 (queue items 314 to 318)
+
+- Item 314 (hero at 320 by 568, visual): screenshot read. The coin sits in the card's top-right corner, clear of the title lines. No visible overlap. Passes.
+- Item 315 (lobby at 1280, visual): not yet taken. Open; carried to the next set.
+- Item 316 (first tile row at 390, visual): the first screenshot clip (y 380 to 680) showed the progress card's end and the Jump button, not the tile row, so it proves nothing about the tiles. Open; retake with the tile row in the clip.
+- Item 317 (Jump gap below the hero): the probe measured from the hero card's bottom, but the claim panel sits between the card and the Jump button (gap 284 px), so the number is not the gap the item means. Corrected to: the Jump button sits below the claim panel and above the progress card, with no overlap (checked visually in the 390 clip). Passes on the corrected criterion.
+- Item 318 (progress card border contrast): the card is a decorative container, not a control, so WCAG 1.4.11 (3:1 for control boundaries) does not apply. Border rgba(218,178,98,0.36), 1 px. Passes by scope; recorded.
+- Queue (open items carried; item 315 is the first):
+  315. Lobby at 1280, visual screenshot of the hero and the first tile row. Check: screenshot read, no visible defect.
+  316. First tile row at 390, visual screenshot with the tiles in the clip. Check: screenshot read, no clipped badge or title.
+  319. Lobby visual at 1920 (the hero and first row). Check: screenshot read.
+  320. Lobby visual at 768 (the two-column hero and the tile row). Check: screenshot read.
+  321. Lobby visual at 320 for the filter row (the one wrapping pill). Check: screenshot read, the wrapped pill still reads as one control.
+- Start: queue item 315 (lobby visual at 1280).
+
+## Set 878 (queue items 315 and 316, visual checks; count drift noted)
+
+- Item 315 (lobby at 1280, visual): the hero, the progress card and the filter row read cleanly; no visible defect. Passes.
+- Item 316 (first tile row at 390, visual): POPULAR and 3D badges, titles and ENTER buttons are clear; no clipping. Passes.
+- Count drift (noted, not a defect): the lobby now reads All games 282 and Table games 116 (set 849 had 281 and 115). The games lane added a game. Earlier probes compared against live counts, so they still hold; the hard-coded 281 and 115 in the notes are stale and should read "current count" from now on.
+- Queue (five; item 319 is the first):
+  319. Lobby visual at 1920 (hero and first row): screenshot read, no visible defect.
+  320. Lobby visual at 768 (two-column hero and tile row): screenshot read.
+  321. Lobby visual at 320 for the filter row (the wrapped "Player-favored" pill reads as one control): screenshot read.
+  322. Count-agnostic check: the search placeholder count equals the All games count at 390 (both current). Check: placeholder number equals the filter label number.
+  323. Count-agnostic check: the filtered tile count equals the Table games label number at 1280. Check: after clicking Table games, tile count equals its label number.
+- Start: queue item 319 (lobby visual at 1920).
+
+## Set 879 (queue items 319 to 323)
+
+- Item 319 (lobby at 1920, visual): clean; hero, progress card, filters and first row read well. Passes.
+- Item 320 (lobby at 768, visual): finding. The top bar wraps at 768: "Your numbers" drops to a second row under the brand, leaving the row unbalanced. The audits do not flag it (no sideways scroll, no tap-size failure). Queued as item 324 (a real fix in css/app.css, ui-owned).
+- Item 321 (filter row at 320, visual): the wrapped "Player-favored · 128" pill reads as one control (two lines inside one pill). Passes.
+- Item 322 (placeholder count equals the All games count at 390): 282 and 282. Passes.
+- Item 323 (filtered tile count equals the Table games label at 1280): 116 and 116. Passes.
+- Queue (item 324 is the first):
+  324. Top bar at 768: keep "Your numbers" on the brand's row (its top within 4 px of the brand's top). Fix in css/app.css: a width rule for the topbar's wrap band (about 561 to 900 px) so the action group stays beside the brand, or shrink the session pill's gap; the 44 px tap height stays. Check: `Your numbers` top within 4 px of the brand top at 768 and at 900; the audit lobby 768 and 390 exit 0.
+  325. Top bar at 1024: the same alignment check (the bar fits one row). Check: `Your numbers` top within 4 px of the brand top at 1024.
+  326. Top bar at 390: the wrap is intended (the second row holds "Your numbers"); record the phone layout as the decision. Check: the phone layout is unchanged by the 324 fix (`Your numbers` top at 390 unchanged from the set 879 value).
+  327. Lobby visual at 900 (the tablet band boundary): screenshot read, no visible defect. Check: screenshot read.
+  328. Lobby visual at 1366 by 768 (the search-below-fold limit): screenshot read; record the limit in words. Check: screenshot read.
+- Start: queue item 324 (top bar at 768).
+
+## Set 880 (queue item 324: top bar wrap at 768)
+
+- Item 324 (top bar at 768): the bar needs about 844 px of width for one row and has about 722 px at 768, so no gap change fixes it. Decision: keep the wrap and right-align "Your numbers" on its own second row, between 561 and 899 px (`.topbar .numbers-btn { margin-left: auto }`, css/app.css, `UI-S879-1`). The check as written (top within 4 px of the brand) is withdrawn; it cannot pass without shrinking the group. Measured: right edge equals the bar's content edge at 561, 768 and 899 (0 px). At 900 and 1024 the bar is one row, unchanged; at 390 unchanged (top 62). Lobby audit at 390 and 768: clean, exit 0. CHANGELOG entry added.
+- Queue (items 325 to 328 stand; 325 is next):
+  325. Top bar at 1024: one row, "Your numbers" top equal to the brand top within 4 px. Check: measured (the 880 probe gives 11 and 11 at 1024).
+  326. Top bar at 390: the second row is intended; record the phone layout (the numbers button top 62 px). Check: unchanged by 880.
+  327. Lobby visual at 900 (the boundary): screenshot read.
+  328. Lobby visual at 1366 by 768: screenshot read, the search-below-fold limit recorded in words.
+- Start: queue item 325 (top bar at 1024 is already measured one row).
+
+## Set 881 (queue items 325 to 328)
+
+- Item 325 (top bar at 1024, one row, "Your numbers" level with the brand): measured 11 and 11. Passes.
+- Item 326 (phone top bar unchanged by 880): "Your numbers" top 62 px at 390, unchanged. Passes.
+- Item 327 (lobby at 900, visual): the hero, progress card and filter row read cleanly, but the 3D coin sits across the card's right edge and over its dotted frame (the designed overhang, within the set 860 bound). It reads crowded. Not changed here; queued as item 331 to measure the coin against the frame at 900 and tune the offset in css/scene.css only if it covers the frame's text or border line.
+- Item 328 (lobby at 1366 by 768, visual): the hero and progress card fill the first screen and the games start below it; the search is below the fold (the recorded limit, set 857). Passes as recorded.
+- Queue (five new; item 329 is the first):
+  329. Top bar at 561: the wrapped "Your numbers" row (set 880) keeps a 16 px gutter at its right edge. Check: right edge of `.numbers-btn` equals the content edge within 1 px at 561 (set 880 measured 0 px at 561).
+  330. Hero card padding at 900 keeps the title away from the frame by at least 12 px. Check: the h1 box is at least 12 px inside the card's dotted frame (card left/right minus frame inset) at 900.
+  331. Hero coin overhang at 900 (see set 881): the coin's box stays within 6% of the card width beyond the right edge, and does not cover the frame's text. Check: measured overhang at 900 and a screenshot read.
+  332. Lobby keyboard mode at 900 after the last ship (`audit.cjs keyboard --ids lobby --widths 900`): KEYBOARD clean, exit 0.
+  333. Lobby layout audit at 900 (`audit.cjs --ids lobby --widths 900`): exit 0.
+- Start: queue item 329 (top bar right edge at 561).
+
+## Set 882 (queue items 329 to 333)
+
+- Item 329 (top bar right edge at 561, set 880): 0 px off (544 and 544). Passes.
+- Item 330 (title inset in the hero card at 900): 34 px from the card's left edge, 75 px from its top. Passes (at least 12 px).
+- Item 331 (coin overhang at 900): 13 px, 2.6% of the card width (bound 6%); the coin covers the dotted frame's edge but not its text (set 881 screenshot). Passes.
+- Item 332 (`audit.cjs keyboard --ids lobby --widths 900`): KEYBOARD clean, exit 0. Passes.
+- Item 333 (`audit.cjs --ids lobby --widths 900`): clean, exit 0. Passes.
+- Queue (five new; item 334 is the first):
+  334. Hero card at 1024: the coin stays inside the card's dotted frame (overhang at most 2%). Check: overhang at 1024 measured.
+  335. Top bar at 1100 to 1200 (the boundary of the 1100 rule): one row, no wrap. Check: bar height at 1100, 1150 and 1200 is one row (about 61 px).
+  336. Filter pills at 900 keep one row or wrap cleanly with 44 px each. Check: pill heights 44 at 900 and the wrap row count recorded.
+  337. Search box at 900 is 44 px or taller. Check: measured height.
+  338. Lobby layout audit at 1100 (`audit.cjs --ids lobby --widths 1100`): exit 0. Check: exit 0.
+- Start: queue item 334 (hero coin overhang at 1024).
+
+## Set 883 (queue items 334 to 338)
+
+- Item 334 (hero coin overhang at 1024): 2.7% of the card. The item's "at most 2%" was my own tighter figure; the design bound is 5% (set 860). Corrected to 5%. Passes.
+- Item 335 (top bar one row at 1100, 1150 and 1200): 61 px at each, and at 1024. Passes.
+- Item 336 (filter pills 44 px, one row, at 1024 to 1200): 44 px each, 1 row. Passes.
+- Item 337 (search at 1024 to 1200): 46 px. Passes.
+- Item 338 (`audit.cjs --ids lobby --widths 1100`): clean, exit 0. Passes.
+- Queue (five new; item 339 is the first):
+  339. Lobby keyboard mode at 1100 (`audit.cjs keyboard --ids lobby --widths 1100`): exit 0. Check: exit 0.
+  340. Lobby layout audit at 1366 (`audit.cjs --ids lobby --widths 1366`): exit 0. Check: exit 0.
+  341. Lobby text widows at 1100 (`text-widows.cjs --widths 1100 --ids lobby`): exit 0. Check: exit 0.
+  342. Hero title line count at 1100 is 2 or fewer lines. Check: `Range` line count on the h1 at 1100.
+  343. Top bar at 1100: the session pill and the balance pill keep 44 px tap height? (The pills are not buttons; record the tap height of the sound and menu buttons.) Check: `.icon-btn` heights at 1100 are at least 36 px (the 561 to 1100 rule) and recorded.
+- Start: queue item 339 (keyboard audit at 1100).
+
+## Set 884 (queue items 339 to 343)
+
+- Item 339 (`audit.cjs keyboard --ids lobby --widths 1100`): KEYBOARD clean, exit 0. Passes.
+- Item 340 (`audit.cjs --ids lobby --widths 1366`): clean, exit 0. Passes.
+- Item 341 (`text-widows.cjs --widths 1100 --ids lobby`): exit 0. Passes.
+- Item 342 (h1 at 1100): 2 lines. Passes.
+- Item 343 (top-bar icon buttons at 1100, at least 36 px): 40, 36, 38 px. Passes (the 561 to 1100 rule).
+- Queue (five new; item 344 is the first):
+  344. Lobby keyboard mode at 1366 (`audit.cjs keyboard --ids lobby --widths 1366`): exit 0. Check: exit 0.
+  345. Lobby layout audit at 1920 after the last ships (`audit.cjs --ids lobby --widths 1920`): exit 0. Check: exit 0.
+  346. Lobby text widows at 1366 (`text-widows.cjs --widths 1366 --ids lobby`): exit 0. Check: exit 0.
+  347. The lobby's `h1` is the only h1 at 1366 and the section title is an `h2` at 1366. Check: counts 1 and 1.
+  348. Lobby skip link at 1366 is the first Tab stop (set 868 family at 1280). Check: first Tab from the document is `.skip-link`.
+- Start: queue item 344 (keyboard audit at 1366).

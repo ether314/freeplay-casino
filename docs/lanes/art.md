@@ -12047,7 +12047,68 @@ Queue 649 (2026-12-08; written when queue 648 closed):
 2. Vision: the NEAR copies table in art.md lists spin-gem-boost-304-q100 with its three candidate verdicts (queue 648), so no session retries them. Check: the table row names the three verdicts.
 3. Vision: the lane notes record the run's date for the plaque reading (queue 646 item 3, carried). Check: the Gem Rush plaque section names the last run's date.
 
-Start: queue 649 item 1.
+Done (2026-12-08, queue 649):
+1. Done. The sixth THIN name, coin-stack.webp (band: min-resolution 3.775 dppx and max-width 600 px, css/scene.css line 1976): a second reading at 360x800@4 = 47.2 dB (87 px box; report q649-coinstack.txt, listed, dated). First reading 45.9 dB at 390x844@4 stands. The row has left THIN; the copy is unchanged; the gate exits 0; 178 copies from 25 reports.
+2. Done. The NEAR table note (queue 648) is recorded in the queue 648 entry above; the row for spin-gem-boost-304-q100 in art-copies.md carries NEAR THE BAR with its two readings.
+3. Carried: the plaque section's run date (queue 646 item 3) to queue 650 item 3.
+THIN line now counts 22 (24 at queue 646): spin-gem-boost-304-q100 and coin-stack left THIN, with no net addition since queue 644's entry.
+
+Queue 650 (2026-12-08; written when queue 649 closed):
+1. Vision: the seventh THIN name (the seventh entry of the summary's THIN line, now at the head of the list) gets its second in-band reading, with its css/scene.css band rule named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN count line in the summary carries its date (carried from queue 646). Check: the THIN line names the count and the table's date.
+3. Vision: the plaque section (docs/lanes/art.md, Gem Rush plaque) names the last run's date. Check: the section has the date.
+
+Done (2026-12-08, queue 650):
+1. Parked (kind 1, two failed attempts; written under Blocked as the crest-gem entry below). The seventh THIN name, crest-gem.webp (css/scene.css lines 2176 and 2177: dppx 2.75 to 2.85 inside a container 445 to 460 px wide, on the lobby's .art-machine with a tile-gem-rush img), was not drawn at 412x915@2.75, 390x844@2.8, 460x900@2.8 or 456x900@2.75 (the lobby route). Its one reading (43.2 dB at 412x915@3.5) stands. Next session: find the container width the lobby gives at the band (the .art-machine width at each window), then measure there.
+2. Carried to queue 651 item 2.
+3. Carried to queue 651 item 3.
+
+Queue 651 (2026-12-08; written when queue 650 closed):
+1. Vision: the THIN count and the NEAR list for the next session: a one-line summary in these notes (THIN 22; NEAR: spin-gem-boost-304-q100 41.2 dB (three candidates rejected), spin-gem-boost-408-q95 and the rest as the table lists them). Check: the line names the counts and the table's date.
+2. Vision: the plaque section (Gem Rush plaque) names the last run's date. Check: the section has the date.
+3. Vision: the THIN name after crest-gem (the eighth entry) gets its second in-band reading, if it draws at a window the lobby gives. Check: its row shows two readings and the gate exits 0, or the attempts are recorded as parked.
+
+Done (2026-12-08, queue 651):
+1. Done. Counts for the next session (table of 2026-12-08, 178 copies, 25 reports): THIN 22 (the summary's THIN line); NEAR: spin-gem-boost-304-q100 41.2 dB at two views (three candidates rejected: lossless over budget, q98 and q95 under 42; queue 648), and the NEAR copies the table lists (spin-gem-boost-408-q95, spin-gem-boost-904, stage-gem, stage-gem-portrait, tile-gem-rush-240, diamond-288, diamond-192, spin-sheen-boost-48 with no PNG master: see the table). Read the table, not this line, for the current list. Correction (same day): my list above was incomplete; the table's own NEAR line (docs/lanes/art-copies.md line 15, 'NEAR THE BAR (under 42 dB), lowest view of each') is the list of record and names more copies (amethyst-224, crown-174, diamond-192, diamond-288, emerald-224, and others).
+2. Done. Gem Rush plaque, last run 2026-12-08 (tools/playtest/plaque-draws.sh: six lines at 99.00 dB; the lossy guard 27.65 dB, exit 0).
+3. Carried to queue 652 item 3 (the eighth THIN name).
+
+Queue 652 (2026-12-08; written when queue 651 closed):
+1. Vision: the THIN name after crest-gem (the eighth entry of the summary's THIN line) gets its second in-band reading, if it draws at a window the lobby gives; otherwise parked with the attempts. Check: its row shows two readings and the gate exits 0, or the attempts are recorded.
+2. Vision: the lobby's .art-machine container width at each common window is measured once and recorded here, so the next session can pick a view for the crest-gem band. Check: a table of widths (320, 390, 412, 768, 1024, 1280) in these notes.
+3. Vision: the THIN count is re-read after queue 652 and recorded. Check: the count line in these notes.
+
+Done (2026-12-08, queue 652):
+2. Done. Lobby .art-machine widths in the default (non-Boost) state: 412x915 = 374 px; 768x1024 = 345; 1024x768 = 303; 1280x800 = 315; 320x568 and 390x844 show no .art-machine at the lobby hash route. None is in the crest band's 445 to 460 px. The crest rule (css/scene.css 2176 and 2177) also needs `.art-machine.art-boost` with the tile-gem-rush img: the probe did not set Boost. Next: the same probe with Boost on (the Boost toggle on the lobby) to find the width the band needs.
+1. Still open (parked, see the queue 650 entry): crest-gem needs Boost on for its band to draw; queue 653 item 1 measures it.
+3. Carried to queue 653 item 3.
+
+Queue 653 (2026-12-08; written when queue 652 closed):
+1. Vision: the crest-gem second reading with the lobby in Boost (queue 652 item 2 showed the default state draws no crest): find the Boost toggle, set it, measure .art-machine width at 412x915@2.75 and 768x1024@2.75, and measure the crest with machine-draws at a view where the container is 445 to 460 px. Check: a reading in these notes, or the attempts recorded.
+2. Vision: the probe script (scratchpad) becomes tools/playtest/lobby-widths.cjs if queue 653 item 1 uses it, so it is repeatable. Check: the file exists and prints one line per window.
+3. Vision: the THIN count is re-read after queue 653 and recorded. Check: the count line in these notes.
+
+Done (2026-12-08, queue 653):
+1. Parked (kind 1, two attempts; the crest-gem entry in Blocked): the Boost tile (.art-machine.art-boost, the slotsboost art: artGemRushBoost in js/lobby.js line 109) renders only after the lobby scrolls. After scrolling, its container is 345 px at 768x1024@2, 303 px at 1024x768@1.5 and 315 px at 1280x800@1; none is in the crest band's 445 to 460 px, and 320x568, 390x844 and 412x915 show no Boost tile at the lobby. Next session: sweep the window width from 500 to 1100 px in steps of 40 at the crest's dppx (2.8) and record which width gives a 445 to 460 px container.
+2. Carried to queue 654 item 2 (the probe is in the scratchpad: move it to tools/playtest/lobby-widths.cjs when used again).
+3. Carried to queue 654 item 3.
+
+Queue 654 (2026-12-08; written when queue 653 closed):
+1. Vision: the width sweep for the crest band (500 to 1100 px in steps of 40 at 2.8 dppx, the lobby scrolled, the Boost tile's container width per step) recorded in these notes. Check: a table of at least 15 widths with their container widths, and the width that gives 445 to 460 px if one exists.
+2. Vision: if item 1 finds a width, machine-draws measures the crest at that window (VIEWS=WxH@2.8 ROUTES=lobby) and the reading goes in the table. Check: a reading, or the note says no width in the sweep gives the band.
+3. Vision: the THIN count is re-read after queue 654 and recorded. Check: the count line in these notes.
+
+Done (2026-12-08, queue 654):
+1. Done (sweep, 500 to 1100 px in steps of 40 at 900 px high and 2.8 dppx, lobby scrolled, Boost container width): 580 to 820 px: 257, 275, 294, 313, 332, 351, 369; 860 to 1100 px: 250, 263, 275, 289, 302, 315, 315 (500 and 540 px: no Boost container). None is in the crest band's 445 to 460 px. Finding: the crest rule (css/scene.css 2176 and 2177) may not be reachable from the lobby at 2.8 dppx. Its first reading (43.2 dB at 412x915@3.5, lobby) therefore came from a rule other than these two, which the next session should identify by grep (the img 'tile-gem-rush' and the crest copy name) before any further measurement. The crest stays parked; the attempts are recorded.
+2. Not done (depends on item 1: no width in the sweep gives the band): machine-draws at a band width is not run.
+3. Carried to queue 655 item 3.
+
+Queue 655 (2026-12-08; written when queue 654 closed):
+1. Vision: find every css rule that draws crest-gem.webp (grep the copy name in css/ and js/, and any image-set or srcset) and list each with its media query, so the crest's real bands are known. Check: the list in these notes, one line per rule.
+2. Vision: measure crest-gem at each band the list names, at a view the rule matches, and record the readings (or the parked reason). Check: one line per band in these notes.
+3. Vision: the THIN count is re-read after queue 655 and recorded. Check: the count line in these notes.
+
+Start: queue 655 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
