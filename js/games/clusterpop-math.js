@@ -11,6 +11,9 @@ export const GRIDS = COLORS ** CELLS;
 /** Pay (a multiple of the stake) for a cluster of this size. Size 9 is the whole grid in one colour, 1 grid in 65,536. */
 export const PAYS = { 2: 0.1, 3: 0.4, 4: 1, 5: 2.5, 6: 6, 7: 20, 8: 100, 9: 4302.06 };
 
+/** The Boost pays: the same grid and clusters, the whole-grid pay raised to 8,234.22 for an exact 102.0000% return. */
+export const BOOST_PAYS = { ...PAYS, 9: 8234.22 };
+
 const NEIGHBOURS = Array.from({ length: CELLS }, (_, i) => {
   const r = Math.floor(i / SIZE), c = i % SIZE, out = [];
   if (r > 0) out.push(i - SIZE);
@@ -47,7 +50,7 @@ export function clusters(grid) {
 }
 
 /** The total multiple of the stake a grid pays. */
-export const multipleFor = (grid) => clusters(grid).reduce((sum, c) => sum + PAYS[c.size], 0);
+export const multipleFor = (grid, pays = PAYS) => clusters(grid).reduce((sum, c) => sum + pays[c.size], 0);
 
 /** Units returned for a stake in units (whole ₿) and a grid. Whole cents for whole-₿ stakes. */
-export const returnFor = (stake, grid) => Math.round(stake * multipleFor(grid));
+export const returnFor = (stake, grid, pays = PAYS) => Math.round(stake * multipleFor(grid, pays));
