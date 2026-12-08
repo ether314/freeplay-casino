@@ -43985,3 +43985,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   585. Vision: the tile grid keeps the same tile width across rows at 1280 (no column narrower than its neighbours). Check: tile widths at 1280 are equal within 2 px.
   586. Vision: the lobby's tile titles do not overlap the tile's ENTER cue at 1280 (no overlap of `.tile-title` and `.tile-play` boxes). Check: no overlapping box pairs in one tile.
 - Start: queue item 584 (last-row lone tile at 1280).
+
+## Set 944 (items 584 to 586 measured; queue refilled)
+
+- Item 584 (the last row at 1280 is not a lone tile): the full grid's last row holds 2 tiles, and a "dice" search (68 tiles in 23 rows) also ends with 2. No lone tile. Passes.
+- Item 585 (tile widths equal at 1280): every tile is 321 px wide. Passes.
+- Item 586 (no title overlaps the ENTER cue, all tiles at 1280): checked all 289 tiles (the count has grown from 287 as the games lane adds games), 0 overlaps. Passes. (A first pass checked only the first 60 tiles; the full run is the one recorded.)
+- Queue (open; three items):
+  587. Vision: the lobby's tile hover state (`@media (hover: hover)`) lifts a tile by at most 4 px at 1280, so the grid does not jump. Check: the tile's `translateY` on hover is between -6 and 0 px.
+  588. Vision: the lobby's tile art panel keeps its aspect ratio across widths 320 to 1280 (no stretched art). Check: the `.art-slot` box ratio (width/height) is equal at 390 and 1280, within 0.05.
+  589. Vision: the tile title is not truncated with an ellipsis anywhere at 390 (`text-overflow` unused, or no clipped titles). Check: no `.tile-title` has `scrollWidth` above `clientWidth`.
+- Start: queue item 587 (tile hover lift).
