@@ -40922,3 +40922,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision tttttttttt (new): at 1280 by 800 with a 100 percent root, the search field's top is recorded after a scroll to the grid's first tile (check: a number is written here).
   3. Vision uuuuuuuuuu (new): at 320 by 568 with a 120 percent root, a search for "keno" leaves the count line "2 games match “keno”" inside the viewport after a scroll to it (check: its box is inside 0 to 568 after the scroll).
 - Next: item 1 of set 685 (tile count after a Clear search at 390).
+
+
+## Six-hundred-and-eighty-fifth set (2026-12-08): closes set 685; queues set 686 (the lobby's filter row after a clear at 320, the Paytable's close at 1280 after the clear of a search, the hero's title after a load at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 685 results (no css or js change this set): item 1 PASS: after a "keno" search and a "Clear search" click at 390 by 844 with a 100 percent root, the field is empty and 280 tiles show (Vision ssssssssss). Item 2 MEASURED: with the first tile scrolled to the top at 1280 by 800 with a 100 percent root, the search field's top is at y 78, above the tile (Vision tttttttttt). Item 3 PASS: the "2 games match “keno”" count line is inside the viewport at 320 by 568 with a 120 percent root, after a scroll to it (y 343 to 364) (Vision uuuuuuuuuu). Probe: the scratchpad file set685.cjs.
+- Queue for set 686, three items, each measured with the result recorded (start item 1 next):
+  1. Vision vvvvvvvvvv (new): at 320 by 568 with a 120 percent root, the lobby's `.filters` block's bottom is recorded (check: a number is written here).
+  2. Vision wwwwwwwwww (new): at 1280 by 800 with a 100 percent root, after a click on the "Slots" filter then "All games", the lobby shows 280 tiles (check: the count of `a.tile` is 280).
+  3. Vision xxxxxxxxxx (new): at 390 by 844 with a 100 percent root, after a load the `.hero` title (`h1`) is inside the first screen (check: its top is at or above 844 and its bottom above 0).
+- Next: item 1 of set 686 (filters bottom at 320 with a 120 percent root).
