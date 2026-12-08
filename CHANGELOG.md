@@ -2,6 +2,18 @@
 
 On the Gem Rush slot, the TOTAL BET stack of coins took one fixed picture on any phone at 2.5 times and up, whatever size it was drawn at: a 390 px phone at 3 times (89 px) read 40.0 dB against the original for the three-coin stack and 40.4 for the five-coin one, and a 412 px phone at 3.5 times (104 px) read 39.0 and 39.8 (the target is 41). The stacks now take the smallest picture that reads 41.5 dB or better on both phone sizes (a window up to 380 px wide, and 384 px and up): the three-coin stack takes the 96 px copy (50.7 dB at 89 px, 47.5 at 104), the five-coin stack takes the 80 px copy up to 3 times, the 96 px copy up to 3.8 times and the full-size picture above. A phone at 3x loads 2 to 5 KB more for the stack.
 
+## UI lane: Gem Stack's Drop and Bingo's Call are above the fold at 1536 by 864
+
+- Gem Stack's Drop was 16 px below the fold and Bingo's Call 28 px below it in windows 861 to 899 px high. Both screens are now zoomed to 0.9 in that height range, so both buttons are visible. Windows 900 px high and taller are unchanged.
+
+## UI lane: the lobby hero's coin is whole on a phone held sideways
+
+On a phone held sideways (844 by 390 and 667 by 375), the hero's decorative coin sat on the card's top edge, and the card's overflow cut off its top. It now sits 12 px lower, inside the dotted frame, and nothing else in the hero moves. Portrait is unchanged.
+
+## UI lane: Bingo's Call and Gem Stack's Drop are above the fold on a 1366 by 768 laptop
+
+- Bingo's Call was 3 px below the fold and Gem Stack's Drop 28 px below it at 1366 by 768. Both screens are now zoomed a little less in windows 761 to 800 px high (Gem Stack to 0.75, Bingo to 0.8), so both buttons are visible. Taller and shorter windows are unchanged.
+
 ## Art lane: the Gem Rush reel pictures are sharper on a phone, and the lobby tile on a 3.5x phone
 
 On a phone (a window up to 600 px wide), the Gem Rush reel asked for one of three fixed picture sizes, but the real size of each reel picture grows with the window (44 px at 320 wide, 57 at 390, 61 at 412, 64 at 430, 96 at 600), so a 412 px phone at 2.625 times drew the crown's picture at 160 px from a 154 px copy (37.2 dB against the original; the target is 41), and a 430 px phone at 3 times drew the diamond from a 192 px copy at 193 px (36.6 dB). The reel now asks for its own size plus a small margin (10 percent for the gems and the bars, 18 percent for the crown and the diamond, 5 percent for the star and the seven gem), the smallest margin that leaves no phone width from 320 to 600 and no screen density from 1x to 4x under 41 dB: in a real browser, 1,640 of 3,855 reel pairs read under 41 dB before and none of 3,848 after (lowest 41.9). On the 21 screens of the device matrix no reel picture reads under 41 dB any more; a 390 px phone at 3 times changes only the diamond (+3 KB), and a 412 px phone at 2.625 or 3.5 times loads the next larger copy for each symbol (+11 to +16 KB each; the queue has an item to take back the exact copies). The Gem Rush tile in the lobby takes its full-size picture on a 3.5x phone (38.9 dB before, 69.6 after).
@@ -27,6 +39,8 @@ The note under the lobby's hero title had 1.35 line spacing; it now has 1.5, the
 - At 375 px and below, Repeat Roll's six pick buttons sit two a row, so the pick grid is shorter and Roll stays above the fold; the labels break evenly.
 - At 340 px and below, the bet row of the boost dice and coin-flip games (and the card games that share it) keeps its Roll, Flip or Deal above the fold: the BET label is still read by screen readers but is not shown, and the buttons are a little tighter.
 - At 340 px and below the top bar and the game header are a little tighter, so more game screens keep their action button above the fold (Dice Duel, Horses, Pick Rank boost and Sum to Ten now do).
+- At 340 px and below, the Horse Race track and Repeat Roll's pick grid are a little tighter, so Horse Race boost and Repeat Roll boost keep their action button above the fold.
+- At 340 px and below, Sum to Ten's and Dice Climb's pick buttons sit two a row, and Pick Three's number buttons are a little shorter (still above the tap size), so those screens keep their action button above the fold.
 
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 

@@ -240,7 +240,7 @@ def logo_build(rules):
     from multiprocessing import Pool
     global LOGO_RULES
     LOGO_RULES = rules
-    with Pool(4) as p:
+    with Pool(int(os.environ.get("FB_WORKERS", "4"))) as p:
         res = p.map(logo_seq, [(k, ci, si) for k in ('logo', 'logoboost') for ci, c in enumerate(CLASSES) for si in range(len(c['logo_segs']))], chunksize=1)
     out = {'logo': [], 'logoboost': []}
     lowest, cells = 99.0, 0
@@ -297,7 +297,7 @@ def logo_check(rules, table):
     global LOGO_RULES, LOGO_TABLE
     LOGO_RULES, LOGO_TABLE = rules, table
     jobs = [(k, W) for k in ('logo', 'logoboost') for W in list(range(601, 901, 7)) + [900]]
-    with Pool(4) as p:
+    with Pool(int(os.environ.get("FB_WORKERS", "4"))) as p:
         res = p.map(logo_pair, jobs)
     return sum(r[3] for r in res), sum(r[2] for r in res), min(r[4] for r in res)
 
@@ -328,7 +328,7 @@ def bar_check(rules):
     # densities inside the strips and holes queue 573 item 74 found between the hand-written bar rules (1.04x read 40.6 dB; a density between 1.09 and 1.1, 1.24 and 1.25, 1.49 and 1.5,
     # 2.19 and 2.2, 2.49 and 2.5, 2.999 and 3 or 3.49 and 3.5 matched no bar rule)
     jobs += [(k, W, d) for k in BAR_KINDS for W in (601, 680, 760) for d in BAR_EXTRA]
-    with Pool(4) as p:
+    with Pool(int(os.environ.get("FB_WORKERS", "4"))) as p:
         res = p.map(bar_pair, jobs, chunksize=64)
     return len(res), sorted((r[5], r[0], r[1], r[2], r[3], r[4]) for r in res if r[5] < fb.TARGET), min(r[5] for r in res)
 
