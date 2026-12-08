@@ -2225,3 +2225,15 @@ Plateau note: sets 878 to 888 found no new defect; the one defect since set 868 
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids vaultrush` (foreground). Check: exit 0.
 
 - Next: item 1 of set 890.
+
+## Set 890 (2026-12-08)
+- Item 1 PASS: the Vault Rush 3D Paytable, scrolled to its end, reads "long-run return is about 99%" (the dialog's own text), matching the 99 percent the note gives. Set 889's item 2 is closed by this read.
+- Item 2 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+- Item 3 PASS: `audit.cjs --widths 390 --ids vaultrush` exit 0: clean.
+
+## Queue for set 891 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids vaultrush,slotsboost,crash` (foreground). Check: exit 0, or each row named against the set 838 and set 584 limits.
+2. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+
+- Next: item 1 of set 891.
