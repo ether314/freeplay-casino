@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Pack Rip (`#/packrip`, games lane, 2026-12-08): the tear drag, the card turn, the charge-up before an epic, legend or mythic card, and the foil shimmer were checked headless only (wallet, order, dialogs, layout); a person should watch them on a real phone and listen to the sounds (they reuse `scratch`, `tension`, `shimmer`, `tier` and `royal`).
+
 - [ ] Gem Rush 3D HD and the sin machines: the reels spin, slow, stop, and land on the right symbols.
       Art lane, 2026-11-22, headless (not a person): `tools/assets/check-reels.cjs` forced six spins across Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D (a win and a no-win each). The reels moved
       mid-spin, were still at rest afterwards, and landed on exactly the symbols the game's own math gave (60 of 60 cells in Gem Rush 3D and the HD game, 15 of 15 in Vault Rush's no-win spin and every visible cell in its win spin, where the glow hides a few),

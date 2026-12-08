@@ -27,7 +27,7 @@ if (!GAMES.length) {
 const PROGRESS = process.env.PROGRESS;
 const JOBS = Math.max(1, Number(process.env.SMOKE_JOBS) || 1);
 const STRICT = process.env.SMOKE_STRICT === '1';
-const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all'];
+const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Rip pack', 'Flip'];
 
 // Every route the lobby shows, in lobby order.
 async function lobbyIds(browser, base) {

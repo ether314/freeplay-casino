@@ -1,0 +1,103 @@
+/* Pack Rip (games lane): the sealed pack, the tear, the face-down card and the face-up cards. Foil and tilt are skipped with reduced motion. */
+.packrip { --pk: #1f7a4a; --pk2: #49c486; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.packrip [data-tier='sprout'] { --pk: #1f7a4a; --pk2: #49c486; }
+.packrip [data-tier='ember'] { --pk: #b3411a; --pk2: #ffa45c; }
+.packrip [data-tier='prism'] { --pk: #5b3fb3; --pk2: #c79bff; }
+.packrip .game-head { width: 100%; }
+
+/* tier choice */
+.pr-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 460px; }
+.pr-tier { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 60px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; text-align: center; }
+.pr-tier b { font-family: var(--display); letter-spacing: 0.06em; font-size: 15px; }
+.pr-tier .pr-price { font-weight: 800; color: var(--gold2); font-size: 14px; }
+.pr-tier .pr-chase { font-size: 11px; line-height: 1.15; color: var(--muted); }
+.pr-tier[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.16); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.45); }
+.pr-tier:disabled { opacity: 0.6; }
+
+/* the stage holds either the sealed pack or the card in hand */
+.pr-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 236px; perspective: 900px; }
+
+/* the sealed pack */
+.pr-pack { position: relative; width: 166px; height: 228px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55)); --tear: 0; --mx: 50%; --my: 30%; }
+.pr-pack.spring .pr-top { transition: transform 0.3s; }
+.pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
+.pr-top, .pr-bodypack { position: absolute; left: 0; right: 0; background: linear-gradient(160deg, var(--pk2), var(--pk) 55%, #0c1a12); color: #fff; }
+.pr-top { top: 0; height: 46px; border-radius: 10px 10px 0 0; transform-origin: 0 100%; transform: translate(calc(var(--tear) * 26px), calc(var(--tear) * -14px)) rotate(calc(var(--tear) * -9deg)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 3px, transparent 3px 8px), linear-gradient(160deg, var(--pk), #0c1a12); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; z-index: 2; }
+.pr-bodypack { top: 46px; bottom: 0; border-radius: 0 0 10px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background-image: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.34), transparent 55%), linear-gradient(160deg, var(--pk2), var(--pk) 55%, #0c1a12); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.pr-tearline { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-bottom: 2px dashed rgba(255, 255, 255, 0.85); }
+.pr-swipe { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.pr-emblem { font-size: 52px; line-height: 1; color: #fff7d6; text-shadow: 0 0 18px rgba(255, 244, 190, 0.8); }
+.pr-packname { font-family: var(--display); font-size: 19px; letter-spacing: 0.08em; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
+.pr-packsub { font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.pr-pack.torn .pr-top { transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.5s; transform: translate(60px, -90px) rotate(32deg); opacity: 0; }
+.pr-pack.torn .pr-bodypack { transition: transform 0.45s 0.2s, opacity 0.45s 0.2s; transform: translateY(18px) scale(0.92); opacity: 0; }
+
+/* the card in hand: a back and a front, turning on the Y axis */
+.pr-card { position: relative; width: 146px; height: 207px; cursor: pointer; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; touch-action: manipulation; }
+.pr-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.pr-card.flipped .pr-flip { transform: rotateX(var(--rx)) rotateY(calc(180deg + var(--ry))); }
+.pr-back, .pr-card .pr-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; }
+.pr-back { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0 6px, transparent 6px 12px), linear-gradient(160deg, var(--pk2), var(--pk)); border: 4px solid #fff7e0; box-shadow: 0 14px 26px rgba(0, 0, 0, 0.5); }
+.pr-card .pr-face { transform: rotateY(180deg); }
+.pr-card.charging .pr-flip { animation: pr-charge 0.18s infinite alternate; }
+.pr-card.charging { filter: drop-shadow(0 0 22px var(--rc, #fff)); }
+.pr-card[data-rarity='epic'] { --rc: #c58cff; }
+.pr-card[data-rarity='legend'] { --rc: #ffc247; }
+.pr-card[data-rarity='mythic'] { --rc: #ff6fb5; }
+.pr-card[data-rarity='rare'] { --rc: #6fb8ff; }
+@keyframes pr-charge { from { transform: translateX(-2px) rotate(-0.8deg); } to { transform: translateX(2px) rotate(0.8deg); } }
+
+/* a face-up card */
+.pr-face { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 8px; overflow: hidden; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; border: 4px solid var(--fc, #c9d0dd); box-shadow: 0 14px 26px rgba(0, 0, 0, 0.5); }
+.r-common { --fc: #c9d0dd; } .r-uncommon { --fc: #8fe3b0; } .r-rare { --fc: #8cc8ff; } .r-epic { --fc: #d2a8ff; } .r-legend { --fc: #ffd27a; } .r-mythic { --fc: #ff9fcf; }
+.pr-face .pr-name { font-family: var(--display); font-weight: 700; font-size: 14px; text-align: center; line-height: 1.1; }
+.pr-face .pr-art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: radial-gradient(circle at 50% 40%, #fff, var(--fc)); }
+.pr-art svg { width: 100%; height: 100%; max-height: 120px; }
+.pr-face .pr-ribbon { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; border-radius: 8px; background: var(--fc); font-size: 13px; font-weight: 800; color: #1b1230; }
+.pr-face .pr-ribbon b { font-family: var(--display); font-size: 16px; }
+.pr-face .pr-new { position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: 6px; background: #1b1230; color: #ffe9a8; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; }
+.pr-foil { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: color-dodge; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.85), transparent 45%), linear-gradient(115deg, transparent 20%, rgba(255, 120, 200, 0.55) 35%, rgba(120, 220, 255, 0.55) 50%, rgba(255, 240, 120, 0.55) 65%, transparent 80%); }
+.r-rare .pr-foil, .r-epic .pr-foil, .r-legend .pr-foil, .r-mythic .pr-foil { opacity: 0.55; }
+.r-legend, .r-mythic { box-shadow: 0 0 26px var(--fc), 0 14px 26px rgba(0, 0, 0, 0.5); }
+.r-mythic .pr-foil { opacity: 0.8; animation: pr-sweep 2.4s linear infinite; }
+@keyframes pr-sweep { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+
+/* revealed cards in a row */
+.pr-pips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 280px; }
+.pr-pip { position: relative; aspect-ratio: 172 / 244; border-radius: 8px; border: 2px dashed var(--line); background: rgba(255, 255, 255, 0.04); }
+.pr-pip.on { border: 0; background: none; }
+.pr-pip .pr-face.mini { position: absolute; inset: 0; padding: 3px; border-width: 2px; border-radius: 8px; gap: 1px; transform: none; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+.pr-pip .pr-name { display: none; }
+.pr-pip .pr-ribbon { padding: 1px 3px; font-size: 10px; justify-content: center; border-radius: 4px; }
+.pr-pip .pr-ribbon span { display: none; }
+.pr-pip .pr-ribbon b { font-size: 11px; }
+.pr-pip .pr-art { border-radius: 4px; }
+.pr-pip .pr-foil, .pr-pip .pr-new { display: none; }
+.pr-total { min-height: 0; }
+.packrip { gap: 8px; }
+.pr-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.pr-actions .btn { min-height: 48px; }
+.pr-actions [hidden] { display: none; }
+
+/* paytable and binder */
+.pr-paytable table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.pr-paytable th, .pr-paytable td { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+.pr-odds h3 { margin: 12px 0 2px; font-family: var(--display); font-size: 16px; }
+.pr-binder { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; }
+.pr-bind { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 8px; border: 2px solid var(--fc, #c9d0dd); background: rgba(255, 255, 255, 0.05); font-size: 10px; text-align: center; color: var(--muted); }
+.pr-bind .pr-art { width: 100%; opacity: 0.25; filter: grayscale(1) brightness(0.6); }
+.pr-bind.have { color: var(--text); }
+.pr-bind.have .pr-art { opacity: 1; filter: none; }
+.pr-bind i { position: absolute; top: 1px; right: 3px; font-style: normal; font-weight: 800; font-size: 10px; color: var(--gold2); }
+.pr-bname { line-height: 1.1; overflow-wrap: anywhere; }
+
+@media (max-width: 340px) { .pr-tier b { font-size: 13px; } .pr-tier .pr-chase { font-size: 10px; } .pr-pack { width: 150px; height: 206px; } .pr-card { width: 132px; height: 188px; } .pr-stage { min-height: 214px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pr-flip, .pr-pack.torn .pr-top, .pr-pack.torn .pr-bodypack, .pr-pack.spring .pr-top { transition: none; }
+  .pr-card.charging .pr-flip, .r-mythic .pr-foil { animation: none; }
+  .pr-foil { display: none; }
+  .pr-flip { transform: none !important; }
+  .pr-card.flipped .pr-flip { transform: none !important; }
+  .pr-card.flipped .pr-back { display: none; }
+  .pr-card .pr-face { transform: none; }
+}
