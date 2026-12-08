@@ -915,3 +915,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 778.
+
+## Set 778 (2026-12-08)
+- Item 1 PASS: the BALANCE readout on slots (`.hud-val`, "₿100.00") at 390 px has scroll width 93 equal to client width 93, not clipped. (The first probe used `.balance`, which does not exist; the readout is `.hud-val` next to the BALANCE label.)
+- Item 2 PASS: the Spin button is 301 px wide at 390 px (limit 120).
+
+## Queue for set 779 (start item 1 next)
+1. Vision: the BET and TOTAL BET readouts (`.hud-val` next to their labels) on slots at 320 px are not clipped (scroll width at most client width). Record both.
+2. Vision: the chip row on slots at 390 px keeps each chip at least 44 px tall (`getBoundingClientRect`). Record the smallest height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 779.
