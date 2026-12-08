@@ -43,3 +43,18 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 1366 px: `node tools/ui/audit.cjs --widths 1366 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 703 (odd routes at 340 and 375 px).
+
+## Set 703 (2026-12-08)
+- Item 1: FAIL at first run (`audit --widths 340,375 --ids <odd routes>`, exit 1): 2 findings. (a) `dot blackjackboost@340`: a middle dot starts a wrapped line in the note "...No split yet · ...". (b) `dialog paytable gemhd@375`: 23 descendants past the modal's right edge (the Gem Rush HD paytable table is 331 px in a 307 px body, and its unbreakable cell text "(wild)×25.51×888.6" stops it shrinking).
+- Fix (a): a non-breaking space before each middle dot in the blackjack note strings (`js/games/blackjack.js`, `js/games/blackjack-boost.js`). Cross-lane, logged in `docs/lanes/cross-lane.md`; copy spacing only. Re-audit of `blackjack,blackjackboost` at 340 and 375: clean.
+- Fix (b): `css/scene.css`, a rule at phone widths (533 px and below) that lets paytable cells break anywhere (`overflow-wrap: anywhere`). Re-audit of `gemhd` at 320, 375, 390: clean.
+- Item 1 PASS after the fixes: `audit --widths 340,375 --ids <odd routes>` exit 0, `AUDIT: clean (142 game screens and the lobby)`.
+- Item 2 and 3 not run in this set; they stay queued below.
+- Decision: a wrap-only change (no font, size or copy change) for the paytable and the blackjack note, rather than a shorter table or a smaller font, because the type scale is not this item's to change.
+
+## Queue for set 704 (three items, each with its check; start item 1 next)
+1. Odd routes at 360 and 412 px re-check after the set 703 fixes: `node tools/ui/audit.cjs --widths 360,412 --ids <odd routes>` exits 0.
+2. Odd routes at 1280 px re-check after the set 703 fixes: `node tools/ui/audit.cjs centre --ids <odd routes>` exits 0.
+3. Odd routes at 390 px: `node tools/ui/audit.cjs --widths 390 --ids <odd routes>` exits 0.
+
+- Next: item 1 of set 704 (odd routes at 360 and 412 px).
