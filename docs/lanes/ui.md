@@ -41338,3 +41338,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4 DECIDED, no change: the baccarat "ROAD" label sits over a history strip (`.bac-road`, js/games/baccarat.js renderRoad) that fills with beads as rounds are dealt. It is empty before the first round, as designed. Rejected: hiding the label until a round is played, which would move the layout when the first bead lands.
 - Item 5 DECIDED, no change: on the wheel, "PAYS ON YOUR STAKE" wraps to two lines in the table's last column, which makes the header row taller. The wrap is a width trade-off in a four-column table; the copy is in the games lane's wheel file, so no change is made here. Rejected: shortening the copy from the ui lane.
 - Next: set 722 needs new visible items from fresh screenshots.
+
+## Seven-hundred-and-twenty-second set (2026-12-08): visible items from screenshots of three-card, six-count and rising at 390 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next):
+  1. At 390 by 844, across every game with a bet row (BET or ANTE, then the tools ½, 2×, Clear): measure the gaps between the tool buttons on each route; list the routes under 8 px. The pattern showed on dice, wheel, six-count, rising and three-card. Check: the list is recorded; if the set is large, the shared rule is decided and applied (the wrapping rule used for dice and wheel), then the list is re-measured. Routes: all bet-row games.
+  2. At 390 by 844, six-count: the payout pills in two columns (1 six, 2 sixes, 3 sixes, 4 sixes) do not line up. Check: the left and right pills' left edges are measured; if they differ by more than 2 px, the grid is aligned. Route: sixcount.
+  3. At 390 by 844, rising three: the three card placeholders' right edge sits close to the screen edge. Check: the right edge is measured against the 390 px width and the 16 px gutter. Route: rising.
+  4. At 390 by 844, three-card poker: the "Dealer" and "You" labels are in a different style from the other screens' labels. Check: the font size and letter-spacing are compared with the label class used on the other bet screens; match them or record the difference as intended. Route: threecard.
+  5. At 390 by 844, six-count: the payout pill row sits above the chip row with a gap that differs from the gap below the chips. Check: both gaps are measured; if they differ by more than 6 px, they are made equal or the difference is recorded. Route: sixcount.
+- Next: item 1 of set 722 (bet-tool gaps across all bet-row games).
