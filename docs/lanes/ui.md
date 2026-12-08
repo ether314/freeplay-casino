@@ -47144,3 +47144,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1325. Vision: the fold-check reports no new main action below the fold on the six chip games at 390 × 844 after the dock change. Check: `node tools/ui/fold-check.cjs` prints no new entries for the six routes (to be run).
   1326. Vision: the landscape-check on the six chip games has no new failures after the dock change. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` reports the same findings as before set 1200 (to be run).
 - Start: queue item 1324.
+
+## Set 1209 (1324 to 1326 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1324 (top bar and dock do not overlap at scroll 0 on the six chip games at 390 × 844): all six clear. Passes.
+- Item 1325 (fold check shows no new below-the-fold action after the dock change): `node tools/ui/fold-check.cjs` reports 316 routes, 310 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band. Passes.
+- Item 1326 (landscape check on the six chip games shows no new failure after the dock change): `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` reports 12 screens at two phone sizes, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach. Passes.
+- Queue (open; three items):
+  1327. Vision: the whole-lobby smoke test passes after the dock change (the lobby-wide run required when a change reaches every route; the dock change touches six routes only, so this is a periodic check). Check: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` exits 0 (to be run in the background, about six minutes).
+  1328. Vision: the audit's contrast check on the six chip games passes after the dock change (the dock background colour is unchanged, so this is a guard). Check: `node tools/ui/audit.cjs contrast --ids crash,keno,mines,sicbo,pickthree,roulette --report FILE` exits 0 (to be run).
+  1329. Vision: the keyboard check on the six chip games passes after the dock change (sticky docks change focus order visibility). Check: `node tools/ui/audit.cjs keyboard --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run).
+- Start: queue item 1327.
