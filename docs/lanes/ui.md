@@ -44342,3 +44342,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   683. Vision: the lobby's `Escape` on a dialog closes it and returns focus to the control that opened it at 390 (item 485 family, at phone width). Check: focus returns to "Your numbers" after Escape at 390.
   684. Vision: the lobby's focus ring on the tiles is visible at 390 when focused with the keyboard (the ring is the same weight as the chip ring). Check: a keyboard-focused tile has a computed outline of at least 2 px at 390.
 - Start: queue item 682 (touch tap leaves no lift).
+
+## Set 976 (items 682 to 684 measured; queue refilled)
+
+- Item 682 (a tap does not leave a tile lifted on touch): with touch emulation the hover media query is `false`; a tap opens `#/blackjackboost`, and after Back the tile's transform is `none`. Passes.
+- Item 683 (Escape in "Your numbers" returns focus to its opener at 390): focus is on the "Your numbers" button. Passes.
+- Item 684 (a keyboard-focused tile has a visible ring at 390): 3 px solid outline on the tile reached from the search field. Passes.
+- Queue (open; three items):
+  685. Vision: the lobby's `Your numbers` button has a visible focus ring at 390 when reached by Tab (the top-bar icon buttons carry the same 2 px or 3 px ring). Check: a keyboard-focused "Your numbers" has an outline at least 2 px.
+  686. Vision: the lobby's filter chip is announced with its count in its accessible name (so a screen reader hears "Slots, 20"). Check: each chip's text includes its count, so its name carries the number.
+  687. Vision: the lobby's game-search has a visible label or an accessible name that does not depend only on the placeholder (the search has `aria-label` "Search games"). Check: the input's `aria-label` is non-empty at 390.
+- Start: queue item 685 (Your numbers focus ring).
