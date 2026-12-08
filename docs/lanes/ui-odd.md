@@ -382,3 +382,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision jjjjj (new): the Paytable dialog's `.modal h2` is at least 18 px at 320 by 568 on `slots` (after clicking Paytable).
 
 - Next: item 1 of set 731 (mini-game stat values on memory).
+
+## Set 731 (2026-12-08)
+- Item 1 PASS: the `.mg-stat strong` values on `memory` are 16 px at 390 by 844 (floor 14; scratchpad `set731.cjs`).
+- Item 2 PASS: the first three lobby `.tile-title` elements are 17 px at 390 by 844 (floor 15).
+- Item 3 PASS: the Paytable `.modal h2` on `slots` is 26 px at 320 by 568 (floor 18).
+
+## Set 732 (start item 1 next)
+1. Vision kkkkk (new): the lobby search placeholder "Search 280 games" is at most one text line at 320 by 568 (text range line count of the input's placeholder box, measured from its rendered width).
+2. Vision lllll (new): the game screens' `.hint` text is at most 4 text lines at 320 by 568 on `slots` and `vaultrush` (text range line count).
+3. Vision mmmmm (new): the Paytable `.modal p` text is at most 6 lines at 320 by 568 on `slots` (text range line count of the first paragraph).
+
+- Next: item 1 of set 732 (search placeholder one line at 320).
