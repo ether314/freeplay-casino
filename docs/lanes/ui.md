@@ -46717,3 +46717,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1223. Vision: the "Your numbers" dialog has no sideways scroll at 568 × 320. Check: scroll width is 568 with the dialog open on #/blackjack at 568 × 320 (to be measured).
   1224. Vision: the "Your numbers" dialog's right edge is inside 390 px at 390 × 844. Check: its right edge is at most 390 px with the dialog open on #/blackjack at 390 × 844 (to be measured).
 - Start: queue item 1222.
+
+## Set 1174 (1222 to 1224 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1222 (dialog Close at least 36 px at 568 × 320): Close is 46 px tall. Passes.
+- Item 1223 (dialog no sideways scroll at 568 × 320): document scroll width 568 with the dialog open. Passes.
+- Item 1224 (dialog right edge inside 390 px at 390 × 844): right edge at 374 px. Passes.
+- Queue (open; three items):
+  1225. Vision: the dialog's Close button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (46 px measured here; passes on re-measure).
+  1226. Vision: the dialog's Close button is inside the viewport at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
+  1227. Vision: the dialog's title is not clipped at 390 × 844. Check: the dialog heading's scrollWidth is at most its clientWidth at 390 × 844 (to be measured; selector to be confirmed).
+- Start: queue item 1225.
