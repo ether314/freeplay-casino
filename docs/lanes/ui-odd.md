@@ -739,3 +739,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 762.
+
+## Set 762 (2026-12-08)
+- Item 1 PASS: at 320 px all 280 `.badge` elements sit at least 13 px inside their tile's edges (limit 6).
+- Item 2 DECIDED, no change: the ENTER pill is at 236 px from the tile's left and 19 px from its right at 390 px. That is by design: `css/app.css:225` puts `.tile-play` in grid column 2 (`grid-row: 1 / span 2`) and `:228` aligns it to the start, so it sits in the right-hand column beside the title and blurb. The centring check was my assumption, not the lane's design.
+
+## Queue for set 763 (start item 1 next)
+1. Vision: the tile title and blurb stay in grid column 1 at 390 px, so no text runs under the ENTER pill (the title's right edge is at most the pill's left edge, from `getBoundingClientRect` per tile, for the first six tiles). Record the smallest gap.
+2. Vision: the POPULAR badge at 1280 px does not overlap the tile title (badge bottom at most the title top, first six tiles). Record the smallest gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 763.
