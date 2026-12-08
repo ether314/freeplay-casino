@@ -2992,4 +2992,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 959.
+## Set 959 result (2026-12-08)
+- Item 1 PASS: `audit.cjs keyboard` exit 0: 284 screens, clean.
+- Item 2 PASS: `fold-check.cjs` exit 0: 286 routes, 0 folds.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 287 routes.
+
+## Queue for set 960 (start item 1 next)
+1. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
+
+- Next: item 1 of set 960.
