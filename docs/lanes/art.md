@@ -11606,4 +11606,11 @@ Queue 611 (2026-12-08; open; written when queue 610 closed):
 
 2 RESULT (2026-12-08, DONE, PASS): the whole-lobby smoke after the queue 605 to 610 changes, in the background (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>`, waiter on its pid): exit 0, 281 routes, 0 errors, strict mode passed. No rerun needed.
 
-Start: queue 611 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `--check` now also reads the STALE marks. A stale reading is ignored, so it is not a failure by itself (the clean set has `crown-128` and `spin-gem-128` marked STALE from their older readings and passes). `--check` fails when a copy has no current reading at all, only older ones: tested with the queue 587 report alone, it names `logo-gem-rush-512.webp`, `logo-gem-rush-boost-512.webp` and `stage-gem-portrait.webp` and exits 1. The sidecar gained a `stale_copies` list; the committed JSON was regenerated from the clean set (`check ok`, exit 0).
+
+Queue 612 (2026-12-08; open; written when queue 611 closed):
+1. Write a short 'how to check the copy table' note at the top of `docs/lanes/art.md`: the three commands (`copies-list.py` with the reports, `--check`, `alt-copy-test.py`) and when each runs. Check: the note exists and names the commands.
+2. Vision: `copies-list.py` marks a copy THIN when only one report reads it, so thin evidence is visible in the table. Check: the mark appears on a copy read by one report (for example a copy in `q596-spin128.txt` alone).
+3. Vision: after queue 612 item 2, measure one THIN copy at a second view with `alt-copy-test.py` (current file only, no candidates needed: the table row). Check: a result line here.
+
+Start: queue 612 item 1.

@@ -160,12 +160,19 @@ def main():
         "lowest_db": round(min((best[n][0] for n in best), default=0.0), 2),
         "budget_by_density_kb": {cls: round(sum(v.values()) / 1024, 1) for cls, v in served.items()},
         "budget_by_route_kb": {r: round(sum(v.values()) / 1024, 1) for r, v in served_by_route.items()},
+        # queue 611 item 1: copies whose older reading was ignored; a table that still names one is not checked as clean
+        "stale_copies": sorted(stale),
     }
     with open(os.path.splitext(out)[0] + ".json", "w", encoding="utf-8") as f:
         json.dump(sidecar, f, indent=2)
         f.write("\n")
     if check:
         fresh = open(os.path.splitext(out)[0] + ".json", encoding="utf-8").read()
+        # a STALE reading is ignored, so it is not a failure by itself; a copy whose only readings are stale has no current value at all
+        gaps = sorted(n for n in stale if n not in best)
+        if gaps:
+            print(f"CHECK FAILED: {', '.join(gaps)} has no current reading (only older reports read it); measure it again")
+            return 1
         old_text = open(committed, encoding="utf-8").read() if os.path.exists(committed) else ""
         if fresh != old_text:
             print(f"CHECK FAILED: {os.path.relpath(committed, ROOT)} does not match the regenerated totals")
