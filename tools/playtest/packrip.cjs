@@ -258,6 +258,21 @@ server.listen(0, '127.0.0.1', async () => {
     await dp.getByRole('button', { name: 'Binder' }).click();
     check(await dp.locator('.pr-filter.done').count() === 1 && await dp.getByRole('button', { name: 'Common, complete' }).count() === 1, 'a complete rarity gets a tick on its Binder filter (only Common was seeded)');
     await dc.close();
+    // blocked storage (a private window): the game still plays and nothing throws
+    const bc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await bc.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }); });
+    const bp = await bc.newPage();
+    const berrors = [];
+    bp.on('pageerror', (e) => berrors.push(e.message));
+    await bp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await bp.waitForSelector('.pr-pack');
+    await bp.locator('.pr-pack').click();
+    await bp.waitForSelector('.pr-card', { timeout: 5000 });
+    await bp.getByRole('button', { name: 'Reveal all' }).click();
+    await bp.waitForFunction(() => /Rip another/.test(document.querySelector('.pr-actions .btn-primary').textContent), null, { timeout: 8000 });
+    await bp.getByRole('button', { name: 'Binder' }).click();
+    check(berrors.length === 0 && await bp.locator('.pr-binder').count() === 1, 'with storage blocked the pack plays and the Binder opens' + (berrors.length ? ': ' + berrors[0] : ''));
+    await bc.close();
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
     console.log('screenshots: ' + outDir);
     ok = true;
