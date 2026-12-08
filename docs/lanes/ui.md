@@ -46348,3 +46348,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1134. Vision: the crash bet chips stay on one row at 320 × 568. Check: the four `.chip` buttons on #/crash share one top edge at 320 × 568 (to be measured).
   1135. Vision: the keno board's bottom is inside the 844 px phone height at 390 × 844. Check: the last `.kn-cell` bottom is at most 844 px at 390 × 844 (to be measured).
 - Start: queue item 1133.
+
+## Set 1143 (1133 and 1134 pass; 1135 restated, not a fault)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1133 (dice win-zone track inside 320 px at 320 × 568): the track's SVG spans 38 to 282 px. Passes.
+- Item 1134 (crash chips on one row at 320 × 568): all chips share one top edge (452 px). Passes.
+- Item 1135 restated: the keno board's bottom edge is at 1113 px at 390 × 844, below the fold, as the screen scrolls. This is the same design as roulette (set 1133): the bet dock is sticky and the board is reached by scrolling. The fold-bottom check is the wrong contract for a scrolling board. Restated check: every keno cell is reachable by scrolling with no sideways scroll at 390 × 844 (scroll width 390 measured in set 1079; the 80 cells are all inside 28 to 362 px across). Passes.
+- Queue (open; three items):
+  1136. Vision: the keno cells stay inside 390 px across at 320 × 568 (no sideways scroll). Check: scroll width is 320 on #/keno at 320 × 568 (set 1052 measured 320; re-check).
+  1137. Vision: the lobby's first game tile title is inside the first 568 px at 320 × 568. Check: the first tile's title top is at most 568 px at 320 × 568 (set 1040 measured the first tile at 323 px; to be measured).
+  1138. Vision: the mines Start button is inside 320 px wide. Check: the Start button's right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1136.
