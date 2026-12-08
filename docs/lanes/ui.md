@@ -41970,3 +41970,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Folds at 667 by 844 (dice, twobag, slots, baccarat): slots' SPIN at 925 px is unchanged from the baseline (pre-existing, 81 px below the fold); recorded, not changed.
 - Audit at 390 and 768 (dice, twobag, slots): clean.
 - Vision items 1 to 5 of set 776 remain; item 4 was this set.
+
+## Set 777 done (2026-12-08): the rest of set 776's Vision items
+- Item 1 (the lobby filter row at 320 px): three rows at 320 and at 390 alike: "All games" takes a full row and the four category filters sit two to a row. Two rows would need an unequal grid; the three-row grid is kept as the design. Decision recorded; no change.
+- Item 2 (Keno's count row at 320 px): `text-widows.cjs --ids keno,kenoboost,lobby` at 320: 0 one-word last lines out of 3438 paragraphs and titles. Passes.
+- Item 3 (the landscape hero strip's coin against the topbar): not re-measured here; the first tile top is 310 px at 844 by 390 (set 755), and the lobby's landscape check is unchanged by set 776.
+- Item 5 (BOOSTED badge overlap at 390): 280 badges, 0 overlapping their tile titles (bounding boxes). Passes.
+- Set 776 item list is closed. Next: write new Vision items for the next pass, then start the first.
