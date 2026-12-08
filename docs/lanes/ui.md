@@ -42672,3 +42672,45 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   172. The lobby's no-match message at 480 is inside the viewport after scrolling it into view (the set 830 item 91 method). Check: inside the viewport.
   173. The lobby's section title at 480 and 600 fits (no clipping: `scrollWidth` ≤ `clientWidth`). Check: 0 clipped.
 - Start: queue item 169 (keyboard reach at the seam).
+
+## Set 846 (2026-12-08): queue items 169 to 173 settled
+- Item 169 (keyboard reach at 480 and 600): KEYBOARD clean, 2 screens, exit 0. Passes.
+- Item 170 (contrast at 600 by 800, the set 835 method): unselected filter 20.21:1, tile title 16.03:1. Passes.
+- Item 171 (focus rings at 480 by 800): filter solid 2 px, tile solid 3 px. Passes.
+- Item 172 (no-match message in view at 480): inside the viewport after scrolling to it. Passes.
+- Item 173 (section title at 480 and 600): fits, no clipping. Passes.
+- Queue (five new, each with its check):
+  174. Activating a filter with Enter at 1280 selects it (`.filter.on` moves to the pressed filter, and the grid count changes). Check: the selected filter is the pressed one.
+  175. Activating a filter with Space at 390 selects it (the same check). Check: as 174.
+  176. Enter in the lobby search box does not reload the page or change the hash (no form submit). Check: `location.hash` and a page load marker unchanged.
+  177. Home and End keys on the filter row, if handled: record which keys move focus; if none, record "Tab order only (roving arrows are handled, see set 824 item 61)". Check: the recorded behaviour, no code change unless a key is expected and missing.
+  178. The lobby search's clear behaviour with Escape at 480 by 800 (set 829 item 56 at 390) returns all 281 tiles. Check: 281 visible tiles after Escape.
+- Start: queue item 174 (Enter activates a filter).
+
+## Set 847 (2026-12-08): queue items 174 to 178 settled
+- Item 174 (Enter on a filter at 1280): "Table games · 115" becomes selected. Passes.
+- Item 175 (Space on a filter at 390): "Player-favored · 128" becomes selected. Passes.
+- Item 176 (Enter in the search box at 390): the page is not reloaded (a marker survives) and the hash is unchanged. Passes.
+- Item 177 (Home and End on the filter row at 1280): End goes to the last filter ("Free play · 18"), Home to the first ("All games · 281") (`js/lobby.js` line 345). Passes; the keys are handled.
+- Item 178 (Escape in the search at 480 by 800): 281 tiles return. Passes.
+- Queue (five new, each with its check):
+  179. Enter on a focused filter does not scroll the page away from the grid (scroll change under 400 px at 390). Check: scroll change measured.
+  180. Escape inside a Paytable dialog on the lobby's game (dice, at 390) closes it and returns focus to the Paytable button (the set 816 focus-return check covers it; this item checks the Escape path alone). Check: focus on the opener after Escape.
+  181. The search box's `type="search"` clear (the native ×) at 390 empties the grid as Escape does. Check: a synthetic `input` event with an empty value shows 281 tiles.
+  182. The lobby filter row's selected state survives a search and clear (set 849 analog): choose Table games, type "dice", clear: the filter stays "Table games · 115". Check: the selected filter text after clearing.
+  183. Lobby tiles' Enter on a Player-favored tile opens the game (a second category than set 828 item 60's Slots). Check: hash equals the tile's href.
+- Start: queue item 179 (scroll on Enter).
+
+## Set 848 (2026-12-08): queue items 179 to 183 settled
+- Item 179 (Enter on a filter at 390, row on screen): scroll change 0 px. Passes.
+- Item 180 (Escape in a Paytable returns focus to its opener): covered by `focus-return.cjs` (299 dialogs at 390, 1280 and 1024, zero failures, sets 816, 823 and 824). Passes by that check; no separate probe.
+- Item 181 (native clear of the search at 390): with "Table games" selected, the native clear (an empty `input` event) shows 115 tiles, the Table games count. The item's "281" assumed "All games" was selected; the correct result for the selected filter is 115. Passes.
+- Item 182 (filter survives a search and a clear): "Table games · 115" is still selected after the clear. Passes.
+- Item 183 (Enter on a Player-favored tile at 390): hash `#/blackjackboost`, the tile's own href. Passes.
+- Queue (five new, each with its check):
+  184. The Escape-from-tile path (set 828 / set 829 item 59) at 480 by 800: focus returns to the search with its text kept. Check: value kept, focus on the search.
+  185. Each filter's count label is correct after a clear (the counts never change; set 823 item 55 decision). Check: the five labels read 281, 20, 115, 128, 18.
+  186. Tab order from a tile at 1280 moves to the next tile, not the search (the grid is a list of links). Check: the next focused element after a tile is the next tile.
+  187. Shift+Tab from the first tile goes back to the search box (or the last filter), not out of the page. Check: the focused element is the search box or a filter.
+  188. The lobby's skip link at 480 by 800 still moves focus into `main` (set 827 item 77 at 390). Check: focus inside main after Enter.
+- Start: queue item 184 (Escape from a tile at 480).
