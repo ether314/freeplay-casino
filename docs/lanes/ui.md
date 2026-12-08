@@ -42193,3 +42193,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Change: `css/app.css` one rule, `body .filter { min-height: 44px }` at 561 to 900 px (the set 797 rule covered 901 to 1100 only). Filter pills now 44 px; three rows kept (set 777 decision).
 - Check after: tap-size 0 small targets; `audit --ids lobby --widths 768,390` clean; lobby games start about 24 px lower at 768 by 1024 (three rows of 8 px more each). Changelog entry added.
 - Next: queue item 4 (small text under 11 px on every route, background, one wait).
+
+## Set 811 (2026-12-08): queue items 4 and 5 decided
+- Item 4 (small text under 11 px at 390 px on every route): `small-text.cjs --below 11` 0 text elements under 11 px across 285 routes, 0 CSS-size; DONE exit=0. Passes.
+- Item 5 (lobby landscape PLAY at 667 by 375): WITHDRAWN. The check cannot pass by design: the lobby is a scrolling list, and a tile about 300 px tall starts at 361 px on a 375 px viewport, so its PLAY button is below the fold for every tile in the list. The landscape check's main-action rule applies to the game screens, not to a lobby list. Decision: no change; the lobby keeps its list layout.
+- Queue (open items, each with its check):
+  6. (set 809 item 6) `return-text` reads a route's note from the README table as well as the page, so Vault Rush and the Gem Rush routes compare without a hand check. Check: `return-text --paytable --ids vaultrush,gem3d,slots` compares 3 figures with 0 "NO NOTE RETURN" lines. Shared tooling: say so in the commit.
+  7. Contrast on every game screen, background, one wait: `audit.cjs contrast --report <scratchpad file>`. Check: CONTRAST clean, or each failing line named with its colour pair and fixed in its file.
+  8. Lobby tap sizes at 844 by 390 (landscape band): `tap-size --width 844 --height 390 --ids lobby` reports 0 small targets; if not, fix the lobby's landscape rule in `css/app.css`.
+  9. Lobby tap sizes at 1024 by 768: `tap-size --width 1024 --height 768 --ids lobby` reports 0 small targets; if not, fix at the 901 to 1100 band (set 797 pattern).
+- Start: queue item 6 (return-text README notes).
