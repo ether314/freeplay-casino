@@ -3098,4 +3098,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
 
-- Next: item 1 of set 969.
+## Set 969 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 292 routes, 0 closer than 10 px; `title-check.cjs` exit 0.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 not run this set (carried into set 970).
+
+## Queue for set 970 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 970.
