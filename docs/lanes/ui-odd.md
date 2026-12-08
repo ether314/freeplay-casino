@@ -1555,3 +1555,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 836.
+
+## Set 836 (2026-12-08)
+- Item 1 PASS: the slots Paytable dialog at 390 px is 756 px tall with 863 px of content; it scrolls inside its box (`overflow: auto`), 107 px behind the scroll.
+- Item 2 PASS: `node tools/ui/focus-return.cjs` (exit 0): 297 dialogs opened and closed by Escape, 0 without focus returned to the opener.
+
+## Queue for set 837 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on the slots Paytable and "Your numbers" at 390 px. Check: exit 0. Record the count.
+2. Vision: `node tools/ui/tap-size.cjs --width 320` on the slots screen. Check: every tap target 44 px or more, or a named fix in the slots file. Record the result.
+3. Vision: `node tools/ui/landscape-check.cjs --ids slots,gem3d`. Check: no sideways scroll and no dialog Close out of reach. Record the result.
+
+- Next: item 1 of set 837.
