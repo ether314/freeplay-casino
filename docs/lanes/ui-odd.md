@@ -1511,3 +1511,36 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 832.
+
+## Set 832 (2026-12-08)
+- Item 1 PASS: all six of the first tiles' titles are visible text at 390 px.
+- Item 2 PASS: the smallest of the six titles is 17 px (limit 15).
+
+## Queue for set 833 (start item 1 next)
+1. Vision: the Slots game screen's `.hint` line at 390 px is visible (not hidden) and its text is not empty. Record the length.
+2. Vision: the Slots screen's `.btn-spin` has a visible focus outline when focused by keyboard (set 748 read it; re-check at 390 px). Record the outline width.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 833.
+
+## Set 833 (2026-12-08)
+- Item 1 PASS: the slots `.hint` is visible at 390 px with 70 characters.
+- Item 2 PASS: the Spin button shows a solid 3 px focus outline when focused by keyboard at 390 px.
+
+## Queue for set 834 (start item 1 next)
+1. Vision: the slots screen's back link (`.game-head a.back`, "← Lobby") at 390 px is at least 44 px tall (tap target). Record the height.
+2. Vision: the slots screen's Paytable button at 390 px is at least 44 px tall. Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 834.
+
+## Set 834 (2026-12-08)
+- Item 1 PASS: the slots Back link is 44 px tall at 390 px (limit 44, met exactly).
+- Item 2 PASS: the slots Paytable button is 44 px tall at 390 px (limit 44, met exactly).
+
+## Queue for set 835 (start item 1 next)
+1. Vision: the slots screen's Paytable dialog at 390 px fits the viewport without horizontal scroll (the dialog's width at most 390 px, and the page's scroll width at most 390). Record both.
+2. Vision: the Paytable dialog's Close button at 390 px is at least 44 px tall. Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 835.
