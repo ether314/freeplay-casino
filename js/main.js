@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'orbitmatch', name: 'Orbit Match', cat: 'table', badge: 'NEW', blurb: 'Two rings · the inner ring turns to its best match · 96% return', mod: lazy('./games/orbitmatch.js'), art: lobby.artWheel },
+  { id: 'orbitmatchboost', name: 'Orbit Match Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two rings · six matches pay 145.52× · 102% return', mod: lazy('./games/orbitmatch-boost.js'), art: lobby.artWheel },
   { id: 'tileflip', name: 'Tile Flip', cat: 'table', badge: 'NEW', blurb: 'Flip three of eight tiles · a pair pays · 96% return', mod: lazy('./games/tileflip.js'), art: lobby.artPickBox },
   { id: 'tileflipboost', name: 'Tile Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip three of eight tiles · star pair 5.5× · 102% return', mod: lazy('./games/tileflip-boost.js'), art: lobby.artPickBox },
   { id: 'multiplierduo', name: 'Multiplier Duo', cat: 'table', badge: 'NEW', blurb: 'Prize card × multiplier card · up to 24× · 96% return', mod: lazy('./games/multiplierduo.js'), art: lobby.artPickBox },
@@ -459,6 +461,8 @@ TRACK_FOR.dominochain = 'lounge';
 TRACK_FOR.ringecho = 'lounge';
 TRACK_FOR.multiplierduo = 'lounge';
 TRACK_FOR.tileflip = 'lounge';
+TRACK_FOR.orbitmatch = 'lounge';
+TRACK_FOR.orbitmatchboost = 'lounge';
 TRACK_FOR.tileflipboost = 'lounge';
 TRACK_FOR.multiplierduoboost = 'lounge';
 TRACK_FOR.ringechoboost = 'lounge';
