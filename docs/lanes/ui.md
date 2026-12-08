@@ -43952,3 +43952,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   576. Vision: the balance figure is shown with two decimals in every place it appears on the lobby (the "₿100.00" format). Check: the top-bar balance pill text matches `₿\d+\.\d{2}`.
   577. Vision: the lobby's top-bar balance pill is labelled for screen readers (name includes "balance" or the amount). Check: the element's accessible name is non-empty and contains "₿" or "balance" at 390.
 - Start: queue item 575 (value alignment in Your numbers).
+
+## Set 941 (items 575 to 577 measured; queue refilled)
+
+- Item 575 (every "Your numbers" value cell is right-aligned at 390): 12 of 12. Passes.
+- Item 576 (the balance figures show two decimals): "₿100.00" and "Session ₿0.00". Passes.
+- Item 577 (the balance pill has an accessible name): withdrawn. The balance is static text in a span, not a control; a screen reader reads it in place, so a separate name would only repeat it. The criterion for a name applies to controls.
+- Queue (open; three items):
+  578. Vision: the "Your numbers" dialog's table rows have a bottom rule (`.numbers tr`) that stays inside the dialog's width at 320 (no rule runs past the dialog edge). Check: each `tr`'s box lies inside the dialog's box at 320.
+  579. Vision: the dialog's table does not wrap a value onto two lines at 320 (every value cell is one line). Check: each value cell's text is one line at 320.
+  580. Vision: the lobby's balance pill has a readable size at 390 (at least 12 px). Check: computed `font-size` of the balance text at 390, at least 12 px.
+- Start: queue item 578 (table rules inside the dialog at 320).
