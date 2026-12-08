@@ -135,6 +135,8 @@ The search box was 38 px tall when the phone is held sideways. It is now 44 px, 
 The filter pills (All games, Table games and the rest) were 36 px tall at 768 wide. They are now 44 px, the same touch height the phone and the wider tablet bands already use. The rows still sit as they did, three rows in all, and the games start about 24 px lower.
 ## Games lane: Pack Rip, a play-money trading-card pack game (NEW, player-favored)
 
+- Pack Rip's Paytable shows how many packs you opened this visit in each tier.
+
 - Pack Rip's card viewer says how many copies of that creature you hold.
 
 - Pack Rip's Binder has a "Most pulled first" button that sorts the cards by how often you pulled them.
