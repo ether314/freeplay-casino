@@ -44085,3 +44085,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   612. Vision: the phone jump link and the desktop skip link do not both show at once (no double control at 390). Check: at 390 after item 611, only one of `.jump-floor` and the skip link is visible when focused.
   613. Vision: the games section has an id (`#games` or the section head id) so in-page links can target it. Check: `document.getElementById` finds the games section at 390.
 - Start: queue item 611 (skip link to the games).
+
+## Set 953 (items 610 corrected; 611 to 613 withdrawn; 614 and 615 measured; queue refilled)
+
+- Item 610 (a skip link targets a real element): corrected. The lobby has a skip link, a button, not an anchor: `index.html` line 49, `<button class="skip-link" id="skip-link">Skip to games</button>`, styled at css/app.css lines 117 and 118. My probe looked only for `a[href^="#"]` and missed it. Measured: the first Tab focuses "Skip to games" and Enter moves focus onto a game tile (scrollY 562) at 1280. Passes.
+- Item 611 (add a skip link): withdrawn. It already exists (see 610).
+- Item 612 (no double control at 390): withdrawn. With the skip link in place, the question of two controls is moot for this change.
+- Item 613 (the games section has an id): withdrawn. The skip link moves focus to a tile, so no id is needed.
+- Item 614 (the focused skip link is on screen at 390): top 8 px, bottom 52 px, inside the viewport. Passes.
+- Item 615 (the focused skip link has a visible outline at 390): 3 px solid outline. Passes.
+- Queue (open; three items):
+  616. Vision: the skip link's label is "Skip to games" and it is the first focusable element on the lobby at 320 (no earlier Tab stop). Check: the first Tab from the page start focuses `#skip-link` at 320.
+  617. Vision: after the skip link moves focus to a tile at 390, the next Tab goes to the tile's neighbour, not back to the top of the page. Check: from the tile reached by the skip link, one Tab focuses a focusable element after it in DOM order.
+  618. Vision: the skip link stays hidden (off screen) until focused, so sighted mouse users see no extra control at 390. Check: `#skip-link` top is at most -40 px before focus.
+- Start: queue item 616 (skip link first at 320).
