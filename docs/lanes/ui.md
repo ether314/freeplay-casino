@@ -42892,3 +42892,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   242. Lobby first tile focus with keyboard at 390 scrolls the tile into view without hiding it behind the sticky bar. Check: focused tile top at least the bar bottom (117 px at 390) after `focus()` with scrollIntoView.
   243. The Jump button's label at 390 stays one line when the page is zoomed to 200% (a 640 CSS px viewport). Check: one rendered line at 640 wide.
 - Start: queue item 239 (hero paragraph widows at 1920).
+
+## Set 862 (queue items 239 to 243)
+
+- Item 239 (hero widows at 1920): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 240 (hovered tile stays in its cell at 1920): right edge 1121, next tile left 1141, gap 20 px. Passes.
+- Item 241 (typed search text contrast at 390): text #fffaf2 on the dark card (white 6% over the card), about 16:1 by hand. Passes.
+- Item 242 (focused tile clears the sticky bar at 390): tile top 346 px, bar bottom 117 px. Passes.
+- Item 243 (Jump label one line at 640): the Jump button is hidden at 640 px (phone-only, max-width 560), so no label is shown and no wrap can happen. Passes vacuously; the 200% check is recorded as not applicable to the desktop layout.
+- Queue (five new; item 244 is the first):
+  244. Search clear on Escape at 320 with the value empty: Escape does nothing and focus stays in the search. Check: value stays empty, focus on `game-search`.
+  245. Tile hover shadow at 390 does not overlap the filter row above (the first row of tiles starts below the filters with at least 16 px). Check: first tile top minus the filters' bottom is at least 16 px at 390.
+  246. Lobby at 1280: the section title and the filters share one row (no wrap). Check: the section title's top equals the first filter's top within 2 px.
+  247. The lobby filter row scrolls nothing sideways at 320 (`.filters` scrollWidth equals clientWidth). Check: no sideways scroll on `.filters` at 320.
+  248. Lobby tile count label matches the filter count when a filter is selected: the search-count text and the selected filter agree (Table games = 115). Check: the count text after clicking Table games reads 115.
+- Start: queue item 244 (search Escape at 320).
