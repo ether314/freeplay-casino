@@ -44210,3 +44210,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   647. Vision: the "Sound on" control has an accessible state (`aria-pressed` or a label that changes to "Sound off" when muted) at 390. Check: the control's name or `aria-pressed` reflects the current state, and changes after a click.
   648. Vision: the top bar's menu (⋯) button has `aria-haspopup` or `aria-expanded` at 390, so its state is announced. Check: the button has `aria-expanded` (true or false) or `aria-haspopup`.
 - Start: queue item 646 (brand link target).
+
+## Set 964 (items 646 to 648 measured; queue refilled)
+
+- Item 646 (the brand link goes to the lobby): `a.brand` with `href="#/"`. Passes.
+- Item 647 (the sound control's state is announced): the control is named "Sound" with `aria-pressed` true before a click and false after it. Passes.
+- Item 648 (the menu button announces its state): "Music, effects and volume" with `aria-haspopup="true"` and `aria-expanded="false"`. Passes.
+- Queue (open; three items):
+  649. Vision: the menu button's `aria-expanded` becomes `true` when the menu opens at 390, and back to `false` when it closes. Check: click the button, `aria-expanded` is `true`; press Escape, it is `false`.
+  650. Vision: the sound control's visible label or icon matches its `aria-pressed` state (a muted state looks muted). Check: the control's text or class differs between pressed and not pressed at 390.
+  651. Vision: the top bar's controls keep their 44 px tap height at 390. Check: every `.topbar button` and `.topbar a` is at least 44 px tall at 390 (the tap target rule).
+- Start: queue item 649 (menu aria-expanded toggles).
