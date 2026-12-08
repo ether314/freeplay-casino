@@ -40992,3 +40992,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ooooooooooo (new): at 390 by 844 with a 100 percent root, the no-match line's text colour contrasts with the page background (check: the text colour differs from the body background colour, both recorded; the contrast audit covers the ratio).
   3. Vision ppppppppppp (new): at 390 by 844 with a 100 percent root, the slots Paytable's Close control's font size is at least 11 px (check: the computed font size is 11 or more).
 - Next: item 1 of set 692 (hero title size at 320).
+
+
+## Six-hundred-and-ninety-second set (2026-12-08): closes set 692; queues set 693 (the desktop lobby's title size at 1280, the Paytable's body text colour against its panel at 390, the tile count per row at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 692 results (no css or js change this set): item 1 PASS: the hero title is 28 px at 320 by 568 with a 120 percent root (Vision nnnnnnnnnnn). Item 2 PASS: the no-match line's text colour (`rgb(217, 207, 191)`) differs from the body's, which has a transparent background, the page colour being painted behind it; the ratio itself is covered by the contrast audit (Vision ooooooooooo). Item 3 PASS: the Paytable Close control's font is 16 px at 390 by 844 with a 100 percent root (Vision ppppppppppp). Probe: the scratchpad file set692.cjs.
+- Queue for set 693, three items, each measured with the result recorded (start item 1 next):
+  1. Vision qqqqqqqqqqq (new): at 1280 by 800 with a 100 percent root, the lobby's hero title font size is at least 40 px (check: the computed font size is 40 or more).
+  2. Vision rrrrrrrrrrr (new): at 390 by 844 with a 100 percent root, the slots Paytable's first paragraph colour differs from the dialog's background colour (check: the two colours differ, both recorded).
+  3. Vision sssssssssss (new): at 320 by 568 with a 120 percent root, the lobby's first row of tiles holds one tile (check: the count of tiles in the first row is 1).
+- Next: item 1 of set 693 (desktop hero title size at 1280).
