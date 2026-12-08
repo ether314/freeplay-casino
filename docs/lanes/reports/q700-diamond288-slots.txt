@@ -1,0 +1,22 @@
+== slots at 1920x1080 at 1.9x: 32 machine pictures drawn, 31 copies
+   stage-gem.webp at 2621x1638 px (slots 1920x1080@1.9, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 2616x1635 px (slots 1920x1080@1.9, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-512.webp at 468x117 px (slots 1920x1080@1.9, contain, ref logo-gem-rush.png): 51.3 dB
+   reel-glass.webp at 1391x835 px (slots 1920x1080@1.9, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-1024.webp at 1391x1391 px (slots 1920x1080@1.9, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   lightbar.webp at 1391x17 px (slots 1920x1080@1.9, 100% 100%, ref lightbar.png): 51.3 dB
+   glow-ring-288.webp at 339x126 px (slots 1920x1080@1.9, 100% 100%, ref glow-ring.png): 53.1 dB
+   coin-stack-3-80.webp at 57x57 px (slots 1920x1080@1.9, contain, ref coin-stack-3.webp): 42.4 dB
+   spin-gem-560.webp at 263x141 px (slots 1920x1080@1.9, 100% 100%, ref spin-gem.png): 43.8 dB
+   spin-sheen-96.webp at 111x225 px (slots 1920x1080@1.9, 100% 100%, blur 3.8 px, ref spin-sheen.png): 51.2 dB
+   crown-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref crown.png): 42.2 dB [sel: img < div.strip]
+   emerald-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref emerald.png): 43.0 dB [sel: img < div.strip]
+   seven-gem-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref seven-gem.webp): 43.2 dB [sel: img < div.strip]
+   diamond-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref diamond.png): 41.5 dB [sel: img < div.strip]
+   topaz-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref topaz.png): 43.5 dB [sel: img < div.strip]
+   ruby-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref ruby.png): 44.0 dB [sel: img < div.strip]
+   bars-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref bars.png): 47.1 dB [sel: img < div.strip]
+   amethyst-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref amethyst.png): 42.8 dB [sel: img < div.strip]
+   star-288.webp at 278x278 px (slots 1920x1080@1.9, img, ref star.png): 47.9 dB [sel: img < div.strip]
+RESULT: every measured machine copy at its drawn box at or above 39 dB (19 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.3 over 19 readings

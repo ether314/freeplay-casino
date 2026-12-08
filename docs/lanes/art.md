@@ -12636,3 +12636,7 @@ Measured the lobby diamond as drawn at 2.155 and 2.19 (q699). Committed the q699
 3. Vision: re-measure `tile-gem-rush-231.py` as written (queue 696 item 3) against the adopted 231 file, and keep the adopted file unless the re-run passes at its 231 box. Check: the two readings in these notes.
 
 Start: queue 700 item 1.
+
+## Queue 700 results (2026-12-08)
+
+1 RESULT (2026-12-08, DONE, REJECTED candidate; report `reports/q700-diamond288-slots.txt`): the slots route at 1920 by 1080 at 1.9x draws `diamond-288.webp` at 278 px and reads 41.5 dB (NEAR). A lossless 278 cut from `diamond.png` reads 72.0 dB there, but the same single file at the lobby reads 41.7 dB at 2.155x (drawn 267 px; was 42.9) and 40.8 dB UNDER at 2.19x (drawn 272 px; was 42.0). One file serves both, so the 278 cut is rejected and the 288 file is restored unchanged. Decision: keep the 288 file; the slots NEAR (41.5) stays recorded until a slots-only copy is possible (item 3 of queue 701).
