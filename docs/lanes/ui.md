@@ -42545,3 +42545,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   127. A category click resets the lobby's scroll only where it should: the scroll position stays put (set 822 item 62 measured 38 px at 390; re-measure at 1280). Check: the change is under 400 px.
   128. The lobby's audit at 2560 by 1440 (the largest desktop size) exit 0. Check: AUDIT clean.
 - Start: queue item 124 (no-match message under the top bar).
+
+## Set 837 (2026-12-08): queue items 124 to 128 settled
+- Item 124 (no-match message under the top bar at 390, search scrolled into view): the message top is 870 px, the bar's bottom 117 px. Passes.
+- Item 125 (hero title lines at 1280): 2 lines, at most two. Passes.
+- Item 126 (search and filter edges at 1280): PARTIAL. The left edges match (138 px). The right edges differ (search 498, filters 935) because the desktop search box is a fixed 360 px box by design (`min(360px, 100%)`). Criterion amended to the left edge at desktop widths; the phone alignment (set 818) still holds.
+- Item 127 (scroll after a category click at 1280): the filter row was first measured with the page at 1250 px, which put the row above the viewport, so the click scrolled 895 px; that is the probe scrolling the row into view, not the app. Re-measured with the row on screen (scroll 700, row visible): 37 px. Passes.
+- Item 128 (lobby audit at 2560 by 1440): AUDIT clean, exit 0. Passes.
+- Queue (five new, each with its check):
+  129. The filter row and search row stack in the same order at 390 and 1280 (filters above or below the search, consistent with set 818). Check: the vertical order is identical at both widths.
+  130. The lobby's first tile top at 2560 by 1440 is recorded with its column count (desktop largest). Check: numbers recorded; columns recorded.
+  131. Tile titles at 2560 by 1440 stay at two lines or fewer (Range or height over line height, as set 834 item 113). Check: max title lines ≤ 2.
+  132. Lobby taps at 2560 by 1440: `tap-size --width 2560 --height 1440 --ids lobby` reports 0 small targets. Check: 0.
+  133. The lobby's text widows at 2560 by 1440 (`text-widows.cjs --widths 1280`-style at 2560 if the tool accepts it; otherwise recorded as not measured). Check: 0 one-word last lines, or recorded.
+- Start: queue item 129 (stacking order of the filter and search rows).
