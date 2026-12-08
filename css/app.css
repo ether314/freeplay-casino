@@ -1505,14 +1505,14 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 /* UI-set-776-1: the 380 px landscape band (set 752) zooms a game to 0.7, which shrank the "Lobby" back link to 24 px tall (a 44 px tap target at full size). In the same band the link gets its own zoom of 1.4, so it is about 34 px tall on screen (its own tap area is unchanged in the layout). */
 @media (min-width: 561px) and (max-height: 380px) { body .game-head a.back { zoom: 1.4; } }
 /* UI-set-776-2: at 561 to 700 px wide (a 667 px wide tablet or large phone in portrait) the "Lobby" back link was 24 px tall, under the 44 px tap bar. It is padded to 44 px tall in that band only; phone widths keep their layout. */
-@media (min-width: 561px) and (max-width: 900px) { body .game-head a.back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
+@media (min-width: 561px) and (max-width: 1100px) { body .game-head a.back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
 /* UI-set-776-3: at 561 to 700 px wide the game buttons (the bet and action buttons) were 42 px tall, 2 px under the 44 px tap bar. They are 44 px tall in that band only. */
-@media (min-width: 561px) and (max-width: 900px) { body .game .btn { min-height: 44px; min-width: 44px; } }
+@media (min-width: 561px) and (max-width: 1100px) { body .game .btn { min-height: 44px; min-width: 44px; } }
 /* UI-set-778-1: at 561 to 700 px wide the Crash auto-cash-out choices were 58 by 38 px (under the 44 px tap bar; the 44 px height is set only on phones). They are 44 px tall in that band. */
-@media (min-width: 561px) and (max-width: 900px) { body .crash-autos .crash-auto { min-height: 44px; } }
+@media (min-width: 561px) and (max-width: 1100px) { body .crash-autos .crash-auto { min-height: 44px; } }
 /* UI-set-778-2: at 561 to 700 px wide the Marbles pick buttons were 40 by 40 px (under the 44 px tap bar). They are 44 px in that band. */
-@media (min-width: 561px) and (max-width: 900px) { body .mb-pick { min-width: 44px; min-height: 44px; } }
+@media (min-width: 561px) and (max-width: 1100px) { body .mb-pick { min-width: 44px; min-height: 44px; } }
 /* UI-set-779-1: at 561 to 700 px wide the slot-family bet plus and minus buttons were 40 px tall, and a text link 26 px (Slots, Gem 3D, Vault Rush). The buttons are 44 px tall in that band; the link is padded to 44 px with negative vertical margins, so the layout keeps its height. */
 @media (min-width: 561px) and (max-width: 900px) { body .pm-btn { min-height: 44px; } body .game .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
 /* UI-set-782-1: at 561 to 900 px wide the roulette number spots were 43 px wide (72 spots, under the 44 px tap bar). They are at least 44 px wide in that band; the board keeps its rows. */
-@media (min-width: 561px) and (max-width: 900px) { body .rt-grid .spot { min-width: 44px; } }
+@media (min-width: 561px) and (max-width: 1100px) { body .rt-grid .spot { min-width: 44px; } }
