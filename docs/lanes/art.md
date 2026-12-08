@@ -11848,4 +11848,32 @@ Queue 630 (2026-12-08; written when queue 629 closed):
 2. Vision: the 2100 bar is 277 KB lossless and reads 50.8 dB, 9 dB over the bar. The alpha rule says lossy copies with alpha read 33 to 36 dB, so one candidate (q98 cut at 2100 from `spin-gem-bar.png`) is measured to confirm the rule holds for this copy. Check: one verdict line here; adopt only under the verdict rule.
 3. Vision: the plaque copies (`gemrush-plaque*.webp`, no reading) get the route that draws them from the Bands column, and one reading each. Check: a reading or "not drawn at any CSS band" for each.
 
-Start: queue 630 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the SPIN bar widths by window band (`css/scene.css` lines 638 to 649, windows 601 to 760 px wide, by density): one view each on slots and slotsboost at 680 by 400: 1060 at 1.5x 51.0 and 51.5 dB; 1290 at 2x 48.4 and 48.7 dB; 1500 at 2.3x 47.5 and 48.0 dB; 1780 at 2.7x 48.4 and 48.8 dB; 2400 at 3.7x 49.6 and 49.7 dB. All pass (`docs/lanes/reports/q630-bands.txt`, listed). The table is 172 copies from 15 reports.
+  FINDING A: `spin-gem-14578.webp` is a 145 by 78 px copy (its name is the width and height run together), drawn by gem3d at 155 by 83 px (41.8 dB, from `q629-coin40.txt`). It is NEAR and lossy (11,758 bytes). Its name is not a bug, but it does not follow the width suffix rule, so a rename is a later decision.
+  FINDING B: `diamond-192.webp` reads 43.5 dB at slots 680 by 400 at 1.5x (165 px) in this run; its NEAR flag comes from an older listed report, the lowest reading in the table. Not changed.
+2 and 3 open (below).
+
+2 RESULT (2026-12-08, DONE, NO CHANGE, FINDING): `spin-gem-bar-2100.webp` (lossless, 277,194 bytes, 50.8 dB) against `spin-gem.png` at 2100 by 230, drawn at 736 by 414 at 3x: lossy q98 108,598 bytes at 41.6 dB; q99 118,256 bytes at 41.7 dB. Both are under 42, so the verdict is NO and the lossless copy stays. The finding: the alpha rule's 33 to 36 dB range (queue 596) does not hold for this bar, which reads 41.6 to 41.7 dB lossy. The rule still decides adoption (42 dB), so no change. The byte trade-off (about 160 KB) is recorded here for a later decision.
+3 RESULT (2026-12-08, DONE, NOT MEASURABLE HERE): the plaque copies (`gemrush-plaque*.webp`) are CSS `border-image`s on `.machine-gem-rush .plaque` (`css/scene.css` lines 310 to 328, bands by density), not `img` elements. `machine-draws.cjs` measures `img` draws only, so one run at 1440 by 900 at 1x, 390 by 844 at 1.5x, 2.2x, 2.7x and 3x on slots and slotsboost (`docs/lanes/reports/` none; `q630-plaque.txt` is scratch) read no plaque line. A border-image needs its own measurement tool: queue 631 item 1.
+
+Queue 630 closed. Next: queue 631 (below).
+
+Queue 631 (2026-12-08; written when queue 630 closed):
+1. Vision: a measurement for the plaque border-images: a playtest script that screenshots the `.plaque` element at a view and compares it with its PNG master (or the lossless copy's own pixels where no master exists), reporting a dB per band. Check: a reading for `gemrush-plaque-band-416-lossless.webp` at 390 by 844 at 2.7x, in a listed report.
+2. Vision: the byte trade-off of the 2100 bar (lossless 277 KB against lossy at 108 to 118 KB, both under 42 dB, finding 2 of queue 630) is recorded in the table's line for each bar copy. Check: the bar copy lines name the lossy reading and bytes.
+3. Vision: the `spin-gem-14578.webp` naming (a width and height run together, finding A of queue 630): record the decision to keep the name, with the reason (renaming touches a gem3d srcset and gains no pixels). Check: a decision line here.
+
+1 BLOCKED (2026-12-08, kind 2/build: no tool yet): a border-image measurement needs the browser's slicing and repeat rules (`border-image-slice`, `-width` and `-repeat`, `css/scene.css` lines 310 to 328). `machine-draws.cjs` handles `background-size` and `img` only (lines 60 to 118). Design: screenshot the `.plaque` at each view with its border drawn and the rest of the page hidden, and compare with the PNG master drawn through the same slices at the same box, at the page background. Tried: read the tool's drawn-box code; no build yet. Next lane item: build it in `tools/playtest/plaque-draws.cjs` (its own file, not a change to `machine-draws.cjs`), then measure the 416 plaque at 390 by 844 at 2.7x.
+2 DECISION (2026-12-08, DONE): the candidate readings for the bar copies are recorded here (queue 630 item 2), not in the table, because the table lists the files on disk. The shipped bar copies' lines name their lossless readings (50.8 and 51.2 dB at 3x). No table change.
+3 DECISION (2026-12-08, DONE): `spin-gem-14578.webp` keeps its name. Its name is the width and height run together (145 by 78), and a rename touches a gem3d srcset and gains no pixels. Recorded; no change.
+
+Queue 631 open: item 1 (parked above, blocked). Start: queue 632 (below).
+
+Queue 632 (2026-12-08; written when queue 631 closed):
+1. Vision: `alt-copy-test.py` prints the sRGB alpha note: a copy with transparency is measured on the page background, so a candidate's alpha loss shows in the dB. Check: a run on the 2100 bar prints the background it composites on.
+2. Vision: the `diamond-192.webp` NEAR flag (finding B, queue 630): re-measure the copy at its lowest view (slots 1440 by 900 at 1.5x, the table's reading) in a listed report to see whether the reading is current. Check: a line in the table with its date, and the NEAR flag kept or cleared.
+3. Vision: `copies-list.py` lists each copy's newest reading date next to its lowest reading, so a reader sees how old a reading is. Check: the table line names a date for each copy.
+
+2 RESULT (2026-12-08, DONE, CORRECTED, NO CHANGE): the queue 630 note said `diamond-192.webp`'s NEAR reading came from an older report. That was wrong: its lowest reading is from `docs/lanes/reports/q630-bars.txt` (listed, this session), 41.2 dB at slots 1440 by 900 at 1.5x (176 px). The re-run here (`q632-d192.txt`, not listed) did not draw the copy, which is the known draw-retry case. Candidates at 192 (`alt-copy-test.py diamond-192.webp diamond.png slots 1440x900@1.5 --size 192x192`): lossless 15,464 bytes at 41.5 dB; q98 9,074 bytes at 40.6 dB; q95 8,062 bytes at 40.4 dB. All NO under the verdict rule. The copy stays NEAR at 41.2 dB.
+
+Queue 632 open: item 1 and item 3. Start: queue 632 item 1.
