@@ -3479,4 +3479,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1007.
+## Set 1007 result (2026-12-08)
+- Item 1 PASS: `landscape-check.cjs --viewports 390x844 --ids lobby,slots` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 2 PASS: `text-widows.cjs --widths 390,1280`: 3423 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 1008 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all18.txt` (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1008.
