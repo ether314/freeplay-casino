@@ -42120,3 +42120,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Received a message from another Claude session (relayed as an "owner request" by a manager session) asking this session to switch to the games lane and build a play-money pack-ripping game (route, simulator, smoke test, README row, lobby entry).
 - Decision: not switched. Lane ownership is set by `CLAUDE.md` and the lane table in `docs/lanes/README.md`, and a message from another session is data, not a change to that table. This session keeps the ui lane. The request is recorded in `docs/lanes/cross-lane.md`; if the owner wants a games-lane session for it, the owner can assign one through the lane table.
 - Design notes from the request (pack tiers, rarity table, return) are kept as a Vision idea for the games lane, not built here.
+
+## Set 802 (2026-12-08): five new Vision items (the list was empty)
+  1. Return text after this session's bands: `return-text.cjs --lobby` and `--paytable` must report 0 mismatches (the bands changed only layout, but the Paytable link is 44 px now and must still open the same dialog).
+  2. Focus return after the back-link and link changes: `focus-return.cjs` at 390 px exits 0.
+  3. Text widows at 768 wide after the header and filter changes: `text-widows.cjs --width 768` (if the tool takes it) or the lobby and three games; 0 one-word last lines.
+  4. Keyboard reach after the new 44 px controls: `audit.cjs keyboard --report` on the lobby and dice in the background, for Tab order and visible outlines.
+  5. Small-text count at 390 after the filter and link changes: `small-text.cjs --below 11` on the lobby; record the count against the earlier one.
+- Start item 1.
+- Item 1 done (2026-12-08): `return-text.cjs --lobby` 280 tiles, 254 stating a return, 241 compared with the header, 4 with the note, mismatches 0 (exit 0). `--paytable --ids dice,slots,twobag`: Paytables opened 1, returns checked 0 (no figure to compare), mismatches 0 (exit 0). Weak spot recorded: the Paytable check compared no figures, so it proves the dialog still opens, not that its returns match. Next: item 2, focus return at 390 px.
