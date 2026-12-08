@@ -652,3 +652,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 754.
+
+## Set 754 (2026-12-08)
+- Item 1 PASS, with a caveat: the only `h1` on slots, gem3d and vaultrush is screen-reader-only (`class="sr"`, 32 px, line-height 1.10), so the ratio passes but measures hidden text. The visible title is artwork (the logo), not text, so there is no visible heading to check. Recorded; nothing changed.
+- Item 2 not needed: no visible display heading wraps.
+
+## Queue for set 755 (start item 1 next)
+1. Vision: the lobby's `.filter` buttons at 320 px: no filter label wraps to two lines (`getBoundingClientRect` height over line-height, each at most 1). Record each count.
+2. Vision: the lobby hero's eyebrow (`.hero-eyebrow`) at 320 px has no text clipped (scrollWidth at most clientWidth).
+3. Ship with `node tools/lane/ship.cjs` (notes-only) unless a change is made; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 755.
