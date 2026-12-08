@@ -310,3 +310,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision rrrr (new): the Paytable close control (`.modal button` labelled "Close") is at least 44 px tall at 390 by 844 on `slots` and `vaultrush`.
 
 - Next: item 1 of set 725 (lobby tile blurb line count at 390).
+
+## Set 725 (2026-12-08)
+- Item 1 PASS: the first six lobby tile blurbs are 2 lines at 390 by 844 (ceiling 3; scratchpad `set725.cjs`).
+- Item 2 PASS with a correction: my first proxy (box height over line height) read the 66 px `btn-spin` as 2 lines and failed it, but the 66 px is the round control's own size, not a wrapped label. The label is one text line on `slots`, `gem3d` and `vaultrush` (text range count 1; scratchpad `set725b.cjs`). The check is corrected to count text lines, not box height.
+- Item 3 PASS: the Paytable Close button is 46 px tall on `slots` (floor 44; scratchpad `set725.cjs`).
+
+## Set 726 (start item 1 next)
+1. Vision ssss (new): the lobby `.filters` chip row keeps every chip's label on one text line at 320 by 568 (text range line count of each `.filter` is 1).
+2. Vision tttt (new): the Paytable Close button is at least 44 px wide at 390 by 844 on `slots` (its width, not its height).
+3. Vision uuuu (new): the arcade head titles (`.mg-head h2`) on `memory` and `whack` are one text line at 320 by 568 (text range line count is 1).
+
+- Next: item 1 of set 726 (filter chip labels one line at 320).
