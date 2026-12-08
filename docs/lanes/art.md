@@ -12068,7 +12068,17 @@ Queue 651 (2026-12-08; written when queue 650 closed):
 2. Vision: the plaque section (Gem Rush plaque) names the last run's date. Check: the section has the date.
 3. Vision: the THIN name after crest-gem (the eighth entry) gets its second in-band reading, if it draws at a window the lobby gives. Check: its row shows two readings and the gate exits 0, or the attempts are recorded as parked.
 
-Start: queue 651 item 1.
+Done (2026-12-08, queue 651):
+1. Done. Counts for the next session (table of 2026-12-08, 178 copies, 25 reports): THIN 22 (the summary's THIN line); NEAR: spin-gem-boost-304-q100 41.2 dB at two views (three candidates rejected: lossless over budget, q98 and q95 under 42; queue 648), and the NEAR copies the table lists (spin-gem-boost-408-q95, spin-gem-boost-904, stage-gem, stage-gem-portrait, tile-gem-rush-240, diamond-288, diamond-192, spin-sheen-boost-48 with no PNG master: see the table). Read the table, not this line, for the current list.
+2. Done. Gem Rush plaque, last run 2026-12-08 (tools/playtest/plaque-draws.sh: six lines at 99.00 dB; the lossy guard 27.65 dB, exit 0).
+3. Carried to queue 652 item 3 (the eighth THIN name).
+
+Queue 652 (2026-12-08; written when queue 651 closed):
+1. Vision: the THIN name after crest-gem (the eighth entry of the summary's THIN line) gets its second in-band reading, if it draws at a window the lobby gives; otherwise parked with the attempts. Check: its row shows two readings and the gate exits 0, or the attempts are recorded.
+2. Vision: the lobby's .art-machine container width at each common window is measured once and recorded here, so the next session can pick a view for the crest-gem band. Check: a table of widths (320, 390, 412, 768, 1024, 1280) in these notes.
+3. Vision: the THIN count is re-read after queue 652 and recorded. Check: the count line in these notes.
+
+Start: queue 652 item 2 (it informs item 1).
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
