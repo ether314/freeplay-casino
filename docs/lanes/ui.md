@@ -41722,3 +41722,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 5 PASS: `fold-check --width 768 --height 1024` on dice, sumtoten, keno, blackjack, roulette, slots, mines and baccarat: 8 of 8 action buttons measured, 0 folds. This covers item 3 for Sum to Ten (no fold at this size; its dice row is inside the stage with no scroll).
 - Items 3 (Sum to Ten's dice row, no scroll) is covered by the fold check and the scroll width on the same route; item 4 (progress card at 768 by 1024) not yet measured.
 - Next: set 742 item 4 (the progress card at 768 by 1024).
+
+## Set 742 item 4 closed (2026-12-08): PASS, with a limited measure
+- Item 4 PASS: the progress card at 768 by 1024 is 688 px wide (40 to 728 px) and holds its text: no text box lies outside it and none overlaps another. Only two leaf text boxes are counted by the script (the card's lines are not all leaves), so this is a check of the card's edges, not of every line. A full line-by-line check would need a per-line selector, which is not in the tool set; recorded as a limit of this measure.
+- Set 742 closes. Next: a new section, set 743, queued at the next ship (candidates: the Achievements section on the "Your numbers" page at 768 px; Plinko's bin row at 768 px; the blackjack table at 1280 by 720).
