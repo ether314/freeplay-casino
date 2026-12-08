@@ -1,0 +1,23 @@
+/* Multiplier Duo (games lane): a prize card times a multiplier card. */
+.multiplierduo { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.multiplierduo .game-head { width: 100%; }
+.md-row { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.md-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 120px; height: 150px; border-radius: 14px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); transition: transform 0.3s, background 0.3s; }
+.md-card small { font-weight: 800; font-size: 12px; letter-spacing: 0.1em; }
+.md-card b { font-family: var(--display); font-size: 34px; }
+.md-card[data-state='down'] { background: repeating-linear-gradient(45deg, #6f5aa8 0 8px, #5a4690 8px 16px); color: #fff; }
+.md-card[data-state='blank'] { background: #d6d0c0; color: #4a4258; }
+.md-card[data-state='up'] { background: linear-gradient(180deg, #ffe9a8, #f2c75c); }
+.md-card[data-state='big'] { background: linear-gradient(180deg, #ffc2dc, #ff8fbf); transform: scale(1.06); box-shadow: 0 0 22px rgba(255, 143, 191, 0.9), 0 10px 20px rgba(0, 0, 0, 0.45); }
+.md-x { font-size: 30px; font-weight: 800; color: var(--gold2); }
+@media (max-width: 360px) { .md-card { width: 100px; height: 128px; } .md-card b { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .md-card { transition: none; } .md-card[data-state='big'] { transform: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .multiplierduo { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .multiplierduo .game-head { grid-column: 1 / -1; }
+  .multiplierduo .md-row { grid-column: 1; grid-row: 2 / span 3; }
+  .multiplierduo .md-card { width: 92px; height: 116px; }
+  .multiplierduo .dice-message, .multiplierduo .bj-panel, .multiplierduo .hint { grid-column: 2; width: 100%; margin: 0; }
+  .multiplierduo .hint { display: none; }
+  .multiplierduo .bj-panel { gap: 6px; }
+}

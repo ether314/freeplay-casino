@@ -1,3 +1,7 @@
+## Games lane: Multiplier Duo, a prize-times-multiplier game (NEW)
+
+- Two cards turn over: a prize card and a multiplier card, each drawn on its own from a strip of ten. The pay is prize times multiplier (blank prizes pay nothing; the best pair is 24×, 1 in 100). Return 96.0000%, exact over all 100 pairs (`node tools/simulate-multiplierduo.mjs`). **Multiplier Duo Boost** (player-favored) raises the top prize to ×2.7 (best pair 27×) and returns 102.0000%.
+
 ## Games lane: Ring Echo, a neighbour-bonus ring (NEW)
 
 - A ring of 12 segments under a pointer. The ring turns, and a stop pays the segment's value plus half of each neighbour's: one big segment (4.36×) with its neighbours echoing half (2.18× and a little more), small segments elsewhere. Return 96.0000%, exact over the 12 stops (`node tools/simulate-ringecho.mjs`). **Ring Echo Boost** (player-favored) makes the big segment 4.72× and returns 102.0000%. With reduced motion the ring does not turn.
