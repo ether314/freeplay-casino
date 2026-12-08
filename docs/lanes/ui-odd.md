@@ -1390,3 +1390,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 821.
+
+## Set 821 (2026-12-08)
+- Item 1 PASS: the section heading sits 24 px below the progress card at 1280 by 900 (the margin rule).
+- Item 2 PASS: the "The Gaming Floor" h2 is one text line. (The first count of 4 included the filter bar, which is inside the `.section-head` element; the h2 alone is measured.)
+
+## Queue for set 822 (start item 1 next)
+1. Vision: the filter bar sits inside `.section-head` at 1280 px (it is a child of the section head element). Confirm with the DOM (the filters' parent is `.section-head` or a sibling) and record which.
+2. Vision: at 1280 px the search field's left edge aligns with the filter bar's left edge (within 1 px). Record both left edges.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 822.
