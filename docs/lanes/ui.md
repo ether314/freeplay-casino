@@ -44745,3 +44745,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   776. Vision: the dice route's "Play money" note is at least 12 px at 390. Check: computed font size of the "Play money" text on #/dice is at least 12 px.
   777. Vision: the dice route has exactly one h1 at 390 (one page heading for screen readers). Check: `document.querySelectorAll('h1').length` on #/dice is 1.
 - Start: queue item 775.
+
+## Set 1010 (items 775 to 777 measured; queue moved to the slots route)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 775 ("Clear" at least 44 px tall, #/dice): 44 px. Passes.
+- Item 776 ("Play money" note at least 12 px, #/dice): 13 px. Passes.
+- Item 777 (one h1 on #/dice): 1. Passes.
+- Queue (open; three items), now on a second game route, #/slots:
+  778. Vision: the slots route's back control is a 44 px tap target at 390. Check: the "← Lobby" control on #/slots is at least 44 px tall and wide.
+  779. Vision: the slots route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on #/slots is 1.
+  780. Vision: the slots route has no sideways scroll at 320 px. Check: at 320 px on #/slots, scrollWidth ≤ innerWidth.
+- Start: queue item 778.
