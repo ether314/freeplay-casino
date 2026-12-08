@@ -41774,3 +41774,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (`css/app.css`, UI-set-745-1): from 861 to 899 px high, Gem Stack zoom 0.9 (Drop at 824 px) and Bingo zoom 0.9 (Call at 811 px). Rejected: 0.85 (796 and 771 px is a fit too, but the 0.85 band already ends at 860 px, so a new 0.85 band would duplicate it; 0.9 leaves more of the screen at full size). 900 px and taller are unchanged.
 - Re-run at 1536 by 864: 0 folds. `fold-check --width 1920 --height 1080` on all 283 routes: 0 folds (278 action buttons measured).
 - Set 746 next: the full check at 1280 by 800 (a common 16:10 laptop) and 2560 by 1440 (a common large monitor), in that order, recording each fold and its fix or limit.
+
+## Set 746 done (2026-12-08): full fold checks at 1280 by 800, 2560 by 1440 and 1024 by 768
+- Each on all 283 routes: 0 folds (278, 278 and 277 action buttons measured; 101 stages each). No change needed.
+- Set 747 next: `node tools/ui/landscape-check.cjs` (a phone held sideways, 844 by 390 and 667 by 375), then `node tools/ui/text-widows.cjs`. Record each finding and its fix or limit; the first finding is the next change.
