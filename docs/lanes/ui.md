@@ -46252,3 +46252,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1111. Vision: the dice screen's Roll button is wholly inside the 320 × 568 viewport width. Check: the Roll button's right edge is at most 320 px at 320 × 568 (to be measured).
   1112. Vision: the mines grid cells keep 44 px at 320 × 568. Check: every mines cell is at least 44 × 44 px at 320 × 568 (to be measured; a shortfall is a fix).
 - Start: queue item 1110.
+
+## Set 1135 (1110 to 1112 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1110 (keno cell text not clipped at 320 × 568): 80 cells, none with overflow. Passes.
+- Item 1111 (dice Roll inside 320 px): right edge at 300 px. Passes.
+- Item 1112 (mines cells at least 44 px at 320 × 568): 25 cells, smallest 45 px. Passes.
+- Queue (open; three items):
+  1113. Vision: the lobby tiles' titles are not clipped at 320 × 568. Check: each `#game-tiles` title element has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1114. Vision: the blackjack Deal button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1115. Vision: the roulette chips are at least 44 px at 320 × 568. Check: each `.chip` on #/roulette is at least 44 × 44 px at 320 × 568 (set 1123 style; the 340 px rule sets them to 52 px, to be measured).
+- Start: queue item 1113.
