@@ -750,3 +750,47 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 763.
+
+## Set 763 (2026-12-08)
+- Item 1 PASS: at 390 px the title and blurb end at least 10 px before the ENTER pill on each of the first six tiles (limit 0, no overlap).
+- Item 2 PASS: at 1280 px the POPULAR badge sits 164 px above the title on each of the first six tiles (no overlap).
+
+## Queue for set 764 (start item 1 next)
+1. Vision: the lobby filter buttons at 390 px keep a visible gap of at least 8 px between each button and its neighbour (`getBoundingClientRect` in the same row). Record the smallest gap.
+2. Vision: the lobby hero heading (`.hero h1`) at 390 px does not exceed two lines (height over line-height). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 764.
+
+## Set 764 (2026-12-08)
+- Item 1 PASS: at 390 px the smallest gap between two lobby filters in one row is 10 px (limit 8).
+- Item 2 PASS: at 390 px the hero heading is 2 lines (limit 2).
+
+## Queue for set 765 (start item 1 next)
+1. Vision: the lobby's hero card (`.hero-card`) at 1280 px keeps a 16 px or wider gutter from the viewport edge (`getBoundingClientRect` left and right). Record both gutters.
+2. Vision: the lobby tile grid's column count at 1280 px is 3 (the recorded design); the same count at 1536 px is 3 (recorded in `docs/lanes/ui.md`). Record both counts to confirm the recorded design still holds.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 765.
+
+## Set 765 (2026-12-08)
+- Item 1 PASS (re-read): the hero is a two-column grid (`css/app.css` hero rule: 676 px hero card and 310 px claim panel). Measured as one block it runs from 138 px to 1142 px at 1280 px, so the gutter is 138 px on each side (limit 16). My first reading covered only the card and looked off-centre; it is centred.
+- Item 2 PASS: 3 tile columns at both 1280 px and 1536 px, the recorded design.
+
+## Queue for set 766 (start item 1 next)
+1. Vision: the hero's two columns at 1024 px (between the phone and desktop breakpoints) do not overlap (card right edge at most the claim panel's left edge). Record both edges.
+2. Vision: the claim panel's text (`.claim p`, now 1.5 line-height) at 1024 px sits inside its panel (text bottom at most the panel's bottom). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 766.
+
+## Set 766 (2026-12-08)
+- Item 1 PASS: at 1024 px the hero card's right edge is 668 px and the claim panel's left edge is 686 px (18 px gap, no overlap).
+- Item 2 PASS: at 1024 px the claim text's bottom is 234 px, inside the panel whose bottom is 364 px.
+
+## Queue for set 767 (start item 1 next)
+1. Vision: the lobby at 1024 px has the same tile column count as the recorded design (3 columns at 1280 px, measured in set 765). Record the count at 1024 px and whether any single tile sits alone on the last row (the total count is 280 in All games, so a remainder of 1 is expected: record it).
+2. Vision: the lobby's hero at 768 px keeps the claim panel below the card (no side-by-side overlap). Record both bottoms and tops.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 767.

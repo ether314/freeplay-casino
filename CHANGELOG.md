@@ -22,6 +22,7 @@ The note under the lobby's hero title had 1.35 line spacing; it now has 1.5, the
 - At 375 px and below, Dice Climb, Sum to Ten and its boost, and Two Dice Boost keep their Roll on the bet row above the fold, the same way as Dice Duel.
 - At 375 px and below, Repeat Roll's six pick buttons sit two a row, so the pick grid is shorter and Roll stays above the fold; the labels break evenly.
 - At 340 px and below, the bet row of the boost dice and coin-flip games (and the card games that share it) keeps its Roll, Flip or Deal above the fold: the BET label is still read by screen readers but is not shown, and the buttons are a little tighter.
+- At 340 px and below the top bar and the game header are a little tighter, so more game screens keep their action button above the fold (Dice Duel, Horses, Pick Rank boost and Sum to Ten now do).
 
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 
