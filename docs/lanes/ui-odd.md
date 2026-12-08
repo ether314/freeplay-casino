@@ -2187,3 +2187,15 @@ Plateau note: the standing checks are clean on current main. The lane's open ite
 3. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
 
 - Next: item 1 of set 887.
+
+## Set 887 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 390,1280 --ids lobby,progress,arcade` exit 0: clean.
+- Item 2 PASS: `name-check.cjs` exit 0.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches. The summary's header counts read 240 compared and 14 without a header return (set 886: 241 and 13). The routes named as having no return on screen are the same 11 as before (envy, gemhd, girls, gluttony, greed, lust, pride, sloth, slotsboost, vaultboost, wrath), so no game screen changed; the summary counts move with the route sample, as the set 859 and set 877 notes say.
+
+## Queue for set 888 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 390` on current main. Check: exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 888.

@@ -41915,3 +41915,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Measured in portrait: at 320 by 568 the hero is 467 px tall and the first game tile starts at 1538 px; at 390 by 844 the hero is 460 px and the first tile starts at 1532 px. A phone player scrolls past the hero (with its claim and featured game) before the first game row.
 - Decision: no change in this set. The hero is the lobby's landing content, and its height was set by earlier sets (hero typography and the coin). Changing it to bring the tiles up would alter the landing page's design, which the owner should judge. Recorded for owner review in the lane notes (not a person-only blocker: the lane's other items continue).
 - Next Vision items: 2 (the Your-numbers header at 390 by 844) and 3 (the landscape tile art after the filter row). Item 4 stays on the list.
+
+## Set 770 done (2026-12-08): Vision items 2 and 3
+- Item 2 ("Your numbers" at 390 by 844): the dialog is 760 px tall and scrolls inside itself (content 1332 px, visible 756 px); its Close button is 46 px tall and reachable at the end of that scroll. Passes. No change.
+- Item 3 (a whole landscape tile above the fold): at 844 by 390 the first tile now starts at 310 px and is 305 px tall, so a whole tile cannot fit above the fold (it would need to start near 85 px). Recorded limit; the first row's art is visible (80 px at 844 by 390 and 14 px at 667 by 375 are recorded in set 755). No change.
+- Vision list is now only item 4 (the stage gap above the main action at 568 by 320, `picture-gap.cjs`). Next session: write five new items from the lane goal before starting.
