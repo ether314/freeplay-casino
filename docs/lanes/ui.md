@@ -41278,3 +41278,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5 DECIDED, no change: the hero coin on the "Members' salon" card sits across the dotted border by design. It is one of the hero gems (diamond, crown, coin, seven), placed on the card's edge with sizes set per width (js/lobby.js, `heroGems`). Rejected: moving it inside the border, which would change the composition.
 - Cross-lane request (features lane, the "Next:" copy repeating "round"): logged in docs/lanes/cross-lane.md; not edited here.
 - Next: set 719 is queued below with new visible items.
+
+## Seven-hundred-and-nineteenth set (2026-12-08): visible fixes, queued from screenshots at 390 and 1280 px
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue (start item 1 next; each item is something a player can see):
+  1. At 390 by 844, blackjack: the Deal button is taller than the Clear button beside it in the bet row (Deal about 53 px, Clear about 44 px). Check: both are the same height, or the extra height is kept on purpose and the reason is recorded with a screenshot. Route: blackjack.
+  2. At 390 by 844, mines: the unrevealed cells show small triangular shapes before any round starts. Check: read the mines code to see whether these are intended (a cue, art or a leak of mine positions); if they are not intended, remove them; record which. Route: mines.
+  3. At 390 by 844, mines: the Start button sits at the bottom edge of the screen. Check: `node tools/ui/fold-check.cjs` reports the Start button above the fold, or the scroll is recorded. Route: mines.
+  4. At 1280 by 800, the lobby top bar: the "Session ₿0.00" pill and the "Your numbers" button differ in height. Check: both are the same height within 2 px (measured), or the difference is recorded as intended.
+  5. At 390 by 844, the lobby top bar: the sound button has a gold outline while the "⋯" button is plain. Check: the outline is confirmed as the on-state indicator (aria-pressed true) and recorded, or it is made consistent with the "⋯" button.
+- Next: item 1 of set 719 (blackjack Deal and Clear heights).
