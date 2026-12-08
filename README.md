@@ -21,6 +21,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 
 | Game | Rules | Honest long-run return |
 |---|---|---|
+| Tile Flip | Eight face-down tiles hold four symbols, two of each, shuffled when you deal. You flip any three; a pair among them pays by its symbol (star 5×, crown 2×, gem 1.2×, coin 0.76×, stake back included), no pair loses. A pair shows in 24 of the 56 possible picks. Which tiles you tap cannot change the odds | 96.0000% exact (`node tools/simulate-tileflip.mjs`, enumerates all 56 picks and all 2,520 arrangements) |
+| Tile Flip Boost (player-favored) | Tile Flip with the pair pays star 5.5×, crown 2.1×, gem 1.2×, coin 0.72× | 102.0000% exact (`node tools/simulate-tileflip.mjs`, enumerates all 56 picks and all 2,520 arrangements) |
 | Multiplier Duo | Two cards are turned over, a prize card (ten-card strip: five blanks, ×0.4 twice, ×0.8 twice, ×2.4) and a multiplier card (ten-card strip: ×1 eight times, ×2, ×10). The pay is prize times multiplier, stake back included; the best pair pays 24× (1 pair in 100) | 96.0000% exact (`node tools/simulate-multiplierduo.mjs`, enumerates all 100 pairs) |
 | Multiplier Duo Boost (player-favored) | Multiplier Duo with the top prize card ×2.7 instead of ×2.4 (best pair 27×) | 102.0000% exact (`node tools/simulate-multiplierduo.mjs`, enumerates all 100 pairs) |
 | Ring Echo | A ring of 12 segments (values ×0.1, 0, 0.3, 0, 0.6, 0, 0.3, 0, 0.1, 0, 4.36, 0); the pointer lands on each 1 time in 12. A stop pays its segment's value plus half of each neighbour's (the ring wraps), stake back included | 96.0000% exact (`node tools/simulate-ringecho.mjs`, enumerates all 12 stops) |
