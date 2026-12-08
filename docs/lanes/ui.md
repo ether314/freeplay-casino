@@ -46288,3 +46288,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1120. Vision: the mines Start button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
   1121. Vision: the crash Bet button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
 - Start: queue item 1119.
+
+## Set 1138 (1119 to 1121 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1119 (keno Play at least 44 px at 320 × 568): 50 px. Passes.
+- Item 1120 (mines Start at least 44 px at 320 × 568): 48 px. Passes.
+- Item 1121 (crash Bet at least 44 px at 320 × 568): 52 px. Passes.
+- Queue (open; three items):
+  1122. Vision: the blackjack Clear and Deal buttons are at least 44 px tall at 390 × 844. Check: Clear and Deal heights are at least 44 px at 390 × 844 (Deal 53 px measured in set 1063; Clear to be measured).
+  1123. Vision: the dice Clear button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (set 1119 measured Clear at 44 px; re-measure).
+  1124. Vision: the roulette Spin button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1122.
