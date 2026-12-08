@@ -42390,3 +42390,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   72. The selected category filter carries `aria-selected="true"` (or the roving pattern's selected state) and only one filter is selected: check: exactly one selected, matching the `.filter.on` class.
   73. The lobby's search input has an accessible name (label, aria-label or placeholder-as-label): a probe reading the input's name. Check: non-empty name.
 - Start: queue item 69 (tile art inside frames).
+
+## Set 826 (2026-12-08): queue items 69 to 73 settled
+- Item 69 (tile art inside its frame at 1280): 281 frames, 281 art elements, 0 outside. Passes.
+- Item 70 (badge text inside its badge at 320 by 568): 281 badges, 0 overflowing. Passes.
+- Item 71 (broken images on the lobby at 390): 1 image, 0 broken, 0 failed requests. Passes.
+- Item 72 (filter selected state): the filters are role "tab"; exactly one has `.on` and `aria-selected="true"`, before and after a click. Passes.
+- Item 73 (search box accessible name): `aria-label="Search games"`. Passes.
+- Queue (five new, each with its check):
+  74. Every lobby tile link has a non-empty accessible name at 390 (the link's text or aria-label): 281 of 281. Check: count of unnamed tiles is 0.
+  75. The lobby has exactly one h1 and no skipped heading level (h1 then h2): a probe reading the heading levels in order. Check: one h1; no level jumps of more than one.
+  76. The lobby has a `main` landmark containing the tiles, and the filter tablist has an accessible name. Check: `main` present; the tablist's name is non-empty.
+  77. The first Tab on a fresh lobby lands on the skip link, and Enter on it moves focus into the main content. Check: the skip link is focused first; focus lands inside `main` after Enter.
+  78. Tile link names at 320 by 568 are unique enough to tell apart: count tiles whose names are duplicates. Check: 0 duplicate names, or each duplicate recorded with its reason.
+- Start: queue item 74 (tile accessible names).
