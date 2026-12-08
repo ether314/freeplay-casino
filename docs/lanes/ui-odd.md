@@ -1579,3 +1579,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` once items 1 and 2 pass.
 
 - Next: item 1 of set 838.
+
+## Set 838 (2026-12-08)
+- Item 1 PASS (measured, no CSS): at 844 by 390 the slots stage (the machine) is 839 px tall, starting 121 px down; gem3d's is 898 px. The `.game-head` is 26 px. SPIN is at 841 px (slots) and 902 px (gem3d), and the hint sits below both.
+- Decision (kind 2): the landscape SPIN-below rows for `slots` and `gem3d` are an accepted limit, recorded here like the table games' rows. The machine's height follows its width, so no cap brings SPIN into 390 px without shrinking the reels to a sliver. Rejected: (a) sticky HUD dock, tried and reverted (set 837), because the HUD is the last child of `.game`; (b) a fixed-bottom dock, because it would cover the reels for the whole session. Re-open if the owner asks for a fixed dock.
+- Set 838 items 2 and 3 are replaced by the set 839 queue below.
+
+## Queue for set 839 (start item 1 next)
+1. Vision: screenshot the slots screen at 844 by 390 with a prototype fixed-bottom SPIN dock (landscape only, in scratchpad, no commit). Check: the reel frame is at least 50% of the viewport height and readable at 2x. Record the judgement; ship only if it passes, else keep the decision above.
+2. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` (standing audits). Check: both exit 0. Record the counts.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` on the slots and gem3d screens at 390. Check: no gap under 10 px. Record the gaps.
+
+- Next: item 1 of set 839.
