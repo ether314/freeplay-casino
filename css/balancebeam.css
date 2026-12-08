@@ -1,0 +1,19 @@
+/* Balance Beam (games lane): a beam on a post with a pan of chips at each end; the beam tips toward the heavier pan. */
+.balancebeam { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.balancebeam .game-head { width: 100%; }
+.bb-board { position: relative; width: 100%; max-width: 372px; height: 190px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); overflow: hidden; }
+.bb-beam { --tilt: 0deg; position: absolute; left: 12%; right: 12%; top: 50px; height: 10px; border-radius: 5px; background: linear-gradient(180deg, #e8c27a, #8c5b14); transform: rotate(var(--tilt)); transform-origin: 50% 50%; transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.4, 1); }
+.bb-pan { position: absolute; top: 12px; width: 98px; min-height: 70px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 4px; padding: 8px 6px; border-radius: 0 0 18px 18px; background: rgba(255, 255, 255, 0.08); border-bottom: 4px solid #8c5b14; transform: rotate(calc(-1 * var(--tilt))); }
+.bb-pan.left { left: -8px; } .bb-pan.right { right: -8px; }
+.bb-chip { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #d9a53a); color: #1b1230; font-weight: 800; font-size: 14px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+.bb-post { position: absolute; left: 50%; bottom: 0; width: 14px; height: 120px; margin-left: -7px; border-radius: 7px 7px 0 0; background: linear-gradient(180deg, #8c5b14, #4a2f0a); }
+.bb-board.done[data-diff='9'] .bb-beam { box-shadow: 0 0 14px rgba(255, 220, 120, 0.9); }
+@media (prefers-reduced-motion: reduce) { .bb-beam { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .balancebeam { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .balancebeam .game-head { grid-column: 1 / -1; }
+  .balancebeam .bb-board { grid-column: 1; grid-row: 2 / span 3; }
+  .balancebeam .dice-message, .balancebeam .bj-panel, .balancebeam .hint { grid-column: 2; width: 100%; margin: 0; }
+  .balancebeam .hint { display: none; }
+  .balancebeam .bj-panel { gap: 6px; }
+}
