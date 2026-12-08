@@ -5,7 +5,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 
 ## Blocked
 
-- Tried: baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
+- RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
@@ -608,3 +608,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 750.
+
+## Set 750 (2026-12-08)
+- Item 1 PASS: the Slots filter at 1280 px shows 20 tiles in 3 columns, 2 on the last row (no lone tile).
+- Item 2 FAILED, then fixed: the hero's `.claim` paragraph (the 'Today's allowance' note, `css/app.css:168`) had line-height 1.35 at 390 px; it now has 1.5 (WCAG 1.4.12). Shipped in 59e79dda with a changelog entry; `audit.cjs --widths 320,390` on the odd routes is clean, and `ship.cjs --smoke slots,gem3d,dice` passed.
+- Mistake recorded: 59e79dda's commit message carries a `Co-Authored-By: none` line, which is not a valid trailer. The commit is on main and history is not rewritten; later commits leave it out.
+
+## Queue for set 751 (start item 1 next)
+1. Vision: the other hero paragraphs at 390 px (`.hero p`, currently 1.4) are at least 1.5 (WCAG). Measure first; if below, raise to 1.5 in `css/app.css` next to the `.hero p` rule and run `audit.cjs --widths 320,390` on the odd routes.
+2. Vision: the lobby tile blurbs (`.tile-blurb`, line-height 1.4) at 390 px. Same measurement and check as item 1; a change to 1.5 is only shipped if the tile heights stay within the audit.
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 751.
