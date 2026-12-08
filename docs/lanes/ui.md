@@ -46480,3 +46480,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1167. Vision: the roulette bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/roulette has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
   1168. Vision: the dice bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/dice has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1166.
+
+## Set 1154 (1166 to 1168 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1166 (mines bet labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes.
+- Item 1167 (roulette bet labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes.
+- Item 1168 (dice bet labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes. The count comes from `.bj-panel` on dice, which is the dice bet bar.
+- Queue (open; three items):
+  1169. Vision: the sicbo table's own tile labels are not clipped at 390 × 844. Check: every visible element with class `sb-` on #/sicbo has scrollWidth at most its clientWidth at 390 × 844 (to be measured; the selector is to be confirmed).
+  1170. Vision: the lobby tile titles are not clipped at 390 × 844. Check: each visible `#game-tiles` title element has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1171. Vision: the top bar's coin balance is not clipped at 320 × 568. Check: the balance element's scrollWidth is at most its clientWidth at 320 × 568 (to be measured; the selector is to be confirmed).
+- Start: queue item 1169.
