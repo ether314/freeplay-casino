@@ -46,11 +46,11 @@ srv.listen(0, '127.0.0.1', async () => {
         const pic = e.parentElement && e.parentElement.tagName === 'PICTURE' ? [...e.parentElement.querySelectorAll('source')].map((s) => `${s.media} => ${s.srcset}`) : [];
         const own = (n) => (n && n.className && n.className.baseVal === undefined ? String(n.className).trim().split(/\s+/).slice(0, 3).join('.') : '');
         const host = e.closest('.art, .hero, .crest, [class*="art-"]');
-        // the drawn box is the computed width times the scale of the transforms up the tree: a tilted sprite's bounding rectangle is wider than the picture (92 px tilted 10 degrees reads 106.6),
-        // and the browser draws the copy at the layout size (a rotation does not scale), so that is the box (the same rule as tools/playtest/machine-draws.cjs)
-        let sc = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const t = getComputedStyle(n).transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } }
+        // the drawn box: a tilted sprite's bounding rectangle is wider than the picture (92 px tilted 10 degrees reads 106.6), and the browser draws the copy at the layout size (a rotation does
+        // not scale), so a rectangle wider than the computed width times the scales up the tree (transform scale, `scale`, `zoom`) is read at that width (the rule of tools/playtest/machine-draws.cjs)
+        let sc = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n), t = c.transform; if (t && t !== 'none') { const m = new DOMMatrix(t); sc *= Math.hypot(m.a, m.b) || 1; } if (c.scale && c.scale !== 'none') sc *= parseFloat(c.scale) || 1; sc *= parseFloat(c.zoom) || 1; }
         const lw = parseFloat(getComputedStyle(e).width) * sc;
-        out.push({ file: src.split('/').pop().split('?')[0], css: lw > 0 ? lw : rc.width, cls: own(e), host: own(host), sizes: e.getAttribute('sizes') || '', srcset: e.getAttribute('srcset') || '', pic });
+        out.push({ file: src.split('/').pop().split('?')[0], css: lw > 0 && rc.width > lw + 0.5 ? lw : rc.width, cls: own(e), host: own(host), sizes: e.getAttribute('sizes') || '', srcset: e.getAttribute('srcset') || '', pic });
       }
       return out;
     });
