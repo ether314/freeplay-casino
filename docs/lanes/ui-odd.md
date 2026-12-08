@@ -1080,3 +1080,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 793.
+
+## Set 793 (2026-12-08)
+- Item 1 PASS: the search field's border (rgba(218, 178, 98, 0.6), blended to rgb(134, 108, 62)) is 3.71:1 against the field (rgb(22, 19, 23)) and 4.11:1 against the lobby background (limit 3, for a control boundary).
+- Item 2 PASS: the placeholder rgb(217, 207, 191) is 11.96:1 against the field (limit 4.5).
+
+## Queue for set 794 (start item 1 next)
+1. Vision: the search field's focus ring at 390 px is visible when focused by keyboard (outline style and width from `getComputedStyle` after a Tab to the field). Record the outline.
+2. Vision: the search field's font size at 390 px is at least 16 px (so iOS does not zoom the page on focus). Record the size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 794.
