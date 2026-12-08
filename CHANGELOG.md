@@ -1,3 +1,7 @@
+## UI lane: tablet-width game buttons, back links and roulette spots are 44 px (768 px wide)
+
+- At 561 to 900 px wide (a 768 px tablet in portrait) the Lobby link, the game buttons, the Crash cash-out choices, the Marbles picks, the bet plus and minus buttons and the roulette number spots were under the 44 px tap size. They are 44 px in that band; phone widths are unchanged.
+
 ## UI lane: Crash auto cash-out buttons and Marbles picks are 44 px tall on a 667 px wide screen
 
 - The Crash cash-out choices and the Marbles pick buttons were under the 44 px tap size at 561 to 700 px wide. They are 44 px tall (Marbles picks 44 px wide too) in that band. Phone widths are unchanged.
