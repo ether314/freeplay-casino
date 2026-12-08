@@ -4,6 +4,7 @@
 //   2. play: millions of packs from a seeded generator, the return measured against the exact figure. A tier passes when the
 //      measured return is within 4.5 standard errors of the exact one (a seeded run is repeatable, so this never flakes).
 // Usage: node tools/simulate-packrip.mjs [packsPerTier]      default 4,000,000 per tier; exits 1 on any failure.
+import { chanceTotalAtLeast } from '../js/games/packrip-math.js';
 import { TIERS, RARITIES, SLOTS, WEIGHT_TOTAL, TARGET_RETURN, weightsOk, returnMillionths, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from '../js/games/packrip-math.js';
 
 const N = Number(process.argv[2]) || 4_000_000;
@@ -43,6 +44,18 @@ for (const tier of TIERS) {
     for (const r of has) seen[r]++;
   }
   const mean = sum / N;
+  // the Paytable's "at least the stake" and "at least 5 times" chances, exact against played
+  const back = { stake: 0, five: 0 };
+  {
+    const r2 = rng(0x51ed270b ^ tier.stake);
+    for (let i = 0; i < N; i++) { const x = packTotal(drawPack(tier, r2)); if (x >= 100) back.stake++; if (x >= 500) back.five++; }
+  }
+  for (const [k, at] of [['stake', 100], ['five', 500]]) {
+    const exactP = chanceTotalAtLeast(tier, at), seenP = back[k] / N, seP = Math.sqrt(exactP * (1 - exactP) / N);
+    const okP = Math.abs(seenP - exactP) <= 4.5 * seP + 1e-12;
+    if (!okP) fail++;
+    console.log(`  chance of at least ${at / 100}x the stake: exact ${(exactP * 100).toFixed(3)}%  played ${(seenP * 100).toFixed(3)}%  ${okP ? 'ok' : 'FAIL'}`);
+  }
   const se = Math.sqrt((sumSq / N - mean * mean) / N);
   const z = (mean - exact) / se;
   const roundedMean = paid / (N * tier.stake);

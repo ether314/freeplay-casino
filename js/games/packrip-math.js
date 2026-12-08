@@ -105,3 +105,21 @@ export function chanceAtLeastOne(tier, rarity) {
 
 /** One in N packs, as a rounded whole number, for the Paytable. */
 export const oneIn = (p) => (p > 0 ? Math.round(1 / p) : Infinity);
+
+/** The exact distribution of a pack's total (in hundredths of the stake) for a tier: a Map from total to probability, from convolving the five slots. */
+export function totalDistribution(tier) {
+  let dist = new Map([[0, 1]]);
+  for (const w of tier.slots) {
+    const next = new Map();
+    for (const [sum, p] of dist) w.forEach((wt, i) => { if (wt) next.set(sum + RARITIES[i].x, (next.get(sum + RARITIES[i].x) || 0) + (p * wt) / WEIGHT_TOTAL); });
+    dist = next;
+  }
+  return dist;
+}
+
+/** The exact chance (0..1) that a pack's total is at least `hundredths` of the stake (100 is the stake back). */
+export function chanceTotalAtLeast(tier, hundredths) {
+  let p = 0;
+  for (const [sum, pr] of totalDistribution(tier)) if (sum >= hundredths) p += pr;
+  return p;
+}

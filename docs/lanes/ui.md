@@ -42892,3 +42892,48 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   242. Lobby first tile focus with keyboard at 390 scrolls the tile into view without hiding it behind the sticky bar. Check: focused tile top at least the bar bottom (117 px at 390) after `focus()` with scrollIntoView.
   243. The Jump button's label at 390 stays one line when the page is zoomed to 200% (a 640 CSS px viewport). Check: one rendered line at 640 wide.
 - Start: queue item 239 (hero paragraph widows at 1920).
+
+## Set 862 (queue items 239 to 243)
+
+- Item 239 (hero widows at 1920): 1144 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 240 (hovered tile stays in its cell at 1920): right edge 1121, next tile left 1141, gap 20 px. Passes.
+- Item 241 (typed search text contrast at 390): text #fffaf2 on the dark card (white 6% over the card), about 16:1 by hand. Passes.
+- Item 242 (focused tile clears the sticky bar at 390): tile top 346 px, bar bottom 117 px. Passes.
+- Item 243 (Jump label one line at 640): the Jump button is hidden at 640 px (phone-only, max-width 560), so no label is shown and no wrap can happen. Passes vacuously; the 200% check is recorded as not applicable to the desktop layout.
+- Queue (five new; item 244 is the first):
+  244. Search clear on Escape at 320 with the value empty: Escape does nothing and focus stays in the search. Check: value stays empty, focus on `game-search`.
+  245. Tile hover shadow at 390 does not overlap the filter row above (the first row of tiles starts below the filters with at least 16 px). Check: first tile top minus the filters' bottom is at least 16 px at 390.
+  246. Lobby at 1280: the section title and the filters share one row (no wrap). Check: the section title's top equals the first filter's top within 2 px.
+  247. The lobby filter row scrolls nothing sideways at 320 (`.filters` scrollWidth equals clientWidth). Check: no sideways scroll on `.filters` at 320.
+  248. Lobby tile count label matches the filter count when a filter is selected: the search-count text and the selected filter agree (Table games = 115). Check: the count text after clicking Table games reads 115.
+- Start: queue item 244 (search Escape at 320).
+
+## Set 863 (queue items 244 to 248)
+
+- Item 244 (Escape on an empty search keeps focus in the search): fails as written. Focus goes to the body. The behaviour is intended (UI-V9c-3 in js/lobby.js: "in an empty field it leaves the field so the lobby keys work again"). Decision: keep it; the criterion is withdrawn. Recorded.
+- Item 245 (tile top at least 16 px below the filters at 390): 70 px. Passes.
+- Item 246 (title and filters on one row at 1280): fails as written. The title sits 54 px above the filter row (title top 749, filters 803): the section head wraps the filters below the title by design (set 774 and 809 head). Decision: the one-row check is withdrawn; the stacked head stays.
+- Item 247 (no sideways scroll on `.filters` at 320): scrollWidth 288 equals clientWidth 288. Passes.
+- Item 248 (count matches the filter): Table games selected shows 115 tiles. Passes (the `#search-count` element is empty without a typed query; the tile count is the check).
+- Queue (five new; item 249 is the first):
+  249. Lobby section head at 1280: the title and the first filter keep a gap of at least 12 px vertically when stacked. Check: measured gap between the title's bottom and the filter row's top at 1280, at least 12 px.
+  250. Tile grid at 768: tiles keep two columns with equal widths within 1 px. Check: measured first four widths at 768.
+  251. Search input placeholder changes with the count (the placeholder reads "Search 281 games"). Check: placeholder text at 390 contains "281".
+  252. The filter selected state is announced: the selected filter has `aria-selected="true"` and exactly one tab is `tabindex="0"`. Check: DOM read after clicking Slots.
+  253. The lobby's hero card and claim panel share a left edge at 390 (within 1 px). Check: measured left edges at 390.
+- Start: queue item 249 (section head gap at 1280).
+
+## Set 864 (queue items 249 to 253)
+
+- Item 249 (title to filter gap at 1280, at least 12 px): 16 px. Passes.
+- Item 250 (tiles two equal columns at 768): 2 columns, four widths all 351 px. Passes.
+- Item 251 (placeholder carries the count at 390): "Search 281 games". Passes.
+- Item 252 (selected filter announced, one tab stop): after Slots, `aria-selected="true"` on "Slots · 20" only, one tab stop. Passes.
+- Item 253 (hero card and claim share a left edge at 390): 16 and 16. Passes.
+- Queue (five new; item 254 is the first):
+  254. Lobby tiles at 1024: two-column and three-column breakpoints do not leave a lone last tile (the rule at 860 px). Check: `.tiles > .tile:last-child` grid column and count at 1024 and 900, recorded.
+  255. Lobby filters at 1024: the pills keep 44 px tap height on tablet-landscape (the 810 rule). Check: all five pills at least 44 px tall at 1024 by 768.
+  256. Lobby search at 1024 by 768: 44 px or more tall. Check: measured search height.
+  257. Jump button hidden above 560 px (phone-only), so the desktop lobby has no stray button: check `display: none` at 768 and 1280. Check: computed display is none at both widths.
+  258. Lobby keyboard mode at 768 (`audit.cjs keyboard --ids lobby --widths 768`): KEYBOARD clean. Check: exit 0.
+- Start: queue item 254 (tile breakpoints at 1024 and 900).
