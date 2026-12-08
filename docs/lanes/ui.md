@@ -43132,3 +43132,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   320. Lobby visual at 768 (the two-column hero and the tile row). Check: screenshot read.
   321. Lobby visual at 320 for the filter row (the one wrapping pill). Check: screenshot read, the wrapped pill still reads as one control.
 - Start: queue item 315 (lobby visual at 1280).
+
+## Set 878 (queue items 315 and 316, visual checks; count drift noted)
+
+- Item 315 (lobby at 1280, visual): the hero, the progress card and the filter row read cleanly; no visible defect. Passes.
+- Item 316 (first tile row at 390, visual): POPULAR and 3D badges, titles and ENTER buttons are clear; no clipping. Passes.
+- Count drift (noted, not a defect): the lobby now reads All games 282 and Table games 116 (set 849 had 281 and 115). The games lane added a game. Earlier probes compared against live counts, so they still hold; the hard-coded 281 and 115 in the notes are stale and should read "current count" from now on.
+- Queue (five; item 319 is the first):
+  319. Lobby visual at 1920 (hero and first row): screenshot read, no visible defect.
+  320. Lobby visual at 768 (two-column hero and tile row): screenshot read.
+  321. Lobby visual at 320 for the filter row (the wrapped "Player-favored" pill reads as one control): screenshot read.
+  322. Count-agnostic check: the search placeholder count equals the All games count at 390 (both current). Check: placeholder number equals the filter label number.
+  323. Count-agnostic check: the filtered tile count equals the Table games label number at 1280. Check: after clicking Table games, tile count equals its label number.
+- Start: queue item 319 (lobby visual at 1920).
