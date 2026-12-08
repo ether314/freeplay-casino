@@ -11469,4 +11469,12 @@ Queue 596 (2026-12-08; open; written when queue 595 closed):
 
 3 RESULT (2026-12-08, CORRECTED): the first regeneration did not drop the NEAR count. It stayed at 22, and the spin-gem-128 line still reads 41.1 dB. The cause is in the tool, not the copy: `copies-list.py` takes the lowest reading across every report it is given, so the 41.1 reading from before the change still counts. The copy itself now reads 65.5 and 47.9 dB (item 1). Fix: the table is a record of the reports named in its commit, so after a copy changes, regenerate it from the reports of the current copy files only (the old report is left out for that copy); the script's docstring now says so.
 
-Start: queue 596 item 2.
+2 DEFERRED (2026-12-08, reason recorded): `spin-sheen-boost-48.webp` has no PNG master in `assets/machine` (its reference in `machine-draws.cjs` is `spin-sheen-boost.webp`, itself a lossy copy), so `alt-copy-test.py` (which needs a PNG master) cannot test it. The blur question stays open until a master is named. Its reading as drawn is 41.3 dB at 47 by 95 px (queue 595 item 2), so it is NEAR, not UNDER. Recorded, not fixed.
+3 DONE (2026-12-08, with item 1): the copy table is regenerated after each change from the reports of the current copy files only (see the corrected item 3 above).
+
+Queue 597 (2026-12-08; open; written when queue 596 closed):
+1. `spin-gem-boost-904.webp` (41.9 dB NEAR, slotsboost 390 by 844 at 4x, 1202 by 264 px box): test with `alt-copy-test.py spin-gem-boost-904.webp spin-gem-boost-960.png slotsboost 390x844@4 --size <its own size>` (get the size with PIL first). Check: the table; adopt a candidate only if it reads at least 42 dB and is no more than 2 KB bigger.
+2. `stage-gem.webp` (41.3 dB NEAR, slots 1920 by 1080 at 1x, cover, 1380 by 862 px box; its reference is a pooled `stage-gem.png`): test with `alt-copy-test.py` if a PNG master is found, else record the reason as in item 2 above. Check: a result line here either way.
+3. Vision: `alt-copy-test.py` prints the copy's current size next to each candidate, so the 2 KB rule is checked by the script, not by hand. Check: the output shows a `vs current` column.
+
+Start: queue 597 item 1.
