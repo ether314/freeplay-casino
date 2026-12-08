@@ -41581,3 +41581,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Cloning other companies' card-pack or watch-box sites: DECLINED. They are real-money products, and the Magic and Pokémon names and art are someone else's trademarks. No clone is built.
 - Play-money opener: the README's left-out list is buying tokens, redeeming, fake winner tickers, jackpot counters and streak bonuses. An original opener with no brand names, where the player opens a box or pack for a play-money prize, fits that list, so it is kept. Logged as a games-lane Vision item in `docs/lanes/cross-lane.md` (the ui lane does not write the games lane's notes). Rejected: dropping it, since it does not break the list.
 - The check-in asked for set 724. Set 724 was already run and shipped (the fold fix at 390 px, the commit `ed1448e1`), and sets 725 to 734 followed. Nothing is re-run.
+
+## Set 735 queue (2026-12-08): tablet widths, 768 to 1024 px, which the phone sets did not cover
+1. At 1024 by 768 (landscape tablet), the lobby's top bar: the balance pill, the session readout, the sound button and "Your numbers" share one row without wrapping. Check: the topbar height is measured (one row, about 60 px); if it wraps to two rows, decide and record whether the readout hides at that width (as it does at 560 px). Route: the lobby.
+2. At 1024 by 768, a game header (dice): the "← Lobby" link's text centre and the title's centre line up within 3 px. Check: the centres are measured; if not, align them in the game-head rule. Route: dice.
+3. At 768 by 1024 (portrait tablet), keno: the board fits the column (no sideways scroll) and the bottom dock does not cover the last grid row at the scroll end. Check: `audit.cjs --ids keno` at 768 (`--widths 768` if the tool accepts it) is clean; the dock check is measured. Route: keno.
+4. At 768 by 1024, the lobby's tile grid: the number of columns is stated and no tile is narrower than 180 px. Check: measured; if a tile is narrower, adjust the grid's minimum column width. Route: the lobby.
+5. At 1024 by 768, Blackjack: the table and the bet dock both fit above the fold. Check: `fold-check` is run at 1024 by 768 (add `--width 1024 --height 768`) on blackjack; 0 folds, or the route is recorded with the cause. Route: blackjack.
+- Next: set 735 item 1 (the 1024 px topbar).
