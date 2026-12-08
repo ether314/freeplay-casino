@@ -41225,3 +41225,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the slots bet value between the `.step` buttons is measured (check: its text and font size are recorded, which confirms or rejects the set 714 inference). Route: slots.
   3. At 390 by 844 with a 100 percent root, the roulette table's chip count is measured from `.chip` elements (check: the count is recorded). Route: roulette.
 - Next: item 1 of set 715 (tile title width at 320).
+
+
+## Seven-hundred-and-fifteenth set (2026-12-08): closes set 715; queues set 716 (the lobby tile's ENTER pill height at 320, the slots bet amount's width at 390, the roulette chip size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 715 results (no css or js change this set): item 1 MEASURED: the first tile title is 240 px wide in a 288 px tile at 320 by 568. Item 2 CONFIRMED the set 714 inference: between the two slots `.step` buttons sits `.bet-amount` ("₿5.00", 24 px). Item 3 MEASURED: the roulette screen has 4 `.chip` elements at 390 by 844. Probe: the scratchpad file set715.cjs.
+- Queue for set 716, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's ENTER pill `.tile-play` height is measured (check: its height is recorded and compared with 44 px).
+  2. At 390 by 844 with a 100 percent root, the slots `.bet-amount` width is measured (check: its width is recorded and compared with the space between the two step buttons). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the roulette `.chip` size is measured (check: its width and height are recorded and compared with 44 px). Route: roulette.
+- Next: item 1 of set 716 (ENTER pill height at 320).
