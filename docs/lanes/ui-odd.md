@@ -860,3 +860,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 773.
+
+## Set 773 (2026-12-08)
+- Item 1 PASS: none of the first six lobby tiles has a `title` attribute, so the title is not repeated.
+- Item 2 DECIDED, no change: the badges (POPULAR, CLASSIC, BOOSTED, and so on) are not `aria-hidden`, so each name begins with the badge. The badge is information (it says why a tile is featured), so it stays in the name. Recorded as a decision.
+
+## Queue for set 774 (start item 1 next)
+1. Vision: each lobby tile's `.tile-blurb` is not repeated in the name twice (the name contains the blurb text once). Read the first six tile names and count repeated phrases; record the count.
+2. Vision: the lobby's `main` landmark exists once (`document.querySelectorAll('main').length === 1`). Record the count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 774.
