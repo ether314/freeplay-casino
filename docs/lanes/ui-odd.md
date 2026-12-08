@@ -1256,3 +1256,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 809.
+
+## Set 809 (2026-12-08)
+- Item 1 PASS: the search field has `aria-label="Search games"`, so its name does not rely on the placeholder.
+- Item 2 PASS: the placeholder's count (280) equals the All games count ("All games · 280").
+
+## Queue for set 810 (start item 1 next)
+1. Vision: the lobby's `.tile-title` text at 1280 px is at least 15 px (the tile names are the lobby's main labels). Record the smallest size.
+2. Vision: the lobby's `.filter` labels at 1280 px are at least 12 px. Record the size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 810.
