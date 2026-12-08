@@ -64,7 +64,7 @@ export function mount(root, ctx) {
   let dead = false;
   const recent = []; // this visit's own pack totals, newest first
   let pending = null; // { tier, stake, cards, idx, settled }
-  const visit = { packs: 0, staked: 0, returned: 0 }; // this visit only, in memory, never saved
+  const visit = { packs: 0, staked: 0, returned: 0, byTier: {} }; // this visit only, in memory, never saved
   const offSpace = onSpace(() => primary());
   const timers = new Set();
   const wait = (ms) => new Promise((ok) => { const t = setTimeout(() => { timers.delete(t); ok(); }, reducedMotion() ? Math.min(ms, 40) : store.turboOn() ? Math.round(ms / 2) : ms); timers.add(t); });
@@ -323,7 +323,7 @@ export function mount(root, ctx) {
     store.finishRound();
     if (dead) return;
     if (total > readBest()) { try { localStorage.setItem(BEST_KEY, String(total)); } catch { /* blocked storage: not remembered */ } }
-    visit.packs += 1; visit.staked += stake; visit.returned += ret;
+    visit.packs += 1; visit.byTier[pending.tier.id] = (visit.byTier[pending.tier.id] || 0) + 1; visit.staked += stake; visit.returned += ret;
     recent.unshift(total);
     recent.length = Math.min(recent.length, 5);
     totalEl.textContent = `Pack total ×${total.toFixed(2)}` + (recent.length > 1 ? ` · your last packs: ${recent.slice(1).map((x) => '×' + x.toFixed(2)).join(', ')}` : '');
@@ -369,6 +369,7 @@ export function mount(root, ctx) {
       const chase = [3, 4, 5].map((i) => `${RARITIES[i].name} ${oneInText(chanceAtLeastOne(t, i))}`).join(' · ');
       return h('div', { class: 'pr-odds' },
         h('h3', { text: `${t.name} · ${stakeText(t)}` }),
+        h('p', { class: 'muted small pr-opened', text: `Opened this visit: ${visit.byTier[t.id] || 0}.` }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Slots 1-3' }), h('th', { text: 'Slot 4' }), h('th', { text: 'Slot 5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: `Chance a pack holds at least one: ${chase}.` }),
         h('div', { class: 'pr-spread', role: 'table', 'aria-label': `${t.name} spread of pack totals` }, bandChances(t).map((p, i) => h('div', { class: 'pr-band', role: 'row' }, h('span', { class: 'pr-bl', role: 'cell', text: BANDS[i].label }), h('span', { class: 'pr-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(p * 100, p > 0 ? 1 : 0).toFixed(1)}%` })), h('span', { class: 'pr-bp', role: 'cell', text: (p * 100).toFixed(p < 0.001 ? 3 : 1) + '%' })))),

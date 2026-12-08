@@ -579,3 +579,4 @@ in the lobby and its simulator matches the README.
 - 2026-12-08 (item 67): Binder "Missing only" toggle, combines with the rarity filter; playtest checks the count against the found total.
 - 2026-12-08 (item 68): Binder "Most pulled first" sort toggle (CSS order, ties by number); playtest checks the first card. Vision (new): a per-tier pack counter in the Paytable (own packs opened this visit by tier, `packrip.js`, playtest); a card viewer line naming how many you hold (`packrip.js`, playtest).
 - 2026-12-08 (item 69): card viewer names how many copies you hold (`heldText`); playtest opens a revealed card.
+- 2026-12-08 (item 70): Paytable shows packs opened this visit per tier (memory only); playtest and `return-text --paytable` (0 mismatches) pass.
