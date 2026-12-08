@@ -124,6 +124,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(await page.locator('.pr-bind:not([hidden])').count() === 9, 'the Binder filter shows only the nine epic cards');
     await page.getByRole('button', { name: 'All', exact: true }).click();
     check(await page.locator('.pr-bind:not([hidden])').count() === 81, 'All shows all 81');
+    await page.getByRole('button', { name: 'Missing only' }).click();
+    const missShown = await page.locator('.pr-bind:not([hidden])').count();
+    const haveShown = await page.locator('.pr-bind.have:not([hidden])').count();
+    check(haveShown === 0 && missShown === 81 - Number((/(\d+) of 81/.exec(bt) || [])[1]), 'Missing only hides every found card: ' + missShown + ' shown');
+    await page.getByRole('button', { name: 'Missing only' }).click();
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 
