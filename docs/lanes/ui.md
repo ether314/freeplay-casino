@@ -41012,3 +41012,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision uuuuuuuuuuu (new): at 1280 by 800 with a 100 percent root, the lobby shows at least 3 tiles on its first row (check: the count is 3 or more).
   3. Vision vvvvvvvvvvv (new): at 390 by 844 with a 100 percent root, the slots Paytable body paragraph's line height is at least 1.4 times its font size (check: the ratio is 1.4 or more).
 - Next: item 1 of set 694 (search field tap height at 390).
+
+
+## Six-hundred-and-ninety-fourth set (2026-12-08): closes set 694; queues set 695 (the tile title size at 390, the filter pill height at 1280, the search count line when the field is empty)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 694 results (no css or js change this set): item 1 PASS: the lobby search field is 46 px tall at 390 by 844 with a 100 percent root (Vision ttttttttttt). Item 2 PASS: at 1280 by 800 the first row of the lobby holds 3 tiles (Vision uuuuuuuuuuu). Item 3 PASS: the slots Paytable body paragraph is 16 px with a 24 px line height, a ratio of 1.5 (Vision vvvvvvvvvvv). Probes: the scratchpad files set694.cjs and set694b.cjs.
+- Queue for set 695, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first lobby tile's title font size is at least 16 px (check: the computed size is 16 or more).
+  2. At 1280 by 800 with a 100 percent root, the lobby filter pills are at least 36 px tall (check: the measured height is 36 or more).
+  3. At 390 by 844 with a 100 percent root, the lobby count line `#search-count` is hidden while the search field is empty (check: its display is none or it has the hidden attribute).
+- Next: item 1 of set 695 (tile title size at 390).
