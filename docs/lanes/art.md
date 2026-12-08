@@ -12662,3 +12662,6 @@ Start: queue 701 item 1.
 Start: queue 702 item 1 (read only).
 
 1 RESULT (2026-12-08, REJECTED; queue 702 item 1 carried from queue 701 item 3): a `278w` candidate in the diamond reel `srcset` (`js/games/slots.js`, the diamond branch only; the lobby keeps `diamond-288.webp`) was measured with `machine-draws.cjs`. Readings with the candidate, against the baseline with the 288 file: 1920 by 1080 at 1.9x: 72.0 (was 41.5); 1600 by 900 at 1.9x: 47.8 (was 48.4); 1440 by 900 at 2x: 46.2 (was 47.0); 1920 by 1080 at 1.86x (drawn 272 px, the browser picks the 278 file): 40.8 UNDER (was 42.0). The 1.86x regression fails the rule, so the change is reverted, the 278 file is deleted, and the 288 file stays. Decision: the slots diamond at 1.9x keeps its NEAR reading of 41.5 on record; a fix needs a 272 copy measured at 1.86x first. Not started, since the 272 cut would need the same two-view check.
+
+2 RESULT (2026-12-08, DONE; from the queue 700 report `reports/q700-diamond288-slots.txt`, same view, no new run): slots 1920 by 1080 at 1.9x: amethyst-288 42.8 dB, topaz-288 43.5, emerald-288 43.0, ruby-288 44.0 (all drawn at 278 px). All four at or above 42.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` reports "AUDIT: clean" and exits 0.
