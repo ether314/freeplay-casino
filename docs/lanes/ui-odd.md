@@ -2571,3 +2571,39 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
 
 - Next: item 1 of set 918.
+
+## Set 918 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 299 dialogs, 0 focus misses (count grew from 297 with new dialogs on main); `name-check.cjs` exit 0.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --viewports 667x375 --ids lobby,dice`: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+
+## Queue for set 919 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 919.
+
+## Set 919 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3470 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 299 dialogs, 617 paragraphs, 0 one-word last lines.
+
+## Queue for set 920 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0, at most two title sizes per width.
+2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 920.
+
+## Set 920 (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0 (two sizes per width; routes without a visible title are the set 859 limit).
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 255 tiles state a return, 0 mismatches; 11 screens without a return on screen are the set 842 limit.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 285 routes.
+
+## Queue for set 921 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` after the next merge (about four minutes, foreground). Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard.txt` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 921.

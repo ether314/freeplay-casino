@@ -1,3 +1,7 @@
+## UI lane: the lobby search box is 44 px tall on a phone held sideways
+
+The search box was 38 px tall when the phone is held sideways. It is now 44 px, the same touch height as the rest of the lobby's controls. The layout and the tile positions do not change.
+
 ## UI lane: the lobby's category filters are 44 px tall on a tablet (561 to 900 px wide)
 
 The filter pills (All games, Table games and the rest) were 36 px tall at 768 wide. They are now 44 px, the same touch height the phone and the wider tablet bands already use. The rows still sit as they did, three rows in all, and the games start about 24 px lower.
