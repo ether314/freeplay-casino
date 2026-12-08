@@ -1,0 +1,26 @@
+== slots at 650x700 at 1.85x: 32 machine pictures drawn, 31 copies
+== slotsboost at 650x700 at 1.85x: 32 machine pictures drawn, 31 copies
+   stage-gem.webp at 2557x1598 px (slots 650x700@1.85, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 2551x1594 px (slots 650x700@1.85, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-404.webp at 364x91 px (slots 650x700@1.85, contain, ref logo-gem-rush.png): 45.3 dB
+   reel-glass.webp at 966x580 px (slots 650x700@1.85, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-1024.webp at 966x966 px (slots 650x700@1.85, cover, tiled, ref reel-velvet-1024.png): 43.1 dB
+   lightbar.webp at 966x17 px (slots 650x700@1.85, 100% 100%, ref lightbar.png): 51.4 dB
+   glow-ring-288.webp at 488x123 px (slots 650x700@1.85, 100% 100%, ref glow-ring.png): 53.0 dB
+   coin-stack-3-64.webp at 55x55 px (slots 650x700@1.85, contain, ref coin-stack-3.webp): 49.4 dB
+   spin-gem-bar-1290.webp at 995x122 px (slots 650x700@1.85, 100% 100%, ref spin-gem.png): 50.0 dB
+   spin-sheen-bar-540.webp at 418x195 px (slots 650x700@1.85, 100% 100%, blur 3.7 px, ref spin-sheen.png): 64.5 dB
+   ruby-224.webp at 193x193 px (slots 650x700@1.85, img, ref ruby.png): 46.5 dB [sel: img < div.strip]
+   amethyst-224.webp at 193x193 px (slots 650x700@1.85, img, ref amethyst.png): 44.6 dB [sel: img < div.strip]
+   topaz-224.webp at 193x193 px (slots 650x700@1.85, img, ref topaz.png): 45.6 dB [sel: img < div.strip]
+   seven-gem-288.webp at 193x193 px (slots 650x700@1.85, img, ref seven-gem.webp): 45.9 dB [sel: img < div.strip]
+   diamond-222.webp at 193x193 px (slots 650x700@1.85, img, ref diamond.png): 44.0 dB [sel: img < div.strip]
+   bars-224.webp at 193x193 px (slots 650x700@1.85, img, ref bars.png): 49.5 dB [sel: img < div.strip]
+   star-288.webp at 193x193 px (slots 650x700@1.85, img, ref star.png): 54.5 dB [sel: img < div.strip]
+   logo-gem-rush-boost-404.webp at 364x91 px (slotsboost 650x700@1.85, contain, ref logo-gem-rush-boost.png): 44.5 dB
+   spin-gem-boost-bar-1290.webp at 995x122 px (slotsboost 650x700@1.85, 100% 100%, ref spin-gem-boost.png): 50.4 dB
+   spin-sheen-boost-bar-540.webp at 418x195 px (slotsboost 650x700@1.85, 100% 100%, blur 3.7 px, ref spin-sheen-boost.webp): 64.3 dB
+   crown-224.webp at 193x193 px (slotsboost 650x700@1.85, img, ref crown.png): 44.6 dB [sel: img < div.strip]
+   emerald-224.webp at 193x193 px (slotsboost 650x700@1.85, img, ref emerald.png): 45.7 dB [sel: img < div.strip]
+RESULT: every measured machine copy at its drawn box at or above 39 dB (22 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.3 over 22 readings
