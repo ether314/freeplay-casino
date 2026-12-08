@@ -41055,3 +41055,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the lobby hero eyebrow is measured as visible or hidden (check: the display value is recorded).
   3. At 1280 by 800 with a 100 percent root, the lobby Jump button is measured as displayed or not (check: display is none, since the button is for phone widths, as set 690 recorded).
 - Next: item 1 of set 698 (section heading size at 390).
+
+
+## Six-hundred-and-ninety-eighth set (2026-12-08): closes set 698; queues set 699 (the Paytable's heading against the section heading at 390, the lobby tile count in the search count at 1280, the hero picture's display at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 698 results (no css or js change this set): item 1 MEASURED, no bar set in advance: the lobby section heading is 26 px and the tile title 17 px at 390 by 844 with a 100 percent root (Vision: none). Item 2 MEASURED: the hero eyebrow is `inline-block` and visible at 320 by 568 with a 120 percent... no: a 100 percent root (the set text said 100 percent; measured at the default root). Item 3 PASS: the Jump button (`.jump-floor`) has display none at 1280 by 800, as the desktop rule intends. Probe: the scratchpad file set698.cjs.
+- Queue for set 699, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the Paytable's heading size is measured and recorded beside the section heading (check: both sizes are recorded).
+  2. At 1280 by 800 with a 100 percent root, the search count line is measured after typing `dice` (check: the text and visibility are recorded).
+  3. At 320 by 568 with a 100 percent root, the hero picture `.hero-3d` is measured (check: its height and whether it is displayed are recorded).
+- Next: item 1 of set 699 (Paytable heading size at 390).
