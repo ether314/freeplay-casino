@@ -24,6 +24,7 @@ The note under the lobby's hero title had 1.35 line spacing; it now has 1.5, the
 - At 340 px and below, the bet row of the boost dice and coin-flip games (and the card games that share it) keeps its Roll, Flip or Deal above the fold: the BET label is still read by screen readers but is not shown, and the buttons are a little tighter.
 - At 340 px and below the top bar and the game header are a little tighter, so more game screens keep their action button above the fold (Dice Duel, Horses, Pick Rank boost and Sum to Ten now do).
 - At 340 px and below, the Horse Race track and Repeat Roll's pick grid are a little tighter, so Horse Race boost and Repeat Roll boost keep their action button above the fold.
+- At 340 px and below, Sum to Ten's and Dice Climb's pick buttons sit two a row, and Pick Three's number buttons are a little shorter (still above the tap size), so those screens keep their action button above the fold.
 
 ## Art lane: the lobby's centre gems are sharper at in-between screen densities
 
