@@ -1466,3 +1466,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 /* UI-L563-1: at a large text size the tile's ENTER button stays inside its tile (it overflowed the phone width by 5 px at a 120 percent root) */
 .tile-info { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; }
 .tile-play { max-width: 100%; }
+/* UI-set-733-2: the search field is 46 px at 390 px and the filter pills beside it are 44 px; the field goes to 44 px, the same row height, which keeps the tap bar. */
+@media (min-width: 361px) and (max-width: 560px) { body .game-search { height: 44px; min-height: 44px; } }

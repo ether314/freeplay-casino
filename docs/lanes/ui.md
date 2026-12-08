@@ -41546,3 +41546,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. At 390 by 844, the POPULAR tile's illustration (a crown in a gold frame, a diamond and a fan): the frame's centre is measured against the tile's centre. Check: within 4 px, or the illustration is recentred; the art itself is the art lane's, so only the placement changes. Route: the lobby.
 5. The set 730 and 731 limits: no change.
 - Next: set 733 item 1 (the filter pills' widths).
+
+## Set 733 results (2026-12-08): items 1 and 2 closed; items 3 and 4 still to measure
+- Item 1 PASS, no change: at 390 by 844 each row's two pills are equal (164 px each, 10 px apart): "Slots · 20" and "Table games · 115", and "Player-favored · 127" and "Free play · 18". "All games · 280" is one full-width row (338 px). Measured with `pills733`.
+- Item 2 DONE (`css/app.css`, UI-set-733-2, at 361 to 560 px): the search field was 46 px beside 44 px pills. It is 44 px now (`body .game-search`, a top-level rule at the end of the file; a first try nested inside a max-width block did not apply and was moved). The lobby audit is clean and the tap bar check on the lobby is clean.
+- Items 3 and 4: still to measure (hub button label balance and equal heights; the POPULAR illustration's centre). Next: set 733 item 3.
