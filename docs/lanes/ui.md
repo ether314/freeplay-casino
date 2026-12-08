@@ -42243,3 +42243,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   22. Lobby game tiles at 768 by 1024: each tile's PLAY and title inside the tile frame (bounding boxes), 0 spill.
   23. Lobby tile tab order at 1280: the Tab order goes left to right, top to bottom through the tiles (the keyboard pass reports reach, not order): a short probe reading the focused tile's href in sequence for the first twelve tiles.
 - Start: queue item 19 (lobby taps at 1440 by 900).
+
+## Set 815 (2026-12-08): queue item 19 done (desktop lobby filter pills)
+- Measured: `tap-size --width 1440 --height 900 --ids lobby`: 5 small targets, all `button.filter` at 36 px tall.
+- Change: `css/app.css` appended rule `@media (min-width: 1101px) { body .filter { min-height: 44px } }` (the 561 to 1100 bands were already covered by sets 797 and 810). After: 0 small targets of 49; `audit --ids lobby --widths 1440,1280` clean; the five filters remain on one row at 1440. Changelog entry added.
+- Next: queue item 20 (filter hover at desktop).
