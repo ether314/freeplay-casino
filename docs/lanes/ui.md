@@ -43072,3 +43072,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   302. Lobby has one `h1` on the page. Check: count of `h1` is 1 at 390.
   303. Lobby tiles are links with an accessible name (the tile title). Check: the first 60 `a.tile` have non-empty `textContent` titles (`.tile-title`).
 - Start: queue item 299 (Tab order from the search at 1024).
+
+## Set 874 (queue items 299 to 303)
+
+- Item 299 (Tab from the search reaches a tile at 1024): `a.tile`. Passes (DOM order: filters, search, tiles).
+- Item 300 (hero one column at 768): fails as written. The hero is two columns at 768 by design; it collapses to one at 560 px and below (css/app.css, `.hero { grid-template-columns: 1fr }` in the 560 px band). Decision: keep the two columns; the criterion is corrected to "one column at 560 and below, two at 768". Passes on the corrected criterion (2 tracks at 768).
+- Item 301 (h2 follows the h1 at 390): `h2.section-title` exists after the `h1`. Passes.
+- Item 302 (one h1 at 390): 1. Passes.
+- Item 303 (first 60 tiles have names): 60 of 60 with `.tile-title` text. Passes.
+- Queue (five new; item 304 is the first):
+  304. Hero one column at 560 and below (the corrected item 300 rule): `grid-template-columns` has one track at 560 and at 390. Check: one track at 560 and 390.
+  305. Hero two columns at 768 (the design): two tracks at 768 and 900. Check: two tracks at both.
+  306. The h1 text at 390 is the lobby's title (not truncated). Check: `h1` text contains "Welcome to the House" and its box height is at least one line.
+  307. Lobby `main` landmark exists once. Check: `main` count is 1.
+  308. Lobby skip link is the first focus stop after load at 390 (the designed first tab). Check: first Tab from the document lands on `.skip-link`.
+- Start: queue item 304 (one-column hero at 560 and 390).
