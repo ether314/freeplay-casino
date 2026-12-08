@@ -43557,3 +43557,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   457. Vision: the lobby's name-check (`tools/ui/name-check.cjs`) exits 0 after the last ships. Check: exit 0.
   458. Vision: the lobby's title-check (`tools/ui/title-check.cjs`) exits 0 after the last ships. Check: exit 0.
 - Start: queue item 454 (focus return on Your numbers).
+
+## Set 907 (queue items 454 to 458)
+
+- Item 454 (`tools/ui/focus-return.cjs`): 303 dialogs closed with Escape, 0 with focus lost. Exit 0. Passes.
+- Item 455 (Jump at 320 brings the first tile below the bar): tile top 420, bar bottom 105. Passes.
+- Item 456 (filter and search stay in sync at 390): Slots 20 and 20 tiles after clearing the search. Passes.
+- Item 457 (`tools/ui/name-check.cjs`): exit 0. Passes.
+- Item 458 (`tools/ui/title-check.cjs`): exit 0. Passes.
+- Queue (five new; item 459 is the first):
+  459. Vision: the lobby's `tools/ui/return-text.cjs --lobby` exits 0 after the last ships (the "N% return" tile copy matches its note). Check: exit 0.
+  460. Vision: the lobby's `tools/ui/small-text.cjs --below 11 --width 320 --ids lobby` reports 0 after the last ships. Check: 0.
+  461. Vision: the lobby's `tools/ui/dialog-widows.cjs` exits 0 after the last ships. Check: exit 0.
+  462. Vision: the lobby's `tools/ui/focus-return.cjs` at 320 exits 0 (the phone width). Check: exit 0.
+  463. Vision: the lobby's `tools/ui/landscape-check.cjs --ids lobby` exits 0 after the last ships (the 844 by 390 and 667 by 375 landscape bands). Check: exit 0.
+- Start: queue item 459 (return text on the lobby).
