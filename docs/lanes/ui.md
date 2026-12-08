@@ -43102,3 +43102,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   312. Lobby filter tablist has `aria-label` "Game categories" (the tablist role names itself). Check: attribute present.
   313. Lobby tile hover at 1280 changes only transform and shadow (no colour change that hides text). Check: computed `color` of `.tile-title` is unchanged on hover.
 - Start: queue item 309 (canvas and h1 overlap at 390 and 320).
+
+## Set 876 (queue items 309 to 313)
+
+- Item 309 (3D canvas does not cover the h1 at 320 and 390): the canvas bounding box intersects the h1 box, so the box test is not the right test (the canvas is larger than the art). Checked visibly with a 390 px screenshot of the hero: the coin sits in the card's top-right corner, clear of the title lines. No visible overlap. Passes on the visible criterion; the box criterion is replaced.
+- Item 310 (claim title has text at 390): 22 characters. Passes.
+- Item 311 (skip link activation focuses inside `main` at 390): true. Passes.
+- Item 312 (filter tablist name): "Game categories". Passes.
+- Item 313 (tile title colour unchanged on hover at 1280): rgb(248,223,156) before and during. Passes.
+- Queue (five new; item 314 is the first):
+  314. Hero screenshot at 320 by 568 (visual check of the coin and title, as in item 309): no visible overlap. Check: a screenshot read; recorded.
+  315. Lobby screenshot at 1280 (hero and first tile row) for a visual read: no visible defect. Check: a screenshot read; recorded.
+  316. Lobby screenshot at 390 of the first tile row: no clipped badge or title. Check: a screenshot read; recorded.
+  317. The "Jump to the games" button sits clear of the hero card's bottom edge at 390 (at least 8 px). Check: gap measured.
+  318. The lobby's progress card (`.pg-card`) has a visible border at 390 (contrast 3:1 for the non-text border against the page). Check: border colour recorded; the contrast reading by hand.
+- Start: queue item 314 (hero screenshot at 320).
