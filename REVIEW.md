@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Dial Spread and Dial Spread Boost (`#/dialspread`, `#/dialspreadboost`, games lane, 2026-12-08): each dial rolls random digits and settles, then the 0 to 9 scale highlights the span from the lowest to the highest digit; checked headless only (the span is right, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
+
 - [ ] Bracket and Bracket Boost (`#/bracket`, `#/bracketboost`, games lane, 2026-12-08): the eight seeds drop into their slots one by one and the bar where seeds 1 and 2 meet lights up; checked headless only (slots 1 to 8 once each, the lit bar is the meeting round, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
 
 - [ ] Balance Beam and Balance Beam Boost (`#/balancebeam`, `#/balancebeamboost`, games lane, 2026-12-08): the six chips drop onto the pans one by one and the beam swings toward the heavier side; checked headless only (three chips a side, the tilt matches the heavier pan, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `stop`, `click`, `cashout`, `tier`).
