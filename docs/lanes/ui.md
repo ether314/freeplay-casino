@@ -40711,3 +40711,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision iiiiiiii (new): at 1280 by 800 with a 100 percent root, the Paytable's dialog scroll (`.modal.wide` scrollHeight minus clientHeight) is recorded (check: a number is written here).
   3. Vision jjjjjjjj (new): at 1280 by 800 with a 100 percent root, the lobby tiles' heights are equal for the first six (check: the spread of the six heights is 2 px or less).
 - Next: item 1 of set 664 (second row holds only "Your numbers" at 390).
+
+
+## Six-hundred-and-sixty-fourth set (2026-12-08): closes set 664; queues set 665 (the topbar's second row holds only "Your numbers" at 320, the Paytable's scroll at 390 with a 120 percent root, the lobby tile heights at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 664 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root the first top-bar row is at y 10 and "Your numbers" at y 62, a 52 px gap, with 0 other items in its band (Vision hhhhhhhh). Item 2 MEASURED: at 1280 by 800 with a 100 percent root the slots Paytable's `.modal.wide` content is 837 px in a 716 px box, so it scrolls by 121 px (Vision iiiiiiii). Item 3 PASS: the first six lobby tiles at 1280 by 800 are each 322 px tall (spread 0) (Vision jjjjjjjj). Probe: the scratchpad file set664.cjs.
+- Queue for set 665, three items, each measured with the result recorded (start item 1 next):
+  1. Vision kkkkkkkk (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link's width is at least the `.hero` width minus 40 px (check: the width is in that band).
+  2. Vision llllllll (new): at 390 by 844 with a 120 percent root, the Paytable on dice has no Close control, and the check is recorded as not applicable: the route has no Paytable (check: the count of Paytable buttons on dice is 0, so the route is listed as having none).
+  3. Vision mmmmmmmm (new): at 1280 by 800 with a 100 percent root, the lobby's `.hero` and `.claim` are side by side (check: the `.claim` left is at or beyond the `.hero-text` right).
+- Next: item 1 of set 665 (featured link width at 390).
