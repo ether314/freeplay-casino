@@ -40972,3 +40972,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision iiiiiiiiiii (new): at 320 by 568 with a 120 percent root, every lobby `.filter` label's font size is at least 14 px (check: the smallest computed size is 14 or more).
   3. Vision jjjjjjjjjjj (new): at 320 by 568 with a 120 percent root, the "Your numbers" dialog is at most 320 px wide (check: its width is at most 320).
 - Next: item 1 of set 690 (Paytable body text size at 390).
+
+
+## Six-hundred-and-ninetieth set (2026-12-08): closes set 690; queues set 691 (the lobby's filter label size against the project's small-text bar at 320, the Paytable's heading size at 390, the lobby's tile title size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 690 results (no css or js change this set): item 1 PASS: the slots Paytable's three paragraphs are 14 px or more at 390 by 844 with a 100 percent root (Vision hhhhhhhhhhh). Item 2 MEASURED, the 14 px bar withdrawn: the `.filter` labels are 12 px at 320 by 568 with a 120 percent root. The 12 px is a deliberate phone rule (`css/app.css` lines 692 and 694, the widths from 361 px and up and up to 360 px, to fit the five labels in one line each). The project's own small-text bar is 11 px (`tools/ui/small-text.cjs --below 11`), and 12 px clears it, so the label size stays; the 14 px figure in this item was my guess and is withdrawn (Vision iiiiiiiiiii, decision recorded: keep 12 px). Item 3 PASS: the "Your numbers" dialog is 288 px wide at 320 by 568 with a 120 percent root, within 320 px (Vision jjjjjjjjjjj). Probe: the scratchpad file set690.cjs.
+- Queue for set 691, three items, each measured with the result recorded (start item 1 next):
+  1. Vision kkkkkkkkkkk (new): at 390 by 844 with a 100 percent root, the slots Paytable's `h2` font size is at least 18 px (check: the computed font size is 18 or more).
+  2. Vision lllllllllll (new): at 390 by 844 with a 100 percent root, the lobby's tile titles' smallest computed font size is at least 11 px, the project's bar (check: the minimum is 11 or more).
+  3. Vision mmmmmmmmmmm (new): at 390 by 844 with a 100 percent root, the lobby's tile blurb's smallest computed font size is at least 11 px (check: the minimum is 11 or more).
+- Next: item 1 of set 691 (Paytable heading size at 390).
