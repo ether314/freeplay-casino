@@ -871,3 +871,36 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 774.
+
+## Set 774 (2026-12-08)
+- Item 1 PASS: none of the first six tile names repeats its blurb (0 repeats).
+- Item 2 PASS: the lobby has one `main` landmark.
+
+## Queue for set 775 (start item 1 next)
+1. Vision: a game screen (`#/slots`) has one `main` landmark and a `h1` naming the game. Record both counts.
+2. Vision: the game screen's primary action (`.btn-spin`) has an accessible name that says SPIN (not an icon only). Record its name.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 775.
+
+## Set 775 (2026-12-08)
+- Item 1 PASS: slots has one `main` landmark and the `h1` "Gem Rush".
+- Item 2 PASS: the Spin button's text is "SPIN" with no icon-only label.
+
+## Queue for set 776 (start item 1 next)
+1. Vision: the Back link on a game screen (`.game-head a.back`) has an accessible name of at least 3 characters at 390 px. Record its name.
+2. Vision: the game screen's Paytable trigger has a name that says Paytable. Record its name.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 776.
+
+## Set 776 (2026-12-08)
+- Item 1 PASS: the game's Back link reads "← Lobby" (7 characters, no aria-label).
+- Item 2 PASS: the Paytable trigger reads "Paytable".
+
+## Queue for set 777 (start item 1 next)
+1. Vision: the `.btn-spin` disabled state at 390 px (while a spin runs) keeps its label readable: its text colour against its background reaches 4.5:1 (use the gradient stops, as in set 758). Record the ratio; spin state only if reachable without playing money (the state may not be reachable headlessly: record that instead).
+2. Vision: the game screen's `.hint` line count at 390 px is at most 3 lines on slots. Record it.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 777.
