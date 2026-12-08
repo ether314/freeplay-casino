@@ -12018,7 +12018,16 @@ Queue 646 (2026-12-08; written when queue 645 closed):
 2. Vision: the next THIN copy (the fifth name in the summary's THIN line) gets its second in-band reading, using the css/scene.css band rule for it (name the rule line in these notes first). Check: its row shows two readings and the gate exits 0.
 3. Vision: the plaque reading (tools/playtest/plaque-draws.sh) records its last run's date in the Gem Rush plaque section. Check: the section names the date of the last run.
 
-Start: queue 646 item 2 (item 1 is a small notes-and-table change; do it once item 2 is in the table).
+Done (2026-12-08, queue 646):
+2. Done. The fifth THIN name, spin-gem-boost-304-q100.webp (NEAR THE BAR, 41.2 dB at 780x600@1.5), has a second reading at 1920x1080@1.5 = 41.2 dB (207x111 px; report q646-spin304.txt, listed, dated). Both readings are 41.2: NEAR confirmed at two views, not a single-view artefact. The row now reads '2 readings' and NEAR THE BAR; it is no longer THIN. The copy is unchanged. The gate exits 0; 178 copies from 24 reports.
+1. Not done in this queue: the summary-line change (item 1) waits for the next table regeneration, which this queue made (the summary still says the count from the regeneration). Carried to queue 647.
+
+Queue 647 (2026-12-08; written when queue 646 closed):
+1. Vision: an alt-copy-test run for spin-gem-boost-304-q100 at 1920x1080@1.5 with --quality lossless (the copy is NEAR at 41.2 on both views): the verdict goes in these notes. Check: the alt-copy-test prints ADOPT or NO with the broken rule, and the verdict is recorded.
+2. Vision: the THIN count line in the summary carries its date (carried from queue 646 item 1). Check: the summary's THIN line has the count and the date of the table.
+3. Vision: the next THIN name after spin-gem-boost-304-q100 (the sixth entry of the THIN line) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+
+Start: queue 647 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
