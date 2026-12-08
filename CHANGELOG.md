@@ -58,6 +58,10 @@
 
 - Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
 
+## UI lane: the keno bet dock is as wide as the board on a short desktop window
+
+On a desktop window about 1024 to 1280 px wide and up to 860 px tall, the keno board is 412 px wide and the bet dock under it was 380 px, so the board ran past the dock's edges. The dock is now the board's width, and the board and dock centre on the same line.
+
 ## UI lane: the bet chips and steppers are 44 px tall on a phone held sideways
 
 On a phone held sideways, the bet chips were 40 px tall and the bet steppers (− and +) 34 px, both below the 44 px tap size. They are 44 px now, so the bet dock grows by a few pixels.
