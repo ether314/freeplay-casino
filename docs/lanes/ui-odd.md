@@ -3118,4 +3118,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 971.
+## Set 971 result (2026-12-08)
+- Item 1: `audit.cjs all` exit 1 once: keyboard, `diceclimbboost@1280`, "Tab never reaches a Play money" (the footer link). Not reproduced: the same route alone is clean; a second full `audit.cjs keyboard` run is clean (290 screens). A direct probe at 1280 by 900 reaches the footer link on Tab press 19 of a 20-stop cycle. Decision: a timing flake in the audit's Tab loop under six parallel workers, not a defect. No code change. If it repeats in two full runs, park it as a check-loop bug with this evidence.
+- Item 2 PASS: `name-check.cjs` exit 0.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes.
+
+## Queue for set 972 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all10.txt` again (foreground, about eight minutes). Check: exit 0; if the keyboard finding recurs, record it under Blocked as above.
+2. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 972.
