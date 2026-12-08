@@ -1688,3 +1688,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/picture-gap.cjs --min 10` (the standing measurement, about one minute). Check: exit 0 again after main's latest changes.
 
 - Next: item 1 of set 847.
+
+## Set 847 (2026-12-08)
+- Item 1 PASS: `audit.cjs --widths 1280 --ids slots,gem3d,dice,progress` exit 0: clean.
+- Item 2 PASS (judgement, no change): the slots Paytable at 1280 by 800 (scratch screenshot set847-slots-paytable-1280.png in the scratchpad). The Ruby row looked dimmed at 600 ms; it is the row entrance animation (`gr-row-in`, scene.css:2243 to 2247). At 1.5 s all eight rows are at opacity 1. Decision: no change.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures of 283 routes (101 in set 835's run; the count moves with the routes that have a picture), 0 closer than 10 px.
+
+## Queue for set 848 (start item 1 next)
+1. Vision: scratch screenshot of the slots main screen at 1280 by 800 (scratchpad, read it). Check: one judgement in the notes with the path, and one concrete change or a recorded decision.
+2. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0, mismatches 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,dice` (foreground, timeout 580 s). Check: exit 0.
+
+- Next: item 1 of set 848.
