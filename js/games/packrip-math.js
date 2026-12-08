@@ -123,3 +123,13 @@ export function chanceTotalAtLeast(tier, hundredths) {
   for (const [sum, pr] of totalDistribution(tier)) if (sum >= hundredths) p += pr;
   return p;
 }
+
+/** The median pack total in hundredths of the stake: the smallest total T with at least half of all packs at T or below. */
+export function medianTotal(tier) {
+  let acc = 0;
+  for (const [sum, pr] of [...totalDistribution(tier)].sort((a, b) => a[0] - b[0])) {
+    acc += pr;
+    if (acc >= 0.5) return sum;
+  }
+  return 0;
+}

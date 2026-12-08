@@ -96,7 +96,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.getByRole('button', { name: 'Paytable' }).click();
     await page.waitForSelector('[role="dialog"]');
     const pt = await page.locator('[role="dialog"]').innerText();
-    check((pt.match(/Chance a pack pays back at least its stake: \d+\.\d%/g) || []).length === 3, 'the Paytable states, per tier, the chance a pack pays back its stake');
+    check((pt.match(/Chance a pack pays back at least its stake: \d+\.\d%/g) || []).length === 3 && (pt.match(/The middle pack pays ×\d+\.\d\d/g) || []).length === 3, 'the Paytable states, per tier, the chance a pack pays back its stake and the middle pack');
     check(/Long-run return is 102%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 102% return and the rarities');
     // honest odds: every percentage in the Paytable equals the weight the game draws from
     const { TIERS } = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/packrip-math.js')).href);
