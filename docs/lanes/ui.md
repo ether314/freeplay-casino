@@ -45221,10 +45221,23 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - weekly figure: not visible. five-hour figure: not visible
 - Item 871 (first lobby tile's title on screen at 568 × 320) withdrawn as a fix: the first tile starts at 323 px in a 320 px-tall window. The lobby's stack above the tiles (top bar 58, hero 96, filter row 44, search 44, plus headings and gaps) is about 320 px by itself. Closing the 83 px gap would remove the hero or the search, which are controls and the lobby's main art. A known limit at 568 × 320 (the shortest landscape size the lane measures); 667 × 375 and 844 × 390 pass.
 - Item 872 (Roll on screen at 568 × 320 on #/dice) fails: Roll spans 414 to 460 px in a 320 px window. Known limit, same cause as the game screens' short-phone limits recorded in sets 1031 and 1033 (the game's controls sit below the first screen in a 320 px-tall window). Not fixed here: the board and the die are the game's own layout (the games lane's files in part), and no change keeps the 44 px tap rule.
-- Item 873 (Your numbers at least 44 px tall at 568 × 320) withdrawn: the top bar's buttons are 36 px between 561 and 1100 px wide by a recorded decision (set 1039 in the earlier numbering, the tablet top bar at 36 to 40 px, WCAG AA is 24 px). I tried 44 px on `.numbers-btn`; the more specific `.topbar .icon-btn` rule wins, so it was a no-op. Reverted. Keeping the decision.
+- Item 873 (Your numbers at least 44 px tall at 568 × 320) withdrawn: the top bar's buttons are 36 px between 561 and 1100 px wide by a recorded decision (the recorded decision in this file's tablet top bar notes, 36 to 40 px buttons, with WCAG AA at 24 px). I tried 44 px on `.numbers-btn`; the more specific `.topbar .icon-btn` rule wins, so it was a no-op. Reverted. Keeping the decision.
 - Known limits added: 568 × 320 (lobby first tile at 323 px; dice Roll at 460 px). Both are in a 320 px-tall window and are recorded here so the next reader does not chase them.
 - Queue (open; three items, all guards that pass now):
   874. Vision: the lobby at 667 × 375 keeps the first tile's top above 340 px. Check: `a.tile` top at 667 × 375 is under 340 (measured 323).
   875. Vision: the lobby at 844 × 390 keeps the first tile's top above 340 px. Check: `a.tile` top at 844 × 390 is under 340 (measured 314).
   876. Vision: the progress card's two links keep 44 px tall at 844 × 390. Check: each `.pg-open` is at least 44 px tall at 844 × 390 (measured 70 at 390 × 844; to be measured at 844 × 390).
 - Start: queue item 874.
+
+## Set 1048 (874 to 876 measured; all pass; the queue is guards)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 874 (first tile under 340 at 667 × 375): 323. Passes.
+- Item 875 (first tile under 340 at 844 × 390): 314. Passes.
+- Item 876 (progress-card links at least 44 px at 844 × 390): shortest 46 px. Passes.
+- Correction to set 1047: the tablet top bar decision cited there is the lane's own note on the 36 px topbar buttons (this file, the tablet section), not a numbered set. The sentence is fixed.
+- Queue (open; three items):
+  877. Vision: the lobby at 844 × 390 has no sideways scroll. Check: document scroll width minus viewport is 0 at 844 × 390 (a guard).
+  878. Vision: the games heading on the lobby is on screen by 667 × 375 or below its filter row. Check: `.section-title` (hidden at this size) is not used as a visible control; the filter row's top is under 240 px at 667 × 375 (measured 200 now; a guard that the hidden heading does not come back).
+  879. Vision: the game screens at 568 × 320 keep their Back control reachable (the top bar's Lobby link). Check: the lobby link is on screen at 568 × 320 on #/dice (to be measured).
+- Start: queue item 877.
