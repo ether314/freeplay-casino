@@ -47095,3 +47095,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1313. Vision: the dice win-zone SVG track is in view with the bet bar pinned at 390 × 844. Check: the `.dice-felt svg` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
   1314. Vision: the blackjack felt stays in view with the bet bar pinned at 390 × 844. Check: the `.felt` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
 - Start: queue item 1312.
+
+## Set 1205 (1312 to 1314 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1312 (last lobby tile title inside the viewport at the page bottom at 320 × 568): title box 296 to 319 px, inside 0 to 568. Passes.
+- Item 1313 (dice win-zone track in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1314 (blackjack felt in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Queue (open; three items):
+  1315. Vision: the crash graph is in view after scrolling 400 px at 390 × 844. Check: `.crash-view` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1316. Vision: the mines grid is in view after scrolling 400 px at 390 × 844. Check: the first mines cell box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1317. Vision: the keno board is in view after scrolling 400 px at 390 × 844. Check: the `.kn-cell` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1315.
