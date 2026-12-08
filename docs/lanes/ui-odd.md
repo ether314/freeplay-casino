@@ -1179,3 +1179,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 802.
+
+## Set 802 (2026-12-08)
+- Item 1 PASS: at 390 px the `.pg-card` has no horizontal overflow (scroll width 356 equals client width 356).
+- Item 2 PASS: at 1280 px the `.pg-card` has gutters of 138 px on both sides (limit 16).
+
+## Queue for set 803 (start item 1 next)
+1. Vision: the `.pg-card` heading (`h2` or `h3` inside it) and the lobby's `h1` are in order (no skipped level between them on the lobby). Record the heading tag order for the lobby.
+2. Vision: the `.pg-card` section has an accessible name (its heading text), so it is announced as a region. Record the heading text.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 803.
