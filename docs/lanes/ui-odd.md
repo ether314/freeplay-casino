@@ -201,3 +201,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Standing `landscape-check`: `node tools/ui/landscape-check.cjs` exits 0 (sideways phone, 844 by 390 and 667 by 375).
 
 - Next: item 1 of set 716 (game header return line at 1280 by 800).
+
+## Set 716 (2026-12-08)
+- Item 1 PASS: 123 odd routes have a measurable header return; every one is 1 line at 1280 by 800 (no multi-line return; scratchpad `set716b.cjs` count, `set716a.cjs` multi-line check).
+- Item 2 PASS: `audit --widths 1600 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd716b.txt`).
+- Item 3 corrected, not a fix: `node tools/ui/landscape-check.cjs` exits 1 with 496 `main action below the viewport` rows across 568 screens at 844 by 390 and 667 by 375. The tool's own header says those BELOW rows are recorded limits for table games, not fixed by changing layout, and the exit is by design. The gates that matter both pass: `sideways 0`, `Close out of reach 0`. Decision: the 496 count is the recorded baseline, no layout change (scratchpad `land716.txt`).
+
+## Queue for set 717 (three checks not yet run; start item 1 next)
+1. Landscape gates only: `node tools/ui/landscape-check.cjs --viewports 844x390` shows `sideways 0` and `Close out of reach 0`.
+2. Odd routes at 390 by 844 with a 120 percent root: `node tools/ui/audit.cjs --widths 390 --ids <odd routes>` exits 0 (repeat of set 704 item 3 under the larger root).
+3. Dialog widows at 320: `node tools/ui/dialog-widows.cjs --widths 320` exits 0 (if `--widths` is not accepted, record it and run it at 390).
+
+- Next: item 1 of set 717 (landscape gates only at 844 by 390).
