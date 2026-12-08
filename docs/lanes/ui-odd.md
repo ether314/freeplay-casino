@@ -519,3 +519,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs` after writing the notes (notes-only, no smoke).
 
 - Next: item 1 of set 742.
+
+## Set 742 (2026-12-08)
+- Item 1 PASS: at 1280 px each of the six lobby blurbs sits inside its tile, with 19 px from the blurb's bottom to the tile's bottom edge (limit 8).
+- Item 2 PASS: at 320 px the hero ends at 592 px and the first tile starts at 1536 px, so there is no overlap.
+- Note: these are measurements. The product did not change in sets 735 to 742 except for the baccarat notes; the next set is the first that may need a code change.
+
+## Queue for set 743 (start item 1 next)
+1. Lobby tile grid at 768 px: the gap between tile columns is the same as the gap between rows (`.tiles` `gap`, measured as the distance between the first two tiles in each direction). Record both.
+2. Ship any change with `node tools/lane/ship.cjs --smoke slots,gem3d,dice`; a notes-only pass ships without `--smoke`.
+
+- Next: item 1 of set 743.
