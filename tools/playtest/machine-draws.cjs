@@ -24,7 +24,10 @@ const ROUTES = (process.env.ROUTES ?? 'lobby,slots,slotsboost,gem3d').split(',')
 // phones held sideways (844 by 390 at 3x, 915 by 412 at 2.625x, 667 by 375 at 2x), tablets (768 by 1024, 820 by 1180, 1024 by 1366 and 800 by 1280 at 2x), and laptops and desktops (1920 by 1080 at 1x and 2x, 1366 by 768 at 1x,
 // 1536 by 864 at 1.25x, 1280 by 720 at 1.5x, 1440 by 900 and 1512 by 982 at 2x, 2560 by 1440 at 1.5x)
 const DEVICES = '375x667@2,390x844@3,430x932@3,360x800@3,412x915@2.625,412x915@3.5,844x390@3,915x412@2.625,667x375@2,768x1024@2,820x1180@2,1024x1366@2,800x1280@2,1920x1080@1,1366x768@1,1536x864@1.25,1280x720@1.5,1440x900@2,1512x982@2,2560x1440@1.5,1920x1080@2';
-const VIEWS = (process.env.VIEWS === 'devices' ? DEVICES : (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2')).split(',');
+// queue 588 item 2 (art lane): VIEWS=phones4x is the three common phones at density 4 (the 4x copies, where the sub-41 logo and the portrait
+// backdrop were found), so the next game-screen sweep is one command.
+const PHONES4X = '360x800@4,390x844@4,430x932@4';
+const VIEWS = (process.env.VIEWS === 'devices' ? DEVICES : process.env.VIEWS === 'phones4x' ? PHONES4X : (process.env.VIEWS ?? '1280x800@1,1280x800@2,390x844@2,768x1024@2')).split(',');
 // queue 584 item 3 (art lane): REPORT=<file> also writes every line printed here to that file, and a final MIN_DB line with the lowest reading,
 // so a device sweep leaves one file behind; stdout is unchanged.
 const REPORT = process.env.REPORT ?? '';

@@ -11386,4 +11386,12 @@ Queue 588 (2026-12-08; open; written when queue 587 closed):
 2. Vision: a `VIEWS=phones4x` preset for `tools/playtest/machine-draws.cjs` (the three common 4x phone sizes), so the next game-screen sweep is one command. Check: the preset runs and its report has the same readings as the explicit list.
 3. Vision: extend `tools/assets/lossless-audit.py` to flag a lossless copy whose box is 2x or more its size (a copy drawn much smaller than it is kept for nothing). Check: the script prints the flagged copies and exits 0.
 
-Start: queue 588 item 1.
+1 RESULT (2026-12-08, DONE, DECIDED, no change): the portrait backdrop at 390 by 844 at 4x (the box 1914 by 2945 px): the current 83 KB lossy copy reads 41.4 dB. Candidates: the 780 master at q98, 42.8 dB at 187 KB; a 1024 copy at q95, 43.1 dB at 190 KB. Nothing under 60 KB reaches 42 dB, so the decision stands: keep the current file (queue 583 item 2).
+2 RESULT (2026-12-08, DONE, PASS): `VIEWS=phones4x` (360 by 800, 390 by 844 and 430 by 932 at density 4) added to `tools/playtest/machine-draws.cjs`. Its first run on the lobby found `crest-gem-288.webp` at 39.4 dB (309 px box, 360 by 800 at 4x). Candidates at that box: the 384 master lossless 99.0 dB at 28.9 KB; the 384 master at q98 43.3 dB at 16.9 KB. Adopted the q98 384 copy (the file is 11.3 KB before, 16.9 KB now; the name keeps its 288). After the change: `VIEWS=phones4x ROUTES=lobby` MIN_DB is in the report (no reading under 41 is listed). `tools/assets/crest-gem-288-320.py` has the note.
+
+Queue 589 (2026-12-08; open; written when queue 588 closed):
+1. The game screens at phones4x (`VIEWS=phones4x ROUTES=slots,slotsboost,gem3d REPORT=...`): the last sweep covered two of the three phones (390 and 430). Run all three; list every reading under 41 with its reason or fix. Check: the report's MIN_DB and the list here.
+2. Vision: a `tools/assets/crest-copies-check.py` that reruns the crest's 4x candidate test (384 master at lossless, q98 and q95 against the drawn box) for every crest copy under 41 dB in a REPORT file, and prints the smallest passing candidate. Check: it runs on the crest 288 and 320 copies and prints the 43.3 and 42.9 dB candidates recorded above.
+3. Vision: write the lane's rule for alpha copies (lossy with alpha measured 34.8 to 35.7 dB on the logo and the tile, so every lossy alpha copy is measured before it is adopted) into `docs/lanes/art.md` as a decision, with the readings.
+
+Start: queue 589 item 1.
