@@ -686,3 +686,13 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` with a CHANGELOG entry.
 
 - Next: item 1 of set 757.
+
+## Set 757 (2026-12-08)
+- Item 1 DECIDED, no change: `css/app.css:688-689` makes the `.filters` a 2-column grid at phone widths and gives the first filter ("All games") the full row on purpose (`grid-column: 1 / -1`). So the lone first row is the designed master filter, not a widow. The set 756 finding is closed as designed.
+
+## Queue for set 758 (start item 1 next)
+1. Vision: the lobby filter buttons' selected state (`.filter.on`) at 390 px has a contrast ratio of at least 4.5:1 between its text (`#2b1700`) and its background (`var(--brass)`). Compute with the WCAG formula from `getComputedStyle`; record the ratio.
+2. Vision: the unselected filter's text (`var(--text)` on the translucent background) at 390 px reaches 4.5:1 against the lobby background. Record the ratio. Change only if below 4.5, in `css/app.css` near line 181.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 758.
