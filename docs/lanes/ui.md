@@ -44889,3 +44889,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   812. Vision: #/gem3d has no uncaught page errors at load. Check: a page-error listener records zero `pageerror` events over a 2-second load of #/gem3d at 390.
   813. Vision: #/gem3d's SPIN has no looping animation under reduced motion. Check: with `prefers-reduced-motion: reduce` emulated, SPIN's computed animation-name is `none` (or its duration is 0s).
 - Start: queue item 811.
+
+## Set 1022 (items 811 to 813 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 811 (SPIN label at least 16 px at 390): 28 px. Passes.
+- Item 812 (no uncaught page errors on a 2-second load of #/gem3d at 390): 0 `pageerror` events. Passes.
+- Item 813 (SPIN has no looping animation under reduced motion): with `prefers-reduced-motion: reduce`, animation-name is `none`, duration 1e-05 s, one iteration. Passes.
+- Queue (open; three items):
+  814. Vision: the lobby (#/) has no uncaught page errors at 320 px. Check: a page-error listener records zero `pageerror` events over a 2-second load of the lobby at 320 px.
+  815. Vision: the gem3d title stays on one line at 320 px. Check: the h1 on #/gem3d at 320 px has a height no greater than 1.3 × its font size.
+  816. Vision: the lobby's first tile name is at least 16 px at 390 (the first tile is the first in the list). Check: computed font size of the first `a.tile .tile-title` at 390, after scrolling to it, is at least 16 px. Note: this is a lobby check, not a game check (tile titles were 17 px in set 991).
+- Start: queue item 814.
