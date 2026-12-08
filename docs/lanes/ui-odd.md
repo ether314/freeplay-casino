@@ -2795,4 +2795,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 939.
+## Set 939 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 281 screens, contrast 566, keyboard 282, arcade HUD 9, clean.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+
+## Queue for set 940 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 940.
