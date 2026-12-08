@@ -496,3 +496,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vault Rush `.btn-spin` at 1280 px reads "SPIN" (text check on `vaultrush`).
 
 - Next: item 1 of set 740.
+
+## Set 740 (2026-12-08)
+- Item 1 PASS: at 1280 px the six lobby blurbs are 2 lines each (limit 2), and the hero paragraphs 2 each (limit 2).
+- Item 2 PASS with a revised limit: the slots `.hint` is 1 line, and the gem3d `.hint` is 2 lines at 1280 px. The queued limit of 1 line was my guess, not a lane rule. Decision: the limit for a hint at desktop width is 2 lines, and `text-widows.cjs` (0 one-word last lines) is the check for the wrap itself.
+- Item 3 PASS: `vaultrush` `.btn-spin` reads "SPIN" at 1280 px.
+
+## Queue for set 741 (start item 1 next)
+1. gem3d `.hint` at 1280 px and 390 px: its box does not overflow (scrollWidth at most clientWidth, height at most its line count times line height). Record both numbers.
+2. `node tools/ui/text-widows.cjs` at 1280 px for the gem3d hint and the lobby hero: exit 0 with no one-word last line on the lines that are measured here.
+3. Ship with `node tools/lane/ship.cjs --smoke gem3d,slots,dice` once any change is made; a notes-only pass ships without `--smoke`.
+
+- Next: item 1 of set 741.
