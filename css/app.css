@@ -221,7 +221,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 }
 
 @media (max-width: 359px) { .tile-title { font-size: 0.9375rem; } }
-.tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 0.875rem; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
+.tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 0.875rem; line-height: 1.5; min-height: 2.8em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
 
