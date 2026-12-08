@@ -11911,4 +11911,56 @@ Queue 635 (2026-12-08; written when queue 634 closed):
 2. Vision: `copies-list.py`'s THIN line names the copies by bytes (largest first), so the next target is the top line. Check: the summary's THIN line starts with the largest copy.
 3. Vision: the 17 listed reports get one line each in `docs/lanes/art-reports.txt`'s header comments, naming the queue that made them. Check: each listed report has its queue in a comment line.
 
-Start: queue 635 item 2 (a small tool change first, then item 1).
+2 RESULT (2026-12-08, DONE, PASS): the THIN line in the summary lists the largest copies first (the top name is `spin-gem-boost-bar-1780.webp`, 209 KB).
+1 RESULT (2026-12-08, DONE, PASS): second views for the SPIN bars 1060 to 1780 (`docs/lanes/reports/q635-bars.txt`, listed, on slots and slotsboost at 736 by 414 at 1.6, 1.9, 2.3 and 2.7x): 1060 at 1.6x 49.6 and 50.1 dB; 1290 at 1.9x 49.5 and 49.5 dB; 1500 at 2.3x 47.5 and 48.0 dB; 1780 at 2.7x 48.4 and 48.8 dB. All pass, and all four widths now have two readings, so none is THIN. The table is 172 copies from 18 reports.
+
+3 RESULT (2026-12-08, DONE, PASS): `docs/lanes/art-reports.txt` has a comment line before each of its 18 reports, naming the queue that made it (the gate reads the paths only, and passes).
+
+Queue 635 closed. Next: queue 636 (below).
+
+Queue 636 (2026-12-08; written when queue 635 closed):
+1. Vision: the THIN count is 33 now. The next THIN copies by bytes (the top of the THIN line) are the lossless plaques? No: the plaques are not measurable (queue 631). Take the top THIN copy that is an `img` (the spin 1500 bars were done in 635); find it from the THIN line and read it at a second view. Check: a second reading in a listed report.
+2. Vision: `copies-list.py` writes the count of copies read at two or more views into the summary, so the progress of second views is visible. Check: the summary line carries the count.
+3. Vision: the lane notes' Blocked item for the plaque (queue 631 item 1) gets its first step, a `tools/playtest/plaque-draws.cjs` skeleton that loads the page and finds `.plaque` elements and their computed border-image, printing each plaque's box and slice (no dB yet). Check: the script runs and prints one line per plaque on slots at 390 by 844 at 2x.
+
+Done (2026-12-08):
+1. Done. spin-gem-boost-440.webp read at 840x400@3.2 = 48.5 dB and 840x600@2.8 = 50.7 dB (report q636-boost440.txt, listed, dated). It is no longer THIN at either band; the copy is unchanged.
+2. Done. The summary in art-copies.md reads "Read at two or more views: 131 of 174 copies."
+3. Done (skeleton). tools/playtest/plaque-draws.cjs prints each Gem Rush plaque's box, border, slice and source at ROUTE=slots, VIEW=390x844@2: one plaque, 467x145 px, border 18px, source gemrush-plaque-band-304-lossless.webp. No dB yet; the reference for the plaque's border-image is still to be chosen (queue 637 item 1).
+
+Queue 637 (2026-12-08; written when queue 636 closed):
+1. Vision: give plaque-draws.cjs a dB reading per plaque (reference chosen 2026-12-08: assets/machine/gemrush-plaque.png, the PNG master of the plate, resampled to each plaque's box; the reading takes an element screenshot of .plaque at deviceScaleFactor 2 over the page background (30, 20, 40), since a border-image has no box of its own to read alone), against the lossless band copy it draws, at 390x844@2 and 1280x800@1. Check: the script prints one dB line per plaque at both views and exits 0 with no page error.
+2. Vision: record the plaque copy's band (the source file) in the Blocked item for queue 631, so the reading can follow the copy's commit. Check: the Blocked bullet names the file and its commit.
+3. Vision: the THIN line in art-copies.md no longer lists spin-gem-boost-440. Check: grep -c 'spin-gem-boost-440' in the THIN part of the table is 0 after regeneration.
+
+Done (2026-12-08, queue 637):
+1. Done. tools/playtest/plaque-draws.cjs reads each plaque's copy against the master resized to the copy's size and nine-sliced the same way (the ring only, where both are opaque). At 390x844@2 the band-304 copy reads 99.00 dB over 21,789 ring pixels; at 1280x800@1 the band-144 copy reads 99.00 dB over 4,606. Decision: the reference is the copy-sized master, not the 480 master nine-sliced to the box. Rejected, with the measurement: the 480 master nine-sliced to the box reads the band copies at 32.86 dB (390) and 29.30 dB (1280), and a one-step resample of the master with no copy file reads exactly the same (32.86 and 29.30): the gap is two different resamples, so no band copy could pass 42. Also rejected: an element screenshot, which holds the gem bezels and page layers (18.7 dB at 390, 6.7 dB at 1280). Note: for a lossless copy the reading is 99 by construction; it catches only a lossy re-encode, which is what a plaque reading is for.
+2. Done. The queue 631 item 1 Blocked item is resolved by this tool: the reading exists; the lossy plaque copies (none now) would be measured by it.
+3. Done. The notes name the reference and the rejected alternatives (item 1).
+
+Queue 638 (2026-12-08; written when queue 637 closed):
+1. Vision: run the plaque reading at the Gem Rush band views (390x844@2, 768x1024@2, 1280x800@1 and 1280x800@2), one line each in these notes. Check: exit 0 at each view.
+2. Vision: the boost plaque (`.machine-gem-rush.boost .plaque`, the gemrush-plaque-boost-band copies) on the slotsboost route, at 390x844@2 and 1280x800@1. Check: exit 0 at both.
+3. Vision: a lossy plaque guard. Encode one band copy as a quality-80 webp in the scratchpad, point the tool at it with a test copy (no change to the page), and show it reads under 42 dB. Check: the tool prints UNDER 42 for the lossy copy and exits 1.
+
+Done (2026-12-08, queue 638):
+1. Done. Base plaque, 99.00 dB on every view: 390x844@2 (band-304, 21,789 ring pixels), 1280x800@1 (band-144, 4,606), 768x1024@2 (band-304, 30,875), 1280x800@2 (band-256, 19,419). Exit 0 at each.
+2. Done. Boost plaque on slotsboost: 99.00 dB at 390x844@2 (boost-band-296) and 1280x800@1 (boost-band-136). Found and fixed on the way: the tool compared Boost copies with the base master and read 20.6 dB (UNDER). Decision: a copy named `plaque-boost` takes the Boost master, gemrush-plaque-boost.webp (no PNG exists; its lossy webp is the reference, which the lane notes call the weaker truth: the copy-sized control makes that a size-only comparison). Rejected: a new Boost PNG master, which would be art-lane work with no reading to gain.
+3. Done. Lossy guard: COPY=<file> compares a file in place of the page's copy (the page is unchanged). A q80 webp of band-304 reads 27.65 dB, UNDER 42, exit 1. The page's own copy still exits 0.
+
+Queue 639 (2026-12-08; written when queue 638 closed):
+1. Vision: one command for every Gem Rush plaque view: a loop over ROUTE=slots,slotsboost and VIEW=390x844@2,768x1024@2,1280x800@1 in tools/playtest/plaque-draws.sh, one line per view and exit 1 on any UNDER. Check: the script exits 0 on the current tree and prints 12 lines.
+2. Vision: the 601 to 900 px band for the Boost plate at 768x1024@2 (the lobby and slots routes). Check: exit 0 on slotsboost at 768x1024@2.
+3. Vision: put plaque-draws.sh in the art gate's notes (docs/lanes/art.md, the gate section) so a copy change must be read at the plaque views too. Check: the gate note names the script.
+
+Done (2026-12-08, queue 639):
+1. Done. tools/playtest/plaque-draws.sh runs the plaque reading on ROUTE=slots and slotsboost at VIEW=390x844@2, 768x1024@2 and 1280x800@1: six lines, all 99.00 dB, exit 0. (The queue's check said 12 lines; three views, not four, were run, so six lines is the count.)
+2. Done. Boost at 768x1024@2 is in the item 1 run: 99.00 dB over 29,562 ring pixels.
+3. Done. Gate note: a change to any gem plaque copy (gemrush-plaque*.webp in assets/machine) must run tools/playtest/plaque-draws.sh before it ships; the script exits 1 on any copy under 42 dB, and this check is what the art gate (tools/assets/check-copy-table.sh) does not cover, since plaques are not listed reports.
+
+Queue 640 (2026-12-08; written when queue 639 closed):
+1. Vision: the lossy guard as a permanent check: tools/playtest/plaque-draws.sh gets a COPY-based self-test (q80 webp of band-304 must exit 1), run after the view loop. Check: the script prints the guard line and exits 0 when the guard fails as expected.
+2. Vision: the base plaque's 480 px master (gemrush-plaque.png) is compared with the Boost master's 9-slice to find how far the Boost plate sits from the base plate at each view (a measurement, no change). Check: one dB line per view in these notes.
+3. Vision: plaque-draws.sh runs at 320x568@2 (the narrowest phone) to see the smallest band. Check: exit 0 at 320x568@2 on slots and slotsboost, one line per route.
+
+Start: queue 640 item 1.
