@@ -46799,3 +46799,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1242. Vision: the "Your numbers" modal's Save button is inside the 320 × 568 viewport width. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
   1243. Vision: the "Turn off" action's button is not clipped at 320 × 568. Check: its scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1241.
+
+## Set 1181 (1241 to 1243 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1241 (reality-check select at least 44 px at 320 × 568): 44 px. Passes.
+- Item 1242 (Save inside 320 px at 320 × 568): right edge at 290 px. Passes.
+- Item 1243 (Turn off not clipped at 320 × 568): no overflow. Passes.
+- Queue (open; three items):
+  1244. Vision: the "Your numbers" modal's Save button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1245. Vision: the "Your numbers" modal's Close button is inside the 320 px width at 320 × 568. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+  1246. Vision: the "Your numbers" modal's title is not clipped at 320 × 568. Check: the heading's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1244.
