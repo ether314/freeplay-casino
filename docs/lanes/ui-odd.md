@@ -1652,3 +1652,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: measure the hero coin's box against the hero text box at 390 (getBoundingClientRect; scratch probe, deleted after). Check: the coin and the text boxes do not overlap; record the numbers.
 
 - Next: item 1 of set 844.
+
+## Set 844 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390 --ids lobby`: 23 pointer targets, 1 search clear button, 0 under 44 px.
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids lobby` exit 0: clean.
+- Item 3 PARTIAL (measured, no change): the hero coin is a `canvas` at 202 to 379 px by 137 to 211 px at 390 px. Its drawn coin (about 265 to 315 px) does not touch any glyph. But the canvas box overlaps the first heading line's box (x 202 to 250 px, y 137 to 211 px), so a box test fails. Decision: keep the art. Next: check whether the transparent canvas takes pointer events over the heading (set 845 item 1).
+
+## Queue for set 845 (start item 1 next)
+1. Vision: probe `getComputedStyle(.hero canvas).pointerEvents` and `document.elementFromPoint` on the heading's first line at 390 and 1280 (scratch probe, deleted). Check: if the canvas takes the click over heading text, add `.hero canvas { pointer-events: none; }` to css/app.css (UI lane) and recheck with `audit.cjs --widths 390 --ids lobby` (exit 0); if not, record that it does not.
+2. Vision: `node tools/ui/landscape-check.cjs --ids lobby`. Check: exit 0 (no sideways scroll, no main action below the viewport, no dialog Close out of reach).
+3. Vision: `node tools/ui/title-sizes.cjs`. Check: at most two title sizes per width (the tool's own rule); recorded.
+
+- Next: item 1 of set 845.
