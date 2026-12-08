@@ -44949,3 +44949,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   827. Vision: the blackjack route's title is at least 20 px tall at 390 (visible). Check: the blackjack h1 at 390 is at least 20 px tall (measured 29 px).
   828. Vision: the lobby hero title is at least 28 px font size at 390 (visible hero). Check: computed font size of the lobby h1 at 390 is at least 28 px (measured 30 px in set 1002).
 - Start: queue item 826.
+
+## Set 1027 (visual review of the first game screens at phone width; no fault found; felt lettering decided)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Method change (decision): the sets since 1001 only re-confirmed sizes that already pass. This set looked at the screens themselves: screenshots at 2x of dice at 320 px, slots at 320 px and blackjack at 390 px, read as images.
+- Dice at 320: title, return line, roll choices, win chance and the three stat tiles all legible and inside the column. No fault.
+- Slots at 320: sign, reels, Turbo and Auto spins, the balance panel. No fault. "Paytable" is a plain underlined text link beside the back arrow; a style choice, not a fault.
+- Blackjack at 390: table, chips, Clear and Deal, rules line and the 18+ line. No fault.
+- Felt lettering on the blackjack table ("BLACKJACK PAYS 3 TO 2", "DEALER STANDS ON ALL 17s"): drawn in js/bj3d.js:104-105 as arc text on a 2048-pixel texture mapped to the 3D table, so the small-text tool cannot see it (no DOM text, the felt is a 358 × 313 canvas). On screen the letters are roughly 6 px tall. Decision: keep. It is decorative engraving, the audit's contrast check exempts art, and the same rules appear as readable text in the note below the table ("Dealer stands on all 17s…", 13 px or more). Rejected: enlarging the engraving (changes the table art, which the art lane owns, and the lettering is meant to be faint).
+- small-text audit (`node tools/ui/small-text.cjs --below 11`): 0 text elements under 11 px across 307 routes. Passes.
+- Conclusion: the lobby and the first three game screens show no visual fault at 320 or 390 px. The queued checks (826 to 828) pass by the same measures as before.
+- Queue (open; three items), each a check the lane can run next, on a screen not yet looked at:
+  826. Vision: the roulette screen at 320 px has no control under the fold without a visible hint (look, don't measure: a screenshot read as an image; record any fault found). Check: a 2x screenshot of #/roulette at 320 × 640, read and recorded.
+  827. Vision: the gem3d screen at 390 px shows its SPIN and the balance together without overlap. Check: a 2x screenshot of #/gem3d at 390 × 844, read and recorded; the SPIN and balance boxes do not overlap.
+  828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (it is 358 px in set 993; the check is kept as a regression guard).
+- Start: queue item 826 (screenshot review).
