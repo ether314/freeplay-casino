@@ -9,6 +9,7 @@ Usage (from the repo root):
     VIEW    the view, e.g. 360x800@4, or a comma list (390x844@4,430x932@4): each candidate is measured at each view
     --size  the copy's pixel size if it is not the master's (default: the master's)
     --report FILE  also write the table to FILE
+    --sharpen R,P  apply an unsharp mask (radius R, percent P) after the resample, before each encode (queue 616 item 2)
     --pooled  cut the candidates from the pooled truth of the master (stage-gem.png), as machine-draws measures that copy
 
 For each candidate (lossless, q98, q95, all written from the master at the chosen size) it swaps the copy in, measures it with
@@ -78,6 +79,10 @@ def main():
         spec.loader.exec_module(gp)
         src = gp.truth(locate(master), True).convert("RGBA")
     size = size or src.size
+    sharpen = None
+    if "--sharpen" in args:
+        r, p_ = args[args.index("--sharpen") + 1].split(",")
+        sharpen = (float(r), int(p_))
     copy_path = locate(name)
     backup = tempfile.mkdtemp(prefix="alt-copy-")
     shutil.copy2(copy_path, os.path.join(backup, name))
@@ -86,7 +91,11 @@ def main():
     try:
         for label, kw in (("lossless", {"lossless": True, "method": 6}), ("q98", {"quality": 98, "method": 6}), ("q95", {"quality": 95, "method": 6})):
             out = os.path.join(backup, f"{label}.webp")
-            src.resize(size, Image.LANCZOS).save(out, "WEBP", **kw)
+            cut = src.resize(size, Image.LANCZOS)
+            if sharpen:
+                from PIL import ImageFilter
+                cut = cut.filter(ImageFilter.UnsharpMask(radius=sharpen[0], percent=sharpen[1], threshold=0))
+            cut.save(out, "WEBP", **kw)
             shutil.copy2(out, copy_path)
             for v in views:
                 vals = run(name, route, v, os.path.join(backup, f"{label}-{v.replace('@', 'at').replace('x', 'by')}.txt"))
@@ -95,7 +104,7 @@ def main():
     finally:
         shutil.copy2(os.path.join(backup, name), copy_path)
         print(f"restored {name}")
-    lines = [f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}:"]
+    lines = [f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}" + (f", unsharp {sharpen[0]}/{sharpen[1]}%" if sharpen else "") + ":"]
     for label, v, nbytes, low in rows:
         verdict = "not drawn at this view" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
         read = "-" if low is None else f"{low:.1f} dB"

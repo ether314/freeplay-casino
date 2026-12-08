@@ -11661,4 +11661,14 @@ Queue 616 (2026-12-08; written when queue 615 closed):
 2. Vision: `alt-copy-test.py` takes `--sharpen RADIUS,PERCENT` so candidate 1 can be run without a script of its own. Check: the option appears in `--help`, and the default run prints the same rows as item 4.
 3. Vision: the 408 copy's measured bands go into the table's Bands column (queue 615 item 2), so the next reader sees the 1.9 to 2.1 span without this note. Check: the `spin-gem-boost-408-q95.webp` line names the bands.
 
-Start: queue 616 item 1.
+1 RESULT (2026-12-08, DONE, NO CHANGE): `alt-copy-test.py spin-gem-boost-408-q95.webp spin-gem-boost.png slotsboost 1920x1080@2.05,1920x1080@1.9 --size 408x218 --sharpen 0.6,40`. Unsharp before the encode makes the lossy copies worse: q98 40.6 and 41.2 dB (2.05x is UNDER THE BAR); q95 40.4 and 40.9 dB (both UNDER). Lossless 47.7 and 48.2 dB at 87,070 bytes (+64 KB). Rejected: the sharpen step adds halo error that the encoder then pays for. The shipped q95 copy stays.
+2 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py` takes `--sharpen RADIUS,PERCENT` (unsharp mask after the resample, before each encode); its header documents it and the report line names the mask. Item 1 used it.
+3 CORRECTED (2026-12-08): the first note said the 408 copy's table line names its bands. It does not: `spin-gem-boost-408-q95.webp` has no line in `art-copies.md`, because none of the eight listed reports reads it (its 1.9 to 2.1 readings are in scratch reports). Decision: the table stays limited to the listed reports, so it records only what the list measures; the 408 bands are recorded here (1.9 to 2.1 wide screens, 41.0 to 41.7 dB). A copy the list does not read is a gap the check does not see; the next item can close it by adding a listed report that reads it.
+
+Queue 617 (2026-12-08; written when queue 616 closed):
+1. Vision: a q96 or q97 candidate at 408x218 for `spin-gem-boost-408-q95.webp` (between the 22.3 KB q95 and the 29.4 KB q98), measured at the same two views. Check: a result line here; adopt only if both views read 42 dB or better and the file is no more than 2 KB bigger than 22,294 bytes; otherwise record the no-change.
+2. Vision: the other NEAR copies in `art-copies.md` (the ones under 42 dB) get the same band check as queue 615 item 3, so every NEAR copy's worst band is written down. Check: a line here per NEAR copy with its worst band and dB.
+3. Vision: the 408 copy gets a line in the table: a listed report reads it at 1.9 and 2.05 (the `q615-edges` readings, moved into `docs/lanes/reports/` and listed in `art-reports.txt`, replacing the oldest listed report if the list would otherwise grow). Check: `art-copies.md` has a line for `spin-gem-boost-408-q95.webp`, and the gate passes.
+4. Vision: `alt-copy-test.py` takes `--quality N` so a q96 or q97 candidate needs no script edit (the same change as queue 616 item 2). Check: the option appears in `--help`, and a run with `--quality 97` writes a single candidate row.
+
+Start: queue 617 item 1.
