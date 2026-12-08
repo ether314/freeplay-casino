@@ -1423,3 +1423,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 824.
+
+## Set 824 (2026-12-08)
+- Item 1 PASS: at 1024 px the search row and tile grid share edges (28 to 996 px).
+- Item 2 PASS: at 768 px the search row and tile grid share edges (23 to 745 px).
+
+## Queue for set 825 (start item 1 next)
+1. Vision: the lobby's tile grid at 768 px has a column count of 2 or 3 (the recorded design is 3 at 1280 px); record the count and whether the last row holds one tile (the remainder of 280 is expected).
+2. Vision: at 320 px the tile grid has one column (the tiles stack, no side-by-side overlap). Record the column count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 825.
