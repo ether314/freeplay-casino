@@ -3439,4 +3439,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1003.
+## Set 1003 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 320`: 3866 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 PASS: `fold-check.cjs` exit 0: 316 routes, 0 folds.
+
+## Queue for set 1004 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` and `node tools/ui/small-text.cjs --below 11` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --control`. Check: exit 0.
+
+- Next: item 1 of set 1004.

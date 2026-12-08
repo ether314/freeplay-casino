@@ -12660,3 +12660,5 @@ Start: queue 701 item 1.
 3. Vision: the layout guard after the art changes this cycle: `node tools/ui/audit.cjs --ids lobby --widths 390,1280` in the foreground (about two minutes, time limit three minutes). Check: the exit code is 0, or each finding is written in these notes with its cause.
 
 Start: queue 702 item 1 (read only).
+
+1 RESULT (2026-12-08, REJECTED; queue 702 item 1 carried from queue 701 item 3): a `278w` candidate in the diamond reel `srcset` (`js/games/slots.js`, the diamond branch only; the lobby keeps `diamond-288.webp`) was measured with `machine-draws.cjs`. Readings with the candidate, against the baseline with the 288 file: 1920 by 1080 at 1.9x: 72.0 (was 41.5); 1600 by 900 at 1.9x: 47.8 (was 48.4); 1440 by 900 at 2x: 46.2 (was 47.0); 1920 by 1080 at 1.86x (drawn 272 px, the browser picks the 278 file): 40.8 UNDER (was 42.0). The 1.86x regression fails the rule, so the change is reverted, the 278 file is deleted, and the 288 file stays. Decision: the slots diamond at 1.9x keeps its NEAR reading of 41.5 on record; a fix needs a 272 copy measured at 1.86x first. Not started, since the 272 cut would need the same two-view check.
