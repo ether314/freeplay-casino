@@ -1,21 +1,39 @@
 # The REPORT files that art-copies.md is built from (queue 613 item 2). Paths are relative to the repo root.
 # Regenerate them with `REPORT=<file> VIEWS=... ROUTES=... node tools/playtest/machine-draws.cjs` (see the
 # 'How to check the copy table' note in docs/lanes/art.md). Keep only reports made after each copy's file last changed.
+# q592-phones4x.txt: queue 592 (phones at 4x)
 docs/lanes/reports/q592-phones4x.txt
+# q592-phones4x-lobby.txt: queue 592 (lobby at phones 4x)
 docs/lanes/reports/q592-phones4x-lobby.txt
+# q593-desk1x.txt: queue 593 (desktop 1x)
 docs/lanes/reports/q593-desk1x.txt
+# q593-phone2x.txt: queue 593 (phones 2x)
 docs/lanes/reports/q593-phone2x.txt
+# q594-devices.txt: queue 594 (lobby devices sweep)
 docs/lanes/reports/q594-devices.txt
+# q596-spin128.txt: queue 596 (SPIN 128 copy)
 docs/lanes/reports/q596-spin128.txt
+# q617-lobby1x.txt: queue 617 (lobby 1920 by 1080 at 1x; replaces q598-crown128)
 docs/lanes/reports/q617-lobby1x.txt
+# q612-amethyst.txt: queue 612 (amethyst copy)
 docs/lanes/reports/q612-amethyst.txt
+# q618-second-views.txt: queue 618 (second views merged: boost 904, tile 240, boost 408 edges)
 docs/lanes/reports/q618-second-views.txt
+# q619-crown288.txt: queue 619 (crown 288 in place)
 docs/lanes/reports/q619-crown288.txt
+# q621-lobby-crown.txt: queue 621 (lobby crown and diamond bands)
 docs/lanes/reports/q621-lobby-crown.txt
+# q629-coins.txt: queue 629 (coin stack copies, second views)
 docs/lanes/reports/q629-coins.txt
+# q629-coin40.txt: queue 629 (coin stack 40 at its CSS band)
 docs/lanes/reports/q629-coin40.txt
+# q630-bars.txt: queue 630 (SPIN bar 2100 at 3x)
 docs/lanes/reports/q630-bars.txt
+# q630-bands.txt: queue 630 (SPIN bar widths 1060 to 2400 at their bands)
 docs/lanes/reports/q630-bands.txt
+# q633-bar2400.txt: queue 633 (SPIN bar 2400 second view)
 docs/lanes/reports/q633-bar2400.txt
+# q634-bar2100.txt: queue 634 (SPIN bar 2100 second view)
 docs/lanes/reports/q634-bar2100.txt
+# q635-bars.txt: queue 635 (SPIN bars 1060 to 1780 second views)
 docs/lanes/reports/q635-bars.txt
