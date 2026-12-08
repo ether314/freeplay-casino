@@ -1,3 +1,7 @@
+## UI lane: the bet dock stays on screen on a phone for every chip game
+
+On a phone in portrait, only roulette's bet dock stuck to the foot of the screen. Crash, keno, mines, sicbo and pickthree scrolled their Bet, Deal, Play or Spin button away with the board. All six docks now stick like roulette's, so the main action stays in reach while the board scrolls.
+
 ## Games lane: Switch Grid, a light-puzzle game (NEW)
 
 - A 4×4 grid of lights is scrambled by a random set of presses (pressing a light toggles it and its four neighbors), and the game plays the shortest way to clear it, press by press, while the lights go out. The fewest presses, 0 to 7, decides the pay: 4 or 5 presses pay little, 1 press 40×, 7 presses 20×, an already dark grid 176.06×. Return 96.0000%, exact over all 65,536 press sets (`node tools/simulate-switchgrid.mjs`). **Switch Grid Boost** (player-favored) pays 421.82× for an already dark grid and returns 102.0000%. Leaving mid-solution still pays the round. With reduced motion the grid shows already cleared.
