@@ -41563,3 +41563,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. At 1280 by 800, the lobby's tile grid: the ENTER pills' baselines across a row (the set 651 check, rerun): check: `node tools/ui/title-check.cjs` exits 0, and the ENTER pill baselines match within 1 px on each row. Route: the lobby.
 5. The set 730 and 731 limits: no change.
 - Next: set 734 item 1 (the 320 px lobby).
+
+## Set 734 item 1 closed (2026-12-08): the 320 px lobby passes
+- `text-widows.cjs` (1280, 390 and 320 px; 4659 paragraphs and titles): 0 one-word last lines, exit 0. The lobby audit at 320 and 360 px is clean (exit 0). No change.
+- Next: set 734 item 2 (the progress card's buttons at 390 px).
