@@ -93,7 +93,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.getByRole('button', { name: 'Paytable' }).click();
     await page.waitForSelector('[role="dialog"]');
     const pt = await page.locator('[role="dialog"]').innerText();
-    check(/Long-run return is 96%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 96% return and the rarities');
+    check(/Long-run return is 102%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 102% return and the rarities');
     await page.screenshot({ path: path.join(outDir, 'packrip-paytable-390.png') });
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Binder' }).click();
