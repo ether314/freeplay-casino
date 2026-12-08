@@ -41002,3 +41002,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision rrrrrrrrrrr (new): at 390 by 844 with a 100 percent root, the slots Paytable's first paragraph colour differs from the dialog's background colour (check: the two colours differ, both recorded).
   3. Vision sssssssssss (new): at 320 by 568 with a 120 percent root, the lobby's first row of tiles holds one tile (check: the count of tiles in the first row is 1).
 - Next: item 1 of set 693 (desktop hero title size at 1280).
+
+
+## Six-hundred-and-ninety-third set (2026-12-08): closes set 693; queues set 694 (the lobby search field's tap height at 390, the desktop tile grid at 1280, the Paytable body line height at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 693 results (no css or js change this set): item 1 PASS: the lobby hero title is 46 px at 1280 by 800 with a 100 percent root (Vision qqqqqqqqqqq). Item 2 NOT MEASURED: the Paytable's body paragraph colour is `rgb(217, 207, 191)`, but the dialog's own background is transparent (`rgba(0, 0, 0, 0)`), so the comparison has no painted colour to check against; the contrast audit covers the text against what is behind it (Vision rrrrrrrrrrr is retired). Item 3 PASS: at 320 by 568 with a 120 percent root the lobby shows 280 tiles and the first row holds one tile, which is the single column the phone layout uses (Vision sssssssssss). Probe: the scratchpad file set693b.cjs (item 1 in set693.cjs).
+- Queue for set 694, three items, each measured with the result recorded (start item 1 next):
+  1. Vision ttttttttttt (new): at 390 by 844 with a 100 percent root, the lobby's search field is at least 44 px tall (check: the measured height is 44 or more).
+  2. Vision uuuuuuuuuuu (new): at 1280 by 800 with a 100 percent root, the lobby shows at least 3 tiles on its first row (check: the count is 3 or more).
+  3. Vision vvvvvvvvvvv (new): at 390 by 844 with a 100 percent root, the slots Paytable body paragraph's line height is at least 1.4 times its font size (check: the ratio is 1.4 or more).
+- Next: item 1 of set 694 (search field tap height at 390).
