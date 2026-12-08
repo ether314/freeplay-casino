@@ -948,3 +948,47 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 781.
+
+## Set 781 (2026-12-08)
+- Item 1 PASS: at 320 px the three baccarat zone buttons are at least 78 px tall (limit 44).
+- Item 2 PASS: at 320 px the three zone buttons are at least 89 px wide (limit 44).
+
+## Queue for set 782 (start item 1 next)
+1. Vision: the baccarat zone labels (`.bac-zone-name`, `.bac-zone-odds`) at 320 px do not wrap to more than 2 lines each (height over line-height). Record the counts.
+2. Vision: the baccarat table's total height at 320 px fits the viewport's height for the Deal button (the Deal bottom at most the viewport height plus 40 px, since the page scrolls). Record the Deal bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 782.
+
+## Set 782 (2026-12-08)
+- Item 1 PASS: at 320 px the baccarat zone labels are 1 or 2 lines each (`[1,2,1,2,1,2]`).
+- Item 2 DECIDED, no change: at 320 by 700 the Deal button's bottom is at 778 px, 38 px beyond my limit (viewport height plus 40). This is the same table-game case the ui lane recorded on 2026-11-24 (`docs/lanes/ui.md`): the page scrolls, the button is reachable, and at 390 by 844 `fold-check.cjs` now reports 0 folds (set 737 to 738 decision chain, resolved on main). My limit was a guess; no change.
+
+## Queue for set 783 (start item 1 next)
+1. Vision: at 320 px the baccarat table's zone buttons stay on one row (the three `.bac-zone` tops are equal, within 2 px). Record the tops.
+2. Vision: at 320 px the baccarat bet line's BET label and amount do not overlap the chips above them (the chip bottom at most the label top). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 783.
+
+## Set 783 (2026-12-08)
+- Item 1 PASS: at 320 px the three zone buttons share one top edge (577 px, spread 0).
+- Item 2 PASS: at 320 px the chips end at 712 px, 38 px above the BET label at 750 px (no overlap).
+
+## Queue for set 784 (start item 1 next)
+1. Vision: the baccarat table at 1280 px puts the three zone buttons in one row (equal tops) and the chips in one row (equal tops). Record both spreads.
+2. Vision: at 1280 px the Deal button sits inside the viewport height (bottom at most 900 px at a 900 px viewport). Record the bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 784.
+
+## Set 784 (2026-12-08)
+- Item 1 PASS: at 1280 px the zone buttons (spread 0) and the chips (spread 0) each sit on one row.
+- Item 2 PASS: at 1280 px by 900 the Deal button's bottom is at 714 px, inside the viewport.
+
+## Queue for set 785 (start item 1 next)
+1. Vision: the baccarat table at 768 px keeps the three zone buttons in one row (spread 0). Record the spread.
+2. Vision: the baccarat table at 768 px keeps the Deal button inside 1000 px height (bottom at most 1000). Record the bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 785.
