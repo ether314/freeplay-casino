@@ -42376,3 +42376,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   67. Clearing a no-match search (Escape or delete) brings all 281 tiles back and removes the "No games match" message. Check: tile count 281 and the message absent.
   68. The lobby's tile grid at 1024 by 768 keeps three tiles per row with the 44 px filters (set 815 range): tile count per row is 3 on every full row. Check: the probe from set 816 item 21 re-run.
 - Start: queue item 64 (filter arrow wrap).
+
+## Set 825 (2026-12-08): queue items 64 to 68 settled
+- Item 64 (ArrowLeft from the first filter at 1280): wraps to the last filter ("Free play · 18"). Passes.
+- Item 65 (filter focus ring at 390): solid 2 px outline, focus-visible true, inside its row. Passes.
+- Item 66 (category click with "dice" typed, at 390): the text stays "dice" and the grid shows 34 Table games matches. Passes.
+- Item 67 (clear a no-match search at 390): during the search 0 tiles and the message shown; after clearing, 281 tiles and the message hidden (0 visible). The message stays in the page, hidden. Passes. (First count included hidden elements, so it read 1; recounted on visible elements.)
+- Item 68 (tiles per row at 1024 by 768): 3 per row, 94 rows, every row full except the last. Passes (same as set 816 item 21).
+- Queue (five new, each with its check):
+  69. Every lobby tile's art is inside its frame at 1280 (bounding boxes of the frame's art element against the frame): 0 art elements outside the frame.
+  70. Every lobby tile badge's text sits inside its badge at 320 by 568 (text extent against the badge box): 0 overflows.
+  71. No broken images on the lobby at 390 by 844: every `img` has a non-zero naturalWidth (or is not an img). Check: 0 broken.
+  72. The selected category filter carries `aria-selected="true"` (or the roving pattern's selected state) and only one filter is selected: check: exactly one selected, matching the `.filter.on` class.
+  73. The lobby's search input has an accessible name (label, aria-label or placeholder-as-label): a probe reading the input's name. Check: non-empty name.
+- Start: queue item 69 (tile art inside frames).
