@@ -75,7 +75,15 @@ def pairs():
         m = re.match(r'^' + re.escape(sym) + r'(?:-(\d+))?\.webp$', f)
         if not m:
             raise SystemExit(f'not a copy of {sym}: {f}')
-        out.append(round(rb.reading(sym, int(m.group(1)) if m.group(1) else 384, int(box)), 2))
+        w = int(m.group(1)) if m.group(1) else 384
+        own = os.path.join(rb.SYM, f'{sym}-{w}.png')   # a copy with its own render (diamond-512.png) is read against that render, as tools/playtest/machine-draws.cjs does (queue 573 item 80)
+        if m.group(1) and os.path.exists(own):
+            import numpy as np
+            from PIL import Image
+            mse = np.mean((rb.comp(Image.open(os.path.join(rb.SYM, 'webp', f)), int(box)) - rb.comp(Image.open(own), int(box))) ** 2)
+            out.append(99.0 if mse == 0 else round(10 * math.log10(255 * 255 / mse), 2))
+            continue
+        out.append(round(rb.reading(sym, w, int(box)), 2))
     print(json.dumps(out))
 
 
