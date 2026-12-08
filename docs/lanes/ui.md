@@ -41105,3 +41105,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the keno numbers grid gap is measured (check: the computed gap is recorded). Route: keno.
   3. At 1280 by 800 with a 100 percent root, the mines status line is measured (check: its size is recorded). Route: mines.
 - Next: item 1 of set 703 (roulette bet chip at 390).
+
+
+## Seven-hundred-and-third set (2026-12-08): closes set 703; queues set 704 (the visible mines status text at 1280, the roulette chip's label at 390, the keno cell's number text size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 703 results (no css or js change this set): item 1 MEASURED: the roulette chip element (`.chip.c100`) is 60 by 60 px at 390 by 844, above the 44 px bar. Item 2 MEASURED: the keno grid gap is 5 px (`display` grid) at 320 by 568. Item 3 MEASURED, with a caveat: the first match for the status line at 1280 is a `live-region` element at 16 px, which may be screen-reader text and not a visible line, so the visible status is not yet measured (carried into set 704 item 1). Probe: the scratchpad file set703.cjs.
+- Queue for set 704, three items, each measured with the result recorded (start item 1 next):
+  1. At 1280 by 800 with a 100 percent root, the mines screen's visible status text is measured after the first cell click (check: the text, the display and the size are recorded; the element must be visible, not sr-only).
+  2. At 390 by 844 with a 100 percent root, the roulette screen's bet label is measured (check: its size is recorded).
+  3. At 320 by 568 with a 100 percent root, the keno cell's number text is measured (check: its font size is recorded).
+- Next: item 1 of set 704 (visible mines status after a click).
