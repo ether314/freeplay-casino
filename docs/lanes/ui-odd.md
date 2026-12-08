@@ -1489,3 +1489,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 830.
+
+## Set 830 (2026-12-08)
+- Item 1 PASS: the first tile reads "POPULAR Gem Rush 5 reels · 10 lines · wild & scatter ENTER" in DOM order, the same order as the visual layout (badge, title, blurb, ENTER).
+- Item 2 PASS: the badge is the first text in the tile's DOM (inside `.tile-frame`), before the title in `.tile-info`.
+
+## Queue for set 831 (start item 1 next)
+1. Vision: the tile's `.tile-frame` (the picture) has an `alt` text or is decorative (`aria-hidden` or empty alt) at 390 px. Read the first tile's `img` attributes. Record each.
+2. Vision: the tile's picture has no duplicate alt text that repeats the title. Record the alt text of the first tile.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 831.
