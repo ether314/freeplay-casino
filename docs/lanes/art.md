@@ -13073,3 +13073,15 @@ Start: queue 735 item 1.
 3. Vision: the standing lobby audit after items 1 and 2, `node tools/ui/audit.cjs --ids lobby --widths 390`, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 736 item 1.
+
+2 RESULT (2026-12-08, CORRECTED; the 501 px boundary was wrong): the split of queues 731 and 732 is withdrawn. Measured with the 220 copy in place: 501 by 640 at 1.3x (box 197 px): 41.7 dB (the 224 copy there: 42.6, so the split lost 0.9 dB); 520 by 640 (204 px): 41.5 (224: 41.0); 530 by 640 (208 px): 40.2, UNDER (224: 41.3). The 220 copy is only good near its own 220 px box (560 by 700 at 1.3x: 61.0). A 208 cut was tried for the middle (501: 40.1, 520: 38.1 UNDER, 530: 40.2): the dead zone is a downscale of about 0.93 to 0.99, where the reading falls to 38 to 41. The existing 256 copies read 47.1, 45.3, 45.0 and 44.4 at 501, 520, 530 and 560 (base), and 45.9, 45.7, 45.4 and 43.5 (boost), all at or above 42. Shipped: the 256 copies for 501 px and up (base and boost), the 220 copies removed (`git rm`), the 224 copies kept below 501 px (390 px at 44.5 and 44.9, unchanged).
+1 RESULT (2026-12-08, DONE; a finding): the reel crown at 375 by 667 at 2x draws `crown-128.webp` at 108 px and reads 40.6 dB, UNDER (below 41). The phone reel's box is fluid, so a split does not apply (queue 546 to 549). Recorded; a candidate is queue 737 item 1.
+3 RESULT: waits for the audit after the css change (queue 737 item 3).
+
+## Queue 737 (2026-12-08; written when queue 736 closed)
+
+1. Vision: the crown-128 at 108 px (375 by 667 at 2x, 40.6 UNDER): measure whether the crown-128 copy has a neighbour (crown-108 or crown-112 on disk) that reads higher at that box with a ratio near 0.9 or below, one run each. Adopt only if the 375 by 667 at 2x view reads 42 or higher and no view it is drawn at drops below its baseline. Check: the readings in these notes; revert on a fail.
+2. Vision: the standing logo check after the 256 change: `slots 560 by 700 at 1.3x` (boost and base), one run each, to confirm 44.4 and 43.5 still hold with the css as shipped. Check: the two readings.
+3. Vision: the lobby and slots audit after the logo change: `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540`, foreground, three-minute limit. Check: exit 0, or each finding named here.
+
+Start: queue 737 item 1.
