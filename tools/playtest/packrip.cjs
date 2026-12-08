@@ -150,6 +150,13 @@ server.listen(0, '127.0.0.1', async () => {
 
     // ---- 3. leaving mid-reveal pays the pack ----
     await page.locator('.pr-tier[data-tier="sprout"]').click();
+    await page.keyboard.press('ArrowRight');
+    check(await page.locator('.pr-tier[aria-checked="true"]').getAttribute('data-tier') === 'ember' && await page.evaluate(() => document.activeElement.dataset.tier) === 'ember', 'ArrowRight selects and focuses the next tier');
+    await page.keyboard.press('End');
+    check(await page.locator('.pr-tier[aria-checked="true"]').getAttribute('data-tier') === 'prism', 'End selects the last tier');
+    await page.keyboard.press('ArrowRight');
+    check(await page.locator('.pr-tier[aria-checked="true"]').getAttribute('data-tier') === 'sprout', 'ArrowRight wraps to the first tier');
+    await page.locator('.pr-tier[data-tier="sprout"]').click();
     const b3 = await balance(page);
     await page.locator('.pr-pack').click();
     await page.waitForSelector('.pr-card', { timeout: 5000 });
