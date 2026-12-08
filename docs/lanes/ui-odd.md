@@ -2845,4 +2845,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 944.
+## Set 944 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3493 pointer targets, 0 under 44 px on a tap; `dialog-widows.cjs` exit 0 (299 dialogs, 0 one-word last lines).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+- Plateau: the measurements from sets 909 to 944 are clean apart from set 924 (pick-game card backs, fixed in 22f12d31). Next real gain needs a decision on an accepted limit (set 838 reel SPIN below the fold in landscape; set 584 lobby first tile in landscape). Not decided here; recorded for the owner.
+
+## Queue for set 945 (start item 1 next)
+1. Vision: write a decision record for set 838 (reel SPIN in landscape): options are keep the limit, or a fixed SPIN dock (rejected in set 839, covers the reels). Check: decision recorded with the measured numbers (SPIN bottom 887 to 905 px at 375 to 390 px tall).
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 945.
