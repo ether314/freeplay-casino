@@ -11347,4 +11347,12 @@ Queue 584 (2026-12-08; open; written when queue 583 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): `assets/machine/reel-velvet.webp` is re-encoded from the 512 px master `reel-velvet.png` at quality 95 (method 6), up from quality 90 (10.5 KB to 25.6 KB). At the lobby's 631 px box at 1440 by 900 at 2x, the readings are: q90 41.3 dB (before), q95 42.8 dB (adopted), lossless 99.0 dB at 241 KB. Lossless was rejected: 23 times the size for 56 dB the target does not ask for. q95 clears the 41 dB target with 1.8 dB to spare for 15 KB. The 1x and 1.25x to 2x rules in `css/scene.css` use the same copy, so they gain as well; the 1024 and 768 copies are unchanged.
 
-Start: queue 584 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby --widths 320,390` prints `AUDIT: clean` with exit 0; the roulette change (`ccbb4df72`) has no layout effect.
+3 RESULT (2026-12-08, DONE, PASS): `tools/playtest/machine-draws.cjs` takes `REPORT=<file>`: every printed line also goes to the file, and the file ends with a `MIN_DB` line (the lowest reading and how many readings). Stdout is unchanged. Checked: on `VIEWS=1440x900@2 ROUTES=lobby` the file holds the same 15 readings as stdout, with `MIN_DB 42.7`. The full 148-pair device sweep writes its file the same way: `REPORT=<file> VIEWS=devices ROUTES=lobby node tools/playtest/machine-draws.cjs`.
+
+Queue 585 (2026-12-08; open; written when queue 584 closed):
+1. `reel-velvet-768.webp` (1x wide screens, 768 px) and `-1024` (2x wide): measure both at their drawn boxes with `REPORT`, to confirm they clear 41 dB. Check: the readings in this file; change only a copy under 41 dB.
+2. The Gem Rush logo copies on the tablet band (`logo-gem-rush-boost-404` to `-640`, 815 to 900 px): the face-bands check already passes, so add a row here with the measured minimum from `ROUTES=slots,slotsboost VIEWS=1280x800@1,768x1024@2 REPORT=<file>`. Check: MIN_DB in the report is 41 or above.
+3. Vision: a note in `docs/lanes/art.md` on which copies are lossless and why (size against reading), so the next lossy re-encode is judged on the same numbers. Check: a table with at least the five largest lossless copies and their bytes.
+
+Start: queue 585 item 1.
