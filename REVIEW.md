@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Tangle and Tangle Boost (`#/tangle`, `#/tangleboost`, games lane, 2026-12-08): the five tiles arrive one by one and a tag appears for each pair in the wrong order; checked headless only (tiles 1 to 5 once each, tags equal the inversions, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
+
 - [ ] Zigzag and Zigzag Boost (`#/zigzag`, `#/zigzagboost`, games lane, 2026-12-08): the six bars rise one by one and the turning bars get a triangle and a pink glow; checked headless only (bars 1 to 6 once each, marked bars equal the turns, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).
 
 - [ ] Gap Fill and Gap Fill Boost (`#/gapfill`, `#/gapfillboost`, games lane, 2026-12-08): three numbers light up one by one on the number line and the gaps are labeled; checked headless only (three distinct numbers lit, labels right, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`).

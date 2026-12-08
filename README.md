@@ -21,6 +21,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 
 | Game | Rules | Honest long-run return |
 |---|---|---|
+| Tangle | Five tiles numbered 1 to 5 are shuffled into a row (all 120 orders equally likely). An inversion is a pair in the wrong order (a bigger number left of a smaller one), 0 to 10 in all. The pay depends on min(inversions, 10 − inversions): 0 or 10 inversions (2 orders) 27.5×, 1 or 9 (8 orders) 3×, 2 or 8 (18) 1×, 3 or 7 (30) 0.4×, 4 to 6 (62) 0.1×; stake back included | 96.0000% exact (`node tools/simulate-tangle.mjs`, enumerates all 120 orders) |
+| Tangle Boost (player-favored) | Tangle with a perfectly tidy or perfectly backwards row paying 31.1× (the other pays unchanged) | 102.0000% exact (`node tools/simulate-tangle.mjs`, enumerates all 120 orders) |
 | Zigzag | Six bars of heights 1 to 6 in a random order (all 720 orders equally likely). A turn is an inner bar higher than both neighbors or lower than both, so there are 0 to 4 turns. Fewer turns pay more: 0 turns 20.4× (2 orders, 1 in 360), 1 turn 4× (60), 2 turns 1× (236), 3 turns 0.5× (300), 4 turns 0.2× (122); stake back included | 96.0000% exact (`node tools/simulate-zigzag.mjs`, enumerates all 720 orders) |
 | Zigzag Boost (player-favored) | Zigzag with no turns paying 42× (the other pays unchanged) | 102.0000% exact (`node tools/simulate-zigzag.mjs`, enumerates all 720 orders) |
 | Gap Fill | Three different numbers are drawn from 1 to 9 (all 84 draws equally likely). Sorted, the smaller gap between neighbors pays: gap 1 (49 of 84 draws) 0.2×, gap 2 (25) 1×, gap 3 (9) 4×, gap 4 (only 1-5-9, 1 in 84) 9.84×; stake back included | 96.0000% exact (`node tools/simulate-gapfill.mjs`, enumerates all 84 draws) |

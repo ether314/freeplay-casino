@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'tangle', name: 'Tangle', cat: 'table', badge: 'NEW', blurb: 'Five shuffled tiles · count the tangles · extremes pay 27.5× · 96% return', mod: lazy('./games/tangle.js'), art: lobby.artPickThree },
+  { id: 'tangleboost', name: 'Tangle Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five shuffled tiles · extremes pay 31.1× · 102% return', mod: lazy('./games/tangle-boost.js'), art: lobby.artPickThree },
   { id: 'zigzag', name: 'Zigzag', cat: 'table', badge: 'NEW', blurb: 'Six bars · count the turns · fewer pay more · 96% return', mod: lazy('./games/zigzag.js'), art: lobby.artPickThree },
   { id: 'zigzagboost', name: 'Zigzag Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six bars · no turns pays 42× · 102% return', mod: lazy('./games/zigzag-boost.js'), art: lobby.artPickThree },
   { id: 'gapfill', name: 'Gap Fill', cat: 'table', badge: 'NEW', blurb: 'Three numbers from 1 to 9 · wider gaps pay more · 96% return', mod: lazy('./games/gapfill.js'), art: lobby.artPickThree },
@@ -474,6 +476,8 @@ TRACK_FOR.colorruns = 'lounge';
 TRACK_FOR.compasspick = 'lounge';
 TRACK_FOR.gapfill = 'lounge';
 TRACK_FOR.zigzag = 'lounge';
+TRACK_FOR.tangle = 'lounge';
+TRACK_FOR.tangleboost = 'lounge';
 TRACK_FOR.zigzagboost = 'lounge';
 TRACK_FOR.gapfillboost = 'lounge';
 TRACK_FOR.compasspickboost = 'lounge';
