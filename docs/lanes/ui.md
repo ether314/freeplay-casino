@@ -44165,3 +44165,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   635. Vision: the lobby's count line is not announced twice (one live region only) when a search is typed under a chip at 390. Check: exactly one `aria-live` polite region holds the count text.
   636. Vision: the lobby's Player-favored chip name stays one line at 390 (no wrap of the chip label, a pill layout check). Check: the chip's text height is one line at 390 (under 26 px).
 - Start: queue item 634 (no-match line names the chip).
+
+## Set 960 (items 634 and 636 measured; 635 a change; queue refilled)
+
+- Item 634 (the no-match line under a chip names the chip and offers Clear search): "No games match “zzqqxx” in Slots. Clear search", with the Clear button. Passes.
+- Item 635 (the count line is announced once when a search has no matches): failed as measured. Two polite live regions held the same message: the count line ("0 games match “zzqqxx” in Slots") and the no-match line ("No games match …"). Change, UI-S939-1, js/lobby.js: the count line's `aria-live` is `polite` only when there are matches and `off` on zero results. The count stays visible above the field, and the no-match line is the one announcement. Measured: with matches the count is `polite` ("68 games match “dice”"); with zero results it is `off` and the no-match line speaks. Passes. Changelog entry added.
+- Item 636 (the Player-favored chip label is one line at 390): one line, 44 px tall chip. Passes.
+- Queue (open; three items):
+  637. Vision: the count line's `aria-live` switches on again as soon as matches return (the change above is not sticky after a zero result). Check: type a zero-result query, then "dice" under All games: the count line's `aria-live` is `polite` again.
+  638. Vision: the no-match line is itself a polite live region at 390 (the single announcement). Check: `.no-match`, or its paragraph, has `aria-live="polite"` after a zero-result search.
+  639. Vision: the lobby's live regions hold no empty messages at rest (no empty live region reads as noise). Check: every `[aria-live]` element on the lobby at rest at 390 has text, or is hidden (`hidden` attribute).
+- Start: queue item 637 (aria-live returns with matches).
