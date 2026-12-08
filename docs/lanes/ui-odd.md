@@ -959,3 +959,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 782.
+
+## Set 782 (2026-12-08)
+- Item 1 PASS: at 320 px the baccarat zone labels are 1 or 2 lines each (`[1,2,1,2,1,2]`).
+- Item 2 DECIDED, no change: at 320 by 700 the Deal button's bottom is at 778 px, 38 px beyond my limit (viewport height plus 40). This is the same table-game case the ui lane recorded on 2026-11-24 (`docs/lanes/ui.md`): the page scrolls, the button is reachable, and at 390 by 844 `fold-check.cjs` now reports 0 folds (set 737 to 738 decision chain, resolved on main). My limit was a guess; no change.
+
+## Queue for set 783 (start item 1 next)
+1. Vision: at 320 px the baccarat table's zone buttons stay on one row (the three `.bac-zone` tops are equal, within 2 px). Record the tops.
+2. Vision: at 320 px the baccarat bet line's BET label and amount do not overlap the chips above them (the chip bottom at most the label top). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 783.
