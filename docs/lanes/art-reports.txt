@@ -53,3 +53,5 @@ docs/lanes/reports/q646-spin304.txt
 docs/lanes/reports/q649-coinstack.txt
 # q655-crest.txt: queue 655 (crest-gem at the 3.5 dppx band, 440x900 and 460x900 lobby windows)
 docs/lanes/reports/q655-crest.txt
+# q656-logo484.txt: queue 656 (boost logo 484 at two short in-band windows, 700x480@1.9 and 650x460@1.85)
+docs/lanes/reports/q656-logo484.txt
