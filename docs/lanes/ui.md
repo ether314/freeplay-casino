@@ -44353,3 +44353,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   686. Vision: the lobby's filter chip is announced with its count in its accessible name (so a screen reader hears "Slots, 20"). Check: each chip's text includes its count, so its name carries the number.
   687. Vision: the lobby's game-search has a visible label or an accessible name that does not depend only on the placeholder (the search has `aria-label` "Search games"). Check: the input's `aria-label` is non-empty at 390.
 - Start: queue item 685 (Your numbers focus ring).
+
+## Set 977 (items 685 to 687 measured; queue refilled)
+
+- Item 685 (the "Your numbers" button has a focus ring at 390): reached by Tab, outline 3 px. Passes.
+- Item 686 (each filter chip's name carries its count): "All games · 295", "Slots · 20", "Table games · 122", so a screen reader hears the number. Passes.
+- Item 687 (the search field has a non-placeholder name): `aria-label` "Search games". Passes.
+- Queue (open; three items):
+  688. Vision: the lobby's chip counts update when the games list grows (a new game in the catalogue changes the All games figure without a reload). Check: the "All games" count equals the number of `a.tile` elements after a reload (already matches at every set; record the check as a standing guard). Check: count equals tile count at 390.
+  689. Vision: the lobby's tile press cue (the `:active` transform) is 1 px or more of travel at 390 under normal motion. Check: `transform` during press is not `none` at 390 (the set 880 family).
+  690. Vision: the lobby loads without any failed network request for its own assets at 390 (no 404). Check: no response with status 404 or higher during a fresh load.
+- Start: queue item 688 (chip count equals tiles).
