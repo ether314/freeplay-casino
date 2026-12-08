@@ -98,6 +98,8 @@ export function mount(root, ctx) {
   const allBtn = h('button', { class: 'btn btn-ghost', text: 'Reveal all', onclick: () => revealAll() });
   allBtn.hidden = true;
   const binderBtn = h('button', { class: 'btn btn-ghost', text: 'Binder', onclick: () => showBinder() });
+  const binderLabel = () => { const b = readBinder(); binderBtn.textContent = `Binder ${CREATURES.filter((c) => b[c.id]).length}/${CREATURES.length}`; };
+  binderLabel();
 
   // ---- the sealed pack, with a tear strip ----
   let pack = null;
@@ -156,7 +158,7 @@ export function mount(root, ctx) {
     totalEl.textContent = '';
     mainBtn.textContent = 'Rip pack';
     allBtn.hidden = true;
-    binderBtn.hidden = false;
+    binderBtn.hidden = false; binderLabel();
     message.className = 'dice-message';
     message.textContent = reducedMotion() ? 'Pick a pack, then open it.' : 'Pick a pack, then tear it open: swipe across the top, or tap.';
     paint();
@@ -344,7 +346,7 @@ export function mount(root, ctx) {
     totalEl.textContent = `Pack total ×${total.toFixed(2)}` + (recent.length > 1 ? ` · your last packs: ${recent.slice(1).map((x) => '×' + x.toFixed(2)).join(', ')}` : '');
     mainBtn.textContent = 'Rip another';
     allBtn.hidden = true;
-    binderBtn.hidden = false;
+    binderBtn.hidden = false; binderLabel();
     const best = Math.max(...rarities);
     if (ret <= stake) {
       sfx(ret === 0 ? 'lose' : 'click');

@@ -75,6 +75,7 @@ server.listen(0, '127.0.0.1', async () => {
     const labels = await page.$$eval('.pr-pip.on', (els) => els.map((e) => e.getAttribute('aria-label')));
     check(labels.every((l) => /^View .+, (Common|Uncommon|Rare|Epic|Legend|Mythic), pays [\d.]+ times$/.test(l)), 'each revealed card names itself, its rarity and its pay to a screen reader');
     await page.locator('.pr-pip.on').first().click();
+    check(/^Binder \d+\/81$/.test((await page.getByRole('button', { name: 'Binder' }).innerText()).trim()), 'the Binder button shows the found count');
     check(/You hold (1 copy|\d+ copies)\./.test(await page.locator('.modal').innerText()), 'the card viewer says how many copies you hold');
     const t0 = await page.locator('.modal h2, .modal .modal-title, [role="dialog"] h2').first().innerText();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
