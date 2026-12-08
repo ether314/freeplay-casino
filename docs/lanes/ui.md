@@ -41687,3 +41687,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 5 PASS: at 320 px, slots and keno have no horizontal scroll (scroll width 320 equals the viewport width).
 - Set 740 closes with items 1 and 2 as measured earlier (fold 0 at 390 px; tap bar 0 under 44 px on keno and coin flip).
 - Next: a new section (set 741), queued at the next ship. Candidates to measure: the Gem Swap "New board" button's tap size at 390 px (tap-size.cjs); the Keno dock's centre line; the Roulette table's chip row at 320 px.
+
+## Set 741 queue and results (2026-12-08)
+1. PASS: Gem Swap at 390 px: 40 pointer targets, 0 under 44 px (tap-size.cjs), including the "New board" button.
+2. PASS: Roulette at 320 px: 55 pointer targets, 0 under 44 px.
+3. Keno dock centre line at 390 px: the BET amount, ½ and 2× share a centre line within 3 px. Route: keno. Not yet measured.
+4. Roulette chip row at 320 px: the four chip buttons fit one row without horizontal scroll (scroll width 320). Route: roulette. Not yet measured.
+5. The lobby's ENTER pills at 1024 by 768 share a bottom edge per row (the set 734 check, repeated at tablet width). Route: the lobby. Not yet measured.
+- Next: set 741 item 3 (keno dock centre line).
