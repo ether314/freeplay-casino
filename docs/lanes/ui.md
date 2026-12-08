@@ -46215,3 +46215,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1104. Vision: the mines Start button's bottom is inside 390 × 844 with a margin of at least 8 px. Check: the Start button's bottom is at most 836 px at 390 × 844 (set 1090 measured its top at 784 px and set 1055 its bottom at 844 px, so this fails today; a fix is a layout decision, recorded when measured).
   1105. Vision: the roulette first bet button's bottom is inside 390 × 844 with a margin of at least 8 px. Check: its bottom is at most 836 px at 390 × 844 (top at 828 px, so this fails today; to be measured).
 - Start: queue item 1103.
+
+## Set 1132 (1103 passes; 1104 withdrawn; 1105 fails and becomes a fix)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1103 (crash Bet bottom inside 390 × 844): bottom at 741 px. Passes.
+- Item 1104 withdrawn: the 8 px margin was a number I set, not a need the owner stated. The mines Start sits exactly on the fold (bottom 844 px), which passes the bare check of item 1055. A margin rule would be a new layout decision; not adopted.
+- Item 1105 measured and fails: the roulette's first game button (the "1st 12"-style outside bet row) has its top at 828 px and bottom at 876 px, so 32 px of it is below the 844 px fold on a 390 × 844 phone. This is a real partial cut-off, not a margin question.
+- Decision (1105): fix it by moving the first outside-bet row inside the fold, or by letting the table's own top sit higher. Recorded as queue item 1106 below; the first tap target is a shown control, so it must be whole on screen.
+- Queue (open; three items):
+  1106. Fix: the roulette's first bet row is wholly inside 390 × 844. Check: the first game button's bottom is at most 844 px at 390 × 844, and the roulette still screen-passes `node tools/ui/fold-check.cjs` (to be built as a change in `css/app.css`, the roulette block; files: `css/app.css`).
+  1107. Vision: the roulette screen's bet row is fully visible at 320 × 568 without sideways scroll. Check: scroll width is 320 on #/roulette at 320 × 568 (set 1053 measured 320; re-check after 1106).
+  1108. Vision: the blackjack chip row is wholly inside the 390 × 844 viewport. Check: every `.chip` bottom is at most 844 px at 390 × 844 (chips at 546 px, to be measured).
+- Start: queue item 1106.
