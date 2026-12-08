@@ -41,3 +41,5 @@ docs/lanes/reports/q635-bars.txt
 docs/lanes/reports/q636-boost440.txt
 # q642-roulette.txt: queue 642 (roulette wheel 256 at its second in-band view, 1920x1080@1.4)
 docs/lanes/reports/q642-roulette.txt
+# q643-seven.txt: queue 643 (seven 288 at a second lobby view, 1440x900@2.5)
+docs/lanes/reports/q643-seven.txt
