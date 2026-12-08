@@ -1086,6 +1086,8 @@ body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
 
 @media (max-width: 420px) { .game.blackjack .bj-panel > .bet-line { flex-wrap: nowrap; gap: 8px; } .game.blackjack .bj-panel > .bet-line > .btn.big { padding: 12px 10px; font-size: 18px; } }
 
+/* UI-set-721-1: on a 321 to 420 px phone the wheel's bet row had 3 to 4 px between the small buttons; the line wraps so Spin takes its own full-width row, and the tools get 8 px between them. At 320 px the dock is narrow and the UI-W401-1 rule still applies. */
+@media (min-width: 321px) and (max-width: 420px) { body .game.wheel-game .bet-line { flex-wrap: wrap; } body .game.wheel-game .dice-bet-tools { gap: 8px; } body .game.wheel-game .bet-line > .btn-primary { flex: 1 0 100%; } }
 /* UI-set-720-3: at 390 px the dice bet row (BET, ½, 2×, Clear, Roll) ran in one nearly full line, with 4 px between the small buttons. At 420 px and below, Roll takes its own full-width row under the tools, and the tools get 8 px between them (as the mines and coin flip rows already do at 340 px). */
 @media (max-width: 420px) { body .game.dice .dice-bet-tools { gap: 8px; } body .game.dice .bet-line > .btn-primary { flex: 1 0 100%; } }
 @media (max-width: 340px) { .game.mines .chips .chip { width: 44px; height: 44px; font-size: 12px; } .game.mines .bet-line { gap: 6px; } .game.mines .dice-bet-tools { gap: 4px; } .game.mines .dice-bet-tools .btn { padding: 8px 6px; } .game.mines .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }
