@@ -44648,3 +44648,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
   753. Vision: the hero paragraph is at least 16 px at 390. Check: computed font size of `.hero p` at 390 is at least 16 px.
 - Start: queue item 751.
+
+## Set 1002 (items 751 to 753 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 751 (no-match line at least 14 px at 390): 16 px. Passes.
+- Item 752 ("Clear search" text at least 13 px at 390): 16 px. Passes.
+- Item 753 (hero paragraph at least 16 px at 390): 20 px. Passes.
+- Queue (open; three items):
+  754. Vision: the lobby footer text is at least 12 px at 390. Check: computed font size of the footer's text elements at 390 is at least 12 px.
+  755. Vision: the top-bar balance figure is at least 16 px at 390, so it reads at a glance. Check: computed font size of the balance figure in `.topbar` at 390 is at least 16 px.
+  756. Vision: the Add button under the balance has a 44 px tap target at 390 (the one refill, per CLAUDE.md). Check: its bounding box is at least 44 px tall and 44 px wide at 390.
+- Start: queue item 754.
