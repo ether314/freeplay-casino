@@ -11533,4 +11533,6 @@ Queue 603 (2026-12-08; open; written when queue 602 closed):
 2. Vision: `copies-list.py` lists, in the summary line, the copies whose file changed since queue 586 (from `git log` on the copy files). Check: the summary names them.
 3. Vision: a changes log at the bottom of `art-copies.md`: one line per commit that touched a copy file, with the commit's short hash and the copy. Check: the log has a line for each copy named in the settled list.
 
-Start: queue 603 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d` prints `AUDIT: clean (4 game screens and the lobby)`, exit 0. The copy changes of queues 586 to 600 have no layout effect on these screens.
+
+Start: queue 603 item 2.
