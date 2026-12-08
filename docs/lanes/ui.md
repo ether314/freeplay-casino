@@ -42877,3 +42877,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   237. Lobby layout audit (`audit.cjs --ids lobby --widths 320,390,1280`): exit 0 after the last ship, recorded.
   238. Filter count text stays one line at 320 (no wrap of "Player-favored · 128" beyond the set 830 limit): record the line count per pill; the one known two-line pill is the accepted limit.
 - Start: queue item 235 (tile blurb clipping at 320).
+
+## Set 861 (queue items 234 to 238)
+
+- Item 234: recorded limit (set 851); no change.
+- Item 235 (tile blurbs not clipped at 320, first 60): 0 clipped. Passes.
+- Item 236 (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0. Passes.
+- Item 237 (`audit.cjs --ids lobby --widths 320,390,1280`): clean, exit 0. Passes.
+- Item 238 (filter pill lines at 320): four pills on one line; "Player-favored · 128" on two (the accepted limit from set 830). Passes as the recorded limit.
+- Queue (five new; item 239 is the first):
+  239. Lobby title and hero text at 1920: no one-word last line in the hero paragraph. Check: `text-widows.cjs --widths 1920 --ids lobby` exit 0 (if the tool takes that width; otherwise 1280 recorded).
+  240. Tile hover at 1920 keeps the tile inside its grid cell (no overlap with the next tile's left edge). Check: hovered tile's right edge is at most the next tile's left edge, measured at 1920.
+  241. The lobby search has a clear visual state when filled with text (the value is visible, contrast at least 4.5:1 for the typed text). Check: colour of `input.game-search` text against its background at 390 with a typed value (by hand, darkest stop).
+  242. Lobby first tile focus with keyboard at 390 scrolls the tile into view without hiding it behind the sticky bar. Check: focused tile top at least the bar bottom (117 px at 390) after `focus()` with scrollIntoView.
+  243. The Jump button's label at 390 stays one line when the page is zoomed to 200% (a 640 CSS px viewport). Check: one rendered line at 640 wide.
+- Start: queue item 239 (hero paragraph widows at 1920).
