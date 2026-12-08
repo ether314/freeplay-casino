@@ -2942,4 +2942,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/return-text.cjs --lobby` after the next merge. Check: both exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 954.
+## Set 954 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 283 screens, contrast 570, keyboard 284, arcade HUD 9, clean.
+- Item 2 PASS: `title-check.cjs` exit 0; `return-text.cjs --lobby` exit 0: 0 mismatches. Screens with no return on screen grew from 11 to 13 (15 with no header return); the set 842 limit covers these new routes, and their figures are in the Paytable.
+- Item 3 PASS: `fold-check.cjs` exit 0: 286 routes, 0 folds.
+
+## Queue for set 955 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+
+- Next: item 1 of set 955.
