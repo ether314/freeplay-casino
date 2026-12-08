@@ -11743,3 +11743,14 @@ Queue 622 (2026-12-08; written when queue 621 closed):
 3. Vision: the `CENTRE_BANDS` entries in `js/lobby.js` (crown and diamond) get a line in `art-copies.md` with the density range that draws each, from the table's Bands column. Check: the table names the lobby bands for `crown-288.webp` and `diamond-288.webp`.
 
 Start: queue 622 item 1.
+
+## Queue 622 results (2026-12-08)
+
+1 RESULT (DONE, NO CHANGE): a 278 px re-cut of `diamond.png` on slots at 1.9x reads 46.6 dB at q95 (13,994 bytes, 16 KB smaller) and 72.0 dB lossless (28,232 bytes). The same candidates on the lobby at 2.155 and 2.19 read 39.9 to 41.7 dB (lossless 41.7 and 40.8, q95 40.6 and 39.9), under the bar. The lobby draws the same file at 267 to 272 px, where the 288 copy reads 42.9 and 42.0. A copy that passes on slots and fails in the lobby fails the rule (every view that draws it), so `diamond-288.webp` stays. A per-route copy for slots is queue 623 item 1.
+
+Queue 623 (2026-12-08; written when queue 622 closed):
+1. Vision: a route-specific `diamond-278.webp` (q95, cut from `diamond.png` at 278 px) for the slots route only, where `diamond-288.webp` reads 41.5 dB at 1.9x (278 px); the lobby keeps `diamond-288.webp`. Check: a result line for the slots reading of the new file (46.6 dB expected from queue 622 item 1), the lobby reading of `diamond-288.webp` unchanged at 42.9 and 42.0, and the cross-lane change named in the commit message, with its line in `docs/lanes/cross-lane.md`.
+2. Vision: `copies-list.py` names the views of each NEAR copy in the summary (queue 622 item 2). Check: the summary's NEAR line lists each NEAR copy's lowest view.
+3. Vision: the `CENTRE_BANDS` lobby density ranges for `crown-288.webp` and `diamond-288.webp` get a line in `art-copies.md` (queue 622 item 3). Check: the table names those ranges.
+
+Start: queue 622 item 2 (then 623 item 1).
