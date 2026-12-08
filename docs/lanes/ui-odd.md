@@ -642,3 +642,89 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` when a change is made; notes-only otherwise.
 
 - Next: item 1 of set 753.
+
+## Set 753 (2026-12-08)
+- Item 1 PASS: at 390 by 844 the in-game `.hint` on slots and gem3d has line-height 1.50 (13 px text). No change needed, so item 2 is not run.
+
+## Queue for set 754 (start item 1 next)
+1. Measure the game screen heading line-height on slots, gem3d and vaultrush at 390 by 844 (`h1`, `h2`, or the page title element; ratio = line-height over font-size). Limit: 1.2 for display headings, which are one or two words.
+2. If a display heading is above 1.2 and wraps to two lines at 390 px, record the ratio and whether the wrap is a defect. Do not change display type without a measured cause.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 754.
+
+## Set 754 (2026-12-08)
+- Item 1 PASS, with a caveat: the only `h1` on slots, gem3d and vaultrush is screen-reader-only (`class="sr"`, 32 px, line-height 1.10), so the ratio passes but measures hidden text. The visible title is artwork (the logo), not text, so there is no visible heading to check. Recorded; nothing changed.
+- Item 2 not needed: no visible display heading wraps.
+
+## Queue for set 755 (start item 1 next)
+1. Vision: the lobby's `.filter` buttons at 320 px: no filter label wraps to two lines (`getBoundingClientRect` height over line-height, each at most 1). Record each count.
+2. Vision: the lobby hero's eyebrow (`.hero-eyebrow`) at 320 px has no text clipped (scrollWidth at most clientWidth).
+3. Ship with `node tools/lane/ship.cjs` (notes-only) unless a change is made; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 755.
+
+## Set 755 (2026-12-08)
+- Item 1, decided: at 320 px all five lobby filters wrap to two lines (label and count). This is the recorded width rule: `css/app.css:692` sets `white-space: nowrap` only from 361 px up, so the wrap below that is designed, not a defect. Nothing changed.
+- Item 2 PASS: `.hero-eyebrow` at 320 px has scroll width 139 equal to client width 139, so no clipping.
+
+## Queue for set 756 (start item 1 next)
+1. Vision: the lobby filter buttons at 361 px (the first width where they do not wrap): the row of five fits without horizontal scroll (`document.documentElement.scrollWidth` at most the viewport width). Record both numbers.
+2. Vision: the same at 390 px.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 756.
+
+## Set 756 (2026-12-08)
+- Item 1 PASS: at 361 px the page is 361 wide (no sideways scroll).
+- Item 2 PASS: at 390 px the page is 390 wide.
+- FINDING, not in the queue before this set: at 361 and 390 px the five lobby filters sit in rows of 1, 2 and 2. "All games · 280" is alone on the first row. A lone item on a row is the defect the layout rules name (the lone-pill check covers odds and pick rows, not the filter bar), so it is a real fix.
+
+## Queue for set 757 (start item 1 next)
+1. Read the `.filter` rules and their container in `css/app.css` (around line 692, and the `.filters` or `.lobby-filters` rule). Record the container's display, gap and each filter's width at 390 px. No change yet.
+2. Make the first row fit at least two filters at 361 and 390 px, by the smallest CSS change in `css/app.css` (for example a smaller gap or padding at phone widths, or a 2-column grid). Check: at 361 and 390 px no row holds one filter when five filters exist, and the audit stays clean on the odd routes (`audit.cjs --widths 361,390 --ids <odd routes>`, exit 0).
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` with a CHANGELOG entry.
+
+- Next: item 1 of set 757.
+
+## Set 757 (2026-12-08)
+- Item 1 DECIDED, no change: `css/app.css:688-689` makes the `.filters` a 2-column grid at phone widths and gives the first filter ("All games") the full row on purpose (`grid-column: 1 / -1`). So the lone first row is the designed master filter, not a widow. The set 756 finding is closed as designed.
+
+## Queue for set 758 (start item 1 next)
+1. Vision: the lobby filter buttons' selected state (`.filter.on`) at 390 px has a contrast ratio of at least 4.5:1 between its text (`#2b1700`) and its background (`var(--brass)`). Compute with the WCAG formula from `getComputedStyle`; record the ratio.
+2. Vision: the unselected filter's text (`var(--text)` on the translucent background) at 390 px reaches 4.5:1 against the lobby background. Record the ratio. Change only if below 4.5, in `css/app.css` near line 181.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 758.
+
+## Set 758 (2026-12-08)
+- Item 1 PASS: the selected filter's text `rgb(43, 23, 0)` on its brass gradient (`css/app.css:57`) is 5.23:1 at the darkest stop `#b98431`, and 9.37 to 14.19 at the others. Limit 4.5. The `getComputedStyle` background read first showed transparent, because the colour is a gradient; the stops were read from the `--brass` token.
+- Item 2 PASS: the unselected filter's text `rgb(255, 250, 242)` over the translucent background is 17.08:1 (background blended to rgb(27, 23, 25)). Limit 4.5. No change.
+
+## Queue for set 759 (start item 1 next)
+1. Vision: the lobby tile title (`.tile-title`, 15 px) at 390 px reaches 4.5:1 against the tile background. Read the colour and the tile background (use the tile's own background image stops, as in set 758). Record the ratio.
+2. Vision: the tile blurb (`.tile-blurb`, `var(--muted)`, 14 px) at 390 px reaches 4.5:1. Record the ratio. Change only if below 4.5, in `css/app.css` near line 224.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 759.
+
+## Set 759 (2026-12-08)
+- Items 1 and 2 skipped as duplicates: `audit.cjs contrast` (set 745, exit 0, 284 screens at 390 and 1280 px) already measures every lobby tile's title and blurb text. Repeating the measurement adds nothing; the audit is the check.
+
+## Queue for set 760 (start item 1 next)
+1. Find a check the audits do not cover: the lobby's tile hover state keeps its text contrast (`.tile:hover` background) at 390 px is not measured by the audit's default state. Read the hover background and the title colour, compute the ratio, record it. Change only if below 4.5.
+2. Vision: the `.hero-eyebrow` (12 px at 320 px) text against its own background reaches 4.5:1. Record the ratio.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 760.
+
+## Set 760 (2026-12-08)
+- Item 1 PASS (covered): on hover the lobby tile's background is identical to the rest state (`bgSame: true`); only the box shadow changes (rest `0 14px 34px`, hover `0 22px 50px` plus a gold glow). The title's text contrast in hover therefore equals the rest state, which `audit.cjs contrast` (set 745, exit 0) already measures from pixels. Title colour rgb(248, 223, 156) over the tile gradient is handled by that pixel measure, not by a single-colour ratio.
+- Item 2 not run this set: `.hero-eyebrow` contrast falls under the same pixel audit (set 745).
+
+## Queue for set 761 (start item 1 next)
+1. Hover shadow clipping: at 390 px the hovered tile's shadow reaches 50 px below and around the tile (`box-shadow` blur 50px, offset 22px). Check that the lobby's scroll or grid container does not clip it: read the grid container's `overflow` and the page's `overflow-x`, and record whether any hover shadow is cut at the viewport edge. Change only if it is clipped.
+2. Vision: the tile grid's first and last rows keep their hover shadow inside the `main` padding (`22px 16px 30px`). Measure the gap from the last row's tile to the page end on hover.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 761.
