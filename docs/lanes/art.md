@@ -12188,7 +12188,17 @@ Queue 663 (2026-12-08; written when queue 662 closed):
 2. Vision: tools/playtest/lobby-boxes.cjs from the scratchpad probe (queue 652 and 660), with a usage line, so the box measurement is repeatable. Check: the file exists and prints one line per window.
 3. Vision: the THIN line (21 rows) is re-read at the next table regeneration, with the row-by-row diff against da35c5222. Check: the diff in these notes.
 
-Start: queue 663 item 1.
+Done (2026-12-08, queue 663):
+2. Done. tools/playtest/lobby-boxes.cjs: the lobby's Boost container widths in CSS px (the unit the container queries use) and the crown and diamond img boxes in device px, at the default windows or WINDOWS=WxH@DPR,... It prints one line per window and exits 0. Current run: Boost containers 345 (768x1024@2), 303 (1024x768@1.5), 315 (1280x800@1) CSS px, the same as queue 652; the crown img boxes 160 to 232 device px. Note: the queue 652 and 654 widths were CSS px too (the probe did not multiply by the device ratio), so those sweep results stand: no Boost container in the crest's 445 to 460 CSS px band between 430 and 1100 px.
+1. Carried to queue 664 item 1 (the machine-draws selector print).
+3. Carried to queue 664 item 3.
+
+Queue 664 (2026-12-08; written when queue 663 closed):
+1. Vision: machine-draws.cjs prints the element's selector for each reading (a one-line addition to its output, keeping every option working; the lane notes say the report line is unchanged for existing parsers, so the selector goes after the existing fields). Check: a run prints the selector on each line; the existing report format still parses in the copies table (the gate exits 0).
+2. Vision: the crown-224 box (193 device px at 650x460@1.85, queue 659) traced with the selector from item 1: the element that draws it is named here. Check: the selector in these notes, or the attempt recorded.
+3. Vision: the THIN line (21 rows) re-read at the next table regeneration, with the row-by-row diff against 5e2d82b17. Check: the diff in these notes.
+
+Start: queue 664 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
