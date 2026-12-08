@@ -41632,3 +41632,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 4 DECIDED, no change, with the route corrected: `#/achievements` is not a route (it falls back to the lobby). Achievements is a section of the "Your numbers" page (`#/progress`, an H2 at 2335 px). On that page the back link ("← Lobby", centre 177 px) sits on its own row above the H1 "Your numbers" (centre 224 px), 47 px lower. The page has no game header row, so the stacked heading is the page's own layout, not a game-head defect. Rejected: aligning the H1 with the link, which would crowd the link into the title's row at 390 px.
 - Item 5 PARTLY MEASURED: the "Your numbers" page has no Close button (it is a page with a "← Lobby" link), so the Close check does not apply. The back link is at the left gutter (16 px) and is above the fold. No change.
 - Set 737 closes. Next: a new section (set 738), queued at the next ship from fresh screenshots of two game screens not yet reviewed at 390 px (Dragon Tiger and Pick Rank).
+
+## Set 738 results (2026-12-08): Dragon Tiger at 390 by 844, checked; no change
+1. PASS: the Dragon and Tiger side pills are equal (46 px tall, 175 px wide, on one line).
+2. PASS: the "VS" sits on the centre line of the two card slots (195 px for both).
+3. PASS by the set 734 check: `text-widows.cjs` reports no one-word last line on the screen's hint.
+4. Not yet measured: Pick Rank (`pickrank`) at 390 by 844, from the screenshot taken for this set. Next: its Deal button and card slots are checked the same way (its fold is recorded at 320 px only, set 727).
+- Next: set 738 item 4 (Pick Rank at 390 px).
