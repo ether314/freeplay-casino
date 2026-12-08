@@ -1544,3 +1544,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 835.
+
+## Set 835 (2026-12-08)
+- Item 1 PASS: the slots Paytable dialog is 358 px wide at 390 px, and the page's scroll width is 390 (no sideways scroll).
+- Item 2 PASS: the Paytable dialog's Close button is 46 px tall (limit 44).
+
+## Queue for set 836 (start item 1 next)
+1. Vision: the Paytable dialog's content (its scroll height) at 390 px fits the dialog's box or scrolls inside it (the dialog body's scroll height minus client height is reported). Record both numbers.
+2. Vision: the Paytable dialog closes with Escape and focus returns to the Paytable button (`focus-return.cjs` covers it, exit 0 at set 745; re-run for slots only if needed). Record the result for slots.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 836.
