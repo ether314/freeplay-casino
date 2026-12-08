@@ -1333,3 +1333,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 816.
+
+## Set 816 (2026-12-08)
+- Item 1 PASS: at 390 px the h1's lines are 213 px and 180 px wide, a 15% difference (limit 30%).
+- Item 2 PASS: at 390 px the h1 ends at 265 px, inside the hero card (bottom 361 px).
+
+## Queue for set 817 (start item 1 next)
+1. Vision: the lobby's `.claim` panel's text does not overflow the claim panel's width at 1280 px (the panel's text scroll width at most its client width). Record both.
+2. Vision: the `.hero-card` and `.claim` have equal heights at 1280 px (within 4 px), or the taller one sets the row height. Record both heights.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 817.
