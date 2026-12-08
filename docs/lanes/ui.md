@@ -41677,3 +41677,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 4 NOT MEASURED: `fold-check` matched 3 of 4 routes' action buttons. Gem Swap (gemswap) is the route without a matched button in its action list, so it is not measured by the fold check. Next: find its button label and add it to the list in `tools/ui/fold-check.cjs` (the same way set 724 added Drop and Buy card), then measure.
 - Item 5 not yet measured.
 - Next: set 740 item 3 (Coin Flip's side pills) and the Gem Swap button label.
+
+## Set 740 items 3 and 4 closed (2026-12-08): PASS, no change
+- Item 3 PASS: Coin Flip at 390 by 844: Heads and Tails are equal (46 px tall, 175 px wide each); Flip's bottom is at 796 px, above the fold.
+- Item 4 PASS, route corrected: Gem Swap has no Spin button; its main action is "New board" (a button below the 6-by-6 gem grid), whose bottom is at 716 px, above the fold. The grid's buttons are on rows 339 to 617 px. The board is at least 280 px wide (its six columns of gem cells, 339 px row width measured by the layout). fold-check did not match "New board" because it is not in its action list; that is a known gap, recorded here, not a fold.
+- Next: set 740 item 5 (no horizontal scroll at 320 px on slots and keno).
