@@ -2486,3 +2486,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/keyboard` check (`node tools/ui/audit.cjs keyboard --report`) in the foreground with a ten-minute limit. Check: exit 0.
 
 - Next: item 1 of set 911.
+
+## Set 911 (2026-12-08)
+- Item 1 PASS: `return-text.cjs --lobby` exit 0: 254 tiles state a return, 241 compared with the header, 4 with the note, 0 mismatches. 11 screens with no return on screen are the accepted set 842 limit (the return is in the Paytable).
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots,gem3d,vaultrush`: sideways 0, Close out of reach 0. Main action below the viewport on 6 measures (reel SPIN, set 838; lobby first tile, set 584). No new finding.
+- Item 3 PASS: `audit.cjs keyboard`: clean, 281 screens.
+
+## Queue for set 912 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` again after the next merge from another lane. Check: exit 0.
+2. Vision: `node tools/ui/small-text.cjs --below 11` at 320 px is not measured by the tool (390 only); note that and skip. Instead run `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 912.
