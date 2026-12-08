@@ -45119,3 +45119,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   855. Vision: on a short desktop window the progress card still reaches keyboard users after the games. Check: in DOM order, the first `.tile` precedes `.pg-open` at 1280 × 800.
   856. Vision: at 1280 × 1000 the first tile is on screen (top 929 measured). Check: the first `a.tile` top is less than 1000 px at 1280 × 1000 (passes now).
 - Start: queue item 854.
+
+## Set 1040 (items 853 to 856 measured; 853 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 853 (hero coin at least 16 px from the hero paragraph) withdrawn: the coin is drawn in the 3D hero's canvas (`.hero-3d`), not as a DOM box. The `.hero-gems` fallback is not rendered in this run, so the check had nothing to measure. A pixel check would need the canvas read back, which the lobby audit does not do. Decision: the coin is art (the art lane's), and the hero copy is clear of it by eye in set 1038.
+- Item 854 (first tile top under 768 at 1024 × 768): 590. Passes.
+- Item 855 (first `.tile` precedes `.pg-open` in DOM order at 1280 × 800): true. Passes; keyboard order matches the screen after the move in set 1039.
+- Item 856 (first tile top under 1000 at 1280 × 1000): 929 (set 1039). Passes.
+- Queue (open; three items, each run with an existing tool):
+  857. Vision: the lobby has no one-word last line at 320, 390 and 1280 px. Check: `node tools/ui/text-widows.cjs` reports zero for the lobby's text and titles (exit 0 on the lobby rows).
+  858. Vision: the lobby has no element below the fold on a 390 × 844 phone that is a main action. Check: `node tools/ui/fold-check.cjs` reports no lobby line.
+  859. Vision: the lobby holds at 844 × 390 (a phone held sideways) with no sideways scroll and a reachable first tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exits 0.
+- Start: queue item 857.
