@@ -43963,3 +43963,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   579. Vision: the dialog's table does not wrap a value onto two lines at 320 (every value cell is one line). Check: each value cell's text is one line at 320.
   580. Vision: the lobby's balance pill has a readable size at 390 (at least 12 px). Check: computed `font-size` of the balance text at 390, at least 12 px.
 - Start: queue item 578 (table rules inside the dialog at 320).
+
+## Set 942 (items 578 to 580 measured; queue refilled)
+
+- Item 578 (table rows stay inside the dialog at 320): 12 rows, 0 outside the dialog's box. Passes.
+- Item 579 (every value cell is one line at 320): withdrawn. One of 12 cells wraps to two lines, the "This session" cell ("₿0.00 · 0 rounds · …"), because it carries the round count with the amount. The wrap is readable and nothing is clipped; forcing one line would shrink or drop the round count. Decision: keep the wrap.
+- Item 580 (the balance text is at least 12 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  581. Vision: the "Your numbers" dialog's first heading and its Close row keep a 16 px side gutter at 320 (the dialog text starts at least 16 px from the viewport edge). Check: the dialog's left edge is at least 8 px from the viewport edge at 320 (the modal's own padding gives the inner gutter).
+  582. Vision: the lobby's game tiles show their art at the same height in each row at 390 (no tile in a row is taller than its neighbours). Check: tile heights in one grid row are equal within 2 px at 390.
+  583. Vision: the games grid has no empty cell at the end of the last row at 390 (the tiles fill the row; or the last row is a designed partial row). Check: the last row's tile count and the column count are recorded; no gap wider than one tile.
+- Start: queue item 581 (dialog gutter at 320).
