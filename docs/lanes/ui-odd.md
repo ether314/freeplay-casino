@@ -1761,3 +1761,61 @@ Plateau note: the odd-route audits are clean across these sets. The open items a
 3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0; the count recorded.
 
 - Next: item 1 of set 853.
+
+## Set 853 (2026-12-08)
+- Item 1 PASS: `landscape-check.cjs --ids progress,arcade` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0 (4 screens).
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on all 284 routes.
+
+Plateau note: the standing audits are clean on current main, and the open items are recorded limits or requests (set 838, set 842, set 850). Five new Vision items are written below, from the lane goal, so the lane keeps a concrete next step.
+
+## Queue for set 854 (start item 1 next)
+1. Vision (focus): Tab to a lobby tile at 1280 and screenshot the keyboard focus ring (scratchpad, read it). Check: the ring is visible on the tile's art and text; the judgement and the path are recorded; one change if the ring is cut off by the tile's overflow.
+2. Vision (hover): hover a lobby tile at 1280 and screenshot the lift (scratchpad). Check: the lift stays inside the grid column and does not cover the tile above; judgement recorded.
+3. Vision (dialog): the Paytable dialog's Close button at 1280 relative to its title (scratchpad screenshot). Check: the Close sits on the title's line or below it, not clipped at the dialog's corner; judgement recorded.
+4. Vision (topbar): the Sound button's active ring at 390 (scratch screenshot of the topbar). Check: the ring is not clipped by the topbar's edge; judgement recorded.
+5. Vision (hero): the hero's dotted frame at 1280 (scratch screenshot of the hero only). Check: the frame's corners do not collide with the MEMBERS' SALON pill; judgement recorded.
+
+- Next: item 1 of set 854.
+
+## Set 854 (2026-12-08)
+- Item 1 PASS (judgement): Tab to the first lobby tile (Gem Rush) at 1280 by 800 (scratch screenshot set854-focus-1280.png). The white focus outline stands out on the dark tile and is not clipped on any side.
+- Item 2 PASS (measured): hovering the second tile at 1280 lifts it 8 px (y 307 to 299) and it overlaps 0 neighbouring tiles.
+- Item 3 (measured, decision recorded, no change): the slots Paytable at 1280 by 800: the dialog box is 40 to 760 px, and its Close button sits at 807 to 853 px, below the box. The dialog scrolls (content 837 px in a 716 px box), so Close is reachable by scrolling, and Escape closes it. Cause: `.modal .modal-actions { position: static }` (app.css:1264), the UI-W38-1 decision, which makes the action row follow the text at every width "so a reader sees the whole text at rest". Trade-off kept, not re-decided here: at short desktop heights the Close is below the fold of the dialog.
+- Item 4 PASS (measured): the Sound button at 390 by 844 sits at 280 to 324 px by 10 to 54 px inside the 117 px topbar; its 14 px glow is not clipped.
+- Item 5 PASS (judgement from set 840's screenshot): the "Members' salon" pill clears the hero's dotted frame by about 20 px at 1280.
+
+## Queue for set 855 (start item 1 next)
+1. Vision: the Paytable at 320 by 640 (a short phone): the dialog's Close is reachable by scrolling the dialog, and the dialog's box stays inside the viewport. Measure both (scratch probe, deleted). Check: Close's top is inside the dialog's scroll range; no sideways scroll.
+2. Vision: `node tools/ui/audit.cjs --widths 320 --ids lobby` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/tap-size.cjs --width 844 --ids lobby` (landscape phone taps). Check: exit 0; each target 44 px or more, or the reason recorded.
+4. Vision: scratch screenshot of the lobby at 320 by 640 (read it). Check: one judgement recorded with the path.
+5. Vision: `node tools/ui/focus-return.cjs` after the set 854 measurements (no code changed here, so this is only a repeat if main moved). Check: exit 0; skip if main has not moved since set 846.
+
+- Next: item 1 of set 855.
+
+## Set 855 (2026-12-08)
+- Item 1 PASS (measured): the slots Paytable at 320 by 640: the dialog box is 16 to 304 px wide and 32 to 608 px tall (inside the viewport); no sideways scroll (document width 320). Close is at 818 px at rest (below the viewport) and at 544 to 590 px after the dialog scrolls to its end, inside the box. Same placement as set 854 (UI-W38-1), reachable by scrolling.
+- Item 2 PASS: `audit.cjs --widths 320 --ids lobby` exit 0: clean.
+- Item 3 PASS: `tap-size.cjs --width 844 --ids lobby`: 40 pointer targets, 0 under 44 px.
+- Item 4 (judgement, art-lane observation, no change): the lobby at 320 by 640 (scratch screenshot set855-lobby-320x640.png). The hero and the daily card stack cleanly, and the "Jump to the games" button is cut at the fold as the scroll cue. The hero coin reads pale over the frame's top-right corner at this width. Art, so recorded for the art lane, not changed.
+- Item 5 PASS: `focus-return.cjs` on current main, exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 856 (start item 1 next)
+1. Vision: the gem3d Paytable at 390 by 844 (scratch probe, deleted): the dialog box stays inside the viewport and the Close's top is inside the dialog's scroll range. Check: both measured; no sideways scroll.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main (about a minute). Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 856.
+
+## Set 856 (2026-12-08)
+- Item 1 PASS (measured): the gem3d Paytable at 390 by 844: the dialog box is 16 to 374 px wide and 42 to 802 px tall, inside the viewport; no sideways scroll (document width 390). Close is at 879 px at rest and at 734 to 780 px after the dialog scrolls to its end, inside the box.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches.
+
+## Queue for set 857 (start item 1 next)
+1. Vision: the phone topbar's "Your numbers" button at 390 by 844 (the second row, full width): measure its left and right against the 16 px side gutter (scratch probe, deleted). Check: both edges at 16 px (or the gutter the lobby uses); recorded; a change only if an edge is off.
+2. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids gem3d,slots` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids lobby`. Check: exit 0, or each row named (the lobby first-tile rows are the accepted limit from set 584).
+
+- Next: item 1 of set 857.

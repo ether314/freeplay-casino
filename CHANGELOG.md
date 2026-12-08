@@ -1,3 +1,7 @@
+## Art lane: the TOTAL BET coins are sharper on a phone at 2.5 to 4 times the screen density
+
+On the Gem Rush slot, the TOTAL BET stack of coins took one fixed picture on any phone at 2.5 times and up, whatever size it was drawn at: a 390 px phone at 3 times (89 px) read 40.0 dB against the original for the three-coin stack and 40.4 for the five-coin one, and a 412 px phone at 3.5 times (104 px) read 39.0 and 39.8 (the target is 41). The stacks now take the smallest picture that reads 41.5 dB or better on both phone sizes (a window up to 380 px wide, and 384 px and up): the three-coin stack takes the 96 px copy (50.7 dB at 89 px, 47.5 at 104), the five-coin stack takes the 80 px copy up to 3 times, the 96 px copy up to 3.8 times and the full-size picture above. A phone at 3x loads 2 to 5 KB more for the stack.
+
 ## UI lane: Gem Stack's Drop and Bingo's Call are above the fold at 1536 by 864
 
 - Gem Stack's Drop was 16 px below the fold and Bingo's Call 28 px below it in windows 861 to 899 px high. Both screens are now zoomed to 0.9 in that height range, so both buttons are visible. Windows 900 px high and taller are unchanged.
