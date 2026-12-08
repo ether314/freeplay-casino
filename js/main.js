@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'compasspick', name: 'Compass Pick', cat: 'table', badge: 'NEW', blurb: 'Pick a direction · the needle lands · near pays · 96% return', mod: lazy('./games/compasspick.js'), art: lobby.artWheel },
+  { id: 'compasspickboost', name: 'Compass Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · pick a direction · exact hit pays 4.48× · 102% return', mod: lazy('./games/compasspick-boost.js'), art: lobby.artWheel },
   { id: 'colorruns', name: 'Color Runs', cat: 'table', badge: 'NEW', blurb: 'Seven gems · fewer runs of one color pay more · 96% return', mod: lazy('./games/colorruns.js'), art: lobby.artPickThree },
   { id: 'colorrunsboost', name: 'Color Runs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven gems · one run pays 224.38× · 102% return', mod: lazy('./games/colorruns-boost.js'), art: lobby.artPickThree },
   { id: 'orbitmatch', name: 'Orbit Match', cat: 'table', badge: 'NEW', blurb: 'Two rings · the inner ring turns to its best match · 96% return', mod: lazy('./games/orbitmatch.js'), art: lobby.artWheel },
@@ -465,6 +467,8 @@ TRACK_FOR.multiplierduo = 'lounge';
 TRACK_FOR.tileflip = 'lounge';
 TRACK_FOR.orbitmatch = 'lounge';
 TRACK_FOR.colorruns = 'lounge';
+TRACK_FOR.compasspick = 'lounge';
+TRACK_FOR.compasspickboost = 'lounge';
 TRACK_FOR.colorrunsboost = 'lounge';
 TRACK_FOR.orbitmatchboost = 'lounge';
 TRACK_FOR.tileflipboost = 'lounge';

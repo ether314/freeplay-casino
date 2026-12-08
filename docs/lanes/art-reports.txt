@@ -85,3 +85,23 @@ docs/lanes/reports/q684-topaz224a.txt
 docs/lanes/reports/q684-topaz224b.txt
 # q684-topaz224c: queue 684 (topaz 224 lossless 220 cut, measured at its views, part c)
 docs/lanes/reports/q684-topaz224c.txt
+# q685-emerald224a: queue 685 (emerald 224 lossless 220 cut, measured at its views, part a)
+docs/lanes/reports/q685-emerald224a.txt
+# q685-emerald224b: queue 685 (emerald 224 lossless 220 cut, measured at its views, part b)
+docs/lanes/reports/q685-emerald224b.txt
+# q685-emerald224c: queue 685 (emerald 224 lossless 220 cut, measured at its views, part c)
+docs/lanes/reports/q685-emerald224c.txt
+# q685-emerald224d: queue 685 (emerald 224 lossless 220 cut, measured at its views, part d)
+docs/lanes/reports/q685-emerald224d.txt
+# q686-crown174: queue 686 (crown 174 lossless 162 cut, lobby, two distinct boxes)
+docs/lanes/reports/q686-crown174.txt
+# q687-crown174: queue 687 (crown 174 162 cut re-measured after its commit, lobby, two boxes)
+docs/lanes/reports/q687-crown174.txt
+# q687-emerald224a: queue 687 (emerald 224 220 cut re-measured after its commit, part a)
+docs/lanes/reports/q687-emerald224a.txt
+# q687-emerald224b: queue 687 (emerald 224 220 cut re-measured after its commit, part b)
+docs/lanes/reports/q687-emerald224b.txt
+# q687-emerald224c: queue 687 (emerald 224 220 cut re-measured after its commit, part c)
+docs/lanes/reports/q687-emerald224c.txt
+# q687-emerald224d: queue 687 (emerald 224 220 cut re-measured after its commit, part d)
+docs/lanes/reports/q687-emerald224d.txt

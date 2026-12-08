@@ -1,0 +1,38 @@
+== lobby at 1920x1080 at 1.4x: 24 machine pictures drawn, 24 copies
+== lobby at 1920x1000 at 1.4x: 24 machine pictures drawn, 24 copies
+== lobby at 1280x800 at 1.25x: 24 machine pictures drawn, 24 copies
+== lobby at 1536x864 at 1.25x: 24 machine pictures drawn, 24 copies
+   reel-velvet.webp at 441x441 px (lobby 1920x1080@1.4, cover, tiled, ref reel-velvet.png): 43.9 dB
+   crest-gem-128.webp at 106x106 px (lobby 1920x1080@1.4, contain, ref crest-gem.png): 47.2 dB
+   blackjack-card-192.webp at 190x226 px (lobby 1920x1080@1.4, 100% 100%, ref blackjack-card.png): 45.5 dB
+   blackjack-card-192.webp at 187x224 px (lobby 1920x1080@1.4, 100% 100%, ref blackjack-card.png): 48.8 dB
+   roulette-wheel-256.webp at 252x252 px (lobby 1920x1080@1.4, contain, ref roulette-wheel.png): 44.7 dB
+   crest-gem-boost-128.webp at 106x106 px (lobby 1920x1080@1.4, contain, ref crest-gem-boost.png): 47.2 dB
+   tile-gem-rush-240.webp at 216x216 px (lobby 1920x1080@1.4, img, ref tile-gem-rush.png): 41.4 dB [sel: img < div.art.art-slots.art-machine]
+   crown-192.webp at 129x129 px (lobby 1920x1080@1.4, img, ref crown.png): 47.1 dB [sel: img.sym.sym3d.l < picture]
+   diamond-224.webp at 174x174 px (lobby 1920x1080@1.4, img, ref diamond.png): 47.6 dB [sel: img.sym.sym3d.c < picture]
+   seven-192.webp at 129x129 px (lobby 1920x1080@1.4, img, ref seven.png): 51.3 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+   coin-192.webp at 129x129 px (lobby 1920x1080@1.4, img, ref coin.png): 50.0 dB [sel: img.sym.sym3d.l < picture]
+   crown-174.webp at 162x162 px (lobby 1920x1080@1.4, img, ref crown.png): 66.8 dB [sel: img.sym.sym3d.c < picture]
+   crown-192.webp at 162x162 px (lobby 1920x1080@1.4, img, ref crown.png): 43.8 dB [sel: img.sym.sym3d.c < picture]
+   emerald-192.webp at 129x129 px (lobby 1920x1080@1.4, img, ref emerald.png): 49.8 dB [sel: img.sym.sym3d.l < div.art.art-slots.art-3d]
+   star-192.webp at 174x174 px (lobby 1920x1080@1.4, img, ref star.png): 47.2 dB [sel: img.sym.sym3d.c < div.art.art-slots.art-3d]
+   topaz-192.webp at 129x129 px (lobby 1920x1080@1.4, img, ref topaz.png): 49.4 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+   reel-velvet.webp at 394x394 px (lobby 1280x800@1.25, cover, tiled, ref reel-velvet.png): 44.7 dB
+   crest-gem-128.webp at 95x95 px (lobby 1280x800@1.25, contain, ref crest-gem.png): 50.0 dB
+   blackjack-card-192.webp at 170x202 px (lobby 1280x800@1.25, 100% 100%, ref blackjack-card.png): 48.3 dB
+   blackjack-card-192.webp at 167x200 px (lobby 1280x800@1.25, 100% 100%, ref blackjack-card.png): 50.8 dB
+   roulette-wheel-256.webp at 225x225 px (lobby 1280x800@1.25, contain, ref roulette-wheel.png): 48.2 dB
+   crest-gem-boost-128.webp at 95x95 px (lobby 1280x800@1.25, contain, ref crest-gem-boost.png): 49.9 dB
+   tile-gem-rush-224.webp at 193x193 px (lobby 1280x800@1.25, img, ref tile-gem-rush.png): 44.9 dB [sel: img < div.art.art-slots.art-machine]
+   crown-192.webp at 115x115 px (lobby 1280x800@1.25, img, ref crown.png): 47.8 dB [sel: img.sym.sym3d.l < picture]
+   diamond-192.webp at 155x155 px (lobby 1280x800@1.25, img, ref diamond.png): 45.4 dB [sel: img.sym.sym3d.c < picture]
+   seven-144.webp at 115x115 px (lobby 1280x800@1.25, img, ref seven.png): 48.5 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+   coin-144.webp at 115x115 px (lobby 1280x800@1.25, img, ref coin.png): 47.6 dB [sel: img.sym.sym3d.l < picture]
+   crown-174.webp at 145x145 px (lobby 1280x800@1.25, img, ref crown.png): 42.5 dB [sel: img.sym.sym3d.c < picture]
+   crown-192.webp at 145x145 px (lobby 1280x800@1.25, img, ref crown.png): 45.7 dB [sel: img.sym.sym3d.c < picture]
+   emerald-144.webp at 115x115 px (lobby 1280x800@1.25, img, ref emerald.png): 46.9 dB [sel: img.sym.sym3d.l < div.art.art-slots.art-3d]
+   star-192.webp at 155x155 px (lobby 1280x800@1.25, img, ref star.png): 50.0 dB [sel: img.sym.sym3d.c < div.art.art-slots.art-3d]
+   topaz-144.webp at 115x115 px (lobby 1280x800@1.25, img, ref topaz.png): 47.0 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+RESULT: every measured machine copy at its drawn box at or above 39 dB (32 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.4 over 32 readings

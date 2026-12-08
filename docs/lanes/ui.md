@@ -44408,3 +44408,59 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   701. Vision: the search field's count line does not shift the tile grid when it appears (the grid's top does not jump by more than 2 px when the count line first shows). Check: the first tile's top before and after typing the first character is within 2 px, or the count line is above the field (the layout ordering from UI-W428-1 keeps the grid still).
   702. Vision: the lobby's Escape key clears no chip selection (Escape is for the search and dialogs only). Check: with "Slots" selected and focus on the body, Escape leaves "Slots" selected.
 - Start: queue item 700 (chip labels one line at 320).
+
+## Set 982 (items 697 to 699 measured; 700 known limit; 701 a change; queue refilled)
+
+- Item 697 (done in set 981, recorded there): passes.
+- Item 698 and 699: recorded in set 981 (passes).
+- Item 700 (chip labels one line at 320): the Player-favored chip wraps to two lines at 320 (the chip bar's layout: `[1,1,1,2,1]` lines). This is the accepted limit from set 830 ("Player-favored · 128" wraps at 320), not a new fault. Recorded as known, not changed.
+- Item 701 (typing does not shift the grid): first measured with viewport coordinates, which the focus scroll confounded; re-measured in page coordinates: the grid moved 29 px when the first letter was typed (the count line appeared above the grid). Change, UI-S940-1, js/lobby.js and css/app.css: the count line keeps its place (`visibility` toggled, not `hidden`) and holds one line of height (`min-height: 1.5em`, 21 px). After the change the grid stays at 1549 px before and after typing, the line is 21 px when hidden and when shown, and the live-region states from set 960 still hold (matches `polite`, zero `off`). The lobby audit at 390 is clean. Changelog entry added.
+- Item 702 (Escape keeps the chip selected): "Slots" stays selected. Passes.
+- Queue (open; three items):
+  703. Vision: the count line, now always present, is not read by a screen reader when it is empty (`visibility: hidden` removes it from the accessibility tree). Check: with an empty query the count line is `visibility: hidden` and has no text.
+  704. Vision: the count line's fade-in animation (`.search-count:not([hidden])`) still runs when the line first shows, now that `hidden` is no longer used. Check: a computed `animation-name` on the count line is `search-count-in` once a query is typed. If not, change the rule to `[style*="visible"]` or a class.
+  705. Vision: the no-match and count lines do not overlap at 390 when both show (the count sits above the field, the no-match line below the chips). Check: their boxes do not intersect with a zero-result query at 390.
+- Start: queue item 703 (empty count line is hidden from assistive tech).
+
+## Set 983 (items 703 and 704 measured; 704 a fix; queue refilled)
+
+- Item 703 (the empty count line is hidden from assistive technology): `visibility: hidden` with no text at rest. Passes.
+- Item 704 (the count line's fade still plays when text first shows): the change in set 982 had made the fade rule match at page load (`:not([hidden])` always true), so the fade ran once while the line was invisible and did not replay. Fix, css/app.css: the rule now matches `:not([style*="hidden"])`, which is false at rest and true once the line is shown. Measured: no animation at rest; when "dice" is typed the animation is `search-count-in` and opacity starts at 0 (fading in). Passes.
+- Queue (open; three items):
+  706. Vision: the count line's animation does not run under reduced motion (the reduced-motion block turns the fade off). Check: with `prefers-reduced-motion: reduce`, the animation name on the count line is `none` after typing (or the fade is removed by the reduced-motion rule).
+  707. Vision: the no-match line and the count line do not overlap at 390 with a zero-result query (both can show). Check: their bounding boxes do not intersect.
+  708. Vision: the count line's text is at least 12 px at 390 (the 14 px rule holds). Check: computed `font-size` of `#search-count` at 390 is at least 12 px.
+- Start: queue item 706 (reduced motion stops the count fade).
+
+## Set 984 (items 706 to 708 measured; 706 a fix; queue refilled)
+
+- Item 706 (the count fade is off under reduced motion): it was still running (`search-count-in`). Fix, css/app.css, UI-S941-1: a reduced-motion rule sets `animation: none` on the shown count line. Measured: `none`. Passes. The lobby audit at 390 is clean.
+- Item 707 (the count line and the no-match line do not overlap at 390 with a zero-result query): count bottom 808 px, no-match top 880 px. Passes.
+- Item 708 (the count line text is at least 12 px at 390): 14 px. Passes.
+- Queue (open; three items):
+  709. Vision: the count line's fade does not run on the game screens (the count line exists only on the lobby). Check: on `#/dice` there is no `#search-count` element (the lobby-only element is not present on a game route).
+  710. Vision: the search field's `aria-describedby` points to an element that exists on every lobby load (the count line is always in the DOM since set 982). Check: `document.getElementById('search-count')` is non-null at 390 at rest.
+  711. Vision: the count line keeps its 21 px reserved height when the window is resized from 390 to 1280 and back (no jump after a resize). Check: the count line height is 21 px at both widths.
+- Start: queue item 709 (no count line on game routes).
+
+## Set 985 (items 709 to 711 measured; queue refilled)
+
+- Item 709 (the count line is lobby-only): absent on `#/dice`. Passes.
+- Item 710 (the count line is in the DOM at rest on the lobby, so `aria-describedby` resolves): present. Passes.
+- Item 711 (the reserved height holds across a resize): 21 px at 1280 and 21 px at 390. Passes.
+- Queue (open; three items):
+  712. Vision: the lobby's search row (field plus Clear) keeps a 44 px tap height for the field at 390 and at 1280 (the field is at least 44 px at both). Check: `input.game-search` height is at least 44 px at 390 and 1280.
+  713. Vision: the games grid column does not stretch the search field beyond the grid's width at 1280 (the field's width equals the grid's width within 4 px). Check: the search field width equals the tile grid width within 4 px at 1280.
+  714. Vision: the search field's left edge aligns with the section head's left edge at 390 (no ragged left margin between the title and the search). Check: the search field's left equals the `.section-title` left within 2 px at 390.
+- Start: queue item 712 (search field tap height).
+
+## Set 986 (items 712 to 714 measured; 713 withdrawn; queue refilled)
+
+- Item 712 (the search field is at least 44 px tall at 390 and 1280): 44 px at 390 and 46 px at 1280. Passes.
+- Item 713 (the search field's width equals the grid's width at 1280): withdrawn. At 1280 the field is 360 px and the grid 1004 px: the desktop layout puts the search in a column beside the filters (the desktop filter and search column noted in set 668), not across the grid. The criterion assumed a full-width field, which is not the design.
+- Item 714 (the search field's left edge aligns with the section title at 390): both at 16 px. Passes.
+- Queue (open; three items):
+  715. Vision: the desktop search column (360 px at 1280) keeps its field and the count line aligned on the same left edge at 1280. Check: `#search-count` left equals the search field's left within 2 px at 1280.
+  716. Vision: the lobby's search field has a visible border at rest at 390 (the field is not borderless on a dark background). Check: the field's computed border width is at least 1 px and its colour differs from the background.
+  717. Vision: the search field's placeholder colour contrast at 390 is at least 3:1 against the field (a readable hint). Check: the placeholder colour (computed `::placeholder` via a probe element, or the field's `color` at rest) against the field background gives at least 3:1.
+- Start: queue item 715 (count and field left edges at 1280).
