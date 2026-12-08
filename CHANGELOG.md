@@ -1,3 +1,7 @@
+## Games lane: Bracket, a tournament-draw game (NEW)
+
+- Eight teams, seeded 1 to 8, are drawn into a knockout bracket. The two strongest, seeds 1 and 2, can only meet in one round, and the bar for that round lights up: round 1 (same first-round pair) pays 3.12×, round 2 (same half) 1×, the final 0.4×. Return 96.0000%, exact (`node tools/simulate-bracket.mjs`, over the 56 slot pairs and cross-checked over all 40,320 draws). **Bracket Boost** (player-favored) pays 3.54× for a round-1 meeting and returns 102.0000%.
+
 ## Games lane: Balance Beam, a seesaw game (NEW)
 
 - Six chips numbered 1 to 6 are split three and three onto the pans of a seesaw. The beam tips toward the heavier pan, and the pay grows with the difference: 1 pays 0.1×, 3 pays 0.4×, 5 pays 1×, 7 pays 2×, 9 (1-2-3 against 4-5-6) pays 4.1×. Return 96.0000%, exact over all 20 splits (`node tools/simulate-balancebeam.mjs`). **Balance Beam Boost** (player-favored) pays 4.7× for a difference of 9 and returns 102.0000%. With reduced motion the beam does not swing.
