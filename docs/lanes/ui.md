@@ -46669,3 +46669,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1211. Vision: the keno screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/keno at 568 × 320 (to be measured).
   1212. Vision: the crash screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/crash at 568 × 320 (to be measured).
 - Start: queue item 1210.
+
+## Set 1170 (1210 to 1212 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1210 (first tile title not clipped at 390 × 844): scroll width 207, client width 207. Passes.
+- Item 1211 (keno no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1212 (crash no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1213. Vision: the roulette screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/roulette at 568 × 320 (to be measured).
+  1214. Vision: the dice screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/dice at 568 × 320 (to be measured).
+  1215. Vision: the mines screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/mines at 568 × 320 (to be measured).
+- Start: queue item 1213.
