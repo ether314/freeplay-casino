@@ -2425,3 +2425,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/text-widows.cjs --widths 1280` on current main. Check: exit 0.
 
 - Next: item 1 of set 906.
+
+## Set 906 (2026-12-08)
+- Item 1 PASS on its conditions: `landscape-check.cjs --ids progress,arcade,lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (6 screens). Exit 1 only from the lobby's first-tile rows (844 by 390 at 310 px, 667 by 375 at 361 px), the accepted limit from set 584 and the shorter row of set 886.
+- Item 2 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+- Item 3 PASS: `text-widows.cjs --widths 1280` exit 0: 1,545 paragraphs and titles, 0 one-word last lines.
+
+## Queue for set 907 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids progress,arcade` (foreground). Check: exit 0.
+
+- Next: item 1 of set 907.
