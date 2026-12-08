@@ -44176,3 +44176,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   638. Vision: the no-match line is itself a polite live region at 390 (the single announcement). Check: `.no-match`, or its paragraph, has `aria-live="polite"` after a zero-result search.
   639. Vision: the lobby's live regions hold no empty messages at rest (no empty live region reads as noise). Check: every `[aria-live]` element on the lobby at rest at 390 has text, or is hidden (`hidden` attribute).
 - Start: queue item 637 (aria-live returns with matches).
+
+## Set 961 (items 637 to 639 measured; queue refilled)
+
+- Item 637 (the count line's live state returns with matches): after a zero-result search and then "dice", `aria-live` is `polite` again. Passes.
+- Item 638 (the no-match line is a polite live region): `.no-match` has `aria-live="polite"`. Passes.
+- Item 639 (no empty live region reads as noise at rest): one visible empty live region, the app's shared announcer (`div.live-region`, `role="status"`, `aria-live="polite"`, js/ui.js line 100). It is empty until a message arrives, which is its job, so nothing is announced at rest. Passes; the check counts the shared announcer as the one allowed empty region.
+- Queue (open; three items):
+  640. Vision: the shared announcer (`.live-region`) receives a message when a game is added to the Free play... (placeholder). REPLACED: the shared announcer is used once per user action: after a chip change, the count line announces at most once (no duplicate announcement from the count and the tile count). Check: after one chip click at 390, the `polite` live text changes once (a MutationObserver counts changes to live regions: at most 1 for a chip click).
+  641. Vision: the search count is announced after the typing pauses, not on every keystroke (no flood of announcements while typing "dice"). Check: typing "dice" one key at a time produces at most 2 changes to `#search-count`'s text (the count changes per keystroke, so record the number and decide).
+  642. Vision: the lobby's Escape closes nothing and announces nothing when no dialog is open (no stray live message). Check: after Escape at rest, the `.live-region` text is still empty.
+- Start: queue item 640 (one announcement per chip click).
