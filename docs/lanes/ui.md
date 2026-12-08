@@ -43784,3 +43784,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   529. Vision: Back from a game returns the lobby to the scroll position the player left, within 40 px. Check: scroll Y before opening a tile and after Back, at 390.
   530. Vision: the Free play chip's count matches the visible tiles when that filter is picked at 390 (the set 908 family, for the Free play chip). Check: the chip reads "Free play · N" and N tiles show.
 - Start: queue item 528 (title check).
+
+## Set 926 (queue items 528 to 530 measured; queue refilled)
+
+- Item 528 (`title-check.cjs` exit 0): lobby title "Freeplay"; 285 game routes, 285 titles name the game, 0 mismatches. Passes.
+- Item 529 (Back from a game restores the lobby scroll position at 390): scrolled to 2400 px, opened `#/blackjackboost`, went Back; the position is 2400 px again (delta 0). Passes.
+- Item 530 (the Free play chip count matches the visible tiles at 390): chip "Free play · 18", 18 tiles. Passes.
+- Queue (open; three items):
+  531. Vision: the Table games chip's count matches its visible tiles at 390 (the chip reads "Table games · 116"). Check: after clicking the chip, the visible tile count is 116.
+  532. Vision: the Player-favored chip's count matches its visible tiles at 390 (the chip reads "Player-favored · 129"). Check: after clicking the chip, the visible tile count is 129.
+  533. Vision: clicking "All games" after another chip restores all 283 tiles at 390, with the chip showing "All games · 283". Check: visible tile count 283 after the click.
+- Start: queue item 531 (Table games count).
