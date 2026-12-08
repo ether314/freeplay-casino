@@ -12927,3 +12927,11 @@ Start: queue 724 item 1.
 1 RESULT (2026-12-08, DONE; first run): `diamond-176` at 1440 by 900 at 1.5x, 176 px, 71.0 dB: the same reading as queue 707, stable.
 2 RESULT (2026-12-08, DONE; no change): the lightbar-448 box is drawn by `css/scene.css` in the phone band `(max-width: 600px) and (min-resolution: 1.25dppx) and (max-resolution: 1.34dppx)` (set on `.machine-gem-rush` as `--lightbar-set`, queue 424), applied to `.machine-gem-rush .reels::before`, a 9 CSS px strip at `100% 100%` across the reel width. At 540 by 640 at 1.3x the strip is 553 by 12 device px, so the copy is stretched 553 by 12 px from a 448 by 21 master: the cause of the 37.9 dB reading.
 3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 725 (2026-12-08; written when queue 724 closed)
+
+1. Vision: the lightbar's width-split band (the unblock queue 676 named, not yet tried): measure the phone band's box widths first (at 360, 390 and 540 px wide at 1.25 and 1.3x, the device px the bar draws), then cut one lossless copy per width (a 356, a 390-class and the 553 cut of queue 676 item 1 kept for 540 and up) and test each at its own views with `machine-draws.cjs`. Adopt only if each view reads 42 or higher and no view drops below its current reading. Check: the readings and the copies' bytes in these notes; a css change only if all views pass, and it is cross-lane for the ui lane (log it in `docs/lanes/cross-lane.md`).
+2. Vision: the lightbar's current UNDER count, from `copies-list.py` after item 1: the table's UNDER rows, and whether the lightbar-448 row is one of them. Check: the count in these notes.
+3. Vision: the lobby's standing checks (queue 722 item 1 crown 41.5, queue 719 item 1 diamond 42.6): one run each after item 1 ships, to confirm neither moved. Check: two readings in these notes.
+
+Start: queue 725 item 1.
