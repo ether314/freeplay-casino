@@ -3647,4 +3647,18 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/audit.cjs --widths 320,390 --ids <odd routes>` (the odd list from `audit.cjs list`, every second line from line 1). Check: exit 0.
 3. `node tools/ui/title-check.cjs`. Check: exit 0.
 
-- Next: item 1 of set 1023 (`landscape-check.cjs --viewports 667x375`).
+## Set 1023 result (2026-12-08)
+- Item 1 DONE (decision unchanged, set 1021): `landscape-check.cjs --viewports 667x375` exit 1 only on "main action below the viewport": 105 rows. Sideways 0, Close out of reach 0 (364 dialogs). By family: pick games (Roll) 32, table games (Deal) 18, cherry scatter and reel games (Spin and SPIN) 28, arcade (Start) 13, coin flip (Flip) 7, heads or rps (Play) 4, draw games (Draw) 3. Earlier, the same height gave 107 rows; the two-row drift is measured, not explained yet (see Vision 2).
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids <odd routes>` exit 0: 158 game screens and the lobby, clean. The odd list is now 158 of 316 routes, not the 142 of 283 in set 700; the route list grew.
+- Item 3 PASS: `title-check.cjs` exit 0: 313 game routes, 0 mismatches.
+
+## Vision (from set 1023)
+2. Explain the two-row drift in the 667 by 375 landscape count (107 earlier, 105 now). Diffed: the two routes are `blackjack` and `blackjackboost`, Deal bottom 647 px (viewport 375) in the earlier run, now above the fold. Ruled out: the bet-dock sticky rule in `64ec2d5c` (it covers crash, keno, mines, sicbo and pickthree only, not blackjack); the logo width split (`f1d67ffd`, `5614401e`, `ebc0b471`, which touches the slots boost logo only). Not settled: a 270 px shift is too large for either. Bisect (run on 2026-12-08 after the restart): `landscape-check.cjs --viewports 667x375 --ids blackjack,blackjackboost` exits 0 with 0 rows below the viewport, on the commit before `64ec2d5c` (scratch worktree) and on the current tree. Both give the same result, so no layout change moved blackjack. Conclusion: the set 1021 reading (647 px) is a measurement flake, not a regression; the set 1023 full run agrees with the isolated runs. Under the flakes rule, a recurrence on two full runs goes under Blocked; this one has not recurred.
+
+## Queue for set 1024 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/landscape-check.cjs --viewports 667x375` (background or foreground, whichever fits): the full run, to see whether blackjack's two rows recur. Check: the blackjack rows are either absent or recorded as a recurrence.
+2. `node tools/ui/dialog-widows.cjs`. Check: exit 0 (skip if nothing under `js/ui.js`, `css/` or game files changed since set 1020).
+3. `node tools/ui/name-check.cjs`. Check: exit 0 (skip if nothing under `js/games/` or `index.html` changed since set 1019).
+
+- Next: item 1 of set 1024 (drift check).
