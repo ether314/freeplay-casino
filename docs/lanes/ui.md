@@ -44491,3 +44491,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   722. Vision: the no-match line at 320 shows no clipped text. Check: at 320 px with a query that matches nothing, the no-match element's scrollHeight is at most its clientHeight, and its scrollWidth at most its clientWidth.
   723. Vision: the lobby title has no one-word last line at 320 px (the text-widows tool's lobby result). Check: `node tools/ui/text-widows.cjs` reports zero lobby titles at 320.
 - Start: queue item 721.
+
+## Set 989 (items 721 to 723 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 721 (the count line fits on one line at 320): "277 games match “a”", scrollWidth 288 = clientWidth 288, height 21 px = one 21 px line. Passes.
+- Item 722 (the no-match line shows no clipped text at 320): a long unmatched query; the no-match element's scrollHeight 130 = clientHeight 130, scrollWidth 288 = clientWidth 288. Passes.
+- Item 723 (no one-word last line in the lobby titles at 320): `node tools/ui/text-widows.cjs` exits 0; 4,914 paragraphs and titles measured across 301 screens and the lobby at 320, 390 and 1280 px; one-word last lines 0. Passes.
+- Queue (open; three items):
+  724. Vision: each visible lobby tile's name stays inside its tile at 390 (no clipped name). Check: for every tile in view at 390, the name element's scrollHeight is at most its clientHeight and its scrollWidth at most its clientWidth.
+  725. Vision: the search count line's entry animation ends fully opaque. Check: 400 ms after the count line appears at 390, its computed opacity is at least 0.99 (the fade `search-count-in` in css/app.css ends at 1).
+  726. Vision: the no-match "Clear search" control is a 44 px tap target at 390. Check: its bounding box is at least 44 px tall and 44 px wide (or its padded box is; measure the element that receives the click).
+- Start: queue item 724.
