@@ -2764,4 +2764,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 936.
+## Set 936 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3398 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 0 mismatches.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px.
+- Plateau note: sets 909 to 936 are measurement-only and pass, apart from set 924 (pick-game card backs, fixed in 22f12d31). The next real gain is a Vision item that changes a screen a player sees. Candidates for set 937, each needing a check first: (a) the lobby's first tile row at 844 by 390 (set 584), (b) the SPIN button below the fold on reel games at landscape (set 838). Both are accepted limits, so reopening either is a decision to record before work.
+
+## Queue for set 937 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids lobby` on current main to measure the first tile row at 844 by 390 and 667 by 375 (no code change yet). Check: the numbers recorded in these notes.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 937.
