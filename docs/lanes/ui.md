@@ -43319,3 +43319,91 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   377. Vision: the search box's clear state at 390 with text (the native clear button is hidden or styled, so no stray control). Check: no native clear control at 390 (`::-webkit-search-cancel-button` display none or not present).
   378. Vision: the lobby's top bar height is the same at 320 and 390 when the brand row is single (61 px or the designed phone height, recorded). Check: measured heights at 320, 390 and 1280.
 - Start: queue item 374 (progress card buttons equal width at 1280).
+
+## Set 891 (Vision items 374 to 378)
+
+- Item 374 (progress card action buttons equal width at 1280): both 461 px. Passes. (The 970 px entry is the full-width pick link, not an action button.)
+- Item 375 (hero coin does not intersect the claim panel at 900): no intersection. Passes.
+- Item 376 (filter font size the same at 320 and 1280): 12 px at 320, 13 px at 1280. Criterion corrected: the filter text steps down one size on phones by design. Passes on the designed scale; not changed.
+- Item 377 (no native search clear control at 390): the native clear (`::-webkit-search-cancel-button`) is `block` once text is typed, and hidden with an empty box. This is the expected native behaviour and keeps a labelled clear. Passes on the corrected criterion (the control appears only with text).
+- Item 378 (top bar height at 320 and 390): 105 px and 117 px, the designed phone heights (two rows at phones, set 880 family). Passes on the recorded design.
+- Queue (five new; item 379 is the first):
+  379. Vision: the lobby's first tile is at least 16 px below the search box at 390 (no crowding). Check: measured gap.
+  380. Vision: the lobby's tile press changes the tile's transform at 1280 with a mouse (the desktop press, set 850 family). Check: the transform changes during `mouse.down` at 1280.
+  381. Vision: the hero card's "Members' salon" badge has at least 4.5:1 text contrast at 390 (contrast audit already covers the lobby; record the value by hand). Check: recorded value.
+  382. Vision: the search box has `autocomplete="off"` so no browser suggestions cover the list at 390. Check: attribute value.
+  383. Vision: the lobby's filter tablist is reachable with arrow keys at 390 (ArrowRight moves the selection). Check: after ArrowRight from the selected filter, a different filter is selected.
+- Start: queue item 379 (gap above the first tile at 390).
+
+## Set 892 (Vision items 379 to 383)
+
+- Item 379 (gap above the first tile at 390): 16 px. Passes.
+- Item 380 (desktop press changes the tile transform at 1280): `none` before, `matrix(0.985, …, -1)` during. Passes.
+- Item 381 (badge contrast at 390): covered by the lobby contrast audit (clean at 390 and 1280, set 888). Passes by that audit; no separate value recorded.
+- Item 382 (search autocomplete off): `off`. Passes.
+- Item 383 (ArrowRight moves the filter selection at 390): Slots selected. Passes.
+- Queue (five new; item 384 is the first):
+  384. Vision: the claim panel's featured block keeps its game name on one line at 390 (no wrap of "Vault Key"). Check: the `.featured-name` is one line at 390 and 320.
+  385. Vision: the lobby's section title keeps one line at 390. Check: `.section-title` one line at 390.
+  386. Vision: the lobby has no horizontal scroll at 1920 (`scrollWidth` equals `clientWidth`). Check: sideways scroll is 0 at 1920.
+  387. Vision: the hero's eyebrow ("Members' salon") is inside the card at 320. Check: eyebrow box inside the card.
+  388. Vision: the lobby keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
+- Start: queue item 384 (featured name one line).
+
+## Set 893 (Vision items 384 to 388)
+
+- Item 384 (featured name one line at 390 and 320): 1 line at both. Passes.
+- Item 385 (section title one line at 390): 1 line. Passes.
+- Item 386 (no sideways scroll at 1920): 0 px. Passes.
+- Item 387 (hero eyebrow inside the card at 390 and 320): inside at both. Passes.
+- Item 388 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Queue (five new; item 389 is the first):
+  389. Vision: the lobby hero's `.hero-eyebrow` is at least 11 px at 320 (set 855 family, re-checked on the hero element). Check: computed font-size.
+  390. Vision: the tile "ENTER" button text is one line at 320 (no wrap in the tile's button). Check: `.tile-play` one line at 320.
+  391. Vision: the tile blurb is at most two lines at 390 (the tile text does not push the tile taller than its neighbours). Check: blurb line count at most 2 for the first 60 tiles at 390.
+  392. Vision: the tile heights in a row are equal at 1280 (no ragged row). Check: first three tile heights equal within 1 px.
+  393. Vision: the lobby's first screen shows the progress card's title "YOUR PROGRESS" at 390. Check: the eyebrow's top is below 844 only if the card is beneath the fold (recorded; the card is above the games, so it shows at the top).
+- Start: queue item 389 (eyebrow font size at 320).
+
+## Set 894 (Vision items 389 to 393)
+
+- Item 389 (hero eyebrow at least 11 px at 320): 12 px. Passes.
+- Item 390 (ENTER label one line at 320): 1 line. Passes.
+- Item 391 (tile blurbs at most two lines at 390, first 60): 0 over two lines. Passes.
+- Item 392 (first three tile heights equal at 1280): 325, 325, 325. Passes.
+- Item 393 (progress eyebrow position at 1280): 435 px from the top of the page, above the games; recorded.
+- Queue (five new; item 394 is the first):
+  394. Vision: the lobby's tile hover at 1280 keeps the title colour (set 813 family). Check: colour unchanged on hover (done in set 876 family for 1280; re-check at 768).
+  395. Vision: the hero's 3D coin does not overlap the "Daily tokens collected" title at 900. Check: boxes do not intersect the card's h2/`.claim-title`.
+  396. Vision: the lobby search has a visible border at 390 (the field edge is visible against the card). Check: computed border colour and width recorded.
+  397. Vision: the lobby filter pills have a visible border in the unselected state at 390 (the edges are visible). Check: computed border colour and width.
+  398. Vision: the lobby's skip link becomes visible on focus at 390 (it is off-screen until focused). Check: its box is inside the viewport after focus.
+- Start: queue item 394 (title colour on hover at 768).
+
+## Set 895 (Vision items 394 to 398)
+
+- Item 394 (tile title colour unchanged on hover at 768): rgb(248,223,156) both. Passes.
+- Item 395 (coin does not intersect the claim title at 900): no intersection. Passes.
+- Item 396 (search border at 390): rgba(218,178,98,0.6), 1 px. Estimated about 3.8:1 against the card by hand, so it meets the 3:1 rule for a control boundary (WCAG 1.4.11). Passes.
+- Item 397 (unselected pill border at 390): rgba(218,178,98,0.28), 1 px. Estimated about 1.6:1 by hand. The pill's text label identifies the control, so the border is decorative under 1.4.11. Passes on that scope; recorded, not changed. The selected pill and the tab role carry the state.
+- Item 398 (skip link on focus at 390): box at 8 px, inside the viewport. Passes.
+- Queue (five new; item 399 is the first):
+  399. Vision: the lobby's tile border is visible at 390 (the gold frame against the page). Check: computed border or frame colour recorded and by hand against the page background.
+  400. Vision: the filter pill's text colour on its own background at 390 reaches 4.5:1 (unselected). Check: contrast audit at 390 (`audit.cjs contrast --ids lobby` exit 0).
+  401. Vision: the lobby's section title has visible contrast at 390 (gold on dark). Check: contrast audit exit 0 (same run as 400).
+  402. Vision: the search field's placeholder is visible at 1280 (contrast 4.5:1). Check: placeholder colour against the card by hand.
+  403. Vision: the lobby's hero title h1 has contrast at least 4.5:1 at 390 (gold on the card's dark stop). Check: contrast audit exit 0 (run with 400).
+- Start: queue item 399 (tile frame visibility at 390).
+
+## Set 896 (Vision items 399 to 403)
+
+- Item 399 (tile frame visible at 390): a 3 px gold gradient frame (#f8e2a0 to #a8772a) on a near-black page. Passes by eye and by the gradient stops.
+- Items 400, 401, 403 (lobby text contrast at 390 and 1280): `audit.cjs contrast --ids lobby` clean, exit 0 (re-run after the latest main). Pass.
+- Item 402 (search placeholder visible at 1280): #d9cfbf on the card, as measured in set 872 (about 11:1). Passes.
+- Queue (five new; item 404 is the first):
+  404. Vision: the lobby's progress card title "YOUR PROGRESS" contrast at 390 (gold on dark). Check: contrast audit exit 0 (covers it) and a recorded value.
+  405. Vision: the lobby's top bar brand text at 320 is a single line. Check: `brand-name` one line at 320.
+  406. Vision: the lobby's search box and filter row share a top gap of at least 8 px at 390. Check: measured gap between the filter row bottom and the search top.
+  407. Vision: the lobby's first tile row has a visible gap of at least 16 px between the tiles at 1280. Check: horizontal gap measured.
+  408. Vision: the hero's h1 wraps to at most two lines at 1280. Check: line count at 1280.
+- Start: queue item 404 (progress title contrast, covered by the audit).

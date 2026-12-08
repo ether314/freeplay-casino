@@ -12138,7 +12138,37 @@ Queue 658 (2026-12-08; written when queue 657 closed):
 2. Vision: crown-224.webp's source is identified (queue 657 item 1 next step) and measured at that window. Check: a reading, or the attempt recorded.
 3. Vision: the crest's 2.75 to 2.8 band sweep (430 to 470 px at 2.8 dppx, lobby scrolled), carried from queue 656 item 1. Check: a table of widths and containers in these notes.
 
-Start: queue 658 item 1.
+Done (2026-12-08, queue 658):
+1. Parked (kind 1, two attempts): diamond-222.webp (193 px box; 'none in css/', so js/ draws it through a computed name). Its one reading is at 650x460@1.85 (slotsboost). Attempts: 1024x768@1.5 and 700x500@1.85 (not drawn); 660x460@1.85 and 640x440@1.85 (not drawn). Next session: find the js/ path that names diamond-222 (grep 'diamond-' in js/games/slotboost or the centre diamond's CENTRE_SIZES) and measure at its window.
+2. Carried to queue 659 item 1 (crown-224 source, from queue 657 item 1 next step; not started this queue).
+3. Done (probe, not a reading). The crest's 2.75 to 2.8 band: the lobby's Boost container (.art-machine.art-boost) is not present at 430, 440, 450, 460 or 470 px at 2.8 dppx (lobby scrolled). The crest readings at 3.5 dppx (queue 655: 440x900 and 460x900) came from machine-draws, which places the crest itself; the probe and machine-draws disagree on those windows, so the probe is not the crest's source of truth. Finding recorded; the 2.75 to 2.8 band stays unreached.
+
+Queue 659 (2026-12-08; written when queue 658 closed):
+1. Vision: crown-224.webp's source list (queue 657 item 1): the js/lobby.js line 56 entries that name crown-224 for a 460 px tall window, and a measurement at that window. Check: a reading or a recorded attempt.
+2. Vision: the probe and machine-draws disagreement on Boost containers (queue 658 item 3) is written as a one-paragraph finding in docs/lanes/art.md (what each measures, which to trust for crest). Check: the paragraph exists.
+3. Vision: the THIN count is re-read after queue 659 and recorded, with the row-by-row diff. Check: the diff in these notes.
+
+Done (2026-12-08, queue 659):
+1. Parked (kind 1, more than two attempts): crown-224.webp is drawn through the browser's srcset choice for the crown img (js/lobby.js sharpImg: the candidates 174, 180, 192, 224 and so on), so its copy depends on the crown's displayed box, which the windows we measured do not reproduce. Attempts: 1280x800@1.4 on lobby and slotsboost (not drawn); 700x500@1.85 and 720x520@1.85 on lobby and slotsboost (not drawn). The one reading stands: 44.6 dB at 650x460@1.85 (193 px box). Next session: measure the crown img's displayed box at 650x460@1.85 (the probe in queue 652 style), then find the window where that box repeats.
+2. Carried to queue 660 item 2 (the paragraph on the probe and machine-draws disagreement).
+3. Carried to queue 660 item 3.
+
+Queue 660 (2026-12-08; written when queue 659 closed):
+1. Vision: the displayed box of the crown img at 650x460@1.85 (queue 659 item 1's next step), measured with a probe in the scratchpad, recorded here. Check: the box in device px, and the window that gives the same box.
+2. Vision: a one-paragraph finding in docs/lanes/art.md: the Boost container probe (queue 652) and machine-draws disagree on the 3.5 dppx crest windows (queue 655 and 658); which one to trust for the crest, and why. Check: the paragraph exists.
+3. Vision: the THIN count is re-read after queue 660 and recorded, with the row-by-row diff against 7fa2f7860. Check: the diff in these notes.
+
+Done (2026-12-08, queue 660):
+1. Done (measurement). The crown img's displayed box, lobby, at the three windows (device px): 650x460@1.85: 180, 182, 182 (diamond 184); 700x500@1.85: 197 (crown), 215, 215 (diamond 236); 1280x800@1.4: 149, 162, 162 (diamond 180). None of the three windows shows a 193 px crown, the box machine-draws measured for crown-224 at 650x460@1.85 (queue 659). So the crown-224 reading came from a box the probe does not see (not the lobby's crown img). Recorded; crown-224 stays parked, with the lead that its box is 193 px and no crown img of the lobby is that size at these windows.
+2. Done (finding). Two methods disagree on the crest's Boost windows. The probe (queue 652, queue 654, queue 658: '.art-machine.art-boost' with its width) finds no Boost container at 430 to 470 px at 2.8 dppx, but machine-draws (queue 655) reads the crest at 3.5 dppx in 440x900 and 460x900 windows with boxes of 338 and 354 px. Which to trust for the crest: machine-draws, because it measures the copy the page draws (its element and its background-size, the way the page draws it), while the probe reads a class name (.art-boost) that the rule also needs but does not prove is on the drawn element. A probe reading of no container is therefore not proof that the copy is not drawn; the crest readings at 3.5 dppx stand.
+3. Done. THIN diff against 7fa2f7860, row by row: the lists differ by no names (the count is unchanged at 22).
+
+Queue 661 (2026-12-08; written when queue 660 closed):
+1. Vision: crown-224's box (193 px at 650x460@1.85) traced through machine-draws' own element (the report line gives the element's selector if it prints one, else a one-line change to the report to print it), so the element that draws it is named. Check: the selector named in these notes.
+2. Vision: the THIN line is at 22 with no change; pick the next THIN name (the third entry of the line) and measure its second in-band reading. Check: its row shows two readings and the gate exits 0.
+3. Vision: the probe (scratchpad q652/q660) becomes tools/playtest/lobby-boxes.cjs with a one-line usage note, so the next session can repeat the box measurement. Check: the file exists and prints one line per window.
+
+Start: queue 661 item 2 (item 1 needs a small change to machine-draws, and item 2 is the same work as the THIN lines so far).
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
