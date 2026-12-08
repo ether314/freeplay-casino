@@ -1522,3 +1522,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 833.
+
+## Set 833 (2026-12-08)
+- Item 1 PASS: the slots `.hint` is visible at 390 px with 70 characters.
+- Item 2 PASS: the Spin button shows a solid 3 px focus outline when focused by keyboard at 390 px.
+
+## Queue for set 834 (start item 1 next)
+1. Vision: the slots screen's back link (`.game-head a.back`, "← Lobby") at 390 px is at least 44 px tall (tap target). Record the height.
+2. Vision: the slots screen's Paytable button at 390 px is at least 44 px tall. Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 834.
