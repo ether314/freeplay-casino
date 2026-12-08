@@ -44,7 +44,8 @@ server.listen(0, '127.0.0.1', async () => {
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();
       await page.waitForSelector('[role="dialog"]');
-      check(new RegExp('Long-run return is ' + v.pct + '%').test(await page.locator('[role="dialog"]').innerText()), 'the Paytable states the ' + v.pct + '% return');
+      const ptx = await page.locator('[role="dialog"]').innerText();
+      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /Grids with one/.test(ptx) && /1 in 65,536/.test(ptx), 'the Paytable states the ' + v.pct + '% return and how often each cluster size appears');
       await page.keyboard.press('Escape');
     }
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
