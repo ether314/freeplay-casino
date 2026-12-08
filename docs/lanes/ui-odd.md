@@ -1201,3 +1201,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 804.
+
+## Set 804 (2026-12-08)
+- Item 1 PASS: the lobby has one `h1`.
+- Item 2 DECIDED, no change: the tile grid has `aria-label="Games"` and no `aria-labelledby`; the h2 "The Gaming Floor" has no id, so it does not label the grid. The grid's name "Games" is an accurate name for it, so the association is not needed.
+
+## Queue for set 805 (start item 1 next)
+1. Vision: the lobby's tile grid name "Games" is announced once (the grid is not nested inside another element with the same name). Count elements with `aria-label="Games"`. Record the count.
+2. Vision: the lobby's `.filters` group has a role or label (`role="group"` or `aria-label`) so its buttons are announced as a set. Record the attribute.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 805.
