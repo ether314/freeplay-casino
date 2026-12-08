@@ -94,6 +94,18 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('[role="dialog"]');
     const pt = await page.locator('[role="dialog"]').innerText();
     check(/Long-run return is 102%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 102% return and the rarities');
+    // honest odds: every percentage in the Paytable equals the weight the game draws from
+    const { TIERS } = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/packrip-math.js')).href);
+    const tables = await page.$$eval('[role="dialog"] .pr-odds table', (ts) => ts.map((tb) => [...tb.querySelectorAll('tbody tr')].map((tr) => [...tr.querySelectorAll('td')].slice(1).map((td) => td.textContent.trim()))));
+    check(tables.length === TIERS.length, 'the Paytable has one odds table per tier');
+    TIERS.forEach((tier, n) => {
+      const cols = [tier.slots[0], tier.slots[3], tier.slots[4]];
+      tables[n].forEach((row, rarity) => row.forEach((cell, c) => {
+        const shown = cell === '·' ? 0 : parseFloat(cell);
+        if (Math.abs(shown - cols[c][rarity] / 100) > 0.0051) throw new Error(`${tier.id} rarity ${rarity} column ${c}: Paytable says ${cell}, the game draws ${cols[c][rarity] / 100}%`);
+      }));
+    });
+    console.log('ok: every Paytable percentage equals the weight the game draws from');
     await page.screenshot({ path: path.join(outDir, 'packrip-paytable-390.png') });
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Binder' }).click();

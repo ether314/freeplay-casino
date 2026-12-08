@@ -11973,4 +11973,19 @@ Queue 641 (2026-12-08; written when queue 640 closed):
 2. Vision: the plaque reading in the Blocked list is removed (it is no longer blocked, queue 638). Check: grep "queue 631 item 1" in the Blocked bullets returns no open item.
 3. Vision: the next THIN copy by bytes (the top of the THIN line in docs/lanes/art-copies.md after queue 636) gets its second reading at a view it is not yet read at. Check: its row in art-copies.md shows two readings, newest dated today.
 
-Start: queue 641 item 1.
+Done (2026-12-08, queue 641):
+1. Done. The section "Gem Rush plaque" at the end of this file holds the copies, the masters, the command and the rejected references.
+2. Done. No Blocked bullet named queue 631 item 1 (the plaque block was only in the queue 631 entry), so nothing to remove; the section says the plaque is not blocked.
+3. Open for queue 642: the second reading for the next THIN copy.
+
+Start: queue 641 item 3.
+
+## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
+
+- What it is: the title plate on `.machine-gem-rush .plaque` (and `.stage.machine-gem-rush.boost .plaque`) is a CSS `border-image`, so `machine-draws.cjs` cannot measure it. `css/scene.css` lines 310 to 328 pick a copy per density.
+- Copies (lossless, all `assets/machine/`): base `gemrush-plaque-band-{136,144,176,200,208,232,256,264,304,312,360,368,416,424,480}-lossless.webp` (slices 17.1 to 57 at 18 css px); Boost `gemrush-plaque-boost-band-{136,152,168,208,216,240,256,264,296,312,360}-lossless.webp` and `gemrush-plaque-boost-band-480.webp`.
+- Masters: the base plate is `gemrush-plaque.png` (480 px, slice 57). The Boost plate has no PNG, only `gemrush-plaque-boost.webp` (lossy), the reference for Boost copies.
+- Reading: `tools/playtest/plaque-draws.cjs` nine-slices the copy the page loads and the master resized to the copy's own size, and compares the border ring (opaque pixels only). `tools/playtest/plaque-draws.sh` runs it on slots and slotsboost at 390x844@2, 768x1024@2, 1280x800@1 and 320x568@2, then the lossy guard (a q80 copy must read UNDER 42). Current: all 99.00 dB; guard 27.65 dB.
+- Rejected, with the measurement: the 480 master nine-sliced to the box (the band copies read 29.30 and 32.86 dB, the same as a one-step resample, so no copy could pass); an element screenshot (it holds the gem bezels and page layers: 6.7 to 18.7 dB).
+- Gate: a plaque copy change runs `tools/playtest/plaque-draws.sh` before it ships. The art copies table does not list plaques (they are not in a listed report).
+- Blocked: nothing open for the plaque. (The queue 631 item 1 block is resolved by this tool, queue 638.)
