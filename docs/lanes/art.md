@@ -11976,9 +11976,19 @@ Queue 641 (2026-12-08; written when queue 640 closed):
 Done (2026-12-08, queue 641):
 1. Done. The section "Gem Rush plaque" at the end of this file holds the copies, the masters, the command and the rejected references.
 2. Done. No Blocked bullet named queue 631 item 1 (the plaque block was only in the queue 631 entry), so nothing to remove; the section says the plaque is not blocked.
-3. Open for queue 642: the second reading for the next THIN copy.
+3. Done in queue 642 (below).
 
-Start: queue 641 item 3.
+Done (2026-12-08, queue 642):
+1. Done. roulette-wheel-256.webp (the top THIN copy by bytes) read at a second in-band view: 1920x1080@1.4 = 44.7 dB (252 px box; report q642-roulette.txt, listed, dated). Its first reading, 48.2 dB at 1280x800@1.25, stands. Both are at or above 42. The row now shows three readings in art-copies.md (its newest is 1920x1080@1.4), and the summary reads 'Read at two or more views: 140 of 175 copies.' The copy is unchanged.
+2. Done. Gate: check-copy-table.sh exits 0 ('check ok: docs/lanes/art-copies.json matches the regenerated totals').
+3. Done. Queue 642 closed.
+
+Queue 643 (2026-12-08; written when queue 642 closed):
+1. Vision: the next THIN copy after roulette-wheel-256 (the second entry of the THIN line in docs/lanes/art-copies.md: seven-288.webp, then crown-174.webp, spin-gem-boost-192.webp) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN count in the summary falls by one per second reading; record the count before and after in these notes. Check: the count line in art-copies.md is 31 after item 1 (it was 32).
+3. Vision: the gate's --check takes about four minutes now, so the lane notes record its runtime. Check: a line in these notes gives the runtime from a timed run.
+
+Start: queue 643 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
