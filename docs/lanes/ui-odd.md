@@ -1478,3 +1478,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 829.
+
+## Set 829 (2026-12-08)
+- Item 1 PASS: a keyboard-focused lobby tile at 390 px has a solid 3 px white outline with focus-visible.
+- Item 2 covered: no lobby ancestor clips overflow (set 761, `clippers: []`), so a tile's outline is not cut by the grid. No separate measure.
+
+## Queue for set 830 (start item 1 next)
+1. Vision: the lobby's `.tile` title and the `.tile-play` pill keep their accessible text in the same order as they read visually (title, blurb, ENTER) for the first tile. Read `textContent` and the DOM order. Record the result.
+2. Vision: the lobby's first tile's `.badge` is before its title in the DOM (the badge reads first). Record the DOM order of the first tile's children.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 830.
