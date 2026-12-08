@@ -44210,3 +44210,36 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   647. Vision: the "Sound on" control has an accessible state (`aria-pressed` or a label that changes to "Sound off" when muted) at 390. Check: the control's name or `aria-pressed` reflects the current state, and changes after a click.
   648. Vision: the top bar's menu (⋯) button has `aria-haspopup` or `aria-expanded` at 390, so its state is announced. Check: the button has `aria-expanded` (true or false) or `aria-haspopup`.
 - Start: queue item 646 (brand link target).
+
+## Set 964 (items 646 to 648 measured; queue refilled)
+
+- Item 646 (the brand link goes to the lobby): `a.brand` with `href="#/"`. Passes.
+- Item 647 (the sound control's state is announced): the control is named "Sound" with `aria-pressed` true before a click and false after it. Passes.
+- Item 648 (the menu button announces its state): "Music, effects and volume" with `aria-haspopup="true"` and `aria-expanded="false"`. Passes.
+- Queue (open; three items):
+  649. Vision: the menu button's `aria-expanded` becomes `true` when the menu opens at 390, and back to `false` when it closes. Check: click the button, `aria-expanded` is `true`; press Escape, it is `false`.
+  650. Vision: the sound control's visible label or icon matches its `aria-pressed` state (a muted state looks muted). Check: the control's text or class differs between pressed and not pressed at 390.
+  651. Vision: the top bar's controls keep their 44 px tap height at 390. Check: every `.topbar button` and `.topbar a` is at least 44 px tall at 390 (the tap target rule).
+- Start: queue item 649 (menu aria-expanded toggles).
+
+## Set 965 (items 649 to 651 measured; queue refilled)
+
+- Item 649 (the menu's `aria-expanded` follows open and close): false when closed, true after the click, false again after Escape. Passes.
+- Item 650 (the sound control's visible label matches its state): "Sound on" when on, "Sound off" when muted (`aria-pressed` false). Passes. Noted, not changed: the control carries both a state label and `aria-pressed`, which says the same thing twice. A screen reader reads "Sound, toggle button, pressed" while the text reads "Sound off" when pressed is false, so the two can seem to disagree. A candidate for a later item (name the control "Sound" and let `aria-pressed` carry the state, or drop `aria-pressed`).
+- Item 651 (top-bar controls keep a 44 px tap height at 390): 4 visible controls, none under 44 px. Passes.
+- Queue (open; three items):
+  652. Vision: the sound control's accessible name and visible label agree at 390 (the candidate noted in set 965): either the name includes the state, or `aria-pressed` is removed and the label carries the state. Check: the name the accessibility tree reports includes "on" or "off" and matches the visible text.
+  653. Vision: the top bar's brand text and the lobby title do not repeat the same wording at 390 (the top bar "Freeplay" and the page title "Freeplay" are the same name: check the h1 differs from the brand). Check: the h1 text is not identical to the brand text.
+  654. Vision: the lobby's footer or legal line, if any, is not hidden from keyboard users (no `display:none` on a focusable link). Check: every visible `a[href]` on the lobby is in the tab order (`tabIndex >= 0`).
+- Start: queue item 652 (sound name agrees with the label).
+
+## Set 966 (item 652 withdrawn by an earlier decision; 653 and 654 measured; queue refilled)
+
+- Item 652 (the sound control's name agrees with its visible label): withdrawn, following the decision already in the code: js/main.js line 750, `'aria-label': 'Sound'` with `'aria-pressed'` and the comment "UI-W82-1: a constant name; the state is aria-pressed alone". The visible "Sound on"/"Sound off" text is a visual cue added on top. Strictly, the visible words "on" and "off" are not in the name, which is a small label-in-name gap. Changing it would reverse UI-W82-1 (the name would change with the state), so the decision stands and the gap is recorded here for the owner to weigh.
+- Item 653 (the h1 is not the same as the brand text): the h1 is "Welcome to the House" and the brand is "Freeplay". Passes.
+- Item 654 (every visible link is in the tab order at 390): 299 visible links, 0 out of tab order. Passes.
+- Queue (open; three items):
+  655. Vision: the lobby's `aria-hidden` decorative art does not hide any link or button (no interactive element under an `aria-hidden` ancestor) at 390. Check: no visible `a[href]` or `button` has an `aria-hidden="true"` ancestor.
+  656. Vision: the lobby's images with real content (not art) have `alt` text at 390. Check: every `img` without `alt=""` has a non-empty `alt`.
+  657. Vision: the lobby's `title` tooltips on icon buttons do not duplicate their accessible names (no empty name relying on title alone). Check: each top-bar button has a non-empty `aria-label` or visible text.
+- Start: queue item 655 (no interactive element under aria-hidden).
