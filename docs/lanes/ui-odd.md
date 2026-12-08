@@ -457,3 +457,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship with `node tools/lane/ship.cjs --smoke baccaratboost,dice,slots` (dice is a route I did not touch).
 
 - Next: item 1 of set 737.
+
+## Set 737 (2026-12-08)
+- Item 1 DONE: at 390 by 844, `baccaratboost`'s Deal button sits at 833 to 889 px. Above it: the chip row 725 to 773 (BET label 795 to 815, amount under it), a 106 px bet line from 783, a 164 px panel from 725 with a 10 px top margin and 14 px gaps, and the zone block (name 639 to 664, odds 666 to 705) inside a stage of 864 px (139 to 1003).
+- Item 2, decided: spacing alone in `css/app.css` recovers only 14 px. Tested by injected CSS: none 889, panel margin 6 and gap 8 with bet-line gap 8 gives 885, tighter (margin 4, gaps 6, Deal padding 10) gives 875. The page needs 845 or less (45 px), so the spacing rule is rejected and nothing is changed in `app.css`.
+- The other 31 px sit in the baccarat stage's layout (zone block and stage height), which lives in `css/baccarat.css` and `js/games/baccarat.js`. Decision: the fix is a stage change, which is a games-lane file, so it stays out of this set. Recorded under Blocked as a decision for a later set.
+
+## Set 738 (queued, start item 1 next)
+1. Measure the zone block in `css/baccarat.css` at 390 px: which rule sets the zone heights (the odds row at 39 px and the name at 25 px) and whether a phone-only rule there could take 31 px out without touching desktop. Record the rule and the heights. No change yet.
+2. If a phone-only rule in `css/baccarat.css` (a `max-width: 420px` block) can take the 31 px, add it with the comment "UI-O738-1" and run `fold-check.cjs`, `audit.cjs --widths 320,390 --ids baccaratboost,baccarat` and the smoke test on `baccaratboost,baccarat,dice,slots`. If the file belongs to the games lane and the change is larger than a few lines, record the decision and move on.
+3. Ship with `node tools/lane/ship.cjs --smoke baccaratboost,baccarat,dice,slots`.
+
+- Next: item 1 of set 738.
