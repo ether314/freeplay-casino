@@ -1058,3 +1058,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 791.
+
+## Set 791 (2026-12-08)
+- Item 1 PASS: typing "Gem" narrows the lobby to 12 tiles, every one of which contains "gem".
+- Item 2 PASS: typing "zzzz" shows 0 tiles and the message "No games match “zzzz”."
+
+## Queue for set 792 (start item 1 next)
+1. Vision: the "No games match" message at 320 px fits its box without clipping (scrollWidth at most clientWidth on its element). Record the result.
+2. Vision: the search text `Gem` typed at 390 px keeps the filter row visible (the filters remain below the search field and above the tiles). Record the vertical order of the search, filters and first tile.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 792.
