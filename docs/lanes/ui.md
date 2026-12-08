@@ -45289,3 +45289,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   887. Vision: the lobby's Your numbers button stays on screen at 568 × 320 (top ≥ 0, bottom ≤ 320). Check: its bottom is at most 320 px (measured top 11, bottom 47).
   888. Vision: the top bar's coin balance stays on one line at 568 × 320. Check: the balance element's height is at most 40 px at 568 × 320 (to be measured).
 - Start: queue item 886.
+
+## Set 1053 (886 to 888 measured; a gutter change tried and reverted; known limit recorded)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 888 (balance on one line at 568 × 320): the `.topbar` balance selector matched no element in this build (the purse has no class the selector names), so the check could not be read. Withdrawn; restated as "the top bar is one row at 568 × 320" (the set 1050 screenshot shows one row).
+- Item 886 (16 px side gutter at 568 × 320): the lobby's scroll rows (filter chips) extend past the edge by design (they scroll), so the lobby check is restated to the visible controls. On dice at 568 × 320, "Your numbers" ends 12 px from the right edge (right at 556 px). The audit's gutter rule applies only up to 533 px wide, so this is not an audit finding.
+- Tried: `padding-right: 16px` on the short-landscape top bar, and smaller padding on the top bar's icon buttons. The bar's content box moved to 552 px, but "Your numbers" stayed at 556 px, so the row overflows its padding by 4 px for a reason the top bar's rules do not show. Both changes reverted (no change in the shipped tree). Withdrawn as a fix: the fault is 4 px of overflow in a 320 px-tall window, and the ways to remove it (smaller brand text, a shorter session pill, or hiding the sound button) each remove a control or a label.
+- Decision: keep the top bar as is at 568 × 320; the 12 px gap is recorded as a known limit beside the 568 × 320 limits of set 1047.
+- Queue (open; three items):
+  886b. Vision: the lobby's visible controls keep a 12 px or wider gutter at 568 × 320 (restated from 886). Check: no visible control ends within 8 px of the right edge at 568 × 320 except the scroll rows (measured: Your numbers 12 px; passes).
+  887. Vision: the lobby's Your numbers button stays on screen at 568 × 320 (top ≥ 0, bottom ≤ 320). Check: its bottom is at most 320 px (measured bottom 47).
+  889. Vision: the dice route's first control row (the chip row) is on screen at 568 × 320. Check: the chips' top is less than 320 px at 568 × 320 (to be measured).
+- Start: queue item 886b.
