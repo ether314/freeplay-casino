@@ -17,33 +17,36 @@ server.listen(0, '127.0.0.1', async () => {
   const errors = [];
   const check = (c, m) => { if (!c) throw new Error(m); console.log('ok: ' + m); };
   try {
-    const { returnFor } = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/clusterpop-math.js')).href);
+    const math = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/clusterpop-math.js')).href);
     const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage();
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(base + '#/clusterpop', { waitUntil: 'load' });
-    await page.waitForSelector('.cp-board');
-    await page.waitForTimeout(400);
-    fs.mkdirSync(outDir, { recursive: true });
-    let wallet = await balance(page);
-    for (let i = 0; i < 12; i++) {
-      await page.getByRole('button', { name: 'Deal', exact: true }).click();
-      await page.waitForFunction(() => /\.|!/.test(document.querySelector('.dice-message').textContent) && !document.querySelector('.dice-message').textContent.startsWith('Dealing') && document.querySelectorAll('.cp-cell.empty').length === 0, null, { timeout: 8000 });
-      await page.waitForFunction(() => !document.querySelector('.btn-primary.big').disabled, null, { timeout: 5000 });
-      const grid = await page.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
-      const next = await balance(page);
-      const expect = returnFor(500, grid) - 500;
-      if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
-      wallet = next;
-      if (i === 0) await page.screenshot({ path: path.join(outDir, 'clusterpop-390.png') });
+    for (const v of [{ route: 'clusterpop', pays: 'PAYS', pct: 96 }, { route: 'clusterpopboost', pays: 'BOOST_PAYS', pct: 102 }]) {
+    await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.cp-board');
+      await page.waitForTimeout(400);
+      fs.mkdirSync(outDir, { recursive: true });
+      let wallet = await balance(page);
+      for (let i = 0; i < 8; i++) {
+        await page.getByRole('button', { name: 'Deal', exact: true }).click();
+        await page.waitForFunction(() => /\.|!/.test(document.querySelector('.dice-message').textContent) && !document.querySelector('.dice-message').textContent.startsWith('Dealing') && document.querySelectorAll('.cp-cell.empty').length === 0, null, { timeout: 8000 });
+        await page.waitForFunction(() => !document.querySelector('.btn-primary.big').disabled, null, { timeout: 5000 });
+        const grid = await page.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
+        const next = await balance(page);
+        const expect = math.returnFor(500, grid, math[v.pays]) - 500;
+        if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
+        wallet = next;
+        if (i === 0) await page.screenshot({ path: path.join(outDir, 'clusterpop-390.png') });
+      }
+      console.log('ok: 8 deals on ' + v.route + ', each wallet change equals the math\'s pay for the grid on screen');
+      const small = await page.$$eval('.clusterpop button, .clusterpop a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
+      check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
+      await page.getByRole('button', { name: 'Paytable' }).click();
+      await page.waitForSelector('[role="dialog"]');
+      check(new RegExp('Long-run return is ' + v.pct + '%').test(await page.locator('[role="dialog"]').innerText()), 'the Paytable states the ' + v.pct + '% return');
+      await page.keyboard.press('Escape');
     }
-    console.log('ok: 12 deals, each wallet change equals the math\'s pay for the grid on screen');
-    const small = await page.$$eval('.clusterpop button, .clusterpop a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
-    check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
-    await page.getByRole('button', { name: 'Paytable' }).click();
-    await page.waitForSelector('[role="dialog"]');
-    check(/Long-run return is 96%/.test(await page.locator('[role="dialog"]').innerText()), 'the Paytable states the 96% return');
-    await page.keyboard.press('Escape');
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
     console.log('screenshots: ' + outDir);
     ok = true;

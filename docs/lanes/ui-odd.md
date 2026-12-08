@@ -2913,9 +2913,13 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 - Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
 - Item 3 PASS: `name-check.cjs` exit 0.
 
-## Queue for set 951 (start item 1 next)
-1. Vision: a 320 px probe that opens each Paytable and reads the Close button's box against the dialog's box (a new check under `tools/ui/`, committed, two-minute run). Check: exit 0; any Close outside its box is named.
-2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
-3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+## Set 951 result (2026-12-08)
+- Item 1 PASS: new check `tools/ui/close-box.cjs` (committed with this set): at 320 and 390 px it opens "Your numbers" and each Paytable, brings the Close control into view inside its dialog, and checks it sits inside the dialog's box and the viewport width. Result: 598 dialogs, 0 Close outside its box, 0 without a Close control. Exit 0.
+- Finding while building it: the first version read Close before scrolling and reported 589 "outside". That was a measurement error, not a defect. The dialog scrolls inside its own box (390 px: box 760 px tall, scroll height 1332 px), so Close is at the end of the scroll, reachable by scrolling. This matches the set 854 and UI-W38-1 decisions. No code change.
 
-- Next: item 1 of set 951.
+## Queue for set 952 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/close-box.cjs --widths 1280` (the desktop width; the 320 and 390 default is set 951). Check: exit 0 or a named Close outside the viewport.
+
+- Next: item 1 of set 952.

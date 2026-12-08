@@ -4,7 +4,7 @@ On a tablet-width screen the top bar wraps, and "Your numbers" fell to the left 
 
 ## Games lane: Cluster Pop, a gem-cluster game (NEW)
 
-- A 3×3 grid of gems in four colours. Same-colour gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colours. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`).
+- A 3×3 grid of gems in four colours. Same-colour gems that touch along a side make a cluster, and every cluster pays by its size (2 pays 0.1× up to all nine at 4,302.06×); the clusters add up. Shapes differ as well as colours. Return 96.0000%, exact over all 262,144 grids (`node tools/simulate-clusterpop.mjs`). **Cluster Pop Boost** (player-favored) pays 8,234.22× for the whole grid and returns exactly 102.0000%.
 
 ## UI lane: the lobby's search box is as wide as the category filters on every phone
 
@@ -32,6 +32,10 @@ The filter pills (All games, Table games and the rest) were 36 px tall at 768 wi
 ## UI lane: the lobby's welcome card is 12 px shorter on a phone, so the first game tile is nearer the top
 
 On a phone in portrait the welcome card's top and bottom padding is 16 px, down from 22 px. Every line of text is unchanged, and the first game tile moves up from 1532 px to 1520 px at 390 by 844.
+
+## UI lane: a Close check for the dialogs at 320 and 390 px
+
+- New check `tools/ui/close-box.cjs`: opens "Your numbers" and each Paytable at 320 and 390 px, brings Close into view inside the dialog, and confirms it sits inside the dialog and the screen. No player-facing change.
 
 ## UI lane: the pick games' card backs stay inside the phone margin
 
