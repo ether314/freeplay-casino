@@ -10,7 +10,8 @@ Usage (from the repo root):
     --size  the copy's pixel size if it is not the master's (default: the master's)
     --report FILE  also write the table to FILE
     --max-extra-bytes N  the byte budget of the verdict (default 2048; queue 619 item 3)
-    --quality N  test only one lossy candidate at quality N (queue 617 item 3), instead of lossless, q98 and q95
+    --filter F  the resample filter of the cut: LANCZOS (default), BICUBIC, HAMMING or BOX (queue 626 item 2)
+    --quality N  test only one candidate: a lossy one at quality N (queue 617 item 3), or 'lossless'; instead of lossless, q98 and q95
     --sharpen R,P  apply an unsharp mask (radius R, percent P) after the resample, before each encode (queue 616 item 2)
     --pooled  cut the candidates from the pooled truth of the master (stage-gem.png), as machine-draws measures that copy
 
@@ -28,6 +29,8 @@ import sys
 import tempfile
 
 from PIL import Image
+
+RESAMPLE = {'LANCZOS': Image.LANCZOS, 'BICUBIC': Image.BICUBIC, 'HAMMING': Image.HAMMING, 'BOX': Image.BOX}
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 MACHINE = os.path.join(ROOT, "assets", "machine")
@@ -87,6 +90,13 @@ def main():
         spec.loader.exec_module(gp)
         src = gp.truth(locate(master), True).convert("RGBA")
     size = size or src.size
+    resample = "LANCZOS"
+    if "--filter" in args:
+        # queue 626 item 2: the resample filter of the candidate cut (LANCZOS by default; BICUBIC, HAMMING or BOX)
+        resample = args[args.index("--filter") + 1].upper()
+        if resample not in ("LANCZOS", "BICUBIC", "HAMMING", "BOX"):
+            print("--filter takes LANCZOS, BICUBIC, HAMMING or BOX")
+            return 2
     sharpen = None
     if "--sharpen" in args:
         r, p_ = args[args.index("--sharpen") + 1].split(",")
@@ -100,11 +110,11 @@ def main():
         cands = (("lossless", {"lossless": True, "method": 6}), ("q98", {"quality": 98, "method": 6}), ("q95", {"quality": 95, "method": 6}))
         if "--quality" in args:
             # queue 617 item 3: one lossy candidate at the given quality (e.g. 96 or 97), no lossless and no other rung
-            q = int(args[args.index("--quality") + 1])
-            cands = ((f"q{q}", {"quality": q, "method": 6}),)
+            qv = args[args.index("--quality") + 1]
+            cands = (("lossless", {"lossless": True, "method": 6}),) if qv.lower() == "lossless" else ((f"q{int(qv)}", {"quality": int(qv), "method": 6}),)
         for label, kw in cands:
             out = os.path.join(backup, f"{label}.webp")
-            cut = src.resize(size, Image.LANCZOS)
+            cut = src.resize(size, RESAMPLE[resample])
             if sharpen:
                 from PIL import ImageFilter
                 cut = cut.filter(ImageFilter.UnsharpMask(radius=sharpen[0], percent=sharpen[1], threshold=0))
@@ -117,7 +127,7 @@ def main():
     finally:
         shutil.copy2(os.path.join(backup, name), copy_path)
         print(f"restored {name}")
-    lines = [f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}" + (f", unsharp {sharpen[0]}/{sharpen[1]}%" if sharpen else "") + ":"]
+    lines = [f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}" + (f", unsharp {sharpen[0]}/{sharpen[1]}%" if sharpen else "") + ("" if resample == "LANCZOS" else f", {resample.lower()}") + ":"]
     for label, v, nbytes, low in rows:
         verdict = "not drawn at this view" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
         read = "-" if low is None else f"{low:.1f} dB"
