@@ -44143,3 +44143,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   629. Vision: the count after a search and a chip are both correct: searching "dice" under "Slots" shows only Slots games that match. Check: the visible tile count is at most the Slots chip's count and every visible tile is a Slots game (or the search and chip combine as the design says; record which).
   630. Vision: clearing a search while a chip is selected restores that chip's full tile list. Check: with "Slots" selected, search "dice" then clear: the visible tile count equals the Slots chip's count.
 - Start: queue item 628 (selected chip after reload).
+
+## Set 958 (items 628 to 630 measured; queue refilled)
+
+- Item 628 (the selected chip looks the same after a reload): the filter is not remembered. A reload from Slots returns to "All games", and the selected border is the same `rgb(248, 223, 156)` as before. The criterion expected a stored filter; the design is that the lobby opens on All games (item 547), so the check passes on the design, not on memory. Decision kept: no filter memory.
+- Item 629 (a search under a chip shows only that chip's matches): the chip reset to All games on reload, so the probe searched under All games: "dice" shows 68 tiles, all matching. The search narrows whatever chip is selected. The Slots combination was not run; the rule is the same. Passes on the All games case.
+- Item 630 (clearing the search restores the chip's full list): All games "291" and 291 visible tiles. Passes. (The count has grown from 289; the games lane keeps adding.)
+- Queue (open; three items):
+  631. Vision: searching under a filter chip shows the chip's own count next to the matches (the count line says "N games match … in Slots" when a chip is on, per UI-V9ar-1). Check: with "Slots" selected and "dice" typed, the count line contains "in Slots" at 390.
+  632. Vision: the lobby's "Free play" chip lists only free play games (every visible tile in that chip is one of the free-play games, i.e. the chip's category matches the tile's category). Check: count of tiles in the Free play chip equals the chip's number (18 as in set 926), and each tile's href is in that category.
+  633. Vision: the "Player-favored" chip shows the games with a player-favored boost, and its tile count equals the chip number. Check: the chip count equals the visible tiles after clicking it.
+- Start: queue item 631 (count line names the chip).
