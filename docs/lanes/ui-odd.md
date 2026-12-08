@@ -3388,4 +3388,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
 
-- Next: item 1 of set 998.
+## Set 998 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 312 routes, 0 closer than 10 px; `name-check.cjs` exit 0.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 355 dialogs, 756 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+
+## Queue for set 999 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all16.txt` (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 999.
