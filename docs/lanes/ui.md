@@ -46681,3 +46681,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1214. Vision: the dice screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/dice at 568 × 320 (to be measured).
   1215. Vision: the mines screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/mines at 568 × 320 (to be measured).
 - Start: queue item 1213.
+
+## Set 1171 (1213 to 1215 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1213 (roulette no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1214 (dice no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1215 (mines no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Queue (open; three items):
+  1216. Vision: the slots screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/slots at 568 × 320 (to be measured).
+  1217. Vision: the sicbo screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/sicbo at 568 × 320 (to be measured).
+  1218. Vision: the pickthree screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/pickthree at 568 × 320 (to be measured).
+- Start: queue item 1216.
