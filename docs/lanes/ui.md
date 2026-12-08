@@ -46492,3 +46492,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1170. Vision: the lobby tile titles are not clipped at 390 × 844. Check: each visible `#game-tiles` title element has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
   1171. Vision: the top bar's coin balance is not clipped at 320 × 568. Check: the balance element's scrollWidth is at most its clientWidth at 320 × 568 (to be measured; the selector is to be confirmed).
 - Start: queue item 1169.
+
+## Set 1155 (1169 to 1171 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1169 (sicbo class `sb-` labels not clipped at 390 × 844): 7 leaf elements matched `[class*="sb"]`, none with overflow. Passes. The selector is broad, so the check covers more than the labels.
+- Item 1170 (lobby tile titles not clipped at 390 × 844): 313 matched elements (the selector also matches inner elements, as in set 1118), none with overflow. Passes.
+- Item 1171 (top bar balance not clipped at 320 × 568): `.bal-num` scroll width 88, client width 88. Passes.
+- Queue (open; three items):
+  1172. Vision: the top bar's menu button is at least 44 px wide at 320 × 568. Check: the `...` menu button's width is at least 44 px at 320 × 568 (to be measured).
+  1173. Vision: the lobby's hero title is not clipped at 320 × 568. Check: the `h1` scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+  1174. Vision: the crash multiplier's graph has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/crash at 390 × 844 (to be measured).
+- Start: queue item 1172.
