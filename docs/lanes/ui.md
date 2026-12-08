@@ -44030,3 +44030,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   597. Vision: the badge is the topmost element at its centre for in-viewport tiles at 390. Check: for each in-viewport tile, `elementFromPoint` at the badge centre is the badge or one of its children.
   598. Vision: the `div.art` fills its frame width for in-viewport tiles at 390 (within 4 px). Check: width difference at most 4 px for each in-viewport tile after the scroll-through.
 - Start: queue item 596 (lazy art on scroll).
+
+## Set 948 (items 596 to 598 measured; queue refilled)
+
+- Item 596 (lazy tile art appears within 500 ms of scrolling into view at 390): tiles 10, 40 and 90 each had their `div.art` with children after 500 ms. Passes.
+- Item 597 (the badge is topmost for in-viewport tiles at 390): 2 tiles in view; 1 badge reported covered, at top 29 px, and the element on top is the sticky top bar. That is correct (the bar sits over the top 117 px at phone width), so the check counts a tile as in view only below the bar (top at least 117 px). With that rule the badge is not covered. Passes on the corrected rule.
+- Item 598 (the art fills the frame width for in-viewport tiles at 390): 2 tiles, 0 more than 4 px off. Passes.
+- Queue (open; three items):
+  599. Vision: the top bar's hit area does not hide a tile's top edge when a tile is scrolled to the top of the viewport at 390 (the tile is reachable after scrolling it below the bar). Check: `scrollIntoView({block: 'start'})` plus the 117 px bar offset puts the tile's top at or below 117 px, or the tile is still tappable at its visible part.
+  600. Vision: the lobby has no duplicate tile names (two tiles reading the same game name). Check: the set of `.tile-title` texts has no duplicates among the 289 tiles.
+  601. Vision: each game route's Back link (or the top bar's home control) returns to the lobby at 390. Check: from `#/dice`, the home control reaches `#/` or the lobby root.
+- Start: queue item 599 (tile tops below the top bar).
