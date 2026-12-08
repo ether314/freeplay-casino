@@ -40741,3 +40741,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision rrrrrrrr (new): at 1280 by 800 with a 100 percent root, the `.search-row` is no wider than the `.filters` block (check: the widths compare, both measured).
   3. Vision ssssssss (new): at 320 by 568 with a 120 percent root, the `.brand` (crown) is inside the viewport (check: its box is inside 0 to 320 horizontally and 0 to 568 vertically).
 - Next: item 1 of set 667 (Paytable heading height at 390).
+
+
+## Six-hundred-and-sixty-seventh set (2026-12-08): closes set 667; queues set 668 (the desktop filter and search column read by eye at 1280, the Paytable heading's position at 320, the top bar's session pill at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 667 results (no css or js change this set): item 1 PASS: the Paytable heading "Gem Rush paytable" is 29 px tall at 390 by 844 with a 120 percent root (Vision qqqqqqqq). Item 2 WITHDRAWN as written, decision recorded: the `.search-row` box is 1004 px wide, the full lobby column, against the `.filters` block's 800 px. The check "no wider than the filters" was an invented rule. The screenshot read by eye (`desk667.png`) shows the five filter pills and the search field left-aligned in one column beneath the top bar, with the 3-column grid full width below, and no misalignment. Decision: keep (Vision rrrrrrrr, withdrawn). Item 3 PASS: the crown `.brand` is at x 16 to 60, y 10 to 54 at 320 by 568 with a 120 percent root, inside the viewport (Vision ssssssss). Probe: the scratchpad files set667.cjs and desk667.cjs, and desk667.png.
+- Queue for set 668, three items, each measured with the result recorded (start item 1 next):
+  1. Vision tttttttt (new): at 1280 by 800 with a 100 percent root, the lobby's "Session" pill reads its amount (check: its text contains the `₿` sign).
+  2. Vision uuuuuuuu (new): at 1280 by 800 with a 100 percent root, the "Your numbers" button is inside the top bar's row (check: its top is within 6 px of the balance pill's top).
+  3. Vision vvvvvvvv (new): at 1280 by 800 with a 100 percent root, the sound button reads "Sound on" (check: its text contains "Sound on" or "Sound off" matching `aria-pressed`).
+- Next: item 1 of set 668 (session pill text at 1280).
