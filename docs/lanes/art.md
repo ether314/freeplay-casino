@@ -12821,3 +12821,6 @@ Start: queue 715 item 1.
 3. Vision: the lane notes' top section: a short list of the diamond's current state (which copies the reel draws at which views, the one NEAR left at 1920 by 1080 at 1.9x, 41.5), so the next session does not need the whole log. Check: the list in the notes, under the Blocked section.
 
 Start: queue 716 item 1.
+
+1 RESULT (2026-12-08, DONE): the diamond's 384 request is drawn at 1920 by 1080 at 2x, box 293 px: `diamond.webp` at 293 px, 60.8 dB. The 2560 by 1440 at 1.5x view draws the 220 copy (220 px, 71.5 dB) and never reaches the 384 file.
+2 RESULT (2026-12-08, REJECTED): a 336 lossless cut (39,166 bytes, larger than the 288 copy beside it, smaller than the 384 request's 47,318) as a `336w` candidate in the diamond srcset. At 1920 by 1080 at 2x (box 293) it reads 46.3 dB against 60.8 for the 384 file: passing the 42 bar, but 14.5 dB below baseline, which fails the non-regression rule. Reverted and the file deleted. The 384 request stays.
