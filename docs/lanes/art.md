@@ -12138,7 +12138,17 @@ Queue 658 (2026-12-08; written when queue 657 closed):
 2. Vision: crown-224.webp's source is identified (queue 657 item 1 next step) and measured at that window. Check: a reading, or the attempt recorded.
 3. Vision: the crest's 2.75 to 2.8 band sweep (430 to 470 px at 2.8 dppx, lobby scrolled), carried from queue 656 item 1. Check: a table of widths and containers in these notes.
 
-Start: queue 658 item 1.
+Done (2026-12-08, queue 658):
+1. Parked (kind 1, two attempts): diamond-222.webp (193 px box; 'none in css/', so js/ draws it through a computed name). Its one reading is at 650x460@1.85 (slotsboost). Attempts: 1024x768@1.5 and 700x500@1.85 (not drawn); 660x460@1.85 and 640x440@1.85 (not drawn). Next session: find the js/ path that names diamond-222 (grep 'diamond-' in js/games/slotboost or the centre diamond's CENTRE_SIZES) and measure at its window.
+2. Carried to queue 659 item 1 (crown-224 source, from queue 657 item 1 next step; not started this queue).
+3. Done (probe, not a reading). The crest's 2.75 to 2.8 band: the lobby's Boost container (.art-machine.art-boost) is not present at 430, 440, 450, 460 or 470 px at 2.8 dppx (lobby scrolled). The crest readings at 3.5 dppx (queue 655: 440x900 and 460x900) came from machine-draws, which places the crest itself; the probe and machine-draws disagree on those windows, so the probe is not the crest's source of truth. Finding recorded; the 2.75 to 2.8 band stays unreached.
+
+Queue 659 (2026-12-08; written when queue 658 closed):
+1. Vision: crown-224.webp's source list (queue 657 item 1): the js/lobby.js line 56 entries that name crown-224 for a 460 px tall window, and a measurement at that window. Check: a reading or a recorded attempt.
+2. Vision: the probe and machine-draws disagreement on Boost containers (queue 658 item 3) is written as a one-paragraph finding in docs/lanes/art.md (what each measures, which to trust for crest). Check: the paragraph exists.
+3. Vision: the THIN count is re-read after queue 659 and recorded, with the row-by-row diff. Check: the diff in these notes.
+
+Start: queue 659 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
