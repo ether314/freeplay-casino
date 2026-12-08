@@ -46191,3 +46191,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1098. Vision: the blackjack felt's top is inside the first screen at 390 × 844. Check: `.felt` top is at most 844 px at 390 × 844 (to be measured).
   1099. Vision: the slots cabinet's top is inside the first screen at 390 × 844. Check: `.cabinet` (or the slots cabinet box) top is at most 844 px at 390 × 844 (to be measured; set 1078 measured its x-range only).
 - Start: queue item 1097.
+
+## Set 1130 (1097 to 1099 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1097 (roulette table top inside the first screen at 390 × 844): the first game button's top is at 828 px, 16 px above the fold. Passes, with a small margin.
+- Item 1098 (blackjack felt top inside the first screen at 390 × 844): `.felt` top at 217 px. Passes.
+- Item 1099 (slots cabinet top inside the first screen at 390 × 844): `.cabinet` top at 224 px. Passes.
+- Queue (open; three items):
+  1100. Vision: the dice Roll button's bottom is inside the 390 × 844 viewport. Check: the Roll button's bottom is at most 844 px at 390 × 844 (Roll top 779 px, 56 px tall; to be measured).
+  1101. Vision: the blackjack Deal button's bottom is inside the 390 × 844 viewport. Check: the Deal button's bottom is at most 844 px at 390 × 844 (Deal top 620 px, 53 px tall; to be measured).
+  1102. Vision: the keno Play button's bottom is inside the 390 × 844 viewport (set 1070 measured 832 px). Check: the Play button's bottom is at most 844 px at 390 × 844 (to be re-measured in the next set).
+- Start: queue item 1100.
