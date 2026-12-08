@@ -189,3 +189,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Standing `name-check` after the 2560 and 1920 runs: `node tools/ui/name-check.cjs` exits 0.
 
 - Next: item 1 of set 715 (lobby tile titles at 2560 by 1440).
+
+## Set 715 (2026-12-08)
+- Item 1 PASS: at 2560 by 1440 the first row's three `.tile-title` elements are each 1 line (scratchpad `set715a.cjs`).
+- Item 2 PASS: `audit --widths 1024 --ids <odd routes>` printed `AUDIT: clean (142 game screens and the lobby)`, exit 0 (scratchpad `odd715b.txt`).
+- Item 3 PASS: `node tools/ui/name-check.cjs` exit 0 (scratchpad `name715.txt`).
+
+## Queue for set 716 (three checks not yet run; start item 1 next)
+1. Game header return line is one line at 1280 by 800 on the odd routes that have one: the `.game-head` return text has a line count of 1.
+2. Odd routes at 1600 by 900: `node tools/ui/audit.cjs --widths 1600 --ids <odd routes>` exits 0.
+3. Standing `landscape-check`: `node tools/ui/landscape-check.cjs` exits 0 (sideways phone, 844 by 390 and 667 by 375).
+
+- Next: item 1 of set 716 (game header return line at 1280 by 800).
