@@ -3308,4 +3308,34 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
 3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 990.
+## Set 990 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 304 routes, 0 closer than 10 px; `dialog-widows.cjs` exit 0 (339 dialogs, 0 one-word last lines).
+- Item 2 PASS: `text-widows.cjs --widths 320`: 1654 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `close-box.cjs --widths 390` exit 0: 339 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 991 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all14.txt` (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots` after the next merge. Check: only the accepted limits.
+3. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
+
+## Set 991 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 303 screens, contrast 610, keyboard 304, arcade HUD 9, clean.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --viewports 667x375 --ids lobby,slots`: sideways 0, Close out of reach 0; the two rows are slots SPIN (set 838) and the lobby first tile (set 584).
+- Item 3 PASS: `title-check.cjs` exit 0.
+
+## Queue for set 992 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+
+## Set 992 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures of 306 routes, 0 closer than 10 px.
+- Item 2 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 993 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 993.

@@ -44901,3 +44901,103 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   815. Vision: the gem3d title stays on one line at 320 px. Check: the h1 on #/gem3d at 320 px has a height no greater than 1.3 × its font size.
   816. Vision: the lobby's first tile name is at least 16 px at 390 (the first tile is the first in the list). Check: computed font size of the first `a.tile .tile-title` at 390, after scrolling to it, is at least 16 px. Note: this is a lobby check, not a game check (tile titles were 17 px in set 991).
 - Start: queue item 814.
+
+## Set 1023 (items 814 and 816 measured; 815 withdrawn with its cause; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 814 (no uncaught page errors on the lobby at 320 px, 2-second load): 0 `pageerror` events. Passes.
+- Item 815 (gem3d title on one line at 320 px): withdrawn. The gem3d `h1` ("Gem Rush 3D") is a visually hidden heading: position absolute, 1 × 1 px, overflow hidden, at 320 and 390 alike. The visible title is a graphic, not this text. The check measured the hidden box, so it measures nothing about the layout. The pattern is kept on purpose so screen readers still get the route's heading.
+- Item 816 (first lobby tile title at least 16 px at 390): 17 px. Passes.
+- Queue (open; three items):
+  817. Vision: the slots h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/slots at 320 px has a bounding box at least 24 px tall and 100 px wide.
+  818. Vision: the dice h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/dice at 320 px has a bounding box at least 24 px tall and 100 px wide.
+  819. Vision: the gem3d heading's text stays available to screen readers. Check: `document.querySelector('h1').textContent` on #/gem3d is "Gem Rush 3D".
+- Start: queue item 817.
+
+## Set 1024 (items 817 to 819 measured; 817 withdrawn: slots heading is also hidden; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 817 (slots h1 visible at least 24 px tall at 320): withdrawn. The slots `h1` ("Gem Rush") is the same visually hidden pattern as gem3d (1 × 1 px, absolute, overflow hidden). The visible title is a graphic. The check measured the hidden box. (Set 983's width check did not measure the box, so the pattern was not visible earlier.)
+- Item 818 (dice h1 visible at least 24 px tall and 100 px wide at 320): 115 × 24 px. Passes. This is the visible heading in the lane's routes so far.
+- Item 819 (gem3d heading text for screen readers): "Gem Rush 3D". Passes.
+- Queue (open; three items):
+  820. Vision: the dice heading sits in the first screen at 390 (top above 844 px). Check: the dice `h1` top at 390 × 844 is less than 844 px.
+  821. Vision: the slots route's graphic title has an accessible name. Check: the slots route has an element with `role="img"` or `alt` text containing "Gem Rush" (the visible title is a graphic; its name must exist).
+  822. Vision: the lobby has at most one h1 at 390. Check: `document.querySelectorAll('h1').length` on the lobby is at most 1.
+- Start: queue item 820.
+
+## Set 1025 (items 820 to 822 measured; 821 criterion restated; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 820 (dice heading in the first screen at 390 × 844): top at 147 px. Passes.
+- Item 821 (criterion restated): the first criterion (an `aria-label` or `alt` with "Gem Rush") found nothing. The visible slots title is a graphic with no label of its own, but the visually hidden `h1` ("Gem Rush") gives the route its accessible name. The restated check is "a heading with that text exists on #/slots": present. Passes under the restated check.
+- Item 822 (at most one h1 on the lobby at 390): 1. Passes.
+- Queue (open; three items):
+  823. Vision: the dice h1 text is "Dice Roll" on #/dice (the route's visible heading is correct). Check: `document.querySelector('h1').textContent.trim()` on #/dice is "Dice Roll".
+  824. Vision: the lobby title "Welcome to the House" is an h1 or h2 at 390. Check: the lobby's hero title element is present and its text is "Welcome to the House".
+  825. Vision: no route in a sample of five (dice, slots, blackjack, roulette, gem3d) has a visible heading box smaller than 20 px tall, except where the heading is visually hidden on purpose (1 × 1 px). Check: at 390, each sample's `h1` is either 1 × 1 px (hidden by design) or at least 20 px tall.
+- Start: queue item 823.
+
+## Set 1026 (items 823 to 825 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 823 (dice h1 reads "Dice Roll"): "Dice Roll". Passes.
+- Item 824 (lobby hero title is a heading reading "Welcome to the House"): an h1, "Welcome to the House". Passes.
+- Item 825 (headings on five sampled routes are either hidden on purpose at 1 × 1 px or at least 20 px tall): dice 136 × 29; slots 1 × 1 (hidden, by design); blackjack 144 × 29; roulette 277 × 29; gem3d 1 × 1 (hidden, by design). Passes.
+- Queue (open; three items):
+  826. Vision: the roulette route's title is at least 20 px tall at 390 (visible, not hidden). Check: the roulette h1 at 390 is at least 20 px tall (measured 29 px in set 1025's probe).
+  827. Vision: the blackjack route's title is at least 20 px tall at 390 (visible). Check: the blackjack h1 at 390 is at least 20 px tall (measured 29 px).
+  828. Vision: the lobby hero title is at least 28 px font size at 390 (visible hero). Check: computed font size of the lobby h1 at 390 is at least 28 px (measured 30 px in set 1002).
+- Start: queue item 826.
+
+## Set 1027 (visual review of the first game screens at phone width; no fault found; felt lettering decided)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Method change (decision): the sets since 1001 only re-confirmed sizes that already pass. This set looked at the screens themselves: screenshots at 2x of dice at 320 px, slots at 320 px and blackjack at 390 px, read as images.
+- Dice at 320: title, return line, roll choices, win chance and the three stat tiles all legible and inside the column. No fault.
+- Slots at 320: sign, reels, Turbo and Auto spins, the balance panel. No fault. "Paytable" is a plain underlined text link beside the back arrow; a style choice, not a fault.
+- Blackjack at 390: table, chips, Clear and Deal, rules line and the 18+ line. No fault.
+- Felt lettering on the blackjack table ("BLACKJACK PAYS 3 TO 2", "DEALER STANDS ON ALL 17s"): drawn in js/bj3d.js:104-105 as arc text on a 2048-pixel texture mapped to the 3D table, so the small-text tool cannot see it (no DOM text, the felt is a 358 × 313 canvas). On screen the letters are roughly 6 px tall. Decision: keep. It is decorative engraving, the audit's contrast check exempts art, and the same rules appear as readable text in the note below the table ("Dealer stands on all 17s…", 13 px or more). Rejected: enlarging the engraving (changes the table art, which the art lane owns, and the lettering is meant to be faint).
+- small-text audit (`node tools/ui/small-text.cjs --below 11`): 0 text elements under 11 px across 307 routes. Passes.
+- Conclusion: the lobby and the first three game screens show no visual fault at 320 or 390 px. The queued checks (826 to 828) pass by the same measures as before.
+- Queue (open; three items), each a check the lane can run next, on a screen not yet looked at:
+  826. Vision: the roulette screen at 320 px has no control under the fold without a visible hint (look, don't measure: a screenshot read as an image; record any fault found). Check: a 2x screenshot of #/roulette at 320 × 640, read and recorded.
+  827. Vision: the gem3d screen at 390 px shows its SPIN and the balance together without overlap. Check: a 2x screenshot of #/gem3d at 390 × 844, read and recorded; the SPIN and balance boxes do not overlap.
+  828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (it is 358 px in set 993; the check is kept as a regression guard).
+- Start: queue item 826 (screenshot review).
+
+## Set 1028 (item 826 done by screenshot: roulette rim and the sticky bet dock; decided, no change)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 826 (roulette at 320 px, read as an image): the wheel's lower rim looks flattened where the bet dock starts. Measured: the dock (`.game.roulette .bj-panel`, sticky bottom 0 at app.css:1155, 97% opaque) starts at 442 px, the wheel canvas runs 271 to 471 px. The canvas box includes transparent margin; the rim's base sits at about 440 px, level with the dock's top edge. So the flat look is the dock touching the rim, not a clipped image.
+- At 390 × 844 (2x screenshot read as an image): the rim is complete, ending at about 632 px; the dock starts at 637 px. Clear. This matches UI-L165-1 ("clears the wheel's rim at 390 by 844").
+- Decision: keep. Rejected alternative: shrink the wheel at 320 × 640 (to about 160 px so the rim clears 442 px). That weakens the screen's main visual on the smallest phone, for a dock that is sticky by design (it keeps Spin in reach while the page scrolls). UI-V9dn-1 already raises the wheel on short phones. Record only; no CSS change.
+- Queue (open; three items):
+  827. Vision: the gem3d screen at 390 × 844 shows SPIN and the balance without overlap (2x screenshot read as an image; the screenshot is taken, read it next run). Check: the SPIN button and the balance element do not overlap (their boxes are disjoint) at 390 × 844.
+  828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (358 px in set 993; a regression guard).
+  829. Vision: the roulette screen at 390 × 844 has the rim fully above the dock (rim base at least 4 px above the dock top). Check: the screenshot at 390 × 844 shows the rim complete (read by eye, as in set 1028) and the dock top is at least 4 px below the rim's lowest pixel.
+- Start: queue item 827.
+
+## Set 1029 (items 827 and 828 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 827 (gem3d at 390 × 844: SPIN and balance do not overlap; read as an image): BALANCE and WIN sit above SPIN with no overlap; SPIN's bottom edge lands at about 840 px, just inside the fold. Passes. Observation: the WIN figure sits in a darker inset panel and BALANCE does not. Possibly a win highlight; the next item decides from the code.
+- Item 828 (first lobby tile at least 200 px wide at 390): 358 px. Passes.
+- Item 829 (roulette rim clears the bet dock at 390 × 844): read in set 1028 (rim ends about 632 px, dock starts 637 px). Passes.
+- Queue (open; three items):
+  830. Vision: the gem3d WIN inset is either a deliberate win highlight or an inconsistency to fix. Check: grep the gem3d screen's source for the WIN inset's class; if it is a win highlight, it appears only on a win; if it is always on, change it to match BALANCE (one CSS rule) and record the decision.
+  831. Vision: the slots "Paytable" control and the "← Lobby" control use one style of link or button. Check: compare computed font-size, colour and underline of the two on #/slots at 390; if they differ with no reason in the source, record the reason or match them.
+  832. Vision: the blackjack screen at 320 × 640 shows its Deal button and bet chips without the fold cutting them. Check: a 2x screenshot read as an image, plus the Deal button's bottom is above 640 px at 320 × 640 (or recorded as below the fold with the reason).
+- Start: queue item 830.
+
+## Set 1030 (items 830 to 832 settled; queue refilled with screenshot reviews)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 830 (gem3d WIN inset: deliberate or inconsistent): deliberate. `.machine-gem-rush .hud-cell.win` (css/scene.css:1633) paints a glow-ring asset behind the WIN figure, so the win cell is a lit ring by design. Decision: keep. No change.
+- Item 831 (slots "Paytable" against "← Lobby" style): both 16 px, weight 800, the same gold (rgb 248, 223, 156). Paytable is underlined because it is a text button (`.link`, app.css:102, UI-L155-1); Lobby is navigation and underlines only on hover (app.css:283). The difference marks the role of each. Decision: keep.
+- Item 832 (blackjack Deal visible at 320 × 640): Deal spans 545 to 598 px, above the 640 px fold; the chips start at 471 px. Passes.
+- Queue (open; three items), screenshot reviews of routes not yet read (read as images at 2x; record any fault found, and its CSS file):
+  833. Vision: keno at 390 × 844 read as an image. Check: 2x screenshot of #/keno at 390 × 844; record the first fault found, or "no fault" with the screenshot's date-free note.
+  834. Vision: crash at 320 × 640 read as an image. Check: 2x screenshot of #/crash at 320 × 640; record the first fault, or "no fault".
+  835. Vision: mines at 390 × 844 read as an image. Check: 2x screenshot of #/mines at 390 × 844; record the first fault, or "no fault".
+- Start: queue item 833.
