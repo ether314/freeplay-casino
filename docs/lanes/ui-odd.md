@@ -1928,3 +1928,42 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: scratch screenshot of gem3d at 390 by 844 (scratchpad, read it). Check: one judgement recorded with the path, and one concrete change or a recorded decision.
 
 - Next: item 1 of set 866.
+
+## Set 866 (2026-12-08)
+- Item 1 PASS (measured): the gem3d Paytable at 320 by 640: the dialog box is 16 to 304 px wide and 32 to 608 px tall, inside the viewport; no sideways scroll (document width 320); Close after the dialog scrolls to its end is at 544 to 590 px, inside the box.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 (judgement, recorded for the gem3d and art lanes, no change): gem3d at 390 by 844 (scratch screenshot set866-gem3d-390.png). Reels, copy, HUD and SPIN are all in view, and SPIN sits at the fold, which is the intended cue. A thin blue rectangle sits inside the reel frame. A DOM probe finds no outline, focus or border on any element (focus is on the body), so the rectangle is painted inside the 3D canvas, not by CSS. Not a UI-lane fix; recorded for the gem3d owner.
+
+## Queue for set 867 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 1280 --ids progress,arcade,lobby` (foreground). Check: exit 0.
+
+- Next: item 1 of set 867.
+
+## Set 867 (2026-12-08)
+- Item 1 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches.
+- Item 2 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 3 PASS: `audit.cjs --widths 1280 --ids progress,arcade,lobby` exit 0: clean.
+
+Plateau note: the standing measurements are clean on current main. Sets 859 to 867 found no new defect; the open items are the recorded requests (arcade stat spacing for the features lane, the blue reel rectangle and the hero coin for the art and gem3d owners) and the accepted limits (set 838, set 584, set 842). Set 868 writes new Vision items from the lane goal, so the lane keeps a concrete next step.
+
+## Queue for set 868 (start item 1 next)
+1. Vision (phone game screens): scratch screenshot of the Gem Rush Paytable at 390 by 844 (read it). Check: one judgement recorded with the path.
+2. Vision (lobby tiles): scratch screenshot of the lobby tile grid at 390 by 844, scrolled to the first tile row (read it). Check: one judgement recorded, the tile text is not clipped by the tile's art.
+3. Vision (lobby filters): `node tools/ui/audit.cjs --widths 390 --ids lobby` (foreground). Check: exit 0.
+
+- Next: item 1 of set 868.
+
+## Set 868 (2026-12-08)
+- Item 1 FOUND A DEFECT, FIXED (shipped as adf80058, UI-O868-1): the Gem Rush Paytable at 390 broke its figures mid-number (x26352.19 showed as x26352.1 and 9; x12.24 as x12.2 and 4; x396.86 as x396.8 and 6). The cause is the set 703 rule (css/scene.css, max-width 533 px) that sets `overflow-wrap: anywhere` on every cell, added to stop a sideways scroll. The fix keeps the wrap for the symbol-name column only and sets the figure columns (3 to 5) to `white-space: nowrap`. Measured after: the table is 322 px inside a 354 px dialog at 390, and 268 px inside 284 px at 320, with no sideways scroll; the figures are one line each (scratch screenshot set868-gemrush-paytable-390-after.png). Audit `--widths 320,390 --ids slots,gem3d` exit 0; `dialog-widows` exit 0; `ship --smoke slots,gem3d,dice` passed. CHANGELOG entry added.
+- Note on the probe: the first pass counted 38 "two-line" cells by a 30 px height threshold; those were icon rows (43 px), so the threshold was wrong. The cells' `white-space` and the screenshot are the checks that count.
+- Item 2 (not run in this set): the Gem Rush boost variant shares the class `gem-paytable gem-boost`, so the same rule applies; set 869 checks it.
+- Item 3 (not run in this set): lobby audit at 390 is set 869 item 3.
+
+## Queue for set 869 (start item 1 next)
+1. Vision: the Gem Rush BOOST Paytable at 390 by 844 (scratch probe: open it on the boost route, read the screenshot). Check: no figure splits across two lines; the table fits the dialog (scratch measure); one judgement recorded with the path.
+2. Vision: scratch screenshot of the lobby tile grid at 390 by 844, scrolled to the first tile row (read it). Check: one judgement recorded.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids lobby` (foreground). Check: exit 0.
+
+- Next: item 1 of set 869.
