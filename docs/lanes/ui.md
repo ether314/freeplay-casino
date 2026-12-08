@@ -42203,3 +42203,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   8. Lobby tap sizes at 844 by 390 (landscape band): `tap-size --width 844 --height 390 --ids lobby` reports 0 small targets; if not, fix the lobby's landscape rule in `css/app.css`.
   9. Lobby tap sizes at 1024 by 768: `tap-size --width 1024 --height 768 --ids lobby` reports 0 small targets; if not, fix at the 901 to 1100 band (set 797 pattern).
 - Start: queue item 6 (return-text README notes).
+
+## Set 812 (2026-12-08): queue items 6 to 9 settled
+- Item 6 (`return-text` reads the README note): decided as a limit, no tool change. A route's README row needs a route-id to name mapping, and several rows share a name ("Gem Rush" covers three routes), so the match would be a guess. The three figures (gem3d, slots, vaultrush) were hand-checked in set 809 and agree with their rows. Recorded.
+- Item 7 (full contrast, every game screen, background, one wait): `audit.cjs contrast` CONTRAST clean, 566 screens at 390 and 1280 px, DONE exit=0. Passes.
+- Item 8 (lobby taps at 844 by 390): 1 small target, `input.game-search` 793 by 38 px. Fix: `css/app.css` appended rule, `body .game-search { min-height: 44px }` at 561 px and wider, max-height 420 px. After: 0 small targets; `audit --ids lobby --widths 390` clean; `landscape-check --ids lobby` sideways 0, below 0, Close 0. Changelog entry added.
+- Item 9 (lobby taps at 1024 by 768): 0 small targets (40 targets). Passes; no change.
+- Queue (open items, each with its check), refilled from the lane goal:
+  10. The lobby search box at 390 by 844 and 320 by 568: `tap-size --width 390 --height 844 --ids lobby` and `--width 320 --height 568` both report 0 small targets (the search is 44 px at phone width per set 776; confirm, do not assume).
+  11. Keno's board at 768 by 1024 after set 793 (cells 45 px): `tap-size --width 768 --height 1024 --ids keno,kenoboost` already 0; add the Keno Play button's bounding box to `fold-check` output at 768 by 1024 and record its bottom (must stay above 1024 px).
+  12. The lobby hero's landscape coin against the topbar at 844 by 390 (set 755 item 3): measure the coin's vertical centre against the topbar's centre; decided by a 4 px tolerance; no change unless it is off by more than that.
+  13. The Paytable dialogs' Close buttons at 320 by 568 (dialogs opened by `return-text --paytable`): `landscape-check`-style reach check at portrait 320: each Close inside the viewport. Check: `landscape-check --viewports 320x568 --ids lobby,dice,slots` reports Close out of reach 0.
+- Start: queue item 10 (lobby search taps at 390 and 320).
