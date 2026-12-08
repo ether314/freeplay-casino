@@ -11653,3 +11653,12 @@ Start: queue 614 item 1 is done; queue 615 is next (not yet written).
 3 Vision: the boost SPIN rules at 2x (`css/scene.css` lines 597, 751, 1471) overlap with the 560 rules at 1.93 to 2.10 wide screens. Check: a measurement at 1920 by 1080 across 1.9, 2.0, 2.05 and 2.1 that records which copy is drawn at each, so the band edges are known.
 
 Start: queue 615 item 3.
+3 RESULT (2026-12-08, DONE, FINDING): the boost SPIN's band edges at 1920 by 1080 (`REPORT=... VIEWS=1920x1080@1.9,@2.05,@2.1 ROUTES=slotsboost`): 1.9x draws `spin-gem-boost-408-q95.webp` at 263 by 141 px (41.7 dB); 2.05x draws the 408 copy at 283 by 152 px (41.1 dB); 2.1x draws it at 290 by 155 px (41.0 dB). With 1.95x (560 at 43.4 dB) and 2.2x (560 at 42.7 dB) from item 1, the 408 copy is the one drawn across roughly 1.9 to 2.1 on wide screens, reading 41.0 to 41.7 dB: above the 41 dB floor but under the 42 dB target. Not a failure; a NEAR copy on a common density.
+4 RESULT (2026-12-08, DONE, NO CHANGE): `alt-copy-test.py spin-gem-boost-408-q95.webp spin-gem-boost.png slotsboost 1920x1080@2.05,1920x1080@1.9 --size 408x218`. Lossless 85,524 bytes at 53.0 and 53.2 dB (+63 KB, fails the 2 KB rule). q98 29,352 bytes at 41.4 and 42.0 dB (+7 KB, fails at 2.05x). q95 22,294 bytes at 41.1 and 41.7 dB (the shipped copy). Rule: no candidate reads 42 dB or better at both views within 2 KB, so the shipped q95 copy stays. Recorded here; the file was restored by the test (clean tree).
+
+Queue 616 (2026-12-08; written when queue 615 closed):
+1. Vision: a sharpen-before-encode candidate for `spin-gem-boost-408-q95.webp`: an unsharp mask (radius 0.6, 40%) on the 408 resample before the q95 encode, measured at the same two views. Check: a result line here with the bytes and both dB readings; adopt only if both are 42 dB or better and the file is no more than 2 KB bigger than 22,294 bytes.
+2. Vision: `alt-copy-test.py` takes `--sharpen RADIUS,PERCENT` so candidate 1 can be run without a script of its own. Check: the option appears in `--help`, and the default run prints the same rows as item 4.
+3. Vision: the 408 copy's measured bands go into the table's Bands column (queue 615 item 2), so the next reader sees the 1.9 to 2.1 span without this note. Check: the `spin-gem-boost-408-q95.webp` line names the bands.
+
+Start: queue 616 item 1.
