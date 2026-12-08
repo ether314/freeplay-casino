@@ -113,7 +113,6 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.pr-pack');
 
     // ---- 3. leaving mid-reveal pays the pack ----
-    await page.getByRole('button', { name: 'Rip another' }).click();
     await page.locator('.pr-tier[data-tier="sprout"]').click();
     const b3 = await balance(page);
     await page.locator('.pr-pack').click();
