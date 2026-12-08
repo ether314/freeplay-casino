@@ -44965,3 +44965,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   827. Vision: the gem3d screen at 390 px shows its SPIN and the balance together without overlap. Check: a 2x screenshot of #/gem3d at 390 × 844, read and recorded; the SPIN and balance boxes do not overlap.
   828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (it is 358 px in set 993; the check is kept as a regression guard).
 - Start: queue item 826 (screenshot review).
+
+## Set 1028 (item 826 done by screenshot: roulette rim and the sticky bet dock; decided, no change)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 826 (roulette at 320 px, read as an image): the wheel's lower rim looks flattened where the bet dock starts. Measured: the dock (`.game.roulette .bj-panel`, sticky bottom 0 at app.css:1155, 97% opaque) starts at 442 px, the wheel canvas runs 271 to 471 px. The canvas box includes transparent margin; the rim's base sits at about 440 px, level with the dock's top edge. So the flat look is the dock touching the rim, not a clipped image.
+- At 390 × 844 (2x screenshot read as an image): the rim is complete, ending at about 632 px; the dock starts at 637 px. Clear. This matches UI-L165-1 ("clears the wheel's rim at 390 by 844").
+- Decision: keep. Rejected alternative: shrink the wheel at 320 × 640 (to about 160 px so the rim clears 442 px). That weakens the screen's main visual on the smallest phone, for a dock that is sticky by design (it keeps Spin in reach while the page scrolls). UI-V9dn-1 already raises the wheel on short phones. Record only; no CSS change.
+- Queue (open; three items):
+  827. Vision: the gem3d screen at 390 × 844 shows SPIN and the balance without overlap (2x screenshot read as an image; the screenshot is taken, read it next run). Check: the SPIN button and the balance element do not overlap (their boxes are disjoint) at 390 × 844.
+  828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (358 px in set 993; a regression guard).
+  829. Vision: the roulette screen at 390 × 844 has the rim fully above the dock (rim base at least 4 px above the dock top). Check: the screenshot at 390 × 844 shows the rim complete (read by eye, as in set 1028) and the dock top is at least 4 px below the rim's lowest pixel.
+- Start: queue item 827.
