@@ -42474,3 +42474,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   102. Lobby tap sizes at 320 by 568 after set 818's filter width change: `tap-size --width 320 --height 568 --ids lobby` reports 0 small targets.
   103. Keyboard reach on the lobby after the filter width change (set 818): `audit.cjs keyboard --ids lobby` clean.
 - Start: queue item 99 (two-line pill centring at 320).
+
+## Set 832 (2026-12-08): queue items 99 to 103 settled
+- Item 99 (text inside the 320 two-line pill): every text rectangle sits inside its pill. Passes.
+- Item 100 (pill heights): at 320, 44 px for four pills and 50 px for the two-line "Player-favored" and "Free play" pills; at 390, all 44 px. All at least 44 px. Passes.
+- Item 101 (lobby audit at 320, 390, 768, 1280): AUDIT clean, exit 0. Passes.
+- Item 102 (lobby taps at 320 by 568): 0 small targets of 17. Passes.
+- Item 103 (lobby keyboard reach): KEYBOARD clean, 1 screen, exit 0. Passes.
+- Queue (five new, each with its check):
+  104. Lobby layout audit in the tablet band (`audit.cjs --ids lobby --widths 561,600,700,900`): exit 0. The lobby has had no audit at these widths since the set 810 change.
+  105. Lobby tap sizes at 561 by 800: `tap-size --width 561 --height 800 --ids lobby` reports 0 small targets.
+  106. Lobby tile rows at 600 by 800: every full row has the same tile count, and no tile is wider than its row. Check: a grid probe as in set 816 item 21.
+  107. Lobby text widows at 561 and 700: `text-widows.cjs --widths 561,700 --ids lobby` reports 0.
+  108. Lobby hero card height at 1024 by 768 is recorded (the number, and whether the search's top is above 768): decision recorded if it is below the fold.
+- Start: queue item 104 (lobby audit at the tablet widths).
+
+## Set 833 (2026-12-08): queue items 104 to 108 settled
+- Item 104 (lobby audit at 561, 600, 700, 900): AUDIT clean, exit 0. Passes.
+- Item 105 (lobby taps at 561 by 800): 0 small targets of 28. Passes.
+- Item 106 (tile rows at 600 by 800): first tile top 1416; two tiles per row on every full row (141 rows, 281 tiles). Measured the row counts only; tile widths against their rows were not measured separately. Passes on rows.
+- Item 107 (lobby text widows at 561 and 700): 2288 paragraphs and titles, 0 one-word last lines. Passes.
+- Item 108 (hero card and search at 1024 by 768): hero card 301 px; the search starts at 857 px, below the 768 px fold. Same as set 820 item 41 and set 774: the landing order is kept. Decision recorded; no change.
+- Queue (five new, each with its check):
+  109. Lobby hero card and search top at 561 by 800 (tablet narrow): the numbers recorded; if the search is below 800 px, the set 774 decision applies and is recorded.
+  110. Lobby filter row at 1024 by 768: one row or two, with the pills at 44 px. Check: the row count and heights recorded; every pill at least 44 px.
+  111. Lobby audit at the desktop widths 1440 and 1920 (`audit.cjs --ids lobby --widths 1440,1920`): exit 0.
+  112. Lobby taps at 1920 by 1080: `tap-size --width 1920 --height 1080 --ids lobby` reports 0 small targets.
+  113. Lobby tile title lines at 600 by 800 (the tablet band): no title above two lines. Check: a Range-based line count per title.
+- Start: queue item 109 (hero and search at 561 by 800).
