@@ -46990,3 +46990,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1288. Vision: the pickthree bet buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest visible `.bj-panel` button on #/pickthree is at most 320 px at 568 × 320 (to be measured).
   1289. Vision: the dice Roll buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest "Roll under"/"Roll over" button is at most 320 px at 568 × 320 (to be measured).
 - Start: queue item 1287.
+
+## Set 1197 (1287 and 1288 pass; 1289 is the known limit from set 1047)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1287 (sicbo lowest bet button inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Item 1288 (pickthree lowest bet button inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Item 1289 (dice Roll buttons' bottom inside 320 px tall at 568 × 320): bottom at 460 px, below the fold. Fails as written. This is the known limit already recorded in set 1047 (dice Roll at 414 to 460 px at 568 × 320). The bet bar is sticky, so the Roll is reached by scrolling. Not re-opened; the same decision stands.
+- Queue (open; three items):
+  1290. Vision: the dice bet bar is sticky, so Roll is reachable by scrolling at 568 × 320. Check: the Roll button is at least partly visible after scrolling to the bottom of #/dice at 568 × 320 (to be measured).
+  1291. Vision: the lobby's first tile is reachable by scrolling at 568 × 320 with no sideways scroll. Check: scroll width is 568 (or 320 at 320 × 568) on #/ at 568 × 320 (to be measured).
+  1292. Vision: the sicbo bet dock is sticky at 568 × 320. Check: the `.bj-panel` on #/sicbo has computed position sticky at 568 × 320 (to be measured).
+- Start: queue item 1290.
