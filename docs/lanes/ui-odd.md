@@ -3077,4 +3077,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard7.txt` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 967.
+## Set 967 result (2026-12-08)
+- Item 1 PASS: `return-text.cjs --lobby` exit 0: 0 mismatches (13 screens with no return on screen, the set 842 limit); `small-text.cjs --below 11` exit 0.
+- Item 2 PASS: `audit.cjs keyboard` exit 0: 286 screens, clean.
+- Item 3 PASS: `fold-check.cjs` exit 0: 288 routes, 0 folds.
+
+## Queue for set 968 (start item 1 next)
+1. Vision: `node tools/ui/contrast` via `audit.cjs contrast --report <scratchpad>/contrast7.txt` after the next merge (foreground, about four minutes). Check: exit 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 320` after the next merge. Check: 0 one-word last lines.
+3. Vision: `node tools/ui/close-box.cjs --widths 1280` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 968.
