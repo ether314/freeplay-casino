@@ -40751,3 +40751,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision uuuuuuuu (new): at 1280 by 800 with a 100 percent root, the "Your numbers" button is inside the top bar's row (check: its top is within 6 px of the balance pill's top).
   3. Vision vvvvvvvv (new): at 1280 by 800 with a 100 percent root, the sound button reads "Sound on" (check: its text contains "Sound on" or "Sound off" matching `aria-pressed`).
 - Next: item 1 of set 668 (session pill text at 1280).
+
+
+## Six-hundred-and-sixty-eighth set (2026-12-08): closes set 668; queues set 669 (the top bar's items at 1280 against the session pill, the sound button's pressed state at 390, the hero's eyebrow text at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 668 results (no css or js change this set): item 1 PASS: the session pill reads "Session ₿0.00" at 1280 by 800 with a 100 percent root (Vision tttttttt). Item 2 PASS: "Your numbers" sits 1 px below the balance pill's top, in the same row (Vision uuuuuuuu). Item 3 PASS: the sound button reads "Sound on" with `aria-pressed="true"` at the same size (Vision vvvvvvvv). Probe: the scratchpad file set668.cjs.
+- Queue for set 669, three items, each measured with the result recorded (start item 1 next):
+  1. Vision wwwwwwww (new): at 1280 by 800 with a 100 percent root, the hero's `.hero-eyebrow` text is visible and not empty (check: the text is non-empty and its height is above 0).
+  2. Vision xxxxxxxx (new): at 390 by 844 with a 100 percent root, after tapping the sound button the `aria-pressed` value flips (check: the value before and after differ).
+  3. Vision yyyyyyyy (new): at 390 by 844 with a 100 percent root, the "Your numbers" button opens a dialog whose heading is inside the viewport (check: the dialog's heading top is at least 0 and its bottom at most 844).
+- Next: item 1 of set 669 (eyebrow text at 1280).
