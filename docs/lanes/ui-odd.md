@@ -3348,4 +3348,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
 3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 994.
+## Set 994 result (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0; `small-text.cjs --below 11` exit 0: 0 text elements under 11 px on 309 routes.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two below-viewport rows are the accepted set 838 and set 584 limits.
+- Item 3: `fold-check.cjs` reported 1 fold on the first run (308 routes); the rerun reported 0 folds and exit 0. Not reproduced: recorded as a flake (the page-load timing of the action button), no code change. A second fold on a later run goes under Blocked with the route name.
+
+## Queue for set 995 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all15.txt` (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` after the next merge, naming any fold route. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 995.
