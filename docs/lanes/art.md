@@ -13036,3 +13036,52 @@ Start: queue 732 item 1.
 3. Vision: the `logo-gem-rush-224` and `logo-gem-rush-boost-224` rows: after item 2, read whether the 224 copies still have a view in the band (the 390 px view, 44.5 and 44.9) so the next session knows they still serve. Check: one line each in these notes.
 
 Start: queue 733 item 1.
+
+1 RESULT (2026-12-08, DONE; see the boost split above): reported in the queue 732 entry.
+2 RESULT (2026-12-08, DONE): the 1920 by 1080 at 1x base logo reads `logo-gem-rush-288` at 246 by 62 px, 44.1 dB, unchanged by the split (the band is 1.25 to 1.34x, so 1x is outside it).
+3 RESULT (2026-12-08, DONE): the gate. `reports/q733-logo-split.txt` and `reports/q733-logo-split-boost.txt` are listed; `copies-list.py` regenerated the table from 73 reports (208 copies), and `check-copy-table.sh` exits 0. The new rows: `logo-gem-rush-220.webp` 61.0 dB (THIN, one report) and `logo-gem-rush-boost-220.webp` 61.5 dB (THIN, one report). The summary is unchanged: lowest 37.4 dB, 18 NEAR, 5 UNDER. The UNDER rows are `lightbar-448` (37.4, parked), `logo-gem-rush-224` (38.5, history: the 224 copy no longer draws at 560 by 700 in the band, where its 220 px box now takes the 220 cut; it still draws at 390 by 844 at 44.5), `spin-gem-boost-384`, `stage-gem-portrait-512`, and `tile-gem-rush-240` (the removed file's history, queue 729).
+   The boost 224 row (41.0 NEAR, 212 by 53 px at slotsboost 540 by 640) is the same history: its 220 cut draws at 501 px and up; the 224 copy still draws at 390 (44.9).
+
+## Queue 734 (2026-12-08; written when queue 733 closed)
+
+1. Vision: the Blocked list's remaining items, read once with the logo split in mind: the lightbar-448 is the only band left UNDER in the phone band; decide whether a 448-width split of the lightbar (the 1.25 to 1.34x band) is the same method as the logo, and write one line. Check: the decision line in these notes.
+2. Vision: `tools/ui/audit.cjs --ids slotsboost,slots,lobby --widths 390,1280` once more after queues 731 to 733, foreground, three-minute limit. Check: exit 0, or each finding named here.
+3. Vision: the split's byte cost, one line: 220 copies added this cycle (base 15,420 bytes, boost 11,480 bytes) against the 224 copies they sit beside (base and boost 224 files on disk). Check: the line in these notes.
+
+Start: queue 734 item 1.
+
+1 DECISION (2026-12-08, no change): the lightbar is not fixed by the logo method. The logo's box is a contain box at two widths (182 px at 390 wide, 220 px at 560 wide), so one split copy per band serves each view. The lightbar's box is 100% by 100% across the reel width, which changes continuously with the viewport (406, 443, 504, 529 and 553 device px across 420 to 540 wide), so a split would need a copy per few pixels (queue 726). The lightbar stays parked under Blocked; the layout question is with the ui lane (cross-lane log, queue 726).
+2 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost,slots,lobby --widths 390,1280` reports "AUDIT: clean (3 game screens and the lobby)" and exits 0.
+3 RESULT (2026-12-08, DONE): the split's bytes: base 220 cut 15,420 bytes against the base 224 copy 15,864 bytes it sits beside (the 224 copy stays for 390 wide); boost 220 cut 11,480 against boost 224 11,946. Both new copies are smaller than the copies beside them, so the split adds bytes only for the files it introduces, and the 224 copies stay in use below 501 px.
+
+## Queue 735 (2026-12-08; written when queue 734 closed)
+
+1. Vision: the Blocked list has no other item with a band of two discrete boxes. Scan `docs/lanes/art.md`'s Blocked bullets for any copy whose box is a contain box at two or more fixed widths, and write the candidates (one line each). Check: the candidates in the notes, or "none".
+2. Vision: the 224 copies after the split still draw at 390 wide: a standing reading of `logo-gem-rush-224` and `logo-gem-rush-boost-224` at the 390 by 844 at 1.25x view, one run each, already in the q733 report (44.5 and 44.9). Check: the line in the notes, no new run needed unless the css changes.
+3. Vision: the lane's standing layout guard, `node tools/ui/audit.cjs --ids lobby --widths 1366,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 735 item 1.
+
+1 RESULT (2026-12-08, DONE): the Blocked scan finds no other copy with a contain box at two or more fixed widths. The one that matched, the 224 logo (queue 675 item 1), is the logo split of queue 731 and 732. The rest are fluid boxes (reel symbols, crowns, diamonds and the lightbar across a viewport range), which the split method does not fix.
+2 RESULT (2026-12-08, DONE; standing): the 224 logo copies still draw at 390 wide: `logo-gem-rush-224` 44.5 dB (182 px) and `logo-gem-rush-boost-224` 44.9 dB (182 px), from the q733 reports.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1366,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 736 (2026-12-08; written when queue 735 closed)
+
+1. Vision: the reel crown's fluid box (queue 546 to 549, 375 by 667 phones): the phone reel's box is fluid, so no split. Re-read whether a single 1.5x crown copy now reads 42 or higher at 375 by 667 with the 174 and 192 copies drawn there, one run. Check: the reading and copy in these notes.
+2. Vision: the logo's split at the 501 px boundary: a viewport at exactly 501 px in the band (one run at 501 by 640 at 1.3x), to confirm the boundary draws the 220 copy and reads 42 or higher. Check: the reading and copy name in these notes.
+3. Vision: the standing lobby audit after items 1 and 2, `node tools/ui/audit.cjs --ids lobby --widths 390`, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 736 item 1.
+
+2 RESULT (2026-12-08, CORRECTED; the 501 px boundary was wrong): the split of queues 731 and 732 is withdrawn. Measured with the 220 copy in place: 501 by 640 at 1.3x (box 197 px): 41.7 dB (the 224 copy there: 42.6, so the split lost 0.9 dB); 520 by 640 (204 px): 41.5 (224: 41.0); 530 by 640 (208 px): 40.2, UNDER (224: 41.3). The 220 copy is only good near its own 220 px box (560 by 700 at 1.3x: 61.0). A 208 cut was tried for the middle (501: 40.1, 520: 38.1 UNDER, 530: 40.2): the dead zone is a downscale of about 0.93 to 0.99, where the reading falls to 38 to 41. The existing 256 copies read 47.1, 45.3, 45.0 and 44.4 at 501, 520, 530 and 560 (base), and 45.9, 45.7, 45.4 and 43.5 (boost), all at or above 42. Shipped: the 256 copies for 501 px and up (base and boost), the 220 copies removed (`git rm`), the 224 copies kept below 501 px (390 px at 44.5 and 44.9, unchanged).
+1 RESULT (2026-12-08, DONE; a finding): the reel crown at 375 by 667 at 2x draws `crown-128.webp` at 108 px and reads 40.6 dB, UNDER (below 41). The phone reel's box is fluid, so a split does not apply (queue 546 to 549). Recorded; a candidate is queue 737 item 1.
+3 RESULT: waits for the audit after the css change (queue 737 item 3).
+
+## Queue 737 (2026-12-08; written when queue 736 closed)
+
+1. Vision: the crown-128 at 108 px (375 by 667 at 2x, 40.6 UNDER): measure whether the crown-128 copy has a neighbour (crown-108 or crown-112 on disk) that reads higher at that box with a ratio near 0.9 or below, one run each. Adopt only if the 375 by 667 at 2x view reads 42 or higher and no view it is drawn at drops below its baseline. Check: the readings in these notes; revert on a fail.
+2. Vision: the standing logo check after the 256 change: `slots 560 by 700 at 1.3x` (boost and base), one run each, to confirm 44.4 and 43.5 still hold with the css as shipped. Check: the two readings.
+3. Vision: the lobby and slots audit after the logo change: `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540`, foreground, three-minute limit. Check: exit 0, or each finding named here.
+
+Start: queue 737 item 1.

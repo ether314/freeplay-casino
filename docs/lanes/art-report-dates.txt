@@ -72,3 +72,5 @@ q697-lobby.txt 1796745902
 q698-crown143.txt 1796746755
 q698-diamond.txt 1796746755
 q699-diamond288.txt 1796747446
+q733-logo-split.txt 1796772039
+q733-logo-split-boost.txt 1796772039

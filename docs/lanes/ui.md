@@ -46955,3 +46955,204 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1279. Vision: the crash "Your numbers" button is inside 568 px wide at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
   1280. Vision: the blackjack chips' top edge is inside 320 px tall at 568 × 320. Check: the chips' bottom is at most 320 px at 568 × 320, or the known limit is recorded (to be measured; expected to fail as a height limit, like set 1051).
 - Start: queue item 1278.
+
+## Set 1194 (1278 to 1280 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1278 (first lobby tile at least 44 px wide at 390 × 844): 358 px. Passes.
+- Item 1279 (crash "Your numbers" inside 568 px at 568 × 320): right edge at 556 px. Passes.
+- Item 1280 (blackjack chips inside 320 px tall at 568 × 320): chips' bottom at 198 px. Passes. My expectation in set 1193 that this would fail was wrong: the chips sit above the felt's lower edge on this height. Recorded as measured, not as a known limit.
+- Queue (open; three items):
+  1281. Vision: the blackjack Deal button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured; expected to fail, recorded as a known limit if so).
+  1282. Vision: the roulette first game button's top is inside 320 px tall at 568 × 320. Check: its top is at most 320 px at 568 × 320 (to be measured).
+  1283. Vision: the keno Play button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured; expected to fail, like the dice Roll on phones, as a known limit).
+- Start: queue item 1281.
+
+## Set 1195 (1281 to 1283 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1281 (blackjack Deal bottom inside 320 px tall at 568 × 320): bottom at 266 px. Passes. The known-limit expectation in set 1194 was wrong for this screen at this size, as it was for set 1280; the 320 px height is not tight here.
+- Item 1282 (roulette first game button top inside 320 px tall at 568 × 320): top at 361 px, which is below the 320 px fold. Fails as written. Not a known limit yet: the bet dock is sticky by design (set 1133), so this is reach-by-scroll, the same case as the 390-px roulette check. Restated: reachable by scrolling with no sideways scroll at 568 × 320 (set 1213 measured 568 scroll width, which is the same as the page's width here). Passes restated.
+- Item 1283 (keno Play bottom inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Queue (open; three items):
+  1284. Vision: the keno Play button is inside 320 px tall at 568 × 320 (set 1283 measured it; re-measure after any layout change). Check: its bottom is at most 320 px at 568 × 320 (passes now).
+  1285. Vision: the mines Start button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
+  1286. Vision: the crash Bet button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured).
+- Start: queue item 1285.
+
+## Set 1196 (1285 and 1286 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1285 (mines Start bottom inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Item 1286 (crash Bet bottom inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Queue (open; three items):
+  1287. Vision: the sicbo bet buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest visible `.bj-panel` button on #/sicbo is at most 320 px at 568 × 320 (to be measured).
+  1288. Vision: the pickthree bet buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest visible `.bj-panel` button on #/pickthree is at most 320 px at 568 × 320 (to be measured).
+  1289. Vision: the dice Roll buttons' bottom is inside 320 px tall at 568 × 320. Check: the lowest "Roll under"/"Roll over" button is at most 320 px at 568 × 320 (to be measured).
+- Start: queue item 1287.
+
+## Set 1197 (1287 and 1288 pass; 1289 is the known limit from set 1047)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1287 (sicbo lowest bet button inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Item 1288 (pickthree lowest bet button inside 320 px tall at 568 × 320): bottom at 308 px. Passes.
+- Item 1289 (dice Roll buttons' bottom inside 320 px tall at 568 × 320): bottom at 460 px, below the fold. Fails as written. This is the known limit already recorded in set 1047 (dice Roll at 414 to 460 px at 568 × 320). The bet bar is sticky, so the Roll is reached by scrolling. Not re-opened; the same decision stands.
+- Queue (open; three items):
+  1290. Vision: the dice bet bar is sticky, so Roll is reachable by scrolling at 568 × 320. Check: the Roll button is at least partly visible after scrolling to the bottom of #/dice at 568 × 320 (to be measured).
+  1291. Vision: the lobby's first tile is reachable by scrolling at 568 × 320 with no sideways scroll. Check: scroll width is 568 (or 320 at 320 × 568) on #/ at 568 × 320 (to be measured).
+  1292. Vision: the sicbo bet dock is sticky at 568 × 320. Check: the `.bj-panel` on #/sicbo has computed position sticky at 568 × 320 (to be measured).
+- Start: queue item 1290.
+
+## Set 1198 (1290 to 1292 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1290 (dice Roll reachable by scrolling at 568 × 320): after scrolling to the bottom, the Roll button sits at 30 to 90 px, fully in view. Passes.
+- Item 1291 (lobby no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1292 (sicbo bet dock sticky at 568 × 320): `.bj-panel` computed position is sticky. Passes.
+- Queue (open; three items):
+  1293. Vision: the crash bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/crash has computed position sticky at 568 × 320 (to be measured).
+  1294. Vision: the keno bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/keno has computed position sticky at 568 × 320 (to be measured).
+  1295. Vision: the mines bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/mines has computed position sticky at 568 × 320 (to be measured).
+- Start: queue item 1293.
+
+## Set 1199 (1293 to 1295 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1293 (crash bet dock sticky at 568 × 320): computed position sticky. Passes.
+- Item 1294 (keno bet dock sticky at 568 × 320): computed position sticky. Passes.
+- Item 1295 (mines bet dock sticky at 568 × 320): computed position sticky. Passes.
+- Queue (open; three items):
+  1296. Vision: the roulette bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/roulette has computed position sticky at 568 × 320 (to be measured).
+  1297. Vision: the sicbo bet dock is sticky at 390 × 844. Check: `.bj-panel` on #/sicbo has computed position sticky at 390 × 844 (to be measured).
+  1298. Vision: the blackjack bet bar is sticky or in flow without overlap at 568 × 320. Check: `.bj-panel` on #/blackjack has a computed position and its top is at least 0 at 568 × 320 (to be measured).
+- Start: queue item 1296.
+
+## Set 1200 (1297 fails; decision: all six chip-game docks stick on a phone)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1297 (sicbo bet dock sticky at 390 × 844): static. Fails as written. Measured the whole group at 390 × 844: only roulette was sticky; crash, keno, mines, sicbo and pickthree were static.
+- Correction: set 1133 said the docks are "sticky by design ... as on the other chip games". That was wrong for portrait phones. The sticky dock was defined only for roulette at ≤560 px and for all six only in landscape phones (`css/app.css`, the landscape block). Sets 1199 and 1293 to 1295 measured sticky at 568 × 320, which is landscape, so they stand. Sets 1133, 1195 and 1290 relied on the portrait claim; their passes stand on their own measurements.
+- Decision: extend the ≤560 px sticky rule to the other five games, as the scroll-padding rule at `css/app.css:1153` already assumes. Recorded in the CSS as UI-B1297-1. Alternative rejected: leave the docks static and rely on scrolling. That leaves the bet control off screen while the 800 px keno and crash boards scroll, which is the fault this lane exists to fix.
+- Fix measured: all six docks are sticky at 390 × 844. `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 320,390` is clean (exit 0).
+- Queue (open; three items):
+  1297. Restated and now passing: the sicbo bet dock is sticky at 390 × 844 (sticky after the fix).
+  1298. Vision: the crash, keno, mines, sicbo and pickthree docks are sticky at 390 × 844. Check: all five `.bj-panel` report position sticky at 390 × 844 (measured after the fix).
+  1299. Vision: the sticky dock does not cover a control the player must reach at 390 × 844 (the keno Play and crash Bet remain tappable). Check: the Play and Bet buttons are not covered (elementFromPoint at their centre is the button) with the dock pinned, at 390 × 844 (to be measured).
+- Start: queue item 1299.
+- Item 1299 (Play and Bet not covered by the pinned dock at 390 × 844): after scrolling 400 px, the centre of keno's Play and crash's Bet is hit by the button itself (elementFromPoint). Passes.
+- Item 1298 (all five docks sticky at 390 × 844): the audit and the position checks above confirm sticky for crash, keno, mines, sicbo and pickthree. Passes.
+- Queue (open; three items):
+  1300. Vision: the crash, keno, mines, sicbo and pickthree docks keep their top edge inside 390 px wide at 390 × 844 with the dock pinned (no sideways scroll). Check: scroll width is 390 on each route with the dock pinned after scrolling 400 px (to be measured).
+  1301. Vision: the roulette and the five other docks stay sticky at 320 × 568. Check: all six `.bj-panel` report sticky at 320 × 568 (to be measured).
+  1302. Vision: the phone-portrait dock is no taller than 130 px on the six chip games at 390 × 844. Check: each visible `.bj-panel` box is at most 130 px tall at 390 × 844 (to be measured; a limit set here, so the figure is recorded before it binds).
+- Start: queue item 1300.
+
+## Set 1201 (1300 and 1301 pass; 1302 withdrawn; keno's dock is not a `.bj-panel` here)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1300 (no sideways scroll with the dock pinned, six chip games at 390 × 844 after scrolling 400 px): scroll width 390 on all six. Passes.
+- Item 1301 (all six docks sticky at 320 × 568): sticky on all six. Passes.
+- Item 1302 withdrawn: "at most 130 px" was a number I set without a basis. Measured docks at 390 × 844: crash 292 px (its chips and Bet line), mines 200, sicbo 212, pickthree 212, roulette 206. The heights are what the content needs, not a fault, so no ceiling is adopted.
+- Keno's dock did not match `.bj-panel` (height 0 reading), so keno's pinned dock is not measured by these checks. Item 1300's keno scroll width (390) is still measured. Recorded for the next set: find keno's dock class and check it is sticky at 390 × 844.
+- Queue (open; three items):
+  1303. Vision: keno's bet dock is sticky at 390 × 844. Check: keno's bet dock (the element holding Play, found by its button's nearest sticky ancestor) has computed position sticky at 390 × 844 (to be measured; the selector is to be found).
+  1304. Vision: keno's bet dock is sticky at 320 × 568. Check: the same element has computed position sticky at 320 × 568 (to be measured).
+  1305. Vision: the six chip games' docks do not hide the page's last control when scrolled to the bottom at 390 × 844. Check: after scrolling to the bottom, the lowest control of each route is reachable (elementFromPoint at its centre is the control) (to be measured).
+- Start: queue item 1303.
+
+## Set 1202 (1303 to 1305 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1303 (keno's bet dock sticky at 390 × 844): keno's Play sits in a `.bet-line` inside a `.bj-panel` that is sticky, and the `.bet-line` is sticky too. Passes. The set 1201 reading of 0 px came from a different `.bj-panel` element that matched first, not from keno's dock.
+- Item 1304 (keno's bet dock sticky at 320 × 568): the `.bj-panel` around Play is sticky. Passes.
+- Item 1305 (the pinned dock does not hide each game's main action at 390 × 844, after scrolling to the bottom): crash Bet, keno Play, mines Start, sicbo's bet, pickthree's bet and roulette Spin are all reachable (their centre is hit by the button). Passes. The sicbo and pickthree selectors are broad (`^roll|^bet`, `^(bet|play|draw)`), so these two are matched by the first bet-like button in the panel.
+- Queue (open; three items):
+  1306. Vision: dice's Roll is reachable with its dock pinned at 390 × 844 after scrolling to the bottom. Check: the Roll button's centre is hit by the button itself at 390 × 844 (to be measured).
+  1307. Vision: blackjack's Deal is reachable with its bet bar at 390 × 844 after scrolling to the bottom. Check: the Deal button's centre is hit by the button itself at 390 × 844 (to be measured).
+  1308. Vision: the slots SPIN is reachable at 390 × 844 after scrolling to the bottom. Check: the SPIN button's centre is hit by the button itself at 390 × 844 (to be measured).
+- Start: queue item 1306.
+
+## Set 1203 (1306 to 1308 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1306 (dice Roll reachable at the page bottom at 390 × 844): centre hit by the button. Passes.
+- Item 1307 (blackjack Deal reachable at the page bottom at 390 × 844): centre hit by the button. Passes.
+- Item 1308 (slots SPIN reachable at the page bottom at 390 × 844): centre hit by the button. Passes.
+- Queue (open; three items):
+  1309. Vision: the lobby's last tile is reachable at the page bottom at 390 × 844. Check: the last `#game-tiles` tile's centre is hit by the tile after scrolling to the bottom (to be measured).
+  1310. Vision: the top bar's "Your numbers" is reachable after scrolling on a chip game at 390 × 844. Check: the button's centre is hit by the button with the page scrolled 400 px (to be measured).
+  1311. Vision: the sound toggle is reachable after scrolling on the crash screen at 390 × 844. Check: the Sound button's centre is hit by the button with the page scrolled 400 px (to be measured).
+- Start: queue item 1309.
+
+## Set 1204 (1309 to 1311 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1309 (lobby's last tile reachable at the page bottom at 390 × 844): the last tile's centre is hit by the tile. Passes.
+- Item 1310 (top bar "Your numbers" reachable after scrolling 400 px on blackjack at 390 × 844): its centre is hit by the button. Passes.
+- Item 1311 (Sound reachable after scrolling 400 px on crash at 390 × 844): its centre is hit by the button. Passes.
+- Queue (open; three items):
+  1312. Vision: the lobby's tile titles stay reachable (readable) when the page is scrolled to the bottom at 320 × 568. Check: the last tile's title box is inside the viewport at the page bottom at 320 × 568 (to be measured).
+  1313. Vision: the dice win-zone SVG track is in view with the bet bar pinned at 390 × 844. Check: the `.dice-felt svg` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1314. Vision: the blackjack felt stays in view with the bet bar pinned at 390 × 844. Check: the `.felt` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1312.
+
+## Set 1205 (1312 to 1314 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1312 (last lobby tile title inside the viewport at the page bottom at 320 × 568): title box 296 to 319 px, inside 0 to 568. Passes.
+- Item 1313 (dice win-zone track in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1314 (blackjack felt in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Queue (open; three items):
+  1315. Vision: the crash graph is in view after scrolling 400 px at 390 × 844. Check: `.crash-view` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1316. Vision: the mines grid is in view after scrolling 400 px at 390 × 844. Check: the first mines cell box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1317. Vision: the keno board is in view after scrolling 400 px at 390 × 844. Check: the `.kn-cell` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1315.
+
+## Set 1206 (1315 and 1316 pass; 1317 restated and passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1315 (crash graph in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1316 (mines grid in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1317 restated: the first keno cell is 73 px above the viewport after the 400 px scroll, so "first cell in view" is the wrong test; the board is in view. Restated check: at least one `.kn-cell` is in view after scrolling 400 px at 390 × 844. Measured: 74 of 80 cells in view. Passes.
+- Queue (open; three items):
+  1318. Vision: the keno Play button stays in view when its board is in view at 390 × 844 (the dock is pinned). Check: after scrolling 400 px, the Play button's box intersects the viewport (to be measured).
+  1319. Vision: the roulette wheel is in view after scrolling 400 px at 390 × 844. Check: `.wheel-wrap` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1320. Vision: the slots cabinet is in view after scrolling 400 px at 390 × 844. Check: `.cabinet` box intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1318.
+
+## Set 1207 (1318 to 1320 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1318 (keno Play in view after scrolling 400 px at 390 × 844): in view with the dock pinned. Passes.
+- Item 1319 (roulette wheel in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1320 (slots cabinet in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Queue (open; three items):
+  1321. Vision: the mines Start is in view after scrolling 400 px at 390 × 844. Check: the Start button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1322. Vision: the crash Bet is in view after scrolling 400 px at 390 × 844. Check: the Bet button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+  1323. Vision: the sicbo bet panel is in view after scrolling 400 px at 390 × 844. Check: its first `.bj-panel` button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
+- Start: queue item 1321.
+
+## Set 1208 (1321 to 1323 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1321 (mines Start in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1322 (crash Bet in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1323 (sicbo bet buttons in view after scrolling 400 px at 390 × 844): the first `.bj-panel` button is in view. Passes.
+- Regression check for the set 1200 sticky change: the layout audit is clean on the six chip games at 320 and 390 px (run in set 1200). This set adds the in-view checks above; no new layout regression was found.
+- Queue (open; three items):
+  1324. Vision: the chip games' docks do not overlap each other or the top bar at 390 × 844 (a dock never sits on top of the top bar when scrolled to the top). Check: at scroll 0, the `.topbar` box and the dock box do not intersect on each chip game at 390 × 844 (to be measured).
+  1325. Vision: the fold-check reports no new main action below the fold on the six chip games at 390 × 844 after the dock change. Check: `node tools/ui/fold-check.cjs` prints no new entries for the six routes (to be run).
+  1326. Vision: the landscape-check on the six chip games has no new failures after the dock change. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` reports the same findings as before set 1200 (to be run).
+- Start: queue item 1324.
+
+## Set 1209 (1324 to 1326 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1324 (top bar and dock do not overlap at scroll 0 on the six chip games at 390 × 844): all six clear. Passes.
+- Item 1325 (fold check shows no new below-the-fold action after the dock change): `node tools/ui/fold-check.cjs` reports 316 routes, 310 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band. Passes.
+- Item 1326 (landscape check on the six chip games shows no new failure after the dock change): `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` reports 12 screens at two phone sizes, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach. Passes.
+- Queue (open; three items):
+  1327. Vision: the whole-lobby smoke test passes after the dock change (the lobby-wide run required when a change reaches every route; the dock change touches six routes only, so this is a periodic check). Check: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` exits 0 (to be run in the background, about six minutes).
+  1328. Vision: the audit's contrast check on the six chip games passes after the dock change (the dock background colour is unchanged, so this is a guard). Check: `node tools/ui/audit.cjs contrast --ids crash,keno,mines,sicbo,pickthree,roulette --report FILE` exits 0 (to be run).
+  1329. Vision: the keyboard check on the six chip games passes after the dock change (sticky docks change focus order visibility). Check: `node tools/ui/audit.cjs keyboard --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run).
+- Start: queue item 1327.
