@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Color Runs and Color Runs Boost (`#/colorruns`, `#/colorrunsboost`, games lane, 2026-12-08): the seven gems arrive one by one and a bar under each run lights up; checked headless only (the run bars match the runs, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
+
 - [ ] Orbit Match and Orbit Match Boost (`#/orbitmatch`, `#/orbitmatchboost`, games lane, 2026-12-08): the outer ring and then the inner ring appear, the inner ring turns to its best alignment and the matches light up; checked headless only (the lit slots are the best alignment's matches, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `spin`, `click`, `cashout`, `tier`, `lose`).
 
 - [ ] Tile Flip and Tile Flip Boost (`#/tileflip`, `#/tileflipboost`, games lane, 2026-12-08): tapping a tile turns it, a pair lights up gold and the other tiles show dimmed at the end; checked headless only (the wallet equals the math's pay for the three tiles flipped, two of each symbol every round, leaving mid-round pays, layout, contrast, keyboard, sideways phone). A person should play a few rounds on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
