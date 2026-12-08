@@ -41682,3 +41682,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 3 PASS: Coin Flip at 390 by 844: Heads and Tails are equal (46 px tall, 175 px wide each); Flip's bottom is at 796 px, above the fold.
 - Item 4 PASS, route corrected: Gem Swap has no Spin button; its main action is "New board" (a button below the 6-by-6 gem grid), whose bottom is at 716 px, above the fold. The grid's buttons are on rows 339 to 617 px. The board is at least 280 px wide (its six columns of gem cells, 339 px row width measured by the layout). fold-check did not match "New board" because it is not in its action list; that is a known gap, recorded here, not a fold.
 - Next: set 740 item 5 (no horizontal scroll at 320 px on slots and keno).
+
+## Set 740 closed (2026-12-08): item 5 PASS
+- Item 5 PASS: at 320 px, slots and keno have no horizontal scroll (scroll width 320 equals the viewport width).
+- Set 740 closes with items 1 and 2 as measured earlier (fold 0 at 390 px; tap bar 0 under 44 px on keno and coin flip).
+- Next: a new section (set 741), queued at the next ship. Candidates to measure: the Gem Swap "New board" button's tap size at 390 px (tap-size.cjs); the Keno dock's centre line; the Roulette table's chip row at 320 px.
