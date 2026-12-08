@@ -1,3 +1,7 @@
+## Games lane: Dial Spread, a range game (NEW)
+
+- Three digit dials, 0 to 9. The spread (highest minus lowest) decides the pay, shown as a highlighted span on a 0 to 9 scale: tight and wide spreads both pay, the common middle ones pay least. Three alike pays 20.7×, a spread of 1 or 9 pays 3×, down to 0.1× for a spread of 5. Return 96.0000%, exact over all 1,000 outcomes (`node tools/simulate-dialspread.mjs`). **Dial Spread Boost** (player-favored) pays 26.7× for three alike and returns 102.0000%.
+
 ## Games lane: Bracket, a tournament-draw game (NEW)
 
 - Eight teams, seeded 1 to 8, are drawn into a knockout bracket. The two strongest, seeds 1 and 2, can only meet in one round, and the bar for that round lights up: round 1 (same first-round pair) pays 3.12×, round 2 (same half) 1×, the final 0.4×. Return 96.0000%, exact (`node tools/simulate-bracket.mjs`, over the 56 slot pairs and cross-checked over all 40,320 draws). **Bracket Boost** (player-favored) pays 3.54× for a round-1 meeting and returns 102.0000%.

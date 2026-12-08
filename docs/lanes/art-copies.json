@@ -1,11 +1,11 @@
 {
-  "copies": 204,
+  "copies": 205,
   "under_bar": 5,
-  "near_bar": 17,
+  "near_bar": 18,
   "lowest_db": 37.4,
   "budget_by_density_kb": {
     "3x and up": 4590.8,
-    "1x": 639.2,
+    "1x": 741.1,
     "2x": 2986.9,
     "1.5x": 1962.3
   },
@@ -13,7 +13,7 @@
     "slots": 3592.9,
     "slotsboost": 3659.7,
     "gem3d": 270.5,
-    "lobby": 2113.5
+    "lobby": 2147.0
   },
   "stale_copies": [
     "amethyst-224.webp",

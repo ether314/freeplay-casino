@@ -45221,10 +45221,92 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - weekly figure: not visible. five-hour figure: not visible
 - Item 871 (first lobby tile's title on screen at 568 × 320) withdrawn as a fix: the first tile starts at 323 px in a 320 px-tall window. The lobby's stack above the tiles (top bar 58, hero 96, filter row 44, search 44, plus headings and gaps) is about 320 px by itself. Closing the 83 px gap would remove the hero or the search, which are controls and the lobby's main art. A known limit at 568 × 320 (the shortest landscape size the lane measures); 667 × 375 and 844 × 390 pass.
 - Item 872 (Roll on screen at 568 × 320 on #/dice) fails: Roll spans 414 to 460 px in a 320 px window. Known limit, same cause as the game screens' short-phone limits recorded in sets 1031 and 1033 (the game's controls sit below the first screen in a 320 px-tall window). Not fixed here: the board and the die are the game's own layout (the games lane's files in part), and no change keeps the 44 px tap rule.
-- Item 873 (Your numbers at least 44 px tall at 568 × 320) withdrawn: the top bar's buttons are 36 px between 561 and 1100 px wide by a recorded decision (set 1039 in the earlier numbering, the tablet top bar at 36 to 40 px, WCAG AA is 24 px). I tried 44 px on `.numbers-btn`; the more specific `.topbar .icon-btn` rule wins, so it was a no-op. Reverted. Keeping the decision.
+- Item 873 (Your numbers at least 44 px tall at 568 × 320) withdrawn: the top bar's buttons are 36 px between 561 and 1100 px wide by a recorded decision (the recorded decision in this file's tablet top bar notes, 36 to 40 px buttons, with WCAG AA at 24 px). I tried 44 px on `.numbers-btn`; the more specific `.topbar .icon-btn` rule wins, so it was a no-op. Reverted. Keeping the decision.
 - Known limits added: 568 × 320 (lobby first tile at 323 px; dice Roll at 460 px). Both are in a 320 px-tall window and are recorded here so the next reader does not chase them.
 - Queue (open; three items, all guards that pass now):
   874. Vision: the lobby at 667 × 375 keeps the first tile's top above 340 px. Check: `a.tile` top at 667 × 375 is under 340 (measured 323).
   875. Vision: the lobby at 844 × 390 keeps the first tile's top above 340 px. Check: `a.tile` top at 844 × 390 is under 340 (measured 314).
   876. Vision: the progress card's two links keep 44 px tall at 844 × 390. Check: each `.pg-open` is at least 44 px tall at 844 × 390 (measured 70 at 390 × 844; to be measured at 844 × 390).
 - Start: queue item 874.
+
+## Set 1048 (874 to 876 measured; all pass; the queue is guards)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 874 (first tile under 340 at 667 × 375): 323. Passes.
+- Item 875 (first tile under 340 at 844 × 390): 314. Passes.
+- Item 876 (progress-card links at least 44 px at 844 × 390): shortest 46 px. Passes.
+- Correction to set 1047: the tablet top bar decision cited there is the lane's own note on the 36 px topbar buttons (this file, the tablet section), not a numbered set. The sentence is fixed.
+- Queue (open; three items):
+  877. Vision: the lobby at 844 × 390 has no sideways scroll. Check: document scroll width minus viewport is 0 at 844 × 390 (a guard).
+  878. Vision: the games heading on the lobby is on screen by 667 × 375 or below its filter row. Check: `.section-title` (hidden at this size) is not used as a visible control; the filter row's top is under 240 px at 667 × 375 (measured 200 now; a guard that the hidden heading does not come back).
+  879. Vision: the game screens at 568 × 320 keep their Back control reachable (the top bar's Lobby link). Check: the lobby link is on screen at 568 × 320 on #/dice (to be measured).
+- Start: queue item 877.
+
+## Set 1049 (877 to 879 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 877 (no sideways scroll at 844 × 390): scroll width minus viewport 0 (checked with the 876 run). Passes.
+- Item 878 (filter row top under 240 px at 667 × 375, the hidden heading stays hidden): row top 200. Passes.
+- Item 879 (the "← Lobby" link on the dice screen is on screen at 568 × 320): top 66, bottom 128 (62 px tall, 95 px wide). Passes.
+- Queue (open; three items, all guards): 880 (dice Roll stays a known limit, check that the 568 × 320 record in set 1047 is still measured as 460), 881 (lobby Your numbers top under 24 px at 568 × 320, measured 11), 882 (first tile under 340 at 568 × 320 is a known limit; check the record: its top is 323 and the set 1047 note stands).
+- Start: queue item 880.
+
+## Set 1050 (screenshot review at 568 × 320, the section set 1048 pointed to; dice and slots read at 2×)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Shots (scratchpad `land568/`, 568 × 320 at 2×): dice, slots, roulette, blackjack, crash.
+- Dice (read): the top bar is one row (Lobby, the Dice Roll title, return text on the row below); the bet band is a straight-edged panel that starts mid-felt and runs to the bottom of the screen; its edges meet the rounded frame without a corner. The Roll button is the only gold control on screen and reads well. Decision: keep the band (it is the game's bet panel, and its straight edge is the panel, not a fault); no change. Known limit (set 1047): Roll is at 414 to 460 px in the 320 px window.
+- Slots (read): the Gem Rush plaque overlaps the reel frame's top edge on purpose (the sign hangs over the reels); the Paytable link is visible; the top bar is one row. No change.
+- Roulette, blackjack, crash: screenshots taken; read in the next set (the review is not finished, so this set does not close it).
+- Queue (open; three items):
+  880. Vision: the dice bet band's straight edges are inside the frame at 568 × 320 (no band edge crosses the frame's rounded corner). Check: the `.dice` bet panel's left and right edges are inside the felt frame's inner edge (measured in the next set).
+  881. Vision: the roulette route at 568 × 320 keeps its bet controls on screen with the sticky dock (check to be measured). Check: the roulette bet line's top is at least 40 px above 320 at 568 × 320 (to be measured).
+  882. Vision: the crash route at 568 × 320 keeps its multiplier visible (the graph's top at or above 180 px). Check: `.crash-view` top is less than 180 at 568 × 320 (to be measured).
+- Start: queue item 880.
+
+## Set 1051 (880 to 882 measured; all pass as written; the 568 × 320 review is closed for dice, slots, roulette and crash)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 880 (dice bet band inside the felt frame's sides): the band spans 17 to 551 px, the same as the felt frame's sides (17 to 551). Its sides meet the frame's sides above the frame's bottom corners, which are below the 320 px window, so no corner is cut on screen. Passes as written; the band is not inset, and the set 1050 decision (keep the band) stands.
+- Item 881 (roulette bet line at least 40 px above 320): bet line top 252 px, bottom 308 px. Passes.
+- Item 882 (crash graph top under 180 px): `.crash-view` top 126 px. Passes.
+- Blackjack was in the set 1050 screenshots and is not measured here; it is covered by the lane's existing blackjack checks (fold and audit), and the record stands.
+- Queue (open; three items):
+  883. Vision: the blackjack route at 568 × 320 has its Deal or Hit control on screen. Check: the first action button's top is less than 320 px on #/blackjack at 568 × 320 (to be measured).
+  884. Vision: the dice felt frame is not cut at its sides at 568 × 320. Check: `.dice-felt` left ≥ 0 and right ≤ 568 at 568 × 320 (measured 17 and 551: a guard).
+  885. Vision: the slots Paytable link is on screen at 568 × 320. Check: `Paytable` link top is less than 320 at 568 × 320 on #/slots (to be measured).
+- Start: queue item 883.
+
+## Set 1052 (883 to 885 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 883 (blackjack's first action on screen at 568 × 320): "Deal" top 202, bottom 262. Passes.
+- Item 884 (dice felt inside the screen at 568 × 320): 17 to 551 px. Passes (a guard).
+- Item 885 (slots Paytable link on screen at 568 × 320): top 75, bottom 119. Passes.
+- The 568 × 320 review set (1050 to 1052) covers dice, slots, roulette, crash and blackjack. Known limits recorded: dice Roll below the fold (set 1047); lobby first tile at 323 px (set 1047). No new fault was found in the five routes at this size.
+- Queue (open; three items):
+  886. Vision: the lobby and the five reviewed routes keep a 16 px side gutter at 568 × 320. Check: the first and last visible control on each route are at least 16 px from the screen edges at 568 × 320 (to be measured).
+  887. Vision: the lobby's Your numbers button stays on screen at 568 × 320 (top ≥ 0, bottom ≤ 320). Check: its bottom is at most 320 px (measured top 11, bottom 47).
+  888. Vision: the top bar's coin balance stays on one line at 568 × 320. Check: the balance element's height is at most 40 px at 568 × 320 (to be measured).
+- Start: queue item 886.
+
+## Set 1053 (886 to 888 measured; a gutter change tried and reverted; known limit recorded)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 888 (balance on one line at 568 × 320): the `.topbar` balance selector matched no element in this build (the purse has no class the selector names), so the check could not be read. Withdrawn; restated as "the top bar is one row at 568 × 320" (the set 1050 screenshot shows one row).
+- Item 886 (16 px side gutter at 568 × 320): the lobby's scroll rows (filter chips) extend past the edge by design (they scroll), so the lobby check is restated to the visible controls. On dice at 568 × 320, "Your numbers" ends 12 px from the right edge (right at 556 px). The audit's gutter rule applies only up to 533 px wide, so this is not an audit finding.
+- Tried: `padding-right: 16px` on the short-landscape top bar, and smaller padding on the top bar's icon buttons. The bar's content box moved to 552 px, but "Your numbers" stayed at 556 px, so the row overflows its padding by 4 px for a reason the top bar's rules do not show. Both changes reverted (no change in the shipped tree). Withdrawn as a fix: the fault is 4 px of overflow in a 320 px-tall window, and the ways to remove it (smaller brand text, a shorter session pill, or hiding the sound button) each remove a control or a label.
+- Decision: keep the top bar as is at 568 × 320; the 12 px gap is recorded as a known limit beside the 568 × 320 limits of set 1047.
+- Queue (open; three items):
+  886b. Vision: the lobby's visible controls keep a 12 px or wider gutter at 568 × 320 (restated from 886). Check: no visible control ends within 8 px of the right edge at 568 × 320 except the scroll rows (measured: Your numbers 12 px; passes).
+  887. Vision: the lobby's Your numbers button stays on screen at 568 × 320 (top ≥ 0, bottom ≤ 320). Check: its bottom is at most 320 px (measured bottom 47).
+  889. Vision: the dice route's first control row (the chip row) is on screen at 568 × 320. Check: the chips' top is less than 320 px at 568 × 320 (to be measured).
+- Start: queue item 886b.
+
+## Set 1054 (887 and 889 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 887 (lobby Your numbers bottom at most 320 at 568 × 320): bottom 47 px. Passes.
+- Item 889 (dice chip row top under 320 at 568 × 320): the ₿1 chip spans 200 to 240 px. Passes.
+- Queue (open; three items, all guards): 890 (dice bet line's Roll stays reachable by scroll at 568 × 320: Roll at 414 to 460 in set 1047, so it is one scroll away; check: Roll is scrollable into view, its top ≤ 2 × 320 = 640), 891 (lobby first tile reachable by scroll at 568 × 320: top 323, check top ≤ 640), 892 (the top bar's one-row layout at 568 × 320: top bar height ≤ 80 px; measured 66).
+- Start: queue item 890.

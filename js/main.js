@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
+  { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },
   { id: 'bracketboost', name: 'Bracket Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · eight teams drawn · round-1 clash pays 3.54× · 102% return', mod: lazy('./games/bracket-boost.js'), art: lobby.artPickThree },
   { id: 'balancebeam', name: 'Balance Beam', cat: 'table', badge: 'NEW', blurb: 'Six chips on a seesaw · lopsided pays more · 96% return', mod: lazy('./games/balancebeam.js'), art: lobby.artPickThree },
@@ -486,6 +488,8 @@ TRACK_FOR.tangle = 'lounge';
 TRACK_FOR.cyclecount = 'lounge';
 TRACK_FOR.balancebeam = 'lounge';
 TRACK_FOR.bracket = 'lounge';
+TRACK_FOR.dialspread = 'lounge';
+TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
 TRACK_FOR.cyclecountboost = 'lounge';
