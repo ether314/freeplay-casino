@@ -2805,4 +2805,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 940.
+## Set 940 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 2 PASS: `name-check.cjs` and `title-check.cjs` exit 0.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 299 dialogs, 617 paragraphs, 0 one-word last lines.
+
+## Queue for set 941 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: both pass.
+2. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844 --ids lobby,slots` after the next merge. Check: sideways 0, Close out of reach 0.
+3. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 941.
