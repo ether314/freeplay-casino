@@ -6,7 +6,7 @@ Usage (from the repo root):
     NAME    the copy in assets/machine, e.g. crest-gem-288.webp
     MASTER  the master PNG in assets/machine it is cut from, e.g. crest-gem.png
     ROUTE   the route to measure on, e.g. lobby or slots
-    VIEW    the view, e.g. 360x800@4
+    VIEW    the view, e.g. 360x800@4, or a comma list (390x844@4,430x932@4): each candidate is measured at each view
     --size  the copy's pixel size if it is not the master's (default: the master's)
 
 For each candidate (lossless, q98, q95, all written from the master at the chosen size) it swaps the copy in, measures it with
@@ -62,22 +62,24 @@ def main():
     backup = tempfile.mkdtemp(prefix="alt-copy-")
     shutil.copy2(copy_path, os.path.join(backup, name))
     rows = []
+    views = view.split(",")
     try:
         for label, kw in (("lossless", {"lossless": True, "method": 6}), ("q98", {"quality": 98, "method": 6}), ("q95", {"quality": 95, "method": 6})):
             out = os.path.join(backup, f"{label}.webp")
             src.resize(size, Image.LANCZOS).save(out, "WEBP", **kw)
             shutil.copy2(out, copy_path)
-            vals = run(name, route, view, os.path.join(backup, f"{label}.txt"))
-            low = min(vals) if vals else None
-            rows.append((label, os.path.getsize(out), low))
+            for v in views:
+                vals = run(name, route, v, os.path.join(backup, f"{label}-{v.replace('@', 'at').replace('x', 'by')}.txt"))
+                low = min(vals) if vals else None
+                rows.append((label, v, os.path.getsize(out), low))
     finally:
         shutil.copy2(os.path.join(backup, name), copy_path)
         print(f"restored {name}")
-    print(f"{name} at {route} {view}, candidates cut from {master} at {size[0]}x{size[1]}:")
-    for label, nbytes, low in rows:
-        verdict = "no reading" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
-        read = "no reading" if low is None else f"{low:.1f} dB"
-        print(f"  {label:9} {nbytes:>8,} bytes  {read:>10}  {verdict}")
+    print(f"{name} at {route}, candidates cut from {master} at {size[0]}x{size[1]}:")
+    for label, v, nbytes, low in rows:
+        verdict = "not drawn at this view" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
+        read = "-" if low is None else f"{low:.1f} dB"
+        print(f"  {label:9} {v:>10}  {nbytes:>8,} bytes  {read:>10}  {verdict}")
     return 0
 
 
