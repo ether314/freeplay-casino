@@ -44977,3 +44977,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (358 px in set 993; a regression guard).
   829. Vision: the roulette screen at 390 × 844 has the rim fully above the dock (rim base at least 4 px above the dock top). Check: the screenshot at 390 × 844 shows the rim complete (read by eye, as in set 1028) and the dock top is at least 4 px below the rim's lowest pixel.
 - Start: queue item 827.
+
+## Set 1029 (items 827 and 828 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 827 (gem3d at 390 × 844: SPIN and balance do not overlap; read as an image): BALANCE and WIN sit above SPIN with no overlap; SPIN's bottom edge lands at about 840 px, just inside the fold. Passes. Observation: the WIN figure sits in a darker inset panel and BALANCE does not. Possibly a win highlight; the next item decides from the code.
+- Item 828 (first lobby tile at least 200 px wide at 390): 358 px. Passes.
+- Item 829 (roulette rim clears the bet dock at 390 × 844): read in set 1028 (rim ends about 632 px, dock starts 637 px). Passes.
+- Queue (open; three items):
+  830. Vision: the gem3d WIN inset is either a deliberate win highlight or an inconsistency to fix. Check: grep the gem3d screen's source for the WIN inset's class; if it is a win highlight, it appears only on a win; if it is always on, change it to match BALANCE (one CSS rule) and record the decision.
+  831. Vision: the slots "Paytable" control and the "← Lobby" control use one style of link or button. Check: compare computed font-size, colour and underline of the two on #/slots at 390; if they differ with no reason in the source, record the reason or match them.
+  832. Vision: the blackjack screen at 320 × 640 shows its Deal button and bet chips without the fold cutting them. Check: a 2x screenshot read as an image, plus the Deal button's bottom is above 640 px at 320 × 640 (or recorded as below the fold with the reason).
+- Start: queue item 830.
