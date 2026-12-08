@@ -981,3 +981,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 784.
+
+## Set 784 (2026-12-08)
+- Item 1 PASS: at 1280 px the zone buttons (spread 0) and the chips (spread 0) each sit on one row.
+- Item 2 PASS: at 1280 px by 900 the Deal button's bottom is at 714 px, inside the viewport.
+
+## Queue for set 785 (start item 1 next)
+1. Vision: the baccarat table at 768 px keeps the three zone buttons in one row (spread 0). Record the spread.
+2. Vision: the baccarat table at 768 px keeps the Deal button inside 1000 px height (bottom at most 1000). Record the bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 785.
