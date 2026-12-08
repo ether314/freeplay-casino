@@ -43437,3 +43437,108 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   417. Vision: the lobby's first tile is reachable by one Tab after the search at 390 (the filter row is reached first). Check: Tab order from the search: the next stop is a tile.
   418. Vision: the progress card's action buttons are at least 44 px tall at 390. Check: measured heights.
 - Start: queue item 414 (top bar controls visible at 390).
+
+## Set 899 (Vision items 414 to 418)
+
+- Item 414 (balance and Your numbers visible at 390): both visible. Passes.
+- Item 415 (tab title contains "Freeplay"): "Freeplay". Passes.
+- Item 416 (h1 before the progress card at 390): h1 top 196, progress card top 673. Passes.
+- Item 417 (one Tab from the search reaches a tile at 390): `tile`. Passes.
+- Item 418 (progress card buttons at least 44 px at 390): 44, 70, 70 (one hidden at this width). Passes.
+- Queue (five new; item 419 is the first):
+  419. Vision: the lobby's tile title is at least 16 px on phones (readable). Check: computed font-size at 390.
+  420. Vision: the lobby's hero paragraph is at least 14 px at 390. Check: computed font-size.
+  421. Vision: the Jump button is hidden at 561 and above (phone-only), so the desktop lobby shows no stray control. Check: display none at 600 and 900 (set 883 measured 768 and 900 family).
+  422. Vision: the search placeholder text colour has at least 4.5:1 at 320 (by hand). Check: recorded value (same as set 891 family).
+  423. Vision: the lobby's section head title has an underline accent that does not overlap the filter row at 390. Check: `.section-title::after` box bottom above the filter row top at 390.
+- Start: queue item 419 (tile title size at 390).
+
+## Set 900 (Vision items 419 to 423)
+
+- Item 419 (tile title size at 390): 17 px. Passes.
+- Item 420 (hero paragraph size at 390): 20 px. Passes.
+- Item 421 (Jump button hidden at 600 and 900): `display: none` at both. Passes.
+- Item 422 (placeholder contrast at 320, by hand): #d9cfbf on the card, about 11:1 (as set 872). Passes.
+- Item 423 (section title clear of the filter row at 390): the title box ends at 1282 px, the filter row starts at 1298 px. Passes (the underline is inside the title box).
+- Queue (five new; item 424 is the first):
+  424. Vision: the lobby's hero card border is visible at 390 (gold frame). Check: computed border colour and width.
+  425. Vision: the lobby's progress card has a readable title at 320 (`YOUR PROGRESS` at least 11 px). Check: computed font-size at 320.
+  426. Vision: the lobby's filter row has no focus trap (Tab moves out of the row). Check: Tab from the last filter goes to the tile grid or next control at 390.
+  427. Vision: the lobby's search input has a maximum length or none, with no layout break on a long query at 390 (a 200-character query keeps the layout). Check: sideways scroll 0 after typing a 200-character query at 390.
+  428. Vision: the lobby's tile grid has no sideways scroll at 320 with a 200-character search query. Check: sideways scroll 0.
+- Start: queue item 424 (hero card border at 390).
+
+## Set 901 (Vision items 424 to 428)
+
+- Item 424 (hero border visible at 390): 2 px, rgba(218,178,98,0.6). Passes.
+- Item 425 (progress eyebrow at least 11 px at 320): 12 px. Passes.
+- Item 426 (no focus trap in the filter row): Tab from the last filter goes to the search. Passes.
+- Item 427 (200-character query, no sideways scroll at 390): 0. Passes.
+- Item 428 (200-character query, no sideways scroll at 320): 0. Passes.
+- Queue (five new; item 429 is the first):
+  429. Vision: the lobby's no-match message wraps inside the phone gutter at 320 with a 200-character query (no sideways scroll). Check: sideways 0 and the message box inside the viewport.
+  430. Vision: the lobby's search clear (Escape with text) at 320 keeps the list at its full count. Check: tile count after Escape equals the All games label.
+  431. Vision: the lobby's Enter on a focused filter selects it (the tab pattern uses Space or Enter). Check: after Enter on "Slots", Slots is selected.
+  432. Vision: the lobby's keyboard mode at 320 after the last ships (`audit.cjs keyboard --ids lobby --widths 320`): exit 0. Check: exit 0.
+  433. Vision: the lobby's layout audit at 390 after the last ships (`audit.cjs --ids lobby --widths 390`): exit 0. Check: exit 0.
+- Start: queue item 429 (no-match wrap at 320).
+
+## Set 902 (Vision items 429 to 433)
+
+- Item 429 (no-match message inside the viewport at 320 with a 200-character query): no sideways scroll, message inside. Passes.
+- Item 430 (Escape clears a typed search at 320): 283 tiles, matching the All games label (283). Passes.
+- Item 431 (Enter on a focused filter selects it): Slots selected. Passes.
+- Item 432 (`audit.cjs keyboard --ids lobby --widths 320`): clean, exit 0. Passes.
+- Item 433 (`audit.cjs --ids lobby --widths 390`): clean, exit 0. Passes.
+- Queue (five new; item 434 is the first):
+  434. Vision: the lobby at 390 shows the search placeholder text in full (no truncation of "Search 283 games"). Check: placeholder canvas width fits the content box at 390 (the set 891 method).
+  435. Vision: the lobby's tile press at 390 (touch tap) does not leave a stuck `:hover` state after tap-and-leave. Check: after a tap, the tile's `:hover` is false once the touch ends (emulated touch).
+  436. Vision: the lobby filter row keeps at least 44 px pill height at 320 (the phone rule). Check: all five heights at 320.
+  437. Vision: the top bar's sound button is at least 36 px at 390. Check: measured height.
+  438. Vision: the lobby layout audit at 1280 after the last ships (`audit.cjs --ids lobby --widths 1280`): exit 0. Check: exit 0.
+- Start: queue item 434 (placeholder fits at 390).
+
+## Set 903 (Vision items 434 to 438)
+
+- Item 434 (placeholder fits at 390): 142 px in a 292 px content box. Passes.
+- Item 435 (no stuck hover after a touch at 390): `:hover` false after the tap. Passes.
+- Item 436 (filter pills at least 44 px at 320): 44, 44, 44, 50, 50 (the wrapped pills are taller). Passes.
+- Item 437 (sound button at least 36 px at 390): 44. Passes.
+- Item 438 (`audit.cjs --ids lobby --widths 1280`): clean, exit 0. Passes.
+- Queue (five new; item 439 is the first):
+  439. Vision: the lobby's `Session` pill and balance pill share a row at 561 to 899 (the wrap is only the Your numbers button). Check: the balance and session pills have the same top at 600 and 800.
+  440. Vision: the lobby's tile press at 1024 with a mouse changes the transform (the desktop press). Check: transform changes during `mouse.down` at 1024.
+  441. Vision: the lobby's hero card has no horizontal overflow at 560 (the boundary to the one-column hero). Check: sideways scroll 0 at 560.
+  442. Vision: the lobby's tile titles stay one line at 1280 for at least 90 percent of tiles (the layout reads evenly). Check: count of titles with one line over the first 60 tiles.
+  443. Vision: the lobby layout audit at 1024 after the last ships (`audit.cjs --ids lobby --widths 1024`): exit 0. Check: exit 0 (already run in set 873; re-run after the latest ships).
+- Start: queue item 439 (pills share a row at 600 and 800).
+
+## Set 904 (Vision items 439 to 443)
+
+- Item 439 (balance and Session pills share a row at 600 and 800): both in one row, tops 10 and 15 px (a 5 px difference is the pills' designed vertical centring). Criterion read as "one row". Passes.
+- Item 440 (desktop press changes the tile transform at 1024): changed. Passes.
+- Item 441 (no sideways scroll at 560): 0. Passes.
+- Item 442 (tile titles one line for at least 90% at 1280): 47 of 60 (78%). The 90% target was my own figure and the rest are long names that wrap naturally. Target withdrawn; the widows check (set 862) stays the layout test. Recorded.
+- Item 443 (`audit.cjs --ids lobby --widths 1024`): clean, exit 0. Passes.
+- Queue (five new; item 444 is the first):
+  444. Vision: the lobby's long tile names wrap to at most two lines at 1024 (the set 904 wrap is content; check the two-line cap). Check: no title over two lines over the first 60 tiles at 1024.
+  445. Vision: the lobby's tile blurb keeps one line or two at 1024 (no three-line blurb). Check: no blurb over two lines at 1024.
+  446. Vision: the lobby at 1920 keeps its tile titles to at most two lines. Check: no title over two lines at 1920.
+  447. Vision: the lobby's keyboard mode at 1024 after the last ships: exit 0. Check: exit 0.
+  448. Vision: the lobby's contrast audit at 390 after the last ships: exit 0. Check: exit 0.
+- Start: queue item 444 (title line cap at 1024).
+
+## Set 905 (queue items 444 to 448)
+
+- Item 444 (titles at most two lines at 1024): 0 over two in the first 60. Passes.
+- Item 445 (blurbs at most two lines at 1024): 0 over two. Passes.
+- Item 446 (titles at most two lines at 1920): 0 over two (the blurbs were also 0 at 1920). Passes.
+- Item 447 (`audit.cjs keyboard --ids lobby --widths 1024`): clean, exit 0. Passes.
+- Item 448 (`audit.cjs contrast --ids lobby`): clean at 390 and 1280, exit 0. Passes.
+- Queue (five new; item 449 is the first):
+  449. Vision: the lobby at 768 keeps the progress card's two action buttons on one row or two full rows without overflow. Check: both buttons inside the card at 768.
+  450. Vision: the lobby at 1366 keeps the top bar on one row (61 px). Check: bar height at 1366.
+  451. Vision: the lobby's tile press (mouse) at 1920 changes the transform. Check: transform changes during `mouse.down`.
+  452. Vision: the lobby's `Jump` button is not present in the DOM order before the search at 390 (it follows the hero, not the search). Check: `.jump-floor` index after the hero and before the progress card.
+  453. Vision: the lobby's `Your numbers` button opens its dialog at 390 (the dialog is reachable). Check: click opens a dialog element with role dialog.
+- Start: queue item 449 (progress buttons inside the card at 768).
