@@ -42319,3 +42319,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   47. Focus return at 1024 by 768 (tablet) for "Your numbers" and each Paytable: `focus-return.cjs --width 1024 --height 768`, exit 0.
   48. The lobby section head title at 320 by 568: its font size is 16 px or more and it is on one or two lines (no three-line title). Check: a probe reading the title's line count and size.
 - Start: queue item 44 (desktop hero height and search position).
+
+## Set 821 (2026-12-08): queue items 44 to 48 settled
+- Item 44 (desktop hero and search): hero card 301 px tall at 1280 by 800 and 1440 by 900; the search starts at 857 px. Decision: the hero is the landing content (set 774); the search stays below it. No change; recorded with set 820 item 41.
+- Item 45 (lobby tile hover at 1280): the tile lifts 6 px and scales to 1.015 on hover (computed transform changes). Passes.
+- Item 46 (lobby tile focus ring at 1280): solid 3 px white outline, focus-visible true. The focused tile sits 2 px past its parent's edge because it scales up; the parent's overflow is visible, so nothing is clipped. Passes.
+- Item 47 (focus return at 1024 by 768): 299 dialogs, 0 failures, exit 0. Passes.
+- Item 48 (section title at 320 by 568): "The Gaming Floor", 22 px, one line. Passes.
+- Queue (five new, each with its check):
+  49. Each category filter shows its own tiles at 390 by 844: click "Table games" (or the next category) and count the visible tiles; the count matches that category's tiles, and no tile of another category is shown. Check: the probe prints the count and the match.
+  50. The lobby search finds a game by name at 390 by 844: type "dice" and check the Dice tile is visible and the tile count drops to the matches. Check: the Dice tile is visible; the count is recorded.
+  51. "Jump to the games" at 390 by 844 scrolls the first section head to the top of the viewport, within 40 px. Check: the section head's top after the click is within 40 px of 0.
+  52. The lobby progress cards at 320 by 568: text stays inside each card (bounding boxes, text extent). Check: 0 spills across the cards.
+  53. The lobby keeps a visible "no results" state with a search that matches nothing at 320 by 568, with its message inside the viewport after scrolling it into view. Check: a probe reading the message's box after scrolling to it.
+- Start: queue item 49 (category filters show their own tiles).
