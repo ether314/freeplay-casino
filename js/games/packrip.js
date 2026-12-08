@@ -294,8 +294,10 @@ export function mount(root, ctx) {
     pip.setAttribute('role', 'button');
     pip.setAttribute('tabindex', '0');
     pip.setAttribute('aria-label', `View ${card.creature.name}, ${RARITIES[card.rarity].name}, pays ${mult(card.rarity)} times`);
-    pip.onclick = () => showCard(card);
-    pip.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showCard(card); } };
+    const mine = pending;
+    const openIt = () => showCard(card, mine.cards.slice(0, mine.idx), i);
+    pip.onclick = openIt;
+    pip.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openIt(); } };
     if (pending.idx < SLOTS) {
       showDeck();
       busy = false;
@@ -366,7 +368,7 @@ export function mount(root, ctx) {
     return `Rarest card found: ${top.name}, ${RARITIES[top.rarity].name}.`;
   }
   function heldText(c) { const n = readBinder()[c.id] || 0; return n === 0 ? 'none yet' : n === 1 ? '1 copy' : `${n} copies`; }
-  function showCard(card) {
+  async function showCard(card, list = null, at = 0) {
     const c = card.creature;
     const big = faceCard(card, 'big');
     const wrap = h('div', { class: 'pr-view', style: '--mx:50%;--my:50%' }, big);
@@ -377,7 +379,11 @@ export function mount(root, ctx) {
         wrap.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(0) + '%');
       });
     }
-    modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. You hold ${heldText(c)}. A collection card: no value outside this game.` })), actions: [{ label: 'Close', value: true, primary: true }] });
+    const r = await modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. You hold ${heldText(c)}. A collection card: no value outside this game.` })), actions: [...(list && list.length > 1 ? [{ label: 'Previous', value: 'prev' }, { label: 'Next', value: 'next' }] : []), { label: 'Close', value: true, primary: true }] });
+    if (list && list.length > 1 && (r === 'prev' || r === 'next')) {
+      const to = (at + (r === 'next' ? 1 : list.length - 1)) % list.length;
+      showCard(list[to], list, to);
+    }
   }
 
   function showPaytable() {
@@ -418,8 +424,10 @@ export function mount(root, ctx) {
       if (n) {
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
-        cell.onclick = () => showCard({ rarity: c.rarity, creature: c });
-        cell.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showCard({ rarity: c.rarity, creature: c }); } };
+        const foundList = () => CREATURES.filter((x) => readBinder()[x.id]).map((x) => ({ rarity: x.rarity, creature: x }));
+        const openCell = () => { const l = foundList(); showCard({ rarity: c.rarity, creature: c }, l, l.findIndex((y) => y.creature.id === c.id)); };
+        cell.onclick = openCell;
+        cell.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCell(); } };
       }
       return cell;
     });
