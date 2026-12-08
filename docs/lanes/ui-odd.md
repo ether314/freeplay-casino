@@ -3449,4 +3449,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/arcade-hud.cjs --control`. Check: exit 0.
 
-- Next: item 1 of set 1004.
+## Set 1004 result (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0; `small-text.cjs --below 11` exit 0: 0 text elements under 11 px on 317 routes.
+- Item 2 PASS: `return-text.cjs --paytable` exit 0: 0 mismatches.
+- Item 3 PASS: `arcade-hud.cjs --control` exit 0 (positive control reported).
+
+## Queue for set 1005 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast12.txt` (foreground, about four minutes). Check: exit 0; a recurrence goes under Blocked.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1005.
