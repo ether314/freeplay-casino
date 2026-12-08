@@ -576,3 +576,8 @@ in the lobby and its simulator matches the README.
 - To restart: delete `.claude/STOP` in this checkout, then continue from the Blocked note above.
 
 - 2026-12-08 (item 66): Pack Rip Binder shows "This visit": packs opened, wagered, returned, net (own totals, memory only, never saved). Vision items checked and closed: screen-reader naming (result line is announced by `ui.js`; cards and pips carry full labels) and landscape (`landscape-check --ids packrip`: 0 findings). Playtest covers the line.
+- 2026-12-08 (item 67): Binder "Missing only" toggle, combines with the rarity filter; playtest checks the count against the found total.
+- 2026-12-08 (item 68): Binder "Most pulled first" sort toggle (CSS order, ties by number); playtest checks the first card. Vision (new): a per-tier pack counter in the Paytable (own packs opened this visit by tier, `packrip.js`, playtest); a card viewer line naming how many you hold (`packrip.js`, playtest).
+- 2026-12-08 (item 69): card viewer names how many copies you hold (`heldText`); playtest opens a revealed card.
+- 2026-12-08 (item 70): Paytable shows packs opened this visit per tier (memory only); playtest and `return-text --paytable` (0 mismatches) pass.
+- 2026-12-08 (item 71): tier radiogroup arrow, Home and End keys (a real gap: the role promised them); playtest and keyboard audit clean. Vision (new, five): an arrow-key note in the hint only if it fits one line; a Binder rarest-found line; a tier remembered per visit shown in the Binder; a Paytable anchor jump per tier; a card viewer previous/next within the Binder (`packrip.js`, playtest each).

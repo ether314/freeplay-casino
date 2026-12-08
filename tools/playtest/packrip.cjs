@@ -74,6 +74,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(cards.length === 5, 'five cards are in the row');
     const labels = await page.$$eval('.pr-pip.on', (els) => els.map((e) => e.getAttribute('aria-label')));
     check(labels.every((l) => /^View .+, (Common|Uncommon|Rare|Epic|Legend|Mythic), pays [\d.]+ times$/.test(l)), 'each revealed card names itself, its rarity and its pay to a screen reader');
+    await page.locator('.pr-pip.on').first().click();
+    check(/You hold (1 copy|\d+ copies)\./.test(await page.locator('.modal').innerText()), 'the card viewer says how many copies you hold');
+    await page.keyboard.press('Escape');
     check(/pays|Pack total/.test(await page.locator('.dice-message').getAttribute('aria-live') === 'polite' ? await page.locator('.dice-message').innerText() : ''), 'the result line is a polite live region');
     const order = cards.map((c) => RANK[c.rarity[0].toUpperCase() + c.rarity.slice(1)]);
     check(order.every((v, i) => i === 0 || v >= order[i - 1]), `rarest last: ${cards.map((c) => c.rarity).join(', ')}`);
@@ -99,6 +102,7 @@ server.listen(0, '127.0.0.1', async () => {
     check((pt.match(/Chance a pack pays back at least its stake: \d+\.\d%/g) || []).length === 3 && (pt.match(/The middle pack pays ×\d+\.\d\d/g) || []).length === 3, 'the Paytable states, per tier, the chance a pack pays back its stake and the middle pack');
     check(/Long-run return is 102%/.test(pt) && /Mythic/.test(pt), 'the Paytable states the 102% return and the rarities');
     check(await page.locator('[role="dialog"] .pr-spread').count() === 3 && await page.locator('[role="dialog"] .pr-band').count() === 21, 'the Paytable draws the spread of pack totals for each tier');
+    check((pt.match(/Opened this visit: \d+\./g) || []).length === 3 && (pt.match(/Opened this visit: [1-9]/g) || []).length === 1, 'the Paytable counts packs opened this visit per tier (one tier has one)');
     // honest odds: every percentage in the Paytable equals the weight the game draws from
     const { TIERS } = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/packrip-math.js')).href);
     const tables = await page.$$eval('[role="dialog"] .pr-odds table', (ts) => ts.map((tb) => [...tb.querySelectorAll('tbody tr')].map((tr) => [...tr.querySelectorAll('td')].slice(1).map((td) => td.textContent.trim()))));
@@ -124,6 +128,15 @@ server.listen(0, '127.0.0.1', async () => {
     check(await page.locator('.pr-bind:not([hidden])').count() === 9, 'the Binder filter shows only the nine epic cards');
     await page.getByRole('button', { name: 'All', exact: true }).click();
     check(await page.locator('.pr-bind:not([hidden])').count() === 81, 'All shows all 81');
+    await page.getByRole('button', { name: 'Missing only' }).click();
+    const missShown = await page.locator('.pr-bind:not([hidden])').count();
+    const haveShown = await page.locator('.pr-bind.have:not([hidden])').count();
+    check(haveShown === 0 && missShown === 81 - Number((/(\d+) of 81/.exec(bt) || [])[1]), 'Missing only hides every found card: ' + missShown + ' shown');
+    await page.getByRole('button', { name: 'Missing only' }).click();
+    await page.getByRole('button', { name: 'Most pulled first' }).click();
+    const sortOk = await page.evaluate(() => { const cs = [...document.querySelectorAll('.pr-bind')]; const n = (c) => Number((c.querySelector('i') || {}).textContent?.slice(1)) || (c.classList.contains('have') ? 1 : 0); const first = cs.find((c) => c.style.order === '0'); return !!first && cs.every((c) => n(first) >= n(c)); });
+    check(sortOk, 'Most pulled first puts a most-pulled card first');
+    await page.getByRole('button', { name: 'Most pulled first' }).click();
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 
@@ -136,6 +149,13 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.pr-pack');
 
     // ---- 3. leaving mid-reveal pays the pack ----
+    await page.locator('.pr-tier[data-tier="sprout"]').click();
+    await page.keyboard.press('ArrowRight');
+    check(await page.locator('.pr-tier[aria-checked="true"]').getAttribute('data-tier') === 'ember' && await page.evaluate(() => document.activeElement.dataset.tier) === 'ember', 'ArrowRight selects and focuses the next tier');
+    await page.keyboard.press('End');
+    check(await page.locator('.pr-tier[aria-checked="true"]').getAttribute('data-tier') === 'prism', 'End selects the last tier');
+    await page.keyboard.press('ArrowRight');
+    check(await page.locator('.pr-tier[aria-checked="true"]').getAttribute('data-tier') === 'sprout', 'ArrowRight wraps to the first tier');
     await page.locator('.pr-tier[data-tier="sprout"]').click();
     const b3 = await balance(page);
     await page.locator('.pr-pack').click();

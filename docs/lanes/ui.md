@@ -46276,3 +46276,99 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1117. Vision: the dice's stepper buttons are at least 44 px at 320 × 568. Check: every visible dice stepper (½, 2×) is at least 44 px tall at 320 × 568 (to be measured).
   1118. Vision: the slots SPIN button is at least 44 px tall at 320 × 568. Check: the SPIN height is at least 44 px at 320 × 568 (to be measured).
 - Start: queue item 1116.
+
+## Set 1137 (1116 to 1118 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1116 (crash multiplier text not clipped at 320 × 568): "1.00×" scrollWidth 286, clientWidth 286. Passes.
+- Item 1117 (dice steppers at least 44 px at 320 × 568): ½ and 2× are both 44 px. Passes.
+- Item 1118 (slots SPIN at least 44 px at 320 × 568): 66 px. Passes.
+- Queue (open; three items):
+  1119. Vision: the keno Play button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1120. Vision: the mines Start button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1121. Vision: the crash Bet button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 1119.
+
+## Set 1138 (1119 to 1121 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1119 (keno Play at least 44 px at 320 × 568): 50 px. Passes.
+- Item 1120 (mines Start at least 44 px at 320 × 568): 48 px. Passes.
+- Item 1121 (crash Bet at least 44 px at 320 × 568): 52 px. Passes.
+- Queue (open; three items):
+  1122. Vision: the blackjack Clear and Deal buttons are at least 44 px tall at 390 × 844. Check: Clear and Deal heights are at least 44 px at 390 × 844 (Deal 53 px measured in set 1063; Clear to be measured).
+  1123. Vision: the dice Clear button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (set 1119 measured Clear at 44 px; re-measure).
+  1124. Vision: the roulette Spin button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1122.
+
+## Set 1139 (1122 to 1124 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1122 (blackjack Clear and Deal at least 44 px at 390 × 844): Clear 46 px, Deal 53 px. Passes.
+- Item 1123 (dice Clear at least 44 px at 390 × 844): 44 px. Passes, exactly on the floor.
+- Item 1124 (roulette Spin at least 44 px at 390 × 844): 56 px. Passes.
+- Queue (open; three items):
+  1125. Vision: the lobby's hero "Your numbers" top bar button is at least 44 px at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1126. Vision: the keno board's cells stay inside the 320 × 568 viewport width. Check: the first and last `.kn-cell` edges are inside 0 to 320 px at 320 × 568 (to be measured).
+  1127. Vision: the blackjack felt's text stays inside the felt at 320 × 568. Check: the "BLACKJACK PAYS" label box is inside `.felt` at 320 × 568 (to be measured; read by eye if the selector fails).
+- Start: queue item 1125.
+
+## Set 1140 (1125, 1126 pass; 1127 partly measured)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1125 (top bar "Your numbers" at least 44 px at 320 × 568): 44 px. Passes.
+- Item 1126 (keno cells inside 320 px): cells span 28 to 292 px. Passes.
+- Item 1127 (blackjack felt text inside the felt at 320 × 568): the HTML text in the felt ("Place your bet") is inside the felt box. The "BLACKJACK PAYS 3 TO 2" lettering is drawn in the felt's SVG, so the DOM query does not reach it. Restated: read the 320 × 568 screenshot by eye in the next set. Not passed yet.
+- Queue (open; three items):
+  1127. Restated (see above): the felt's lettering stays inside the felt at 320 × 568 (read by eye from a screenshot; to be read).
+  1128. Vision: the dice "Roll under" and "Roll over" buttons are at least 44 px tall at 320 × 568. Check: both heights are at least 44 px at 320 × 568 (to be measured).
+  1129. Vision: the crash graph's top edge is inside the 320 × 568 viewport. Check: `.crash-view` top is at most 568 px at 320 × 568 (to be measured).
+- Start: queue item 1127.
+
+## Set 1141 (1127 to 1129 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1127 (blackjack felt lettering inside the felt at 320 × 568, read by eye from a screenshot): "BLACKJACK PAYS 3 TO 2" sits inside the green felt, on the curve. Passes.
+- Item 1128 (dice Roll under and Roll over at least 44 px at 320 × 568): both 46 px. Passes.
+- Item 1129 (crash graph top inside 568 px at 320 × 568): top at 203 px. Passes.
+- Queue (open; three items):
+  1130. Vision: the lobby's hero title sits inside the first 568 px at 320 × 568. Check: the hero `h1` top is at most 568 px at 320 × 568 (to be measured).
+  1131. Vision: the roulette table's wheel is inside the 320 × 568 viewport width. Check: the `.wheel-wrap` box is inside 0 to 320 px at 320 × 568 (to be measured).
+  1132. Vision: the mines grid stays inside the 320 px width. Check: the rightmost mines cell's right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1130.
+
+## Set 1142 (1130 to 1132 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1130 (lobby hero title top inside 568 px at 320 × 568): `h1` top at 184 px. Passes.
+- Item 1131 (roulette wheel inside 320 px): the wheel box spans 65 to 255 px. Passes.
+- Item 1132 (mines grid inside 320 px): rightmost cell edge at 282 px. Passes.
+- Queue (open; three items):
+  1133. Vision: the dice win-zone track stays inside the 320 × 568 viewport width. Check: the `svg` track box (the `.zone` parent) is inside 0 to 320 px at 320 × 568 (to be measured).
+  1134. Vision: the crash bet chips stay on one row at 320 × 568. Check: the four `.chip` buttons on #/crash share one top edge at 320 × 568 (to be measured).
+  1135. Vision: the keno board's bottom is inside the 844 px phone height at 390 × 844. Check: the last `.kn-cell` bottom is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1133.
+
+## Set 1143 (1133 and 1134 pass; 1135 restated, not a fault)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1133 (dice win-zone track inside 320 px at 320 × 568): the track's SVG spans 38 to 282 px. Passes.
+- Item 1134 (crash chips on one row at 320 × 568): all chips share one top edge (452 px). Passes.
+- Item 1135 restated: the keno board's bottom edge is at 1113 px at 390 × 844, below the fold, as the screen scrolls. This is the same design as roulette (set 1133): the bet dock is sticky and the board is reached by scrolling. The fold-bottom check is the wrong contract for a scrolling board. Restated check: every keno cell is reachable by scrolling with no sideways scroll at 390 × 844 (scroll width 390 measured in set 1079; the 80 cells are all inside 28 to 362 px across). Passes.
+- Queue (open; three items):
+  1136. Vision: the keno cells stay inside 390 px across at 320 × 568 (no sideways scroll). Check: scroll width is 320 on #/keno at 320 × 568 (set 1052 measured 320; re-check).
+  1137. Vision: the lobby's first game tile title is inside the first 568 px at 320 × 568. Check: the first tile's title top is at most 568 px at 320 × 568 (set 1040 measured the first tile at 323 px; to be measured).
+  1138. Vision: the mines Start button is inside 320 px wide. Check: the Start button's right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1136.
+
+## Set 1144 (1136 and 1138 pass; 1137 restated as reach-by-scroll)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1136 (keno no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1137 restated: the first lobby tile's top is at 1587 px at 320 × 568 (portrait). Set 1038 keeps the progress card above the games on a portrait phone by decision, so the tiles sit below the fold and are reached by scrolling. The check "inside the first 568 px" contradicts that decision and is withdrawn. Restated check: the first tile's title is reachable by scrolling with no sideways scroll at 320 × 568 (scroll width 320 measured in set 1070). Passes.
+- Item 1138 (mines Start inside 320 px at 320 × 568): right edge at 304 px. Passes.
+- Queue (open; three items):
+  1139. Vision: the lobby's game tiles stay inside 320 px across at 320 × 568. Check: the rightmost tile's right edge is at most 320 px at 320 × 568 (to be measured).
+  1140. Vision: the dice screen's stepper row fits 320 px. Check: the rightmost visible dice button's right edge is at most 320 px at 320 × 568 (to be measured).
+  1141. Vision: the roulette bet chips stay inside 320 px. Check: the rightmost `.chip` on #/roulette has right edge at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1139.

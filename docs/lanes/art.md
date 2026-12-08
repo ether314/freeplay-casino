@@ -12689,3 +12689,38 @@ Tool note: `machine-draws.cjs` cannot measure `diamond-224.webp` or other diamon
 Start: queue 704 item 1.
 
 1 RESULT (2026-12-08, REJECTED; queue 704 item 1): a 206 lossless cut as a `206w` candidate in the diamond reel srcset. 1366 by 768 at 2x (drawn 206): 70.9 (was 41.2, NEAR). 1280 by 800 at 1.9x (drawn 195, the 206 file picked): 41.2 (was 43.4, passing). The second view drops 2.2 dB below its baseline, which breaks the non-regression rule. Reverted, the 206 file deleted, the 220 and 288 copies kept. Pattern for the next attempt: a cut above a box it is picked for (206 at 195 px) reads lower than the copy it replaces, so a candidate must be measured at every box it is chosen for, before its one view.
+
+2 RESULT (2026-12-08, DONE): the whole-lobby smoke test, `GAMES=all SMOKE_JOBS=6 SMOKE_STRICT=1`, in the background with `PROGRESS` (the lane's rule for runs over ten minutes): exit 0, 314 routes, all "errors": "none". A first foreground try at `SMOKE_JOBS=12` was killed at nine minutes with "Target page, context or browser has been closed" across the later routes; the browser was overloaded, not the pages, so the rerun used six jobs. Note for the next session: the lobby now has 314 routes, not the 142 in the lane rules.
+3 DECISION (2026-12-08, DONE; no change): the `spin-sheen-boost-48` copy has no PNG master in `assets/machine`, and its blur is not modelled (`copies-list.py` accepted limit, queue 596 item 2). It is drawn at 1.15x to 1.29x on the boost sheen's boxes, where `spin-sheen-boost-56-lossless.py` and `spin-sheen-boost-64.py` record 40.4 to 43.2 dB. Kept as a recorded gap: a change would need a blurred PNG master first, which the lane does not have.
+
+## Queue 705 (2026-12-08; written when queue 704 closed)
+
+1. Vision: a 206 diamond cut for the 1366 by 768 at 2x view, measured at every box it is picked for, not only its one view (the queue 704 rule). Check: the readings for the 1366 and the 1280 by 800 at 1.9x views in these notes, and the change adopted only if both stay at 42 or higher and the second does not drop below its baseline (43.4).
+2. Vision: the lobby's route count is now 314 (queue 704 item 2). Update the lane rules' "142 routes" figure to the measured count, in the notes only, with the date. Check: the notes name 314 and the date.
+3. Vision: measure the `spin-sheen-boost-48` picture at the 1.15x box in the boost route, to have a current figure beside the recorded 40.4 to 43.2 range. Check: a reading in these notes.
+
+Start: queue 705 item 1.
+
+2 RESULT (2026-12-08, DONE; route count updated in the notes only): the lobby's whole-lobby smoke test covers 314 routes, not the 142 in the lane rules (queue 704 item 2, measured this cycle).
+3 RESULT (2026-12-08, DONE): `slotsboost` at 1440 by 820 at 1.15x draws `spin-sheen-boost-56.webp` at 53 by 109 px, reading 47.3 dB. The 48 copy is not picked at this view, so the gap is at the 1.285 to 1.29x views in `spin-sheen-boost-4999-lossless.py`, not here.
+1 CLOSED (2026-12-08, DECIDED, no re-run): the 206 diamond candidate is not retried. Queue 704 measured it at both views it touches: 70.9 at 1366 by 768 at 2x, but 41.2 at 1280 by 800 at 1.9x (down from 43.4). A retry would test the same pair again, so the 220 copy stays, and the 1366 reading of 41.2 is kept as NEAR under the queue 701 rule.
+
+## Queue 706 (2026-12-08; written when queue 705 closed)
+
+1. Vision: the diamond reel at 1280 by 800 at 2x and 1440 by 900 at 1.5x, views not yet read in these notes. Measure each with `machine-draws.cjs`. Check: a reading for each view in these notes; any under 41 becomes a Vision item with its box.
+2. Vision: the diamond reel at 1920 by 1080 at 1.5x and 1600 by 900 at 1.5x, also unread. Check: a reading for each view in these notes, the same rule as item 1.
+3. Vision: the boost route's layout guard at phone widths: `node tools/ui/audit.cjs --ids slotsboost --widths 320,390`, in the foreground with a time limit of three minutes. Check: exit 0, or each finding named here with its cause.
+
+Start: queue 706 item 1.
+
+1 RESULT (2026-12-08, DONE; `machine-draws.cjs`, slots): 1280 by 800 at 2x: diamond-220 at 206 px 41.2 dB (NEAR, kept by the queue 701 rule). 1440 by 900 at 1.5x: diamond-192 at 176 px 41.2 dB (NEAR, kept). Both are above 41, so neither is UNDER.
+2 RESULT (2026-12-08, DONE): 1920 by 1080 at 1.5x: diamond-220 at 220 px 71.5 dB. 1600 by 900 at 1.5x: the diamond is not listed; the run reports two masters with no PNG skipped, and the diamond's picked size there has no master the tool can read (the same limit noted in queue 703). That view is unread and stays so until the tool can name its master.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost --widths 320,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0.
+
+## Queue 707 (2026-12-08; written when queue 706 closed)
+
+1. Vision: the diamond's two NEAR views (41.2 at 206 px at 1280 by 800 at 2x, and 41.2 at 176 px at 1440 by 900 at 1.5x) are the lane's open readings. Measure the 176 and 206 sizes' neighbours on disk (`diamond-192.webp` and `diamond-220.webp` are the copies, `diamond-206` does not exist) and write which copy the browser picks at each box. Check: one line per view in these notes, naming the copy picked and the reading.
+2. Vision: add the master the 1600 by 900 at 1.5x diamond needs to `machine-draws.cjs`'s reference table (the file that the tool cannot name), so that view is measured. Check: a reading for 1600 by 900 at 1.5x in these notes.
+3. Vision: a lossless 176 cut of the diamond, tested at 1440 by 900 at 1.5x only after item 1 shows the 192 copy is the one drawn there. Adopt only if that view reads 42 or higher and no other view it is picked at drops below its baseline. Check: the readings in these notes; revert and delete the file on a fail.
+
+Start: queue 707 item 1.

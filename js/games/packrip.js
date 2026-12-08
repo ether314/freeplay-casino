@@ -64,7 +64,7 @@ export function mount(root, ctx) {
   let dead = false;
   const recent = []; // this visit's own pack totals, newest first
   let pending = null; // { tier, stake, cards, idx, settled }
-  const visit = { packs: 0, staked: 0, returned: 0 }; // this visit only, in memory, never saved
+  const visit = { packs: 0, staked: 0, returned: 0, byTier: {} }; // this visit only, in memory, never saved
   const offSpace = onSpace(() => primary());
   const timers = new Set();
   const wait = (ms) => new Promise((ok) => { const t = setTimeout(() => { timers.delete(t); ok(); }, reducedMotion() ? Math.min(ms, 40) : store.turboOn() ? Math.round(ms / 2) : ms); timers.add(t); });
@@ -78,6 +78,19 @@ export function mount(root, ctx) {
       h('span', { class: 'pr-chase', text: `Mythic 1 in ${oneIn(chanceAtLeastOne(t, 5)).toLocaleString('en-US')}` })),
   );
   const tierRow = h('div', { class: 'pr-tiers', role: 'radiogroup', 'aria-label': 'Pack tier' }, tierBtns);
+  // radio-group keys: arrows move to the neighbouring tier and select it, Home and End jump to the ends
+  tierRow.addEventListener('keydown', (e) => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    let k = TIERS.indexOf(tier);
+    if (e.key in keys) k = (k + keys[e.key] + TIERS.length) % TIERS.length;
+    else if (e.key === 'Home') k = 0;
+    else if (e.key === 'End') k = TIERS.length - 1;
+    else return;
+    e.preventDefault();
+    if (busy || phase !== 'ready') return;
+    pickTier(TIERS[k]);
+    tierBtns[k].focus();
+  });
   const stage = h('div', { class: 'pr-stage', 'data-tier': tier.id });
   const pips = h('div', { class: 'pr-pips', 'aria-label': 'Cards revealed' }, Array.from({ length: SLOTS }, () => h('div', { class: 'pr-pip' })));
   const totalEl = h('div', { class: 'pr-total muted small', text: '' });
@@ -323,7 +336,7 @@ export function mount(root, ctx) {
     store.finishRound();
     if (dead) return;
     if (total > readBest()) { try { localStorage.setItem(BEST_KEY, String(total)); } catch { /* blocked storage: not remembered */ } }
-    visit.packs += 1; visit.staked += stake; visit.returned += ret;
+    visit.packs += 1; visit.byTier[pending.tier.id] = (visit.byTier[pending.tier.id] || 0) + 1; visit.staked += stake; visit.returned += ret;
     recent.unshift(total);
     recent.length = Math.min(recent.length, 5);
     totalEl.textContent = `Pack total ×${total.toFixed(2)}` + (recent.length > 1 ? ` · your last packs: ${recent.slice(1).map((x) => '×' + x.toFixed(2)).join(', ')}` : '');
@@ -346,6 +359,7 @@ export function mount(root, ctx) {
   }
 
   // ---- dialogs ----
+  function heldText(c) { const n = readBinder()[c.id] || 0; return n === 0 ? 'none yet' : n === 1 ? '1 copy' : `${n} copies`; }
   function showCard(card) {
     const c = card.creature;
     const big = faceCard(card, 'big');
@@ -357,7 +371,7 @@ export function mount(root, ctx) {
         wrap.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(0) + '%');
       });
     }
-    modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. A collection card: no value outside this game.` })), actions: [{ label: 'Close', value: true, primary: true }] });
+    modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. You hold ${heldText(c)}. A collection card: no value outside this game.` })), actions: [{ label: 'Close', value: true, primary: true }] });
   }
 
   function showPaytable() {
@@ -368,6 +382,7 @@ export function mount(root, ctx) {
       const chase = [3, 4, 5].map((i) => `${RARITIES[i].name} ${oneInText(chanceAtLeastOne(t, i))}`).join(' · ');
       return h('div', { class: 'pr-odds' },
         h('h3', { text: `${t.name} · ${stakeText(t)}` }),
+        h('p', { class: 'muted small pr-opened', text: `Opened this visit: ${visit.byTier[t.id] || 0}.` }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Slots 1-3' }), h('th', { text: 'Slot 4' }), h('th', { text: 'Slot 5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: `Chance a pack holds at least one: ${chase}.` }),
         h('div', { class: 'pr-spread', role: 'table', 'aria-label': `${t.name} spread of pack totals` }, bandChances(t).map((p, i) => h('div', { class: 'pr-band', role: 'row' }, h('span', { class: 'pr-bl', role: 'cell', text: BANDS[i].label }), h('span', { class: 'pr-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(p * 100, p > 0 ? 1 : 0).toFixed(1)}%` })), h('span', { class: 'pr-bp', role: 'cell', text: (p * 100).toFixed(p < 0.001 ? 3 : 1) + '%' })))),
@@ -404,15 +419,26 @@ export function mount(root, ctx) {
     });
     // a rarity filter: All, or one rarity
     const grid = h('div', { class: 'pr-binder' }, cells);
+    let rarityPick = 0; let missingOnly = false;
+    const applyFilter = () => cells.forEach((cell, n) => { cell.hidden = (rarityPick !== 0 && CREATURES[n].rarity !== rarityPick - 1) || (missingOnly && !!binder[CREATURES[n].id]); });
     const filterBtns = ['All', ...RARITIES.map((r) => r.name)].map((label, k) =>
       h('button', { class: 'pr-filter' + (k === 0 ? ' on' : ''), 'aria-pressed': k === 0 ? 'true' : 'false', text: label, onclick: () => {
         filterBtns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
-        cells.forEach((cell, n) => { cell.hidden = k !== 0 && CREATURES[n].rarity !== k - 1; });
+        rarityPick = k; applyFilter();
       } }));
+    const missBtn = h('button', { class: 'pr-filter pr-missing', 'aria-pressed': 'false', text: 'Missing only', onclick: () => {
+      missingOnly = !missingOnly; missBtn.classList.toggle('on', missingOnly); missBtn.setAttribute('aria-pressed', missingOnly ? 'true' : 'false'); applyFilter();
+    } });
+    let byPulls = false;
+    const sortBtn = h('button', { class: 'pr-filter pr-sort', 'aria-pressed': 'false', text: 'Most pulled first', onclick: () => {
+      byPulls = !byPulls; sortBtn.classList.toggle('on', byPulls); sortBtn.setAttribute('aria-pressed', byPulls ? 'true' : 'false');
+      const order = CREATURES.map((c, n) => n).sort((x, y) => (binder[CREATURES[y].id] || 0) - (binder[CREATURES[x].id] || 0) || x - y);
+      cells.forEach((cell, n) => { cell.style.order = byPulls ? String(order.indexOf(n)) : ''; });
+    } });
     modal({
       title: `Binder: ${owned} of ${CREATURES.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, filterBtns), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
