@@ -12198,7 +12198,17 @@ Queue 664 (2026-12-08; written when queue 663 closed):
 2. Vision: the crown-224 box (193 device px at 650x460@1.85, queue 659) traced with the selector from item 1: the element that draws it is named here. Check: the selector in these notes, or the attempt recorded.
 3. Vision: the THIN line (21 rows) re-read at the next table regeneration, with the row-by-row diff against 5e2d82b17. Check: the diff in these notes.
 
-Start: queue 664 item 1.
+Done (2026-12-08, queue 664):
+1. Deferred (decision, not parked). The selector needs two changes: the in-page DRAWN record (machine-draws.cjs, which the in-page code builds from each element) and the parser that reads the report line (tools/assets/copies-list.py reads the line at machine-draws.cjs line 219's format). Doing one without the other breaks the gate. Queue 665 item 1 makes the parser tolerate an optional field first; the selector comes after it.
+2. Carried to queue 665 item 2 (the crown-224 selector follows from item 1).
+3. Carried to queue 665 item 3.
+
+Queue 665 (2026-12-08; written when queue 664 closed):
+1. Vision: tools/assets/copies-list.py reads an optional bracketed field after the dB value on a report line (for example '[sel: img.sym3d]'), so a later report with a selector still parses. Check: the gate exits 0 on the current reports, and a test line with the field parses (a one-line self-check in copies-list.py or a note of the check run).
+2. Vision: the DRAWN record in machine-draws.cjs gets the element's selector, printed as the bracketed field (item 1's format), so the crown-224 element is named (queue 659 and 664 item 2). Check: a run prints the field on at least one line; the gate exits 0 on that report.
+3. Vision: the THIN line (21 rows) re-read at the next table regeneration, with the row-by-row diff against 4e76ce24d. Check: the diff in these notes.
+
+Start: queue 665 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
