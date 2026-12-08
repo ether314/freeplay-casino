@@ -2523,3 +2523,27 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 914.
+
+## Set 914 (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes, all clean (run in the foreground, about eight minutes, inside the ten-minute limit).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 915 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844` (portrait long edge) on the lobby and two game screens. Check: exit 0 or only accepted limits.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 915.
+
+## Set 915 (2026-12-08)
+- Item 1 PASS: `landscape-check.cjs --viewports 390x844 --ids lobby,slots,dice` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0. The lobby first tile sits below the portrait viewport (recorded, set 584 limit family; not a failure).
+- Item 2 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 focus misses.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 13 Paytables opened, 10 returns checked, 0 mismatches; 270 routes have no Paytable control (nothing checked there).
+
+## Queue for set 916 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` and `node tools/ui/small-text.cjs --below 11` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/tap-size.cjs --width 320` on current main, read any target under 44 px. Check: report names no phone-width failure, or a fix is queued.
+3. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 916.

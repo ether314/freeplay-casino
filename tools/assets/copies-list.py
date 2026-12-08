@@ -67,6 +67,38 @@ def bands_of(name):
             i += 1
     return found
 
+# queue 617 item 4 (art lane, 2026-12-08): times come from git, not the checkout. A fresh clone gives every file the same
+# checkout time, so an mtime rule let a 41.1 dB reading of spin-gem-128 (q593) count as current after the copy changed.
+# A committed file is dated by its last commit; an uncommitted one falls back to its mtime.
+# A report is dated by the commit that first added it (its readings were taken then); it is re-committed later when the list
+# changes, so its last commit is not the time of its readings. A copy is dated by its last change.
+def report_dates():
+    # queue 617 item 4: docs/lanes/art-report-dates.txt gives the measurement time of each listed report
+    dates = {}
+    dfile = os.path.join(ROOT, "docs", "lanes", "art-report-dates.txt")
+    if os.path.exists(dfile):
+        for line in open(dfile, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                name, t = line.split()[:2]
+                dates[name] = float(t)
+    return dates
+
+
+DATES = report_dates()
+
+
+def when(path, first=False):
+    if first and os.path.basename(path) in DATES:
+        return DATES[os.path.basename(path)]
+    rel = os.path.relpath(path, ROOT)
+    args = ["git", "log", "--format=%ct", "--diff-filter=A", "--", rel] if first else ["git", "log", "-1", "--format=%ct", "--", rel]
+    out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip().split("\n")
+    out = [x for x in out if x]
+    if not out:
+        return os.path.getmtime(path)
+    return float(out[-1] if first else out[0])
+
+
 def main():
     if len(sys.argv) < 3 or sys.argv[1:] in (["--since"],):
         print(__doc__)
@@ -91,7 +123,7 @@ def main():
     served = {}  # queue 604 item 2: the copies served at each density class
     per_view = {}  # queue 594 item 2: the lowest reading at each view a copy was read at
     for rep in reports:
-        rep_time = os.path.getmtime(rep)
+        rep_time = when(rep, first=True)
         with open(rep, encoding="utf-8") as f:
             for line in f:
                 m = LINE.match(line)
@@ -100,7 +132,7 @@ def main():
                 name, w, h, where, db = m.group(1), m.group(2), m.group(3), m.group(4), float(m.group(5))
                 # queue 600 item 1: a reading made before the copy's file last changed says nothing about the file now
                 path = copy_path(name)
-                if path and os.path.getmtime(path) > rep_time:
+                if path and when(path) > rep_time:
                     stale.add(name)  # queue 610 item 2: named in the table, so an older reading is never taken for the current one
                     continue
                 count[name] = count.get(name, 0) + 1
