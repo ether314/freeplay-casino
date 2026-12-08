@@ -45067,3 +45067,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   846. Vision: keno's board fits in the first screen at 390 × 844 (the grid's bottom at or above the sticky bet line's top). Check: the keno grid's bottom ≤ the bet line's top at 390 × 844.
   847. Vision: keno's pays row is on screen at 390 × 844. Check: `.kn-pays` top is less than 844 px at 390 × 844 with the page at scroll 0.
 - Start: queue item 845.
+
+## Set 1036 (keno at 390 × 844 measured; 845 to 847 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measured on #/keno at 390 × 844, scroll 0 (script in the scratchpad, `keno846.cjs`): board `.kn-board` 315 to 1125 px (810 px tall); sticky bet line 769 to 844 px; pays row `.kn-pays` 1219 to 1307 px.
+- Item 845 (Play no more than two screens down at 390 × 667) withdrawn: it would reverse UI-W336 (set 1035) without a new reason; the sticky bet line is the reason Play sits low on short phones, and that decision stands.
+- Item 846 (board fits above the bet line at 390 × 844) withdrawn: the board is 810 px, and the bet line starts at 769 px. Closing the gap means shrinking the board's cells, which breaks the 44 px tap-target rule. Rejected, the same way as the shrunk board in set 1034.
+- Item 847 (pays row on screen at 390 × 844) withdrawn: the pays row sits below the board at 1219 px, so it is on screen only after the board is shrunk. Same reason as 846.
+- Queue (open; three items):
+  848. Vision: keno's pays row is reachable within two screens at 390 × 844 (no more than 2 × 844 = 1688 px). Check: `.kn-pays` top at 390 × 844 is at most 1688 px (measured 1219). A guard against a layout change that pushes the pays row further down.
+  849. Vision: keno's Play button stays on screen with the sticky bet line at 390 × 844. Check: `Play` bottom ≤ 844 px at 390 × 844 (measured 832). A guard for the sticky dock.
+  850. Vision: keno's board cells keep 44 px tap targets at 390 × 844. Check: every `.kn-board` cell measures at least 44 × 44 px at 390 × 844. Not yet measured; if it fails, record the cell size and the cause in this set.
+- Start: queue item 850.
