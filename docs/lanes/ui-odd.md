@@ -1967,3 +1967,15 @@ Plateau note: the standing measurements are clean on current main. Sets 859 to 8
 3. Vision: `node tools/ui/audit.cjs --widths 390 --ids lobby` (foreground). Check: exit 0.
 
 - Next: item 1 of set 869.
+
+## Set 869 (2026-12-08)
+- Item 1 PASS (measured): the Gem Rush BOOST Paytable at 390 (route slotsboost, class `paytable gem-paytable gem-boost`): every figure cell is `nowrap`; the table is 322 px inside a 354 px dialog; no sideways scroll (document width 390). Sample figures ×25.76, ×897.39, ×26550.79 each on one line (scratch screenshot set869-boost-paytable-390.png).
+- Item 2 (judgement, no change): the lobby tile grid at 390 (scratch screenshot set869-lobby-tiles-390.png). The titles, descriptions and ENTER pills are clear. The "Popular" pill sits under the sticky top bar only because the probe scrolled to the grid; that is the sticky bar working as designed. Keep.
+- Item 3 PASS: `audit.cjs --widths 390 --ids lobby` exit 0: clean.
+
+## Queue for set 870 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --paytable` on current main (after the set 868 change). Check: exit 0; mismatches 0.
+2. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids slotsboost,slots` (foreground). Check: exit 0.
+3. Vision: check the Paytable figure fix at 533 and 534 px (the rule's edge): scratch probe on the slots route; measure whether the figure cells are nowrap at 533 and not at 534, and whether the table fits the dialog at 533. Check: both measured; a note if the edge is visible.
+
+- Next: item 1 of set 870.
