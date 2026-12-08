@@ -12988,3 +12988,15 @@ Start: queue 728 item 1.
 3. Vision: the lobby at 1280 by 800 and 390 by 844 after queue 729 items 1 and 2, one audit run, three-minute limit, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 729 item 1.
+
+1 RESULT (2026-12-08, DONE; cause found, no change): the `tile-gem-rush-240.webp` row stays in the table because the table is built from the reports listed in `docs/lanes/art-reports.txt`, not from the files on disk. Older reports that measured the 240 copy are still listed (`q618-second-views`, `q642-roulette`, `q686`, `q687`, `q695-tile`, and others), so the row keeps its history. Decision: keep the reports (dropping them would lose the record) and read the row as history: the 240 copy is not drawn, and its 40.9 reading has no current use.
+2 RESULT (2026-12-08, DONE; the logo's box): the logo in the phone band (`css/scene.css` line 368, the 1.25 to 1.34x band at 600 px and under) draws `logo-gem-rush-224.webp` into a 220 by 55 box (contain). The table holds no logo copy cut at 220: the nearest are `logo-gem-rush-256` (44.6, THIN, one report) and `logo-gem-rush-288` (44.1, slots 1920 by 1080 at 1x). A lossless 220 cut from `logo-gem-rush.png` is the next candidate: queue 730 item 1.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids lobby --widths 1280,390` reports "AUDIT: clean (1 game screens and the lobby)" and exits 0, unchanged.
+
+## Queue 730 (2026-12-08; written when queue 729 closed)
+
+1. Vision: a lossless 220 by 55 cut of `logo-gem-rush.png` as `assets/machine/logo-gem-rush-220.webp`, measured at slots 560 by 700 at 1.3x (the view of the 38.5 UNDER reading), with a single-view swap test (the 224 file is restored byte for byte, `cmp` verified). Adopt only if that view reads 42 or higher; if it does, the band in `css/scene.css` line 368 names the new file (cross-lane for the ui lane, log it). Check: the reading and the `cmp` line in these notes.
+2. Vision: the same 220 cut checked at the second view the 224 copy is drawn at, `slots 1920 by 1080 at 1x` (if drawn there): no view may drop below its current reading. Check: the readings in these notes.
+3. Vision: the lobby audit at 390 and 1280 after item 1's css change, if one ships. Check: exit 0, or each finding named here.
+
+Start: queue 730 item 1.
