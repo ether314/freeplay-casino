@@ -46372,3 +46372,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1140. Vision: the dice screen's stepper row fits 320 px. Check: the rightmost visible dice button's right edge is at most 320 px at 320 × 568 (to be measured).
   1141. Vision: the roulette bet chips stay inside 320 px. Check: the rightmost `.chip` on #/roulette has right edge at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1139.
+
+## Set 1145 (1139 to 1141 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1139 (lobby tiles inside 320 px at 320 × 568): rightmost tile edge at 304 px. Passes.
+- Item 1140 (dice buttons inside 320 px at 320 × 568): rightmost game button edge at 304 px. Passes.
+- Item 1141 (roulette chips inside 320 px at 320 × 568): rightmost chip edge at 260 px. Passes.
+- Queue (open; three items):
+  1142. Vision: the crash screen's bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/crash has right edge at most 320 px at 320 × 568 (to be measured).
+  1143. Vision: the keno bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/keno has right edge at most 320 px at 320 × 568 (to be measured).
+  1144. Vision: the mines bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/mines has right edge at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1142.
