@@ -42863,3 +42863,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   233. Search box height at 1280: 44 px or more. Check: measured height (tap target bar).
   234. Lobby first-screen at 390 by 844: the search box is at least partly visible above the fold after the hero if the progress card is collapsed. Check: this is a limit (the card is above the search, see set 851). Record the value; no change.
 - Start: queue item 230 (hero overhang bound).
+
+## Set 860 (queue items 230 to 233)
+
+- Item 230 (hero overhang at most 5% of the card): 1.3% at 320, 1.4% at 390, 1.5% at 768. Passes.
+- Item 231 (tile titles at most two lines at 390, first 60): 0 over two lines. Passes.
+- Item 232 (filter pills on one row at 1280): 5 pills, 1 row, 44 px tall. Passes.
+- Item 233 (search box at least 44 px tall at 1280): 46 px. Passes.
+- Queue (five new; item 235 is the first; 234 stays a recorded limit):
+  234. (Limit, recorded in set 851) the progress card sits above the search at every width; no change.
+  235. Tile title and blurb both sit inside the tile at 320 (no blurb clipped): the blurb's `scrollHeight` at most its `clientHeight` plus 1 px over the first 60 tiles. Check: 0 clipped blurbs, recorded.
+  236. Lobby keyboard mode at 390 after the last ship (`audit.cjs keyboard --ids lobby --widths 390`): KEYBOARD clean, exit 0.
+  237. Lobby layout audit (`audit.cjs --ids lobby --widths 320,390,1280`): exit 0 after the last ship, recorded.
+  238. Filter count text stays one line at 320 (no wrap of "Player-favored · 128" beyond the set 830 limit): record the line count per pill; the one known two-line pill is the accepted limit.
+- Start: queue item 235 (tile blurb clipping at 320).
