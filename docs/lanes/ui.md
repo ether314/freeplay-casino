@@ -43629,3 +43629,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   477. Vision: the lobby's tile press at 320 (mouse) changes the transform (the phone press). Check: transform changes during `mouse.down` at 320.
   478. Vision: the lobby's keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
 - Start: queue item 474 (top bar pill alignment).
+
+## Set 913 (queue items 474 to 478)
+
+- Item 474 (balance and session pill tops equal at 600 and 800): withdrawn. The pills are centred on one axis: the balance pill is 40 px tall (top 10, centre 30) and the session pill 30 px (top 15, centre 30). The flex container already centres them (`.pills { align-items: center }`, css/app.css line 124). No change.
+- Item 475 (inner ring under reduced motion, a change): added `inset 0 0 0 2px rgba(8,6,10,0.6)` to the set 911 reduced-motion press rule. Computed: the inset shadow is present during the press. A 390 crop shows it only faintly beside the gold frame, so this cue is weak, like the set 911 outline. Kept; a stronger cue (a press that changes the frame's gradient) is a candidate for a later Vision item.
+- Item 476 (hero title at most two lines at 1920): 2 lines. Passes.
+- Item 477 (phone press at 320 changes the transform): `none` to `matrix(0.985,…,-1)`. Passes.
+- Item 478 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Changelog entry added for the inner edge. Lobby audit at 390: exit 0.
+- Queue (open; next item is a new Vision item, to be written below).

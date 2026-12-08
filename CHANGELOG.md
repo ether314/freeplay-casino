@@ -1,3 +1,7 @@
+## UI lane: a pressed lobby tile also gets a dark inner edge, for visitors who turn off motion
+
+Under reduced motion the pressed game tile now has a thin dark inner edge as well as the gold outline, so the press shows against the gold frame. Motion is unchanged.
+
 ## UI lane: a lobby tile shows a gold outline while it is pressed, for visitors who turn off motion
 
 With reduced motion on, a press on a game tile changed only its shadow, which was easy to miss. The pressed tile now also shows a gold outline. Motion is unchanged.
