@@ -41802,3 +41802,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Recorded limits at 844 by 390 (4 classes, 100 to 113 px over even at 0.75): Echo, Lock Pick, Memory and Reaction (their Start button sits 491 to 503 px). A zoom near 0.6 would be needed, which would make the taps about 29 px; rejected for now. Next: these are candidates for a layout change inside their own files, not a zoom.
 - Recorded limit at 667 by 375: 249 rows, unchanged by these rules (the rules are for the 844 band, and the 667 rows did not become worse).
 - Set 750 next: the four 844 limits (Echo, Lock Pick, Memory, Reaction): read each screen's stage layout and find the vertical space it spends above the Start button (the card or board height). Check: `landscape-check --ids echo,lockpick,memory,reaction --viewports 844x390` shows 0 below, with a fix in that game's own file or a stage-height rule that keeps taps at 44 px or more.
+
+## Set 750 decided (2026-12-08): Echo, Lock Pick, Memory and Reaction (arcade mini-games)
+- Measured at 844 by 390: each is a `mg` screen (head 36 px, HUD 74 px, `mg-stage` 360 px) with the Start button at 445 to 457 px. The screen has no `.game` root, so the game-class zoom of set 748 and 749 cannot target it.
+- Zoom arithmetic: the button bottom is about 83 + 420 × z for the `mg` root, so 0.73 or less is needed to fit. That is a tap target of about 33 px, below the 44 px bar. Rejected.
+- Decision: the fix belongs in `css/minigames.css` (features lane: the stage and HUD heights). The ui lane leaves these four as a recorded limit at 844 by 390, with the measurements above.
+- Cross-lane request: written as a line in `docs/lanes/cross-lane.md` for the features lane (the stage and HUD heights in landscape, e.g. a `max-height: 420px` band that shrinks `.mg-stage`).
+- Set 751 next: the 667 by 375 limit (249 rows across the whole lobby). Measure the most common stacks (game screen header, stage, action row) at 667 by 375 and find the largest single cause before deciding a rule.
