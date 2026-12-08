@@ -138,8 +138,8 @@ server.listen(0, '127.0.0.1', async () => {
     await p2.waitForTimeout(400);
     const b2 = await balance(p2);
     check(/Tap to open/.test(await p2.locator('.pr-swipe').innerText()), 'reduced motion: the pack says "Tap to open", no swipe');
-    await p2.locator('.pr-pack').click();
-    await p2.waitForSelector('.pr-card');
+    await p2.keyboard.press('Space'); // Space rips the pack, as the hint says
+    await p2.waitForSelector('.pr-card', { timeout: 5000 });
     await p2.getByRole('button', { name: 'Reveal all' }).click();
     await p2.waitForFunction(() => document.querySelectorAll('.pr-pip.on').length === 5, null, { timeout: 8000 });
     await p2.waitForTimeout(200);
