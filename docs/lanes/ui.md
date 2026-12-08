@@ -43087,3 +43087,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   307. Lobby `main` landmark exists once. Check: `main` count is 1.
   308. Lobby skip link is the first focus stop after load at 390 (the designed first tab). Check: first Tab from the document lands on `.skip-link`.
 - Start: queue item 304 (one-column hero at 560 and 390).
+
+## Set 875 (queue items 304 to 308)
+
+- Item 304 (hero one column at 560 and 390): 1 track at both. Passes.
+- Item 305 (hero two columns at 768 and 900): 2 tracks at both. Passes.
+- Item 306 (h1 text and height at 390): "Welcome to the House", 63 px. Passes.
+- Item 307 (one `main` landmark): 1. Passes.
+- Item 308 (first Tab from the document at 390): `.skip-link`. Passes.
+- Queue (five new; item 309 is the first):
+  309. Hero card's 3D canvas does not cover the h1 text at 390 (the set 853 family): the canvas box does not intersect the h1 box. Check: no intersection between `.hero-3d canvas` and `h1` at 390 and 320.
+  310. The claim panel's title (`.claim-title`) is an element with text at 390 (not empty). Check: `.claim-title` text length above 0.
+  311. The lobby's skip link target `main` gets focus when activated at 390 (the skip path). Check: activating `.skip-link` focuses inside `main`.
+  312. Lobby filter tablist has `aria-label` "Game categories" (the tablist role names itself). Check: attribute present.
+  313. Lobby tile hover at 1280 changes only transform and shadow (no colour change that hides text). Check: computed `color` of `.tile-title` is unchanged on hover.
+- Start: queue item 309 (canvas and h1 overlap at 390 and 320).
