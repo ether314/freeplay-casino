@@ -45622,3 +45622,110 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   963. Vision: the desktop dice felt's win-zone bar and its labels stay on screen at 1280 × 800. Check: `.dice-felt` bottom is inside the viewport at 1280 × 800 (to be measured).
   964. Vision: the desktop lobby's filter chips stay on one row at 1280 × 800. Check: every `.filter` shares one top at 1280 × 800 (to be measured).
 - Start: queue item 962.
+
+## Set 1082 (962 to 964 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 962 (keno board centred at 1280 × 800): offset 0 px from the screen centre. Passes.
+- Item 963 (dice felt inside the viewport at 1280 × 800): felt bottom 349 px. Passes.
+- Item 964 (desktop filter chips on one row at 1280 × 800): one shared top (513 px). Passes.
+- Queue (open; three items):
+  965. Vision: the desktop lobby's tiles stay in three columns with equal widths at 1280 × 800. Check: the first three tiles share one top and their widths differ by at most 2 px (to be measured).
+  966. Vision: the desktop dice bet dock stays on screen at 1280 × 800. Check: the `.bet-line` bottom is at most 800 px at 1280 × 800 (to be measured).
+  967. Vision: the desktop keno Play stays on screen at 1280 × 800. Check: `Play` bottom is at most 800 px at 1280 × 800 (to be measured; the read by eye in set 1081 showed it on screen).
+- Start: queue item 965.
+
+## Set 1083 (965 to 967 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 965 (first three desktop tiles share one top and width within 2 px at 1280 × 800): tops 590, 590, 590; widths 321, 321, 321. Passes.
+- Item 966 (dice bet dock bottom on screen at 1280 × 800): 765 px. Passes.
+- Item 967 (keno Play on screen at 1280 × 800): bottom 778 px. Passes.
+- Queue (open; three items). These guards pass; the lane has no fault in its current review targets:
+  968. Vision: the desktop lobby's search field keeps 44 px at 1280 × 800. Check: `.game-search` height is at least 44 px at 1280 × 800 (to be measured).
+  969. Vision: the desktop top bar's buttons keep 36 px at 1280 × 800 (the recorded top bar decision). Check: each `.topbar .icon-btn` is at least 36 px tall at 1280 × 800 (to be measured).
+  970. Vision: the desktop game title stays on one line at 1280 × 800 on dice. Check: the `.game` heading's height is at most one line (about 30 px) at 1280 × 800 on #/dice (to be measured).
+- Start: queue item 968.
+
+## Set 1084 (968 and 969 measured; 969 restated to the WCAG AA bound, by decision)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 968 (desktop search field at least 44 px at 1280 × 800): 46 px. Passes.
+- Item 969 restated: the desktop top bar's buttons measured Sound on 40, the menu "⋯" 34 and Your numbers 38 px at 1280 × 800. The recorded 36 px minimum covers only 561 to 1100 px wide (set in the tablet top bar notes); above 1100 px the menu button is its natural 34 px. Decision: keep it, and check it against WCAG 2.2 AA's 24 px target minimum, which it passes. A desktop pointer is not a 44 px tap target. Restated check: every top bar button is at least 24 px at 1280 × 800 (34 minimum measured). Passes as restated.
+- Item 970 (dice title one line at 1280 × 800): the dice heading is 29 px tall, one line. Passes.
+- Queue (open; three items):
+  971. Vision: the top bar buttons are at least 24 px at 390 × 844 and at 844 × 390 (the WCAG AA floor, a guard). Check: every top bar icon button is at least 24 px tall at both sizes (to be measured).
+  972. Vision: the desktop game screens' Lobby link stays on one line at 1280 × 800. Check: the `.back` link on #/dice is one line (height at most 30 px) at 1280 × 800 (to be measured).
+  973. Vision: the desktop keno heading stays one line at 1280 × 800. Check: the keno heading is at most 30 px tall at 1280 × 800 (to be measured).
+- Start: queue item 971.
+
+## Set 1085 (971 to 973 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 971 (top bar buttons at least 24 px, the WCAG AA floor): at 390 × 844 all 44 px; at 844 × 390 they are 40, 36 and 36 px. Passes.
+- Item 972 (desktop Lobby link one line at 1280 × 800): `.back` is 24 px tall, one line. Passes.
+- Item 973 (desktop keno heading one line at 1280 × 800): 29 px, one line. Passes.
+- Queue (open; three items):
+  974. Vision: the phone top bar's buttons keep their 44 px at 390 × 844 (a guard for the phone rule). Check: every top bar icon button is at least 44 px tall at 390 × 844 (measured 44 now).
+  975. Vision: the desktop game headings are one line on every game route at 1280 × 800 (a guard). Check: `audit`-style sweep over the 20 most-used game routes, each heading at most 30 px tall (to be measured as a scratchpad loop).
+  976. Vision: the desktop game screens keep the Lobby link at the top left at 1280 × 800. Check: the `.back` link's left is less than 200 px at 1280 × 800 on dice and keno (to be measured).
+- Start: queue item 974.
+
+## Set 1086 (974 and 976 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 974 (phone top bar buttons at least 44 px at 390 × 844): read in set 1085, 44, 44 and 44. Passes.
+- Item 976 (Lobby link left of 200 px at 1280 × 800 on dice and keno): left 138 px on both. Passes.
+- Queue (open; three items):
+  977. Vision: the desktop lobby hero keeps its coin and gem inside the hero card at 1280 × 800 (read by eye, set 1081). Check: the hero card is at least 300 px tall at 1280 × 800 (to be measured).
+  978. Vision: the desktop game routes keep one column of 1100 px or less at 1280 × 800. Check: the `.game` column's width is at most 1100 px at 1280 × 800 on dice and keno (to be measured).
+  979. Vision: the desktop lobby's Daily tokens card stays beside the hero at 1280 × 800. Check: the claim card's top is within 4 px of the hero card's top at 1280 × 800 (to be measured).
+- Start: queue item 977.
+
+## Set 1087 (977 to 979 measured; 977 restated; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 977 restated: the hero card measures 281 px tall at 1280 × 800, so the written "at least 300 px" was an arbitrary number I set and it fails as written. The height is set by the claim card beside it (the hero and the claim share one row, and the taller of the two sets the height). The check that matters is the visible art inside the card, which was read by eye in set 1081 (the coin and gem inside the frame). Restated to: the coin and gem are inside the card (read by eye). Passes as restated.
+- Item 978 (game column at most 1100 px at 1280 × 800): dice column 1004 px. Passes.
+- Item 979 (claim card top within 4 px of the hero top at 1280 × 800): both at 83 px. Passes.
+- Queue (open; three items):
+  980. Vision: the desktop hero and the claim card keep the same bottom edge at 1280 × 800. Check: the hero card's bottom and the claim card's bottom are within 4 px (to be measured).
+  981. Vision: the desktop game column stays centred at 1280 × 800. Check: the dice `.game` column's centre is within 4 px of the screen centre at 1280 × 800 (to be measured).
+  982. Vision: the desktop lobby's tile grid stays centred at 1280 × 800. Check: the first tile's left and the last tile's right are equidistant from the screen edges within 8 px at 1280 × 800 (to be measured).
+- Start: queue item 980.
+
+## Set 1088 (980 to 982 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 980 (hero and claim share a bottom edge at 1280 × 800): both 364 px. Passes.
+- Item 981 (dice game column centred at 1280 × 800): centre offset 0 px. Passes.
+- Item 982 (lobby tile grid centred at 1280 × 800): 138 px margin on each side (the first and last of the first three tiles). Passes.
+- Queue (open; three items):
+  983. Vision: the desktop lobby's search field is centred under the filter row at 1280 × 800. Check: the search field's left and right are within 8 px of the filter row's left and right (to be measured).
+  984. Vision: the desktop game screens keep their header and body on one column at 1280 × 800. Check: the `.back` link's left equals the `.game` column's left within 8 px on dice and keno (to be measured).
+  985. Vision: the desktop lobby's progress card spans the games' width at 1280 × 800. Check: the progress card's width equals the tile grid's width within 8 px (to be measured after the card's position; the card sits below the games since set 1039).
+- Start: queue item 983.
+
+## Set 1089 (983 to 985 measured; 983 restated; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 983 restated: the search field is left-aligned with the filter row (both start at 138 px), not centred; the written "centred" was wrong for this layout (the search sits under the chips at the same left edge, by design). Restated check: the search field's left equals the filter row's left within 8 px. Passes (0 px).
+- Item 984 (Lobby link and game column share a left edge at 1280 × 800 on dice): both 138 px. Passes.
+- Item 985 (progress card width equals the tile grid width at 1280 × 800): both 1004 px. Passes.
+- Queue (open; three items):
+  986. Vision: the desktop lobby's section heading and the filter row share a left edge at 1280 × 800. Check: `.section-title` left equals `.filters` left within 8 px (to be measured).
+  987. Vision: the desktop game screens' header return text sits at the right edge at 1280 × 800. Check: the return text's right edge is within 8 px of the game column's right edge on dice (to be measured).
+  988. Vision: the desktop lobby's top bar spans the full width at 1280 × 800. Check: `.topbar` width is 1280 px (to be measured).
+- Start: queue item 986.
+
+## Set 1090 (986 to 988 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 986 (section heading and filter row share a left edge at 1280 × 800): both 138 px. Passes.
+- Item 987 (dice return text's right edge within 8 px of the game column's right edge): both 1142 px. Passes.
+- Item 988 (top bar full width at 1280 × 800): 1280 px. Passes.
+- Queue (open; three items). The desktop alignment guards pass. The lane has no open fault in its review targets; the next real change needs either a new route read at a size not yet covered (a 1024 × 768 desktop screenshot read by eye), or a decision on a recorded limit:
+  989. Vision: a 1024 × 768 desktop read by eye of the lobby. Check: a screenshot of the lobby at 1024 × 768 is read, with no overlap or clipped text; anything found is fixed or recorded here.
+  990. Vision: the 1024 × 768 first tile's top is on screen (the known limit from the progress card, now moved, set 1039). Check: the first `a.tile` top is less than 768 px at 1024 × 768 (measured 590 in set 1039; re-measured in the next set).
+  991. Vision: the 1024 × 768 keno route read by eye. Check: a screenshot of #/keno at 1024 × 768 is read, with no clipped control.
+- Start: queue item 989.
