@@ -40761,3 +40761,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision xxxxxxxx (new): at 390 by 844 with a 100 percent root, after tapping the sound button the `aria-pressed` value flips (check: the value before and after differ).
   3. Vision yyyyyyyy (new): at 390 by 844 with a 100 percent root, the "Your numbers" button opens a dialog whose heading is inside the viewport (check: the dialog's heading top is at least 0 and its bottom at most 844).
 - Next: item 1 of set 669 (eyebrow text at 1280).
+
+
+## Six-hundred-and-sixty-ninth set (2026-12-08): closes set 669; queues set 670 (the lobby's hero eyebrow at 390, the Your numbers dialog's heading at 1280, the lobby filter count's labels at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 669 results (no css or js change this set): item 1 PASS: the hero eyebrow reads "MEMBERS’ SALON", 26 px tall, at 1280 by 800 with a 100 percent root (Vision wwwwwwww). Item 2 PASS: tapping the sound button flips `aria-pressed` from "true" to "false" at 390 by 844 with a 100 percent root, then back (Vision xxxxxxxx). Item 3 PASS: the "Your numbers" dialog's heading is inside the viewport, y 70 to 99 at 390 by 844 with a 100 percent root (Vision yyyyyyyy). Probe: the scratchpad file set669.cjs.
+- Queue for set 670, three items, each measured with the result recorded (start item 1 next):
+  1. Vision zzzzzzzz (new): at 390 by 844 with a 100 percent root, the five filter pills' labels include their counts ("· N") (check: every `.filter` text matches `· \d+`).
+  2. Vision aaaaaaaaa (new): at 1280 by 800 with a 100 percent root, the "Your numbers" dialog closes with Escape and returns focus to the "Your numbers" button (check: `document.activeElement` is the button after Escape).
+  3. Vision bbbbbbbbb (new): at 320 by 568 with a 120 percent root, the lobby's hero `h1` text is not clipped (check: scrollWidth at most clientWidth plus 1, or the element is not `overflow: hidden`).
+- Next: item 1 of set 670 (filter labels carry counts at 390).
