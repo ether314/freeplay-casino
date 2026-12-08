@@ -9,6 +9,7 @@ Usage (from the repo root):
     VIEW    the view, e.g. 360x800@4, or a comma list (390x844@4,430x932@4): each candidate is measured at each view
     --size  the copy's pixel size if it is not the master's (default: the master's)
     --report FILE  also write the table to FILE
+    --max-extra-bytes N  the byte budget of the verdict (default 2048; queue 619 item 3)
     --quality N  test only one lossy candidate at quality N (queue 617 item 3), instead of lossless, q98 and q95
     --sharpen R,P  apply an unsharp mask (radius R, percent P) after the resample, before each encode (queue 616 item 2)
     --pooled  cut the candidates from the pooled truth of the master (stage-gem.png), as machine-draws measures that copy
@@ -115,6 +116,23 @@ def main():
         verdict = "not drawn at this view" if low is None else ("PASS" if low >= TARGET else "UNDER THE BAR")
         read = "-" if low is None else f"{low:.1f} dB"
         lines.append(f"  {label:9} {v:>10}  {nbytes:>8,} bytes  {read:>10}  {verdict}")
+    # queue 619 item 1 and 3: one ADOPT or NO per candidate, from both rules (queue 596): 42 dB or better at every view that draws
+    # it, and no more than --max-extra-bytes (default 2048) bigger than the file it replaces
+    extra = int(args[args.index("--max-extra-bytes") + 1]) if "--max-extra-bytes" in args else 2048
+    current = os.path.getsize(os.path.join(backup, name))
+    lines.append(f"rules: adopt only at 42 dB or better at every view, and at most {extra:,} bytes more than the current {current:,} bytes")
+    for label in dict.fromkeys(r[0] for r in rows):
+        mine = [r for r in rows if r[0] == label]
+        reasons = []
+        if any(r[3] is None for r in mine):
+            reasons.append("not drawn at a view")
+        low_db = [r for r in mine if r[3] is not None and r[3] < 42]
+        if low_db:
+            reasons.append(f"{min(r[3] for r in low_db):.1f} dB is under 42 at {', '.join(r[1] for r in low_db)}")
+        grow = mine[0][2] - current
+        if grow > extra:
+            reasons.append(f"{grow:,} bytes more than the current file")
+        lines.append(f"  {label:9} verdict: " + ("ADOPT" if not reasons else "NO (" + "; ".join(reasons) + ")"))
     print("\n".join(lines))
     # queue 600 item 2: --report FILE keeps the same rows in a file, so a candidate run stays with the lane's notes
     if "--report" in args:
