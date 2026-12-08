@@ -12118,7 +12118,47 @@ Queue 656 (2026-12-08; written when queue 655 closed):
 2. Vision: the next THIN name in the summary (the first entry of the THIN line, logo-gem-rush-boost-484.webp) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
 3. Vision: the THIN count is re-read after queue 656 and recorded. Check: the count line in these notes.
 
-Start: queue 656 item 2 (item 1 is a sweep that can run in the background).
+Done (2026-12-08, queue 656):
+1. Not done: the crest's 2.75 to 2.8 band sweep (queue 656 item 1) is carried to queue 657 item 3 (it is lower value than the THIN work; the 3.5 readings stand).
+2. Done. logo-gem-rush-boost-484.webp (band: 601 to 760 px wide, 500 px tall or less, 1.795 to 1.995 dppx, css/scene.css 388): second and third readings at 700x480@1.9 = 48.2 dB (402 px box) and 650x460@1.85 = 50.0 dB (364 px box). Report q656-logo484.txt, listed, dated. The first reading (46.2 dB at 736x414@1.9) stands; the row has left THIN; the copy is unchanged; the gate exits 0; 180 copies from 27 reports.
+3. Done. The THIN count went from 21 to 22, not down: machine-draws reports every copy it draws on the views it is given, so the new report added rows (for example crown-224 entered THIN with one reading) while logo-gem-rush-boost-484 left. Recorded: the count is a table fact, not a per-copy trend; compare rows, not totals.
+
+Queue 657 (2026-12-08; written when queue 656 closed):
+1. Vision: the THIN line's new entrant (crown-224.webp, second in the line now) gets its second in-band reading, with its css band named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN line is compared row by row against the last table (not by count) and the net change written here. Check: the list of names that entered and left, in these notes.
+3. Vision: the crest's 2.75 to 2.8 band (453 to 460 px container) sweep, 430 to 470 px at 2.8 dppx, carried from queue 656 item 1. Check: a table of widths and containers in these notes.
+
+Done (2026-12-08, queue 657):
+1. Parked (kind 1, two attempts). crown-224.webp (193 px box; js/lobby.js line 56 is its <picture> source list: the 1.2 to 1.6 dppx source needs 360 px or more wide and 501 px or more tall; its one reading is at 650x460@1.85, a height the named source does not match, so another source draws it). Attempts: 1280x800@1.4 on lobby and slotsboost: not drawn. Next session: find which source list entry names crown-224 for 460 px tall windows (grep the js/lobby.js line for the crown srcset entries), then measure at that window.
+2. Done. The THIN lists compared row by row against 9a4a58b3c: entered crown-224.webp and diamond-222.webp (both new rows from the queue 656 report's views); left logo-gem-rush-boost-484.webp. Net count 21 to 22.
+3. Carried to queue 658 item 3 (the crest 2.75 to 2.8 band sweep).
+
+Queue 658 (2026-12-08; written when queue 657 closed):
+1. Vision: diamond-222.webp (the new THIN row, drawn at 650x460@1.85 with one reading) gets its second in-band reading, with the js/lobby.js or css band named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: crown-224.webp's source is identified (queue 657 item 1 next step) and measured at that window. Check: a reading, or the attempt recorded.
+3. Vision: the crest's 2.75 to 2.8 band sweep (430 to 470 px at 2.8 dppx, lobby scrolled), carried from queue 656 item 1. Check: a table of widths and containers in these notes.
+
+Done (2026-12-08, queue 658):
+1. Parked (kind 1, two attempts): diamond-222.webp (193 px box; 'none in css/', so js/ draws it through a computed name). Its one reading is at 650x460@1.85 (slotsboost). Attempts: 1024x768@1.5 and 700x500@1.85 (not drawn); 660x460@1.85 and 640x440@1.85 (not drawn). Next session: find the js/ path that names diamond-222 (grep 'diamond-' in js/games/slotboost or the centre diamond's CENTRE_SIZES) and measure at its window.
+2. Carried to queue 659 item 1 (crown-224 source, from queue 657 item 1 next step; not started this queue).
+3. Done (probe, not a reading). The crest's 2.75 to 2.8 band: the lobby's Boost container (.art-machine.art-boost) is not present at 430, 440, 450, 460 or 470 px at 2.8 dppx (lobby scrolled). The crest readings at 3.5 dppx (queue 655: 440x900 and 460x900) came from machine-draws, which places the crest itself; the probe and machine-draws disagree on those windows, so the probe is not the crest's source of truth. Finding recorded; the 2.75 to 2.8 band stays unreached.
+
+Queue 659 (2026-12-08; written when queue 658 closed):
+1. Vision: crown-224.webp's source list (queue 657 item 1): the js/lobby.js line 56 entries that name crown-224 for a 460 px tall window, and a measurement at that window. Check: a reading or a recorded attempt.
+2. Vision: the probe and machine-draws disagreement on Boost containers (queue 658 item 3) is written as a one-paragraph finding in docs/lanes/art.md (what each measures, which to trust for crest). Check: the paragraph exists.
+3. Vision: the THIN count is re-read after queue 659 and recorded, with the row-by-row diff. Check: the diff in these notes.
+
+Done (2026-12-08, queue 659):
+1. Parked (kind 1, more than two attempts): crown-224.webp is drawn through the browser's srcset choice for the crown img (js/lobby.js sharpImg: the candidates 174, 180, 192, 224 and so on), so its copy depends on the crown's displayed box, which the windows we measured do not reproduce. Attempts: 1280x800@1.4 on lobby and slotsboost (not drawn); 700x500@1.85 and 720x520@1.85 on lobby and slotsboost (not drawn). The one reading stands: 44.6 dB at 650x460@1.85 (193 px box). Next session: measure the crown img's displayed box at 650x460@1.85 (the probe in queue 652 style), then find the window where that box repeats.
+2. Carried to queue 660 item 2 (the paragraph on the probe and machine-draws disagreement).
+3. Carried to queue 660 item 3.
+
+Queue 660 (2026-12-08; written when queue 659 closed):
+1. Vision: the displayed box of the crown img at 650x460@1.85 (queue 659 item 1's next step), measured with a probe in the scratchpad, recorded here. Check: the box in device px, and the window that gives the same box.
+2. Vision: a one-paragraph finding in docs/lanes/art.md: the Boost container probe (queue 652) and machine-draws disagree on the 3.5 dppx crest windows (queue 655 and 658); which one to trust for the crest, and why. Check: the paragraph exists.
+3. Vision: the THIN count is re-read after queue 660 and recorded, with the row-by-row diff against 7fa2f7860. Check: the diff in these notes.
+
+Start: queue 660 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 

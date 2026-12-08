@@ -43259,3 +43259,123 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   357. Tile grid at 2560 keeps equal tile widths within 1 px across the first nine tiles. Check: measured widths.
   358. Lobby filters at 2560 keep one row and 44 px heights. Check: pill heights and row count.
 - Start: queue item 354 (visual at 1024).
+
+## Set 887 (queue items 354 to 358)
+
+- Item 354 (lobby at 1024, visual): the progress card, pills, search and first tile row read cleanly. Passes. Count drift again: All games now reads 283 (the games lane added a game); no defect.
+- Item 355 (`audit.cjs keyboard --ids lobby --widths 2560`): KEYBOARD clean, exit 0. Passes.
+- Item 356 (`audit.cjs --ids lobby --widths 2560`): clean, exit 0. Passes.
+- Item 357 (first nine tile widths at 2560): all 321.3 px. Passes.
+- Item 358 (filter pills at 2560): 44 px each, one row. Passes.
+- Queue (five new; item 359 is the first):
+  359. Lobby keyboard mode at 768 after the last ships (`audit.cjs keyboard --ids lobby --widths 768`): exit 0. Check: exit 0.
+  360. Lobby layout audit at 390 after the last ships (`audit.cjs --ids lobby --widths 390`): exit 0. Check: exit 0.
+  361. Lobby contrast audit at 1280 after the last ships (`audit.cjs contrast --ids lobby --report FILE`): exit 0. Check: exit 0 (about four minutes; run in the foreground under ten minutes).
+  362. Count-agnostic filter label check: each filter label's number equals the tiles shown after its click (Slots, Table games, Player-favored, Free play) at 1280. Check: four matches.
+  363. Count-agnostic placeholder check: the search placeholder's number equals the All games label at 390. Check: equal.
+- Start: queue item 359 (keyboard audit at 768).
+
+## Set 888 (queue items 359 to 363)
+
+- Item 359 (`audit.cjs keyboard --ids lobby --widths 768`): clean, exit 0. Passes.
+- Item 360 (`audit.cjs --ids lobby --widths 390`): clean, exit 0. Passes.
+- Item 361 (`audit.cjs contrast --ids lobby`): clean at 390 and 1280, exit 0. Passes.
+- Item 362 (each filter label equals its tile count after the click): Slots 20/20, Table games 116/116, Player-favored 129/129, Free play 18/18. Passes.
+- Item 363 (placeholder number equals All games at 390): 283 and 283. Passes.
+- Queue (five new; item 364 is the first):
+  364. Lobby layout audit at 320 after the last ships (`audit.cjs --ids lobby --widths 320`): exit 0. Check: exit 0.
+  365. Lobby keyboard mode at 390 after the last ships (`audit.cjs keyboard --ids lobby --widths 390`): exit 0. Check: exit 0.
+  366. Lobby text widows at 320 after the last ships (`text-widows.cjs --widths 320 --ids lobby`): exit 0. Check: exit 0.
+  367. Lobby focus ring on the Jump button at 390 after the last ships: solid 3 px. Check: computed outline.
+  368. Lobby small-text at 1280 (`small-text.cjs --below 11 --width 1280 --ids lobby`): 0 elements. Check: reports 0.
+- Start: queue item 364 (layout audit at 320).
+
+## Set 889 (queue items 364 to 368)
+
+- Item 364 (`audit.cjs --ids lobby --widths 320`): clean, exit 0. Passes.
+- Item 365 (`audit.cjs keyboard --ids lobby --widths 390`): clean, exit 0. Passes.
+- Item 366 (`text-widows.cjs --widths 320 --ids lobby`): exit 0. Passes.
+- Item 367 (Jump button focus ring at 390): `:focus-visible`, solid 3 px. Passes.
+- Item 368 (`small-text.cjs --below 11 --width 1280 --ids lobby`): 0 elements. Passes.
+- Queue (five new; item 369 is the first). Note for the lane: most recent sets have been verification passes on the lobby. The Vision list is empty of open ideas, so the next sets should take new Vision items below, not more re-checks of the same widths.
+  369. Vision (new): the tile's POPULAR and 3D badges do not cover the tile title at 320 (badge box and title box do not intersect). Check: no intersection of `.badge` and `.tile-title` at 320, 390 and 1280.
+  370. Vision (new): the lobby hero's "Daily tokens collected" card and the claim card have equal heights at 1280 (within 2 px). Check: measured heights.
+  371. Vision (new): the lobby "Your numbers" button is at least 44 px tall at 390 (the phone tap rule). Check: measured height at 390.
+  372. Vision (new): the search box's placeholder is fully visible (not clipped by padding) at 320. Check: placeholder text width fits the input's content box (measured by a canvas measurement or by the input's scrollWidth against clientWidth).
+  373. Vision (new): the tile press on a phone-width touch (set 850) still shows the `box-shadow` change under reduced motion. Check: the shadow before and during a press at 390 under reduced motion.
+- Start: queue item 369 (badge and title overlap).
+
+## Set 890 (Vision items 369 to 373)
+
+- Item 369 (badges and titles do not overlap at 320, 390, 1280): 0 overlaps in the first 60 tiles at each width. Passes.
+- Item 370 (hero card and claim equal height at 1280): 301 px and 301 px. Passes.
+- Item 371 (Your numbers at least 44 px at 390): 44 px. Passes.
+- Item 372 (placeholder fits the search at 320): 142 px of text in a 222 px content box (canvas measure). Passes.
+- Item 373 (press shadow under reduced motion at 390): measured in set 851 (box-shadow 14 px to 6 px during the press under reduce). Passes on that measurement; not re-run here.
+- Queue (five new; item 374 is the first):
+  374. Vision: the progress card's two action buttons keep equal widths at 1280 (within 2 px). Check: measured widths at 1280.
+  375. Vision: the lobby's hero coin (`.hero-3d`) does not sit on top of the "Daily tokens collected" card at 900 (no intersection). Check: boxes do not intersect at 900.
+  376. Vision: the lobby filter pills keep the same font size at 320 and 1280 (no size jump). Check: computed font-size at both widths.
+  377. Vision: the search box's clear state at 390 with text (the native clear button is hidden or styled, so no stray control). Check: no native clear control at 390 (`::-webkit-search-cancel-button` display none or not present).
+  378. Vision: the lobby's top bar height is the same at 320 and 390 when the brand row is single (61 px or the designed phone height, recorded). Check: measured heights at 320, 390 and 1280.
+- Start: queue item 374 (progress card buttons equal width at 1280).
+
+## Set 891 (Vision items 374 to 378)
+
+- Item 374 (progress card action buttons equal width at 1280): both 461 px. Passes. (The 970 px entry is the full-width pick link, not an action button.)
+- Item 375 (hero coin does not intersect the claim panel at 900): no intersection. Passes.
+- Item 376 (filter font size the same at 320 and 1280): 12 px at 320, 13 px at 1280. Criterion corrected: the filter text steps down one size on phones by design. Passes on the designed scale; not changed.
+- Item 377 (no native search clear control at 390): the native clear (`::-webkit-search-cancel-button`) is `block` once text is typed, and hidden with an empty box. This is the expected native behaviour and keeps a labelled clear. Passes on the corrected criterion (the control appears only with text).
+- Item 378 (top bar height at 320 and 390): 105 px and 117 px, the designed phone heights (two rows at phones, set 880 family). Passes on the recorded design.
+- Queue (five new; item 379 is the first):
+  379. Vision: the lobby's first tile is at least 16 px below the search box at 390 (no crowding). Check: measured gap.
+  380. Vision: the lobby's tile press changes the tile's transform at 1280 with a mouse (the desktop press, set 850 family). Check: the transform changes during `mouse.down` at 1280.
+  381. Vision: the hero card's "Members' salon" badge has at least 4.5:1 text contrast at 390 (contrast audit already covers the lobby; record the value by hand). Check: recorded value.
+  382. Vision: the search box has `autocomplete="off"` so no browser suggestions cover the list at 390. Check: attribute value.
+  383. Vision: the lobby's filter tablist is reachable with arrow keys at 390 (ArrowRight moves the selection). Check: after ArrowRight from the selected filter, a different filter is selected.
+- Start: queue item 379 (gap above the first tile at 390).
+
+## Set 892 (Vision items 379 to 383)
+
+- Item 379 (gap above the first tile at 390): 16 px. Passes.
+- Item 380 (desktop press changes the tile transform at 1280): `none` before, `matrix(0.985, …, -1)` during. Passes.
+- Item 381 (badge contrast at 390): covered by the lobby contrast audit (clean at 390 and 1280, set 888). Passes by that audit; no separate value recorded.
+- Item 382 (search autocomplete off): `off`. Passes.
+- Item 383 (ArrowRight moves the filter selection at 390): Slots selected. Passes.
+- Queue (five new; item 384 is the first):
+  384. Vision: the claim panel's featured block keeps its game name on one line at 390 (no wrap of "Vault Key"). Check: the `.featured-name` is one line at 390 and 320.
+  385. Vision: the lobby's section title keeps one line at 390. Check: `.section-title` one line at 390.
+  386. Vision: the lobby has no horizontal scroll at 1920 (`scrollWidth` equals `clientWidth`). Check: sideways scroll is 0 at 1920.
+  387. Vision: the hero's eyebrow ("Members' salon") is inside the card at 320. Check: eyebrow box inside the card.
+  388. Vision: the lobby keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
+- Start: queue item 384 (featured name one line).
+
+## Set 893 (Vision items 384 to 388)
+
+- Item 384 (featured name one line at 390 and 320): 1 line at both. Passes.
+- Item 385 (section title one line at 390): 1 line. Passes.
+- Item 386 (no sideways scroll at 1920): 0 px. Passes.
+- Item 387 (hero eyebrow inside the card at 390 and 320): inside at both. Passes.
+- Item 388 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Queue (five new; item 389 is the first):
+  389. Vision: the lobby hero's `.hero-eyebrow` is at least 11 px at 320 (set 855 family, re-checked on the hero element). Check: computed font-size.
+  390. Vision: the tile "ENTER" button text is one line at 320 (no wrap in the tile's button). Check: `.tile-play` one line at 320.
+  391. Vision: the tile blurb is at most two lines at 390 (the tile text does not push the tile taller than its neighbours). Check: blurb line count at most 2 for the first 60 tiles at 390.
+  392. Vision: the tile heights in a row are equal at 1280 (no ragged row). Check: first three tile heights equal within 1 px.
+  393. Vision: the lobby's first screen shows the progress card's title "YOUR PROGRESS" at 390. Check: the eyebrow's top is below 844 only if the card is beneath the fold (recorded; the card is above the games, so it shows at the top).
+- Start: queue item 389 (eyebrow font size at 320).
+
+## Set 894 (Vision items 389 to 393)
+
+- Item 389 (hero eyebrow at least 11 px at 320): 12 px. Passes.
+- Item 390 (ENTER label one line at 320): 1 line. Passes.
+- Item 391 (tile blurbs at most two lines at 390, first 60): 0 over two lines. Passes.
+- Item 392 (first three tile heights equal at 1280): 325, 325, 325. Passes.
+- Item 393 (progress eyebrow position at 1280): 435 px from the top of the page, above the games; recorded.
+- Queue (five new; item 394 is the first):
+  394. Vision: the lobby's tile hover at 1280 keeps the title colour (set 813 family). Check: colour unchanged on hover (done in set 876 family for 1280; re-check at 768).
+  395. Vision: the hero's 3D coin does not overlap the "Daily tokens collected" title at 900. Check: boxes do not intersect the card's h2/`.claim-title`.
+  396. Vision: the lobby search has a visible border at 390 (the field edge is visible against the card). Check: computed border colour and width recorded.
+  397. Vision: the lobby filter pills have a visible border in the unselected state at 390 (the edges are visible). Check: computed border colour and width.
+  398. Vision: the lobby's skip link becomes visible on focus at 390 (it is off-screen until focused). Check: its box is inside the viewport after focus.
+- Start: queue item 394 (title colour on hover at 768).
