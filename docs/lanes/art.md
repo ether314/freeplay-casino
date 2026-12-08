@@ -11437,4 +11437,13 @@ Queue 593 (2026-12-08; open; written when queue 592 closed): the art lane's own 
 2. Vision: a desktop 1x check for the copies changed in queues 586 to 591 (`VIEWS=1280x800@1,1440x900@1,1920x1080@1`, game screens). Check: MIN_DB at or above 41 for those copies, or each one under it listed with its reason.
 3. Vision: confirm the 390 by 844 at 2x (the common phone) for the same copies (`VIEWS=390x844@2`). Check: MIN_DB at or above 41, or each one under it listed with its reason.
 
-Start: queue 593 item 2.
+2 RESULT (2026-12-08, DONE, PASS): desktop 1x (`VIEWS=1280x800@1,1440x900@1,1920x1080@1 ROUTES=slots,slotsboost,gem3d`): MIN_DB 41.1 over 78 readings. No reading under 41 dB.
+3 RESULT (2026-12-08, DONE, PASS): phone 2x (`VIEWS=390x844@2 ROUTES=slots,slotsboost,gem3d,lobby`): MIN_DB 41.4 over 37 readings. No reading under 41 dB.
+1 RESULT (2026-12-08, DONE, PASS): `tools/assets/copies-list.py docs/lanes/art-copies.md <4 reports>` writes the table of copies, the lowest reading of each, its view and its count of readings (85 copies from the phones4x, lobby phones4x, desktop 1x and phone 2x reports; none under 41 dB). The table is generated, not typed.
+
+Queue 594 (2026-12-08; open; written when queue 593 closed):
+1. A full devices sweep for the lobby with a REPORT file, so `art-copies.md` covers the desktop and tablet sizes too: `REPORT=<file> VIEWS=devices ROUTES=lobby node tools/playtest/machine-draws.cjs`, in the background with `.git/lane-waiting` (about 12 minutes). Check: MIN_DB in the report at or above 41, or each reading under 41 listed here with its reason; then regenerate `docs/lanes/art-copies.md` with the report added.
+2. Vision: `copies-list.py` marks the copies that are read at more than one view, so a copy's weakest box is easy to find. Check: a copy read at two views shows both in the table.
+3. Vision: a sentence in `docs/lanes/art.md` on what `copies-list.py` is for (the record of every copy's reading, so a lossy re-encode is judged against it). Check: the note exists and names the script.
+
+Start: queue 594 item 1.
