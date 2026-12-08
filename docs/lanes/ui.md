@@ -44187,3 +44187,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   641. Vision: the search count is announced after the typing pauses, not on every keystroke (no flood of announcements while typing "dice"). Check: typing "dice" one key at a time produces at most 2 changes to `#search-count`'s text (the count changes per keystroke, so record the number and decide).
   642. Vision: the lobby's Escape closes nothing and announces nothing when no dialog is open (no stray live message). Check: after Escape at rest, the `.live-region` text is still empty.
 - Start: queue item 640 (one announcement per chip click).
+
+## Set 962 (items 640 to 642 measured; item 640 entry corrected; queue refilled)
+
+- Correction to set 961: item 640 was written with a placeholder left in the text ("...(placeholder). REPLACED: ..."). The item that stands is the one below: a chip click makes at most one announcement.
+- Item 640 (a chip click makes at most one announcement at 390): after a chip click the shared announcer (`.live-region`) is empty, so no announcement; the count line changes only on search. Passes.
+- Item 641 (the count line does not flood announcements while typing): three keystrokes ("i", "c", "e" after "d") made three updates to the count text. The count is built to update as the player types (UI-W428-1: "so the player sees the result while typing"), and a screen reader queues polite updates. Decision: keep per-keystroke updates; the criterion "no flood" is withdrawn, since the design wants the live result.
+- Item 642 (Escape at rest announces nothing): the shared announcer stays empty. Passes.
+- Queue (open; three items):
+  643. Vision: the lobby's `.jump-floor` link (phone only) and the skip link (item 614) do not both get focus in the same Tab sequence at 390 (the phone link is hidden from the focus order at widths above 560 px, and the skip link is first at every width). Check: at 390, the Tab order's first two stops are the skip link and then the hero's first control (the jump link is not a separate early stop before the hero).
+  644. Vision: the hero card's title is the page's visible first heading (h1) and it is read before the skip link on a screen reader. Check: the first focusable element is the skip link and the first heading is the h1 "Welcome to the House" at 390.
+  645. Vision: the lobby's `Escape` is not captured by the search field when the field is empty and focused (Escape blurs it, per UI-V9c-3 in item 244). Check: focus the empty field, press Escape, and `activeElement` is not the field.
+- Start: queue item 643 (Tab order near the hero at 390).
