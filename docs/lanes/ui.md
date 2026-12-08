@@ -42048,3 +42048,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   - Slot family plus and minus (about 26), the link (14), arcade back links (11), marbles picks (5) and the lobby filter (1): at 1024 these sit in the desktop zoom bands, so their size comes from the zoom. Recorded.
 - Checks: `fold-check --width 1024 --height 768` on Vault Rush, Vault Rush Boost, Slots, Dice, Two From the Bag and Marbles: 0 folds. `tap-size --width 768`: 0 under 44 px (3500 checked).
 - Next: Vision item 2 (the tap sweep at 901 px, the band edge).
+
+## Set 789 done (2026-12-08): Vision item 2 (the tap sweep at 901 px, the band edge)
+- `tap-size.cjs --width 901`: 96 targets under 44 px out of 3522. They are the same desktop zoom-band classes recorded in set 788 (slot family plus and minus and link, arcade back links, marbles picks, step buttons). No target at 901 px comes from the 561 to 1100 px bands' edge, so the widened bands leave no gap at 901. Recorded limit; no change.
+- Next: Vision item 3 (the lobby tile and BOOSTED badge at 768 by 1024).
