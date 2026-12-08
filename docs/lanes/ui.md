@@ -44265,3 +44265,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   662. Vision: the top bar's balance figure never shows a negative sign or an empty value (a balance of zero reads "₿0.00"). Check: with an empty store the balance pill reads "₿0.00" not "NaN" or "₿" alone; read the value from the balance code path.
   663. Vision: the lobby's `Session ₿0.00` pill updates from zero without a layout jump at 390 (its width is fixed or min-width). Check: the pill's width is the same at `₿0.00` and at a larger value like `₿123.45`, within 2 px (the measured tabular figures, UI-S938-1 family).
 - Start: queue item 661 (chip count numerals).
+
+## Set 969 (items 661 to 663; 663 not measured; queue refilled)
+
+- Item 661 (chip counts are plain digits below 1,000 at 390): "293", "20", "121", "134", "18" (the All games count is now 293, the games lane keeps adding). Passes.
+- Item 662 (the balance never shows NaN or an empty value): on a fresh store the pills read "Balance ₿100.00" and "Session ₿0.00", with no NaN. Passes on that path. The zero-balance path was not reached (a fresh store starts at ₿100.00), so it is not claimed.
+- Item 663 (the session pill keeps its width as its value grows): not measured. My first selector matched no pill (0 px), and comparing two values needs a session with a non-zero result, which a fresh store does not have. Withdrawn for this set; a later item can seed one with `addInitScript` (the method in set 924).
+- Queue (open; three items):
+  664. Vision: the balance pill and the session pill are the same height at 390 (a row of pills, not a stepped row). Check: both `.topbar .pill` have equal heights (within 1 px).
+  665. Vision: the top bar's pill row does not wrap onto a second line at 1280 (one row at desktop width). Check: all `.topbar .pill` share one top value at 1280.
+  666. Vision: the session pill's text is readable at 390 (at least 12 px). Check: the session pill's font-size is at least 12 px at 390.
+- Start: queue item 664 (pill heights equal at 390).
