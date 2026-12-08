@@ -11543,4 +11543,6 @@ Queue 604 (2026-12-08; open; written when queue 603 closed):
 2. Vision: `copies-list.py` prints the total KB of the copies served at each density class (phone 2x to 4x, desktop 1x and 2x), from the tables of the reports. Check: the budget lines appear at the top of `art-copies.md`.
 3. Vision: the 22 lossless copies over 100 KB that no lobby report reads (queue 595 item 1) get a line each in `art-copies.md`, with the game-screen reading where it exists. Check: the lines appear.
 
-Start: queue 604 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no change): `tile-gem-rush-462.webp` at the lobby's 844 by 390 at 3x box (413 by 413 px, the copy at 462 px): lossless 45.9 dB at 142 KB (kept); q98 34.7 dB at 53 KB and q95 34.6 dB at 42 KB, both under the bar (alpha rule, queue 589 item 3). The file is unchanged.
+
+Start: queue 604 item 2.
