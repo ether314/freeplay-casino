@@ -43873,3 +43873,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   553. Vision: the lobby's images and SVG art elements do not cause layout shift after load: `document.body` height is the same 1 s and 3 s after load at 390 (no late reflow). Check: height difference of at most 2 px.
   554. Vision: the lobby's first paint shows the hero card within 1500 ms on a fresh load at 390 (DOMContentLoaded and first hero element). Check: `.hero-card` is in the DOM and visible 1500 ms after navigation starts.
 - Start: queue item 552 (document title on fresh load).
+
+## Set 934 (queue items 552 to 554 measured; queue refilled)
+
+- Item 552 (the title is "Freeplay" on a fresh load): "Freeplay" at DOMContentLoaded and after load. Passes.
+- Item 553 (no late reflow after load at 390): body height 91613 px at 1.2 s and at 3.2 s, difference 0. Passes.
+- Item 554 (the hero card is visible within 1500 ms of a fresh load at 390): visible after 318 ms. Passes.
+- Queue (open; three items):
+  555. Vision: the lobby's game-search placeholder fits on one line at 320 ("Search 285 games (press /)"). Check: the input's text does not wrap or clip (its placeholder width is at most the input's content width at 320).
+  556. Vision: the lobby's Play buttons (`.tile-play`) are not the only way to open a game: the whole tile is a link (`a.tile`) with a name, so a tile is one tab stop. Check: each `a.tile` has a non-empty accessible name at 390 (sampled count of 283 with names).
+  557. Vision: pressing "/" focuses the search field (the placeholder promises it, "press /"). Check: after a keydown of "/" with focus on the body, `document.activeElement` is the search input at 390.
+- Start: queue item 555 (placeholder fits at 320).

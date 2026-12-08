@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Ring Echo and Ring Echo Boost (`#/ringecho`, `#/ringechoboost`, games lane, 2026-12-08): the ring turns and slows onto the stop, the stop lights and its neighbours are underlined; checked headless only (the lit segment is under the pointer, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `spin`, `stop`, `click`, `cashout`, `tier`).
+
 - [ ] Domino Chain and Domino Chain Boost (`#/dominochain`, `#/dominochainboost`, games lane, 2026-12-08): the three dominoes arrive one by one and the joined ends glow; checked headless only (the wallet equals the math's pay for the dominoes on screen, layout, contrast, keyboard, sideways phone). A person should watch a few deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
 
 - [ ] Cluster Pop and Cluster Pop Boost (`#/clusterpop`, `#/clusterpopboost`, games lane, 2026-12-08): the gems arrive one by one, clusters light up and lone gems fade; checked headless only (the wallet equals the math's pay for the grid on screen, layout, contrast, keyboard, sideways phone). A person should watch a few deals on a real phone, in portrait and sideways, and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
