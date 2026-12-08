@@ -6,7 +6,7 @@ Summary: 172 copies, lowest reading 41.0 dB, 9 NEAR THE BAR, 0 UNDER THE BAR (qu
 
 Named by code but unread by the listed reports: 233: coin-pile-140.webp, coin-pile-166.webp, coin-pile-80.webp, coin-pile-boost-140.webp, coin-pile-boost-166.webp, coin-pile-boost-80.webp, coin-pile-boost.webp, coin-pile-m-112.webp, coin-pile-m-131.webp, coin-pile-m-56.webp, coin-pile-m-boost-112.webp, coin-pile-m-boost-131.webp, coin-pile-m-boost-56.webp, coin-pile-m-teal-112.webp, coin-pile-m-teal-131.webp, coin-pile-m-teal-72.webp, coin-pile-s-40.webp, coin-pile-s-72.webp, coin-pile-s-88.webp, coin-pile-s-boost-40.webp, coin-pile-s-boost-72.webp, coin-pile-s-boost-88.webp, coin-pile-s-teal-48.webp, coin-pile-s-teal-72.webp, coin-pile-s-teal-88.webp, coin-pile-s.webp, coin-pile.webp, coin-spin-640.webp, coin-spin.webp, coin-stack-1-40.webp, coin-stack-1-80.webp, coin-stack-110.webp, coin-stack-128.webp, coin-stack-25.webp, coin-stack-26.webp, coin-stack-27.webp, coin-stack-28.webp, coin-stack-29.webp, coin-stack-3-25.webp, coin-stack-3-26.webp, coin-stack-3-27.webp, coin-stack-3-28.webp, coin-stack-3-29.webp, coin-stack-3-30.webp, coin-stack-3-31.webp, coin-stack-3.webp, coin-stack-30.webp, coin-stack-31.webp, coin-stack-48.webp, coin-stack-56.webp, coin-stack-72.webp, coin-stack-80.webp, coin-stack-96.webp, crest-gem-224.webp, crest-gem-256.webp, crest-gem-80.webp, crest-gem-boost-224.webp, crest-gem-boost-288.webp, crest-gem-boost-320.webp, crest-gem-boost-80.webp, crest-gem-boost.webp, crown-111.webp, crown-180.webp, diamond-128.webp, diamond-136.webp, diamond-224.webp, diamond-512.webp, gemrush-frame-band-240-lossless.webp, gemrush-frame-band-304-lossless.webp, gemrush-frame-band-320.webp, gemrush-frame-band-368-lossless.webp, gemrush-frame-band-400.webp, gemrush-frame-band-480.webp, gemrush-frame-band-496.webp, gemrush-frame-band-560.webp, gemrush-frame-band-624.webp, gemrush-frame-band-752.webp, gemrush-frame-band-816.webp, gemrush-frame-boost-band-208-lossless.webp, gemrush-frame-boost-band-304-lossless.webp, gemrush-frame-boost-band-304.webp, gemrush-frame-boost-band-320.webp, gemrush-frame-boost-band-384-q100.webp, gemrush-frame-boost-band-448.webp, gemrush-frame-boost-band-496.webp, gemrush-frame-boost-band-624.webp, gemrush-frame-boost-band-640.webp, gemrush-frame-boost-band-704.webp, gemrush-frame-boost-band-736.webp, gemrush-frame-boost-band-816.webp, gemrush-frame-boost.webp, gemrush-frame.webp, gemrush-plaque-band-136-lossless.webp, gemrush-plaque-band-144-lossless.webp, gemrush-plaque-band-176-lossless.webp, gemrush-plaque-band-200-lossless.webp, gemrush-plaque-band-208-lossless.webp, gemrush-plaque-band-232-lossless.webp, gemrush-plaque-band-256-lossless.webp, gemrush-plaque-band-264-lossless.webp, gemrush-plaque-band-304-lossless.webp, gemrush-plaque-band-312-lossless.webp, gemrush-plaque-band-360-lossless.webp, gemrush-plaque-band-368-lossless.webp, gemrush-plaque-band-416-lossless.webp, gemrush-plaque-band-424-lossless.webp, gemrush-plaque-band-480-lossless.webp, gemrush-plaque-boost-band-136-lossless.webp, gemrush-plaque-boost-band-152-lossless.webp, gemrush-plaque-boost-band-168-lossless.webp, gemrush-plaque-boost-band-208-lossless.webp, gemrush-plaque-boost-band-216-lossless.webp, gemrush-plaque-boost-band-240-lossless.webp, gemrush-plaque-boost-band-256-lossless.webp, gemrush-plaque-boost-band-264-lossless.webp, gemrush-plaque-boost-band-296-lossless.webp, gemrush-plaque-boost-band-312-lossless.webp, gemrush-plaque-boost-band-360-lossless.webp, gemrush-plaque-boost-band-480.webp, gemrush-plaque-boost.webp, gemrush-plaque.webp, hw-coin-face-128.webp, hw-coin-face-144.webp, hw-coin-face-192.webp, hw-coin-face-256.webp, hw-coin-face-96.webp, hw-coin-face.webp, lightbar-384.webp, lightbar-448.webp, logo-gem-rush-192.webp, logo-gem-rush-256.webp, logo-gem-rush-340.webp, logo-gem-rush-368.webp, logo-gem-rush-384.webp, logo-gem-rush-452.webp, logo-gem-rush-484.webp, logo-gem-rush-boost-192.webp, logo-gem-rush-boost-256.webp, logo-gem-rush-boost-340.webp, logo-gem-rush-boost-368.webp, logo-gem-rush-boost-384.webp, logo-gem-rush-boost-452.webp, logo-gem-rush-boost-484.webp, reel-velvet-320.webp, ribbon-1280.webp, ribbon-2240.webp, ribbon-640.webp, ribbon.webp, spin-gem-14477.webp, spin-gem-14678.webp, spin-gem-192.webp, spin-gem-216-q100.webp, spin-gem-216.webp, spin-gem-304-q95.webp, spin-gem-320.webp, spin-gem-384-q95.webp, spin-gem-384.webp, spin-gem-440.webp, spin-gem-bar-600.webp, spin-gem-bar-660.webp, spin-gem-bar-760.webp, spin-gem-bar-900.webp, spin-gem-boost-14376.webp, spin-gem-boost-14377.webp, spin-gem-boost-14477.webp, spin-gem-boost-224.webp, spin-gem-boost-304-q100.webp, spin-gem-boost-384.webp, spin-gem-boost-bar-600.webp, spin-gem-boost-bar-660.webp, spin-gem-boost-bar-760.webp, spin-gem-boost-bar-900.webp, spin-gem-boost.webp, spin-gem.webp, spin-sheen-4693.webp, spin-sheen-4694.webp, spin-sheen-4695.webp, spin-sheen-4795.webp, spin-sheen-4796.webp, spin-sheen-4900.webp, spin-sheen-4901.webp, spin-sheen-4999.webp, spin-sheen-50.webp, spin-sheen-5001.webp, spin-sheen-5003.webp, spin-sheen-5206.webp, spin-sheen-53.webp, spin-sheen-5410.webp, spin-sheen-56.webp, spin-sheen-5716.webp, spin-sheen-5818.webp, spin-sheen-5920.webp, spin-sheen-6022.webp, spin-sheen-6023.webp, spin-sheen-6123.webp, spin-sheen-bar-256.webp, spin-sheen-bar-320.webp, spin-sheen-bar-376.webp, spin-sheen-boost-4693.webp, spin-sheen-boost-4694.webp, spin-sheen-boost-4695.webp, spin-sheen-boost-4900.webp, spin-sheen-boost-4999.webp, spin-sheen-boost-50.webp, spin-sheen-boost-5001.webp, spin-sheen-boost-5003.webp, spin-sheen-boost-53.webp, spin-sheen-boost-56.webp, spin-sheen-boost-5614.webp, spin-sheen-boost-5716.webp, spin-sheen-boost-5818.webp, spin-sheen-boost-6022.webp, spin-sheen-boost-6023.webp, spin-sheen-boost-6123.webp, spin-sheen-boost-bar-256.webp, spin-sheen-boost-bar-320.webp, spin-sheen-boost-bar-376.webp, stage-gem-1056-q98.webp, stage-gem-2x.webp, stage-gem-800.webp, stage-gem-portrait-512.webp, stage-gem-tablet-1x.webp, stage-gem-tablet.webp, window-bezel-120.webp, window-bezel-136.webp, window-bezel-168.webp, window-bezel-184.webp, window-bezel-200.webp, window-bezel-256.webp, window-bezel-312.webp, window-bezel-336.webp, window-bezel-408.webp, window-bezel.webp.
 
-THIN (one report reads them): 58: coin-144.webp, coin-stack-24.webp, coin-stack-3-24.webp, coin-stack-64.webp, coin-stack.webp, crest-gem-128.webp, crest-gem-boost-128.webp, crest-gem.webp, crown-117.webp, crown-128.webp, crown-174.webp, emerald-144.webp, logo-gem-rush-224.webp, logo-gem-rush-404.webp, logo-gem-rush-560.webp, logo-gem-rush-640.webp, logo-gem-rush-780.webp, logo-gem-rush-896.webp, logo-gem-rush-boost-224.webp, logo-gem-rush-boost-288.webp, logo-gem-rush-boost-404.webp, logo-gem-rush-boost-560.webp, logo-gem-rush-boost-640.webp, logo-gem-rush-boost-780.webp, roulette-wheel-256.webp, seven-144.webp, seven-288.webp, spin-gem-14578.webp, spin-gem-288-q95.webp, spin-gem-bar-1060.webp, spin-gem-bar-1290.webp, spin-gem-bar-1500.webp, spin-gem-bar-1780.webp, spin-gem-bar-2100.webp, spin-gem-bar-2400.webp, spin-gem-boost-128.webp, spin-gem-boost-144.webp, spin-gem-boost-192.webp, spin-gem-boost-440.webp, spin-gem-boost-560.webp, spin-gem-boost-bar-1060.webp, spin-gem-boost-bar-1290.webp, spin-gem-boost-bar-1500.webp, spin-gem-boost-bar-1780.webp, spin-gem-boost-bar-2100.webp, spin-gem-boost-bar-2400.webp, spin-sheen-48.webp, spin-sheen-96.webp, spin-sheen-bar-448.webp, spin-sheen-bar-540.webp, spin-sheen-bar-640.webp, spin-sheen-boost-48.webp, spin-sheen-boost-64.webp, spin-sheen-boost-bar-448.webp, spin-sheen-boost-bar-540.webp, spin-sheen-boost-bar-640.webp, tile-gem-rush-224.webp, topaz-144.webp.
+THIN (one report reads them): 55: coin-144.webp, coin-stack-24.webp, coin-stack-3-24.webp, coin-stack-64.webp, coin-stack.webp, crest-gem-128.webp, crest-gem-boost-128.webp, crest-gem.webp, crown-117.webp, crown-128.webp, crown-174.webp, emerald-144.webp, logo-gem-rush-224.webp, logo-gem-rush-404.webp, logo-gem-rush-560.webp, logo-gem-rush-640.webp, logo-gem-rush-780.webp, logo-gem-rush-boost-224.webp, logo-gem-rush-boost-288.webp, logo-gem-rush-boost-404.webp, logo-gem-rush-boost-560.webp, logo-gem-rush-boost-640.webp, logo-gem-rush-boost-780.webp, roulette-wheel-256.webp, seven-144.webp, seven-288.webp, spin-gem-14578.webp, spin-gem-288-q95.webp, spin-gem-bar-1060.webp, spin-gem-bar-1290.webp, spin-gem-bar-1500.webp, spin-gem-bar-1780.webp, spin-gem-bar-2100.webp, spin-gem-boost-128.webp, spin-gem-boost-144.webp, spin-gem-boost-192.webp, spin-gem-boost-440.webp, spin-gem-boost-560.webp, spin-gem-boost-bar-1060.webp, spin-gem-boost-bar-1290.webp, spin-gem-boost-bar-1500.webp, spin-gem-boost-bar-1780.webp, spin-gem-boost-bar-2100.webp, spin-sheen-48.webp, spin-sheen-96.webp, spin-sheen-bar-448.webp, spin-sheen-bar-540.webp, spin-sheen-bar-640.webp, spin-sheen-boost-48.webp, spin-sheen-boost-64.webp, spin-sheen-boost-bar-448.webp, spin-sheen-boost-bar-540.webp, spin-sheen-boost-bar-640.webp, tile-gem-rush-224.webp, topaz-144.webp.
 
 NEAR THE BAR (under 42 dB), lowest view of each: diamond-192.webp at slots 1440x900@1.5; diamond-288.webp at slotsboost 1920x1080@1.9; spin-gem-14578.webp at gem3d 1440x900@1.4; spin-gem-boost-408-q95.webp at slotsboost 1920x1080@2.1; spin-gem-boost-904.webp at slotsboost 390x844@4; spin-sheen-boost-48.webp at slotsboost 1440x900@1; stage-gem-portrait.webp at slots 360x800@4; stage-gem.webp at slots 1920x1080@1; tile-gem-rush-240.webp at lobby 1280x720@1.5.
 
@@ -34,10 +34,11 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2 | 48.8 dB | 219x219 px, slots 680x400@2, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slots 680x400@2.3 | 45.7 dB | 252x252 px, slots 680x400@2.3, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 42.8 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref amethyst.png | | |
-| `amethyst.webp` | 60.0 dB | 416x416 px, slotsboost 844x390@3, img, ref amethyst.png | 7, newest 2026-12-08 | none in css/ (see js/) |
+| `amethyst.webp` | 60.0 dB | 416x416 px, slotsboost 844x390@3, img, ref amethyst.png | 8, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 60.3 dB | 296x296 px, slots 680x400@2.7, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 60.0 dB | 406x406 px, slots 680x400@3.7, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 60.1 dB | 359x359 px, slots 736x414@3, img, ref amethyst.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 60.1 dB | 442x442 px, slots 736x414@3.7, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 60.3 dB | 293x293 px, slotsboost 1920x1080@2, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 60.3 dB | 300x300 px, slotsboost 1920x1080@2.05, img, ref amethyst.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 60.3 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref amethyst.png | | |
@@ -59,10 +60,11 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.3 | 49.5 dB | 252x252 px, slots 680x400@2.3, img, ref bars.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 47.1 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref bars.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@4 | 51.5 dB | 228x228 px, slotsboost 390x844@4, img, ref bars.png | | |
-| `bars.webp` | 61.6 dB | 416x416 px, slotsboost 844x390@3, img, ref bars.png | 7, newest 2026-12-08 | none in css/ (see js/) |
+| `bars.webp` | 61.6 dB | 416x416 px, slotsboost 844x390@3, img, ref bars.png | 8, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 61.9 dB | 296x296 px, slots 680x400@2.7, img, ref bars.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 61.7 dB | 406x406 px, slots 680x400@3.7, img, ref bars.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 61.7 dB | 359x359 px, slots 736x414@3, img, ref bars.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 61.7 dB | 442x442 px, slots 736x414@3.7, img, ref bars.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 61.9 dB | 293x293 px, slotsboost 1920x1080@2, img, ref bars.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 61.9 dB | 300x300 px, slotsboost 1920x1080@2.05, img, ref bars.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 61.9 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref bars.png | | |
@@ -99,9 +101,10 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | `coin-stack-24.webp` | 44.2 dB THIN: one report reads this copy | 21x21 px, gem3d 1280x800@1, contain, ref coin-stack.png | 2, newest 2026-12-08 | (min-width: 901px) and (max-height: 900px) and (max-resolution: 1.49dppx) |
 | &nbsp;&nbsp;at gem3d 1280x800@1 | 44.2 dB | 21x21 px, gem3d 1280x800@1, contain, ref coin-stack.png | | |
 | &nbsp;&nbsp;at gem3d 1440x900@1 | 59.4 dB | 24x24 px, gem3d 1440x900@1, contain, ref coin-stack.png | | |
-| `coin-stack-3-128.webp` | 55.0 dB | 110x110 px, slots 680x400@3.7, contain, ref coin-stack-3.webp | 2, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 3dppx) and (max-resolution: 3.99dppx) |
+| `coin-stack-3-128.webp` | 55.0 dB | 110x110 px, slots 680x400@3.7, contain, ref coin-stack-3.webp | 3, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 3dppx) and (max-resolution: 3.99dppx) |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 55.0 dB | 110x110 px, slots 680x400@3.7, contain, ref coin-stack-3.webp | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 56.8 dB | 89x89 px, slots 736x414@3, contain, ref coin-stack-3.webp | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 55.0 dB | 110x110 px, slots 736x414@3.7, contain, ref coin-stack-3.webp | | |
 | `coin-stack-3-24.webp` | 45.3 dB THIN: one report reads this copy | 21x21 px, slots 1280x800@1, contain, ref coin-stack-3.webp | 1, newest 2026-12-08 | (min-width: 901px) and (min-height: 501px) and (max-height: 800px) and (max-resolution: 1.49dppx) |
 | `coin-stack-3-32.webp` | 43.1 dB | 30x30 px, slots 1920x1080@1, contain, ref coin-stack-3.webp | 7, newest 2026-12-08 | always; (max-resolution: 2.49dppx) and (max-width: 900px); (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (max-resolution: 1.09dppx); (min-width: 901px) and (max-width: 1600px) and (min-height: 801px) and (max-height: 900px) and (min-resolution: 1.1dppx) and (max-resolution: 1.19dppx) |
 | &nbsp;&nbsp;at slots 1440x900@1 | 48.6 dB | 24x24 px, slots 1440x900@1, contain, ref coin-stack-3.webp | | |
@@ -208,7 +211,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2 | 48.8 dB | 219x219 px, slots 680x400@2, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 42.2 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 680x400@2.3 | 45.0 dB | 252x252 px, slotsboost 680x400@2.3, img, ref crown.png | | |
-| `crown.webp` | 60.0 dB | 368x368 px, lobby 360x800@4, img, ref crown.png | 17, newest 2026-12-08 | none in css/ (see js/) |
+| `crown.webp` | 60.0 dB | 368x368 px, lobby 360x800@4, img, ref crown.png | 18, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at lobby 360x800@4 | 60.0 dB | 368x368 px, lobby 360x800@4, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 390x844@3 | 60.1 dB | 348x348 px, lobby 390x844@3, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 412x915@2.625 | 60.3 dB | 304x304 px, lobby 412x915@2.625, img, ref crown.png | | |
@@ -217,6 +220,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at lobby 915x412@2.625 | 60.6 dB | 239x239 px, lobby 915x412@2.625, img, ref crown.png | | |
 | &nbsp;&nbsp;at slots 430x932@4 | 60.5 dB | 258x258 px, slots 430x932@4, img, ref crown.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 60.1 dB | 359x359 px, slots 736x414@3, img, ref crown.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 60.0 dB | 442x442 px, slots 736x414@3.7, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 60.4 dB | 293x293 px, slotsboost 1920x1080@2, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 60.3 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 680x400@2.7 | 60.3 dB | 296x296 px, slotsboost 680x400@2.7, img, ref crown.png | | |
@@ -250,13 +254,14 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.3 | 44.9 dB | 252x252 px, slots 680x400@2.3, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 41.5 dB NEAR THE BAR | 278x278 px, slotsboost 1920x1080@1.9, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@4 | 47.7 dB | 228x228 px, slotsboost 390x844@4, img, ref diamond.png | | |
-| `diamond.webp` | 60.3 dB | 496x496 px, lobby 360x800@4, img, ref diamond.png | 12, newest 2026-12-08 | lobby density 2.2459 to 2.2541 (js/lobby.js CENTRE_BANDS); lobby density 2.2701 to 2.2944 (js/lobby.js CENTRE_BANDS); lobby density 2.3024 to 2.3186 (js/lobby.js CENTRE_BANDS) |
+| `diamond.webp` | 60.3 dB | 496x496 px, lobby 360x800@4, img, ref diamond.png | 13, newest 2026-12-08 | lobby density 2.2459 to 2.2541 (js/lobby.js CENTRE_BANDS); lobby density 2.2701 to 2.2944 (js/lobby.js CENTRE_BANDS); lobby density 2.3024 to 2.3186 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at lobby 360x800@4 | 60.3 dB | 496x496 px, lobby 360x800@4, img, ref diamond.png | | |
 | &nbsp;&nbsp;at lobby 390x844@3 | 60.3 dB | 372x372 px, lobby 390x844@3, img, ref diamond.png | | |
 | &nbsp;&nbsp;at lobby 412x915@2.625 | 60.5 dB | 325x325 px, lobby 412x915@2.625, img, ref diamond.png | | |
 | &nbsp;&nbsp;at lobby 412x915@3.5 | 60.3 dB | 434x434 px, lobby 412x915@3.5, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slots 430x932@4 | 61.1 dB | 258x258 px, slots 430x932@4, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 60.7 dB | 296x296 px, slots 680x400@2.7, img, ref diamond.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 60.3 dB | 442x442 px, slots 736x414@3.7, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 60.8 dB | 293x293 px, slotsboost 1920x1080@2, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 60.7 dB | 300x300 px, slotsboost 1920x1080@2.05, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 60.6 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref diamond.png | | |
@@ -290,10 +295,11 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2 | 49.2 dB | 219x219 px, slots 680x400@2, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slots 680x400@2.3 | 45.9 dB | 252x252 px, slots 680x400@2.3, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 43.0 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref emerald.png | | |
-| `emerald.webp` | 59.8 dB | 416x416 px, slotsboost 844x390@3, img, ref emerald.png | 7, newest 2026-12-08 | none in css/ (see js/) |
+| `emerald.webp` | 59.8 dB | 416x416 px, slotsboost 844x390@3, img, ref emerald.png | 8, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 60.0 dB | 296x296 px, slots 680x400@2.7, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 59.8 dB | 406x406 px, slots 680x400@3.7, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 59.8 dB | 359x359 px, slots 736x414@3, img, ref emerald.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 59.8 dB | 442x442 px, slots 736x414@3.7, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 60.0 dB | 293x293 px, slotsboost 1920x1080@2, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 59.9 dB | 300x300 px, slotsboost 1920x1080@2.05, img, ref emerald.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 60.0 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref emerald.png | | |
@@ -311,7 +317,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2 | 53.1 dB | 554x133 px, slots 680x400@2, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 53.1 dB | 339x126 px, slotsboost 1920x1080@1.9, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 53.1 dB | 357x133 px, slotsboost 1920x1080@2, 100% 100%, ref glow-ring.png | | |
-| `glow-ring.webp` | 57.9 dB | 366x136 px, slotsboost 1920x1080@2.05, 100% 100%, ref glow-ring.png | 12, newest 2026-12-08 | always; (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px); (max-resolution: 1.49dppx) and (max-height: 500px) |
+| `glow-ring.webp` | 57.9 dB | 366x136 px, slotsboost 1920x1080@2.05, 100% 100%, ref glow-ring.png | 13, newest 2026-12-08 | always; (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px); (max-resolution: 1.49dppx) and (max-height: 500px) |
 | &nbsp;&nbsp;at slots 360x800@4 | 58.2 dB | 525x266 px, slots 360x800@4, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slots 390x844@4 | 58.2 dB | 581x266 px, slots 390x844@4, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slots 430x932@4 | 58.2 dB | 656x266 px, slots 430x932@4, 100% 100%, ref glow-ring.png | | |
@@ -319,6 +325,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.7 | 58.0 dB | 748x180 px, slots 680x400@2.7, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 58.0 dB | 1026x246 px, slots 680x400@3.7, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 58.1 dB | 906x200 px, slots 736x414@3, 100% 100%, ref glow-ring.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 58.1 dB | 1117x246 px, slots 736x414@3.7, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 57.9 dB | 366x136 px, slotsboost 1920x1080@2.05, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 58.0 dB | 375x140 px, slotsboost 1920x1080@2.1, 100% 100%, ref glow-ring.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@3 | 58.0 dB | 436x200 px, slotsboost 390x844@3, 100% 100%, ref glow-ring.png | | |
@@ -328,7 +335,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 1440x900@1 | 45.6 dB | 586x7 px, slots 1440x900@1, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slots 1920x1080@1 | 42.1 dB | 732x9 px, slots 1920x1080@1, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slots 390x844@2 | 43.3 dB | 569x18 px, slots 390x844@2, 100% 100%, ref lightbar.png | | |
-| `lightbar.webp` | 50.5 dB | 1027x36 px, slots 360x800@4, 100% 100%, ref lightbar.png | 18, newest 2026-12-08 | always; (min-width: 901px); (min-width: 601px) and (max-width: 900px); (max-width: 600px) |
+| `lightbar.webp` | 50.5 dB | 1027x36 px, slots 360x800@4, 100% 100%, ref lightbar.png | 19, newest 2026-12-08 | always; (min-width: 901px); (min-width: 601px) and (max-width: 900px); (max-width: 600px) |
 | &nbsp;&nbsp;at slots 1440x900@1.5 | 52.2 dB | 878x11 px, slots 1440x900@1.5, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slots 360x800@4 | 50.5 dB | 1027x36 px, slots 360x800@4, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slots 390x844@4 | 50.5 dB | 1137x36 px, slots 390x844@4, 100% 100%, ref lightbar.png | | |
@@ -339,6 +346,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.7 | 50.9 dB | 1482x24 px, slots 680x400@2.7, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 50.7 dB | 2031x33 px, slots 680x400@3.7, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 50.8 dB | 1792x27 px, slots 736x414@3, 100% 100%, ref lightbar.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 50.6 dB | 2210x33 px, slots 736x414@3.7, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 51.3 dB | 1391x17 px, slotsboost 1920x1080@1.9, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 51.2 dB | 1464x18 px, slotsboost 1920x1080@2, 100% 100%, ref lightbar.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 51.2 dB | 1501x18 px, slotsboost 1920x1080@2.05, 100% 100%, ref lightbar.png | | |
@@ -361,7 +369,9 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | `logo-gem-rush-560.webp` | 48.6 dB THIN: one report reads this copy | 473x118 px, slots 680x400@2.3, contain, ref logo-gem-rush.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 2.195dppx) and (max-resolution: 2.495dppx); (min-resolution: 2.20586dppx) and (max-resolution: 2.20989dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.21398dppx) and (max-resolution: 2.21801dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.22616dppx) and (max-resolution: 2.23018dppx) and (min-width: 901px) and (min-height: 901px) (+13 more) |
 | `logo-gem-rush-640.webp` | 47.7 dB THIN: one report reads this copy | 555x139 px, slots 680x400@2.7, contain, ref logo-gem-rush.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 2.5dppx) and (max-resolution: 2.99dppx); (min-resolution: 2.42908dppx) and (max-resolution: 2.43311dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.44938dppx) and (max-resolution: 2.45341dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.46155dppx) and (max-resolution: 2.46558dppx) and (min-width: 901px) and (min-height: 901px) (+6 more) |
 | `logo-gem-rush-780.webp` | 50.1 dB THIN: one report reads this copy | 668x167 px, slots 736x414@3, contain, ref logo-gem-rush.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 3dppx) and (max-resolution: 3.49dppx) |
-| `logo-gem-rush-896.webp` | 50.5 dB THIN: one report reads this copy | 761x190 px, slots 680x400@3.7, contain, ref logo-gem-rush.png | 1, newest 2026-12-08 | (min-resolution: 2.5dppx) and (min-width: 600px) |
+| `logo-gem-rush-896.webp` | 48.4 dB | 823x206 px, slots 736x414@3.7, contain, ref logo-gem-rush.png | 2, newest 2026-12-08 | (min-resolution: 2.5dppx) and (min-width: 600px) |
+| &nbsp;&nbsp;at slots 680x400@3.7 | 50.5 dB | 761x190 px, slots 680x400@3.7, contain, ref logo-gem-rush.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 48.4 dB | 823x206 px, slots 736x414@3.7, contain, ref logo-gem-rush.png | | |
 | `logo-gem-rush-boost-224.webp` | 45.6 dB THIN: one report reads this copy | 172x43 px, slotsboost 1280x800@1, contain, ref logo-gem-rush-boost.png | 1, newest 2026-12-08 | (max-width: 600px) and (min-resolution: 1.25dppx) and (max-resolution: 1.34dppx); (max-resolution: 1.2dppx) and (min-width: 601px) and (min-height: 501px) and (max-height: 800px) |
 | `logo-gem-rush-boost-288.webp` | 44.4 dB THIN: one report reads this copy | 246x62 px, slotsboost 1920x1080@1, contain, ref logo-gem-rush-boost.png | 2, newest 2026-12-08 | always; (min-resolution: 1.2dppx) and (max-resolution: 1.49dppx) and (min-width: 601px) and (min-height: 501px) and (max-height: 800px); (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) and (max-height: 500px); (min-width: 641px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 1dppx) and (max-resolution: 1.19dppx) (+5 more) |
 | &nbsp;&nbsp;at slotsboost 1440x900@1 | 48.6 dB | 197x49 px, slotsboost 1440x900@1, contain, ref logo-gem-rush-boost.png | | |
@@ -381,8 +391,9 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | `logo-gem-rush-boost-560.webp` | 48.3 dB THIN: one report reads this copy | 473x118 px, slotsboost 680x400@2.3, contain, ref logo-gem-rush-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 2.195dppx) and (max-resolution: 2.495dppx); (min-resolution: 2.2018dppx) and (max-resolution: 2.20583dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.20992dppx) and (max-resolution: 2.21395dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.23021dppx) and (max-resolution: 2.24642dppx) and (min-width: 901px) and (min-height: 901px) (+11 more) |
 | `logo-gem-rush-boost-640.webp` | 48.5 dB THIN: one report reads this copy | 555x139 px, slotsboost 680x400@2.7, contain, ref logo-gem-rush-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 2.5dppx) and (max-resolution: 2.99dppx); (min-resolution: 2.42721dppx) and (max-resolution: 2.42905dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.43314dppx) and (max-resolution: 2.43717dppx) and (min-width: 901px) and (min-height: 901px); (min-resolution: 2.44938dppx) and (max-resolution: 2.45341dppx) and (min-width: 901px) and (min-height: 901px) (+6 more) |
 | `logo-gem-rush-boost-780.webp` | 50.0 dB THIN: one report reads this copy | 668x167 px, slotsboost 736x414@3, contain, ref logo-gem-rush-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 3dppx) and (max-resolution: 3.49dppx) |
-| `logo-gem-rush-boost-896.webp` | 50.3 dB | 761x190 px, slotsboost 680x400@3.7, contain, ref logo-gem-rush-boost.png | 2, newest 2026-12-08 | (min-resolution: 2.5dppx) and (min-width: 600px) |
+| `logo-gem-rush-boost-896.webp` | 48.2 dB | 823x206 px, slotsboost 736x414@3.7, contain, ref logo-gem-rush-boost.png | 3, newest 2026-12-08 | (min-resolution: 2.5dppx) and (min-width: 600px) |
 | &nbsp;&nbsp;at slotsboost 680x400@3.7 | 50.3 dB | 761x190 px, slotsboost 680x400@3.7, contain, ref logo-gem-rush-boost.png | | |
+| &nbsp;&nbsp;at slotsboost 736x414@3.7 | 48.2 dB | 823x206 px, slotsboost 736x414@3.7, contain, ref logo-gem-rush-boost.png | | |
 | &nbsp;&nbsp;at slotsboost 844x390@3 | 51.3 dB | 739x185 px, slotsboost 844x390@3, contain, ref logo-gem-rush-boost.png | | |
 | `reel-glass-320.webp` | 60.5 dB | 586x401 px, gem3d 1440x900@1, 100% 100%, ref reel-glass.png | 11, newest 2026-12-08 | always |
 | &nbsp;&nbsp;at gem3d 1280x800@1 | 60.6 dB | 514x352 px, gem3d 1280x800@1, 100% 100%, ref reel-glass.png | | |
@@ -391,7 +402,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 1280x800@1 | 60.6 dB | 514x308 px, slots 1280x800@1, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slots 1440x900@1 | 60.6 dB | 586x351 px, slots 1440x900@1, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slots 1920x1080@1 | 60.5 dB | 732x439 px, slots 1920x1080@1, 100% 100%, ref reel-glass.png | | |
-| `reel-glass.webp` | 99.0 dB | 1027x615 px, slots 360x800@4, 100% 100%, ref reel-glass.png | 25, newest 2026-12-08 | always |
+| `reel-glass.webp` | 99.0 dB | 1027x615 px, slots 360x800@4, 100% 100%, ref reel-glass.png | 26, newest 2026-12-08 | always |
 | &nbsp;&nbsp;at gem3d 1440x900@1.4 | 99.0 dB | 820x561 px, gem3d 1440x900@1.4, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at gem3d 360x800@4 | 99.0 dB | 1027x703 px, gem3d 360x800@4, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at gem3d 390x844@2 | 99.0 dB | 569x389 px, gem3d 390x844@2, 100% 100%, ref reel-glass.png | | |
@@ -408,13 +419,14 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.7 | 99.0 dB | 1482x889 px, slots 680x400@2.7, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 99.0 dB | 2031x1218 px, slots 680x400@3.7, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 99.0 dB | 1792x1075 px, slots 736x414@3, 100% 100%, ref reel-glass.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 99.0 dB | 2210x1326 px, slots 736x414@3.7, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 99.0 dB | 1391x835 px, slotsboost 1920x1080@1.9, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 99.0 dB | 1464x879 px, slotsboost 1920x1080@2, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 99.0 dB | 1501x901 px, slotsboost 1920x1080@2.05, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 99.0 dB | 1537x923 px, slotsboost 1920x1080@2.1, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@3 | 99.0 dB | 853x512 px, slotsboost 390x844@3, 100% 100%, ref reel-glass.png | | |
 | &nbsp;&nbsp;at slotsboost 844x390@3 | 99.0 dB | 2078x1246 px, slotsboost 844x390@3, 100% 100%, ref reel-glass.png | | |
-| `reel-velvet-1024.webp` | 42.8 dB | 1288x1288 px, lobby 360x800@4, cover, tiled, ref reel-velvet-1024.png | 23, newest 2026-12-08 | (min-width: 600px); (min-resolution: 2.5dppx) |
+| `reel-velvet-1024.webp` | 42.8 dB | 1288x1288 px, lobby 360x800@4, cover, tiled, ref reel-velvet-1024.png | 24, newest 2026-12-08 | (min-width: 600px); (min-resolution: 2.5dppx) |
 | &nbsp;&nbsp;at lobby 360x800@3 | 43.1 dB | 966x966 px, lobby 360x800@3, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at lobby 360x800@4 | 42.8 dB | 1288x1288 px, lobby 360x800@4, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at lobby 390x844@3 | 42.8 dB | 1056x1056 px, lobby 390x844@3, cover, tiled, ref reel-velvet-1024.png | | |
@@ -432,6 +444,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.7 | 42.8 dB | 1481x1481 px, slots 680x400@2.7, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 42.8 dB | 2029x2029 px, slots 680x400@3.7, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 42.8 dB | 1793x1793 px, slots 736x414@3, cover, tiled, ref reel-velvet-1024.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 42.8 dB | 2211x2211 px, slots 736x414@3.7, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 42.8 dB | 1391x1391 px, slotsboost 1920x1080@1.9, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 42.8 dB | 1464x1464 px, slotsboost 1920x1080@2, cover, tiled, ref reel-velvet-1024.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 42.8 dB | 1501x1501 px, slotsboost 1920x1080@2.05, cover, tiled, ref reel-velvet-1024.png | | |
@@ -491,10 +504,11 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2.3 | 46.9 dB | 252x252 px, slots 680x400@2.3, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 44.0 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slotsboost 360x800@4 | 50.5 dB | 205x205 px, slotsboost 360x800@4, img, ref ruby.png | | |
-| `ruby.webp` | 59.8 dB | 416x416 px, slotsboost 844x390@3, img, ref ruby.png | 6, newest 2026-12-08 | none in css/ (see js/) |
+| `ruby.webp` | 59.8 dB | 416x416 px, slotsboost 844x390@3, img, ref ruby.png | 7, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 60.0 dB | 296x296 px, slots 680x400@2.7, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 59.8 dB | 406x406 px, slots 680x400@3.7, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 59.8 dB | 359x359 px, slots 736x414@3, img, ref ruby.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 59.8 dB | 442x442 px, slots 736x414@3.7, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 60.1 dB | 293x293 px, slotsboost 1920x1080@2, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 59.9 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref ruby.png | | |
 | &nbsp;&nbsp;at slotsboost 844x390@3 | 59.8 dB | 416x416 px, slotsboost 844x390@3, img, ref ruby.png | | |
@@ -547,7 +561,9 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | `spin-gem-bar-1500.webp` | 47.5 dB THIN: one report reads this copy | 1298x152 px, slots 680x400@2.3, 100% 100%, ref spin-gem.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 2.2dppx) and (max-resolution: 2.5dppx) |
 | `spin-gem-bar-1780.webp` | 48.4 dB THIN: one report reads this copy | 1524x178 px, slots 680x400@2.7, 100% 100%, ref spin-gem.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 2.5dppx) and (max-resolution: 3dppx) |
 | `spin-gem-bar-2100.webp` | 50.8 dB THIN: one report reads this copy | 1841x198 px, slots 736x414@3, 100% 100%, ref spin-gem.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 3dppx) and (max-resolution: 3.5dppx) |
-| `spin-gem-bar-2400.webp` | 49.6 dB THIN: one report reads this copy | 2088x244 px, slots 680x400@3.7, 100% 100%, ref spin-gem.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 3.5dppx) and (max-resolution: 3.99dppx) |
+| `spin-gem-bar-2400.webp` | 49.6 dB | 2088x244 px, slots 680x400@3.7, 100% 100%, ref spin-gem.png | 2, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 3.5dppx) and (max-resolution: 3.99dppx) |
+| &nbsp;&nbsp;at slots 680x400@3.7 | 49.6 dB | 2088x244 px, slots 680x400@3.7, 100% 100%, ref spin-gem.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 49.6 dB | 2271x244 px, slots 736x414@3.7, 100% 100%, ref spin-gem.png | | |
 | `spin-gem-boost-128.webp` | 46.0 dB THIN: one report reads this copy | 111x59 px, slotsboost 1440x900@1, 100% 100%, ref spin-gem-boost.png | 2, newest 2026-12-08 | (max-resolution: 1.49dppx) and (min-width: 901px) |
 | &nbsp;&nbsp;at slotsboost 1280x800@1 | 50.0 dB | 97x52 px, slotsboost 1280x800@1, 100% 100%, ref spin-gem-boost.png | | |
 | &nbsp;&nbsp;at slotsboost 1440x900@1 | 46.0 dB | 111x59 px, slotsboost 1440x900@1, 100% 100%, ref spin-gem-boost.png | | |
@@ -570,11 +586,14 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | `spin-gem-boost-bar-1500.webp` | 48.0 dB THIN: one report reads this copy | 1298x152 px, slotsboost 680x400@2.3, 100% 100%, ref spin-gem-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 2.2dppx) and (max-resolution: 2.5dppx) |
 | `spin-gem-boost-bar-1780.webp` | 48.8 dB THIN: one report reads this copy | 1524x178 px, slotsboost 680x400@2.7, 100% 100%, ref spin-gem-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 2.5dppx) and (max-resolution: 3dppx) |
 | `spin-gem-boost-bar-2100.webp` | 51.2 dB THIN: one report reads this copy | 1841x198 px, slotsboost 736x414@3, 100% 100%, ref spin-gem-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 3dppx) and (max-resolution: 3.5dppx) |
-| `spin-gem-boost-bar-2400.webp` | 49.7 dB THIN: one report reads this copy | 2088x244 px, slotsboost 680x400@3.7, 100% 100%, ref spin-gem-boost.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 3.5dppx) and (max-resolution: 3.99dppx) |
-| `spin-sheen-128.webp` | 43.4 dB | 773x317 px, slots 736x414@3, 100% 100%, blur 6.0 px, ref spin-sheen.png | 3, newest 2026-12-08 | (max-width: 900px) and (max-resolution: 1.49dppx); (min-width: 601px) and (max-width: 900px) and (min-resolution: 1.5dppx) |
+| `spin-gem-boost-bar-2400.webp` | 49.7 dB | 2088x244 px, slotsboost 680x400@3.7, 100% 100%, ref spin-gem-boost.png | 2, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 3.5dppx) and (max-resolution: 3.99dppx) |
+| &nbsp;&nbsp;at slotsboost 680x400@3.7 | 49.7 dB | 2088x244 px, slotsboost 680x400@3.7, 100% 100%, ref spin-gem-boost.png | | |
+| &nbsp;&nbsp;at slotsboost 736x414@3.7 | 49.7 dB | 2271x244 px, slotsboost 736x414@3.7, 100% 100%, ref spin-gem-boost.png | | |
+| `spin-sheen-128.webp` | 43.1 dB | 953x391 px, slots 736x414@3.7, 100% 100%, blur 7.4 px, ref spin-sheen.png | 4, newest 2026-12-08 | (max-width: 900px) and (max-resolution: 1.49dppx); (min-width: 601px) and (max-width: 900px) and (min-resolution: 1.5dppx) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 44.0 dB | 641x285 px, slots 680x400@2.7, 100% 100%, blur 5.4 px, ref spin-sheen.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 43.8 dB | 878x391 px, slots 680x400@3.7, 100% 100%, blur 7.4 px, ref spin-sheen.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 43.4 dB | 773x317 px, slots 736x414@3, 100% 100%, blur 6.0 px, ref spin-sheen.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 43.1 dB | 953x391 px, slots 736x414@3.7, 100% 100%, blur 7.4 px, ref spin-sheen.png | | |
 | `spin-sheen-256.webp` | 56.3 dB | 252x211 px, slots 390x844@2, 100% 100%, blur 4.0 px, ref spin-sheen.png | 6, newest 2026-12-08 | always |
 | &nbsp;&nbsp;at slots 360x800@4 | 57.0 dB | 458x422 px, slots 360x800@4, 100% 100%, blur 8.0 px, ref spin-sheen.png | | |
 | &nbsp;&nbsp;at slots 390x844@2 | 56.3 dB | 252x211 px, slots 390x844@2, 100% 100%, blur 4.0 px, ref spin-sheen.png | | |
@@ -589,10 +608,11 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | `spin-sheen-bar-448.webp` | 61.6 dB THIN: one report reads this copy | 356x158 px, slots 680x400@1.5, 100% 100%, blur 3.0 px, ref spin-sheen.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 1.49dppx) and (max-resolution: 1.8dppx) |
 | `spin-sheen-bar-540.webp` | 60.8 dB THIN: one report reads this copy | 474x211 px, slots 680x400@2, 100% 100%, blur 4.0 px, ref spin-sheen.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 1.8dppx) and (max-resolution: 2.2dppx) |
 | `spin-sheen-bar-640.webp` | 63.9 dB THIN: one report reads this copy | 546x243 px, slots 680x400@2.3, 100% 100%, blur 4.6 px, ref spin-sheen.png | 1, newest 2026-12-08 | (min-width: 601px) and (max-width: 760px) and (min-resolution: 2.2dppx) and (max-resolution: 2.5dppx) |
-| `spin-sheen-boost-128.webp` | 44.3 dB | 773x317 px, slotsboost 736x414@3, 100% 100%, blur 6.0 px, ref spin-sheen-boost.webp | 4, newest 2026-12-08 | (max-width: 900px) and (max-resolution: 1.49dppx); (min-width: 601px) and (max-width: 900px) and (min-resolution: 1.5dppx) |
+| `spin-sheen-boost-128.webp` | 44.3 dB | 773x317 px, slotsboost 736x414@3, 100% 100%, blur 6.0 px, ref spin-sheen-boost.webp | 5, newest 2026-12-08 | (max-width: 900px) and (max-resolution: 1.49dppx); (min-width: 601px) and (max-width: 900px) and (min-resolution: 1.5dppx) |
 | &nbsp;&nbsp;at slotsboost 680x400@2.7 | 44.8 dB | 641x285 px, slotsboost 680x400@2.7, 100% 100%, blur 5.4 px, ref spin-sheen-boost.webp | | |
 | &nbsp;&nbsp;at slotsboost 680x400@3.7 | 44.9 dB | 878x391 px, slotsboost 680x400@3.7, 100% 100%, blur 7.4 px, ref spin-sheen-boost.webp | | |
 | &nbsp;&nbsp;at slotsboost 736x414@3 | 44.3 dB | 773x317 px, slotsboost 736x414@3, 100% 100%, blur 6.0 px, ref spin-sheen-boost.webp | | |
+| &nbsp;&nbsp;at slotsboost 736x414@3.7 | 44.3 dB | 953x391 px, slotsboost 736x414@3.7, 100% 100%, blur 7.4 px, ref spin-sheen-boost.webp | | |
 | &nbsp;&nbsp;at slotsboost 844x390@3 | 54.0 dB | 174x355 px, slotsboost 844x390@3, 100% 100%, blur 6.0 px, ref spin-sheen-boost.webp | | |
 | `spin-sheen-boost-256.webp` | 55.6 dB | 458x422 px, slotsboost 360x800@4, 100% 100%, blur 8.0 px, ref spin-sheen-boost.webp | 5, newest 2026-12-08 | always |
 | &nbsp;&nbsp;at slotsboost 360x800@4 | 55.6 dB | 458x422 px, slotsboost 360x800@4, 100% 100%, blur 8.0 px, ref spin-sheen-boost.webp | | |
@@ -661,12 +681,13 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2 | 53.0 dB | 219x219 px, slots 680x400@2, img, ref star.png | | |
 | &nbsp;&nbsp;at slots 680x400@2.3 | 50.1 dB | 252x252 px, slots 680x400@2.3, img, ref star.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 47.9 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref star.png | | |
-| `star.webp` | 61.6 dB | 416x416 px, slotsboost 844x390@3, img, ref star.png | 6, newest 2026-12-08 | none in css/ (see js/) |
+| `star.webp` | 61.6 dB | 416x416 px, slotsboost 844x390@3, img, ref star.png | 7, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 61.9 dB | 296x296 px, slots 680x400@2.7, img, ref star.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 61.6 dB | 406x406 px, slots 680x400@3.7, img, ref star.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 62.0 dB | 293x293 px, slotsboost 1920x1080@2, img, ref star.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 61.9 dB | 300x300 px, slotsboost 1920x1080@2.05, img, ref star.png | | |
 | &nbsp;&nbsp;at slotsboost 736x414@3 | 61.7 dB | 359x359 px, slotsboost 736x414@3, img, ref star.png | | |
+| &nbsp;&nbsp;at slotsboost 736x414@3.7 | 61.7 dB | 442x442 px, slotsboost 736x414@3.7, img, ref star.png | | |
 | &nbsp;&nbsp;at slotsboost 844x390@3 | 61.6 dB | 416x416 px, slotsboost 844x390@3, img, ref star.png | | |
 | `tile-gem-rush-192.webp` | 45.9 dB | 154x154 px, lobby 1920x1080@1, img, ref tile-gem-rush.png | 2, newest 2026-12-08 | none in css/ (see js/) |
 | `tile-gem-rush-224.webp` | 44.9 dB THIN: one report reads this copy | 193x193 px, lobby 1536x864@1.25, img, ref tile-gem-rush.png | 1, newest 2026-12-08 | none in css/ (see js/) |
@@ -714,10 +735,11 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 | &nbsp;&nbsp;at slots 680x400@2 | 49.5 dB | 219x219 px, slots 680x400@2, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slots 680x400@2.3 | 46.4 dB | 252x252 px, slots 680x400@2.3, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 43.5 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref topaz.png | | |
-| `topaz.webp` | 60.0 dB | 416x416 px, slotsboost 844x390@3, img, ref topaz.png | 7, newest 2026-12-08 | none in css/ (see js/) |
+| `topaz.webp` | 60.0 dB | 416x416 px, slotsboost 844x390@3, img, ref topaz.png | 8, newest 2026-12-08 | none in css/ (see js/) |
 | &nbsp;&nbsp;at slots 680x400@2.7 | 60.2 dB | 296x296 px, slots 680x400@2.7, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slots 680x400@3.7 | 60.0 dB | 406x406 px, slots 680x400@3.7, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slots 736x414@3 | 60.0 dB | 359x359 px, slots 736x414@3, img, ref topaz.png | | |
+| &nbsp;&nbsp;at slots 736x414@3.7 | 60.0 dB | 442x442 px, slots 736x414@3.7, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2 | 60.2 dB | 293x293 px, slotsboost 1920x1080@2, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.05 | 60.2 dB | 300x300 px, slotsboost 1920x1080@2.05, img, ref topaz.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@2.1 | 60.1 dB | 307x307 px, slotsboost 1920x1080@2.1, img, ref topaz.png | | |
@@ -740,7 +762,7 @@ Byte budget by route (one file per copy): gem3d: 12 copies, 214 KB; lobby: 62 co
 - `gemrush-plaque-band-480-lossless.webp` (130,540 bytes, assets/machine): no reading in these reports
 - `gemrush-plaque-boost.webp` (128,972 bytes, assets/machine): no reading in these reports
 - `gemrush-plaque.webp` (131,588 bytes, assets/machine): no reading in these reports
-- `logo-gem-rush-896.webp` (109,276 bytes, assets/machine): lowest reading 50.5 dB
+- `logo-gem-rush-896.webp` (109,276 bytes, assets/machine): lowest reading 48.4 dB
 - `roulette-wheel.webp` (186,696 bytes, assets/machine): lowest reading 73.8 dB
 - `spin-gem-bar-1060.webp` (103,378 bytes, assets/machine): lowest reading 51.0 dB
 - `spin-gem-bar-1290.webp` (137,442 bytes, assets/machine): lowest reading 48.4 dB

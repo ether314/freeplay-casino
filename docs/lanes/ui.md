@@ -42460,3 +42460,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   97. The hero title at 1280 fits its box (clipping, as set 830 item 91 did at 320). Check: `scrollWidth` ≤ `clientWidth`.
   98. The lobby's tile titles keep a readable size at 320 (at least 12 px, the lobby's own floor). Check: the minimum title font size is 12 px or more.
 - Start: queue item 94 (filter labels on one line).
+
+## Set 831 (2026-12-08): queue items 94 to 98 settled
+- Item 94 (filter labels on one line): mostly passes. Measured with a Range (distinct line boxes): at 390 and 1280 every label is one line. At 320, "Player-favored · 128" wraps to two lines and its pill is 50 px tall (still over the 44 px tap bar). Decision: keep the whole label, do not shorten it (copy), accept the two-line pill at 320 only. Recorded. (The first probe, which subtracted padding from the height, gave false two-line counts for every pill; discarded.)
+- Item 95 (search in view after focus at 390): the box's top and bottom sit inside the viewport. Passes.
+- Item 96 (tile titles at 1280): no title runs past two lines. Passes.
+- Item 97 (hero title at 1280 and 320 and 390): not clipped. Passes.
+- Item 98 (smallest tile title font): 15 px at 320, 17 px at 390, 19 px at 1280. Passes (12 px floor).
+- Queue (five new, each with its check):
+  99. The 320 "Player-favored · 128" pill's two lines are centred and inside its pill (text rectangles inside the pill box). Check: the range rectangles sit inside the pill.
+  100. Filter pill heights at 320 and 390 are at least 44 px (tap bar), as a single probe. Check: all five ≥ 44 px.
+  101. Lobby layout audit (`audit.cjs --ids lobby --widths 320,390,768,1280`) exits 0 after sets 818 and 830. Check: AUDIT clean.
+  102. Lobby tap sizes at 320 by 568 after set 818's filter width change: `tap-size --width 320 --height 568 --ids lobby` reports 0 small targets.
+  103. Keyboard reach on the lobby after the filter width change (set 818): `audit.cjs keyboard --ids lobby` clean.
+- Start: queue item 99 (two-line pill centring at 320).
