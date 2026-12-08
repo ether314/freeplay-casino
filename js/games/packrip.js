@@ -1,0 +1,392 @@
+// Pack Rip: pick a pack, pay its stake, tear it open (drag across the top, or tap) and flip the five cards one at a time, rarest last.
+// Each card has a pay as a multiple of the stake; the pack pays the stake times the sum of its cards' multiples. Return 96.0000% on
+// every tier, exact (js/games/packrip-math.js, proved in tools/simulate-packrip.mjs). The cards are a collection for show: they have
+// no value outside the game and nothing leaves it. With reduced motion on, the tear drag and the foil shimmer are skipped and the
+// cards just flip.
+import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { isQuietWin, quietLine } from './playmode.js';
+import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn } from './packrip-math.js';
+import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg } from './packrip-cards.js';
+
+const BINDER_KEY = 'freeplay.packrip.binder.v1';
+const readBinder = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(BINDER_KEY) || '{}');
+    return v && typeof v === 'object' ? v : {};
+  } catch {
+    return {};
+  }
+};
+const writeBinder = (b) => {
+  try {
+    localStorage.setItem(BINDER_KEY, JSON.stringify(b));
+  } catch {
+    /* private window or blocked storage: the binder is for show, the game still plays */
+  }
+};
+
+const mult = (r) => String(RARITIES[r].x / 100);
+const pct = (w) => (w === 0 ? '·' : (w / 100).toFixed(2).replace(/\.?0+$/, '') + '%');
+const stakeText = (t) => fmt(t.stake);
+const oneInText = (p) => (p >= 0.5 ? `${Math.round(p * 100)}% of packs` : `1 in ${oneIn(p).toLocaleString('en-US')} packs`);
+const svgBox = (c) => {
+  const el = h('span', { class: 'pr-art' });
+  el.innerHTML = creatureSvg(c); // static shapes built from this project's own creature table
+  return el;
+};
+
+/** A face-up card element (also used small, in the pips and the binder). */
+function faceCard(card, extra = '') {
+  const c = card.creature;
+  return h(
+    'div',
+    { class: `pr-face r-${RARITY_IDS[c.rarity]} ${extra}`, 'data-rarity': RARITY_IDS[c.rarity] },
+    h('span', { class: 'pr-name', text: c.name }),
+    svgBox(c),
+    h('span', { class: 'pr-ribbon' }, h('span', { text: RARITIES[c.rarity].name }), h('b', { text: `×${mult(c.rarity)}` })),
+    h('span', { class: 'pr-foil', 'aria-hidden': 'true' }),
+  );
+}
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let tier = TIERS[0];
+  let phase = 'ready'; // ready | tearing | deck | done
+  let busy = false;
+  let dead = false;
+  let pending = null; // { tier, stake, cards, idx, settled }
+  const offSpace = onSpace(() => primary());
+  const timers = new Set();
+  const wait = (ms) => new Promise((ok) => { const t = setTimeout(() => { timers.delete(t); ok(); }, reducedMotion() ? Math.min(ms, 40) : ms); timers.add(t); });
+
+  // ---- pieces of the screen ----
+  const message = h('div', { class: 'dice-message', text: 'Pick a pack, then tear it open.' });
+  const tierBtns = TIERS.map((t) =>
+    h('button', { class: 'pr-tier', role: 'radio', 'aria-checked': t === tier ? 'true' : 'false', 'data-tier': t.id, onclick: () => pickTier(t) },
+      h('b', { text: t.name.replace(' Pack', '') }),
+      h('span', { class: 'pr-price', text: stakeText(t) }),
+      h('span', { class: 'pr-chase', text: `Mythic 1 in ${oneIn(chanceAtLeastOne(t, 5)).toLocaleString('en-US')}` })),
+  );
+  const tierRow = h('div', { class: 'pr-tiers', role: 'radiogroup', 'aria-label': 'Pack tier' }, tierBtns);
+  const stage = h('div', { class: 'pr-stage', 'data-tier': tier.id });
+  const pips = h('div', { class: 'pr-pips', 'aria-label': 'Cards revealed' }, Array.from({ length: SLOTS }, () => h('div', { class: 'pr-pip' })));
+  const totalEl = h('div', { class: 'pr-total muted small', text: '' });
+  const mainBtn = h('button', { class: 'btn btn-primary big', text: 'Rip pack', onclick: () => primary() });
+  const allBtn = h('button', { class: 'btn btn-ghost', text: 'Reveal all', onclick: () => revealAll() });
+  allBtn.hidden = true;
+  const binderBtn = h('button', { class: 'btn btn-ghost', text: 'Binder', onclick: () => showBinder() });
+
+  // ---- the sealed pack, with a tear strip ----
+  let pack = null;
+  function buildPack() {
+    const top = h('div', { class: 'pr-top' }, h('span', { class: 'pr-tearline' }), h('span', { class: 'pr-swipe', text: reducedMotion() ? 'Tap to open' : 'Swipe across to tear →' }));
+    const body = h('div', { class: 'pr-bodypack' },
+      h('span', { class: 'pr-emblem', 'aria-hidden': 'true', text: '✦' }),
+      h('b', { class: 'pr-packname', text: tier.name }),
+      h('span', { class: 'pr-packsub', text: `5 cards · ${stakeText(tier)}` }));
+    pack = h('div', { class: 'pr-pack', role: 'button', tabindex: '0', 'aria-label': `Rip open the ${tier.name} for ${stakeText(tier)}`, 'data-tier': tier.id }, top, body);
+    attachTear(pack);
+    return pack;
+  }
+
+  function attachTear(el) {
+    let start = null;
+    const setTear = (v) => el.style.setProperty('--tear', String(Math.max(0, Math.min(1, v))));
+    el.addEventListener('pointerdown', (e) => {
+      if (phase !== 'ready' || busy) return;
+      start = { x: e.clientX, y: e.clientY, moved: false };
+      try { el.setPointerCapture(e.pointerId); } catch { /* an unsupported pointer: the tap still works */ }
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!start || reducedMotion()) return;
+      const dx = e.clientX - start.x;
+      if (Math.abs(dx) > 8) start.moved = true;
+      const p = Math.abs(dx) / (el.clientWidth * 0.8);
+      setTear(p);
+      if (p >= 1) { start = null; rip(); }
+    });
+    el.addEventListener('pointerup', () => {
+      if (!start) return;
+      const wasTap = !start.moved;
+      start = null;
+      if (wasTap || reducedMotion()) rip();
+      else { el.classList.add('spring'); setTear(0); setTimeout(() => el.classList.remove('spring'), 300); }
+    });
+    el.addEventListener('pointercancel', () => { start = null; setTear(0); });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); rip(); }
+    });
+    // foil shimmer on the pack follows the pointer (skipped with reduced motion)
+    el.addEventListener('pointermove', (e) => {
+      if (reducedMotion()) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(0) + '%');
+      el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(0) + '%');
+    });
+  }
+
+  function showPack() {
+    phase = 'ready';
+    stage.replaceChildren(buildPack());
+    stage.dataset.tier = tier.id;
+    pips.replaceChildren(...Array.from({ length: SLOTS }, () => h('div', { class: 'pr-pip' })));
+    totalEl.textContent = '';
+    mainBtn.textContent = 'Rip pack';
+    allBtn.hidden = true;
+    binderBtn.hidden = false;
+    message.className = 'dice-message';
+    message.textContent = reducedMotion() ? 'Pick a pack, then open it.' : 'Pick a pack, then tear it open: swipe across the top, or tap.';
+    paint();
+  }
+
+  function pickTier(t) {
+    if (busy || phase !== 'ready') return;
+    tier = t;
+    tierBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.tier === t.id ? 'true' : 'false'));
+    sfx('chip');
+    showPack();
+  }
+
+  function paint() {
+    const ready = phase === 'ready';
+    tierBtns.forEach((b) => (b.disabled = !ready || busy));
+    mainBtn.disabled = busy || (phase === 'tearing');
+  }
+
+  // ---- ripping ----
+  function primary() {
+    if (dead || busy || document.querySelector('.modal-backdrop')) return;
+    if (phase === 'ready') rip();
+    else if (phase === 'deck') flipNext();
+    else if (phase === 'done') showPack();
+  }
+
+  async function rip() {
+    if (busy || phase !== 'ready' || dead) return;
+    if (!ctx.ensurePlayable()) return resetTear();
+    if (!store.placeBet(tier.stake)) { toast(`Not enough ₿ for a ${tier.name}.`); return resetTear(); }
+    busy = true;
+    phase = 'tearing';
+    paint();
+    const rarities = drawPack(tier, randInt);
+    const cards = rarities.map((r) => {
+      const pool = creaturesOf(r);
+      return { rarity: r, creature: pool[randInt(pool.length)] };
+    });
+    pending = { tier, stake: tier.stake, cards, idx: 0, settled: false };
+    message.className = 'dice-message';
+    message.textContent = 'Ripping…';
+    sfx('scratch');
+    pack.style.setProperty('--tear', '1');
+    pack.classList.add('torn');
+    await wait(520);
+    if (dead) return;
+    sfx('chip');
+    await wait(260);
+    if (dead) return;
+    showDeck();
+    busy = false;
+    phase = 'deck';
+    paint();
+  }
+
+  function resetTear() {
+    if (pack) pack.style.setProperty('--tear', '0');
+  }
+
+  // ---- the deck: one face-down card at a time ----
+  let cardEl = null;
+  function showDeck() {
+    const t = pending.tier;
+    const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-emblem', text: '✦' }));
+    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id }, h('div', { class: 'pr-flip' }, back));
+    cardEl.addEventListener('click', () => primary());
+    cardEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); primary(); } });
+    cardEl.addEventListener('pointermove', (e) => {
+      if (reducedMotion()) return;
+      const r = cardEl.getBoundingClientRect();
+      const mx = (e.clientX - r.left) / r.width;
+      const my = (e.clientY - r.top) / r.height;
+      cardEl.style.setProperty('--mx', (mx * 100).toFixed(0) + '%');
+      cardEl.style.setProperty('--my', (my * 100).toFixed(0) + '%');
+      cardEl.style.setProperty('--ry', ((mx - 0.5) * 16).toFixed(1) + 'deg');
+      cardEl.style.setProperty('--rx', ((0.5 - my) * 12).toFixed(1) + 'deg');
+    });
+    stage.replaceChildren(cardEl);
+    mainBtn.textContent = 'Flip';
+    allBtn.hidden = false;
+    binderBtn.hidden = true;
+    message.textContent = `Card ${pending.idx + 1} of ${SLOTS}. Tap to flip. The rarest card comes last.`;
+    cardEl.focus({ preventScroll: true });
+  }
+
+  const BEAT = [0, 0, 0, 900, 1300, 1800]; // the pause before a card of this rarity turns over
+  async function flipNext(fast = false) {
+    if (busy || !pending || pending.idx >= SLOTS || dead) return;
+    busy = true;
+    paint();
+    const i = pending.idx;
+    const card = pending.cards[i];
+    const r = card.rarity;
+    const el = cardEl;
+    if (!fast && BEAT[r] && !reducedMotion()) {
+      el.classList.add('charging');
+      el.dataset.rarity = RARITY_IDS[r];
+      sfx('tension', BEAT[r]);
+      await wait(BEAT[r]);
+      if (dead) return;
+    }
+    // is this creature new to the binder?
+    const binder = readBinder();
+    const fresh = !binder[card.creature.id];
+    binder[card.creature.id] = (binder[card.creature.id] || 0) + 1;
+    writeBinder(binder);
+    const face = faceCard(card, fresh ? 'is-new' : '');
+    if (fresh) face.append(h('span', { class: 'pr-new', text: 'NEW' }));
+    el.querySelector('.pr-flip').append(face);
+    el.classList.remove('charging');
+    el.classList.add('flipped');
+    el.removeAttribute('role');
+    el.removeAttribute('tabindex');
+    el.dataset.rarity = RARITY_IDS[r];
+    el.setAttribute('aria-label', `${card.creature.name}, ${RARITIES[r].name}, pays ${mult(r)} times`);
+    flipSound(r, fast);
+    pending.idx = i + 1;
+    const shown = pending.cards.slice(0, pending.idx);
+    const sumX = shown.reduce((a, c) => a + RARITIES[c.rarity].x, 0);
+    totalEl.textContent = `Pack total so far ×${(sumX / 100).toFixed(2)}`;
+    message.className = 'dice-message';
+    message.textContent = `${card.creature.name}: ${RARITIES[r].name}, pays ×${mult(r)}.`;
+    await wait(fast ? 0 : r >= 3 ? 1300 : 750);
+    if (dead) return;
+    // the card slides into its place in the row
+    const pip = pips.children[i];
+    pip.replaceChildren(faceCard(card, 'mini'));
+    pip.classList.add('on');
+    if (pending.idx < SLOTS) {
+      showDeck();
+      busy = false;
+      paint();
+    } else {
+      settle();
+      busy = false;
+      phase = 'done';
+      paint();
+    }
+  }
+
+  function flipSound(r, fast) {
+    if (r === 0 || r === 1) return sfx('card');
+    if (fast && r < 3) return sfx('card');
+    if (r === 2) return sfx('chime');
+    if (r === 3) return sfx('shimmer');
+    if (r === 4) return sfx('tier', 3);
+    sfx('royal');
+    sfx('tier', 4);
+  }
+
+  async function revealAll() {
+    if (busy || !pending || phase !== 'deck') return;
+    allBtn.hidden = true;
+    while (pending && pending.idx < SLOTS && !dead) await flipNext(true);
+  }
+
+  // ---- paying out: when the last card turns, on Reveal all, or when the player leaves mid-reveal ----
+  function settle() {
+    if (!pending || pending.settled) return;
+    pending.settled = true;
+    const { stake, cards } = pending;
+    const rarities = cards.map((c) => c.rarity);
+    const ret = returnFor(stake, rarities);
+    const total = packTotal(rarities) / 100;
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    if (dead) return;
+    totalEl.textContent = `Pack total ×${total.toFixed(2)}`;
+    mainBtn.textContent = 'Rip another';
+    allBtn.hidden = true;
+    binderBtn.hidden = false;
+    const best = Math.max(...rarities);
+    if (ret <= stake) {
+      sfx(ret === 0 ? 'lose' : 'click');
+      message.className = 'dice-message' + (ret < stake ? ' lose' : '');
+      message.textContent = isQuietWin(ret, stake) ? `Pack total ×${total.toFixed(2)}. ${quietLine(ret, stake)}.` : `Pack total ×${total.toFixed(2)}.`;
+    } else {
+      sfx('cashout');
+      message.className = 'dice-message win';
+      message.textContent = `Pack total ×${total.toFixed(2)}. You win ${fmt(ret - stake)}.`;
+      coinShower(best >= 3 ? 90 : 40);
+      if (best >= 4 || ret >= 10 * stake) winBanner(best === 5 ? 'MYTHIC PULL' : best === 4 ? 'LEGEND PULL' : 'BIG PACK', ret - stake);
+    }
+    resultGlow(stage, ret, stake);
+  }
+
+  // ---- dialogs ----
+  function showPaytable() {
+    const rarityRows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), h('td', { text: `×${mult(i)}` }), h('td', { text: String(creaturesOf(i).length) })));
+    const tierBlocks = TIERS.map((t) => {
+      const cols = [t.slots[0], t.slots[3], t.slots[4]];
+      const rows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), ...cols.map((w) => h('td', { text: pct(w[i]) }))));
+      const chase = [3, 4, 5].map((i) => `${RARITIES[i].name} ${oneInText(chanceAtLeastOne(t, i))}`).join(' · ');
+      return h('div', { class: 'pr-odds' },
+        h('h3', { text: `${t.name} · ${stakeText(t)}` }),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Slots 1-3' }), h('th', { text: 'Slot 4' }), h('th', { text: 'Slot 5' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: `Chance a pack holds at least one: ${chase}.` }));
+    });
+    modal({
+      title: 'Pack Rip paytable',
+      className: 'wide',
+      body: h('div', { class: 'paytable pr-paytable' },
+        h('p', { class: 'muted', text: 'A pack holds five cards. A pack pays your stake times the sum of its five cards’ multiples, so a pack of five commons pays back about a quarter of the stake. Cards are shown rarest last.' }),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Rarity' }), h('th', { text: 'Pays' }), h('th', { text: 'Cards' }))), h('tbody', {}, rarityRows)),
+        h('p', { class: 'muted small', text: 'Which creature of a rarity you get is random and changes nothing: every card of a rarity pays the same. Each slot below is drawn on its own from these odds. Slot 4 never holds a common; slot 5 never holds a common or an uncommon.' }),
+        tierBlocks,
+        h('p', { class: 'honest', text: `Long-run return is 96%: on average a pack pays back ₿96 for every ₿100 wagered, in every tier. There is no pity timer and no hidden boost, each pack is independent. Any single session swings far from that.` }),
+        h('p', { class: 'muted small', text: 'The cards are a collection for show. They have no value outside this game and cannot be sold, traded or cashed out.' })),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  function showBinder() {
+    const binder = readBinder();
+    const owned = CREATURES.filter((c) => binder[c.id]).length;
+    const cells = CREATURES.map((c) => {
+      const n = binder[c.id] || 0;
+      const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet' }, svgBox(c), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
+      return cell;
+    });
+    modal({
+      title: `Binder: ${owned} of ${CREATURES.length} found`,
+      className: 'wide',
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-binder' }, cells), h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  showPack();
+  root.append(
+    h('section', { class: 'game packrip' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pack Rip' }), h('span', { class: 'muted small', text: '5 cards · 96% return' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      tierRow,
+      stage,
+      pips,
+      totalEl,
+      message,
+      h('div', { class: 'pr-actions' }, mainBtn, allBtn, binderBtn),
+      h('p', { class: 'hint', text: `Five cards a pack, rarest last. Each card pays a multiple of your stake; the pack pays their sum. A 96% return on every pack; the odds are in the Paytable.` }),
+    ),
+  );
+
+  return {
+    unmount() {
+      dead = true;
+      offSpace();
+      timers.forEach(clearTimeout);
+      // leaving mid-reveal never loses a pack: it is paid as if every card had been turned
+      if (pending && !pending.settled) settle();
+    },
+  };
+}

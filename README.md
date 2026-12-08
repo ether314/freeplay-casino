@@ -21,6 +21,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 
 | Game | Rules | Honest long-run return |
 |---|---|---|
+| Pack Rip | Trading-card packs of original creatures. Pick a Sprout (₿1), Ember (₿5) or Prism (₿25) pack, tear it open and flip five cards, rarest last. Six rarities pay a multiple of the stake (common 0.05× up to mythic 100×); the pack pays the sum of its five cards. The cards are a collection for show and have no value | 96.0000% exact on every tier (`node tools/simulate-packrip.mjs`, exact by the slot odds and 4 million packs played per tier) |
 | Gem Rush Boost (player-favored) | Gem Rush on a boosted paytable: every payout scaled by 1.02/0.99, so the house pays back more than it takes | 102.0000% exact (`node tools/simulate-slots-exact.mjs`) |
 | Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`) |
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`) |

@@ -146,6 +146,7 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'packrip', name: 'Pack Rip', cat: 'table', badge: 'NEW', blurb: 'Rip a pack · five cards, rarest last · 96% return', mod: lazy('./games/packrip.js'), art: lobby.artPackRip },
   { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: lazy('./games/twin.js'), art: lobby.artTwin },
   { id: 'twinboost', name: 'Twin Cards Boost', cat: 'bonus', blurb: 'Player-favored · two cards · same rank pays 16.34× · 102% return', mod: lazy('./games/twin-boost.js'), art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: lazy('./games/tworeel.js'), art: lobby.artTwoReel },
@@ -442,6 +443,7 @@ TRACK_FOR.strike = 'vault';
 TRACK_FOR.lockpick = 'lounge';
 TRACK_FOR.dig = 'gem';
 TRACK_FOR.progress = 'progress';
+TRACK_FOR.packrip = 'lounge';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.twinboost = 'lounge';
 TRACK_FOR.tworeel = 'gem';

@@ -1,0 +1,78 @@
+// Pack Rip's cards: 46 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (colour, body, a feature).
+// Nothing here is taken from any other card game: the names and the drawings are this project's own. The art lane can replace
+// `creatureSvg` with better pictures later; the rest of the game only calls it.
+// Each entry: [name, hue, body, feature]. body 0 round, 1 tall, 2 wide, 3 teardrop, 4 spiky. feature 0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo.
+const LIST = {
+  common: [
+    ['Mossling', 105, 0, 0], ['Puddlewick', 195, 3, 6], ['Thistlepup', 285, 4, 0], ['Burrowby', 28, 2, 0],
+    ['Dewmoth', 170, 1, 2], ['Cinderwren', 12, 0, 2], ['Fernlet', 135, 3, 5], ['Gloamtoad', 250, 2, 4],
+    ['Pebblekin', 40, 0, 5], ['Sootsprite', 270, 4, 4], ['Marshpip', 160, 1, 6], ['Tumblebug', 55, 2, 5],
+    ['Cloverhog', 120, 2, 0], ['Drizzlefin', 210, 3, 6], ['Bramblet', 18, 4, 1], ['Wispcap', 300, 0, 5],
+  ],
+  uncommon: [
+    ['Lanternewt', 50, 3, 4], ['Quillfox', 22, 4, 0], ['Brinehound', 200, 1, 0], ['Mirthmole', 330, 2, 5],
+    ['Glimmerfrog', 145, 0, 6], ['Hollowbat', 265, 1, 2], ['Dunefawn', 35, 3, 3], ['Frostpaw', 190, 2, 0],
+    ['Cobblebear', 25, 2, 1], ['Reedheron', 95, 1, 5], ['Thornbuck', 85, 4, 3], ['Ashotter', 0, 3, 6],
+  ],
+  rare: [
+    ['Emberstag', 15, 1, 3], ['Tidecaller', 205, 3, 6], ['Stormfinch', 225, 0, 2], ['Moonmoth', 255, 1, 2],
+    ['Runehare', 300, 3, 0], ['Gilded Crane', 45, 1, 5], ['Amberlynx', 32, 2, 0], ['Mistwolf', 215, 4, 0],
+  ],
+  epic: [
+    ['Solwyrm', 40, 3, 1], ['Duskphoenix', 350, 1, 2], ['Glacierhart', 185, 1, 3], ['Thornaur', 110, 4, 1], ['Voidpuma', 275, 2, 0],
+  ],
+  legend: [['Eclipse Drake', 280, 4, 2], ['Aurora Whale', 170, 2, 6], ['Sunforge Lion', 30, 2, 5]],
+  mythic: [['The Hollow King', 262, 1, 7], ['Genesis Wyrm', 48, 3, 7]],
+};
+
+/** Every creature as { id, name, rarity (index into RARITIES), hue, body, feature }. */
+export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
+export const CREATURES = [];
+RARITY_IDS.forEach((rid, rarity) => LIST[rid].forEach(([name, hue, body, feature]) => CREATURES.push({ id: CREATURES.length, name, rarity, hue, body, feature })));
+
+/** The creatures of one rarity index. */
+export const creaturesOf = (rarity) => CREATURES.filter((c) => c.rarity === rarity);
+
+// body outlines on a 100 by 100 canvas
+const BODY = [
+  'M50 26c19 0 31 14 31 31s-12 27-31 27-31-10-31-27 12-31 31-31z',
+  'M50 14c16 0 24 18 24 40 0 20-9 32-24 32S26 74 26 54c0-22 8-40 24-40z',
+  'M50 36c24 0 38 9 38 24 0 14-14 22-38 22S12 74 12 60c0-15 14-24 38-24z',
+  'M50 18c8 14 30 22 30 46 0 14-13 22-30 22S20 78 20 64c0-24 22-32 30-46z',
+  'M50 22l9 10 13-4 1 14 13 6-9 11 4 14-15 1-8 12-8-12-15-1 4-14-9-11 13-6 1-14 13 4z',
+];
+
+// the feature drawn behind the body; `c` is the feature colour, `d` a darker one
+const FEATURE = [
+  (c) => `<path d="M30 34 24 12 42 28zM70 34 76 12 58 28z" fill="${c}"/>`,
+  (c) => `<path d="M34 30c-8-4-10-14-6-22 4 8 12 10 14 16zM66 30c8-4 10-14 6-22-4 8-12 10-14 16z" fill="${c}"/>`,
+  (c) => `<path d="M26 56C6 44 4 26 6 20c14 4 24 14 28 28zM74 56c20-12 22-30 20-36-14 4-24 14-28 28z" fill="${c}" opacity=".9"/>`,
+  (c) => `<path d="M38 28 30 10M30 10l-8 4M34 18l-8-2M62 28l8-18M70 10l8 4M66 18l8-2" stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  (c) => `<path d="M78 70c14-2 18-16 12-26-2 10-8 14-16 16z" fill="${c}"/>`,
+  (c) => `<path d="M50 10 44 26h12zM38 16 36 30h10zM62 16 64 30H54z" fill="${c}"/>`,
+  (c) => `<path d="M14 60 4 54l2 14zM86 60l10-6-2 14zM50 84l-8 10h16z" fill="${c}"/>`,
+  (c) => `<ellipse cx="50" cy="12" rx="22" ry="6" fill="none" stroke="${c}" stroke-width="4"/>`,
+];
+
+/** SVG markup (a string of static, project-made shapes) for one creature. */
+export function creatureSvg(c) {
+  const body = `hsl(${c.hue} 62% 52%)`;
+  const dark = `hsl(${c.hue} 55% 30%)`;
+  const belly = `hsl(${(c.hue + 20) % 360} 70% 80%)`;
+  const feat = `hsl(${(c.hue + 40) % 360} 75% 62%)`;
+  const glow = c.rarity >= 4 ? `<circle cx="50" cy="52" r="46" fill="hsl(${c.hue} 90% 70%)" opacity=".22"/>` : '';
+  // the eyes sit higher on tall bodies
+  const ey = c.body === 1 ? 42 : c.body === 2 ? 56 : 50;
+  return (
+    `<svg viewBox="0 0 100 100" role="img" aria-label="${c.name}" focusable="false">` +
+    glow +
+    FEATURE[c.feature](feat) +
+    `<path d="${BODY[c.body]}" fill="${body}" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<ellipse cx="50" cy="${ey + 14}" rx="13" ry="9" fill="${belly}" opacity=".9"/>` +
+    `<circle cx="40" cy="${ey}" r="6" fill="#fff"/><circle cx="60" cy="${ey}" r="6" fill="#fff"/>` +
+    `<circle cx="41.5" cy="${ey + 1}" r="3" fill="#1b1230"/><circle cx="61.5" cy="${ey + 1}" r="3" fill="#1b1230"/>` +
+    `<circle cx="42.5" cy="${ey - 0.5}" r="1" fill="#fff"/><circle cx="62.5" cy="${ey - 0.5}" r="1" fill="#fff"/>` +
+    `<path d="M45 ${ey + 11}q5 4 10 0" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/>` +
+    `</svg>`
+  );
+}

@@ -11,8 +11,11 @@ Done when each new game plays in the lobby and its simulator output matches the 
 Route `packrip`, name "Pack Rip", files `js/games/packrip.js`, `packrip-math.js`, `packrip-cards.js`, `css/packrip.css`, `tools/simulate-packrip.mjs`,
 `tools/playtest/packrip.cjs`. Sections, each shipped with `node tools/lane/ship.cjs --smoke packrip,dice,slots`:
 1. [done] Design note and simulator (`packrip-math.js`, `simulate-packrip.mjs`): every tier exactly 96.0000%, plus millions of packs played.
-2. Screen: tier pick, tear (drag or tap), one-at-a-time reveal rarest last, Paytable with the odds, binder, lobby entry (`badge: 'NEW'`), README row, CHANGELOG.
-3. Playtest `tools/playtest/packrip.cjs`, `return-text.cjs --paytable`, `audit.cjs --ids packrip` at 320 and 390 px.
+2. [done 2026-12-08] Screen: tier pick, tear (drag or tap), one-at-a-time reveal rarest last, Paytable with the odds, Binder, lobby entry (`badge: 'NEW'`), README row, CHANGELOG.
+3. [done 2026-12-08] Playtest `tools/playtest/packrip.cjs` (wallet change equals the pack's pay, rarest last, reduced motion, leaving mid-reveal, 44 px targets); `return-text.cjs --paytable`, `--lobby` and header modes, `audit.cjs` layout, contrast and keyboard for `packrip`, name-check and title-check: all clean.
+4. Next (queue): (a) a real pack and card art pass from the art lane (ask in `cross-lane.md`; `creatureSvg` in `packrip-cards.js` is the one function to replace); (b) a sound pass for the tear and the rare reveals by the feel lane (now reuses `scratch`, `tension`, `shimmer`, `tier`, `royal`); (c) pack art in the lobby tile; (d) tilt-follow on the card with the phone's motion sensor (skipped: needs a permission prompt on iOS, person-only to judge).
+
+Decisions made while building: payouts settle when the last card turns, on Reveal all, or on leaving (a mid-reveal leave is attributed to whatever route the router has set by then, a tally-only nuance). Binder is kept in this browser's localStorage (`freeplay.packrip.binder.v1`), outside the wallet state, and a cleared storage only empties the picture book. Header shows "5 cards · 96% return". Person-only: watch the tear and the reveals on a real phone and listen to the sounds (see REVIEW.md).
 
 Hard rules from the manager session (kept here so the next session sees them):
 - Original IP only: no Pokemon name, logo, card layout, creature or art, anywhere. The theme is the "Glowfen": 46 original creatures drawn
