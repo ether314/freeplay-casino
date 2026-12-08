@@ -46300,3 +46300,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1123. Vision: the dice Clear button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (set 1119 measured Clear at 44 px; re-measure).
   1124. Vision: the roulette Spin button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1122.
+
+## Set 1139 (1122 to 1124 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1122 (blackjack Clear and Deal at least 44 px at 390 × 844): Clear 46 px, Deal 53 px. Passes.
+- Item 1123 (dice Clear at least 44 px at 390 × 844): 44 px. Passes, exactly on the floor.
+- Item 1124 (roulette Spin at least 44 px at 390 × 844): 56 px. Passes.
+- Queue (open; three items):
+  1125. Vision: the lobby's hero "Your numbers" top bar button is at least 44 px at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1126. Vision: the keno board's cells stay inside the 320 × 568 viewport width. Check: the first and last `.kn-cell` edges are inside 0 to 320 px at 320 × 568 (to be measured).
+  1127. Vision: the blackjack felt's text stays inside the felt at 320 × 568. Check: the "BLACKJACK PAYS" label box is inside `.felt` at 320 × 568 (to be measured; read by eye if the selector fails).
+- Start: queue item 1125.
