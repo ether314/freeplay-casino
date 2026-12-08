@@ -1831,3 +1831,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0; count recorded.
 
 - Next: item 1 of set 858.
+
+## Set 858 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 320 --ids lobby`: 21 pointer targets, 1 search clear button, 0 under 44 px.
+- Item 2 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). The count of routes "without a visible title" moved between runs (18, 19, 22), so set 859 item 1 checks why.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px.
+
+## Queue for set 859 (start item 1 next)
+1. Vision: run `title-sizes.cjs` twice at 390 and compare the lists of routes without a visible title. Check: the lists are the same, or the difference is explained (for example, the route sample or load timing) and recorded.
+2. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,slots` (foreground). Check: exit 0.
+
+- Next: item 1 of set 859.
