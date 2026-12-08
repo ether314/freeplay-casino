@@ -40661,3 +40661,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ttttttt (new): on gem3d or another game with a Paytable, at 390 by 844 with a 100 percent root, the Paytable dialog's Close control is inside the viewport after scrolling it (check: the control is measured after the scroll, one game named).
   3. Vision uuuuuuu (new): at 1280 by 800 with a 100 percent root, the lobby's `.filters` block is one row (check: the five pills share one top, or the row count is written here).
 - Next: item 1 of set 659 (Close after scroll at 320 on slots).
+
+
+## Six-hundred-and-fifty-ninth set (2026-12-08): closes set 659; queues set 660 (the Paytable close after scroll on a third game, the lobby's first tile at 1280 after a filter tap, the search field's width at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 659 results (no css or js change this set): item 1 PASS: at 320 by 568 with a 120 percent root, scrolling the slots Paytable to its bottom puts Close at y 470 to 521, inside the viewport (Vision sssssss). Item 2 PASS: at 390 by 844 with a 100 percent root, scrolling gem3d's Paytable puts Close at y 734 to 780, inside the viewport (Vision ttttttt). Item 3 PASS: at 1280 by 800 with a 100 percent root the five filter pills share one row (top at y 778), so the desktop filter bar is one row (Vision uuuuuuu). Probe: the scratchpad file set659.cjs.
+- Queue for set 660, three items, each measured with the result recorded (start item 1 next):
+  1. Vision vvvvvvv (new): at 1280 by 800 with a 100 percent root, after a tap on the "Slots" filter the first tile is in the viewport (check: the first `a.tile`'s top is at or above 800 and its bottom is above 0).
+  2. Vision wwwwwww (new): at 390 by 844 with a 100 percent root, the search field's width is at least 240 px (check: its width is 240 or more).
+  3. Vision xxxxxxx (new): at 390 by 844 with a 120 percent root, the Paytable's dialog heading (`h2`) is fully inside the viewport (check: the heading's top is at least 0 and its bottom at most 844).
+- Next: item 1 of set 660 (first tile after a Slots tap at 1280).
