@@ -225,3 +225,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Small text at 320 (the count is a measurement): `node tools/ui/small-text.cjs --below 11` exits 0 and its count is recorded.
 
 - Next: item 1 of set 718 (keyboard audit on odd routes).
+
+## Set 718 (2026-12-08)
+- Item 1 PASS: `audit keyboard --ids <odd routes>` printed `KEYBOARD: clean (142 screens)`, exit 0 (scratchpad `odd718a.txt`).
+- Item 2 PASS: `title-check` printed `lobby title "Freeplay"; game routes 280; titles naming the game 280; mismatches 0`, exit 0 (scratchpad `title718.txt`).
+- Item 3 PASS: `small-text --below 11` printed `text elements under 11px at 390 px: 0 across 0 of 284 routes`, exit 0 (scratchpad `small718.txt`).
+
+## Queue for set 719 (three checks; start item 1 next)
+1. Lobby filter chips keep a 44 px tap height at 390 by 844: each `.filters .filter` is 44 px or taller.
+2. Arcade stat values stay on one line at 320 by 568 with a 120 percent root: `node tools/ui/arcade-hud.cjs --widths 320` exits 0.
+3. Focus-return after Escape on the odd routes' Paytables: `node tools/ui/focus-return.cjs` exits 0.
+
+- Next: item 1 of set 719 (lobby filter chip tap heights at 390).
