@@ -13036,3 +13036,16 @@ Start: queue 732 item 1.
 3. Vision: the `logo-gem-rush-224` and `logo-gem-rush-boost-224` rows: after item 2, read whether the 224 copies still have a view in the band (the 390 px view, 44.5 and 44.9) so the next session knows they still serve. Check: one line each in these notes.
 
 Start: queue 733 item 1.
+
+1 RESULT (2026-12-08, DONE; see the boost split above): reported in the queue 732 entry.
+2 RESULT (2026-12-08, DONE): the 1920 by 1080 at 1x base logo reads `logo-gem-rush-288` at 246 by 62 px, 44.1 dB, unchanged by the split (the band is 1.25 to 1.34x, so 1x is outside it).
+3 RESULT (2026-12-08, DONE): the gate. `reports/q733-logo-split.txt` and `reports/q733-logo-split-boost.txt` are listed; `copies-list.py` regenerated the table from 73 reports (208 copies), and `check-copy-table.sh` exits 0. The new rows: `logo-gem-rush-220.webp` 61.0 dB (THIN, one report) and `logo-gem-rush-boost-220.webp` 61.5 dB (THIN, one report). The summary is unchanged: lowest 37.4 dB, 18 NEAR, 5 UNDER. The UNDER rows are `lightbar-448` (37.4, parked), `logo-gem-rush-224` (38.5, history: the 224 copy no longer draws at 560 by 700 in the band, where its 220 px box now takes the 220 cut; it still draws at 390 by 844 at 44.5), `spin-gem-boost-384`, `stage-gem-portrait-512`, and `tile-gem-rush-240` (the removed file's history, queue 729).
+   The boost 224 row (41.0 NEAR, 212 by 53 px at slotsboost 540 by 640) is the same history: its 220 cut draws at 501 px and up; the 224 copy still draws at 390 (44.9).
+
+## Queue 734 (2026-12-08; written when queue 733 closed)
+
+1. Vision: the Blocked list's remaining items, read once with the logo split in mind: the lightbar-448 is the only band left UNDER in the phone band; decide whether a 448-width split of the lightbar (the 1.25 to 1.34x band) is the same method as the logo, and write one line. Check: the decision line in these notes.
+2. Vision: `tools/ui/audit.cjs --ids slotsboost,slots,lobby --widths 390,1280` once more after queues 731 to 733, foreground, three-minute limit. Check: exit 0, or each finding named here.
+3. Vision: the split's byte cost, one line: 220 copies added this cycle (base 15,420 bytes, boost 11,480 bytes) against the 224 copies they sit beside (base and boost 224 files on disk). Check: the line in these notes.
+
+Start: queue 734 item 1.

@@ -143,3 +143,7 @@ docs/lanes/reports/q698-crown143.txt
 docs/lanes/reports/q698-diamond.txt
 # q699-diamond288: queue 699 (diamond 288 at lobby 2.155 and 2.19 as drawn: 42.9 and 42.0 dB)
 docs/lanes/reports/q699-diamond288.txt
+# q733-logo-split.txt: queue 733 (logo 220 split readings, slots: base logo at 560 by 700 and 390 by 844 at 1.3 and 1.25x, and 1920 by 1080 at 1x)
+docs/lanes/reports/q733-logo-split.txt
+# q733-logo-split-boost.txt: queue 733 (boost logo 220 split readings at 560 by 700 and 390 by 844)
+docs/lanes/reports/q733-logo-split-boost.txt
