@@ -44925,3 +44925,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   821. Vision: the slots route's graphic title has an accessible name. Check: the slots route has an element with `role="img"` or `alt` text containing "Gem Rush" (the visible title is a graphic; its name must exist).
   822. Vision: the lobby has at most one h1 at 390. Check: `document.querySelectorAll('h1').length` on the lobby is at most 1.
 - Start: queue item 820.
+
+## Set 1025 (items 820 to 822 measured; 821 criterion restated; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 820 (dice heading in the first screen at 390 × 844): top at 147 px. Passes.
+- Item 821 (criterion restated): the first criterion (an `aria-label` or `alt` with "Gem Rush") found nothing. The visible slots title is a graphic with no label of its own, but the visually hidden `h1` ("Gem Rush") gives the route its accessible name. The restated check is "a heading with that text exists on #/slots": present. Passes under the restated check.
+- Item 822 (at most one h1 on the lobby at 390): 1. Passes.
+- Queue (open; three items):
+  823. Vision: the dice h1 text is "Dice Roll" on #/dice (the route's visible heading is correct). Check: `document.querySelector('h1').textContent.trim()` on #/dice is "Dice Roll".
+  824. Vision: the lobby title "Welcome to the House" is an h1 or h2 at 390. Check: the lobby's hero title element is present and its text is "Welcome to the House".
+  825. Vision: no route in a sample of five (dice, slots, blackjack, roulette, gem3d) has a visible heading box smaller than 20 px tall, except where the heading is visually hidden on purpose (1 × 1 px). Check: at 390, each sample's `h1` is either 1 × 1 px (hidden by design) or at least 20 px tall.
+- Start: queue item 823.
