@@ -46882,3 +46882,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1261. Vision: the roulette Spin button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
   1262. Vision: the dice Clear button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
 - Start: queue item 1260.
+
+## Set 1188 (1260 to 1262 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1260 (blackjack Deal right edge inside 568 px at 568 × 320): right edge at 449 px. Passes.
+- Item 1261 (roulette Spin at least 44 px at 568 × 320): 56 px. Passes.
+- Item 1262 (dice Clear at least 44 px at 568 × 320): 44 px, on the floor. Passes.
+- Queue (open; three items):
+  1263. Vision: the slots SPIN button's right edge is inside 568 px at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
+  1264. Vision: the keno board's right edge is inside 568 px at 568 × 320. Check: the rightmost `.kn-cell` edge is at most 568 px at 568 × 320 (to be measured).
+  1265. Vision: the mines grid's right edge is inside 568 px at 568 × 320. Check: the rightmost mines cell edge is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1263.
