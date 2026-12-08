@@ -1868,3 +1868,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
 
 - Next: item 1 of set 861.
+
+## Set 861 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 9 Paytable returns checked this run (11 in set 854; the route sample moves), 0 mismatches.
+
+## Queue for set 862 (start item 1 next)
+1. Vision: check whether the features lane changed the arcade page since set 850: `git log --oneline -5 -- js/features/arcade.js css/minigames.css`. If it changed, re-measure the arcade stat-line gaps at 1280 (scratch probe, deleted) and note whether the rhythm is now even. If not, record "no change, request still open".
+2. Vision: check whether the art lane changed the hero coin since set 850: `git log --oneline -5 -- js/hero3d.js assets/` and the hero's canvas rect at 320 by 640. Check: recorded; a visible change is judged with a scratch screenshot.
+3. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0; count recorded.
+
+- Next: item 1 of set 862.
