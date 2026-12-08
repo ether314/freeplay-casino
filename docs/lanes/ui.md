@@ -41695,3 +41695,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Roulette chip row at 320 px: the four chip buttons fit one row without horizontal scroll (scroll width 320). Route: roulette. Not yet measured.
 5. The lobby's ENTER pills at 1024 by 768 share a bottom edge per row (the set 734 check, repeated at tablet width). Route: the lobby. Not yet measured.
 - Next: set 741 item 3 (keno dock centre line).
+
+## Set 741 item 3 closed (2026-12-08): PASS
+- Keno dock at 390 by 844: BET, the amount, ½ and 2× all sit on one centre line (806 px, 0 px apart). No change.
+- Next: set 741 item 4 (the roulette chip row at 320 px).
