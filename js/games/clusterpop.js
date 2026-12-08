@@ -79,6 +79,7 @@ export function mountCluster(root, ctx, { pays, title, pct, allText }) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     found.forEach((cl) => cl.cells.forEach((i) => cells[i].classList.add('hit')));
+    cells.forEach((c) => { if (!c.classList.contains('hit')) c.classList.add('lone'); }); // lone gems pay nothing, so they step back
     board.setAttribute('aria-label', 'Gem grid: ' + grid.map((c, i) => `${i + 1} ${NAME[c]}`).join(', '));
     const total = multipleFor(grid, pays);
     const best = found.reduce((m, c) => Math.max(m, c.size), 0);
