@@ -3622,4 +3622,18 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/landscape-check.cjs` (default viewports, 844 by 390 and 667 by 375). Check: 0 sideways scroll and 0 Close out of reach; the accepted limits named in set 838 and set 584 are the only rows left.
 3. `node tools/ui/tap-size.cjs --width 320`. Check: 0 pointer targets under 44 px on a tap.
 
-- Next: item 1 of set 1021 (`close-box.cjs --widths 320,390`).
+## Set 1021 result (2026-12-08)
+- Item 1 PASS: `close-box.cjs --widths 320,390` exit 0 (run in the background, one wait): 726 dialogs, 0 Close outside its box or the viewport, 0 without a Close control.
+- Item 2 NOT MET AS WRITTEN, decision recorded: `landscape-check.cjs` exit 1. Sideways scroll 0 and Close out of reach 0 (728 dialogs). "Main action below the viewport" 178 rows over 107 routes at 667 by 375 and 844 by 390: Roll 56, Deal 30, SPIN 28, Start 26, Spin 16, Play 8, Flip 8, Draw 6. Only the SPIN rows fall under the set 838 decision; the other labels were not covered by it, so the queue wording was too narrow.
+  - Decision (this session): accept the landscape height limit for now, on the set 838 reasoning. A phone held sideways is 375 to 390 px tall, the page scrolls vertically, nothing clips and no control is unreachable. Rejected: changing each game's stage height now. That is a per-game layout change across the games lane's files, and one change would not fix the other families. Revisit as Vision item 1 below.
+- Item 3 PASS: `tap-size.cjs --width 320` exit 0: 3865 pointer targets, 0 under 44 px on a tap.
+
+## Vision (landscape main action, from set 1021)
+1. Measure the landscape main-action height per game family at 844 by 390 (`landscape-check.cjs --viewports 844x390`) and record the count per family. Check: the families and counts are written here, with no route missing from the 107.
+
+## Queue for set 1022 (three items, each with its check; start item 1 next)
+1. `node tools/ui/text-widows.cjs` at 390, 1280 and 320 px. Check: 0 one-word last lines on game screens (the lobby's three-word titles stay a recorded limit, section 104).
+2. Vision 1 above: `node tools/ui/landscape-check.cjs --viewports 844x390` (background, one wait). Check: family counts written here.
+3. `node tools/ui/return-text.cjs --lobby`. Check: exit 0 (each lobby tile's "N% return" matches its note).
+
+- Next: item 1 of set 1022 (`text-widows.cjs`).
