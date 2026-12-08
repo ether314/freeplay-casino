@@ -45001,3 +45001,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   834. Vision: crash at 320 × 640 read as an image. Check: 2x screenshot of #/crash at 320 × 640; record the first fault, or "no fault".
   835. Vision: mines at 390 × 844 read as an image. Check: 2x screenshot of #/mines at 390 × 844; record the first fault, or "no fault".
 - Start: queue item 833.
+
+## Set 1031 (screenshot reviews of keno, crash and mines; a real fault on crash fixed; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno at 390 × 844 (read as an image): clear. One decorative detail: a pink bulb on the top-left edge of the board is half outside the frame. Kept (decorative, no effect on use); recorded.
+- Crash at 320 × 640 (read as an image): the main action, Bet, sat below the fold. Measured: Bet 630 to 682 px at 320 × 640 and 320 × 568 (the fold is 640 and 568); the 390 × 844 layout clears it (681 to 741 px). Cause: the stack (graph 154 px, heading, auto cash-out row, chips, bet line) is taller than a short phone.
+- Rejected fixes, measured: (a) a sticky bet dock on portrait phones, as roulette has. It brings Bet into view but covers the multiplier ("1.00×") and the status line, which are the screen's main readout: worse. Reverted. (b) a narrower auto cash-out row: the row already fit on one line; no change. Reverted.
+- Fix (kept): at max-height 700 px the crash graph is 300 by 108 (was 300 by 160), `body .game.crash .crash-view` in css/app.css (UI-S1031-1). Measured: Bet 580 to 632 px at 320 × 640 (in view, 8 px clear); the multiplier and the graph read clearly (screenshot read as an image); 390 × 844 unchanged (681 to 741); the layout audit (`node tools/ui/audit.cjs --ids crash --widths 320,390`) is clean.
+- Known limit: 320 × 568 (the smallest phones) keeps Bet below the fold (Bet at 580 to 632 px, needs about 65 px more). Recorded, not changed: the only further saving would be the graph's heading or the chip size, each of which weakens the screen.
+- Queue (open; three items):
+  833. Vision: the mines screen at 390 × 844 read as an image (2x screenshot taken in set 1031's run; read it next). Check: no fault, or a fault with its measured position and CSS file.
+  834. Vision: keno's decorative bulb cut at the board's top-left edge: decide keep or clip the bulb inside the frame. Check: the bulb's bounding box is inside the board's box at 390 × 844 (or recorded as decorative with the reason).
+  835. Vision: crash at 320 × 568 is the recorded limit; re-check after any change to the chip or graph sizes. Check: Bet's bottom at 320 × 568 is at most 568 px, or the limit is restated with the measured figure.
+- Start: queue item 833.
