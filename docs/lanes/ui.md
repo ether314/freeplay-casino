@@ -42602,3 +42602,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   147. Lobby first tile top at 390 by 664: recorded with the fold; no change unless a decision is needed. Check: numbers recorded.
   148. Lobby contrast at 390 by 664 is the same palette as 390 by 844 (fixed CSS); recorded as holding. Check: sampled ratio unchanged.
 - Start: queue item 144 (add a height option to the two tools).
+
+## Set 841 (2026-12-08): queue items 144 to 148 settled
+- Item 144 (height option): `text-widows.cjs` already takes `--height` (line 80): `--widths 1280 --height 720 --ids lobby` runs, 0 one-word last lines of 1144. No tool change needed for it. The audit has no height option: its probes hard-code a height in several places (900 px at lines 384, 462, 858, 863, 911), so adding one is not a small change. Not done; recorded as a limit: the audit covers widths only.
+- Item 145 (keyboard reach at 720 height): NOT MEASURED, because the keyboard mode has no height option (set 844 item 144 limit). Recorded.
+- Item 146 (lobby taps at 390 by 664): 0 small targets of 19. Passes.
+- Item 147 (first tile at 390 by 664): hero card 193 px; the search starts at 1434 px; the first tile at 1494 px; one tile per row (281 rows). Recorded; the set 774 order holds. No change.
+- Item 148 (contrast at 390 by 664): the palette is fixed CSS; the sampled ratios (set 835) hold. Not re-sampled at this height; recorded.
+- Queue (five new, each with its check):
+  149. Lobby first-tile and search positions at 390 by 844 against the set 806 hero padding (the numbers before and after 16 px padding): recorded in the notes once. Check: the card height 210 and the first tile 1520 are re-measured and match set 806.
+  150. Lobby taps at 360 by 740 (a common Android width): `tap-size --width 360 --height 740 --ids lobby` reports 0 small targets. Check: 0.
+  151. Lobby audit at 360 (widths): `audit.cjs --ids lobby --widths 360` exit 0. Check: AUDIT clean.
+  152. Lobby text widows at 360: `text-widows.cjs --widths 360 --ids lobby`. Check: 0.
+  153. Lobby small text at 360: `small-text.cjs --below 11 --width 360 --ids lobby`. Check: 0 text elements under 11 px.
+- Start: queue item 149 (re-measure the hero padding numbers).
