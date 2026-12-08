@@ -43930,3 +43930,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   570. Vision: the dialog's heading ("Your numbers") is one line at 320 (`text-wrap: balance`, set 2026 family). Check: the h2 is at most two lines at 320; record the count.
   571. Vision: opening a second dialog from inside the first (for example a Paytable from "Your numbers") stacks it above the first, and closing the second leaves the first open. Check: the first dialog is still in the DOM and its focus returns to the control in the first dialog.
 - Start: queue item 569 (backdrop blocks taps).
+
+## Set 939 (items 569 to 571 measured; queue refilled)
+
+- Item 569 (the open dialog's backdrop takes taps over the page): at a visible tile's centre (195, 285) at 390, the element is the tile before the dialog opens and the backdrop after. Passes. (Two earlier probes picked a tile off screen or scrolled the page away, and were not used.)
+- Item 570 (the "Your numbers" heading is one line at 320): one line. Passes.
+- Item 571 (a Paytable opened from inside "Your numbers" stacks above it and returns focus): withdrawn. "Your numbers" has no Paytable link, so no nested dialog path exists. The Paytable is opened from a game screen only.
+- Queue (open; three items):
+  572. Vision: the "Your numbers" stat values use tabular figures (`font-variant-numeric: tabular-nums`), so the digits align in a column at 390. Check: computed `font-variant-numeric` on each stat value includes `tabular-nums`.
+  573. Vision: when "Your numbers" opens, focus lands inside the dialog on its first control, not on the page behind it (keyboard users start in the dialog). Check: `document.activeElement` is inside `[role="dialog"]` right after opening at 390.
+  574. Vision: the phone's `.jump-floor` link is visible to screen readers (no `aria-hidden` on it or an ancestor) at 390. Check: `closest('[aria-hidden="true"]')` is null for the jump link.
+- Start: queue item 572 (tabular figures in the stat values).
