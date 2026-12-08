@@ -41905,3 +41905,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The stage gap above the main action at 568 by 320 (set 756): `picture-gap.cjs --min 10` at 320 by 568 where the stage has a picture.
   5. The Vault Rush zoom at 901 to 1000 px wide and 761 to 800 px high (set 766 band and the art lane's 761 to 920 band overlap): `fold-check --width 1000 --height 780 --ids vaultrush,vaultboost` to confirm the two zoom rules do not fight.
 - Start with item 5 (a quick overlap check). Its result goes here.
+
+## Set 768 done (2026-12-08): Vision item 5, the Vault Rush zoom bands do not overlap
+- `fold-check --width 1000 --height 780` and `--height 760` on Vault Rush and Vault Rush Boost: 0 folds both. The set 766 band (760 px high or less) and the art lane's band (761 to 920 px high) cannot both apply, because their heights do not overlap. No change.
+- Next Vision item: item 1 (the lobby filter row at 320 px), the first of the list in set 767.
