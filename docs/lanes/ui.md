@@ -40851,3 +40851,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision yyyyyyyyy (new): at 1280 by 800 with a 100 percent root, the Paytable's close control has an accessible name (check: its `aria-label` or text is "Close").
   3. Vision zzzzzzzzz (new): at 1280 by 800 with a 100 percent root, after a search for "keno" the `.pill` count text is unchanged (check: the balance text before and after the search is the same).
 - Next: item 1 of set 678 (first row holds one tile at 390).
+
+
+## Six-hundred-and-seventy-eighth set (2026-12-08): closes set 678; queues set 679 (the lobby's tile count on the desktop's second row, the Paytable close's keyboard focus on open, the lobby's first search result's name)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 678 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 100 percent root the first row holds 1 tile (Vision xxxxxxxxx). Item 2 PASS: the slots Paytable's close control is named "Close" at 1280 by 800 (Vision yyyyyyyyy). Item 3 PASS: the balance reads "₿100.00" before and after a "keno" search at the same size (Vision zzzzzzzzz). Probe: the scratchpad file set678.cjs.
+- Queue for set 679, three items, each measured with the result recorded (start item 1 next):
+  1. Vision aaaaaaaaaa (new): at 1280 by 800 with a 100 percent root, the second row of lobby tiles holds 3 tiles (check: the count of tiles whose top is in the second row is 3).
+  2. Vision bbbbbbbbbb (new): at 1280 by 800 with a 100 percent root, opening the slots Paytable moves focus into the dialog (check: `document.activeElement` is inside `[role=dialog]`).
+  3. Vision cccccccccc (new): at 1280 by 800 with a 100 percent root, the first lobby search result's name after a search for "keno" is "Keno" (check: the first `.tile-title` text is "Keno").
+- Next: item 1 of set 679 (second desktop row holds three tiles).
