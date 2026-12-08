@@ -2,6 +2,10 @@
 
 - Gem Stack's Drop was 16 px below the fold and Bingo's Call 28 px below it in windows 861 to 899 px high. Both screens are now zoomed to 0.9 in that height range, so both buttons are visible. Windows 900 px high and taller are unchanged.
 
+## UI lane: the lobby hero's coin is whole on a phone held sideways
+
+On a phone held sideways (844 by 390 and 667 by 375), the hero's decorative coin sat on the card's top edge, and the card's overflow cut off its top. It now sits 12 px lower, inside the dotted frame, and nothing else in the hero moves. Portrait is unchanged.
+
 ## UI lane: Bingo's Call and Gem Stack's Drop are above the fold on a 1366 by 768 laptop
 
 - Bingo's Call was 3 px below the fold and Gem Stack's Drop 28 px below it at 1366 by 768. Both screens are now zoomed a little less in windows 761 to 800 px high (Gem Stack to 0.75, Bingo to 0.8), so both buttons are visible. Taller and shorter windows are unchanged.

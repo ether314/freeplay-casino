@@ -1700,3 +1700,29 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,dice` (foreground, timeout 580 s). Check: exit 0.
 
 - Next: item 1 of set 848.
+
+## Set 848 (2026-12-08)
+- Item 1 PASS (judgement, no change): the slots main screen at 1280 by 800 (scratch screenshot set848-slots-1280.png in the scratchpad). Reels, HUD and SPIN are all in view, and the footer hint sits below them. Decision: keep.
+- Item 2 PASS: `return-text.cjs --paytable` on current main: 11 Paytable returns checked, 0 mismatches.
+- Item 3 PASS: `audit.cjs --widths 320 --ids slots,gem3d,dice` exit 0: clean.
+
+Plateau note: the odd-route audits are clean across these sets. The open items are the recorded limits (landscape SPIN on slots and gem3d, set 838; landscape first-tile rows, set 584; header returns, set 842). Set 849 looks at screens the sets have not yet judged by eye.
+
+## Queue for set 849 (start item 1 next)
+1. Vision: scratch screenshot of "Your numbers" (the progress page) at 1280 by 800 (scratchpad, read it). Check: one judgement in the notes with the path; one concrete change if a card or column reads poorly, else a recorded decision.
+2. Vision: scratch screenshot of the arcade page at 1280 by 800 (scratchpad, read it). Check: the same, with its path.
+3. Vision: scratch screenshot of the lobby at 844 by 390 (landscape), scratchpad, read it. Check: one judgement recorded, with its path, including whether the filter row reads as a row.
+
+- Next: item 1 of set 849.
+
+## Set 849 (2026-12-08)
+- Item 1 (judgement, no change): "Your numbers" at 1280 by 800 (scratch screenshot set849-progress-1280.png in the scratchpad). The two-column grid reads well. The space under the right column is the natural gap between cards of unequal height. Decision: keep. Copy note for the features lane (their file, not changed here): the Daily chest list names "Lockpick" twice ("Lockpick: 0 guesses made" and "Lockpick: 0 codes cracked"). Unclear whether those are two games; the features lane decides.
+- Item 2 (judgement, found work): the arcade page at 1280 (scratch screenshot set849-arcade-1280.png) is a plain stack of text lines with no card. The gaps between its stat lines are uneven: about 33 px and 45 px in the first stack. The markup is js/features/arcade.js (features lane); the styles sit in css/app.css (UI lane) and css/arcade.css and css/minigames.css (no owner for arcade.css in the lane table; minigames.css is features). Queued as set 850 item 2.
+- Item 3 (judgement, found a defect): the landscape lobby at 844 by 390 (scratch screenshot set849-lobby-844x390.png): the hero's decorative coin is cut off at the top edge of the hero card, sitting on the frame line. Queued as set 850 item 1 (UI lane hero CSS).
+
+## Queue for set 850 (start item 1 next)
+1. Vision (defect): measure the hero's coin canvas (`.hero canvas`) and the hero card at 844 by 390 (scratch probe, deleted). Find the rule that places the canvas (css/app.css). Fix: in the landscape query (orientation landscape, max-height 430 px), move the canvas down so its top is at least 8 px inside the hero card. Check: the canvas rect is inside the hero rect on 844 by 390 and 667 by 375; `audit.cjs --widths 390 --ids lobby` exit 0.
+2. Vision (polish): measure the arcade page's stat-line gaps at 1280 (scratch probe), find the rule that sets them. If the rule is in css/app.css, unify the gaps to one value. If it is in a features-lane file, log the change in docs/lanes/cross-lane.md first (one line, naming the item) and make the minimal change. Check: all gaps equal, `audit.cjs --widths 390,1280 --ids arcade` exit 0.
+3. Vision: ship items 1 and 2 with `node tools/lane/ship.cjs --smoke lobby,arcade,slots,dice` (the routes touched plus two not touched).
+
+- Next: item 1 of set 850.
