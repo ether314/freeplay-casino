@@ -41940,3 +41940,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - DONE (`css/app.css`, UI-set-773-1): at 340 px and under the game header's bottom margin is 10 px (was 8). Re-run at 320 by 568: 0 pictures closer than 10 px (100 pictures; the earlier run counted 101, not chased: the same routes otherwise). The 390 px layout does not use this rule.
 - Cost: 2 px per game screen at 320 px. Accepted.
 - Vision item 2 next (the lobby hero at 390 by 844, owner-review note).
+
+## Set 774 proposal (2026-12-08): the lobby hero in portrait, for owner review (Vision item 2)
+- Measured at 390 by 844: hero 460 px (hero card 257, of which the claim title 66, the muted line 54 and the featured game 93); the section head starts at 1256 px; the first tile at 1532 px.
+- Options, each with the first tile's new position (estimated from the measured stack, not rendered):
+  (a) Keep as is: the first tile stays at 1532 px. A player scrolls past the hero first.
+  (b) Hide the claim's muted line and the featured game in portrait: about 147 px saved, first tile near 1385 px. Loses the featured game's entry point.
+  (c) Move the search and filter row above the hero: the search comes to the top, the tiles stay at about 1530 px. Changes the landing order.
+  (d) Shorten the hero card to its coin and title (about 180 px) and keep the claim: about 280 px saved, first tile near 1250 px.
+- Recommendation: (d), the smallest change that keeps every element. Not applied: the hero is the landing content, and the owner should choose. Check for any option chosen: `audit.cjs --ids lobby --widths 390,320` clean, and the first tile's top in the lobby measured before and after.
