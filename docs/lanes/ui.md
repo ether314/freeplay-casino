@@ -44018,3 +44018,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   594. Vision: the tile art's container (`div.art`) fills the tile frame's width at 390 (no visible gap between art and frame edge, beyond the 3 px padding). Check: `div.art` width equals `tile-frame` inner width within 4 px.
   595. Vision: the badge on a tile (`span.badge`) is not covered by the art or the shine at 390 (the badge is the top layer of its tile). Check: `elementFromPoint` at the badge's centre is the badge (or a child).
 - Start: queue item 593 (DOM-drawn art announces nothing).
+
+## Set 947 (items 593 to 595 not measured; method corrected; queue refilled)
+
+- Item 593 (DOM-drawn tile art announces nothing): not measured. At load the tile art is not in the DOM: `div.art` is rendered lazily as its tile nears the viewport (an intersection observer), so a load-time scan finds 0 art elements. The check needs a scroll through the grid first. Replaced by item 596 (lazy art appears on scroll).
+- Item 594 (the art fills the frame width): not measured, same cause. Replaced by item 598, which scrolls first and measures in-viewport tiles only.
+- Item 595 (the badge is on top): a measurement error. The probe counted 80 of 80 badges as "covered", but the variable was the count of badges not hit, and most of those tiles are off screen, where `elementFromPoint` returns nothing. Replaced by item 597, which measures in-viewport tiles only.
+- Method, for any tile check: scroll through the grid (or scroll the tile into view), wait for lazy art (about 500 ms), and measure only tiles whose frame lies inside the viewport.
+- Queue (open; three items):
+  596. Vision: lazy tile art appears within 500 ms of its tile scrolling into view at 390 (no empty tile when the player scrolls). Check: after scrolling a tile into view and waiting 500 ms, its `div.art` has children.
+  597. Vision: the badge is the topmost element at its centre for in-viewport tiles at 390. Check: for each in-viewport tile, `elementFromPoint` at the badge centre is the badge or one of its children.
+  598. Vision: the `div.art` fills its frame width for in-viewport tiles at 390 (within 4 px). Check: width difference at most 4 px for each in-viewport tile after the scroll-through.
+- Start: queue item 596 (lazy art on scroll).
