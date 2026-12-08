@@ -46847,3 +46847,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1254. Vision: the roulette chips are at least 44 px at 568 × 320. Check: each `.chip` on #/roulette is at least 44 px at 568 × 320 (to be measured).
   1255. Vision: the dice Roll buttons are at least 44 px tall at 568 × 320. Check: "Roll under" and "Roll over" are at least 44 px tall at 568 × 320 (to be measured).
 - Start: queue item 1253.
+
+## Set 1185 (1253 to 1255 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1253 (lobby tile titles not clipped at 568 × 320): 313 titles, 0 clipped. Passes.
+- Item 1254 (roulette chips at least 44 px at 568 × 320): all four 48 px. Passes.
+- Item 1255 (dice Roll under and Roll over at least 44 px at 568 × 320): both 46 px. Passes.
+- Queue (open; three items):
+  1256. Vision: the slots SPIN button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+  1257. Vision: the mines Start button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+  1258. Vision: the keno Play button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+- Start: queue item 1256.
