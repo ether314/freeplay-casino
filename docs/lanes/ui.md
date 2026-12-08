@@ -46384,3 +46384,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1143. Vision: the keno bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/keno has right edge at most 320 px at 320 × 568 (to be measured).
   1144. Vision: the mines bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/mines has right edge at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1142.
+
+## Set 1146 (1142 to 1144 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1142 (crash bet panel inside 320 px): rightmost button edge at 298 px. Passes.
+- Item 1143 (keno bet panel inside 320 px): rightmost button edge at 289 px. Passes.
+- Item 1144 (mines bet panel inside 320 px): rightmost button edge at 304 px. Passes.
+- Queue (open; three items):
+  1145. Vision: the sicbo bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/sicbo has right edge at most 320 px at 320 × 568 (to be measured).
+  1146. Vision: the pickthree bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/pickthree has right edge at most 320 px at 320 × 568 (to be measured).
+  1147. Vision: the blackjack bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/blackjack has right edge at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1145.
+
+## Set 1147 (1145 to 1147 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1145 (sicbo bet panel inside 320 px at 320 × 568): rightmost button edge at 289 px across 8 buttons; scroll width 320. Passes.
+- Item 1146 (pickthree bet panel inside 320 px at 320 × 568): rightmost button edge at 289 px across 8 buttons; scroll width 320. Passes.
+- Item 1147 (blackjack bet panel inside 320 px at 320 × 568): rightmost button edge at 298 px across 6 buttons; scroll width 320. Passes.
+- Queue (open; three items):
+  1148. Vision: the sicbo table's bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/sicbo is at least 44 px tall at 390 × 844 (to be measured).
+  1149. Vision: the pickthree bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/pickthree is at least 44 px tall at 390 × 844 (to be measured).
+  1150. Vision: the blackjack bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/blackjack is at least 44 px tall at 390 × 844 (to be measured).
+- Start: queue item 1148.
+
+## Set 1148 (1148 to 1150 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1148 (sicbo bet buttons at least 44 px at 390 × 844): 8 buttons, smallest 44 px. Passes, exactly on the floor.
+- Item 1149 (pickthree bet buttons at least 44 px at 390 × 844): 8 buttons, smallest 44 px. Passes, exactly on the floor.
+- Item 1150 (blackjack bet buttons at least 44 px at 390 × 844): 6 buttons, smallest 46 px. Passes.
+- Queue (open; three items):
+  1151. Vision: the sicbo screen has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/sicbo at 390 × 844 (to be measured).
+  1152. Vision: the pickthree screen has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/pickthree at 390 × 844 (to be measured).
+  1153. Vision: the blackjack screen has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/blackjack at 390 × 844 (to be measured).
+- Start: queue item 1151.
