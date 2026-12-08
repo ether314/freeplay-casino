@@ -1507,6 +1507,14 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 561px) and (max-height: 380px) { body .game.fivecard, body .game.stardouble, body .game.plus3, body .game.reddog, body .game.starpair, body .game.walk { zoom: 0.65; } }
 /* UI-set-755-1: on a phone held sideways the lobby hero took 257 px, so the first row of game tiles started at 471 px on a 390 px screen (no tile visible without a scroll). From 561 px wide and 420 px high or less the hero keeps only its coin, as a 96 px strip (the claim text and the hero text are hidden there): the first row starts at 310 px at 844 by 390 and at 361 px at 667 by 375. The hero is unchanged in portrait and taller windows. */
 @media (min-width: 561px) and (max-height: 420px) { .hero .claim { display: none !important; } .hero-card .hero-text { display: none !important; } .hero-card { height: 96px !important; min-height: 0 !important; } }
+/* Set 1041 (item 860): on a phone held sideways (667 by 375) the first game tile sat 417 px down, under the top bar, the hero, the filter bar (two rows, 96 px)
+   and the search box. The filter chips stay 44 px tall (the tap rule) and scroll sideways on one row (52 px saved); the section title "The Gaming Floor" is hidden
+   visually (still read by screen readers, the lane's usual pattern for headings), 42 px saved. The tile then starts at 323 px. Rejected: shrinking the chips below 44 px. */
+@media (min-width: 561px) and (max-height: 420px) {
+  body .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  body .filters > .filter { flex: 0 0 auto; }
+  body .section-head > .section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 /* UI-set-765-1: on a 1280 by 720 window Vault Rush and Vault Rush Boost had their SPIN at 966 to 982 px (the art lane's zoom in css/bonus.css starts at 761 px high, so it did not apply). From 901 px wide and 760 px high or less the stage is zoomed to 0.65: SPIN at 681 px, and its button stays 48 px tall. */
 @media (min-width: 901px) and (max-height: 760px) { body .stage.vault { zoom: 0.65; } }
 /* UI-set-776-1: the 380 px landscape band (set 752) zooms a game to 0.7, which shrank the "Lobby" back link to 24 px tall (a 44 px tap target at full size). In the same band the link gets its own zoom of 1.4, so it is about 34 px tall on screen (its own tap area is unchanged in the layout). */

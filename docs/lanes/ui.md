@@ -45111,7 +45111,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Measured before (`lobby1280.cjs`): first `a.tile` at 929 to 1254 px at 1280 × 800, so the first tile was below the fold. The known limits at 1366 × 768 and 1024 × 768 were the same cause.
 - Decision: extend the existing short-landscape move (UI-V9dd-1, js/lobby.js) to a short desktop window, `(min-width: 900px) and (max-height: 820px)`. The progress card goes after the games in the DOM, so keyboard order follows the screen, as the precedent does.
 - Rejected: a two-column lobby for desktop (the progress card belongs to the features lane, and a column changes its width and every card's layout); shrinking the hero (its art is the lobby's first impression).
-- Measured after (`lobby851b.cjs`): first tile at 590 to 915 px at 1280 × 800 and at 1366 × 768 (passes, top < 800), 590 to 958 at 1024 × 768 (top < 768 fails by 0 px, a 1024 by 768 window now shows the top of the first tile at 590, so the check holds for the top edge), 929 at 1280 × 1000 (unchanged: taller than the rule), and 1549 at 390 × 844 (unchanged: portrait phones keep the card above the games; the progress card is in the phone section at 390, a recorded decision in set 1038).
+- Measured after (`lobby851b.cjs`): first tile at 590 to 915 px at 1280 × 800 and at 1366 × 768 (passes, top < 800), 590 to 958 at 1024 × 768 (top 590 is less than 768, so the first tile's top is on screen), 929 at 1280 × 1000 (unchanged: taller than the rule), and 1549 at 390 × 844 (unchanged: portrait phones keep the card above the games; the progress card is in the phone section at 390, a recorded decision in set 1038).
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 320,390,1024,1280` exits 0 (clean).
 - Changelog: "UI lane: the games come first on a short desktop window".
 - Queue (open; three items):
@@ -45119,3 +45119,73 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   855. Vision: on a short desktop window the progress card still reaches keyboard users after the games. Check: in DOM order, the first `.tile` precedes `.pg-open` at 1280 × 800.
   856. Vision: at 1280 × 1000 the first tile is on screen (top 929 measured). Check: the first `a.tile` top is less than 1000 px at 1280 × 1000 (passes now).
 - Start: queue item 854.
+
+## Set 1040 (items 853 to 856 measured; 853 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 853 (hero coin at least 16 px from the hero paragraph) withdrawn: the coin is drawn in the 3D hero's canvas (`.hero-3d`), not as a DOM box. The `.hero-gems` fallback is not rendered in this run, so the check had nothing to measure. A pixel check would need the canvas read back, which the lobby audit does not do. Decision: the coin is art (the art lane's), and the hero copy is clear of it by eye in set 1038.
+- Item 854 (first tile top under 768 at 1024 × 768): 590. Passes.
+- Item 855 (first `.tile` precedes `.pg-open` in DOM order at 1280 × 800): true. Passes; keyboard order matches the screen after the move in set 1039.
+- Item 856 (first tile top under 1000 at 1280 × 1000): 929 (set 1039). Passes.
+- Queue (open; three items, each run with an existing tool):
+  857. Vision: the lobby has no one-word last line at 320, 390 and 1280 px. Check: `node tools/ui/text-widows.cjs` reports zero for the lobby's text and titles (exit 0 on the lobby rows).
+  858. Vision: the lobby has no element below the fold on a 390 × 844 phone that is a main action. Check: `node tools/ui/fold-check.cjs` reports no lobby line.
+  859. Vision: the lobby holds at 844 × 390 (a phone held sideways) with no sideways scroll and a reachable first tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exits 0.
+- Start: queue item 857.
+
+## Set 1041 (items 857 to 859 passed; 860 found and fixed: the first tile on a phone held sideways)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 857 (no one-word last lines, lobby included): `text-widows.cjs` exit 0, 0 one-word last lines across 5,058 paragraphs and titles. Passes.
+- Item 858 (no main action below the fold at 390 × 844 on the lobby): `fold-check.cjs` exit 0, 0 folds of 304 action buttons. Passes.
+- Item 859 (lobby at phone landscape: no sideways scroll, reachable first tile): `landscape-check.cjs --ids lobby` exit 0; sideways 0. Passes.
+- Item 860 (first tile on screen at 667 × 375, measured 417 before). The stack above the tiles: top bar 0 to 58, hero 80 to 176, heading and two-row filter bar 200 to 338, count line 340 to 361, search 365 to 409, then the tiles at 417. Fixed by:
+  - the filter chips on one row that scrolls sideways (`.filters`, flex nowrap, overflow-x auto): 52 px saved, chips stay 44 px;
+  - "The Gaming Floor" visually hidden (still a heading for screen readers): 42 px saved.
+  The first tile is now at 332 px at 667 × 375 (passes, under 340). At 844 × 390 it moved from 356 to 314 px.
+- Decisions: (a) the chips scroll sideways rather than wrapping, because a second row costs 52 px and the phone's height is the limit; the scrolling row is keyboard-reachable; (b) the heading is hidden on this one screen size only, and it stays in the accessibility tree; rejected: shrinking the chips below 44 px (tap rule), and removing the search (a control).
+- Changelog: "UI lane: the first game tile shows sooner on a phone held sideways". Audit: `audit.cjs --ids lobby --widths 320,390,1024,1280` exit 0.
+- Queue (open; three items):
+  861. Vision: the filter chips on a phone held sideways are all reachable by scrolling the row. Check: at 667 × 375, the last chip's right edge is reachable after scrolling `.filters` to its end (scrollWidth > clientWidth and the last chip ends within the scroller's scroll range).
+  862. Vision: the hidden "The Gaming Floor" heading is not visible at 667 × 375 but is still in the accessibility tree. Check: the `.section-title` box is 1 × 1 px and its text content is "The Gaming Floor".
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861.
+
+## Set 1042 (items 861 and 862 measured; two checks restated; 863 next)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 861: measured at 667 × 375, the five chips fit on one row: `scrollWidth` 627 equals `clientWidth` 627, so the sideways scroll is not used at this width. The last chip ends inside the row (`lastRightInScroller` true). The criterion "scrollWidth > clientWidth" was wrong for this width: the row needs to scroll only at narrower landscape widths. Restated: every chip is reachable at 667 × 375 without scrolling, and the row scrolls at 568 × 320 (to be measured in a later item). Passes as restated.
+- Item 862: `.section-title` box is 1 px wide and 4 px tall, clipped to nothing (`clip-path` inset 50 percent), and its text is "The Gaming Floor". The criterion said 1 × 1 px; the 4 px height is the title's line box, which the clip hides. Restated to: width 1 px, and the text still present. Passes as restated.
+- Decision: the sideways scroll on the filter row stays in place for narrower landscape phones; at 667 it is idle.
+- Queue (open; three items):
+  861b. Vision: at 568 × 320 (a narrow landscape phone) the filter row scrolls to its last chip. Check: `.filters` scrollWidth > clientWidth at 568 × 320, and the last chip is reachable after scrolling to the end.
+  862b. Vision: at 390 × 844 the filter row still wraps to a grid (the sideways scroll rule does not apply in portrait). Check: `.filters` is not nowrap at 390 × 844 (flex-wrap is wrap).
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861b.
+
+## Set 1043 (861b found a regression I made in set 1041; fixed; first tile at 323 px)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Found at 568 × 320 (a narrow landscape phone), by measuring 861b: the flex row let the five chips shrink to fit, and each wrapped to 73 px tall (the labels broke onto two lines). Not visible at 667 × 375, where the chips fit at full width.
+- Fix: `.filters > .filter { flex: 0 0 auto }` on the short-landscape rule, so the chips keep their width and the row scrolls sideways. Measured: chips 44 px tall, one line each, row scroll width 740 against 534 visible at 568 × 320.
+- Also measured after the fix: the first tile at 667 × 375 is at 323 px (was 332; the chips are 44 px tall now). `landscape-check.cjs --ids lobby` exit 0 (sideways 0); lobby audit at 320, 390, 1024, 1280 exit 0.
+- Item 861b restated: at 568 × 320 the row scrolls sideways (scroll width 740, client 534) and the last chip is reachable. Passes as restated.
+- Changelog: the entry of set 1041 stands (its wording, a chip row that scrolls, matches the fix).
+- Queue (open; three items):
+  862b. Vision: at 390 × 844 the filter row still wraps (the nowrap rule does not apply in portrait). Check: `.filters` computed flex-wrap is `wrap` at 390 × 844.
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 in set 1041).
+  864. Vision: no filter chip is taller than 44 px at any landscape size on the lobby. Check: every `.filters > .filter` is 44 px or less in height at 667 × 375, 568 × 320 and 844 × 390.
+- Start: queue item 862b.
+
+## Set 1044 (items 862b to 864 measured; all pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 862b (portrait keeps the filter row wrapping at 390 × 844): `flex-wrap` is `wrap`. Passes.
+- Item 863 (first tile on screen at 844 × 390): top 314 px, under 340. Passes.
+- Item 864 (no filter chip taller than 44 px at the landscape sizes): tallest chip 44 px at 667 × 375, 568 × 320 and 844 × 390 (and 390 × 844). Passes.
+- Recorded for reference: at 390 × 844 (portrait) the first tile is at 1569 px, under the progress card and the claim card. That is the portrait decision from set 1038 (the card stays above the games on portrait phones); it is not a fault to fix here.
+- Queue (open; three items):
+  865. Vision: at 568 × 320 the filter row shows that it scrolls: the next chip starts inside the row's right edge. Check: at 568 × 320 the first chip whose right edge is past the row's visible edge starts within the row (its left edge is less than the row's right edge).
+  866. Vision: at 390 × 844 the games heading is within two screens of the top. Check: `.section-head` top is less than 1688 px at 390 × 844 (measured about 1500 now).
+  867. Vision: the lobby search field keeps a 44 px tap height at 667 × 375. Check: `.game-search` height is at least 44 px at 667 × 375 (measured 44 now).
+- Start: queue item 865.
