@@ -41531,3 +41531,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. At 390 by 844, blackjack: not yet screenshot in this set. Check: take a screenshot at 390 by 844 and list one visible item (or record it as checked and clean). Route: blackjack.
 5. The 320 px and 360 px limits (set 730, set 725): no change; restated.
 - Next: set 732 item 1 (the keno bulbs at the frame's edge).
+
+## Set 732 results (2026-12-08): five items checked, no product change
+1. DECIDED, no change: the keno bulbs are not DOM elements (`.kn-board` has none); they are the art lane's backdrop (`assets/bg-keno.svg`, cover-cropped), which set 723 already recorded as the art lane's. The board's frame has 10 px padding and measures 16 to 374 px at 390 px, the same as the grid. Rejected: insetting the grid, which would change the layout for a backdrop crop. Route to the art lane if the owner wants the crop changed.
+2. PASS: keno at the scroll end. The last cell's bottom is at 250 px and the bottom dock's Play button is at 542 to 595 px; the dock does not cover a grid row at any scroll position measured (the page's bottom). No change.
+3. DECIDED, no change: three card poker's Dealer and You labels align to the hand box's content edge (52 px, the same as the hand box's left edge), and the card slots are centred in the hand. Rejected: aligning the labels to the first slot, which would put the label inside the box's inner padding and off the hand's edge.
+4. DECIDED, no change: blackjack at 390 by 844 is clean. The Deal button is taller than Clear (the primary action is larger by design, the decision from set 701's standing answer), and the hint's last line is "on average.", not a one-word widow.
+- Next: set 733, to be queued at the next ship from fresh screenshots of the lobby at 390 px and of two arcade mini-games.
