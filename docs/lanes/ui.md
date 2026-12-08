@@ -41195,3 +41195,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the slots `.btn-spin` width is measured (check: its width is recorded and compared with the 390 px viewport). Route: slots.
   3. At 390 by 844 with a 100 percent root, the keno grid's column count is measured from the `.kn-cell` positions (check: the number of distinct left positions in the first row is recorded). Route: keno.
 - Next: item 1 of set 712 (tile title lines at 390).
+
+
+## Seven-hundred-and-twelfth set (2026-12-08): closes set 712; queues set 713 (the lobby's tile play pill's width at 320, the slots spin button's height at 320, the mines grid's column count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 712 results (no css or js change this set): item 1 MEASURED: the first tile title "Gem Rush" is 17 px and one line tall at 390 by 844. Item 2 MEASURED: the slots `.btn-spin` is 301 px wide in a 390 px viewport. Item 3 MEASURED: the keno grid holds 80 cells, with 6 distinct columns in its first row at 390 by 844. Probe: the scratchpad file set712.cjs.
+- Queue for set 713, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's ENTER pill `.tile-play` width is measured (check: its width is recorded and compared with the tile's width).
+  2. At 320 by 568 with a 100 percent root, the slots `.btn-spin` height is measured (check: its height is recorded and compared with 44 px). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the mines grid's column count is measured from the `.mn-cell` positions (check: the number of distinct left positions in the first row is recorded). Route: mines.
+- Next: item 1 of set 713 (ENTER pill width at 320).
