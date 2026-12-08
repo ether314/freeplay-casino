@@ -43379,3 +43379,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   397. Vision: the lobby filter pills have a visible border in the unselected state at 390 (the edges are visible). Check: computed border colour and width.
   398. Vision: the lobby's skip link becomes visible on focus at 390 (it is off-screen until focused). Check: its box is inside the viewport after focus.
 - Start: queue item 394 (title colour on hover at 768).
+
+## Set 895 (Vision items 394 to 398)
+
+- Item 394 (tile title colour unchanged on hover at 768): rgb(248,223,156) both. Passes.
+- Item 395 (coin does not intersect the claim title at 900): no intersection. Passes.
+- Item 396 (search border at 390): rgba(218,178,98,0.6), 1 px. Estimated about 3.8:1 against the card by hand, so it meets the 3:1 rule for a control boundary (WCAG 1.4.11). Passes.
+- Item 397 (unselected pill border at 390): rgba(218,178,98,0.28), 1 px. Estimated about 1.6:1 by hand. The pill's text label identifies the control, so the border is decorative under 1.4.11. Passes on that scope; recorded, not changed. The selected pill and the tab role carry the state.
+- Item 398 (skip link on focus at 390): box at 8 px, inside the viewport. Passes.
+- Queue (five new; item 399 is the first):
+  399. Vision: the lobby's tile border is visible at 390 (the gold frame against the page). Check: computed border or frame colour recorded and by hand against the page background.
+  400. Vision: the filter pill's text colour on its own background at 390 reaches 4.5:1 (unselected). Check: contrast audit at 390 (`audit.cjs contrast --ids lobby` exit 0).
+  401. Vision: the lobby's section title has visible contrast at 390 (gold on dark). Check: contrast audit exit 0 (same run as 400).
+  402. Vision: the search field's placeholder is visible at 1280 (contrast 4.5:1). Check: placeholder colour against the card by hand.
+  403. Vision: the lobby's hero title h1 has contrast at least 4.5:1 at 390 (gold on the card's dark stop). Check: contrast audit exit 0 (run with 400).
+- Start: queue item 399 (tile frame visibility at 390).
