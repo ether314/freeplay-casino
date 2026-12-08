@@ -2595,3 +2595,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 920.
+
+## Set 920 (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0 (two sizes per width; routes without a visible title are the set 859 limit).
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 255 tiles state a return, 0 mismatches; 11 screens without a return on screen are the set 842 limit.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 285 routes.
+
+## Queue for set 921 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` after the next merge (about four minutes, foreground). Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard.txt` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 921.
