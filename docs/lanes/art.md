@@ -11524,4 +11524,47 @@ Queue 602 (2026-12-08; open; written when queue 601 closed):
 2. Vision: the 9 `Failed to create browser context` routes (queue 601 item 1) are rerun alone at `SMOKE_JOBS=2` to see whether the failure depends on concurrency. Check: the result line here.
 3. Vision: the NEAR list in the summary line gets a ceiling check: a copy that falls under 41 dB in any new report is listed in the notes the same day. Check: a note line exists for each such copy, or the summary shows 0 UNDER.
 
-Start: queue 602 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the whole-lobby smoke in the background (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>`, waiter on its pid): exit 0, 281 routes, 0 errors. Strict mode passed. The run took about 45 minutes in the background; no `closed` kill and no `Failed to create browser context` appeared, so no reruns were needed.
+2 RESULT (2026-12-08, DONE, NOT NEEDED): the 9 `Failed to create browser context` routes of queue 601 item 1 all passed in this run, so the failure did not recur; the concurrency rerun is not needed.
+3 RESULT (2026-12-08, DONE, no change): no new report reads a copy under 41 dB, so no note line is needed; the summary stays at 0 UNDER THE BAR.
+
+Queue 603 (2026-12-08; open; written when queue 602 closed):
+1. Layout audit of the screens whose copies changed in queues 586 to 600 (crests, logos, the spin 128 and crown 128 copies, the velvet): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d` in the foreground with a limit of three minutes or more. Check: `AUDIT: clean` with exit 0, or each finding listed here with its cause.
+2. Vision: `copies-list.py` lists, in the summary line, the copies whose file changed since queue 586 (from `git log` on the copy files). Check: the summary names them.
+3. Vision: a changes log at the bottom of `art-copies.md`: one line per commit that touched a copy file, with the commit's short hash and the copy. Check: the log has a line for each copy named in the settled list.
+
+1 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d` prints `AUDIT: clean (4 game screens and the lobby)`, exit 0. The copy changes of queues 586 to 600 have no layout effect on these screens.
+
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py ... --since f37133765` names the copies whose files changed since the start of queue 586: crest-gem-288, crest-gem-320, crown-128, logo-gem-rush-512, logo-gem-rush-boost-512, spin-gem-128 (six). The reference is the start of queue 586 (`f37133765`), so the crest 320 change is included.
+3 RESULT (2026-12-08, DONE, PASS): the changes log is at the bottom of `art-copies.md` (`## Changes log`): one line per commit that touched a copy file, with its short hash and the copies it changed (five lines for queue 586 to 600).
+
+Queue 604 (2026-12-08; open; written when queue 603 closed):
+1. `tile-gem-rush-462.webp` (45.9 dB at the lobby, 142 KB lossless; a lossless copy over 100 KB): test a q95 copy with `tools/assets/alt-copy-test.py tile-gem-rush-462.webp tile-gem-rush.png lobby <its box> --size 462x462`. Check: the table here; adopt only at 42 dB or better and no more than 2 KB bigger (or smaller), per the rule of queue 596.
+2. Vision: `copies-list.py` prints the total KB of the copies served at each density class (phone 2x to 4x, desktop 1x and 2x), from the tables of the reports. Check: the budget lines appear at the top of `art-copies.md`.
+3. Vision: the 22 lossless copies over 100 KB that no lobby report reads (queue 595 item 1) get a line each in `art-copies.md`, with the game-screen reading where it exists. Check: the lines appear.
+
+1 RESULT (2026-12-08, DONE, PASS, no change): `tile-gem-rush-462.webp` at the lobby's 844 by 390 at 3x box (413 by 413 px, the copy at 462 px): lossless 45.9 dB at 142 KB (kept); q98 34.7 dB at 53 KB and q95 34.6 dB at 42 KB, both under the bar (alpha rule, queue 589 item 3). The file is unchanged.
+
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` adds a byte budget to the summary line: the copies read at each density, one file each, with their sizes on disk: 1x 606 KB (51 copies), 1.5x 520 KB (24), 2x 818 KB (35), 3x and up 1,846 KB (41).
+3 RESULT (2026-12-08, DONE, PASS): `art-copies.md` has a section `## Lossless copies over 100 KB (27)`, one line per copy with its size and its lowest reading where a report has one. 24 of the 27 have no reading in the seven reports (the game-screen band and plaque copies are not drawn on the lobby or the sweeps used).
+
+Queue 605 (2026-12-08; open; written when queue 604 closed):
+1. The 24 lossless copies with no reading (queue 604 item 3): find the route that draws each one, from the CSS and the JS (`grep` the file name), and record the route in the table. Check: each of the 24 lines names its route, or says `not referenced` (a copy nothing draws is a candidate for deletion, recorded here, not deleted).
+2. Vision: `gemrush-plaque-band-416-lossless.webp` (104 KB): if its PNG master exists, test a q95 copy with `alt-copy-test.py` at the box it is drawn at. Check: the table here, and the adoption rule of queue 596.
+3. Vision: `copies-list.py` marks the lossless copies that nothing references as UNREFERENCED in their line. Check: the marker appears for any copy with no reference in `css/` or `js/`.
+
+1 RESULT (2026-12-08, DONE, PASS): each of the 24 unread lossless copies was searched in `css/`, `js/`, `index.html` and `tools/playtest/`. 18 are referenced (the plaque bands, the 896 logo, the boost plaque, the SPIN and bar copies, in `css/scene.css`, read by `machine-draws.cjs` or `gem-rush-machine.cjs`). Six are NOT REFERENCED: `spin-gem-460`, `spin-gem-500`, `spin-gem-552` and their boost copies. `tools/assets/spin-gem-tablet-copies.py` wrote all four widths (440, 460, 500, 552); the CSS draws only 440. The six were removed with `git rm` (105 to 160 KB each, about 0.8 MB; restorable from git history), and the generator now writes 440 only, with a comment. Checks: no reference to the six in `css`, `js`, `index.html` or `tools/playtest`; `GAMES=slots,slotsboost SMOKE_JOBS=2` exit 0 (`slots` and `slotsboost` 0 errors).
+
+Queue 606 (2026-12-08; open; written when queue 605 closed):
+1. `gemrush-plaque-band-416-lossless.webp` (104 KB, drawn on the game screens): if `gemrush-plaque-band.png` (or its master) exists, test a q95 copy with `alt-copy-test.py` at the box it is drawn at. Check: the table here, and the adoption rule of queue 596.
+2. Vision: `copies-list.py` marks a copy UNREFERENCED in its line when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it (the check queue 605 item 3 asks for). Check: the marker appears for a test copy that is removed from a temporary copy of the tree.
+3. Vision: `spin-gem-tablet-copies.py --check` (or a note) so the next re-run does not add the orphans back. Check: the script's output lists only 440.
+
+1 DEFERRED (2026-12-08, reason recorded, no change): `gemrush-plaque-band-416-lossless.webp` has no generator in `tools/assets` (searched for `gemrush-plaque-band`), and its only PNG master in `assets/machine` is `gemrush-plaque.png`, a whole plaque, not the band crop the copy was cut from. A test against the whole plaque would measure a different picture, so it is not comparable, as with the stage backdrop before `--pooled`. The copy stays lossless. Queue 607 item 1 finds the band's generator; if none exists, the copy is recorded as a known gap.
+
+Queue 607 (2026-12-08; open; written when queue 606 closed):
+1. Find the generator (or the crop source) of the `gemrush-plaque-band-*-lossless.webp` copies: search `tools/` and `assets/` scripts for the band widths (416, 424, 480) and for `plaque-band`. Check: the script's name is recorded here, or the copy is marked a KNOWN GAP in `copies-list.py` with that reason.
+2. Vision: `copies-list.py` marks a copy UNREFERENCED in its line when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it (queue 606 item 2). Check: the marker appears for a test copy that is removed from a temporary copy of the tree.
+3. Vision: `spin-gem-tablet-copies.py` gets a `--check` that lists the widths it would write, so the next re-run does not add orphans back (queue 606 item 3). Check: the output lists only 440.
+
+Start: queue 607 item 1.

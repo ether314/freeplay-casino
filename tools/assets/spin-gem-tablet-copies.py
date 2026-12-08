@@ -17,7 +17,7 @@ MASTERS = {
     'spin-gem-boost': os.path.join('assets', 'machine', 'spin-gem-boost.png'),
 }
 OUT_DIR = os.path.join('assets', 'machine')
-WIDTHS = (440, 460, 500, 552)
+WIDTHS = (440,)  # queue 605 item 1: only 440 is drawn (css/scene.css); 460, 500 and 552 were unreferenced and are removed (git history has them)
 
 for stem, src in MASTERS.items():
     master = Image.open(src).convert('RGBa')

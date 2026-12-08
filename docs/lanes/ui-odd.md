@@ -2387,3 +2387,29 @@ Plateau note: sets 878 to 901 found no new defect beyond the Paytable fixes of s
 3. Vision: `node tools/ui/contrast`-free standing check: `node tools/ui/audit.cjs --widths 320 --ids dice,crash,roulette` (foreground). Check: exit 0.
 
 - Next: item 1 of set 903.
+
+## Set 903 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 3 PASS: `audit.cjs --widths 320 --ids dice,crash,roulette` exit 0: clean.
+
+Standing-check plateau: sets 878 to 903 are clean on current main. Each set still runs the standing measurements; no visible target is queued until a change gives one.
+
+## Queue for set 904 (start item 1 next)
+1. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
+
+- Next: item 1 of set 904.
+
+## Set 904 (2026-12-08)
+- Item 1 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390` exit 0: 9 arcade routes, no overflow, no "null".
+
+## Queue for set 905 (start item 1 next)
+1. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+2. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` on current main. Check: both exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids slots,gem3d,dice,progress` (foreground). Check: exit 0.
+
+- Next: item 1 of set 905.
