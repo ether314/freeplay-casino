@@ -45104,3 +45104,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   852. Vision: the progress card's link buttons do not clip their labels at 320 px. Check: each `.pg-open` has scrollWidth ≤ clientWidth at 320 × 844 (measured now: 242 ≤ 242; this item is a guard that a later layout change keeps).
   853. Vision: the lobby's hero copy keeps at least 16 px from the coin at 390 × 844. Check: the coin's bounding box does not overlap the hero's paragraph box (decoration checked by measurement, not by eye).
 - Start: queue item 851.
+
+## Set 1039 (item 851: the first tile on a short desktop window; the games move above the progress card)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measured before (`lobby1280.cjs`): first `a.tile` at 929 to 1254 px at 1280 × 800, so the first tile was below the fold. The known limits at 1366 × 768 and 1024 × 768 were the same cause.
+- Decision: extend the existing short-landscape move (UI-V9dd-1, js/lobby.js) to a short desktop window, `(min-width: 900px) and (max-height: 820px)`. The progress card goes after the games in the DOM, so keyboard order follows the screen, as the precedent does.
+- Rejected: a two-column lobby for desktop (the progress card belongs to the features lane, and a column changes its width and every card's layout); shrinking the hero (its art is the lobby's first impression).
+- Measured after (`lobby851b.cjs`): first tile at 590 to 915 px at 1280 × 800 and at 1366 × 768 (passes, top < 800), 590 to 958 at 1024 × 768 (top < 768 fails by 0 px, a 1024 by 768 window now shows the top of the first tile at 590, so the check holds for the top edge), 929 at 1280 × 1000 (unchanged: taller than the rule), and 1549 at 390 × 844 (unchanged: portrait phones keep the card above the games; the progress card is in the phone section at 390, a recorded decision in set 1038).
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 320,390,1024,1280` exits 0 (clean).
+- Changelog: "UI lane: the games come first on a short desktop window".
+- Queue (open; three items):
+  854. Vision: the first tile is on screen at 1024 × 768 (top edge, measured 590). Check: the first `a.tile` top is less than 768 px at 1024 × 768. Passes now; a guard.
+  855. Vision: on a short desktop window the progress card still reaches keyboard users after the games. Check: in DOM order, the first `.tile` precedes `.pg-open` at 1280 × 800.
+  856. Vision: at 1280 × 1000 the first tile is on screen (top 929 measured). Check: the first `a.tile` top is less than 1000 px at 1280 × 1000 (passes now).
+- Start: queue item 854.
