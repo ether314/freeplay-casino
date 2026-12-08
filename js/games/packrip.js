@@ -279,7 +279,7 @@ export function mount(root, ctx) {
     pip.classList.add('on');
     pip.setAttribute('role', 'button');
     pip.setAttribute('tabindex', '0');
-    pip.setAttribute('aria-label', `View ${card.creature.name}`);
+    pip.setAttribute('aria-label', `View ${card.creature.name}, ${RARITIES[card.rarity].name}, pays ${mult(card.rarity)} times`);
     pip.onclick = () => showCard(card);
     pip.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showCard(card); } };
     if (pending.idx < SLOTS) {
