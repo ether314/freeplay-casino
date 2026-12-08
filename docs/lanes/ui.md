@@ -45263,3 +45263,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   881. Vision: the roulette route at 568 × 320 keeps its bet controls on screen with the sticky dock (check to be measured). Check: the roulette bet line's top is at least 40 px above 320 at 568 × 320 (to be measured).
   882. Vision: the crash route at 568 × 320 keeps its multiplier visible (the graph's top at or above 180 px). Check: `.crash-view` top is less than 180 at 568 × 320 (to be measured).
 - Start: queue item 880.
+
+## Set 1051 (880 to 882 measured; all pass as written; the 568 × 320 review is closed for dice, slots, roulette and crash)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 880 (dice bet band inside the felt frame's sides): the band spans 17 to 551 px, the same as the felt frame's sides (17 to 551). Its sides meet the frame's sides above the frame's bottom corners, which are below the 320 px window, so no corner is cut on screen. Passes as written; the band is not inset, and the set 1050 decision (keep the band) stands.
+- Item 881 (roulette bet line at least 40 px above 320): bet line top 252 px, bottom 308 px. Passes.
+- Item 882 (crash graph top under 180 px): `.crash-view` top 126 px. Passes.
+- Blackjack was in the set 1050 screenshots and is not measured here; it is covered by the lane's existing blackjack checks (fold and audit), and the record stands.
+- Queue (open; three items):
+  883. Vision: the blackjack route at 568 × 320 has its Deal or Hit control on screen. Check: the first action button's top is less than 320 px on #/blackjack at 568 × 320 (to be measured).
+  884. Vision: the dice felt frame is not cut at its sides at 568 × 320. Check: `.dice-felt` left ≥ 0 and right ≤ 568 at 568 × 320 (measured 17 and 551: a guard).
+  885. Vision: the slots Paytable link is on screen at 568 × 320. Check: `Paytable` link top is less than 320 at 568 × 320 on #/slots (to be measured).
+- Start: queue item 883.
