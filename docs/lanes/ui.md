@@ -45326,3 +45326,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   895. Vision: the roulette chips are 44 px tall on a phone held sideways. Check: every `.chip` on #/roulette is at least 44 px tall at 568 × 320 (to be measured).
   896. Vision: the crash bet chips are 44 px tall on a phone held sideways. Check: every `.chip` on #/crash is at least 44 px tall at 568 × 320 (to be measured).
 - Start: queue item 894.
+
+## Set 1057 (894 to 896 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 894 (dice chips at least 44 px at 667 × 375 and 844 × 390): minimum 44 at both. Passes.
+- Item 895 (roulette chips at least 44 px at 568 × 320): minimum 48. Passes.
+- Item 896 (crash chips at least 44 px at 568 × 320): minimum 44. Passes.
+- Queue (open; three items):
+  897. Vision: the slots and blackjack bet controls are at least 44 px tall at 568 × 320. Check: every `button` in the bet dock on #/slots and #/blackjack is at least 44 px tall at 568 × 320 (to be measured).
+  898. Vision: the lobby filter chips and the topbar controls are at least 44 px tall at 844 × 390. Check: every `.filter` and `.icon-btn` on the lobby is at least 44 px tall at 844 × 390 (to be measured; the top bar's icon buttons are 36 px by the recorded tablet decision, so this item may be withdrawn with that reason).
+  899. Vision: the game screens' Lobby back link is at least 44 px tall at 568 × 320. Check: `.back` on #/dice is at least 44 px tall at 568 × 320 (to be measured; set 1053 showed it 62 px, so this is a guard).
+- Start: queue item 897.
