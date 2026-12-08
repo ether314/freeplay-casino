@@ -43437,3 +43437,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   417. Vision: the lobby's first tile is reachable by one Tab after the search at 390 (the filter row is reached first). Check: Tab order from the search: the next stop is a tile.
   418. Vision: the progress card's action buttons are at least 44 px tall at 390. Check: measured heights.
 - Start: queue item 414 (top bar controls visible at 390).
+
+## Set 899 (Vision items 414 to 418)
+
+- Item 414 (balance and Your numbers visible at 390): both visible. Passes.
+- Item 415 (tab title contains "Freeplay"): "Freeplay". Passes.
+- Item 416 (h1 before the progress card at 390): h1 top 196, progress card top 673. Passes.
+- Item 417 (one Tab from the search reaches a tile at 390): `tile`. Passes.
+- Item 418 (progress card buttons at least 44 px at 390): 44, 70, 70 (one hidden at this width). Passes.
+- Queue (five new; item 419 is the first):
+  419. Vision: the lobby's tile title is at least 16 px on phones (readable). Check: computed font-size at 390.
+  420. Vision: the lobby's hero paragraph is at least 14 px at 390. Check: computed font-size.
+  421. Vision: the Jump button is hidden at 561 and above (phone-only), so the desktop lobby shows no stray control. Check: display none at 600 and 900 (set 883 measured 768 and 900 family).
+  422. Vision: the search placeholder text colour has at least 4.5:1 at 320 (by hand). Check: recorded value (same as set 891 family).
+  423. Vision: the lobby's section head title has an underline accent that does not overlap the filter row at 390. Check: `.section-title::after` box bottom above the filter row top at 390.
+- Start: queue item 419 (tile title size at 390).
