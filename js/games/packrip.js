@@ -346,6 +346,7 @@ export function mount(root, ctx) {
   }
 
   // ---- dialogs ----
+  function heldText(c) { const n = readBinder()[c.id] || 0; return n === 0 ? 'none yet' : n === 1 ? '1 copy' : `${n} copies`; }
   function showCard(card) {
     const c = card.creature;
     const big = faceCard(card, 'big');
@@ -357,7 +358,7 @@ export function mount(root, ctx) {
         wrap.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(0) + '%');
       });
     }
-    modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. A collection card: no value outside this game.` })), actions: [{ label: 'Close', value: true, primary: true }] });
+    modal({ title: `${c.name}, ${RARITIES[c.rarity].name}`, body: h('div', {}, wrap, h('p', { class: 'muted small', text: `Pays ×${mult(c.rarity)} of the stake. You hold ${heldText(c)}. A collection card: no value outside this game.` })), actions: [{ label: 'Close', value: true, primary: true }] });
   }
 
   function showPaytable() {
