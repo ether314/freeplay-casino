@@ -44375,3 +44375,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   692. Vision: the lobby uses no `console.warn` on load at 390. Check: zero `warning` console messages during a fresh load.
   693. Vision: the lobby's page title updates on a game route and returns to "Freeplay" on the lobby (the title does not stick on the last game). Check: after `#/dice` the title names Dice, and after `#/` it reads "Freeplay".
 - Start: queue item 691 (hero and first art within 2 s).
+
+## Set 979 (items 691 to 693 measured; 691 corrected; 692 logged to the art lane; queue refilled)
+
+- Item 691 (the hero and the first tile art are in place within 2 s of load): the hero card is visible at 443 ms. The first tile art is not in the DOM at load (it renders lazily as its tile nears the viewport, as item 596 found), so the load-time art part does not apply. Hero part passes; the art part is measured on scroll (item 596, 500 ms). Corrected.
+- Item 692 (no console warnings on load): 8 warnings, all `THREE.GLTFLoader: Missing min/max properties for accessor POSITION`. They come from the 3D assets, which the art lane owns. Logged in docs/lanes/cross-lane.md for the art lane; not changed by ui. The item fails as written and is left for the art lane.
+- Item 693 (the page title follows the route): "Dice Roll · Freeplay" on `#/dice`, "Freeplay" on `#/`. Passes.
+- Queue (open; three items):
+  694. Vision: the lobby's hero card is visible at 390 within 1 s of load (the standing check of 691's hero part, kept as a guard). Check: `.hero-card` visible within 1000 ms of a fresh load.
+  695. Vision: after a scroll through the grid, every visible tile has its art (no tile in view stays empty). Check: after scrolling the grid by 700 px steps, every tile whose frame is in the viewport has a `.art` with children.
+  696. Vision: the lobby's `h1` is visible at 390 without scrolling (the hero title is above the fold). Check: `h1` top is below the bar's bottom and above 844.
+- Start: queue item 694 (hero visible within 1 s).
