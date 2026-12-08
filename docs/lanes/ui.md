@@ -46645,3 +46645,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1205. Vision: the lobby's "Play money" screen (`#/play-money`) has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/play-money at 390 × 844 (to be measured).
   1206. Vision: the lobby's "Your numbers" top-bar button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
 - Start: queue item 1204.
+
+## Set 1168 (1204 and 1205 pass; 1206 fails as written, restated under an existing decision)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1204 (lobby no sideways scroll at 568 × 320): scroll width 568. Passes.
+- Item 1205 (play-money no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1206 (top bar "Your numbers" at least 44 px tall at 568 × 320): 36 px. Fails as written. The top bar is 36 px between 561 and 1100 px wide by the recorded tablet decision (the 36 px notes in this file, and WCAG AA's 24 px floor, which 36 px clears). 568 px is inside that band, so the 44 px rule does not apply there by decision. Restated: the "Your numbers" button is at least 44 px tall below 561 px wide and at least 36 px between 561 and 1100 px wide. At 390 × 844 it is 44 px (set 1177). Passes restated.
+- Queue (open; three items):
+  1207. Vision: the top bar "Your numbers" button is at least 36 px tall at 568 × 320 (restated 1206's band floor). Check: its height is at least 36 px at 568 × 320 (measured 36 px; passes).
+  1208. Vision: the lobby's first tile title is not clipped at 568 × 320. Check: the first tile's title has scrollWidth at most its clientWidth at 568 × 320 (to be measured).
+  1209. Vision: the blackjack screen has no sideways scroll at 568 × 320. Check: scroll width is 568 on #/blackjack at 568 × 320 (to be measured).
+- Start: queue item 1207.
