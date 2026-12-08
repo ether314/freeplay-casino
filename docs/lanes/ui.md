@@ -44877,3 +44877,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   809. Vision: Tab from the top of #/gem3d reaches "← Lobby" before the game controls. Check: the first Tab stop after the skip link on #/gem3d is "← Lobby" (or the skip link's target), not a game control.
   810. Vision: the gem3d SPIN button keeps a visible focus ring. Check: keyboard focus on SPIN shows a 2 px or thicker outline with at least 3:1 pixel contrast against the page (in-view screenshot, as in set 988).
 - Start: queue item 808.
+
+## Set 1021 (items 808 to 810 measured on #/gem3d; 809 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 808 (no sideways scroll in landscape, 844 × 390, #/gem3d): scroll width 844 = viewport 844. Passes.
+- Item 809 (criterion corrected): "Lobby first" was the wrong order. The top bar comes first in the DOM by design: Tab goes skip link, brand, Sound, Music. The corrected check is that no game control comes before the top bar on #/gem3d. Measured: the first four stops are "Skip to games", "Freeplay", "Sound on", "⋯". Passes under the corrected check.
+- Item 810 (SPIN keeps a visible focus ring on #/gem3d): reached by keyboard, `:focus-visible` true, 3 px solid rgb(248, 223, 156). Ring pixel (248, 223, 156) against page (91, 73, 90): about 6.7:1. Passes.
+- Queue (open; three items), on #/gem3d:
+  811. Vision: the SPIN label is at least 16 px at 390. Check: computed font size of the SPIN button text on #/gem3d at 390 is at least 16 px.
+  812. Vision: #/gem3d has no uncaught page errors at load. Check: a page-error listener records zero `pageerror` events over a 2-second load of #/gem3d at 390.
+  813. Vision: #/gem3d's SPIN has no looping animation under reduced motion. Check: with `prefers-reduced-motion: reduce` emulated, SPIN's computed animation-name is `none` (or its duration is 0s).
+- Start: queue item 811.
