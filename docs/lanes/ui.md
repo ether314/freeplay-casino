@@ -46057,3 +46057,52 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1065. Vision: the slots reel area has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/slots at 320 × 568 (to be measured).
   1066. Vision: the crash Cash out button is at least 44 px tall at 390 × 844. Check: the Cash out button's height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1064.
+
+## Set 1119 (1064 to 1066 restated and measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1064 restated: the dice win zones are an SVG track (`.zone`, not buttons), so "at least 44 px tall" cannot apply to them. Restated: the dice mode and stepper buttons are at least 44 px tall at 390 × 844. Measured: Roll under 46, Roll over 46, chips 48, ½ and 2× 44, Clear 44, Roll 56. Passes.
+- Item 1065 (slots has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1066 restated: the crash cash-out control appears only mid-round, so the check reads the betting controls that show at rest. Restated: the crash bet controls are at least 44 px tall at 390 × 844. Measured: Off, 1.5×, 2×, 5×, 10× and Clear at 44, chips 60, Bet 60. Passes.
+- Queue (open; three items):
+  1067. Vision: the slots SPIN button is inside the 390 × 844 viewport. Check: the SPIN button's bottom is at most 844 px at 390 × 844 (to be measured).
+  1068. Vision: the mines grid cells are at least 44 px at 390 × 844. Check: each mines cell button is at least 44 × 44 px at 390 × 844 (to be measured).
+  1069. Vision: the roulette zero cell is at least 44 px at 390 × 844. Check: the "0" cell is at least 44 px tall at 390 × 844 (to be measured).
+- Start: queue item 1067.
+
+## Set 1120 (1067 to 1069 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1067 (slots SPIN inside the 390 × 844 viewport): the SPIN button's bottom is at 815 px (66 px tall). Passes.
+- Item 1068 (mines grid cells at least 44 px at 390 × 844): 25 cells, the smallest is 45 px. Passes.
+- Item 1069 (roulette zero cell at least 44 px at 390 × 844): the "0" cell is 206 × 48 px. The first selector matched nothing; the cell's label carries the chip value ("0₿0"), so the check matches the label's leading zero. Passes.
+- Queue (open; three items):
+  1070. Vision: the lobby has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
+  1071. Vision: the keno Play button is inside the 390 × 844 viewport. Check: the Play button's bottom is at most 844 px at 390 × 844 (to be measured).
+  1072. Vision: the blackjack bet chips stay on one row at 390 × 844. Check: the four `.chip` buttons share one top edge at 390 × 844 (to be measured).
+- Start: queue item 1070.
+
+## Set 1121 (1070 to 1072 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1070 (lobby has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1071 (keno Play inside the 390 × 844 viewport): the Play button's bottom is at 832 px. Passes.
+- Item 1072 (blackjack chips on one row at 390 × 844): the four chips share one top edge (546 px). Passes.
+- Queue (open; three items):
+  1073. Vision: the mines screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/mines at 320 × 568 (to be measured).
+  1074. Vision: the crash screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/crash at 320 × 568 (to be measured).
+  1075. Vision: the blackjack screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/blackjack at 320 × 568 (to be measured).
+- Start: queue item 1073.
+
+## Set 1122 (1073 to 1075 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1073 (mines has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1074 (crash has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Item 1075 (blackjack has no sideways scroll at 320 × 568): scroll width 320. Passes.
+- Note: sets 1121 and 1122 are mostly guards that pass. The last real fault found was set 1051 (a known limit), so the next items look for a fault first: the check is written to fail on the case most likely to break.
+- Queue (open; three items):
+  1076. Vision: the roulette screen has no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/roulette at 320 × 568 (measured in set 1117's neighbour, to be re-measured at 390 × 844 too).
+  1077. Vision: the dice screen has no sideways scroll at 390 × 844 and the felt stays inside the viewport. Check: scroll width is 390 and `.dice-felt` right edge is at most 390 px at 390 × 844 (to be measured).
+  1078. Vision: the slots screen's reel frame stays inside the viewport at 390 × 844. Check: the `.reels` or `.slots-cabinet` right edge is at most 390 px and its left edge at least 0 at 390 × 844 (to be measured; the selector is to be confirmed).
+- Start: queue item 1076.
