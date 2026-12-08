@@ -41768,3 +41768,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Re-run at 1366 by 768: 0 folds; `audit.cjs --ids bingo,gemstack,dice --widths 390` is clean.
 - `fold-check --width 1440 --height 900` on all 283 routes: 0 folds (277 action buttons measured, 101 stages).
 - Set 745 next: the same full check at 1536 by 864 (the common Windows scaled laptop size) and 1920 by 1080 (the common desktop size), in that order, recording each fold and its fix or limit.
+
+## Set 745 done (2026-12-08): folds at 1536 by 864
+- `fold-check --width 1536 --height 864` on all 283 routes: 2 folds, Gem Stack Drop at 880 px (16 over) and Bingo Call at 892 px (28 over). Both sit just above the 860 px band of set 743, so no zoom applied.
+- DONE (`css/app.css`, UI-set-745-1): from 861 to 899 px high, Gem Stack zoom 0.9 (Drop at 824 px) and Bingo zoom 0.9 (Call at 811 px). Rejected: 0.85 (796 and 771 px is a fit too, but the 0.85 band already ends at 860 px, so a new 0.85 band would duplicate it; 0.9 leaves more of the screen at full size). 900 px and taller are unchanged.
+- Re-run at 1536 by 864: 0 folds. `fold-check --width 1920 --height 1080` on all 283 routes: 0 folds (278 action buttons measured).
+- Set 746 next: the full check at 1280 by 800 (a common 16:10 laptop) and 2560 by 1440 (a common large monitor), in that order, recording each fold and its fix or limit.

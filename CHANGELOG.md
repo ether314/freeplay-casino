@@ -1,3 +1,7 @@
+## UI lane: Gem Stack's Drop and Bingo's Call are above the fold at 1536 by 864
+
+- Gem Stack's Drop was 16 px below the fold and Bingo's Call 28 px below it in windows 861 to 899 px high. Both screens are now zoomed to 0.9 in that height range, so both buttons are visible. Windows 900 px high and taller are unchanged.
+
 ## UI lane: Bingo's Call and Gem Stack's Drop are above the fold on a 1366 by 768 laptop
 
 - Bingo's Call was 3 px below the fold and Gem Stack's Drop 28 px below it at 1366 by 768. Both screens are now zoomed a little less in windows 761 to 800 px high (Gem Stack to 0.75, Bingo to 0.8), so both buttons are visible. Taller and shorter windows are unchanged.
