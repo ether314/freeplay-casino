@@ -43394,3 +43394,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   402. Vision: the search field's placeholder is visible at 1280 (contrast 4.5:1). Check: placeholder colour against the card by hand.
   403. Vision: the lobby's hero title h1 has contrast at least 4.5:1 at 390 (gold on the card's dark stop). Check: contrast audit exit 0 (run with 400).
 - Start: queue item 399 (tile frame visibility at 390).
+
+## Set 896 (Vision items 399 to 403)
+
+- Item 399 (tile frame visible at 390): a 3 px gold gradient frame (#f8e2a0 to #a8772a) on a near-black page. Passes by eye and by the gradient stops.
+- Items 400, 401, 403 (lobby text contrast at 390 and 1280): `audit.cjs contrast --ids lobby` clean, exit 0 (re-run after the latest main). Pass.
+- Item 402 (search placeholder visible at 1280): #d9cfbf on the card, as measured in set 872 (about 11:1). Passes.
+- Queue (five new; item 404 is the first):
+  404. Vision: the lobby's progress card title "YOUR PROGRESS" contrast at 390 (gold on dark). Check: contrast audit exit 0 (covers it) and a recorded value.
+  405. Vision: the lobby's top bar brand text at 320 is a single line. Check: `brand-name` one line at 320.
+  406. Vision: the lobby's search box and filter row share a top gap of at least 8 px at 390. Check: measured gap between the filter row bottom and the search top.
+  407. Vision: the lobby's first tile row has a visible gap of at least 16 px between the tiles at 1280. Check: horizontal gap measured.
+  408. Vision: the hero's h1 wraps to at most two lines at 1280. Check: line count at 1280.
+- Start: queue item 404 (progress title contrast, covered by the audit).
