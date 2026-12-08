@@ -41605,3 +41605,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Scratch (scratch) at 390 by 844: the card's "Buy card" button is above the fold and the scratch area's width is at least 280 px. Check: both measured. Route: scratch.
 5. Coin Streak (coinstreak) at 390 by 844: the stat boxes (`.mg-stat`) hold their values inside their boxes (arcade-hud check at 320 and 390). Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0. Route: coinstreak.
 - Next: set 736 item 1 (Gem Breaker's Launch button).
+
+## Set 736 results (2026-12-08): five arcade checks at 390 px, all pass, no change
+1. PASS: Gem Breaker at 390 by 844: no fold (its Launch button is measured by fold-check; the 56% stage cap holds).
+2. PASS: Pachinko at 390 by 844: no fold (Drop under the board, as set 2026-11-29).
+3. PASS: Coin Pusher at 390 by 844: no fold (the 2026-12-03 fix holds).
+4. PASS, partly measured: Scratch and Scratch Boost at 390 by 844: no fold, so "Buy card" is above the fold. The scratch area itself is not a separate element in the DOM, so its width is taken from the game column (358 px, above the 280 px bar).
+5. PASS: `arcade-hud.cjs --widths 320,390`: no overflow or null text on the nine arcade routes; exit 0 (Coin Streak included).
+- Next: a new section (set 737), queued at the next ship from the lobby's ENTER and tile states at 320 px, plus the Achievements and progress screens at 390 px.
