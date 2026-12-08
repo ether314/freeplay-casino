@@ -13000,3 +13000,15 @@ Start: queue 729 item 1.
 3. Vision: the lobby audit at 390 and 1280 after item 1's css change, if one ships. Check: exit 0, or each finding named here.
 
 Start: queue 730 item 1.
+
+1 RESULT (2026-12-08, TESTED; the 220 cut is not a single-file fix): a lossless 220 by 55 cut of `logo-gem-rush.png` (15,420 bytes), swapped in under the 224 name: slots 560 by 700 at 1.3x (box 220): 61.0 dB (was 38.5 UNDER). The 224 file was restored byte for byte (`cmp` verified).
+2 RESULT (2026-12-08, REJECTED as a single file): the same swap at the other views the 224 copy is drawn at. Slots 390 by 844 at 1.25x (box 182 by 45): 43.1 dB, was 44.5, a 1.4 dB drop (still above 42, but below its baseline, which breaks the non-regression rule). Slots 1920 by 1080 at 1x draws the 288 copy and is unchanged (44.1). The single-file change is not adopted.
+DECISION (2026-12-08): split by viewport width instead. The two views need different boxes: 182 px at 390 wide and 220 px at 560 wide, both in the 1.25 to 1.34x band. Two copies, `logo-gem-rush-224.webp` for the narrow band and a 220 cut for the wider band, chosen by a min-width media query in `css/scene.css` line 368 (cross-lane for the ui lane). Queue 731 measures the split.
+
+## Queue 731 (2026-12-08; written when queue 730 closed)
+
+1. Vision: the logo's width split: the 224 copy stays for viewports under 501 px wide in the 1.25 to 1.34x band (its 182 px view reads 44.5), and the 220 cut (`assets/machine/logo-gem-rush-220.webp`, from `logo-gem-rush.png`, 15,420 bytes) for 501 px and up (its 220 px view reads 61.0). Measure the two views the split serves, with the two files in place (no swap), before the css change. Check: the readings in these notes.
+2. Vision: the css change in `css/scene.css` line 368 (cross-lane for the ui lane): add the 220 file in a `min-width: 501px` branch of the same band, and log it in `docs/lanes/cross-lane.md`. Check: `node tools/ui/audit.cjs --ids lobby,slots --widths 390,540` exit 0, and the two readings from item 1 still hold.
+3. Vision: the 1920 by 1080 at 1x logo (288, 44.1) is unchanged by the split. Check: one reading in these notes.
+
+Start: queue 731 item 1.

@@ -46882,3 +46882,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1261. Vision: the roulette Spin button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
   1262. Vision: the dice Clear button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
 - Start: queue item 1260.
+
+## Set 1188 (1260 to 1262 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1260 (blackjack Deal right edge inside 568 px at 568 × 320): right edge at 449 px. Passes.
+- Item 1261 (roulette Spin at least 44 px at 568 × 320): 56 px. Passes.
+- Item 1262 (dice Clear at least 44 px at 568 × 320): 44 px, on the floor. Passes.
+- Queue (open; three items):
+  1263. Vision: the slots SPIN button's right edge is inside 568 px at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
+  1264. Vision: the keno board's right edge is inside 568 px at 568 × 320. Check: the rightmost `.kn-cell` edge is at most 568 px at 568 × 320 (to be measured).
+  1265. Vision: the mines grid's right edge is inside 568 px at 568 × 320. Check: the rightmost mines cell edge is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1263.
+
+## Set 1189 (1263 to 1265 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1263 (slots SPIN right edge inside 568 px at 568 × 320): right edge at 517 px. Passes.
+- Item 1264 (keno board right edge inside 568 px at 568 × 320): rightmost cell edge at 532 px. Passes.
+- Item 1265 (mines grid right edge inside 568 px at 568 × 320): rightmost cell edge at 386 px. Passes.
+- Queue (open; three items):
+  1266. Vision: the crash graph's right edge is inside 568 px at 568 × 320. Check: `.crash-view` right edge is at most 568 px at 568 × 320 (to be measured).
+  1267. Vision: the sicbo bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/sicbo is at most 568 px at 568 × 320 (to be measured).
+  1268. Vision: the pickthree bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/pickthree is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1266.
+
+## Set 1190 (1266 to 1268 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1266 (crash graph right edge inside 568 px at 568 × 320): right edge at 551 px. Passes.
+- Item 1267 (sicbo bet panel inside 568 px at 568 × 320): rightmost button edge at 506 px. Passes.
+- Item 1268 (pickthree bet panel inside 568 px at 568 × 320): rightmost button edge at 498 px. Passes.
+- Queue (open; three items):
+  1269. Vision: the blackjack bet panel's right edge is inside 568 px at 568 × 320. Check: the rightmost `.bj-panel` button on #/blackjack is at most 568 px at 568 × 320 (to be measured).
+  1270. Vision: the dice felt's right edge is inside 568 px at 568 × 320. Check: `.dice-felt` right edge is at most 568 px at 568 × 320 (to be measured).
+  1271. Vision: the lobby's hero card's right edge is inside 568 px at 568 × 320. Check: `.hero-card` right edge is at most 568 px at 568 × 320 (to be measured).
+- Start: queue item 1269.
