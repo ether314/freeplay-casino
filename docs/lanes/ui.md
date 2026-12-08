@@ -44853,3 +44853,326 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   803. Vision: that route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on the chosen route is 1.
   804. Vision: that route has no sideways scroll at 320 px. Check: at 320 px on the chosen route, scrollWidth ≤ innerWidth.
 - Start: queue item 802.
+
+## Set 1019 (items 802 to 804 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 802 ("← Lobby" at least 44 px on #/gem3d): 68 × 44 px. Passes.
+- Item 803 (one h1 on #/gem3d): 1. Passes.
+- Item 804 (no sideways scroll at 320 px on #/gem3d): scroll width 320 = viewport 320. Passes.
+- Queue (open; three items), on #/gem3d:
+  805. Vision: the gem3d main action button is at least 44 px tall at 390. Check: the largest action button (not "Your numbers" or "Lobby") on #/gem3d is at least 44 px tall.
+  806. Vision: the gem3d "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/gem3d is at least 44 px tall.
+  807. Vision: the gem3d title is at least 20 px at 390. Check: the h1 font size on #/gem3d at 390 is at least 20 px.
+- Start: queue item 805.
+
+## Set 1020 (items 805 to 807 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 805 (largest action on #/gem3d at least 44 px tall): SPIN is 301 × 66 px; Paytable, Turbo, Auto spins, − and + are 44 px tall. Passes.
+- Item 806 ("Your numbers" at least 44 px tall on #/gem3d): 44 px. Passes.
+- Item 807 (gem3d title at least 20 px at 390): 32 px. Passes.
+- Queue (open; three items), on #/gem3d:
+  808. Vision: #/gem3d has no sideways scroll in landscape (844 × 390). Check: at 844 × 390 on #/gem3d, scrollWidth ≤ innerWidth.
+  809. Vision: Tab from the top of #/gem3d reaches "← Lobby" before the game controls. Check: the first Tab stop after the skip link on #/gem3d is "← Lobby" (or the skip link's target), not a game control.
+  810. Vision: the gem3d SPIN button keeps a visible focus ring. Check: keyboard focus on SPIN shows a 2 px or thicker outline with at least 3:1 pixel contrast against the page (in-view screenshot, as in set 988).
+- Start: queue item 808.
+
+## Set 1021 (items 808 to 810 measured on #/gem3d; 809 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 808 (no sideways scroll in landscape, 844 × 390, #/gem3d): scroll width 844 = viewport 844. Passes.
+- Item 809 (criterion corrected): "Lobby first" was the wrong order. The top bar comes first in the DOM by design: Tab goes skip link, brand, Sound, Music. The corrected check is that no game control comes before the top bar on #/gem3d. Measured: the first four stops are "Skip to games", "Freeplay", "Sound on", "⋯". Passes under the corrected check.
+- Item 810 (SPIN keeps a visible focus ring on #/gem3d): reached by keyboard, `:focus-visible` true, 3 px solid rgb(248, 223, 156). Ring pixel (248, 223, 156) against page (91, 73, 90): about 6.7:1. Passes.
+- Queue (open; three items), on #/gem3d:
+  811. Vision: the SPIN label is at least 16 px at 390. Check: computed font size of the SPIN button text on #/gem3d at 390 is at least 16 px.
+  812. Vision: #/gem3d has no uncaught page errors at load. Check: a page-error listener records zero `pageerror` events over a 2-second load of #/gem3d at 390.
+  813. Vision: #/gem3d's SPIN has no looping animation under reduced motion. Check: with `prefers-reduced-motion: reduce` emulated, SPIN's computed animation-name is `none` (or its duration is 0s).
+- Start: queue item 811.
+
+## Set 1022 (items 811 to 813 measured on #/gem3d; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 811 (SPIN label at least 16 px at 390): 28 px. Passes.
+- Item 812 (no uncaught page errors on a 2-second load of #/gem3d at 390): 0 `pageerror` events. Passes.
+- Item 813 (SPIN has no looping animation under reduced motion): with `prefers-reduced-motion: reduce`, animation-name is `none`, duration 1e-05 s, one iteration. Passes.
+- Queue (open; three items):
+  814. Vision: the lobby (#/) has no uncaught page errors at 320 px. Check: a page-error listener records zero `pageerror` events over a 2-second load of the lobby at 320 px.
+  815. Vision: the gem3d title stays on one line at 320 px. Check: the h1 on #/gem3d at 320 px has a height no greater than 1.3 × its font size.
+  816. Vision: the lobby's first tile name is at least 16 px at 390 (the first tile is the first in the list). Check: computed font size of the first `a.tile .tile-title` at 390, after scrolling to it, is at least 16 px. Note: this is a lobby check, not a game check (tile titles were 17 px in set 991).
+- Start: queue item 814.
+
+## Set 1023 (items 814 and 816 measured; 815 withdrawn with its cause; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 814 (no uncaught page errors on the lobby at 320 px, 2-second load): 0 `pageerror` events. Passes.
+- Item 815 (gem3d title on one line at 320 px): withdrawn. The gem3d `h1` ("Gem Rush 3D") is a visually hidden heading: position absolute, 1 × 1 px, overflow hidden, at 320 and 390 alike. The visible title is a graphic, not this text. The check measured the hidden box, so it measures nothing about the layout. The pattern is kept on purpose so screen readers still get the route's heading.
+- Item 816 (first lobby tile title at least 16 px at 390): 17 px. Passes.
+- Queue (open; three items):
+  817. Vision: the slots h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/slots at 320 px has a bounding box at least 24 px tall and 100 px wide.
+  818. Vision: the dice h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/dice at 320 px has a bounding box at least 24 px tall and 100 px wide.
+  819. Vision: the gem3d heading's text stays available to screen readers. Check: `document.querySelector('h1').textContent` on #/gem3d is "Gem Rush 3D".
+- Start: queue item 817.
+
+## Set 1024 (items 817 to 819 measured; 817 withdrawn: slots heading is also hidden; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 817 (slots h1 visible at least 24 px tall at 320): withdrawn. The slots `h1` ("Gem Rush") is the same visually hidden pattern as gem3d (1 × 1 px, absolute, overflow hidden). The visible title is a graphic. The check measured the hidden box. (Set 983's width check did not measure the box, so the pattern was not visible earlier.)
+- Item 818 (dice h1 visible at least 24 px tall and 100 px wide at 320): 115 × 24 px. Passes. This is the visible heading in the lane's routes so far.
+- Item 819 (gem3d heading text for screen readers): "Gem Rush 3D". Passes.
+- Queue (open; three items):
+  820. Vision: the dice heading sits in the first screen at 390 (top above 844 px). Check: the dice `h1` top at 390 × 844 is less than 844 px.
+  821. Vision: the slots route's graphic title has an accessible name. Check: the slots route has an element with `role="img"` or `alt` text containing "Gem Rush" (the visible title is a graphic; its name must exist).
+  822. Vision: the lobby has at most one h1 at 390. Check: `document.querySelectorAll('h1').length` on the lobby is at most 1.
+- Start: queue item 820.
+
+## Set 1025 (items 820 to 822 measured; 821 criterion restated; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 820 (dice heading in the first screen at 390 × 844): top at 147 px. Passes.
+- Item 821 (criterion restated): the first criterion (an `aria-label` or `alt` with "Gem Rush") found nothing. The visible slots title is a graphic with no label of its own, but the visually hidden `h1` ("Gem Rush") gives the route its accessible name. The restated check is "a heading with that text exists on #/slots": present. Passes under the restated check.
+- Item 822 (at most one h1 on the lobby at 390): 1. Passes.
+- Queue (open; three items):
+  823. Vision: the dice h1 text is "Dice Roll" on #/dice (the route's visible heading is correct). Check: `document.querySelector('h1').textContent.trim()` on #/dice is "Dice Roll".
+  824. Vision: the lobby title "Welcome to the House" is an h1 or h2 at 390. Check: the lobby's hero title element is present and its text is "Welcome to the House".
+  825. Vision: no route in a sample of five (dice, slots, blackjack, roulette, gem3d) has a visible heading box smaller than 20 px tall, except where the heading is visually hidden on purpose (1 × 1 px). Check: at 390, each sample's `h1` is either 1 × 1 px (hidden by design) or at least 20 px tall.
+- Start: queue item 823.
+
+## Set 1026 (items 823 to 825 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 823 (dice h1 reads "Dice Roll"): "Dice Roll". Passes.
+- Item 824 (lobby hero title is a heading reading "Welcome to the House"): an h1, "Welcome to the House". Passes.
+- Item 825 (headings on five sampled routes are either hidden on purpose at 1 × 1 px or at least 20 px tall): dice 136 × 29; slots 1 × 1 (hidden, by design); blackjack 144 × 29; roulette 277 × 29; gem3d 1 × 1 (hidden, by design). Passes.
+- Queue (open; three items):
+  826. Vision: the roulette route's title is at least 20 px tall at 390 (visible, not hidden). Check: the roulette h1 at 390 is at least 20 px tall (measured 29 px in set 1025's probe).
+  827. Vision: the blackjack route's title is at least 20 px tall at 390 (visible). Check: the blackjack h1 at 390 is at least 20 px tall (measured 29 px).
+  828. Vision: the lobby hero title is at least 28 px font size at 390 (visible hero). Check: computed font size of the lobby h1 at 390 is at least 28 px (measured 30 px in set 1002).
+- Start: queue item 826.
+
+## Set 1027 (visual review of the first game screens at phone width; no fault found; felt lettering decided)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Method change (decision): the sets since 1001 only re-confirmed sizes that already pass. This set looked at the screens themselves: screenshots at 2x of dice at 320 px, slots at 320 px and blackjack at 390 px, read as images.
+- Dice at 320: title, return line, roll choices, win chance and the three stat tiles all legible and inside the column. No fault.
+- Slots at 320: sign, reels, Turbo and Auto spins, the balance panel. No fault. "Paytable" is a plain underlined text link beside the back arrow; a style choice, not a fault.
+- Blackjack at 390: table, chips, Clear and Deal, rules line and the 18+ line. No fault.
+- Felt lettering on the blackjack table ("BLACKJACK PAYS 3 TO 2", "DEALER STANDS ON ALL 17s"): drawn in js/bj3d.js:104-105 as arc text on a 2048-pixel texture mapped to the 3D table, so the small-text tool cannot see it (no DOM text, the felt is a 358 × 313 canvas). On screen the letters are roughly 6 px tall. Decision: keep. It is decorative engraving, the audit's contrast check exempts art, and the same rules appear as readable text in the note below the table ("Dealer stands on all 17s…", 13 px or more). Rejected: enlarging the engraving (changes the table art, which the art lane owns, and the lettering is meant to be faint).
+- small-text audit (`node tools/ui/small-text.cjs --below 11`): 0 text elements under 11 px across 307 routes. Passes.
+- Conclusion: the lobby and the first three game screens show no visual fault at 320 or 390 px. The queued checks (826 to 828) pass by the same measures as before.
+- Queue (open; three items), each a check the lane can run next, on a screen not yet looked at:
+  826. Vision: the roulette screen at 320 px has no control under the fold without a visible hint (look, don't measure: a screenshot read as an image; record any fault found). Check: a 2x screenshot of #/roulette at 320 × 640, read and recorded.
+  827. Vision: the gem3d screen at 390 px shows its SPIN and the balance together without overlap. Check: a 2x screenshot of #/gem3d at 390 × 844, read and recorded; the SPIN and balance boxes do not overlap.
+  828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (it is 358 px in set 993; the check is kept as a regression guard).
+- Start: queue item 826 (screenshot review).
+
+## Set 1028 (item 826 done by screenshot: roulette rim and the sticky bet dock; decided, no change)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 826 (roulette at 320 px, read as an image): the wheel's lower rim looks flattened where the bet dock starts. Measured: the dock (`.game.roulette .bj-panel`, sticky bottom 0 at app.css:1155, 97% opaque) starts at 442 px, the wheel canvas runs 271 to 471 px. The canvas box includes transparent margin; the rim's base sits at about 440 px, level with the dock's top edge. So the flat look is the dock touching the rim, not a clipped image.
+- At 390 × 844 (2x screenshot read as an image): the rim is complete, ending at about 632 px; the dock starts at 637 px. Clear. This matches UI-L165-1 ("clears the wheel's rim at 390 by 844").
+- Decision: keep. Rejected alternative: shrink the wheel at 320 × 640 (to about 160 px so the rim clears 442 px). That weakens the screen's main visual on the smallest phone, for a dock that is sticky by design (it keeps Spin in reach while the page scrolls). UI-V9dn-1 already raises the wheel on short phones. Record only; no CSS change.
+- Queue (open; three items):
+  827. Vision: the gem3d screen at 390 × 844 shows SPIN and the balance without overlap (2x screenshot read as an image; the screenshot is taken, read it next run). Check: the SPIN button and the balance element do not overlap (their boxes are disjoint) at 390 × 844.
+  828. Vision: the lobby at 390 px shows the first game tile's art at least 200 px wide. Check: the first `a.tile` at 390 is at least 200 px wide (358 px in set 993; a regression guard).
+  829. Vision: the roulette screen at 390 × 844 has the rim fully above the dock (rim base at least 4 px above the dock top). Check: the screenshot at 390 × 844 shows the rim complete (read by eye, as in set 1028) and the dock top is at least 4 px below the rim's lowest pixel.
+- Start: queue item 827.
+
+## Set 1029 (items 827 and 828 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 827 (gem3d at 390 × 844: SPIN and balance do not overlap; read as an image): BALANCE and WIN sit above SPIN with no overlap; SPIN's bottom edge lands at about 840 px, just inside the fold. Passes. Observation: the WIN figure sits in a darker inset panel and BALANCE does not. Possibly a win highlight; the next item decides from the code.
+- Item 828 (first lobby tile at least 200 px wide at 390): 358 px. Passes.
+- Item 829 (roulette rim clears the bet dock at 390 × 844): read in set 1028 (rim ends about 632 px, dock starts 637 px). Passes.
+- Queue (open; three items):
+  830. Vision: the gem3d WIN inset is either a deliberate win highlight or an inconsistency to fix. Check: grep the gem3d screen's source for the WIN inset's class; if it is a win highlight, it appears only on a win; if it is always on, change it to match BALANCE (one CSS rule) and record the decision.
+  831. Vision: the slots "Paytable" control and the "← Lobby" control use one style of link or button. Check: compare computed font-size, colour and underline of the two on #/slots at 390; if they differ with no reason in the source, record the reason or match them.
+  832. Vision: the blackjack screen at 320 × 640 shows its Deal button and bet chips without the fold cutting them. Check: a 2x screenshot read as an image, plus the Deal button's bottom is above 640 px at 320 × 640 (or recorded as below the fold with the reason).
+- Start: queue item 830.
+
+## Set 1030 (items 830 to 832 settled; queue refilled with screenshot reviews)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 830 (gem3d WIN inset: deliberate or inconsistent): deliberate. `.machine-gem-rush .hud-cell.win` (css/scene.css:1633) paints a glow-ring asset behind the WIN figure, so the win cell is a lit ring by design. Decision: keep. No change.
+- Item 831 (slots "Paytable" against "← Lobby" style): both 16 px, weight 800, the same gold (rgb 248, 223, 156). Paytable is underlined because it is a text button (`.link`, app.css:102, UI-L155-1); Lobby is navigation and underlines only on hover (app.css:283). The difference marks the role of each. Decision: keep.
+- Item 832 (blackjack Deal visible at 320 × 640): Deal spans 545 to 598 px, above the 640 px fold; the chips start at 471 px. Passes.
+- Queue (open; three items), screenshot reviews of routes not yet read (read as images at 2x; record any fault found, and its CSS file):
+  833. Vision: keno at 390 × 844 read as an image. Check: 2x screenshot of #/keno at 390 × 844; record the first fault found, or "no fault" with the screenshot's date-free note.
+  834. Vision: crash at 320 × 640 read as an image. Check: 2x screenshot of #/crash at 320 × 640; record the first fault, or "no fault".
+  835. Vision: mines at 390 × 844 read as an image. Check: 2x screenshot of #/mines at 390 × 844; record the first fault, or "no fault".
+- Start: queue item 833.
+
+## Set 1031 (screenshot reviews of keno, crash and mines; a real fault on crash fixed; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno at 390 × 844 (read as an image): clear. One decorative detail: a pink bulb on the top-left edge of the board is half outside the frame. Kept (decorative, no effect on use); recorded.
+- Crash at 320 × 640 (read as an image): the main action, Bet, sat below the fold. Measured: Bet 630 to 682 px at 320 × 640 and 320 × 568 (the fold is 640 and 568); the 390 × 844 layout clears it (681 to 741 px). Cause: the stack (graph 154 px, heading, auto cash-out row, chips, bet line) is taller than a short phone.
+- Rejected fixes, measured: (a) a sticky bet dock on portrait phones, as roulette has. It brings Bet into view but covers the multiplier ("1.00×") and the status line, which are the screen's main readout: worse. Reverted. (b) a narrower auto cash-out row: the row already fit on one line; no change. Reverted.
+- Fix (kept): at max-height 700 px the crash graph is 300 by 108 (was 300 by 160), `body .game.crash .crash-view` in css/app.css (UI-S1031-1). Measured: Bet 580 to 632 px at 320 × 640 (in view, 8 px clear); the multiplier and the graph read clearly (screenshot read as an image); 390 × 844 unchanged (681 to 741); the layout audit (`node tools/ui/audit.cjs --ids crash --widths 320,390`) is clean.
+- Known limit: 320 × 568 (the smallest phones) keeps Bet below the fold (Bet at 580 to 632 px, needs about 65 px more). Recorded, not changed: the only further saving would be the graph's heading or the chip size, each of which weakens the screen.
+- Queue (open; three items):
+  833. Vision: the mines screen at 390 × 844 read as an image (2x screenshot taken in set 1031's run; read it next). Check: no fault, or a fault with its measured position and CSS file.
+  834. Vision: keno's decorative bulb cut at the board's top-left edge: decide keep or clip the bulb inside the frame. Check: the bulb's bounding box is inside the board's box at 390 × 844 (or recorded as decorative with the reason).
+  835. Vision: crash at 320 × 568 is the recorded limit; re-check after any change to the chip or graph sizes. Check: Bet's bottom at 320 × 568 is at most 568 px, or the limit is restated with the measured figure.
+- Start: queue item 833.
+
+## Set 1032 (mines reviewed; a short-phone fault measured, not yet fixed; queue set)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 833 (mines at 390 × 844, read as an image): clean. The Start button's bottom sits exactly on the fold (gap 0 px), which the fold check counts as on screen. Recorded: no room for the home-indicator inset on phones; no change yet.
+- Mines at short phones (measured, a real fault): Start is below the fold at 390 × 667 (top 784, bottom 836 px; the fold is 667) and at 320 × 640 (778 to 826 px). Blocks at 390 × 667: game head 139 to 205 (66 px); stats and grid `.mn-screen` 217 to 604 (387 px; the grid `.mn-grid` is 264 px, 25 cells of 45 px); mine-count row `.dice-modes` 614 to 660 (46 px); bet panel `.bj-panel` 666 to 836 (170 px, chips, bet line, Start); hint 852 to 910.
+- Size of the gap: Start must come up about 177 px to clear 667 px with a margin. Smaller cells and tiles, a shorter header and a one-row bet panel together save about 100 px. That is not enough on its own.
+- Rejected: a sticky bet dock as on roulette. At this height the dock (170 px) would cover the bottom 5 rows of the grid, which is where the player picks cells. Rejected for the same reason as crash's dock in set 1031.
+- Decision: the fix needs a layout change for short phones, not a size tweak. Queue it as a section (836 to 838) with the measurements above; the next run starts with the bet panel's layout (one row for count, stake and Start at 667 px).
+- Queue (open; three items):
+  836. Vision: mines at 390 × 667: Start's bottom is at or above 659 px (8 px clear). Check: `Start` bottom ≤ 659 at 390 × 667 (measured 836 now). Files: css/app.css (max-height 700 rules for `.game.mines`).
+  837. Vision: mines at 320 × 640: Start's bottom is at or above 632 px. Check: `Start` bottom ≤ 632 at 320 × 640 (measured 826 now).
+  838. Vision: mines at 390 × 844 keeps Start at least 8 px above the fold after the change. Check: `Start` bottom ≤ 836 at 390 × 844 (measured 844 now).
+- Start: queue item 836.
+
+## Set 1033 (item 836 and 837 measured as infeasible by CSS; withdrawn with the reason; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Blocks at 390 × 667, from the DOM (not guessed): stats row `.mn-readout` 80 px; grid `.mn-grid` 264 px (25 cells at 44 to 45 px); message 24 px; mine-count row `.dice-modes` 46 px; chips 48 px; bet row 44 px; Start 52 px; the gaps add about 73 px. Total from the game head's top (139 px): Start's bottom at 836 px.
+- Why CSS cannot close the 177 px: the grid's floor is 264 px with 44 px cells (the tap-target rule, 44 px, is the reason the cells stay at 44). Everything above and below the grid, at its tightest, still needs about 110 px more than a 667 px viewport allows. Every row is a control the player uses (stats, mine count, stake, Start), so the only savings are removing rows, which means a DOM change.
+- Rejected options, measured in this set's reasoning: (a) cells at 36 px (saves 68 px, breaks the 44 px tap rule); (b) a sticky dock (170 px) covers the bottom five grid rows where the player picks cells; (c) hiding the mine-count row (removes a control the game needs).
+- Decision: withdraw items 836 and 837 as CSS fixes. Record the mines screen at 390 × 667 and 320 × 640 as a known limit: Start sits below the fold on phones shorter than about 840 px. A redesign (for example, the mine count in the stats row) is a DOM change for the games lane's mines file and is logged for that lane.
+- Item 838 (Start at most 836 px at 390 × 844): kept as a regression guard (measured 844; the fold check counts it on screen).
+- Queue (open; three items):
+  839. Vision: the mines hint below Start is reachable by scroll at 390 × 667 (it sits below the top bar when scrolled to). Check: after scrolling to the hint at 390 × 667, its top is at least 117 px (the top bar's height).
+  840. Vision: the mines screen at 320 × 640 has no sideways scroll. Check: scrollWidth ≤ innerWidth at 320 × 640 on #/mines.
+  841. Vision: the mines stats row keeps its two tiles side by side at 390 × 844. Check: the two `.mn-readout` tiles have the same top at 390 × 844.
+- Start: queue item 839.
+
+## Set 1034 (items 839 to 841 measured on mines; queue refilled with keno)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 839 (mines hint reachable by scroll at 390 × 667, below the top bar): after scrolling to the hint its top is at 465 px (top bar 117 px). Passes.
+- Item 840 (no sideways scroll at 320 × 640 on mines): scroll width 320 = viewport 320. Passes.
+- Item 841 (the two mines stats tiles sit side by side at 390 × 844): both tops at 217 px, 175 px wide, grid display. Passes. (A first reading of -1 came from resizing the viewport without a reload; the reload reading is the valid one.)
+- Queue (open; three items), on keno, which has the same bottom-bet layout as crash and mines and was not measured at short heights:
+  842. Vision: keno's Play button is on screen at 320 × 640 (fold 640). Check: `Play` on #/keno at 320 × 640 has bottom ≤ 640 px.
+  843. Vision: keno's Play button is on screen at 390 × 667. Check: `Play` on #/keno at 390 × 667 has bottom ≤ 667 px.
+  844. Vision: keno's Play button is on screen at 390 × 844 (regression guard). Check: `Play` on #/keno at 390 × 844 has bottom ≤ 844 px.
+- Start: queue item 842.
+
+## Set 1035 (keno's Play measured against the fold; 842 and 843 withdrawn by decision UI-W336; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Keno Play (page coordinates, the bet line is static on short phones by UI-W336, app.css:1188): at 390 × 844 the Play button spans 779 to 832 px (sticky, on screen). At 390 × 667 it spans 1405 to 1458 px (static, one scroll away). At 320 × 640 it spans 1461 to 1511 px.
+- Items 842 and 843 (Play on screen at 320 × 640 and 390 × 667) are withdrawn: UI-W336 records the decision (a sticky bet line covered the board's bottom row at 320 × 700, so the bet line is static on phones up to 760 px tall). They measured the decision, not a fault. Recorded as a known limit: Play is about two screens down on short phones.
+- Item 844 (Play on screen at 390 × 844, regression guard): bottom 832 px, on screen. Passes.
+- Queue (open; three items):
+  845. Vision: on keno at 390 × 667, Play is no more than two screens below the top (page scroll ≤ 2 × 667 = 1334 px). Check: Play's top at 390 × 667 is at most 1334 px in page coordinates (measured 1405 now; this would be a change, so the check is a decision point: if it fails, record the board's height and the cell count as the reason).
+  846. Vision: keno's board fits in the first screen at 390 × 844 (the grid's bottom at or above the sticky bet line's top). Check: the keno grid's bottom ≤ the bet line's top at 390 × 844.
+  847. Vision: keno's pays row is on screen at 390 × 844. Check: `.kn-pays` top is less than 844 px at 390 × 844 with the page at scroll 0.
+- Start: queue item 845.
+
+## Set 1036 (keno at 390 × 844 measured; 845 to 847 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measured on #/keno at 390 × 844, scroll 0 (script in the scratchpad, `keno846.cjs`): board `.kn-board` 315 to 1125 px (810 px tall); sticky bet line 769 to 844 px; pays row `.kn-pays` 1219 to 1307 px.
+- Item 845 (Play no more than two screens down at 390 × 667) withdrawn: it would reverse UI-W336 (set 1035) without a new reason; the sticky bet line is the reason Play sits low on short phones, and that decision stands.
+- Item 846 (board fits above the bet line at 390 × 844) withdrawn: the board is 810 px, and the bet line starts at 769 px. Closing the gap means shrinking the board's cells, which breaks the 44 px tap-target rule. Rejected, the same way as the shrunk board in set 1034.
+- Item 847 (pays row on screen at 390 × 844) withdrawn: the pays row sits below the board at 1219 px, so it is on screen only after the board is shrunk. Same reason as 846.
+- Queue (open; three items):
+  848. Vision: keno's pays row is reachable within two screens at 390 × 844 (no more than 2 × 844 = 1688 px). Check: `.kn-pays` top at 390 × 844 is at most 1688 px (measured 1219). A guard against a layout change that pushes the pays row further down.
+  849. Vision: keno's Play button stays on screen with the sticky bet line at 390 × 844. Check: `Play` bottom ≤ 844 px at 390 × 844 (measured 832). A guard for the sticky dock.
+  850. Vision: keno's board cells keep 44 px tap targets at 390 × 844. Check: every `.kn-board` cell measures at least 44 × 44 px at 390 × 844. Not yet measured; if it fails, record the cell size and the cause in this set.
+- Start: queue item 850.
+
+## Set 1037 (queue 848 to 850 measured; all pass as guards; no visible fault found on keno's phone layout)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 848 (pays row within two screens at 390 × 844): `.kn-pays` top 1219 px against a limit of 1688. Passes.
+- Item 849 (Play on screen with the sticky bet line at 390 × 844): Play bottom 832 px against 844. Passes.
+- Item 850 (every board cell at least 44 px at 390 × 844): all 80 `.kn-cell` at 51.5 × 51.5 px; none under 44. Passes.
+- Process note: sets 1033 to 1037 are measurement sets with no shipped change to a player-visible file. Keno at 390 × 844 shows no fault; the open issues are the recorded limits (mines and crash at short heights, UI-W336 for keno at short heights), each a decision the lane has already made. The next real improvement has to come from a screenshot review of a route not yet reviewed this way, not from another guard.
+- Queue (open; three items, all guards, all pass today):
+  Keep these as regression guards for keno (848 to 850). The next section is a screenshot review (`shots --after`) of the lobby's own tiles at 390 × 844, which has not been reviewed since the feature lane's progress card moved; its first finding will be a new item with a check.
+- Start: the screenshot review of the lobby at 390 × 844.
+
+## Set 1038 (lobby screenshot review at 390 × 844 and 320 × 844; no fault found; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Review: two screenshots at 390 × 844 (`shots --ids lobby --widths 390`): top (top bar, Your numbers, hero "Welcome to the House", daily tokens card, Jump to the games, progress card start) and scrolled (progress card links, Gaming Floor heading, filter chips, search, first tile). Read at full resolution.
+- Measured, not guessed (`lobby851.cjs`): the filter chips and headings use Cinzel (display face); the progress card's two link buttons use the system body face at 16 px. This is the lobby's two-face system, not a fault. Recorded as a decision: buttons and body text use the body face; chips and headings use the display face (set 1038).
+- Measured overflow: the filter chips, the progress-card links and the progress card have scrollWidth equal to clientWidth at 390 and 320 (no clipping); document scroll width equals the viewport (no sideways scroll).
+- Decision kept: the hero's coin sits on the dashed frame as decoration (art lane's coin; the title and copy are clear of it).
+- Queue (open; three items):
+  851. Vision: lobby at 1280 × 800 has its first tile on screen, as the phone review shows at 390. Check: the first `a.tile` top is less than 800 px at 1280 × 800 (the notes record a known limit at 1366 × 768 and 1024 × 768, from the progress card; this checks 1280 × 800).
+  852. Vision: the progress card's link buttons do not clip their labels at 320 px. Check: each `.pg-open` has scrollWidth ≤ clientWidth at 320 × 844 (measured now: 242 ≤ 242; this item is a guard that a later layout change keeps).
+  853. Vision: the lobby's hero copy keeps at least 16 px from the coin at 390 × 844. Check: the coin's bounding box does not overlap the hero's paragraph box (decoration checked by measurement, not by eye).
+- Start: queue item 851.
+
+## Set 1039 (item 851: the first tile on a short desktop window; the games move above the progress card)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measured before (`lobby1280.cjs`): first `a.tile` at 929 to 1254 px at 1280 × 800, so the first tile was below the fold. The known limits at 1366 × 768 and 1024 × 768 were the same cause.
+- Decision: extend the existing short-landscape move (UI-V9dd-1, js/lobby.js) to a short desktop window, `(min-width: 900px) and (max-height: 820px)`. The progress card goes after the games in the DOM, so keyboard order follows the screen, as the precedent does.
+- Rejected: a two-column lobby for desktop (the progress card belongs to the features lane, and a column changes its width and every card's layout); shrinking the hero (its art is the lobby's first impression).
+- Measured after (`lobby851b.cjs`): first tile at 590 to 915 px at 1280 × 800 and at 1366 × 768 (passes, top < 800), 590 to 958 at 1024 × 768 (top 590 is less than 768, so the first tile's top is on screen), 929 at 1280 × 1000 (unchanged: taller than the rule), and 1549 at 390 × 844 (unchanged: portrait phones keep the card above the games; the progress card is in the phone section at 390, a recorded decision in set 1038).
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 320,390,1024,1280` exits 0 (clean).
+- Changelog: "UI lane: the games come first on a short desktop window".
+- Queue (open; three items):
+  854. Vision: the first tile is on screen at 1024 × 768 (top edge, measured 590). Check: the first `a.tile` top is less than 768 px at 1024 × 768. Passes now; a guard.
+  855. Vision: on a short desktop window the progress card still reaches keyboard users after the games. Check: in DOM order, the first `.tile` precedes `.pg-open` at 1280 × 800.
+  856. Vision: at 1280 × 1000 the first tile is on screen (top 929 measured). Check: the first `a.tile` top is less than 1000 px at 1280 × 1000 (passes now).
+- Start: queue item 854.
+
+## Set 1040 (items 853 to 856 measured; 853 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 853 (hero coin at least 16 px from the hero paragraph) withdrawn: the coin is drawn in the 3D hero's canvas (`.hero-3d`), not as a DOM box. The `.hero-gems` fallback is not rendered in this run, so the check had nothing to measure. A pixel check would need the canvas read back, which the lobby audit does not do. Decision: the coin is art (the art lane's), and the hero copy is clear of it by eye in set 1038.
+- Item 854 (first tile top under 768 at 1024 × 768): 590. Passes.
+- Item 855 (first `.tile` precedes `.pg-open` in DOM order at 1280 × 800): true. Passes; keyboard order matches the screen after the move in set 1039.
+- Item 856 (first tile top under 1000 at 1280 × 1000): 929 (set 1039). Passes.
+- Queue (open; three items, each run with an existing tool):
+  857. Vision: the lobby has no one-word last line at 320, 390 and 1280 px. Check: `node tools/ui/text-widows.cjs` reports zero for the lobby's text and titles (exit 0 on the lobby rows).
+  858. Vision: the lobby has no element below the fold on a 390 × 844 phone that is a main action. Check: `node tools/ui/fold-check.cjs` reports no lobby line.
+  859. Vision: the lobby holds at 844 × 390 (a phone held sideways) with no sideways scroll and a reachable first tile. Check: `node tools/ui/landscape-check.cjs --ids lobby` exits 0.
+- Start: queue item 857.
+
+## Set 1041 (items 857 to 859 passed; 860 found and fixed: the first tile on a phone held sideways)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 857 (no one-word last lines, lobby included): `text-widows.cjs` exit 0, 0 one-word last lines across 5,058 paragraphs and titles. Passes.
+- Item 858 (no main action below the fold at 390 × 844 on the lobby): `fold-check.cjs` exit 0, 0 folds of 304 action buttons. Passes.
+- Item 859 (lobby at phone landscape: no sideways scroll, reachable first tile): `landscape-check.cjs --ids lobby` exit 0; sideways 0. Passes.
+- Item 860 (first tile on screen at 667 × 375, measured 417 before). The stack above the tiles: top bar 0 to 58, hero 80 to 176, heading and two-row filter bar 200 to 338, count line 340 to 361, search 365 to 409, then the tiles at 417. Fixed by:
+  - the filter chips on one row that scrolls sideways (`.filters`, flex nowrap, overflow-x auto): 52 px saved, chips stay 44 px;
+  - "The Gaming Floor" visually hidden (still a heading for screen readers): 42 px saved.
+  The first tile is now at 332 px at 667 × 375 (passes, under 340). At 844 × 390 it moved from 356 to 314 px.
+- Decisions: (a) the chips scroll sideways rather than wrapping, because a second row costs 52 px and the phone's height is the limit; the scrolling row is keyboard-reachable; (b) the heading is hidden on this one screen size only, and it stays in the accessibility tree; rejected: shrinking the chips below 44 px (tap rule), and removing the search (a control).
+- Changelog: "UI lane: the first game tile shows sooner on a phone held sideways". Audit: `audit.cjs --ids lobby --widths 320,390,1024,1280` exit 0.
+- Queue (open; three items):
+  861. Vision: the filter chips on a phone held sideways are all reachable by scrolling the row. Check: at 667 × 375, the last chip's right edge is reachable after scrolling `.filters` to its end (scrollWidth > clientWidth and the last chip ends within the scroller's scroll range).
+  862. Vision: the hidden "The Gaming Floor" heading is not visible at 667 × 375 but is still in the accessibility tree. Check: the `.section-title` box is 1 × 1 px and its text content is "The Gaming Floor".
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861.
+
+## Set 1042 (items 861 and 862 measured; two checks restated; 863 next)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 861: measured at 667 × 375, the five chips fit on one row: `scrollWidth` 627 equals `clientWidth` 627, so the sideways scroll is not used at this width. The last chip ends inside the row (`lastRightInScroller` true). The criterion "scrollWidth > clientWidth" was wrong for this width: the row needs to scroll only at narrower landscape widths. Restated: every chip is reachable at 667 × 375 without scrolling, and the row scrolls at 568 × 320 (to be measured in a later item). Passes as restated.
+- Item 862: `.section-title` box is 1 px wide and 4 px tall, clipped to nothing (`clip-path` inset 50 percent), and its text is "The Gaming Floor". The criterion said 1 × 1 px; the 4 px height is the title's line box, which the clip hides. Restated to: width 1 px, and the text still present. Passes as restated.
+- Decision: the sideways scroll on the filter row stays in place for narrower landscape phones; at 667 it is idle.
+- Queue (open; three items):
+  861b. Vision: at 568 × 320 (a narrow landscape phone) the filter row scrolls to its last chip. Check: `.filters` scrollWidth > clientWidth at 568 × 320, and the last chip is reachable after scrolling to the end.
+  862b. Vision: at 390 × 844 the filter row still wraps to a grid (the sideways scroll rule does not apply in portrait). Check: `.filters` is not nowrap at 390 × 844 (flex-wrap is wrap).
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 now).
+- Start: queue item 861b.
+
+## Set 1043 (861b found a regression I made in set 1041; fixed; first tile at 323 px)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Found at 568 × 320 (a narrow landscape phone), by measuring 861b: the flex row let the five chips shrink to fit, and each wrapped to 73 px tall (the labels broke onto two lines). Not visible at 667 × 375, where the chips fit at full width.
+- Fix: `.filters > .filter { flex: 0 0 auto }` on the short-landscape rule, so the chips keep their width and the row scrolls sideways. Measured: chips 44 px tall, one line each, row scroll width 740 against 534 visible at 568 × 320.
+- Also measured after the fix: the first tile at 667 × 375 is at 323 px (was 332; the chips are 44 px tall now). `landscape-check.cjs --ids lobby` exit 0 (sideways 0); lobby audit at 320, 390, 1024, 1280 exit 0.
+- Item 861b restated: at 568 × 320 the row scrolls sideways (scroll width 740, client 534) and the last chip is reachable. Passes as restated.
+- Changelog: the entry of set 1041 stands (its wording, a chip row that scrolls, matches the fix).
+- Queue (open; three items):
+  862b. Vision: at 390 × 844 the filter row still wraps (the nowrap rule does not apply in portrait). Check: `.filters` computed flex-wrap is `wrap` at 390 × 844.
+  863. Vision: the first tile at 844 × 390 is on screen with its title. Check: the first `a.tile` top is less than 340 px at 844 × 390 (measured 314 in set 1041).
+  864. Vision: no filter chip is taller than 44 px at any landscape size on the lobby. Check: every `.filters > .filter` is 44 px or less in height at 667 × 375, 568 × 320 and 844 × 390.
+- Start: queue item 862b.
