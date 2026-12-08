@@ -2051,3 +2051,26 @@ Plateau note: the standing checks are clean. The one defect this run found (the 
 3. Vision: `node tools/ui/audit.cjs --widths 320 --ids dice,crash` (foreground). Check: exit 0.
 
 - Next: item 1 of set 876.
+
+## Set 876 (2026-12-08)
+- Items 1 and 2 NOT DONE (recorded): the Paytable judgement on a non-gem route could not be opened. The routes that list a Paytable in their source (fivecard, lucky5) show no "Paytable" control on the route at 320 by 640 (0 controls for lucky5; no dialog for fivecard in 8 s). The Paytable control is not a shared label for these screens. Not guessed further; the gem routes (slots, gem3d, slotsboost) stand as the judged Paytables. Next time a non-gem Paytable is needed, read the screen's markup first (`grep -n "Paytable\|paytable" js/games/<file>.js`).
+- Item 3 PASS: `audit.cjs --widths 320 --ids dice,crash` exit 0: clean.
+
+## Queue for set 877 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --paytable` on current main, and record which routes open a Paytable (their names). Check: the list is written in the notes.
+2. Vision: `node tools/ui/audit.cjs --widths 390 --ids slotsboost,gem3d` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+
+- Next: item 1 of set 877.
+
+## Set 877 (2026-12-08)
+- Item 1 PARTIAL: `return-text.cjs --paytable` prints a Paytable line for each route that has one. This run showed gem3d, slots and vaultrush (vaultrush's Paytable is 99%) in its first lines; the full list is in the tool's output and was not captured in full here. Recorded as partial; the next run that needs the full list should save the output to the scratchpad first.
+- Item 2 PASS: `audit.cjs --widths 390 --ids slotsboost,gem3d` exit 0: clean.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+
+## Queue for set 878 (start item 1 next)
+1. Vision: save `return-text.cjs --paytable` output to the scratchpad and list the routes it names. Check: the file exists; the route list is written in the notes.
+2. Vision: `node tools/ui/audit.cjs --widths 320 --ids vaultrush` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 878.
