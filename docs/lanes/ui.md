@@ -46167,3 +46167,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1092. Vision: the lobby hero title is inside the first screen at 390 × 844. Check: the hero title's top is at most 844 px at 390 × 844 (to be measured).
   1093. Vision: the dice felt's top is inside the first screen at 390 × 844. Check: `.dice-felt` top is at most 844 px at 390 × 844 (to be measured).
 - Start: queue item 1091.
+
+## Set 1128 (1091 to 1093 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1091 ("Your numbers" inside 390 × 844): box 62 to 106 px tall, right edge at 374 px. Passes.
+- Item 1092 (lobby hero title above the fold at 390 × 844): top at 196 px. Passes.
+- Item 1093 (dice felt top inside the first screen at 390 × 844): top at 217 px. Passes.
+- Queue (open; three items):
+  1094. Vision: the keno board's top is inside the first screen at 390 × 844. Check: the first `.kn-cell` top is at most 844 px at 390 × 844 (to be measured).
+  1095. Vision: the crash graph's top is inside the first screen at 390 × 844. Check: `.crash-view` top is at most 844 px at 390 × 844 (to be measured).
+  1096. Vision: the mines grid's top is inside the first screen at 390 × 844. Check: the first mines cell's top is at most 844 px at 390 × 844 (to be measured).
+- Start: queue item 1094.
