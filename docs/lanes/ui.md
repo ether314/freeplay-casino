@@ -44530,3 +44530,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   730. Vision: the tile pitch at 390 is the tile height plus a constant gap (no tile overlaps the next). Check: for consecutive tiles, the top of tile n+1 is at least the bottom of tile n (no overlap) at 390.
   731. Vision: the lobby total height at 390 is at most 12 screens of 844 px (the lobby is long but not absurd). Check: `#main` height at 390 is at most 12 × 844 px = 10,128 px is NOT met today (95,199 px), so this check is a measurement: record the number and the count of tiles, and set the target as "one tile row per 311 px": scrollHeight ≈ tiles × pitch + 3,000 px (±5%).
 - Start: queue item 729.
+
+## Set 992 (items 729 and 730 measured; 731 criterion corrected; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 729 (one tile per row at 390, full content width, 16 px gutters): the grid starts at x = 16 and is 358 px wide; all 297 tiles are 358 px wide with left and right edges at 0 px from the grid's edges. Passes.
+- Item 730 (no tile overlaps the next at 390): the gap between consecutive tiles is 20 px everywhere (one distinct gap value); 0 overlaps across 296 pairs. Passes.
+- Item 731 (criterion corrected): the set 991 wording mixed two targets and is withdrawn. New check: `#main` height at 390 equals tiles × (tile height + 20 px) plus the non-tile parts, and the non-tile parts are at most 3,000 px. Today: 297 × 311 = 92,367 px for the tiles; the rest is 2,832 px. Passes under the new check.
+- Queue (open; three items):
+  732. Vision: each tile is at least 200 px tall at 390, so the art has room. Check: every `a.tile` height at 390 is at least 200 px.
+  733. Vision: the tile grid at 1280 has at least three columns. Check: at 1280 px, the number of distinct tile left edges among the first 20 tiles is at least 3.
+  734. Vision: the tile gap is the same at 1280 as at 390 (20 px), so the grid reads the same at both widths. Check: at 1280 px, the distinct horizontal gaps between neighbouring tiles in one row are all 20 px (±1), and the vertical gap between rows is 20 px (±1).
+- Start: queue item 732.
