@@ -44841,3 +44841,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   800. Vision: the roulette "Your numbers" control is at least 44 px tall at 390. Check: "Your numbers" on #/roulette is at least 44 px tall.
   801. Vision: the roulette route has no horizontal overflow at 390. Check: at 390 on #/roulette, scrollWidth ≤ innerWidth.
 - Start: queue item 799.
+
+## Set 1018 (items 799 to 801 measured on #/roulette; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 799 (roulette title at least 20 px at 390): 26 px. Passes.
+- Item 800 ("Your numbers" at least 44 px tall on #/roulette): 44 px. Passes.
+- Item 801 (no horizontal overflow at 390 on #/roulette): scroll width 390 = viewport 390. Passes.
+- Queue (open; three items), a second arcade-style route, chosen from the lobby list at run time (the first game tile whose route is not dice, slots, blackjack or roulette):
+  802. Vision: that route's "← Lobby" control is at least 44 px at 390. Check: the "← Lobby" control on the chosen route is at least 44 × 44 px.
+  803. Vision: that route has exactly one h1 at 390. Check: `document.querySelectorAll('h1').length` on the chosen route is 1.
+  804. Vision: that route has no sideways scroll at 320 px. Check: at 320 px on the chosen route, scrollWidth ≤ innerWidth.
+- Start: queue item 802.
