@@ -133,3 +133,24 @@ export function medianTotal(tier) {
   }
   return 0;
 }
+
+/** Total-pay bands for the Paytable's spread, in hundredths of the stake: [from, to) and a label. */
+export const BANDS = [
+  { from: 0, to: 25, label: 'Under ×0.25' },
+  { from: 25, to: 50, label: '×0.25 to ×0.5' },
+  { from: 50, to: 100, label: '×0.5 to ×1' },
+  { from: 100, to: 200, label: '×1 to ×2' },
+  { from: 200, to: 500, label: '×2 to ×5' },
+  { from: 500, to: 2000, label: '×5 to ×20' },
+  { from: 2000, to: Infinity, label: '×20 and up' },
+];
+
+/** The exact chance of each band for a tier; the chances add to 1. */
+export function bandChances(tier) {
+  const dist = totalDistribution(tier);
+  return BANDS.map((b) => {
+    let p = 0;
+    for (const [sum, pr] of dist) if (sum >= b.from && sum < b.to) p += pr;
+    return p;
+  });
+}
