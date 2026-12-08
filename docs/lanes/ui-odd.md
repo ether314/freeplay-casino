@@ -153,3 +153,15 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Odd routes at 1920 px: `node tools/ui/audit.cjs --widths 1920 --ids <odd routes>` exits 0.
 
 - Next: item 1 of set 712 (lobby tile grid at 1536 px).
+
+## Set 712 (2026-12-08)
+- Item 1 CORRECTED, not a fix: the lobby first row at 1536 by 864 has 3 tiles in 3 columns. My expectation of 4 columns was a guess. The grid is `repeat(auto-fill, minmax(min(250px, 100%), 1fr))` (`css/app.css` line 187) inside a capped container, so 3 columns is the design at this width. Decision: no change; the check is corrected to "3 or more columns at 1536 px" (scratchpad `set712.cjs`).
+- Item 2 PASS: the `input.game-search` field is 51 px tall at 320 by 568 with a 120 percent root (same probe).
+- Item 3 not run yet; it moves to set 713 item 3.
+
+## Queue for set 713 (start item 1 next)
+1. Lobby tile grid at 1536 by 864: the first row has 3 or more columns (corrected check; see set 712 item 1).
+2. Odd routes at 1920 px: `node tools/ui/audit.cjs --widths 1920 --ids <odd routes>` exits 0.
+3. Lobby tile titles at 1920 by 1080 keep one line each: each of the first row's `.tile-title` elements has a line count of 1.
+
+- Next: item 1 of set 713 (lobby tile grid columns at 1536 by 864).
