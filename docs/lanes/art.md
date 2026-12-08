@@ -12373,3 +12373,15 @@ Band-split test (new, the 553 cut as a second copy for the wide end): 580 by 800
 
 2. Vision: the THIN diff against 47543fb3f, row by row, after this table (no regeneration here: the table is unchanged). Check: the diff in these notes, or "no change" with the reason.
 3. Vision: the lowest-reading list for every copy in the 1.25 to 1.34 phone band (the css/scene.css line 368 and 421 rules), read at 360, 390 and 430 wide at 1.25x, one line per copy. Check: each band copy has a line in these notes with its lowest reading at those widths.
+
+2 RESULT (2026-12-08, DONE, measurement). THIN against 47543fb3f, row by row. Left THIN: `coin-stack-3-27.webp` (a second reading), `lightbar-448.webp` (its 540 by 640 at 1.3x view now in the table, plus the 360 to 430 widths in item 1), `logo-gem-rush-boost-224.webp` (queue 675 item 2). Entered THIN: `crown-154.webp` (new in the table, one reading at 1200 by 780 at 1.3x from queue 675's run, 43.4 dB) and `spin-gem-boost-384.webp` (its row, 40.7 dB UNDER at 574 by 86 at 540 by 640 at 1.3x, is the same in 47543fb3f). The THIN line of 47543fb3f does not name `spin-gem-boost-384.webp`, though its row there says THIN: the line and the row disagree in the old table, so the line's list is not a reliable diff on its own. Recorded here; the line is regenerated from the rows, and the next regeneration should agree.
+
+3 RESULT (2026-12-08, DONE, measurement; the lowest reading per copy at 360 by 640, 390 by 844 and 430 by 932, all at 1.25x, slots and slotsboost; 64 pairs, every one at or above 39 dB). Band copies: `lightbar-448.webp` 44.4 dB at 403 by 11; `logo-gem-rush-224.webp` 44.5 at 182 by 45; `logo-gem-rush-boost-224.webp` 44.9 at 182 by 45; `spin-gem-384.webp` 42.0 at 423 by 82; `spin-gem-boost-384.webp` 41.6 at 423 by 82 (NEAR); `stage-gem-portrait-512.webp` 40.5 at 627 by 966 (NEAR, the lowest of the band). Not band copies, lowest here: `reel-velvet.webp` 44.5 at 403 by 403. Report-free (scratchpad only, not listed).
+
+## Queue 678 (2026-12-08; written when queue 677 closed)
+
+1. Vision: `stage-gem-portrait-512.webp` (40.5 dB at 627 by 966, 360 to 430 wide at 1.25x) gets a lossless cut at its box from its master, tested with `python3 tools/assets/alt-copy-test.py stage-gem-portrait-512.webp <master> slots 390x844@1.25 --size 627x966 --quality lossless` (the master: find it with `ls assets/*/stage-gem-portrait*.png`; if none, park it). Adopt only at 42 dB or better at every view it draws and at most 2,048 bytes over the current file. Check: the verdict line in these notes.
+2. Vision: `spin-gem-boost-384.webp` (41.6 dB at 423 by 82 at 390 by 844 1.25x, and 40.7 dB UNDER at 574 by 86 at 540 by 640 1.3x) gets the same two-view test at 423x82 and 574x86 (its master is `spin-gem-boost.png`). Check: the verdict line for each view.
+3. Vision: the THIN line and the rows agree in the regenerated table (item 2's finding): regenerate with `python3 tools/assets/copies-list.py docs/lanes/art-copies.md <reports> --since f37133765` and check that the line names every row whose flag says THIN. Check: the grep of THIN rows against the line in these notes.
+
+Start: queue 678 item 1.
