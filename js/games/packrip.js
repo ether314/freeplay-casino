@@ -60,6 +60,7 @@ export function mount(root, ctx) {
   let phase = 'ready'; // ready | tearing | deck | done
   let busy = false;
   let dead = false;
+  const recent = []; // this visit's own pack totals, newest first
   let pending = null; // { tier, stake, cards, idx, settled }
   const offSpace = onSpace(() => primary());
   const timers = new Set();
@@ -316,7 +317,9 @@ export function mount(root, ctx) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (dead) return;
-    totalEl.textContent = `Pack total ×${total.toFixed(2)}`;
+    recent.unshift(total);
+    recent.length = Math.min(recent.length, 5);
+    totalEl.textContent = `Pack total ×${total.toFixed(2)}` + (recent.length > 1 ? ` · your last packs: ${recent.slice(1).map((x) => '×' + x.toFixed(2)).join(', ')}` : '');
     mainBtn.textContent = 'Rip another';
     allBtn.hidden = true;
     binderBtn.hidden = false;
