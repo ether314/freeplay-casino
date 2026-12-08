@@ -44697,3 +44697,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   764. Vision: the game-screen "back" control is a 44 px tap target at 390 on the first game route. Check: `a.back` (or its game-head equivalent) is at least 44 px tall and wide.
   765. Vision: the first game route's main action button is inside the 390 × 844 viewport without scrolling. Check: `node tools/ui/fold-check.cjs` reports no game for the first route, or records it as a known limit with its height.
 - Start: queue item 763.
+
+## Set 1006 (items 763 to 765 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 763 (game header title at least 20 px at 390, first route #/dice): "Dice Roll", 26 px. Passes.
+- Item 764 (back control at least 44 px at 390, #/dice): "← Lobby" is 68 × 44 px. Passes.
+- Item 765 (no main action button below the fold at 390 × 844): `node tools/ui/fold-check.cjs` ran over 302 routes: 295 action buttons measured, 0 folds, 100 stages measured, 0 gaps outside the 8 to 24 px band. Passes.
+- Queue (open; three items):
+  766. Vision: the dice route's Paytable control is a 44 px tap target at 390. Check: the Paytable button on #/dice is at least 44 px tall and wide.
+  767. Vision: the dice route's return line ("102% return") is at least 12 px at 390. Check: computed font size of the return text in the game header on #/dice is at least 12 px.
+  768. Vision: the dice route's "Your numbers" button is a 44 px tap target at 390. Check: the "Your numbers" control on #/dice is at least 44 px tall.
+- Start: queue item 766.
