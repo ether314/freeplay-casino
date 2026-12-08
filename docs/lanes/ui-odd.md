@@ -937,3 +937,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 780.
+
+## Set 780 (2026-12-08)
+- Item 1 PASS: at 390 px the four baccarat chips are at least 48 px tall (limit 44).
+- Item 2 PASS: at 320 px the four chips are at least 48 px wide (limit 44).
+
+## Queue for set 781 (start item 1 next)
+1. Vision: the baccarat zone buttons (`.bac-zone`) at 320 px are at least 44 px tall (the tap target for the Player, Banker and Tie bets). Record the smallest height.
+2. Vision: the baccarat zone buttons at 320 px are at least 44 px wide. Record the smallest width.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 781.
