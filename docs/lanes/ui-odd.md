@@ -1916,3 +1916,15 @@ Plateau note: the standing audits are clean on current main, and the open items 
 3. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
 
 - Next: item 1 of set 865.
+
+## Set 865 (2026-12-08)
+- Item 1 PASS: `audit.cjs keyboard` exit 0: clean on 281 screens.
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids progress,arcade,slots,gem3d` exit 0: clean.
+- Item 3 PASS: `title-sizes.cjs` exit 0: two title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). The routes without a visible title move by a route or two per run (19, 18, 20 here), as recorded in set 859.
+
+## Queue for set 866 (start item 1 next)
+1. Vision: the gem3d Paytable at 320 by 640 (scratch probe, deleted): the dialog box stays inside the viewport, there is no sideways scroll, and Close's top is inside the dialog's scroll range after scrolling to the end. Check: all three measured.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: scratch screenshot of gem3d at 390 by 844 (scratchpad, read it). Check: one judgement recorded with the path, and one concrete change or a recorded decision.
+
+- Next: item 1 of set 866.
