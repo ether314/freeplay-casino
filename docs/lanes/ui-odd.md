@@ -3612,4 +3612,14 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/picture-gap.cjs --min 10` (last swept at set 1016). Check: exit 0.
 3. `node tools/ui/dialog-widows.cjs` (last swept at set 1016). Check: exit 0.
 
-- Next: item 1 of set 1020 (`fold-check.cjs`).
+## Set 1020 result (2026-12-08)
+- Item 1 PASS: `fold-check.cjs` exit 0: 316 routes, 309 action buttons measured, 0 folds; 100 stages, 0 gaps outside the 8 to 24 px band.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 of 316 routes with a picture, 0 closer than 10 px.
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 779 paragraphs, 0 one-word last lines.
+
+## Queue for set 1021 (three items, each with its check; start item 1 next)
+1. `node tools/ui/close-box.cjs --widths 320,390`. Check: exit 0 (0 Close buttons outside their dialog box or the viewport).
+2. `node tools/ui/landscape-check.cjs` (default viewports, 844 by 390 and 667 by 375). Check: 0 sideways scroll and 0 Close out of reach; the accepted limits named in set 838 and set 584 are the only rows left.
+3. `node tools/ui/tap-size.cjs --width 320`. Check: 0 pointer targets under 44 px on a tap.
+
+- Next: item 1 of set 1021 (`close-box.cjs --widths 320,390`).
