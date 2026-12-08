@@ -43497,3 +43497,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   437. Vision: the top bar's sound button is at least 36 px at 390. Check: measured height.
   438. Vision: the lobby layout audit at 1280 after the last ships (`audit.cjs --ids lobby --widths 1280`): exit 0. Check: exit 0.
 - Start: queue item 434 (placeholder fits at 390).
+
+## Set 903 (Vision items 434 to 438)
+
+- Item 434 (placeholder fits at 390): 142 px in a 292 px content box. Passes.
+- Item 435 (no stuck hover after a touch at 390): `:hover` false after the tap. Passes.
+- Item 436 (filter pills at least 44 px at 320): 44, 44, 44, 50, 50 (the wrapped pills are taller). Passes.
+- Item 437 (sound button at least 36 px at 390): 44. Passes.
+- Item 438 (`audit.cjs --ids lobby --widths 1280`): clean, exit 0. Passes.
+- Queue (five new; item 439 is the first):
+  439. Vision: the lobby's `Session` pill and balance pill share a row at 561 to 899 (the wrap is only the Your numbers button). Check: the balance and session pills have the same top at 600 and 800.
+  440. Vision: the lobby's tile press at 1024 with a mouse changes the transform (the desktop press). Check: transform changes during `mouse.down` at 1024.
+  441. Vision: the lobby's hero card has no horizontal overflow at 560 (the boundary to the one-column hero). Check: sideways scroll 0 at 560.
+  442. Vision: the lobby's tile titles stay one line at 1280 for at least 90 percent of tiles (the layout reads evenly). Check: count of titles with one line over the first 60 tiles.
+  443. Vision: the lobby layout audit at 1024 after the last ships (`audit.cjs --ids lobby --widths 1024`): exit 0. Check: exit 0 (already run in set 873; re-run after the latest ships).
+- Start: queue item 439 (pills share a row at 600 and 800).
