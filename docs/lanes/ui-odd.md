@@ -2062,3 +2062,15 @@ Plateau note: the standing checks are clean. The one defect this run found (the 
 3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
 
 - Next: item 1 of set 877.
+
+## Set 877 (2026-12-08)
+- Item 1 PARTIAL: `return-text.cjs --paytable` prints a Paytable line for each route that has one. This run showed gem3d, slots and vaultrush (vaultrush's Paytable is 99%) in its first lines; the full list is in the tool's output and was not captured in full here. Recorded as partial; the next run that needs the full list should save the output to the scratchpad first.
+- Item 2 PASS: `audit.cjs --widths 390 --ids slotsboost,gem3d` exit 0: clean.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+
+## Queue for set 878 (start item 1 next)
+1. Vision: save `return-text.cjs --paytable` output to the scratchpad and list the routes it names. Check: the file exists; the route list is written in the notes.
+2. Vision: `node tools/ui/audit.cjs --widths 320 --ids vaultrush` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 878.
