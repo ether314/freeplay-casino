@@ -41572,3 +41572,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 2 PASS: the progress card's two buttons are 70 px tall each and equal width (314 px at 390 px, 244 px at 320 px), with 25 px below them in the card on both widths, and neither button's text is clipped (`scrollHeight` within `clientHeight`). No change.
 - Item 3 PASS: the hero eyebrow and the hero title's H1 share a left edge (38 px at 390 px). No change.
 - Next: set 734 item 4 (the ENTER pills' baselines at 1280 px, with title-check).
+
+## Set 734 closed (2026-12-08): item 4 PASS, the set is done
+- Item 4 PASS: at 1280 by 800 all 280 ENTER pills sit in rows, and each row's pills share one bottom edge (row bottoms 1140, 1485, 1830, 2175, 2520, 2865 px for the rows measured). `title-check.cjs` exits 0: 280 of 280 game titles name their game, 0 mismatches. No change.
+- Next: the next section, numbered after the highest set in this file (another ui session also logs sets, so check the top of the file before numbering). Start from the lobby or a game screen at 390 px, with a fresh screenshot.
