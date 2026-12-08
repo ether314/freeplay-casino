@@ -761,3 +761,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 764.
+
+## Set 764 (2026-12-08)
+- Item 1 PASS: at 390 px the smallest gap between two lobby filters in one row is 10 px (limit 8).
+- Item 2 PASS: at 390 px the hero heading is 2 lines (limit 2).
+
+## Queue for set 765 (start item 1 next)
+1. Vision: the lobby's hero card (`.hero-card`) at 1280 px keeps a 16 px or wider gutter from the viewport edge (`getBoundingClientRect` left and right). Record both gutters.
+2. Vision: the lobby tile grid's column count at 1280 px is 3 (the recorded design); the same count at 1536 px is 3 (recorded in `docs/lanes/ui.md`). Record both counts to confirm the recorded design still holds.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 765.
