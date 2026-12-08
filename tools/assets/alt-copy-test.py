@@ -9,6 +9,7 @@ Usage (from the repo root):
     VIEW    the view, e.g. 360x800@4, or a comma list (390x844@4,430x932@4): each candidate is measured at each view
     --size  the copy's pixel size if it is not the master's (default: the master's)
     --report FILE  also write the table to FILE
+    --quality N  test only one lossy candidate at quality N (queue 617 item 3), instead of lossless, q98 and q95
     --sharpen R,P  apply an unsharp mask (radius R, percent P) after the resample, before each encode (queue 616 item 2)
     --pooled  cut the candidates from the pooled truth of the master (stage-gem.png), as machine-draws measures that copy
 
@@ -89,7 +90,12 @@ def main():
     rows = []
     views = view.split(",")
     try:
-        for label, kw in (("lossless", {"lossless": True, "method": 6}), ("q98", {"quality": 98, "method": 6}), ("q95", {"quality": 95, "method": 6})):
+        cands = (("lossless", {"lossless": True, "method": 6}), ("q98", {"quality": 98, "method": 6}), ("q95", {"quality": 95, "method": 6}))
+        if "--quality" in args:
+            # queue 617 item 3: one lossy candidate at the given quality (e.g. 96 or 97), no lossless and no other rung
+            q = int(args[args.index("--quality") + 1])
+            cands = ((f"q{q}", {"quality": q, "method": 6}),)
+        for label, kw in cands:
             out = os.path.join(backup, f"{label}.webp")
             cut = src.resize(size, Image.LANCZOS)
             if sharpen:

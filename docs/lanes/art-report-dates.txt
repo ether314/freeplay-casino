@@ -1,0 +1,11 @@
+# When each listed report's readings were taken: the unix time of the commit of the queue that measured them
+# (queue 617 item 4, art lane, 2026-12-08). copies-list.py dates a report by this file first; a report not listed here
+# is dated by the commit that first added it. A reading older than a copy's last change is ignored as STALE.
+q592-phones4x.txt 1796706730
+q592-phones4x-lobby.txt 1796706730
+q593-desk1x.txt 1796706873
+q593-phone2x.txt 1796706873
+q594-devices.txt 1796707117
+q596-spin128.txt 1796707270
+q617-lobby1x.txt 1796711784
+q612-amethyst.txt 1796710781
