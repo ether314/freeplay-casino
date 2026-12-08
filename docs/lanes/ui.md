@@ -46516,3 +46516,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1176. Vision: the keno's top bar "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (set 1125 measured 44 px; re-measure on #/keno).
   1177. Vision: the roulette top bar's "Your numbers" button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1175.
+
+## Set 1157 (1175 to 1177 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1175 (lobby section headings not clipped at 390 × 844): one visible `.section-title`, not clipped. Passes.
+- Item 1176 (keno "Your numbers" at least 44 px tall at 320 × 568): 44 px. Passes.
+- Item 1177 (roulette "Your numbers" at least 44 px tall at 390 × 844): 44 px. Passes.
+- Queue (open; three items):
+  1178. Vision: the blackjack "Your numbers" button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+  1179. Vision: the dice "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1180. Vision: the lobby's "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+- Start: queue item 1178.
