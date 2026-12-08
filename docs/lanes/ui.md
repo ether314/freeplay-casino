@@ -41761,3 +41761,20 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 743 closed (2026-12-08): the 1280 by 720 fold check is down from five folds to two
 - `fold-check --width 1280 --height 720` on all 283 routes: 2 folds, both Vault Rush and Vault Rush Boost (the art lane's recorded limit, `css/bonus.css`). Before this set: 5 (Plinko, Gem Breaker, Gem Stack, Bingo, Vault Rush and Vault Rush Boost). The other fixes are in `css/app.css` under UI-set-743-1 to 743-4, each scoped to 901 px and wider with a height band.
 - Set 744 next: the same full check at 1366 by 768 and 1440 by 900 (the two most common laptop sizes), in that order, recording each fold and its fix or limit.
+
+## Set 744 done (2026-12-08): laptop folds at 1366 by 768 and 1440 by 900
+- `fold-check --width 1366 --height 768` on all 283 routes had 2 folds: Bingo Call at 771 px (3 over) and Gem Stack Drop at 796 px (28 over). Measured zoom options: Gem Stack Drop at 0.8 = 767, 0.75 = 739, 0.7 = 710; Bingo Call at 0.8 = 731, 0.75 = 690, 0.72 = 666.
+- DONE (`css/app.css`, UI-set-744-1): from 761 to 800 px high, Gem Stack zoom 0.75 (Drop at 739 px) and Bingo zoom 0.8 (Call at 731 px). Rejected: 0.8 for Gem Stack, which leaves Drop at 767 px (one pixel of clearance). Also removed the non-existent `.bg-screen` selector from the Bingo rule that set 743-4 recorded.
+- Re-run at 1366 by 768: 0 folds; `audit.cjs --ids bingo,gemstack,dice --widths 390` is clean.
+- `fold-check --width 1440 --height 900` on all 283 routes: 0 folds (277 action buttons measured, 101 stages).
+- Set 745 next: the same full check at 1536 by 864 (the common Windows scaled laptop size) and 1920 by 1080 (the common desktop size), in that order, recording each fold and its fix or limit.
+
+## Set 745 done (2026-12-08): folds at 1536 by 864
+- `fold-check --width 1536 --height 864` on all 283 routes: 2 folds, Gem Stack Drop at 880 px (16 over) and Bingo Call at 892 px (28 over). Both sit just above the 860 px band of set 743, so no zoom applied.
+- DONE (`css/app.css`, UI-set-745-1): from 861 to 899 px high, Gem Stack zoom 0.9 (Drop at 824 px) and Bingo zoom 0.9 (Call at 811 px). Rejected: 0.85 (796 and 771 px is a fit too, but the 0.85 band already ends at 860 px, so a new 0.85 band would duplicate it; 0.9 leaves more of the screen at full size). 900 px and taller are unchanged.
+- Re-run at 1536 by 864: 0 folds. `fold-check --width 1920 --height 1080` on all 283 routes: 0 folds (278 action buttons measured).
+- Set 746 next: the full check at 1280 by 800 (a common 16:10 laptop) and 2560 by 1440 (a common large monitor), in that order, recording each fold and its fix or limit.
+
+## Set 746 done (2026-12-08): full fold checks at 1280 by 800, 2560 by 1440 and 1024 by 768
+- Each on all 283 routes: 0 folds (278, 278 and 277 action buttons measured; 101 stages each). No change needed.
+- Set 747 next: `node tools/ui/landscape-check.cjs` (a phone held sideways, 844 by 390 and 667 by 375), then `node tools/ui/text-widows.cjs`. Record each finding and its fix or limit; the first finding is the next change.
