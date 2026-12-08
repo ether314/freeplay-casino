@@ -41730,3 +41730,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 743 (2026-12-08): item 1 done, a short desktop window
 1. DONE (`css/app.css`, UI-set-743-1): at 1280 by 720, Plinko's Drop sat at 743 px, 23 px below the fold (the first desktop fold found in this lane since set 724). Cause: the 460 px board and the 60 px chips. At 901 px and wider with 760 px of height or less, the board is 400 px and the chips 48 px: Drop at 681 px. Measured with `fold-check --width 1280 --height 720`: 0 folds on plinko, blackjack, baccarat and roulette. The audit on plinko is clean, and 1280 by 800 is unchanged (the rule is scoped to 760 px of height).
 - Next: set 743 item 2 (blackjack at 1280 by 720 was covered by the fold check above; now the table's visibility), then items 3 to 5 as queued in set 742's candidates: Achievements at 768 px, Plinko's bin row at 768 px, Mines at 768 by 1024.
+
+## Set 743 queue (2026-12-08): the full fold check at 1280 by 720 finds five folds (a short desktop window)
+`fold-check --width 1280 --height 720` on all 283 routes: 5 folds, 278 buttons measured. Plinko (fixed above) is cleared. The five, in order of size:
+2. Vault Rush (vaultrush) SPIN at 982 px (262 px over) and Vault Rush Boost (vaultboost) at 976 px: the largest. Check: the stage above SPIN is measured; the vault's stage height at max-height 760 px is the first candidate. Routes: vaultrush, vaultboost.
+3. Gem Stack (gemstack) Drop at 880 px (160 px over). Check: the stage and the tile stack measured; cut the stage at 760 px of height. Route: gemstack.
+4. Bingo (bingo) Call at 892 px (172 px over). Check: the card grid's height measured; the grid is the stage. Route: bingo.
+5. Gem Breaker (gembreaker) Launch at 832 px (112 px over). Check: the stage cap (56% of the height on phones) does not apply on desktop; a cap at 760 px of height is the candidate. Route: gembreaker.
+- Next: set 743 item 2 (Vault Rush).
