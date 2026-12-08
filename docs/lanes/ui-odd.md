@@ -2607,3 +2607,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard.txt` after the next merge. Check: exit 0.
 
 - Next: item 1 of set 921.
+
+## Set 921 (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: 566 screens at 390 and 1280 px, clean.
+- Item 2 PASS: `fold-check.cjs` exit 0: 284 routes, 0 folds, 0 stage gaps outside 8 to 24 px.
+- Item 3 PASS: `audit.cjs keyboard` exit 0: 282 screens, clean.
+
+## Queue for set 922 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+
+- Next: item 1 of set 922.
