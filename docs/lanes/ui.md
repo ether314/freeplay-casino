@@ -41155,3 +41155,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the slots Paytable link is measured (check: its height is recorded and compared with 44 px). Route: slots.
   3. At 390 by 844 with a 100 percent root, a keno pick button `.kn-cell` is measured (check: its height and width are recorded and compared with 44 px). Route: keno.
 - Next: item 1 of set 708 (lobby jump chip at 390).
+
+
+## Seven-hundred-and-eighth set (2026-12-08): closes set 708; queues set 709 (the lobby's jump chip name at 320, the slots spin's label at 390, the keno numbers button at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 708 results (no css or js change this set): item 1 PASS, with a seeding note: `.jump-chip` only renders when `freeplay.recent` holds games, so a fresh browser has none; seeded with `dice` and `slots`, the two chips are 44 px tall and 159 px wide at 390 by 844. Item 2 PASS: the slots Paytable link is 44 px tall at 320 by 568. Item 3 PASS: a keno cell is 51.5 by 51.5 px at 390 by 844. Probes: the scratchpad files set708.cjs and set708b.cjs.
+- Queue for set 709, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the lobby's jump chip name `.jump-name` is measured with `freeplay.recent` seeded (check: its size is recorded).
+  2. At 390 by 844 with a 100 percent root, the slots spin button `.btn-spin` label is measured (check: its size and height are recorded). Route: slots.
+  3. At 320 by 568 with a 100 percent root, the keno numbers button `.kn-cell` is measured (check: its font size is recorded). Route: keno.
+- Next: item 1 of set 709 (jump chip name at 320, seeded).
