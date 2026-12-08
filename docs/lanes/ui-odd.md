@@ -2962,4 +2962,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
 3. Vision: `node tools/ui/close-box.cjs` (320 and 390 default) after the next merge. Check: exit 0.
 
-- Next: item 1 of set 956.
+## Set 956 result (2026-12-08)
+- Item 1 PASS: `arcade-hud.cjs --control` exit 0 (positive control reported).
+- Item 2 PASS: `tap-size.cjs --width 320`: 3415 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `close-box.cjs` (320 and 390 px) exit 0: 606 dialogs, 0 Close outside its box or the viewport, 0 without a Close. This run takes more than ten minutes (606 dialogs at two widths), so it ran in the background with one wait for its exit. Record that for the next session: run it with `--widths 390` in the foreground (about half the work) or in the background.
+
+## Queue for set 957 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 957.

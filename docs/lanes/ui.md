@@ -43542,3 +43542,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   452. Vision: the lobby's `Jump` button is not present in the DOM order before the search at 390 (it follows the hero, not the search). Check: `.jump-floor` index after the hero and before the progress card.
   453. Vision: the lobby's `Your numbers` button opens its dialog at 390 (the dialog is reachable). Check: click opens a dialog element with role dialog.
 - Start: queue item 449 (progress buttons inside the card at 768).
+
+## Set 906 (queue items 449 to 453)
+
+- Item 449 (progress card buttons inside the card at 768): 3 buttons, all inside. Passes.
+- Item 450 (top bar one row at 1366): 61 px. Passes.
+- Item 451 (desktop press at 1920 changes the transform): changed. Passes.
+- Item 452 (Jump button after the hero, before the progress card at 390): true, true. Passes.
+- Item 453 (Your numbers opens a dialog at 390): a dialog is open with height. Passes.
+- Queue (five new; item 454 is the first):
+  454. Vision: the Your numbers dialog closes with Escape at 390 and focus returns to its button (the set 850 focus-return check). Check: `tools/ui/focus-return.cjs` exit 0.
+  455. Vision: the lobby's `Jump to the games` button scrolls to the tile grid at 320 (set 888 family). Check: first tile top at or below the bar after a click at 320.
+  456. Vision: the lobby's search and tile grid stay in sync when the filter is changed and the search is cleared at 390. Check: count after both is the filter's label.
+  457. Vision: the lobby's name-check (`tools/ui/name-check.cjs`) exits 0 after the last ships. Check: exit 0.
+  458. Vision: the lobby's title-check (`tools/ui/title-check.cjs`) exits 0 after the last ships. Check: exit 0.
+- Start: queue item 454 (focus return on Your numbers).
