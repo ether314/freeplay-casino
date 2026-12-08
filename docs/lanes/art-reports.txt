@@ -137,3 +137,9 @@ docs/lanes/reports/q695-tile2.txt
 docs/lanes/reports/q696-crown174old.txt
 # q697-lobby: queue 697 (the tile at 1.3 to 1.45x and the crown at its three lobby boxes, after commit e13a2bdd5)
 docs/lanes/reports/q697-lobby.txt
+# q698-crown143: queue 698 (crown 143 band edges at 1.005, 1.05 and 1.1 after the centre-band --write)
+docs/lanes/reports/q698-crown143.txt
+# q698-diamond: queue 698 (diamond at 2.3x, the page's pick after the centre-band --write, unchanged)
+docs/lanes/reports/q698-diamond.txt
+# q699-diamond288: queue 699 (diamond 288 at lobby 2.155 and 2.19 as drawn: 42.9 and 42.0 dB)
+docs/lanes/reports/q699-diamond288.txt
