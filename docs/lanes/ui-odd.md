@@ -1793,3 +1793,17 @@ Plateau note: the standing audits are clean on current main, and the open items 
 5. Vision: `node tools/ui/focus-return.cjs` after the set 854 measurements (no code changed here, so this is only a repeat if main moved). Check: exit 0; skip if main has not moved since set 846.
 
 - Next: item 1 of set 855.
+
+## Set 855 (2026-12-08)
+- Item 1 PASS (measured): the slots Paytable at 320 by 640: the dialog box is 16 to 304 px wide and 32 to 608 px tall (inside the viewport); no sideways scroll (document width 320). Close is at 818 px at rest (below the viewport) and at 544 to 590 px after the dialog scrolls to its end, inside the box. Same placement as set 854 (UI-W38-1), reachable by scrolling.
+- Item 2 PASS: `audit.cjs --widths 320 --ids lobby` exit 0: clean.
+- Item 3 PASS: `tap-size.cjs --width 844 --ids lobby`: 40 pointer targets, 0 under 44 px.
+- Item 4 (judgement, art-lane observation, no change): the lobby at 320 by 640 (scratch screenshot set855-lobby-320x640.png). The hero and the daily card stack cleanly, and the "Jump to the games" button is cut at the fold as the scroll cue. The hero coin reads pale over the frame's top-right corner at this width. Art, so recorded for the art lane, not changed.
+- Item 5 PASS: `focus-return.cjs` on current main, exit 0: 297 dialogs, 0 without focus returned.
+
+## Queue for set 856 (start item 1 next)
+1. Vision: the gem3d Paytable at 390 by 844 (scratch probe, deleted): the dialog box stays inside the viewport and the Close's top is inside the dialog's scroll range. Check: both measured; no sideways scroll.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main (about a minute). Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 856.
