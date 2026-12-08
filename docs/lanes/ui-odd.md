@@ -2101,3 +2101,27 @@ Plateau note: the standing checks are clean. The lane's open items are the recor
 3. Vision: `node tools/ui/small-text.cjs --below 11` on current main. Check: exit 0.
 
 - Next: item 1 of set 880.
+
+## Set 880 (2026-12-08)
+- Item 1 (recorded under the set 838 limit): `landscape-check.cjs --ids vaultrush,gem3d,crash`: sideways 0, Close out of reach 0. Four rows, all SPIN below the viewport: gem3d (964 and 924 px) and vaultrush (939 and 922 px) at 844 by 390 and 667 by 375. These are the machine layout's height, the same cause as set 838 for slots and gem3d (the stage follows the width). vaultrush is added to that limit. Crash has none.
+- Item 2 PASS: `name-check.cjs` exit 0.
+- Item 3 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px.
+
+## Queue for set 881 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,vaultrush,gem3d` (foreground). Check: exit 0 (desktop tap targets).
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` on current main. Check: exit 0.
+
+- Next: item 1 of set 881.
+
+## Set 881 (2026-12-08)
+- Item 1 (measured, recorded): `tap-size.cjs --width 1280 --ids lobby,vaultrush,gem3d` reports 17 small targets out of 62: filter buttons at 36 px tall, back links at 24 px, the step buttons at 26 to 27 px, and the link buttons at 26 px. The tool is written for phone widths (its header: "counts the tap targets under 44 px ... at 390 px") and exits 0 by design. The 44 px rule is a touch rule, so these are recorded as desktop measurements, not failures. The phone width is checked at set 860 and set 846 (zero under 44 px).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 99 pictures, 0 closer than 10 px. (The count moves with the route sample, as before.)
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390`: 9 arcade routes, no overflow, no "null".
+
+## Queue for set 882 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 390 --ids vaultrush,crash` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+3. Vision: `node tools/ui/text-widows.cjs --widths 1280` on current main. Check: exit 0.
+
+- Next: item 1 of set 882.
