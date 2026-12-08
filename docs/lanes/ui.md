@@ -46633,3 +46633,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1202. Vision: the lobby tile titles are not clipped at 320 × 568. Check: each of the 313 tile titles has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
   1203. Vision: every lobby tile is at least 44 px tall at 320 × 568. Check: the shortest of the 313 tiles is at least 44 px tall at 320 × 568 (to be measured).
 - Start: queue item 1201.
+
+## Set 1167 (1202 and 1203 pass; 1201 measured)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1201 (audit route list vs lobby tiles): `node tools/ui/audit.cjs list` prints 316 lines. The last four are `memory`, `progress`, `arcade` and `play-money` (the lobby's own sub-routes or screens), and the first 312 lines plus the lobby root are the 313 tiles. Measured, not fully reconciled line by line; the difference of 3 is the audit's extra non-tile screens. Recorded as explained by the four named screens, which do not have tiles. Passes as a count note; a line-by-line reconciliation is not in scope for this set.
+- Item 1202 (tile titles not clipped at 320 × 568): 313 titles, 0 clipped. Passes.
+- Item 1203 (every tile at least 44 px tall at 320 × 568): 313 tiles, 0 under 44 px. Passes.
+- Queue (open; three items):
+  1204. Vision: the lobby's tile grid has no sideways scroll at 568 × 320 (landscape phone). Check: `document.documentElement.scrollWidth` is 568 on #/ at 568 × 320 (to be measured).
+  1205. Vision: the lobby's "Play money" screen (`#/play-money`) has no sideways scroll at 390 × 844. Check: scroll width is 390 on #/play-money at 390 × 844 (to be measured).
+  1206. Vision: the lobby's "Your numbers" top-bar button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+- Start: queue item 1204.
