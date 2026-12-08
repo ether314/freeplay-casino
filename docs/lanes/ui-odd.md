@@ -1223,3 +1223,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 806.
+
+## Set 806 (2026-12-08)
+- Item 1 PASS: ArrowRight on the first filter tab moves focus to "Slots · 20" and selects it (`aria-selected` moves to index 1), as the tab pattern asks.
+- Item 2 PASS: each tab's `aria-controls` is `game-tiles`, and the grid has that id (`js/lobby.js:316`, the grid id, and `:372` and `:512` name it).
+
+## Queue for set 807 (start item 1 next)
+1. Vision: the lobby tab's Home and End keys move focus to the first and last tab at 390 px. Press Home and End and read the focused tab. Record both; a fix only if the keys are missing, in `js/lobby.js`.
+2. Vision: the selected tab (`aria-selected="true"`) is the one with `tabindex="0"` and the others `-1` (roving tabindex). Record the tabindex values.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 807.
