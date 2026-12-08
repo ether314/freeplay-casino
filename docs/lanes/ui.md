@@ -40781,3 +40781,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision ddddddddd (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link opens its route when tapped (check: the hash after the tap is `#/<id>` for a known id).
   3. Vision eeeeeeeee (new): at 320 by 568 with a 120 percent root, the lobby's first tile's ENTER pill is inside the viewport after a settled scroll to the grid (check: the pill's box is inside 0 to 568 vertically).
 - Next: item 1 of set 671 (Slots count matches tiles at 1280).
+
+
+## Six-hundred-and-seventy-first set (2026-12-08): closes set 671; queues set 672 (the lobby's count after a Slots tap at 390, the desktop tile ENTER pills' order, the first ENTER's bottom at 390 with a 120 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 671 results (no css or js change this set): item 1 PASS: after a Slots tap at 1280 by 800 with a 100 percent root, 20 tiles show and the pill reads "Slots · 20" (Vision ccccccccc). Item 2 PASS: tapping the featured link at 390 by 844 with a 100 percent root opens `#/gemswap`, a known route (Vision ddddddddd). Item 3 PASS: after a settled scroll to the grid at 320 by 568 with a 120 percent root, the first ENTER pill sits at y 423 to 470, inside the viewport (Vision eeeeeeeee). Probe: the scratchpad file set671.cjs.
+- Queue for set 672, three items, each measured with the result recorded (start item 1 next):
+  1. Vision fffffffff (new): at 1280 by 800 with a 100 percent root, the first lobby tile's ENTER pill is to the right of its title (check: the pill's left is at or beyond the title's right, in the same row).
+  2. Vision ggggggggg (new): at 390 by 844 with a 100 percent root, the lobby's `.hero-eyebrow` is inside the hero's box (check: contained).
+  3. Vision hhhhhhhhh (new): at 320 by 568 with a 100 percent root, the `.topbar` is at most 200 px tall (check: its height is 200 or less).
+- Next: item 1 of set 672 (ENTER right of the title at 1280).
