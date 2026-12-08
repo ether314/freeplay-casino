@@ -44453,3 +44453,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   713. Vision: the games grid column does not stretch the search field beyond the grid's width at 1280 (the field's width equals the grid's width within 4 px). Check: the search field width equals the tile grid width within 4 px at 1280.
   714. Vision: the search field's left edge aligns with the section head's left edge at 390 (no ragged left margin between the title and the search). Check: the search field's left equals the `.section-title` left within 2 px at 390.
 - Start: queue item 712 (search field tap height).
+
+## Set 986 (items 712 to 714 measured; 713 withdrawn; queue refilled)
+
+- Item 712 (the search field is at least 44 px tall at 390 and 1280): 44 px at 390 and 46 px at 1280. Passes.
+- Item 713 (the search field's width equals the grid's width at 1280): withdrawn. At 1280 the field is 360 px and the grid 1004 px: the desktop layout puts the search in a column beside the filters (the desktop filter and search column noted in set 668), not across the grid. The criterion assumed a full-width field, which is not the design.
+- Item 714 (the search field's left edge aligns with the section title at 390): both at 16 px. Passes.
+- Queue (open; three items):
+  715. Vision: the desktop search column (360 px at 1280) keeps its field and the count line aligned on the same left edge at 1280. Check: `#search-count` left equals the search field's left within 2 px at 1280.
+  716. Vision: the lobby's search field has a visible border at rest at 390 (the field is not borderless on a dark background). Check: the field's computed border width is at least 1 px and its colour differs from the background.
+  717. Vision: the search field's placeholder colour contrast at 390 is at least 3:1 against the field (a readable hint). Check: the placeholder colour (computed `::placeholder` via a probe element, or the field's `color` at rest) against the field background gives at least 3:1.
+- Start: queue item 715 (count and field left edges at 1280).
