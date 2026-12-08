@@ -1412,3 +1412,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 823.
+
+## Set 823 (2026-12-08)
+- Item 1 PASS: at 1280 px the search row and the tile grid both span 138 to 1142 px (right edges equal).
+- Item 2 PASS: at 390 px the search row and the tile grid both span 16 to 374 px (16 px gutter each side).
+
+## Queue for set 824 (start item 1 next)
+1. Vision: at 1024 px the search row and tile grid share their left and right edges (within 1 px). Record the four edges.
+2. Vision: at 768 px the same check. Record the four edges.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 824.
