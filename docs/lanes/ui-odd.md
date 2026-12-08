@@ -2151,3 +2151,15 @@ Plateau note: the standing checks are clean on current main. The lane's open ite
 3. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
 
 - Next: item 1 of set 884.
+
+## Set 884 (2026-12-08)
+- Item 1 PASS: `audit.cjs keyboard` exit 0: clean on 281 screens.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px on all 284 routes.
+- Item 3 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+
+## Queue for set 885 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report $SCRATCH/contrast-885.txt` (about four minutes, foreground). Check: exit 0.
+2. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
+
+- Next: item 1 of set 885.
