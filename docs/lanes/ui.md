@@ -45015,3 +45015,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   834. Vision: keno's decorative bulb cut at the board's top-left edge: decide keep or clip the bulb inside the frame. Check: the bulb's bounding box is inside the board's box at 390 × 844 (or recorded as decorative with the reason).
   835. Vision: crash at 320 × 568 is the recorded limit; re-check after any change to the chip or graph sizes. Check: Bet's bottom at 320 × 568 is at most 568 px, or the limit is restated with the measured figure.
 - Start: queue item 833.
+
+## Set 1032 (mines reviewed; a short-phone fault measured, not yet fixed; queue set)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 833 (mines at 390 × 844, read as an image): clean. The Start button's bottom sits exactly on the fold (gap 0 px), which the fold check counts as on screen. Recorded: no room for the home-indicator inset on phones; no change yet.
+- Mines at short phones (measured, a real fault): Start is below the fold at 390 × 667 (top 784, bottom 836 px; the fold is 667) and at 320 × 640 (778 to 826 px). Blocks at 390 × 667: game head 139 to 205 (66 px); stats and grid `.mn-screen` 217 to 604 (387 px; the grid `.mn-grid` is 264 px, 25 cells of 45 px); mine-count row `.dice-modes` 614 to 660 (46 px); bet panel `.bj-panel` 666 to 836 (170 px, chips, bet line, Start); hint 852 to 910.
+- Size of the gap: Start must come up about 177 px to clear 667 px with a margin. Smaller cells and tiles, a shorter header and a one-row bet panel together save about 100 px. That is not enough on its own.
+- Rejected: a sticky bet dock as on roulette. At this height the dock (170 px) would cover the bottom 5 rows of the grid, which is where the player picks cells. Rejected for the same reason as crash's dock in set 1031.
+- Decision: the fix needs a layout change for short phones, not a size tweak. Queue it as a section (836 to 838) with the measurements above; the next run starts with the bet panel's layout (one row for count, stake and Start at 667 px).
+- Queue (open; three items):
+  836. Vision: mines at 390 × 667: Start's bottom is at or above 659 px (8 px clear). Check: `Start` bottom ≤ 659 at 390 × 667 (measured 836 now). Files: css/app.css (max-height 700 rules for `.game.mines`).
+  837. Vision: mines at 320 × 640: Start's bottom is at or above 632 px. Check: `Start` bottom ≤ 632 at 320 × 640 (measured 826 now).
+  838. Vision: mines at 390 × 844 keeps Start at least 8 px above the fold after the change. Check: `Start` bottom ≤ 836 at 390 × 844 (measured 844 now).
+- Start: queue item 836.
