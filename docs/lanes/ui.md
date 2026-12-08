@@ -44099,3 +44099,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   617. Vision: after the skip link moves focus to a tile at 390, the next Tab goes to the tile's neighbour, not back to the top of the page. Check: from the tile reached by the skip link, one Tab focuses a focusable element after it in DOM order.
   618. Vision: the skip link stays hidden (off screen) until focused, so sighted mouse users see no extra control at 390. Check: `#skip-link` top is at most -40 px before focus.
 - Start: queue item 616 (skip link first at 320).
+
+## Set 954 (items 616 to 618 measured; queue refilled)
+
+- Item 616 (the skip link is the first Tab stop at 320): the first Tab focuses `#skip-link`, "Skip to games". Passes.
+- Item 617 (the Tab after the skip link goes on into the games): after Enter, one Tab focuses a game tile. Passes.
+- Item 618 (the skip link is hidden until focused at 390): top at -60 px. Passes.
+- Queue (open; three items):
+  619. Vision: the lobby's first game tile's Enter key opens its game (the tile is a real link, so Enter activates it). Check: focus a tile and press Enter; the hash changes to that tile's `#/id`.
+  620. Vision: the lobby's section filter chips respond to Space and Enter as well as clicks (the tab pattern's activation keys). Check: focus a chip (not selected), press Enter, and it becomes `aria-selected="true"`.
+  621. Vision: the search field's Escape clears the text when it has text (the standard search behaviour), and focus stays in the field. Check: type "dice", press Escape at 390: the value is empty and `activeElement` is the field or the page is at the lobby.
+- Start: queue item 619 (Enter opens a tile).
