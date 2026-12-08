@@ -47131,3 +47131,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1322. Vision: the crash Bet is in view after scrolling 400 px at 390 × 844. Check: the Bet button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
   1323. Vision: the sicbo bet panel is in view after scrolling 400 px at 390 × 844. Check: its first `.bj-panel` button intersects the viewport after scrolling 400 px at 390 × 844 (to be measured).
 - Start: queue item 1321.
+
+## Set 1208 (1321 to 1323 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1321 (mines Start in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1322 (crash Bet in view after scrolling 400 px at 390 × 844): in view. Passes.
+- Item 1323 (sicbo bet buttons in view after scrolling 400 px at 390 × 844): the first `.bj-panel` button is in view. Passes.
+- Regression check for the set 1200 sticky change: the layout audit is clean on the six chip games at 320 and 390 px (run in set 1200). This set adds the in-view checks above; no new layout regression was found.
+- Queue (open; three items):
+  1324. Vision: the chip games' docks do not overlap each other or the top bar at 390 × 844 (a dock never sits on top of the top bar when scrolled to the top). Check: at scroll 0, the `.topbar` box and the dock box do not intersect on each chip game at 390 × 844 (to be measured).
+  1325. Vision: the fold-check reports no new main action below the fold on the six chip games at 390 × 844 after the dock change. Check: `node tools/ui/fold-check.cjs` prints no new entries for the six routes (to be run).
+  1326. Vision: the landscape-check on the six chip games has no new failures after the dock change. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` reports the same findings as before set 1200 (to be run).
+- Start: queue item 1324.
