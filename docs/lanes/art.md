@@ -13109,3 +13109,6 @@ DECISION (2026-12-08, no change): the exact cuts (103 and 108) are the right cop
 3. Vision: the standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
 Start: queue 739 item 1.
+
+1 RESULT (2026-12-08, PARTLY DONE; no request in 97 to 102 px yet): four more phone views, each run up to three times until the reel drew a crown: 320 by 568 at 2x draws `crown-110` at 88 px (44.8 dB, below the 97 to 108 range); 414 by 736 at 2x draws `crown-146` at 123 px (43.6); 360 by 780 at 2x draws `crown-122` at 103 px (43.5, as before); 375 by 812 at 2x draws `crown-128` at 108 px (40.6, as before). The 97 to 102 px requests are not yet seen in any view.
+Queue 739 item 1 stays open for the 97 to 102 px requests: the next views to sample are the 2.5x and 3x widths between 360 and 414 px, and the tablet widths at 2x.
