@@ -42763,3 +42763,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 
 - Item 199 (section head at most 140 px at 390): withdrawn. The head is 207 px: title 39 px plus the filter block 152 px (the title-to-filters gap is 16 px). The filter block is three rows of 44 px tap targets, so 140 px would need pills under 44 px, which breaks the tap-size rule. Decision: keep the head as built; the filter row is the cost of the 44 px rule.
 - Next: item 200 (hero at 390, 448 px, at most 380 px). Its check measures the tallest hero child first; the progress card stays features-owned (see set 851).
+
+## Set 853 (queue items 200 to 203)
+
+- Item 200 (hero at 390, at most 380 px): withdrawn. The hero is a 210 px brand card plus an 18 px gap plus a 220 px claim panel. The claim's content (title, two lines of copy, featured game name and blurb) needs about 150 px, so 380 px would drop the featured game or the brand card. Decision: keep the hero as built; the cost is in the progress card (features lane, see set 851).
+- Item 201 (Jump button label at 320): one rendered line, 188 by 46 px. Passes.
+- Item 202 (left edges at 320, 360, 390): search, filters and first filter all at 16 px. Passes.
+- Item 203 (`audit.cjs keyboard --ids lobby --widths 320`): KEYBOARD clean, exit 0. Passes.
+- Queue (five new, each with its check; item 204 is the first):
+  204. Featured game blurb contrast in the lobby claim panel at 390: `.featured-blurb` (13 px, muted) must reach 4.5:1 against the darkest stop of the claim background. Check: `node tools/ui/audit.cjs contrast --ids lobby --report FILE` exit 0 (background, about four minutes); if it fails, raise its colour in css/app.css.
+  205. Tile shadow room at 1280: the first tile in each row has at least 8 px between the `.tiles` box and the tile's left edge, so the hover shadow is not cut by the grid. Check: measured `.tile` left minus `.tiles` left at 1280 and 1920, both at least 8 px and recorded.
+  206. Search box focus ring at 390: `input.game-search` shows a visible outline on focus with at least 3:1 against the card. Check: computed `outline` on `:focus-visible` and a contrast read of the outline colour against the card colour.
+  207. Filter row focus at 390: the focused filter pill shows the same ring as the tiles (`outline` set). Check: computed outline on `.filter:focus-visible` is non-zero at 390.
+  208. Lobby reduced-motion smoke: with reduced motion emulated at 390, no tile changes transform on hover. Check: measured transform after `mouse.move` onto a tile is `none`.
+- Start: queue item 204 (featured blurb contrast).
