@@ -11465,4 +11465,8 @@ Queue 596 (2026-12-08; open; written when queue 595 closed):
 2. Vision: the spin sheen copy `spin-sheen-boost-48.webp` (41.3 dB, 47 by 95 px, blur 1.6 px) has a blur term that `alt-copy-test.py` does not model. Check: the note in this section says whether the blur matters (the reading with and without it).
 3. Vision: after queue 596 item 1, rerun `copies-list.py` on the same five reports plus the new one, and confirm the NEAR count went down by one. Check: the count in `art-copies.md`.
 
-Start: queue 596 item 1.
+1 RESULT (2026-12-08, DONE, PASS): `spin-gem-128.webp` was lossless at 9,414 bytes, reading 41.1 dB at 1920 by 1080 (1x). Candidates cut from `spin-gem.png` at 138 by 74: lossless 10,756 bytes, 65.5 dB at 1920 by 1080 and 47.9 dB at 1440 by 900; q98 (4.7 KB) and q95 (4.0 KB) read 37.4 to 38.5 dB, rejected (alpha rule). Adopted the lossless resample: +1,342 bytes, inside the 2 KB limit, and 42 dB or better at both views. Re-measured in the repo (`REPORT`, `slots`): 65.5 dB at 138 by 74 px (1920 by 1080, 1x) and 47.9 dB at 111 by 59 px (1440 by 900, 1x); the route's MIN_DB over those 36 readings is 41.3, set by other copies. `spin-gem-128.webp` is no longer NEAR THE BAR once the table is regenerated (queue 596 item 3).
+
+3 RESULT (2026-12-08, DONE): `copies-list.py` regenerated with this report; the spin-gem-128 line now reads 47.9 dB at its lowest view (1440 by 900) rather than 41.1. NEAR count in `art-copies.md` drops by one as the item predicted.
+
+Start: queue 596 item 2.
