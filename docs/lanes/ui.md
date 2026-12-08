@@ -43214,3 +43214,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   342. Hero title line count at 1100 is 2 or fewer lines. Check: `Range` line count on the h1 at 1100.
   343. Top bar at 1100: the session pill and the balance pill keep 44 px tap height? (The pills are not buttons; record the tap height of the sound and menu buttons.) Check: `.icon-btn` heights at 1100 are at least 36 px (the 561 to 1100 rule) and recorded.
 - Start: queue item 339 (keyboard audit at 1100).
+
+## Set 884 (queue items 339 to 343)
+
+- Item 339 (`audit.cjs keyboard --ids lobby --widths 1100`): KEYBOARD clean, exit 0. Passes.
+- Item 340 (`audit.cjs --ids lobby --widths 1366`): clean, exit 0. Passes.
+- Item 341 (`text-widows.cjs --widths 1100 --ids lobby`): exit 0. Passes.
+- Item 342 (h1 at 1100): 2 lines. Passes.
+- Item 343 (top-bar icon buttons at 1100, at least 36 px): 40, 36, 38 px. Passes (the 561 to 1100 rule).
+- Queue (five new; item 344 is the first):
+  344. Lobby keyboard mode at 1366 (`audit.cjs keyboard --ids lobby --widths 1366`): exit 0. Check: exit 0.
+  345. Lobby layout audit at 1920 after the last ships (`audit.cjs --ids lobby --widths 1920`): exit 0. Check: exit 0.
+  346. Lobby text widows at 1366 (`text-widows.cjs --widths 1366 --ids lobby`): exit 0. Check: exit 0.
+  347. The lobby's `h1` is the only h1 at 1366 and the section title is an `h2` at 1366. Check: counts 1 and 1.
+  348. Lobby skip link at 1366 is the first Tab stop (set 868 family at 1280). Check: first Tab from the document is `.skip-link`.
+- Start: queue item 344 (keyboard audit at 1366).
