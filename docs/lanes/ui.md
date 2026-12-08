@@ -47041,3 +47041,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 1299.
 - Item 1299 (Play and Bet not covered by the pinned dock at 390 × 844): after scrolling 400 px, the centre of keno's Play and crash's Bet is hit by the button itself (elementFromPoint). Passes.
 - Item 1298 (all five docks sticky at 390 × 844): the audit and the position checks above confirm sticky for crash, keno, mines, sicbo and pickthree. Passes.
+- Queue (open; three items):
+  1300. Vision: the crash, keno, mines, sicbo and pickthree docks keep their top edge inside 390 px wide at 390 × 844 with the dock pinned (no sideways scroll). Check: scroll width is 390 on each route with the dock pinned after scrolling 400 px (to be measured).
+  1301. Vision: the roulette and the five other docks stay sticky at 320 × 568. Check: all six `.bj-panel` report sticky at 320 × 568 (to be measured).
+  1302. Vision: the phone-portrait dock is no taller than 130 px on the six chip games at 390 × 844. Check: each visible `.bj-panel` box is at most 130 px tall at 390 × 844 (to be measured; a limit set here, so the figure is recorded before it binds).
+- Start: queue item 1300.
