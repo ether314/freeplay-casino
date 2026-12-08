@@ -45350,3 +45350,28 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   901. Vision: the blackjack deal and action buttons keep 44 px at 390 × 844. Check: every button in the blackjack action row is at least 44 px tall at 390 × 844 (to be measured).
   902. Vision: the lobby's Sound button stays on screen at 844 × 390 (top ≥ 0, bottom ≤ 390). Check: its bottom is at most 390 px (to be measured).
 - Start: queue item 900.
+
+## Set 1059 (900 found and fixed: the bet steppers at 34 px on slots, phone landscape; a limit recorded for slots' SPIN)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 900 (slots' bet controls at least 44 px at 568 × 320): the spin and bet controls in the slots DOM measured Turbo and Auto spins 44 px, Paytable 44 px, "Sound on" 40, "⋯" 38, "Your numbers" 36 (the top bar, decided at 36 px in set 1058), and the bet steppers "−" and "+" 34 px. The steppers fail.
+- Fix (set 1059): `.step` to 44 by 44 px in the landscape rule (`(orientation: landscape) and (max-height: 430px)`) in `css/app.css`, beside the chip rule from set 1056. Measured after: both steppers 44 px.
+- Found and recorded, not caused by this change: `landscape-check.cjs --ids slots` reports SPIN below the fold on phone landscape (SPIN bottom at 887 px at 667 × 375, and at 905 px at 844 × 390). Measured again with the change stashed: the same numbers, so the cause is the slots cabinet's height on a phone held sideways, which predates set 1059. Recorded as a known limit (the slot cabinet is taller than a phone's landscape height; its controls are the games lane's stage layout, outside this lane's files). The landscape check is not part of ship.cjs, so it does not block a push; it exits 1 on this route and on no other route in the lobby or dice set.
+- Changelog: the entry from set 1056 now covers the steppers too ("the bet chips and steppers are 44 px tall on a phone held sideways").
+- Queue (open; three items):
+  901. Vision: the blackjack deal and action buttons are at least 44 px tall at 390 × 844. Check: every button in the blackjack action row is at least 44 px tall at 390 × 844 (to be measured).
+  902. Vision: the lobby's Sound button stays on screen at 844 × 390. Check: its bottom is at most 390 px (to be measured; "Sound on" measured 40 px tall at 844 × 390 in set 1058).
+  903. Vision: the slots bet stepper keeps 44 px at 390 × 844 (portrait). Check: `.step` is at least 44 px tall on #/slots at 390 × 844 (to be measured; the phone rule at max-width 560 sets 44).
+- Start: queue item 901.
+
+## Set 1060 (901 to 903 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 901 (blackjack buttons at least 44 px at 390 × 844): none under 44 (the action row included). Passes.
+- Item 902 (lobby Sound button on screen at 844 × 390): top 4, bottom 44, 40 px tall. Passes.
+- Item 903 (slots steppers at least 44 px at 390 × 844): both 44 px. Passes.
+- Queue (open; three items, guards on the fixes made in this stretch):
+  904. Vision: the slots steppers stay 44 px on a phone held sideways. Check: `.step` on #/slots at 568 × 320 is at least 44 px tall (set 1059 measured 44).
+  905. Vision: the dice chips stay 44 px at 390 × 844. Check: every `.chip` on #/dice at 390 × 844 is at least 44 px tall (to be measured).
+  906. Vision: the lobby's first tile stays reachable by scroll at 844 × 390. Check: `a.tile` top at 844 × 390 is at most 640 px (measured 314).
+- Start: queue item 904.
