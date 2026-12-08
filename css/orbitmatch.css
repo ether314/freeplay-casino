@@ -1,0 +1,27 @@
+/* Orbit Match (games lane): an outer ring of six symbols and an inner ring that turns to its best alignment. */
+.orbitmatch { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.orbitmatch .game-head { width: 100%; }
+.ob-stage { position: relative; width: 248px; height: 248px; border-radius: 50%; background: radial-gradient(circle, rgba(60, 40, 90, 0.8), rgba(8, 6, 10, 0.7)); border: 2px solid var(--line); }
+.ob-outer, .ob-inner { position: absolute; inset: 0; }
+.ob-inner { transform: rotate(var(--turn, 0deg)); will-change: transform; }
+.ob-slot { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); transform: rotate(var(--a)) translateY(-98px) rotate(calc(-1 * var(--a))); transition: box-shadow 0.3s, background 0.3s; }
+.ob-slot.inner { width: 38px; height: 38px; margin: -19px 0 0 -19px; transform: rotate(var(--a)) translateY(-56px) rotate(calc(-1 * var(--a))); }
+.ob-inner .ob-slot .ob-sym { display: block; transform: rotate(calc(-1 * var(--turn, 0deg))); transition: transform var(--tt, 0s) cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ob-sym { font-size: 24px; font-weight: 800; line-height: 1; color: #1b1230; }
+.ob-slot.inner .ob-sym { font-size: 21px; }
+.ob-slot.s0 .ob-sym { color: #a06d00; } .ob-slot.s1 .ob-sym { color: #8a2be2; } .ob-slot.s2 .ob-sym { color: #0a7a5a; } .ob-slot.s3 .ob-sym { color: #b3411a; }
+.ob-slot.hit { background: linear-gradient(180deg, #ffe9a8, #f2c75c); box-shadow: 0 0 0 3px #fff, 0 0 14px rgba(255, 220, 120, 0.9); }
+.ob-stage.done .ob-slot:not(.hit) { opacity: 0.6; }
+.ob-hub { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #c28a2a); }
+@media (max-width: 360px) { .ob-stage { width: 220px; height: 220px; } .ob-slot { width: 40px; height: 40px; margin: -20px 0 0 -20px; transform: rotate(var(--a)) translateY(-86px) rotate(calc(-1 * var(--a))); } .ob-slot.inner { width: 34px; height: 34px; margin: -17px 0 0 -17px; transform: rotate(var(--a)) translateY(-48px) rotate(calc(-1 * var(--a))); } }
+@media (prefers-reduced-motion: reduce) { .ob-inner { transition: none !important; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .orbitmatch { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .orbitmatch .game-head { grid-column: 1 / -1; }
+  .orbitmatch .ob-stage { grid-column: 1; grid-row: 2 / span 3; width: 200px; height: 200px; }
+  .orbitmatch .ob-slot { width: 36px; height: 36px; margin: -18px 0 0 -18px; transform: rotate(var(--a)) translateY(-78px) rotate(calc(-1 * var(--a))); }
+  .orbitmatch .ob-slot.inner { width: 30px; height: 30px; margin: -15px 0 0 -15px; transform: rotate(var(--a)) translateY(-44px) rotate(calc(-1 * var(--a))); }
+  .orbitmatch .dice-message, .orbitmatch .bj-panel, .orbitmatch .hint { grid-column: 2; width: 100%; margin: 0; }
+  .orbitmatch .hint { display: none; }
+  .orbitmatch .bj-panel { gap: 6px; }
+}
