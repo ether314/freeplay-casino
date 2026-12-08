@@ -1516,3 +1516,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 561px) and (max-width: 900px) { body .pm-btn { min-height: 44px; } body .game .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
 /* UI-set-782-1: at 561 to 900 px wide the roulette number spots were 43 px wide (72 spots, under the 44 px tap bar). They are at least 44 px wide in that band; the board keeps its rows. */
 @media (min-width: 561px) and (max-width: 1100px) { body .rt-grid .spot { min-width: 44px; } }
+/* UI-set-792-1: at 901 to 1100 px wide the Keno board's 80 cells were 31 px (under the 44 px tap bar). In that band the board is eight columns of 44 px cells, so it stays about as wide as before (387 px against 380 px). Taller: the board grows about 177 px, which is recorded. */
+@media (min-width: 901px) and (max-width: 1100px) { body .kn-board { grid-template-columns: repeat(8, 44px); } body .kn-cell { width: 44px; height: 44px; } }

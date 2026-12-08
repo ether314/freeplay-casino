@@ -42069,3 +42069,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The `button.link` 81 by 26 px (14 targets at 901 to 1024): identify the link's route family and its CSS; check `tap-size.cjs --width 901 --ids slots` 0 under 44 px.
   5. The 320 px portrait fold for the lobby tile rows: already a recorded limit (set 759); measure the lobby first-row top at 320 by 568 once more to record the number. Check: `lobby755`-style measurement noted in this file.
 - Start item 1.
+
+## Set 793 done (2026-12-08): Vision item 1 (Keno cells at 1024)
+- Before: the 80 Keno cells were 31 px at 1024 by 768 (160 targets under 44 px at 1024).
+- Tried: 44 px cells in eight columns in the 561 to 1100 band. It passed at 1024 but pushed Keno's Play button to 1045 px at 768 by 1024 (a fold; the baseline has none), so the band was narrowed.
+- DONE (UI-set-792-1): 44 px cells in eight columns at 901 to 1100 px wide. At 1024 by 768: 0 folds and 0 targets under 44 px (Keno, Keno Boost). At 768 by 1024: 0 folds (baseline 0). At 667 by 844: 0 folds. Phone audit at 390 and 320: clean.
+- Recorded limit: at 561 to 900 px wide the Keno cells stay 31 px, because the eight-column board at 44 px pushes Play below the fold at 768 by 1024.
+- Next: Vision item 2 (the arcade back links at 1024).
