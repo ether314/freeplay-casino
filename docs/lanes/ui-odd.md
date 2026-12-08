@@ -2744,4 +2744,24 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard4.txt` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 934.
+## Set 934 result (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: 566 screens at 390 and 1280 px, clean.
+- Item 2 PASS: `audit.cjs keyboard` exit 0: 282 screens, clean.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 935 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
+
+## Set 935 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 299 dialogs, 617 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `title-sizes.cjs` exit 0 (two sizes per width).
+
+## Queue for set 936 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 936.

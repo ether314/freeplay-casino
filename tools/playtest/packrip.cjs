@@ -101,6 +101,10 @@ server.listen(0, '127.0.0.1', async () => {
     const bt = await page.locator('[role="dialog"]').getAttribute('aria-label');
     check(/Binder: \d+ of 57 found/.test(bt), `the Binder counts found cards: ${bt}`);
     check(/Common \d+\/20 · Uncommon \d+\/15/.test(await page.locator('.pr-progress').innerText()), 'the Binder shows progress by rarity');
+    await page.getByRole('button', { name: 'Epic', exact: true }).click();
+    check(await page.locator('.pr-bind:not([hidden])').count() === 6, 'the Binder filter shows only the six epic cards');
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+    check(await page.locator('.pr-bind:not([hidden])').count() === 57, 'All shows all 57');
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 
@@ -134,8 +138,8 @@ server.listen(0, '127.0.0.1', async () => {
     await p2.waitForTimeout(400);
     const b2 = await balance(p2);
     check(/Tap to open/.test(await p2.locator('.pr-swipe').innerText()), 'reduced motion: the pack says "Tap to open", no swipe');
-    await p2.locator('.pr-pack').click();
-    await p2.waitForSelector('.pr-card');
+    await p2.keyboard.press('Space'); // Space rips the pack, as the hint says
+    await p2.waitForSelector('.pr-card', { timeout: 5000 });
     await p2.getByRole('button', { name: 'Reveal all' }).click();
     await p2.waitForFunction(() => document.querySelectorAll('.pr-pip.on').length === 5, null, { timeout: 8000 });
     await p2.waitForTimeout(200);
