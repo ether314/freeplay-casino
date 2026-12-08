@@ -1726,3 +1726,14 @@ Plateau note: the odd-route audits are clean across these sets. The open items a
 3. Vision: ship items 1 and 2 with `node tools/lane/ship.cjs --smoke lobby,arcade,slots,dice` (the routes touched plus two not touched).
 
 - Next: item 1 of set 850.
+
+## Set 850 (2026-12-08)
+- Item 1 PASS (defect fixed, shipped as 9d2dfb66, UI-O850-1): the hero coin canvas sat 2 px above the card's top edge in landscape, so the card's overflow clipped the coin. `css/app.css`, landscape query: `.hero-card.has3d canvas { position: relative; top: 12px }`. At 844 by 390 the canvas now starts 10 px inside the card; the coin and its ribbon show whole (scratch screenshot set850-lobby-844x390-after.png). At 667 by 375 the canvas's bottom edge runs 10 px past the card; the art is at the top, so the overhang paints nothing (not yet judged by eye: set 851 item 1). `landscape-check.cjs --ids lobby` still shows only the accepted first-tile row. Smoke test `lobby,dice,slots` passed on the merged tree. CHANGELOG entry added.
+- Item 2 (measured, decision, no change): on the arcade page at 1280 the classed stat lines (`arcade-group`, `arcade-count`, `arcade-chest`, `arcade-picks`, `arcade-next-ach`) all use 13 px margins. The uneven gaps (20, 28, 56, 93 px) come from one unclassed "0 of 35 achievements" line (arcade.js) and from the Play today's pick button, not from margins. The fix is a markup change in js/features/arcade.js (features lane). Not blocking any item, so recorded as a request for the features lane, not changed here.
+
+## Queue for set 851 (start item 1 next)
+1. Vision: scratch screenshot of the lobby at 667 by 375 (scratchpad), read it. Check: the coin's overhang past the card's bottom paints nothing visible; judgement recorded with the path.
+2. Vision: `node tools/ui/audit.cjs --widths 390,1280 --ids lobby` (foreground, timeout 580 s). Check: exit 0 after the coin change (regression).
+3. Vision: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` (standing audits) on current main. Check: both exit 0.
+
+- Next: item 1 of set 851.
