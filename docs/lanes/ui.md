@@ -45241,3 +45241,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   878. Vision: the games heading on the lobby is on screen by 667 × 375 or below its filter row. Check: `.section-title` (hidden at this size) is not used as a visible control; the filter row's top is under 240 px at 667 × 375 (measured 200 now; a guard that the hidden heading does not come back).
   879. Vision: the game screens at 568 × 320 keep their Back control reachable (the top bar's Lobby link). Check: the lobby link is on screen at 568 × 320 on #/dice (to be measured).
 - Start: queue item 877.
+
+## Set 1049 (877 to 879 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 877 (no sideways scroll at 844 × 390): scroll width minus viewport 0 (checked with the 876 run). Passes.
+- Item 878 (filter row top under 240 px at 667 × 375, the hidden heading stays hidden): row top 200. Passes.
+- Item 879 (the "← Lobby" link on the dice screen is on screen at 568 × 320): top 66, bottom 128 (62 px tall, 95 px wide). Passes.
+- Queue (open; three items, all guards): 880 (dice Roll stays a known limit, check that the 568 × 320 record in set 1047 is still measured as 460), 881 (lobby Your numbers top under 24 px at 568 × 320, measured 11), 882 (first tile under 340 at 568 × 320 is a known limit; check the record: its top is 323 and the set 1047 note stands).
+- Start: queue item 880.
