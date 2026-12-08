@@ -42215,3 +42215,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   12. The lobby hero's landscape coin against the topbar at 844 by 390 (set 755 item 3): measure the coin's vertical centre against the topbar's centre; decided by a 4 px tolerance; no change unless it is off by more than that.
   13. The Paytable dialogs' Close buttons at 320 by 568 (dialogs opened by `return-text --paytable`): `landscape-check`-style reach check at portrait 320: each Close inside the viewport. Check: `landscape-check --viewports 320x568 --ids lobby,dice,slots` reports Close out of reach 0.
 - Start: queue item 10 (lobby search taps at 390 and 320).
+
+## Set 813 (2026-12-08): queue items 10 to 13 settled; four checks run
+- Item 10 (lobby taps at 390 by 844 and 320 by 568): 0 small targets at both. Passes.
+- Item 11 (Keno's Play above the fold at 768 by 1024): Play bottom 956 px on keno and kenoboost (fold 1024). Passes.
+- Item 12 (landscape hero coin against the topbar at 844 by 390): WITHDRAWN. The coin's centre is 85 px and the topbar's is 25 px; the coin sits in the hero band directly under the topbar (card top 71 px), by design. The 4 px tolerance was my own, not a defect. No change.
+- Item 13 (Close reach at 320 by 568, lobby, dice, slots): Close out of reach 0 across 3 screens and 4 dialogs. Passes. The exit 1 is two main action buttons below the 320 by 568 viewport (dice and slots), the portrait height limit recorded in earlier sets; not a Close finding.
+- Four checks run (not queue items): `name-check` exit 0; `title-check` exit 0 (281 of 281 titles); `dialog-widows` exit 0 (299 dialogs, 0 one-word last lines); `landscape-check --viewports 390x844 --ids lobby,dice,slots,vaultrush` Close out of reach 0 (6 dialogs).
+- Queue (five new, each with its check):
+  14. `text-widows.cjs --ids lobby,dice,slots,vaultrush,keno` at 1280 (the tool takes --widths for the width band): 0 one-word last lines.
+  15. Keyboard reach for the lobby after the filter (set 810) and search (set 812) heights: `audit.cjs keyboard --ids lobby` clean.
+  16. Picture gap at 390 by 844 for the lobby and the three most-used routes: `picture-gap.cjs --min 10 --width 390 --height 844 --ids lobby,dice,slots` exit 0.
+  17. Small text under 11 px at 320 by 568 on the lobby: `small-text.cjs --below 11 --width 320 --ids lobby`; if any body text is under 11 px, decide and fix or record.
+  18. Lobby tap sizes at 1280 by 800 (desktop): `tap-size --width 1280 --height 800 --ids lobby`; any small target is fixed in the 1100-plus band with the set 797 pattern, or recorded.
+- Start: queue item 14 (text widows at 1280).
