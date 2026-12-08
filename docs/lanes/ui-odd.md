@@ -406,3 +406,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision ppppp (new): the lobby `.tile` cards do not overlap at 390 by 844 (for the first six tiles, no two tile rectangles intersect).
 
 - Next: item 1 of set 733 (chips inside the row at 390).
+
+## Set 733 (2026-12-08)
+- Item 1 PASS: at 390 by 844 no lobby chip's right edge passes the row's right edge (offsets 0, -174, 0, -174, 0; scratchpad `set733.cjs`).
+- Item 2 PASS: the `.btn-spin` box is 43 to 277 px on a 320 px screen (inside 0 to 320).
+- Item 3 PASS: 0 overlapping pairs among the first six lobby tiles at 390 by 844.
+
+## Set 734 (start item 1 next)
+1. Vision qqqqq (new): the lobby first six tiles each have a visible blurb: `.tile-blurb` or `.tile-info p` has a non-empty text on each (6 of 6).
+2. Vision rrrrr (new): the game screens' `.btn-spin` has a non-empty label on `slots`, `gem3d` and `vaultrush` (text is "SPIN").
+3. Vision sssss (new): the lobby hero paragraph (`.hero p`) has non-empty text at 390 by 844.
+
+- Next: item 1 of set 734 (blurb text on six lobby tiles).
