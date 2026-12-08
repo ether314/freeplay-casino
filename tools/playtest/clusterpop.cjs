@@ -35,7 +35,9 @@ server.listen(0, '127.0.0.1', async () => {
         const grid = await page.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
         const next = await balance(page);
         const expect = math.returnFor(500, grid, math[v.pays]) - 500;
-        if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
+        const hits = await page.locator('.cp-cell.hit').count(), lones = await page.locator('.cp-cell.lone').count();
+      if (hits + lones !== 9 || (expect + 500 > 0) !== (hits > 0)) throw new Error(`grid ${grid.join('')}: ${hits} hit and ${lones} lone cells do not match the pay`);
+      if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, 'clusterpop-390.png') });
       }
