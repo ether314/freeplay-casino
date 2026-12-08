@@ -430,3 +430,16 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision vvvvv (new): the game `.hint` text on `slots` is at most 160 characters.
 
 - Next: item 1 of set 735 (blurb text length on six tiles).
+
+## Set 735 (2026-12-08)
+- Item 1 PASS: the six lobby blurbs are 31 to 59 characters, under 90.
+- Item 2 PASS: the lobby hero paragraph is 70 characters, under 160.
+- Item 3 PASS: the slots `.hint` is 70 characters, under 160 (scratchpad probe).
+- Measurement-only set: no product change shipped, so this is not counted as a full run.
+
+## Set 736 (queued, start item 1 next)
+1. Lobby blurbs at 320 px: each of the first six blurbs wraps to at most four lines (check `.tile` blurb line count from its box height over line height).
+2. Lobby hero paragraph at 320 px: at most five lines (same method, `.hero p` or the hero paragraph class).
+3. Slots `.hint` at 320 px: at most three lines.
+
+- Next: item 1 of set 736.
