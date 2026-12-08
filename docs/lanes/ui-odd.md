@@ -1500,3 +1500,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 831.
+
+## Set 831 (2026-12-08)
+- Item 1 PASS: the first six tiles contain no `img`, `svg` or `role="img"` elements. Their pictures are CSS backgrounds (`.tile-frame`), which need no alt text and are not read by assistive technology.
+- Item 2 not applicable: no tile picture element carries alt text, so there is no duplicate to check.
+
+## Queue for set 832 (start item 1 next)
+1. Vision: the lobby's `.tile-frame` background is not the only way the game is identified: the title text is in the tile (it is, set 830). Re-check on the first six tiles that every title is visible text (not clipped off with `overflow: hidden` or `text-indent`). Record the count of visible titles.
+2. Vision: at 390 px the title of each of the first six tiles is at least 15 px (`font-size`). Record the smallest size.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 832.
