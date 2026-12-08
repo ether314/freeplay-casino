@@ -1777,3 +1777,19 @@ Plateau note: the standing audits are clean on current main, and the open items 
 5. Vision (hero): the hero's dotted frame at 1280 (scratch screenshot of the hero only). Check: the frame's corners do not collide with the MEMBERS' SALON pill; judgement recorded.
 
 - Next: item 1 of set 854.
+
+## Set 854 (2026-12-08)
+- Item 1 PASS (judgement): Tab to the first lobby tile (Gem Rush) at 1280 by 800 (scratch screenshot set854-focus-1280.png). The white focus outline stands out on the dark tile and is not clipped on any side.
+- Item 2 PASS (measured): hovering the second tile at 1280 lifts it 8 px (y 307 to 299) and it overlaps 0 neighbouring tiles.
+- Item 3 (measured, decision recorded, no change): the slots Paytable at 1280 by 800: the dialog box is 40 to 760 px, and its Close button sits at 807 to 853 px, below the box. The dialog scrolls (content 837 px in a 716 px box), so Close is reachable by scrolling, and Escape closes it. Cause: `.modal .modal-actions { position: static }` (app.css:1264), the UI-W38-1 decision, which makes the action row follow the text at every width "so a reader sees the whole text at rest". Trade-off kept, not re-decided here: at short desktop heights the Close is below the fold of the dialog.
+- Item 4 PASS (measured): the Sound button at 390 by 844 sits at 280 to 324 px by 10 to 54 px inside the 117 px topbar; its 14 px glow is not clipped.
+- Item 5 PASS (judgement from set 840's screenshot): the "Members' salon" pill clears the hero's dotted frame by about 20 px at 1280.
+
+## Queue for set 855 (start item 1 next)
+1. Vision: the Paytable at 320 by 640 (a short phone): the dialog's Close is reachable by scrolling the dialog, and the dialog's box stays inside the viewport. Measure both (scratch probe, deleted). Check: Close's top is inside the dialog's scroll range; no sideways scroll.
+2. Vision: `node tools/ui/audit.cjs --widths 320 --ids lobby` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/tap-size.cjs --width 844 --ids lobby` (landscape phone taps). Check: exit 0; each target 44 px or more, or the reason recorded.
+4. Vision: scratch screenshot of the lobby at 320 by 640 (read it). Check: one judgement recorded with the path.
+5. Vision: `node tools/ui/focus-return.cjs` after the set 854 measurements (no code changed here, so this is only a repeat if main moved). Check: exit 0; skip if main has not moved since set 846.
+
+- Next: item 1 of set 855.
