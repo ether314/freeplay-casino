@@ -42967,3 +42967,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   267. The lobby skip link lands on `main` at 1280 (not only at 390). Check: after Enter on the skip link at 1280, focus is inside `main`.
   268. Tile keyboard activation: Enter on a focused tile opens the game route. Check: after Enter, the hash starts with `#/`.
 - Start: queue item 264 (empty message at 320).
+
+## Set 867 (queue items 264 to 268; correction to set 850 item 192)
+
+- Item 264 (no focusable control in the no-match message at 320): the criterion as written is wrong. The message `<p class="muted no-match">` holds a real "Clear search" button (`.no-match-clear`, js/lobby.js line 407), the designed recovery action for keyboard users. Correction: set 850 item 192 passed because its probe counted controls inside the text span only, not the paragraph. Decision: keep the button; the criterion is replaced by "the button is labelled and reachable". Passes on that criterion (one labelled button, visible).
+- Item 265 (featured link is a game route): `href="#/gem3d"`. Passes.
+- Item 266 (progress eyebrow inside the card at 390): inside, 120 px wide. Passes.
+- Item 267 (skip link lands in `main` at 1280): focus inside `main`. Passes.
+- Item 268 (Enter on a focused tile opens its route): hash `#/slots`. Passes.
+- Queue (five new; item 269 is the first):
+  269. The "Clear search" button in the no-match message is reachable with Tab from the search box at 390 (the next Tab after the search, in the no-match state, lands on it). Check: Tab order from the search with "zzzz" typed reaches `.no-match-clear` before the grid.
+  270. Enter on "Clear search" empties the search and restores the full list (281). Check: the value is empty and the tile count is 281 after Enter.
+  271. The featured link in the claim panel (`.featured`) has a visible focus ring at 390. Check: computed outline on `:focus-visible` non-zero.
+  272. Lobby tile count after clearing a search returns to 281 at 1280. Check: tiles count 281 after Escape (empty) following a query.
+  273. The hero eyebrow text is at least 11 px at 390 (set 855 covered 320; re-check at 390). Check: `small-text.cjs --below 11 --width 390 --ids lobby` reports 0.
+- Start: queue item 269 (Tab order to Clear search).
