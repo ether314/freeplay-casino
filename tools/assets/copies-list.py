@@ -12,6 +12,7 @@ so edit the reports, not the table. A copy's lowest reading is the lowest across
 import os
 import re
 import subprocess
+import time
 import sys
 
 TARGET = 41.0
@@ -171,7 +172,10 @@ def main():
         gap += " THIN: one report reads this copy" if len(reports_of.get(name, ())) == 1 else ""
         bands = bands_of(name)
         btxt = "; ".join(bands[:4]) + (f" (+{len(bands) - 4} more)" if len(bands) > 4 else "") if bands else "none in css/ (see js/)"
-        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} | {btxt} |")
+        # queue 632 item 3: the newest reading's date (the measurement date of the newest listed report that reads it)
+        newest = max((when(r, first=True) for r in reports_of.get(name, ())), default=None)
+        date = time.strftime("%Y-%m-%d", time.gmtime(newest)) if newest else "?"
+        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]}, newest {date} | {btxt} |")
         if len(per_view[name]) > 1:
             for view in sorted(per_view[name]):
                 vdb, vwhere = per_view[name][view]
