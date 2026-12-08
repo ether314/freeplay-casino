@@ -46955,3 +46955,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1279. Vision: the crash "Your numbers" button is inside 568 px wide at 568 × 320. Check: its right edge is at most 568 px at 568 × 320 (to be measured).
   1280. Vision: the blackjack chips' top edge is inside 320 px tall at 568 × 320. Check: the chips' bottom is at most 320 px at 568 × 320, or the known limit is recorded (to be measured; expected to fail as a height limit, like set 1051).
 - Start: queue item 1278.
+
+## Set 1194 (1278 to 1280 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1278 (first lobby tile at least 44 px wide at 390 × 844): 358 px. Passes.
+- Item 1279 (crash "Your numbers" inside 568 px at 568 × 320): right edge at 556 px. Passes.
+- Item 1280 (blackjack chips inside 320 px tall at 568 × 320): chips' bottom at 198 px. Passes. My expectation in set 1193 that this would fail was wrong: the chips sit above the felt's lower edge on this height. Recorded as measured, not as a known limit.
+- Queue (open; three items):
+  1281. Vision: the blackjack Deal button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured; expected to fail, recorded as a known limit if so).
+  1282. Vision: the roulette first game button's top is inside 320 px tall at 568 × 320. Check: its top is at most 320 px at 568 × 320 (to be measured).
+  1283. Vision: the keno Play button's bottom is inside 320 px tall at 568 × 320. Check: its bottom is at most 320 px at 568 × 320 (to be measured; expected to fail, like the dice Roll on phones, as a known limit).
+- Start: queue item 1281.
