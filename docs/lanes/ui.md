@@ -45609,3 +45609,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   960. Vision: a 1280 × 800 read by eye of the dice route. Check: a screenshot of #/dice at 1280 × 800 is read, with no overlap or clipped control; anything found is fixed or recorded here.
   961. Vision: a 1280 × 800 read by eye of the keno route. Check: a screenshot of #/keno at 1280 × 800 is read, with the same rule.
 - Start: queue item 959.
+
+## Set 1081 (959 to 961: the 1280 × 800 lobby, dice and keno read by eye; no fault found)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Lobby at 1280 × 800 (`desk/lobby-1280-1.png`, read): the top bar (brand, balance, Session, Sound on, menu, Your numbers) on one row; the hero with its coin and gem, the Daily tokens card with its feature line, "The Gaming Floor" with the filter chips on one row, the search field, and the first row of tiles. The progress card sits below the games (set 1039). Nothing overlaps or clips. Passes (959).
+- Dice at 1280 × 800 (`desk/d1280-dice.png`, read): the felt with its win-zone bar, the Roll under and Roll over toggle, the win-chance slider, the three stat tiles, the bet dock with the four chips, BET, ½, 2×, Clear and Roll, all above the fold. The rules footnote is cut at the fold and reachable by scroll, as on other routes. Passes (960).
+- Keno at 1280 × 800 (`desk/d1280-keno.png`, read): the 80-number board centred, "0 of 10 picked", Quick pick and Clear, the paytable pills in two rows (10 to 4 hits), the chips, and the bet dock with Play on screen. Passes (961). The board occupies the centre column with empty space at either side; a layout choice, not a fault.
+- Decision: no change from these three reads.
+- Queue (open; three items):
+  962. Vision: the desktop keno board's empty side columns are used or intentionally empty at 1280 × 800. Check: the keno board is centred within 4 px of the screen centre at 1280 × 800 (to be measured).
+  963. Vision: the desktop dice felt's win-zone bar and its labels stay on screen at 1280 × 800. Check: `.dice-felt` bottom is inside the viewport at 1280 × 800 (to be measured).
+  964. Vision: the desktop lobby's filter chips stay on one row at 1280 × 800. Check: every `.filter` shares one top at 1280 × 800 (to be measured).
+- Start: queue item 962.
