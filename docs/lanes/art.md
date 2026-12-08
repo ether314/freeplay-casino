@@ -12736,3 +12736,15 @@ Start: queue 707 item 1.
 3. Vision: the diamond reel's 220 copy at 1366 by 768 at 2x (41.2 NEAR, box 206 px, queue 702 item 2) is the same NEAR box as item 1's 206 view; once item 1 settles, record whether the same pair covers it. Check: one line in these notes.
 
 Start: queue 708 item 1.
+
+1 RESULT (2026-12-08, REVERTED; queue 708 item 1): the 195 and 206 cuts with `195w` and `206w` in the diamond reel srcset. 1280 by 800 at 2x (box 206): 70.9 dB (was 41.2, NEAR), a real gain. 1280 by 800 at 1.9x (box 195): the view is drawn (32 pictures) but the measurer lists 31 copies and the diamond is not one of them, so its reading is UNKNOWN. A change that cannot be measured at a view it touches is not adopted (the queue 703 rule: a non-regression check needs a reading). Reverted, both files deleted, the 220 copy kept.
+2 OPEN (tool gap, queue 709 item 1): `machine-draws.cjs` drops a drawn picture silently at 1280 by 800 at 1.9x when the diamond's picked file is a new size. The measurer prints the count of pictures drawn and the count of copies measured, but not which picture is dropped. Fix in the shared tool (it belongs to no lane): print each dropped picture with its src and box.
+3 RESULT (2026-12-08, DONE; see the "Queue 708" section below): item 3 waits on item 1.
+
+## Queue 709 (2026-12-08; written when queue 708 closed)
+
+1. Vision: `tools/playtest/machine-draws.cjs` prints each drawn picture that it did not measure, with its src, its box and the reason (no master, unloaded, or not matched). Check: at 1280 by 800 at 1.9x the dropped picture is named in the output.
+2. Vision: once item 1 names the dropped diamond, measure the 195 and 206 pair singly at that view and at 1280 by 800 at 2x. Adopt only if the 1.9x reading is 43.4 or higher and the 2x reading is 42 or higher. Check: both readings in these notes.
+3. Vision: the reel layout guard: `node tools/ui/audit.cjs --ids slots --widths 390,1280` in the foreground, three-minute limit. Check: exit 0, or each finding named here.
+
+Start: queue 709 item 1.
