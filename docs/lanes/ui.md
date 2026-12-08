@@ -43160,3 +43160,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   327. Lobby visual at 900 (the tablet band boundary): screenshot read, no visible defect. Check: screenshot read.
   328. Lobby visual at 1366 by 768 (the search-below-fold limit): screenshot read; record the limit in words. Check: screenshot read.
 - Start: queue item 324 (top bar at 768).
+
+## Set 880 (queue item 324: top bar wrap at 768)
+
+- Item 324 (top bar at 768): the bar needs about 844 px of width for one row and has about 722 px at 768, so no gap change fixes it. Decision: keep the wrap and right-align "Your numbers" on its own second row, between 561 and 899 px (`.topbar .numbers-btn { margin-left: auto }`, css/app.css, `UI-S879-1`). The check as written (top within 4 px of the brand) is withdrawn; it cannot pass without shrinking the group. Measured: right edge equals the bar's content edge at 561, 768 and 899 (0 px). At 900 and 1024 the bar is one row, unchanged; at 390 unchanged (top 62). Lobby audit at 390 and 768: clean, exit 0. CHANGELOG entry added.
+- Queue (items 325 to 328 stand; 325 is next):
+  325. Top bar at 1024: one row, "Your numbers" top equal to the brand top within 4 px. Check: measured (the 880 probe gives 11 and 11 at 1024).
+  326. Top bar at 390: the second row is intended; record the phone layout (the numbers button top 62 px). Check: unchanged by 880.
+  327. Lobby visual at 900 (the boundary): screenshot read.
+  328. Lobby visual at 1366 by 768: screenshot read, the search-below-fold limit recorded in words.
+- Start: queue item 325 (top bar at 1024 is already measured one row).
+
+## Set 881 (queue items 325 to 328)
+
+- Item 325 (top bar at 1024, one row, "Your numbers" level with the brand): measured 11 and 11. Passes.
+- Item 326 (phone top bar unchanged by 880): "Your numbers" top 62 px at 390, unchanged. Passes.
+- Item 327 (lobby at 900, visual): the hero, progress card and filter row read cleanly, but the 3D coin sits across the card's right edge and over its dotted frame (the designed overhang, within the set 860 bound). It reads crowded. Not changed here; queued as item 331 to measure the coin against the frame at 900 and tune the offset in css/scene.css only if it covers the frame's text or border line.
+- Item 328 (lobby at 1366 by 768, visual): the hero and progress card fill the first screen and the games start below it; the search is below the fold (the recorded limit, set 857). Passes as recorded.
+- Queue (five new; item 329 is the first):
+  329. Top bar at 561: the wrapped "Your numbers" row (set 880) keeps a 16 px gutter at its right edge. Check: right edge of `.numbers-btn` equals the content edge within 1 px at 561 (set 880 measured 0 px at 561).
+  330. Hero card padding at 900 keeps the title away from the frame by at least 12 px. Check: the h1 box is at least 12 px inside the card's dotted frame (card left/right minus frame inset) at 900.
+  331. Hero coin overhang at 900 (see set 881): the coin's box stays within 6% of the card width beyond the right edge, and does not cover the frame's text. Check: measured overhang at 900 and a screenshot read.
+  332. Lobby keyboard mode at 900 after the last ship (`audit.cjs keyboard --ids lobby --widths 900`): KEYBOARD clean, exit 0.
+  333. Lobby layout audit at 900 (`audit.cjs --ids lobby --widths 900`): exit 0.
+- Start: queue item 329 (top bar right edge at 561).
