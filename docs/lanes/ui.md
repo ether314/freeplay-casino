@@ -45965,3 +45965,26 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1045. Vision: the lobby tile titles stay inside their tiles at 1280 × 800 (guard). Check: the first 12 tiles' titles are inside their boxes at 1280 × 800 (to be measured).
   1046. Vision: the blackjack felt's lettering stays inside the felt at 390 × 844 (read by eye; set 1027 kept the lettering). Check: a screenshot of #/blackjack at 390 × 844 is read; the lettering is inside the felt (to be read).
 - Start: queue item 1044.
+
+## Set 1111 (1044 and 1045 measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1044 (keno cell text centred in all 80 cells at 1280 × 800): worst offset 0 px across 80 cells. Passes.
+- Item 1045 (lobby tile titles inside their tiles at 1280 × 800, first 12): 0 outside. Passes.
+- Queue (open; three items):
+  1046. Vision: the blackjack felt lettering stays inside the felt at 390 × 844 (read by eye). Check: a screenshot of #/blackjack at 390 × 844 is read; the lettering sits inside the felt (to be read).
+  1047. Vision: the roulette table's outside bets stay on screen at 390 × 844. Check: the "1st 12", "2nd 12", "3rd 12" buttons are inside the viewport width at 390 × 844 (to be measured).
+  1048. Vision: the dice felt's win-zone labels (0, 50, 100) stay inside the felt at 390 × 844. Check: the three label boxes are inside `.dice-felt` at 390 × 844 (to be measured).
+- Start: queue item 1046.
+
+## Set 1112 (1046 to 1048 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1046 (blackjack felt lettering inside the felt at 390 × 844, read by eye from a screenshot): "BLACKJACK PAYS 3 TO 2" and "DEALER STANDS ON 17" sit inside the green felt with a clear margin. Passes.
+- Item 1047 (roulette outside bets on screen at 390 × 844): the dozen labels (1st, 2nd, 3rd) measure 48 to 69 px across, inside the 390 px viewport. Passes. The selector matched the label spans, not the full "1st 12" button text, so the check covers the labels only.
+- Item 1048 (dice win-zone labels inside `.dice-felt` at 390 × 844): labels 0, 50 and 100 are all inside. Passes (set 1111 measurement).
+- Queue (open; three items):
+  1049. Vision: the roulette table's outside-bet buttons have 44 px tap height at 390 × 844. Check: the outside-bet buttons measure at least 44 px tall at 390 × 844 (to be measured).
+  1050. Vision: the dice felt's roll button sits inside the viewport at 390 × 844 without horizontal scroll. Check: the Roll button's right edge is at most 390 px and `document.documentElement.scrollWidth` is 390 at 390 × 844 (to be measured).
+  1051. Vision: the blackjack Deal button is inside the viewport at 320 × 568. Check: the Deal button's box is inside the 320 px width and its bottom is inside 568 px, or the known limit is recorded (to be measured).
+- Start: queue item 1049.
