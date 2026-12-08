@@ -674,3 +674,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 756.
+
+## Set 756 (2026-12-08)
+- Item 1 PASS: at 361 px the page is 361 wide (no sideways scroll).
+- Item 2 PASS: at 390 px the page is 390 wide.
+- FINDING, not in the queue before this set: at 361 and 390 px the five lobby filters sit in rows of 1, 2 and 2. "All games · 280" is alone on the first row. A lone item on a row is the defect the layout rules name (the lone-pill check covers odds and pick rows, not the filter bar), so it is a real fix.
+
+## Queue for set 757 (start item 1 next)
+1. Read the `.filter` rules and their container in `css/app.css` (around line 692, and the `.filters` or `.lobby-filters` rule). Record the container's display, gap and each filter's width at 390 px. No change yet.
+2. Make the first row fit at least two filters at 361 and 390 px, by the smallest CSS change in `css/app.css` (for example a smaller gap or padding at phone widths, or a 2-column grid). Check: at 361 and 390 px no row holds one filter when five filters exist, and the audit stays clean on the odd routes (`audit.cjs --widths 361,390 --ids <odd routes>`, exit 0).
+3. Ship with `node tools/lane/ship.cjs --smoke slots,gem3d,dice` with a CHANGELOG entry.
+
+- Next: item 1 of set 757.
