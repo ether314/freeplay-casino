@@ -1,3 +1,11 @@
+## UI lane: Gem Rush Paytable names wrap at spaces on a phone, not mid-word
+
+- At 320 to 533 px wide, the Paytable's name column no longer breaks a symbol name in the middle of a word (for example "Amethyst" or "Star"). Names wrap at spaces, and the figures stay whole (css/scene.css).
+
+## UI lane: Keno's board cells are 44 px on a 1024 px wide screen
+
+- On a screen 901 to 1100 px wide (a tablet in landscape), Keno's 80 cells are 44 px instead of 31 px, in eight columns, so the board stays about as wide as before. Smaller screens are unchanged.
+
 ## UI lane: tablet-width game buttons, back links and roulette spots are 44 px (768 px wide)
 
 - At 561 to 900 px wide (a 768 px tablet in portrait) the Lobby link, the game buttons, the Crash cash-out choices, the Marbles picks, the bet plus and minus buttons and the roulette number spots were under the 44 px tap size. They are 44 px in that band; phone widths are unchanged.

@@ -2437,3 +2437,52 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids progress,arcade` (foreground). Check: exit 0.
 
 - Next: item 1 of set 907.
+
+## Set 907 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text under 11 px at 390 px.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids progress,arcade` exit 0: clean.
+
+## Queue for set 908 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` on current main. Check: exit 0.
+2. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+3. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 908.
+
+## Set 908 (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 2 PASS: `title-sizes.cjs` exit 0: two title sizes per width. Routes without a visible title: 20, 18, 22 (route-load variation, set 859).
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+
+## Queue for set 909 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,crash,roulette,vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 909.
+
+## Set 909 (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0: 280 tiles, 280 headings compared, 0 mismatches.
+- Item 2 PASS: `fold-check.cjs` exit 0: 283 routes, 278 action buttons measured, 0 folds, 0 stage gaps outside 8 to 24 px.
+- Item 3 PASS: `audit.cjs --widths 390 --ids dice,crash,roulette,vaultrush` exit 0: clean.
+- Extra: `small-text.cjs --below 11` 0 of 284 routes; `text-widows.cjs --widths 320` 0 one-word last lines of 1554.
+
+## Queue for set 910 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` on current main; read any phone-width target under 44 px on the routes it names. Check: report names no phone-width failure, or a fix is queued.
+2. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+3. Vision: `node tools/ui/title-check.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 910.
+
+## Set 910 (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3459 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `focus-return.cjs`: 297 dialogs, 0 focus misses.
+- Item 3 PASS: `title-check.cjs`: 280 game routes, 0 mismatches.
+
+## Queue for set 911 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --lobby` on current main. Check: exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids` on the lobby and three reel games. Check: exit 0 or only accepted limits.
+3. Vision: `node tools/ui/keyboard` check (`node tools/ui/audit.cjs keyboard --report`) in the foreground with a ten-minute limit. Check: exit 0.
+
+- Next: item 1 of set 911.

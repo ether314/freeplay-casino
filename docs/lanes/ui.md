@@ -42052,3 +42052,60 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 ## Set 789 done (2026-12-08): Vision item 2 (the tap sweep at 901 px, the band edge)
 - `tap-size.cjs --width 901`: 96 targets under 44 px out of 3522. They are the same desktop zoom-band classes recorded in set 788 (slot family plus and minus and link, arcade back links, marbles picks, step buttons). No target at 901 px comes from the 561 to 1100 px bands' edge, so the widened bands leave no gap at 901. Recorded limit; no change.
 - Next: Vision item 3 (the lobby tile and BOOSTED badge at 768 by 1024).
+
+## Set 790 done (2026-12-08): Vision item 3 (lobby badges at 768 by 1024)
+- 280 BOOSTED and other badges measured at 768 by 1024 against their tile titles (bounding boxes): 0 overlaps. Passes; no change.
+- Next: Vision item 4 (the roulette board at 844 by 390, the landscape zoom band, tap count).
+
+## Set 791 done (2026-12-08): Vision items 4 and 5 of set 787
+- Item 4 (roulette at 844 by 390, tap count): 110 targets checked, 0 under 44 px. Passes.
+- Item 5 (the game header at 768 wide): the header is 29 px tall and the back link 44 px, the same on the earlier stylesheet, so the 561 to 1100 px bands did not change the header height. Passes.
+- Set 787 is closed. Next: five new Vision items, starting with the Keno board's 31 px cells at 1024 (a layout decision, recorded in set 788).
+
+## Set 792 (2026-12-08): five new Vision items
+  1. Keno's 31 px cells at 1024 by 768: measure the board's columns at 1024 and decide between a 44 px cell with a narrower board, or the recorded limit. Check: `tap-size.cjs --width 1024 --ids keno,kenoboost` count, and `fold-check --width 1024 --height 768 --ids keno` 0 folds.
+  2. The arcade back links (`a.mg-back` 87 by 36 px at 901 to 1024): check `tap-size.cjs --width 1024 --ids echo,memory,reaction` count goes to 0 without changing the arcade stage height.
+  3. The slot family's plus and minus buttons at 1024 (26 px, in the desktop zoom band): decide whether the 901 px zoom band should keep its zoom; check `tap-size.cjs --width 1024 --ids slots,vaultrush` count.
+  4. The `button.link` 81 by 26 px (14 targets at 901 to 1024): identify the link's route family and its CSS; check `tap-size.cjs --width 901 --ids slots` 0 under 44 px.
+  5. The 320 px portrait fold for the lobby tile rows: already a recorded limit (set 759); measure the lobby first-row top at 320 by 568 once more to record the number. Check: `lobby755`-style measurement noted in this file.
+- Start item 1.
+
+## Set 793 done (2026-12-08): Vision item 1 (Keno cells at 1024)
+- Before: the 80 Keno cells were 31 px at 1024 by 768 (160 targets under 44 px at 1024).
+- Tried: 44 px cells in eight columns in the 561 to 1100 band. It passed at 1024 but pushed Keno's Play button to 1045 px at 768 by 1024 (a fold; the baseline has none), so the band was narrowed.
+- DONE (UI-set-792-1): 44 px cells in eight columns at 901 to 1100 px wide. At 1024 by 768: 0 folds and 0 targets under 44 px (Keno, Keno Boost). At 768 by 1024: 0 folds (baseline 0). At 667 by 844: 0 folds. Phone audit at 390 and 320: clean.
+- Recorded limit: at 561 to 900 px wide the Keno cells stay 31 px, because the eight-column board at 44 px pushes Play below the fold at 768 by 1024.
+- Next: Vision item 2 (the arcade back links at 1024).
+
+## Set 794 done (2026-12-08): Vision item 2 (the arcade back links at 1024)
+- Before: the arcade back links were 36 px tall at 901 to 1100 px wide (11 targets at 1024).
+- DONE (UI-set-793-1): 44 px tall with -4 px vertical margins at 901 to 1100 px wide. Echo, Memory and Reaction at 1024 by 768: 0 targets under 44 px for the six arcade routes checked, and 0 folds. The arcade's layout height is unchanged.
+- Next: Vision item 3 (the slot family's plus and minus buttons at 1024, the desktop zoom band).
+
+## Set 795 done (2026-12-08): Vision items 3 and 4 (slot family at 1024)
+- Item 4 (the Paytable link, 26 px at 901 to 1100 px): padded to 44 px with negative margins (UI-set-795-1). On Slots at 1024 the link no longer appears among the small targets. Folds at 1024 by 768 (slots, Vault Rush, Vault Rush Boost, dice): 0.
+- Item 3 (the plus and minus buttons at 1024, 26 to 35 px): decided, recorded limit. Widening the plus and minus rule past 900 px pushed Vault Rush SPIN to 774 px (set 788). The remaining slot-family targets at 1024 are the bet step buttons (26 to 27 px) and plus and minus (30 to 35 px) in the desktop zoom band; their size comes from that zoom. Not changed.
+- Next: the remaining Vision items of set 792 are 5 (the lobby first row at 320 by 568, a measurement only). Then write five new items.
+
+## Set 796 done (2026-12-08): Vision item 5 (the lobby first tile at 320 by 568, measured)
+- First tile top 1538 px, tile 334 px tall, visible art 0 px. Matches set 759 and the portrait lobby finding of set 769 (the hero is the first screen in portrait). Recorded measurement; no change.
+- Set 792 closed. Next: five new Vision items from the lane goal, then start the first.
+
+## Set 797 (2026-12-08): five new Vision items (the list was empty)
+  1. The 1024 tap sweep after sets 788 to 795 (`tap-size.cjs --width 1024`): record the new count and the route families still small. (Started in this set.)
+  2. The bet step buttons (`button.step`, 26 to 27 px) at 1024: check the classes' CSS, and whether a 44 px step fits the slot family's bet row without a fold (`fold-check --width 1024 --height 768 --ids slots,dice`).
+  3. The 561 to 900 Keno board (31 px cells, the recorded limit of set 793): decide whether a 44 px board at 561 to 900 with a shorter Play row is possible (`fold-check --width 768 --height 1024 --ids keno` 0 folds is the gate).
+  4. The 390 by 844 lobby hero (the owner-review item of set 774): if the owner has not replied, keep it as the recorded option (d) and make no change.
+  5. The full tap sweep at 1440 wide (desktop): `tap-size.cjs --width 1440`, count per route family, to record the desktop baseline for the lane.
+- Start item 1.
+
+## Set 798 done (2026-12-08): Vision item 1 (the 1024 tap sweep after sets 788 to 795)
+- `tap-size.cjs --width 1024`: 261 (set 788) to 76 under 44 px out of 3522.
+- Remaining at 1024 (desktop zoom bands at 901 px and wider, recorded): bet step buttons (28 at 26 to 27 px), plus and minus (about 26), marbles picks (5, 35 px), the back link on three routes (58 by 37 px). Not changed.
+- DONE (UI-set-797-1): the lobby filter pills are 44 px tall at 901 to 1100 px wide (the lobby's own targets: 0 under 44 px at 1024). Phone audit for the lobby at 390 and 320: clean.
+- Next: Vision item 2 (the step buttons at 1024, the slot family's bet row).
+
+## Set 799 decided (2026-12-08): Vision item 2 (the step buttons at 1024)
+- `.step` is 34 px at full size (css/app.css line 300) and 44 px on phones (line 703). At 1024 the step buttons on Slots, Dice, Two From the Bag and Marbles measure 26 to 27 px, which is the desktop zoom of their screens, not the button rule.
+- Decision: no change. A compensating zoom would need the same per-screen arithmetic as the Keno and roulette limits, and the step's neighbours would move. Recorded limit: 2 to 4 step buttons per route at 1024 by 768.
+- Next: Vision item 3 (Keno at 561 to 900: recorded limit of set 793, a decision only).
