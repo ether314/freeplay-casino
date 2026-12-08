@@ -44421,3 +44421,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   704. Vision: the count line's fade-in animation (`.search-count:not([hidden])`) still runs when the line first shows, now that `hidden` is no longer used. Check: a computed `animation-name` on the count line is `search-count-in` once a query is typed. If not, change the rule to `[style*="visible"]` or a class.
   705. Vision: the no-match and count lines do not overlap at 390 when both show (the count sits above the field, the no-match line below the chips). Check: their boxes do not intersect with a zero-result query at 390.
 - Start: queue item 703 (empty count line is hidden from assistive tech).
+
+## Set 983 (items 703 and 704 measured; 704 a fix; queue refilled)
+
+- Item 703 (the empty count line is hidden from assistive technology): `visibility: hidden` with no text at rest. Passes.
+- Item 704 (the count line's fade still plays when text first shows): the change in set 982 had made the fade rule match at page load (`:not([hidden])` always true), so the fade ran once while the line was invisible and did not replay. Fix, css/app.css: the rule now matches `:not([style*="hidden"])`, which is false at rest and true once the line is shown. Measured: no animation at rest; when "dice" is typed the animation is `search-count-in` and opacity starts at 0 (fading in). Passes.
+- Queue (open; three items):
+  706. Vision: the count line's animation does not run under reduced motion (the reduced-motion block turns the fade off). Check: with `prefers-reduced-motion: reduce`, the animation name on the count line is `none` after typing (or the fade is removed by the reduced-motion rule).
+  707. Vision: the no-match line and the count line do not overlap at 390 with a zero-result query (both can show). Check: their bounding boxes do not intersect.
+  708. Vision: the count line's text is at least 12 px at 390 (the 14 px rule holds). Check: computed `font-size` of `#search-count` at 390 is at least 12 px.
+- Start: queue item 706 (reduced motion stops the count fade).
