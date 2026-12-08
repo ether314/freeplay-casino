@@ -11853,4 +11853,14 @@ Queue 630 (2026-12-08; written when queue 629 closed):
   FINDING B: `diamond-192.webp` reads 43.5 dB at slots 680 by 400 at 1.5x (165 px) in this run; its NEAR flag comes from an older listed report, the lowest reading in the table. Not changed.
 2 and 3 open (below).
 
-Queue 630 open: items 2 and 3. Start: queue 630 item 2.
+2 RESULT (2026-12-08, DONE, NO CHANGE, FINDING): `spin-gem-bar-2100.webp` (lossless, 277,194 bytes, 50.8 dB) against `spin-gem.png` at 2100 by 230, drawn at 736 by 414 at 3x: lossy q98 108,598 bytes at 41.6 dB; q99 118,256 bytes at 41.7 dB. Both are under 42, so the verdict is NO and the lossless copy stays. The finding: the alpha rule's 33 to 36 dB range (queue 596) does not hold for this bar, which reads 41.6 to 41.7 dB lossy. The rule still decides adoption (42 dB), so no change. The byte trade-off (about 160 KB) is recorded here for a later decision.
+3 RESULT (2026-12-08, DONE, NOT MEASURABLE HERE): the plaque copies (`gemrush-plaque*.webp`) are CSS `border-image`s on `.machine-gem-rush .plaque` (`css/scene.css` lines 310 to 328, bands by density), not `img` elements. `machine-draws.cjs` measures `img` draws only, so one run at 1440 by 900 at 1x, 390 by 844 at 1.5x, 2.2x, 2.7x and 3x on slots and slotsboost (`docs/lanes/reports/` none; `q630-plaque.txt` is scratch) read no plaque line. A border-image needs its own measurement tool: queue 631 item 1.
+
+Queue 630 closed. Next: queue 631 (below).
+
+Queue 631 (2026-12-08; written when queue 630 closed):
+1. Vision: a measurement for the plaque border-images: a playtest script that screenshots the `.plaque` element at a view and compares it with its PNG master (or the lossless copy's own pixels where no master exists), reporting a dB per band. Check: a reading for `gemrush-plaque-band-416-lossless.webp` at 390 by 844 at 2.7x, in a listed report.
+2. Vision: the byte trade-off of the 2100 bar (lossless 277 KB against lossy at 108 to 118 KB, both under 42 dB, finding 2 of queue 630) is recorded in the table's line for each bar copy. Check: the bar copy lines name the lossy reading and bytes.
+3. Vision: the `spin-gem-14578.webp` naming (a width and height run together, finding A of queue 630): record the decision to keep the name, with the reason (renaming touches a gem3d srcset and gains no pixels). Check: a decision line here.
+
+Start: queue 631 item 1.
