@@ -78,6 +78,19 @@ export function mount(root, ctx) {
       h('span', { class: 'pr-chase', text: `Mythic 1 in ${oneIn(chanceAtLeastOne(t, 5)).toLocaleString('en-US')}` })),
   );
   const tierRow = h('div', { class: 'pr-tiers', role: 'radiogroup', 'aria-label': 'Pack tier' }, tierBtns);
+  // radio-group keys: arrows move to the neighbouring tier and select it, Home and End jump to the ends
+  tierRow.addEventListener('keydown', (e) => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    let k = TIERS.indexOf(tier);
+    if (e.key in keys) k = (k + keys[e.key] + TIERS.length) % TIERS.length;
+    else if (e.key === 'Home') k = 0;
+    else if (e.key === 'End') k = TIERS.length - 1;
+    else return;
+    e.preventDefault();
+    if (busy || phase !== 'ready') return;
+    pickTier(TIERS[k]);
+    tierBtns[k].focus();
+  });
   const stage = h('div', { class: 'pr-stage', 'data-tier': tier.id });
   const pips = h('div', { class: 'pr-pips', 'aria-label': 'Cards revealed' }, Array.from({ length: SLOTS }, () => h('div', { class: 'pr-pip' })));
   const totalEl = h('div', { class: 'pr-total muted small', text: '' });
