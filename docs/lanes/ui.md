@@ -47026,3 +47026,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1297. Vision: the sicbo bet dock is sticky at 390 × 844. Check: `.bj-panel` on #/sicbo has computed position sticky at 390 × 844 (to be measured).
   1298. Vision: the blackjack bet bar is sticky or in flow without overlap at 568 × 320. Check: `.bj-panel` on #/blackjack has a computed position and its top is at least 0 at 568 × 320 (to be measured).
 - Start: queue item 1296.
+
+## Set 1200 (1297 fails; decision: all six chip-game docks stick on a phone)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1297 (sicbo bet dock sticky at 390 × 844): static. Fails as written. Measured the whole group at 390 × 844: only roulette was sticky; crash, keno, mines, sicbo and pickthree were static.
+- Correction: set 1133 said the docks are "sticky by design ... as on the other chip games". That was wrong for portrait phones. The sticky dock was defined only for roulette at ≤560 px and for all six only in landscape phones (`css/app.css`, the landscape block). Sets 1199 and 1293 to 1295 measured sticky at 568 × 320, which is landscape, so they stand. Sets 1133, 1195 and 1290 relied on the portrait claim; their passes stand on their own measurements.
+- Decision: extend the ≤560 px sticky rule to the other five games, as the scroll-padding rule at `css/app.css:1153` already assumes. Recorded in the CSS as UI-B1297-1. Alternative rejected: leave the docks static and rely on scrolling. That leaves the bet control off screen while the 800 px keno and crash boards scroll, which is the fault this lane exists to fix.
+- Fix measured: all six docks are sticky at 390 × 844. `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 320,390` is clean (exit 0).
+- Queue (open; three items):
+  1297. Restated and now passing: the sicbo bet dock is sticky at 390 × 844 (sticky after the fix).
+  1298. Vision: the crash, keno, mines, sicbo and pickthree docks are sticky at 390 × 844. Check: all five `.bj-panel` report position sticky at 390 × 844 (measured after the fix).
+  1299. Vision: the sticky dock does not cover a control the player must reach at 390 × 844 (the keno Play and crash Bet remain tappable). Check: the Play and Bet buttons are not covered (elementFromPoint at their centre is the button) with the dock pinned, at 390 × 844 (to be measured).
+- Start: queue item 1299.
+- Item 1299 (Play and Bet not covered by the pinned dock at 390 × 844): after scrolling 400 px, the centre of keno's Play and crash's Bet is hit by the button itself (elementFromPoint). Passes.
+- Item 1298 (all five docks sticky at 390 × 844): the audit and the position checks above confirm sticky for crash, keno, mines, sicbo and pickthree. Passes.
