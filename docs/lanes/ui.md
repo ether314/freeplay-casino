@@ -40942,3 +40942,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision zzzzzzzzzz (new): at 390 by 844 with a 100 percent root, the lobby's `.featured` link is inside the first screen after a load (check: its top is at or above 844).
   3. Vision aaaaaaaaaaa (new): at 320 by 568 with a 120 percent root, the no-match line's "Clear search" control is at least 44 px tall after a search for "zzzzz" (check: its height is 44 or more).
 - Next: item 1 of set 687 (hero top at 1280).
+
+
+## Six-hundred-and-eighty-seventh set (2026-12-08): closes set 687; queues set 688 (the desktop hero's bottom against the featured link, the phone tile count per screen at 390, the no-match line's text size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 687 results (no css or js change this set): item 1 MEASURED: the lobby hero is 276 px tall with its top at y 83 from the top of the page at 1280 by 800 with a 100 percent root (Vision yyyyyyyyyy). Item 2 PASS: the `.featured` link's top is at y 484 on load at 390 by 844 with a 100 percent root, on the first screen (Vision zzzzzzzzzz). Item 3 PASS: "Clear search" is 51 px tall at 320 by 568 with a 120 percent root (Vision aaaaaaaaaaa). Probe: the scratchpad file set687.cjs.
+- Queue for set 688, three items, each measured with the result recorded (start item 1 next):
+  1. Vision bbbbbbbbbbb (new): at 1280 by 800 with a 100 percent root, the hero's bottom is above the featured link's top (check: the hero's bottom is at or above the link's top, both measured).
+  2. Vision ccccccccccc (new): at 390 by 844 with a 100 percent root, the number of `a.tile` whose top is inside the first screen is recorded (check: a number is written here).
+  3. Vision ddddddddddd (new): at 390 by 844 with a 100 percent root, the no-match line's font size is at least 14 px after a search for "zzzzz" (check: its computed font-size is 14 or more).
+- Next: item 1 of set 688 (hero bottom against featured top at 1280).
