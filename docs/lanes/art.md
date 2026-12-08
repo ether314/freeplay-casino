@@ -12901,3 +12901,13 @@ Start: queue 722 item 1.
       'crown/c': [[1.0043, 1.1035, 'crown-143'], [1.1594, 1.2371, 'crown-160'], [1.4267, 1.6509, 'crown-220'], [2.1508, 2.1595, 'crown-288'], [2.1853, 2.2026, 'crown-288']],
       'diamond/c': [[1.004, 1.0928, 'diamond-160'], [1.1999, 1.3001, 'diamond-195'], [1.4314, 1.5444, 'diamond-220'], [2.2459, 2.2541, 'diamond'], [2.2701, 2.2944, 'diamond'], [2.3024, 2.3186, 'diamond']],
     };
+
+3 RESULT (2026-12-08, DONE): the 160 family (amethyst, emerald and crown 160 at 154 and 147 px) is not moved by the new copies: the diamond 176, 195 and 206 cuts are different files, and the 160 files are unchanged. The lightbar-448 item is not moved either: it is a separate strip, and its copy and rule are unchanged. Both stay parked under Blocked, with their own evidence.
+
+## Queue 723 (2026-12-08; written when queue 722 closed)
+
+1. Vision: the lobby's 1920 by 1080 at 1.4x side crown (`crown-192` at 129 px, 47.1 dB): a standing reading, no change. Check: the line in the notes.
+2. Vision: the lightbar-448 Blocked item (UNDER at 37.9 dB at 553 by 12 px, 540 by 640 at 1.3x), re-measured with the same method as queue 676, to see if it still reads under 39 on the current tree. Check: the reading in the notes; the decision stays parked unless it reads under 39 for a new reason.
+3. Vision: the diamond reel's table (queue 716 item 3) gets one re-read on a fresh run for the 176 copy (1440 by 900 at 1.5x), to confirm the reading is stable across runs. Check: the reading in the notes, within 1 dB of 71.0.
+
+Start: queue 723 item 1.
