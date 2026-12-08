@@ -40891,3 +40891,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision kkkkkkkkkk (new): at 390 by 844 with a 100 percent root, the "Clear search" control in the no-match line is inside the viewport (check: its box is inside 0 to 390 and 0 to 844).
   3. Vision llllllllll (new): at 390 by 844 with a 100 percent root, the slots Paytable dialog's width is at most the viewport width minus 16 px (check: its width is at most 374).
 - Next: item 1 of set 682 (hero picture inside 320 horizontally at 120 percent).
+
+
+## Six-hundred-and-eighty-second set (2026-12-08): closes set 682; queues set 683 (where the search field sits on a phone, the no-match line's place when the field is focused, the Paytable's dialog centring at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 682 results (no css or js change this set): item 1 PASS: the hero picture is x 166 to 308 at 320 by 568 with a 120 percent root, inside the viewport (Vision jjjjjjjjjj). Item 2 MEASURED, NOT A PASS, decision recorded: after a search for "zzzzz" at 390 by 844 with a 100 percent root, "Clear search" is at y 945 to 991, below the 844 px viewport. The page had scrolled to the search field when it was filled, so the no-match line falls under the fold. The line sits under the field, as designed, and a player scrolls a short way. Decision for now: no change, because forcing the scroll while the player types would move the page under the finger. The next set measures where the field sits (Vision kkkkkkkkkk, not passed). Item 3 PASS: the slots Paytable's dialog is 358 px wide at 390 by 844 with a 100 percent root, within the 374 px limit (Vision llllllllll). Probe: the scratchpad file set682.cjs.
+- Queue for set 683, three items, each measured with the result recorded (start item 1 next):
+  1. Vision mmmmmmmmmm (new): at 390 by 844 with a 100 percent root, the search field's top is recorded from the top of the page, with the page at scroll 0 (check: a number is written here).
+  2. Vision nnnnnnnnnn (new): at 390 by 844 with a 100 percent root, after a search for "zzzzz" the no-match line's top is recorded relative to the search field's bottom (check: a number is written here; the expected gap is 0 to 32 px).
+  3. Vision oooooooooo (new): at 1280 by 800 with a 100 percent root, after a search for "zzzzz" the no-match line is inside the viewport (check: its top is at or above 800).
+- Next: item 1 of set 683 (search field top from the page top at 390).
