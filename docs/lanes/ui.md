@@ -43884,3 +43884,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   556. Vision: the lobby's Play buttons (`.tile-play`) are not the only way to open a game: the whole tile is a link (`a.tile`) with a name, so a tile is one tab stop. Check: each `a.tile` has a non-empty accessible name at 390 (sampled count of 283 with names).
   557. Vision: pressing "/" focuses the search field (the placeholder promises it, "press /"). Check: after a keydown of "/" with focus on the body, `document.activeElement` is the search input at 390.
 - Start: queue item 555 (placeholder fits at 320).
+
+## Set 935 (queue items 555 to 557 measured; queue refilled)
+
+- Item 555 (the search placeholder fits on one line at 320): the placeholder at 320 reads "Search 287 games" (the shorter form at narrow widths; the "(press /)" hint is not in it at 320). Its text is 145 px in a 222 px content box. Passes. The queued wording was from a wider width; the check is fit, not the exact words.
+- Item 556 (every tile is a named link): 287 `a.tile`, 287 with a name. Passes. (The queued count of 283 is stale; the games lane keeps adding games.)
+- Item 557 ("/" focuses the search field): with focus on the body, "/" puts focus on `input.game-search`. Passes.
+- Queue (open; three items):
+  558. Vision: pressing "/" while the search field already has focus types a "/" into it (no focus jump, no swallowed key). Check: after "/" with the field focused, its value ends with "/" at 390.
+  559. Vision: pressing Escape in a dialog does not also clear the search field underneath. Check: open "Your numbers", press Escape, and the field value is unchanged (set "dice" first).
+  560. Vision: the lobby's tile count in the "Your numbers" dialog is not required; the dialog's first heading names the dialog at 390. Check: the dialog has an `aria-labelledby` that resolves to a non-empty heading.
+- Start: queue item 558 ("/" typed in the field).
