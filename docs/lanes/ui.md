@@ -40861,3 +40861,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision bbbbbbbbbb (new): at 1280 by 800 with a 100 percent root, opening the slots Paytable moves focus into the dialog (check: `document.activeElement` is inside `[role=dialog]`).
   3. Vision cccccccccc (new): at 1280 by 800 with a 100 percent root, the first lobby search result's name after a search for "keno" is "Keno" (check: the first `.tile-title` text is "Keno").
 - Next: item 1 of set 679 (second desktop row holds three tiles).
+
+
+## Six-hundred-and-seventy-ninth set (2026-12-08): closes set 679; queues set 680 (the Paytable's focus on open at 390, the lobby's count of tile rows at 1280, the keno search's second result)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 679 results (no css or js change this set): item 1 PASS: the second desktop row at 1280 by 800 with a 100 percent root holds 3 tiles, with 94 tile rows in all (Vision aaaaaaaaaa). Item 2 PASS: opening the slots Paytable moves focus inside the dialog, onto its primary button (`btn btn-primary`) (Vision bbbbbbbbbb). Item 3 PASS: the first result after a "keno" search is "Keno" (Vision cccccccccc). Probe: the scratchpad file set679.cjs.
+- Queue for set 680, three items, each measured with the result recorded (start item 1 next):
+  1. Vision dddddddddd (new): at 390 by 844 with a 120 percent root, the Paytable on slots opens with focus inside the dialog (check: `document.activeElement` is inside `[role=dialog]`).
+  2. Vision eeeeeeeeee (new): at 1280 by 800 with a 100 percent root, the lobby has 280 `a.tile` elements in 94 rows (check: the count is 280, and the rows count is 94).
+  3. Vision ffffffffff (new): at 1280 by 800 with a 100 percent root, the second search result after "keno" is "Keno Boost" (check: the second `.tile-title` text is "Keno Boost").
+- Next: item 1 of set 680 (Paytable focus at 390 with a 120 percent root).
