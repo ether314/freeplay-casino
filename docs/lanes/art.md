@@ -12760,3 +12760,15 @@ Start: queue 709 item 1.
 3. Vision: the 1600 by 900 at 1.5x diamond reading (41.2 NEAR, `diamond-176` now adopted, queue 707): measure it again to confirm the 176 copy is the one drawn there. Check: the copy name and reading in these notes.
 
 Start: queue 710 item 1.
+
+1 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,1280` reports "AUDIT: clean (2 game screens and the lobby)" and exits 0, after the diamond srcset changes of queues 707 and 709.
+3 RESULT (2026-12-08, DONE): the 1600 by 900 at 1.5x view (box 176) draws `diamond-176.webp` at 71.0 dB. The 176 copy adopted in queue 707 is the one drawn there.
+2 OPEN (carried): the 288 copy at slots 1920 by 1080 at 1.9x (41.5 NEAR) needs a 278 candidate that also passes the lobby's 2.155x and 2.19x views. Queue 700 rejected one for the lobby. Carry to queue 711.
+
+## Queue 711 (2026-12-08; written when queue 710 closed)
+
+1. Vision: the diamond's slots 1.9x view at box 278 (41.5 NEAR, the 288 copy): with the 195 and 206 precedent (queue 709), add a 278 cut to the diamond srcset only if the lobby's 288 copy stays the file the lobby draws. Measure the slots view first on a run that draws the diamond (the reel is random per run). Check: the slots reading at 1920 by 1080 at 1.9x, and the lobby readings at 2.155x and 2.19x in these notes.
+2. Vision: the Blocked items at the top of these notes: re-read one of them for a change that the new cuts make possible (the 160 family, the 192 diamond family, or the logo at 224). Check: the decision in these notes, whether it moves the item or not.
+3. Vision: a measured table of the diamond reel's current reading at every slots view that draws it (the picks now: 176, 195, 206, 220, 192, 288, 384 and 'diamond.webp'), in these notes, one line each. Check: the table in these notes with a reading per row.
+
+Start: queue 711 item 1.

@@ -46468,3 +46468,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1164. Vision: the crash bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/crash has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
   1165. Vision: the keno bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/keno has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1163.
+
+## Set 1153 (1163 to 1165 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1163 (sicbo bet labels not clipped at 390 × 844): 8 buttons, none with overflow. Passes.
+- Item 1164 (crash bet labels not clipped at 320 × 568): 13 buttons, none with overflow. Passes.
+- Item 1165 (keno bet labels not clipped at 320 × 568): 7 buttons, none with overflow. Passes.
+- Queue (open; three items):
+  1166. Vision: the mines bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/mines has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1167. Vision: the roulette bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/roulette has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1168. Vision: the dice bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/dice has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1166.
