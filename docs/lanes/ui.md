@@ -46811,3 +46811,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1245. Vision: the "Your numbers" modal's Close button is inside the 320 px width at 320 × 568. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
   1246. Vision: the "Your numbers" modal's title is not clipped at 320 × 568. Check: the heading's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1244.
+
+## Set 1182 (1244 to 1246 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1244 (Save at least 44 px at 320 × 568): 46 px. Passes.
+- Item 1245 (Close inside 320 px at 320 × 568): right edge at 290 px. Passes.
+- Item 1246 (modal heading not clipped at 320 × 568): scroll width 260, client width 260. Passes.
+- Queue (open; three items):
+  1247. Vision: the "Your numbers" modal's Turn off button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
+  1248. Vision: the "Your numbers" modal's time-limit buttons are at least 44 px tall at 320 × 568. Check: "30 minutes", "2 hours" and "Rest of today" are each at least 44 px tall at 320 × 568 (to be measured).
+  1249. Vision: the "Your numbers" modal's reality-check label is not clipped at 320 × 568. Check: the label's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1247.
