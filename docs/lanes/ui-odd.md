@@ -2654,4 +2654,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 925.
+## Set 925 result (2026-12-08)
+- Item 1 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the four findings are slots SPIN below the fold (set 838) and the lobby first tile (set 584).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0: 299 dialogs, 0 focus misses.
+
+## Queue for set 926 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 926.
