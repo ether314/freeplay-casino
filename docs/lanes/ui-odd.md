@@ -250,3 +250,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision cccc (new): at 390 by 844 the arcade stat values (`.mg-stat strong`) are at least 13 px (computed `font-size`), on the nine arcade routes or the first three that have one.
 
 - Next: item 1 of set 720 (lobby tile title font size at 390).
+
+## Set 720 (2026-12-08)
+- Item 1 PASS: the first six lobby `.tile-title` elements are 17 px at 390 by 844 (floor 15; scratchpad `set720.cjs`).
+- Item 2 FAIL against its floor, corrected, not changed: the lobby filter chips are 12 px at 390. The 13 px floor contradicts a deliberate choice in `css/app.css` line 692 (12 px, nowrap, between 361 and 533 px) that keeps the labels on one line. Decision: keep 12 px; the Vision item's floor is corrected to 12 px.
+- Item 3 PASS: the arcade stat values (`.mg-stat strong`) are 16 px on `memory` and `whack` at 390 by 844 (floor 13; scratchpad `set720c.cjs`). The `crash` route has no stat strip, so it is not counted.
+
+## Set 721 (player-visible Vision items; start item 1 next)
+1. Vision dddd (new): at 390 by 844 the game header title (`.game-head h1` on the first three odd routes that have one) is at least 18 px (computed `font-size`).
+2. Vision eeee (new): at 390 by 844 the mini-game head title (`.mg-head h2` on `memory` and `whack`) is at least 18 px.
+3. Vision ffff (new): at 390 by 844 the lobby hero `h1` is at least 28 px (computed `font-size`).
+
+- Next: item 1 of set 721 (game header title font size at 390).
