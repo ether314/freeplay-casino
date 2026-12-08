@@ -44331,3 +44331,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   680. Vision: on a phone held sideways (844 by 390), the top bar stays a single row (no second row of pills or controls). Check: the `.topbar` height at 844 by 390 is at most 103 px (the set 527 landscape figure).
   681. Vision: on a tablet (768 by 1024), the top bar keeps every control inside the viewport width. Check: no `.topbar` control's right edge is past 768.
 - Start: queue item 679 (jump scroll settles).
+
+## Set 975 (items 679 to 681 measured; queue refilled)
+
+- Item 679 (the jump scroll settles within 1 s): `scrollY` is 1104 at 1 s and at 2 s. Passes.
+- Item 680 (the top bar stays one row on a sideways phone, 844 by 390): 49 px tall, well under the 103 px bound. Passes.
+- Item 681 (the top bar fits the tablet width, 768 by 1024): no control past the edge; the rightmost ends at 745 of 768 px. Passes.
+- Queue (open; three items):
+  682. Vision: the lobby's tile hover does not run on touch devices (the `@media (hover: hover)` guard), so a tap does not leave a lifted tile behind at 390. Check: with touch emulation, a tap on a tile leaves its `transform` as `none` after the tap ends.
+  683. Vision: the lobby's `Escape` on a dialog closes it and returns focus to the control that opened it at 390 (item 485 family, at phone width). Check: focus returns to "Your numbers" after Escape at 390.
+  684. Vision: the lobby's focus ring on the tiles is visible at 390 when focused with the keyboard (the ring is the same weight as the chip ring). Check: a keyboard-focused tile has a computed outline of at least 2 px at 390.
+- Start: queue item 682 (touch tap leaves no lift).
