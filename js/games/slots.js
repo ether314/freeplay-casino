@@ -115,6 +115,28 @@ const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-ha
 // the crown's halo has no 64 rung (queue 397 item 2, art lane, cross-lane change for the games lane): at 390 by 844, 1x its 64 copy reads 38.1 dB at 63 px, under the bar,
 // and its 128 copy reads 51.0. At 2x (114 px) the 128 copy reads 43.9, the range the four gem halos above already accept, and it replaces the 80 KB 288 there.
 const NO_64 = new Set(['crown-halo']);
+// queue 573 item 83 (art lane, cross-lane change for the games lane, 2026-12-08): the five phone clauses below (and `bands`' 57 px for the rest of a window up to 600 px wide) were the reel's request on a phone, and are moved here
+// from the symbol builder unchanged. The reel now asks for its layout box (PHONE_BOX, 320 to 600 px wide), so on a phone these serve two other things: a window under 320 px wide, and the Gem Rush win pictures (a winning cell keeps the
+// reel's `sizes` and draws the halo's own srcset, 64, 128 for five halos, 288 and 384: they keep the request they had, since the halo reading on a phone is not modelled and the box margin would send some to a larger file).
+// round 205, item ZU: the 568 by 320 window draws the reel's symbols at 90 CSS px, not 57, so its 2x copy was the 144 px file at 0.8 times
+// (30.7 dB). The SHORT band sends it to the 192 px copy (1.07 times at 2x). The sharp symbols also get a 128 px lossless copy on the 1x
+// desktops and the 1x tablet (the 117 and 125 px bands, 1.02 to 1.42 times). The phone bands keep the 144 px copy: a 1x phone is 130 px so
+// the 128 px copy is not picked, and a 2x phone is 72 px, which is 144 device px.
+const SHORT = '(min-width: 500px) and (max-width: 600px) and (max-height: 500px) 90px';
+// ninety-second queue, item 2 (art lane, 2026-12-03): the 1x phones draw the reel at 44 (320 wide), 51 (360) and 57 (390) device px, not 130,
+// so the 130 px band sent them to the 144 px copy (2.5 to 3.3 times). 57 px sends them to the 64 px copy (1.1 to 1.45 times).
+const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 57px';
+const PHONE_2X = '(max-resolution: 2.49dppx) and (max-width: 600px) 72px';
+// twenty-fifth queue, item 2 (art lane, 2026-12-03): a 2x phone from 361 to 430 wide draws the reel at about 57 to 63 CSS px (56.9 at 390). The
+// 72 px band above sent it to the 144 copies, and at 114 device px the sharp symbols' 144 copies measure 34.3 dB (ruby) and 35.4 dB (amethyst).
+// Their 128 copies measure 42.8 to 44.3 dB at 114 px (ruby 44.3, amethyst 42.9, topaz 43.3, emerald 42.8), so this band sends them to 128.
+// The other symbols have no 128 copy and keep the 144 (diamond 43.3, bars 39.1, seven-gem 42.0, star 41.5 at 114 px).
+const MID_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 361px) and (max-width: 430px) 57px';
+// round 241, item XG (art lane): a 320 CSS px phone at 2x draws the symbols at 43.75 px (87.5 device px), so the 144 px copy was 1.65 times
+// that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
+// 2x phone band, so the narrow 2x phones take the 96 px copy and wider 2x phones keep the 144 px copy.
+const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 52px';
+const WIN_PHONE_SIZES = [SHORT, PHONE_1X, NARROW_2X, MID_2X, PHONE_2X, '(max-width: 600px) 57px'].join(', ');
 // the `sizes` a win picture takes when its cell has none (the sins' SVG cells): a 57 px phone reel and the 146 px desktop reel
 const WIN_SIZES = '(max-width: 600px) 57px, 146px';
 
@@ -193,24 +215,6 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // (the bar is 39 dB): they take the 192 px copy there, as the lobby's symbols do (art lane, round 191, item EL; tools/assets/sym-1x-psnr.py).
   // The 1x rule is first, so it wins on a 1x screen wider than a phone; the other screens keep the sizes below.
   const bands = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 102.5px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
-  // round 205, item ZU: the 568 by 320 window draws the reel's symbols at 90 CSS px, not 57, so its 2x copy was the 144 px file at 0.8 times
-  // (30.7 dB). The SHORT band sends it to the 192 px copy (1.07 times at 2x). The sharp symbols also get a 128 px lossless copy on the 1x
-  // desktops and the 1x tablet (the 117 and 125 px bands, 1.02 to 1.42 times). The phone bands keep the 144 px copy: a 1x phone is 130 px so
-  // the 128 px copy is not picked, and a 2x phone is 72 px, which is 144 device px.
-  const SHORT = '(min-width: 500px) and (max-width: 600px) and (max-height: 500px) 90px';
-  // ninety-second queue, item 2 (art lane, 2026-12-03): the 1x phones draw the reel at 44 (320 wide), 51 (360) and 57 (390) device px, not 130,
-  // so the 130 px band sent them to the 144 px copy (2.5 to 3.3 times). 57 px sends them to the 64 px copy (1.1 to 1.45 times).
-  const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 57px';
-  const PHONE_2X = '(max-resolution: 2.49dppx) and (max-width: 600px) 72px';
-  // twenty-fifth queue, item 2 (art lane, 2026-12-03): a 2x phone from 361 to 430 wide draws the reel at about 57 to 63 CSS px (56.9 at 390). The
-  // 72 px band above sent it to the 144 copies, and at 114 device px the sharp symbols' 144 copies measure 34.3 dB (ruby) and 35.4 dB (amethyst).
-  // Their 128 copies measure 42.8 to 44.3 dB at 114 px (ruby 44.3, amethyst 42.9, topaz 43.3, emerald 42.8), so this band sends them to 128.
-  // The other symbols have no 128 copy and keep the 144 (diamond 43.3, bars 39.1, seven-gem 42.0, star 41.5 at 114 px).
-  const MID_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 361px) and (max-width: 430px) 57px';
-  // round 241, item XG (art lane): a 320 CSS px phone at 2x draws the symbols at 43.75 px (87.5 device px), so the 144 px copy was 1.65 times
-  // that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
-  // 2x phone band, so the narrow 2x phones take the 96 px copy and wider 2x phones keep the 144 px copy.
-  const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 52px';
   // queue 573 item 61e (art lane, cross-lane change for the games lane, 2026-12-06): the clauses written one window class at a time for a window 601 to 900 px wide and 500 px high or less
   // (SIDEWAYS_1X_601, SIDEWAYS_1X_701, SIDEWAYS_2X_701, SIDEWAYS_125_601, SIDEWAYS_125_731, SIDEWAYS_119_601, SHARP_119_601, DIAMOND_119_601, SIDEWAYS_25_601, SIDEWAYS_125_SHARP_601,
   // SHARP_1375_680, SHARP_14_670, DIAMOND_601_129, DIAMOND_13_601_620, DIAMOND_601_1375; queue 420 items 6 to 35 and queue 430) are gone: the reel box is `0.17599 * width - 9.992` at every height from 320 up
@@ -242,9 +246,16 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // 0.02 px (tools/playtest/tablet-reel.cjs reads it).
   const TABLET_K = file === 'crown' || file === 'diamond' ? 1.14 : file === 'star' || file === 'seven-gem' ? 1.0 : 1.07;
   const TABLET_BOX = `(min-width: 601px) and (max-width: 900px) min(calc(${(17.599 * TABLET_K).toFixed(3)}vw - ${(9.992 * TABLET_K).toFixed(3)}px), ${(146.39 * TABLET_K).toFixed(2)}px)`;
+  // queue 573 item 83 (art lane, cross-lane change for the games lane, 2026-12-08): the same for a phone window, 320 to 600 px wide, at any density from 1x to 4x. The phone clauses (now WIN_PHONE_SIZES, above) asked 57, 52 or 72 px, fixed per width class and
+  // density class, but the reel box is `min(0.188 * width - 16.3975, 0.17599 * width - 9.992)` (43.8 CSS px at 320, 56.9 at 390, 61.0 at 412, 64.4 at 430, 95.6 at 600; 141 widths read to 0.05 px; tools/playtest/tablet-reel.cjs with PHONE=1 reads it), so a 2.625x
+  // phone at 412 wide drew the crown's 154 copy at 160 px (37.2 dB) and a 3x phone at 430 drew the diamond's 192 copy at 193 px (36.6 dB): of 3,855 reel pairs (26 widths, nine densities, two routes) 1,640 read under 41 dB, lowest 26.4. The request is the box times a margin
+  // (PHONE_K), the smallest on a grid of 0.01 that leaves no width from 320 to 600 and no density from 1.0x to 4.0x under 41 dB (tools/assets/tablet-reel-bands.py --phone, 761,229 pairs): 1.10 for the gems and bars (1.09 leaves 35 pairs), 1.18 for the crown and the diamond (1.15 leaves 89,
+  // 1.17 leaves 13), 1.05 for the star and the seven gem (1.04 leaves 10, the star alone passes at 1.03). Under 320 px it keeps the old requests (the clauses after it); a width between 600 and 601 px (a zoomed window) takes the 125 px request as before.
+  const PHONE_K = file === 'crown' || file === 'diamond' ? 1.18 : file === 'star' || file === 'seven-gem' ? 1.05 : 1.1;
+  const PHONE_BOX = `(min-width: 320px) and (max-width: 600px) min(calc(${(18.8 * PHONE_K).toFixed(3)}vw - ${(16.3975 * PHONE_K).toFixed(3)}px), calc(${(17.599 * PHONE_K).toFixed(3)}vw - ${(9.992 * PHONE_K).toFixed(3)}px))`;
   const baseSizes = SHARP_AT_1X.has(file)
-    ? `${TABLET_BOX}, (min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
-    : `${TABLET_BOX}, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
+    ? `${TABLET_BOX}, ${PHONE_BOX}, (min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
+    : `${TABLET_BOX}, ${PHONE_BOX}, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
   // the desktop reel's density bands (REEL_BANDS) come first. The bars share the gems' table (queue 573 item 48, art lane, cross-lane change for the games lane,
   // 2026-12-06): without it they read 40.0 to 40.9 dB at 255 of 10,001 densities from 1.0x to 2.0x on windows up to 740 px high and 192 on 801 to 900 px high.
   const reelBands = file === 'diamond' ? REEL_SIZES.diamond : file === 'crown' ? REEL_SIZES.crown : file === 'star' ? REEL_SIZES.star : file === 'seven-gem' ? REEL_SIZES.sevengem : SHARP_AT_1X.has(file) ? REEL_SIZES.gems : '';
@@ -451,7 +462,8 @@ export function mount(root, ctx) {
               cell.srcset = ladder.filter(Boolean).join(', ');
               // queue 573 item 64 (art lane): the win picture's own density bands (WIN_BANDS) come ahead of the reel symbol's `sizes`, kept in `data-reel-sizes` so a cell that
               // two wins pay through is not prefixed twice (the next spin builds new cells)
-              const winBands = gemRush ? WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]] : '';
+              // queue 573 item 83 (art lane): on a phone the win picture keeps the request the reel made before PHONE_BOX (WIN_PHONE_SIZES), ahead of the desktop bands and the reel's own `sizes`
+              const winBands = gemRush ? [WIN_PHONE_SIZES, WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
               if (winBands) {
                 cell.dataset.reelSizes ??= cell.getAttribute('sizes') ?? '';
                 cell.setAttribute('sizes', cell.dataset.reelSizes ? `${winBands}, ${cell.dataset.reelSizes}` : winBands);
