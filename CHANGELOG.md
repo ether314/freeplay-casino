@@ -1,3 +1,7 @@
+## Games lane: Domino Chain, a domino-matching game (NEW)
+
+- Three dominoes from a double-six set. Tiles that share a number connect: all three in a loop (a ring) pays 33.66×, all three in a line (a chain) 2×, two that connect (a link) 0.25×. The joined ends glow. Return 96.0043%, exact over all 3,276 hands (`node tools/simulate-dominochain.mjs`). **Domino Chain Boost** (player-favored) pays 39.27× for a ring and returns 101.9979%.
+
 ## UI lane: a pressed lobby tile's frame darkens for visitors who turn off motion
 
 Under reduced motion the frame of a game tile now darkens while it is pressed, so the press changes colour as well as edge. Motion is unchanged.
