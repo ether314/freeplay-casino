@@ -41032,3 +41032,16 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 390 by 844 with a 100 percent root, the first tile's ENTER pill height is measured (check: the height is recorded; no bar is set in advance).
   3. At 1280 by 800 with a 100 percent root, the slots Paytable dialog's width is measured (check: the width is recorded and the dialog is not wider than the viewport).
 - Next: item 1 of set 696 (filter pills against the tap bar at 390).
+
+
+## Decision (2026-12-08): set numbers shared with another ui session
+- Another session running the ui lane took set 607 at the same time as this one. Options considered: (a) split by set-number block, (b) split by route list, (c) continue from the highest number on `main` and keep each block's number unique. Chose (c): it needs no agreement, and every block already names its set. Rejected (a), because it needs both sessions to agree a range up front, and (b), because the audits cover the same routes. From now on each set takes the number after the highest one on `origin/main` at the time it is written.
+
+## Six-hundred-and-ninety-sixth set (2026-12-08): closes set 696; queues set 697 (the ENTER pill height at 390, the Paytable dialog width at 1280, the lobby search field's clear button tap size at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 696 results (no css or js change this set): item 1 PASS: the five lobby filter pills are 44 px tall at 390 by 844 with a 100 percent root, and `tools/ui/tap-size.cjs` reports 0 targets under 44 px across 23 pointer targets. Probe: the scratchpad file set696.cjs.
+- Queue for set 697, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the first tile's ENTER pill height is measured (check: the height is recorded and compared with the tap bar, 44 px).
+  2. At 1280 by 800 with a 100 percent root, the slots Paytable dialog's width is measured (check: the width is recorded and the dialog is no wider than the viewport).
+  3. At 390 by 844 with a 100 percent root, the search field's clear button is measured when text is typed (check: its height and width are recorded and compared with 44 px).
+- Next: item 1 of set 697 (ENTER pill height at 390).
