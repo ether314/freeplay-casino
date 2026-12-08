@@ -43572,3 +43572,80 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   462. Vision: the lobby's `tools/ui/focus-return.cjs` at 320 exits 0 (the phone width). Check: exit 0.
   463. Vision: the lobby's `tools/ui/landscape-check.cjs --ids lobby` exits 0 after the last ships (the 844 by 390 and 667 by 375 landscape bands). Check: exit 0.
 - Start: queue item 459 (return text on the lobby).
+
+## Set 908 (queue items 459 to 463)
+
+- Item 459 (`return-text.cjs --lobby`): exit 0 (283 tiles, 257 stating a return, 244 compared with the header, 4 with the note). Passes.
+- Item 460 (`small-text.cjs --below 11 --width 320 --ids lobby`): 0 elements. Passes.
+- Item 461 (`dialog-widows.cjs`): 303 dialogs, 630 paragraphs, 0 one-word last lines. Passes.
+- Item 462 (`focus-return.cjs --width 320 --height 568`): 303 dialogs closed by Escape, focus returned in all. Passes.
+- Item 463 (`landscape-check.cjs --ids lobby`): sideways 0, main action below the viewport 0, Close out of reach 0. Exit 0. Passes.
+- Usage figures: not visible to this lane (see the top of this file); the lane continues under the rule.
+- Queue (five new; item 464 is the first):
+  464. Vision: the lobby's `tools/ui/picture-gap.cjs --min 10` exits 0 after the last ships (the gap above and below each game picture at 390). Check: exit 0.
+  465. Vision: the lobby's `tools/ui/text-widows.cjs --widths 390,1280 --ids lobby` exits 0 after the last ships. Check: exit 0.
+  466. Vision: the lobby's `tools/ui/fold-check.cjs` exits 0 or prints only recorded limits after the last ships. Check: output compared with the recorded limits (the Slots SPIN height limit, set 813 family).
+  467. Vision: the lobby's `tools/ui/arcade-hud.cjs` (the arcade stat boxes, lobby-linked routes) exits 0. Check: exit 0.
+  468. Vision: the lobby's `tools/ui/audit.cjs --ids lobby --widths 320,1920` exits 0 after the last ships. Check: exit 0.
+- Start: queue item 464 (picture gap at 390).
+
+## Set 909 (queue items 464 to 468)
+
+- Item 464 (`picture-gap.cjs --min 10`): 101 pictures, 0 closer than 10 px. Passes.
+- Item 465 (`text-widows.cjs --widths 390,1280 --ids lobby`): 2,304 blocks, 0 one-word last lines. Passes.
+- Item 466 (`fold-check.cjs`): 286 routes, 0 folds, 0 gaps outside the band. Passes.
+- Item 467 (`arcade-hud.cjs`): no overflow or null text on the nine arcade routes at 390. Passes.
+- Item 468 (`audit.cjs --ids lobby --widths 320,1920`): clean, exit 0. Passes.
+- Queue (five; item 469 is the first). Mostly checks so far; 469 and 470 change css/app.css:
+  469. Change: the lobby hero's `.hero-3d` at 561 to 899 px sits inside the card (set 881 measured 13 px over the right edge at 900). Set the phone-and-tablet offset so the overhang is at most 2% at 900. Check: overhang at 900 at most 2%, screenshot read at 900 shows the coin clear of the dotted frame, audit lobby 900 exit 0.
+  470. Change: the tile press (`.tile:active`) has a 2px inset ring under reduced motion as well as the shadow change, so the press reads at a glance. Check: box-shadow changes under reduce (already true) and the ring is visible in a 390 screenshot.
+  471. Vision: the lobby's `tools/ui/landscape-check.cjs --viewports 320x568` exits 0 after the last ships. Check: exit 0 or recorded limits.
+  472. Vision: the lobby's `tools/ui/focus-return.cjs --width 390 --height 844` exits 0. Check: exit 0.
+  473. Vision: the lobby's contrast audit at 1920 after the last ships (`audit.cjs contrast --ids lobby` covers 390 and 1280 only; record the 1920 reading by hand for the hero text). Check: hero text colour against the card at 1920 recorded.
+- Start: queue item 469 (hero overhang at 900).
+
+## Set 910 (queue item 469: hero coin overhang, a change)
+
+- Item 469 (hero coin overhang at 900 at most 2%): changed `.hero-3d` default `right: -3%` to `-1%` in css/scene.css (UI-S909-1). Measured overhang: 900 px 0.6%, 1024 px 0.7%, 1280 px 0.7%, 390 px 1.4% (phones keep their own -2% rule, unchanged). Screenshot at 900 read: the coin sits inside the dotted frame. Lobby audit at 900 and 1280: exit 0. Passes. Decision: default -1% rather than a width band, because the overhang was the same at every desktop width (about 2.7% at 1024 and 1280 too), so one offset is the smallest change. Rejected: a width-specific rule, which would need a new band with no gain.
+- Changelog entry added.
+- Queue (items 470 to 473 stand; 470 is next).
+
+## Set 911 (queue item 470: tile press cue under reduced motion, a change)
+
+- Item 470 (press cue under reduced motion): added `.tile:active { outline: 2px solid rgba(227,180,94,0.85); outline-offset: 3px }` inside the reduced-motion block (css/app.css, UI-S910-1). Measured under reduce at 390: outline `none` before, `solid 2px` during the press; shadow change kept. Lobby audit at 390: exit 0. Passes.
+- Honest note: the gold outline sits next to the tile's own gold frame and blends with it in a 390 screenshot; the cue is real (computed) but weak. Kept rather than reverted, because the press is otherwise shadow-only under reduce. A stronger cue (a darker inner ring) is a candidate for a later Vision item.
+- Changelog entry added.
+- Queue (items 471 to 473 stand; 471 is next).
+
+## Set 912 (queue items 471 to 473)
+
+- Item 471 (`landscape-check.cjs --viewports 320x568 --ids lobby`): sideways 0, main action below 0, Close out of reach 0. Exit 0. Passes.
+- Item 472 (`focus-return.cjs --width 390 --height 844`): 303 dialogs, focus returned in all. Exit 0. Passes.
+- Item 473 (hero text contrast at 1920, by hand): #f1e7d6 on the card (dark with a red radial at 50%), about 12:1. Passes.
+- Queue (five; item 474 is the first; 474 and 475 change css/app.css):
+  474. Change: the lobby top bar's balance pill and session pill share the same top (the 5 px centring difference from set 904). Align them with a single `align-self: center` rule on the topbar pills at 600 to 1100 px. Check: tops equal within 1 px at 600 and 800; audit lobby 600 and 800 exit 0.
+  475. Change: a stronger tile press cue under reduced motion: an inner 2 px darker ring (inset box-shadow) in addition to the set 911 outline, so the press reads on the gold frame. Check: computed box-shadow during press under reduce includes the inset ring, and a 390 screenshot read shows the ring.
+  476. Vision: the lobby's hero title at 1920 keeps two lines (the h1 is not one line at 1920). Check: `Range` line count on the h1 at 1920 at most 2.
+  477. Vision: the lobby's tile press at 320 (mouse) changes the transform (the phone press). Check: transform changes during `mouse.down` at 320.
+  478. Vision: the lobby's keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
+- Start: queue item 474 (top bar pill alignment).
+
+## Set 913 (queue items 474 to 478)
+
+- Item 474 (balance and session pill tops equal at 600 and 800): withdrawn. The pills are centred on one axis: the balance pill is 40 px tall (top 10, centre 30) and the session pill 30 px (top 15, centre 30). The flex container already centres them (`.pills { align-items: center }`, css/app.css line 124). No change.
+- Item 475 (inner ring under reduced motion, a change): added `inset 0 0 0 2px rgba(8,6,10,0.6)` to the set 911 reduced-motion press rule. Computed: the inset shadow is present during the press. A 390 crop shows it only faintly beside the gold frame, so this cue is weak, like the set 911 outline. Kept; a stronger cue (a press that changes the frame's gradient) is a candidate for a later Vision item.
+- Item 476 (hero title at most two lines at 1920): 2 lines. Passes.
+- Item 477 (phone press at 320 changes the transform): `none` to `matrix(0.985,…,-1)`. Passes.
+- Item 478 (`audit.cjs keyboard --ids lobby --widths 1920`): clean, exit 0. Passes.
+- Changelog entry added for the inner edge. Lobby audit at 390: exit 0.
+- Queue (open; next item is a new Vision item, to be written below).
+
+## Set 914 (queue refilled after set 913; five items)
+
+- Queue:
+  479. Change: under reduced motion the pressed tile's gold frame darkens (the `.tile` gradient swaps to a darker gold on `:active`), so the press changes the colour of the frame itself, not only a thin edge. Files: css/app.css, reduced-motion block. Check: `background-image` differs between before and during the press under reduce at 390; a 390 crop read shows the darker frame.
+  480. Vision: the search field's focus ring at 320 is at least 3 px wide, or 2 px plus a 2 px halo (computed outline and box-shadow). Check: computed values at 320.
+  481. Vision: the "Your numbers" dialog's close button has a visible focus ring at 390 (set 850 focus-return family). Check: computed outline on the close button with focus-visible.
+  482. Vision: the lobby's tile press at 1024 (mouse) under normal motion keeps the transform change (set 880 family re-check after the latest ships). Check: transform changes during `mouse.down`.
+  483. Vision: the lobby's top bar at 1366 keeps all controls on one row (61 px). Check: bar height 61 at 1366 after the latest ships.
+- Start: queue item 479 (darker frame on press under reduced motion).
