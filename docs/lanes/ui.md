@@ -40871,3 +40871,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision eeeeeeeeee (new): at 1280 by 800 with a 100 percent root, the lobby has 280 `a.tile` elements in 94 rows (check: the count is 280, and the rows count is 94).
   3. Vision ffffffffff (new): at 1280 by 800 with a 100 percent root, the second search result after "keno" is "Keno Boost" (check: the second `.tile-title` text is "Keno Boost").
 - Next: item 1 of set 680 (Paytable focus at 390 with a 120 percent root).
+
+
+## Six-hundred-and-eightieth set (2026-12-08): closes set 680; queues set 681 (the jump chips' tap height at 320, the filter pills' tap height at 320, the Paytable's close tap size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 680 results (no css or js change this set): item 1 PASS: at 390 by 844 with a 120 percent root on slots, focus moves inside the Paytable dialog (`btn btn-primary`) (Vision dddddddddd). Item 2 PASS: 280 `a.tile` in 94 rows at 1280 by 800 (Vision eeeeeeeeee). Item 3 PASS: the second result after "keno" is "Keno Boost" (Vision ffffffffff). Probe: the scratchpad file set680.cjs.
+- Queue for set 681, three items, each measured with the result recorded (start item 1 next). These check tap sizes, which the tap-size tool does not cover for these controls:
+  1. Vision gggggggggg (new): at 320 by 568 with a 120 percent root, with four recent ids seeded, every `.jump-chip` is at least 44 px tall (check: the smallest height is 44 or more).
+  2. Vision hhhhhhhhhh (new): at 320 by 568 with a 120 percent root, every `.filter` pill is at least 44 px tall (check: the smallest height is 44 or more).
+  3. Vision iiiiiiiiii (new): at 320 by 568 with a 120 percent root, the Paytable's Close control is at least 44 px tall on slots (check: its height is 44 or more).
+- Next: item 1 of set 681 (jump chip heights at 320).
