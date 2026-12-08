@@ -1168,3 +1168,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 801.
+
+## Set 801 (2026-12-08)
+- Item 1 PASS: at 390 px the `.pg-open` button's bottom (1129 px) is inside its progress section `.pg-card` (bottom 1232 px).
+- Item 2 PASS: at 390 px the `.pg-pick` link is 44 px tall (limit 44, met exactly).
+
+## Queue for set 802 (start item 1 next)
+1. Vision: the `.pg-card` section at 390 px does not overflow horizontally (its scroll width at most its client width). Record both.
+2. Vision: the `.pg-card` section at 1280 px sits within the page's 1280 px width with a gutter of at least 16 px each side. Record both gutters.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 802.
