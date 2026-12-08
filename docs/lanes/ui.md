@@ -44287,3 +44287,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   668. Vision: the balance pill is visible at 320 without covering the sound toggle or the menu button (no overlap of boxes). Check: the balance pill's box does not intersect `.sound-btn` or the menu button at 320.
   669. Vision: the top bar keeps every visible control inside the viewport width at 320 (no control runs past the right edge). Check: every visible `.topbar` control's right edge is at most the viewport width at 320.
 - Start: queue item 667 (balance text size at 390).
+
+## Set 971 (items 667 to 669 measured; queue refilled)
+
+- Item 667 (the balance text is at least 12 px at 390): "Balance ₿100.00", 16 px. Passes.
+- Item 668 (the balance pill does not overlap the sound toggle or the menu at 320): no overlaps. Passes.
+- Item 669 (no top-bar control runs past the right edge at 320): 0 controls past the viewport width of 320. Passes.
+- Queue (open; three items):
+  670. Vision: the top bar's controls keep a 16 px gutter from the viewport edge at 390 (the first and last visible control sit at least 8 px in). Check: the leftmost and rightmost visible top-bar controls are at least 8 px from the viewport edges at 390.
+  671. Vision: the top bar's sticky state keeps its background opaque at 390 while scrolling (text behind the bar is not visible through it). Check: the `.topbar` computed background-color alpha is 1 (or a solid gradient) at 390.
+  672. Vision: the top bar has a visible bottom edge or shadow when scrolled at 390 (a separation from content below). Check: the `.topbar` `box-shadow` or border-bottom is not `none` at 390.
+- Start: queue item 670 (top bar gutter at 390).
