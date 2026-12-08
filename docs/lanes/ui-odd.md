@@ -370,3 +370,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision ggggg (new): the mini-game stat labels (`.mg-stat span`, first match on `memory`) are at least 11 px at 390 by 844.
 
 - Next: item 1 of set 730 (lobby blurb size at 320).
+
+## Set 730 (2026-12-08)
+- Item 1 PASS: the first three lobby blurbs are 14 px at 320 by 568 (floor 13; scratchpad `set730.cjs`).
+- Item 2 PASS: the `vaultrush` game hint is 13 px at 320 by 568 (floor 13).
+- Item 3 PASS: the `.mg-stat span` labels on `memory` are 13 px at 390 by 844 (floor 11).
+
+## Set 731 (start item 1 next)
+1. Vision hhhhh (new): the `.mg-stat strong` values on `memory` are at least 14 px at 390 by 844 (computed `font-size` of the first three).
+2. Vision iiiii (new): the lobby `.tile-title` elements on the first row keep at least 15 px at 390 by 844 (computed `font-size` of the first three).
+3. Vision jjjjj (new): the Paytable dialog's `.modal h2` is at least 18 px at 320 by 568 on `slots` (after clicking Paytable).
+
+- Next: item 1 of set 731 (mini-game stat values on memory).
