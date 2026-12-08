@@ -248,6 +248,14 @@ server.listen(0, '127.0.0.1', async () => {
     check(await poor2.locator('.pr-pack.torn').count() === 0 && await poor2.locator('.pr-card').count() === 0 && (await balance(poor2)) === 300, 'a Prism pack (₿25) with ₿3 in the wallet is refused and nothing is taken');
     await pc.close();
 
+    const dc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await dc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 28 }, (_, i) => [i, 1])))));
+    const dp = await dc.newPage();
+    await dp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await dp.waitForSelector('.pr-pack');
+    await dp.getByRole('button', { name: 'Binder' }).click();
+    check(await dp.locator('.pr-filter.done').count() === 1 && await dp.getByRole('button', { name: 'Common, complete' }).count() === 1, 'a complete rarity gets a tick on its Binder filter (only Common was seeded)');
+    await dc.close();
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
     console.log('screenshots: ' + outDir);
     ok = true;
