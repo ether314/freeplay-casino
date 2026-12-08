@@ -3378,4 +3378,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
 3. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,dice` after the next merge. Check: only the accepted limits.
 
-- Next: item 1 of set 997.
+## Set 997 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 320`: 3800 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `focus-return.cjs` exit 0; `title-check.cjs` exit 0.
+- Item 3 PASS: `landscape-check.cjs --viewports 667x375 --ids lobby,dice` exit 0.
+
+## Queue for set 998 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/name-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
+
+- Next: item 1 of set 998.

@@ -12610,3 +12610,13 @@ Start: queue 695 item 1.
 3. Vision: update `tools/assets/tile-gem-rush-240.py` to write `tile-gem-rush-231.webp` at 231 px (the lane's generator follows the copy), so a re-run does not bring back the removed file. Check: the generator's OUT line names the 231 file and the gate exits 0.
 
 Start: queue 696 item 3 (smallest).
+
+3 RESULT (2026-12-08, DONE, notes and generator; queue 696 item 3): `tools/assets/tile-gem-rush-240.py` is renamed `tile-gem-rush-231.py` and now writes `tile-gem-rush-231.webp` at 231 px, checked at the 1.5x box (231) against the 42 floor. Not run: its RGBa resample writes different bytes from the 231 copy adopted in queue 695 (a plain LANCZOS lossless cut), so a re-run must be measured with machine-draws before it replaces the file.
+
+## Queue 697 (2026-12-08; written when queue 696 item 3 closed)
+
+1. Vision: the crown's 1.4x view (box 162, 41.5 NEAR) gets a density band (queue 696 item 1, carried): the 1.38 to 1.45x band with a 162 file, through `tools/assets/lobby-centre-bands.py`, and the 1.3x view kept on the 174 file. Check: the 1.3x and 1.4x verdicts in these notes.
+2. Vision: `diamond-288.webp` on the lobby's densities 2.155 and 2.19 (queue 696 item 2, carried): the 267 and 272 files as bands through the same generator, each with its own verdict. Check: the verdicts per view.
+3. Vision: the table's STALE rows (queue 683 note 3): a row whose flag reads STALE should show its current reading first, so a reader does not take the old number. Check: the amethyst or topaz row reads its current dB first in the regenerated table, or the rule written in these notes.
+
+Start: queue 697 item 1.

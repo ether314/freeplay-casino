@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Gem Rush lobby tile's 1.5x copy, assets/machine/tile-gem-rush-240.webp (art lane, queue 427 item 2).
+"""The Gem Rush lobby tile's 1.5x copy, assets/machine/tile-gem-rush-231.webp (art lane, queue 427 item 2; renamed to 231 in queue 696 item 3). Re-running it writes a new encode: measure the result with machine-draws before adopting it.
 
 The tile is an `<img>` with density descriptors (js/lobby.js, `gemRushTile`): 1x takes tile-gem-rush-192, 1.25 device pixels takes
 tile-gem-rush-224, 1.5 takes the copy this script writes, and 2x the 384. The 1.5 candidate was the 288 copy. On a phone held sideways at
@@ -26,11 +26,11 @@ from PIL import Image
 
 MACHINE = os.path.join("assets", "machine")
 MASTER = os.path.join(MACHINE, "tile-gem-rush.png")
-OUT = os.path.join(MACHINE, "tile-gem-rush-240.webp")
-SIZE = (240, 240)
-BOXES = (185, 207, 231)  # sideways at 1.34 (185 device px), sideways at 1.5 (207), and upright at 1.5 (231)
+OUT = os.path.join(MACHINE, "tile-gem-rush-231.webp")  # queue 696 item 3: the 1.5x copy is 231 px (queue 695); the 240 file was removed
+SIZE = (231, 231)
+BOXES = (231,)  # the 1.5x lobby box (154 CSS px times 1.5); the 1.4x and 1.45x copies are tile-gem-rush-216 and tile-gem-rush-224-145 (queue 695)
 GROUND = (30, 20, 40, 255)
-BAR = 41.0
+BAR = 42.0  # the adoption floor (queue 683 rule)
 MAX_RATIO = 1.5
 
 
