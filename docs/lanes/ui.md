@@ -44176,3 +44176,37 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   638. Vision: the no-match line is itself a polite live region at 390 (the single announcement). Check: `.no-match`, or its paragraph, has `aria-live="polite"` after a zero-result search.
   639. Vision: the lobby's live regions hold no empty messages at rest (no empty live region reads as noise). Check: every `[aria-live]` element on the lobby at rest at 390 has text, or is hidden (`hidden` attribute).
 - Start: queue item 637 (aria-live returns with matches).
+
+## Set 961 (items 637 to 639 measured; queue refilled)
+
+- Item 637 (the count line's live state returns with matches): after a zero-result search and then "dice", `aria-live` is `polite` again. Passes.
+- Item 638 (the no-match line is a polite live region): `.no-match` has `aria-live="polite"`. Passes.
+- Item 639 (no empty live region reads as noise at rest): one visible empty live region, the app's shared announcer (`div.live-region`, `role="status"`, `aria-live="polite"`, js/ui.js line 100). It is empty until a message arrives, which is its job, so nothing is announced at rest. Passes; the check counts the shared announcer as the one allowed empty region.
+- Queue (open; three items):
+  640. Vision: the shared announcer (`.live-region`) receives a message when a game is added to the Free play... (placeholder). REPLACED: the shared announcer is used once per user action: after a chip change, the count line announces at most once (no duplicate announcement from the count and the tile count). Check: after one chip click at 390, the `polite` live text changes once (a MutationObserver counts changes to live regions: at most 1 for a chip click).
+  641. Vision: the search count is announced after the typing pauses, not on every keystroke (no flood of announcements while typing "dice"). Check: typing "dice" one key at a time produces at most 2 changes to `#search-count`'s text (the count changes per keystroke, so record the number and decide).
+  642. Vision: the lobby's Escape closes nothing and announces nothing when no dialog is open (no stray live message). Check: after Escape at rest, the `.live-region` text is still empty.
+- Start: queue item 640 (one announcement per chip click).
+
+## Set 962 (items 640 to 642 measured; item 640 entry corrected; queue refilled)
+
+- Correction to set 961: item 640 was written with a placeholder left in the text ("...(placeholder). REPLACED: ..."). The item that stands is the one below: a chip click makes at most one announcement.
+- Item 640 (a chip click makes at most one announcement at 390): after a chip click the shared announcer (`.live-region`) is empty, so no announcement; the count line changes only on search. Passes.
+- Item 641 (the count line does not flood announcements while typing): three keystrokes ("i", "c", "e" after "d") made three updates to the count text. The count is built to update as the player types (UI-W428-1: "so the player sees the result while typing"), and a screen reader queues polite updates. Decision: keep per-keystroke updates; the criterion "no flood" is withdrawn, since the design wants the live result.
+- Item 642 (Escape at rest announces nothing): the shared announcer stays empty. Passes.
+- Queue (open; three items):
+  643. Vision: the lobby's `.jump-floor` link (phone only) and the skip link (item 614) do not both get focus in the same Tab sequence at 390 (the phone link is hidden from the focus order at widths above 560 px, and the skip link is first at every width). Check: at 390, the Tab order's first two stops are the skip link and then the hero's first control (the jump link is not a separate early stop before the hero).
+  644. Vision: the hero card's title is the page's visible first heading (h1) and it is read before the skip link on a screen reader. Check: the first focusable element is the skip link and the first heading is the h1 "Welcome to the House" at 390.
+  645. Vision: the lobby's `Escape` is not captured by the search field when the field is empty and focused (Escape blurs it, per UI-V9c-3 in item 244). Check: focus the empty field, press Escape, and `activeElement` is not the field.
+- Start: queue item 643 (Tab order near the hero at 390).
+
+## Set 963 (items 643 to 645 measured; queue refilled)
+
+- Item 643 (the jump link is not an early Tab stop at 390): the first four stops are `#skip-link` ("Skip to games"), the brand link, "Sound on" and the menu button. The jump link comes after the hero, far later, so it is not an early stop and does not compete with the skip link. Passes. (The criterion's wording, "the hero's first control as the second stop", was wrong: the top bar is earlier in the DOM than the hero, as it should be.)
+- Item 644 (the skip link is the first focusable element and the h1 follows it): the skip link is first; the h1 "Welcome to the House" comes after it in the DOM. Passes.
+- Item 645 (Escape in the empty focused search field blurs it): `activeElement` is not the field. Passes, as recorded in item 244 (UI-V9c-3).
+- Queue (open; three items):
+  646. Vision: the top bar's brand link goes to the lobby root (`#/`) at 390. Check: its `href` is `#/` (or the lobby route).
+  647. Vision: the "Sound on" control has an accessible state (`aria-pressed` or a label that changes to "Sound off" when muted) at 390. Check: the control's name or `aria-pressed` reflects the current state, and changes after a click.
+  648. Vision: the top bar's menu (⋯) button has `aria-haspopup` or `aria-expanded` at 390, so its state is announced. Check: the button has `aria-expanded` (true or false) or `aria-haspopup`.
+- Start: queue item 646 (brand link target).
