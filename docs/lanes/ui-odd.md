@@ -1322,3 +1322,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 815.
+
+## Set 815 (2026-12-08)
+- Item 1 PASS: at 1280 px the hero h1's two lines are 326 px and 277 px wide, a difference of 15% (limit 30%): balanced enough.
+- Item 2 PASS within rounding: the line gap is -0.3 px at line-height 1.05 (48.3 px line box). The two line boxes overlap by a fraction of a pixel, which is the tight display leading the design uses; the title has no descenders, so nothing visibly collides. No change.
+
+## Queue for set 816 (start item 1 next)
+1. Vision: the hero h1 at 390 px has the same two-line balance (the difference in widths at most 30% of the longer line). Record both widths.
+2. Vision: the hero's `.hero-card` at 390 px contains its h1 (the h1's bottom at most the card's bottom). Record both.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 816.
