@@ -1,6 +1,6 @@
 // Pack Rip return check. Two parts, both with the rules from js/games/packrip-math.js, the code the game runs:
 //   1. exact: expectation adds across the five slots, so each tier's return is an integer count of millionths of the stake
-//      (960000 = 96.0000%). No sampling is involved.
+//      (1020000 = 102.0000%). No sampling is involved.
 //   2. play: millions of packs from a seeded generator, the return measured against the exact figure. A tier passes when the
 //      measured return is within 4.5 standard errors of the exact one (a seeded run is repeatable, so this never flakes).
 // Usage: node tools/simulate-packrip.mjs [packsPerTier]      default 4,000,000 per tier; exits 1 on any failure.
@@ -51,5 +51,5 @@ for (const tier of TIERS) {
   console.log(`${tier.name} (stake ${tier.stake / 100}): exact ${(exact * 100).toFixed(4)}%  played ${(mean * 100).toFixed(4)}% ± ${(se * 100).toFixed(4)}  z ${z.toFixed(2)}  paid-in-cents ${(roundedMean * 100).toFixed(4)}%  ${ok ? 'ok' : 'FAIL'}`);
   console.log('  packs holding at least one: ' + RARITIES.map((r, i) => `${r.name} ${chanceAtLeastOne(tier, i) > 0.5 ? (chanceAtLeastOne(tier, i) * 100).toFixed(1) + '%' : '1 in ' + oneIn(chanceAtLeastOne(tier, i))} (played ${seen[i] / N > 0.5 ? ((seen[i] / N) * 100).toFixed(1) + '%' : '1 in ' + (seen[i] ? Math.round(N / seen[i]) : '∞')})`).join(', '));
 }
-console.log(fail ? `\n${fail} tier(s) FAILED` : '\nevery tier returns exactly 96.0000%');
+console.log(fail ? `\n${fail} tier(s) FAILED` : '\nevery tier returns exactly 102.0000%');
 process.exit(fail ? 1 : 0);
