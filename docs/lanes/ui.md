@@ -41306,3 +41306,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. At 320 by 568, the lobby top bar: the "Session" pill is absent. Check: its display rule is read; if it is hidden on purpose at 320 px, that is recorded; if it is missing by mistake, it is shown. Route: lobby.
   5. At 390 by 844, keno: the top bulbs overlap the first row of tiles. Check: the bulbs' bottoms are measured against the first tile row's tops; any overlap is removed or recorded as intended. Route: keno.
 - Next: item 1 of set 720 (keno bulbs clipped at 390).
+
+## Set 720 results (2026-12-08): four closed as decisions, one open
+- Item 1 DECIDED, no change: the keno bulbs at the board's edges are part of `assets/bg-keno.svg` (the art lane's backdrop, css/keno.css:6 and css/scene.css:208), drawn with `background-size: cover`, so the crop is the image's own. Rejected: stretching the image (it distorts the art).
+- Item 2 DECIDED, no change: on roulette at 390 px the Spin button is at 832 px and visible. The faint edge below it is the bottom of the betting table, which is scrollable content (the page is 1964 px tall). Rejected: hiding the table, which the bets need.
+- Item 3 OPEN, needs a layout decision: on dice at 390 px the ½, 2×, Clear and Roll buttons sit 4, 4 and 6 px apart, and the row is nearly full. css/dice.css:75 sets 4 px at this width, and the tool gaps and padding are the only room. Measured: 6 px gaps with the tighter padding wrap Roll onto its own line (top 829 against 779), so the change was reverted. A real fix needs a layout choice (for example, two rows with Roll full width), which the owner's decision would settle. Recorded; not changed.
+- Item 4 DECIDED, no change: the Session readout is hidden at widths up to 560 px by `#net { display: none }` (css/app.css:670), on purpose, to free room in the phone top bar.
+- Item 5 DECIDED, no change: the keno bulbs over the first row are the same backdrop as item 1 (the art lane's bg-keno.svg), so it is art, not a control overlap.
+- Next: no unblocked item in set 720. Set 721 needs new visible items; item 3 waits for the owner's layout choice (a person-only question, to be added to REVIEW.md).
