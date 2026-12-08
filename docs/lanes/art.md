@@ -11567,4 +11567,13 @@ Queue 607 (2026-12-08; open; written when queue 606 closed):
 2. Vision: `copies-list.py` marks a copy UNREFERENCED in its line when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it (queue 606 item 2). Check: the marker appears for a test copy that is removed from a temporary copy of the tree.
 3. Vision: `spin-gem-tablet-copies.py` gets a `--check` that lists the widths it would write, so the next re-run does not add orphans back (queue 606 item 3). Check: the output lists only 440.
 
-Start: queue 607 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no change): the band copies come from `tools/assets/plaque-band-sizes.py` (queue 428 item 13): one copy per band, cut from a 480 px reference at the band's mode (quality 95 or lossless), written only when it reads 41 dB or better at every box in its band. The `416` copy is lossless because that generator's own rule chose lossless for its band. Recorded here; the copy stays.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` marks a lossless copy UNREFERENCED when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it. Checked with a temporary 270 KB lossless copy that nothing names (flagged UNREFERENCED; the file was then removed). The current table has no UNREFERENCED copies.
+3 RESULT (2026-12-08, DONE, PASS): `tools/assets/spin-gem-tablet-copies.py --check` prints the widths it would write (`widths: 440`) and exits 0, without writing.
+
+Queue 608 (2026-12-08; open; written when queue 607 closed):
+1. The five largest copies served at 3x and up (the budget line, queue 604 item 2: 41 copies, 1,846 KB): list them with their sizes and lowest readings from `art-copies.md`, and for each say whether a lossy copy has been tested (alpha rule) or is a recorded decision. Check: a line per copy here; no copy changes without a test.
+2. Person-only (kind 3, does not block): a person views the crest, logo and tile copies on a real phone at 4x (the copies changed in queues 586 to 588) and says whether the edges look sharp. Written into `REVIEW.md` as an unchecked item, starting `Person-only:`. Check: the line exists in `REVIEW.md` and here.
+3. Vision: `copies-list.py` adds the byte budget per route (the game screens against the lobby), so the largest share of bytes is visible by screen. Check: the budget line names each route.
+
+Start: queue 608 item 1.
