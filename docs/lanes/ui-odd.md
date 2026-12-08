@@ -992,3 +992,47 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 785.
+
+## Set 785 (2026-12-08)
+- Item 1 PASS: at 768 px the zone buttons share one row (spread 0).
+- Item 2 PASS: at 768 px by 1000 the Deal button ends at 757 px, inside the viewport.
+
+## Queue for set 786 (start item 1 next)
+1. Vision: the lobby's `.tile` count per filter view is shown in each filter label (the number after the dot matches the tiles rendered for that filter). Check Slots (20) and Free play (18): tiles rendered equal the label count. Record both.
+2. Vision: the Table games filter label (115) matches the rendered table-game tile count. Record it.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 786.
+
+## Set 786 (2026-12-08)
+- Item 1 PASS: at 1280 px the Slots filter (20) and Free play filter (18) show the same number of tiles as their labels.
+- Item 2 PASS: the Table games filter (115) shows 115 tiles.
+
+## Queue for set 787 (start item 1 next)
+1. Vision: the Player-favored filter (127) shows 127 tiles at 1280 px (click it, count `.tile` elements). Record the count.
+2. Vision: after selecting a filter, the tiles shown are in the same order as the All games view (the first tile of each filter appears earlier in All games). Record the check for Slots.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 787.
+
+## Set 787 (2026-12-08)
+- Item 1 PASS: the Player-favored filter (127) shows 127 tiles at 1280 px.
+- Item 2 PASS: the first tile in the Slots view is Gem Rush, the same as the first tile in All games, so the filtered order follows the lobby order.
+
+## Queue for set 788 (start item 1 next)
+1. Vision: each filter button's `aria-pressed` (or selected state) matches the visible `.on` class: exactly one filter has `.on` at a time. Record the count of `.on` filters after clicking each filter in turn.
+2. Vision: the Free play filter's view (18 tiles) keeps the filter pill row at the same height as in All games at 390 px. Record both heights.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 788.
+
+## Set 788 (2026-12-08)
+- Item 1 PASS: clicking each of the five filters in turn leaves exactly one `.filter.on` every time.
+- Item 2 PASS: at 390 px all five filters are 44 px tall, including after the Free play view is selected (the pill row does not change height).
+
+## Queue for set 789 (start item 1 next)
+1. Vision: the lobby filter row at 390 px has a visible focus outline when a filter gets keyboard focus (`outline` style and width from `getComputedStyle` after `focus()` with a keyboard Tab). Record the outline.
+2. Vision: the lobby tile links are reachable by Tab in order (the first six tab stops are the first six tiles' links, after the filters). Record the first six tab targets.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 789.
