@@ -42404,3 +42404,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   77. The first Tab on a fresh lobby lands on the skip link, and Enter on it moves focus into the main content. Check: the skip link is focused first; focus lands inside `main` after Enter.
   78. Tile link names at 320 by 568 are unique enough to tell apart: count tiles whose names are duplicates. Check: 0 duplicate names, or each duplicate recorded with its reason.
 - Start: queue item 74 (tile accessible names).
+
+## Set 827 (2026-12-08): queue items 74 to 78 settled
+- Item 74 (tile accessible names at 390): 281 tiles, 0 unnamed. Passes.
+- Item 75 (headings): one h1, 0 heading level jumps. Passes.
+- Item 76 (landmarks): `main` present; the filter tablist is named "Game categories". Passes.
+- Item 77 (skip link): the first Tab lands on "Skip to games"; Enter moves focus to a tile inside `main`. Passes.
+- Item 78 (duplicate tile names at 390): 0 duplicates across 281 tiles. Passes.
+- Queue (five new, each with its check):
+  79. Reduced motion (`prefers-reduced-motion: reduce`) at 1280: a hovered tile does not lift (computed transform stays `none`), and the hero rays have no running animation. Check: both computed values as stated.
+  80. Forced colours (`forced-colors: active`) at 390: a focused tile and a selected filter keep a visible outline. Check: computed outline style is not `none` on each.
+  81. Text zoom at 200% on the lobby at 1280 (`document.body.style.zoom = 2`): no sideways scroll. Check: scrollWidth minus innerWidth is 0.
+  82. The skip link also works at 1280: Enter lands focus inside `main`. Check: focus inside `main` after Enter.
+  83. The lobby hero's decorative layer (rays, gems) is `aria-hidden` or empty of text. Check: no visible text inside `.hero-rays` or `.hero-gems`.
+- Start: queue item 79 (reduced motion on the lobby).
