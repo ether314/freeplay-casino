@@ -2734,4 +2734,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,dice` (foreground). Check: exit 0.
 3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: sideways 0, Close out of reach 0, only accepted limits.
 
-- Next: item 1 of set 933.
+## Set 933 result (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0.
+- Item 2 PASS: `audit.cjs --widths 320,360,390 --ids lobby,dice` exit 0: clean.
+- Item 3 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two below-fold findings are slots SPIN (set 838) and the lobby first tile (set 584). Exit 1 is the same accepted-limit result as set 925.
+
+## Queue for set 934 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast4.txt` after the next merge (foreground, about four minutes). Check: exit 0.
+2. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard4.txt` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 934.
