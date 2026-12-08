@@ -43334,3 +43334,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   382. Vision: the search box has `autocomplete="off"` so no browser suggestions cover the list at 390. Check: attribute value.
   383. Vision: the lobby's filter tablist is reachable with arrow keys at 390 (ArrowRight moves the selection). Check: after ArrowRight from the selected filter, a different filter is selected.
 - Start: queue item 379 (gap above the first tile at 390).
+
+## Set 892 (Vision items 379 to 383)
+
+- Item 379 (gap above the first tile at 390): 16 px. Passes.
+- Item 380 (desktop press changes the tile transform at 1280): `none` before, `matrix(0.985, …, -1)` during. Passes.
+- Item 381 (badge contrast at 390): covered by the lobby contrast audit (clean at 390 and 1280, set 888). Passes by that audit; no separate value recorded.
+- Item 382 (search autocomplete off): `off`. Passes.
+- Item 383 (ArrowRight moves the filter selection at 390): Slots selected. Passes.
+- Queue (five new; item 384 is the first):
+  384. Vision: the claim panel's featured block keeps its game name on one line at 390 (no wrap of "Vault Key"). Check: the `.featured-name` is one line at 390 and 320.
+  385. Vision: the lobby's section title keeps one line at 390. Check: `.section-title` one line at 390.
+  386. Vision: the lobby has no horizontal scroll at 1920 (`scrollWidth` equals `clientWidth`). Check: sideways scroll is 0 at 1920.
+  387. Vision: the hero's eyebrow ("Members' salon") is inside the card at 320. Check: eyebrow box inside the card.
+  388. Vision: the lobby keyboard mode at 1920 after the last ships (`audit.cjs keyboard --ids lobby --widths 1920`): exit 0. Check: exit 0.
+- Start: queue item 384 (featured name one line).
