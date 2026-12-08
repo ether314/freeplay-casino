@@ -1700,3 +1700,17 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,dice` (foreground, timeout 580 s). Check: exit 0.
 
 - Next: item 1 of set 848.
+
+## Set 848 (2026-12-08)
+- Item 1 PASS (judgement, no change): the slots main screen at 1280 by 800 (scratch screenshot set848-slots-1280.png in the scratchpad). Reels, HUD and SPIN are all in view, and the footer hint sits below them. Decision: keep.
+- Item 2 PASS: `return-text.cjs --paytable` on current main: 11 Paytable returns checked, 0 mismatches.
+- Item 3 PASS: `audit.cjs --widths 320 --ids slots,gem3d,dice` exit 0: clean.
+
+Plateau note: the odd-route audits are clean across these sets. The open items are the recorded limits (landscape SPIN on slots and gem3d, set 838; landscape first-tile rows, set 584; header returns, set 842). Set 849 looks at screens the sets have not yet judged by eye.
+
+## Queue for set 849 (start item 1 next)
+1. Vision: scratch screenshot of "Your numbers" (the progress page) at 1280 by 800 (scratchpad, read it). Check: one judgement in the notes with the path; one concrete change if a card or column reads poorly, else a recorded decision.
+2. Vision: scratch screenshot of the arcade page at 1280 by 800 (scratchpad, read it). Check: the same, with its path.
+3. Vision: scratch screenshot of the lobby at 844 by 390 (landscape), scratchpad, read it. Check: one judgement recorded, with its path, including whether the filter row reads as a row.
+
+- Next: item 1 of set 849.
