@@ -42559,3 +42559,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   132. Lobby taps at 2560 by 1440: `tap-size --width 2560 --height 1440 --ids lobby` reports 0 small targets. Check: 0.
   133. The lobby's text widows at 2560 by 1440 (`text-widows.cjs --widths 1280`-style at 2560 if the tool accepts it; otherwise recorded as not measured). Check: 0 one-word last lines, or recorded.
 - Start: queue item 129 (stacking order of the filter and search rows).
+
+## Set 838 (2026-12-08): queue items 129 to 133 settled
+- Item 129 (row order): the filters sit above the search row at 390 and at 1280 (the same order at both). Passes.
+- Item 130 (lobby grid at 2560 by 1440): first tile top 919 px, three tiles per row, 94 rows, every row full except the last. The grid is the same as at 1280 (the columns do not grow past three). Recorded; passes.
+- Item 131 (tile title lines at 2560): at most two lines. Passes.
+- Item 132 (lobby taps at 2560 by 1440): 0 small targets of 79. Passes.
+- Item 133 (widows at 2560): 0 one-word last lines of 1144. Passes.
+- Queue (five new, each with its check):
+  134. The lobby's hero card at 2560 by 1440 is the same height as at 1280 (301 px), recorded with the search top; if the search is below the fold, the set 774 decision holds. Check: numbers recorded.
+  135. The lobby's tile grid caps at three columns at 1920 and 2560 and the tiles stay the same width (measured widths equal across the row). Check: the widths of the first row's tiles differ by at most 1 px.
+  136. Keyboard reach on the lobby at 2560 by 1440 (`audit.cjs keyboard` takes width flags only via its own route; if not available, record as not measured). Check: KEYBOARD clean, or recorded.
+  137. Contrast of the lobby at 2560 is the same palette as 1280 (the CSS is fixed-colour): record the sample ratio from set 835 item 115 as holding at this width. Check: the sampled ratio is unchanged.
+  138. The lobby's filter pills at 2560 by 1440 keep 44 px tall and one row (set 815 range). Check: 44 px and one row.
+- Start: queue item 134 (hero card at 2560).
