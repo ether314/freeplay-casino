@@ -2449,3 +2449,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
 
 - Next: item 1 of set 908.
+
+## Set 908 (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures, 0 closer than 10 px.
+- Item 2 PASS: `title-sizes.cjs` exit 0: two title sizes per width. Routes without a visible title: 20, 18, 22 (route-load variation, set 859).
+- Item 3 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+
+## Queue for set 909 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+3. Vision: `node tools/ui/audit.cjs --widths 390 --ids dice,crash,roulette,vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 909.
