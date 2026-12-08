@@ -11899,4 +11899,6 @@ Queue 634 (2026-12-08; written when queue 633 closed):
 2. Vision: the THIN summary (55) gets its count in the NEAR line of the summary too, so a reader sees both flags together. Check: the summary line carries the THIN count next to the NEAR names.
 3. Vision: `alt-copy-test.py` retries a candidate run that prints "not drawn" once more with the same retry rule (queue 620 item 2) and names the retry count in its output. Check: a run that is not drawn prints "drawn on retry N" or "not drawn after 3 runs".
 
-Start: queue 634 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the 2100 SPIN bars at 736 by 414 at 3.2x (1964 by 211 px; `docs/lanes/reports/q634-bar2100.txt`, listed): `spin-gem-bar-2100.webp` 49.5 dB, `spin-gem-boost-bar-2100.webp` 49.8 dB. Both have two readings now (the 3x run at 50.8 and 51.2 dB, and this one), so neither is THIN.
+
+Queue 634 open: items 2 and 3. Start: queue 634 item 2.
