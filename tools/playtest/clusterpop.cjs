@@ -1,5 +1,5 @@
 // Cluster Pop playtest (games lane, 2026-12-08), about 20 seconds: deals 12 grids at 390 px and checks, for each, that the wallet changed by
-// exactly what the game's own math pays for the colours on screen (stake and pay computed from the grid read off the page), and that the
+// exactly what the game's own math pays for the colors on screen (stake and pay computed from the grid read off the page), and that the
 // Paytable states the 96% return. Usage: node tools/playtest/clusterpop.cjs [screenshotDir]   (run from the repo root; needs Playwright)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
@@ -29,28 +29,28 @@ server.listen(0, '127.0.0.1', async () => {
       fs.mkdirSync(outDir, { recursive: true });
       let wallet = await balance(page);
       for (let i = 0; i < 9; i++) {
-        const colours = [3, 4, 5][Math.floor(i / 3)];
-        if (i % 3 === 0) await page.locator(`.cp-colour[data-colours="${colours}"]`).click();
+        const colors = [3, 4, 5][Math.floor(i / 3)];
+        if (i % 3 === 0) await page.locator(`.cp-color[data-colors="${colors}"]`).click();
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
         await page.waitForFunction(() => /\.|!/.test(document.querySelector('.dice-message').textContent) && !document.querySelector('.dice-message').textContent.startsWith('Dealing') && document.querySelectorAll('.cp-cell.empty').length === 0, null, { timeout: 8000 });
         await page.waitForFunction(() => !document.querySelector('.btn-primary.big').disabled, null, { timeout: 5000 });
         const grid = await page.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
-        if (grid.some((c) => c >= colours)) throw new Error(`a gem of colour ${Math.max(...grid)} on a ${colours} colour grid`);
+        if (grid.some((c) => c >= colors)) throw new Error(`a gem of color ${Math.max(...grid)} on a ${colors} color grid`);
         const next = await balance(page);
-        const expect = math.returnFor(500, grid, v.pct === 102 ? math.SETS[colours].boost : math.SETS[colours].pays) - 500;
+        const expect = math.returnFor(500, grid, v.pct === 102 ? math.SETS[colors].boost : math.SETS[colors].pays) - 500;
         const hits = await page.locator('.cp-cell.hit').count(), lones = await page.locator('.cp-cell.lone').count();
       if (hits + lones !== 9 || (expect + 500 > 0) !== (hits > 0)) throw new Error(`grid ${grid.join('')}: ${hits} hit and ${lones} lone cells do not match the pay`);
       if (next - wallet !== expect) throw new Error(`grid ${grid.join('')}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, 'clusterpop-390.png') });
       }
-      console.log('ok: 9 deals on ' + v.route + ' (3, 4 and 5 colours), each wallet change equals the math\'s pay for the grid on screen');
+      console.log('ok: 9 deals on ' + v.route + ' (3, 4 and 5 colors), each wallet change equals the math\'s pay for the grid on screen');
       const small = await page.$$eval('.clusterpop button, .clusterpop a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();
       await page.waitForSelector('[role="dialog"]');
       const ptx = await page.locator('[role="dialog"]').innerText();
-      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /Grids with one/.test(ptx) && /The whole grid in one colour is 1 grid in [0-9,]+/.test(ptx), 'the Paytable states the ' + v.pct + '% return and how often each cluster size appears');
+      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /Grids with one/.test(ptx) && /The whole grid in one color is 1 grid in [0-9,]+/.test(ptx), 'the Paytable states the ' + v.pct + '% return and how often each cluster size appears');
       await page.keyboard.press('Escape');
     }
     // Space deals, and reduced motion deals the whole grid at once

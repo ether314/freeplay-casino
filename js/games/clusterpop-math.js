@@ -1,5 +1,5 @@
-// Cluster Pop: a 3 by 3 grid of gems in four colours, each cell drawn independently. A cluster is a group of 2 or more
-// same-colour gems touching along a side (not corners). Every cluster pays by its size, as a multiple of the stake (stake back
+// Cluster Pop: a 3 by 3 grid of gems in four colors, each cell drawn independently. A cluster is a group of 2 or more
+// same-color gems touching along a side (not corners). Every cluster pays by its size, as a multiple of the stake (stake back
 // included), and all clusters on the grid add up. Lone gems pay nothing. The grid has 4^9 = 262,144 equally likely outcomes, and the
 // return is the exact average over all of them (tools/simulate-clusterpop.mjs): 96.0000%.
 // Pure functions only, so the simulator runs the same code as the game.
@@ -8,13 +8,13 @@ export const CELLS = SIZE * SIZE;
 export const COLORS = 4;
 export const GRIDS = COLORS ** CELLS;
 
-/** Pay (a multiple of the stake) for a cluster of this size. Size 9 is the whole grid in one colour, 1 grid in 65,536. */
+/** Pay (a multiple of the stake) for a cluster of this size. Size 9 is the whole grid in one color, 1 grid in 65,536. */
 export const PAYS = { 2: 0.1, 3: 0.4, 4: 1, 5: 2.5, 6: 6, 7: 20, 8: 100, 9: 4302.06 };
 
 /** Of the 262,144 grids, how many hold at least one cluster of this size or bigger (checked by enumeration in tools/simulate-clusterpop.mjs). */
 export const GRIDS_WITH_AT_LEAST = { 2: 252532, 3: 166804, 4: 71620, 5: 24628, 6: 6592, 7: 1264, 8: 112, 9: 4 };
 
-/** The pays for each colour count (3, 4 or 5 colours): `pays` for the 96% game, `boost` for the 102% Boost. The whole-grid pay (size 9) is solved so each set
+/** The pays for each color count (3, 4 or 5 colors): `pays` for the 96% game, `boost` for the 102% Boost. The whole-grid pay (size 9) is solved so each set
  * returns exactly 96.0000% or 102.0000% over all its 3^9, 4^9 or 5^9 grids (tools/simulate-clusterpop.mjs); `withAtLeast` counts the grids with a cluster
  * of at least that size, also checked by enumeration there. */
 export const SETS = {
@@ -39,7 +39,7 @@ const NEIGHBOURS = Array.from({ length: CELLS }, (_, i) => {
   return out;
 });
 
-/** The grid number 0..262,143 as an array of nine colours (0..3), cell 0 first. */
+/** The grid number 0..262,143 as an array of nine colors (0..3), cell 0 first. */
 export function gridFromNumber(n, colors = COLORS) {
   const g = [];
   for (let i = 0; i < CELLS; i++) { g.push(n % colors); n = Math.floor(n / colors); }

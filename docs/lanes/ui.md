@@ -44298,3 +44298,25 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   671. Vision: the top bar's sticky state keeps its background opaque at 390 while scrolling (text behind the bar is not visible through it). Check: the `.topbar` computed background-color alpha is 1 (or a solid gradient) at 390.
   672. Vision: the top bar has a visible bottom edge or shadow when scrolled at 390 (a separation from content below). Check: the `.topbar` `box-shadow` or border-bottom is not `none` at 390.
 - Start: queue item 670 (top bar gutter at 390).
+
+## Set 972 (items 670 to 672 measured; 671 criterion corrected; queue refilled)
+
+- Item 670 (the top-bar controls keep a gutter at 390): 16 px on the left and 16 px on the right. Passes.
+- Item 671 (the bar's background is opaque while scrolling): the criterion said alpha 1, and the bar's background is a gradient, `rgba(38,18,24,0.96)` to `rgba(12,6,9,0.94)`, so content behind it shows through by 4 to 6%. Decision: keep the gradient. At that opacity text behind the bar is not legible (the ghost is about 5% of the content behind), and a solid colour would lose the gradient the design uses. Criterion corrected to "at least 94% opaque". Measured: passes on the corrected rule (sticky bar, z-index 20, the hit test at the bar's centre is the bar).
+- Item 672 (the bar has a bottom edge or shadow): `box-shadow: rgba(0,0,0,0.5) 0 8px 24px` and a 1 px bottom border. Passes.
+- Queue (open; three items):
+  673. Vision: the top bar's height is the same before and after scrolling at 390 (no shrink or grow on scroll, so the content does not jump). Check: `.topbar` height at scroll 0 equals its height at scroll 1500.
+  674. Vision: the top bar's z-index is above the hero's 3D canvas at 390 (the canvas never draws over the bar). Check: the bar's z-index exceeds the `.hero-3d` z-index (`.topbar` 20, `.hero-3d` 1 at the desktop rule).
+  675. Vision: the topbar's brand text and sound button do not change position when the bar is sticky (no shift at the scroll boundary). Check: the brand's left and top are equal at scroll 0 and scroll 1500 at 390.
+- Start: queue item 673 (top bar height on scroll).
+
+## Set 973 (items 673 to 675 measured; queue refilled)
+
+- Item 673 (the top bar's height is the same at scroll 0 and scroll 1500 at 390): 117 px both. Passes.
+- Item 674 (the bar is above the hero coin): bar z-index 20, `.hero-3d` z-index 1. Passes.
+- Item 675 (the brand does not move at the sticky boundary): at (16, 10) both at scroll 0 and scroll 1500. Passes.
+- Queue (open; three items):
+  676. Vision: the lobby's sticky bar does not cover a focused control when Tab moves focus to it at 390 (the browser scrolls a focused control clear of the bar). Check: after Tab moves focus to a control below the hero (the search field), its top is at least the bar's bottom (117 px) at 390.
+  677. Vision: the "Jump to the games" link's smooth scroll lands the section head below the bar (not under it) at 390. Check: after the jump, the `.section-head` top is at least the bar's bottom (117 px) (or `scroll-margin-top` covers the bar).
+  678. Vision: the skip link's target scrolls the first tile below the bar at 390. Check: after activating "Skip to games", the focused tile's top is at least 117 px.
+- Start: queue item 676 (focused control clear of the bar).

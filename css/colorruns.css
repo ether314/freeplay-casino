@@ -1,0 +1,22 @@
+/* Color Runs (games lane): a row of seven gems with a bar under each run. Color and shape both carry the color. */
+.colorruns { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.colorruns .game-head { width: 100%; }
+.cr-board { width: 100%; max-width: 372px; padding: 14px 10px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.cr-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cr-gem { aspect-ratio: 1; max-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 26px; line-height: 1; font-weight: 800; color: #1b1230; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 8px rgba(0, 0, 0, 0.4); }
+.cr-gem.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.cr-gem.c0 { background: #ff8b95; } .cr-gem.c1 { background: #86bdff; } .cr-gem.c2 { background: #7fe0a8; }
+.cr-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; min-height: 8px; }
+.cr-b { height: 8px; }
+.cr-b.on.k0 { background: var(--gold); } .cr-b.on.k1 { background: #fff; }
+.cr-b.on.first { border-radius: 4px 0 0 4px; } .cr-b.on.last { border-radius: 0 4px 4px 0; } .cr-b.on.first.last { border-radius: 4px; }
+.cr-b.on:not(.last) { margin-right: -4px; } /* a run's bar joins across the gap between its gems */
+@media (prefers-reduced-motion: reduce) { .cr-gem { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .colorruns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .colorruns .game-head { grid-column: 1 / -1; }
+  .colorruns .cr-board { grid-column: 1; grid-row: 2 / span 3; }
+  .colorruns .dice-message, .colorruns .bj-panel, .colorruns .hint { grid-column: 2; width: 100%; margin: 0; }
+  .colorruns .hint { display: none; }
+  .colorruns .bj-panel { gap: 6px; }
+}
