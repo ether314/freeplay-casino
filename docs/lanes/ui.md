@@ -40671,3 +40671,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision wwwwwww (new): at 390 by 844 with a 100 percent root, the search field's width is at least 240 px (check: its width is 240 or more).
   3. Vision xxxxxxx (new): at 390 by 844 with a 120 percent root, the Paytable's dialog heading (`h2`) is fully inside the viewport (check: the heading's top is at least 0 and its bottom at most 844).
 - Next: item 1 of set 660 (first tile after a Slots tap at 1280).
+
+
+## Six-hundred-and-sixtieth set (2026-12-08): closes set 660; queues set 661 (the first tile after a desktop filter tap, the Paytable heading and close at 390 with a 120 percent root, the lobby's hero height at 1280)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 660 results (no css or js change this set): item 1 NOT A PASS, decision recorded: at 1280 by 800 with a 100 percent root, after a tap on "Slots", the first tile sits at y 872 to 1194, just below the 800 px viewport, because the filter row (y 778) stays where it was tapped and the page does not scroll. The check (the first tile inside the viewport) was my expectation, not a stated requirement. Decision: keep. The filter row stays under the finger, the grid starts directly beneath it, and a player scrolls a short distance; scrolling the page to the grid on each filter tap would move the view away from the control just tapped. The check is withdrawn and the observation kept (Vision vvvvvvv, withdrawn). Item 2 PASS: the search field is 358 px wide at 390 by 844 with a 100 percent root (Vision wwwwwww). Item 3 PASS: the Paytable heading "Gem Rush paytable" is inside the viewport at 390 by 844 with a 120 percent root (y 64 to 93) (Vision xxxxxxx). Probe: the scratchpad file set660.cjs.
+- Queue for set 661, three items, each measured with the result recorded (start item 1 next):
+  1. Vision yyyyyyy (new): at 1280 by 800 with a 100 percent root, the lobby hero's height is recorded (check: a number is written here, and it is under 400 px).
+  2. Vision zzzzzzz (new): at 1280 by 800 with a 100 percent root, the first tile's top is recorded after the page is scrolled to the grid with the "Jump to the games" control (check: a number is written here, and it is inside the viewport).
+  3. Vision aaaaaaaa (new): at 1280 by 800 with a 100 percent root, no two `a.tile` boxes overlap (check: overlapping pairs 0 over the first 24 tiles, 24 measured).
+- Next: item 1 of set 661 (hero height at 1280).
