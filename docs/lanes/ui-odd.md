@@ -2571,3 +2571,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
 
 - Next: item 1 of set 918.
+
+## Set 918 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 299 dialogs, 0 focus misses (count grew from 297 with new dialogs on main); `name-check.cjs` exit 0.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --viewports 667x375 --ids lobby,dice`: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+
+## Queue for set 919 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 919.
