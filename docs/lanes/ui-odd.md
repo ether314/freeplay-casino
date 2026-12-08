@@ -322,3 +322,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision uuuu (new): the arcade head titles (`.mg-head h2`) on `memory` and `whack` are one text line at 320 by 568 (text range line count is 1).
 
 - Next: item 1 of set 726 (filter chip labels one line at 320).
+
+## Set 726 (2026-12-08)
+- Item 1 PARTLY, a recorded limit: at 320 by 568 the lobby chips are 1, 1, 1, 2 and 1 text lines. The two-line chip is "Player-favored · 127", the accepted wrap from set 586 item 2 (scratchpad `set726.cjs`). The other four are one line. Check narrowed: the four non-Player-favored chips are one line.
+- Item 2 PASS: the Paytable Close button is 95 px wide on `slots` at 390 by 844 (floor 44).
+- Item 3 PASS: the `.mg-head h2` on `memory` and `whack` is one text line at 320 by 568.
+
+## Set 727 (start item 1 next)
+1. Vision vvvv (new): the lobby chips "All games", "Slots" and "Table games" each keep one text line at 320 by 568 (text range line count of each is 1).
+2. Vision wwww (new): the lobby search field's placeholder is at least 13 px at 390 by 844 (computed `font-size` of the `input.game-search`, read from its `placeholder` style or its font).
+3. Vision xxxx (new): the game screens' "Turbo" and "Auto" buttons are at least 44 px tall at 390 by 844 on `slots` (the `.pm-btn` height, first two).
+
+- Next: item 1 of set 727 (three filter chips one line at 320).
