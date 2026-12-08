@@ -44542,3 +44542,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   733. Vision: the tile grid at 1280 has at least three columns. Check: at 1280 px, the number of distinct tile left edges among the first 20 tiles is at least 3.
   734. Vision: the tile gap is the same at 1280 as at 390 (20 px), so the grid reads the same at both widths. Check: at 1280 px, the distinct horizontal gaps between neighbouring tiles in one row are all 20 px (±1), and the vertical gap between rows is 20 px (±1).
 - Start: queue item 732.
+
+## Set 993 (items 732 to 734 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 732 (every tile at least 200 px tall at 390): the shortest of 297 tiles is 291 px. Passes.
+- Item 733 (at least three columns at 1280): the first 20 tiles fall in 3 distinct columns; a row holds 3 tiles. Passes.
+- Item 734 (the same 20 px gap at 1280): the horizontal gap in the first row is 20 px and the vertical gap between rows is 20 px. Passes. The tile height at 1280 is 325 px (at 390, 291 px).
+- Queue (open; three items):
+  735. Vision: the tiles in one row at 1280 have equal widths (±1 px). Check: in the first row at 1280, every tile's width is within 1 px of the first tile's width.
+  736. Vision: the count line sits 8 px above the first tile at 390 when a query is shown. Check: at 390 with a query, the first tile's top minus the count line's bottom is 8 px (±2 px).
+  737. Vision: the tile blurb text is at least 12 px at 390. Check: computed font size of each `.tile-blurb` in view at 390 is at least 12 px.
+- Start: queue item 735.
