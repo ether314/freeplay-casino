@@ -45729,3 +45729,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   990. Vision: the 1024 × 768 first tile's top is on screen (the known limit from the progress card, now moved, set 1039). Check: the first `a.tile` top is less than 768 px at 1024 × 768 (measured 590 in set 1039; re-measured in the next set).
   991. Vision: the 1024 × 768 keno route read by eye. Check: a screenshot of #/keno at 1024 × 768 is read, with no clipped control.
 - Start: queue item 989.
+
+## Set 1091 (989 and 990: the 1024 × 768 lobby read by eye and measured; both pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 989 (1024 × 768 lobby read by eye, `d1024/lobby-1024-1.png`): the top bar on one row, the hero with the coin and gem, the Daily tokens card beside it, "The Gaming Floor" with the chips on one row, the search field, and the first three tiles. Nothing overlaps or clips. Passes.
+- Item 990 (first tile top under 768 at 1024 × 768): 590 px. Passes. The 1024 known limit from set 1039 is closed by the games-first move.
+- Item 991 (keno at 1024 × 768 read by eye): not read in this set; queued again below.
+- Queue (open; three items):
+  991. Vision: the keno route at 1024 × 768 read by eye, with no clipped control. Check: a screenshot of #/keno at 1024 × 768 is read (to be done in the next set).
+  992. Vision: the dice route at 1024 × 768 read by eye. Check: a screenshot of #/dice at 1024 × 768 is read, with no clipped control (to be done in the next set).
+  993. Vision: the 1024 × 768 top bar keeps its buttons within the bar. Check: `.topbar` right edge is at most 1024 px and the last button's right is within it at 1024 × 768 (to be measured).
+- Start: queue item 991.
