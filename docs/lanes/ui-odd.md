@@ -772,3 +772,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 765.
+
+## Set 765 (2026-12-08)
+- Item 1 PASS (re-read): the hero is a two-column grid (`css/app.css` hero rule: 676 px hero card and 310 px claim panel). Measured as one block it runs from 138 px to 1142 px at 1280 px, so the gutter is 138 px on each side (limit 16). My first reading covered only the card and looked off-centre; it is centred.
+- Item 2 PASS: 3 tile columns at both 1280 px and 1536 px, the recorded design.
+
+## Queue for set 766 (start item 1 next)
+1. Vision: the hero's two columns at 1024 px (between the phone and desktop breakpoints) do not overlap (card right edge at most the claim panel's left edge). Record both edges.
+2. Vision: the claim panel's text (`.claim p`, now 1.5 line-height) at 1024 px sits inside its panel (text bottom at most the panel's bottom). Record the gap.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 766.
