@@ -41597,3 +41597,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. PASS: the lobby tile grid at 768 by 1024: 2 columns, each tile 351 px (no tile under 180 px), no sideways scroll.
 5. PASS: the fold check at 1024 by 768 on blackjack, dice, keno, roulette, slots and mines: 0 folds.
 - Next: a new section (set 736). Pick from the phone and tablet screenshots not yet looked at (the arcade mini-games at 390 px, the progress and achievements screens at 390 px), with a check per item, queued at the next ship.
+
+## Set 736 queue (2026-12-08): arcade mini-games at 390 by 844, from routes not yet reviewed in a set
+1. Gem Breaker (gembreaker) at 390 by 844: the stage cap set in 2026-11-29 (56% of the height on phones of 700 px or more) leaves the Launch button where? Check: the Launch button's bottom is measured; it must sit above the fold (844 px). Route: gembreaker.
+2. Pachinko (pachinko) at 390 by 844: the Drop buttons sit under the board (set cross-lane 2026-11-29). Check: the Drop button's bottom is above 844 px and the board's bottom edge is 8 px or more above the button. Route: pachinko.
+3. Coin Pusher (coinpusher) at 390 by 844: the Drop a coin button's bottom is above the fold (it was 48 px below before the 2026-12-03 fix). Check: fold-check on this route reports no fold at 390. Route: coinpusher.
+4. Scratch (scratch) at 390 by 844: the card's "Buy card" button is above the fold and the scratch area's width is at least 280 px. Check: both measured. Route: scratch.
+5. Coin Streak (coinstreak) at 390 by 844: the stat boxes (`.mg-stat`) hold their values inside their boxes (arcade-hud check at 320 and 390). Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0. Route: coinstreak.
+- Next: set 736 item 1 (Gem Breaker's Launch button).
