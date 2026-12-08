@@ -11585,4 +11585,8 @@ Queue 609 (2026-12-08; open; written when queue 608 closed):
 2. The slots route (1,142 KB): the same review for its five largest copies. Check: a line per copy here.
 3. Vision: `copies-list.py` writes the byte budget as a JSON sidecar (`docs/lanes/art-copies.json`) so a later check can compare budgets without parsing the table. Check: the file exists and its per-route totals match the summary line.
 
-Start: queue 609 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no copy changed): the lobby's five largest served copies: `tile-gem-rush.webp` 210 KB lossless (queue 586, 590); `roulette-wheel.webp` 187 KB lossless (queue 583); `tile-gem-rush-462.webp` 142 KB lossless (queue 604); `reel-velvet-1024.webp` 102 KB, 42.8 dB, kept (queue 608); `tile-gem-rush-384.webp` 99 KB lossless, 48.3 dB at 1280 by 800 at 2x: q98 35.9 dB and q95 35.8 dB, both rejected by the alpha rule (this item). The lossless copies stay.
+2 RESULT (2026-12-08, DONE, PASS, no copy changed): the slots route's five largest served copies: `stage-gem-portrait.webp` 83 KB lossy, 41.4 dB (queue 588 item 1, kept); `crown.webp` 68 KB lossless, 99.0 dB at 844 by 390 (3x) and 430 by 932 (4x) (this item: lossy q98 36.8 dB at 4x, q95 34.6 and 36.7 dB, all rejected by the alpha rule; kept lossless); `spin-gem-904.webp` 63 KB lossy, 42.3 dB (kept, queue 597); `logo-gem-rush-512.webp` 62 KB lossless (queue 587: 47.2 dB at the 4x box; the 39.9 dB in the older report is stale, the file changed in queue 587); `reel-velvet-768.webp` 57 KB lossy, 42.8 dB (kept); `stage-gem.webp` 51 KB lossy, 41.3 dB (queue 598 item 1, kept).
+3 (queue 609 item 3, the JSON sidecar): not started; it is the next item.
+
+Start: queue 609 item 3.
