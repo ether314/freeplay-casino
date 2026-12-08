@@ -1157,3 +1157,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 800.
+
+## Set 800 (2026-12-08)
+- Item 1 PASS: at 390 px the chest line (`.pg-chest-card`) is not clipped (scroll width 324 equals client width 324).
+- Item 2 PASS: at 320 px the level heading (`.pg-level`) is 1 line.
+
+## Queue for set 801 (start item 1 next)
+1. Vision: the progress panel at 390 px keeps its `.pg-open` button inside the panel box (the button's bottom at most the panel's bottom). Record both edges.
+2. Vision: the `.pg-pick` link (today's pick) at 390 px has a tap height of at least 44 px. Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 801.
