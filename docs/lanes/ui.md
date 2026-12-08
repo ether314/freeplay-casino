@@ -41506,3 +41506,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Decision: the 320 px fold for the card-number routes (Pick Three boost, Two Dice and its boost) and Dragon Tiger and its boost, and Lottery, stays recorded as a limit. Each needs its stage cut by more than the dice or the message line can give without losing legibility. Rejected: smaller dice below the 52 px art size, and a shorter stat row, which would hide the Pays figures.
 - 320 px folds now 6, all recorded. 360 px and 390 px: Lottery is the only fold at 360 px; 390 px has none.
 - Next: no unblocked 320 px item remains in set 730. Next section: set 731, the 360 px and 390 px visible checks, from fresh screenshots, queued in the notes at the next ship.
+
+## Set 731 queue (2026-12-08): verify this session's 340 px and 360 px changes, then the next visible pass
+1. Tap bar at 320 px: run `node tools/ui/tap-size.cjs` (or its 320 px option if it has one) on the routes changed in sets 724 to 730 (the card-number buttons at 44 px, the Sum to Ten and Dice Climb pick grids, the top bar). Check: exit 0; any target under 44 px is fixed or recorded. Routes: pickthree, pickthreeboost, twodice, sumtoten, sumtotenboost, diceclimb, diceclimbboost, slots.
+2. Fold regression sweep at 390 px: `node tools/ui/fold-check.cjs --width 390` must print 0 folds, and `--width 360` must print only lottery. Any other route is fixed before the next item.
+3. Whole-lobby layout audit after these changes: `node tools/ui/audit.cjs` (in the foreground, three minutes or more). Check: "AUDIT: clean" and exit 0; any finding is fixed or added to KNOWN_LIMITS with its reason.
+4. Small text at 390 px: `node tools/ui/small-text.cjs --below 11`, and the names of the classes it reports. Decide per class: raise the size (if it is a visible label) or record it as art or decoration. Measurement only if the classes are already accepted.
+5. Lottery at 360 and 375 px (set 725 limit): re-measure the grid's cell size against the 44 px tap bar; if the cells are still 44 px, the limit stands and is restated; no change.
+- Next: set 731 item 2 (the fold sweep at 390 and 360).
