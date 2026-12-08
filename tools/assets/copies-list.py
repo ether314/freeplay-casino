@@ -51,6 +51,7 @@ def main():
     best = {}
     count = {}
     stale = set()  # queue 610 item 2
+    reports_of = {}  # queue 612 item 2
     served_by_route = {}  # queue 608 item 3
     served = {}  # queue 604 item 2: the copies served at each density class
     per_view = {}  # queue 594 item 2: the lowest reading at each view a copy was read at
@@ -68,6 +69,7 @@ def main():
                     stale.add(name)  # queue 610 item 2: named in the table, so an older reading is never taken for the current one
                     continue
                 count[name] = count.get(name, 0) + 1
+                reports_of.setdefault(name, set()).add(rep)  # queue 612 item 2: how many reports read each copy
                 label = f"{w}x{h} px, {where}"
                 view = where.split(",")[0]  # the view is the first part: "slots 390x844@4"
                 per_view.setdefault(name, {})
@@ -89,6 +91,7 @@ def main():
         flag = " UNDER THE BAR" if db < TARGET else (" NEAR THE BAR" if db < TARGET + 1 else "")
         gap = f" KNOWN GAP: {KNOWN_GAPS[name]}" if name in KNOWN_GAPS else ""
         gap += " STALE: an older report read this copy before its file changed; that reading is ignored" if name in stale else ""
+        gap += " THIN: one report reads this copy" if len(reports_of.get(name, ())) == 1 else ""
         rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} |")
         if len(per_view[name]) > 1:
             for view in sorted(per_view[name]):
