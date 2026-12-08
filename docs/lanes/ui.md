@@ -45310,3 +45310,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 889 (dice chip row top under 320 at 568 × 320): the ₿1 chip spans 200 to 240 px. Passes.
 - Queue (open; three items, all guards): 890 (dice bet line's Roll stays reachable by scroll at 568 × 320: Roll at 414 to 460 in set 1047, so it is one scroll away; check: Roll is scrollable into view, its top ≤ 2 × 320 = 640), 891 (lobby first tile reachable by scroll at 568 × 320: top 323, check top ≤ 640), 892 (the top bar's one-row layout at 568 × 320: top bar height ≤ 80 px; measured 66).
 - Start: queue item 890.
+
+## Set 1055 (890 to 892 measured; all pass; 893 found and fixed: bet chips at 40 px on a phone held sideways)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 890 (dice Roll reachable by scroll at 568 × 320): Roll at 414 to 460 px, under 640. Passes.
+- Item 891 (lobby first tile reachable by scroll at 568 × 320): top 323 px, under 640. Passes. (A reading of 379 px in one script used page coordinates after a reload; the viewport reading of the same build is 323 px, so it is not a regression.)
+- Item 892 (top bar one row, under 80 px at 568 × 320): 58 px. Passes.
+- Item 893 (new, found by measurement): the dice bet chips (₿1, ₿5, ₿10, ₿50) measured 40 px tall at 568 × 320, below the 44 px tap size. Cause: `css/app.css`, the landscape rule `(orientation: landscape) and (max-height: 430px) { .chip { width: 40px; height: 40px } }`. No decision in the notes records 40 px for it.
+- Decision (set 1056): raise that rule to 44 px. The bet dock grows by 4 px; Roll stays at 414 to 460 px (already below the window, a known limit from set 1047). Rejected: keeping 40 px (it breaks the tap rule the audit uses on every other control).
+- Checks after the change: chips 44 px at 568 × 320; `landscape-check.cjs --ids dice,roulette,crash,lobby` exit 0 (sideways 0, no main action below the viewport beyond the known Roll limit); `audit.cjs --ids dice,roulette,crash,lobby --widths 320,390` exit 0.
+- Changelog: "UI lane: the bet chips are 44 px tall on a phone held sideways".
+- Queue (open; three items):
+  894. Vision: the dice bet chips are 44 px tall at 667 × 375 and 844 × 390 as well. Check: every `.chip` on #/dice is at least 44 px tall at both sizes (to be measured).
+  895. Vision: the roulette chips are 44 px tall on a phone held sideways. Check: every `.chip` on #/roulette is at least 44 px tall at 568 × 320 (to be measured).
+  896. Vision: the crash bet chips are 44 px tall on a phone held sideways. Check: every `.chip` on #/crash is at least 44 px tall at 568 × 320 (to be measured).
+- Start: queue item 894.
