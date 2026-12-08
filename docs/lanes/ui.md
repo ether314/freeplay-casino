@@ -46823,3 +46823,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1248. Vision: the "Your numbers" modal's time-limit buttons are at least 44 px tall at 320 × 568. Check: "30 minutes", "2 hours" and "Rest of today" are each at least 44 px tall at 320 × 568 (to be measured).
   1249. Vision: the "Your numbers" modal's reality-check label is not clipped at 320 × 568. Check: the label's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1247.
+
+## Set 1183 (1247 to 1249 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1247 (Turn off at least 44 px at 320 × 568): 70 px. Passes.
+- Item 1248 (time-limit buttons at least 44 px at 320 × 568): "30 minutes" 46 px, "2 hours" 46 px, "Rest of today" 46 px. Passes.
+- Item 1249 (reality-check label not clipped at 320 × 568): scroll width 171, client width 171. Passes.
+- Queue (open; three items):
+  1250. Vision: the lobby's game tiles are at least 44 px tall at 568 × 320. Check: the shortest of the 313 tiles is at least 44 px tall at 568 × 320 (to be measured).
+  1251. Vision: the blackjack bet chips are at least 44 px at 568 × 320. Check: each `.chip` on #/blackjack is at least 44 × 44 px at 568 × 320 (to be measured).
+  1252. Vision: the crash Bet button is at least 44 px tall at 568 × 320. Check: its height is at least 44 px at 568 × 320 (to be measured).
+- Start: queue item 1250.
