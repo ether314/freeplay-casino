@@ -12894,3 +12894,10 @@ Start: queue 721 item 1.
 3. Vision: the parked Blocked items that the 176, 195 and 206 cuts may move (the 160 family and the lightbar-448 band): read each, write one line saying whether the new copies change its decision. Check: one line per item in the notes.
 
 Start: queue 722 item 1.
+
+1 RESULT (2026-12-08, DONE): lobby 1920 by 1080 at 1.4x: the crown centre (`crown-174` at 162 px) reads 41.5 dB, NEAR, unchanged, kept by the queue 701 rule. A second crown picture at 162 px (`crown-192`, the side sprite) reads 43.8 dB. `lobby-centre-bands.py --check` exits 0.
+2 RESULT (2026-12-08, DONE): the centre bands as they stand in `js/lobby.js` (`CENTRE_BANDS`, generated; `[min density, max density, file]`):
+    const CENTRE_BANDS = {
+      'crown/c': [[1.0043, 1.1035, 'crown-143'], [1.1594, 1.2371, 'crown-160'], [1.4267, 1.6509, 'crown-220'], [2.1508, 2.1595, 'crown-288'], [2.1853, 2.2026, 'crown-288']],
+      'diamond/c': [[1.004, 1.0928, 'diamond-160'], [1.1999, 1.3001, 'diamond-195'], [1.4314, 1.5444, 'diamond-220'], [2.2459, 2.2541, 'diamond'], [2.2701, 2.2944, 'diamond'], [2.3024, 2.3186, 'diamond']],
+    };
