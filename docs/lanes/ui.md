@@ -46384,3 +46384,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1143. Vision: the keno bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/keno has right edge at most 320 px at 320 × 568 (to be measured).
   1144. Vision: the mines bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/mines has right edge at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1142.
+
+## Set 1146 (1142 to 1144 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1142 (crash bet panel inside 320 px): rightmost button edge at 298 px. Passes.
+- Item 1143 (keno bet panel inside 320 px): rightmost button edge at 289 px. Passes.
+- Item 1144 (mines bet panel inside 320 px): rightmost button edge at 304 px. Passes.
+- Queue (open; three items):
+  1145. Vision: the sicbo bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/sicbo has right edge at most 320 px at 320 × 568 (to be measured).
+  1146. Vision: the pickthree bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/pickthree has right edge at most 320 px at 320 × 568 (to be measured).
+  1147. Vision: the blackjack bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/blackjack has right edge at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1145.
