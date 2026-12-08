@@ -11929,7 +11929,7 @@ Done (2026-12-08):
 3. Done (skeleton). tools/playtest/plaque-draws.cjs prints each Gem Rush plaque's box, border, slice and source at ROUTE=slots, VIEW=390x844@2: one plaque, 467x145 px, border 18px, source gemrush-plaque-band-304-lossless.webp. No dB yet; the reference for the plaque's border-image is still to be chosen (queue 637 item 1).
 
 Queue 637 (2026-12-08; written when queue 636 closed):
-1. Vision: give plaque-draws.cjs a dB reading per plaque, against the lossless band copy it draws, at 390x844@2 and 1280x800@1. Check: the script prints one dB line per plaque at both views and exits 0 with no page error.
+1. Vision: give plaque-draws.cjs a dB reading per plaque (reference chosen 2026-12-08: assets/machine/gemrush-plaque.png, the PNG master of the plate, resampled to each plaque's box; the reading takes an element screenshot of .plaque at deviceScaleFactor 2 over the page background (30, 20, 40), since a border-image has no box of its own to read alone), against the lossless band copy it draws, at 390x844@2 and 1280x800@1. Check: the script prints one dB line per plaque at both views and exits 0 with no page error.
 2. Vision: record the plaque copy's band (the source file) in the Blocked item for queue 631, so the reading can follow the copy's commit. Check: the Blocked bullet names the file and its commit.
 3. Vision: the THIN line in art-copies.md no longer lists spin-gem-boost-440. Check: grep -c 'spin-gem-boost-440' in the THIN part of the table is 0 after regeneration.
 
