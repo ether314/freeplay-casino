@@ -3067,4 +3067,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,dice` after the next merge. Check: only the accepted limits.
 3. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
 
-- Next: item 1 of set 966.
+## Set 966 result (2026-12-08)
+- Item 1 PASS: `title-sizes.cjs` exit 0; `name-check.cjs` exit 0.
+- Item 2 PASS: `landscape-check.cjs --viewports 667x375 --ids lobby,dice` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 3 PASS: `audit.cjs --widths 320,360,390 --ids lobby,slots` exit 0: clean.
+
+## Queue for set 967 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --lobby` and `node tools/ui/small-text.cjs --below 11` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/keyboard` via `audit.cjs keyboard --report <scratchpad>/keyboard7.txt` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 967.
