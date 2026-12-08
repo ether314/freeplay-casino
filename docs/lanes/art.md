@@ -11645,3 +11645,11 @@ Queue 614 (2026-12-08; open; written when queue 613 closed):
 3 RESULT (2026-12-08, DONE, PASS): `docs/lanes/reports/` holds exactly the eight reports listed in `docs/lanes/art-reports.txt`.
 
 Start: queue 614 item 1 is done; queue 615 is next (not yet written).
+
+## Queue 615 (2026-12-08; written when queue 614 closed)
+
+1 RESULT (2026-12-08, DONE, PASS): `spin-gem-boost-560.webp` at a second view. The 560 copy is drawn only by the density bands at 1.93 to 1.99999 and 2.10 to 2.49 on wide screens, not at exactly 2x (the 2x rules end at 1.99999 and the 2.5 rule starts at 2.5), so the earlier 1920 by 1080 at 2x and 844 by 390 at 3x sweeps drew other copies. Measured (`REPORT=... VIEWS=1920x1080@1.95,1920x1080@2.2 ROUTES=slotsboost`): 43.4 dB at 270 by 144 px (1.95x), 42.7 dB at 304 by 163 px (2.2x). Both pass; the copy stays. The coverage note in queue 614 is now closed for all three copies.
+2 Vision: `copies-list.py` lists, for each copy, the density bands in `css/scene.css` that name it, so a second view can be picked from the table rather than by reading the CSS. Check: the table line for `spin-gem-boost-560` names the 1.93 to 1.99999 and 2.10 to 2.49 bands.
+3 Vision: the boost SPIN rules at 2x (`css/scene.css` lines 597, 751, 1471) overlap with the 560 rules at 1.93 to 2.10 wide screens. Check: a measurement at 1920 by 1080 across 1.9, 2.0, 2.05 and 2.1 that records which copy is drawn at each, so the band edges are known.
+
+Start: queue 615 item 2 (the table names the density bands).
