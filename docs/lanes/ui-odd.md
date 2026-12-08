@@ -1014,3 +1014,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 787.
+
+## Set 787 (2026-12-08)
+- Item 1 PASS: the Player-favored filter (127) shows 127 tiles at 1280 px.
+- Item 2 PASS: the first tile in the Slots view is Gem Rush, the same as the first tile in All games, so the filtered order follows the lobby order.
+
+## Queue for set 788 (start item 1 next)
+1. Vision: each filter button's `aria-pressed` (or selected state) matches the visible `.on` class: exactly one filter has `.on` at a time. Record the count of `.on` filters after clicking each filter in turn.
+2. Vision: the Free play filter's view (18 tiles) keeps the filter pill row at the same height as in All games at 390 px. Record both heights.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 788.
