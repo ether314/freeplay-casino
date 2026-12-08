@@ -1,3 +1,7 @@
+## UI lane: the lobby's search box is as wide as the category filters on every phone
+
+On a phone wider than about 390 pixels the search box stopped short of the filter row on the right, because it was capped at 360 pixels. It now fills the row like the filters do, so both edges line up on phones from 320 to 430 pixels wide.
+
 ## UI lane: the lobby's category filters line up with the search box on a phone
 
 On a phone the filter row stopped 19 px short of the search box at its right edge. The filters now fill their row, so both edges line up at 320, 390 and 768 wide.

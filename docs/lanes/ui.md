@@ -42630,3 +42630,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   157. Lobby filter rows at 412 and 360: the row count recorded (set 777 says three rows at 320 and 390). Check: the numbers recorded; three rows at both.
   158. Lobby search and filter right edges at 360 and 412 (within 1 px, the set 818 alignment). Check: equal right edges at both widths.
 - Start: queue item 154 (taps at 412 by 915).
+
+## Set 843 (2026-12-08): queue items 154 to 158 settled; one fix
+- Item 154 (lobby taps at 412 by 915): 0 small targets of 23. Passes.
+- Item 155 (lobby audit at 412): AUDIT clean, exit 0. Passes.
+- Item 156 (lobby widows at 412): 0 one-word last lines of 1144. Passes.
+- Item 157 (filter rows at 360 and 412): 3 rows at both. Passes.
+- Item 158 (search and filter right edges at 360 and 412): FIXED. At 412 the search ended at 376 px and the filters at 396 px: the search box was `min(360px, 100%)`, capped at 360 px, so on any phone wider than about 392 px it fell short of the full-width filter row. (At 390 it happened to fill its row, which is why set 818 looked right.) Fix: `css/app.css` appended `@media (max-width: 560px) { body .game-search { width: 100%; } }`. After: right edges equal at 320 (304), 360 (344), 390 (374), 412 (396) and 430 (414), with 3 filter rows each. Audit clean at 390 and 412; taps 0 small at 412. Changelog entry added. The 1280 desktop search keeps its 360 px box by design.
+- Queue (five new, each with its check):
+  159. Search and filter right edges at 480 and 600 (the phone-to-tablet seam, just past the new 560 px rule): equal within 1 px. Check: the two right edges measured at both widths.
+  160. Lobby audit at 480 and 540 (`audit.cjs --ids lobby --widths 480,540`): exit 0. Check: AUDIT clean.
+  161. Lobby taps at 480 by 800: `tap-size --width 480 --height 800 --ids lobby` reports 0 small targets. Check: 0.
+  162. The search box at 560 and 600 keeps its height at 44 px (the phone bar) so it does not shrink at the seam. Check: the search height measured.
+  163. Lobby filter rows at 480 and 540: the count recorded (the set 777 three-row design at phones; the tablet band may differ). Check: rows recorded; a change only if a row is clipped.
+- Start: queue item 159 (edges at the phone-to-tablet seam).
