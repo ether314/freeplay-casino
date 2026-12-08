@@ -165,7 +165,10 @@ def reading(kind, copy, box, blur=0.0):
         if kind not in _ref:
             _ref[kind] = Image.open(os.path.join(M, KINDS[kind]['ref'])).convert('RGBa')
         if (kind, box, blur) not in _refbox:
-            _refbox[(kind, box, blur)] = comp(blurred(_ref[kind].resize(box, Image.LANCZOS), blur), box)
+            # queue 582 item 1: float32 and at most 48 boxes, so a long --check does not grow past a few GB (a 552 by 296 box was 3.9 MB as float64, unbounded)
+            if len(_refbox) >= 48:
+                _refbox.pop(next(iter(_refbox)))
+            _refbox[(kind, box, blur)] = comp(blurred(_ref[kind].resize(box, Image.LANCZOS), blur), box).astype(np.float32)
         cp = blurred(Image.open(os.path.join(M, copy)).convert('RGBa').resize(box, Image.LANCZOS), blur)
         mse = np.mean((comp(cp, box) - _refbox[(kind, box, blur)]) ** 2)
         _cache[key] = 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
