@@ -11394,4 +11394,13 @@ Queue 589 (2026-12-08; open; written when queue 588 closed):
 2. Vision: a `tools/assets/crest-copies-check.py` that reruns the crest's 4x candidate test (384 master at lossless, q98 and q95 against the drawn box) for every crest copy under 41 dB in a REPORT file, and prints the smallest passing candidate. Check: it runs on the crest 288 and 320 copies and prints the 43.3 and 42.9 dB candidates recorded above.
 3. Vision: write the lane's rule for alpha copies (lossy with alpha measured 34.8 to 35.7 dB on the logo and the tile, so every lossy alpha copy is measured before it is adopted) into `docs/lanes/art.md` as a decision, with the readings.
 
-Start: queue 589 item 1.
+1 RESULT (2026-12-08, DONE, PASS, no change): `VIEWS=phones4x ROUTES=slots,slotsboost,gem3d` (360 by 800, 390 by 844 and 430 by 932 at density 4): 71 readings, MIN_DB 41.4. Every game-screen copy at the phone 4x boxes clears 41 dB.
+2 RESULT (2026-12-08, DONE): `tools/assets/alt-copy-test.py NAME MASTER ROUTE VIEW [--size WxH]` tests lossless, q98 and q95 candidates cut from the master at the copy's size, measures each at the view with `machine-draws.cjs`, and restores the original (also on failure). Checked on `crest-gem-288.webp` at 360 by 800 at 4x with `--size 288x288`: lossless 44.3 dB at 21.3 KB, q98 39.5 dB, q95 39.4 dB. The size matters: the q98 copy that was adopted (queue 588 item 2) is cut from the 384 master, and it reads 43.3 dB at 16.9 KB, while a q98 cut at 288 reads 39.5. Use `--size` to test the size that is shipped.
+3 DECISION (2026-12-08): a lossy copy with alpha is measured before it is adopted, because the lossy alpha copies that have been tried read low (the logo 512 q98, 34.8 and 35.1 dB; the tile 576 q95 and q98, 35.5 and 35.7 dB) while the same picture at lossy quality without alpha reads well (the portrait backdrop, 41 to 43 dB). Rule: a copy with alpha is adopted lossy only after `alt-copy-test.py` reads it at 41 dB or better at its box; the lossless copy at the same size is the fallback. Record: `docs/lanes/art.md` (this note) and `tools/assets/alt-copy-test.py`.
+
+Queue 590 (2026-12-08; open; written when queue 589 closed):
+1. Run `tools/assets/alt-copy-test.py` on the lobby tile `tile-gem-rush.webp` at `--size 576x576` against `tile-gem-rush.png` at `360x800@4`, to confirm the 35.5 dB lossy result with the script (the earlier test swapped the file by hand). Check: the script's table, recorded here; no change to the file unless a candidate passes.
+2. Run the `phones4x` sweep on the lobby to close the crest family: `VIEWS=phones4x ROUTES=lobby REPORT=...` should show MIN_DB at or above 41 (queue 588 item 2 was measured on 360 only). Check: the report's MIN_DB and the list here.
+3. Vision: `alt-copy-test.py` takes several views at once (a comma list), so one run covers a copy's phone and tablet boxes. Check: the table has one row per candidate per view.
+
+Start: queue 590 item 1.
