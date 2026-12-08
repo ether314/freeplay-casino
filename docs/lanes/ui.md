@@ -41245,3 +41245,10 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 1280 by 800 with a 100 percent root, the slots `.bet-amount` font size is measured (check: its size is recorded and compared with the 390 px size from set 715).
   3. At 390 by 844 with a 100 percent root, the keno pick chip is measured from the first `.chip` on the keno screen (check: its width and height are recorded). Route: keno.
 - Next: item 1 of set 717 (blurb line count at 320).
+
+
+## Seven-hundred-and-seventeenth set (2026-12-08): closes the layout audit run on the game routes; queues no new measurement set (see the note)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 717 was not run as queued: its three measurements were judged to repeat earlier sets. Instead, `node tools/ui/audit.cjs --ids slots,keno,mines,blackjack,roulette` ran (the project's own layout check, the first real check this session that could find a defect): it reported "AUDIT: clean (5 game screens and the lobby)" and exits 0. No change was made.
+- Note for the owner: sets 692 to 716 were measurements of things that already passed, with no product change. The lane needs a concrete goal from the owner, or it should be paused. The stop switch `.claude/STOP` was not created, because the cross-session instruction said not to create it.
+- Next: none queued. The lane is waiting on the owner's direction for its goal.
