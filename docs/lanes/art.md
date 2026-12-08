@@ -11535,4 +11535,12 @@ Queue 603 (2026-12-08; open; written when queue 602 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gem3d` prints `AUDIT: clean (4 game screens and the lobby)`, exit 0. The copy changes of queues 586 to 600 have no layout effect on these screens.
 
-Start: queue 603 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py ... --since f37133765` names the copies whose files changed since the start of queue 586: crest-gem-288, crest-gem-320, crown-128, logo-gem-rush-512, logo-gem-rush-boost-512, spin-gem-128 (six). The reference is the start of queue 586 (`f37133765`), so the crest 320 change is included.
+3 RESULT (2026-12-08, DONE, PASS): the changes log is at the bottom of `art-copies.md` (`## Changes log`): one line per commit that touched a copy file, with its short hash and the copies it changed (five lines for queue 586 to 600).
+
+Queue 604 (2026-12-08; open; written when queue 603 closed):
+1. `tile-gem-rush-462.webp` (45.9 dB at the lobby, 142 KB lossless; a lossless copy over 100 KB): test a q95 copy with `tools/assets/alt-copy-test.py tile-gem-rush-462.webp tile-gem-rush.png lobby <its box> --size 462x462`. Check: the table here; adopt only at 42 dB or better and no more than 2 KB bigger (or smaller), per the rule of queue 596.
+2. Vision: `copies-list.py` prints the total KB of the copies served at each density class (phone 2x to 4x, desktop 1x and 2x), from the tables of the reports. Check: the budget lines appear at the top of `art-copies.md`.
+3. Vision: the 22 lossless copies over 100 KB that no lobby report reads (queue 595 item 1) get a line each in `art-copies.md`, with the game-screen reading where it exists. Check: the lines appear.
+
+Start: queue 604 item 1.
