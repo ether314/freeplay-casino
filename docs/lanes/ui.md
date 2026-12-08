@@ -46396,3 +46396,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1146. Vision: the pickthree bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/pickthree has right edge at most 320 px at 320 × 568 (to be measured).
   1147. Vision: the blackjack bet panel stays inside 320 px at 320 × 568. Check: the rightmost `.bj-panel` button on #/blackjack has right edge at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1145.
+
+## Set 1147 (1145 to 1147 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1145 (sicbo bet panel inside 320 px at 320 × 568): rightmost button edge at 289 px across 8 buttons; scroll width 320. Passes.
+- Item 1146 (pickthree bet panel inside 320 px at 320 × 568): rightmost button edge at 289 px across 8 buttons; scroll width 320. Passes.
+- Item 1147 (blackjack bet panel inside 320 px at 320 × 568): rightmost button edge at 298 px across 6 buttons; scroll width 320. Passes.
+- Queue (open; three items):
+  1148. Vision: the sicbo table's bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/sicbo is at least 44 px tall at 390 × 844 (to be measured).
+  1149. Vision: the pickthree bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/pickthree is at least 44 px tall at 390 × 844 (to be measured).
+  1150. Vision: the blackjack bet buttons are at least 44 px tall at 390 × 844. Check: every visible `.bj-panel` button on #/blackjack is at least 44 px tall at 390 × 844 (to be measured).
+- Start: queue item 1148.
