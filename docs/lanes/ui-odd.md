@@ -543,3 +543,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 745.
+
+## Set 745 (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0, `CONTRAST: clean (284 screens at 390, 1280 px)`. The `--ids` filter did not narrow it, so this covered every route.
+- Item 2 PASS: `focus-return.cjs` exit 0: 297 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned.
+
+## Queue for set 746 (start item 1 next)
+1. `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard.txt`, foreground, timeout 500 seconds. Exit 0 is the check.
+2. `node tools/ui/dialog-widows.cjs` (exit 0) and `node tools/ui/name-check.cjs` (exit 0). Both cover every route, so either failure is a fix in the file it names.
+3. Ship notes with `node tools/lane/ship.cjs`.
+
+- Next: item 1 of set 746.
