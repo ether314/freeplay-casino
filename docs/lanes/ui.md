@@ -41259,7 +41259,7 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - (2) Decline cloning any other company's card or watch product. Kept. Those products are real-money sites built on Magic and Pokémon trademarks and art, which the project does not carry. Rejected: a clone of them.
 - (3) The original play-money card-pack opener: accepted as a Vision item for the games lane, with conditions. It must not sell packs, pay prizes, offer cash-out, add streak bonuses or show fake winner tickers (all on README.md's left-out list). It stays a play-money reveal with no purchase. Rejected: a pack opener that buys or pays out, because it falls on that list.
 
-## Six-hundred-and-ninety-seventh... set 718 (2026-12-08): visible fixes, queued and measured (replaces the measurement queue)
+## Seven-hundred-and-eighteenth set (2026-12-08): visible fixes, queued and measured set 718 (visible fixes; replaces the measurement queue) (2026-12-08): visible fixes, queued and measured (replaces the measurement queue)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Item 1 DONE (shipped in this set): the slots banner "Match 3 or more…" sat about 3 px under the reel frame's bottom beads at 390 px. css/app.css now gives `.game.slots .win-lines` a 22 px top margin at widths up to 480 px. Checked by eye: the gap is now about 25 px (scratchpad files slots390.png and slots390-after.png); the banner's top moved from 503 to 519 px.
 - Queue (start item 2 next):
