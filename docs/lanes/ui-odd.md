@@ -893,3 +893,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 776.
+
+## Set 776 (2026-12-08)
+- Item 1 PASS: the game's Back link reads "← Lobby" (7 characters, no aria-label).
+- Item 2 PASS: the Paytable trigger reads "Paytable".
+
+## Queue for set 777 (start item 1 next)
+1. Vision: the `.btn-spin` disabled state at 390 px (while a spin runs) keeps its label readable: its text colour against its background reaches 4.5:1 (use the gradient stops, as in set 758). Record the ratio; spin state only if reachable without playing money (the state may not be reachable headlessly: record that instead).
+2. Vision: the game screen's `.hint` line count at 390 px is at most 3 lines on slots. Record it.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 777.
