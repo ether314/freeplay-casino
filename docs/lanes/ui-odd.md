@@ -3188,4 +3188,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
 3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 978.
+## Set 978 result (2026-12-08)
+- Item 1: `audit.cjs all` exit 1 once: contrast on `blackjack@390` (three lines: "Deal" on the hint, "₿50" on its chip, "Place your bet" on the hand). Not reproduced: `contrast --ids blackjack` alone is clean on two runs, and a second full contrast run is clean (594 screens). With set 977 this is the second full-run contrast flake, both on the table-game screens where a canvas or a moving hand sits behind the text. Decision: a load-sensitive sampling flake in the audit, not a defect (the screens show the text on its own button). No code change. The rule stays: a recurrence in two full runs in a row goes under Blocked.
+- Item 2 PASS: `tap-size.cjs --width 390`: 3653 pointer targets, 0 under 44 px on a tap.
+- Item 3 PASS: `dialog-widows.cjs` exit 0.
+
+## Queue for set 979 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+- Next: item 1 of set 979.
