@@ -948,3 +948,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
 
 - Next: item 1 of set 781.
+
+## Set 781 (2026-12-08)
+- Item 1 PASS: at 320 px the three baccarat zone buttons are at least 78 px tall (limit 44).
+- Item 2 PASS: at 320 px the three zone buttons are at least 89 px wide (limit 44).
+
+## Queue for set 782 (start item 1 next)
+1. Vision: the baccarat zone labels (`.bac-zone-name`, `.bac-zone-odds`) at 320 px do not wrap to more than 2 lines each (height over line-height). Record the counts.
+2. Vision: the baccarat table's total height at 320 px fits the viewport's height for the Deal button (the Deal bottom at most the viewport height plus 40 px, since the page scrolls). Record the Deal bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 782.
