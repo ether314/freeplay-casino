@@ -41589,3 +41589,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. At 768 by 1024, the lobby's tile grid: the number of columns is stated and no tile is narrower than 180 px. Check: measured; if a tile is narrower, adjust the grid's minimum column width. Route: the lobby.
 5. At 1024 by 768, Blackjack: the table and the bet dock both fit above the fold. Check: `fold-check` is run at 1024 by 768 (add `--width 1024 --height 768`) on blackjack; 0 folds, or the route is recorded with the cause. Route: blackjack.
 - Next: set 735 item 1 (the 1024 px topbar).
+
+## Set 735 results (2026-12-08): five tablet checks, all pass, no change
+1. PASS: the lobby's top bar at 1024 by 768 is one row, 61 px tall (brand, balance, sound, "Your numbers").
+2. PASS: the dice game header at 1024 by 768: the "← Lobby" link and the title share a centre line (97 px, difference 0).
+3. PASS: keno at 768 by 1024: no sideways scroll (scroll width 768), the board is 520 px wide in the column with 10 columns of 45 px cells, and at the scroll end the last cell (bottom 483 px) is clear of the Play button (top 746 px).
+4. PASS: the lobby tile grid at 768 by 1024: 2 columns, each tile 351 px (no tile under 180 px), no sideways scroll.
+5. PASS: the fold check at 1024 by 768 on blackjack, dice, keno, roulette, slots and mines: 0 folds.
+- Next: a new section (set 736). Pick from the phone and tablet screenshots not yet looked at (the arcade mini-games at 390 px, the progress and achievements screens at 390 px), with a check per item, queued at the next ship.
