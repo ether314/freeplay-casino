@@ -1664,3 +1664,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision: `node tools/ui/title-sizes.cjs`. Check: at most two title sizes per width (the tool's own rule); recorded.
 
 - Next: item 1 of set 845.
+
+## Set 845 (2026-12-08)
+- Item 1 PASS (no change): `.hero canvas` already has `pointer-events: none`. `elementFromPoint` on the heading's first line returns the H1 at 390 and at 1280 px. The canvas box overlap from set 844 is therefore not a click problem; the art stays.
+- Item 2 PASS on its conditions: `landscape-check.cjs --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0. Exit 1 only from the LOBBY rows (first tile row below the fold at 844 by 390 and 667 by 375): the accepted limit recorded in set 584.
+- Item 3 PASS: `title-sizes.cjs` exit 0: two title sizes per width (26 and 22.4 px at 390; 26 and 30.4 px at 1280). 19 routes have no visible `.game-head h1` (slot and Seven Sins screens, whose name is on the machine plaque; name-check passes for them).
+
+## Queue for set 846 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 390 --ids progress,arcade,slots,gem3d,dice`. Check: exit 0; every tap target 44 px or more; the count per route is recorded.
+2. Vision: `node tools/ui/audit.cjs --widths 390 --ids progress,arcade` (foreground, timeout 580 s). Check: exit 0.
+3. Vision: `node tools/ui/focus-return.cjs` after set 836's run: re-run on the progress page's "Your numbers" only, if the tool allows; else record that the full run from set 836 still stands. Check: exit 0.
+
+- Next: item 1 of set 846.
