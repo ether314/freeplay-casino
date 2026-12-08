@@ -11823,4 +11823,8 @@ Queue 628 (2026-12-08; written when queue 627 closed; usage figures not visible,
 2. Vision: the `copies-list.py` summary counts THIN copies (read by one report only), so a thin reading is visible without reading the table. Check: the summary line gives the THIN count and names them.
 3. Vision: the `spin-sheen-boost-48.webp` known gap: decide and record whether a PNG master can be made from `spin-sheen-boost.webp` at 48 px (it is a lossy copy with no master). Check: a decision line here with the reason; no copy change unless a master is found.
 
-Start: queue 628 item 1.
+1 RESULT (2026-12-08, DONE, NO CHANGE): `spin-gem-boost-408-q95.webp` at exact 2x: 1920 by 1080 at 2x draws it at 276 by 148 px, 41.3 dB (32 readings in the run, MIN_DB 41.2); 1366 by 768 at 2x does not draw this copy. The copy stays NEAR at 41.0 to 41.3 dB across 1.9 to 2.1x.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` summary has a THIN line: 45 copies are read by one report only, named in the line. Gate passes.
+3 DECISION (2026-12-08): `spin-sheen-boost-48.webp` stays a known gap. No PNG master exists in `assets/machine` and no source is in the repo to cut one from; the copy is the only reference, so a re-cut would be measured against itself. Recorded; no copy change.
+
+Queue 628 closed. Next: queue 629 (to be written).

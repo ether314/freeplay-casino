@@ -202,6 +202,9 @@ def main():
     low = min((best[n][0] for n in best), default=0.0)
     summary = (f"Summary: {len(best)} copies, lowest reading {low:.1f} dB, {near} NEAR THE BAR, {under} UNDER THE BAR "
                f"(queue 601 item 3; the flags are per copy, the per-view rows are indented).")
+    # queue 628 item 2: the THIN copies (read by one report only) are counted and named in the summary
+    thin_names = sorted(n for n in best if len(reports_of.get(n, ())) == 1)
+    summary += f"\n\nTHIN (one report reads them): {len(thin_names)}" + (f": {', '.join(thin_names)}." if thin_names else ".")
     # queue 619 item 2: the NEAR copies are named in the summary, not only counted
     near_names = sorted(n for n in best if TARGET <= best[n][0] < TARGET + 1)
     if near_names:
