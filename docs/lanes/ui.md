@@ -44397,3 +44397,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   698. Vision: the lobby's `#/` route after a game and back shows the same tile count and the same chip selection (state survives the round trip). Check: select "Slots", open a game, go back: "Slots" is selected and 20 tiles show.
   699. Vision: the lobby keeps the chip selection after the search is cleared and the page is scrolled (no reset on scroll). Check: select "Table games", scroll 1000 px, and the selected chip is still "Table games" at 390.
 - Start: queue item 697 (wider art sample).
+
+## Set 981 (items 697 to 699 measured; queue refilled)
+
+- Item 697 (every tile in view has its art across a full scroll): 151 distinct tiles came into view while scrolling the grid in 700 px steps, and none was empty when first seen. Passes. (Each tile was checked once, at the first step it appeared.)
+- Item 698 (the chip survives a game round trip): "Slots" is still selected after `#/dice` and Back, with 20 tiles. Passes.
+- Item 699 (the chip survives scrolling): "Table games" is still selected at scroll 1000 px. Passes.
+- Queue (open; three items):
+  700. Vision: the lobby's section head stays readable when a chip count has three digits (for example "All games · 295" at 390 fits one line). Check: the chip labels with the largest count fit one line each at 320 (chip text height at most one line).
+  701. Vision: the search field's count line does not shift the tile grid when it appears (the grid's top does not jump by more than 2 px when the count line first shows). Check: the first tile's top before and after typing the first character is within 2 px, or the count line is above the field (the layout ordering from UI-W428-1 keeps the grid still).
+  702. Vision: the lobby's Escape key clears no chip selection (Escape is for the search and dialogs only). Check: with "Slots" selected and focus on the body, Escape leaves "Slots" selected.
+- Start: queue item 700 (chip labels one line at 320).
