@@ -41330,3 +41330,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Tried 1 (failed, reverted): Spin at full width with no wrap. Spin ran past the right edge (331 px wide, its right edge off the screen) and ½ was clipped on the left. Reverted.
 - Tried 2 (works): the bet line wraps at 321 to 420 px, so the tools sit on one row and Spin takes a full-width row under them. The tools get 8 px between them. css/app.css, the UI-set-721-1 block. Measured at 390 px: tool gaps 8 and 8, Spin 330 px wide, no sideways scroll (scroll width 390). Screenshot checked by eye. Layout audit (wheel, dice): clean. The 320 px rule is unchanged.
 - Items 2 to 5 of set 721 remain queued below.
+
+## Set 721 results (2026-12-08): items 1 and 2 done, items 3 to 5 closed as decisions
+- Item 1 DONE (see the block above, the wheel bet row at 321 to 420 px).
+- Item 2 DONE: baccarat's bet tiles centre their content, so the Banker tile (three lines) started 4 px higher than Player and Tie. `body .game.baccarat .bac-zone { align-content: start }` at 560 px and below (css/app.css, the UI-set-721-2 block). Measured at 390 px: all three titles now start at 639 px; no sideways scroll.
+- Item 3 DECIDED, no change: plinko's nine bins are 36 px wide with 4 px gaps. The strip already fills the board's width (9 × 36 + 8 × 4 = 356 px), so more gap means smaller bins, and the "6.08×" labels need the width. Rejected: shrinking the bins or the labels.
+- Item 4 DECIDED, no change: the baccarat "ROAD" label sits over a history strip (`.bac-road`, js/games/baccarat.js renderRoad) that fills with beads as rounds are dealt. It is empty before the first round, as designed. Rejected: hiding the label until a round is played, which would move the layout when the first bead lands.
+- Item 5 DECIDED, no change: on the wheel, "PAYS ON YOUR STAKE" wraps to two lines in the table's last column, which makes the header row taller. The wrap is a width trade-off in a four-column table; the copy is in the games lane's wheel file, so no change is made here. Rejected: shortening the copy from the ui lane.
+- Next: set 722 needs new visible items from fresh screenshots.
