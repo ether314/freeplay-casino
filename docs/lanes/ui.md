@@ -42530,3 +42530,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   122. The lobby's search box keeps the 44 px tap height at 1920 by 1080 (set 815 range): `tap-size --width 1920 --height 1080 --ids lobby` already reports 0; recorded, and the search's own height recorded.
   123. The lobby audit at 1024 by 768 (`audit.cjs --ids lobby --widths 1024`) exit 0 after sets 815 and 818. Check: AUDIT clean.
 - Start: queue item 119 (no-match message font).
+
+## Set 836 (2026-12-08): queue items 119 to 123 settled
+- Item 119 (no-match message font): the message's computed font is the body's system UI stack. Passes.
+- Item 120 (selected filter at 320, darkest gradient stop): the same gradient and label colour as set 835 item 115, so the same ratio (about 5.2:1) holds at every width; the CSS does not change with width. Passes.
+- Item 121 (tiles under the top bar at scroll 0, 1280): the top bar ends at 61 px; no tile box reaches above it. Passes.
+- Item 122 (search and lobby taps at 1920 by 1080): 0 small targets of 58. Passes.
+- Item 123 (lobby audit at 1024 by 768): AUDIT clean, exit 0. Passes.
+- Note: the probe for item 119 first crashed on a stale tile lookup after a no-match search (no tiles exist then); fixed, not a page fault.
+- Queue (five new, each with its check):
+  124. The no-match message is not under the top bar when the search row is scrolled into view at 390 by 844 (bounding boxes against the top bar's bottom). Check: the message top is below the bar.
+  125. The hero title's line count at 1280 is at most two (text-widows style count on `.hero h1`). Check: at most two lines.
+  126. The lobby's filter row keeps its left and right edges within 1 px of the search at 1280 (the set 818 alignment at desktop). Check: the edges measured.
+  127. A category click resets the lobby's scroll only where it should: the scroll position stays put (set 822 item 62 measured 38 px at 390; re-measure at 1280). Check: the change is under 400 px.
+  128. The lobby's audit at 2560 by 1440 (the largest desktop size) exit 0. Check: AUDIT clean.
+- Start: queue item 124 (no-match message under the top bar).
