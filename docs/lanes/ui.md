@@ -43658,3 +43658,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 482 (tile press at 1024 changes the transform): changed. Passes.
 - Item 483 (top bar 61 px at 1366): 61. Passes.
 - Changelog entry added. Lobby audit at 390: exit 0.
+
+## Set 916 (queue refilled; five items; 484 is the first)
+
+- Queue:
+  484. Vision: the "Your numbers" dialog's focus order: Tab from its first control reaches Close and then wraps inside the dialog (no escape to the page behind). Check: after six Tabs the active element is still inside the dialog at 390.
+  485. Vision: the Paytable and other dialogs close on Escape and return focus (set 850 family). Check: `tools/ui/focus-return.cjs` exit 0 at 1280.
+  486. Vision: the lobby's tile press under reduced motion keeps the tile's `transform` at `none` (no movement). Check: `transform` `none` during press under reduce at 390.
+  487. Vision: the lobby's search input has a visible placeholder and an accessible name at 1280 (set 868 family). Check: `aria-label` present and placeholder non-empty at 1280.
+  488. Vision: the lobby's keyboard mode at 2560 (`audit.cjs keyboard --ids lobby --widths 2560`) after the latest ships. Check: exit 0.
+- Start: queue item 484 (dialog focus wrap at 390).
