@@ -11508,4 +11508,11 @@ Queue 600 (2026-12-08; open; written when queue 599 closed):
 1 RESULT (2026-12-08, DONE, PASS): `copies-list.py` ignores a report made before a copy's file last changed. The table now shows `spin-gem-128.webp` at 47.9 dB and `crown-128.webp` at 45.1 dB (their current lowest views). The NEAR list lost exactly those two copies (checked by diffing the names against the committed table); the NEAR line count fell from 22 to 19 because their per-view rows went with them.
 2 RESULT (2026-12-08, DONE, PASS): `alt-copy-test.py ... --report FILE` writes the same table to FILE (checked: the file holds the rows printed to stdout).
 
-Start: queue 600 item 3.
+3 RESULT (2026-12-08, DONE): no NEAR copy with a master is left unsettled. The NEAR list in `art-copies.md` is now: the boost sheen (KNOWN GAP, queue 596 item 2), `stage-gem.webp` (pooled reference, tested with `--pooled`, queue 598 item 1, kept), `stage-gem-portrait.webp` (decided, queue 588 item 1), `tile-gem-rush-240.webp` (tested, queue 599 item 1, kept) and `spin-gem-boost-904.webp` (tested, queue 597 item 1, kept). Every NEAR line has a recorded decision.
+
+Queue 601 (2026-12-08; open; written when queue 600 closed):
+1. Whole-lobby smoke test, as the lane rules ask (once every few hours): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, in the foreground (about six minutes). Check: the result line is recorded here; any page error is listed with its route and cause.
+2. Regenerate `docs/lanes/art-copies.md` from every phone, desktop and devices report of queues 586 to 600, so the table reflects all the copy changes. Check: `copies-list.py` reports the same count of copies, and the NEAR count matches the list in item 3.
+3. Vision: `copies-list.py` writes a short summary line at the top of `art-copies.md`: the count of copies, the lowest reading, and the NEAR and UNDER counts. Check: the summary line appears and matches the table.
+
+Start: queue 601 item 1.
