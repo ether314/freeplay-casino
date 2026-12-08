@@ -2017,3 +2017,14 @@ Plateau note: the standing checks are clean. The one defect this run found (the 
 3. Vision: `node tools/ui/audit.cjs --widths 320 --ids lobby,progress` (foreground). Check: exit 0.
 
 - Next: item 1 of set 873.
+
+## Set 873 (2026-12-08)
+- Item 1 FOUND A DEFECT, FIXED (shipped as 1b750fe8, UI-O873-1): the gem3d Paytable at 320 kept its figures whole (set 868), but its symbol names broke mid-word ("Amethys / t", "Star (anywher / e)"). The cause is the same `overflow-wrap: anywhere` on the name column that set 868 kept. The name column now uses `overflow-wrap: normal` (breaks at spaces only). Measured after at 320 and 390 on gem3d, slots and slotsboost: every table fits its dialog (279 of 284 px at 320; 322 of 354 px at 390), no sideways scroll. Screenshot: set873-gem3d-paytable-320-after.png in the scratchpad. The top prize figure ends a few pixels inside the dialog's right border at 320: tight, kept. Audit `--widths 320,390 --ids slots,gem3d` exit 0; `dialog-widows` exit 0; smoke `slots,gem3d,dice` passed.
+- Lesson: a fix that keeps the wrap on one column needs a read at the narrowest width, not only the numbers. Set 868's check missed the names.
+
+## Queue for set 874 (start item 1 next)
+1. Vision: `node tools/ui/return-text.cjs --paytable` on current main (after 868 and 873). Check: exit 0; mismatches 0.
+2. Vision: `node tools/ui/audit.cjs --widths 320,390 --ids dice,crash,roulette` (foreground). Check: exit 0.
+3. Vision: scratch screenshot of the Paytable of one non-gem game at 320 by 640 (for example dice), read it. Check: one judgement recorded with the path.
+
+- Next: item 1 of set 874.
