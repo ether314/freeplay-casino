@@ -1,21 +1,22 @@
 {
-  "copies": 196,
+  "copies": 199,
   "under_bar": 5,
   "near_bar": 16,
   "lowest_db": 37.4,
   "budget_by_density_kb": {
-    "3x and up": 4580.1,
+    "3x and up": 4592.3,
     "1x": 606.1,
-    "2x": 2909.9,
-    "1.5x": 1748.4
+    "2x": 2988.4,
+    "1.5x": 1871.1
   },
   "budget_by_route_kb": {
-    "slots": 3502.0,
-    "slotsboost": 3662.0,
+    "slots": 3583.0,
+    "slotsboost": 3661.2,
     "gem3d": 214.0,
     "lobby": 2049.3
   },
   "stale_copies": [
+    "amethyst-224.webp",
     "crown-128.webp",
     "crown-288.webp",
     "spin-gem-128.webp"

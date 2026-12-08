@@ -3138,4 +3138,24 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/title-sizes.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 973.
+## Set 973 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 320`: 3608 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 PASS: `title-sizes.cjs` exit 0.
+
+## Queue for set 974 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+## Set 974 result (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 323 dialogs (296 routes), 676 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 297 routes.
+- Item 3 PASS (accepted limits only): `landscape-check.cjs --viewports 667x375 --ids lobby,slots`: the one below-viewport row each is slots SPIN (set 838) and the lobby first tile (set 584); sideways 0, Close out of reach 0.
+
+## Queue for set 975 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby,slots` (foreground). Check: exit 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 975.
