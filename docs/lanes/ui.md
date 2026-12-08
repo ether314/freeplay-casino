@@ -43160,3 +43160,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   327. Lobby visual at 900 (the tablet band boundary): screenshot read, no visible defect. Check: screenshot read.
   328. Lobby visual at 1366 by 768 (the search-below-fold limit): screenshot read; record the limit in words. Check: screenshot read.
 - Start: queue item 324 (top bar at 768).
+
+## Set 880 (queue item 324: top bar wrap at 768)
+
+- Item 324 (top bar at 768): the bar needs about 844 px of width for one row and has about 722 px at 768, so no gap change fixes it. Decision: keep the wrap and right-align "Your numbers" on its own second row, between 561 and 899 px (`.topbar .numbers-btn { margin-left: auto }`, css/app.css, `UI-S879-1`). The check as written (top within 4 px of the brand) is withdrawn; it cannot pass without shrinking the group. Measured: right edge equals the bar's content edge at 561, 768 and 899 (0 px). At 900 and 1024 the bar is one row, unchanged; at 390 unchanged (top 62). Lobby audit at 390 and 768: clean, exit 0. CHANGELOG entry added.
+- Queue (items 325 to 328 stand; 325 is next):
+  325. Top bar at 1024: one row, "Your numbers" top equal to the brand top within 4 px. Check: measured (the 880 probe gives 11 and 11 at 1024).
+  326. Top bar at 390: the second row is intended; record the phone layout (the numbers button top 62 px). Check: unchanged by 880.
+  327. Lobby visual at 900 (the boundary): screenshot read.
+  328. Lobby visual at 1366 by 768: screenshot read, the search-below-fold limit recorded in words.
+- Start: queue item 325 (top bar at 1024 is already measured one row).

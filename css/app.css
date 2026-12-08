@@ -1002,6 +1002,8 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 360px) { .section-title { font-size: 22px; letter-spacing: 0.08em; } }
 
 @media (min-width: 561px) and (max-width: 1100px) { .topbar .icon-btn { min-height: 36px; } }
+/* UI-S879-1: at 561 to 899 px the bar wraps; "Your numbers" fell to a second row at the left (set 879). It now sits at the right edge of that row, so the wrap reads as designed. */
+@media (min-width: 561px) and (max-width: 899px) { .topbar .numbers-btn { margin-left: auto; } }
 
 @media (max-width: 768px) {
   body .kn-pay { font-size: 13px; }
