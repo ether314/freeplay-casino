@@ -926,3 +926,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 779.
+
+## Set 779 (2026-12-08)
+- Item 1 PASS for what exists: at 320 px the only `.hud-val` on slots is BALANCE, not clipped (93 of 93). Slots has no BET or TOTAL BET readout, so those names do not apply here.
+- Item 2 NOT APPLICABLE on slots: slots has no `.chip` row (0 chips). The chip check moves to baccarat (`#/baccaratboost`, an odd route), which has one.
+
+## Queue for set 780 (start item 1 next)
+1. Chip row on `#/baccaratboost` at 390 px: each `.chip` is at least 44 px tall (`getBoundingClientRect`). Record the smallest height.
+2. Chip row on `#/baccaratboost` at 320 px: each chip is at least 44 px wide. Record the smallest width.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke baccaratboost,slots,dice`.
+
+- Next: item 1 of set 780.
