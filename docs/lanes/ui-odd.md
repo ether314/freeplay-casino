@@ -1135,3 +1135,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 798.
+
+## Set 798 (2026-12-08)
+- Item 1 done: the band between the hero (bottom 364 px) and the filter bar (top 784 px) at 1280 px holds the "YOUR PROGRESS" panel (eyebrow at 415 px, level "Level 1 · Newcomer", XP to level 2, the week's XP, the chest, achievements, floor days, mini-games tried, the last visit's recap, the next step, today's pick, and the "Achievements, chip history and settings" button, ending at 680 px).
+- Item 2 DECIDED, no change: the band is real content (the player's progress), so it is the design, not empty space.
+
+## Queue for set 799 (start item 1 next)
+1. Vision: the progress panel's text at 390 px does not wrap a single word onto its own line (the `text-widows` check covers paragraphs; check the `.pg-*` paragraphs with `text-widows.cjs` output, or read each last line's word count). Record the result.
+2. Vision: the progress panel's `.pg-open` button at 390 px is at least 44 px tall (tap target). Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 799.
