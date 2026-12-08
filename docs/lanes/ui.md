@@ -47014,3 +47014,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1294. Vision: the keno bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/keno has computed position sticky at 568 × 320 (to be measured).
   1295. Vision: the mines bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/mines has computed position sticky at 568 × 320 (to be measured).
 - Start: queue item 1293.
+
+## Set 1199 (1293 to 1295 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1293 (crash bet dock sticky at 568 × 320): computed position sticky. Passes.
+- Item 1294 (keno bet dock sticky at 568 × 320): computed position sticky. Passes.
+- Item 1295 (mines bet dock sticky at 568 × 320): computed position sticky. Passes.
+- Queue (open; three items):
+  1296. Vision: the roulette bet dock is sticky at 568 × 320. Check: `.bj-panel` on #/roulette has computed position sticky at 568 × 320 (to be measured).
+  1297. Vision: the sicbo bet dock is sticky at 390 × 844. Check: `.bj-panel` on #/sicbo has computed position sticky at 390 × 844 (to be measured).
+  1298. Vision: the blackjack bet bar is sticky or in flow without overlap at 568 × 320. Check: `.bj-panel` on #/blackjack has a computed position and its top is at least 0 at 568 × 320 (to be measured).
+- Start: queue item 1296.
