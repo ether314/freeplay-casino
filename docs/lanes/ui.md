@@ -44199,3 +44199,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   644. Vision: the hero card's title is the page's visible first heading (h1) and it is read before the skip link on a screen reader. Check: the first focusable element is the skip link and the first heading is the h1 "Welcome to the House" at 390.
   645. Vision: the lobby's `Escape` is not captured by the search field when the field is empty and focused (Escape blurs it, per UI-V9c-3 in item 244). Check: focus the empty field, press Escape, and `activeElement` is not the field.
 - Start: queue item 643 (Tab order near the hero at 390).
+
+## Set 963 (items 643 to 645 measured; queue refilled)
+
+- Item 643 (the jump link is not an early Tab stop at 390): the first four stops are `#skip-link` ("Skip to games"), the brand link, "Sound on" and the menu button. The jump link comes after the hero, far later, so it is not an early stop and does not compete with the skip link. Passes. (The criterion's wording, "the hero's first control as the second stop", was wrong: the top bar is earlier in the DOM than the hero, as it should be.)
+- Item 644 (the skip link is the first focusable element and the h1 follows it): the skip link is first; the h1 "Welcome to the House" comes after it in the DOM. Passes.
+- Item 645 (Escape in the empty focused search field blurs it): `activeElement` is not the field. Passes, as recorded in item 244 (UI-V9c-3).
+- Queue (open; three items):
+  646. Vision: the top bar's brand link goes to the lobby root (`#/`) at 390. Check: its `href` is `#/` (or the lobby route).
+  647. Vision: the "Sound on" control has an accessible state (`aria-pressed` or a label that changes to "Sound off" when muted) at 390. Check: the control's name or `aria-pressed` reflects the current state, and changes after a click.
+  648. Vision: the top bar's menu (⋯) button has `aria-haspopup` or `aria-expanded` at 390, so its state is announced. Check: the button has `aria-expanded` (true or false) or `aria-haspopup`.
+- Start: queue item 646 (brand link target).
