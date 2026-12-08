@@ -515,7 +515,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .lock-timer { font-family: var(--display); font-size: 34px; margin: 8px 0 14px; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .numbers table, .paytable table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
 .numbers th { text-align: left; font-weight: 600; color: var(--muted); padding: 5px 8px 5px 0; font-size: 14px; }
-.numbers td { padding: 5px 0; font-weight: 800; text-align: right; font-size: 14px; }
+.numbers td { padding: 5px 0; font-weight: 800; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; } /* UI-S938-1: the figures keep their width as a balance changes */
 .numbers tr, .paytable tr { border-bottom: 1px solid var(--line); }
 .numbers h3 { margin: 18px 0 8px; font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--gold2); }
 .setting { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
