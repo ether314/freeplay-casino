@@ -46528,3 +46528,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1179. Vision: the dice "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
   1180. Vision: the lobby's "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (to be measured).
 - Start: queue item 1178.
+
+## Set 1158 (1178 to 1180 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1178 (blackjack "Your numbers" at least 44 px at 390 × 844): 44 px. Passes.
+- Item 1179 (dice "Your numbers" at least 44 px at 320 × 568): 44 px. Passes.
+- Item 1180 (lobby "Your numbers" at least 44 px at 320 × 568): 44 px. Passes.
+- Queue (open; three items):
+  1181. Vision: the top bar's sound button is at least 44 px tall at 390 × 844. Check: the Sound button's height is at least 44 px at 390 × 844 (to be measured).
+  1182. Vision: the top bar's coin balance is at least 44 px tall at 390 × 844. Check: the `.bal-num` container's height is at least 44 px at 390 × 844 (to be measured; the container is to be confirmed).
+  1183. Vision: the top bar's crown mark is not a tap target (aria-hidden) and does not clip at 320 × 568. Check: the crown element's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1181.
