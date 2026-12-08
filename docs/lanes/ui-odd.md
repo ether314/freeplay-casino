@@ -2922,4 +2922,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/close-box.cjs --widths 1280` (the desktop width; the 320 and 390 default is set 951). Check: exit 0 or a named Close outside the viewport.
 
-- Next: item 1 of set 952.
+## Set 952 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3506 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 303 dialogs (286 routes), 630 paragraphs, 0 one-word last lines. The count grew from 299 as new routes merged.
+- Item 3 PASS: `close-box.cjs --widths 1280`: 303 dialogs, 0 Close outside its dialog or the viewport, 0 without a Close.
+
+## Queue for set 953 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/name-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+- Next: item 1 of set 953.
