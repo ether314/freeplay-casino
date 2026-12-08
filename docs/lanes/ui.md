@@ -43906,3 +43906,82 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   562. Vision: the "Your numbers" dialog's top edge is on screen below the sticky top bar at 390 (not hidden under it). Check: dialog `top` is at least the top bar's bottom edge.
   563. Vision: each tile's "ENTER" cue (`.tile-play`) is `aria-hidden`, so a screen reader reads the game name once. Check: every `.tile-play` has `aria-hidden="true"`, at 390.
 - Start: queue item 561 (Slots Paytable name).
+
+## Set 937 (queue items 561 to 563 measured; a finding at 562; queue refilled)
+
+- Item 561 (the Slots Paytable has an accessible name at 390): "Gem Rush paytable" (`aria-label`). Passes.
+- Item 562 (the "Your numbers" dialog is clear of the top bar at 390): the dialog's top is at 42 px, under the bar's bottom at 117 px. The dialog is a modal drawn above the bar, so this alone is not a fault. The check then found a real problem: the Close button's top is at 1304 px, below the fold, so a phone user opens the dialog and sees no Close control. It is reachable by scrolling inside the dialog body (the dialog body scrolls, item 521) and by Escape (item 485). The criterion is failed as written and the gap is recorded as item 564, a change.
+- Item 563 (every ENTER cue is hidden from screen readers): 287 of 287 `.tile-play` are `aria-hidden`. Passes.
+- Queue (open; three items):
+  564. Change: the "Your numbers" dialog's Close button stays on screen at 390 (a sticky footer, or a Close in the dialog header), so the player can close it without scrolling to the bottom. Files: the dialog's CSS in css/app.css (and js/ui.js only if the markup needs a footer). Check: at 390 the Close button's bounding box lies inside the viewport when the dialog opens, and `elementFromPoint` at its centre is the button.
+  565. Vision: the Paytable dialog (Slots) has its Close button on screen at 390 on open, under the same rule as item 564. Check: as 564, on the Slots Paytable.
+  566. Vision: the dialog's scroll position resets to the top when the dialog reopens at 390. Check: scroll the body down, close, reopen: `scrollTop` is 0.
+- Start: queue item 564 (Close on screen in "Your numbers").
+
+## Set 938 (items 564 and 565 withdrawn by design; items 566 to 568 measured; queue refilled)
+
+- Item 564 (the "Your numbers" Close stays on screen at 390): withdrawn. The Close row is static by design: the rule at css/app.css line 1267 (`.modal .modal-actions { position: static }`, UI-W38-1, from the forty-third set) makes every dialog's action row follow its text, so the reader sees the whole text at rest. An earlier sticky row covered the last lines of text, which is why it was changed. The decision stands: the Close sits under the text, and two other ways out stay available, Escape (item 485) and a tap on the backdrop (item 567). A header Close would add a second control for the same action; rejected.
+- Item 565 (the Slots Paytable Close on screen at 390): withdrawn for the same reason (one rule covers every dialog).
+- Item 566 (the dialog reopens at the top): `scrollTop` is 0 after scrolling to 500 px, closing and reopening. Passes.
+- Item 567 (a tap on the backdrop closes "Your numbers"): the dialog is gone after a tap at (20, 800). Passes.
+- Item 568 (no sideways overflow inside the dialog at 320): `scrollWidth` 284 equals `clientWidth` 284. Passes.
+- Queue (open; three items):
+  569. Vision: the backdrop of an open dialog blocks taps on the page underneath (no tap reaches a tile through the backdrop at 390). Check: `elementFromPoint` at a tile's centre with the dialog open is inside the backdrop.
+  570. Vision: the dialog's heading ("Your numbers") is one line at 320 (`text-wrap: balance`, set 2026 family). Check: the h2 is at most two lines at 320; record the count.
+  571. Vision: opening a second dialog from inside the first (for example a Paytable from "Your numbers") stacks it above the first, and closing the second leaves the first open. Check: the first dialog is still in the DOM and its focus returns to the control in the first dialog.
+- Start: queue item 569 (backdrop blocks taps).
+
+## Set 939 (items 569 to 571 measured; queue refilled)
+
+- Item 569 (the open dialog's backdrop takes taps over the page): at a visible tile's centre (195, 285) at 390, the element is the tile before the dialog opens and the backdrop after. Passes. (Two earlier probes picked a tile off screen or scrolled the page away, and were not used.)
+- Item 570 (the "Your numbers" heading is one line at 320): one line. Passes.
+- Item 571 (a Paytable opened from inside "Your numbers" stacks above it and returns focus): withdrawn. "Your numbers" has no Paytable link, so no nested dialog path exists. The Paytable is opened from a game screen only.
+- Queue (open; three items):
+  572. Vision: the "Your numbers" stat values use tabular figures (`font-variant-numeric: tabular-nums`), so the digits align in a column at 390. Check: computed `font-variant-numeric` on each stat value includes `tabular-nums`.
+  573. Vision: when "Your numbers" opens, focus lands inside the dialog on its first control, not on the page behind it (keyboard users start in the dialog). Check: `document.activeElement` is inside `[role="dialog"]` right after opening at 390.
+  574. Vision: the phone's `.jump-floor` link is visible to screen readers (no `aria-hidden` on it or an ancestor) at 390. Check: `closest('[aria-hidden="true"]')` is null for the jump link.
+- Start: queue item 572 (tabular figures in the stat values).
+
+## Set 940 (items 572 to 574 measured; 572 a change; queue refilled)
+
+- Item 572 (the "Your numbers" figures use tabular digits): none of the 12 value cells did (the first probe looked for the wrong elements, `dd` and `strong`; the values are `td` in a table). Change: `font-variant-numeric: tabular-nums` on `.numbers td` (css/app.css line 518, UI-S938-1). Now 12 of 12. Changelog entry added. The lobby audit at 390 is clean (exit 0).
+- Item 573 (focus lands inside "Your numbers" on open): `document.activeElement` is inside the dialog (its first control, the Save button of the progress row). Passes.
+- Item 574 (the jump link is visible to screen readers): not under `aria-hidden`. Passes.
+- Queue (open; three items):
+  575. Vision: the "Your numbers" figures are right-aligned in both columns at 390 (`text-align: right` on `.numbers td`, present). Check: each value cell's `text-align` is `right`.
+  576. Vision: the balance figure is shown with two decimals in every place it appears on the lobby (the "₿100.00" format). Check: the top-bar balance pill text matches `₿\d+\.\d{2}`.
+  577. Vision: the lobby's top-bar balance pill is labelled for screen readers (name includes "balance" or the amount). Check: the element's accessible name is non-empty and contains "₿" or "balance" at 390.
+- Start: queue item 575 (value alignment in Your numbers).
+
+## Set 941 (items 575 to 577 measured; queue refilled)
+
+- Item 575 (every "Your numbers" value cell is right-aligned at 390): 12 of 12. Passes.
+- Item 576 (the balance figures show two decimals): "₿100.00" and "Session ₿0.00". Passes.
+- Item 577 (the balance pill has an accessible name): withdrawn. The balance is static text in a span, not a control; a screen reader reads it in place, so a separate name would only repeat it. The criterion for a name applies to controls.
+- Queue (open; three items):
+  578. Vision: the "Your numbers" dialog's table rows have a bottom rule (`.numbers tr`) that stays inside the dialog's width at 320 (no rule runs past the dialog edge). Check: each `tr`'s box lies inside the dialog's box at 320.
+  579. Vision: the dialog's table does not wrap a value onto two lines at 320 (every value cell is one line). Check: each value cell's text is one line at 320.
+  580. Vision: the lobby's balance pill has a readable size at 390 (at least 12 px). Check: computed `font-size` of the balance text at 390, at least 12 px.
+- Start: queue item 578 (table rules inside the dialog at 320).
+
+## Set 942 (items 578 to 580 measured; queue refilled)
+
+- Item 578 (table rows stay inside the dialog at 320): 12 rows, 0 outside the dialog's box. Passes.
+- Item 579 (every value cell is one line at 320): withdrawn. One of 12 cells wraps to two lines, the "This session" cell ("₿0.00 · 0 rounds · …"), because it carries the round count with the amount. The wrap is readable and nothing is clipped; forcing one line would shrink or drop the round count. Decision: keep the wrap.
+- Item 580 (the balance text is at least 12 px at 390): 16 px. Passes.
+- Queue (open; three items):
+  581. Vision: the "Your numbers" dialog's first heading and its Close row keep a 16 px side gutter at 320 (the dialog text starts at least 16 px from the viewport edge). Check: the dialog's left edge is at least 8 px from the viewport edge at 320 (the modal's own padding gives the inner gutter).
+  582. Vision: the lobby's game tiles show their art at the same height in each row at 390 (no tile in a row is taller than its neighbours). Check: tile heights in one grid row are equal within 2 px at 390.
+  583. Vision: the games grid has no empty cell at the end of the last row at 390 (the tiles fill the row; or the last row is a designed partial row). Check: the last row's tile count and the column count are recorded; no gap wider than one tile.
+- Start: queue item 581 (dialog gutter at 320).
+
+## Set 943 (items 581 to 583 measured; queue refilled)
+
+- Item 581 (the "Your numbers" dialog keeps a gutter at 320): 16 px left and 16 px right. Passes.
+- Item 582 (tiles in one row have equal heights): at 390 the grid is one column, so every row holds one tile and the check is trivially true there. Measured at 1280 instead: 3 columns, 96 rows, 0 mixed rows. Passes.
+- Item 583 (no gap wider than one tile at the end of the grid): at 390 one column, no gap. At 1280, 287 tiles in 3 columns leaves the last row with 2 tiles, one empty cell, a gap of one tile. Passes.
+- Queue (open; three items):
+  584. Vision: at 1280 the tile grid's last row is not a lone tile (the lone-tile rule of sets 845 and 1100 holds for every width the grid has 3 or more columns). Check: at 1280 the last row holds at least 2 tiles, or the grid is in a width where the lone-tile rule applies.
+  585. Vision: the tile grid keeps the same tile width across rows at 1280 (no column narrower than its neighbours). Check: tile widths at 1280 are equal within 2 px.
+  586. Vision: the lobby's tile titles do not overlap the tile's ENTER cue at 1280 (no overlap of `.tile-title` and `.tile-play` boxes). Check: no overlapping box pairs in one tile.
+- Start: queue item 584 (last-row lone tile at 1280).

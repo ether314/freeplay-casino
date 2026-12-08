@@ -21,6 +21,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 
 | Game | Rules | Honest long-run return |
 |---|---|---|
+| Multiplier Duo | Two cards are turned over, a prize card (ten-card strip: five blanks, ×0.4 twice, ×0.8 twice, ×2.4) and a multiplier card (ten-card strip: ×1 eight times, ×2, ×10). The pay is prize times multiplier, stake back included; the best pair pays 24× (1 pair in 100) | 96.0000% exact (`node tools/simulate-multiplierduo.mjs`, enumerates all 100 pairs) |
+| Multiplier Duo Boost (player-favored) | Multiplier Duo with the top prize card ×2.7 instead of ×2.4 (best pair 27×) | 102.0000% exact (`node tools/simulate-multiplierduo.mjs`, enumerates all 100 pairs) |
 | Ring Echo | A ring of 12 segments (values ×0.1, 0, 0.3, 0, 0.6, 0, 0.3, 0, 0.1, 0, 4.36, 0); the pointer lands on each 1 time in 12. A stop pays its segment's value plus half of each neighbour's (the ring wraps), stake back included | 96.0000% exact (`node tools/simulate-ringecho.mjs`, enumerates all 12 stops) |
 | Ring Echo Boost (player-favored) | Ring Echo with the big segment worth 4.72× instead of 4.36× | 102.0000% exact (`node tools/simulate-ringecho.mjs`, enumerates all 12 stops) |
 | Domino Chain | Three dominoes from the 28-tile double-six set. Two tiles connect when they share a pip count. A ring (all three join in a loop, 35 of 3,276 hands) pays 33.66×, a chain (all three in a line, 756 hands) 2×, a link (two connect, 1,820 hands) 0.25×; no connection (665 hands) loses; stake back included | 96.0043% exact (`node tools/simulate-dominochain.mjs`, enumerates all 3,276 hands) |

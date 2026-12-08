@@ -146,6 +146,8 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: lazy('./games/stardouble-boost.js'), art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: lazy('./games/rising.js'), art: lobby.artRising },
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
+  { id: 'multiplierduo', name: 'Multiplier Duo', cat: 'table', badge: 'NEW', blurb: 'Prize card × multiplier card · up to 24× · 96% return', mod: lazy('./games/multiplierduo.js'), art: lobby.artPickBox },
+  { id: 'multiplierduoboost', name: 'Multiplier Duo Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · prize × multiplier · up to 27× · 102% return', mod: lazy('./games/multiplierduo-boost.js'), art: lobby.artPickBox },
   { id: 'ringecho', name: 'Ring Echo', cat: 'table', badge: 'NEW', blurb: '12-segment ring · neighbours echo · 96% return', mod: lazy('./games/ringecho.js'), art: lobby.artWheel },
   { id: 'ringechoboost', name: 'Ring Echo Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · 12-segment ring · big segment 4.72× · 102% return', mod: lazy('./games/ringecho-boost.js'), art: lobby.artWheel },
   { id: 'dominochain', name: 'Domino Chain', cat: 'table', badge: 'NEW', blurb: 'Three dominoes · rings and chains pay · 96% return', mod: lazy('./games/dominochain.js'), art: lobby.artTwoDice },
@@ -453,6 +455,8 @@ TRACK_FOR.packrip = 'lounge';
 TRACK_FOR.clusterpop = 'lounge';
 TRACK_FOR.dominochain = 'lounge';
 TRACK_FOR.ringecho = 'lounge';
+TRACK_FOR.multiplierduo = 'lounge';
+TRACK_FOR.multiplierduoboost = 'lounge';
 TRACK_FOR.ringechoboost = 'lounge';
 TRACK_FOR.dominochainboost = 'lounge';
 TRACK_FOR.clusterpopboost = 'lounge';
