@@ -43603,3 +43603,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   472. Vision: the lobby's `tools/ui/focus-return.cjs --width 390 --height 844` exits 0. Check: exit 0.
   473. Vision: the lobby's contrast audit at 1920 after the last ships (`audit.cjs contrast --ids lobby` covers 390 and 1280 only; record the 1920 reading by hand for the hero text). Check: hero text colour against the card at 1920 recorded.
 - Start: queue item 469 (hero overhang at 900).
+
+## Set 910 (queue item 469: hero coin overhang, a change)
+
+- Item 469 (hero coin overhang at 900 at most 2%): changed `.hero-3d` default `right: -3%` to `-1%` in css/scene.css (UI-S909-1). Measured overhang: 900 px 0.6%, 1024 px 0.7%, 1280 px 0.7%, 390 px 1.4% (phones keep their own -2% rule, unchanged). Screenshot at 900 read: the coin sits inside the dotted frame. Lobby audit at 900 and 1280: exit 0. Passes. Decision: default -1% rather than a width band, because the overhang was the same at every desktop width (about 2.7% at 1024 and 1280 too), so one offset is the smallest change. Rejected: a width-specific rule, which would need a new band with no gain.
+- Changelog entry added.
+- Queue (items 470 to 473 stand; 470 is next).

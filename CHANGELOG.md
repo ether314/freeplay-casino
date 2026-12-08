@@ -1,3 +1,7 @@
+## UI lane: the lobby's 3D coin stays inside the welcome card's frame from 900 px up
+
+On a tablet-width or small laptop screen the coin crossed the card's dotted frame on the right. It now sits inside it, with a small overhang that keeps the breakout look. Phones are unchanged.
+
 ## UI lane: "Your numbers" sits at the right edge of the top bar's second row between 561 and 899 px
 
 On a tablet-width screen the top bar wraps, and "Your numbers" fell to the left of a row of its own. It now sits at the right edge of that row, so the wrap reads as designed. Phones and desktop widths are unchanged.

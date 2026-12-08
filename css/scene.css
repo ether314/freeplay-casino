@@ -126,7 +126,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 
 /* lobby hero coin */
 /* the coin sits to the right of the title, not behind it: keep it narrow and at the edge */
-.hero-3d { position: absolute; right: -3%; top: 0; bottom: 0; width: 38%; z-index: 1; pointer-events: none; }
+.hero-3d { position: absolute; right: -1%; top: 0; bottom: 0; width: 38%; z-index: 1; pointer-events: none; } /* UI-S909-1: was right -3%; the coin crossed the card's dotted frame at 900 (overhang 2.6%) */
 .hero-3d canvas { width: 100%; height: 100%; display: block; }
 .hero-card.has3d .hero-gems { display: none; }
 /* the card is 608 px of content on a laptop: the 3D coin gets its own column beside the copy, at full brightness */
