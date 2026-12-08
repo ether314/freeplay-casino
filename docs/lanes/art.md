@@ -13049,3 +13049,15 @@ Start: queue 733 item 1.
 3. Vision: the split's byte cost, one line: 220 copies added this cycle (base 15,420 bytes, boost 11,480 bytes) against the 224 copies they sit beside (base and boost 224 files on disk). Check: the line in these notes.
 
 Start: queue 734 item 1.
+
+1 DECISION (2026-12-08, no change): the lightbar is not fixed by the logo method. The logo's box is a contain box at two widths (182 px at 390 wide, 220 px at 560 wide), so one split copy per band serves each view. The lightbar's box is 100% by 100% across the reel width, which changes continuously with the viewport (406, 443, 504, 529 and 553 device px across 420 to 540 wide), so a split would need a copy per few pixels (queue 726). The lightbar stays parked under Blocked; the layout question is with the ui lane (cross-lane log, queue 726).
+2 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slotsboost,slots,lobby --widths 390,1280` reports "AUDIT: clean (3 game screens and the lobby)" and exits 0.
+3 RESULT (2026-12-08, DONE): the split's bytes: base 220 cut 15,420 bytes against the base 224 copy 15,864 bytes it sits beside (the 224 copy stays for 390 wide); boost 220 cut 11,480 against boost 224 11,946. Both new copies are smaller than the copies beside them, so the split adds bytes only for the files it introduces, and the 224 copies stay in use below 501 px.
+
+## Queue 735 (2026-12-08; written when queue 734 closed)
+
+1. Vision: the Blocked list has no other item with a band of two discrete boxes. Scan `docs/lanes/art.md`'s Blocked bullets for any copy whose box is a contain box at two or more fixed widths, and write the candidates (one line each). Check: the candidates in the notes, or "none".
+2. Vision: the 224 copies after the split still draw at 390 wide: a standing reading of `logo-gem-rush-224` and `logo-gem-rush-boost-224` at the 390 by 844 at 1.25x view, one run each, already in the q733 report (44.5 and 44.9). Check: the line in the notes, no new run needed unless the css changes.
+3. Vision: the lane's standing layout guard, `node tools/ui/audit.cjs --ids lobby --widths 1366,390`, three-minute limit, foreground. Check: exit 0, or each finding named here.
+
+Start: queue 735 item 1.
