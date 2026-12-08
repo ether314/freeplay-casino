@@ -11560,4 +11560,11 @@ Queue 606 (2026-12-08; open; written when queue 605 closed):
 2. Vision: `copies-list.py` marks a copy UNREFERENCED in its line when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it (the check queue 605 item 3 asks for). Check: the marker appears for a test copy that is removed from a temporary copy of the tree.
 3. Vision: `spin-gem-tablet-copies.py --check` (or a note) so the next re-run does not add the orphans back. Check: the script's output lists only 440.
 
-Start: queue 606 item 1.
+1 DEFERRED (2026-12-08, reason recorded, no change): `gemrush-plaque-band-416-lossless.webp` has no generator in `tools/assets` (searched for `gemrush-plaque-band`), and its only PNG master in `assets/machine` is `gemrush-plaque.png`, a whole plaque, not the band crop the copy was cut from. A test against the whole plaque would measure a different picture, so it is not comparable, as with the stage backdrop before `--pooled`. The copy stays lossless. Queue 607 item 1 finds the band's generator; if none exists, the copy is recorded as a known gap.
+
+Queue 607 (2026-12-08; open; written when queue 606 closed):
+1. Find the generator (or the crop source) of the `gemrush-plaque-band-*-lossless.webp` copies: search `tools/` and `assets/` scripts for the band widths (416, 424, 480) and for `plaque-band`. Check: the script's name is recorded here, or the copy is marked a KNOWN GAP in `copies-list.py` with that reason.
+2. Vision: `copies-list.py` marks a copy UNREFERENCED in its line when nothing in `css/`, `js/`, `index.html` or `tools/playtest/` names it (queue 606 item 2). Check: the marker appears for a test copy that is removed from a temporary copy of the tree.
+3. Vision: `spin-gem-tablet-copies.py` gets a `--check` that lists the widths it would write, so the next re-run does not add orphans back (queue 606 item 3). Check: the output lists only 440.
+
+Start: queue 607 item 1.
