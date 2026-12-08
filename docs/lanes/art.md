@@ -11874,4 +11874,6 @@ Queue 632 (2026-12-08; written when queue 631 closed):
 2. Vision: the `diamond-192.webp` NEAR flag (finding B, queue 630): re-measure the copy at its lowest view (slots 1440 by 900 at 1.5x, the table's reading) in a listed report to see whether the reading is current. Check: a line in the table with its date, and the NEAR flag kept or cleared.
 3. Vision: `copies-list.py` lists each copy's newest reading date next to its lowest reading, so a reader sees how old a reading is. Check: the table line names a date for each copy.
 
-Start: queue 632 item 2.
+2 RESULT (2026-12-08, DONE, CORRECTED, NO CHANGE): the queue 630 note said `diamond-192.webp`'s NEAR reading came from an older report. That was wrong: its lowest reading is from `docs/lanes/reports/q630-bars.txt` (listed, this session), 41.2 dB at slots 1440 by 900 at 1.5x (176 px). The re-run here (`q632-d192.txt`, not listed) did not draw the copy, which is the known draw-retry case. Candidates at 192 (`alt-copy-test.py diamond-192.webp diamond.png slots 1440x900@1.5 --size 192x192`): lossless 15,464 bytes at 41.5 dB; q98 9,074 bytes at 40.6 dB; q95 8,062 bytes at 40.4 dB. All NO under the verdict rule. The copy stays NEAR at 41.2 dB.
+
+Queue 632 open: item 1 and item 3. Start: queue 632 item 1.
