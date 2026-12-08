@@ -41252,3 +41252,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Set 717 was not run as queued: its three measurements were judged to repeat earlier sets. Instead, `node tools/ui/audit.cjs --ids slots,keno,mines,blackjack,roulette` ran (the project's own layout check, the first real check this session that could find a defect): it reported "AUDIT: clean (5 game screens and the lobby)" and exits 0. No change was made.
 - Note for the owner: sets 692 to 716 were measurements of things that already passed, with no product change. The lane needs a concrete goal from the owner, or it should be paused. The stop switch `.claude/STOP` was not created, because the cross-session instruction said not to create it.
 - Next: none queued. The lane is waiting on the owner's direction for its goal.
+
+
+## Decisions (2026-12-08), following the owner's standing answer
+- (1) Re-aim the ui queue at visible fixes, not measurement-only sets. Taken. Rejected: keep measuring. Visible items are now queued below, each with a check a player's eye can confirm.
+- (2) Decline cloning any other company's card or watch product. Kept. Those products are real-money sites built on Magic and Pokémon trademarks and art, which the project does not carry. Rejected: a clone of them.
+- (3) The original play-money card-pack opener: accepted as a Vision item for the games lane, with conditions. It must not sell packs, pay prizes, offer cash-out, add streak bonuses or show fake winner tickers (all on README.md's left-out list). It stays a play-money reveal with no purchase. Rejected: a pack opener that buys or pays out, because it falls on that list.
+
+## Six-hundred-and-ninety-seventh... set 718 (2026-12-08): visible fixes, queued and measured (replaces the measurement queue)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Item 1 DONE (shipped in this set): the slots banner "Match 3 or more…" sat about 3 px under the reel frame's bottom beads at 390 px. css/app.css now gives `.game.slots .win-lines` a 22 px top margin at widths up to 480 px. Checked by eye: the gap is now about 25 px (scratchpad files slots390.png and slots390-after.png); the banner's top moved from 503 to 519 px.
+- Queue (start item 2 next):
+  2. At 390 by 844, the lobby's "Jump to the games" button is centred while the cards are left-aligned to their text edge. Check: the button's left edge is within 2 px of the daily-tokens card's text edge (or the decision to keep it centred is recorded with a screenshot).
+  3. At 1280 by 800, the two action buttons in the progress card ("Achievements, chip history and settings" and "Arcade: every mini-game and what to try next") differ in width (about 357 and 400 px). Check: both are the same width within 1 px.
+  4. At 1280 by 800, the slots Turbo and Auto spins buttons are 32.7 px tall (desktop only; at 390 they are 44). Check: both reach at least 40 px tall at 1280, or the reason for keeping them small is recorded.
+  5. At 390 by 844, the hero's decorative coin crosses the dotted border of the "Members' salon" card. Check: a screenshot shows whether it is intended art; if it is not, the coin is moved inside the border (checked by eye).
+- Cross-lane: the "Next:" line's copy repeats "round" ("First round. Play your first round. 0 of 1 round."). The text is built in js/features/progress.js and js/features/achievements.js, which the features lane owns. I did not edit those files. The request is logged in docs/lanes/cross-lane.md.
+- Next: item 2 of set 718 (the Jump button's alignment at 390).

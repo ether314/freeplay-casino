@@ -773,6 +773,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 .win-lines { text-wrap: balance; }
+/* UI-set-718-1: on a phone the "Match 3 or more" banner sat about 3 px under the reel frame's bottom beads; 22 px keeps it clear of them */
+@media (max-width: 480px) { .game.slots .win-lines { margin-top: 22px; } }
 
 body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
 
