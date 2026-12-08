@@ -1456,3 +1456,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 827.
+
+## Set 827 (2026-12-08)
+- Item 1 PASS: at 390 px the first six lobby tiles are 291 to 294 px tall (limit 44).
+- Item 2 PASS: at 390 px they are 358 px wide (limit 44).
+
+## Queue for set 828 (start item 1 next)
+1. Vision: the lobby's `.tile` hover state at 390 px is not applied on touch (`@media (hover: hover)` guards the lift, `css/app.css:226`); confirm that a touch emulation does not leave a tile lifted after a tap. Record the transform after a tap.
+2. Vision: a tap on a tile at 390 px navigates to the game (the tile link's `href` is a game route). Record the `href` of the first tile.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 828.
