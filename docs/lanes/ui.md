@@ -41075,3 +41075,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the Paytable Close control is measured (check: its height is recorded and compared with 44 px).
   3. At 1280 by 800 with a 100 percent root, the search count line is measured for a term with no match (check: the text and whether the no-match line shows are recorded).
 - Next: item 1 of set 700 (sound button at 390).
+
+
+## Seven-hundredth set (2026-12-08): closes set 700; queues set 701 (the lobby's pill count per filter at 390, the slots game screen's heading size at 1280, the keno cell size at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 700 results (no css or js change this set): item 1 PASS: the topbar sound button is 44 by 44 px at 390 by 844 with a 100 percent root, at the 44 px bar. Item 2 PASS: the Paytable Close control is 46 by 95.5 px at 320 by 568 with a 100 percent root. Item 3 MEASURED: a search for `zzqqxx` at 1280 by 800 shows the count "0 games match “zzqqxx”" (visible) and the no-match line "No games match “zzqqxx”. Clear search" (shown). Probe: the scratchpad file set700.cjs.
+- Queue for set 701, three items, each measured with the result recorded (start item 1 next):
+  1. At 390 by 844 with a 100 percent root, the lobby's filter pill count is measured with the `.on` state (check: the count of pills is 5 and exactly one pill has `.on` or aria-selected true).
+  2. At 1280 by 800 with a 100 percent root, the slots game heading `h1` is measured (check: its size is recorded).
+  3. At 320 by 568 with a 100 percent root, the keno cell `.kn-cell` is measured (check: its height and width are recorded and compared with 44 px).
+- Next: item 1 of set 701 (filter pills and selected state at 390).
