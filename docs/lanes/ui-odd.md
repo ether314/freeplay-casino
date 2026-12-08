@@ -3338,4 +3338,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 993.
+## Set 993 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3748 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 343 dialogs, 726 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 994 (start item 1 next)
+1. Vision: `node tools/ui/title-sizes.cjs` and `node tools/ui/small-text.cjs --below 11` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 994.
