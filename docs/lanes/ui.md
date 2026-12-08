@@ -46575,3 +46575,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1190. Vision: the lobby's game tiles grid has no horizontal scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/ at 390 × 844 (set 1156 measured 390; re-check after the progress card is measured).
   1191. Vision: the blackjack top bar is no taller than the lobby's at 390 × 844. Check: the `.topbar` height on #/blackjack is at most 117 px at 390 × 844 (to be measured).
 - Start: queue item 1189.
+
+## Set 1162 (1189 to 1191; 1189 selector unresolved, 1190 and 1191 pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1189 (progress card inside 390 px): the selector (`.progress`, `#progress`, `[class*="progress"]`) matched no element on the lobby, so the progress card was not measured. Not passed. The card's class is to be found from `js/lobby.js` in the next set. Left open.
+- Item 1190 (lobby no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Item 1191 (blackjack top bar at most 117 px at 390 × 844): 117 px. Passes.
+- Queue (open; three items):
+  1189. (still open) Vision: the lobby's progress card is inside 390 px at 390 × 844. Check: the progress card's right edge is at most 390 px at 390 × 844 (selector to be found in `js/lobby.js`).
+  1192. Vision: the lobby's section titles have no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
+  1193. Vision: the blackjack top bar's "Your numbers" button is inside 390 px at 390 × 844. Check: its right edge is at most 390 px at 390 × 844 (to be measured).
+- Start: queue item 1189.
