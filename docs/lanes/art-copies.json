@@ -1,8 +1,8 @@
 {
   "copies": 120,
   "under_bar": 0,
-  "near_bar": 5,
-  "lowest_db": 41.3,
+  "near_bar": 7,
+  "lowest_db": 41.1,
   "budget_by_density_kb": {
     "3x and up": 1845.6,
     "1x": 606.1,
@@ -15,8 +15,5 @@
     "gem3d": 169.7,
     "lobby": 1943.7
   },
-  "stale_copies": [
-    "crown-128.webp",
-    "spin-gem-128.webp"
-  ]
+  "stale_copies": []
 }

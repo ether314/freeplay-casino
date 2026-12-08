@@ -11631,4 +11631,13 @@ Queue 613 (2026-12-08; open; written when queue 612 closed):
 2. `docs/lanes/art-reports.txt` lists the current report files, one per line, and `tools/assets/check-copy-table.sh` runs `copies-list.py --check` on them, so the table check is one command. Check: the script exits 0 on the committed files.
 3. Vision: the lane's ship step runs `check-copy-table.sh` before a copy change is merged (a note in `docs/lanes/art.md`, not a change to `ship.cjs`). Check: the note exists and names the script.
 
-Start: queue 613 item 1.
+1 RESULT (2026-12-08, DONE, PASS, finding): the three lowest THIN copies at a second view: `spin-gem-boost-560.webp` 42.1 dB (slotsboost 390 by 844 at 2x, its only drawn view); `tile-gem-rush-240.webp` 41.8 dB and `spin-gem-boost-904.webp` 41.9 dB, both drawn only at their original views (lobby 1280 by 720 at 1.5x; slotsboost 390 by 844 at 4x) in the sweeps tried (lobby 390 by 844 at 3x, 1440 by 900 at 2x and 1x, 1280 by 720 at 1.5x, 390 by 844 at 2x and 4x). Nothing under 41 dB. The THIN mark is about coverage: these copies were never drawn at a second view, so the sweeps cannot give one.
+2 RESULT (2026-12-08, DONE, PASS): `docs/lanes/art-reports.txt` lists the eight reports the table is built from, copied into `docs/lanes/reports/`; `tools/assets/check-copy-table.sh` runs `copies-list.py --check` on them from anywhere. Checked: `check ok`, exit 0 on the committed files; the committed table and sidecar were regenerated from the listed reports (the queue 612 amethyst report changed the totals).
+3 RESULT (2026-12-08, DONE): the how-to note at the top of `art.md` names the wrapper; the ship step itself is unchanged (a copy change is checked by running `tools/assets/check-copy-table.sh` before `ship.cjs`).
+
+Queue 614 (2026-12-08; open; written when queue 613 closed):
+1. Vision: the copies with coverage gaps (`tile-gem-rush-240`, `spin-gem-boost-904`, `spin-gem-boost-560`) get a sweep that draws them at more than one view, by changing the test's view list rather than the copies. Check: a report lists each copy at two views, or the note says no second view exists in the CSS.
+2. Vision: `tools/assets/check-copy-table.sh` is run by the art lane's own checks in its notes, so a copy change cannot ship with a failing table. Check: the note in `art.md` names it as a gate.
+3. Vision: the `docs/lanes/reports/` files are kept to the eight in the list; older reports are deleted when a list replaces them. Check: the folder holds only the listed reports.
+
+Start: queue 614 item 1.
