@@ -418,3 +418,15 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Vision sssss (new): the lobby hero paragraph (`.hero p`) has non-empty text at 390 by 844.
 
 - Next: item 1 of set 734 (blurb text on six lobby tiles).
+
+## Set 734 (2026-12-08)
+- Item 1 PASS: the first six lobby tiles each have blurb text (lengths 35, 46, 31, 32, 59, 45; scratchpad `set734.cjs`).
+- Item 2 PASS: the lobby hero paragraph has 70 characters of text at 390 by 844.
+- Item 3 PASS: the `.btn-spin` reads "SPIN" on `slots`, `gem3d` and `vaultrush`.
+
+## Set 735 (start item 1 next)
+1. Vision ttttt (new): each of the first six lobby tile blurbs is at most 90 characters (text length of `.tile-blurb` or `.tile-info p`).
+2. Vision uuuuu (new): the lobby hero paragraph is at most 160 characters at 390 by 844.
+3. Vision vvvvv (new): the game `.hint` text on `slots` is at most 160 characters.
+
+- Next: item 1 of set 735 (blurb text length on six tiles).
