@@ -11753,4 +11753,6 @@ Queue 623 (2026-12-08; written when queue 622 closed):
 2. Vision: `copies-list.py` names the views of each NEAR copy in the summary (queue 622 item 2). Check: the summary's NEAR line lists each NEAR copy's lowest view.
 3. Vision: the `CENTRE_BANDS` lobby density ranges for `crown-288.webp` and `diamond-288.webp` get a line in `art-copies.md` (queue 622 item 3). Check: the table names those ranges.
 
-Start: queue 622 item 2 (then 623 item 1).
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py`'s summary line names each NEAR copy with the route and view of its lowest reading (for example `diamond-288.webp at slotsboost 1920x1080@1.9`, `tile-gem-rush-240.webp at lobby 1280x720@1.5`). The gate passes: 137 copies, 11 reports.
+
+Queue 623 open: item 1 (route-specific diamond copy) and item 3 (the lobby ranges in the table). Start: queue 623 item 3, then item 1.
