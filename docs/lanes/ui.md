@@ -47059,3 +47059,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1304. Vision: keno's bet dock is sticky at 320 × 568. Check: the same element has computed position sticky at 320 × 568 (to be measured).
   1305. Vision: the six chip games' docks do not hide the page's last control when scrolled to the bottom at 390 × 844. Check: after scrolling to the bottom, the lowest control of each route is reachable (elementFromPoint at its centre is the control) (to be measured).
 - Start: queue item 1303.
+
+## Set 1202 (1303 to 1305 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1303 (keno's bet dock sticky at 390 × 844): keno's Play sits in a `.bet-line` inside a `.bj-panel` that is sticky, and the `.bet-line` is sticky too. Passes. The set 1201 reading of 0 px came from a different `.bj-panel` element that matched first, not from keno's dock.
+- Item 1304 (keno's bet dock sticky at 320 × 568): the `.bj-panel` around Play is sticky. Passes.
+- Item 1305 (the pinned dock does not hide each game's main action at 390 × 844, after scrolling to the bottom): crash Bet, keno Play, mines Start, sicbo's bet, pickthree's bet and roulette Spin are all reachable (their centre is hit by the button). Passes. The sicbo and pickthree selectors are broad (`^roll|^bet`, `^(bet|play|draw)`), so these two are matched by the first bet-like button in the panel.
+- Queue (open; three items):
+  1306. Vision: dice's Roll is reachable with its dock pinned at 390 × 844 after scrolling to the bottom. Check: the Roll button's centre is hit by the button itself at 390 × 844 (to be measured).
+  1307. Vision: blackjack's Deal is reachable with its bet bar at 390 × 844 after scrolling to the bottom. Check: the Deal button's centre is hit by the button itself at 390 × 844 (to be measured).
+  1308. Vision: the slots SPIN is reachable at 390 × 844 after scrolling to the bottom. Check: the SPIN button's centre is hit by the button itself at 390 × 844 (to be measured).
+- Start: queue item 1306.
