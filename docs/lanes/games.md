@@ -574,3 +574,5 @@ in the lobby and its simulator matches the README.
 - The lane is paused with the documented off switch: `.claude/STOP` in this checkout (untracked, excluded locally, so it stops only this checkout). Nothing is in flight.
 - Last shipped: Nudge Reels and the reel styling on six reel screens (on `main`). Blocked: the photo-real symbols need the art lane's renders.
 - To restart: delete `.claude/STOP` in this checkout, then continue from the Blocked note above.
+
+- 2026-12-08 (item 66): Pack Rip Binder shows "This visit": packs opened, wagered, returned, net (own totals, memory only, never saved). Vision items checked and closed: screen-reader naming (result line is announced by `ui.js`; cards and pips carry full labels) and landscape (`landscape-check --ids packrip`: 0 findings). Playtest covers the line.
