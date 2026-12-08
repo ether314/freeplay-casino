@@ -46312,3 +46312,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1126. Vision: the keno board's cells stay inside the 320 × 568 viewport width. Check: the first and last `.kn-cell` edges are inside 0 to 320 px at 320 × 568 (to be measured).
   1127. Vision: the blackjack felt's text stays inside the felt at 320 × 568. Check: the "BLACKJACK PAYS" label box is inside `.felt` at 320 × 568 (to be measured; read by eye if the selector fails).
 - Start: queue item 1125.
+
+## Set 1140 (1125, 1126 pass; 1127 partly measured)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1125 (top bar "Your numbers" at least 44 px at 320 × 568): 44 px. Passes.
+- Item 1126 (keno cells inside 320 px): cells span 28 to 292 px. Passes.
+- Item 1127 (blackjack felt text inside the felt at 320 × 568): the HTML text in the felt ("Place your bet") is inside the felt box. The "BLACKJACK PAYS 3 TO 2" lettering is drawn in the felt's SVG, so the DOM query does not reach it. Restated: read the 320 × 568 screenshot by eye in the next set. Not passed yet.
+- Queue (open; three items):
+  1127. Restated (see above): the felt's lettering stays inside the felt at 320 × 568 (read by eye from a screenshot; to be read).
+  1128. Vision: the dice "Roll under" and "Roll over" buttons are at least 44 px tall at 320 × 568. Check: both heights are at least 44 px at 320 × 568 (to be measured).
+  1129. Vision: the crash graph's top edge is inside the 320 × 568 viewport. Check: `.crash-view` top is at most 568 px at 320 × 568 (to be measured).
+- Start: queue item 1127.
