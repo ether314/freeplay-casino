@@ -44913,3 +44913,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   818. Vision: the dice h1 is a visible heading at least 24 px tall at 320 px. Check: the `h1` on #/dice at 320 px has a bounding box at least 24 px tall and 100 px wide.
   819. Vision: the gem3d heading's text stays available to screen readers. Check: `document.querySelector('h1').textContent` on #/gem3d is "Gem Rush 3D".
 - Start: queue item 817.
+
+## Set 1024 (items 817 to 819 measured; 817 withdrawn: slots heading is also hidden; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 817 (slots h1 visible at least 24 px tall at 320): withdrawn. The slots `h1` ("Gem Rush") is the same visually hidden pattern as gem3d (1 × 1 px, absolute, overflow hidden). The visible title is a graphic. The check measured the hidden box. (Set 983's width check did not measure the box, so the pattern was not visible earlier.)
+- Item 818 (dice h1 visible at least 24 px tall and 100 px wide at 320): 115 × 24 px. Passes. This is the visible heading in the lane's routes so far.
+- Item 819 (gem3d heading text for screen readers): "Gem Rush 3D". Passes.
+- Queue (open; three items):
+  820. Vision: the dice heading sits in the first screen at 390 (top above 844 px). Check: the dice `h1` top at 390 × 844 is less than 844 px.
+  821. Vision: the slots route's graphic title has an accessible name. Check: the slots route has an element with `role="img"` or `alt` text containing "Gem Rush" (the visible title is a graphic; its name must exist).
+  822. Vision: the lobby has at most one h1 at 390. Check: `document.querySelectorAll('h1').length` on the lobby is at most 1.
+- Start: queue item 820.
