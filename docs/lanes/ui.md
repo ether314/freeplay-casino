@@ -46587,3 +46587,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1192. Vision: the lobby's section titles have no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
   1193. Vision: the blackjack top bar's "Your numbers" button is inside 390 px at 390 × 844. Check: its right edge is at most 390 px at 390 × 844 (to be measured).
 - Start: queue item 1189.
+
+## Set 1163 (1189 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1189 (progress card inside 390 px at 390 × 844): the card (`.pg-card-top`, found from `js/features/progress.js`, which builds `.pg-level`) has its right edge at 357 px, and the page's scroll width is 390. Passes.
+- Queue (open; three items):
+  1192. Vision: the lobby's section titles have no sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` is 320 on #/ at 320 × 568 (to be measured).
+  1193. Vision: the blackjack top bar's "Your numbers" button is inside 390 px at 390 × 844. Check: its right edge is at most 390 px at 390 × 844 (to be measured).
+  1194. Vision: the progress card's level text does not clip at 320 × 568. Check: the `.pg-level` scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1192.
