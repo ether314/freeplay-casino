@@ -40881,3 +40881,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Vision hhhhhhhhhh (new): at 320 by 568 with a 120 percent root, every `.filter` pill is at least 44 px tall (check: the smallest height is 44 or more).
   3. Vision iiiiiiiiii (new): at 320 by 568 with a 120 percent root, the Paytable's Close control is at least 44 px tall on slots (check: its height is 44 or more).
 - Next: item 1 of set 681 (jump chip heights at 320).
+
+
+## Six-hundred-and-eighty-first set (2026-12-08): closes set 681; queues set 682 (the lobby's hero picture at 320 with a 120 percent root, the no-match line's tap size at 390, the Paytable's dialog width at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 681 results (no css or js change this set): item 1 PASS: all 4 `.jump-chip` are at least 44 px tall at 320 by 568 with a 120 percent root (heights 63, 63, 44, 44; minimum 44) (Vision gggggggggg). Item 2 PASS: all 5 `.filter` pills are at least 44 px tall at the same size (heights 44, 44, 44, 50, 50) (Vision hhhhhhhhhh). Item 3 PASS: the slots Paytable's Close control is 107 by 51 px at 320 by 568 with a 120 percent root (Vision iiiiiiiiii). Probe: the scratchpad file set681.cjs.
+- Queue for set 682, three items, each measured with the result recorded (start item 1 next):
+  1. Vision jjjjjjjjjj (new): at 320 by 568 with a 120 percent root, the lobby hero picture (`.hero-3d`) is inside the viewport horizontally (check: its left is at or above 320 and its right is at or below 0 and at or above its left).
+  2. Vision kkkkkkkkkk (new): at 390 by 844 with a 100 percent root, the "Clear search" control in the no-match line is inside the viewport (check: its box is inside 0 to 390 and 0 to 844).
+  3. Vision llllllllll (new): at 390 by 844 with a 100 percent root, the slots Paytable dialog's width is at most the viewport width minus 16 px (check: its width is at most 374).
+- Next: item 1 of set 682 (hero picture inside 320 horizontally at 120 percent).
