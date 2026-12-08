@@ -43259,3 +43259,33 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   357. Tile grid at 2560 keeps equal tile widths within 1 px across the first nine tiles. Check: measured widths.
   358. Lobby filters at 2560 keep one row and 44 px heights. Check: pill heights and row count.
 - Start: queue item 354 (visual at 1024).
+
+## Set 887 (queue items 354 to 358)
+
+- Item 354 (lobby at 1024, visual): the progress card, pills, search and first tile row read cleanly. Passes. Count drift again: All games now reads 283 (the games lane added a game); no defect.
+- Item 355 (`audit.cjs keyboard --ids lobby --widths 2560`): KEYBOARD clean, exit 0. Passes.
+- Item 356 (`audit.cjs --ids lobby --widths 2560`): clean, exit 0. Passes.
+- Item 357 (first nine tile widths at 2560): all 321.3 px. Passes.
+- Item 358 (filter pills at 2560): 44 px each, one row. Passes.
+- Queue (five new; item 359 is the first):
+  359. Lobby keyboard mode at 768 after the last ships (`audit.cjs keyboard --ids lobby --widths 768`): exit 0. Check: exit 0.
+  360. Lobby layout audit at 390 after the last ships (`audit.cjs --ids lobby --widths 390`): exit 0. Check: exit 0.
+  361. Lobby contrast audit at 1280 after the last ships (`audit.cjs contrast --ids lobby --report FILE`): exit 0. Check: exit 0 (about four minutes; run in the foreground under ten minutes).
+  362. Count-agnostic filter label check: each filter label's number equals the tiles shown after its click (Slots, Table games, Player-favored, Free play) at 1280. Check: four matches.
+  363. Count-agnostic placeholder check: the search placeholder's number equals the All games label at 390. Check: equal.
+- Start: queue item 359 (keyboard audit at 768).
+
+## Set 888 (queue items 359 to 363)
+
+- Item 359 (`audit.cjs keyboard --ids lobby --widths 768`): clean, exit 0. Passes.
+- Item 360 (`audit.cjs --ids lobby --widths 390`): clean, exit 0. Passes.
+- Item 361 (`audit.cjs contrast --ids lobby`): clean at 390 and 1280, exit 0. Passes.
+- Item 362 (each filter label equals its tile count after the click): Slots 20/20, Table games 116/116, Player-favored 129/129, Free play 18/18. Passes.
+- Item 363 (placeholder number equals All games at 390): 283 and 283. Passes.
+- Queue (five new; item 364 is the first):
+  364. Lobby layout audit at 320 after the last ships (`audit.cjs --ids lobby --widths 320`): exit 0. Check: exit 0.
+  365. Lobby keyboard mode at 390 after the last ships (`audit.cjs keyboard --ids lobby --widths 390`): exit 0. Check: exit 0.
+  366. Lobby text widows at 320 after the last ships (`text-widows.cjs --widths 320 --ids lobby`): exit 0. Check: exit 0.
+  367. Lobby focus ring on the Jump button at 390 after the last ships: solid 3 px. Check: computed outline.
+  368. Lobby small-text at 1280 (`small-text.cjs --below 11 --width 1280 --ids lobby`): 0 elements. Check: reports 0.
+- Start: queue item 364 (layout audit at 320).
