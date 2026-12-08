@@ -12108,7 +12108,17 @@ Queue 655 (2026-12-08; written when queue 654 closed):
 2. Vision: measure crest-gem at each band the list names, at a view the rule matches, and record the readings (or the parked reason). Check: one line per band in these notes.
 3. Vision: the THIN count is re-read after queue 655 and recorded. Check: the count line in these notes.
 
-Start: queue 655 item 1.
+Done (2026-12-08, queue 655):
+1. Done. Every rule that draws crest-gem.webp: css/scene.css 2113 to 2114 (the lobby tile's ::before, image-set, no media), 2116 to 2206 (the Gem Rush Boost tile, the .art-machine.art-boost ::before, dppx bands 1.0 to 3.5 by container width; the 2.75 to 2.8 band at 453 to 460 px is the one the sweep (queue 654) never reached), and 2340 to 2362 (the bet-win crest, a different element). The first reading (412x915@3.5) sits in the 3.45 to 3.5 band with a 362 to 460 px container (rule at 2204 to 2206), so it was in band.
+2. Done. Second and third readings at the 3.5 band: 440x900@3.5 = 42.8 dB (338 px box) and 460x900@3.5 = 42.6 dB (354 px box). Report q655-crest.txt, listed, dated. The copy is unchanged; the three readings are 43.2, 42.8 and 42.6 dB. All above the 42 floor, but 42.6 is close: the crest is at the edge of the lobby's Boost tile, so the next session should not touch the copy without a candidate test.
+3. Done. The gate exits 0 (178 copies from 26 reports). THIN line counts 21.
+
+Queue 656 (2026-12-08; written when queue 655 closed):
+1. Vision: the crest's 2.75 to 2.8 band (453 to 460 px) gets a reading if a window gives that container: a sweep from 430 to 470 px at 2.8 dppx (lobby scrolled). Check: a table of widths and containers, and the reading if one lands in 453 to 460 px.
+2. Vision: the next THIN name in the summary (the first entry of the THIN line, logo-gem-rush-boost-484.webp) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
+3. Vision: the THIN count is re-read after queue 656 and recorded. Check: the count line in these notes.
+
+Start: queue 656 item 2 (item 1 is a sweep that can run in the background).
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
