@@ -1,0 +1,23 @@
+== slotsboost at 1920x1080 at 1.5x: 32 machine pictures drawn, 31 copies
+== slotsboost at 1440x960 at 1.5x: 32 machine pictures drawn, 31 copies
+   stage-gem.webp at 2070x1293 px (slotsboost 1920x1080@1.5, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 2065x1291 px (slotsboost 1920x1080@1.5, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-boost-512.webp at 370x92 px (slotsboost 1920x1080@1.5, contain, ref logo-gem-rush-boost.png): 53.7 dB
+   reel-glass.webp at 1098x659 px (slotsboost 1920x1080@1.5, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-1024.webp at 1098x1098 px (slotsboost 1920x1080@1.5, cover, tiled, ref reel-velvet-1024.png): 42.8 dB
+   lightbar.webp at 1098x14 px (slotsboost 1920x1080@1.5, 100% 100%, ref lightbar.png): 51.6 dB
+   glow-ring-192.webp at 268x100 px (slotsboost 1920x1080@1.5, 100% 100%, ref glow-ring.png): 52.3 dB
+   coin-stack-3-48.webp at 45x45 px (slotsboost 1920x1080@1.5, contain, ref coin-stack-3.webp): 46.1 dB
+   spin-gem-boost-304-q100.webp at 207x111 px (slotsboost 1920x1080@1.5, 100% 100%, ref spin-gem-boost.png): 41.2 dB
+   spin-sheen-boost-96.webp at 87x178 px (slotsboost 1920x1080@1.5, 100% 100%, blur 3.0 px, ref spin-sheen-boost.webp): 52.6 dB
+   star-288.webp at 220x220 px (slotsboost 1920x1080@1.5, img, ref star.png): 52.7 dB
+   diamond-220.webp at 220x220 px (slotsboost 1920x1080@1.5, img, ref diamond.png): 71.5 dB
+   bars-224.webp at 220x220 px (slotsboost 1920x1080@1.5, img, ref bars.png): 45.1 dB
+   ruby-224.webp at 220x220 px (slotsboost 1920x1080@1.5, img, ref ruby.png): 42.8 dB
+   topaz-224.webp at 220x220 px (slotsboost 1920x1080@1.5, img, ref topaz.png): 41.7 dB
+   emerald-224.webp at 220x220 px (slotsboost 1920x1080@1.5, img, ref emerald.png): 41.3 dB
+   seven-gem-288.webp at 220x220 px (slotsboost 1440x960@1.5, img, ref seven-gem.webp): 45.2 dB
+   amethyst-224.webp at 220x220 px (slotsboost 1440x960@1.5, img, ref amethyst.png): 41.4 dB
+   crown-220.webp at 220x220 px (slotsboost 1440x960@1.5, img, ref crown.png): 68.3 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (19 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.2 over 19 readings
