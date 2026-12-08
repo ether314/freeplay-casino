@@ -44989,3 +44989,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   831. Vision: the slots "Paytable" control and the "← Lobby" control use one style of link or button. Check: compare computed font-size, colour and underline of the two on #/slots at 390; if they differ with no reason in the source, record the reason or match them.
   832. Vision: the blackjack screen at 320 × 640 shows its Deal button and bet chips without the fold cutting them. Check: a 2x screenshot read as an image, plus the Deal button's bottom is above 640 px at 320 × 640 (or recorded as below the fold with the reason).
 - Start: queue item 830.
+
+## Set 1030 (items 830 to 832 settled; queue refilled with screenshot reviews)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 830 (gem3d WIN inset: deliberate or inconsistent): deliberate. `.machine-gem-rush .hud-cell.win` (css/scene.css:1633) paints a glow-ring asset behind the WIN figure, so the win cell is a lit ring by design. Decision: keep. No change.
+- Item 831 (slots "Paytable" against "← Lobby" style): both 16 px, weight 800, the same gold (rgb 248, 223, 156). Paytable is underlined because it is a text button (`.link`, app.css:102, UI-L155-1); Lobby is navigation and underlines only on hover (app.css:283). The difference marks the role of each. Decision: keep.
+- Item 832 (blackjack Deal visible at 320 × 640): Deal spans 545 to 598 px, above the 640 px fold; the chips start at 471 px. Passes.
+- Queue (open; three items), screenshot reviews of routes not yet read (read as images at 2x; record any fault found, and its CSS file):
+  833. Vision: keno at 390 × 844 read as an image. Check: 2x screenshot of #/keno at 390 × 844; record the first fault found, or "no fault" with the screenshot's date-free note.
+  834. Vision: crash at 320 × 640 read as an image. Check: 2x screenshot of #/crash at 320 × 640; record the first fault, or "no fault".
+  835. Vision: mines at 390 × 844 read as an image. Check: 2x screenshot of #/mines at 390 × 844; record the first fault, or "no fault".
+- Start: queue item 833.
