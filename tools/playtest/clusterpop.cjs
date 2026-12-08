@@ -50,6 +50,21 @@ server.listen(0, '127.0.0.1', async () => {
       check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /Grids with one/.test(ptx) && /1 in 65,536/.test(ptx), 'the Paytable states the ' + v.pct + '% return and how often each cluster size appears');
       await page.keyboard.press('Escape');
     }
+    // Space deals, and reduced motion deals the whole grid at once
+    const rc = await browser.newContext({ viewport: { width: 320, height: 640 }, reducedMotion: 'reduce' });
+    const rp = await rc.newPage();
+    rp.on('pageerror', (e) => errors.push(String(e.message)));
+    await rp.goto(base + '#/clusterpop', { waitUntil: 'load' });
+    await rp.waitForSelector('.cp-board');
+    await rp.waitForTimeout(400);
+    const w0 = await balance(rp);
+    await rp.keyboard.press('Space');
+    await rp.waitForFunction(() => document.querySelectorAll('.cp-cell.empty').length === 0 && document.querySelectorAll('.cp-cell.hit, .cp-cell.lone').length === 9, null, { timeout: 4000 });
+    const w1 = await balance(rp);
+    const g = await rp.$$eval('.cp-cell', (els) => els.map((e) => Number(e.dataset.c)));
+    const math2 = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/clusterpop-math.js')).href);
+    check(w1 - w0 === math2.returnFor(500, g) - 500, 'Space deals, and with reduced motion the grid arrives at once and pays the math\'s amount');
+    await rc.close();
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
     console.log('screenshots: ' + outDir);
     ok = true;

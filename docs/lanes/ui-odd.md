@@ -2972,4 +2972,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 957.
+## Set 957 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures of 286 routes, 0 closer than 10 px.
+- Item 2 PASS: `focus-return.cjs` exit 0.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 958 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` and `node tools/ui/title-sizes.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844 --ids lobby,slots` after the next merge. Check: only the accepted limits.
+3. Vision: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast6.txt` after the next merge (foreground, about four minutes). Check: exit 0.
+
+- Next: item 1 of set 958.
