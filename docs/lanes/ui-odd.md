@@ -1344,3 +1344,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 817.
+
+## Set 817 (2026-12-08)
+- Item 1 PASS: at 1280 px the claim panel does not overflow (scroll width 308 equals client width 308).
+- Item 2 PASS: at 1280 px the hero card and the claim panel are both 281 px tall (equal).
+
+## Queue for set 818 (start item 1 next)
+1. Vision: the lobby at 1280 px shows the filter row and the search field on the same screen as the hero's first tile (the first tile's top at most 900 px, the viewport height). Record the first tile's top.
+2. Vision: at 1280 px the tile grid's first row is fully visible without scrolling (the first row's tiles' bottoms at most 900 px). Record the bottom.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 818.
