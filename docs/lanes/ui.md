@@ -43817,3 +43817,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   538. Vision: Left arrow from the first chip moves focus to the last chip at 390 (the wrap in the other direction). Check: the focused element is "Free play".
   539. Vision: Home and End keys move focus to the first and last chip at 390. Check: End focuses "Free play", Home focuses "All games". (Record whether the keys are supported; if not, the item becomes a decision: add them or leave the arrow keys alone.)
 - Start: queue item 537 (Right arrow from a middle chip).
+
+## Set 929 (items 534 and 537 to 539 measured; set 928's item 534 corrected; queue refilled)
+
+- Correction to set 928, item 534: it was first written as passing on earlier figures. It is now measured. `title-check.cjs` exit 0 reports 285 game routes, and the "All games" chip reads 285 (set 927). Passes, on this run's figures.
+- Item 537 (Right from a middle chip moves to the next chip): from Table games, Right focuses Player-favored. Passes.
+- Item 538 (Left from the first chip wraps to the last): from All games, Left focuses Free play. Passes.
+- Item 539 (End and Home reach the last and first chips): End focuses Free play, Home focuses All games. Passes. The keys are supported, so no decision is needed.
+- Queue (open; three items):
+  540. Vision: the selected chip's text is at least 12 px at 390 (the phone filter scale, set 891). Check: computed `font-size` of `aria-selected="true"` chip at 390, at least 12 px.
+  541. Vision: the lobby's chip bar keeps the focused chip in view when the keyboard moves focus to a chip that starts off the bar's edge (no focus-hidden chip). Check: after Right presses past the bar's visible edge, the focused chip's box lies inside the bar's visible area (or the bar scrolls to it).
+  542. Vision: the lobby's game-search field's `aria-describedby` target (`#search-count`) exists and is not empty while a search has text at 390. Check: the element exists and its text is non-empty while a query is typed.
+- Start: queue item 540 (selected chip font size).
