@@ -75,6 +75,7 @@ server.listen(0, '127.0.0.1', async () => {
     const labels = await page.$$eval('.pr-pip.on', (els) => els.map((e) => e.getAttribute('aria-label')));
     check(labels.every((l) => /^View .+, (Common|Uncommon|Rare|Epic|Legend|Mythic), pays [\d.]+ times$/.test(l)), 'each revealed card names itself, its rarity and its pay to a screen reader');
     await page.locator('.pr-pip.on').first().click();
+    check(/^Binder \d+\/81$/.test((await page.getByRole('button', { name: 'Binder' }).innerText()).trim()), 'the Binder button shows the found count');
     check(/You hold (1 copy|\d+ copies)\./.test(await page.locator('.modal').innerText()), 'the card viewer says how many copies you hold');
     const t0 = await page.locator('.modal h2, .modal .modal-title, [role="dialog"] h2').first().innerText();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -247,6 +248,14 @@ server.listen(0, '127.0.0.1', async () => {
     check(await poor2.locator('.pr-pack.torn').count() === 0 && await poor2.locator('.pr-card').count() === 0 && (await balance(poor2)) === 300, 'a Prism pack (₿25) with ₿3 in the wallet is refused and nothing is taken');
     await pc.close();
 
+    const dc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await dc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 28 }, (_, i) => [i, 1])))));
+    const dp = await dc.newPage();
+    await dp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await dp.waitForSelector('.pr-pack');
+    await dp.getByRole('button', { name: 'Binder' }).click();
+    check(await dp.locator('.pr-filter.done').count() === 1 && await dp.getByRole('button', { name: 'Common, complete' }).count() === 1, 'a complete rarity gets a tick on its Binder filter (only Common was seeded)');
+    await dc.close();
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join('; ') : ''));
     console.log('screenshots: ' + outDir);
     ok = true;

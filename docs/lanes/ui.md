@@ -46444,3 +46444,75 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1158. Vision: the pickthree bet buttons are at least 44 px tall at 320 × 568. Check: every visible `.bj-panel` button on #/pickthree is at least 44 px tall at 320 × 568 (to be measured).
   1159. Vision: the blackjack bet buttons are at least 44 px tall at 320 × 568. Check: every visible `.bj-panel` button on #/blackjack is at least 44 px tall at 320 × 568 (to be measured).
 - Start: queue item 1157.
+
+## Set 1151 (1157 to 1159 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1157 (sicbo bet buttons at least 44 px at 320 × 568): 8 buttons, smallest 44 px. Passes.
+- Item 1158 (pickthree bet buttons at least 44 px at 320 × 568): 8 buttons, smallest 44 px. Passes.
+- Item 1159 (blackjack bet buttons at least 44 px at 320 × 568): 6 buttons, smallest 46 px. Passes.
+- Queue (open; three items):
+  1160. Vision: the sicbo bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/sicbo has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1161. Vision: the pickthree bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/pickthree has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1162. Vision: the blackjack bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/blackjack has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1160.
+
+## Set 1152 (1160 to 1162 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1160 (sicbo bet button labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes.
+- Item 1161 (pickthree bet button labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes.
+- Item 1162 (blackjack bet button labels not clipped at 320 × 568): 6 buttons, none with overflow. Passes.
+- Queue (open; three items):
+  1163. Vision: the sicbo bet buttons' labels are not clipped at 390 × 844. Check: each visible `.bj-panel` button on #/sicbo has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1164. Vision: the crash bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/crash has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1165. Vision: the keno bet buttons' labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/keno has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1163.
+
+## Set 1153 (1163 to 1165 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1163 (sicbo bet labels not clipped at 390 × 844): 8 buttons, none with overflow. Passes.
+- Item 1164 (crash bet labels not clipped at 320 × 568): 13 buttons, none with overflow. Passes.
+- Item 1165 (keno bet labels not clipped at 320 × 568): 7 buttons, none with overflow. Passes.
+- Queue (open; three items):
+  1166. Vision: the mines bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/mines has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1167. Vision: the roulette bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/roulette has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+  1168. Vision: the dice bet labels are not clipped at 320 × 568. Check: each visible `.bj-panel` button on #/dice has scrollWidth at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1166.
+
+## Set 1154 (1166 to 1168 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1166 (mines bet labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes.
+- Item 1167 (roulette bet labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes.
+- Item 1168 (dice bet labels not clipped at 320 × 568): 8 buttons, none with overflow. Passes. The count comes from `.bj-panel` on dice, which is the dice bet bar.
+- Queue (open; three items):
+  1169. Vision: the sicbo table's own tile labels are not clipped at 390 × 844. Check: every visible element with class `sb-` on #/sicbo has scrollWidth at most its clientWidth at 390 × 844 (to be measured; the selector is to be confirmed).
+  1170. Vision: the lobby tile titles are not clipped at 390 × 844. Check: each visible `#game-tiles` title element has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1171. Vision: the top bar's coin balance is not clipped at 320 × 568. Check: the balance element's scrollWidth is at most its clientWidth at 320 × 568 (to be measured; the selector is to be confirmed).
+- Start: queue item 1169.
+
+## Set 1155 (1169 to 1171 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1169 (sicbo class `sb-` labels not clipped at 390 × 844): 7 leaf elements matched `[class*="sb"]`, none with overflow. Passes. The selector is broad, so the check covers more than the labels.
+- Item 1170 (lobby tile titles not clipped at 390 × 844): 313 matched elements (the selector also matches inner elements, as in set 1118), none with overflow. Passes.
+- Item 1171 (top bar balance not clipped at 320 × 568): `.bal-num` scroll width 88, client width 88. Passes.
+- Queue (open; three items):
+  1172. Vision: the top bar's menu button is at least 44 px wide at 320 × 568. Check: the `...` menu button's width is at least 44 px at 320 × 568 (to be measured).
+  1173. Vision: the lobby's hero title is not clipped at 320 × 568. Check: the `h1` scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+  1174. Vision: the crash multiplier's graph has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` is 390 on #/crash at 390 × 844 (to be measured).
+- Start: queue item 1172.
+
+## Set 1156 (1172 to 1174 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1172 (top bar menu button at least 44 px wide at 320 × 568): the "Music, effects and volume" control (the `...` menu) is 44 px wide; the Sound button is 44 px. Passes.
+- Item 1173 (lobby hero `h1` not clipped at 320 × 568): scroll width 248, client width 248. Passes.
+- Item 1174 (crash no sideways scroll at 390 × 844): scroll width 390. Passes.
+- Queue (open; three items):
+  1175. Vision: the lobby's section headings are not clipped at 390 × 844. Check: each visible `.section-title` has scrollWidth at most its clientWidth at 390 × 844 (to be measured).
+  1176. Vision: the keno's top bar "Your numbers" button is at least 44 px tall at 320 × 568. Check: its height is at least 44 px at 320 × 568 (set 1125 measured 44 px; re-measure on #/keno).
+  1177. Vision: the roulette top bar's "Your numbers" button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
+- Start: queue item 1175.
