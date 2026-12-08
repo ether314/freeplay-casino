@@ -1,3 +1,15 @@
+## Art lane: the Gem Rush backdrop on a phone is sharper
+
+The crystal backdrop behind the Gem Rush slot on a phone at 2 times the screen density and up was saved with a little too much compression, so it read 40.6 dB against the original at every phone size (the target is 41). It is saved at quality 92 now and reads 41.4 dB at six phone screens, including 390 by 844 at 3 times and 412 by 915 at 3.5 times, for 24 KB more on the first load.
+
+## UI lane: 24 games' main buttons are above the fold on a phone held sideways (844 by 390)
+
+- On a phone held sideways (844 by 390), the Roll, Spin, Deal, Draw and Flip buttons of 24 games (Two From the Bag, Two Reel, Edge Walk, Pick Coin, Rising and others, boosts included) sat 8 to 59 px below the fold. These screens are now zoomed to 0.8 in that band, so every one of them is visible. Portrait and taller windows are unchanged; the buttons are a little smaller in this band.
+
+## Art lane: the TOTAL BET coins are sharper on a phone at 2.5 to 4 times the screen density
+
+On the Gem Rush slot, the TOTAL BET stack of coins took one fixed picture on any phone at 2.5 times and up, whatever size it was drawn at: a 390 px phone at 3 times (89 px) read 40.0 dB against the original for the three-coin stack and 40.4 for the five-coin one, and a 412 px phone at 3.5 times (104 px) read 39.0 and 39.8 (the target is 41). The stacks now take the smallest picture that reads 41.5 dB or better on both phone sizes (a window up to 380 px wide, and 384 px and up): the three-coin stack takes the 96 px copy (50.7 dB at 89 px, 47.5 at 104), the five-coin stack takes the 80 px copy up to 3 times, the 96 px copy up to 3.8 times and the full-size picture above. A phone at 3x loads 2 to 5 KB more for the stack.
+
 ## UI lane: Gem Stack's Drop and Bingo's Call are above the fold at 1536 by 864
 
 - Gem Stack's Drop was 16 px below the fold and Bingo's Call 28 px below it in windows 861 to 899 px high. Both screens are now zoomed to 0.9 in that height range, so both buttons are visible. Windows 900 px high and taller are unchanged.
