@@ -43467,3 +43467,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   427. Vision: the lobby's search input has a maximum length or none, with no layout break on a long query at 390 (a 200-character query keeps the layout). Check: sideways scroll 0 after typing a 200-character query at 390.
   428. Vision: the lobby's tile grid has no sideways scroll at 320 with a 200-character search query. Check: sideways scroll 0.
 - Start: queue item 424 (hero card border at 390).
+
+## Set 901 (Vision items 424 to 428)
+
+- Item 424 (hero border visible at 390): 2 px, rgba(218,178,98,0.6). Passes.
+- Item 425 (progress eyebrow at least 11 px at 320): 12 px. Passes.
+- Item 426 (no focus trap in the filter row): Tab from the last filter goes to the search. Passes.
+- Item 427 (200-character query, no sideways scroll at 390): 0. Passes.
+- Item 428 (200-character query, no sideways scroll at 320): 0. Passes.
+- Queue (five new; item 429 is the first):
+  429. Vision: the lobby's no-match message wraps inside the phone gutter at 320 with a 200-character query (no sideways scroll). Check: sideways 0 and the message box inside the viewport.
+  430. Vision: the lobby's search clear (Escape with text) at 320 keeps the list at its full count. Check: tile count after Escape equals the All games label.
+  431. Vision: the lobby's Enter on a focused filter selects it (the tab pattern uses Space or Enter). Check: after Enter on "Slots", Slots is selected.
+  432. Vision: the lobby's keyboard mode at 320 after the last ships (`audit.cjs keyboard --ids lobby --widths 320`): exit 0. Check: exit 0.
+  433. Vision: the lobby's layout audit at 390 after the last ships (`audit.cjs --ids lobby --widths 390`): exit 0. Check: exit 0.
+- Start: queue item 429 (no-match wrap at 320).
