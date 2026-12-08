@@ -12047,7 +12047,18 @@ Queue 649 (2026-12-08; written when queue 648 closed):
 2. Vision: the NEAR copies table in art.md lists spin-gem-boost-304-q100 with its three candidate verdicts (queue 648), so no session retries them. Check: the table row names the three verdicts.
 3. Vision: the lane notes record the run's date for the plaque reading (queue 646 item 3, carried). Check: the Gem Rush plaque section names the last run's date.
 
-Start: queue 649 item 1.
+Done (2026-12-08, queue 649):
+1. Done. The sixth THIN name, coin-stack.webp (band: min-resolution 3.775 dppx and max-width 600 px, css/scene.css line 1976): a second reading at 360x800@4 = 47.2 dB (87 px box; report q649-coinstack.txt, listed, dated). First reading 45.9 dB at 390x844@4 stands. The row has left THIN; the copy is unchanged; the gate exits 0; 178 copies from 25 reports.
+2. Done. The NEAR table note (queue 648) is recorded in the queue 648 entry above; the row for spin-gem-boost-304-q100 in art-copies.md carries NEAR THE BAR with its two readings.
+3. Carried: the plaque section's run date (queue 646 item 3) to queue 650 item 3.
+THIN line now counts 22 (24 at queue 646): spin-gem-boost-304-q100 and coin-stack left THIN, with no net addition since queue 644's entry.
+
+Queue 650 (2026-12-08; written when queue 649 closed):
+1. Vision: the seventh THIN name (the seventh entry of the summary's THIN line, now at the head of the list) gets its second in-band reading, with its css/scene.css band rule named first. Check: its row shows two readings and the gate exits 0.
+2. Vision: the THIN count line in the summary carries its date (carried from queue 646). Check: the THIN line names the count and the table's date.
+3. Vision: the plaque section (docs/lanes/art.md, Gem Rush plaque) names the last run's date. Check: the section has the date.
+
+Start: queue 650 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 

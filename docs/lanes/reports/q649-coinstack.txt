@@ -1,0 +1,26 @@
+== slots at 360x800 at 4x: 32 machine pictures drawn, 31 copies
+== gem3d at 360x800 at 4x: 9 machine pictures drawn, 8 copies
+   stage-gem-portrait.webp at 1834x2821 px (slots 360x800@4, cover, ref stage-gem-portrait.png): 41.4 dB
+   stage-gem-portrait.webp at 1829x2814 px (slots 360x800@4, cover, ref stage-gem-portrait.png): 41.4 dB
+   logo-gem-rush-512.webp at 582x146 px (slots 360x800@4, contain, ref logo-gem-rush.png): 47.2 dB
+   reel-glass.webp at 1027x615 px (slots 360x800@4, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet-768.webp at 1026x1026 px (slots 360x800@4, cover, tiled, ref reel-velvet-768.png): 42.8 dB
+   lightbar.webp at 1027x36 px (slots 360x800@4, 100% 100%, ref lightbar.png): 50.5 dB
+   glow-ring.webp at 525x266 px (slots 360x800@4, 100% 100%, ref glow-ring.png): 58.2 dB
+   coin-stack-3-96.webp at 87x87 px (slots 360x800@4, contain, ref coin-stack-3.webp): 51.5 dB
+   spin-gem-904.webp at 1090x264 px (slots 360x800@4, 100% 100%, ref spin-gem-960.png): 42.3 dB
+   spin-sheen-256.webp at 458x422 px (slots 360x800@4, 100% 100%, blur 8.0 px, ref spin-sheen.png): 57.0 dB
+   seven-gem-288.webp at 205x205 px (slots 360x800@4, img, ref seven-gem.webp): 45.6 dB
+   emerald-288.webp at 205x205 px (slots 360x800@4, img, ref emerald.png): 50.1 dB
+   diamond-288.webp at 205x205 px (slots 360x800@4, img, ref diamond.png): 50.2 dB
+   amethyst-288.webp at 205x205 px (slots 360x800@4, img, ref amethyst.png): 50.1 dB
+   topaz-288.webp at 205x205 px (slots 360x800@4, img, ref topaz.png): 50.3 dB
+   star-288.webp at 205x205 px (slots 360x800@4, img, ref star.png): 53.6 dB
+   crown-288.webp at 205x205 px (slots 360x800@4, img, ref crown.png): 50.1 dB
+   ruby-288.webp at 205x205 px (slots 360x800@4, img, ref ruby.png): 50.5 dB
+   stage-gem-portrait.webp at 1938x2981 px (gem3d 360x800@4, cover, ref stage-gem-portrait.png): 41.4 dB
+   stage-gem-portrait.webp at 1933x2974 px (gem3d 360x800@4, cover, ref stage-gem-portrait.png): 41.4 dB
+   reel-glass.webp at 1027x703 px (gem3d 360x800@4, 100% 100%, ref reel-glass.png): 99.0 dB
+   coin-stack.webp at 87x87 px (gem3d 360x800@4, contain, ref coin-stack.png): 47.2 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (22 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.4 over 22 readings
