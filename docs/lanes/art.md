@@ -13124,4 +13124,14 @@ DECISION (2026-12-08): the 103 and 108 exact copies are not added to the srcset.
 2. Vision: the 360 by 640 at 2x crown (103 px, 43.5): adding the exact 103 cut alone is a 21.5 dB gain (65.0) on the view with no regression risk for the 108 request; measure the entry alone with a swap, and adopt only if the 375 by 667 at 2x view stays at its baseline (40.6, UNDER is not a regression, but it must not get worse). Check: both readings in these notes.
 3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 740 item 1.
+1 RESULT (2026-12-08, DONE; sizes read): the crown reel's `sizes` is the `REEL_BANDS` crown row at `js/games/slots.js:40` (36 bands, ratios 1.1 to about 2.9). Its requests include 107.273 and 108.679 (the 108 view), and also 100.582, 101.785 and 101.89, which are 97 to 102 px. So the "no view requests 97 to 102 px" line above is only true of the sixteen views sampled, not of the table.
+DECISION (2026-12-08, no change): no sizes-free rule and no exact 108 entry. A 108 entry is a srcset change, so it would also move every request between the 110 copy and 108 (including the 100.6 to 101.9 requests the table holds), and those were never measured. The candidate stays `crown-108` (65.1 dB), to be added with a swap test per request, not as a rule.
+2 RESULT (2026-12-08, DONE as a decision, no srcset change): adopting the exact 103 cut (65.0 dB) would also catch the table's 100.6 to 101.9 requests, which are unmeasured. Under the adoption rule that is an unchecked risk, so it is not adopted. The 360 by 640 at 2x view (43.5) stays as it is.
+3 RESULT (2026-12-08, STANDING): no srcset change shipped, so the audit was not needed this cycle.
+
+Next (queue 741, written 2026-12-08):
+1. Vision: measure the 100.582, 101.785 and 101.89 crown requests (the reel's `REEL_BANDS` rows, `js/games/slots.js:40`) at a view that draws them, by a forced width or ratio, not by waiting for a random reel draw. Check: each reading in these notes, or "not reachable at any tested view".
+2. Vision: if, and only if item 1 shows all three requests read at 42 or higher on the 110 copy, the 108 or 103 copies are not needed; if any reads under 41, add one exact copy for it, with a swap test on the views it would catch. Check: the readings and the swap result.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 741 item 1.
