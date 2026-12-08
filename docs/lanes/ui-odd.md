@@ -1069,3 +1069,14 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 792.
+
+## Set 792 (2026-12-08)
+- Item 1 PASS: at 320 px the "No games match" message sits in a 288 px box with no clipping (scroll width equals client width), and the page is 320 px wide with no sideways scroll. (The first probe measured an inline span and read 0; the message's block parent is the box that counts.)
+- Item 2 DECIDED, no change: at 390 px the vertical order is filters (471 px), then the search field (662 px), then the first tile (724 px). The filters sit above the search field by design; my queued order (search above filters) was an assumption. Nothing changed.
+
+## Queue for set 793 (start item 1 next)
+1. Vision: the search field's border and text contrast at 390 px reach 3:1 (the field's border colour against the lobby background, from `getComputedStyle`). Record the ratio.
+2. Vision: the search field's placeholder text contrast reaches 4.5:1 against the field's background. Record the ratio.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 793.
