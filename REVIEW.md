@@ -40,6 +40,8 @@ open for anyone to check later, but they no longer block work.
 
 ## Motion (nobody has watched)
 
+- [ ] Compass Pick and Compass Pick Boost (`#/compasspick`, `#/compasspickboost`, games lane, 2026-12-08): the needle spins and slows onto a direction, the landing lights up and your pick keeps its ring; checked headless only (the needle points at the landing, the wallet equals the math's pay for every pick, layout, contrast, keyboard, sideways phone). A person should watch some spins on a real phone and listen to the sounds (they reuse `spin`, `click`, `cashout`, `tier`, `lose`).
+
 - [ ] Color Runs and Color Runs Boost (`#/colorruns`, `#/colorrunsboost`, games lane, 2026-12-08): the seven gems arrive one by one and a bar under each run lights up; checked headless only (the run bars match the runs, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `click`, `cashout`, `tier`, `lose`).
 
 - [ ] Orbit Match and Orbit Match Boost (`#/orbitmatch`, `#/orbitmatchboost`, games lane, 2026-12-08): the outer ring and then the inner ring appear, the inner ring turns to its best alignment and the matches light up; checked headless only (the lit slots are the best alignment's matches, the wallet equals the math's pay, layout, contrast, keyboard, sideways phone). A person should watch some deals on a real phone and listen to the sounds (they reuse `card`, `spin`, `click`, `cashout`, `tier`, `lose`).
