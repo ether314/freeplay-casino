@@ -44121,3 +44121,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   623. Vision: the Enter key on the Escape-cleared search field does not open any game (no accidental route change). Check: after Escape, pressing Enter leaves `location.hash` unchanged at 390.
   624. Vision: the lobby's `Escape` on the page (no dialog open, field empty) does nothing visible (no stray change of filter or route). Check: with focus on the body and no dialog, Escape leaves the hash and the selected chip unchanged at 390.
 - Start: queue item 622 (chip arrow keys move focus only).
+
+## Set 956 (items 622 to 624 measured; 622 withdrawn by decision; queue refilled)
+
+- Item 622 (the arrow keys move focus only, and selection waits for Enter): withdrawn by decision. The lobby uses automatic activation: an arrow key moves focus and selects the chip at once (fresh context: All games selected, one Right press focuses and selects Slots). The filter list updates at once and a player sees the result without an extra key, so this is kept. The ARIA tabs pattern allows either, and the lobby's choice is the one that suits a filter bar. Earlier probes read the state after a Slots selection from a prior step and looked like a stuck selection; the fresh run shows it is not.
+- Item 623 (Enter after Escape opens no game): the hash stays at its value (empty). Passes.
+- Item 624 (a stray Escape with no dialog changes nothing): the hash and the selected chip are unchanged. Passes.
+- Queue (open; three items):
+  625. Vision: the chip bar's automatic activation updates the tile count at once, without a delay, at 390 (the count is current within 300 ms of the arrow press). Check: after one Right press, the visible tile count equals the new chip's count within 300 ms.
+  626. Vision: the arrow keys wrap at the ends of the chip bar in both directions (Right from the last goes to the first; Left from the first goes to the last). Check: both wraps at 390 (measured earlier at 537 and 538, re-measured with automatic activation).
+  627. Vision: the chip bar's selected chip keeps its gold style when focused and when not (the selected state is visible at rest). Check: the selected chip's computed `border-color` or `background` differs from an unselected chip's at 390.
+- Start: queue item 625 (count updates on arrow).
