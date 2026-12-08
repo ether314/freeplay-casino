@@ -45310,3 +45310,43 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Item 889 (dice chip row top under 320 at 568 × 320): the ₿1 chip spans 200 to 240 px. Passes.
 - Queue (open; three items, all guards): 890 (dice bet line's Roll stays reachable by scroll at 568 × 320: Roll at 414 to 460 in set 1047, so it is one scroll away; check: Roll is scrollable into view, its top ≤ 2 × 320 = 640), 891 (lobby first tile reachable by scroll at 568 × 320: top 323, check top ≤ 640), 892 (the top bar's one-row layout at 568 × 320: top bar height ≤ 80 px; measured 66).
 - Start: queue item 890.
+
+## Set 1055 (890 to 892 measured; all pass; 893 found and fixed: bet chips at 40 px on a phone held sideways)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 890 (dice Roll reachable by scroll at 568 × 320): Roll at 414 to 460 px, under 640. Passes.
+- Item 891 (lobby first tile reachable by scroll at 568 × 320): top 323 px, under 640. Passes. (A reading of 379 px in one script used page coordinates after a reload; the viewport reading of the same build is 323 px, so it is not a regression.)
+- Item 892 (top bar one row, under 80 px at 568 × 320): 58 px. Passes.
+- Item 893 (new, found by measurement): the dice bet chips (₿1, ₿5, ₿10, ₿50) measured 40 px tall at 568 × 320, below the 44 px tap size. Cause: `css/app.css`, the landscape rule `(orientation: landscape) and (max-height: 430px) { .chip { width: 40px; height: 40px } }`. No decision in the notes records 40 px for it.
+- Decision (set 1056): raise that rule to 44 px. The bet dock grows by 4 px; Roll stays at 414 to 460 px (already below the window, a known limit from set 1047). Rejected: keeping 40 px (it breaks the tap rule the audit uses on every other control).
+- Checks after the change: chips 44 px at 568 × 320; `landscape-check.cjs --ids dice,roulette,crash,lobby` exit 0 (sideways 0, no main action below the viewport beyond the known Roll limit); `audit.cjs --ids dice,roulette,crash,lobby --widths 320,390` exit 0.
+- Changelog: "UI lane: the bet chips are 44 px tall on a phone held sideways".
+- Queue (open; three items):
+  894. Vision: the dice bet chips are 44 px tall at 667 × 375 and 844 × 390 as well. Check: every `.chip` on #/dice is at least 44 px tall at both sizes (to be measured).
+  895. Vision: the roulette chips are 44 px tall on a phone held sideways. Check: every `.chip` on #/roulette is at least 44 px tall at 568 × 320 (to be measured).
+  896. Vision: the crash bet chips are 44 px tall on a phone held sideways. Check: every `.chip` on #/crash is at least 44 px tall at 568 × 320 (to be measured).
+- Start: queue item 894.
+
+## Set 1057 (894 to 896 measured; all pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 894 (dice chips at least 44 px at 667 × 375 and 844 × 390): minimum 44 at both. Passes.
+- Item 895 (roulette chips at least 44 px at 568 × 320): minimum 48. Passes.
+- Item 896 (crash chips at least 44 px at 568 × 320): minimum 44. Passes.
+- Queue (open; three items):
+  897. Vision: the slots and blackjack bet controls are at least 44 px tall at 568 × 320. Check: every `button` in the bet dock on #/slots and #/blackjack is at least 44 px tall at 568 × 320 (to be measured).
+  898. Vision: the lobby filter chips and the topbar controls are at least 44 px tall at 844 × 390. Check: every `.filter` and `.icon-btn` on the lobby is at least 44 px tall at 844 × 390 (to be measured; the top bar's icon buttons are 36 px by the recorded tablet decision, so this item may be withdrawn with that reason).
+  899. Vision: the game screens' Lobby back link is at least 44 px tall at 568 × 320. Check: `.back` on #/dice is at least 44 px tall at 568 × 320 (to be measured; set 1053 showed it 62 px, so this is a guard).
+- Start: queue item 897.
+
+## Set 1058 (897 to 899 measured; 898 withdrawn on a recorded decision; 897 restated for slots)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 897 (bet controls at least 44 px at 568 × 320): blackjack's six buttons in the bet dock are all at least 44 px. Passes for blackjack. The slots check matched no button under `.bet-line button, .bj-panel button`: slots' controls sit in another container, so the slots part is not measured yet. Restated: measure slots' spin and bet controls by their own class in the next set.
+- Item 898 (lobby filter chips and top bar controls at least 44 px at 844 × 390): the filter chips pass (none listed under 44). The top bar's buttons are 36 to 40 px ("Sound on" 40, "⋯" 36, "Your numbers" 36). Withdrawn: the top bar's buttons between 561 and 1100 px wide are 36 px by the lane's recorded tablet decision (the tablet top bar notes: 36 px minimum, WCAG AA at 24 px, and 44 px would push "Your numbers" to a third row). Not reopened here.
+- Item 899 (the back link at least 44 px on dice at 568 × 320): the `.back` link is at least 44 px. Passes.
+- Queue (open; three items):
+  900. Vision: the slots spin and bet controls are at least 44 px tall at 568 × 320. Check: measured by slots' own control classes (to be read from the DOM in the next set), each at least 44 px.
+  901. Vision: the blackjack deal and action buttons keep 44 px at 390 × 844. Check: every button in the blackjack action row is at least 44 px tall at 390 × 844 (to be measured).
+  902. Vision: the lobby's Sound button stays on screen at 844 × 390 (top ≥ 0, bottom ≤ 390). Check: its bottom is at most 390 px (to be measured).
+- Start: queue item 900.
