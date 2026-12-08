@@ -11911,4 +11911,7 @@ Queue 635 (2026-12-08; written when queue 634 closed):
 2. Vision: `copies-list.py`'s THIN line names the copies by bytes (largest first), so the next target is the top line. Check: the summary's THIN line starts with the largest copy.
 3. Vision: the 17 listed reports get one line each in `docs/lanes/art-reports.txt`'s header comments, naming the queue that made them. Check: each listed report has its queue in a comment line.
 
-Start: queue 635 item 2 (a small tool change first, then item 1).
+2 RESULT (2026-12-08, DONE, PASS): the THIN line in the summary lists the largest copies first (the top name is `spin-gem-boost-bar-1780.webp`, 209 KB).
+1 RESULT (2026-12-08, DONE, PASS): second views for the SPIN bars 1060 to 1780 (`docs/lanes/reports/q635-bars.txt`, listed, on slots and slotsboost at 736 by 414 at 1.6, 1.9, 2.3 and 2.7x): 1060 at 1.6x 49.6 and 50.1 dB; 1290 at 1.9x 49.5 and 49.5 dB; 1500 at 2.3x 47.5 and 48.0 dB; 1780 at 2.7x 48.4 and 48.8 dB. All pass, and all four widths now have two readings, so none is THIN. The table is 172 copies from 18 reports.
+
+Queue 635 open: item 3. Start: queue 635 item 3.
