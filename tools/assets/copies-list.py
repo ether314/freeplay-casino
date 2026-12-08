@@ -13,6 +13,10 @@ import re
 import sys
 
 TARGET = 41.0
+# queue 598 item 2: copies whose reading cannot be tested with alt-copy-test.py yet, with the reason; shown in the table as KNOWN GAP
+KNOWN_GAPS = {
+    "spin-sheen-boost-48.webp": "no PNG master in assets/machine (the reference is the lossy webp itself); blur not modelled (queue 596 item 2)",
+}
 LINE = re.compile(r"^\s*(\S+\.webp) at (\d+)x(\d+) px \((.*?)\): ([0-9.]+) dB")
 
 
@@ -43,7 +47,8 @@ def main():
     for name in sorted(best):
         db, where = best[name]
         flag = " UNDER THE BAR" if db < TARGET else (" NEAR THE BAR" if db < TARGET + 1 else "")
-        rows.append(f"| `{name}` | {db:.1f} dB{flag} | {where} | {count[name]} |")
+        gap = f" KNOWN GAP: {KNOWN_GAPS[name]}" if name in KNOWN_GAPS else ""
+        rows.append(f"| `{name}` | {db:.1f} dB{flag}{gap} | {where} | {count[name]} |")
         if len(per_view[name]) > 1:
             for view in sorted(per_view[name]):
                 vdb, vwhere = per_view[name][view]

@@ -27,6 +27,16 @@ from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 MACHINE = os.path.join(ROOT, "assets", "machine")
+# queue 598 item 3: the symbol copies live in assets/symbols-3d (masters) and assets/symbols-3d/webp (copies), so both are searched
+SEARCH = [MACHINE, os.path.join(ROOT, "assets", "symbols-3d"), os.path.join(ROOT, "assets", "symbols-3d", "webp")]
+
+
+def locate(name):
+    for d in SEARCH:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError(f"{name} is in none of {', '.join(os.path.relpath(d, ROOT) for d in SEARCH)}")
 TARGET = 41.0
 
 
@@ -58,16 +68,16 @@ def main():
     if "--size" in args:
         w, h = args[args.index("--size") + 1].split("x")
         size = (int(w), int(h))
-    src = Image.open(os.path.join(MACHINE, master)).convert("RGBA")
+    src = Image.open(locate(master)).convert("RGBA")
     if "--pooled" in args:
         # queue 598 item 1: the 1x stage backdrop is measured against its pooled truth (machine-draws.cjs, queue 401 item 2), so the
         # candidates must be cut from that truth too; a plain PNG cut has no caustic pools and reads low for that reason alone.
         spec = importlib.util.spec_from_file_location("gp", os.path.join(ROOT, "tools", "assets", "stage-gem-1x-pooled.py"))
         gp = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gp)
-        src = gp.truth(os.path.join(MACHINE, master), True).convert("RGBA")
+        src = gp.truth(locate(master), True).convert("RGBA")
     size = size or src.size
-    copy_path = os.path.join(MACHINE, name)
+    copy_path = locate(name)
     backup = tempfile.mkdtemp(prefix="alt-copy-")
     shutil.copy2(copy_path, os.path.join(backup, name))
     rows = []
