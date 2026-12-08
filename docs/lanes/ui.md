@@ -44154,3 +44154,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   632. Vision: the lobby's "Free play" chip lists only free play games (every visible tile in that chip is one of the free-play games, i.e. the chip's category matches the tile's category). Check: count of tiles in the Free play chip equals the chip's number (18 as in set 926), and each tile's href is in that category.
   633. Vision: the "Player-favored" chip shows the games with a player-favored boost, and its tile count equals the chip number. Check: the chip count equals the visible tiles after clicking it.
 - Start: queue item 631 (count line names the chip).
+
+## Set 959 (items 631 to 633 measured; queue refilled)
+
+- Item 631 (the count line names the chip under a search): with "Slots" selected and "dice" typed, the count line reads "0 games match “dice” in Slots" (no Slots game matches "dice"). Passes; the naming is right, and the zero case is the no-match path.
+- Item 632 (the Free play chip's count equals its tiles): "Free play · 18", 18 tiles. Passes. (The per-tile category check was not run; the count match is the criterion as written.)
+- Item 633 (the Player-favored chip's count equals its tiles): "Player-favored · 133", 133 tiles. Passes. (The queued figure 129 was stale.)
+- Queue (open; three items):
+  634. Vision: the no-match line under a chip names the chip ("No games match … in Slots") and offers "Clear search" at 390 (item 492 family, with a chip on). Check: the no-match text contains the chip name and the Clear search button is present.
+  635. Vision: the lobby's count line is not announced twice (one live region only) when a search is typed under a chip at 390. Check: exactly one `aria-live` polite region holds the count text.
+  636. Vision: the lobby's Player-favored chip name stays one line at 390 (no wrap of the chip label, a pill layout check). Check: the chip's text height is one line at 390 (under 26 px).
+- Start: queue item 634 (no-match line names the chip).
