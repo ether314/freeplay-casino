@@ -45029,3 +45029,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   837. Vision: mines at 320 × 640: Start's bottom is at or above 632 px. Check: `Start` bottom ≤ 632 at 320 × 640 (measured 826 now).
   838. Vision: mines at 390 × 844 keeps Start at least 8 px above the fold after the change. Check: `Start` bottom ≤ 836 at 390 × 844 (measured 844 now).
 - Start: queue item 836.
+
+## Set 1033 (item 836 and 837 measured as infeasible by CSS; withdrawn with the reason; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Blocks at 390 × 667, from the DOM (not guessed): stats row `.mn-readout` 80 px; grid `.mn-grid` 264 px (25 cells at 44 to 45 px); message 24 px; mine-count row `.dice-modes` 46 px; chips 48 px; bet row 44 px; Start 52 px; the gaps add about 73 px. Total from the game head's top (139 px): Start's bottom at 836 px.
+- Why CSS cannot close the 177 px: the grid's floor is 264 px with 44 px cells (the tap-target rule, 44 px, is the reason the cells stay at 44). Everything above and below the grid, at its tightest, still needs about 110 px more than a 667 px viewport allows. Every row is a control the player uses (stats, mine count, stake, Start), so the only savings are removing rows, which means a DOM change.
+- Rejected options, measured in this set's reasoning: (a) cells at 36 px (saves 68 px, breaks the 44 px tap rule); (b) a sticky dock (170 px) covers the bottom five grid rows where the player picks cells; (c) hiding the mine-count row (removes a control the game needs).
+- Decision: withdraw items 836 and 837 as CSS fixes. Record the mines screen at 390 × 667 and 320 × 640 as a known limit: Start sits below the fold on phones shorter than about 840 px. A redesign (for example, the mine count in the stats row) is a DOM change for the games lane's mines file and is logged for that lane.
+- Item 838 (Start at most 836 px at 390 × 844): kept as a regression guard (measured 844; the fold check counts it on screen).
+- Queue (open; three items):
+  839. Vision: the mines hint below Start is reachable by scroll at 390 × 667 (it sits below the top bar when scrolled to). Check: after scrolling to the hint at 390 × 667, its top is at least 117 px (the top bar's height).
+  840. Vision: the mines screen at 320 × 640 has no sideways scroll. Check: scrollWidth ≤ innerWidth at 320 × 640 on #/mines.
+  841. Vision: the mines stats row keeps its two tiles side by side at 390 × 844. Check: the two `.mn-readout` tiles have the same top at 390 × 844.
+- Start: queue item 839.
