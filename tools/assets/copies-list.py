@@ -141,6 +141,19 @@ def main():
     text += f"\n## Lossless copies over 100 KB ({len(big)})\n\n" + "\n".join(big) + "\n"
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
+    # queue 609 item 3: the same budget as a JSON sidecar, so a later check can compare totals without parsing the table
+    import json
+    sidecar = {
+        "copies": len(best),
+        "under_bar": under,
+        "near_bar": sum(1 for n in best if TARGET <= best[n][0] < TARGET + 1),
+        "lowest_db": round(min((best[n][0] for n in best), default=0.0), 2),
+        "budget_by_density_kb": {cls: round(sum(v.values()) / 1024, 1) for cls, v in served.items()},
+        "budget_by_route_kb": {r: round(sum(v.values()) / 1024, 1) for r, v in served_by_route.items()},
+    }
+    with open(os.path.splitext(out)[0] + ".json", "w", encoding="utf-8") as f:
+        json.dump(sidecar, f, indent=2)
+        f.write("\n")
     print(f"wrote {os.path.normpath(out)}: {len(best)} copies from {len(reports)} reports")
     return 0
 
