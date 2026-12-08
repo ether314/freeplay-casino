@@ -2337,3 +2337,15 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
 
 - Next: item 1 of set 899.
+
+## Set 899 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+
+## Queue for set 900 (start item 1 next)
+1. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 390` on current main. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids vaultrush,gem3d,envy` (foreground). Check: exit 0, or each row named against the set 838 limit.
+
+- Next: item 1 of set 900.
