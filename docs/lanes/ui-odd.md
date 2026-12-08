@@ -2337,3 +2337,27 @@ Plateau note: the standing checks are clean. Each set now repeats a measurement 
 3. Vision: `node tools/ui/return-text.cjs --paytable` on current main. Check: exit 0; mismatches 0.
 
 - Next: item 1 of set 899.
+
+## Set 899 (2026-12-08)
+- Item 1 PASS: `focus-return.cjs` exit 0: 297 dialogs, 0 without focus returned.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 11 Paytable returns checked, 0 mismatches.
+
+## Queue for set 900 (start item 1 next)
+1. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 390` on current main. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids vaultrush,gem3d,envy` (foreground). Check: exit 0, or each row named against the set 838 limit.
+
+- Next: item 1 of set 900.
+
+## Set 900 (2026-12-08)
+- Item 1 PASS: `fold-check.cjs` exit 0: 277 action buttons measured, 0 below the fold; 101 stages, 0 gaps outside the band.
+- Item 2 PASS: `text-widows.cjs --widths 390` exit 0: 1,548 paragraphs and titles, 0 one-word last lines.
+- Item 3 (recorded under the set 838 limit): `landscape-check.cjs --ids vaultrush,gem3d,envy`: sideways 0, Close out of reach 0. Six rows, all SPIN below the viewport on the reel machines: envy (868 px at 844 by 390), gem3d (936 and 964 px), vaultrush (934 and 939 px). Same machine-height cause as set 838.
+
+## Queue for set 901 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/audit.cjs --widths 1280 --ids gem3d,slotsboost,envy` (foreground). Check: exit 0.
+3. Vision: `node tools/ui/tap-size.cjs --width 1280 --ids progress,arcade` (desktop measurement, recorded, not a failure per set 881). Check: exit 0 (the tool always exits 0; read the count).
+
+- Next: item 1 of set 901.
