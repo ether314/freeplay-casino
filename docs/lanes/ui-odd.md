@@ -2275,3 +2275,15 @@ Plateau note: sets 878 to 892 found no new defect. The lane's open items are the
 3. Vision: `node tools/ui/fold-check.cjs` on current main. Check: exit 0; folds 0.
 
 - Next: item 1 of set 894.
+
+## Set 894 (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 320` exit 0: 1,546 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS: `return-text.cjs --lobby` exit 0: 280 tiles, 254 state a return, 0 mismatches. The summary counts (240 compared, 14 without a header return, 12 with none at all) are the route sample's usual movement (set 887); the 11 routes named are unchanged.
+- Item 3 PASS: `fold-check.cjs` exit 0: 278 action buttons measured, 0 below the fold; 101 stages measured, 0 gaps outside the band.
+
+## Queue for set 895 (start item 1 next)
+1. Vision: `node tools/ui/dialog-widows.cjs` on current main. Check: exit 0.
+2. Vision: `node tools/ui/title-sizes.cjs` on current main. Check: exit 0; two sizes per width.
+3. Vision: `node tools/ui/audit.cjs --widths 1280 --ids envy,wrath,vaultrush` (foreground). Check: exit 0.
+
+- Next: item 1 of set 895.
