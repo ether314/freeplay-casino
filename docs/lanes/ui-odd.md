@@ -3016,9 +3016,15 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 961.
-1. Vision: write a screenshot diff (`tools/ui/shot-diff.cjs`, committed) that saves a 390 px screenshot of each game route to the scratchpad and reports the routes whose pixels changed since the previous run. Check: a run on the same tree reports 0 changes.
-2. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
-3. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+## Set 961 result (2026-12-08)
+- Item 1 (queue) PASS: `tap-size.cjs --width 390`: 3515 pointer targets, 0 under 44 px on a tap.
+- Item 2 PASS: `dialog-widows.cjs` exit 0 (303 dialogs, 0 one-word last lines).
+- Item 3 PASS: `name-check.cjs` exit 0.
+- The screenshot diff stays parked (see Blocked above).
 
-- Next: item 1 of set 961.
+## Queue for set 962 (start item 1 next)
+1. Vision: `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+
+- Next: item 1 of set 962.
