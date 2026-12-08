@@ -11755,4 +11755,6 @@ Queue 623 (2026-12-08; written when queue 622 closed):
 
 2 RESULT (2026-12-08, DONE, PASS): `copies-list.py`'s summary line names each NEAR copy with the route and view of its lowest reading (for example `diamond-288.webp at slotsboost 1920x1080@1.9`, `tile-gem-rush-240.webp at lobby 1280x720@1.5`). The gate passes: 137 copies, 11 reports.
 
-Queue 623 open: item 1 (route-specific diamond copy) and item 3 (the lobby ranges in the table). Start: queue 623 item 3, then item 1.
+3 RESULT (2026-12-08, DONE, PASS): the table's Bands column names the lobby density ranges from `js/lobby.js` CENTRE_BANDS for each copy: `crown-288.webp` names 2.1508 to 2.1595 and 2.1853 to 2.2026. `diamond-288.webp` has none there (CENTRE_BANDS names `diamond` for the 384 original, not the 288 copy), so its line says none in css/ (see js/). Gate passes.
+
+Queue 623 open: item 1 (route-specific diamond copy). Start: queue 623 item 1.

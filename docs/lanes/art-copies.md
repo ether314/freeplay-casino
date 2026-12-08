@@ -148,16 +148,16 @@ Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 62 cop
 | `crest-gem.webp` | 43.2 dB THIN: one report reads this copy | 314x314 px, lobby 412x915@3.5, contain, ref crest-gem.png | 1 | (min-resolution: 2.75dppx) and (max-resolution: 2.8dppx); (min-resolution: 2.8dppx) and (max-resolution: 2.85dppx); (min-resolution: 2.85dppx) and (max-resolution: 2.9dppx); (min-resolution: 2.9dppx) and (max-resolution: 2.95dppx) (+12 more) |
 | `crown-117.webp` | 42.3 dB THIN: one report reads this copy | 103x103 px, slots 1280x800@1, img, ref crown.png | 1 | none in css/ (see js/) |
 | `crown-128.webp` | 45.1 dB STALE: an older report read this copy before its file changed; that reading is ignored THIN: one report reads this copy | 92x92 px, lobby 1920x1080@1, img, ref crown.png | 2 | none in css/ (see js/) |
-| `crown-143.webp` | 44.5 dB | 117x117 px, slots 1440x900@1, img, ref crown.png | 4 | none in css/ (see js/) |
+| `crown-143.webp` | 44.5 dB | 117x117 px, slots 1440x900@1, img, ref crown.png | 4 | lobby density 1.0129 to 1.0992 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at slots 1440x900@1 | 44.5 dB | 117x117 px, slots 1440x900@1, img, ref crown.png | | |
 | &nbsp;&nbsp;at slots 390x844@2 | 45.2 dB | 114x114 px, slots 390x844@2, img, ref crown.png | | |
-| `crown-160.webp` | 42.3 dB | 146x146 px, slots 1920x1080@1, img, ref crown.png | 2 | none in css/ (see js/) |
+| `crown-160.webp` | 42.3 dB | 146x146 px, slots 1920x1080@1, img, ref crown.png | 2 | lobby density 1.1594 to 1.2371 (js/lobby.js CENTRE_BANDS) |
 | `crown-174.webp` | 44.6 dB THIN: one report reads this copy | 145x145 px, lobby 1536x864@1.25, img, ref crown.png | 1 | none in css/ (see js/) |
 | `crown-192.webp` | 45.7 dB | 145x145 px, lobby 1536x864@1.25, img, ref crown.png | 4 | none in css/ (see js/) |
 | &nbsp;&nbsp;at lobby 1280x720@1.5 | 46.3 dB | 138x138 px, lobby 1280x720@1.5, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 1440x900@1.5 | 46.3 dB | 138x138 px, lobby 1440x900@1.5, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 1536x864@1.25 | 45.7 dB | 145x145 px, lobby 1536x864@1.25, img, ref crown.png | | |
-| `crown-220.webp` | 46.7 dB | 174x174 px, lobby 1280x720@1.5, img, ref crown.png | 3 | none in css/ (see js/) |
+| `crown-220.webp` | 46.7 dB | 174x174 px, lobby 1280x720@1.5, img, ref crown.png | 3 | lobby density 1.4267 to 1.6509 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at lobby 1280x720@1.5 | 46.7 dB | 174x174 px, lobby 1280x720@1.5, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 1440x900@1.5 | 46.7 dB | 174x174 px, lobby 1440x900@1.5, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@3 | 47.4 dB | 171x171 px, slotsboost 390x844@3, img, ref crown.png | | |
@@ -168,7 +168,7 @@ Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 62 cop
 | &nbsp;&nbsp;at lobby 390x844@2 | 43.9 dB | 232x232 px, lobby 390x844@2, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 667x375@2 | 47.6 dB | 202x202 px, lobby 667x375@2, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 915x412@2.625 | 47.7 dB | 204x204 px, lobby 915x412@2.625, img, ref crown.png | | |
-| `crown-288.webp` | 42.2 dB STALE: an older report read this copy before its file changed; that reading is ignored | 278x278 px, slotsboost 1920x1080@1.9, img, ref crown.png | 3 | none in css/ (see js/) |
+| `crown-288.webp` | 42.2 dB STALE: an older report read this copy before its file changed; that reading is ignored | 278x278 px, slotsboost 1920x1080@1.9, img, ref crown.png | 3 | lobby density 2.1508 to 2.1595 (js/lobby.js CENTRE_BANDS); lobby density 2.1853 to 2.2026 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at lobby 1280x800@2.155 | 45.5 dB | 250x250 px, lobby 1280x800@2.155, img, ref crown.png | | |
 | &nbsp;&nbsp;at lobby 1280x800@2.19 | 45.3 dB | 254x254 px, lobby 1280x800@2.19, img, ref crown.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 42.2 dB | 278x278 px, slotsboost 1920x1080@1.9, img, ref crown.png | | |
@@ -187,10 +187,10 @@ Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 62 cop
 | &nbsp;&nbsp;at slots 1440x900@1 | 44.4 dB | 117x117 px, slots 1440x900@1, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slots 390x844@2 | 44.5 dB | 114x114 px, slots 390x844@2, img, ref diamond.png | | |
 | `diamond-144.webp` | 42.6 dB | 124x124 px, lobby 1920x1080@1, img, ref diamond.png | 2 | none in css/ (see js/) |
-| `diamond-192.webp` | 45.4 dB | 155x155 px, lobby 1536x864@1.25, img, ref diamond.png | 2 | none in css/ (see js/) |
+| `diamond-192.webp` | 45.4 dB | 155x155 px, lobby 1536x864@1.25, img, ref diamond.png | 2 | lobby density 1.1999 to 1.3001 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at lobby 1536x864@1.25 | 45.4 dB | 155x155 px, lobby 1536x864@1.25, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1 | 46.7 dB | 146x146 px, slotsboost 1920x1080@1, img, ref diamond.png | | |
-| `diamond-220.webp` | 44.8 dB | 186x186 px, lobby 1280x720@1.5, img, ref diamond.png | 3 | none in css/ (see js/) |
+| `diamond-220.webp` | 44.8 dB | 186x186 px, lobby 1280x720@1.5, img, ref diamond.png | 3 | lobby density 1.4314 to 1.5444 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at lobby 1280x720@1.5 | 44.8 dB | 186x186 px, lobby 1280x720@1.5, img, ref diamond.png | | |
 | &nbsp;&nbsp;at lobby 1440x900@1.5 | 44.8 dB | 186x186 px, lobby 1440x900@1.5, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@3 | 47.4 dB | 171x171 px, slotsboost 390x844@3, img, ref diamond.png | | |
@@ -206,7 +206,7 @@ Byte budget by route (one file per copy): gem3d: 8 copies, 170 KB; lobby: 62 cop
 | &nbsp;&nbsp;at slots 390x844@4 | 47.7 dB | 228x228 px, slots 390x844@4, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 1920x1080@1.9 | 41.5 dB NEAR THE BAR | 278x278 px, slotsboost 1920x1080@1.9, img, ref diamond.png | | |
 | &nbsp;&nbsp;at slotsboost 390x844@4 | 47.7 dB | 228x228 px, slotsboost 390x844@4, img, ref diamond.png | | |
-| `diamond.webp` | 60.3 dB | 496x496 px, lobby 360x800@4, img, ref diamond.png | 9 | none in css/ (see js/) |
+| `diamond.webp` | 60.3 dB | 496x496 px, lobby 360x800@4, img, ref diamond.png | 9 | lobby density 2.2459 to 2.2541 (js/lobby.js CENTRE_BANDS); lobby density 2.2701 to 2.2944 (js/lobby.js CENTRE_BANDS); lobby density 2.3024 to 2.3186 (js/lobby.js CENTRE_BANDS) |
 | &nbsp;&nbsp;at lobby 360x800@4 | 60.3 dB | 496x496 px, lobby 360x800@4, img, ref diamond.png | | |
 | &nbsp;&nbsp;at lobby 390x844@3 | 60.3 dB | 372x372 px, lobby 390x844@3, img, ref diamond.png | | |
 | &nbsp;&nbsp;at lobby 412x915@2.625 | 60.5 dB | 325x325 px, lobby 412x915@2.625, img, ref diamond.png | | |
