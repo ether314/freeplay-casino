@@ -11446,4 +11446,6 @@ Queue 594 (2026-12-08; open; written when queue 593 closed):
 2. Vision: `copies-list.py` marks the copies that are read at more than one view, so a copy's weakest box is easy to find. Check: a copy read at two views shows both in the table.
 3. Vision: a sentence in `docs/lanes/art.md` on what `copies-list.py` is for (the record of every copy's reading, so a lossy re-encode is judged against it). Check: the note exists and names the script.
 
-Start: queue 594 item 1.
+1 RESULT (2026-12-08, DONE, PASS): the lobby devices sweep with a report (`REPORT=... VIEWS=devices ROUTES=lobby`): 149 readings, MIN_DB 41.3, none under 41 dB. `docs/lanes/art-copies.md` is regenerated with this report added (the table now covers the desktop and tablet sizes).
+
+Start: queue 594 item 2.
