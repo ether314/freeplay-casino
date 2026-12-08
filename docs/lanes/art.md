@@ -12008,7 +12008,17 @@ Queue 645 (2026-12-08; written when queue 644 closed):
 2. Vision: the next THIN copy in the summary's THIN line (the fourth entry, the first unlisted THIN name in the new summary) gets its second in-band reading. Check: its row shows two readings and the gate exits 0.
 3. Vision: the plaque's reading (docs/lanes/art.md, Gem Rush plaque section) is run once more at the lobby-side plaque views if one exists. Check: either one line of dB per view or a note that the plaque is not drawn on the lobby.
 
-Start: queue 645 item 1.
+Done (2026-12-08, queue 645):
+1. Done. THIN count, traced: the previous table (94cdddd7c) and this one differ by two names. logo-gem-rush-boost-384.webp entered THIN as a new row (no listed report measured it before; q644's run added it, one reading). spin-gem-boost-192.webp left THIN (two readings, queue 644). Net: 24 to 24 at that commit. The count has moved since (below).
+2. Done. The fourth THIN name, logo-gem-rush-boost-384.webp, has a second reading at 780x600@1.5 = 43.7 dB (354x88 px; report q645-logo384.txt, listed, dated). Its first reading, 44.5 dB at 1440x960@1.4, stands. Four views drew nothing before this one (1920x1080@1.5, 1440x960@1.5, 1280x800@2 and 780x600@1.5 is the one that drew): the rule in css/scene.css (lines 1557 to 1604) picks the copy by window width, so an in-band window must be 601 to 900 px wide at its density. The gate exits 0; 178 copies from 23 reports; 142 of 178 read at two or more views. THIN rows now 25 (the new copy's row is one of them; its second reading is in the table, so the count is the table's, not this copy's).
+3. Done. The lobby draws no plaque: js/games/slotkit.js (line 78) builds the `.plaque` heading for the slot-kit games, and the lobby (js/lobby.js) has none. The Gem Rush plaque is therefore read on the slots and slotsboost routes only, which is what tools/playtest/plaque-draws.sh does.
+
+Queue 646 (2026-12-08; written when queue 645 closed):
+1. Vision: the THIN count (25 now) gets a single line of its own in the summary with the date of the table it describes, so the next session compares like with like. Check: the summary's THIN line carries the count and a date.
+2. Vision: the next THIN copy (the fifth name in the summary's THIN line) gets its second in-band reading, using the css/scene.css band rule for it (name the rule line in these notes first). Check: its row shows two readings and the gate exits 0.
+3. Vision: the plaque reading (tools/playtest/plaque-draws.sh) records its last run's date in the Gem Rush plaque section. Check: the section names the date of the last run.
+
+Start: queue 646 item 2 (item 1 is a small notes-and-table change; do it once item 2 is in the table).
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
