@@ -43941,3 +43941,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   573. Vision: when "Your numbers" opens, focus lands inside the dialog on its first control, not on the page behind it (keyboard users start in the dialog). Check: `document.activeElement` is inside `[role="dialog"]` right after opening at 390.
   574. Vision: the phone's `.jump-floor` link is visible to screen readers (no `aria-hidden` on it or an ancestor) at 390. Check: `closest('[aria-hidden="true"]')` is null for the jump link.
 - Start: queue item 572 (tabular figures in the stat values).
+
+## Set 940 (items 572 to 574 measured; 572 a change; queue refilled)
+
+- Item 572 (the "Your numbers" figures use tabular digits): none of the 12 value cells did (the first probe looked for the wrong elements, `dd` and `strong`; the values are `td` in a table). Change: `font-variant-numeric: tabular-nums` on `.numbers td` (css/app.css line 518, UI-S938-1). Now 12 of 12. Changelog entry added. The lobby audit at 390 is clean (exit 0).
+- Item 573 (focus lands inside "Your numbers" on open): `document.activeElement` is inside the dialog (its first control, the Save button of the progress row). Passes.
+- Item 574 (the jump link is visible to screen readers): not under `aria-hidden`. Passes.
+- Queue (open; three items):
+  575. Vision: the "Your numbers" figures are right-aligned in both columns at 390 (`text-align: right` on `.numbers td`, present). Check: each value cell's `text-align` is `right`.
+  576. Vision: the balance figure is shown with two decimals in every place it appears on the lobby (the "₿100.00" format). Check: the top-bar balance pill text matches `₿\d+\.\d{2}`.
+  577. Vision: the lobby's top-bar balance pill is labelled for screen readers (name includes "balance" or the amount). Check: the element's accessible name is non-empty and contains "₿" or "balance" at 390.
+- Start: queue item 575 (value alignment in Your numbers).
