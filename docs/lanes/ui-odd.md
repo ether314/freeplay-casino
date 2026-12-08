@@ -3218,4 +3218,14 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/close-box.cjs --widths 390` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 981.
+## Set 981 result (2026-12-08)
+- Item 1 PASS: `text-widows.cjs --widths 320`: 1639 paragraphs and titles, 0 one-word last lines.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px on 301 routes.
+- Item 3 PASS: `close-box.cjs --widths 390` exit 0: 331 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 982 (start item 1 next)
+1. Vision: `node tools/ui/tap-size.cjs --width 320` after the next merge. Check: 0 targets under 44 px on a tap.
+2. Vision: `node tools/ui/dialog-widows.cjs` and `node tools/ui/name-check.cjs` after the next merge. Check: both exit 0.
+3. Vision: `node tools/ui/fold-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 982.
