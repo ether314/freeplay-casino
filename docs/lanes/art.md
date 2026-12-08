@@ -12238,7 +12238,17 @@ Queue 668 (2026-12-08; written when queue 667 closed):
 2. Vision: from the table in item 1, one window whose strip img is about 104 CSS px at its dppx is measured for crown-224 and diamond-222 with machine-draws. Check: a reading for either copy, or the attempt recorded.
 3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 215214090. Check: the diff in these notes.
 
-Start: queue 668 item 1.
+Done (2026-12-08, queue 668):
+1. Done. The reel symbol (the first '.strip img' on slotsboost), CSS px and device px: 390x844@2: 57 css (114 device, crown-288); 768x1024@2: 125 css (250, emerald-288); 1024x768@1.5: 103 css (154, amethyst-288); 1280x800@1: 103 css (103, bars-288); 650x460@1.85: 104 css (193, seven-gem-288). So the 193 device px box is 104 css px at 1.85 dppx, and no other window of these five gives 104 css px.
+2. Parked (kind 1, five attempts across queues 666 and 668): crown-224 and diamond-222 need the reel symbol at 104 css px at a dppx other than 1.85 (the srcset then picks another candidate). Attempts that drew nothing: 1440x900@1.5, 1280x800@1.5, 620x440@1.85, 680x480@1.85 (queue 666), 650x460@2.15 (queue 668). The next step needs a window where the reel is 104 css px at another dppx, which the five windows do not give; the reel's width is set by the column (css/app.css and the reel's flex), not by the window alone. Next session: read the reel column's width rule before choosing windows.
+3. Carried to queue 669 item 3.
+
+Queue 669 (2026-12-08; written when queue 668 closed):
+1. Vision: the reel column's width rule (css for the reel and the slots stage) traced: the lines that set the reel's width in CSS px as a function of the stage's width, written here. Check: the rule and its inputs in these notes.
+2. Vision: a window from the rule in item 1 that gives 104 css px at 2.0 dppx or 2.15 dppx, measured for crown-224 or diamond-222 with machine-draws. Check: a reading, or the attempt recorded.
+3. Vision: the THIN line re-read at the next table regeneration, with the row-by-row diff against 62d11a21a. Check: the diff in these notes.
+
+Start: queue 669 item 1.
 
 ## Gem Rush plaque (reading, 2026-12-08; queues 631, 637 to 641)
 
