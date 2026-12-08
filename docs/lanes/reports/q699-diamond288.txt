@@ -1,0 +1,34 @@
+== lobby at 1280x800 at 2.155x: 24 machine pictures drawn, 24 copies
+== lobby at 1280x800 at 2.19x: 24 machine pictures drawn, 24 copies
+   reel-velvet.webp at 680x680 px (lobby 1280x800@2.155, cover, tiled, ref reel-velvet.png): 42.8 dB
+   crest-gem-240.webp at 163x163 px (lobby 1280x800@2.155, contain, ref crest-gem.png): 42.5 dB
+   blackjack-card.webp at 292x348 px (lobby 1280x800@2.155, 100% 100%, ref blackjack-card.png): 50.3 dB
+   blackjack-card.webp at 287x345 px (lobby 1280x800@2.155, 100% 100%, ref blackjack-card.png): 51.3 dB
+   roulette-wheel-384.webp at 388x388 px (lobby 1280x800@2.155, contain, ref roulette-wheel.png): 46.1 dB
+   crest-gem-boost-240.webp at 163x163 px (lobby 1280x800@2.155, contain, ref crest-gem-boost.png): 42.7 dB
+   tile-gem-rush-462.webp at 332x332 px (lobby 1280x800@2.155, img, ref tile-gem-rush.png): 51.0 dB [sel: img < div.art.art-slots.art-machine]
+   crown-256.webp at 198x198 px (lobby 1280x800@2.155, img, ref crown.png): 48.5 dB [sel: img.sym.sym3d.l < picture]
+   diamond-288.webp at 267x267 px (lobby 1280x800@2.155, img, ref diamond.png): 42.9 dB [sel: img.sym.sym3d.c < picture]
+   seven-256.webp at 198x198 px (lobby 1280x800@2.155, img, ref seven.png): 53.0 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+   coin-288.webp at 198x198 px (lobby 1280x800@2.155, img, ref coin.png): 51.4 dB [sel: img.sym.sym3d.l < picture]
+   crown-288.webp at 250x250 px (lobby 1280x800@2.155, img, ref crown.png): 45.5 dB [sel: img.sym.sym3d.c < picture]
+   emerald-288.webp at 198x198 px (lobby 1280x800@2.155, img, ref emerald.png): 50.6 dB [sel: img.sym.sym3d.l < div.art.art-slots.art-3d]
+   star-288.webp at 267x267 px (lobby 1280x800@2.155, img, ref star.png): 48.9 dB [sel: img.sym.sym3d.c < div.art.art-slots.art-3d]
+   topaz-288.webp at 198x198 px (lobby 1280x800@2.155, img, ref topaz.png): 50.7 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+   reel-velvet.webp at 691x691 px (lobby 1280x800@2.19, cover, tiled, ref reel-velvet.png): 42.8 dB
+   crest-gem-240.webp at 166x166 px (lobby 1280x800@2.19, contain, ref crest-gem.png): 42.4 dB
+   blackjack-card.webp at 297x354 px (lobby 1280x800@2.19, 100% 100%, ref blackjack-card.png): 49.1 dB
+   blackjack-card.webp at 292x351 px (lobby 1280x800@2.19, 100% 100%, ref blackjack-card.png): 50.7 dB
+   roulette-wheel-384.webp at 394x394 px (lobby 1280x800@2.19, contain, ref roulette-wheel.png): 45.7 dB
+   crest-gem-boost-240.webp at 166x166 px (lobby 1280x800@2.19, contain, ref crest-gem-boost.png): 42.7 dB
+   tile-gem-rush-462.webp at 338x338 px (lobby 1280x800@2.19, img, ref tile-gem-rush.png): 50.7 dB [sel: img < div.art.art-slots.art-machine]
+   crown-256.webp at 201x201 px (lobby 1280x800@2.19, img, ref crown.png): 48.0 dB [sel: img.sym.sym3d.l < picture]
+   diamond-288.webp at 272x272 px (lobby 1280x800@2.19, img, ref diamond.png): 42.0 dB [sel: img.sym.sym3d.c < picture]
+   seven-256.webp at 201x201 px (lobby 1280x800@2.19, img, ref seven.png): 51.7 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+   coin-288.webp at 201x201 px (lobby 1280x800@2.19, img, ref coin.png): 51.1 dB [sel: img.sym.sym3d.l < picture]
+   crown-288.webp at 254x254 px (lobby 1280x800@2.19, img, ref crown.png): 45.3 dB [sel: img.sym.sym3d.c < picture]
+   emerald-288.webp at 201x201 px (lobby 1280x800@2.19, img, ref emerald.png): 50.4 dB [sel: img.sym.sym3d.l < div.art.art-slots.art-3d]
+   star-288.webp at 272x272 px (lobby 1280x800@2.19, img, ref star.png): 48.2 dB [sel: img.sym.sym3d.c < div.art.art-slots.art-3d]
+   topaz-288.webp at 201x201 px (lobby 1280x800@2.19, img, ref topaz.png): 50.5 dB [sel: img.sym.sym3d.r < div.art.art-slots.art-3d]
+RESULT: every measured machine copy at its drawn box at or above 39 dB (30 pairs; 0 masters with no PNG skipped)
+MIN_DB 42.0 over 30 readings
