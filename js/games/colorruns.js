@@ -1,4 +1,4 @@
-// Color Runs: seven gems in a row, three colors. The fewer separate runs (blocks of neighbouring gems of one color), the more it pays: one run
+// Color Runs: seven gems in a row, three colors. The fewer separate runs (blocks of neighboring gems of one color), the more it pays: one run
 // (the whole row one color) pays 180.64x, two runs 10x, three 3x, four 0.8x, five 0.3x, six 0.1x, seven nothing. Return 96.0000%, exact over all
 // 2,187 rows (tools/simulate-colorruns.mjs). Shared with the player-favored Boost (js/games/colorruns-boost.js). The shapes differ as well as the
 // colors, so color is never the only cue.
@@ -80,7 +80,7 @@ export function mountRuns(root, ctx, { pays, title, pct }) {
     const ret = returnFor(stake, row, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
-    // draw each run as a bar under its gems, alternating two shades so neighbouring runs read as separate
+    // draw each run as a bar under its gems, alternating two shades so neighboring runs read as separate
     runSpans(row).forEach(([a, b], k) => { for (let i = a; i <= b; i++) bars.children[i].className = `cr-b on k${k % 2}` + (i === a ? ' first' : '') + (i === b ? ' last' : ''); });
     board.classList.add('done');
     board.dataset.runs = String(n);
@@ -116,7 +116,7 @@ export function mountRuns(root, ctx, { pays, title, pct }) {
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
-        h('p', { class: 'muted', text: 'Seven gems in a row, each one of three colors (red circle, blue triangle, green square), drawn on its own. A run is a block of neighbouring gems of one color, so the number of runs is one more than the number of color changes along the row. The pay is a multiple of your stake with the stake back inside it, and fewer runs pay more.' }),
+        h('p', { class: 'muted', text: 'Seven gems in a row, each one of three colors (red circle, blue triangle, green square), drawn on its own. A run is a block of neighboring gems of one color, so the number of runs is one more than the number of color changes along the row. The pay is a multiple of your stake with the stake back inside it, and fewer runs pay more.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Runs' }), h('th', { text: 'Pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: 'The chances are exact, counted over all 2,187 possible rows.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 2,187 equally likely rows. Any single session swings far from that.` })),

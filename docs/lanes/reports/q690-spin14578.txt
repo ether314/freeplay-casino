@@ -1,0 +1,29 @@
+== gem3d at 1920x1080 at 1x: 9 machine pictures drawn, 8 copies
+== gem3d at 1280x800 at 1.5x: 9 machine pictures drawn, 8 copies
+== gem3d at 1366x768 at 1.19x: 9 machine pictures drawn, 8 copies
+   stage-gem.webp at 1481x925 px (gem3d 1920x1080@1, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 1478x924 px (gem3d 1920x1080@1, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-288.webp at 246x62 px (gem3d 1920x1080@1, contain, ref logo-gem-rush.png): 44.1 dB
+   reel-glass-320.webp at 732x500 px (gem3d 1920x1080@1, 100% 100%, ref reel-glass.png): 60.5 dB
+   glow-ring-128.webp at 178x66 px (gem3d 1920x1080@1, 100% 100%, ref glow-ring.png): 52.3 dB
+   coin-stack-40.webp at 30x30 px (gem3d 1920x1080@1, contain, ref coin-stack.png): 48.3 dB
+   spin-gem-128.webp at 138x74 px (gem3d 1920x1080@1, 100% 100%, ref spin-gem.png): 65.5 dB
+   spin-sheen-64.webp at 58x118 px (gem3d 1920x1080@1, 100% 100%, blur 2.0 px, ref spin-sheen.png): 50.6 dB
+   stage-gem.webp at 1581x988 px (gem3d 1280x800@1.5, cover, ref pooled stage-gem.png): 41.3 dB
+   stage-gem.webp at 1576x985 px (gem3d 1280x800@1.5, cover, ref pooled stage-gem.png): 41.3 dB
+   logo-gem-rush-320.webp at 259x65 px (gem3d 1280x800@1.5, contain, ref logo-gem-rush.png): 45.8 dB
+   reel-glass.webp at 771x528 px (gem3d 1280x800@1.5, 100% 100%, ref reel-glass.png): 99.0 dB
+   glow-ring-192.webp at 188x79 px (gem3d 1280x800@1.5, 100% 100%, ref glow-ring.png): 52.5 dB
+   coin-stack-40.webp at 31x31 px (gem3d 1280x800@1.5, contain, ref coin-stack.png): 47.8 dB
+   spin-gem-14578.webp at 145x78 px (gem3d 1280x800@1.5, 100% 100%, ref spin-gem.png): 65.6 dB
+   spin-sheen-96.webp at 61x124 px (gem3d 1280x800@1.5, 100% 100%, blur 2.1 px, ref spin-sheen.png): 54.0 dB
+   stage-gem.webp at 1254x784 px (gem3d 1366x768@1.19, cover, ref pooled stage-gem.png): 41.4 dB
+   stage-gem.webp at 1250x781 px (gem3d 1366x768@1.19, cover, ref pooled stage-gem.png): 41.4 dB
+   logo-gem-rush-256.webp at 205x51 px (gem3d 1366x768@1.19, contain, ref logo-gem-rush.png): 44.6 dB
+   reel-glass.webp at 612x419 px (gem3d 1366x768@1.19, 100% 100%, ref reel-glass.png): 99.0 dB
+   glow-ring-192.webp at 149x62 px (gem3d 1366x768@1.19, 100% 100%, ref glow-ring.png): 52.8 dB
+   coin-stack-25.webp at 25x25 px (gem3d 1366x768@1.19, contain, ref coin-stack.png): 59.5 dB
+   spin-gem-128.webp at 115x62 px (gem3d 1366x768@1.19, 100% 100%, ref spin-gem.png): 46.5 dB
+   spin-sheen-48.webp at 48x99 px (gem3d 1366x768@1.19, 100% 100%, blur 1.7 px, ref spin-sheen.png): 75.9 dB
+RESULT: every measured machine copy at its drawn box at or above 39 dB (24 pairs; 0 masters with no PNG skipped)
+MIN_DB 41.3 over 24 readings

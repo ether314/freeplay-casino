@@ -1,4 +1,4 @@
-/* Ring Echo (games lane): a ring of 12 labelled sectors under a fixed pointer; the ring turns to put the stop under it. */
+/* Ring Echo (games lane): a ring of 12 labeled sectors under a fixed pointer; the ring turns to put the stop under it. */
 .ringecho { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .ringecho .game-head { width: 100%; }
 .rg-stage { position: relative; width: 252px; height: 270px; display: flex; align-items: flex-end; justify-content: center; }

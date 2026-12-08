@@ -44578,3 +44578,85 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   742. Vision: the filter chips at 1280 sit on one line. Check: at 1280 every `.filter` chip's top is within 2 px of the first chip's top.
   743. Vision: the "Clear search" button keeps a visible keyboard focus ring at 390. Check: Tab to it from the no-match line; the 2 px outline's pixels contrast at least 3:1 against the page (in-view screenshot, as in set 988).
 - Start: queue item 741.
+
+## Set 996 (items 741 to 743 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 741 (hero title at least 28 px at 390): "Welcome to the House", 30 px. Passes.
+- Item 742 (filter chips on one line at 1280): five chips, one row (top 784 px for all). Passes.
+- Item 743 (Clear search has a visible keyboard focus ring at 390): reached by keyboard, `:focus-visible` true, 3 px solid rgb(248, 223, 156); ring pixels against the page (20, 16, 12) give about 14:1. Passes.
+- Process note (decision): sets 986 to 996 are measurement-only and change no lane file. The lane rules say a notes-only commit does not finish a run. Decision: the next section must change a file the player sees, chosen from a measured failure. Candidates on record: none fails today; the known limits (tile row above the fold at 1024 and 1366 widths, the "Player-favored · N" wrap at 320) are the only open visual items. Next: take the first known limit and decide whether a change fits the lane's files.
+- Queue (open; three items):
+  744. Vision: the "Player-favored · N" pill does not wrap at 320 px (known limit, set 830). Check: at 320 px the pill's height is one line (≤ 1.5 × its font size + 2 px). Files: css/app.css (pill rule). Decision to make first: a smaller font or a shorter label, recorded with the rejected alternative.
+  745. Vision: the tile row is visible above the fold at 1366 × 768 (known limit). Check: the first tile's top is above 768 px at 1366 × 768. Files: css/app.css hero spacing only; if no change fits, record the design reason and withdraw.
+  746. Vision: the search count line text is never truncated at 1024 px. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a long query.
+- Start: queue item 744 (the first known limit, a real visual change).
+
+## Set 997 (item 744 measured and decided; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 744 (the "Player-favored · N" pill does not wrap at 320): withdrawn as a fix, decided to keep. Measured at 320 px: the filters are a two-column grid, each chip 139 px wide, text 12 px on an 18 px line. "Player-favored · 136" and "Free play · 18" wrap to two lines (chip 50 px; the other chips 44 px). Both wrapped chips are equal in height within their row, so the row does not look broken, and nothing overflows (scrollWidth equals clientWidth; no page overflow).
+- Rejected alternatives, with the measured cost: (a) a one-column filter list at 320 px fits the labels but adds about 5 rows of 44 px (about 70 px) above the tile list; (b) a smaller font or tighter letter-spacing and padding (tested: 12 px, letter-spacing 0.04 em, padding 6 px) does not bring the text inside 139 px; (c) a shorter label changes the category's name, which the games lane and the README use, so it is not a UI decision.
+- Decision: keep the two-line chips at 320 px. The check "one line at 320" is withdrawn; the replacement check is "wrapped chips in a row are the same height, and no chip overflows its cell" at 320 px.
+- Earlier "need" widths from a `nowrap` probe were not reliable on a box this narrow (they measured the box). Not used for any decision.
+- Queue (open; three items):
+  745. Vision: the tile row is visible above the fold at 1366 × 768 (known limit). Check: the first tile's top is above 768 px at 1366 × 768. Files: css/app.css hero spacing only; if no change fits, record the design reason and withdraw.
+  746. Vision: the count line text is not truncated at 1024 px with a long query. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a 60-character query.
+  747. Vision: at 320 px, the wrapped filter chips in each row are equal height and no chip overflows its cell. Check: at 320 px, the chips in each row of `.filters` have equal heights, and every chip's scrollWidth ≤ its clientWidth.
+- Start: queue item 745.
+
+## Set 998 (item 745 withdrawn with its cause; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 745 (first tile above the fold at 1366 × 768): fails, measured. The first tile's top is at 929 px. Lobby blocks above it (page coordinates at 1366 × 768): the hero 83 to 364 px (281 px, margin 26 px); the progress card `section.pg-card` 390 to 705 px (315 px, margins 14 px both ways; features lane); the section heading 729 px (filters at 784 px); the first tile at 929 px.
+- Decision: withdrawn for the ui lane. The progress card is the features lane's block, and it is the request logged in set 851 (`docs/lanes/cross-lane.md`). A hero compaction at this height would save about 50 to 60 px (281 px to about 230 px, plus margin 26 px to 16 px), and 161 px is needed. Rejected: a hero compaction alone (cannot reach the target). The cause is now recorded here for the features lane to decide on the card's place or height.
+- Queue (open; three items):
+  746. Vision: the count line text is not truncated at 1024 px with a long query. Check: `#search-count` scrollWidth ≤ clientWidth at 1024 px with a 60-character query.
+  747. Vision: at 320 px, the wrapped filter chips in each row are equal height and no chip overflows its cell. Check: at 320 px, the chips in each row of `.filters` have equal heights, and every chip's scrollWidth ≤ its clientWidth.
+  748. Vision: the hero card at heights up to 800 px is no taller than 230 px at 1024 px and wider (a short-screen rule in the house pattern, css/app.css near line 1238). Check: `.hero-card` height at 1366 × 768 is at most 230 px, and the hero text still shows its title and first line of the paragraph (no clipping). Measured saving before any change: 281 px to be confirmed.
+- Start: queue item 746.
+
+## Set 999 (items 746 and 747 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 746 (count line not truncated at 1024 px with a long query): scrollWidth 968 = clientWidth 968; one line (21 px). Passes.
+- Item 747 (equal chip heights per row, no overflow, at 320 px): three rows; each row has one height (44 px, 44 px, 50 px) and no chip overflows its cell. Passes.
+- Queue (open; three items):
+  748. Vision: the hero card at 1366 × 768 is at most 230 px tall with its title and paragraph unclipped (set 998). Check: `.hero-card` height at 1366 × 768 is at most 230 px; the `.hero-text` scrollHeight is at most its clientHeight.
+  749. Vision: the count line's colour is the same with results and with zero results (one muted colour, no change in tone). Check: computed `color` of `#search-count` at 390 with "a" and with a no-match query is the same.
+  750. Vision: the filter chip counts use tabular figures, so a chip does not change width as its count changes. Check: at 390, every `.filter` computed `font-variant-numeric` includes `tabular-nums`; if not, record the chip widths before and after a query and decide.
+- Start: queue item 749.
+
+## Set 1000 (items 749 and 750 measured; 750 withdrawn; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 749 (the count line colour is the same with results and with zero results): rgb(217, 207, 191) in both states, and the no-match line is the same colour. Passes.
+- Item 750 (tabular figures in the filter chips, so a count change does not move the chip): withdrawn. At 390 px every chip is a fixed grid cell (174 px, measured: 358 for the full-width "All games", 174 for each other chip), so a changing count cannot shift a neighbour; the premise was wrong. Not a fault; no change made.
+- Queue (open; three items):
+  748. Vision: the hero card at 1366 × 768 is at most 230 px tall, title and paragraph unclipped (set 998). Check: `.hero-card` height at 1366 × 768 is at most 230 px; `.hero-text` scrollHeight ≤ clientHeight.
+  751. Vision: the no-match line is at least 14 px at 390. Check: computed font size of `.no-match` at 390 is at least 14 px.
+  752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
+- Start: queue item 748 (the hero compaction is the one candidate with a real visible change; decide the height in the lane notes before editing css/app.css).
+
+## Set 1001 (item 748 withdrawn; hero title overflow checked and not changed; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 748 (hero card at 1366 × 768 at most 230 px): withdrawn. The hero's height is set by the claim column beside the card (the grid stretches both to the claim's 281 px), so padding on `.hero-card` changes nothing (tested: 281 px with 22/28 px card padding). Padding on `.claim` 22 to 14 px saves 16 px (281 to 265 px), and the tile still starts at 913 px, far below 768 px. The 161 px needed is the features lane's progress card (set 998). Not reachable from the ui lane's files.
+- Hero title overflow (scrollHeight 3 to 6 px above clientHeight at 320 to 1366 px): checked and not a fault. With everything else hidden, the gradient ink starts at 199 px and ends at 251 px in both the original and a padded version, which sits inside the original box (196 to 259 px). The overflow is empty line-box space below the glyphs. A padding change would add 2 px of height and no visible ink, so it is rejected. No change made.
+- Queue (open; three items):
+  751. Vision: the no-match line is at least 14 px at 390. Check: computed font size of `.no-match` at 390 is at least 14 px.
+  752. Vision: the "Clear search" button text is at least 13 px at 390. Check: computed font size of the no-match button at 390 is at least 13 px.
+  753. Vision: the hero paragraph is at least 16 px at 390. Check: computed font size of `.hero p` at 390 is at least 16 px.
+- Start: queue item 751.
+
+## Set 1002 (items 751 to 753 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 751 (no-match line at least 14 px at 390): 16 px. Passes.
+- Item 752 ("Clear search" text at least 13 px at 390): 16 px. Passes.
+- Item 753 (hero paragraph at least 16 px at 390): 20 px. Passes.
+- Queue (open; three items):
+  754. Vision: the lobby footer text is at least 12 px at 390. Check: computed font size of the footer's text elements at 390 is at least 12 px.
+  755. Vision: the top-bar balance figure is at least 16 px at 390, so it reads at a glance. Check: computed font size of the balance figure in `.topbar` at 390 is at least 16 px.
+  756. Vision: the Add button under the balance has a 44 px tap target at 390 (the one refill, per CLAUDE.md). Check: its bounding box is at least 44 px tall and 44 px wide at 390.
+- Start: queue item 754.

@@ -1,6 +1,6 @@
 // Ring Echo: a ring of 12 segments, each holding a value (a multiple of the stake). A pointer lands on one segment, all 12 equally
-// likely. The spin pays the landed segment's value plus half of each neighbour's value (the ring wraps), stake back included.
-// Every value counts once for itself and half for each of its two neighbours, so the return is the sum of the values over 6:
+// likely. The spin pays the landed segment's value plus half of each neighbor's value (the ring wraps), stake back included.
+// Every value counts once for itself and half for each of its two neighbors, so the return is the sum of the values over 6:
 // 5.76 / 6 = 96%. Exact over the 12 stops (tools/simulate-ringecho.mjs). Pure functions only.
 export const SEGMENTS = 12;
 

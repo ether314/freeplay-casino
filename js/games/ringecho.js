@@ -1,5 +1,5 @@
 // Ring Echo: a ring of 12 segments, each with a value. The pointer lands on one and the spin pays that segment's value plus half of each
-// neighbour's. Return 96.0000%, exact over the 12 stops (tools/simulate-ringecho.mjs). Shared with the player-favored Boost
+// neighbor's. Return 96.0000%, exact over the 12 stops (tools/simulate-ringecho.mjs). Shared with the player-favored Boost
 // (js/games/ringecho-boost.js), which only raises the big segment. With reduced motion the ring does not turn: the result just lights up.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
@@ -30,7 +30,7 @@ export function mountRing(root, ctx, { values, title, pct }) {
   const ring = h('div', { class: 'rg-ring', 'aria-hidden': 'true' }, segs);
   const stage = h('div', { class: 'rg-stage' }, h('div', { class: 'rg-pointer', 'aria-hidden': 'true', text: '▼' }), ring, h('div', { class: 'rg-hub', 'aria-hidden': 'true' }),
     h('span', { class: 'sr-only', text: 'Ring of 12 segments, clockwise from the top: ' + values.map((v) => (v ? fmtX(v) : 'blank')).join(', ') }));
-  const message = h('div', { class: 'dice-message', text: 'Set your stake, then spin. A stop pays its segment plus half of each neighbour.' });
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then spin. A stop pays its segment plus half of each neighbor.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
@@ -114,7 +114,7 @@ export function mountRing(root, ctx, { values, title, pct }) {
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
-        h('p', { class: 'muted', text: 'The ring has 12 segments, numbered clockwise from the top. The pointer lands on each one equally often (1 in 12). A spin pays the landed segment’s value plus half of each of its two neighbours’ values, as a multiple of your stake with the stake back inside it.' }),
+        h('p', { class: 'muted', text: 'The ring has 12 segments, numbered clockwise from the top. The pointer lands on each one equally often (1 in 12). A spin pays the landed segment’s value plus half of each of its two neighbors’ values, as a multiple of your stake with the stake back inside it.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Segment' }), h('th', { text: 'Value' }), h('th', { text: 'A stop here pays' }))), h('tbody', {}, rows)),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over the 12 equally likely stops. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
@@ -128,7 +128,7 @@ export function mountRing(root, ctx, { values, title, pct }) {
       stage,
       message,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: `Twelve segments. The pointer's stop pays its value plus half of each neighbour's. A ${pct}% return on average; Space spins.` }),
+      h('p', { class: 'hint', text: `Twelve segments. The pointer's stop pays its value plus half of each neighbor's. A ${pct}% return on average; Space spins.` }),
     ),
   );
   return { unmount() { dead = true; offSpace(); } };
