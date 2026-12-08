@@ -46777,3 +46777,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1238. Vision: the "Your numbers" modal's time-limit buttons are at least 44 px tall at 390 × 844. Check: every visible time-limit button in the modal is at least 44 px tall at 390 × 844 (to be measured).
   1239. Vision: the "Your numbers" modal's Turn off button is at least 44 px tall at 390 × 844. Check: its height is at least 44 px at 390 × 844 (to be measured).
 - Start: queue item 1237.
+
+## Set 1179 (1237 to 1239 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1237 (Save at least 44 px at 390 × 844): 46 px. Passes.
+- Item 1238 (time-limit buttons at least 44 px at 390 × 844): "30 minutes", "2 hours" and "Rest of today" are 46 px each. The "10 minutes" button seen in the Tab order of set 1176 is not among the visible buttons at this moment, so it is not measured here; to be measured in the next set. Passes for the three measured.
+- Item 1239 (Turn off at least 44 px at 390 × 844): 70 px. Passes.
+- Queue (open; three items):
+  1240. Vision: the "10 minutes" time-limit button is at least 44 px tall at 390 × 844 (it was not visible in set 1179's list). Check: the button is found and its height is at least 44 px at 390 × 844 (to be measured; the visibility condition is to be confirmed).
+  1241. Vision: the "Your numbers" modal's Turn off button closes the limit without a confirm trap at 390 × 844. Check: after clicking Turn off, the modal's state changes and no confirm dialog is left open (to be measured).
+  1242. Vision: the "Your numbers" modal's Save button is inside the 320 × 568 viewport width. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
+- Start: queue item 1240.
