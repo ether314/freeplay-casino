@@ -44309,3 +44309,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   674. Vision: the top bar's z-index is above the hero's 3D canvas at 390 (the canvas never draws over the bar). Check: the bar's z-index exceeds the `.hero-3d` z-index (`.topbar` 20, `.hero-3d` 1 at the desktop rule).
   675. Vision: the topbar's brand text and sound button do not change position when the bar is sticky (no shift at the scroll boundary). Check: the brand's left and top are equal at scroll 0 and scroll 1500 at 390.
 - Start: queue item 673 (top bar height on scroll).
+
+## Set 973 (items 673 to 675 measured; queue refilled)
+
+- Item 673 (the top bar's height is the same at scroll 0 and scroll 1500 at 390): 117 px both. Passes.
+- Item 674 (the bar is above the hero coin): bar z-index 20, `.hero-3d` z-index 1. Passes.
+- Item 675 (the brand does not move at the sticky boundary): at (16, 10) both at scroll 0 and scroll 1500. Passes.
+- Queue (open; three items):
+  676. Vision: the lobby's sticky bar does not cover a focused control when Tab moves focus to it at 390 (the browser scrolls a focused control clear of the bar). Check: after Tab moves focus to a control below the hero (the search field), its top is at least the bar's bottom (117 px) at 390.
+  677. Vision: the "Jump to the games" link's smooth scroll lands the section head below the bar (not under it) at 390. Check: after the jump, the `.section-head` top is at least the bar's bottom (117 px) (or `scroll-margin-top` covers the bar).
+  678. Vision: the skip link's target scrolls the first tile below the bar at 390. Check: after activating "Skip to games", the focused tile's top is at least 117 px.
+- Start: queue item 676 (focused control clear of the bar).
