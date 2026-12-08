@@ -2,6 +2,14 @@
 
 > **Current queue: the last Vision list at the end of this file (round after queues 560 to 564: queues 566 to 569 are done; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
+## How to check the copy table (2026-12-08, queue 612 item 1)
+
+Three commands, run from the repo root:
+
+- `python3 tools/assets/copies-list.py docs/lanes/art-copies.md <reports> --since f37133765` writes the copy table and `art-copies.json`, from the REPORT files of `tools/playtest/machine-draws.cjs` (name the reports of the current copy files; the table ignores older ones and marks them STALE).
+- `python3 tools/assets/copies-list.py docs/lanes/art-copies.md <reports> --since f37133765 --check` regenerates into a temporary folder and fails if the committed JSON differs, or if a copy has no current reading. Run it before a copy change ships.
+- `python3 tools/assets/alt-copy-test.py NAME MASTER ROUTE VIEW [--size WxH] [--pooled] [--report FILE]` tests lossless, q98 and q95 candidates cut from the master at a box, and restores the original. Adopt a candidate only at 42 dB or better and no more than 2 KB bigger (queue 596). A lossy copy with alpha has read 33 to 36 dB in every test so far, so measure it before adopting.
+
 ## Copies at each density (summary, 2026-11-30: read this first, the rounds below have the detail)
 
 The art files come in copies so that a picture is never drawn much larger than its box. A `-N` suffix is its width in pixels. Each copy is picked by the rule named here (`css/scene.css` unless noted). The sweeps that check this are `tools/playtest/picture-sizes.cjs` (route pictures, with `image-set` read by density) and `tools/playtest/canvas-sizes.cjs` (canvases).
@@ -11604,4 +11612,15 @@ Queue 611 (2026-12-08; open; written when queue 610 closed):
 2. Vision: run the whole-lobby smoke again after the queue 606 to 610 changes (the spin orphans were removed in queue 605): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>` in the background with a waiter. Check: exit 0, and the error list recorded here.
 3. Vision: `alt-copy-test.py` accepts `--pooled`-style references automatically for any copy whose name is in the pooled list in `copies-list.py`, so the next test on `stage-gem` needs no flag. Check: the list exists and a test on `stage-gem.webp` runs without `--pooled`.
 
-Start: queue 611 item 2.
+2 RESULT (2026-12-08, DONE, PASS): the whole-lobby smoke after the queue 605 to 610 changes, in the background (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<file>`, waiter on its pid): exit 0, 281 routes, 0 errors, strict mode passed. No rerun needed.
+
+1 RESULT (2026-12-08, DONE, PASS): `--check` now also reads the STALE marks. A stale reading is ignored, so it is not a failure by itself (the clean set has `crown-128` and `spin-gem-128` marked STALE from their older readings and passes). `--check` fails when a copy has no current reading at all, only older ones: tested with the queue 587 report alone, it names `logo-gem-rush-512.webp`, `logo-gem-rush-boost-512.webp` and `stage-gem-portrait.webp` and exits 1. The sidecar gained a `stale_copies` list; the committed JSON was regenerated from the clean set (`check ok`, exit 0).
+
+Queue 612 (2026-12-08; open; written when queue 611 closed):
+1. Write a short 'how to check the copy table' note at the top of `docs/lanes/art.md`: the three commands (`copies-list.py` with the reports, `--check`, `alt-copy-test.py`) and when each runs. Check: the note exists and names the commands.
+2. Vision: `copies-list.py` marks a copy THIN when only one report reads it, so thin evidence is visible in the table. Check: the mark appears on a copy read by one report (for example a copy in `q596-spin128.txt` alone).
+3. Vision: after queue 612 item 2, measure one THIN copy at a second view with `alt-copy-test.py` (current file only, no candidates needed: the table row). Check: a result line here.
+
+1 RESULT (2026-12-08, DONE, PASS): the 'How to check the copy table' note is at the top of `art.md`, naming the three commands.
+
+Start: queue 612 item 2.
