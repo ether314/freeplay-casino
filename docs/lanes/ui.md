@@ -41215,3 +41215,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. At 320 by 568 with a 100 percent root, the slots `.step` buttons' gap is measured (check: the horizontal gap between the two step buttons is recorded). Route: slots.
   3. At 390 by 844 with a 100 percent root, the blackjack bet chips' count is measured from `.chip` elements (check: the count is recorded). Route: blackjack.
 - Next: item 1 of set 714 (tile blurb width at 320).
+
+
+## Seven-hundred-and-fourteenth set (2026-12-08): closes set 714; queues set 715 (the lobby's tile title width at 320, the slots bet value's font size at 320, the roulette table's chip count at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 714 results (no css or js change this set): item 1 MEASURED: the first tile blurb is 240 px wide in a 288 px tile at 320 by 568. Item 2 MEASURED: the slots `.step` buttons are 82.9 px apart (the gap between their edges). The gap most likely holds the bet value between the two buttons; that is an inference, not measured here, and is left for the next set to confirm. Item 3 MEASURED: the blackjack screen has 4 `.chip` elements at 390 by 844. Probe: the scratchpad file set714.cjs.
+- Queue for set 715, three items, each measured with the result recorded (start item 1 next):
+  1. At 320 by 568 with a 100 percent root, the first lobby tile's title `.tile-title` width is measured (check: its width is recorded and compared with the tile's width).
+  2. At 320 by 568 with a 100 percent root, the slots bet value between the `.step` buttons is measured (check: its text and font size are recorded, which confirms or rejects the set 714 inference). Route: slots.
+  3. At 390 by 844 with a 100 percent root, the roulette table's chip count is measured from `.chip` elements (check: the count is recorded). Route: roulette.
+- Next: item 1 of set 715 (tile title width at 320).
