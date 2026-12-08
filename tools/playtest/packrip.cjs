@@ -119,10 +119,20 @@ server.listen(0, '127.0.0.1', async () => {
     check(/Binder: \d+ of 81 found/.test(bt), `the Binder counts found cards: ${bt}`);
     check(/Your best pack in this browser: ×\d+\.\d\d · Most pulled: .+ ×\d+/.test(await page.locator('.pr-best').innerText()), 'the Binder shows the best pack and the most pulled card');
     check(/Common \d+\/28 · Uncommon \d+\/21/.test(await page.locator('.pr-progress').innerText()), 'the Binder shows progress by rarity');
+    check(/This visit: [1-9]\d* packs?, wagered .+, returned .+ \([+-].+\)\./.test(await page.locator('.pr-visit').innerText()), 'the Binder totals this visit: ' + await page.locator('.pr-visit').innerText());
     await page.getByRole('button', { name: 'Epic', exact: true }).click();
     check(await page.locator('.pr-bind:not([hidden])').count() === 9, 'the Binder filter shows only the nine epic cards');
     await page.getByRole('button', { name: 'All', exact: true }).click();
     check(await page.locator('.pr-bind:not([hidden])').count() === 81, 'All shows all 81');
+    await page.getByRole('button', { name: 'Missing only' }).click();
+    const missShown = await page.locator('.pr-bind:not([hidden])').count();
+    const haveShown = await page.locator('.pr-bind.have:not([hidden])').count();
+    check(haveShown === 0 && missShown === 81 - Number((/(\d+) of 81/.exec(bt) || [])[1]), 'Missing only hides every found card: ' + missShown + ' shown');
+    await page.getByRole('button', { name: 'Missing only' }).click();
+    await page.getByRole('button', { name: 'Most pulled first' }).click();
+    const sortOk = await page.evaluate(() => { const cs = [...document.querySelectorAll('.pr-bind')]; const n = (c) => Number((c.querySelector('i') || {}).textContent?.slice(1)) || (c.classList.contains('have') ? 1 : 0); const first = cs.find((c) => c.style.order === '0'); return !!first && cs.every((c) => n(first) >= n(c)); });
+    check(sortOk, 'Most pulled first puts a most-pulled card first');
+    await page.getByRole('button', { name: 'Most pulled first' }).click();
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 

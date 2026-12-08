@@ -3459,4 +3459,64 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 1005.
+## Set 1005 result (2026-12-08)
+- Item 1 PASS: `audit.cjs contrast` exit 0: 630 screens at 390 and 1280 px, clean.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 316 routes, 0 closer than 10 px.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 1006 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard12.txt` (about two minutes). Check: exit 0.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/tap-size.cjs --width 390` after the next merge. Check: 0 targets under 44 px on a tap.
+
+## Set 1006 result (2026-12-08)
+- Item 1 PASS: `audit.cjs keyboard` exit 0: 314 screens, clean.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 776 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `tap-size.cjs --width 390`: 3861 pointer targets, 0 under 44 px on a tap.
+
+## Queue for set 1007 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --viewports 390x844 --ids lobby,slots` after the next merge. Check: sideways 0, Close out of reach 0.
+2. Vision: `node tools/ui/text-widows.cjs --widths 390,1280` after the next merge. Check: 0 one-word last lines.
+3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
+
+## Set 1007 result (2026-12-08)
+- Item 1 PASS: `landscape-check.cjs --viewports 390x844 --ids lobby,slots` exit 0: sideways 0, main action below the viewport 0, Close out of reach 0.
+- Item 2 PASS: `text-widows.cjs --widths 390,1280`: 3423 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+
+## Queue for set 1008 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all18.txt` (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/title-check.cjs` after the next merge. Check: exit 0.
+
+## Set 1008 result (2026-12-08)
+- Item 1 PASS: `audit.cjs all` exit 0: layout 313 screens, contrast 630, keyboard 314, arcade HUD 9, clean.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 316 routes, 0 closer than 10 px.
+- Item 3 PASS: `title-check.cjs` exit 0.
+
+## Queue for set 1009 (start item 1 next)
+1. Vision: `node tools/ui/name-check.cjs` and `node tools/ui/fold-check.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/dialog-widows.cjs` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/close-box.cjs --widths 320` after the next merge. Check: exit 0.
+
+## Set 1009 result (2026-12-08)
+- Item 1 PASS: `name-check.cjs` exit 0; `fold-check.cjs` exit 0: 316 routes, 0 folds.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 0 one-word last lines.
+- Item 3 PASS: `close-box.cjs --widths 320` exit 0: 363 dialogs, 0 Close outside its box or the viewport.
+
+## Queue for set 1010 (start item 1 next)
+1. Vision: `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/focus-return.cjs` after the next merge. Check: both exit 0.
+2. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots` after the next merge. Check: only the accepted limits.
+3. Vision: `node tools/ui/arcade-hud.cjs --widths 320,390` after the next merge. Check: exit 0.
+
+## Set 1010 result (2026-12-08)
+- Item 1 PASS: `picture-gap.cjs --min 10` exit 0: 101 pictures of 316 routes, 0 closer than 10 px; `focus-return.cjs` exit 0.
+- Item 2 PASS (accepted limits only): `landscape-check.cjs --ids lobby,slots`: sideways 0, Close out of reach 0; the two below-viewport rows are the accepted set 838 and set 584 limits.
+- Item 3 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes.
+
+## Queue for set 1011 (start item 1 next)
+1. Vision: `node tools/ui/audit.cjs all --report <scratchpad>/all19.txt` (foreground, about eight minutes). Check: exit 0.
+2. Vision: `node tools/ui/return-text.cjs --lobby` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/small-text.cjs --below 11` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 1011.
