@@ -41405,3 +41405,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. At 390 by 844, Roulette: Repeat last and Spin sit on a second row under Undo and Clear. Check: the Spin bottom (842 px) is measured against 836 px (the same 8 px the clearance list uses); decide and record.
 5. The clearance list (`fold-check --clearance 8`, set 724): Mines Start at 0 px, Roulette Spin at 2 px, Gem Breaker at 2 to 3 px. Decision recorded in set 724 (no change). Nothing to do unless a person asks.
 - Next: set 725 item 1.
+
+## Set 725 results (2026-12-08): five of six dice-family routes above the fold at 360 px; repeat roll left
+- Item 1 PARTLY DONE (`css/app.css`, UI-set-725-1, at 375 px and below): the same narrow-width treatment as set 724 (BET label visually hidden, tools 4 px apart with 6 px padding, Roll 8 px padding, amount 16 px) on Dice Climb, Sum to Ten and its boost, and Two Dice Boost (class `twodice`). Measured with `fold-check --width 360`: Dice Climb 889 to below 844, Sum to Ten 851 to below 844, Two Dice Boost 852 to below 844.
+- Item 1 REMAINS: Repeat Roll and its boost, 875 px at 360 px. Their Roll is on the row now; the stage above is about 31 px too tall for the row to clear the fold. Next: measure the stage's height at 360 px and decide between a shorter stage at 375 px and below (games lane's `css/repeatroll.css`, cross-lane line needed) or a recorded limit.
+- Item 2 DONE at 375 px: `fold-check --width 375` reports 0 folds across the dice-family routes measured (Dice Climb, Repeat Roll, Sum to Ten, Two Dice Boost, Dice, Dice Duel). Lottery (Draw at 1006 px) and Two Dice Boost were folds at 375 before this set; Two Dice Boost is now clear, Lottery is still open (see below).
+- Item 2 REMAINS: Lottery's Draw at 1006 px at 360 and 375 px. Its tools row is not the cause (the Draw sits far below the stage); next: measure the lottery's stage and its order of elements, then decide.
+- At 320 px the dice-family routes still fold (Dice 845, Dice Duel 853, Dice Climb 885, Repeat Roll 927 to 953, Sum to Ten 847 to 873, Two Dice Boost 927). Recorded as the limit, the same as set 724.
+- Audit: clean on the eight routes (dice, diceduel, diceclimb, repeatroll, repeatrollboost, sumtoten, sumtotenboost, twodiceboost).
+- Next: set 725 item 1 (Repeat Roll at 360 px), then item 2 (Lottery at 375 px).
