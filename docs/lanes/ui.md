@@ -46609,3 +46609,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1196. Vision: the lobby's game tile count is the same on the first and second load (no duplicate tiles). Check: the number of `#game-tiles` children is the same after two reloads at 390 × 844 (to be measured).
   1197. Vision: the blackjack bet panel's top is inside the first screen at 390 × 844. Check: the first `.bj-panel` element's top is at most 844 px at 390 × 844 (to be measured).
 - Start: queue item 1195.
+
+## Set 1165 (1195 to 1197 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1195 (lobby no sideways scroll at 390 × 844): scroll width 390 with the tiles present. Passes.
+- Item 1196 (tile count stable across reloads): 313 tiles on both loads. Passes. The 313 unique hrefs (`#/slots`, `#/gem3d`, ...) show the 313 is the number of games in the lobby, not duplicate tiles. The earlier 313 counts in sets 1118, 1136, 1155 and 1170 were therefore the real tile count, not inner elements as those sets said. Those checks were correct to pass, and the count is recorded here.
+- Item 1197 (blackjack bet panel top inside 844 px at 390 × 844): `.bj-panel` top at 546 px. Passes.
+- Queue (open; three items):
+  1198. Vision: each lobby tile's href is a route the app can open. Check: every `#game-tiles` href is a `#/` route that appears in the GAMES list (to be measured by comparing the 313 hrefs with the route table).
+  1199. Vision: the lobby has no duplicate game titles. Check: the 313 tile titles are unique at 390 × 844 (to be measured).
+  1200. Vision: the lobby tile count matches the number of routes the smoke test uses. Check: the lobby's 313 tiles are at least the number of smoke routes (to be measured against `GAMES=all`).
+- Start: queue item 1198.
