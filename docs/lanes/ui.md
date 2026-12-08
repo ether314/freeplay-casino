@@ -44320,3 +44320,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   677. Vision: the "Jump to the games" link's smooth scroll lands the section head below the bar (not under it) at 390. Check: after the jump, the `.section-head` top is at least the bar's bottom (117 px) (or `scroll-margin-top` covers the bar).
   678. Vision: the skip link's target scrolls the first tile below the bar at 390. Check: after activating "Skip to games", the focused tile's top is at least 117 px.
 - Start: queue item 676 (focused control clear of the bar).
+
+## Set 974 (items 676 to 678 measured; queue refilled)
+
+- Item 676 (a focused control is clear of the sticky bar at 390): the search field's top is 470 px, below the bar's 117 px bottom. Passes.
+- Item 677 (the "Jump to the games" link lands the section head below the bar): the section head's top is at 140 px, below 117 px. Passes.
+- Item 678 (the skip link lands a tile below the bar): the focused tile's top is at 338 px, below 117 px. Passes.
+- Queue (open; three items):
+  679. Vision: the smooth scroll of "Jump to the games" finishes within 1 s at 390 (the lobby does not keep scrolling after the jump). Check: `scrollY` is unchanged between 1 s and 2 s after the click.
+  680. Vision: on a phone held sideways (844 by 390), the top bar stays a single row (no second row of pills or controls). Check: the `.topbar` height at 844 by 390 is at most 103 px (the set 527 landscape figure).
+  681. Vision: on a tablet (768 by 1024), the top bar keeps every control inside the viewport width. Check: no `.topbar` control's right edge is past 768.
+- Start: queue item 679 (jump scroll settles).
