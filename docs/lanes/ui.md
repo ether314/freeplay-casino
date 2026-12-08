@@ -46551,3 +46551,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1184. Vision: the top bar's "Your numbers" button is inside the viewport at 320 × 568. Check: its right edge is at most 320 px at 320 × 568 (to be measured).
   1185. Vision: the top bar's coin balance is inside the viewport at 320 × 568. Check: the `.bal-num` right edge is at most 320 px at 320 × 568 (to be measured).
 - Start: queue item 1183.
+
+## Set 1160 (1183 to 1185 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1183 (crown mark not clipped at 320 × 568): the first top-bar SVG is 24 px wide with scroll width 24. Passes. The mark is decoration (aria-hidden in the markup), so it is checked for clipping only.
+- Item 1184 ("Your numbers" inside 320 px at 320 × 568): right edge at 304 px. Passes.
+- Item 1185 (coin balance inside 320 px at 320 × 568): right edge at 197 px. Passes.
+- Queue (open; three items):
+  1186. Vision: the top bar's sound button is inside 320 px at 320 × 568. Check: the Sound button's right edge is at most 320 px at 320 × 568 (to be measured).
+  1187. Vision: the lobby's top bar is no taller than 120 px at 390 × 844. Check: the `.topbar` height is at most 120 px at 390 × 844 (to be measured; a limit I set, so record the figure before deciding whether it binds).
+  1188. Vision: the lobby's hero card right edge is inside 390 px at 390 × 844. Check: the `.hero-card` right edge is at most 390 px at 390 × 844 (to be measured).
+- Start: queue item 1186.
