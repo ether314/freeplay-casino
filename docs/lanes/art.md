@@ -11488,4 +11488,12 @@ Queue 598 (2026-12-08; open; written when queue 597 closed):
 
 1 RESULT (2026-12-08, DONE, PASS): the cause of the mismatch is found. `machine-draws.cjs` measures `stage-gem.webp` against the *pooled* truth of `stage-gem.png` (its caustic pools, from `tools/assets/stage-gem-1x-pooled.py`'s `truth()`), while `alt-copy-test.py` cut its candidates from the plain PNG, with no pools, so they read low for that reason alone. `alt-copy-test.py` takes `--pooled` to cut from the truth. Re-tested at 1920 by 1080 (1x), `--size 1280x800 --pooled`: lossless 99.0 dB at 987 KB; q98 42.9 dB at 171 KB; q95 42.2 dB at 103 KB. Rule (no more than 2 KB bigger, 42 dB or better): none qualifies against the current 50.7 KB copy, so it stays (table reads 41.3 dB, NEAR). The earlier 35.6 to 36.6 dB results are withdrawn as not comparable.
 
-Start: queue 598 item 2.
+2 RESULT (2026-12-08, DONE, PASS): `copies-list.py` marks `spin-sheen-boost-48.webp` KNOWN GAP with its reason (no PNG master, blur not modelled), so the gap is in the table, not only here.
+3 RESULT (2026-12-08, DONE, PASS, adopted): `crown-128.webp` (`assets/symbols-3d/webp/`, the symbol copy, 12.7 KB lossless, reading 41.3 dB at 92 px on the lobby at 1920 by 1080, 1x). `alt-copy-test.py` now searches `assets/symbols-3d` and `assets/symbols-3d/webp` as well as `assets/machine` (the symbol masters and copies are there). Candidates from `crown.png` at 116 by 116: lossless 45.1 dB at 10.8 KB; q98 33.4 dB; q95 33.2 dB (lossy with alpha rejected, as before). Adopted the lossless resample: 1.9 KB smaller and 4 dB better. In the repo: 45.1 dB at 92 px and 65.5 dB at 116 px (lobby, 1920 by 1080, 1x). `tools/assets/sprite-ratio.cjs` names the copy but writes no copy, so it does not undo this.
+
+Queue 599 (2026-12-08; open; written when queue 598 closed):
+1. The next NEAR copies with a plain PNG master: `copies-list.py` lists them; test the lowest one that has a master in `assets/machine` or `assets/symbols-3d`, with `alt-copy-test.py`. Check: a result line here, and the adoption rule applied (42 dB or better, no more than 2 KB bigger, or smaller).
+2. Vision: `alt-copy-test.py` writes its table to a `--report FILE` as well as stdout, so a candidate run is kept with the lane's notes. Check: the file holds the same rows as stdout.
+3. Vision: the NEAR copies whose reference is a pooled picture (the stage backdrop, now tested with `--pooled`) — note in `art-copies.md` which copies need `--pooled`. Check: the table marks them.
+
+Start: queue 599 item 1.
