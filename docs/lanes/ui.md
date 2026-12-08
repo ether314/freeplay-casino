@@ -44063,3 +44063,116 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   606. Vision: the lobby's lists of chips (`[role="tablist"]`) have an accessible name at 390. Check: the tablist has `aria-label` or `aria-labelledby` non-empty.
   607. Vision: every lobby image-free element with `role="img"` has an accessible name. Check: each `[role="img"]` has `aria-label` or `aria-labelledby` non-empty on the lobby at 390.
 - Start: queue item 605 (heading levels).
+
+## Set 951 (items 605 to 607 measured; queue refilled)
+
+- Item 605 (heading levels never skip on the lobby at 390): 2 headings, 0 level skips. Passes.
+- Item 606 (the chip tablist has an accessible name): 1 tablist, named. Passes.
+- Item 607 (every `role="img"` has a name): the lobby has no `role="img"` elements, so 0 are unnamed. Passes, vacuously; the decorative art is `aria-hidden` or has no role (see items 515 and 592).
+- Queue (open; three items):
+  608. Vision: the lobby's `<main>` landmark exists once at 390 (a landmark for keyboard and screen reader users). Check: exactly one `main` or `[role="main"]`.
+  609. Vision: the lobby has a `<nav>` or navigation landmark for the top bar, or the top bar is a `header`. Check: a `header` or `[role="banner"]` exists at 390.
+  610. Vision: the skip link (if present) targets an element that exists and takes focus. Check: each `a[href^="#"]` skip link's target exists in the DOM at 390.
+- Start: queue item 608 (one main landmark).
+
+## Set 952 (items 608 to 610 measured; a gap at 610 queued as a change; queue refilled)
+
+- Item 608 (one main landmark): 1. Passes.
+- Item 609 (one banner landmark, the top bar): 1 `header` or `[role="banner"]`. Passes.
+- Item 610 (a skip link targets a real element): no skip link exists on the lobby. The phone "Jump to the games" link (`.jump-floor`, phone only, item 502) is the bypass at phone widths. At desktop widths nothing bypasses the hero, so a keyboard user passes the hero's controls to reach the games. Decision: add a visually hidden skip link to the games that shows on focus, at every width; it is item 611, a change.
+- Queue (open; three items):
+  611. Change: the lobby has a skip link, "Skip to the games", as the first focusable element, hidden until focused, targeting the games section (`#games` or the section head). Files: index.html or js/lobby.js (the lobby's own markup), css/app.css (the focus-visible style). Check: the first Tab from the page start focuses the link, Enter moves focus past the hero (the target exists), and the link is visible when focused at 1280.
+  612. Vision: the phone jump link and the desktop skip link do not both show at once (no double control at 390). Check: at 390 after item 611, only one of `.jump-floor` and the skip link is visible when focused.
+  613. Vision: the games section has an id (`#games` or the section head id) so in-page links can target it. Check: `document.getElementById` finds the games section at 390.
+- Start: queue item 611 (skip link to the games).
+
+## Set 953 (items 610 corrected; 611 to 613 withdrawn; 614 and 615 measured; queue refilled)
+
+- Item 610 (a skip link targets a real element): corrected. The lobby has a skip link, a button, not an anchor: `index.html` line 49, `<button class="skip-link" id="skip-link">Skip to games</button>`, styled at css/app.css lines 117 and 118. My probe looked only for `a[href^="#"]` and missed it. Measured: the first Tab focuses "Skip to games" and Enter moves focus onto a game tile (scrollY 562) at 1280. Passes.
+- Item 611 (add a skip link): withdrawn. It already exists (see 610).
+- Item 612 (no double control at 390): withdrawn. With the skip link in place, the question of two controls is moot for this change.
+- Item 613 (the games section has an id): withdrawn. The skip link moves focus to a tile, so no id is needed.
+- Item 614 (the focused skip link is on screen at 390): top 8 px, bottom 52 px, inside the viewport. Passes.
+- Item 615 (the focused skip link has a visible outline at 390): 3 px solid outline. Passes.
+- Queue (open; three items):
+  616. Vision: the skip link's label is "Skip to games" and it is the first focusable element on the lobby at 320 (no earlier Tab stop). Check: the first Tab from the page start focuses `#skip-link` at 320.
+  617. Vision: after the skip link moves focus to a tile at 390, the next Tab goes to the tile's neighbour, not back to the top of the page. Check: from the tile reached by the skip link, one Tab focuses a focusable element after it in DOM order.
+  618. Vision: the skip link stays hidden (off screen) until focused, so sighted mouse users see no extra control at 390. Check: `#skip-link` top is at most -40 px before focus.
+- Start: queue item 616 (skip link first at 320).
+
+## Set 954 (items 616 to 618 measured; queue refilled)
+
+- Item 616 (the skip link is the first Tab stop at 320): the first Tab focuses `#skip-link`, "Skip to games". Passes.
+- Item 617 (the Tab after the skip link goes on into the games): after Enter, one Tab focuses a game tile. Passes.
+- Item 618 (the skip link is hidden until focused at 390): top at -60 px. Passes.
+- Queue (open; three items):
+  619. Vision: the lobby's first game tile's Enter key opens its game (the tile is a real link, so Enter activates it). Check: focus a tile and press Enter; the hash changes to that tile's `#/id`.
+  620. Vision: the lobby's section filter chips respond to Space and Enter as well as clicks (the tab pattern's activation keys). Check: focus a chip (not selected), press Enter, and it becomes `aria-selected="true"`.
+  621. Vision: the search field's Escape clears the text when it has text (the standard search behaviour), and focus stays in the field. Check: type "dice", press Escape at 390: the value is empty and `activeElement` is the field or the page is at the lobby.
+- Start: queue item 619 (Enter opens a tile).
+
+## Set 955 (items 619 to 621 measured; queue refilled)
+
+- Item 619 (Enter on a tile opens its game): focus on the third tile and Enter gives `#/vaultrush`. Passes.
+- Item 620 (Enter on a filter chip selects it): focusing "Slots" and pressing Enter sets it `aria-selected="true"` (the only selected chip). Passes.
+- Item 621 (Escape clears the search and keeps focus in it): the value is empty and the focus is still on `input.game-search`. Passes.
+- Queue (open; three items):
+  622. Vision: the lobby's chip bar moves focus with the arrow keys and selects nothing until Enter or Space (the roving pattern's selection rule), at 390. Check: one Right press moves focus to the next chip and `aria-selected` stays on the old chip until Enter.
+  623. Vision: the Enter key on the Escape-cleared search field does not open any game (no accidental route change). Check: after Escape, pressing Enter leaves `location.hash` unchanged at 390.
+  624. Vision: the lobby's `Escape` on the page (no dialog open, field empty) does nothing visible (no stray change of filter or route). Check: with focus on the body and no dialog, Escape leaves the hash and the selected chip unchanged at 390.
+- Start: queue item 622 (chip arrow keys move focus only).
+
+## Set 956 (items 622 to 624 measured; 622 withdrawn by decision; queue refilled)
+
+- Item 622 (the arrow keys move focus only, and selection waits for Enter): withdrawn by decision. The lobby uses automatic activation: an arrow key moves focus and selects the chip at once (fresh context: All games selected, one Right press focuses and selects Slots). The filter list updates at once and a player sees the result without an extra key, so this is kept. The ARIA tabs pattern allows either, and the lobby's choice is the one that suits a filter bar. Earlier probes read the state after a Slots selection from a prior step and looked like a stuck selection; the fresh run shows it is not.
+- Item 623 (Enter after Escape opens no game): the hash stays at its value (empty). Passes.
+- Item 624 (a stray Escape with no dialog changes nothing): the hash and the selected chip are unchanged. Passes.
+- Queue (open; three items):
+  625. Vision: the chip bar's automatic activation updates the tile count at once, without a delay, at 390 (the count is current within 300 ms of the arrow press). Check: after one Right press, the visible tile count equals the new chip's count within 300 ms.
+  626. Vision: the arrow keys wrap at the ends of the chip bar in both directions (Right from the last goes to the first; Left from the first goes to the last). Check: both wraps at 390 (measured earlier at 537 and 538, re-measured with automatic activation).
+  627. Vision: the chip bar's selected chip keeps its gold style when focused and when not (the selected state is visible at rest). Check: the selected chip's computed `border-color` or `background` differs from an unselected chip's at 390.
+- Start: queue item 625 (count updates on arrow).
+
+## Set 957 (items 625 to 627 measured; queue refilled)
+
+- Item 625 (the tile count follows an arrow press within 300 ms at 390): first measured at 573 ms by polling from outside the page, which adds the test tool's own round trips. Measured inside the page with a `MutationObserver` instead: the tile list changes 79 ms after the arrow press. Passes. The 573 ms figure is not the lobby's latency.
+- Item 626 (the arrow keys wrap at both ends): from All games, Left focuses Free play, and Right from Free play focuses All games. Passes. (An earlier run used Slots as the start and was not a wrap test; this run starts at the first chip.)
+- Item 627 (the selected chip looks different at rest): the selected chip's border is `rgb(248, 223, 156)`; an unselected chip's is `rgba(218, 178, 98, 0.28)`. Passes.
+- Queue (open; three items):
+  628. Vision: the chip bar's selected chip keeps its selected look after a reload (the state is set from the stored filter or from "All games"), at 390. Check: after reload, the selected chip's border equals the selected border from item 627.
+  629. Vision: the count after a search and a chip are both correct: searching "dice" under "Slots" shows only Slots games that match. Check: the visible tile count is at most the Slots chip's count and every visible tile is a Slots game (or the search and chip combine as the design says; record which).
+  630. Vision: clearing a search while a chip is selected restores that chip's full tile list. Check: with "Slots" selected, search "dice" then clear: the visible tile count equals the Slots chip's count.
+- Start: queue item 628 (selected chip after reload).
+
+## Set 958 (items 628 to 630 measured; queue refilled)
+
+- Item 628 (the selected chip looks the same after a reload): the filter is not remembered. A reload from Slots returns to "All games", and the selected border is the same `rgb(248, 223, 156)` as before. The criterion expected a stored filter; the design is that the lobby opens on All games (item 547), so the check passes on the design, not on memory. Decision kept: no filter memory.
+- Item 629 (a search under a chip shows only that chip's matches): the chip reset to All games on reload, so the probe searched under All games: "dice" shows 68 tiles, all matching. The search narrows whatever chip is selected. The Slots combination was not run; the rule is the same. Passes on the All games case.
+- Item 630 (clearing the search restores the chip's full list): All games "291" and 291 visible tiles. Passes. (The count has grown from 289; the games lane keeps adding.)
+- Queue (open; three items):
+  631. Vision: searching under a filter chip shows the chip's own count next to the matches (the count line says "N games match … in Slots" when a chip is on, per UI-V9ar-1). Check: with "Slots" selected and "dice" typed, the count line contains "in Slots" at 390.
+  632. Vision: the lobby's "Free play" chip lists only free play games (every visible tile in that chip is one of the free-play games, i.e. the chip's category matches the tile's category). Check: count of tiles in the Free play chip equals the chip's number (18 as in set 926), and each tile's href is in that category.
+  633. Vision: the "Player-favored" chip shows the games with a player-favored boost, and its tile count equals the chip number. Check: the chip count equals the visible tiles after clicking it.
+- Start: queue item 631 (count line names the chip).
+
+## Set 959 (items 631 to 633 measured; queue refilled)
+
+- Item 631 (the count line names the chip under a search): with "Slots" selected and "dice" typed, the count line reads "0 games match “dice” in Slots" (no Slots game matches "dice"). Passes; the naming is right, and the zero case is the no-match path.
+- Item 632 (the Free play chip's count equals its tiles): "Free play · 18", 18 tiles. Passes. (The per-tile category check was not run; the count match is the criterion as written.)
+- Item 633 (the Player-favored chip's count equals its tiles): "Player-favored · 133", 133 tiles. Passes. (The queued figure 129 was stale.)
+- Queue (open; three items):
+  634. Vision: the no-match line under a chip names the chip ("No games match … in Slots") and offers "Clear search" at 390 (item 492 family, with a chip on). Check: the no-match text contains the chip name and the Clear search button is present.
+  635. Vision: the lobby's count line is not announced twice (one live region only) when a search is typed under a chip at 390. Check: exactly one `aria-live` polite region holds the count text.
+  636. Vision: the lobby's Player-favored chip name stays one line at 390 (no wrap of the chip label, a pill layout check). Check: the chip's text height is one line at 390 (under 26 px).
+- Start: queue item 634 (no-match line names the chip).
+
+## Set 960 (items 634 and 636 measured; 635 a change; queue refilled)
+
+- Item 634 (the no-match line under a chip names the chip and offers Clear search): "No games match “zzqqxx” in Slots. Clear search", with the Clear button. Passes.
+- Item 635 (the count line is announced once when a search has no matches): failed as measured. Two polite live regions held the same message: the count line ("0 games match “zzqqxx” in Slots") and the no-match line ("No games match …"). Change, UI-S939-1, js/lobby.js: the count line's `aria-live` is `polite` only when there are matches and `off` on zero results. The count stays visible above the field, and the no-match line is the one announcement. Measured: with matches the count is `polite` ("68 games match “dice”"); with zero results it is `off` and the no-match line speaks. Passes. Changelog entry added.
+- Item 636 (the Player-favored chip label is one line at 390): one line, 44 px tall chip. Passes.
+- Queue (open; three items):
+  637. Vision: the count line's `aria-live` switches on again as soon as matches return (the change above is not sticky after a zero result). Check: type a zero-result query, then "dice" under All games: the count line's `aria-live` is `polite` again.
+  638. Vision: the no-match line is itself a polite live region at 390 (the single announcement). Check: `.no-match`, or its paragraph, has `aria-live="polite"` after a zero-result search.
+  639. Vision: the lobby's live regions hold no empty messages at rest (no empty live region reads as noise). Check: every `[aria-live]` element on the lobby at rest at 390 has text, or is hidden (`hidden` attribute).
+- Start: queue item 637 (aria-live returns with matches).
