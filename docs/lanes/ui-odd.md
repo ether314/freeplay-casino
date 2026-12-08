@@ -554,3 +554,23 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Ship notes with `node tools/lane/ship.cjs`.
 
 - Next: item 1 of set 746.
+
+## Set 746 (2026-12-08)
+- Item 1 PASS: `audit.cjs keyboard` exit 0, `KEYBOARD: clean (281 screens)`.
+- Item 2 PASS: `dialog-widows.cjs` exit 0 (297 dialogs, 608 paragraphs, 0 one-word last lines); `name-check.cjs` exit 0.
+- Extra, all exit 0: `title-check.cjs` (280 game titles match, 0 mismatches), `return-text.cjs` (243 headers, 271 body returns, 0 mismatches), `tap-size.cjs --width 390` (3,472 targets, 0 under 44 px).
+- The queue of existing checks is now clean. Sets 735 to 746 changed no product code.
+
+## Vision (ideas for the odd routes, each with its check)
+1. Lobby tile hover lift: on hover a tile's transform moves it up at most 6 px at 1280 px (measure `transform` before and after `mouseenter`).
+2. Game screen focus ring: each visible button on slots, gem3d and vaultrush shows a visible outline when focused by Tab (`audit.cjs keyboard` covers it; add a check that the outline colour contrasts with the background at 3:1).
+3. Lobby tile name length: each tile's title fits on one line at 320 px (count the lines of the tile name element).
+4. Hero paragraph vertical rhythm: the gap between the hero heading and the paragraph is the same at 320 px and 1280 px (measure the two margins).
+5. Slots `.hint` at 320 px: its text colour reaches 4.5:1 against its own background (run `audit.cjs contrast` and read the hint line; it already covers this, so record the read).
+
+## Queue for set 747 (start item 1 next)
+1. Vision 1 above: tile hover lift at 1280 px, measured before and after `mouseenter`. Check: at most 6 px.
+2. Vision 3 above: tile title line count at 320 px. Check: each title is one line.
+3. Ship notes with `node tools/lane/ship.cjs`; a code change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 747.
