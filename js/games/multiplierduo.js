@@ -1,0 +1,140 @@
+// Multiplier Duo: a prize card and a multiplier card are turned over; the spin pays prize times multiplier. Return 96.0000%, exact over
+// all 100 pairs (tools/simulate-multiplierduo.mjs). Shared with the player-favored Boost (js/games/multiplierduo-boost.js), which only
+// raises the top prize card.
+import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+import { PRIZES, MULTS, multipleFor, returnFor } from './multiplierduo-math.js';
+
+const CHIPS = [100, 500, 1000, 5000];
+const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const count = (arr) => Object.entries(arr.reduce((m, v) => ((m[v] = (m[v] || 0) + 1), m), {})).sort((a, b) => a[0] - b[0]);
+
+export function mount(root, ctx) {
+  return mountDuo(root, ctx, { prizes: PRIZES, title: 'Multiplier Duo', pct: 96 });
+}
+
+/** Shared by Multiplier Duo (96%) and its Boost (102%): the same cards and rule, a bigger top prize. */
+export function mountDuo(root, ctx, { prizes, title, pct }) {
+  const { store } = ctx;
+  let bet = 500;
+  let busy = false;
+  let dead = false;
+  const offSpace = onSpace(() => deal());
+
+  const prizeCard = h('div', { class: 'md-card prize', 'data-state': 'down' }, h('small', { text: 'PRIZE' }), h('b', { text: '?' }));
+  const multCard = h('div', { class: 'md-card mult', 'data-state': 'down' }, h('small', { text: 'MULTIPLIER' }), h('b', { text: '?' }));
+  const total = h('div', { class: 'md-total', 'aria-hidden': 'true', text: '' });
+  const row = h('div', { class: 'md-row' }, prizeCard, h('span', { class: 'md-x', 'aria-hidden': 'true', text: '×' }), multCard);
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal. Prize times multiplier.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+  function paint() {
+    dealBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+  }
+  const turn = (card, text, state) => {
+    card.querySelector('b').textContent = text;
+    card.dataset.state = state;
+  };
+
+  async function deal() {
+    if (busy || dead) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'Dealing…';
+    turn(prizeCard, '?', 'down');
+    turn(multCard, '?', 'down');
+    const p = randInt(PRIZES.length);
+    const m = randInt(MULTS.length);
+    const gap = reducedMotion() ? 0 : store.turboOn() ? 220 : 520;
+    await sleep(gap);
+    if (dead) return;
+    turn(prizeCard, fmtX(prizes[p]), prizes[p] === 0 ? 'blank' : 'up');
+    prizeCard.dataset.i = String(p);
+    sfx('card');
+    await sleep(gap);
+    if (dead) return;
+    turn(multCard, fmtX(MULTS[m]), MULTS[m] >= 10 ? 'big' : MULTS[m] > 1 ? 'up' : 'plain');
+    multCard.dataset.i = String(m);
+    sfx('card');
+    await sleep(gap / 2);
+    if (dead) return;
+    const ret = returnFor(stake, p, m, prizes);
+    const mult = multipleFor(p, m, prizes);
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    const line = `${fmtX(prizes[p])} prize × ${fmtX(MULTS[m])} multiplier = ${fmtX(mult)}`;
+    if (ret === 0) {
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `${line}. A blank prize pays nothing.`;
+    } else if (ret < stake) {
+      sfx('click');
+      message.className = 'dice-message lose';
+      message.textContent = `${line}. ${quietLine(ret, stake)}.`;
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = `${line}. ${quietLine(ret, stake)}.`;
+    } else {
+      sfx(mult >= 8 ? 'tier' : 'cashout', 3);
+      message.className = 'dice-message win';
+      message.textContent = `${line}! You win ${fmt(ret - stake)}.`;
+      coinShower(mult >= 8 ? 90 : 50);
+      if (mult >= 8) winBanner('MULTIPLIER', ret - stake);
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    paint();
+  }
+
+  function showPaytable() {
+    const pr = count(prizes).map(([v, n]) => h('tr', {}, h('td', { text: Number(v) ? fmtX(Number(v)) : 'blank (pays nothing)' }), h('td', { text: `${n} in 10` })));
+    const mr = count(MULTS).map(([v, n]) => h('tr', {}, h('td', { text: fmtX(Number(v)) }), h('td', { text: `${n} in 10` })));
+    modal({
+      title: `${title} paytable`,
+      body: h('div', { class: 'paytable' },
+        h('p', { class: 'muted', text: 'Two cards are turned over, each drawn on its own from a strip of ten. The pay is the prize card times the multiplier card, as a multiple of your stake with the stake back inside it. A blank prize pays nothing, whatever the multiplier.' }),
+        h('h3', { text: 'Prize card' }), h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Chance' }))), h('tbody', {}, pr)),
+        h('h3', { text: 'Multiplier card' }), h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Card' }), h('th', { text: 'Chance' }))), h('tbody', {}, mr)),
+        h('p', { class: 'muted small', text: `The best pair, ${fmtX(Math.max(...prizes))} times ${fmtX(Math.max(...MULTS))}, pays ${fmtX(Math.max(...prizes) * Math.max(...MULTS))} (1 pair in 100).` }),
+        h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 100 equally likely pairs. Any single session swings far from that.` })),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  paint();
+  root.append(
+    h('section', { class: 'game multiplierduo' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      row,
+      message,
+      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
+      h('p', { class: 'hint', text: `A prize card times a multiplier card. The best pair pays ${fmtX(Math.max(...prizes) * Math.max(...MULTS))}. A ${pct}% return on average; Space deals.` }),
+    ),
+  );
+  return { unmount() { dead = true; offSpace(); } };
+}
