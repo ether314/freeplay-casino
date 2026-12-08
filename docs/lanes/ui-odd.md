@@ -237,3 +237,16 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 3. Focus-return after Escape on the odd routes' Paytables: `node tools/ui/focus-return.cjs` exits 0.
 
 - Next: item 1 of set 719 (lobby filter chip tap heights at 390).
+
+## Set 719 (2026-12-08)
+- Item 1 PASS: at 390 by 844 each lobby `.filters .filter` chip is 44 px tall (5 of 5; scratchpad `set719a.cjs`).
+- Item 2 PASS: `arcade-hud --widths 320` printed `no overflow or null text on 9 arcade routes at 320 px`, exit 0 (scratchpad `hud719.txt`).
+- Item 3 PASS: `focus-return` printed `dialogs opened and closed by Escape 297; not opened 0; focus not returned to the opener 0`, exit 0 (scratchpad `focus719.txt`).
+
+## Set 720 (player-visible Vision items; start item 1 next)
+The checks in sets 700 to 719 mostly pass already, so the next items change what a player reads. Each is a font-size floor a player can see at phone width.
+1. Vision aaaa (new): at 390 by 844 the first six lobby `.tile-title` elements are at least 15 px (computed `font-size`).
+2. Vision bbbb (new): at 390 by 844 the lobby filter chip labels are at least 13 px (computed `font-size` of each `.filters .filter`).
+3. Vision cccc (new): at 390 by 844 the arcade stat values (`.mg-stat strong`) are at least 13 px (computed `font-size`), on the nine arcade routes or the first three that have one.
+
+- Next: item 1 of set 720 (lobby tile title font size at 390).
