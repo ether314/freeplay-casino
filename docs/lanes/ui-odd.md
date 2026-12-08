@@ -2199,3 +2199,17 @@ Plateau note: the standing checks are clean on current main. The lane's open ite
 3. Vision: `node tools/ui/audit.cjs --widths 320 --ids slots,gem3d,vaultrush` (foreground). Check: exit 0.
 
 - Next: item 1 of set 888.
+
+## Set 888 (2026-12-08)
+- Item 1 PASS: `dialog-widows.cjs` exit 0: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 2 PASS: `text-widows.cjs --widths 390` exit 0: 1,551 paragraphs and titles, 0 one-word last lines.
+- Item 3 PASS: `audit.cjs --widths 320 --ids slots,gem3d,vaultrush` exit 0: clean.
+
+Plateau note: sets 878 to 888 found no new defect; the one defect since set 868 (Paytable symbol names, set 873) is fixed. The lane keeps the standing measurements; a new target needs a visible change to judge, so the next set looks at the Vault Rush screen's own Paytable, which the gem sets have not covered.
+
+## Queue for set 889 (start item 1 next)
+1. Vision: scratch screenshot of the Vault Rush Paytable at 390 by 844 (scratchpad, read it), if the route's Paytable control is found by the text "Paytable"; otherwise record that it is not reachable by that label. Check: one judgement recorded with the path, or the label recorded.
+2. Vision: `node tools/ui/return-text.cjs --paytable` shows vaultrush at 99 percent: confirm the Paytable text matches (scratch, read the dialog's return line). Check: match recorded.
+3. Vision: `node tools/ui/focus-return.cjs` on current main. Check: exit 0.
+
+- Next: item 1 of set 889.
