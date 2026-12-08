@@ -1124,3 +1124,47 @@ The checks in sets 700 to 719 mostly pass already, so the next items change what
 3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
 
 - Next: item 1 of set 797.
+
+## Set 797 (2026-12-08)
+- Item 1 PASS: at 1280 px the hero card and the claim panel share a top edge (83 px, difference 0).
+- Item 2 PASS with a corrected measure: the gap from the search field's bottom (875 px) to the tile grid's top (891 px) is 16 px (limit 16). My first measure, from the hero's bottom (364 px) to the tiles (891 px), was 527 px because the filter bar and search field sit between them. Filters end at 819 px.
+
+## Queue for set 798 (start item 1 next)
+1. Identify what fills the space between the hero's bottom (364 px) and the filter bar's top at 1280 px: list the visible sections (heading text and bounding boxes) in that band. Record the list. No change yet.
+2. If that band is a section with its own heading and it reads as a separate block, record it as the design; if it is empty space with no content, decide whether it is a defect (more than 80 px of empty band). Record the decision.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 798.
+
+## Set 798 (2026-12-08)
+- Item 1 done: the band between the hero (bottom 364 px) and the filter bar (top 784 px) at 1280 px holds the "YOUR PROGRESS" panel (eyebrow at 415 px, level "Level 1 · Newcomer", XP to level 2, the week's XP, the chest, achievements, floor days, mini-games tried, the last visit's recap, the next step, today's pick, and the "Achievements, chip history and settings" button, ending at 680 px).
+- Item 2 DECIDED, no change: the band is real content (the player's progress), so it is the design, not empty space.
+
+## Queue for set 799 (start item 1 next)
+1. Vision: the progress panel's text at 390 px does not wrap a single word onto its own line (the `text-widows` check covers paragraphs; check the `.pg-*` paragraphs with `text-widows.cjs` output, or read each last line's word count). Record the result.
+2. Vision: the progress panel's `.pg-open` button at 390 px is at least 44 px tall (tap target). Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 799.
+
+## Set 799 (2026-12-08)
+- Item 1 PASS: at 390 px none of the progress panel's paragraphs ends its last line on a single word (counted per word from each text node's ranges, 0 found). A first heuristic that counted rectangles reported 2; it counted line boxes, not words, and is discarded.
+- Item 2 PASS: the progress panel's `.pg-open` button is 70 px tall at 390 px (limit 44).
+
+## Queue for set 800 (start item 1 next)
+1. Vision: the progress panel's chest line (`.pg-chest-card`) at 390 px is not clipped (scrollWidth at most clientWidth). Record both.
+2. Vision: the progress panel's level heading (`.pg-level`) at 320 px does not wrap to more than 2 lines. Record the line count.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 800.
+
+## Set 800 (2026-12-08)
+- Item 1 PASS: at 390 px the chest line (`.pg-chest-card`) is not clipped (scroll width 324 equals client width 324).
+- Item 2 PASS: at 320 px the level heading (`.pg-level`) is 1 line.
+
+## Queue for set 801 (start item 1 next)
+1. Vision: the progress panel at 390 px keeps its `.pg-open` button inside the panel box (the button's bottom at most the panel's bottom). Record both edges.
+2. Vision: the `.pg-pick` link (today's pick) at 390 px has a tap height of at least 44 px. Record the height.
+3. Notes-only pass ships with `node tools/lane/ship.cjs`; a change ships with `--smoke slots,gem3d,dice`.
+
+- Next: item 1 of set 801.
