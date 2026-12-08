@@ -2845,4 +2845,26 @@ Standing-check plateau: sets 878 to 903 are clean on current main. Each set stil
 2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
 3. Vision: `node tools/ui/focus-return.cjs` after the next merge. Check: exit 0.
 
-- Next: item 1 of set 944.
+## Set 944 result (2026-12-08)
+- Item 1 PASS: `tap-size.cjs --width 390`: 3493 pointer targets, 0 under 44 px on a tap; `dialog-widows.cjs` exit 0 (299 dialogs, 0 one-word last lines).
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 100 pictures, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0.
+- Plateau: the measurements from sets 909 to 944 are clean apart from set 924 (pick-game card backs, fixed in 22f12d31). Next real gain needs a decision on an accepted limit (set 838 reel SPIN below the fold in landscape; set 584 lobby first tile in landscape). Not decided here; recorded for the owner.
+
+## Queue for set 945 (start item 1 next)
+1. Vision: write a decision record for set 838 (reel SPIN in landscape): options are keep the limit, or a fixed SPIN dock (rejected in set 839, covers the reels). Check: decision recorded with the measured numbers (SPIN bottom 887 to 905 px at 375 to 390 px tall).
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+## Decision record: set 838, reel SPIN below the fold in landscape (set 945, 2026-12-08)
+- Measured: SPIN bottom at 887 px on 667 by 375 and 905 px on 844 by 390 (`landscape-check.cjs --ids slots`); the same on gem3d, vaultrush (934 to 966 px).
+- Options: (a) keep the limit; (b) a fixed SPIN dock at the bottom (set 839, rejected: it covers the reels); (c) a sticky dock (set 843, rejected: the HUD is the last child of `.game`, so sticky cannot pin it).
+- Decision: keep the limit (a). The reels and the bet controls are the play area in landscape, and a player scrolls to SPIN with the page. The check that proves it stays on record: `landscape-check.cjs` reports only these SPIN rows and no sideways scroll or unreachable Close.
+- Reopen only if a sticky HUD ships in css/scene.css (lane owner decision) or the reel markup moves the HUD above the reels.
+
+## Queue for set 946 (start item 1 next)
+1. Vision: `node tools/ui/landscape-check.cjs --ids lobby,slots,gem3d,vaultrush` after the next merge. Check: findings are only the SPIN and lobby rows above.
+2. Vision: `node tools/ui/picture-gap.cjs --min 10` after the next merge. Check: exit 0.
+3. Vision: `node tools/ui/name-check.cjs` after the next merge. Check: exit 0.
+
+- Next: item 1 of set 946.
