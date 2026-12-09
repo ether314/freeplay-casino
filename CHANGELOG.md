@@ -1,3 +1,7 @@
+## UI lane: Flip and Deal on 12 more games are on screen on a phone held sideways at 568 by 320
+
+The coins are drawn a little smaller and the card table has less space above and below it in that size, so the Flip and Deal buttons end on the screen for Coin Match Three, Double Heads, Majority Coins, Mixed Coins, Triple Heads, Card Run and their boosts. The routes below 320 px go from 191 to 179.
+
 ## UI lane: Deal and Flip buttons on 24 more games are on screen on a phone held sideways at 568 by 320
 
 The card row is drawn a little smaller and the message sits closer to it in that size, so Deal ends on the screen for both-black, both-high, both-low, double ace, lucky seven and their boosts. The routes below 320 px go from 215 to 191.
