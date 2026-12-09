@@ -5457,3 +5457,10 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Re-scoped queue (set 1208): (1) rerun landscape at 568 by 320 for all routes and save the list (the landscape-check default is 844x390 and 667x375; 568x320 is not in its defaults, so use the probe pattern, not the checker, or pass --viewports 568x320). (2) For the portrait 320 by 568 problem, record it as the portrait height limit already accepted in set 1200 (the portrait drawn sizes were the lane's check). No portrait rule is queued.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1208 item 1 result (2026-12-09): real landscape at 568 by 320
+- `landscape-check.cjs --viewports 568x320`: sideways 0; dialogs opened 396, Close out of reach 0; main action below the 320 px height on 295 routes. The list is in docs/lanes/reports/landscape568x320-main-bottom.txt (route and bottom edge, sorted). Of the 295, about 60 end within 80 px of the bottom (bottoms 320 to 400); the rest sit lower.
+- Decision: this is the 320-tall height limit the checker records. A phone held sideways at 320 px tall cannot show the header, stage and main button together on most screens; no single rule can close it without clipping play areas. Recorded as an accepted height limit, like the portrait 320 by 568 case in set 1200. Not an owner item unless the owner wants scrolling screens at 320 px tall changed.
+- Set 1208 status: item 1 done (measured and recorded). Items 2 and 3 are retired with the premise correction above.
+- Next (set 1209, from the lane goal): the next clean measurement with a real effect is the 844 by 390 landscape button bottoms on the odd routes, to confirm the set-1100 results still hold after the other lanes' merges. Check: `landscape-check.cjs` (default viewports) exits 0 for folds and sideways scroll; record the count.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
