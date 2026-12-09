@@ -1,3 +1,7 @@
+## UI lane: Let It Ride's Deal button is on screen on a phone held sideways at 568 by 320
+
+The table, the choice buttons and the header sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 283 to 281.
+
 ## UI lane: Aces Five and Red Five's Deal button is on screen on a phone held sideways at 568 by 320
 
 The message, paytable and bet panel sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 287 to 283.
