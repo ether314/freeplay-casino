@@ -5245,3 +5245,5 @@ Probe (lobbytap.cjs): the lobby at 390 by 844 has no control drawn under 44 px. 
 4. Text sizes under 11 px on the lobby at 390 (small-text tool): the count recorded; no change unless a label is under 11 px.
 5. Ship notes with `node tools/lane/ship.cjs --smoke lobby` style routes (the header is shared; run the whole-lobby smoke before the push).
 - Started: item 2 (lobby filter chips).
+
+- Shipped 90e18ac1: whole-lobby smoke test (GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1) exit 0, errors none; route smoke on dice,slots,hilo passed. The first background run was killed at the turn end and produced no output; the foreground rerun is the record.
