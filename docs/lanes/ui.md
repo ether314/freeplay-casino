@@ -48604,3 +48604,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1631. Vision: dice's Roll is on screen at scroll 0 at 390 × 844 (a regression check on the dice panel as it stands). Check: dice's exact "Roll" button bottom is at most 844 px at scroll 0 at 390 × 844.
   1632. Vision: crash's Bet is on screen at scroll 0 at 412 × 915. Check: crash's exact "Bet" button bottom is at most 915 px at scroll 0 at 412 × 915.
 - Start: queue item 1630.
+
+## Set 1316 (1630, 1631 and 1632 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1630 (dice's Roll reachable by scrolling at 412 × 915): after scrolling to the bottom, Roll sits at 618 to 678 px, inside 915. Passes. This is the reachability the set 1315 decision relies on.
+- Item 1631 (dice's Roll on screen at scroll 0, 390 × 844): bottom 835 px, inside 844. Passes; the dice panel is unchanged.
+- Item 1632 (crash's Bet on screen at scroll 0, 412 × 915): bottom 755 px, inside 915. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1633. Vision: keno's Play is on screen at scroll 0 at 412 × 915. Check: keno's exact "Play" button bottom is at most 915 px at scroll 0 at 412 × 915 (record it either way; keno's play area is long by design).
+  1634. Vision: pick three's Draw is on screen at scroll 0 at 412 × 915. Check: pick three's exact "Draw" button bottom is at most 915 px at scroll 0 at 412 × 915.
+  1635. Vision: sicbo's Roll is on screen at scroll 0 at 412 × 915. Check: sicbo's visible "Roll" or "Shake" button bottom is at most 915 px at scroll 0 at 412 × 915.
+- Start: queue item 1633.

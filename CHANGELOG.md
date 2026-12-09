@@ -1,3 +1,7 @@
+## UI lane: Coin Flip's Flip button is closer to the top on a phone held sideways
+
+On a phone held sideways (667 by 375), Coin Flip's chips now sit beside the bet line, the coin is smaller, and the mode buttons, readout and Flip button are a little shorter. Flip moves up from 524 to 390 px. It is still about 15 px below the bottom edge, so this is a partial step. The portrait layout is unchanged.
+
 ## UI lane: Suit Hunt's Draw button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), Suit Hunt's card slot is 76 px tall (from 84), the card is a touch smaller so it fits the slot, and the suit row, odds and bet line sit closer together. Draw moves up from 391 to 375 px, so it is on screen with nothing cut off. The boost matches. The portrait layout is unchanged.

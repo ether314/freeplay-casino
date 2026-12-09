@@ -4719,3 +4719,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Shipped with set 1155 (Suit Hunt Draw on screen).
 - Next: item 5 (Chuck-a-Luck Roll guard at 667 by 375), then the queue of set 1154's Vision items.
 
+## Set 1157 result (2026-12-09): Coin Flip, partial (Flip 524 to 390 px at 667 by 375)
+
+- Rules UI-O1135-1 (chips beside the bet line), UI-O1136-1 (coin 96 px, tighter rows), UI-O1137-1 (mode buttons and readout), UI-O1138-1 (Flip button 48 px, coin 88 px, pay line), UI-O1139-1 (message and panel gaps). Each step measured; sideways 0; portrait audit clean.
+- Still below by about 15 px. The rest is the header and the coin, which need a layout change beyond these rules. Next step: find the header's spare height (back button box 66 to 128 px) at 667 by 375, and try the coin at 80 px.
+- Guard set 1154 item 5 passed: Chuck-a-Luck Roll on screen at 667 by 375, sideways 0.
+- Full-run count after set 1156: 37 below the fold (Coin Flip is one of them, still).
+- Stay in the lane: the cabinet and arcade routes (SPIN at 875 px and below, Start at 496 to 566 px) are the next Vision candidates. The arcade ones live in the features lane's files, so they need a cross-lane note before any change.
+
