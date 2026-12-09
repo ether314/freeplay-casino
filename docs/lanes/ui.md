@@ -48129,3 +48129,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1543. Vision: roulette's dock buttons keep their labels on one line at 320 × 568. Check: every visible `button` in roulette's `.bet-line` has a single-line label (height at most 1.5 × its font size) at 320 × 568.
   1544. Vision: the top bar's back link on lobby filters stays inside 320 px. Check: no element with a `.back` class extends past x = 320 on any route at 320 × 568 (sideways scroll zero).
 - Start: queue item 1542.
+
+## Set 1283 (1542, 1543 and 1544 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1542 (lobby hero title at most two lines at 320 × 568): the `h1` is 59 px at a 29 px line-height, two lines. Passes.
+- Item 1543 (roulette's bet-line labels on one line at 320 × 568): counted from the rendered text rectangles, each label is one line: Undo, Clear, Repeat last, Spin. Passes. (The first read used the whole button height, which includes padding; the second read counts the text lines.)
+- Item 1544 (no `.back` link past 320 px at 320 × 568): 0 on the lobby, keno, roulette and crash. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1545. Vision: the lobby's hero title keeps two lines at 390 × 844. Check: the lobby `h1` is at most two line-heights tall at 390 × 844.
+  1546. Vision: crash's auto-cashout buttons keep one line each at 320 × 568. Check: every visible button in crash's dock has one rendered text line at 320 × 568.
+  1547. Vision: mines' readout stat labels stay on one line at 320 × 568. Check: every `.dice-stat .label` on mines has one rendered text line at 320 × 568.
+- Start: queue item 1545.
