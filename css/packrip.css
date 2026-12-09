@@ -35,11 +35,16 @@
 @keyframes pr-flash { from { opacity: 0.95; } to { opacity: 0; } }
 @keyframes pr-shake { 0%, 100% { transform: none; } 15% { transform: translate(-5px, 3px) rotate(-0.5deg); } 30% { transform: translate(5px, -3px) rotate(0.5deg); } 45% { transform: translate(-4px, -2px); } 60% { transform: translate(3px, 3px); } 80% { transform: translate(-2px, 1px); } }
 
-/* the set switch: an arrow on each side of the pack */
-.pr-setbtn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20, 12, 40, 0.78); color: var(--gold2); font-size: 28px; line-height: 1; padding: 0 0 4px; cursor: pointer; }
-.pr-setbtn.prev { left: 4px; }
-.pr-setbtn.next { right: 4px; }
-.pr-setbtn:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+/* the set rack: every set's pack in two columns beside the pack, the chosen one lifted and ringed; each chip is a 44 px or larger radio */
+.pr-rack { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 4; display: flex; justify-content: space-between; align-items: center; width: min(100%, calc(var(--pw) + 2 * (var(--sw) + 22px))); --sw: clamp(44px, calc(var(--pw) * 0.3), 56px); pointer-events: none; }
+.pr-rackcol { display: flex; flex-direction: column; gap: 10px; }
+.pr-setchip { pointer-events: auto; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: var(--sw); min-height: 44px; padding: 3px 0 2px; border: 1px solid transparent; border-radius: 10px; background: rgba(20, 12, 40, 0.5); color: var(--muted); font: inherit; cursor: pointer; opacity: 0.92; transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s, background 0.2s; }
+.pr-chipimg { display: block; width: calc(var(--sw) - 12px); height: auto; aspect-ratio: 200 / 312; border-radius: 3px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
+.pr-chipcode { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.2; }
+.pr-setchip:hover { opacity: 1; }
+.pr-setchip[aria-checked='true'] { opacity: 1; color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4), 0 0 18px rgba(255, 213, 106, 0.4); transform: translateY(-3px); }
+.pr-setchip:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+@media (max-height: 520px) { .pr-chipimg { display: none; } .pr-setchip { min-height: 44px; justify-content: center; } }
 
 /* the sealed foil pack: its picture is a Blender render (assets/packrip/pack-<tier>.webp); the lid and the body are the same picture cut along a jagged tear */
 .pr-pack { --pimg: url('../assets/packrip/glowfen/pack-sprout.webp'); position: relative; width: var(--pw); aspect-ratio: 1024 / 1600; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; --tear: 0; --mx: 50%; --my: 30%; --sg: -1; --ox: 100%; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.55)); }
