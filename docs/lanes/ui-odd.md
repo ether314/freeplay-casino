@@ -4910,3 +4910,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Portrait audit of every route changed in sets 1155 to 1175 at 390: `node tools/ui/audit.cjs --widths 390 --ids coinflip,headsred,overunder,sixsymbols,ladder,coinstreak,memory,catch,dig,lockpick,stack,strike,whack,reaction,echo,suithunt,suithuntboost`. Check: clean.
 - Started: item 1 (Coin Flip at 568 by 320).
 
+## Set 1176 result (2026-12-09): item 1 (Coin Flip at 568 by 320, 2x) found a defect; fixed (UI-O1154-1)
+- The coin face's text is a fixed 74 px (bonus.css), larger than the 72 px landscape coin, so the H spilled past the rim. Rule: 40 px face text, landscape only. The H is inside the rim at 568 by 320 (2x), Flip on screen at 667 by 375 and 844 by 390, sideways 0, portrait audit clean.
+- Lesson (repeat of set 1173): a screenshot is the check that finds a clipped glyph; a box measurement does not. Every coin or icon size change gets a 2x look.
+- Items 2 to 5 of set 1176 are next.
+
