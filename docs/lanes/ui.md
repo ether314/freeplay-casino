@@ -47598,3 +47598,29 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1428. Vision: the keno dock's 14 px top margin still leaves its result line clear at 390 × 844 (the margin is larger than the others; the check guards the bottom scroll). Check: `.dice-message` bottom at most the bet line top at the bottom scroll on keno at 390 × 844 (to be measured).
 - Start: queue item 1426.
 
+## Set 1244 (1426 decided and kept; 1427 and 1428 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1426 (mines' dock top margin 6 px): DECIDED, kept. The rule `body .game.mines .bj-panel { margin-top: 6px; }` (app.css, the ≤560 by ≤900 block) is the room the mines board needs; set 1229's 320 × 568 result-line fix depends on it. Rejected: 8 px, which pushes the result line back below the fold at 320 × 568.
+- Item 1427 (dock shadows the same on the six chip games at 390 × 844): one distinct value across the six, `rgba(0, 0, 0, 0.35) 0px -8px 14px 0px`. Passes.
+- Item 1428 (keno's result line clear of its bet line at the bottom scroll, 390 × 844): result bottom 348, bet line top 532. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1429. Vision: the result line on keno, mines, sicbo and pickthree is at least 14 px at 390 × 844 (phone legibility). Check: computed `font-size` of `.dice-message` on each route at 390 × 844 is at least 14 px (to be measured).
+  1430. Vision: each chip game's dock primary button is at least 48 px tall at 390 × 844 (a large target for the main action). Check: the tallest-action `.btn-primary` in each dock is at least 48 px tall (to be measured; keno's Play, crash's Bet, mines' Start, sicbo's Roll, pickthree's Play, roulette's Spin).
+  1431. Vision: each chip game's chip row is centred in its dock at 390 × 844 (the row's centre within 2 px of the dock's centre). Check: measured on the six (to be measured).
+- Start: queue item 1429.
+
+## Set 1245 (1429 to 1431 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1429 (result-line font at least 14 px at 390 × 844): keno 16, mines 16, sicbo 16, pickthree 16. Crash and roulette have no result line on screen. Passes.
+- Item 1430 (dock primary button at least 48 px at 390 × 844): crash 60, keno 53, mines 60, sicbo 60, pickthree 60, roulette 56. Passes.
+- Item 1431 (chip row centred in its dock at 390 × 844, within 2 px): crash 0, mines 0, sicbo 0, pickthree 0, roulette 0. Keno's dock has no chip row, so it is not applicable (restated). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1432. Vision: each chip game's primary button in the dock is at least 48 px tall at 320 × 568 (the smallest phone keeps the large target). Check: measured at 320 × 568 on each of the six (to be measured).
+  1433. Vision: the dock primary button's label is not clipped at 390 × 844 (scrollWidth at most clientWidth on the `.btn-primary` in each dock). Check: measured on the six (to be measured).
+  1434. Vision: the chip row is centred in the dock at 320 × 568 (within 2 px). Check: measured on crash, mines, sicbo, pickthree and roulette (to be measured).
+- Start: queue item 1432.
+
