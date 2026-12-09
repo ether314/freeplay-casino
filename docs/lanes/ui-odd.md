@@ -4791,4 +4791,4 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Ladder rungs at 13 px text: a 2x screenshot at 667 by 375 for legibility. Check: rung labels readable, no overlap.
   5. Owner decision list: write the Ladder Climb trade-off and the Lottery scroll screen into REVIEW.md as Person-only items (they do not block the lane). Check: the lines exist in REVIEW.md.
 - Started: item 1 (run the Blackjack Boost route alone twice).
-
+- Set 1167 result: item 1 (Blackjack Boost on screen in two runs in a row) passed; item 5 (two Person-only lines in REVIEW.md for Ladder Climb and the Lottery board) written.
