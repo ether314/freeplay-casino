@@ -13378,6 +13378,12 @@ Queue 775 (2026-12-09), results:
 3 standing: no srcset or css change in queue 775; audit not due.
 Queue 775 is done.
 
+Queue 776 (2026-12-09), results:
+1 RESULT (DONE, no change): the lobby symbols at 1024 by 768 at 1x (`lobby-symbol-sweep.cjs`, `WINDOWS=1024x768 DS=1 MIN=42`): 9 symbol pairs, lowest 42.65 dB.
+2 RESULT (DONE, no change): the lobby symbols at 1280 by 800 at 1.5x (`WINDOWS=1280x800 DS=1.5 MIN=42`): 9 symbol pairs, lowest 44.84 dB.
+3 standing: no srcset or css change in queue 776; audit not due.
+Queue 776 is done. Queue 777 is next, written from the Vision list in the next run.
+
 Queue 776 (2026-12-09), next to start: item 1.
 1. Vision: the lobby symbols at 1024 by 768 at 1x, scrolled, the same sweep (`WINDOWS=1024x768 DS=1 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes; adopt nothing under 41.
 2. Vision: the lobby symbols at 1280 by 800 at 1.5x (`WINDOWS=1280x800 DS=1.5 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
