@@ -50258,3 +50258,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1603. Vision: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: report read and any finding recorded with its height.
   1604. Vision: `title-check.cjs`. Check: exit 0 on every game route, the four included.
 - Start: queue item 1602.
+
+## Set 1442 (items 1602, 1603 and 1604 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1602: `fold-check.cjs --width 390 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 action buttons measured, 0 below the fold, exit 0.
+- Item 1603: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 action buttons measured, 0 below the fold, exit 0.
+- Item 1604: `title-check.cjs`: 329 game routes, 329 titles name the game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four new games are clean on every check in sets 1440 to 1442. Next: Vision items.
+  1605. Vision: `name-check.cjs`. Check: exit 0 on every game screen heading and Paytable title.
+  1606. Vision: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: counts reported, any class under 11 px named in the notes.
+  1607. Vision: `focus-return.cjs --width 390`. Check: exit 0 on every Paytable opened (games with a Paytable control only).
+- Start: queue item 1605.
