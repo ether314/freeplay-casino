@@ -50042,3 +50042,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1549. Vision: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`. Check: exit 0.
   1550. Vision: `header --widths 320 --ids geartrain,packrip` (the header guard at the smallest phone, on the two titled screens). Check: HEADER clean, exit 0.
 - Start: queue item 1548.
+
+## Set 1424 (items 1548, 1549 and 1550 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1548: `audit.cjs --ids geartrain,slots,packrip --widths 320`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1549: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1550: `audit.cjs header --widths 320 --ids geartrain,packrip`: HEADER clean on 2 game screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1551. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 533` (the top of the phone range, on the sample games). Check: AUDIT clean, exit 0.
+  1552. Vision: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
+  1553. Vision: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1551.
