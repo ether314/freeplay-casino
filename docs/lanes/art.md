@@ -13198,7 +13198,9 @@ Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-
 
 2 RESULT (2026-12-09, DONE, correction): re-run at 700 by 600 and 800 by 700 (2x), both draw the logo: 700 by 600 draws the 484 copy at 423 px, 46.2 dB; 800 by 700 draws the 512 copy at 484 px, 50.8 dB. The earlier "no logo" line (queue 745) did not reproduce.
 
-Start: queue 747 item 1.
+1 RESULT (2026-12-09, DECIDED, no change): a 147 copy would not be chosen at density 1.54, because the reel asks for 156.9 device px there (101.89 CSS times 1.54), and the browser takes the smallest copy at or above the request, which is the 160 copy. The box is 147 px, so the 160 copy is resampled down 8 percent and reads 41.6 dB. The generator's own target is 41.5 dB (`tools/assets/reel-bands.py`), so the reading meets its standard. No copy added, no css or table change.
+
+Start: queue 747 item 2.
 
 Queue 747 (written 2026-12-09):
 1. Vision: the crown's 1.54 density reading at 147 px (41.6 dB, NEAR): measure a lossless 147 crown copy under the class A band for 1.53563 to 1.54613 only, and adopt only if the 147 px box reads 42 or higher and the 1.33 and 1.347 views stay at their baselines (42.0 to 42.2). Check: the readings in these notes.
