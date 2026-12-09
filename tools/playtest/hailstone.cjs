@@ -38,6 +38,11 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(outDir, v.route + '-ready-390.png') });
       for (const risk of ['calm', 'wild']) {
+        // a fresh ₿100 wallet for each table: sixteen ₿5 deals on a table that pays nothing most of the time could otherwise drain it and stop a deal from starting
+        await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForSelector('.hs-board');
+        await page.waitForTimeout(400);
         await page.locator(`.hs-riskbtn[data-risk="${risk}"]`).click();
         check(await page.locator(`.hs-riskbtn[data-risk="${risk}"]`).getAttribute('aria-checked') === 'true', `${v.route}: ${risk} is selected`);
         const table = risk === 'wild' ? v.wild : v.pays;
