@@ -13546,7 +13546,12 @@ Queue 803 (2026-12-09), results:
 1. RESULT: lobby symbols at 540x960 DS=2: all 6 pairs at or above 42, lowest 43.88 dB.
 2. RESULT: reel symbols at 600x900@2, three runs: logo-gem-rush-368 at 363 by 91 px 41.1 dB (NEAR, kept, above the 41 line), stage-gem-portrait cover 41.4 (NEAR, known family). Nothing under 41.
 3. Standing audit: not run; no srcset or css change shipped in this queue.
-Queue 804 next: the logo's NEAR reading (41.1 dB at 363 by 91 px, 600 by 900 at 2x), read at 600 by 900 at 2x and 540 by 960 at 2x, three runs each. If a copy stays under 42, add an exact copy at its box in the logo's srcset (`css/scene.css` or the games file that draws it, named in the commit as a cross-lane change), then audit and ship. Same rule as before.
+Queue 804 (2026-12-09), results:
+1. FIXED: the logo at 600x900@2 read logo-gem-rush-368 at 363 by 91 px, 41.1 dB (NEAR). An exact 363 copy read 41.8 dB, and the box is fluid: it measured 361 to 363 px between runs. An exact 362 copy (`logo-gem-rush-362.webp`, cut from the 1024 by 256 logo master) reads 42.0 dB on three runs, drawn at 361 by 91. Fix: a new rule in `css/scene.css` at exactly 600 px wide, 1.5 to 2.49 density, after the 368 rule, serves the 362 copy. The boost logo is unchanged.
+2. Also at 540x960@2 (368 copy, 44.6 dB), 390x844@2 (368, 47.5) and 600x900@1.5 (363 rule, 48.1, not the 362 copy): unchanged or above 42.
+3. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
+4. Caveat for the next reader: the logo's box width is fluid (361 to 363 px at 600 by 900 at 2x), so a copy within 1 px of the box is the realistic target; 42.0 is the reading on the box measured.
+Queue 805 next: the logo at 601 by 900 at 2x (the first width above the new exact rule), three runs; then the boost logo at 600 by 900 at 2x, read only.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
