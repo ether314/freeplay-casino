@@ -50392,3 +50392,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1639. Vision: `small-text.cjs --below 11`. Check: the count of visible text under 11 px at 390 px is recorded with its named classes; exit 0.
   1640. Vision: `name-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
 - Start: queue item 1638.
+
+## Set 1453 (items 1638 to 1640 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1638: `audit.cjs --ids dice,keno,packrip --widths 360`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1639: `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across all 333 routes, 0 CSS sizes under 11 px, exit 0.
+- Item 1640: `name-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 tiles, 3 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1641. Vision: `audit.cjs --ids dice,keno,packrip --widths 480`. Check: AUDIT clean, exit 0.
+  1642. Vision: `focus-return.cjs --width 320`. Check: exit 0 on every opener.
+  1643. Vision: `dialog-widows.cjs` at 320 px if the tool accepts it (otherwise its default width, recorded). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1641.
