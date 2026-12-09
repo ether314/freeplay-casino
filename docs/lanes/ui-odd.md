@@ -5030,3 +5030,16 @@ Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, pena
 2. Gemswap at 844 by 390 (415 px): measure; the same method. Check: clipall clean at 844 by 390; portrait audit clean.
 3. Bingo at 844 by 390: the card and action row are a scroll screen (set 1181 item 4). Measure whether the card can be made shorter in landscape without shrinking the tap cells below 44 px. Check: tapsz clean; if no fit, record as accepted.
 - Started: item 1 (Roulette).
+
+## Set 1182 result (2026-12-09)
+
+1. Roulette at 844 by 390 (522 px) and 667 by 375 (479 px): the number board (rt-grid, 334 to 636 px) is a scroll board like Sic Bo; the bet line (322 to 378 px) is on screen. Decision: accepted scroll board, not changed.
+2. Gemswap at 844 by 390 (415 px): the gem board (gw-grid, 184 to 534 px) is a scroll board; the action row is ghost buttons (587 to 633 px), not the main action. Decision: accepted, not changed.
+3. Bingo: accepted as a scroll screen (set 1181 item 4). No change.
+
+## Set 1183 queue (2026-12-09)
+
+1. Keyboard check on the routes changed in set 1181 (`audit.cjs keyboard --ids hilo,hiloboost,penalty,dicerace`): clean (4 screens). Done.
+2. Contrast check on the same routes (`audit.cjs contrast --ids hilo,hiloboost,penalty,dicerace`): clean (8 screens at 390 and 1280). Done.
+3. Next: the owner-line items are open for a person (REVIEW.md); the lane takes the next concrete item from its Vision list when one is written. Write at least five Vision items from the landscape work (the Mines count row, the Baccarat card size, the Ladder Climb row) as concrete items with checks, and start the first.
+- Started: item 3 (write the set 1184 Vision list).
