@@ -13690,7 +13690,8 @@ Queue 859 (2026-12-09), results at 412x915 DS=2.625: lobby symbols 6 pairs, lowe
 Queue 860 (2026-12-09), results at 412x915@2.625: lobby dice lowest 42.22 dB, all six at or above 42 (a thinner margin than the other views, 0.2 dB; kept).
 Queue 861 (2026-12-09), results: lobby dice at 412x915@2.625, three runs: 42.22 dB each time. Stable above 42 (kept).
 Queue 862 (2026-12-09), results at 412x915@1: lobby dice lowest 42.46 dB; paytable (36 device px, drawn 64 copies, `ptdrawn.py`) lowest topaz-64 48.41 dB. All above 42.
-Queue 863 next, from the Vision list: the lobby symbols at 412 by 915 at 1x (`WINDOWS=412x915 DS=1 MIN=42`), read only, to complete the 412-wide set. Same rule as before.
+Queue 863 (2026-12-09), results at 412x915@1: lobby symbols 6 pairs, lowest 42.65 dB. Above 42.
+Queue 864 next: the 412-wide set is complete (reel, paytable, lobby symbols and dice at 1x and 2.625x). Next, from the Vision list: the reel at 412 by 915 at 1.5x (the density between the 1x and 2x phone rules at this width), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
