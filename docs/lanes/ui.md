@@ -49597,3 +49597,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1426. Vision: `audit.cjs all` prints the odds-split NO-ODDS counts (screens and Paytable) in its summary line, so a clean `all` run shows them. Check: the `all` summary line includes both counts.
   1427. Vision: `odds-split.cjs --lobby` reads the lobby tiles' descriptions for "N to M" splits at 390 px, the way it reads game screens. Check: `--lobby --widths 390` exits 0 and prints its own summary line.
 - Start: queue item 1423.
+
+## Set 1387 (item 1423 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1423: the 390 px screen sweep split into two halves, by the `--ids` list from `audit.cjs list` (323 routes: 162 and 161). Half 1 finished in 127 seconds (exit 0), half 2 in 113 seconds (exit 0). Both under 290. The totals match the full run: 162 + 161 = 323 screens, and NO-ODDS 115 + 20 = 135, the same count as item 1422.
+- The first attempt did nothing: `/usr/bin/time` is not installed on this machine, so both halves failed at once. The rerun used shell `date` for the timing. Recorded so the next session does not repeat it.
+- No game or shared file changed. The split is run by hand with `--ids`, so no tool change.
+- Queue (open):
+  1426. Vision: `audit.cjs all` prints the odds-split NO-ODDS counts (screens and Paytable) in its summary line. Check: the `all` summary line includes both counts.
+  1427. Vision: `odds-split.cjs --lobby` reads the lobby tiles' descriptions for "N to M" splits at 390 px. Check: `--lobby --widths 390` exits 0 and prints its own summary line.
+  1428. Vision: `odds-split.cjs --halves 1/2` runs one half of the route list, so the two-half run is one command each. Check: `--halves 1/2` and `--halves 2/2` each finish under 290 seconds, and their screen counts sum to 323.
+- Start: queue item 1426.
