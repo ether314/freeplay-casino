@@ -13686,7 +13686,8 @@ Queue 855 (2026-12-09), results at 360x800: light bar lightbar-384 at 257 by 9 p
 Queue 856 (2026-12-09), results at 390x844@3, three runs: light bar lightbar.webp at 853 by 27 px 51.0 dB (kept). The lowest copy in that view is above 42 too. The light bar's density set is now read at 1x, 1.25x, 2x and 3x on phones, and at 1x, 1.25x, 1.5x-equivalent desktops, 2x and 1.5x.
 Queue 857 (2026-12-09), results at 412x915@2.625, three runs: stage-gem-portrait cover at 1300 by 2001 px 41.4 dB (NEAR, known portrait family, kept); reel-velvet-768 42.8. Nothing under 41.
 Queue 858 (2026-12-09), results at 412x915@2.625: the paytable box is 36 css px, 94.5 device px; the drawn copies are 144 (lowest crown 48.59 dB at 94 px, scored at the rounded 94). All above 42.
-Queue 859 next: the reel at 412 by 915 at 2.625x is read; the lobby symbols at the same density (`WINDOWS=412x915 DS=2.625 MIN=42`), read only. Same rule as before.
+Queue 859 (2026-12-09), results at 412x915 DS=2.625: lobby symbols 6 pairs, lowest 48.61 dB. Above 42.
+Queue 860 next: the Android sweep at 2.625x is complete (reel, paytable, lobby symbols). Next, from the Vision list: the lobby dice at 412 by 915 at 2.625x (`lobbytiles.cjs`, `score_tiles.py`), read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
