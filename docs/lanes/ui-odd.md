@@ -4251,3 +4251,23 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 105 px below the fold.
 - Vision 4 (pick gaps on Two Dice and Chuck-a-Luck) closed as no-gain: the pick gap is horizontal, so it cannot change the row's height.
 - Next: Vision 2 (Baccarat's hand head, bac-hand 118 px), measured first.
+
+## Set 1094 result (2026-12-09): Baccarat's hand box (Vision 2 of set 1092), partial
+- Measured first: the head (label and total, 62 px) already sits beside the cards (set 1057), so the hand's 118 px is padding (12 px top and bottom), a card row of 88 px (its minimum; the card is 84 px), and a 2 px border.
+- Rule `UI-O1094-1` (after the UI-O1093-1 line): hand padding 8 px top and bottom; card row minimum 84 px, the card's own height. Official: Deal bottom 452 to 438 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep 84 px, so none is clipped.
+- Partial: 63 px below the fold.
+- Next: Vision 3 (lottery draw strip label, 68 px) is a markup move (the label is above the strip); Vision 5 (Two Dice/Chuck pays gap) is the same no-gain as Vision 4 for the vertical. Write the next items at the next step.
+
+## Set 1095 result (2026-12-09): lottery draw strip label beside the strip, a rejected trial (Vision 3 of set 1092)
+- Measured first: the draw wrap is a grid of the label (20 px, "THE DRAW") and the strip (40 px), 68 px with an 8 px gap. The strip reports a width of 0 px in layout (its balls sit inside it), so the strip has no width of its own to share with the label.
+- Trial (reverted, no change shipped): the label in a column beside the strip (`auto minmax(0, 1fr)`). Official: Draw bottom 673 to 671 px, a 2 px gain. Rejected: the gain is too small to justify a layout change to a display strip.
+- Vision 3 closed as a measured dead end (2 px).
+- Next: nothing rule-sized is left in the lottery; the remaining odd-route items are in the Vision list (set 1092). Write the next items at the next step.
+
+## Set 1096: five new Vision items (2026-12-09), each with its check
+  1. Dice Duel's pays line (the set 1067 note): measure the pays block under the stat row, then a one-line pays strip if the text fits at 667 px. Start: Roll bottom 440 px (set 1067). Check: the landscape run and each pill's scrollWidth against clientWidth.
+  2. Triple Pick's face row (Roll 418 px): the face buttons and the pays row; measure the children first. Start: Roll bottom 418 px. Check: the landscape run and the 44 px tap rule on each face.
+  3. Rock Paper Scissors and its boost (Play 556 and 573 px): the three choices in one row if they are in two now. Start: Play 556 px. Check: the landscape run; each choice at 44 px tall.
+  4. Cherry Scatter, Vault Key and Dragon Tiger (Spin 526, Deal 554, Deal 523 px): the stake panel's chips and bet line, measured like Chuck-a-Luck (set 1081) and Baccarat (set 1083). Check: the landscape run, sideways 0.
+  5. Overunder boost (Roll 532 px, its boost is 17 px taller than the base at 515 px): find the boost-only block with a child dump. Check: the landscape run; the base and boost bottoms match or the difference is recorded.
+- Next: start item 1 (Dice Duel's pays line), measured first.
