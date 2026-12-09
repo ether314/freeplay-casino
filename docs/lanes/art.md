@@ -13392,7 +13392,20 @@ Queue 777 (2026-12-09), results:
 5 standing: no srcset or css change in queue 777; audit not due.
 Queue 777 is done.
 
-Queue 778 (2026-12-09), next to start: item 2 (item 1 is parked under Blocked).
+Queue 778 (2026-12-09), results:
+2 RESULT (DONE, no change): the paytable icons at 1280 by 800 at 1x draw at 48 device px from the 96 copies; scored at 48 px: crown 50.3, diamond 49.9, seven-gem 53.0, bars 53.0, emerald 51.2, amethyst 50.5, topaz 51.2, ruby 51.2 dB.
+3 RESULT (DONE, no change): the lobby symbols at 1280 by 800 at 1x: 9 pairs, lowest 42.65 dB.
+4 RESULT (DONE, no change): the lobby dice at 1280 by 800 at 1x, scrolled: 24 unique pairs, lowest 42.5 dB (`die-5-192` at 109 device px).
+5 standing: no srcset or css change in queue 778; audit not due.
+Queue 778 is done.
+
+Queue 779 (2026-12-09), next to start: item 1.
+1. Vision: the reel symbols at 1920 by 1080 at 1x, three runs (`ROUTES=slots VIEWS=1920x1080@1 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing under 41.
+2. Vision: the lobby symbols at 1920 by 1080 at 1x (`WINDOWS=1920x1080 DS=1 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
+3. Vision: the paytable icons at 1920 by 1080 at 1x (`VIEWS=1920x1080@1 tools/playtest/paytable-icons-probe.cjs`), scored at 48 device px with `pt48.py`. Check: the lowest reading in these notes.
+4. Vision: the lobby dice at 1920 by 1080 at 1x, scrolled (the lobby reader `VIEWS=1920x1080@1` then `score_tiles.py`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
 2. Vision: the paytable icons at 1280 by 800 at 1x (`VIEWS=1280x800@1 tools/playtest/paytable-icons-probe.cjs`), each drawn copy scored at its device box with `pt48.py`. Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1280 by 800 at 1x (`WINDOWS=1280x800 DS=1 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
 4. Vision: the lobby dice at 1280 by 800 at 1x, scrolled (the lobby reader `VIEWS=1280x800@1` then `score_tiles.py`). Check: the lowest reading in these notes.
