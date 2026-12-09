@@ -13711,7 +13711,9 @@ Queue 879 (2026-12-09), results at 1024x768@1.5, three runs: logo-gem-rush-320 a
 Queue 880 (2026-12-09), results at 1024x768@1, three runs: logo-gem-rush-224 at 172 by 43 px 45.2 dB (kept).
 Queue 881 (2026-12-09), results at 390x844@1.5, three runs: stage-gem-portrait cover at 716 to 718 by 1101 to 1104 px, 41.8 to 41.9 dB (NEAR, kept; the 1.5 density is above the parked 1.25 family). Nothing under 41.
 Queue 882 (2026-12-09), portrait cover at 360x800@1.5x, read only: 686 by 1055 and 688 by 1058 px, 42.1 dB both (kept, at the bar). Nothing under 41.
-Queue 883 next, from the Vision list: the same portrait cover at 430x932@1.5x (three runs, read only). Same rule as before.
+Queue 883 (2026-12-09), portrait cover at 430x932@1.5x, read only, three runs: 753 by 1159 and 755 by 1162 px, 41.5 to 41.6 dB (NEAR, kept).
+Queue 884 (2026-12-09), portrait cover at 412x915@1.5x, read only, three runs: 743 by 1143 and 745 by 1147 px, 41.6 dB (NEAR, kept).
+Queue 885 next, from the Vision list: the portrait cover at 540x960@1.5x (three runs, read only), to see whether the 1.5 band holds at the widest phone-band width. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
