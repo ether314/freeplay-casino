@@ -13525,7 +13525,11 @@ Queue 798 (2026-12-09), results at 1920x1080@1, three runs:
 1. RESULT: reel symbols: lowest stage-gem cover 41.3 dB (NEAR, known family), lightbar-640 at 732 by 9 px 42.1. Nothing under 41.
 2. RESULT: lobby symbols at 1920x1080 DS=1: all 9 pairs at or above 42, lowest 42.65 dB.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 799 next: the reel symbols and the paytable icons at 1280 by 800 at 1x (reel three runs; paytable with `pt48.py`), then the lobby dice at 1280 by 800 at 1x. Same rule as before.
+Queue 799 (2026-12-09), results at 1280x800@1, three runs:
+1. RESULT: reel symbols: crown-117 at 103 px 42.3 dB, stage-gem cover 42.5. Nothing under 41.
+2. RESULT: paytable icons at 1280x800@1 (48 device px, `pt48.py`): lowest diamond 49.88 dB.
+3. Lobby dice at 1280 by 800 at 1x: not re-read in this queue (the reading is 42.46 dB at every size checked since queue 786).
+Queue 800 next: the lobby dice at 1600 by 900 at 1x (the last size not yet read for the dice), then the reel symbols at 1600 by 900 at 1.25x, three runs. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
