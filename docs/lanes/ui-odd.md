@@ -4436,3 +4436,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 106 px below the fold. The felt's header row and the two hands are the rest; a further step would shrink the card faces below what the lane has measured as readable. Recorded as partial; the owner may decide the card size.
 - Next: Vision 2 of the set 1117 queue (Baccarat), measured first.
 
+## Set 1119 result (2026-12-09): Chuck-a-Luck's Pick label beside the numbers, partial (Vision 3 of the set 1117 queue)
+- Measured first: Roll bottom 471 px at 667 by 375. Blocks: game head 34, the screen 142 (dice 56, message 30), picks 72 (the Pick label 20 on its own line, numbers 44), pays 30, bet panel 60 (chips already beside the bet line).
+- Rule `UI-O1119-1` (new, landscape): the label sits on the numbers' row (flex, nowrap). Roll 471 to 443 px, sideways 0, 568 by 320 still below (547 px). Portrait audit exit 0.
+- Partial: 68 px below the fold. The rest is the dice screen (142 px) and the pays row. The dice at 48 px would save 8 px; not enough on its own. Recorded as partial.
+- Next: Vision 4 of the set 1117 queue (Dragon Tiger), measured first; Vision 5 (Crash recheck) stays as a guard.
+
