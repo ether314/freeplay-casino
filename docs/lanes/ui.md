@@ -47388,3 +47388,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1380. Vision: the landscape check on the six chip games at its default landscape sizes stays clean after the portrait board changes. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run, about a minute).
 - Start: queue item 1378.
 
+## Set 1228 (1378 and 1380 pass; 1379 fails on mines, queued as 1381; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1378 (keno's result line clear of the pinned dock at the 320 × 568 bottom scroll): the line is 30 to 54 px and the bet line starts at 239 px. Clear. Passes.
+- Item 1379 (mines' result line fully in the viewport at scroll 0, 320 × 568): FAILS. The line is 566 to 614 px (its bottom 614 is below 568). Not a dock overlap: the line is below the fold at scroll 0, in the board above the pinned dock. Queued as 1381 with a board change to try.
+- Item 1380 (landscape check on the six chip games at the default sizes): `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0; 12 screens, 2 phone sizes; sideways 0; main action below the viewport 0; dialogs Close out of reach 0. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1381. Vision: mines' result line is in the viewport at scroll 0 at 320 × 568 (bottom at most 568), with the board's rules changed on short phones only. Check: `.dice-message` bottom at most 568 on mines at scroll 0 at 320 × 568 (to be fixed in `css/` for mines, then measured; the current bottom is 614).
+  1382. Vision: mines' pinned dock still clears the result line at the 320 × 568 bottom scroll after 1381. Check: `.dice-message` bottom at most the dock's top at the bottom scroll (to be re-measured after 1381).
+  1383. Vision: the full audit's layout on mines at 320 and 390 px stays clean after 1381. Check: `node tools/ui/audit.cjs --ids mines --widths 320,390` exits 0 (to be re-run).
+- Start: queue item 1381.
+
