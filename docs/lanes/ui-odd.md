@@ -4150,3 +4150,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 596 to 527 px at 667 by 375; sideways 0; Close reachable. Partial: 152 px still below the fold; the stat panel (82 px, a markup change, as noted in UI-O1034-1) is the next lever.
 - Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
 - Next, set 1079: the Two Dice stat panel's pays line, measured first (cf-pay 36 px in an 82 px panel).
+
+## Set 1079 result (2026-12-09): Two Dice's pays line on one line, partial
+- Block dump first: the stat panel was 82 px (label 20 px above the amount 36 px).
+- Rule `UI-O1079-1` (set in the UI-O1078-1 block, body-prefixed): the stat is a flex row, 44 px tall, with the margins cleared (the set 1051 pattern for Dice Duel).
+- Official: Roll bottom 527 to 489 px at 667 by 375; sideways 0; Close reachable. Clipping checked by scrollHeight against clientHeight (42 and 42, label 20 and amount 36 fit): none.
+- Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
+- Partial: 115 px below the fold. Next, set 1080: the chip and bet-line block is the lane's next candidate; measure Roll's remaining distance from the stake panel and the hint line (39 px) before choosing.
