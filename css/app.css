@@ -1912,3 +1912,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.fourdice, .fourdiceboost) .bet-line { row-gap: 2px; }
   body .game:is(.fourdice, .fourdiceboost) .ck-screen { padding-top: 6px; }
 }
+
+/* UI-O1244-1: Pick Color, Pick Rank and Pick Suit and their boosts at 568 by 320: the rank buttons and the slot table have 12 to 14px margins, the paytable a 4px top margin and the bet button 14px padding, so Play ends 36px below the edge. Trim the margins, draw the slots at 90%, and close the paytable gap. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-ranks { margin: 4px 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-table { margin: 4px 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-slot { zoom: 0.85; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}

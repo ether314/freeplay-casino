@@ -20,12 +20,6 @@ bottom_px	route
 353	orbitmatchboost
 355	craps
 355	crapsboost
-356	pickcolor
-356	pickcolorboost
-356	pickrank
-356	pickrankboost
-356	picksuit
-356	picksuitboost
 360	switchgrid
 360	switchgridboost
 361	fivecard

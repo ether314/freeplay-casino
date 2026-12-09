@@ -5712,3 +5712,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 171 to 161. Newly below: none. Audit at 320 and 390 clean (10 screens); screenshot of Four Dice at 568 by 320 checked.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 356 px band (pickcolor, pickrank, picksuit and boosts), then the 353 px band (compasspickboost, dominochainboost, orbitmatchboost: two-row bet lines, see the earlier structural note), and craps and boost (355 px).
+
+## Set 1244 (2026-12-09): Pick Color, Pick Rank and Pick Suit at 568 by 320 (6 routes)
+- Rule UI-O1244-1 (landscape, max-height 330px), the six routes and boosts: rank buttons and slot table margin 4 px (was 12 and 14, where the two gaps collapse), slots at zoom 0.85, paytable margin-top 0, big bet button padding 10 px (was 14). Deal was at 356 px; now clear (about 319 px).
+- The first trial (slots at 90%) left them at 321 px, one pixel over; 85% cleared them.
+- Count 161 to 155. Newly below: none. Audit at 320 and 390 clean (6 screens); screenshot of Pick a Color at 568 by 320 checked.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Craps and Craps Boost (355 px: the felt is 174 px and the die 71 px), then the 353 px band (compass pick, domino chain and orbit match boosts: two-row bet lines, see the earlier structural note).
