@@ -4251,3 +4251,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 105 px below the fold.
 - Vision 4 (pick gaps on Two Dice and Chuck-a-Luck) closed as no-gain: the pick gap is horizontal, so it cannot change the row's height.
 - Next: Vision 2 (Baccarat's hand head, bac-hand 118 px), measured first.
+
+## Set 1094 result (2026-12-09): Baccarat's hand box (Vision 2 of set 1092), partial
+- Measured first: the head (label and total, 62 px) already sits beside the cards (set 1057), so the hand's 118 px is padding (12 px top and bottom), a card row of 88 px (its minimum; the card is 84 px), and a 2 px border.
+- Rule `UI-O1094-1` (after the UI-O1093-1 line): hand padding 8 px top and bottom; card row minimum 84 px, the card's own height. Official: Deal bottom 452 to 438 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep 84 px, so none is clipped.
+- Partial: 63 px below the fold.
+- Next: Vision 3 (lottery draw strip label, 68 px) is a markup move (the label is above the strip); Vision 5 (Two Dice/Chuck pays gap) is the same no-gain as Vision 4 for the vertical. Write the next items at the next step.
