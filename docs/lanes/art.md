@@ -13160,4 +13160,6 @@ Next (queue 743, written 2026-12-09):
 2. Vision: the crown's 97 to 102 px requests (`js/games/slots.js:40`): measure with repeat runs at the viewports whose reel ratio is in the three bands (see queue 741 item 1), once each. Check: the readings, or "not reachable at any tested view".
 3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 743 item 1.
+1 RESULT (2026-12-09, DONE as a decision, no change): the 600 px box is 362 px (not 363), and the 590 px box is 356 px. Swap tests on the 2x band, css restored with `cmp`: 364 copy 45.1 / 44.2 / 43.1 / 42.1 / 41.1 / 41.8 at 510, 528, 550, 570, 590, 600 px (boxes 308 to 363); 363 copy 45.4 / 44.3 / 42.7 / 42.4 / 41.0 / 41.8 at the same widths. Neither clears 42 at both 590 and 600 px, and 368 reads 41.9 and 41.1 there, so the 368 copy stays. The two test copies were deleted (never committed). Only a width split at 590 px and above would reach 42 with an exact copy, and that split is worth one view at a time; not pursued.
+
+Start: queue 743 item 2.
