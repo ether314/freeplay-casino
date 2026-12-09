@@ -934,6 +934,7 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-09, queue 943 (art lane): `js/lobby.js` line 54, the sharp symbol srcset's crown entry: new `assets/symbols-3d/webp/crown-232.webp` (lossless, 35.4 KB) before the 256 entry. The 232 box reads 68.5 dB (was 43.9 with the 256 copy); the 184 box reads 47.4 dB (was 49.8).
 
 - 2026-12-09, queue 951 (art lane): `css/scene.css` line 1859, the blackjack card's 2x entry now `assets/machine/blackjack-card-272-q95.webp` (new, 23.9 KB, +3.5 KB) instead of the 256 copy (20.4 KB). Reads 47.7 dB at 1920x1080@2 (was 42.7 and 45.2). The 256 file stays.
+- 2026-12-09, art lane (owner's standing request: "keep making more pretty packs and assets"): cross-lane change for the games lane: Pack Rip's fourth set, Tidepool. `js/games/packrip-cards.js` (`LIST_TIDEPOOL`, its lore in the `LORE` map), `css/packrip.css` (per set pack and back images) and the extra set in section 6 of `tools/playtest/packrip.cjs`. The math is untouched. New art in `assets/packrip/tidepool/`.
 
 - 2026-12-09, queue 978 (art lane): `js/games/slots.js`: the five biggest sharp reel symbols (ruby, topaz, amethyst, emerald, crown) take a lossless 234 copy in the sharp srcset (new `EXACT_234` set; the 234 entry sits before the 288 entry on line 283). Reads 68.5 to 71.0 dB at the 234 box on 1440x900@2 (was 47 to 48 on the 288 downscale). Saves about 11 to 13 KB per symbol per load at that box. Other boxes unchanged.
 

@@ -1,9 +1,9 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
-; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "deep" (Tidepool) bubble rings and a starfish; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -95,6 +95,27 @@
                    (list 0.5 0.76))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image fk 0.8 0.8 0)))
+    ; Tidepool: bubble rings and a starfish behind the compass star (every shape wholly inside the canvas)
+    (if deep
+        (let ((bb (new-layer image "bubbles" W H LAYER-MODE-NORMAL 90)) (sf (new-layer image "starfish" W H LAYER-MODE-NORMAL 100)))
+          (let loop ((k 0))
+            (if (< k 70)
+                (let* ((rad (between r 4 14)) (x (between r (+ rad 14) (- W rad 14))) (y (between r (+ rad 132) (- 750 rad))))   ; clear of the title bands
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 52000)
+                      (begin
+                        (fill-ellipse image bb x y rad rad (scale-color '(225 250 255) (between r 0.5 1.0)) 0)
+                        (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- x rad) 2) (+ (- y rad) 2) (- (* 2 rad) 4) (- (* 2 rad) 4))
+                        (gimp-edit-clear bb)
+                        (gimp-selection-none image)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image bb 0.6 0.6 0)
+          (starfish image sf cx cy 176 '(255 150 112))
+          (let loop ((k 0))
+            (if (< k 5)
+                (let* ((t (- (* k 1.2566) 1.5708)) (c (cos t)) (sn (sin t)))
+                  (for-each (lambda (d) (fill-ellipse image sf (+ cx (* d 176 c)) (+ cy (* d 176 sn)) 6 6 '(255 214 176) 0)) (list 0.5 0.68 0.84))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image sf 0.8 0.8 0)))
     ; the compass star: eight points, long on the axes
     (let ((st (new-layer image "star" W H LAYER-MODE-NORMAL 100)))
       (let loop ((k 0))

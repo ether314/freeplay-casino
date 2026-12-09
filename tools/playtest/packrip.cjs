@@ -299,8 +299,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(/^×2 owned$/.test(await rp.locator('.pr-card .pr-dupe').innerText()) && await rp.locator('.pr-card .pr-new:not(.pr-dupe)').count() === 0, 'a repeat card shows "×2 owned" and no NEW tag');
     await rc.close();
 
-    // ---- 6. the other sets: Starfall (54 cards, STF) and Frostveil (45 cards, FRV), each with its own Binder and the same 102% math ----
-    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }];
+    // ---- 6. the other sets: Starfall (54 cards, STF), Frostveil (45, FRV) and Tidepool (45, TDP), each with its own Binder and the same 102% math ----
+    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }, { id: 'tidepool', name: 'Tidepool', code: 'TDP', n: 45, c: 15, u: 12 }];
     const sc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const sp = await sc.newPage();
     const serrors = [];
@@ -349,9 +349,9 @@ server.listen(0, '127.0.0.1', async () => {
     await sp.locator('.pr-setbtn.next').click();
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen', 'the next arrow wraps from the last set back to Glowfen');
     await sp.locator('.pr-setbtn.prev').click();
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'frostveil', 'the previous arrow wraps back to the last set');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'tidepool', 'the previous arrow wraps back to the last set');
     const arrowNames = await sp.$$eval('.pr-setbtn', (els) => els.map((e) => e.getAttribute('aria-label')));
-    check(arrowNames.length === 2 && arrowNames[0] !== arrowNames[1] && /Switch set to Starfall/.test(arrowNames[0]) && /Switch set to Glowfen/.test(arrowNames[1]), 'each set arrow names the set it goes to: ' + arrowNames.join(' | '));
+    check(arrowNames.length === 2 && arrowNames[0] !== arrowNames[1] && /Switch set to Frostveil/.test(arrowNames[0]) && /Switch set to Glowfen/.test(arrowNames[1]), 'each set arrow names the set it goes to: ' + arrowNames.join(' | '));
     const sSmall = await sp.$$eval('.pr-setbtn', (els) => els.filter((e) => e.offsetParent !== null).map((e) => Math.round(Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height))).filter((n) => n < 44));
     check(sSmall.length === 0, 'the set arrows are at least 44 px');
     check(serrors.length === 0, 'the extra sets load with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
