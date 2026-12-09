@@ -5445,3 +5445,8 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Next: set 1207 item 2 on catch, strike and whack only (one route-scoped rule each, re-run the landscape check). Then set 1208: measure the 43 non-arcade near routes' button and content heights, the same way.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1207 item 2 result (2026-12-09): rejected
+- Tried: `body .mg .mg-board { padding: 6px }` at (landscape, max-height 330px). The board dropped from 412 to 392 px, but Start stayed at bottom 578 (catch), 584 (strike) and 587 (whack). The button sits in the stage's overlay (`.mg-overlay`, centred and flex-start in landscape), not below the board, so board padding is not the lever. Reverted.
+- Next lever, if a later set wants it: the overlay's own stack (title, copy and Start) at 568 by 320. Not started; it is one item in set 1208 if the 43 non-arcade routes show the same overlay pattern.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
