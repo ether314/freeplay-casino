@@ -13620,7 +13620,12 @@ Queue 820 (2026-12-09), results, three runs each:
 1. Portrait stage cover at 540x960@1.25: stage-gem-portrait-512 at 673 by 1036 px 40.0 dB, at 675 by 1039 px 40.0 (UNDER, the parked family). At 600x900@1.25: stage-gem-portrait-512 at 702 by 1081 px 39.7 dB, at 705 by 1085 px 39.7 (UNDER). Second box in the family: no copy changed.
 2. Parked, and not unblocked by the lane: a copy that reads higher is lossless and about 763 KB (queue 694), over the stage budget. Raising the budget to hide a gap that predates this lane is not the lane's call. Recorded under Blocked with the figures; the next step is the owner's choice of budget or a smaller stage master.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 821 next: the tile reader at 1280 by 800 at 1x (the dice) and the paytable at 1280 by 800 at 1x (drawn copy), read only, then the reel at 1024 by 768 at 1x (three runs). Same rule as before.
+Queue 821 (2026-12-09), results, read only:
+1. RESULT: lobby dice at 1280x800@1: lowest 42.46 dB.
+2. RESULT: paytable at 1280x800@1 (drawn 64 at 48 px): lowest crown 45.69 dB.
+3. RESULT: reel at 1024x768@1, three runs: lowest crown-117 at 103 px 42.3 dB, stage-gem cover 42.5. Nothing under 41.
+4. Standing audit: not run; no srcset or css change shipped.
+Queue 822 next, from the Vision list: the desktop 2x copies (1440 by 900 at 2x, the reel and the paytable at their drawn copies, three runs for the reel), since the 2x desktop path has been read only at the phone 2x and 1x desktop views. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
