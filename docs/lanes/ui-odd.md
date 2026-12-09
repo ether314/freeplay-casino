@@ -4707,3 +4707,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Chuck-a-Luck (on screen at 667 since set 1126): a guard after the next bet-line change; check: chuckaluck and boost on screen at 667 by 375.
 - Started: item 1 (Suit Hunt's odds row), measured first.
 
+## Set 1155 result (2026-12-09): Suit Hunt's Draw on screen at 667 by 375 (item 1 of set 1154)
+
+- Kept, shipped: card slot 84 to 76 px, card zoom 0.5 to 0.47 (fits the slot, bottom 247 against the slot's 246), with the set 1154 trim (dice-panel 44 px, odds and suit-row margins 0). Draw 391, then 383, then on screen (main action below the viewport 0, sideways 0, Close out of reach 0).
+- Rejected: moving the odds row beside the chips (the bet line fills the width beside them, so it cannot fit in CSS).
+- Portrait audit at 320 and 390 is clean.
