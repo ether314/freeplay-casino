@@ -13646,7 +13646,8 @@ Queue 827 (2026-12-09), results:
 1. RESULT: stage cover at 1600x900@1.25, three runs: stage-gem cover at 1378 to 1381 by 861 px 41.3 dB (NEAR, the known desktop stage family, kept).
 2. NOT READ: the boost cover at 1440x900@1 is not drawn in the idle state (the harness draws no boost frame), so no reading. The parked stage-gem-2x item is unchanged.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 828 next: the desktop stage at 1.25 density has now read NEAR (41.3 to 41.4) at 1366 by 768, 1600 by 900 and 1280 by 720 at 1x and 1.25x; the next check is the same stage at 1920 by 1080 at 1.5x (three runs), where no queue has read the cover. Same rule as before.
+Queue 828 (2026-12-09), results at 1920x1080@1.5, three runs: stage-gem cover at 2065 to 2070 by 1291 px 41.3 dB (NEAR, the known desktop stage family, kept). Nothing under 41.
+Queue 829 next: the stage family is NEAR at every desktop density read (41.3 to 42.0); the next check is the phone-band stage at 1.25 density on 601 to 760 px wide (the band the rules at lines 1517 to 1561 of `css/scene.css` serve), three runs at 700 by 900 at 1.25x, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
