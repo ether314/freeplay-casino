@@ -1,3 +1,7 @@
+## UI lane: Three Card's chips sit beside the bet line on a phone held sideways
+
+On a phone held sideways, Three Card's chip row sat above its bet line, and the cards were 84 by 120 px. The chips now sit beside the bet line, and the cards are 64 by 92 px. Deal moves up from 503 to 481 px at 667 by 375 (the boost from 520 to 498). The cards stay readable, and the portrait layout is unchanged.
+
 ## UI lane: no sideways scroll on a 568 by 320 phone held sideways
 
 On a 568 by 320 screen held sideways, 18 game screens (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel, Dragon Tiger, Rock Paper Scissors, Triple Pick, Cherry Scatter, Pick a Box, Vault Key and boosts) ran 47 to 71 px past the right edge, and Three Card 47 px. The bet line now wraps on those screens, and Three Card's hand uses smaller cards, so no screen scrolls sideways. Crash keeps its layout. At 667 by 375 nothing moves, and the portrait layout is unchanged.
