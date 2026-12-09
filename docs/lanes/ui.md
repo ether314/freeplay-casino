@@ -48087,3 +48087,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1534. Vision: the "Your numbers" dialog's close control is at least 44 px tall at 390 × 844 (on any game that opens it). Check: the dialog's close button measures at least 44 px tall at 390 × 844.
   1535. Vision: the lobby's filter chips are at least 44 px tall at 320 × 568. Check: every visible `.filter` in the lobby measures at least 44 px tall at 320 × 568.
 - Start: queue item 1533.
+
+## Set 1280 (1533, 1534 and 1535 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1533 (keno's dock chips at least 44 px tall, 320 × 568): all four chips measure 60 px. Passes.
+- Item 1534 (the "Your numbers" dialog's Close at least 44 px tall, 390 × 844): 46 px. Passes.
+- Item 1535 (lobby filter chips at least 44 px tall, 320 × 568): 44, 44, 44, 50, 50 px. Passes; the smallest is exactly 44.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1536. Vision: the lobby's filter chips are at least 44 px tall at 390 × 844. Check: every visible `.filter` in the lobby measures at least 44 px tall at 390 × 844.
+  1537. Vision: the lobby's tile "ENTER" label is at least 44 px tall at 390 × 844. Check: every `.tile-play` in the lobby's first screen measures at least 44 px tall at 390 × 844.
+  1538. Vision: the top bar's back link is at least 44 px tall at 390 × 844 on keno. Check: the `.back` link measures at least 44 px tall on #/keno at 390 × 844.
+- Start: queue item 1536.
