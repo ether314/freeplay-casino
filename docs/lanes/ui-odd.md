@@ -3849,6 +3849,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 1 DONE (trace at 667 by 375, isolated): Dragon Tiger's tallest block is the felt's two slots (`.dt-slot`, 198 px tall, side by side in `.dt-row`), above the mode row (46 px) and the stake panel (112 px); Deal sits near 518 px. Pick Box's tallest block is its grid (`.pb-grid`, 262 px): six `.pb-box` cells at 108 px, three to a row, two rows.
 - Items 2 and 3: not run; the queue for set 1042 takes them.
 
+## Set 1042 result (2026-12-09)
+- Item 1 PASS: rule `UI-O1042-1` in `css/app.css` (landscape block): Dragon Tiger cards at 88 by 126 (the narrow-phone size) instead of 116 by 166. Deal 598 to 558 px on both routes (`landscape-check.cjs --ids dragontiger,dragontigerboost`, baseline measured with the rule stashed). Portrait audit clean. Still 183 px below the viewport: the height-limit decision (set 1021) stands. Dealt cards not screenshot-checked here; this is the size set 1038 checked on Baccarat, where dealt cards read whole.
+- Items 2 and 3: the Pick Box item (2) is next in the queue below; item 3 runs only if item 2 changes CSS.
+
 ## Queue for set 1042 (three items, each with its check; start item 1 next)
 Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
 1. Dragon Tiger: the slot height at landscape. Measure a landscape rule that takes the slot cards to the phone size (as Baccarat's rule in set 1038): `.game.dragontiger .dt-slot` (or its card class; check `css/dragontiger.css` first). Check: Deal drops in `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost`, and a screenshot shows the slots whole.

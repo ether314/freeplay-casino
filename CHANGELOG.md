@@ -5,6 +5,10 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: Dragon Tiger's cards are the phone size on a phone held sideways
+
+On a phone turned sideways, Dragon Tiger's cards are 88 by 126 px, the size they already are on a narrow phone in portrait, instead of 116 by 166 px. Deal is 558 px down instead of 598 px (Dragon Tiger and Dragon Tiger Boost). In portrait nothing changes.
+
 ## UI lane: Three Card's dealer and player hands sit side by side on a phone held sideways
 
 On a phone turned sideways, Three Card stacked the Dealer's and your hand one above the other, so Deal was about 660 px down. The two hands now sit side by side, with their cards a little closer, and Deal is 509 px down (Three Card Boost: 526 px). In portrait nothing changes.
