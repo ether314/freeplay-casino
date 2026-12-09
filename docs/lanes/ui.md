@@ -48059,3 +48059,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1528. Vision: Pick Three's dice are at least 44 px at 320 × 568. Check: every `.ck-die` measures at least 44 px in both width and height at 320 × 568.
   1529. Vision: sicbo's dice are at least 44 px at 320 × 568. Check: every `.craps-die` in `.sb-dice` measures at least 44 px in both width and height at 320 × 568.
 - Start: queue item 1527.
+
+## Set 1278 (1527, 1528 and 1529 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1527 (keno's number cells at least 40 px, 320 × 568): `.kn-cell` is 49 × 49 px. Passes.
+- Item 1528 (Pick Three's dice at least 44 px, 320 × 568): each `.ck-die` is 52 × 52 px. Passes.
+- Item 1529 (sicbo's dice at least 44 px, 320 × 568): each `.craps-die` is 60 × 60 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1530. Vision: keno's Play button is at least 44 px tall at 390 × 844. Check: keno's Play button measures at least 44 px tall at 390 × 844.
+  1531. Vision: crash's Bet button is at least 44 px tall at 390 × 844. Check: crash's Bet button measures at least 44 px tall at 390 × 844.
+  1532. Vision: Pick Three's Draw button is at least 44 px tall at 320 × 568. Check: Pick Three's Draw button measures at least 44 px tall at 320 × 568.
+- Start: queue item 1530.
