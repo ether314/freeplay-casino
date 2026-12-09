@@ -1,3 +1,7 @@
+## UI lane: Dice Climb's Roll button is on screen on a phone held sideways at 568 by 320
+
+The pick and dice rows have no vertical margin in that size, and the dice are drawn a little smaller, so Roll ends above the bottom edge. The routes below 320 px go from 235 to 234.
+
 ## UI lane: Six Again's Roll button is on screen on a phone held sideways at 568 by 320
 
 The pick row, the dice row and the message sit a few pixels closer in that size, so Roll ends above the bottom edge. The routes below 320 px go from 237 to 235.

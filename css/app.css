@@ -1825,3 +1825,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.sixagain, .sixagainboost) .bj-panel { margin-top: 0 !important; }
   body .game:is(.sixagain, .sixagainboost) .game-head { margin-bottom: 0; }
 }
+
+/* UI-O1233-1: Dice Climb at 568 by 320: the pick row and the dice row take no vertical margin, and the dice are drawn at 80 percent, so Roll ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.diceclimb, .diceclimbboost) .dc-picks { margin: 0 !important; row-gap: 2px; }
+  body .game:is(.diceclimb, .diceclimbboost) .dc-dice { margin: 0 !important; }
+  body .game:is(.diceclimb, .diceclimbboost) .dc-die { zoom: 0.8; }
+}
