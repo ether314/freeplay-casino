@@ -1832,3 +1832,67 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.diceclimb, .diceclimbboost) .dc-dice { margin: 0 !important; }
   body .game:is(.diceclimb, .diceclimbboost) .dc-die { zoom: 0.8; }
 }
+
+/* UI-O1234-1: Star Pair at 568 by 320: the tile board and the paytable row take smaller gaps, so Deal ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.starpair, .starpairboost) .sp-board { gap: 2px !important; margin: 4px 0 0 !important; }
+  body .game:is(.starpair, .starpairboost) .ck-pays { row-gap: 0 !important; }
+}
+
+/* UI-O1235-1: Six Count at 568 by 320: the paytable row has no row gap between its two lines, so Roll ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.sixcount, .sixcountboost) .ck-pays { row-gap: 0 !important; }
+}
+
+/* UI-O1236-1: Just One Big and Same Half at 568 by 320: the Roll/Deal button ends about 8px below the edge. Trim the paytable and dice gaps, and the Roll button's padding (its row sits 5px too low). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .ck-screen { margin-bottom: 0 !important; }
+  body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1237-1: Heads and High and Tails and Seven at 568 by 320: the chip row and the bet line stack, and the die is 67px tall, so the Deal button ends about 12px below the edge. A smaller die (zoom 0.8) brings it on screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.headshigh, .headshighboost, .tailseven, .tailsevenboost) .ck-dice { zoom: 0.8; }
+}
+
+/* UI-O1238-1: Ace Hunt, Ace or King, and Top Card at 568 by 320: the card row is 112px tall and the message has a 16px top margin, so Draw ends about 26px below the edge. Trim the message gap and draw the card row at 85%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.acehunt, .acehuntboost, .aceorking, .aceorkingboost, .topcard, .topcardboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.acehunt, .acehuntboost, .aceorking, .aceorkingboost, .topcard, .topcardboost) .hl-row { zoom: 0.85; }
+}
+
+/* UI-O1239-1: 24 routes at 349 px at 568 by 320 (the list is in docs/lanes/ui-odd.md, set 1239): the card row is 105px tall and the message has a 16px top margin, so Deal ends 29px below the edge. Trim the message gap and draw the card row at 80%. The coin-flip routes at that size (coin match, double heads, majority coins, mixed coins, triple heads, card run) are left out: the trim made them 3px worse. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game.bothblack .dice-message, body .game.bothblackboost .dice-message, body .game.bothhigh .dice-message, body .game.bothhighboost .dice-message, body .game.bothlow .dice-message, body .game.bothlowboost .dice-message, body .game.doubleace .dice-message, body .game.doubleaceboost .dice-message, body .game.luckyseven .dice-message, body .game.luckysevenboost .dice-message, body .game.over14 .dice-message, body .game.over14boost .dice-message, body .game.pairparity .dice-message, body .game.pairparityboost .dice-message, body .game.samecolor .dice-message, body .game.samecolorboost .dice-message, body .game.samesuit .dice-message, body .game.samesuitboost .dice-message, body .game.thirteen .dice-message, body .game.thirteenboost .dice-message, body .game.twin .dice-message, body .game.twinboost .dice-message, body .game.twinorsuit .dice-message, body .game.twinorsuitboost .dice-message { margin-top: 4px !important; }
+  body .game.bothblack .hl-row, body .game.bothblackboost .hl-row, body .game.bothhigh .hl-row, body .game.bothhighboost .hl-row, body .game.bothlow .hl-row, body .game.bothlowboost .hl-row, body .game.doubleace .hl-row, body .game.doubleaceboost .hl-row, body .game.luckyseven .hl-row, body .game.luckysevenboost .hl-row, body .game.over14 .hl-row, body .game.over14boost .hl-row, body .game.pairparity .hl-row, body .game.pairparityboost .hl-row, body .game.samecolor .hl-row, body .game.samecolorboost .hl-row, body .game.samesuit .hl-row, body .game.samesuitboost .hl-row, body .game.thirteen .hl-row, body .game.thirteenboost .hl-row, body .game.twin .hl-row, body .game.twinboost .hl-row, body .game.twinorsuit .hl-row, body .game.twinorsuitboost .hl-row { zoom: 0.8; }
+}
+
+/* UI-O1240-1: the coin-flip routes of the 349 px family at 568 by 320 (coinmatch3, doubleheads, majoritycoins, mixedcoins, tripleheads and boosts): the coin is 72px tall, the screen has 20px of top padding and the paytable a 4px top margin, so Flip ends about 30px below the edge. The coin is drawn at 70%, the screen padding is 12px and the paytable gap is closed. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.coinmatch3, .coinmatch3boost, .doubleheads, .doubleheadsboost, .majoritycoins, .majoritycoinsboost, .mixedcoins, .mixedcoinsboost, .tripleheads, .tripleheadsboost) .ck-dice { zoom: 0.7; }
+  body .game:is(.coinmatch3, .coinmatch3boost, .doubleheads, .doubleheadsboost, .majoritycoins, .majoritycoinsboost, .mixedcoins, .mixedcoinsboost, .tripleheads, .tripleheadsboost) .ck-screen { padding-top: 12px; }
+  body .game:is(.coinmatch3, .coinmatch3boost, .doubleheads, .doubleheadsboost, .majoritycoins, .majoritycoinsboost, .mixedcoins, .mixedcoinsboost, .tripleheads, .tripleheadsboost) .ck-pays { margin-top: 0 !important; }
+  /* UI-O1240-2: Card Run at 568 by 320: the card table's 18px margins are 4px, and the paytable gap is closed, so Deal ends on the screen. */
+  body .game:is(.cardrun, .cardrunboost) .cr-table { margin: 0 !important; }
+  body .game:is(.cardrun, .cardrunboost) .ck-pays { margin-top: 0 !important; }
+}
+
+/* UI-O1241-1: Pick Card and Three Colour at 568 by 320: the pick row (or the slot table) has 14 to 18px margins above and below, and the paytable a 4px top margin, so Pick and Deal end 25 to 30px below the edge. Trim those margins; the pick cards and slots are drawn at 90%. Plus Three and Walk are left for a later set (their paytable and step rows differ). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.pickcard, .pickcardboost) .ck-picks { margin: 4px 0 !important; }
+  body .game:is(.pickcard, .pickcardboost) .pk-card { zoom: 0.9; }
+  body .game:is(.pickcard, .pickcardboost, .threecolor, .threecolorboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.threecolor, .threecolorboost) .tc-table { margin: 4px 0 !important; }
+  body .game:is(.threecolor, .threecolorboost) .pr-slot { zoom: 0.85; }
+}
+
+/* UI-O1242-1: Plus Three and Walk at 568 by 320: Plus Three's slot table has 14px margins, and its paytable five rows with 5px gaps; Walk's pick row, step row and paytable are tall. Trim the margins and gaps, and draw the slots, step row and pick buttons a little smaller in that size, so Deal and Walk end on the screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.plus3, .plus3boost) .plus3-table { margin: 4px 0 !important; }
+  body .game:is(.plus3, .plus3boost) .pr-slot { zoom: 0.85; }
+  body .game:is(.plus3, .plus3boost) .ck-pays { row-gap: 0 !important; }
+  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 0.9; }
+  body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
+  body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
+}

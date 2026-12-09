@@ -12,6 +12,10 @@
 .ds-cell.lit { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
 .ds-note { margin-top: 8px; text-align: center; min-height: 22px; font-family: var(--display); font-size: 18px; color: var(--gold2); }
 @media (max-width: 360px) { .ds-dial { width: 64px; height: 80px; font-size: 44px; } .ds-dials { gap: 10px; } }
+.ds-risk { display: flex; gap: 8px; justify-content: center; }
+.ds-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.ds-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.ds-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .dialspread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .dialspread .game-head { grid-column: 1 / -1; }
@@ -19,5 +23,6 @@
   .dialspread .ds-dial { height: 70px; font-size: 40px; }
   .dialspread .dice-message, .dialspread .bj-panel, .dialspread .hint { grid-column: 2; width: 100%; margin: 0; }
   .dialspread .hint { display: none; }
+  .dialspread .ds-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .dialspread .bj-panel { gap: 6px; }
 }

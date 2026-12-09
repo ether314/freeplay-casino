@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1041 to 1044, queues 1046 to 1050, 2026-12-09; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1076 to 1080, queues 1081 to 1085, 2026-12-09; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11357,6 +11357,41 @@ RESULT 1044 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 412x915@2, on
 RESULT 1046 (2026-12-09, DONE, PASS, shipped as a cross-lane change for the games lane, `js/games/slots.js` and the harness): the crown's win picture on 401 to 460 wide at 851 px high and up, 2x, takes a 136 device px request (`WIN_CROWN_PHONE_SIZES`, 68 CSS px), placed ahead of `WIN_PHONE_SIZES` (whose MID_2X clause asked 64 CSS px and won first: the first attempt was measured and found not to take effect, and the clause was moved). Fifteen runs (five each at 412 by 915, 411 by 914 and 428 by 926, all at 2x): the crown draws the 288 copy at 126 to 136 px, reading 52.2 to 52.6 dB; zero UNDER, every exit 0. The earlier 128-copy readings (37.7 to 39.1 dB, queues 1041 to 1043) are closed by this change. Unchanged windows: 390 by 844 at 2x (119 px, 42.3 dB, three runs) and 375 by 667 at 2x (112 to 113 px, 43.9 to 44.0 dB, three runs). The harness now reads the constant table between `const REEL_CLASSES` and `const TOP_SYMBOLS` (a fixed line range had drifted, which broke the run once: `WIN_SIZES is not defined`, fixed before the measured runs).
 RESULT 1049 (2026-12-09, DONE, measurement): the byte cost of queue 1046. A crown win picture in the 401 to 460 wide, 2x window now draws `crown-halo-288.webp` (80,488 bytes) in place of `crown-halo-128.webp` (20,378 bytes): about 60 KB more for each page that draws a crown win picture there. The phone windows at 390 and 375 draw the 128 copy as before.
 RESULT 1050 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1041 to 1044, and queues 1046 to 1049 have their RESULT lines. The crown Blocked bullets are marked RESOLVED by queue 1046 for the 401 to 460 wide 2x windows.
+RESULT 1051 (2026-12-09, DONE, PASS, no change): `WIN=1` at 412x850@2 (just under the clause's 851 px height), three runs: the crown drew twice at 128 px (64.6 dB, the 128 copy, which is right there), no UNDER. The clause's height edge sits where the 128 copy is still exact; no change.
+RESULT 1052 (2026-12-09, DONE, UNDER found and fixed, shipped as a cross-lane change for the games lane): `WIN=1` at 412x915@1, three runs before the fix: the 64 halo copies at 61 px read 39.4 to 41.5 dB (emerald 39.4, amethyst 39.6, ruby 40.0, topaz 40.0, diamond 40.7; bars 41.5, seven 43.7). Fix: `WIN_PHONE_1X_SIZES`, a 90 device px request on 401 to 460 wide and 851 px high and up at 1x, placed ahead of `WIN_PHONE_SIZES`; the halos then draw the 128 copy (emerald, topaz, ruby, amethyst, crown) or the 288 copy (bars, diamond, seven). After the fix, three runs: every halo and burst line reads 50.5 to 56.7 dB; zero UNDER.
+RESULT 1053 (2026-12-09, DONE, PASS, no change): `WIN=1` at 428x926@2, three runs: the halo 288 at 128 px reads 45.7 dB (all three).
+RESULT 1054 (2026-12-09, DONE, PASS, NEAR kept, no change): `WIN=1` at 412x915@2, three runs: the 128 copies at 122 px read 41.3 to 41.4 dB (the same family as queue 991's 122 px reads; kept as NEAR).
+RESULT 1055 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1046 to 1050, and queues 1051 to 1054 have their RESULT lines. The 1x phone halo finding (queue 1052) is fixed and logged in `docs/lanes/cross-lane.md`.
+RESULT 1056 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x667@1 and 375x812@1, three runs, no UNDER. The lowest halo or burst line reads 42.6 dB; the 128 and 288 copies in this window read 42.6 to 52.9 dB. Kept (the 42.6 is above the 41 target).
+RESULT 1057 (2026-12-09, DONE, PASS, no change): `WIN=1` at 360x780@1 and 320x568@1, three runs, no UNDER. The lowest reads 43.5 dB.
+RESULT 1058 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@1, three runs, no UNDER. The clause of queue 1052 covers this width: the lowest reads 49.2 dB.
+RESULT 1059 (2026-12-09, DONE, PASS, no change): `WIN=1` at 768x1024@1, three runs, no UNDER. The lowest reads 45.6 dB.
+RESULT 1060 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1051 to 1055, and each queue 1056 to 1059 has its RESULT line. The 1x phone sweep is clean at 320 to 768 wide.
+RESULT 1061 (2026-12-09, DONE, PASS, no change): `WIN=1` at 360x780@2 and 375x812@2, three runs, no UNDER. The lowest halo or burst line reads 43.9 dB.
+RESULT 1062 (2026-12-09, DONE, PASS, no change): `WIN=1` at 320x568@3, three runs, no UNDER. The lowest reads 45.4 dB.
+RESULT 1063 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@3, three runs, no UNDER. The lowest reads 43.4 dB, so the 1x and 2x clauses do not leak into the 3x class with a copy under the bar.
+RESULT 1064 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1024x1366@2, three runs, no UNDER. The lowest reads 44.5 dB.
+RESULT 1066 (2026-12-09, DONE, PASS, NEAR kept): the idle reel at 412x915@1, three runs, no UNDER. The lowest copies read 41.9 dB: the stage cover `stage-gem-portrait-512` at 497 by 765 px (cover, the stage's own copy, NEAR). The bulb-ring SVG lines are NOT MEASURED, which the harness records for SVGs (queue 709), so they are not part of the read.
+RESULT 1067 (2026-12-09, DONE, PASS, no change): the idle reel at 375x667@1, three runs, no UNDER. The lowest reads 42.2 dB.
+RESULT 1068 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 1024x768@2, three runs, no UNDER. The lowest is the SPIN button `spin-gem-288-q95` at 194 by 104 px, 41.4 dB (NEAR; a q95 file, kept as NEAR by the rule; the crown at 206 px reads 41.9 dB).
+RESULT 1069 (2026-12-09, DONE, PASS, no change): `BOOST=1` idle at 390x844@2, three runs, no UNDER. The lowest boost SPIN or sheen reads 42.1 dB.
+RESULT 1070 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1061 to 1064, and each queue 1066 to 1069 has its RESULT line. The idle reel reads clean at 1x and 2x, with one NEAR (the SPIN at 41.4 dB, kept).
+RESULT 1071 (2026-12-09, DONE, no change; the trials reverted): the NEAR SPIN at 1024x768@2 (`spin-gem-288-q95.webp`, 194 by 104 px, 41.4 dB at queue 1068, 11,798 bytes). Trials, measured on the file at the same window: a q100 copy (17,080 bytes, +5.3 KB) reads 41.7 dB in three runs (NEAR, +0.3 dB, not 42); a lossless copy (41,046 bytes, +29.2 KB) is over the 10 KB rule and was not measured. The q95 copy is used in ten SPIN windows in `css/scene.css`, so a file swap is a family change. Kept at q95 (NEAR): the q100 gain is too small to pay 5 KB across ten windows, and lossless is outside the byte rule.
+RESULT 1072 (2026-12-09, DONE, PASS, NEAR kept, no change): the SPIN at 1280x800@2 (three runs, lowest 41.4 dB, the q95 copy) and 1440x900@2 (three runs, lowest 41.0 dB, `spin-gem-320.webp` at 221 by 118 px, NEAR on the bar), no UNDER.
+RESULT 1073 (2026-12-09, DONE, PASS, no change): the idle reel at 1024x768@1, three runs, no UNDER. The lowest reads 42.3 dB.
+RESULT 1074 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 1366x1024@2, three runs, no UNDER. The lowest is `spin-gem-384-q95` at 276 by 148 px, 41.2 dB (NEAR, kept).
+RESULT 1076 (2026-12-09, DONE, read only, NEAR pinned): the SPIN `spin-gem-320` at 221 by 118 px on 1440x900@2, five runs, all 41.0 dB, no UNDER. The reading is stable at 41.0, on the NEAR bar; kept under the rule.
+RESULT 1077 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 390x844@3, three runs, no UNDER. The lowest copy reads 41.4 dB (NEAR, kept).
+RESULT 1078 (2026-12-09, DONE, PASS, no change): the lobby at 1024x768@2, one run, no UNDER. The lowest tile line reads 42.8 dB.
+RESULT 1079 (2026-12-09, DONE, PASS, no change): the lobby at 1440x900@1, one run, no UNDER. The lowest tile line reads 42.6 dB.
+RESULT 1081 (2026-12-09, DONE, PASS, no change): the boosted win state at 412x915@1, three runs, no UNDER. The lowest copy reads 41.9 dB (the stage cover `stage-gem-portrait-512`, NEAR, kept).
+RESULT 1082 (2026-12-09, DONE, PASS, no change): the boosted idle reel at 1024x768@2, three runs, no UNDER. The lowest reads 41.9 dB (the crown at 206 px, NEAR, kept).
+RESULT 1083 (2026-12-09, DONE, PASS, no change): the idle reel at 390x844@1.5, three runs, no UNDER. The lowest reads 41.8 dB (the stage cover, NEAR, kept).
+RESULT 1084 (2026-12-09, DONE, PASS, NEAR kept, no change): the boosted win state at 1280x800@1.5, two runs, no UNDER. The lowest reads 41.3 dB, the desktop stage cover `stage-gem.webp` (NEAR, kept; the cover is the owner's byte budget item from queue 976).
+RESULT 1085 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1076 to 1080, and each queue 1081 to 1084 has its RESULT line. The boosted states and the 1.5x phone idle read clean; the lowest values are the stage covers and the crown, all NEAR and kept.
+RESULT 1080 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1071 to 1075, and each queue 1076 to 1079 has its RESULT line. The lobby reads clean at 1x and 2x (lowest 42.6 dB), the phone idle at 3x has NEAR stage-cover reads only (41.4 dB, kept).
+RESULT 1075 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1066 to 1070, and queues 1071 to 1074 have their RESULT lines. The SPIN family stays NEAR (41.0 to 41.4 dB at 1x and 2x desktops); the q95 and 320 and 384 copies are kept under the rule.
+RESULT 1065 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1056 to 1060, and each queue 1061 to 1064 has its RESULT line. The 2x and 3x phone classes and the 2x tablet portrait read clean, lowest 43.4 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11476,11 +11511,74 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1046 to 1050; the crown clause is in, and its edges are next)
 
-1. (queue 1051) The crown clause's height edge: `WIN=1` at 412x850@2 (just under the 851 px height the clause asks), three runs. Check: every crown line reads 41 dB or better; a line under goes to Blocked with its box, and the clause's height moves to match.
-2. (queue 1052) The crown at 1x on the same phone width: `WIN=1` at 412x915@1, three runs. Check: every crown line reads 41 dB or better.
-3. (queue 1053) The other halos at 428x926@2 after queue 1046 (the diamond, seven, bars and emerald 288 and 128 copies): `WIN=1`, three runs. Check: no halo line under 41 dB.
-4. (queue 1054) The star burst at 412x915@2 with `WIN=1`, three runs, after queue 1031's star clause (a 2x phone is outside its window). Check: no burst line under 41 dB.
-5. (queue 1055) Notes housekeeping: the header names this list; each queue 1051 to 1054 has its RESULT line. Notes only.
+1. (queue 1051, DONE, see its RESULT below) The crown clause's height edge: `WIN=1` at 412x850@2 (just under the 851 px height the clause asks), three runs. Check: every crown line reads 41 dB or better; a line under goes to Blocked with its box, and the clause's height moves to match.
+2. (queue 1052, DONE, UNDER fixed (cross-lane), see its RESULT below) The crown at 1x on the same phone width: `WIN=1` at 412x915@1, three runs. Check: every crown line reads 41 dB or better.
+3. (queue 1053, DONE, see its RESULT below) The other halos at 428x926@2 after queue 1046 (the diamond, seven, bars and emerald 288 and 128 copies): `WIN=1`, three runs. Check: no halo line under 41 dB.
+4. (queue 1054, DONE, see its RESULT below) The star burst at 412x915@2 with `WIN=1`, three runs, after queue 1031's star clause (a 2x phone is outside its window). Check: no burst line under 41 dB.
+5. (queue 1055, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1051 to 1054 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1051 to 1055; the 1x phone family is the next sweep)
+
+1. (queue 1056, DONE, see its RESULT below) The 1x phone widths outside the 401 to 460 clause: `WIN=1` at 375x667@1 and 375x812@1, three runs. Check: every halo and burst line reads 41 dB or better; a line under goes to Blocked with its box, and a clause for that width is written here.
+2. (queue 1057, DONE, see its RESULT below) The 1x small phone: `WIN=1` at 360x780@1 and 320x568@1, three runs. Check: as queue 1056.
+3. (queue 1058, DONE, see its RESULT below) The 1x large phone inside the clause: `WIN=1` at 430x932@1, three runs. Check: every halo reads 41 dB or better after queue 1052.
+4. (queue 1059, DONE, see its RESULT below) The 1x tablet portrait: `WIN=1` at 768x1024@1, three runs. Check: as queue 1056.
+5. (queue 1060, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1056 to 1059 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1056 to 1060; the 1x sweep is clean, the 2x and 3x classes are next)
+
+1. (queue 1061, DONE, see its RESULT below) The 2x phone classes: `WIN=1` at 360x780@2 and 375x812@2, three runs. Check: every halo and burst line reads 41 dB or better; a line under goes to Blocked with its box.
+2. (queue 1062, DONE, see its RESULT below) The 3x small phone: `WIN=1` at 320x568@3, three runs. Check: as queue 1061.
+3. (queue 1063, DONE, see its RESULT below) The 3x large phone: `WIN=1` at 430x932@3, three runs. Check: as queue 1061; the 430 class is the one the 1046 and 1052 clauses reach at 2x and 1x, so a 3x reading shows whether they leak.
+4. (queue 1064, DONE, see its RESULT below) The 2x tablet portrait: `WIN=1` at 1024x1366@2, three runs. Check: as queue 1061.
+5. (queue 1065, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1061 to 1064 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1061 to 1064; the win state is clean, so the idle reel is next)
+
+1. (queue 1066, DONE, see its RESULT below) The idle reel at 412x915@1 (no WIN): three runs. Check: every reel symbol line reads 41 dB or better; the 1x phone reel is the class queue 1052 found under for the win pictures, and this checks the idle copies there.
+2. (queue 1067, DONE, see its RESULT below) The idle reel at 375x667@1: three runs. Check: as queue 1066.
+3. (queue 1068, DONE, see its RESULT below) The idle reel at 1024x768@2: three runs. Check: as queue 1066.
+4. (queue 1069, DONE, see its RESULT below) The boosted idle reel at 390x844@2 (`BOOST=1`, no WIN): three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
+5. (queue 1070, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1066 to 1069 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1066 to 1070; the NEAR SPIN at 41.4 is the first item)
+
+1. (queue 1071, DONE, no change, see its RESULT below) The NEAR SPIN at 1024x768@2: `spin-gem-288-q95.webp` reads 41.4 dB at 194 by 104 px (queue 1068). Try a lossless `spin-gem-288.webp` cut from the SPIN master with the lane recipe (the same method as the other lossless cuts), and measure three runs at 1024x768@2. Check: the SPIN reads 42 dB or better; the file is written only if it is at most 10 KB larger than the q95 copy (the owner's byte rule), else the q95 stays and the reading is recorded as NEAR.
+2. (queue 1072, DONE, see its RESULT below) The NEAR SPIN's other windows: the same q95 copy at 1280x800@2 and 1440x900@2, three runs each. Check: every SPIN line reads 41 dB or better; a window under 41 is recorded in this file.
+3. (queue 1073, DONE, see its RESULT below) The idle reel at 1024x768@1 (the 1x tablet landscape): three runs. Check: every symbol line reads 41 dB or better.
+4. (queue 1074, DONE, see its RESULT below) The idle reel at 1366x1024@2 (the 4:3 tablet at 2x): three runs. Check: as queue 1073.
+5. (queue 1075, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1071 to 1074 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1071 to 1075; the SPIN family is NEAR and kept, the rest is read-only)
+
+1. (queue 1076, DONE, see its RESULT below) The SPIN's 1440 by 900 at 2x reading (`spin-gem-320` at 221 by 118, 41.0 dB, queue 1072): five runs, read only, to pin the value. Check: a RESULT line with the five readings; any run under 41 is recorded as UNDER.
+2. (queue 1077, DONE, see its RESULT below) The idle reel at 390x844@3, three runs. Check: every symbol line reads 41 dB or better.
+3. (queue 1078, DONE, see its RESULT below) The lobby at 1024x768@2, one run (no WIN). Check: no lobby line under 41 dB.
+4. (queue 1079, DONE, see its RESULT below) The lobby at 1440x900@1, one run. Check: as queue 1078.
+5. (queue 1080, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1076 to 1079 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1076 to 1080; the boosted states at the 1x and 1.5x phone classes are next)
+
+1. (queue 1081, DONE, see its RESULT below) The boosted win state at 412x915@1 (`BOOST=1 WIN=1`), three runs. Check: every halo, burst, SPIN and sheen line reads 41 dB or better; a line under goes to Blocked with its box.
+2. (queue 1082, DONE, see its RESULT below) The boosted idle reel at 1024x768@2 (`BOOST=1`), three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
+3. (queue 1083, DONE, see its RESULT below) The idle reel at 390x844@1.5, three runs. Check: every symbol line reads 41 dB or better.
+4. (queue 1084, DONE, see its RESULT below) The boosted win state at 1280x800@1.5 (`BOOST=1 WIN=1`), two runs. Check: as queue 1081.
+5. (queue 1085, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1081 to 1084 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1081 to 1085; the whole lobby check is due after the games-file changes)
+
+1. (queue 1086) The whole-lobby smoke test, as its own item (the lane's rule: at most once every few hours): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the foreground with a time limit of ten minutes, since the win-size changes of queues 1031, 1046 and 1052 touched `js/games/slots.js`. Check: exit 0, or each failing route recorded here with its cause.
+2. (queue 1087) The machine audit after the win-size changes: `node tools/ui/audit.cjs --ids slots,slotsboost` in the foreground with a time limit of three minutes. Check: exit 0 and "AUDIT: clean".
+3. (queue 1088) The win-size constants' byte check: the lossless copies added in this lane (`star-burst-304`, the 288 crown, the 234 strip copies) are each listed in this file with their byte size. Measurement and notes.
+4. (queue 1089) The return-text check for the machine screens: `node tools/ui/return-text.cjs` (the lane's rule, read only). Check: exit 0, or each mismatch recorded (a copy change is the games lane's file, so a mismatch goes to the cross-lane log, not to a fix here).
+5. (queue 1090) Notes housekeeping: the header names this list; each queue 1086 to 1089 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 

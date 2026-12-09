@@ -11,12 +11,17 @@
 .cc-chains { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 28px; }
 .cc-chain { padding: 2px 10px; border-radius: 12px; font-weight: 800; font-size: 14px; color: #1b1230; }
 .cc-chain.k0 { background: #f2c75c; } .cc-chain.k1 { background: #7fb8f5; } .cc-chain.k2 { background: #7fdca8; } .cc-chain.k3 { background: #ff8b95; } .cc-chain.k4 { background: #b08cff; }
+.cc-risk { display: flex; gap: 8px; justify-content: center; }
+.cc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.cc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.cc-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .cyclecount { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .cyclecount .game-head { grid-column: 1 / -1; }
   .cyclecount .cc-board { grid-column: 1; grid-row: 2 / span 3; }
   .cyclecount .cc-tile { max-height: 58px; font-size: 26px; }
   .cyclecount .dice-message, .cyclecount .bj-panel, .cyclecount .hint { grid-column: 2; width: 100%; margin: 0; }
+  .cyclecount .cc-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .cyclecount .hint { display: none; }
   .cyclecount .bj-panel { gap: 6px; }
 }

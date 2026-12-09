@@ -9,6 +9,10 @@
 .zz-bar.turn { background: linear-gradient(180deg, #ffc2dc, #ff8fbf); box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 143, 191, 0.8); }
 .zz-board.done[data-turns='0'] .zz-bar { background: linear-gradient(180deg, #bff0d4, #5fcf92); }
 @media (prefers-reduced-motion: reduce) { .zz-bar { transition: none; } }
+.zz-risk { display: flex; gap: 8px; justify-content: center; }
+.zz-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.zz-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.zz-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .zigzag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .zigzag .game-head { grid-column: 1 / -1; }
@@ -16,5 +20,6 @@
   .zigzag .zz-bar { height: calc(var(--h, 1) * 24px + 10px); }
   .zigzag .dice-message, .zigzag .bj-panel, .zigzag .hint { grid-column: 2; width: 100%; margin: 0; }
   .zigzag .hint { display: none; }
+  .zigzag .zz-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .zigzag .bj-panel { gap: 6px; }
 }

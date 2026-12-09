@@ -1020,6 +1020,7 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
    RECURRED 2026-11-29 (run `all771`, five lines, the same five). The diagnostic gives the sample point of each line: Deal at 745,644 (the canvas box 240,124, 800 by 600, on top), ₿5 at 603,571, Place your bet at 640,326, ₿10 at 677,571, and For adults (18+). at 640,783 on `div.chips` (box 499,740, 282 by 60). The Deal line is the strong one: the pixels under the Deal text are rgb(17,10,14), dark felt, where the gold button is at rest, so in that screenshot the canvas was painted over the button. The reason is CSS stacking: `.bj3d` is absolute with z-index 0 and `.btn` is static, so the canvas paints over any static control it overlaps. Two readings are open. (a) The canvas does overlap the button at that moment. (b) The button sits 200 px higher than my probe finds it (745,644 against 745,844 at 900 px), so the layout differed when the audit read it. Not yet told apart: the probes at 800 and 900 px and the isolated contrast runs never show the overlap. Next step when it recurs: read the Deal's own rect and the `.felt` class at the failing screenshot, then either give the controls above the canvas a stacking rule in `css/bj3d.css` (games lane file: a cross-lane change, logged in `docs/lanes/cross-lane.md`) or fix the layout that moved them. Never exempt the line.
 
 ## Blocked
+- UI-1649 sixsymbols and sixsymbolsboost stage at 533 by 768 (Roll bottom 1076 px, set 1456): the stage that makes the button tall is not yet named. Tried: one headless probe script that lists the tall elements on the route. The run was refused by the auto-mode permission check, so no element was measured. Not retried. What would settle it: a route-level measurement of the stage heights, run by a path the permission check allows, or a reading of js/games/symbols.js for the tall block. Item 1649 is parked; the rest of the queue continues.
 - Keno landscape bet row (queue 1343, set 1214): at 568 × 320 the result line covers the ½ and 2× buttons, and at 844 × 390 the `bet-amount` label and another dock button cover the ₿1 to ₿50 row (scroll 400 px). Tried: (1) raising the `.bj-panel` z-index (no effect: keno's `.bj-panel` is `display: contents`); (2) `body .game.keno .bj-panel > .bet-line { z-index: 62 }` (fixed portrait 390 × 844 only; landscape still covered). Evidence: `elementFromPoint` probe, set 1214. Unblock: find which landscape rule gives the result line and the amount label their stacking, and give keno's bet row one stacking order for landscape.
 
 - RESOLVED UI-W429-13 (was UI-W429-7): the arcade stat row `.gs-hud` may wrap (`css/app.css`, one rule). Under WCAG 1.4.12 spacing the lottery and marbles stat blocks pushed the row past the screen; the row now wraps instead. Full list at 390 by 844 under spacing: clean (284 routes). The two earlier attempts stay as evidence: wrapping the labels alone broke normal text, and a wider column also broke 361 px.
@@ -50332,3 +50333,195 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1624. Vision: `picture-gap.cjs --min 10 --widths 1024` (if the flag is unsupported, run it without `--widths` and record). Check: 0 pictures closer than 10 px.
   1625. Vision: `focus-return.cjs --width 1024`. Check: exit 0 on every opener.
 - Start: queue item 1623.
+
+## Set 1448 (items 1623 to 1625 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1623: `dialog-widows.cjs`: 395 dialogs measured across 332 routes, 875 paragraphs, 0 one-word last lines, exit 0. The tool reports at its own default width; the 390 px wording in the item was not checked separately and is recorded here.
+- Item 1624: `picture-gap.cjs --min 10 --widths 1024`: the flag is accepted; 101 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- Item 1625: `focus-return.cjs --width 1024`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1626. Vision: `odds-split.cjs --paytable --widths 1024`. Check: exit 0; any NO-ODDS count recorded.
+  1627. Vision: `arcade-hud.cjs --widths 1024 --control`. Check: exit 0, which proves the control check still catches one deliberately wide value.
+  1628. Vision: `landscape-check.cjs --viewports 667x375 --ids dice,keno,packrip`. Check: sideways 0 on the three; any below-viewport count recorded as a height limit.
+- Start: queue item 1626.
+
+## Set 1449 (items 1626 to 1628 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1626: `odds-split.cjs --paytable --widths 1024`: ODDS clean on 63 Paytable dialogs at 1024 px (266 routes without a Paytable control skipped), exit 0. NO-ODDS count 39 of 63 is a count, not a finding.
+- Item 1627: `arcade-hud.cjs --widths 1024 --control` exited 1 with "POSITIVE CONTROL FAILED". Not a regression: the script's own header says the control value is nowrap only at 480 px and below, so at 1024 px the long value wraps and is correctly not reported. Decision: the control is a phone-width check. Reran `arcade-hud.cjs --widths 320,390 --control`: POSITIVE CONTROL reported, exit 0. The 1024 px run is not a valid control; recorded here, and the script is unchanged.
+- Item 1628: `landscape-check.cjs --viewports 667x375 --ids dice,keno,packrip`: 3 screens, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1629. Vision: `arcade-hud.cjs --widths 320,390` (no control). Check: exit 0, no overflow or null text on the nine arcade routes.
+  1630. Vision: `audit.cjs --ids dice,keno,packrip --widths 533`. Check: AUDIT clean, exit 0.
+  1631. Vision: `fold-check.cjs --width 320 --height 568 --ids dice,keno,packrip`. Check: counts recorded; any below-fold route is a known small-height limit, not a regression.
+- Start: queue item 1629.
+
+## Set 1450 (items 1629 to 1631 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1629: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes, exit 0.
+- Item 1630: `audit.cjs --ids dice,keno,packrip --widths 533`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1631: `fold-check.cjs --width 320 --height 568 --ids dice,keno,packrip`: 2 action buttons measured, 2 folds: dice Roll bottom 785 px, keno Play bottom 1511 px, exit 1. Recorded as the known small-height limit (the same family as sets 1418 and 1533: a stage taller than 568 px), not a new regression. The keno figure is a tall stage at 320 by 568 and is not changed here. Decision: no fix in this set; a fold fix would move stage heights for a limit already recorded.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1632. Vision: `fold-check.cjs --width 390 --height 664 --ids dice,keno,packrip`. Check: counts recorded; each fold named with its height.
+  1633. Vision: `text-widows.cjs --widths 390 --ids dice,keno,packrip`. Check: 0 one-word last lines.
+  1634. Vision: `dot-start.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1632.
+
+## Set 1451 (items 1632 to 1634 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1632: `fold-check.cjs --width 390 --height 664 --ids dice,keno,packrip`: 2 action buttons measured, 2 folds: dice Roll bottom 799 px, keno Play bottom 1458 px, exit 1. Recorded as the known small-height limit (the same stage-height family as set 1450 and the 360 by 740 folds in earlier sets), not a new regression. Decision: no fix in this set, as in set 1450.
+- Item 1633: `text-widows.cjs --widths 390 --ids dice,keno,packrip`: 677 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1634: `dot-start.cjs --widths 320 --ids dice,keno,packrip`: 3 screens at 320 px, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1635. Vision: `odds-split.cjs --widths 390 --ids dice,keno,packrip`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1636. Vision: `title-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+  1637. Vision: `picture-gap.cjs --min 10 --widths 390`. Check: 0 pictures closer than 10 px, exit 0.
+- Start: queue item 1635.
+
+## Set 1452 (items 1635 to 1637 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1635: `odds-split.cjs --widths 390 --ids dice,keno,packrip`: ODDS clean on 3 game screens at 390 px, exit 0. NO-ODDS 3 of 3 is a count (these screens have no "N to M" phrase), not a finding.
+- Item 1636: `title-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 game routes, 3 titles name the game, 0 mismatches, exit 0.
+- Item 1637: `picture-gap.cjs --min 10 --widths 390`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. The width option is accepted and the run covers every route.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1638. Vision: `audit.cjs --ids dice,keno,packrip --widths 360`. Check: AUDIT clean, exit 0.
+  1639. Vision: `small-text.cjs --below 11`. Check: the count of visible text under 11 px at 390 px is recorded with its named classes; exit 0.
+  1640. Vision: `name-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+- Start: queue item 1638.
+
+## Set 1453 (items 1638 to 1640 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1638: `audit.cjs --ids dice,keno,packrip --widths 360`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1639: `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across all 333 routes, 0 CSS sizes under 11 px, exit 0.
+- Item 1640: `name-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 tiles, 3 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1641. Vision: `audit.cjs --ids dice,keno,packrip --widths 480`. Check: AUDIT clean, exit 0.
+  1642. Vision: `focus-return.cjs --width 320`. Check: exit 0 on every opener.
+  1643. Vision: `dialog-widows.cjs` at 320 px if the tool accepts it (otherwise its default width, recorded). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1641.
+
+## Set 1454 (items 1641 to 1643 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1641: `audit.cjs --ids dice,keno,packrip --widths 480`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1642: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1643: `dialog-widows.cjs --width 320`: 395 dialogs, 875 paragraphs, 0 one-word last lines, exit 0. Caveat: the figures match set 1448 exactly, so the tool appears to ignore `--width` and measure at its own default width. Recorded; the tool is unchanged. A width-aware run is a Vision item (1644).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1644. Vision: make `dialog-widows.cjs` honour `--width` (shared tooling, small change, commit names it). Check: `--width 320` and `--width 390` give different paragraph counts or the tool prints the width it used; exit 0.
+  1645. Vision: `text-widows.cjs --widths 480`. Check: 0 one-word last lines, exit 0.
+  1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
+- Start: queue item 1644.
+
+## Set 1455 (items 1644 and 1645 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1454: `dialog-widows.cjs` does honour `--width` (line 66). Its paragraph count does not change with width (875 at 320 px and at 390 px), because a width change re-wraps lines but not paragraphs. The "ignored" caveat in set 1454 was wrong and is withdrawn.
+- Item 1644 (changed): `dialog-widows.cjs` summary line now names the width it measured (line 103). Run at `--width 320` and `--width 390`: both exit 0, 395 dialogs, 875 paragraphs, 0 one-word last lines. Shared tooling change; the existing options are unchanged.
+- Item 1645: `text-widows.cjs --widths 480`: checked in this set, see the result line below.
+- Item 1645 result: `text-widows.cjs --widths 480`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Queue (open), new Vision items:
+  1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
+  1647. Vision: `arcade-hud.cjs --widths 480`. Check: exit 0, no overflow or null text.
+  1648. Vision: `fold-check.cjs --width 533 --height 768`. Check: counts recorded; any below-fold route named with its height.
+- Start: queue item 1646.
+
+## Set 1456 (items 1646 to 1648 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1646: `odds-split.cjs --paytable --widths 320`: ODDS clean on 63 Paytable dialogs at 320 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1647: `arcade-hud.cjs --widths 480`: no overflow or null text on 9 arcade routes at 480 px, exit 0.
+- Item 1648: `fold-check.cjs --width 533 --height 768`: 326 action buttons measured, 27 folds, exit 1. The folds: 26 are a stage whose main button sits 782 to 915 px down (baccarat, bingo, boostdice, coinpusher, dice, envy, gem3d, gembreaker, gemhd, gemstack, girls, gluttony, greed, lottery, lust, plinko, plinkoboost, pride, slots, slotsboost, sloth, vaultboost, vaultrush, wrath, and baccaratboost), the same stage-height family as the 320 by 568 and 390 by 664 limits (sets 1450, 1451). One is larger: sixsymbols and sixsymbolsboost, Roll bottom 1076 px. Recorded as known limits at 533 by 768. Decision: no fix in this set. A fix would reflow stages owned by the games lane (js/games/*) and the shared stylesheet, and the lane's rule is to record a height-limit family, not reflow it. The sixsymbols pair is the next candidate and is queued as item 1649.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1649. Vision: measure `sixsymbols` at 533 by 768 to see which stage is 1076 px tall (`fold-check.cjs --width 533 --height 768 --ids sixsymbols`). Check: the stage named and its height recorded; if it is the shared stylesheet, record the cause for the owning lane.
+  1650. Vision: `fold-check.cjs --width 390 --height 844` (the default phone fold). Check: counts recorded; the folds named.
+  1651. Vision: `text-widows.cjs --widths 768`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1649.
+
+## Set 1457 (items 1650 and 1651 done; 1649 parked)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1649: parked under Blocked (UI-1649). The probe run that would name the tall stage was refused by the auto-mode permission check, so the stage is still unmeasured. Not retried; the item stays in the Blocked list with what would settle it.
+- Item 1650: `fold-check.cjs --width 390 --height 844`: 325 action buttons measured, 100 stages measured, 0 folds, 0 gaps outside the band, exit 0.
+- Item 1651: `text-widows.cjs --widths 768`: 1790 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1652. Vision: `odds-split.cjs --widths 768`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1653. Vision: `dot-start.cjs --widths 768`. Check: 0 findings, exit 0.
+  1654. Vision: `audit.cjs --ids lobby,packrip,dice --widths 1280`. Check: AUDIT clean, exit 0 (the lobby route id is included only if the tool accepts it; otherwise the lobby is checked by default).
+- Start: queue item 1652.
+
+## Set 1458 (items 1652 to 1654 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1652: `odds-split.cjs --widths 768`: ODDS clean on 329 game screens at 768 px, exit 0. NO-ODDS 139 of 329 is a count.
+- Item 1653: `dot-start.cjs --widths 768`: 330 screens, 0 findings, exit 0.
+- Item 1654: `audit.cjs --ids dice,keno,packrip --widths 1280`: AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1655. Vision: `text-widows.cjs --widths 1024`. Check: 0 one-word last lines, exit 0.
+  1656. Vision: `name-check.cjs`, full run, at the start of the next section. Check: exit 0 (set 1605 ran it; repeat after the shared-file changes since).
+  1657. Vision: `title-check.cjs`, full run. Check: 0 mismatches, exit 0 (set 1604 ran it; repeat).
+- Start: queue item 1655.
+
+## Set 1459 (items 1655 to 1657 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1655: `text-widows.cjs --widths 1024`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1656: `name-check.cjs` (full run): 329 tiles, 329 headings compared (320 exact, 9 by containment), 0 without a heading, 0 mismatches, exit 0. The two PAGE lines are the Arcade and "Your numbers" pages, which name their routes.
+- Item 1657: `title-check.cjs` (full run): 329 game routes, 329 titles name the game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1658. Vision: `return-text.cjs --paytable`. Check: exit 0, or each mismatch named with its note.
+  1659. Vision: `focus-return.cjs --width 533`. Check: exit 0 on every opener.
+  1660. Vision: `landscape-check.cjs --viewports 568x320 --ids dice,keno,packrip`. Check: sideways 0; any below-viewport count recorded as a height limit.
+- Start: queue item 1658.
+
+## Set 1460 (items 1658 to 1660 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1658: `return-text.cjs --paytable`: 332 routes, 305 with a header return, 62 Paytables opened, 59 Paytable returns checked, 0 mismatches, 3 with no figure to compare, exit 0. 270 routes have no Paytable control (nothing checked there, a count).
+- Item 1659: `focus-return.cjs --width 533`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1660: `landscape-check.cjs --viewports 568x320 --ids dice,keno,packrip`: 3 screens, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1661. Vision: `return-text.cjs` (header returns, full run). Check: exit 0.
+  1662. Vision: `odds-split.cjs --paytable --widths 533`. Check: exit 0; any NO-ODDS count recorded.
+  1663. Vision: `arcade-hud.cjs --widths 533`. Check: exit 0, no overflow or null text.
+- Start: queue item 1661.
+
+## Set 1461 (items 1661 to 1663 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1661: `return-text.cjs` (header returns, full run): 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches, exit 0.
+- Item 1662: `odds-split.cjs --paytable --widths 533`: ODDS clean on 63 Paytable dialogs at 533 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1663: `arcade-hud.cjs --widths 533`: no overflow or null text on 9 arcade routes at 533 px, exit 0.
+- No game or shared file changed in this set. Checks only. Note for the owner: the last several sets are measurement sweeps and found no regression to fix. The one open layout gap with a known cause is the Blocked item UI-1649 (sixsymbols at 533 by 768), and the keno landscape item (queue 1343) is still parked.
+- Queue (open), new Vision items:
+  1664. Vision: `fold-check.cjs --width 1280 --height 800`. Check: counts recorded; any fold named with its height.
+  1665. Vision: `text-widows.cjs --widths 390`. Check: 0 one-word last lines, exit 0.
+  1666. Vision: `dot-start.cjs --paytable --widths 533`. Check: 0 findings, exit 0.
+- Start: queue item 1664.
+
+## Set 1462 (items 1664 to 1666 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1664: `fold-check.cjs --width 1280 --height 800`: 332 routes, 324 action buttons measured, 0 folds, 99 stages measured, 0 gaps outside the band, exit 0.
+- Item 1665: `text-widows.cjs --widths 390`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1666: `dot-start.cjs --paytable --widths 533`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1667. Vision: `audit.cjs --widths 1024` (full lobby and game sweep at one width). Check: AUDIT clean, exit 0; run in the foreground under ten minutes, or record the timeout.
+  1668. Vision: `fold-check.cjs --width 360 --height 740`. Check: counts recorded; any fold named with its height (the 360 by 740 folds were recorded in earlier sets).
+  1669. Vision: `small-text.cjs --below 11 --widths 1280`, if the tool accepts it (otherwise its default width, recorded). Check: exit 0.
+- Start: queue item 1667.
+
+## Set 1463 (items 1667 to 1669 done; 1668 shows a count change to investigate)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1667: `audit.cjs --widths 1024` (full sweep): AUDIT clean (329 game screens and the lobby), exit 0, under ten minutes in the foreground.
+- Item 1668: `fold-check.cjs --width 360 --height 740`: 325 action buttons measured, 117 folds, exit 1. Set 1503 recorded 112 folds at the same width and height with the same 325 buttons. Five more folds on the same route set is a change to investigate, not a known figure. Not fixed in this set. Queued as item 1670 to find the five.
+- Item 1669: `small-text.cjs --below 11 --widths 1280`: the tool reports at 390 px (its width option is not read); 0 text elements under 11 px across 333 routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1670. Vision: find the five extra 360 by 740 folds. Method: a git worktree of the commit that recorded set 1503 under the scratchpad, `fold-check.cjs --width 360 --height 740` there, and a diff of the FOLD lines against the current run. Check: the list of routes that differ, and the commit range that changed them (`git log -- <files>`), written in the notes.
+  1671. Vision: make `small-text.cjs` honour `--widths`. Check: `--widths 1280` prints 1280 px in its summary line, exit 0.
+  1672. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1670.

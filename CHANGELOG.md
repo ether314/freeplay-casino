@@ -1,3 +1,55 @@
+## Games lane: Balance Beam and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 20 splits). Wild pays nothing when the pans differ by 1 or 3 and moves the money to 5, 7 and 9 (1.5×, 3×, 3.6×; 4.2× at 9 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Plus Three and Random Walk's buttons are on screen on a phone held sideways at 568 by 320
+
+The slot and step rows are drawn a little smaller and sit closer to the paytable in that size, so Deal and Walk end on the screen. The routes below 320 px go from 175 to 171.
+
+## UI lane: Play and Deal on Pick a Card and Three Colour are on screen on a phone held sideways at 568 by 320
+
+The pick cards and slots are drawn a little smaller and the rows sit closer to the paytable in that size, so Play and Deal end on the screen. The routes below 320 px go from 179 to 175.
+## Games lane: Dial Spread and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 1,000 outcomes). Wild pays nothing for spreads 3 to 7 and moves the money to the tight and wide ends (25.2× for three equal dials, 3× and 2× next; 31.2× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Flip and Deal on 12 more games are on screen on a phone held sideways at 568 by 320
+
+The coins are drawn a little smaller and the card table has less space above and below it in that size, so the Flip and Deal buttons end on the screen for Coin Match Three, Double Heads, Majority Coins, Mixed Coins, Triple Heads, Card Run and their boosts. The routes below 320 px go from 191 to 179.
+## Games lane: Gap Fill and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 84 draws). Wild pays nothing when the smallest gap is 1 and moves the money to gaps 2, 3 and 4 (1×, 5×, 10.64×; 15.68× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Deal and Flip buttons on 24 more games are on screen on a phone held sideways at 568 by 320
+
+The card row is drawn a little smaller and the message sits closer to it in that size, so Deal ends on the screen for both-black, both-high, both-low, double ace, lucky seven and their boosts. The routes below 320 px go from 215 to 191.
+## Games lane: Zigzag and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 720 orders). Wild pays nothing for three or four turns and moves the money to rows with fewer turns (19.6×, 3×, 2×; 41.2× with no turns on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Ace Hunt, Ace or King and Top Card's Draw button is on screen on a phone held sideways at 568 by 320
+
+The card row is drawn a little smaller and the message sits closer to it in that size, so Draw ends on the screen. The routes below 320 px go from 221 to 215.
+
+## UI lane: Heads and High's and Tails and Seven's Play button is on screen on a phone held sideways at 568 by 320
+
+The die is drawn a little smaller in that size, so the chip row and the bet line fit above the bottom edge and Play ends on the screen. The routes below 320 px go from 225 to 221.
+
+## Games lane: Cycle Count and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 120 arrangements). Wild pays nothing for one or two cycles and moves the money to three, four and five cycles (0.5×, 6×, 37.7×; 44.9× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+## UI lane: Just One Big and Same Half's Roll button is on screen on a phone held sideways at 568 by 320
+
+The dice row has no gap below it, the paytable sits flush against the bet line, and the Roll button has less padding in that size, so Roll ends on the screen. The routes below 320 px go from 229 to 225.
+
+## UI lane: Six Count's Roll button is on screen on a phone held sideways at 568 by 320
+
+The paytable's two lines sit flush in that size, so Roll ends just above the bottom edge. The routes below 320 px go from 231 to 229.
+
+## UI lane: Star Pair's Play button is on screen on a phone held sideways at 568 by 320
+
+The tile board and the paytable row sit a few pixels closer in that size, so Play ends above the bottom edge. The routes below 320 px go from 234 to 231 with Dice Climb and Star Pair together.
+
 ## UI lane: Dice Climb's Roll button is on screen on a phone held sideways at 568 by 320
 
 The pick and dice rows have no vertical margin in that size, and the dice are drawn a little smaller, so Roll ends above the bottom edge. The routes below 320 px go from 235 to 234.

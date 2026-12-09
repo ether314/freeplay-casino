@@ -9,6 +9,11 @@ export const OUTCOMES = 1000;
 export const PAYS = [20.7, 3, 1.2, 0.5, 0.2, 0.1, 0.2, 0.5, 1.2, 3];
 /** The Boost: three equal dials pay 26.7x, for a 102% return. */
 export const BOOST_PAYS = [26.7, 3, 1.2, 0.5, 0.2, 0.1, 0.2, 0.5, 1.2, 3];
+/** The Wild table: the same 96% return, but spreads 3 to 7 (690 outcomes in 1,000) pay nothing and the money moves to the tight and wide ends.
+ * 10 x 25.2 + 108 x 3 + 192 x 2 = 960 = 0.96 x 1,000, exact (tools/simulate-dialspread.mjs). */
+export const WILD_PAYS = [25.2, 3, 2, 0, 0, 0, 0, 0, 2, 3];
+/** The Boost's Wild table: the same +6 on three equal dials as the Calm Boost, so 31.2 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = [31.2, 3, 2, 0, 0, 0, 0, 0, 2, 3];
 
 /** The spread of three digits (any order). */
 export const spread = (digits) => Math.max(...digits) - Math.min(...digits);
