@@ -47650,3 +47650,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1440. Vision: crash's result rows still clear the top bar and do not overlap the dock after 1438 (a guard). Check: at 390 × 844 and 320 × 568, the top bar and the crash dock do not overlap at scroll 0 and 200 (to be re-measured after 1438).
 - Start: queue item 1438.
 
+## Set 1248 (1439 and 1440 pass; 1438 attempt 1 failed; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1438 (crash's dock at most 240 px): attempt 1 FAILED. Hid `.crash-live` in the dock on phones: the dock stayed 292 px at 390 × 844 and 334 px at 320 × 568, so the readout is not what wraps the bet line. Measured rows at 390 × 844: auto row 70 px (label 20 px, buttons 44 px); chip row 60 px; bet line 116 px, wrapping to two rows (tools row 44 px, primary button 60 px on the second row; the items are 32 + 67 + 172 + 75 + 100 px against a 338 px row). Attempt 2 next, with the bet-line items: queued as 1441 and 1442.
+- Item 1439 (keno's bet line at 320 × 568, bottom scroll): bet line 72 px tall (at most 240); its result line bottom 54 px is clear above its top at 239 px. Passes.
+- Item 1440 (crash's top bar and dock do not overlap at scroll 0 and 200, 390 and 320): no overlap in any of the four. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1438. Vision (open after attempt 1): crash's pinned dock is at most 240 px tall at 390 × 844 and 320 × 568. Check: crash `.bj-panel` height at most 240 px at both sizes at the bottom scroll (open; attempt 2 is 1441).
+  1441. Vision: crash's bet line fits one row at 390 × 844 (no wrap) by moving the crash-live readout out of the bet line on phones, or by the same means as set 1248's findings. Check: crash `.bet-line` height at most 60 px at 390 × 844 at the bottom scroll (to be measured after the change).
+  1442. Vision: crash's auto cash-out row is at most 44 px tall at 390 × 844 (its label sits beside the buttons, not above them). Check: `.crash-autos` height at most 44 px at 390 × 844 at the bottom scroll (to be measured after the change).
+- Start: queue item 1441.
+
