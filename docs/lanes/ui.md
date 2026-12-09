@@ -49040,3 +49040,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1724. Vision: roulette's "Repeat last" one line at 320 × 568. Check: "Repeat last" counts one rendered text line at 320 × 568.
   1725. Vision: dice's Roll one line at 320 × 568. Check: dice's exact "Roll" button counts one rendered text line at 320 × 568. The reach by scrolling stays a known limit.
 - Start: queue item 1723.
+
+## Set 1347 (1723, 1724 and 1725 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1723 (keno's "Quick pick" one line at 320 × 568): one rendered line, bottom at 289 px. Passes.
+- Item 1724 (roulette's "Repeat last" one line at 320 × 568): one rendered line, bottom at 555 px, on screen. Passes.
+- Item 1725 (dice's Roll one line at 320 × 568): one rendered line. Its bottom sits at 785 px, below the fold: the known limit recorded in set 1297. The line count passes; reach by scrolling stays as recorded.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1726. Vision: blackjack's "Deal" one line at 320 × 568. Check: "Deal" counts one rendered text line at 320 × 568.
+  1727. Vision: crash's "Bet" one line at 320 × 568. Check: "Bet" counts one rendered text line at 320 × 568.
+  1728. Vision: sicbo's "Roll" one line at 320 × 568. Check: "Roll" counts one rendered text line at 320 × 568.
+- Start: queue item 1726.
