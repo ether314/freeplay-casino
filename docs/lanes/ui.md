@@ -48998,3 +48998,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1715. Vision: crash's Bet keeps one line at 360 × 640. Check: crash's exact "Bet" button counts one rendered text line at 360 × 640.
   1716. Vision: blackjack's Deal keeps one line at 360 × 640. Check: blackjack's exact "Deal" button counts one rendered text line at 360 × 640.
 - Start: queue item 1714.
+
+## Set 1344 (1714, 1715 and 1716 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1714 (keno's dock buttons one line at 360 × 640): every visible button, including Quick pick, Clear, the 80 numbers, the ₿ chips, ½, 2× and Play, counts one rendered line. Passes.
+- Item 1715 (crash's Bet one line at 360 × 640): one rendered line, bottom at 628 px. Passes.
+- Item 1716 (blackjack's Deal one line at 360 × 640): one rendered line, felt 276 px, Deal's bottom at 636 px on a fresh page. Passes. A first reading of 643 px came from the same tab after crash, so it was a stale layout, not a regression.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1717. Vision: sicbo's Roll one line at 412 × 915. Check: sicbo's exact "Roll" button counts one rendered text line at 412 × 915.
+  1718. Vision: blackjack's Hit one line at 412 × 915 after a deal. Check: Hit counts one rendered text line at 412 × 915 after a deal.
+  1719. Vision: crash's Bet one line at 412 × 915. Check: crash's exact "Bet" button counts one rendered text line at 412 × 915.
+- Start: queue item 1717.
