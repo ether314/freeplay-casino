@@ -49933,3 +49933,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1522. Vision: `header` guard at 768 for the Cycle Count pair and three-word titles (threecard, tripleheadsboost). Check: HEADER clean or each finding named here.
   1523. Vision: `text-widows.cjs --widths 768 --ids threecard,tripleheadsboost,cyclecount,packrip` (the three-word titles at a tablet width). Check: 0 one-word last lines, exit 0.
 - Start: queue item 1521.
+
+## Set 1415 (items 1521, 1522 and 1523 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1521: `audit.cjs --ids lobby --widths 1280`: AUDIT clean, exit 0.
+- Item 1522: `audit.cjs header --widths 768 --ids cyclecount,threecard,tripleheadsboost`: HEADER clean on 3 screens, exit 0.
+- Item 1523: `text-widows.cjs --widths 768 --ids threecard,tripleheadsboost,cyclecount,packrip`: 680 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1524. Vision: `odds-split.cjs --paytable --widths 768` on the Paytable dialogs of three games (packrip, geartrain, slots). Check: exit 0.
+  1525. Vision: `dot-start.cjs --paytable --widths 320 --ids packrip,geartrain,slots` (the dot check with the Paytable open, at 320). Check: 0 findings, exit 0.
+  1526. Vision: `audit.cjs --ids packrip,geartrain,slots --widths 768`. Check: AUDIT clean, exit 0.
+- Start: queue item 1524.
