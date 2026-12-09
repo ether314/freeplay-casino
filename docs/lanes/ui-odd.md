@@ -4998,3 +4998,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 Hi-Lo at 844 by 390: the chips sit beside the bet line (the Dice Race pattern), the card slots are 100 px, and the cards are zoomed to 0.75. Measured before: Deal at 434 px, chips stacked above. Added a 6 px gap above the message so it clears the card outlines (seen in a 2x shot). Checks: clipall clean at 844 by 390 and 667 by 375 for hilo and hiloboost; portrait audit clean at 320 and 390 (`--ids hilo,hiloboost`).
 - Next: item 2 (Mines at 844 by 390).
 
+
+
+## Set 1181 item 2 result (2026-12-09): Mines, no change
+
+Mines at 844 by 390: the mine-count row (3, 5, 10 mines) sits at 387 to 433 px; Start is on screen. Tried the Dragon Tiger grid (board left, count buttons stacked right, bet panel full width): the board squeezed and its cells and message overlapped the bet row, so it was reverted. Decision: leave the count row below the fold at 844 by 390. It is a secondary control set once per round, and the main action is on screen. Recorded as an accepted limit; a new approach (for example a shorter board) would be its own item.
+- Next: item 3 (Baccarat and Sic Bo at 844 by 390).
