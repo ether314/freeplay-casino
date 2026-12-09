@@ -13297,7 +13297,13 @@ Queue 757 (2026-12-09):
 
 1 RESULT (2026-12-09, DONE, one run): the 1x stage at 1366 by 768 and at 1280 by 720 both draw the cover box at 1002 to 1005 by 626 to 628 px, 42.5 dB. The desktop 1x stage survey now reads 41.3 (1920 by 1080), 42.0 (1440 and 1600 by 900), 42.5 (1280 by 720 and 1366 by 768). Only 1920 by 1080 is under 42; it stays NEAR.
 
-Start: queue 757 item 2.
+2 RESULT (2026-12-09, DECIDED, no measure): the bulb ring (`assets/machine/bulb-ring-wide.svg`, 810 by 517 viewBox, `preserveAspectRatio="none"`) is a vector picture stretched to the frame with `background: ... 100% 100%` (`css/motion.css:99`, from 510 px wide; `bulb-ring.svg` and `-mid.svg` below). A vector has no copy to resample, so the pixel PSNR does not apply: it is exact at any density, and the harness's SVG skip is the correct behaviour, not a gap. The -39 px inset (`css/motion.css`, the 24 px padding plus 15 px) was set by the motion lane's measurement and is unchanged.
+
+Queue 758 (2026-12-09):
+1. Vision: the bulb ring's stretch at the widest frame (1280 by 800, 1920 by 1080): read the frame's drawn box and confirm the ring is not stretched past its viewBox aspect (810 to 517, 1.57) by more than 10 percent. Check: the two aspect ratios in these notes.
+2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 758 item 1.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
