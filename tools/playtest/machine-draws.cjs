@@ -193,6 +193,9 @@ srv.listen(0, '127.0.0.1', async () => {
       // queue 953 (shared tooling, art lane): BOOST=1 puts the boost class on the machine's stage, the state a bonus spin gives, so the boost sheen and cover
       // can be read without a spin; the class is the one the CSS keys on (`.stage.machine-gem-rush.boost`). Idle reads are unchanged when BOOST is unset.
       if (process.env.BOOST === '1' && route) { await pg.evaluate(() => { const st = document.querySelector('.stage.machine-gem-rush'); if (st) st.classList.add('boost'); }); await pg.waitForTimeout(600); }
+      // queue 1107 (shared tooling, art lane): PAYTABLE=1 opens the route's Paytable by its own button (the link button labelled "Paytable") before the
+      // pictures are read, so the dialog's icons (the sprite gems at the Paytable's 48 CSS px) are measured with the page. Unset, nothing changes.
+      if (process.env.PAYTABLE === '1' && route) { await pg.locator('button.link', { hasText: /^Paytable$/ }).first().click(); await pg.waitForTimeout(900); }
       // queue 989 (shared tooling, art lane): WIN=1 puts the Gem Rush win pictures on the first three reel cells of each symbol that has one, the same attributes
       // js/games/slots.js sets on a win (its lines 432 to 470): src = the 288 halo, srcset = the 64 (not crown), 128 (the four halos with one) and 288 copies, then the master at 384.
       // The map and the ladder are copied from slots.js (WIN_128, NO_64, GEM_WIN_PICTURES). Unset, nothing changes.

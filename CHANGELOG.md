@@ -1,6 +1,13 @@
 ## UI lane: Deal, Spin, Roll and Play on 14 more games are on screen on a phone held sideways at 568 by 320
 
 The reels, coins, cards and dice are drawn a little smaller and their rows sit closer to the paytable in that size, so the main button ends on the screen for Bell Bonus, Five Card, Longest Run, Repeat Roll, Stardouble, Triple Seven, Wild Triple and their boosts. The routes below 320 px go from 145 to 131.
+## Games lane: Switch Grid and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 65,536 press sets). Wild pays nothing for 4 or 5 presses and moves the money to the other counts (50× for 1 press, 7×, 1.5×, 0.5×, 25× for 7; 382.16× for an already dark board, 627.92× on the Boost). The Paytable shows both columns; the choice is remembered in this browser. Grid cells are 48 px (were 52) so Deal stays above the fold.
+
+## UI lane: Pack Rip's chase labels ("Mythic 1 in 10,000") are 11 px on a phone 340 px wide and narrower, not 10 px
+
+The labels under each tier name match the size they have on wider phones, so they are easier to read on the smallest screens. Nothing else on the screen changes.
 
 ## UI lane: Deal, Flip and Roll on 8 more games are on screen on a phone held sideways at 568 by 320
 

@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1086 to 1089, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1136 to 1140, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11577,14 +11577,72 @@ RESULT 1087 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids slots,slots
 RESULT 1088 (2026-12-09, DONE, measurement): lossless copies this lane added, bytes: star-burst-304.webp 63,362; crown-halo-288.webp 80,488; crown-halo-128.webp 20,378; crown-232.webp 35,380; the 234 strip copies amethyst 32,686, crown 35,822, topaz 31,560, emerald 30,980, ruby 27,966; tile-gem-rush-308.webp 63,746 (machine tile); blackjack-card-272-q95.webp 23,892 (q95, not lossless).
 RESULT 1089 (2026-12-09, DONE, PASS): `node tools/ui/return-text.cjs` exited 0: 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches.
 
-### Vision (round, 2026-12-09, after queues 1086 to 1089)
+RESULT 1091 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=390x844@1` (phone 1x idle reel, 18 pairs): every measured copy at or above 39 dB; the lowest reads are 42.1 dB (stage-gem-portrait-512 at 477 by 734 px and 478 by 736 px). Nothing under 41.
+RESULT 1092 (2026-12-09, DONE, PASS): `BOOST=1 WIN=1 VIEWS=834x1112@2` (tablet boosted win, 11 pairs, 9 masters with no PNG skipped): the lowest is spin-gem-boost-408-q95 at 276 by 148 px, 41.3 dB (NEAR, kept under the rule); reel-velvet-1024 reads 42.8 dB.
+RESULT 1093 (2026-12-09, DONE, PASS): `node tools/ui/picture-gap.cjs --min 10`, exit 0: 101 pictures of 332 routes; 0 closer than 10 px.
+RESULT 1094 (2026-12-09, DONE, measurement): `node tools/ui/small-text.cjs --below 11`, exit 0: 0 text elements under 11 px at 390 px across 333 routes.
+RESULT 1095 (2026-12-09, DONE, PASS): `node tools/ui/title-check.cjs`, exit 0: lobby title "Freeplay"; 329 game routes, all 329 titles name their game; 0 mismatches.
 
-1. (queue 1090) Notes housekeeping: this header names this list; each queue 1086 to 1089 has its RESULT line. Notes only. Check: the header and the RESULT lines agree.
-2. (queue 1091) The phone 1x idle reel at 390x844@1, the lowest-DPR phone class: `ROUTES=slots VIEWS=390x844@1 node tools/playtest/machine-draws.cjs`. Check: every symbol line reads 41 dB or better, or each NEAR or UNDER line is named here with its figure.
-3. (queue 1092) The boosted win state at 834x1112@2, the tablet class with the star 304 copy: `ROUTES=slots BOOST=1 WIN=1 VIEWS=834x1112@2 node tools/playtest/machine-draws.cjs`. Check: as queue 1091.
-4. (queue 1093) The picture gaps on the game screens at phone width: `node tools/ui/picture-gap.cjs --min 10`, in the foreground with a time limit of three minutes. Check: exit 0.
-5. (queue 1094) The small text on the game screens at 390 px, a measurement only: `node tools/ui/small-text.cjs --below 11`. Check: the count and the classes are recorded here; exit 0.
-6. (queue 1095) The title check for the game routes: `node tools/ui/title-check.cjs`. Check: exit 0.
+RESULT 1096 (2026-12-09, DONE, notes only): the header names the list after queues 1090 to 1095; each RESULT line for 1091 to 1095 is present.
+RESULT 1097 (2026-12-09, DONE, PASS): `BOOST=1 WIN=1 VIEWS=390x844@1.5` (21 pairs, none skipped): every copy at or above 41 dB; the lowest is stage-gem-portrait.webp (cover) at 718 by 1104 px, 41.8 dB, and 716 by 1101 px, 41.9 dB (NEAR, kept under the rule).
+RESULT 1098 (2026-12-09, DONE, measurement): the masters the tablet run (queue 1092) skipped, because they have no PNG and their own webp is the only reference: stage-gem-tablet.webp; amethyst-halo.webp, ruby-halo.webp, topaz-halo.webp, diamond-halo.webp, bars-halo.webp, emerald-halo.webp, crown-halo.webp. These are not measured on the tablet class; their drawn copies are measured elsewhere (the phone classes, queues 1091 and 1097).
+RESULT 1099 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids slots,slotsboost --widths 320,360,390`, exit 0, "AUDIT: clean (2 game screens and the lobby)".
+RESULT 1100 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs contrast --ids slots,slotsboost`, exit 0, "CONTRAST: clean (4 screens at 390, 1280 px)".
+
+RESULT 1101 (2026-12-09, DONE, notes only): the header names the list after queues 1096 to 1100; each RESULT line for 1096 to 1100 is present.
+RESULT 1102 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=390x844@2` (phone 2x idle reel, 16 pairs): every copy at or above 39 dB; the lowest are the stage-gem-portrait covers at 955 by 1469 px and 957 by 1472 px, 41.4 dB (NEAR, kept). Queue 1103 (the phone 2x covers) reads the same lines: the lowest cover is 41.4 dB; nothing under 41.
+RESULT 1104 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=1024x768@1` (lobby symbols, 15 pairs, none skipped): every copy at or above 42.6 dB (lowest diamond-144 at 124 px, 42.6 dB).
+RESULT 1105 (2026-12-09, DONE, PARTIAL): `ROUTES=slots VIEWS=1280x800@2`: the harness does not open the Paytable, so this measures the desktop screen's machine copies, not the Paytable's sprite gems (16 pairs, 2 masters with no PNG skipped). Lowest: spin-gem-288-q95 at 194 by 104 px, 41.4 dB (NEAR, the known q95 family); crown-220 at 206 px, 41.9 dB. The Paytable is not covered: see the Vision list below.
+RESULT 1106 (2026-12-09, DONE, notes only): housekeeping reads the list after 1101 to 1105; each RESULT line for 1101 to 1105 is present.
+
+RESULT 1107 (2026-12-09, DONE, PASS): shared tooling, `tools/playtest/machine-draws.cjs` gains `PAYTABLE=1`: it opens the route's Paytable by its own button before the pictures are read. Unset, nothing changes. `PAYTABLE=1 ROUTES=slots VIEWS=1280x800@2`: 23 pairs (16 before, with the dialog's icons added); the Paytable icons (`img < td`, 96 px copies at 96 px) read 64.8 to 66.9 dB; 2 masters with no PNG skipped; the lowest copy is still spin-gem-288-q95 at 41.4 dB.
+RESULT 1108 (2026-12-09, DONE, PASS): Paytable at 390x844@2 (`PAYTABLE=1`, 27 pairs, none skipped): the Paytable icons (72 px copies) read 46.0 dB or better; the lowest copies are the stage-gem-portrait covers at 41.4 dB (NEAR, kept). Desktop 1280x800@2 is queue 1107's run.
+RESULT 1109 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=1366x768@1.5` (15 pairs, none skipped): every copy at or above 43.3 dB (lowest reel-velvet at 473 px, 43.3 dB).
+RESULT 1110 (2026-12-09, DONE, PASS, measured): spin-gem-288-q95 at 194 by 104 px, 1280x800@2, three runs: 41.4, 41.4, 41.4 dB; spread 0.0 dB. The copy is stable at 41.4 and stays kept under the rule (no change).
+RESULT 1111 (2026-12-09, DONE, notes only): the header names the list after queues 1101 to 1106; each RESULT for 1107 to 1110 is present.
+
+RESULT 1112 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slots VIEWS=768x1024@2` (25 pairs, 2 masters with no PNG skipped): the lowest copy is spin-gem-384-q95 at 276 by 148 px, 41.2 dB (NEAR, kept under the rule); reel-velvet-1024 reads 42.8 dB.
+RESULT 1113 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slotsboost VIEWS=390x844@2` (27 pairs, none skipped): the lowest are the stage-gem-portrait covers at 41.4 dB (NEAR, kept).
+RESULT 1114 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slots VIEWS=1024x768@1` (27 pairs, none skipped): the lowest is crown-117 at 103 px, 42.3 dB; the cover stage-gem at 1002 by 626 px reads 42.5 dB.
+RESULT 1115 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=2560x1440@1.5` (15 pairs, none skipped): the lowest is reel-velvet at 473 px, 43.3 dB; diamond-220 reads 44.8 dB.
+RESULT 1116 (2026-12-09, DONE, notes only): the header names the list after queues 1107 to 1111; each RESULT for 1112 to 1115 is present.
+
+RESULT 1117 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slotsboost VIEWS=1024x768@1` (25 pairs): the lowest is crown-117 at 103 px, 42.3 dB; the cover stage-gem reads 42.5 dB.
+RESULT 1118 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slots VIEWS=320x568@2` (26 pairs, none skipped): the lowest are the stage-gem-portrait covers at 884 by 1361 px and 887 by 1365 px, 41.4 dB (NEAR, kept).
+RESULT 1119 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=320x568@2` (10 pairs, none skipped): the lowest is reel-velvet at 564 px, 42.8 dB; tile-gem-rush-308 at 276 px reads 43.3 dB.
+RESULT 1120 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=2560x1440@1.5` (17 pairs, none skipped): the lowest are the stage-gem covers at 2065 by 1291 px and 2070 by 1293 px, 41.3 dB (NEAR, kept; the same family as queue 1084).
+RESULT 1121 (2026-12-09, DONE, notes only): the header names the list after queues 1112 to 1116; each RESULT for 1117 to 1120 is present.
+
+RESULT 1122 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=1920x1080@1` (15 pairs): the lowest is diamond-144 at 124 px, 42.6 dB.
+RESULT 1123 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slots VIEWS=1920x1080@1.25` (25 pairs): the lowest is the stage-gem cover at 1721 by 1076 px, 41.3 dB (NEAR, kept).
+RESULT 1124 (2026-12-09, DONE, PASS): `BOOST=1 ROUTES=slots VIEWS=2560x1440@1.5` (19 pairs): the lowest is spin-gem-boost-304-q100 at 207 by 111 px, 41.2 dB (NEAR, kept; the q100 copy is a lossy file, and its byte size is in the next item).
+RESULT 1125 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=768x1024@2` (15 pairs): the lowest is crest-gem-240 at 166 px, 42.4 dB.
+
+RESULT 1126 (2026-12-09, DONE, notes only): the header names the list after queues 1122 to 1126; each RESULT for 1122 to 1125 is present.
+RESULT 1127 (2026-12-09, DONE, measured): spin-gem-boost-304-q100 is `assets/machine/spin-gem-boost-304-q100.webp`, 19,006 bytes, 304 by 163 px, drawn at 207 by 111 px: 41.2 dB (queue 1124; a PIL estimate of the same comparison gives 41.20 dB, matching the harness).
+RESULT 1128 (2026-12-09, DONE, DECISION: keep the q100 copy; no change): the item's trigger was under 41.5 dB, and this reads 41.2. Candidates measured with the harness's own comparison (PIL, same box): lossy q98 16,940 bytes 41.15 dB; q99 18,630 bytes 41.26 dB; lossless 304 copy 47,140 bytes 52.93 dB. Rejected: the lossy ones do not clear 41.5; the lossless one costs 28 KB more than the q100 copy for a 207 px box already above 41 dB. The copy stays NEAR and kept under the rule.
+RESULT 1129 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slotsboost VIEWS=1280x800@1` (25 pairs): the lowest is crown-117 at 103 px, 42.3 dB.
+RESULT 1130 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids lobby --widths 320,390`, exit 0, "AUDIT: clean (1 game screens and the lobby)".
+
+RESULT 1131 (2026-12-09, DONE, notes only): the header names the list after queues 1126 to 1130; each RESULT for 1126 to 1130 is present.
+RESULT 1132 (2026-12-09, DONE, PASS): `BOOST=1 ROUTES=slotsboost VIEWS=390x844@1.5` (19 pairs): the lowest is the stage-gem-portrait cover at 718 by 1104 px, 41.8 dB (NEAR, kept).
+RESULT 1133 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=1440x900@1` (15 pairs): the lowest is diamond-144 at 124 px, 42.6 dB.
+RESULT 1134 (2026-12-09, DONE, PASS): `BOOST=1 ROUTES=slots VIEWS=1440x900@2` (16 pairs, 2 masters with no PNG skipped): the lowest is reel-velvet-1024 at 1172 px, 42.8 dB.
+RESULT 1135 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost --widths 768`, exit 0, "AUDIT: clean (3 game screens and the lobby)".
+
+RESULT 1136 (2026-12-09, DONE, notes only): the header names the list after queues 1131 to 1135; each RESULT for 1131 to 1135 is present.
+RESULT 1137 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=390x844@2` (11 pairs): the lowest is crest-gem-240 at 169 px, 42.3 dB.
+RESULT 1138 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slotsboost VIEWS=1440x900@2` (24 pairs, 2 masters with no PNG skipped): the lowest is reel-velvet-1024 at 1172 px, 42.8 dB.
+RESULT 1139 (2026-12-09, DONE, PASS): `audit.cjs contrast --ids lobby,slots,slotsboost`, exit 0, "CONTRAST: clean (6 screens at 390, 1280 px)".
+RESULT 1140 (2026-12-09, DONE, PASS, one count to watch): `node tools/ui/return-text.cjs`, exit 0: 332 routes; 291 with a header return (292 at queue 1089); 319 body returns checked (320 before); 0 mismatches. The count moved by one with no mismatch; the next run will say whether a route lost its header return, and if so the cause goes in the cross-lane log.
+
+### Vision (round, 2026-12-09, after queues 1136 to 1140)
+
+1. (queue 1141) Notes housekeeping: the header names this list; each RESULT line for 1136 to 1140 is present. Notes only. Check: the header and the RESULT lines agree.
+2. (queue 1142) The return-text count (queue 1140, 291 against 292): `node tools/ui/return-text.cjs` again, and diff the route list against queue 1089's by saving the output lines. Check: the one route whose header return is missing is named here with its cause (a removed header, or a route change), and if it is a games-lane change the cross-lane log names it.
+3. (queue 1143) The phone 1.5x lobby: `ROUTES=lobby VIEWS=390x844@1.5 node tools/playtest/machine-draws.cjs`. Check: every copy at or above 41 dB, or each NEAR or UNDER line named here.
+4. (queue 1144) The small-text check at 390 px for the lobby only: `node tools/ui/small-text.cjs --below 11`, and the count recorded. Measurement only. Check: the count and the classes named here.
+5. (queue 1145) The title check: `node tools/ui/title-check.cjs`. Check: exit 0.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 

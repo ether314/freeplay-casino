@@ -12,6 +12,11 @@ export const BOARDS = 4096;
 export const PAYS = [176.06, 40, 5, 1, 0.3, 0.25, 1, 20];
 /** The Boost: an already dark board pays 421.82, for a 102% return. */
 export const BOOST_PAYS = [421.82, 40, 5, 1, 0.3, 0.25, 1, 20];
+/** The Wild table: the same 96% return, but 4 and 5 presses (2,827 boards in 4,096) pay nothing and the money moves to the rest.
+ * 1 x 382.16 + 16 x 50 + 120 x 7 + 560 x 1.5 + 540 x 0.5 + 32 x 25 = 3,932.16 = 0.96 x 4,096, exact (tools/simulate-switchgrid.mjs). */
+export const WILD_PAYS = [382.16, 50, 7, 1.5, 0, 0, 0.5, 25];
+/** The Boost's Wild table: the same +245.76 on a dark board as the Calm Boost, so 627.92 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = [627.92, 50, 7, 1.5, 0, 0, 0.5, 25];
 
 /** The lights toggled by pressing cell i (itself and its neighbors above, below, left and right), as a bit mask over the 16 cells. */
 export const EFFECT = Array.from({ length: CELLS }, (_, i) => {
