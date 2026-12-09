@@ -11401,6 +11401,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 1029, DONE, see its RESULT below) The emerald and topaz 128 copies at 375 by 667 at 2x, `WIN=1`, three runs. Check: each reads 41 dB or better, any under goes to Blocked with its box.
 5. (queue 1030, DONE, see its RESULT below) The lobby tile check after the queue 1010 harness change: `ROUTES=lobby` at 1280x800@1.5, one run, no `WIN`. Check: no lobby line under 41 dB; confirms the harness change touched only the WIN path.
 
+
+### Vision (round, 2026-12-09, after queues 1026 to 1030; the queue is spent)
+
+1. (queue 1031) The 304 star burst trial, measured this time: cut `star-burst-304.webp` from the 384 master (lossless, the lane recipe, `tools/assets/star-burst-304-lossless.py`, written only if missing), add it to the win ladder (star only) and the harness ladder, and measure `WIN=1` at 834x1112@2 over five runs. Check: every star line reads 41 dB or better; if not, revert the copy and the code, and record the reads. Byte check: the copy is about 63 KB, drawn only in that window.
+2. (queue 1032) The seven halo at 1280x800@1 and 1440x900@1 (the 1x desktop), `WIN=1`, two runs each. Measurement, one RESULT line with the lowest halo; check: no UNDER.
+3. (queue 1033) The boosted state at 1280x800@1.5, `BOOST=1` alone (no WIN), one run. Check: no SPIN or sheen line under 41 dB.
+4. (queue 1034) The phone tile check after the queue 1010 change, `ROUTES=lobby VIEWS=390x844@2` one run. Check: no UNDER line; a RESULT line with the lowest tile.
+5. (queue 1035) Notes housekeeping: the header names this list; each queue 1031 to 1034 has its RESULT line; the Blocked bullets for queues 1012, 1022 and 1027 name the current state. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
