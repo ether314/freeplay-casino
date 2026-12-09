@@ -49509,3 +49509,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1411. Vision: Pack Rip's Paytable dialog at 320 × 568. Check: any "N to M" phrase in it is whole on its rendered line (the dialog has none at 390 px, so this is a check for the narrower width).
   1412. Vision: the Heads and High result sentence after a real roll at 390 × 844. Check: the sentence "Not heads with a 4 to 6." is on one rendered line in the game's own message element, after a roll, with the game's own layout.
 - Start: queue item 1410.
+
+## Set 1380 (1410 and 1411 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1410 (the Paytable dialogs of Cheapest Route and Gap Fill at 390 × 844): both open. Cheapest Route has two "N to M" phrases and Gap Fill has one; none splits across rendered lines. Passes.
+- Item 1411 (Pack Rip's Paytable at 320 × 568): the dialog opens and has no "N to M" phrase, so nothing can split. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1413. Vision: Multiplier Duo's Paytable dialog at 390 × 844. Check: the dialog opens by its Paytable control and no "N to M" phrase in it splits across rendered lines (the set 1380 probe).
+  1414. Vision: Ring Echo's Paytable dialog at 390 × 844. Check: as 1413.
+  1415. Vision: Domino Chain's Paytable dialog at 390 × 844. Check: as 1413.
+- Start: queue item 1413.
