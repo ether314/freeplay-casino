@@ -4217,3 +4217,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Two Dice message (30 px, the line under the dice): a one-line message at 12 px margin; check: the dice screen height and Roll bottom at 667 by 375.
   5. Lottery draw strip (40 px, 673 px): the strip is display-only, so the grid (set 1072) is the lever: a 9-column grid (five rows of 49 fit four rows at 44 px?) is a measurement first; check: the landscape run and the 44 px tap rule on each number.
 - Next: start Vision item 4 (the smallest) on Two Dice, measured first.
+
+## Set 1089 result (2026-12-09): Two Dice's message line (Vision 4), partial
+- Measured first: the message was 30 px (a 24 px line plus 3 px padding each side), with a 4 px margin.
+- Rule `UI-O1089-1` (in the UI-O1080-1 block): padding 0 top and bottom, margin 2 px. Official: Roll bottom 451 to 441 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The text fits its 24 px line (no clipping).
+- Partial: 66 px below the fold. Vision 4 closed.
+- Next: Vision 1 (Baccarat zones, 56 px), measured first with a zone text check.

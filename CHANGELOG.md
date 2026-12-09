@@ -1,3 +1,7 @@
+## UI lane: Two Dice's message line is tighter on a phone held sideways
+
+On a phone held sideways, Two Dice's message line had padding above and below it. It now sits on its 24 px line with a 2 px margin, so Roll moves up from 451 to 441 px at 667 by 375. The text is not clipped, and the portrait layout is unchanged.
+
 ## UI lane: Baccarat's felt is tighter on a phone held sideways
 
 On a phone held sideways, the felt spaced its cards and message 16 px apart. The spacing is now 6 px, so Deal moves up from 462 to 452 px at 667 by 375. The cards keep their size, and the portrait layout is unchanged.
