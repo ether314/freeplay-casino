@@ -16,6 +16,10 @@ export const BAND_LABELS = ['1 or 6', '2', '3', '4', '5'];
 export const PAYS = [1058.24, 1, 0.4, 2, 30];
 /** The Boost: 1 or 6 colors pay 1699.28x and 5 colors pay 34x, for a 102% return. */
 export const BOOST_PAYS = [1699.28, 1, 0.4, 2, 34];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the rare rows. Three colors pay nothing, two pay 0.5x, four pay 4x, five 40x and the two extreme maps 930.64x. */
+export const WILD_PAYS = [930.64, 0.5, 0, 4, 40];
+/** The Boost's Wild table: the same 102.0000% return, the extremes 1,571.68x and five colors 44x. */
+export const BOOST_WILD_PAYS = [1571.68, 0.5, 0, 4, 44];
 
 /** The pairs that touch, for a map number. */
 export const edgesOf = (map) => PAIRS.filter((_, k) => (map >> k) & 1);

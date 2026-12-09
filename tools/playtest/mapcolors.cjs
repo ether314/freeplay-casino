@@ -31,12 +31,16 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'mapcolors', pays: math.PAYS, pct: 96 }, { route: 'mapcolorsboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'mapcolors', pays: math.PAYS, wild: math.WILD_PAYS, pct: 96 }, { route: 'mapcolorsboost', pays: math.BOOST_PAYS, wild: math.BOOST_WILD_PAYS, pct: 102 }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.mc-board');
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(outDir, v.route + '-ready-390.png') });
+      for (const risk of ['calm', 'wild']) {
+        await page.locator(`.mc-riskbtn[data-risk="${risk}"]`).click();
+        check(await page.locator(`.mc-riskbtn[data-risk="${risk}"]`).getAttribute('aria-checked') === 'true', `${v.route}: ${risk} is selected`);
+        const table = risk === 'wild' ? v.wild : v.pays;
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.evaluate(() => document.querySelector('.mc-board').classList.remove('done'));
@@ -53,12 +57,13 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.total !== `${need} color${need === 1 ? '' : 's'} needed`) throw new Error(`map ${r.map}: text "${r.total}"`);
         if (r.lit.length !== 1 || r.lit[0] !== math.bandOf(need)) throw new Error(`map ${r.map}: lit band ${r.lit}, expected ${math.bandOf(need)}`);
         const next = await balance(page);
-        const expect = math.returnFor(500, r.map, v.pays) - 500;
+        const expect = math.returnFor(500, r.map, table) - 500;
         if (next - wallet !== expect) throw new Error(`map ${r.map}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, v.route + '-390.png') });
       }
-      console.log(`ok: 8 deals on ${v.route}: the lines are the map's pairs, the coloring is proper and uses the fewest colors, the band is right and each wallet change equals the math's pay`);
+      console.log(`ok: 8 deals on ${v.route} with the ${risk} table: lines, coloring, band and each wallet change match the math`);
+      }
       const small = await page.$$eval('.mapcolors button, .mapcolors a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();
