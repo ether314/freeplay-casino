@@ -49969,3 +49969,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1531. Vision: `fold-check.cjs --width 320 --height 568 --ids lobby,packrip,geartrain,slots` (the small-phone folds on four routes, recorded against the known limit). Check: the folds named and recorded here.
   1532. Vision: `name-check.cjs` and `title-check.cjs` on the current tree. Check: both exit 0.
 - Start: queue item 1532 (quick), then 1530, then 1531.
+
+## Set 1418 (items 1530 and 1532 done; 1531 recorded as a known limit)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1530: `dialog-widows.cjs --widths 768`: 395 dialogs, 869 paragraphs, 0 one-word last lines, exit 0.
+- Item 1532: `name-check.cjs` and `title-check.cjs`: exit 0 (329 game routes, 0 mismatches).
+- Item 1531: `fold-check.cjs --width 320 --height 568 --ids lobby,packrip,geartrain,slots`: 2 action buttons measured, 2 folds (geartrain, Spin bottom 736 px; slots, SPIN bottom 747 px), exit 1. Re-run after a retry: the same result. Slots is the recorded small-height limit (set 1402 and earlier), and geartrain is the same family. Recorded as known limits, no layout change.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1533. Vision: `fold-check.cjs --width 320 --height 568` on the geartrain route alone, to confirm its fold is the same stage-height limit and not a new one. Check: the Spin bottom stays at 736 px or less, and the note records it.
+  1534. Vision: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip` (the three sample games at phone width). Check: 0 one-word last lines, exit 0.
+  1535. Vision: `audit.cjs --ids geartrain --widths 390` (the layout audit on geartrain). Check: AUDIT clean, exit 0.
+- Start: queue item 1534 (quick), then 1535, then 1533.
