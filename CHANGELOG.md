@@ -1,3 +1,7 @@
+## UI lane: Cycle Count's title is on one line on a phone
+
+On a phone, the Cycle Count and Cycle Count Boost titles took three lines, because the status text ("102% return") pushed the title into a narrow column. The title now takes its own row, so it stays on one line. The other games are unchanged.
+
 ## UI lane: the lobby's header controls and brand are full tap size on a phone held sideways
 
 On a phone held sideways at 844 by 390 and similar heights, the header's Sound, menu, Your numbers and brand controls are 44 px tall (they were 34 to 40 px). The header height is unchanged. The portrait layout is unchanged.

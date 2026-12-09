@@ -49669,3 +49669,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1439. Vision: `audit.cjs all` prints each part's route count in its ALL line when `--halves` is set (for example "part 1/3: 109 of 327 routes"), so a split run says which part it ran. Check: the ALL line of `--halves 1/3` names the part and the route total.
   1440. Vision: the header comment of `tools/ui/odds-split.cjs` lists `--lobby` and `--halves`, which the tool gained in set 1388. Check: `grep -c -- "--lobby\|--halves" tools/ui/odds-split.cjs` header lines (first 15 lines) is at least 2.
 - Start: queue item 1440 (a header comment, quick), then 1438.
+
+## Set 1393 (items 1438, 1439 and 1440 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1438: no change needed. The Paytable report already has its family section: `odds-split.cjs --paytable --widths 390 --ids packrip,geartrain,slots,dice --report FILE` lists "no odds phrase, by game family" with packrip and slots, exit 0.
+- Item 1439: `audit.cjs all --halves k/n` now prints "info     part k/n: X of Y game routes" before the ALL line. Checked with `--halves 1/327` (one route): "part 1/327: 1 of 327 game routes", ALL clean, exit 0. Decision: the part note counts game routes only, as the split does; the lobby and non-game pages run in no part.
+- Item 1440: the header comment of `odds-split.cjs` lists `--lobby` and `--halves`. Check: 2 matching lines in the first 15 lines.
+- Tooling only: no game or shared file changed, no CHANGELOG entry.
+- Queue (open):
+  1441. Vision: the lobby dot check at 320 px. Check: `audit.cjs --ids lobby --widths 320` is clean.
+  1442. Vision: the lobby odds check at 320 px. Check: `odds-split.cjs --lobby --widths 320` exits 0.
+  1443. Vision: the lobby dot check at 1280 px. Check: `audit.cjs --ids lobby --widths 1280` is clean.
+- Start: queue item 1441.
