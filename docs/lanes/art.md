@@ -11284,6 +11284,10 @@ RESULT 997 (2026-12-09, DONE, PASS, no change): the lobby at 1280x800@1.5 with `
 RESULT 998 (2026-12-09, DONE, PASS, no change): `WIN=1` at 412x915@2.5, three runs. The halos draw at 153 px on the 288 copies: diamond 44.6 dB (all three runs), seven 46.0 dB. No UNDER. The seven halo is the lowest-but-one of the phone set and stays kept.
 RESULT 999 (2026-12-09, DONE, PASS, no change): `BOOST=1` slotsboost at 1440x900@1.5 and 1600x900@1.25, 42 pairs, no UNDER. The boost SPIN draws `spin-gem-boost-192` at 166 by 89 px (47.3 dB) and `spin-gem-boost-14377` at 138 by 74 px (43.0 dB, the density-specific copy in `css/scene.css` line 750); the sheen copies read 49 to 54 dB. The desktop boost SPIN matches its copies.
 RESULT 1000 (2026-12-09, DONE, notes only): the Vision list after queue 990 names its queue numbers, and each RESULT line sits under its queue.
+RESULT 1001 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1024x768@1 and 1024x768@2, two runs, 18 pairs each, no UNDER. The lowest halo is the diamond 288 copy at 206 px on the @2 box (42.9 dB, NEAR, kept); the crown 128 copy at 109 px reads 44.8 dB, and the star burst 288 at 220 px reads 44.8 dB.
+RESULT 1002 (2026-12-09, DONE, PASS, no change): `BOOST=1` at 390x844@3, one run, 18 pairs, no UNDER. The boost SPIN draws `spin-gem-boost-904` at 902 by 198 px (43.0 dB, NEAR, kept) and the boost sheen 256 at 378 by 317 px (57.0 dB).
+RESULT 1003 (2026-12-09, DONE, NEAR, no change): `WIN=1` at 768x1024@2, two runs, exit 0 both. The diamond 288 halo at 250 px reads 41.0 dB in both runs (on the bar, not under it; NEAR and kept, the same family as the 206 px box above). The seven halo 288 at 250 px reads 44.0 dB. No copy is under 41 dB, so nothing is parked. The diamond halo is the lowest copy in the win state on tablets and phones; a 250 px box would need a 264 copy to rise, which is a file decision for the owner's byte budget, so it is noted, not changed.
+RESULT 1004 (2026-12-09, DONE, measurement, no change): idle slots at 390x844@2, one run: 16 measured files, 306,904 bytes (`stat -c %s` on each drawn name under `assets/`). Queue 959's 421,008 bytes was a different view (1440x900@1.5, boosted), so this figure is the phone idle baseline for the next comparison, not a change from 959.
 RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 1440x900@2, one run: 18 measured pairs, 2 masters skipped (stage-gem-2x has no PNG). The 18 unique drawn files total 720,054 bytes (`stat -c %s` on each name, found under `assets/`; the win state adds the 288 halos and the star burst on top of the idle state). No halo or burst line fell under 41 dB, so no file changes.
 
 ### Vision (round, 2026-12-09, after queue 990; the queue is spent)
@@ -11302,6 +11306,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 3. (queue 998, DONE, see its RESULT below) The seven halo at the phone box 122 px (46.9 dB, queue 991): read it at 412x915@2.5 (the 2.5x band, if the phone spin rules reach it) with three runs. Check: the lowest reading is recorded; the copy stays unless it falls under 41.
 4. (queue 999, DONE, see its RESULT below) The desktop boost SPIN at 1440x900@1.5 and 1600x900@1.25, `BOOST=1`, one run each. Measurement only, to confirm the boost SPIN bands still match the 224 and 904 copies after queues 900 to 902. Check: no SPIN line under 41.
 5. (queue 1000, DONE, see its RESULT below) Notes housekeeping: the Vision list above names its queue numbers and each RESULT line appears under its queue. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 996 to 1000; the queue is spent)
+
+1. (queue 1001, DONE, see its RESULT below) The win state on a 4:3 tablet: `WIN=1` at 1024x768@1 and 1024x768@2, two runs. Check: every halo and burst line reads 41 dB or better; a copy under 41 goes to Blocked with its box.
+2. (queue 1002, DONE, see its RESULT below) The boost state at a 3x phone: `BOOST=1` at 390x844@3, one run. Check: the boost SPIN and sheen lines read 41 dB or better.
+3. (queue 1003, DONE, see its RESULT below) The tablet portrait win state: `WIN=1` at 768x1024@2, two runs. Check: every halo and burst line reads 41 dB or better.
+4. (queue 1004, DONE, see its RESULT below) Idle byte baseline at 390x844@2 against queue 959, measurement only, one RESULT line with the file count and total.
+5. (queue 1005) Notes housekeeping: the header line names this Vision list, and every queue 1001 to 1005 has a RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
