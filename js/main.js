@@ -152,6 +152,8 @@ const GAMES = [
   { id: 'geartrainboost', name: 'Gear Train Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three meshed gears · long trains pay 9.39× · 102% return', mod: lazy('./games/geartrain-boost.js'), art: lobby.artThreeDice },
   { id: 'cheapestroute', name: 'Cheapest Route', cat: 'table', badge: 'NEW', blurb: 'A grid of tolls · the cheapest route pays · 96% return', mod: lazy('./games/cheapestroute.js'), art: lobby.artPickBox },
   { id: 'cheapestrouteboost', name: 'Cheapest Route Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a grid of tolls · costs 12 and 13+ pay more · 102% return', mod: lazy('./games/cheapestroute-boost.js'), art: lobby.artPickBox },
+  { id: 'symmetrygrid', name: 'Symmetry Grid', cat: 'table', badge: 'NEW', blurb: 'A light and dark grid · turned and flipped · symmetry pays · 96% return', mod: lazy('./games/symmetrygrid.js'), art: lobby.artPickBox },
+  { id: 'symmetrygridboost', name: 'Symmetry Grid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a light and dark grid · all eight symmetries pay 19.08× · 102% return', mod: lazy('./games/symmetrygrid-boost.js'), art: lobby.artPickBox },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },
@@ -501,6 +503,8 @@ TRACK_FOR.geartrain = 'lounge';
 TRACK_FOR.geartrainboost = 'lounge';
 TRACK_FOR.cheapestroute = 'lounge';
 TRACK_FOR.cheapestrouteboost = 'lounge';
+TRACK_FOR.symmetrygrid = 'lounge';
+TRACK_FOR.symmetrygridboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
