@@ -5004,3 +5004,9 @@ Hi-Lo at 844 by 390: the chips sit beside the bet line (the Dice Race pattern), 
 
 Mines at 844 by 390: the mine-count row (3, 5, 10 mines) sits at 387 to 433 px; Start is on screen. Tried the Dragon Tiger grid (board left, count buttons stacked right, bet panel full width): the board squeezed and its cells and message overlapped the bet row, so it was reverted. Decision: leave the count row below the fold at 844 by 390. It is a secondary control set once per round, and the main action is on screen. Recorded as an accepted limit; a new approach (for example a shorter board) would be its own item.
 - Next: item 3 (Baccarat and Sic Bo at 844 by 390).
+
+## Set 1181 item 3 result (2026-12-09): Baccarat and Sic Bo, no change
+
+- Baccarat at 844 by 390: Deal ends at 424 px before. Tried tighter felt padding and gaps, zone padding (3 px, min 44 px), message height and a 48 px Deal. Deal then ended at 403 px at 844 and 417 px at 667, so it still did not fit; the rest of the height is the 84 px card row, which is the owner item in REVIEW.md. Reverted. Decision: leave Baccarat as is until the owner decides the card size.
+- Sic Bo at 844 by 390: the bet board (sb-bets, 359 to 495 px) is a scroll grid like Keno and Pick Three. Roll is on screen (318 to 378 px). Decision: accepted scroll board; not changed. Add it to the scroll-screen owner line in REVIEW.md on the next owner pass.
+- Next: item 4 (Penalty and Bingo at 844 by 390).
