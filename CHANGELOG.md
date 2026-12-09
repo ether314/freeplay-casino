@@ -1,3 +1,7 @@
+## UI lane: no sideways scroll on a 568 by 320 phone held sideways
+
+On a 568 by 320 screen held sideways, 18 game screens (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel, Dragon Tiger, Rock Paper Scissors, Triple Pick, Cherry Scatter, Pick a Box, Vault Key and boosts) ran 47 to 71 px past the right edge, and Three Card 47 px. The bet line now wraps on those screens, and Three Card's hand uses smaller cards, so no screen scrolls sideways. Crash keeps its layout. At 667 by 375 nothing moves, and the portrait layout is unchanged.
+
 ## UI lane: the face-family dice are a little smaller on a phone held sideways
 
 On a phone held sideways, the face-family games' dice (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) were 64 px. They are 56 px, so Roll moves up from 460 to 452 px at 667 by 375. The die stays whole, and the portrait layout is unchanged.
