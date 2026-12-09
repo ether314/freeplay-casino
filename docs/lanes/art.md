@@ -11177,6 +11177,18 @@ RESULT 953 (2026-12-09, DONE, PASS; shared tooling change, `tools/playtest/machi
 5. (queue 954) After queue 953: read the boost sheen and boost cover in a spin at 390x844@1.5 and 1280x800@1.5, three runs each. Parked under Blocked (queue 881) if the copies read under 41.
 RESULT 954 (2026-12-09, DONE, PASS, no change): `BOOST=1 ROUTES=slots VIEWS=390x844@1.5`, three runs: boost logo 218 by 55 px at 51.3 dB, boost pill 451 by 99 px at 43.8 dB, boost sheen 189 by 158 px at 59.3 dB. All kept. The boost sheen and cover are no longer blocked by the harness.
 
+RESULT 955 (2026-12-09, DONE, PASS, no change): `BOOST=1 ROUTES=slots` over eight views (390x844@1.5, 412x915@1.5, 540x960@1.5, 600x900@1.5, 760x900@1.5, 1280x800@1.5, 1440x900@2, 390x844@2): 133 copy pairs, no UNDER line. The lowest boost reads are the pill at 390 by 844 at 2x (`spin-gem-boost-560`, 42.1 dB) and the boost logo at 760 by 900 at 1.5x (`logo-gem-rush-boost-368`, 42.9 dB). Both kept. Stage covers in the same run: 41.3 to 41.9 dB, NEAR, kept.
+
+RESULT 956 (2026-12-09, DONE, PASS, no change): boost stage covers on the slotsboost route, three runs: 390x844@1.5 at 41.8 to 41.9 dB, 1280x800@1.5 at 41.3 dB. The boost cover is the same file as the normal cover (`stage-gem-portrait` and `stage-gem`), so it reads the same. The boost cover is no longer a blocker.
+
+### Vision (round, 2026-12-09, after queues 955 and 956)
+
+1. (queue 957) The lobby's boost tiles (`crest-gem-boost-240` and `-96`, `blackjack` has no boost face): a BOOST sweep of the lobby at 1440x900@2 and 390x844@2, three runs, lowest copy recorded. Read only. (The lobby does not take BOOST; check whether the lobby has a boost class, and if not, record that and read the boost crest as the lobby's boost face.)
+2. (queue 958) The boost pill and sheen at the portrait tablet 768x1024@2 with BOOST=1, three runs. Read only; any UNDER copy goes to Blocked with its box and figure.
+3. (queue 959) A byte table for the boost state at 1440x900@1.5 with BOOST=1 (the boost pill, sheen, logo, cover file sizes), written as one RESULT line. Measurement only.
+4. (queue 960) The harness's `BOOST=1` option is shared tooling: confirm the idle reads (no BOOST) for slots and slotsboost at 1280x800@1.5 are unchanged against the queue 952 and 954 figures. Check: the same copy names and dB as before. A regression check, read only.
+5. (queue 961) Walk the list of parked items in the Blocked section and state, for each, whether it is still blocked after queues 953 to 956. Notes only. A parked item that a current read clears moves to RESOLVED with the queue number.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
