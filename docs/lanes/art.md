@@ -11441,6 +11441,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 1044, DONE, see its RESULT below) The lobby crest and gem tiles at 412 by 915 at 2x, `ROUTES=lobby`, one run. Check: no lobby line under 41 dB.
 5. (queue 1045) Notes housekeeping: the header names this list; each queue 1041 to 1044 has its RESULT line. Notes only.
 
+
+### Vision (round, 2026-12-09, after queues 1041 to 1044; the crown phone family is open)
+
+1. (queue 1046) The crown on the 2x phone and 428 windows: a crown-only request of 136 device px (68 CSS px) on 401 to 460 wide and 851 px high and up at 2x, so the browser takes the 288 copy (a downscale to 126 to 135 px, which reads 46 to 52 dB elsewhere). Measure five runs each at 412x915@2, 411x914@2 and 428x926@2 with `WIN=1`, with the crown's UNDER count. Check: no crown line under 41 dB across the fifteen runs; a change that fails any window is reverted and written here.
+2. (queue 1047) The crown at 390x844@2 (120 px, 41.7 dB, queue 1024) after queue 1046: three runs, to confirm the clause does not change that window (it is outside 401 to 460). Check: the crown reads 41 dB or better.
+3. (queue 1048) The crown at 375x667@2 (112 to 113 px, 43.9 and 44.0, queue 1025) after queue 1046: three runs. Check: unchanged or better.
+4. (queue 1049) Byte check for queue 1046: the crown's win draws now download the 288 copy (about 80 KB) in place of the 128 copy (20 KB) at the windows of queue 1046. Measure the crown's bytes per window before and after. Check: the increase is written as a number per window.
+5. (queue 1050) Notes housekeeping: the header names this list; each queue 1046 to 1049 has its RESULT line. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
