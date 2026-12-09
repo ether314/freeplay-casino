@@ -3994,3 +3994,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3: no code change in this set; notes only.
 - Next, set 1059: the remaining reachable routes are the smaller-gain families (Baccarat road row and felt; Lucky 5 pays; Chuck-a-Luck pays line; Three/Five Faces pays lines). Take the one with the largest single block in the list above, starting with Lucky 5's pays line.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1059 result (2026-12-09): Lucky 5 already above the fold; remaining list
+- Item 1 DONE (block dump of `#/lucky5`, 667 by 375): header 85 to 100, number grid 143 px (three rows of five 44 px cells), message 18, stake panel 65 (side by side since set 1045), muted line 15, hint 29. Spin bottom 341 px: already above the 375 px fold. The set 1059 target is met by set 1045's rule; no change.
+- Item 2 DONE: remaining routes below the fold (official, 667 by 375, the last full run): mostly 430 to 566 px. Each now needs 60 to 190 px more, which no single block gives. Structural levers left, by family: the number grid (Lucky 5, Lucky 5 boost: 143 px) and the two-dice pick rows (Two Dice, done in set 1054). Decision: rule-by-rule landscape work on these families is at its limit; further gains need a per-family layout pass the owner should choose (see Vision).
+- Vision (the owner's choice, not started): (a) a landscape layout for the number-grid games where the grid and the stake panel share a row; (b) a landscape header that holds the title and the back link on one 44 px line (shared; needs an owner decision because it touches every game screen); (c) the cabinet family stays an accepted scroll screen.
+- Next: the notes stand as the lane's record. Set 1060 starts from Vision (a) on Lucky 5, measured first.
+- Usage figures: not visible (weekly and five-hour).
