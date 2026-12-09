@@ -13181,4 +13181,6 @@ Next (queue 745, written 2026-12-09):
 2. Vision: the crown's 97 to 102 px requests now sit in `js/games/slots.js` `REEL_BANDS` (regenerated in queue 744); find the reel views that draw them with repeat runs at densities 1.326 to 1.336, 1.347 and 1.536 to 1.546 at heights 741 to 800 px. Check: the draws, or "not reached in three runs each".
 3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 745 item 1.
+1 RESULT (2026-12-09, DONE, measured, no change): `ROUTES=slots` at 2x: 600 by 700 px draws `logo-gem-rush-368` at 363 px, 41.1 dB (NEAR, the known 600 px case); 700 by 900 draws the 484 copy at 423 px, 46.2 dB; 800 by 900 draws the 512 copy at 484 px, 50.8 dB; 900 by 900 draws the 512 copy at 493 px, 50.4 dB. The 700 by 600 and 800 by 700 views drew no logo in this run (the logo's rule is for heights 501 to 740 and 741 to 900; the run's layout did not show it at those heights). Not re-run; no reading for those two.
+
+Start: queue 745 item 2.
