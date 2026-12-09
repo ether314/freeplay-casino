@@ -1,3 +1,7 @@
+## UI lane: Six Symbols' Roll button is on screen on a phone held sideways
+
+On a phone held sideways (667 by 375), Six Symbols' chips sit beside the bet line, the pick row is one line with its label, and the dice are a little smaller (50 px). Roll moves up from 577 to 375 px, so it is on screen. The boost matches. The portrait layout is unchanged.
+
 ## UI lane: Over or Under's Roll button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), Over or Under's chips sit beside the bet line, the dice are a little smaller (56 px), and the mode buttons, odds, message and Roll button are closer together. Roll moves up from 515 to 375 px, so it is on screen. The boost matches. The portrait layout is unchanged.

@@ -4744,3 +4744,14 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule UI-O1143-1: chips beside the bet line, dice 56 px, Roll 48 px, mode buttons, odds and message rows tighter. Roll 515 (boost 532) to on screen in one pass. Sideways 0, Close out of reach 0. Portrait audit clean.
 - Next: the Sixes route (Roll at 577 px, base and boost) with the same pattern, then the Lottery Draw (673 px, the largest in this group; a bigger change).
 
+## Set 1161 result (2026-12-09): Six Symbols, Roll on screen at 667 by 375
+
+- The section class is `game symbols` (not the route id); the dice have an inline 92 px size, so the rule uses `!important`. Lesson: check the section class in js/games/*.js before writing a route rule.
+- Rules UI-O1144-1 (chips beside the bet line, Roll 48 px, number tiles 44 px, dice 56 px), UI-O1145-1 (pick row on one line), UI-O1146-1 (dice 50 px, no screen padding). Roll 577, 423, 387, then on screen. Sideways 0, Close out of reach 0. Portrait audit clean.
+- Next: Lottery Draw (673 px), the largest left in this group; then the arcade routes in the features lane (cross-lane note first).
+
+## Set 1162 decision (2026-12-09): Lottery is an accepted scroll screen at 667 by 375
+
+- Decision: the Lottery's 50-number board (five rows of 44 px tiles, Draw at 673 px) stays as a scroll screen. Getting Draw on screen would need tiles under the 44 px tap height, or a different board, so it is not a CSS trim. Recorded like the cabinets (owner-accepted scroll screens), not hidden.
+- Next: the arcade mini-games in the below-the-fold list (Start at 496 to 566 px: memory, reaction, echo, dig, stack, lockpick, whack, strike, ladder, coinstreak). They use the arcade markup (mg- classes, not section.game), and their CSS is in css/minigames.css, which the features lane owns. Before the first change: a cross-lane note in docs/lanes/cross-lane.md, then the smallest landscape rule per route, measured.
+
