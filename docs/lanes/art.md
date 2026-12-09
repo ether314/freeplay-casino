@@ -11134,6 +11134,15 @@ RESULT 936 (2026-12-09, DONE, PASS, no change): the lobby's drawn copies, summed
 RESULT 937 (2026-12-09, DONE, PASS; cross-lane change for the ui lane, `js/lobby.js` line 107, the gem rush tile's 2x srcset entry): `tile-gem-rush-384` (99,386 bytes) is replaced by a new lossless 308 copy, `assets/machine/tile-gem-rush-308.webp` (63,746 bytes, cut from the 576 master with the Lanczos recipe). Reads: 64.8 dB at 308 px on 390x844@2 and on 1440x900@2 (three runs each), against 48.3 dB for the 384 copy at the same boxes. Saving: 35.6 KB on every 2x lobby load. The 384 copy is no longer drawn by the page; it stays in the repo because the reports and tools name it.
 4. (queue 937) The tile-gem-rush copy at 390x844@2 (`tile-gem-rush-384`, 48.3 dB, well above the bar): test whether a 308 px copy is enough at 1440x900@2 (both boxes 308 px). Check: the copy's reads at both widths, and only if both stay at or above 44 dB, the smaller file is a candidate for the lobby's srcset clause (a cross-lane change to `js/lobby.js`, logged in `cross-lane.md`).
 5. (queue 938) The machine's stage-gem-portrait at 390x844@1.25 is parked under Blocked (39.7 to 40.8 UNDER). Re-check that family once at 412x915@1.25 (not yet measured at 1.25), three runs, read only, and record whether it is the same family. Check: a RESULT line in this section.
+RESULT 938 (2026-12-09, PARKED, same family, no change): the portrait cover at 412x915@1.25, three runs: `stage-gem-portrait-512` at 619 by 953 and 621 by 956 px, 40.5 to 40.6 dB (UNDER the 41 target, over the bar). This is the parked 1.25x portrait family from the Blocked note (39.7 to 40.8 UNDER at 390 to 600 px), so it stays under Blocked: the stage byte budget is the owner's decision, and the q95 candidate (42.1 dB at 63.8 KB) is still the one to use if the owner allows it.
+
+### Vision (round, 2026-12-09, after queues 934 to 938)
+
+1. (queue 939) The lobby's 1x Blackjack card (`blackjack-card-136`, 44.9 dB at 133 by 160 px) is the lobby's lowest 1x read: check three runs at 1280x800@1 and 1024x768@1 for the same box. Read only.
+2. (queue 940) The machine's Boost logo at 390x844@1.5 (not yet measured at this width; the logo rule at 1.5 to 2.49 density on the phone band uses the 512 copy since queue 807). Check three runs, read only.
+3. (queue 941) The lobby's Roulette wheel at 1366x1024@2 (`roulette-wheel-384`, 48.2 dB at 360 px on 1440x900@2): measure whether a 360 lossless copy is smaller than the 384 file and reads above 48 (a byte candidate only if the file shrinks by at least 10 KB). Check: sizes of both and three reads.
+4. (queue 942) The Gem Rush tile at 1.5x (`tile-gem-rush-231`, 65.7 dB): a byte table for its srcset alternatives (224, 216, 224-145, 231); report which one each 1.25 to 1.5x width draws. Measurement only.
+5. (queue 943) The sharp symbols' `sizes` clause: the crown copy at 1440x900@2 (`crown-256` at 232 px, 43.9 dB, the lobby's lowest symbol at 2x). Check three runs at 1440x900@2 and 1920x1080@2 for 232 px; a 232 lossless copy is a candidate only if it reads above 46 and costs under 10 KB more.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
