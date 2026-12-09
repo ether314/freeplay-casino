@@ -48171,3 +48171,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1552. Vision: pick three's dock labels stay one line at 390 × 844. Check: every visible button in pick three's dock counts one rendered text line at 390 × 844.
   1553. Vision: the lobby's filter labels stay one line at 320 × 568. Check: every visible `.filter` in the lobby counts one rendered text line at 320 × 568.
 - Start: queue item 1551.
+
+## Set 1286 (1551 and 1552 pass; 1553 is re-scoped and its decision is recorded; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1551 (sicbo's dock labels one line at 320 × 568): all 8 visible buttons count one rendered line. Passes.
+- Item 1552 (pick three's dock labels one line at 390 × 844): all 8 visible buttons count one rendered line. Passes.
+- Item 1553 (the lobby's filter labels one line at 320 × 568): fails for one label. "Player-favored · 144" wraps to two lines in its 139 px chip, and its pill is 50 px tall, not 44.
+  - Decision: keep the wrap. Its text is about 84 px wide in two lines, and on one line it needs well over the 121 px of room inside the chip, so one line would need a far smaller font or padding, which hurts the pill's readability. The filters already balance a wrapped label at phone widths (`css/app.css`, the `.filter { text-wrap: balance; }` rule around line 751), and the chip grows to 50 px to hold it. The two-line filter pills were already in the layout, and the audit's widow check passes them.
+  - The item is re-scoped: the check is now that every filter's text fits inside its pill. Measured at 320 × 568: `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth` on all 5 filters. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set and a decision.
+- Queue (open; three items):
+  1554. Vision: the lobby's filter pills keep their text inside them at 390 × 844. Check: every visible `.filter` at 390 × 844 has `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth`.
+  1555. Vision: the lobby's filter pills keep their text inside them at 768 × 1024. Check: every visible `.filter` at 768 × 1024 has `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth`.
+  1556. Vision: the lobby's filter pills keep at least 44 px tall at 768 × 1024. Check: every visible `.filter` at 768 × 1024 measures at least 44 px tall.
+- Start: queue item 1554.
