@@ -49752,3 +49752,23 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1460. Vision: `odds-split.cjs --paytable --widths 320` across every route: the Paytable odds check at 320 px, which no run has covered yet (earlier Paytable runs used 390 and 1280). Check: clean, exit 0.
   1461. Vision: `dialog-widows.cjs` on the Paytable dialogs at 390 px (a one-word last line in a dialog paragraph). Check: exit 0, or each widow named here with its route.
 - Start: queue item 1460, the Paytable odds check at 320 px.
+
+## Set 1401 (items 1459, 1461 to 1469 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Owner's decision read at the start of this session (CLAUDE.md, 2026-12-09): a game may follow a real game's look, layout, mechanics and presentation closely, but not its card names, art, text or logos. Decision for the ui lane: no change to ui-owned files, since the ui lane's checks work on any layout. Recorded here so the next session reads the same rule.
+- Item 1459: `dot-start.cjs --paytable --widths 533`, every route: 328 screens, 61 Paytable dialogs, 0 findings, exit 0.
+- Item 1461: `dialog-widows.cjs --widths 390`: 0 one-word last lines in 849 dialog paragraphs (391 dialogs), exit 0.
+- Item 1463: `odds-split.cjs --paytable --widths 533`, every route: 61 dialogs, clean, exit 0. It takes 282 seconds, close to the foreground limit, so run it in the background.
+- Item 1462: `dot-start.cjs --paytable --widths 390 --height 390` (a phone held sideways), 328 screens, 61 dialogs, 0 findings, exit 0.
+- Item 1464: `dialog-widows.cjs --widths 320`: 0 one-word last lines, exit 0.
+- Item 1465: `text-widows.cjs --widths 1280 --ids lobby`: 0 one-word last lines in 1,328 measured, exit 0.
+- Item 1466: `dialog-widows.cjs --widths 533`: 0 one-word last lines, exit 0.
+- Item 1467: `focus-return.cjs`: 391 dialogs opened and closed by Escape, focus returned on all, exit 0.
+- Item 1468: `name-check.cjs`: exit 0 (the progress page's "Your numbers" names its route).
+- Item 1469: `title-check.cjs`: 327 game routes, 327 titles name their game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1470. Vision: `focus-return.cjs` at 320 px (its check is at 390 px). Check: exit 0 at 320, with the width option the tool takes (or the option added first).
+  1471. Vision: `dot-start.cjs --height 568 --widths 320` across every route (a small phone, portrait). Check: 0 findings, exit 0.
+  1472. Vision: `landscape-check.cjs --viewports 320x568` (a 568-high phone held sideways). Check: exit 0, or each finding named here with its route.
+- Start: queue item 1471.
