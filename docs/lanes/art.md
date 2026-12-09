@@ -13718,7 +13718,9 @@ Queue 886 (2026-12-09, DONE, PASS; cross-lane change for the ui lane, `css/scene
 Queue 887 (2026-12-09, DONE, no change; the boost SPIN is parked): `ROUTES=slotsboost VIEWS=490x900@2,540x960@2,599x900@2,540x960@1.5` (`q887.json`). Boost 408-q95 at 2x reads 40.0 to 40.1 dB (UNDER the 41 target, over the bar; the same family as the parked boost SPIN, master too small, REVIEW.md person-only). Boost 304-q100 at 1.5x 38.9 dB (UNDER the bar). No copy change: a larger master is the only fix.
 Queue 888 (2026-12-09, DONE, PASS, no change): normal SPIN 560 copy below the 481 px band at 2x: 412x915 643 px 42.4 dB, 430x932 676 px 42.4 dB, 360x800 545 px 42.5 dB (`q888.json`). All kept.
 Queue 889 (2026-12-09, DONE, PASS, no change): normal SPIN at 2x, 700x900 draws the bar copy 1164 by 132 px at 48.4 dB; 800x900 draws the 384 copy 276 by 148 px at 41.2 dB (NEAR, kept); 900x700 printed no SPIN line in that run (not measured, no pill on that view).
-Queue 890 next, from the Vision list: rerun 900x700@2 once more to check whether the SPIN line is missing for a reason (view or mode) or a random draw, read only. Same rule as before.
+Queue 890 (2026-12-09, DONE, PASS, no change): rerun of 900x700@2 drew the 384 SPIN copy at 276 by 148 px, 41.2 dB (NEAR, kept). The earlier missing line was a random draw, not a view problem.
+Queue 891 (2026-12-09, DONE, PASS, no change): normal SPIN at 1.5x, 700x900 draws the bar copy 873 by 99 px at 51.0 dB; 800x900 draws the 304 copy 207 by 111 px at 41.4 dB (NEAR, kept); 880x800 printed no SPIN line in that run (random draw, as in queue 890).
+Queue 892 next, from the Vision list: rerun 880x800@1.5 once for the SPIN line, read only, and record it. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
