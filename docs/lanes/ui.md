@@ -47362,3 +47362,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1374. Vision: the picture gap on sicbo and pickthree at 390 px is at least 10 px. Check: `node tools/ui/picture-gap.cjs --min 10` exits 0 (to be run, about a minute).
 - Start: queue item 1372.
 
+## Set 1226 (1372 to 1374 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1372 (result-line height at 390 × 844 at most 54 px): keno 24, mines 24, sicbo 24, pickthree 54; crash and roulette have no `.dice-message` on the screen. Passes.
+- Item 1373 (sicbo's readout not clipped at 320 × 568): scrollHeight 22, clientHeight 22. Passes.
+- Item 1374 (picture gap at least 10 px): `node tools/ui/picture-gap.cjs --min 10` exits 0; 101 of 316 routes with a picture; 0 closer than 10 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1375. Vision: each chip game's result line starts inside the viewport at scroll 0 at 320 × 568 (the player sees the line without scrolling). Check: `.dice-message` top at least 0 and at most innerHeight on each route with a result line (to be measured).
+  1376. Vision: the six chip games have no fold and no sideways scroll at 320 × 568 (the landscape check at portrait width is the phone-small guard). Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --viewports 320x568` exits 0 (to be run, about a minute).
+  1377. Vision: the contrast check passes on sicbo and pickthree's result text at 320 × 568 (the 15 to 16 px result line over the felt). Check: `node tools/ui/audit.cjs contrast --ids sicbo,pickthree` exits 0 (to be run).
+- Start: queue item 1375.
+
