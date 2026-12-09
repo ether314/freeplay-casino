@@ -13383,7 +13383,16 @@ Queue 776 (2026-12-09), results:
 2 RESULT (DONE, no change): the lobby symbols at 1280 by 800 at 1.5x (`WINDOWS=1280x800 DS=1.5 MIN=42`): 9 symbol pairs, lowest 44.84 dB.
 3 standing: no srcset or css change in queue 776; audit not due.
 Queue 776 is done. Queue 777 is written below.
-Queue 777 (2026-12-09), next to start: item 1.
+Queue 777 (2026-12-09), results:
+1 RESULT (DONE, no change): `ROUTES=slots VIEWS=1440x900@1.5`, three runs. Reel copies above 41.3 dB. The stage cover `stage-gem.webp` (1653 by 1033 to 1657 by 1036 px, cover) 41.3 dB in every run: NEAR, kept (the stage family, queues 760, 773, 774).
+2 RESULT (DONE, no change): the paytable icons at 1440 by 900 at 1.5x draw at 72 device px from the 96 copies. Scored at 72 px: crown 46.1, diamond 46.0, seven-gem 49.3, bars 50.0, emerald 47.4, amethyst 46.9, topaz 47.7, ruby 47.8 dB. All above 42, the same figures as at 1280 by 800 at 1.5x (queue 761).
+3 RESULT (DONE, no change): the lobby symbols at 1440 by 900 at 2x (`lobby-symbol-sweep.cjs`, `WINDOWS=1440x900 DS=2 MIN=42`): 9 pairs, lowest 43.9 dB.
+4 RESULT (DONE, no change): the lobby dice at 1440 by 900 at 1x, scrolled: 24 unique copy-and-box pairs, lowest 42.5 dB (`die-5-192` at 109 device px), all above 42.
+5 standing: no srcset or css change in queue 777; audit not due.
+Queue 777 is done.
+
+Queue 778 (2026-12-09), next to start: item 1, to be written from the Vision list in the next run.
+
 1. Vision: the reel symbols at 1440 by 900 at 1.5x, three runs (`ROUTES=slots VIEWS=1440x900@1.5 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing under 41.
 2. Vision: the paytable icons at 1440 by 900 at 1.5x: `VIEWS=1440x900@1.5 tools/playtest/paytable-icons-probe.cjs`, each drawn copy scored at its device box with `pt72.py` (72 px). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1440 by 900 at 2x (`WINDOWS=1440x900 DS=2 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
