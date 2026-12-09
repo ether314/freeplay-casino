@@ -47824,3 +47824,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1480. Vision: "Your numbers" in the top bar shows a press state at 390 × 844 (a 2 px drop while held). Check: a real mouse press on "Your numbers" changes its computed `transform` (to be measured; add a `:active` rule if none).
 - Start: queue item 1478.
 
+## Set 1261 (1478 and 1479 pass; 1480 failed, fixed (UI-V1480-1); queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1478 (dock ghost button press state, real mouse press, 390 × 844, crash): `transform` changes from `none` to `matrix(1, 0, 0, 1, 0, -1)` while held. Passes.
+- Item 1479 (chip press state, real mouse press, crash at 390 × 844): `transform` changes to `matrix(1, 0, 0, 1, 0, 2)` while held. Passes.
+- Item 1480 ("Your numbers" press state): FAILED first: no transform change on a real press. Fixed in `css/app.css` (UI-V1480-1): `body .numbers-btn:active:not(:disabled) { transform: translateY(2px); }`. Re-measured: `matrix(1, 0, 0, 1, 0, 2)` while held. `node tools/ui/focus-return.cjs` exits 0 (the Your numbers dialog still returns focus). Passes after the fix.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1481. Vision: the "Your numbers" press state also works at 320 × 568 (the same real-press check at the smallest phone). Check: a real mouse press changes its `transform` at 320 × 568 (to be measured).
+  1482. Vision: the filter buttons on the lobby keep their press state at 390 × 844 (a real press changes `transform`). Check: a real press on `.filter` changes its transform on the lobby (`#/`) at 390 × 844 (to be measured).
+  1483. Vision: the lobby tile press state at 390 × 844 (a real press changes the tile's `transform` or `box-shadow`). Check: a real press on the first `a.tile` on the lobby changes its computed `transform` or `box-shadow` (to be measured; add a rule if none).
+- Start: queue item 1481.
+
