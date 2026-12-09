@@ -4763,3 +4763,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - No features-lane file was edited (the rule is in css/app.css), so no cross-lane note was needed.
 - Portrait audit clean on the nine routes.
 
+## Set 1164 result (2026-12-09): Ladder, partial (Start 566 to 459 px at 667 by 375) (UI-O1148-1)
+
+- Rules: rungs 26 px (inline 44 px overridden), gap 4, chips beside the bet line, Start 48 px. Sideways 0, portrait audit clean.
+- Still below: Start at 459. The rung text is 33 px tall inside 26 px rows, so the rungs stay 35 px until their span and strong font is smaller (next step, about 45 px).
+- Found: Ladder has a second control row (Climb, then Cash out) at 473 to 521 px. The check reads only the first main action, so Climb is also below the fold. Decide with the next step: whether Climb and Cash out share the bet row when a climb is live, or the rungs go to two columns.
+- Coin Streak: the probe routed to Ladder, so it is not measured on its own yet. Re-check its route id before a change.
+
