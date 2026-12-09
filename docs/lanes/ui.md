@@ -47810,3 +47810,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1477. Vision: the Bet and Roll labels on the dock primary buttons are at least 16 px at 390 × 844 for readability on a phone in sunlight. Check: the computed `font-size` of each dock `.btn-primary` is at least 16 px on the six (to be measured).
 - Start: queue item 1475.
 
+## Set 1260 (1475 to 1477 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measurement correction: the press checks in set 1258 (item 1469) and the first read of 1476 used synthetic pointer events, which do not set `:active`. Item 1476 is re-measured with a real mouse press (below). Item 1469's weight result is still valid (no press rule changes the weight), but it was not measured with a real press; recorded as such.
+- Item 1475 (win and lose result colours differ from the default): `css/dice.css` sets `.dice-message.win` to `var(--green)` and `.dice-message.lose` to `#ff9ea8`; the default is `rgb(255, 250, 242)`. Passes by the rule.
+- Item 1476 (dock primary button shows a press state at 390 × 844, real mouse press on crash): `transform` changes from `none` to `matrix(1, 0, 0, 1, 0, 2)` while held (a 2 px drop; the `.btn-primary:active` rule in `css/app.css`). Passes.
+- Item 1477 (dock primary label at least 16 px at 390 × 844): crash 20, keno 18, mines 20, sicbo 20, pickthree 20, roulette 20. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1478. Vision: the dock ghost buttons show a real press state at 390 × 844 (a 2 px drop while held, like the primary buttons). Check: a real mouse press on a `.btn-ghost` in a dock changes its computed `transform` on crash at 390 × 844 (to be measured).
+  1479. Vision: a chip shows a real press state at 390 × 844 (a 2 px drop while held). Check: a real mouse press on a `.chip` in a dock changes its computed `transform` on crash at 390 × 844 (to be measured).
+  1480. Vision: "Your numbers" in the top bar shows a press state at 390 × 844 (a 2 px drop while held). Check: a real mouse press on "Your numbers" changes its computed `transform` (to be measured; add a `:active` rule if none).
+- Start: queue item 1478.
+
