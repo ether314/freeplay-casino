@@ -11321,6 +11321,7 @@ RESULT 1026 (2026-12-09, DONE, notes only): the header names the Vision list aft
 RESULT 1028 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@1.5, three runs, no UNDER: the crown 128 copy at 89 to 90 px reads 49.0 to 49.4 dB.
 RESULT 1029 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x667@2, three runs, no UNDER: the emerald and topaz 128 copies at 108 px read 45.7 to 46.0 dB.
 RESULT 1030 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 1280x800@1.5, one run (no WIN): no UNDER line. The harness change of queue 1010 only touches the WIN path.
+RESULT 1031 (2026-12-09, DONE, PASS, shipped as a cross-lane change for the games lane, `js/games/slots.js`; the 304 copy and the star-only request, mirrored in the harness): `WIN=1` at 834x1112@2, five runs: the star burst 304 copy reads 44.7 dB (307 px, two runs), 49.3 (278 px) and 52.7 (226 px); no UNDER. The queue 1022 reading of 40.0 dB at 311 px is closed. Regression check at 1600x900@2 and 1440x900@2 (two runs): the star still draws the 288 copy (42.7 to 46.3 dB) and no 304 copy is picked there. Byte cost: the 304 copy is 63 KB, drawn only where the request is 289 to 304 px. Logged in `docs/lanes/cross-lane.md`.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11386,7 +11387,7 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1017 to 1021; the queue is spent)
 
-1. (queue 1022, PARKED as UNDER at 311 px, see its RESULT and the Blocked bullet) The seven and star halos at a 2x tablet: `WIN=1` at 834x1112@2, three runs. Check: every halo and burst line reads 41 dB or better; a line under 41 is UNDER and goes to Blocked with its box.
+1. (queue 1022, closed by queue 1031, see its RESULT) The seven and star halos at a 2x tablet: `WIN=1` at 834x1112@2, three runs. Check: every halo and burst line reads 41 dB or better; a line under 41 is UNDER and goes to Blocked with its box.
 2. (queue 1023, DONE, see its RESULT below) The burst at a 2x desktop: `WIN=1` at 1600x900@2, two runs. Check: the star burst reads 41 dB or better in both runs.
 3. (queue 1024, DONE, see its RESULT below) The 128 copies at a 2x phone: `WIN=1` at 390x844@2, three runs. Check: each 128 copy line reads 41 dB or better (the crown is out of scope: Blocked under queue 1012).
 4. (queue 1025, DONE, see its RESULT below) The crown's phone box spread, read only: `WIN=1` at 390x844@2, 412x915@2, 375x667@2, five runs in total, recording the crown box in each run. Check: a table of boxes per window in this file, the input the queue 1012 unblock needs.
@@ -11404,7 +11405,7 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1026 to 1030; the queue is spent)
 
-1. (queue 1031) The 304 star burst trial, measured this time: cut `star-burst-304.webp` from the 384 master (lossless, the lane recipe, `tools/assets/star-burst-304-lossless.py`, written only if missing), add it to the win ladder (star only) and the harness ladder, and measure `WIN=1` at 834x1112@2 over five runs. Check: every star line reads 41 dB or better; if not, revert the copy and the code, and record the reads. Byte check: the copy is about 63 KB, drawn only in that window.
+1. (queue 1031, DONE, shipped, see its RESULT below) The 304 star burst trial, measured this time: cut `star-burst-304.webp` from the 384 master (lossless, the lane recipe, `tools/assets/star-burst-304-lossless.py`, written only if missing), add it to the win ladder (star only) and the harness ladder, and measure `WIN=1` at 834x1112@2 over five runs. Check: every star line reads 41 dB or better; if not, revert the copy and the code, and record the reads. Byte check: the copy is about 63 KB, drawn only in that window.
 2. (queue 1032) The seven halo at 1280x800@1 and 1440x900@1 (the 1x desktop), `WIN=1`, two runs each. Measurement, one RESULT line with the lowest halo; check: no UNDER.
 3. (queue 1033) The boosted state at 1280x800@1.5, `BOOST=1` alone (no WIN), one run. Check: no SPIN or sheen line under 41 dB.
 4. (queue 1034) The phone tile check after the queue 1010 change, `ROUTES=lobby VIEWS=390x844@2` one run. Check: no UNDER line; a RESULT line with the lowest tile.

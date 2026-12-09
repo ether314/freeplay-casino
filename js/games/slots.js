@@ -103,6 +103,8 @@ const WIN_BANDS = {
     star: [[1.9433, 1.95014, 172.598], [1.95696, 1.9638, 171.395], [1.97062, 1.97261, 170.419]],
   },
 };
+// art lane, queues 1022 and 1031 (cross-lane change for the games lane): the star burst on 801 to 900 by 1001 to 1200 at 2x draws 256 to 311 device px boxes; a 152 CSS px request (304 device px) takes the lossless 304 copy there.
+const WIN_STAR_TABLET_SIZES = '(min-width: 801px) and (max-width: 900px) and (min-height: 1001px) and (max-height: 1200px) and (min-resolution: 1.99dppx) and (max-resolution: 2.01dppx) 152px';
 const WIN_GROUP = { crown: 'crown', diamond: 'diamond', star: 'star', cherry: 'gems', lemon: 'gems', grape: 'gems', bell: 'gems', bar: 'bars', seven: 'seven' };
 const WIN_BAND_SIZES = Object.fromEntries(['crown', 'diamond', 'star', 'gems', 'bars', 'seven'].map((group) => [group, Object.entries(WIN_BANDS).flatMap(([cls, groups]) => (groups[group] || []).map(([lo, hi, px]) => `(min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) and ${REEL_CLASSES[cls]} ${px}px`)).join(', ')]));
 // The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
@@ -458,6 +460,7 @@ export function mount(root, ctx) {
                 // art lane, queues 170 and 174 (cross-lane change): every halo takes its lossless 288 in this slot. Their 192 copies read 33 to 41 dB
                 // against the truth from 103 to 234 px (the 192 grid misaligns at any width but 192), and the lossy masters read 33 to 40 dB at 234 to 293 px;
                 // the lossless 288 and 384 master read 48 to 55 dB and exact, so the halos draw from them.
+                cell.dataset.sym === 'star' ? `${picture.replace('-288.webp', '-304.webp')} 304w` : null,
                 `${picture} 288w`,
                 `${master} 384w`,
               ];
@@ -465,7 +468,7 @@ export function mount(root, ctx) {
               // queue 573 item 64 (art lane): the win picture's own density bands (WIN_BANDS) come ahead of the reel symbol's `sizes`, kept in `data-reel-sizes` so a cell that
               // two wins pay through is not prefixed twice (the next spin builds new cells)
               // queue 573 item 83 (art lane): on a phone the win picture keeps the request the reel made before PHONE_BOX (WIN_PHONE_SIZES), ahead of the desktop bands and the reel's own `sizes`
-              const winBands = gemRush ? [WIN_PHONE_SIZES, WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
+              const winBands = gemRush ? [WIN_PHONE_SIZES, cell.dataset.sym === 'star' ? WIN_STAR_TABLET_SIZES : '', WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
               if (winBands) {
                 cell.dataset.reelSizes ??= cell.getAttribute('sizes') ?? '';
                 cell.setAttribute('sizes', cell.dataset.reelSizes ? `${winBands}, ${cell.dataset.reelSizes}` : winBands);
