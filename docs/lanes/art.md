@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1166 to 1170, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1178 to 1180, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11668,13 +11668,22 @@ RESULT 1161 (2026-12-09, DONE, ASSET CHANGED, DECISION, the parked portrait fami
 
 RESULT 1166 (2026-12-09, DONE, cross-lane rename, logged in `docs/lanes/cross-lane.md`): `stage-gem-portrait-512.webp` renamed to `stage-gem-portrait-600.webp` (git mv, same bytes, 63,414). Updated: `css/scene.css` lines 1745 to 1749, `tools/playtest/master-check.py`, and the generator, now `tools/assets/stage-portrait-600.py` (600 by 923, 64 KB limit). The generator reproduces the file byte for byte and reads 43.5 and 43.1 dB at the two 1x boxes. Page check: 540x960@1.25 reads 41.1 dB (18 pairs, nothing under 39); audit `--ids slots,slotsboost` clean.
 
-### Vision (round, 2026-12-09, after queues 1167 to 1171)
+RESULT 1167 (2026-12-09, DONE, PASS): the portrait cover at 430 by 932 at 1.25x (queue 831's UNDER line, 40.5 dB before the 600 copy) now reads 41.6 dB at 628 by 966 px (18 pairs, nothing under 39 dB).
+RESULT 1168 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=390x844@1` (18 pairs): the lowest is amethyst-64 at 57 px, 42.5 dB.
+RESULT 1169 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=390x844@1.25` (11 pairs): the lowest is reel-velvet at 440 px, 43.9 dB.
 
-1. (queue 1171) Notes housekeeping: the header names this list; each RESULT line for 1166 to 1170 is present. Notes only.
-2. (queue 1167) The portrait cover at 430 by 932 at 1.25x (queue 831's line, 40.5 dB before the 600 copy): `ROUTES=slots VIEWS=430x932@1.25 node tools/playtest/machine-draws.cjs`. Check: at or above 41 dB, or the figure named here.
-3. (queue 1168) The portrait cover at 390 by 844 at 1x (the lowest DPR phone class): `ROUTES=slots VIEWS=390x844@1 node tools/playtest/machine-draws.cjs`. Check: as queue 1167.
-4. (queue 1169) The lobby at phone 1.25x: `ROUTES=lobby VIEWS=390x844@1.25 node tools/playtest/machine-draws.cjs`. Check: as queue 1167.
-5. (queue 1170) The generators' checks in `tools/assets`: each script that writes a machine copy is run once to confirm it reproduces its file byte for byte (`stage-portrait-600.py` is done under queue 1166). Check: a line per script here with the result.
+RESULT 1173 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=390x844@2` after the rename (19 pairs): the lowest is the stage-gem-portrait cover at 955 by 1469 px, 41.4 dB (NEAR, kept, unchanged).
+RESULT 1174 (2026-12-09, DONE, FINDING, no change): no generator for the 234 strip copies exists under `tools/assets` (`amethyst-234`, `crown-234`, `topaz-234`, `emerald-234`, `ruby-234` in `assets/symbols-3d/webp`); a search of the scripts for `234` finds only `gemrush-frame-1024.py`, `gemrush-frame-polish.py` and `girls.py`, none of which writes them. The copies are reproducible from their masters only by the recipe in this file (PIL Lanczos, premultiplied, WebP lossless, method 6). Recorded as a gap: a script is the next item.
+RESULT 1175 (2026-12-09, DONE, PASS): `audit.cjs --ids slots,slotsboost --widths 430`, exit 0, "AUDIT: clean (2 game screens and the lobby)".
+
+RESULT 1176 (2026-12-09, DONE, TOOLING ADDED): `tools/assets/symbol-234-lossless.py` regenerates the five 234 strip copies from their 384 px masters (premultiplied Lanczos to 234 px, WebP lossless, method 6), writing a file only when its bytes differ. Run: all five byte-identical to the shipped copies (0 of 5 changed).
+RESULT 1177 (2026-12-09, DONE, measured, matches queue 1088): amethyst-234 32,686 bytes; crown-234 35,822; topaz-234 31,560; emerald-234 30,980; ruby-234 27,966.
+
+### Vision (round, 2026-12-09, after queues 1178 to 1180)
+
+1. (queue 1178) Notes housekeeping: the header names this list; each RESULT line for 1176 to 1177 is present. Notes only.
+2. (queue 1179) Add the 234 script to the 1088 byte list and the notes entry for the lossless copies (crown-232 and tile-gem-rush-308 are not in the script yet: write `tools/assets/crown-232-lossless.py` only if the existing copy can be reproduced; otherwise name it as a finding). Check: a line here per copy with its generator or a finding.
+3. (queue 1180) Run `tools/assets/stage-portrait-600.py` (queue 1166 already confirmed it reproduces the file) and `tools/assets/symbol-234-lossless.py` (queue 1176) together after any change to the masters. Check: both report identical bytes.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
