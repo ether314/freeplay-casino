@@ -1,3 +1,7 @@
+## UI lane: Over or Under's odds sit a little lower on a phone held sideways
+
+On a phone held sideways (667 by 375), the odds pills under Over or Under's two buttons have a 2 px gap above them, so they no longer touch the buttons. Roll stays on screen. The portrait layout is unchanged.
+
 ## UI lane: Coin Flip and Over or Under keep their 44 px buttons on a phone held sideways
 
 On a phone held sideways (667 by 375), the mode buttons on Coin Flip and Over or Under were shrunk to 34 px in an earlier change. They are 44 px tall again, so they are easy to tap. Coin Flip's coin is 72 px and Over or Under's dice are 50 px to make the height up, and both Flip and Roll stay on screen. The portrait layout is unchanged.

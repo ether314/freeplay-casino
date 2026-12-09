@@ -4860,3 +4860,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Full 667 by 375 count after set 1172 (record against 17): the count must not rise. Check: 17 or fewer.
 - Started: item 1 (measure the odds pill gap).
 
+## Set 1173 result (2026-12-09): item 1 (odds pills touch the mode row on Over or Under)
+- Measured: Over or Under's odds pills started at the mode row's bottom (gap 0), Roll at 347 px. Rule UI-O1152-1: 2 px margin above the odds row, landscape only. Gap 2 px, Roll 349 px, sideways 0, portrait audit clean.
+- Suit Hunt is not this case: its odds sit under the card (gap 114 px), so nothing changed there.
+- Next: items 2 to 5 of set 1173 (the 844 by 390 screenshots and the 667 by 375 count).
+
