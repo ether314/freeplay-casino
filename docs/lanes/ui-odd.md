@@ -5378,4 +5378,12 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1201 item 4 PASS: `picture-gap.cjs --min 10`: 101 of 332 pictures, 0 closer than 10 px.
 - Set 1201 status: items 1, 3, 4 pass; item 2 open (48 title widows, one attempt, reverted). Blocked list unchanged.
 - Next: set 1202, to be written from the lane goal: first item measures one title's line boxes at 390 (finishes set 1201 item 2).
+- Set 1201 item 2 cause (measured, 2026-12-09): `.game-head h1` already has `text-wrap: balance` (app.css line 270). At 390 by 844 the title box is 276 px, and "All Different Boost" breaks as "All Different" (194 px) and "Boost" (87 px). Balance cannot avoid it because "Different Boost" is wider than the box. Decision: the cause is the box width (the header's right-side controls take the rest of the row), not the wrap rule. Accepted as a recorded finding; the duplicate rule I tried is not needed. Fix would need the header row to give the title more width, which is a design choice (owner item for REVIEW.md if it matters).
+
+## Set 1202 queue (2026-12-09), with checks
+1. Header title width at 390 by 844: measure the `.game-head h1` box width for the 48 widow routes (`text-widows.cjs` list). Check: a table saved to docs/lanes/reports/title-width390.txt. Decision after: if the widest title that widows fits in 300 px, a one-rule change at 390 is shipped with the audit re-run; otherwise recorded for REVIEW.md.
+2. Re-run `text-widows.cjs --widths 320` after item 1. Check: exit code and count recorded.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (not yet measured in full; one probe done, 276 px for All Different Boost).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
 
