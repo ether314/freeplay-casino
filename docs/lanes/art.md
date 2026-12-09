@@ -13438,7 +13438,20 @@ Queue 783 item 4 RESULT (DONE, no change): the lobby symbols at 1280 by 720 at 1
 Queue 783 item 5, standing: the audit ran after the srcset change in item 1 (clean).
 Queue 783 is done.
 
-Queue 784 (2026-12-09), next to start: item 1.
+Queue 784 (2026-12-09), results:
+1 RESULT (DONE, no change): ruby's 119 box was not drawn at 1280 by 800 or 1366 by 768 at 1.25x: the 128 copy `ruby-160` reads 47.7 dB at 1280 by 800. Nothing to adopt.
+2 RESULT (DONE, no change, one NEAR already known): the reel at 1440 by 900 at 1.25x, three runs. `crown-160` at 147 px reads 41.6 dB (NEAR, the crown-160 family of queue 692, already parked); the stage cover 41.3 (NEAR, the stage family); `amethyst-160` and `emerald-160` 42.9 dB. Nothing under 41.
+3 RESULT (DONE, no change): the paytable at 1440 by 900 at 1.25x: lowest 48.7 dB (diamond).
+4 RESULT (DONE, no change): the lobby symbols at 1440 by 900 at 1x: 9 pairs, lowest 42.65 dB.
+5 standing: no srcset or css change in queue 784; audit not due.
+Queue 784 is done.
+
+Queue 785 (2026-12-09), next to start: item 1.
+1. Vision: the crown-160 at 147 device px (41.6 dB, NEAR) at 1440 by 900 at 1.25x: the same family as the 146 and 147 crown boxes of queues 542 and 692. Cut an exact 147 lossless crown copy (`assets/symbols-3d/webp/crown-147.webp`, from `assets/symbols-3d/crown.png`), add it to the sharp srcset for the crown only in `js/games/slots.js` (the 146 and 160 entries are at the same place), and measure at 1440 by 900 at 1.25x, 1280 by 800 at 1.25x and 1920 by 1080 at 1.25x. Adopt only if the 147 box reads 42 or higher and the neighbouring boxes stay at their readings. Check: the readings in these notes.
+2. Vision: the reel symbols at 1920 by 1080 at 1.25x, three runs after item 1. Check: no copy under 41.
+3. Vision: the paytable icons at 1920 by 1080 at 1.25x after item 1 (`pt60.py`). Check: the lowest reading in these notes.
+4. Vision: the lobby symbols at 1920 by 1080 at 1.25x (`WINDOWS=1920x1080 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 1. Vision: `ruby-128.webp` at the 119 device px box reads 43.1 dB at 1280 by 720 at 1.25x (above the line, but the same 119 family as emerald, amethyst and topaz). Check whether the ruby's 119 box is at or above 42 at 1280 by 800 and 1366 by 768 at 1.25x too (`ROUTES=slots VIEWS=... tools/playtest/machine-draws.cjs`). Adopt a lossless ruby 119 only if a box reads under 42. Check: the readings in these notes.
 2. Vision: the reel symbols at 1440 by 900 at 1.25x, three runs. Check: no copy under 41.
 3. Vision: the paytable icons at 1440 by 900 at 1.25x (`pt60.py`). Check: the lowest reading in these notes.
