@@ -4278,3 +4278,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 440 to 379 px, then 0 below the fold after the screen padding (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: each pill's scrollWidth equals its clientWidth; the message's scrollHeight equals its clientHeight. Portrait audit clean. Screenshot at 667 by 375: chips, pills and Roll on screen.
 - Dice Duel is the first odd route with its Roll inside the fold after the 1072-1097 sets; the notes' below-fold count moves by one (71 to 70 at the next full run).
 - Next: Vision 2 of set 1096 (Triple Pick's face row, Roll 418 px), measured first.
+
+## Set 1098 result (2026-12-09): Triple Pick's Roll is on screen at 667 by 375
+- Block dump first: faces already one row of six (44 px); chips a 2x2 block 102 px beside the bet line; dice 64 px; message 30 px; odds 30 px with 10 px above and 14 px below; Roll bottom 418 px.
+- Rule `UI-O1098-1` (triplepick and triplepickboost): chips one row (gap 4 px); message margin 0 with no padding; dice 56 px (set 1090's size); odds margins 4 px top and bottom.
+- Official: Roll bottom 418 to 395 (chips and message), 377 (dice and odds), then 0 below the fold after the message margin went to 0 (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: the message's scrollHeight equals its clientHeight, each odds pill is one line. Portrait audit clean. Screenshot at 667 by 375: faces, dice, odds, chips and Roll all on screen.
+- Two routes now have Roll on screen (Dice Duel, set 1097; Triple Pick, this set). Expected full-run count: 70 at the next measurement.
+- Next: Rock Paper Scissors (Play 556 and 573 px), measured first (set 1096 item 3).

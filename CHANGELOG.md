@@ -1,3 +1,7 @@
+## UI lane: Triple Pick's Roll button is on screen on a phone held sideways
+
+On a phone held sideways, Triple Pick's Roll button sat below the bottom edge. Its chips are one row, its dice are a little smaller, and the message and odds lines are tighter, so Roll is on screen at 667 by 375. The six faces, the odds and the text keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: Dice Duel's Roll button is on screen on a phone held sideways
 
 On a phone held sideways, Dice Duel's Roll button sat 65 px below the bottom edge. Its three odds pills now sit in one row, its chips in one row, and the message and table padding are tighter, so Roll is on screen at 667 by 375. Each pill and the message keep their full text, and the portrait layout is unchanged.
