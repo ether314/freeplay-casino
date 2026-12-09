@@ -1,3 +1,7 @@
+## UI lane: Heads or Reds' Play button is on screen on a phone held sideways
+
+On a phone held sideways (667 by 375), Heads or Reds' chips sit beside the bet line, the card is a little smaller (100 px slot), and the odds, message and Play button are closer together. Play moves up from 515 to 375 px, so it is on screen. The boost matches. The portrait layout is unchanged.
+
 ## UI lane: Coin Flip's Flip button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), Coin Flip's coin is a little smaller (80 px), the payout line is tighter, and the screen has no extra padding, so Flip is on screen (it was 524 px before this lane's work). The portrait layout is unchanged.

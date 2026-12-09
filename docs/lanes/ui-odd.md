@@ -4733,3 +4733,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Tried and reverted: the back-link padding (no effect; the header height is not set by the link).
 - Next: the remaining below-the-fold routes at 667 by 375 (the arcade Start buttons, features lane files; the cabinet SPIN buttons, owner-accepted). Pick a non-features game from the list in the full-run file.
 
+## Set 1159 result (2026-12-09): Heads or Reds, Play on screen at 667 by 375
+
+- Rules UI-O1141-1 (chips beside the bet line, card slot 100 px with the card at zoom 0.7, Play 48 px, screen padding 4) and UI-O1142-1 (odds, message and card row margins 0). Play 515, then 383, then on screen. Sideways 0, Close out of reach 0.
+- Portrait audit clean. The boost route has the same classes and measures the same.
+- Next: Over or Under (Roll at 515 and 532 px, boost). Same pattern: chips beside the bet line, then the card and Roll button.
+
