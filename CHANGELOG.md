@@ -1,3 +1,7 @@
+## UI lane: Penalty Shootout's goal is on screen on a phone held sideways
+
+On a phone held sideways, the Penalty Shootout goal is narrower (216 px, from 380), so its lowest shot zones end on screen at 844 by 390 and 667 by 375. The portrait layout is unchanged.
+
 ## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways
 
 On a phone held sideways, High-Low's chips sit beside the bet line, as on Dice Race, and the card slots are shorter, so Deal and the bet controls are on screen at 844 by 390 and 667 by 375. The portrait layout is unchanged.
