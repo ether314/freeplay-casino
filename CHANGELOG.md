@@ -1,3 +1,7 @@
+## UI lane: Two Dice's dice are a little smaller and the spacing is tighter on a phone held sideways
+
+On a phone held sideways, Two Dice's dice are 48 px (from 56), and the spacing around the dice screen, the message and the odds row is tighter. Roll moves up from 410 to 394 px at 667 by 375. The dice stay whole, and the portrait layout is unchanged. Roll is still below the bottom edge.
+
 ## UI lane: Two Dice's Pick label sits beside the totals on a phone held sideways
 
 On a phone held sideways, Two Dice's Your total label sat on its own line above the eleven totals. It now sits beside them, and the totals are 40 px wide. Roll moves up from 433 to 410 px at 667 by 375. The totals stay whole, and the portrait layout is unchanged. Roll is still below the bottom edge.
