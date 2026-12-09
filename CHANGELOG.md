@@ -1,3 +1,7 @@
+## UI lane: Heads and High's and Tails and Seven's Play button is on screen on a phone held sideways at 568 by 320
+
+The die is drawn a little smaller in that size, so the chip row and the bet line fit above the bottom edge and Play ends on the screen. The routes below 320 px go from 225 to 221.
+
 ## UI lane: Just One Big and Same Half's Roll button is on screen on a phone held sideways at 568 by 320
 
 The dice row has no gap below it, the paytable sits flush against the bet line, and the Roll button has less padding in that size, so Roll ends on the screen. The routes below 320 px go from 229 to 225.
