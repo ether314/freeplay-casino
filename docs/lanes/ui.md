@@ -50513,3 +50513,29 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1668. Vision: `fold-check.cjs --width 360 --height 740`. Check: counts recorded; any fold named with its height (the 360 by 740 folds were recorded in earlier sets).
   1669. Vision: `small-text.cjs --below 11 --widths 1280`, if the tool accepts it (otherwise its default width, recorded). Check: exit 0.
 - Start: queue item 1667.
+
+## Set 1463 (items 1667 to 1669 done; 1668 shows a count change to investigate)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1667: `audit.cjs --widths 1024` (full sweep): AUDIT clean (329 game screens and the lobby), exit 0, under ten minutes in the foreground.
+- Item 1668: `fold-check.cjs --width 360 --height 740`: 325 action buttons measured, 117 folds, exit 1. Set 1503 recorded 112 folds at the same width and height with the same 325 buttons. Five more folds on the same route set is a change to investigate, not a known figure. Not fixed in this set. Queued as item 1670 to find the five.
+- Item 1669: `small-text.cjs --below 11 --widths 1280`: the tool reports at 390 px (its width option is not read); 0 text elements under 11 px across 333 routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1670. Vision: find the five extra 360 by 740 folds. Method: a git worktree of the commit that recorded set 1503 under the scratchpad, `fold-check.cjs --width 360 --height 740` there, and a diff of the FOLD lines against the current run. Check: the list of routes that differ, and the commit range that changed them (`git log -- <files>`), written in the notes.
+  1671. Vision: make `small-text.cjs` honour `--widths`. Check: `--widths 1280` prints 1280 px in its summary line, exit 0.
+  1672. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1670.
+
+## Set 1464 (item 1670 done: the five extra 360 by 740 folds)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1670 method: a scratch worktree of a929131d (the set 1410 commit that recorded the 1503 figure), `fold-check.cjs --width 360 --height 740` there: 326 buttons, 113 folds. Current main: 325 buttons, 117 folds. Diff of the FOLD lines:
+  - New folds (bottom px, fold 740): cyclecount Deal 784, cyclecountboost Deal 784, dialspreadboost Spin 743, zigzag Deal 769, zigzagboost Deal 773.
+  - No longer folds: plinkoboost (now above the fold; it was 774 px before).
+- Cause: the games lane's "Calm or Wild" pay tables, shipped 2026-12-09 in e04b0569 (Cycle Count and Boost), c8ac47af (Zigzag and Boost) and 191b3e52 (Dial Spread and Boost). Each adds rows to the pay table in the stage, so the main button sits 3 to 44 px lower on a 740 px phone. This is a height-limit family, not a ui-lane CSS regression. The count change is not a bug in the new tables; the tables are correct per their own checks.
+- Decision (recorded per the Blocked rule, kind 2): no fix in this set. The fix options are (a) a tighter pay-table row height in the shared stylesheet, or (b) moving the Calm or Wild table below the button. Option (a) would change every game's stage height, so it is not made without a measurement across all routes; recorded as queue item 1671 for this lane. Option (b) is a games-lane layout choice and is left to that lane.
+- No game or shared file changed in this set. The scratch worktree was removed.
+- Queue (open), new Vision items:
+  1671. Vision: measure the pay-table row height that the three Calm or Wild stages add (`fold-check.cjs --width 360 --height 740 --ids cyclecount,zigzag,dialspreadboost`), and decide between a tighter row (shared stylesheet, measured across every route) and a games-lane change. Check: each of the five stage bottoms named with its px, and the decision written here.
+  1672. Vision: `small-text.cjs` honours `--widths` (shared tooling). Check: `--widths 1280` prints 1280 px in its summary, exit 0.
+  1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1671.

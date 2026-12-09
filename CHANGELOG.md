@@ -1,6 +1,9 @@
 ## UI lane: Play, Deal, Roll and Flip on 10 more games are on screen on a phone held sideways at 568 by 320
 
 The cards and dice are drawn a little smaller, the paytable rows sit closer together, and the bet buttons are a little shorter in that size, so the main button ends on the screen for Ace First, Flush Three, Four Dice, Odd Three and Rising, and their boosts. The routes below 320 px go from 171 to 161.
+## Games lane: Balance Beam and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 20 splits). Wild pays nothing when the pans differ by 1 or 3 and moves the money to 5, 7 and 9 (1.5×, 3×, 3.6×; 4.2× at 9 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 
 ## UI lane: Plus Three and Random Walk's buttons are on screen on a phone held sideways at 568 by 320
 
