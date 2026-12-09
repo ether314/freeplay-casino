@@ -1,3 +1,7 @@
+## UI lane: Two Dice's Roll is on screen on a phone held sideways
+
+On a phone held sideways, Two Dice's Roll sat 19 px below the bottom edge. The dice screen has less space between its rows, the stat strip is 40 px, and the totals' row is tighter, so Roll is on screen at 667 by 375 (it was 394 px). On a narrower 568 by 320 screen the Your total label drops onto its own line, so nothing scrolls sideways. The dice stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Rock Paper Scissors' title stays on one line on a phone held sideways
 
 On a phone held sideways, Rock Paper Scissors Boost's title wrapped to two lines, which pushed Play down. The title is 20 px and stays on one line in landscape. Play on the boost moves up from 404 to 387 px at 667 by 375, the same as the base game. The title is a little smaller in landscape on both routes, and the portrait layout is unchanged.
