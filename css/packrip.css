@@ -19,7 +19,7 @@
 
 /* the stage holds either the sealed pack or the card in hand, with a light show over it */
 .pr-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: calc(var(--cw) * 1.4 + 18px); perspective: 900px; }
-.pr-stage::before { content: ''; position: absolute; inset: -6% -4%; z-index: 0; pointer-events: none; opacity: 0.55; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--tl, #fff) 34%, transparent), transparent 62%); transition: opacity 0.5s, background 0.5s; }
+.pr-stage::before { content: ''; position: absolute; inset: -6% 0; z-index: 0; pointer-events: none; opacity: 0.55; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--tl, #fff) 34%, transparent), transparent 62%); transition: opacity 0.5s, background 0.5s; }
 .pr-stage[data-charge]::before { opacity: 1; background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--cl) 55%, transparent), color-mix(in srgb, var(--cl) 14%, transparent) 55%, transparent 72%); animation: pr-pulse 0.9s ease-in-out infinite alternate; }
 .pr-stage[data-pulled]::before { opacity: 0.9; background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--cl) 42%, transparent), transparent 66%); }
 .pr-stage[data-charge='rare'], .pr-stage[data-pulled='rare'] { --cl: #7cc4ff; }
@@ -29,7 +29,7 @@
 .pr-stage[data-pulled='common'], .pr-stage[data-pulled='uncommon'] { --cl: #fff; }
 .pr-stage > .pr-pack, .pr-stage > .pr-card { z-index: 1; }
 .pr-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, transparent 96%); mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, transparent 96%); }
-.pr-stage.flash::after { content: ''; position: absolute; inset: -4%; z-index: 4; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff, color-mix(in srgb, var(--cl, #fff) 60%, transparent) 40%, transparent 72%); animation: pr-flash 0.7s ease-out forwards; }
+.pr-stage.flash::after { content: ''; position: absolute; inset: -4% 0; z-index: 4; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff, color-mix(in srgb, var(--cl, #fff) 60%, transparent) 40%, transparent 72%); animation: pr-flash 0.7s ease-out forwards; }
 .pr-stage.shake { animation: pr-shake 0.45s cubic-bezier(0.3, 0.7, 0.4, 1); }
 @keyframes pr-pulse { from { transform: scale(0.96); } to { transform: scale(1.04); } }
 @keyframes pr-flash { from { opacity: 0.95; } to { opacity: 0; } }

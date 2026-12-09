@@ -13761,7 +13761,22 @@ Queue 905 (2026-12-09, DONE, PASS, no change): normal SPIN at the two ends of th
 Queue 906 (2026-12-09, DONE, PASS, no change): boost at the two band ends, three runs each: pill 904 copy 740 by 99 px at 46.1 dB and 772 by 132 px at 44.9 dB; sheen 311 by 158 px at 55.4 dB and 324 by 211 px at 55.6 dB. The 904 change did not move the sheen. All kept.
 Queue 907 (2026-12-09, DONE, PASS, no change): boost SPIN at the top of the bar window, three runs: 760x900@1.5 draws `spin-gem-boost-bar-1060` at 952 by 99 px, 51.4 dB; 760x900@2 draws `spin-gem-boost-bar-1290` at 1270 by 132 px, 48.7 dB. Both kept.
 Queue 908 (2026-12-09, DONE, PASS, no change): normal SPIN at 760x900, three runs: 1.5x draws `spin-gem-bar-1060` at 952 by 99 px, 51.0 dB; 2x draws `spin-gem-bar-1290` at 1270 by 132 px, 48.4 dB. Both kept.
-Queue 909 next, from the Vision list: the stage cover on the phone band at 390x844@2 (the cover at 2x, the density the notes record only at 1.5x and 3x), three runs, read only. Same rule as before.
+Queue 909 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@2, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept).
+Queue 910 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@3, three runs: 1432 by 2203 and 1436 by 2208 px, 41.4 dB (NEAR, kept).
+Queue 911 (2026-12-09, DONE, PASS, no change): portrait stage cover at 430x932@2, three runs: 1004 by 1545 and 1007 by 1550 px, 41.4 dB (NEAR, kept).
+Queue 912 (2026-12-09, DONE, PASS, no change): boost stage cover at 390x844@2 on slotsboost, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept). The boost cover reads the same as the normal cover at this box.
+Queue 913 (2026-12-09, DONE, PASS, no change): boost stage cover at 430x932@2, three runs: 1004 by 1545 and 1007 by 1550 px, 41.4 dB (NEAR, kept), the same as the normal cover in queue 911.
+Queue 914 (2026-12-09, DONE, PASS, no change): portrait stage cover at 412x915@2, three runs: 991 by 1524 and 994 by 1529 px, 41.4 dB (NEAR, kept).
+Queue 915 (2026-12-09, DONE, PASS, no change): desktop stage cover at 1366x768@1.375, three runs: 1378 by 861 and 1382 by 864 px, 41.3 dB (NEAR, kept; the same desktop family as queue 893).
+Queue 916 (2026-12-09, DONE, PASS, no change): logo at 1366x768@1.375, three runs: `logo-gem-rush-288` at 237 by 59 px, 45.6 dB (kept).
+Queue 917 (2026-12-09, DONE, PASS, no change): boost logo at 1366x768@1.375 on slotsboost, three runs: `logo-gem-rush-boost-288` at 237 by 59 px, 45.9 dB (kept).
+Queue 918 (2026-12-09, DONE, PASS, no change): SPIN pills at 1366x768@1.375, three runs: normal `spin-gem-14477` at 133 by 71 px, 46.2 dB; boost `spin-gem-boost-14477` at 133 by 71 px, 46.4 dB; sheens 99.0 and 84.9 dB. All kept.
+Queue 919 (2026-12-09, DONE, PASS, no change): SPIN pills at 1280x800@1.25, three runs: normal `spin-gem-128` at 121 by 65 px, 45.6 dB; boost `spin-gem-boost-128` at 121 by 65 px, 43.5 dB. Both kept.
+Queue 920 (2026-12-09, DONE, PASS, no change): boost SPIN at 1280x720@1.25, three runs: `spin-gem-boost-128` at 112 by 60 px, 45.9 dB (kept). The 43.5 dB at 1280x800@1.25 in queue 919 is also kept (over 41).
+Queue 921 (2026-12-09, DONE, PASS, no change): lobby at 390x844@2, three runs, 11 copy pairs, all at or above 39 dB; the lowest reads in this run were `reel-velvet` at 42.7 dB and `crown-256` at 43.9 dB (both kept). The harness's own RESULT line says every measured copy passes the bar.
+Queue 922 (2026-12-09, DONE, PASS, no change): lobby at 360x800@1.5, three runs: lowest copy reel-velvet 483 by 483 px, 43.1 dB (tiled cover, kept); all other reads 44.8 to 65.7 dB.
+Queue 923 (2026-12-09, DONE, PASS, no change): lobby at 1280x800@1.25, three runs: lowest copy crown-174 at 145 px, 44.6 dB; reel-velvet 44.7 dB; all others 45.7 to 50.8 dB. All kept.
+Queue 924 next, from the Vision list: the lobby at 1920x1080@1 (the common 1x desktop, not yet in the lobby notes), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.

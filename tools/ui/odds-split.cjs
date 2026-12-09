@@ -5,6 +5,8 @@
 //   node tools/ui/odds-split.cjs --ids acefirst,aces5  limit the routes (route ids as audit.cjs lists them)
 //   node tools/ui/odds-split.cjs --report FILE         also write the findings to FILE, which ends in "DONE exit=N"
 //   node tools/ui/odds-split.cjs --paytable            the open Paytable dialog of each route that has one (set 1381)
+//   node tools/ui/odds-split.cjs --lobby --widths 390  the lobby tiles' descriptions (.tile-blurb), one page (set 1388)
+//   node tools/ui/odds-split.cjs --halves 1/2         only the k-th of n parts of the route list, in order (set 1388)
 // It reads each paragraph inside a game screen, word by word, with the Range rectangles, so a line break is measured, not
 // guessed. The script exits 1 on any split. A fix is a copy change in the game's own file (a non-breaking space between the
 // words, written as   in the source), which the games lane owns: name the file in the commit and log it in cross-lane.md.
@@ -118,6 +120,7 @@ if (LOBBY) ids = ['lobby'];
     let noPaytable = 0;
     let lobbyTiles = 0;
     let lobbyOdds = 0;
+    let lobbyNoOdds = 0; // item 1450: tile descriptions with no "N to M" phrase, counted (a count, not a finding)
     const noOdds = []; // game screens with no "N to M" phrase at all (item 1422): a count, not a finding
     for (const w of widths) {
       for (const id of ids) {
@@ -144,7 +147,7 @@ if (LOBBY) ids = ['lobby'];
         const res = await page.evaluate(SPLITS, LOBBY ? '.tile-blurb' : undefined);
         const found = res.splits;
         screens++;
-        if (LOBBY) { lobbyTiles = await page.evaluate(() => [...document.querySelectorAll('.tile-blurb')].filter((e) => e.offsetParent).length); lobbyOdds = res.odds; }
+        if (LOBBY) { lobbyTiles = await page.evaluate(() => [...document.querySelectorAll('.tile-blurb')].filter((e) => e.offsetParent).length); lobbyOdds = res.odds; lobbyNoOdds = await page.evaluate(() => [...document.querySelectorAll('.tile-blurb')].filter((e) => e.offsetParent && !/\d[\d,.]*\s+to\s+\d/.test(e.textContent)).length); }
         if (!res.odds) noOdds.push(id + '@' + w);
         for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} ${f} (an odds phrase breaks across two lines)`);
         await page.close();
@@ -154,6 +157,7 @@ if (LOBBY) ids = ['lobby'];
     const where = LOBBY ? `${lobbyTiles} lobby tile descriptions (${lobbyOdds} "N to M" phrase(s)) at ${widths.join(', ')} px` : PAYTABLE ? `${paytables} Paytable dialogs (${noPaytable} routes without a Paytable control, skipped) at ${widths.join(', ')} px` : `${screens} game screens at ${widths.join(', ')} px`;
     sorted.push(lines.length ? `ODDS: ${lines.length} odds phrase(s) split across lines on ${where}` : `ODDS: clean (${where}; no "N to M" phrase breaks across a line)`);
     if (PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${paytables} Paytable dialogs have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? '; listed in the report' : ''));
+    if (LOBBY) sorted.push(`NO-ODDS: ${lobbyNoOdds} of ${lobbyTiles} lobby tile descriptions have no "N to M" phrase (a count, not a finding)`);
     if (!PAYTABLE && !LOBBY) sorted.push(`NO-ODDS: ${noOdds.length} of ${screens} game screens have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? `; listed in the report` : ''));
     sorted.forEach((l) => console.log(l));
     code = lines.length ? 1 : 0;

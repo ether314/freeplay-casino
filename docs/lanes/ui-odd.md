@@ -5232,3 +5232,81 @@ All 318 routes at 1280 by 720 (list: docs/lanes/reports/desktop-drawn44.txt, rou
 - Item 2, landscape 844 by 390, all 318 routes: 138 have none; 180 have some (docs/lanes/reports/landscape844-drawn44.txt). The counts: 142 routes have 7 (the bet chips and the half, double and clear row), 12 have 9, the rest 4 to 25.
 - Item 3: no route has one or two small controls, so the per-route path does not apply. The count is one shared pattern (the bet chips and tools under the 0.75 zoom), which is the trade-off set 1189 item 2 tested and rejected (106 routes worse). Recorded as an owner decision in REVIEW.md: enlarging the chips costs fold space on 106 routes; keeping them draws 33 px.
 - Set 1193 closed. Next: set 1194 (to write from the Vision list).
+
+## Set 1194 item 1 result (2026-12-09): lobby tap sizes
+
+Probe (lobbytap.cjs): the lobby at 390 by 844 has no control drawn under 44 px. At 844 by 390 four header controls were 34 to 40 px (brand, Sound, menu, Your numbers). Rule UI-O1164-1 now covers landscape up to 430 px tall (was 330) and the brand link. Result: the lobby is clean at both sizes; the header height is unchanged (53 px at 844 by 390, 58 px at 568 by 320). The rule reaches every route, so the whole-lobby smoke test runs before the push (in the background, one wait).
+
+## Set 1194 queue (2026-12-09), with checks
+
+1. Done above (the lobby's header). Check: lobbytap clean at 390 by 844 and 844 by 390.
+2. Lobby filter chips at 390 wide: the drawn size of each filter chip (min 44 px tall) and the chip row's height. Check: the count of chips under 44 px recorded; a fix only if a chip row wraps to a third line.
+3. Keyboard focus outline on the lobby tiles (the ENTER pill) at 1280 by 720: the outline contrast at 3 to 1 (keyboard audit covers it; record the measured ratio). Check: the ratio recorded.
+4. Text sizes under 11 px on the lobby at 390 (small-text tool): the count recorded; no change unless a label is under 11 px.
+5. Ship notes with `node tools/lane/ship.cjs --smoke lobby` style routes (the header is shared; run the whole-lobby smoke before the push).
+- Started: item 2 (lobby filter chips).
+
+- Shipped 90e18ac1: whole-lobby smoke test (GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1) exit 0, errors none; route smoke on dice,slots,hilo passed. The first background run was killed at the turn end and produced no output; the foreground rerun is the record.
+
+## Set 1194 item 2 result (2026-12-09): lobby filter chips
+
+All five filter chips are 44 px tall at 320, 360, 390 and 844 px (tap size met). At 320 to 390 wide they take three rows (144 to 150 px of lobby height): the first chip, All games, spans the full row (the 481 to 899 px rule's pattern, in the phone's two-column grid), and the other four sit two to a row. Tried: 12 px side padding and a 6 px gap (UI-O1167-1); it only saved 8 px and kept three rows, so reverted. Decision: keep the two-column layout; the labels read in full, and five chips need three rows in two columns at any padding that keeps the labels whole. Not changed.
+- Set 1194 item 3 (keyboard focus outline on the lobby tiles' ENTER pill at 1280 by 720): next.
+
+## Set 1194 items 3 and 4 results (2026-12-09)
+
+- Item 3 (lobby tile focus outline at 1280 by 720): Tab reaches a tile; its focus outline is 3 px solid white (rgb 255, 255, 255). The tile has a transparent background, so the probe's 21:1 is measured against black; the lobby behind the tile is dark, so the real ratio is well above the 3:1 minimum. Pass.
+- Item 4 (lobby text under 11 px at 390): 0 text elements (tools/ui/small-text.cjs --below 11, lobby). Pass.
+- Set 1194 closed.
+
+## Set 1195 queue (2026-12-09), with checks
+
+1. Lobby tile title line count at 390 by 844 for every tile (the one-line rule from set 747 at the lobby's other widths): count recorded; a fix only for a tile that wraps to three lines.
+2. Lobby hero (the heading and paragraph) at 844 by 390: the hero's bottom edge and the first tile's top edge (no overlap); recorded.
+3. The arcade hub (`arcade` route) tile grid at 320 by 568: the drawn size of each tile's play button (44 px); a fix only for any button under 44 px.
+4. Game-screen headers at 390 by 844: the back link and the title on one line for every game (the title-check tool); count recorded.
+5. Ship notes with `node tools/lane/ship.cjs`; any CSS change ships with the route smoke test on the routes it touches plus two others.
+- Started: item 1 (lobby tile title line count at 390 by 844).
+
+## Set 1195 item 1 result (2026-12-09): lobby tile titles at 390 by 844
+
+Probe (tiles.cjs, every visible .tile-title): no title reaches three lines. About 40 titles take two lines, almost all the Boost variants (for example Two From the Bag Boost, European Roulette Boost, Three Card Poker Boost, Over or Under Seven and its Boost, Cherry Scatter Boost). Decision (the rule: fix only three-line titles): no change. The two-line titles keep the full name and the tile height holds them.
+- Next: set 1195 item 2 (lobby hero against the first tile row at 844 by 390).
+
+## Set 1195 items 2 to 4 results (2026-12-09)
+
+- Item 2 (lobby hero at 844 by 390): hero 75 to 171 px, filters 195 to 239 px, first tile from 318 px. No overlap. Pass.
+- Item 3 (arcade hub play buttons at 320 by 568): 4 play-type controls, none under 44 px. Pass.
+- Item 4 (game-screen titles at 390 by 844, all 318 routes; docs/lanes/reports/game-title-lines-390.txt): 231 routes have a one-line title, 60 have two, 1 has three (cyclecountboost). 12 routes have no game header (arcade, memory, progress and similar pages); 14 report zero (their title box has no computed line height; not measured). Decision: two-line titles are accepted (as the lobby's, set 1195 item 1). The one three-line title (cyclecountboost) is queued below for a one-rule check.
+- Set 1195 items 1 to 4 are done; item 5 is the notes.
+
+## Set 1196 queue (2026-12-09), with checks
+
+1. cyclecountboost at 390 by 844: its title is three lines. Measure the title's text and width; one rule (a shorter title size at ≤400 px for this route only, or a smaller letter-spacing) if a rule brings it to two lines. Check: the title is two lines or fewer at 390 by 844 and 320 by 568; the portrait audit clean for cyclecountboost.
+2. The 14 routes with zero lines (the title box has no line height): measure their title height in px at 390 by 844 and record it. Check: each route's title height recorded.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (cyclecountboost title).
+
+## Set 1196 item 1 result (2026-12-09): Cycle Count titles on one line
+
+Rule UI-O1168-1 (section class game cyclecount, shared by the plain and Boost screens): the header wraps and the title takes a full row. The title was three lines at 390 by 844 (181 px wide beside the back link; the status text took its own row). Now one line (29 px tall) at 390 by 844 and 320 by 568. Audit for cyclecount and cyclecountboost: see the commit's audit run.
+- Next: set 1196 item 2 (the 14 routes with zero title lines: record their title height).
+
+## Set 1196 item 2 result (2026-12-09): the zero-line routes
+
+The 14 routes with no measured title lines are the owner-accepted cabinets (envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath). Their game-head h1 box is 1 px tall at 390 by 844 (32 px font): the cabinet screens draw their own title, so the header h1 is not the visible title. Nothing wraps; no change.
+- Set 1196 closed. Next: set 1197 (to write from the Vision list in this lane's notes).
+
+## Set 1197 queue (2026-12-09), with checks
+
+1. Bet-control label sizes at 390 by 844: the computed font size of every bet chip value and bet-tool label (half, double, clear) on the 318 routes, counting those under 12 px. Check: a count recorded; a fix only for a route where a label is under 11 px.
+2. Keyboard focus on the primary action of each game at 390 by 844 (Tab to the main button, read its outline width and colour): count of routes with no visible outline. Check: a count recorded; a fix only if the outline is absent on the shared button class.
+3. The cabinet screens' visible titles at 390 by 844 (the 14 routes whose header h1 is 1 px): find the visible title element and its size. Check: a visible title present on each cabinet route, recorded.
+4. Lobby filter chips at 844 by 390 (one row, 13 px label): the label's contrast against its chip (the audit's contrast tool). Check: the audit's contrast clean for the lobby at 844 by 390.
+5. Ship notes with `node tools/lane/ship.cjs`; any CSS change ships with the route smoke test on the routes it touches plus two others.
+- Started: item 1 (bet-control label sizes).
+
+## Set 1197 item 1 result (2026-12-09): bet-control label sizes at 390 by 844
+
+All 318 routes (docs/lanes/reports/bet-label-sizes-390.txt): no visible bet chip, bet tool, bet amount, mode button or .btn under 12 px. Pass; no change.
+- Next: set 1197 item 2 (keyboard focus outline on each game's primary action).

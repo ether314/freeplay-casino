@@ -1,3 +1,11 @@
+## UI lane: Cycle Count's title is on one line on a phone
+
+On a phone, the Cycle Count and Cycle Count Boost titles took three lines, because the status text ("102% return") pushed the title into a narrow column. The title now takes its own row, so it stays on one line. The other games are unchanged.
+
+## UI lane: the lobby's header controls and brand are full tap size on a phone held sideways
+
+On a phone held sideways at 844 by 390 and similar heights, the header's Sound, menu, Your numbers and brand controls are 44 px tall (they were 34 to 40 px). The header height is unchanged. The portrait layout is unchanged.
+
 ## Games lane: Map Colors, a map-coloring game (NEW)
 
 - Six regions sit on a ring, and a line joins every pair that touches (each of the 15 pairs touches or not, on its own). The game then colors the map so no two touching regions share a color, trying 1 color, then 2, until one works, and the fewest colors it needs pays: 2 colors 1×, 3 colors 0.4×, 4 colors 2×, 5 colors 30×, and the two extreme maps, nothing touching (1 color) and everything touching (6 colors), share a 1,058.24× top pay. Return 96.0000%, exact over all 32,768 maps (`node tools/simulate-mapcolors.mjs`, which finds the colors a second way and checks every coloring). **Map Colors Boost** (player-favored) pays 1,699.28× for the extremes and 34× for 5 colors and returns 102.0000%. With reduced motion the colored map shows at once.
