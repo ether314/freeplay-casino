@@ -1,3 +1,7 @@
+## UI lane: Over or Under's Roll button is on screen on a phone held sideways
+
+On a phone held sideways (667 by 375), Over or Under's chips sit beside the bet line, the dice are a little smaller (56 px), and the mode buttons, odds, message and Roll button are closer together. Roll moves up from 515 to 375 px, so it is on screen. The boost matches. The portrait layout is unchanged.
+
 ## UI lane: Heads or Reds' Play button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), Heads or Reds' chips sit beside the bet line, the card is a little smaller (100 px slot), and the odds, message and Play button are closer together. Play moves up from 515 to 375 px, so it is on screen. The boost matches. The portrait layout is unchanged.
