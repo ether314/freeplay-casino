@@ -48229,3 +48229,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1564. Vision: sicbo has no sideways scroll at 320 × 568. Check: sicbo's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
   1565. Vision: pick three has no sideways scroll at 320 × 568. Check: pick three's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
 - Start: queue item 1563.
+
+## Set 1290 (1563, 1564 and 1565 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1563 (mines without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1564 (sicbo without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1565 (pick three without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1566. Vision: dice (the first dice game) has no sideways scroll at 320 × 568. Check: `#/dice` `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1567. Vision: slots has no sideways scroll at 320 × 568. Check: `#/slots` `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1568. Vision: blackjack has no sideways scroll at 320 × 568. Check: `#/blackjack` `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+- Start: queue item 1566.
