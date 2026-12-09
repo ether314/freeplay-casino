@@ -288,7 +288,7 @@ export function mount(root, ctx) {
   function showDeck() {
     const t = pending.tier;
     const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-backshine' }));
-    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id, 'data-set': pending.set.id }, h('div', { class: 'pr-flip' }, back));
+    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id, 'data-set': pending.set.id, 'data-last': String(pending.idx === SLOTS - 1) }, h('div', { class: 'pr-flip' }, back));
     cardEl.addEventListener('click', () => primary());
     cardEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); primary(); } });
     cardEl.addEventListener('pointermove', (e) => {
@@ -475,7 +475,7 @@ export function mount(root, ctx) {
     const tierBlocks = TIERS.map((t) => {
       const cols = [t.slots[0], t.slots[3], t.slots[4]];
       const rows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), ...cols.map((w) => h('td', { text: pct(w[i]) }))));
-      const chase = [3, 4, 5].map((i) => `${RARITIES[i].name} ${oneInText(chanceAtLeastOne(t, i))}`).join(' · ');
+      const chase = [3, 4, 5].map((i) => `${RARITIES[i].name} ${oneInText(chanceAtLeastOne(t, i))}`).join('\u00a0· ');
       return h('div', { class: 'pr-odds', id: `pr-odds-${t.id}` },
         h('h3', { text: `${t.name} · ${stakeText(t)}` }),
         h('p', { class: 'muted small pr-opened', text: `Opened this visit: ${visit.byTier[t.id] || 0}.` }),

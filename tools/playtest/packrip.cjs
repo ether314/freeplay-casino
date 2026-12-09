@@ -64,6 +64,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(afterPay === before - 500, `the Ember stake (₿5.00) left the wallet when the pack tore: ${before} to ${afterPay}`);
     await page.screenshot({ path: path.join(outDir, 'packrip-deck-390.png') });
     for (let i = 0; i < 5; i++) {
+      check(await page.locator('.pr-card').getAttribute('data-last') === String(i === 4) && (i < 4 || (await page.$eval('.pr-card', (el) => getComputedStyle(el).getPropertyValue('--bimg'))).includes('back-gold.webp')), `card ${i + 1} ${i === 4 ? 'wears the gold back' : 'keeps the tier back'}`);
       await page.getByRole('button', { name: 'Flip', exact: true }).click();
       await page.waitForFunction((n) => document.querySelectorAll('.pr-pip.on').length >= n, i + 1, { timeout: 12000 });
       if (i === 4) await page.screenshot({ path: path.join(outDir, 'packrip-done-390.png') });
@@ -347,6 +348,27 @@ server.listen(0, '127.0.0.1', async () => {
     check(sSmall.length === 0, 'the set arrows are at least 44 px');
     check(serrors.length === 0, 'the Starfall set loads with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
     await sc.close();
+
+    // ---- 7. glitter: epic and legend pictures get the speck texture, common and mythic do not ----
+    const gc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await gc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 81 }, (_, i) => [i, 1])))));
+    const gp = await gc.newPage();
+    const gerrors = [];
+    gp.on('console', (m) => { if (m.type() === 'error') gerrors.push(m.text()); });
+    await gp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await gp.waitForSelector('.pr-pack');
+    const glitter = {};
+    for (const rar of ['Common', 'Epic', 'Legend']) {
+      if (!(await gp.locator('.pr-binder').count())) { await gp.getByRole('button', { name: 'Binder' }).click(); await gp.waitForSelector('.pr-binder'); }
+      await gp.locator('.pr-filter', { hasText: rar }).first().click();
+      await gp.locator('.pr-bind:not([hidden])').first().click();
+      await gp.waitForSelector('[role="dialog"] .pr-face.big');
+      glitter[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => getComputedStyle(el, '::after').backgroundImage);
+      await gp.keyboard.press('Escape');
+    }
+    check(/foil-glitter\.webp/.test(glitter.Epic) && /foil-glitter\.webp/.test(glitter.Legend) && !/foil-glitter/.test(glitter.Common), 'epic and legend pictures carry the glitter, a common one does not');
+    check(gerrors.length === 0, 'the glitter tile loads' + (gerrors.length ? ': ' + gerrors[0] : ''));
+    await gc.close();
 
     // desktop width: a revealed pack keeps the page inside the window and the main button in view
     const wc = await browser.newContext({ viewport: { width: 1280, height: 800 } });
