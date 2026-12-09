@@ -13424,7 +13424,8 @@ Queue 781 (2026-12-09), results:
 5 standing: no srcset or css change in queue 781; audit not due.
 Queue 781 is done.
 
-Queue 782 (2026-12-09), next to start: item 1.
+Queue 782 item 1 RESULT (2026-12-09, DONE, shipped, cross-lane change for the games lane; logged in `docs/lanes/cross-lane.md`): `ROUTES=slots VIEWS=1280x720@1.25`, three runs. At the sideways 119 px box, `emerald-128` read 41.5 dB and `amethyst-128` 41.6 (both NEAR). Fix: exact 119 copies, `assets/symbols-3d/webp/emerald-119.webp` and `amethyst-119.webp` (lossless, Lanczos premultiplied, WebP method 6, from the PNG masters), added to the sharp srcset in `js/games/slots.js` for those two gems only. Readings at the 119 box: emerald 68.2 dB, amethyst 67.8 dB. Checked at 1280 by 800 and 1366 by 768 at 1.25x: the 128 and 129 px boxes unchanged (46.5 to 47.1 dB). Lowest across the three views is the stage cover at 41.4, unchanged. Audit at 390 and 540: clean.
+Queue 782 item 2 and onward: next.
 1. Vision: the reel symbols at 1280 by 720 at 1.25x, three runs (`ROUTES=slots VIEWS=1280x720@1.25 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; any reading under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1280 by 720 at 1.25x (`VIEWS=1280x720@1.25 tools/playtest/paytable-icons-probe.cjs`), scored at 60 device px with `pt60.py`. Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1280 by 720 at 2x (`WINDOWS=1280x720 DS=2 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
