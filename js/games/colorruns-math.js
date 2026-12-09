@@ -10,6 +10,11 @@ export const ROWS = COLORS ** LENGTH;
 export const PAYS = [0, 180.64, 10, 3, 0.8, 0.3, 0.1, 0];
 /** The Boost: one run pays 224.38 (the other pays are unchanged), for a 102.0000% return. */
 export const BOOST_PAYS = [0, 224.38, 10, 3, 0.8, 0.3, 0.1, 0];
+/** The Wild table: the same 96% return, but five, six and seven runs (1,488 rows in 2,187) pay nothing and the money moves to one to four runs.
+ * 3 x 259.84 + 36 x 15 + 180 x 3 + 480 x 0.5 = 2,099.52 = 0.96 x 2,187, exact (tools/simulate-colorruns.mjs). */
+export const WILD_PAYS = [0, 259.84, 15, 3, 0.5, 0, 0, 0];
+/** The Boost's Wild table: the same +43.74 on one run as the Calm Boost, so 303.58 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = [0, 303.58, 15, 3, 0.5, 0, 0, 0];
 
 /** The number of runs in a row (an array of color indexes). */
 export function runs(row) {
