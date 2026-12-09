@@ -13658,7 +13658,11 @@ Queue 833 (2026-12-09), results at 1x desktop, three runs each: the logo is logo
 Queue 834 (2026-12-09), results, three runs each: the logo at 1440x900@1.25 is logo-gem-rush-320 at 246 by 62 px, 46.7 dB; at 1920x1080@1.5 it is logo-gem-rush-512 at 370 by 92 px, 52.4 dB. Both above 42.
 Queue 835 (2026-12-09), results, three runs each: the light bar at 1920x1080@1 is lightbar-640 at 732 by 9 px, 42.1 dB (just above the line, kept); at 1920x1080@1.25 it is lightbar.webp at 915 by 11 px, 52.1 dB. Nothing under 41.
 Queue 836 (2026-12-09), results at desktop 1x, three runs each: the light bar at 1600x900@1 and 1440x900@1 is lightbar-640 at 586 by 7 px, 45.6 dB in both. Above 42.
-Queue 837 next, from the Vision list: the lobby symbols and dice at 1920 by 1080 at 1.25x (`WINDOWS=1920x1080 DS=1.25 MIN=42`, then `lobbytiles.cjs` at `VIEWS=1920x1080@1.25`, then `score_tiles.py`), read only. Same rule as before.
+Queue 837 (2026-12-09), results at 1920x1080@1.25, read only:
+1. RESULT: lobby symbols at 1920x1080 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
+2. RESULT: lobby dice at 1920x1080@1.25: lowest 43.59 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 838 next: the blocked-family check, read only, to refresh the list in Blocked: the portrait stage at 1.25 (40.0 to 40.8), the diamond at 129 px (40.9), and the stage cover (41.3 NEAR). Each read once at its own box, to confirm none has moved since its Blocked entry; no copy changes. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
