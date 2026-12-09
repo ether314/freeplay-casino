@@ -48554,3 +48554,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1625. Vision: dice's Roll is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, dice's exact "Roll" button top and bottom are inside 0 to 640 px.
   1626. Vision: baccarat's Deal is on screen at scroll 0 at 360 × 640 (record it either way). Check: baccarat's exact "Deal" button bottom is at most 640 px at scroll 0 at 360 × 640.
 - Start: queue item 1624.
+
+## Set 1313 (1624 and 1625 pass; 1626 restated from 1615; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1624 (blackjack's Deal on screen at scroll 0, 375 × 667): bottom 660 px, inside 667. Passes.
+- Item 1625 (dice's Roll reachable by scrolling at 360 × 640): after scrolling to the bottom, Roll sits at 331 to 383 px, inside 640. Passes.
+- Item 1626 (baccarat's Deal on screen at scroll 0, 360 × 640): restated, not a new finding. Deal's bottom is 839 px, the same baccarat table limit decided in set 1310 (item 1615). Reached by scrolling, as the bet zones are (set 1311). Not changed in CSS.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1627. Vision: blackjack's Deal is on screen at scroll 0 at 412 × 915 (a tall phone; the short-phone rules must not apply). Check: blackjack's exact "Deal" button bottom is at most 915 px at 412 × 915, and the felt is above 276 px.
+  1628. Vision: blackjack's dealt Hit and Stand are on screen at scroll 0 at 360 × 640. Check: after a bet and Deal at 360 × 640, the exact "Hit" and "Stand" buttons' bottoms are at most 640 px.
+  1629. Vision: dice's Roll is on screen at scroll 0 at 412 × 915. Check: dice's exact "Roll" button bottom is at most 915 px at scroll 0 at 412 × 915.
+- Start: queue item 1627.
