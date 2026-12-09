@@ -49846,3 +49846,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1498. Vision: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost` (the dot check on the accepted pair). Check: 0 findings, exit 0.
   1499. Vision: `audit.cjs --ids cyclecount,cyclecountboost --widths 390` (the full layout check on the accepted pair). Check: AUDIT clean, exit 0.
 - Start: queue item 1498.
+
+## Set 1408 (items 1496, 1498 and 1499 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1496: `return-text.cjs --paytable`, every route (background, 44 seconds): 332 routes, 63 Paytables opened, 60 returns checked, 0 mismatches, exit 0. Gap recorded: 3 Paytables have no note return to compare (vaultrush shows 99%, and its note does not state a return). Queued as item 1500 (a games-lane file, so a cross-lane change).
+- Item 1498: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost`: 4 screens, 0 findings, exit 0.
+- Item 1499: `audit.cjs --ids cyclecount,cyclecountboost --widths 390`: AUDIT clean, exit 0.
+- No game or shared file changed in this set.
+- Queue (open):
+  1500. Vision: vaultrush's note states its return (99%), so `return-text.cjs --paytable` can compare it. A games-lane copy change, logged in cross-lane.md. Check: "no figure to compare" drops by one, and mismatches stay at 0.
+  1501. Vision: `return-text.cjs` (the screen headers, every route) after set 1407. Check: exit 0.
+  1502. Vision: `fold-check.cjs --width 320 --height 568` if the tool takes those options (else add them first): the small-phone folds, recorded against the known limits. Check: each fold named here, or none.
+- Start: queue item 1501 (quick), then 1500.
