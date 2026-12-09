@@ -48525,3 +48525,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1619. Vision: baccarat's Deal is on screen at scroll 0 at 390 × 844. Check: baccarat's exact "Deal" button bottom is at most 844 px at scroll 0 at 390 × 844.
   1620. Vision: blackjack's felt keeps its normal height at 360 × 800 (not a short phone, so the 222 px rule must not apply). Check: `.game.blackjack .felt` height is above 222 px at 360 × 800.
 - Start: queue item 1618.
+
+## Set 1311 (1618, 1619 and 1620 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1618 (baccarat's bet zones reachable by scrolling at 320 × 568): after scrolling to the bottom, `.bac-zones` sits at 110 to 187 px, inside 568. Passes. This is the reachability the set 1310 decision relies on.
+- Item 1619 (baccarat's Deal on screen at scroll 0, 390 × 844): bottom 839 px, inside 844. Passes, with 5 px to spare.
+- Item 1620 (blackjack's felt keeps its normal height at 360 × 800): 287 px, above the 222 px short-phone value, so the rule does not apply there. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1621. Vision: baccarat's Deal is reachable by scrolling at 320 × 568. Check: after `window.scrollTo(0, 1e6)` at 320 × 568, baccarat's exact "Deal" button top and bottom are inside 0 to 568 px.
+  1622. Vision: dice's odds slider stays on screen at scroll 0 at 390 × 844 (the 1601 check at 390 was measured once; repeat after the sets 1299 to 1310 changes). Check: the visible `input[type=range]` on #/dice has its top and bottom inside 0 to 844 px at 390 × 844.
+  1623. Vision: blackjack's Deal is on screen at scroll 0 at 360 × 640 (a short phone at a larger width). Check: blackjack's exact "Deal" button bottom is at most 640 px at scroll 0 at 360 × 640.
+- Start: queue item 1621.
