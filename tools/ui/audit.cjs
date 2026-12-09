@@ -18,6 +18,7 @@
 //   node tools/ui/audit.cjs centre --report FILE  each game's stage at 1280 px within 24 px of the centre of the controls under it (about a minute)
 //   node tools/ui/audit.cjs gap --report FILE     the line under each stage at least 8 px from it at 1280 px (about a minute)
 //   node tools/ui/audit.cjs pills --report FILE   the rows of pills under a stage at 390 px, with no row left holding one pill alone (about a minute)
+//   node tools/ui/audit.cjs header --report FILE   each game title beside its "← Lobby" link at 390 px (UI-1361-1; --widths 320,390 for both phone widths)
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
 //
@@ -979,6 +980,48 @@ async function pills(browser, base) {
   return { findings, screens };
 }
 
+// ---- `header`: the game title sits beside its "← Lobby" link at a phone width (UI-1361-1). A title wider than the row used to drop
+// onto its own line below the link. Beside means the title's top is within 20 px of the link's top (they share a row). HEADER_ACCEPTED
+// names a route with the reason. Only the phone widths are checked: the rule that keeps the title beside the link is phone-only.
+const HEADER_ACCEPTED = {};
+const headerOf = () => {
+  const head = document.querySelector('.game-head');
+  const back = head && head.querySelector('a.back');
+  const h = head && head.querySelector('h1:not(.sr)');
+  if (!back || !h) return null;
+  const b = back.getBoundingClientRect();
+  const t = h.getBoundingClientRect();
+  // beside = the two share a row: their vertical extents overlap (a two-line title centred on the link can start a little above it)
+  return { gap: Math.round(t.top - b.top), beside: t.top < b.bottom && t.bottom > b.top };
+};
+async function header(browser, base) {
+  // --widths 320,390 (default 390): the two phone widths, where the title is widest against the link
+  const widths = opt.widths ? list(opt.widths).map(Number) : [390];
+  const findings = [];
+  let screens = 0;
+  for (const w of widths) {
+    const h = Math.round(w * 2.16);
+    const probe = await browser.newPage({ viewport: { width: w, height: h } });
+    let ids = await gameIds(probe, base);
+    await probe.close();
+    if (opt.ids) ids = takeIds(opt.ids, ids);
+    await workers(ids, WORKERS, async () => {
+      const page = await browser.newPage({ viewport: { width: w, height: h } });
+      return { page };
+    }, async (id, ctx) => {
+      const { page } = ctx;
+      await page.goto(base + '#/' + id, { waitUntil: 'load' });
+      await page.waitForTimeout(400);
+      const r = await page.evaluate(headerOf);
+      if (!r) return; // a game without a game header is not measured here
+      screens++;
+      if (r.beside || HEADER_ACCEPTED[id]) return;
+      findings.push(`header   ${(id + '@' + w).padEnd(24)} the title sits ${r.gap}px below the Lobby link's top, not beside it (a title wider than the row drops under the link)`);
+    });
+  }
+  return { findings, screens };
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
@@ -1023,6 +1066,14 @@ server.listen(0, '127.0.0.1', async () => {
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
+    } else if (mode === 'header') {
+      const { findings, screens } = await header(browser, base);
+      const lines = [...findings].sort();
+      const at = opt.widths ? list(opt.widths).join(', ') : '390';
+      lines.push(findings.length ? `HEADER: ${findings.length} game title(s) sit below their Lobby link on ${screens} screens at ${at} px` : `HEADER: clean (${screens} game screens at ${at} px; each title beside its Lobby link)`);
+      lines.forEach((l) => console.log(l));
+      code = findings.length ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'gap') {
       const { findings, screens, none } = await gap(browser, base);
       const lines = [...findings].sort();
@@ -1056,7 +1107,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = (findings.length || !controlOk) ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, gap, pills, source or all)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, gap, pills, header, source or all)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);

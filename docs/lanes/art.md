@@ -13557,7 +13557,7 @@ Queue 805 (2026-12-09), results:
 3. Standing audit: not run; no srcset or css change shipped in this queue.
 Queue 806 (2026-12-09), results:
 1. FIXED: the logo at 599x900@2 read the 368 copy UNDER at 40.7 dB (three runs, drawn at 362 by 91 px). The exact 362 rule began at 600 px, so 599 missed it. Fix: the rule (`css/scene.css`, after the 368 rule) now starts at 599 px, not 600. Readings after: 42.4 dB at 599x900@2 (three runs, drawn at 360 by 91 px).
-2. Unchanged: 600x900@2 at 42.0 (362 copy), 601x900@2 at 48.0 (452 copy), 600x900@1.5 at 48.2 (362 copy, outside the 2x-only range? no: the rule is 1.5 to 2.49, so this view is served by it and reads 48.2).
+2. Unchanged: 600x900@2 at 42.0 (362 copy), 601x900@2 at 48.0 (452 copy), 600x900@1.5 at 48.2 (the 362 copy, since the rule covers 1.5 to 2.49 density).
 3. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
 4. Usage figures: not visible to this session (the notes' rule: stop only at 98% once visible).
 Queue 807 next: the logo at 598 by 900 at 2x (the width just below the new rule, three runs), then the logo at 600 by 900 at 3x (the 3x copy set, three runs). Same rule as before.
