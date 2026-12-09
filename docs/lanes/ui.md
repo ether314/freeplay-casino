@@ -50596,3 +50596,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1682. Vision: `text-widows.cjs --widths 533`. Check: 0 one-word last lines, exit 0.
   1683. Vision: `title-sizes.cjs` at widths 533 (if the tool has the option; otherwise its default run, recorded). Check: at most two title sizes per width.
 - Start: queue item 1681.
+
+## Set 1470 (items 1681 to 1683 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1681: `fold-check.cjs --width 340 --height 600 --ids packrip,dice,keno`: 3 routes, 2 buttons measured, 2 folds: dice Roll bottom 785 px, keno Play bottom 1575 px, exit 1. Recorded as the small-height limit (the same family as sets 1450, 1451 and 1456). Packrip is above the fold.
+- Item 1682: `text-widows.cjs --widths 533`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1683: `title-sizes.cjs`: the tool has no width option, so its default run was used: 320, 390 and 1280 px. Each width has 2 sizes (22px and 22.4px at 320; 26px and 22.4px at 390; 26px and 30.4px at 1280), exit 0. The counts of routes without a visible title moved by one or two between runs (18, 20, 19 here; 19, 18, 20 in set 1446). Recorded as a measurement that varies at the margin; the title-size rule still holds (at most two per width).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1684. Vision: `audit.cjs --ids packrip,dice,keno --widths 390`. Check: AUDIT clean, exit 0.
+  1685. Vision: `odds-split.cjs --widths 533`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1686. Vision: `return-text.cjs --lobby`. Check: exit 0; mismatches 0.
+- Start: queue item 1684.
