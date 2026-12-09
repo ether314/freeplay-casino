@@ -2,6 +2,297 @@
 
 - Three meshed gears, each with 4, 6, 8, 9, 10 or 12 teeth, are drawn at random. A mark sits at the top of every gear, and the first gear turns, turn by turn, until all three marks are home together. The more turns that takes, the more it pays: 1 to 2 turns pay 0.1×, 3 to 4 pay 0.3×, 5 to 6 pay 0.6×, 8 to 10 pay 1×, 12 to 15 pay 1.6×, 18 to 20 pay 2.5×, and 36 or more pay 7.77×. Return 96.0000%, exact over all 216 outcomes (`node tools/simulate-geartrain.mjs`, which also turns the gears tooth by tooth to check the rule). **Gear Train Boost** (player-favored) pays 9.39× for 36 or more turns and returns 102.0000%. With reduced motion the gears show the result at once.
 
+## UI lane: Rock Paper Scissors' Play is closer to the edge on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' pictures are 48 px and the spacing around them is tighter. Play moves up from 443 to 387 px at 667 by 375, and the boost from 460 to 404 px. Both pictures stay whole, and the portrait layout is unchanged. Play is still below the bottom edge.
+
+## UI lane: Chuck-a-Luck's Roll is on screen on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's Roll sat 67 px below the bottom edge. The dice are 48 px, and the spacing around the dice screen and the number row is tighter, so Roll is on screen at 667 by 375 (it was 471 px; the boost matched). The dice, numbers and odds stay whole, and the portrait layout is unchanged.
+
+## UI lane: Three Card's Deal is on screen on a phone held sideways
+
+On a phone held sideways, Three Card's bet line wrapped to two rows, and Deal sat 79 px below the bottom edge. The bet line is one row again, the felt and hands are a little tighter, and the cards are 64 by 84 px. Deal is on screen at 667 by 375 (it was 454 px; the boost was 471). The cards stay legible, and the portrait layout is unchanged.
+
+## UI lane: Three Card's Dealer and You labels sit beside the cards on a phone held sideways
+
+On a phone held sideways, Three Card's Dealer and You labels sit beside each hand's three cards, not above them. Deal moves up from 481 to 454 px at 667 by 375 (the boost from 498 to 471). The cards keep their size, and the portrait layout is unchanged.
+
+## UI lane: Dragon Tiger's card labels sit beside the cards on a phone held sideways
+
+On a phone held sideways, Dragon Tiger's DRAGON and TIGER labels sat above their cards. Each label now sits beside its card, so Deal moves up from 448 to 416 px at 667 by 375. The cards and the VS keep their sizes, and the portrait layout is unchanged.
+
+## UI lane: Chuck-a-Luck's Pick label sits beside its numbers on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's Pick label had a line of its own above the six numbers. The label now sits beside them, so Roll moves up from 471 to 443 px at 667 by 375. The numbers keep their size, and the portrait layout is unchanged.
+
+## UI lane: Three Card's chips sit beside the bet line on a phone held sideways
+
+On a phone held sideways, Three Card's chip row sat above its bet line, and the cards were 84 by 120 px. The chips now sit beside the bet line, and the cards are 64 by 92 px. Deal moves up from 503 to 481 px at 667 by 375 (the boost from 520 to 498). The cards stay readable, and the portrait layout is unchanged.
+
+## UI lane: no sideways scroll on a 568 by 320 phone held sideways
+
+On a 568 by 320 screen held sideways, 18 game screens (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel, Dragon Tiger, Rock Paper Scissors, Triple Pick, Cherry Scatter, Pick a Box, Vault Key and boosts) ran 47 to 71 px past the right edge, and Three Card 47 px. The bet line now wraps on those screens, and Three Card's hand uses smaller cards, so no screen scrolls sideways. Crash keeps its layout. At 667 by 375 nothing moves, and the portrait layout is unchanged.
+
+## UI lane: Mines' cells are 40 px on the smallest phones
+
+On a 320 by 568 phone, Mines' board cells were 38 px, below the 40 px we aim for. They are 40 px now (a 232 px board with a 3 px stack gap). The result line still ends inside the screen, at 568 px. The change applies only to short phones up to 360 px wide (and 600 px tall). A 390 by 844 phone keeps its 45 px cells.
+
+## UI lane: the face-family dice are a little smaller on a phone held sideways
+
+On a phone held sideways, the face-family games' dice (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) were 64 px. They are 56 px, so Roll moves up from 460 to 452 px at 667 by 375. The die stays whole, and the portrait layout is unchanged.
+
+## UI lane: Vault Key's cards and doors share one row on a phone held sideways
+
+On a phone held sideways (667 by 375 and wider), Vault Key's four cards and three doors sit on one row, not two. Deal moves up from 407 to about 315 px, so it is on screen. On a narrower 568 by 320 screen the bet line wraps, which stops a 71 px sideways scroll. Deal is lower there (535 px), as it is on that screen for every route. Portrait is unchanged.
+
+## UI lane: Pick a Box no longer scrolls sideways on a 568 by 320 landscape screen
+
+On a 568 by 320 screen held sideways, Pick a Box's bet line ran 71 px past the right edge. Below 600 px wide the bet line now wraps and centres, so the page no longer scrolls sideways. The Deal button sits lower on that small screen (469 px, from 365). At 667 by 375 the layout is unchanged, and the portrait layout is too.
+
+## UI lane: Rock Paper Scissors' pictures are a little smaller on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' two pictures were 64 px. They are 56 px, so Play moves up from 451 to 443 px at 667 by 375, and the boost version from 468 to 460 px. Both pictures stay whole, and the portrait layout is unchanged.
+
+## UI lane: Two Dice's dice are a little smaller on a phone held sideways
+
+On a phone held sideways, Two Dice's two dice were 64 px. They are 56 px, so Roll moves up from 441 to 433 px at 667 by 375. The dice faces stay whole, and the portrait layout is unchanged.
+
+## UI lane: Pick a Box's Deal button is on screen on a phone held sideways
+
+On a phone held sideways, Pick a Box's Deal button sat below the bottom edge. Its chips and four odds now sit on one row each, and the message is tighter, so Deal is on screen at 667 by 375 (it was 436 px). The boxes, odds and chips keep their sizes, and the portrait layout is unchanged.
+
+## UI lane: Vault Key's rows are shorter again on a phone held sideways
+
+On a phone held sideways, Vault Key's card and door rows are shorter again: cards 64 px and doors 76 px, from 72 and 84. Deal moves up from 423 to 407 px at 667 by 375. The symbols stay whole, and the portrait layout is unchanged.
+
+## UI lane: Dragon Tiger's table is shorter on a phone held sideways
+
+On a phone held sideways, Dragon Tiger's green table had 22 px of padding and a 14 px gap, and its cards were 126 px tall. The padding and gap are 6 px and the cards 104 px, so Deal moves up from 506 to 448 px at 667 by 375. The table keeps its labels and message, and the portrait layout is unchanged.
+
+## UI lane: Vault Key's cards and doors are shorter on a phone held sideways
+
+On a phone held sideways, Vault Key's cards were 92 px tall and its doors 104 px, with generous space around both rows. The cards are 72 px and the doors 84 px, with tighter spacing, so Deal moves up from 495 to 423 px at 667 by 375. The card and door symbols stay whole, and the portrait layout is unchanged.
+
+## UI lane: Cherry Scatter's Spin button is on screen on a phone held sideways
+
+On a phone held sideways, Cherry Scatter's Spin button sat just below the bottom edge. Its reels, odds and message are a few pixels tighter, so Spin is on screen at 667 by 375. The reels keep their hearts whole, and the portrait layout is unchanged.
+
+## UI lane: Cherry Scatter's reels are shorter on a phone held sideways
+
+On a phone held sideways, Cherry Scatter's six cells were 84 px tall inside a frame with 18 px of space above and below. The cells are 64 px and the space is 8 px, so Spin moves up from 467 to 411 px at 667 by 375 (and the boost to the same). The hearts stay whole, and the portrait layout is unchanged.
+
+## UI lane: Cherry Scatter, Vault Key and Dragon Tiger are shorter on a phone held sideways
+
+On a phone held sideways, these three screens stacked their chips in a block, and Cherry Scatter and Vault Key put their odds in two rows. The chips and odds now sit on one row each, and the messages are tighter, so Spin moves up from 526 to 467 px, Deal on Vault Key from 554 to 495 px, and Deal on Dragon Tiger from 523 to 506 px at 667 by 375. Each pill and message keeps its text, and the portrait layout is unchanged.
+
+## UI lane: Rock Paper Scissors' picture and odds are shorter on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' two pictures were 110 px tall and its odds took two rows, and its chips stacked. The pictures are 64 px, the odds sit on one row and the chips on one, so Play moves up from 556 to 451 px at 667 by 375 (the boost from 573 to 468 px). The pictures keep their full face, and the portrait layout is unchanged.
+
+## UI lane: Triple Pick's Roll button is on screen on a phone held sideways
+
+On a phone held sideways, Triple Pick's Roll button sat below the bottom edge. Its chips are one row, its dice are a little smaller, and the message and odds lines are tighter, so Roll is on screen at 667 by 375. The six faces, the odds and the text keep their sizes, and the portrait layout is unchanged.
+
+## UI lane: Dice Duel's Roll button is on screen on a phone held sideways
+
+On a phone held sideways, Dice Duel's Roll button sat 65 px below the bottom edge. Its three odds pills now sit in one row, its chips in one row, and the message and table padding are tighter, so Roll is on screen at 667 by 375. Each pill and the message keep their full text, and the portrait layout is unchanged.
+
+## UI lane: Baccarat's hands are shorter on a phone held sideways
+
+On a phone held sideways, Baccarat's hand boxes had 12 px of padding above and below and a card row 4 px taller than its 84 px cards. The padding is 8 px and the card row is 84 px, so Deal moves up from 452 to 438 px at 667 by 375. The cards keep their size, and the portrait layout is unchanged.
+
+## UI lane: Suit Hunt's four suits sit in one row on a phone held sideways
+
+On a phone held sideways, Suit Hunt's four suit buttons sat in two rows. They now sit in one row, so Draw moves up from 534 to 480 px at 667 by 375. The labels fit their buttons, and the portrait layout is unchanged.
+
+## UI lane: Chuck-a-Luck's dice are a little smaller on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's three dice were 64 px. They are 56 px now, so Roll moves up from 479 to 471 px at 667 by 375. The dice faces are intact, and the portrait layout is unchanged.
+
+## UI lane: Two Dice's message line is tighter on a phone held sideways
+
+On a phone held sideways, Two Dice's message line had padding above and below it. It now sits on its 24 px line with a 2 px margin, so Roll moves up from 451 to 441 px at 667 by 375. The text is not clipped, and the portrait layout is unchanged.
+
+## UI lane: Baccarat's felt is tighter on a phone held sideways
+
+On a phone held sideways, the felt spaced its cards and message 16 px apart. The spacing is now 6 px, so Deal moves up from 462 to 452 px at 667 by 375. The cards keep their size, and the portrait layout is unchanged.
+
+## UI lane: Baccarat's chips sit in one row on a phone held sideways
+
+On a phone held sideways, Baccarat's four chips stacked in a block, 102 px tall. They now sit in one row, so Deal moves up from 483 to 462 px at 667 by 375. The chips keep their tap size, and the portrait layout is unchanged.
+
+## UI lane: Chuck-a-Luck's odds fit one row on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's three odds pills took two rows, the third spanning the full width. They now sit in one row, so Roll moves up from 516 to 479 px at 667 by 375. Each pill keeps its full text on one line, and the portrait layout is unchanged.
+
+## UI lane: Chuck-a-Luck's chips sit in one row on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's four chips stacked in a block, 102 px tall. They now sit in one row, so Roll moves up from 537 to 516 px at 667 by 375. The chips keep their tap size, and the portrait layout is unchanged.
+
+## UI lane: Two Dice's dice and spacing are tighter on a phone held sideways
+
+On a phone held sideways, Two Dice's dice were 84 px and the dice screen had spare space around them. The dice are now 64 px and the screen is closer to them, so Roll moves up from 489 to 451 px at 667 by 375. The numbers, chips and pays line keep their sizes, and the portrait layout is unchanged.
+
+## UI lane: Two Dice's pays line sits on one line on a phone held sideways
+
+On a phone held sideways, Two Dice's pays line took 82 px, with its label above the amount. The label and amount now sit on one line, 44 px tall, so Roll moves up from 527 to 489 px at 667 by 375. Nothing is clipped, and the portrait layout is unchanged.
+
+## UI lane: Two Dice's numbers and chips fit higher on a phone held sideways
+
+On a phone held sideways, Two Dice's eleven numbers took two rows, and the four chips stacked in a block. The numbers now sit in one row and the chips in one row, so Roll moves up from 596 to 527 px at 667 by 375. The buttons keep their 44 px tap size, and the portrait layout is unchanged.
+
+## UI lane: Suit Hunt's card slot is shorter on a phone held sideways
+
+On a phone held sideways, Suit Hunt's card slot was 160 px tall, which pushed the Draw button down. The slot is now 120 px and the card is drawn at 70%, so Draw moves up from 574 to 534 px at 667 by 375. The card's text stays readable, and the portrait layout is unchanged.
+
+## UI lane: Six Symbols' six picks sit in one row on a phone held sideways
+
+On a phone held sideways, Six Symbols' six picks took two rows of tall buttons. They now sit in one row of six, 64 px tall, so the Roll button moves up from 713 to 577 px at 667 by 375. Each pick is still a full-size tap target, and the portrait layout is unchanged.
+
+## UI lane: mines' result line is on screen at 320 by 568
+
+On the smallest phones, mines' result line sat below the fold. The board is a little shorter there (a 224 px grid and tighter gaps), so the result line ends inside the screen and the bet dock still clears it. The cells keep their numbers and gems.
+
+## UI lane: Pick Three's result line clears the bet dock on a short phone
+
+On a phone 320 px wide and 568 px tall, Pick Three's result line sat over the top of the pinned bet dock. The board is a little shorter on phones this small (the dice are 52 px and the gap above the result line is smaller), so the line sits above the dock. The dice keep their faces.
+
+## UI lane: sicbo's result line clears the bet dock on a short phone
+
+On a phone 320 px wide and 568 px tall, Sicbo's result line ("Pick a bet, set your stake, then roll.") sat over the first row of chips at the top of the page. The board is now a little shorter on phones this small (the dice are 60 px, not 84 px), so the line sits above the bet dock. The dice keep their faces and every bet button is where it was.
+
+## UI lane: keno's pinned bet row takes taps over the result line on a phone
+
+On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sat over the ½ and 2× buttons of the bet row once the page was scrolled down, so a tap could land on the hint instead of the button. The bet row now paints above the result line on keno at phone widths. The result line still shows at the top of the page.
+
+## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
+
+On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: Lucky Numbers' grid is shorter on a phone held sideways
+
+On a phone held sideways, Lucky Numbers shows its 49 numbers in ten columns instead of seven, so five rows fit and Draw sits about 100 px higher. In portrait nothing changes.
+
+## UI lane: the face, pick and Chuck-a-Luck dice are smaller on a phone held sideways
+
+On a phone held sideways, the dice in Four, Five and Three Faces, Face Pick, Double Pick and Chuck-a-Luck (and their boosts) show at 64 px, so their main button sits about 20 px higher. In portrait nothing changes.
+
+## UI lane: Triple Pick's dice screen is shorter on a phone held sideways
+
+On a phone held sideways, Triple Pick and its boost trim the padding around the dice screen and show the dice at 64 px, so Roll sits about 60 px higher. In portrait nothing changes.
+
+## UI lane: Dice Duel's two players sit side by side on a phone held sideways
+
+On a phone held sideways, Dice Duel and its boost show each player's label and two dice in one row, YOU and HOUSE side by side, so Roll sits about 95 px higher. In portrait nothing changes.
+
+## UI lane: Four Dice's Roll button sits above the fold on a phone held sideways
+
+On a phone held sideways, Four Dice and its boost put the chips beside the bet line and use smaller dice, so Roll sits above the fold. In portrait nothing changes.
+
+## UI lane: First Tail's Flip button sits above the fold on a phone held sideways
+
+On a phone held sideways, First Tail and its boost put the chips beside the bet line, use smaller coins and tighter rows, so Flip sits above the fold. In portrait nothing changes.
+
+## UI lane: Nudge Reels fits its Spin button above the fold on a phone held sideways
+
+On a phone held sideways, Nudge Reels and its boost put the chips beside the bet line and tighten the pay rows, so Spin sits above the fold. In portrait nothing changes.
+
+## UI lane: Pick a Box's boxes and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Pick a Box and its boost use smaller boxes and put the chip row beside the bet line, so Deal sits about 50 px higher. In portrait nothing changes.
+
+## UI lane: Baccarat's hands sit beside their totals on a phone held sideways
+
+On a phone held sideways, Baccarat and its boost show each hand's total beside its cards, so the table is shorter and Deal sits about 45 px higher. In portrait nothing changes.
+
+## UI lane: Baccarat's table and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Baccarat and its boost put the chip row beside the bet line, use shorter zone buttons and a tighter felt, so Deal sits about 75 px higher. In portrait nothing changes.
+
+## UI lane: Chuck-a-Luck's stake panel and dice sit higher on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck and its boost put the chip row beside the bet line, use smaller dice and number squares, so the Roll button sits about 37 px higher. In portrait nothing changes.
+
+## UI lane: Two Dice's number squares fit one row on a phone held sideways
+
+On a phone held sideways, Two Dice and its boost put the Pick label on its own line and the eleven number squares in one row, so the Roll button sits about 40 px higher. In portrait nothing changes.
+
+## UI lane: five more games put the chip row beside the bet line on a phone held sideways
+
+Suit Hunt, Rock Paper Scissors, Cherry Scatter, Vault Key and Dragon Tiger (and their boosts) now show the chips and bet line side by side in landscape, so the main button sits about 30 px higher. In portrait nothing changes.
+
+## UI lane: Dice Duel's stake panel and stats sit higher on a phone held sideways
+
+On a phone held sideways, Dice Duel and its boost put the chip row beside the bet line, use smaller dice and show each stat on one line, so Roll sits about 70 px higher. In portrait nothing changes.
+
+## UI lane: Coin Flip's coin and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Coin Flip shows a smaller coin, puts the chip row beside the bet line, and tightens the space in its dice panel, so Flip sits about 95 px higher. In portrait nothing changes.
+
+## UI lane: the face and pick games sit a little higher on a phone held sideways
+
+Four, Five, Three and Two Faces, Face Pick, Double Pick and their boosts put the chip row beside the bet line in landscape, with slightly smaller pick and dice squares. Their main button moves up by about 35 to 60 px. In portrait nothing changes.
+
+## UI lane: Triple Pick sits a little higher on a phone held sideways
+
+On a phone held sideways, Triple Pick and Triple Pick Boost show the chip row beside the bet line and use slightly smaller dice and face buttons, so the Roll button is about 50 px higher. In portrait nothing changes.
+
+## UI lane: twelve chip-and-bet games put chips and bet line side by side on a phone held sideways
+
+Five Card, Star Double, Coin Pattern, Flush Three, Odd Three, Rising, Just One Big, Same Half, Bell Bonus, Lucky 5, Triple and Wild Triple now show the chip row on the left and the bet line on the right when a phone is held sideways, so their main button sits above the fold. In portrait nothing changes.
+
+## UI lane: Longest Run puts its chips and bet line side by side on a phone held sideways
+
+On Longest Run and Longest Run Boost, a phone held sideways shows the chip row on the left and the bet line on the right, so the Flip button sits above the fold. In portrait nothing changes.
+
+## UI lane: the stake panel is a little tighter on a phone held sideways
+
+On a phone turned sideways, the stake panel sits 4 px closer to the table and its rows are 6 px apart, so two more games (Longest Run and Repeat Roll family members) bring their main button above the fold. In portrait nothing changes.
+
+## UI lane: Pick Box's six boxes sit in one row on a phone held sideways
+
+On a phone turned sideways, Pick Box's six boxes are one row of six, not two rows of three, so Deal is 488 px down instead of 629 px (Pick Box and Pick Box Boost). In portrait nothing changes.
+
+## UI lane: Dragon Tiger's cards are the phone size on a phone held sideways
+
+On a phone turned sideways, Dragon Tiger's cards are 88 by 126 px, the size they already are on a narrow phone in portrait, instead of 116 by 166 px. Deal is 558 px down instead of 598 px (Dragon Tiger and Dragon Tiger Boost). In portrait nothing changes.
+
+## UI lane: Three Card's dealer and player hands sit side by side on a phone held sideways
+
+On a phone turned sideways, Three Card stacked the Dealer's and your hand one above the other, so Deal was about 660 px down. The two hands now sit side by side, with their cards a little closer, and Deal is 509 px down (Three Card Boost: 526 px). In portrait nothing changes.
+
+## UI lane: Baccarat's cards are the phone size on a phone held sideways
+
+On a phone turned sideways, Baccarat's cards are 60 by 84 px, the size they already are on a narrow phone in portrait, instead of 92 by 132 px. The Deal button is 608 px down instead of 686 px (Baccarat and Baccarat Boost). In portrait nothing changes.
+
+## UI lane: the face and pick games' dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, the single or paired dice in Three Faces, Four Faces, Five Faces, Facepick, Double Pick and Triple Pick are 84 px instead of 110 px. Roll sits 529 px down (or 533 px for Double and Triple Pick) instead of 555 px (or 559 px), boost versions included. In portrait nothing changes.
+
+## UI lane: Over or Under's dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, Over or Under's two dice are 84 px instead of 110 px, so the Roll button is 517 px down instead of 543 px (Over or Under Boost: 534 px instead of 560 px). In portrait nothing changes.
+
+## UI lane: Chuck-a-Luck's dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, Chuck-a-Luck's three dice are 84 px instead of 110 px, so the Roll button is 596 px down instead of 622 px (Chuck-a-Luck and Chuck-a-Luck Boost). In portrait nothing changes.
+
+## UI lane: Two Dice fits a little more on a phone held sideways
+
+On a phone turned sideways, Two Dice's dice are a little smaller and its eleven totals sit in two rows of six and five, so the Roll button is 639 px down instead of 681 px. Totals keep their 44 px tap size. In portrait nothing changes.
+
+## Art lane: the gem logo at 2x from 501 to 600 px is sharper
+
+The logo at double density on phones and small windows now draws a 368 copy, with the 320 copy kept for the one width where its box is exact. The logo reads 41 to 46 dB there, up from 37 to 39.
+
+## UI lane: Six Symbols shows its six picks in three columns on a phone held sideways
+
+On a phone turned sideways (about 375 to 430 px tall), Six Symbols stacked its six picks in two columns, so the Roll button sat about 618 px below the screen and you had to scroll past the whole board to reach it. The picks are now three columns of 96 px, and the Roll button is 715 px down instead of 993 px. In portrait nothing changes.
+
+## UI lane: the bet dock stays on screen on a phone for every chip game
+
+On a phone in portrait, only roulette's bet dock stuck to the foot of the screen. Crash, keno, mines, sicbo and pickthree scrolled their Bet, Deal, Play or Spin button away with the board. All six docks now stick like roulette's, so the main action stays in reach while the board scrolls.
+
 ## Games lane: Switch Grid, a light-puzzle game (NEW)
 
 - A 4×4 grid of lights is scrambled by a random set of presses (pressing a light toggles it and its four neighbors), and the game plays the shortest way to clear it, press by press, while the lights go out. The fewest presses, 0 to 7, decides the pay: 4 or 5 presses pay little, 1 press 40×, 7 presses 20×, an already dark grid 176.06×. Return 96.0000%, exact over all 65,536 press sets (`node tools/simulate-switchgrid.mjs`). **Switch Grid Boost** (player-favored) pays 421.82× for an already dark grid and returns 102.0000%. Leaving mid-solution still pays the round. With reduced motion the grid shows already cleared.

@@ -1,0 +1,41 @@
+   NOT MEASURED (queue 709 item 1, not a .webp name): bulb-ring-boost-wide.svg at 676.7970254298148x446.349723596142 px (slotsboost 560x700 at 1.3x, sel ?)
+== slotsboost at 560x700 at 1.3x: 32 machine pictures drawn, 31 copies
+   NOT MEASURED (queue 709 item 1, not a .webp name): bulb-ring-boost.svg at 452.7707981418919x310.6247115796233 px (slotsboost 390x844 at 1.25x, sel ?)
+== slotsboost at 390x844 at 1.25x: 32 machine pictures drawn, 31 copies
+   stage-gem-portrait-512.webp at 712x1096 px (slotsboost 560x700@1.3, cover, ref stage-gem-portrait.png): 39.6 dB
+   stage-gem-portrait-512.webp at 710x1093 px (slotsboost 560x700@1.3, cover, ref stage-gem-portrait.png): 39.6 dB
+   logo-gem-rush-boost-220.webp at 220x55 px (slotsboost 560x700@1.3, contain, ref logo-gem-rush-boost.png): 61.5 dB
+   reel-glass.webp at 575x345 px (slotsboost 560x700@1.3, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet.webp at 576x576 px (slotsboost 560x700@1.3, cover, tiled, ref reel-velvet.png): 42.8 dB
+   lightbar-448.webp at 575x12 px (slotsboost 560x700@1.3, 100% 100%, ref lightbar.png): 37.4 dB  UNDER THE BAR
+   glow-ring-192.webp at 292x86 px (slotsboost 560x700@1.3, 100% 100%, ref glow-ring.png): 52.5 dB
+   coin-stack-3-48.webp at 39x39 px (slotsboost 560x700@1.3, contain, ref coin-stack-3.webp): 49.3 dB
+   spin-gem-boost-384.webp at 596x86 px (slotsboost 560x700@1.3, 100% 100%, ref spin-gem-boost.png): 40.7 dB
+   spin-sheen-boost-128.webp at 250x137 px (slotsboost 560x700@1.3, 100% 100%, blur 2.6 px, ref spin-sheen-boost.webp): 46.8 dB
+   crown-143.webp at 115x115 px (slotsboost 560x700@1.3, img, ref crown.png): 45.2 dB [sel: img < div.strip]
+   seven-gem-144.webp at 115x115 px (slotsboost 560x700@1.3, img, ref seven-gem.webp): 49.0 dB [sel: img < div.strip]
+   diamond-143.webp at 115x115 px (slotsboost 560x700@1.3, img, ref diamond.png): 44.9 dB [sel: img < div.strip]
+   bars-128.webp at 115x115 px (slotsboost 560x700@1.3, img, ref bars.png): 46.0 dB [sel: img < div.strip]
+   emerald-128.webp at 115x115 px (slotsboost 560x700@1.3, img, ref emerald.png): 43.4 dB [sel: img < div.strip]
+   ruby-128.webp at 115x115 px (slotsboost 560x700@1.3, img, ref ruby.png): 44.3 dB [sel: img < div.strip]
+   topaz-128.webp at 115x115 px (slotsboost 560x700@1.3, img, ref topaz.png): 43.9 dB [sel: img < div.strip]
+   amethyst-128.webp at 115x115 px (slotsboost 560x700@1.3, img, ref amethyst.png): 43.2 dB [sel: img < div.strip]
+   stage-gem-portrait-512.webp at 598x920 px (slotsboost 390x844@1.25, cover, ref stage-gem-portrait.png): 40.8 dB
+   stage-gem-portrait-512.webp at 596x918 px (slotsboost 390x844@1.25, cover, ref stage-gem-portrait.png): 40.8 dB
+   logo-gem-rush-boost-224.webp at 182x45 px (slotsboost 390x844@1.25, contain, ref logo-gem-rush-boost.png): 44.9 dB
+   reel-glass.webp at 355x213 px (slotsboost 390x844@1.25, 100% 100%, ref reel-glass.png): 99.0 dB
+   reel-velvet.webp at 356x356 px (slotsboost 390x844@1.25, cover, tiled, ref reel-velvet.png): 45.4 dB
+   lightbar-448.webp at 355x11 px (slotsboost 390x844@1.25, 100% 100%, ref lightbar.png): 45.8 dB
+   glow-ring-192.webp at 182x83 px (slotsboost 390x844@1.25, 100% 100%, ref glow-ring.png): 52.5 dB
+   coin-stack-3-48.webp at 37x37 px (slotsboost 390x844@1.25, contain, ref coin-stack-3.webp): 49.7 dB
+   spin-gem-boost-384.webp at 376x82 px (slotsboost 390x844@1.25, 100% 100%, ref spin-gem-boost.png): 41.9 dB
+   spin-sheen-boost-128.webp at 158x132 px (slotsboost 390x844@1.25, 100% 100%, blur 2.5 px, ref spin-sheen-boost.webp): 52.0 dB
+   emerald-96.webp at 71x71 px (slotsboost 390x844@1.25, img, ref emerald.png): 47.8 dB [sel: img < div.strip]
+   bars-96.webp at 71x71 px (slotsboost 390x844@1.25, img, ref bars.png): 50.7 dB [sel: img < div.strip]
+   ruby-96.webp at 71x71 px (slotsboost 390x844@1.25, img, ref ruby.png): 47.8 dB [sel: img < div.strip]
+   diamond-95.webp at 71x71 px (slotsboost 390x844@1.25, img, ref diamond.png): 45.4 dB [sel: img < div.strip]
+   seven-gem-96.webp at 71x71 px (slotsboost 390x844@1.25, img, ref seven-gem.webp): 49.3 dB [sel: img < div.strip]
+   topaz-96.webp at 71x71 px (slotsboost 390x844@1.25, img, ref topaz.png): 48.2 dB [sel: img < div.strip]
+   amethyst-96.webp at 71x71 px (slotsboost 390x844@1.25, img, ref amethyst.png): 47.3 dB [sel: img < div.strip]
+RESULT: 1 copies under 39 dB, 0 not measured, 0 page errors (of 35 copy and box pairs; 0 masters with no PNG skipped)
+MIN_DB 37.4 over 35 readings

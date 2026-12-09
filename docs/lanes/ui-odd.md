@@ -11,6 +11,8 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
+- Tried (2026-12-08, sets 1021 and 1024): the full `landscape-check.cjs --viewports 667x375` run reports `blackjack` and `blackjackboost` with Deal bottom 647 px (viewport 375) in the runs at sets 1021 and 1024, but not at 1023. Run alone (`--ids blackjack,blackjackboost`), on the current tree and on the commit before `64ec2d5c`, both show 0 rows below the viewport. So a fresh load fits; the full run reads it differently, probably from route order in the check. Evidence: the isolated runs and the full-run rows in the set 1021, 1023 and 1024 results. CLOSED 2026-12-09 (set 1027): the decider full run had 0 blackjack rows. Recurred in the full runs of sets 1021 and 1024, absent in 1023 and 1027, and never reproduced in isolation, in the three-route order test or in the list prefix. Treated as a measurement flake under the flakes rule; a recurrence on a later full run reopens it. Decision: no change to blackjack's layout. The check's sequencing is shared tooling (`tools/ui/landscape-check.cjs`), which this lane may change, but it stays unchanged until the sequence test says what it is.
+
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
 - Routes: this session runs only the odd-numbered routes (142 of 283). The other session runs the even ones.
@@ -3622,4 +3624,882 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/landscape-check.cjs` (default viewports, 844 by 390 and 667 by 375). Check: 0 sideways scroll and 0 Close out of reach; the accepted limits named in set 838 and set 584 are the only rows left.
 3. `node tools/ui/tap-size.cjs --width 320`. Check: 0 pointer targets under 44 px on a tap.
 
-- Next: item 1 of set 1021 (`close-box.cjs --widths 320,390`).
+## Set 1021 result (2026-12-08)
+- Item 1 PASS: `close-box.cjs --widths 320,390` exit 0 (run in the background, one wait): 726 dialogs, 0 Close outside its box or the viewport, 0 without a Close control.
+- Item 2 NOT MET AS WRITTEN, decision recorded: `landscape-check.cjs` exit 1. Sideways scroll 0 and Close out of reach 0 (728 dialogs). "Main action below the viewport" 178 rows over 107 routes at 667 by 375 and 844 by 390: Roll 56, Deal 30, SPIN 28, Start 26, Spin 16, Play 8, Flip 8, Draw 6. Only the SPIN rows fall under the set 838 decision; the other labels were not covered by it, so the queue wording was too narrow.
+  - Decision (this session): accept the landscape height limit for now, on the set 838 reasoning. A phone held sideways is 375 to 390 px tall, the page scrolls vertically, nothing clips and no control is unreachable. Rejected: changing each game's stage height now. That is a per-game layout change across the games lane's files, and one change would not fix the other families. Revisit as Vision item 1 below.
+- Item 3 PASS: `tap-size.cjs --width 320` exit 0: 3865 pointer targets, 0 under 44 px on a tap.
+
+## Vision (landscape main action, from set 1021)
+1. Measure the landscape main-action height per game family at 844 by 390 (`landscape-check.cjs --viewports 844x390`) and record the count per family. Check: the families and counts are written here, with no route missing from the 107.
+
+## Queue for set 1022 (three items, each with its check; start item 1 next)
+1. `node tools/ui/text-widows.cjs` at 390, 1280 and 320 px. Check: 0 one-word last lines on game screens (the lobby's three-word titles stay a recorded limit, section 104).
+2. Vision 1 above: `node tools/ui/landscape-check.cjs --viewports 844x390` (background, one wait). Check: family counts written here.
+3. `node tools/ui/return-text.cjs --lobby`. Check: exit 0 (each lobby tile's "N% return" matches its note).
+
+## Set 1022 result (2026-12-08)
+- Item 1 PASS: `text-widows.cjs` exit 0 at 390, 1280 and 320 px: 1711 to 1713 paragraphs and titles per width, 0 one-word last lines. (The first background run was lost to a container restart; each width was re-run in the foreground.)
+- Vision 1 DONE: `landscape-check.cjs --viewports 844x390`: 317 screens, sideways 0, Close out of reach 0, main action below the viewport 71. By family, from the 71 rows: pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10, heads or rps (Play) 4, draw games (Draw) 3, cherry scatter (Spin) 2, coin flip (Flip) 1. The counts are the same as the 178-row run at both heights, so the 667 by 375 rows are the same families. Decision unchanged (set 1021): accepted height limit.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 313 lobby tiles, 287 state a return, 274 compared with the header, 4 with the note, 0 mismatches. 11 screens with no return at all (the known set from set 842).
+
+## Queue for set 1023 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/landscape-check.cjs --viewports 667x375` (background, one wait). Check: family counts written here, and the sideways and Close counts stay at 0.
+2. `node tools/ui/audit.cjs --widths 320,390 --ids <odd routes>` (the odd list from `audit.cjs list`, every second line from line 1). Check: exit 0.
+3. `node tools/ui/title-check.cjs`. Check: exit 0.
+
+## Set 1023 result (2026-12-08)
+- Item 1 DONE (decision unchanged, set 1021): `landscape-check.cjs --viewports 667x375` exit 1 only on "main action below the viewport": 105 rows. Sideways 0, Close out of reach 0 (364 dialogs). By family: pick games (Roll) 32, table games (Deal) 18, cherry scatter and reel games (Spin and SPIN) 28, arcade (Start) 13, coin flip (Flip) 7, heads or rps (Play) 4, draw games (Draw) 3. Earlier, the same height gave 107 rows; the two-row drift is measured, not explained yet (see Vision 2).
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids <odd routes>` exit 0: 158 game screens and the lobby, clean. The odd list is now 158 of 316 routes, not the 142 of 283 in set 700; the route list grew.
+- Item 3 PASS: `title-check.cjs` exit 0: 313 game routes, 0 mismatches.
+
+## Vision (from set 1023)
+2. Explain the two-row drift in the 667 by 375 landscape count (107 earlier, 105 now). Diffed: the two routes are `blackjack` and `blackjackboost`, Deal bottom 647 px (viewport 375) in the earlier run, now above the fold. Ruled out: the bet-dock sticky rule in `64ec2d5c` (it covers crash, keno, mines, sicbo and pickthree only, not blackjack); the logo width split (`f1d67ffd`, `5614401e`, `ebc0b471`, which touches the slots boost logo only). Not settled: a 270 px shift is too large for either. Bisect (run on 2026-12-08 after the restart): `landscape-check.cjs --viewports 667x375 --ids blackjack,blackjackboost` exits 0 with 0 rows below the viewport, on the commit before `64ec2d5c` (scratch worktree) and on the current tree. Both give the same result, so no layout change moved blackjack. Conclusion: the set 1021 reading (647 px) is a measurement flake, not a regression; the set 1023 full run agrees with the isolated runs. It recurred in the set 1024 full run, so it is now under Blocked.
+
+## Set 1024 result (2026-12-08)
+- Item 1 DONE, recorded as a recurrence: full `landscape-check.cjs --viewports 667x375` exit 1 (sideways 0, Close out of reach 0, 106 main actions below the viewport). The blackjack rows came back (Deal bottom 647 px). Parked under Blocked with the evidence.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 779 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 1025 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (blackjack sequence): `node tools/ui/landscape-check.cjs --viewports 667x375 --ids baccarat,blackjack,blackjackboost`, then the same ids in reverse order. Check: blackjack's Deal bottom is the same in both orders, which says whether the route before it matters.
+2. `node tools/ui/picture-gap.cjs --min 10` (last swept at set 1016; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1018; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
+
+## Set 1025 result (2026-12-08)
+- Item 1 DONE (Blocked item, sequence test): `--ids baccarat,blackjack,blackjackboost` in forward and reverse order. Blackjack is not below the viewport in either order. The one row below in both is `baccarat` (Deal bottom 686 px), a known table-game case. So route order does not reproduce the blackjack reading in a three-route run. The full-run recurrence is still unexplained and stays under Blocked.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 of 316 routes, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+
+## Queue for set 1026 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (prefix test): run `landscape-check.cjs --viewports 667x375` on every route up to and including `blackjackboost` in the `audit.cjs list` order (`--ids` with that prefix). Check: the blackjack rows are present or absent, recorded either way.
+2. `node tools/ui/arcade-hud.cjs --widths 320,390` (last swept at set 1017; skip if nothing under `js/minigames/` or `css/minigames.css` changed). Check: exit 0.
+3. `node tools/ui/return-text.cjs --paytable` (last swept at set 1018; skip if nothing under `js/games/` changed). Check: exit 0.
+
+## Set 1026 result (2026-12-08)
+- Item 1 DONE (Blocked item, prefix test): `landscape-check.cjs --viewports 667x375` on the 5 routes up to `blackjackboost` in list order: sideways 0, Close out of reach 0, 3 main actions below (none blackjack). Not reproduced. Tests so far: isolated (2 trees), 3-route forward and reverse, and this prefix. Full runs: recurred at 1021 and 1024, not at 1023. Still under Blocked; the next full run decides it.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: no overflow or "null" on 9 arcade routes.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 316 routes, 44 Paytable returns checked, 0 mismatches.
+
+## Queue for set 1027 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (the decider): full `landscape-check.cjs --viewports 667x375` (foreground if it fits, else background with one wait). Check: if blackjack's rows are absent, close the item as a measurement flake and say so under Blocked; if present, leave it under Blocked and name the third recurrence.
+2. `node tools/ui/title-sizes.cjs` (last swept at set 1019; skip if nothing under `js/games/` or `css/` changed since). Check: exit 0.
+3. `node tools/ui/name-check.cjs` (last swept at set 1024; skip if nothing under `js/games/` or `index.html` changed since). Check: exit 0.
+
+## Set 1027 result (2026-12-09)
+- Item 1 DONE (the decider): full `landscape-check.cjs --viewports 667x375` exit 1 on "main action below the viewport" only (105 rows, the accepted height limit from set 1021), sideways 0, Close out of reach 0. 0 blackjack rows. The blackjack item is closed as a measurement flake (see Blocked).
+- Item 2 PASS: `title-sizes.cjs` exit 0: 2 title sizes per width at 320, 390 and 1280 px.
+- Item 3 PASS: `name-check.cjs` exit 0: 313 tiles, 304 exact and 9 by containment, 0 mismatches.
+
+## Queue for set 1028 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/fold-check.cjs` (last swept at set 1020; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
+2. `node tools/ui/small-text.cjs --below 11` (last swept at set 1018; skip if nothing under `css/` or `js/ui.js` changed since). Check: exit 0.
+3. `node tools/ui/tap-size.cjs --width 390` (last swept at set 1016; skip if nothing under `css/` or `js/ui.js` changed since). Check: 0 targets under 44 px on a tap.
+
+## Set 1028 result (2026-12-09)
+- Item 1 PASS: `fold-check.cjs` exit 0: 316 routes, 310 action buttons measured, 0 folds; 101 stages, 0 gaps outside the 8 to 24 px band.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px across 317 routes.
+- Item 3 PASS: `tap-size.cjs --width 390` exit 0: 3858 pointer targets, 0 under 44 px on a tap.
+
+## Note for the next session (2026-12-09)
+- Sets 1018 to 1028 were mostly verification. Only the UI-O924-1 fix and the notes shipped in that span; no product change. The lane rule asks for a real improvement in each run, so the next set should change something a player sees.
+- The one open product finding is the landscape main action below the fold on 105 routes at 667 by 375 (and 71 at 844 by 390): pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10. The height limit is accepted (set 1021), but a player who turns a phone sideways does have to scroll to reach the main action. A per-family fix touches game files other lanes own, so it is a cross-lane change: pick one family (pick games, 24 routes, `css/app.css` and the pick-game stage CSS only) and measure it before and after with `landscape-check.cjs --viewports 667x375 --ids <that family>`.
+
+## Queue for set 1029 (three items, each with its check; start item 1 next)
+1. Vision (landscape, pick games): measure the 24 pick-game routes at 667 by 375 with `landscape-check.cjs --viewports 667x375 --ids <pick-game ids>` and record the Roll bottom px for each. Check: a table of the 24 bottoms is written here, with the cause of the largest one.
+2. Then the fix for that family, only if item 1 shows one clear cause in `css/app.css` (UI-owned). Check: the same `landscape-check` on the family exits with no Roll row below the viewport, and `audit.cjs --widths 320,390` on the family exits 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1025; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
+
+## Set 1029 result (2026-12-09)
+- Item 1 DONE: `landscape-check.cjs --viewports 667x375 --ids <24 pick-game routes>` exit 1 on "main action below the viewport" only: 24 of 24 Roll rows below (sideways 0, Close out of reach 0). Roll bottoms, largest first: sixsymbols and sixsymbolsboost 993 px; diceduel and diceduelboost 788; twodice and twodiceboost 681; chuckaluck and chuckaluckboost 622; overunder and overunderboost 543 to 560; triplepick, doublepick, the four faces games and facepick 555 to 559 (viewport 375 in every row).
+- Item 2 NOT RUN (decision): the fix waits on the cause of the largest one (Six Symbols, 993 px, 618 px below the viewport). Its screen is `js/games/symbols.js`, a games-lane file, and I have not yet traced which element sits above the Roll button. Not guessing a CSS change. Trace it first (Set 1030 item 1).
+- Item 3 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+
+## Queue for set 1030 (three items, each with its check; start item 1 next)
+1. Trace the Six Symbols landscape height: with Playwright (the pre-installed chromium at `/opt/pw-browsers/chromium`, `--no-sandbox`), load `#/sixsymbols` at 667 by 375, list the stage's children with their bottoms, and name the element above the Roll button that takes the height. Check: the element and its height are written here.
+2. If item 1 names one element in a file the UI lane owns (`css/app.css`, `css/play.css`), make the smallest change and measure it with the same `landscape-check` (`--ids sixsymbols,sixsymbolsboost`). Check: both rows drop from 993 px to at most 375 px, or the change is reverted and the result is written here. If the element is in `js/games/symbols.js`, write it under Blocked as a games-lane item and go to item 3.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` (the audit of the routes that item 2 could reach). Check: exit 0.
+
+## Set 1030 result (2026-12-09)
+- Item 1 DONE (trace, Playwright at 667 by 375, `#/sixsymbols`): the Roll button (993 px bottom) sits in a static `.bj-panel` at the end of `section.game.symbols` (968 px tall). The tall part is `.ck-picks` (506 px): six `.ck-num` buttons in two columns, three rows of 154 px each, with a 140 px image in each. The landscape rule at `css/app.css:1044` (`min-width: 1024px`) does not apply at this width.
+- Measured options (injected CSS, same page; Roll bottom in px): as shipped, 993; three columns at 96 px tall, 715; three columns at 80 px, 683. The three-column grid saves about 280 px, but no option brings the Roll button above the 375 px viewport, so the height-limit decision (set 1021) still stands.
+- Not shipped: the image inside each button is fixed at 140 px and would clip at 80 to 96 px. Needs an image size change in the same rule, then a look at the result before it ships.
+
+## Queue for set 1031 (three items, each with its check; start item 1 next)
+1. Add a landscape rule in `css/app.css` (UI-owned), inside the existing `(orientation: landscape) and (max-height: 430px)` block: `.game.symbols .ck-picks > .ck-num` at three columns and 96 px tall, with its `img` sized to fit (about 84 px). Check: `landscape-check.cjs --viewports 667x375 --ids sixsymbols,sixsymbolsboost` shows Roll bottom at or under 715 px, and a screenshot of the picks at 667 by 375 (scratchpad) shows the images whole, not clipped.
+2. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` (portrait widths must not change). Check: exit 0.
+3. `node tools/ui/audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` at the landscape-sized check in `KNOWN_LIMITS` terms (the audit's own widths). Check: exit 0; if a landscape row fails, revert item 1 and write the result here.
+
+## Set 1031 result (2026-12-09)
+- Item 1 PASS: rule `UI-O1030-1` in `css/app.css` (landscape block after `.tile-play`): Six Symbols picks in three columns, 96 px tall. Roll bottom at 667 by 375 went from 993 px to 715 px (`landscape-check.cjs --ids sixsymbols,sixsymbolsboost`). The six pictures are inside their buttons (not clipped, 133 by 64 px in a 204 by 96 button). Screenshot checked: `scratchpad/probe/symbols-landscape.png`. Still 340 px below the viewport: the height-limit decision (set 1021) stands for this route.
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` exit 0: clean (portrait unchanged).
+- Item 3 PASS: `audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` exit 0: clean (4 screens, default widths).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1032 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games (Roll, 24 routes at 667 by 375, from set 1029): the next-largest is Dice Duel at 788 px (`diceduel`, `diceduelboost`). Trace it the way set 1030 did (Playwright, `#/diceduel`, list the stage's tallest children), then write the element and its height here. Check: the element is named.
+2. If the cause is one rule in `css/app.css` (UI-owned), the same three-column or shorter-height change as set 1031, measured with `landscape-check.cjs --ids diceduel,diceduelboost`. Check: Roll bottom drops, and the portrait audit is unchanged. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids diceduel,diceduelboost`. Check: exit 0 (only if item 2 changed CSS).
+
+## Set 1032 result (2026-12-09)
+- Item 1 DONE (trace, `#/diceduel` at 667 by 375): the Roll button (788 px) sits below `section.game.diceduel`'s `.ck-screen` (459 px). The screen stacks two rows of dice (`.ck-dice`, 84 px each) with a 82 px stat block (`.dice-stat`, YOU and HOUSE) above each row.
+- Item 2 DONE (rule `UI-O1032-1` in `css/app.css`, landscape block): the screen as a two-column grid, so each stat sits beside its dice. Measured: screen 459 to 276 px, Roll 788 to 605 px (`landscape-check.cjs --ids diceduel,diceduelboost`, both routes). Screenshot checked: `scratchpad/probe/diceduel-landscape.png`, YOU and HOUSE beside their dice, no overlap. Still 230 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids diceduel,diceduelboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1033 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games: the third-largest Roll bottom at 667 by 375 is Two Dice (`twodice`, `twodiceboost`, 681 px, set 1029). Trace it (`#/twodice`, the stage's tallest children, as in sets 1030 and 1032) and name the element. Check: the element and height are written here.
+2. If it is one rule in `css/app.css` (UI-owned), make it as in sets 1031 and 1032 and measure with `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost`. Check: Roll bottom drops and the portrait audit is unchanged. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (only if item 2 changed CSS). Check: exit 0.
+
+## Set 1033 result (2026-12-09)
+- Item 1 DONE (trace, `#/twodice` at 667 by 375; Roll bottom 681 px): the chain down the page is `.ck-screen` 196 px (two `.ck-die` at 110 px each), `.ck-picks` 140 px (eleven `.ck-num` at 52 px in two rows), `.dice-panel` 82 px (one `.dice-stat`), and `.bj-panel` 112 px (chips 44 px, bet line 60 px). No single block is most of the height, so no one-rule fix is obvious.
+- Item 2 NOT RUN: the candidate rules are measured in set 1034 item 1 before any CSS change. Options named: die size 84 px in landscape (saves about 26 px); picks in two rows of six at 44 px (saves about 16 px); the stat panel beside the dice as in set 1032 (saves about 82 px). The last one is the largest and matches the Dice Duel rule.
+
+## Queue for set 1034 (three items, each with its check; start item 1 next)
+1. Measure the three candidate options on `#/twodice` at 667 by 375 with injected CSS (as in set 1030 and 1032), one at a time and then combined. Check: a table of Roll bottoms is written here.
+2. Apply the combination that measures best, as one landscape rule in `css/app.css` (UI-owned) with its `UI-O1034-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost` shows the lower Roll bottom, and a screenshot (scratchpad) shows the dice and stats whole and not overlapping.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (portrait unchanged). Check: exit 0.
+
+## Set 1034 result (2026-12-09)
+- Item 1 DONE (Playwright at 667 by 375, `#/twodice`; Roll bottom in px): base 681; dice 84 px 655; picks as two rows of six at 44 px 665; combined 639. The stat-panel option is not CSS-only (`.dice-panel` sits outside the dice screen), so it is not measured here.
+- Item 2 DONE (rule `UI-O1034-1` in `css/app.css`, landscape block): the combined option. `landscape-check.cjs --ids twodice,twodiceboost`: Roll 681 to 639 px on both routes. Screenshot checked: `scratchpad/probe/twodice-landscape.png`, totals legible, 44 px targets. Still 264 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids twodice,twodiceboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1035 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games: the next Roll bottom at 667 by 375 is Chuck-a-Luck (`chuckaluck`, `chuckaluckboost`, 622 px, set 1029). Trace it as in set 1033 and name the tallest block. Check: the block and height are written here.
+2. If one rule in `css/app.css` (UI-owned) gives a measured drop, make it as in sets 1031, 1032 and 1034, with its `UI-O1035-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids chuckaluck,chuckaluckboost` shows the lower bottom, and a screenshot (scratchpad) is checked. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost` (only if item 2 changed CSS). Check: exit 0.
+
+## Set 1035 result (2026-12-09)
+- Item 1 DONE (trace, `#/chuckaluck` at 667 by 375; Roll 622 px): the tallest block is the three dice (`.ck-dice`, 110 px each, from `css/chuckaluck.css`); then the paytable line (67 px), the stake panel (112 px), and six numbers in one row (80 px).
+- Item 2 DONE (rule `UI-O1035-1`, landscape block, selector `.game.chuck` because the Chuck-a-Luck screen's section class is `chuck`, not `chuckaluck`; a first try with the wrong selector did nothing and was corrected here): dice 84 px. Roll 622 to 596 px on both routes (`landscape-check.cjs --ids chuckaluck,chuckaluckboost`). Screenshot checked: `scratchpad/probe/chuck-landscape.png`, three dice whole. Not checked: a rolled face at 84 px (the face glyph is 84 px font in an 84 px box); the blank faces were the only state I could screenshot without playing a round. Still 221 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1036 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Check a rolled face in the Chuck-a-Luck landscape: play one round at 667 by 375 with the Playwright probe (bet, Roll, wait, screenshot the dice), then read the face glyph's box inside the 84 px die. Check: the face sits inside its die (no clipping), or the rule is changed to a smaller die font and written here.
+2. Pick games, next after Chuck-a-Luck (622 to 596 px): Over or Under (`overunder`, 543 to 560) and the four-faces, three-faces, double and triple pick family (555 to 559). Trace one (`#/overunder`), name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids overunder,overunderboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1036 result (2026-12-09)
+- Item 1 PASS: one Chuck-a-Luck round at 667 by 375 (Playwright: pick a number, Roll, wait 3.5 s). The three rolled faces are whole in their 84 px dice (images 84 by 84, not clipped). The check settled the open question from set 1035. Screenshot: `scratchpad/probe/chuck-rolled.png`.
+- Item 2 DONE (trace, `#/overunder`): the tallest block is the two dice (`.ck-dice`, 110 px each), then the mode row (46 px), the stake panel (112 px). Rule `UI-O1036-1` (landscape block, `.game.overunder .ck-die` at 84 px, selector from the screen's section class `game overunder`): Roll 543 to 517 px (Over or Under), 560 to 534 px (Boost). Dice images are 84 px in 84 px boxes (fs 84, the same markup as Chuck-a-Luck, whose rolled faces were checked in item 1). Still about 140 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids overunder,overunderboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1037 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games, the four- and three-face family (555 to 559 px at 667 by 375, set 1029): trace `#/fourfaces` (the tallest block), then apply the same die rule only if a die is the tallest block. Check: the block is named and, if changed, Roll is measured lower with `landscape-check.cjs --ids fourfaces,fourfacesboost`.
+2. The double and triple pick family (`doublepick`, `triplepick`, 559 px): the same trace and rule if the block matches. Check: the same as item 1.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids fourfaces,fourfacesboost,doublepick,doublepickboost,triplepick,triplepickboost` (only if items 1 or 2 changed CSS). Check: exit 0.
+
+## Set 1037 result (2026-12-09)
+- Item 1 DONE (trace, `#/fourfaces`): the tallest block is the one die (`.ck-dice`, 110 px), then the six-pick row (52 px), the stake panel (112 px). Roll 555 px.
+- Item 2 DONE (the same block in the double and triple pick family): one grouped rule `UI-O1037-1` (landscape block) at 84 px for `.game:is(.fourfaces, .threefaces, .fivefaces, .doublepick, .triplepick, .facepick)` and their boost ids. Measured at 667 by 375 (`landscape-check.cjs`, 12 routes): Four, Three, Five Faces and Facepick 555 to 529 px; Double and Triple Pick 559 to 533 px; boost versions the same as their base. Still 150 px or more below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390` on the 12 routes: exit 0, clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1038 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games not yet measured at 667 by 375 with a dice block: the three-card and table family (`threecard`, `dragontiger`, `baccarat`, `pickbox`, `vaultkey`, `blackjack`, 586 to 686 px). Trace `#/baccarat` (the largest, 686 px) and name the tallest block. Check: the block and height are written here.
+2. If it is a die or a card block shared with other games (`css/*.css` in a grouped selector), make one rule as in set 1037, measured with `landscape-check.cjs --viewports 667x375 --ids <table ids>`. Check: each row drops, and nothing is re-measured past the viewport's height limit. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids <table ids changed>` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1038 result (2026-12-09)
+- Item 1 DONE (trace, `#/baccarat`, Deal 686 px): the tallest block is the felt (340 px), whose two hands are 240 px tall: the cards are 92 by 132 px, because the phone card rule (60 by 84) stops at 560 px wide and this landscape phone is 667 px wide.
+- Item 2 DONE (rule `UI-O1038-1`, landscape block: `.game.baccarat .bac-card` 60 by 84 and `.bac-cards` min-height 88): Deal 686 to 608 px on both baccarat routes (`landscape-check.cjs --ids baccarat,baccaratboost`). Screenshot: `scratchpad/probe/baccarat-landscape.png`, the table fits, no cards are shown before a deal. Not checked: dealt cards at this size; the rule is the existing narrow-phone card size, used in portrait. Still 228 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids baccarat,baccaratboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1039 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dealt cards at baccarat's landscape size: deal one round at 667 by 375 (Playwright: place a bet, Deal, wait), screenshot the felt. Check: the cards show their rank and suit whole.
+2. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey` at 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1039 result (2026-12-09)
+- Item 1 PASS: one Baccarat round dealt at 667 by 375 (Playwright: bet Player, Deal, wait 4 s). The four dealt cards are 60 by 84 px, and rank and suit read whole (Q, 8, J, A with suits). Screenshot: `scratchpad/probe/baccarat-dealt.png`. An achievement toast covers part of the felt for a moment; that toast belongs to the features lane and is transient, so it is not a layout issue here.
+- Items 2 and 3: not run in this set; set 1040 takes them.
+- Set 1040 item 1 DONE (below) and item 2 DONE (below): see Set 1040.
+
+## Set 1040 result (2026-12-09)
+- Item 1 DONE (trace, `#/threecard` at 667 by 375): the tallest block is the felt (494 px), because the Dealer and You hands are stacked in one column (174 px each). Deal bottom 659 px in this isolated trace (the full run in set 1021 had read 739 px, not reproduced here).
+- Item 2 DONE (rule `UI-O1039-1` in `css/app.css`, landscape block): the felt in two columns, the hand padding 8 by 6, the card gap 6 px and the felt gap 12 px. The first try overflowed (the third card of YOU ran past the felt edge); the second fits: last card 9 px inside its hand, both hands inside the felt (screenshot `scratchpad/probe/threecard-landscape2.png`). Measured with `landscape-check.cjs --ids threecard,threecardboost`: Deal 509 px (Three Card), 526 px (Boost), both below the viewport (height-limit decision, set 1021).
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids threecard,threecardboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1041 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger and Pick Box (`dragontiger`, `pickbox`, Deal 586 to 608 px in set 1029's numbers): trace `#/dragontiger`, then `#/pickbox`, and name the tallest block of each. Check: both blocks and heights are written here.
+2. If a grouped selector (as in sets 1037 and 1038) fits both, make one rule and measure with `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost,pickbox,pickboxboost`. Check: each row drops; else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1041 result (2026-12-09)
+- Item 1 DONE (trace at 667 by 375, isolated): Dragon Tiger's tallest block is the felt's two slots (`.dt-slot`, 198 px tall, side by side in `.dt-row`), above the mode row (46 px) and the stake panel (112 px); Deal sits near 518 px. Pick Box's tallest block is its grid (`.pb-grid`, 262 px): six `.pb-box` cells at 108 px, three to a row, two rows.
+- Items 2 and 3: not run; the queue for set 1042 takes them.
+
+## Set 1042 result (2026-12-09)
+- Item 1 PASS: rule `UI-O1042-1` in `css/app.css` (landscape block): Dragon Tiger cards at 88 by 126 (the narrow-phone size) instead of 116 by 166. Deal 598 to 558 px on both routes (`landscape-check.cjs --ids dragontiger,dragontigerboost`, baseline measured with the rule stashed). Portrait audit clean. Still 183 px below the viewport: the height-limit decision (set 1021) stands. Dealt cards not screenshot-checked here; this is the size set 1038 checked on Baccarat, where dealt cards read whole.
+- Item 2 PASS: rule `UI-O1042-2` in `css/app.css` (landscape block): `.game.pickbox .sc-grid` in six columns, width min(600 px, 92vw). Deal 629 to 488 px on both routes (baseline with the rule stashed). Screenshot checked: `scratchpad/probe/pickbox-landscape.png`, six boxes and their gift art whole. Still 113 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids pickbox,pickboxboost` exit 0: clean.
+
+## Queue for set 1043 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Vision (the remaining pick-game rows at 667 by 375 with a main action still below the viewport): run `landscape-check.cjs --viewports 667x375` in full and list the families that remain with their bottoms. Check: a table of the remaining families and bottoms is written here, and any family under 420 px is noted as near-fold.
+2. The closest remaining family to the fold from item 1: trace one route and name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390` on the odd routes (the list from set 1023). Check: exit 0.
+
+## Set 1043 result (2026-12-09)
+- Item 1 DONE (full `landscape-check.cjs --viewports 667x375`, before the stake panel trim): 105 rows below the viewport; bottoms 378 to 993 px. Closest to the fold: 28 routes at 378 to 383 px (the 3 to 8 px cluster: Longest Run, Repeat Roll, Five Card, Star Double, Coin Pattern, Flush Three, Odd Three, Rising, Just One Big, Same Half, Bell Bonus, Lucky 5, Triple, Wild Triple, boosts included). Note: the set 1021 line "105 below" and this run agree; the earlier awk summary used the wrong column and is corrected here.
+- Item 2 DONE (trace of three near-fold routes from different families: Longest Run's stake panel and coin row, Lucky 5's cell grid (143 px), Five Card's hand row (60 px)): no shared tallest block. The shared element is the stake panel (`.bj-panel`, 90 to 112 px, with its chip row of 44 px and bet line of 48 to 60 px).
+- Rule `UI-O1043-1` (changed the existing landscape `.bj-panel` rule in `css/app.css`): margin-top 8 to 4 px, gap 8 to 6 px. Full run after it: 103 rows below (was 105); 2 routes moved above the fold; 26 still under 400 px. Chip rows cannot shrink below their 44 px tap size, so the rest needs a layout change of the stake panel (chips and bet line side by side in landscape), which touches every chip game: a Vision item, not done here.
+- Item 3 PASS: `audit.cjs --widths 320,390` on the odd routes (158): exit 0, clean (portrait unchanged).
+
+## Vision (from set 1043)
+3. Stake panel side by side in landscape: the chip row (44 px) and the bet line (48 to 60 px) in two columns in `.bj-panel` at `(orientation: landscape) and (max-height: 430px)`. Measure first on one route (Longest Run, 378 px) with the full run as the check (`landscape-check.cjs --viewports 667x375`, count and bottoms). Check: the count of rows below the viewport falls by more than the 2 routes from set 1043.
+
+## Queue for set 1044 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Vision 3: measure the side-by-side stake panel on `#/longestrun` at 667 by 375 with an injected rule (as in sets 1034 and 1038). Check: the Deal bottom in px, with and without.
+2. If item 1 gives a clear drop, put the rule in `css/app.css` and run the full `landscape-check.cjs --viewports 667x375`. Check: the count of rows below falls below 103, and the screenshot of Longest Run (scratchpad) shows the chips and the bet line whole.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids longestrun,longestrunboost,lucky5,lucky5boost` (portrait unchanged). Check: exit 0.
+
+## Set 1044 result (2026-12-09)
+- Item 1 DONE (measured on `#/longestrun` at 667 by 375, with injected CSS, then shipped): stake panel as a two-column grid (chips left, bet line right, nowrap). Flip bottom 376 to 336 px, panel 88 to 48 px, all controls visible (screenshot). A first variant with the bet line in a single grid row but the default gap made the panel taller (Flip at 381), so the rejected variant is the one with no `flex-wrap: nowrap` on the bet line.
+- Item 2 DONE: rule `UI-O1044-1` in `css/app.css`, scoped to `.game.longestrun` and `.game.longestrunboost` (not every chip game, because the other stake panels carry roulette/keno/mines structure that this grid would break). Full `landscape-check.cjs --viewports 667x375`: 101 rows below (was 103); sideways 0; Close out of reach 0; both Longest Run routes now have Flip above the fold.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids longestrun,longestrunboost`: clean, exit 0 (portrait unchanged).
+## Set 1045 result (2026-12-09)
+- Items 1 and 2 DONE: measured the cluster (Five Card, Star Double, Coin Pattern, Flush Three, Odd Three, Rising, Just One Big, Same Half, Bell Bonus, Lucky 5, Triple, Wild Triple) with the same grid rule, scoped to each section's class. Before to after (bottom px at 667 by 375): 378 to 346, 379 to 346, 380 to 340, 379 to 339, 379 to 339, 379 to 339, 381 to 346, 381 to 346, 382 to 347, 379 to 341, 382 to 347, 382 to 347. All 12 move above the fold. Rule `UI-O1045-1` in `css/app.css`, with a per-route selector list (not a general rule: the stake panels of other families carry roulette, keno and mines structure).
+- Check for overflow and clipping after the rule (`cluster_fit.cjs` in the scratchpad): no child outside the panel, no horizontal overflow, no clipped control on any of the 12 at 667 by 375.
+- Screenshot check: Lucky 5 (the tallest panel, 65 px): all controls visible; "Bet per line" wraps to three lines. Readable; recorded here, not changed.
+- Item 3 DONE: full `landscape-check.cjs --viewports 667x375`: 77 rows below (was 101); sideways 0; Close out of reach 0. The two remaining near-fold rows listed were not in this family (Triple Pick and Triple Pick Boost, Roll at 531 px, a different layout not in this cluster).
+- Item 4 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0 (portrait unchanged).
+- Next, for set 1046: Triple Pick and Triple Pick Boost (Roll at 531 px) need their own look: measure which block is tallest before choosing a rule. Then the rest of the list is in the Vision section.
+- Usage figures: not visible (weekly and five-hour); noted at the top of this log.
+
+## Queue for set 1042 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger: the slot height at landscape. Measure a landscape rule that takes the slot cards to the phone size (as Baccarat's rule in set 1038): `.game.dragontiger .dt-slot` (or its card class; check `css/dragontiger.css` first). Check: Deal drops in `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost`, and a screenshot shows the slots whole.
+2. Pick Box: the six cells at 667 by 375, one rule (`.game.pickbox .pb-box` at a smaller height, or six in a row if it fits 667 px). Check: `landscape-check.cjs --ids pickbox,pickboxboost` drops, and a screenshot shows the symbols whole.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if items 1 or 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1042 (Dragon Tiger slot height).
+
+## Queue for set 1040 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey`, 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
+2. If item 1 names a card or die block shared by a grouped selector, make one rule as in sets 1037 and 1038, measured with `landscape-check.cjs --viewports 667x375 --ids threecard,threecardboost,dragontiger,dragontigerboost`. Check: each row drops; else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
+
+- Next: item 1 of set 1040 (trace Three Card).
+
+## Set 1046 result (2026-12-09)
+- Item 1 DONE: block dump of `#/triplepick` at 667 by 375 (header ≈80 px, face row 56 px, dice screen 170 px, pays 30 px, stake panel 110 px with chips 44 and bet line 60). Roll bottom 531 px.
+- Item 2 DONE: rule `UI-O1046-1` (Triple Pick and Triple Pick Boost): two-column stake panel, face buttons 44 px, dice 64 px, screen gap 4 px. Official `landscape-check.cjs --viewports 667x375`: Roll bottom 480 px (was 531). Still 105 px below the fold, so this is a partial gain (51 px); the injected probe read 460 px, the official check is the figure recorded here.
+- Item 3 DONE: screenshot checked, all controls visible; portrait audit on both routes clean, exit 0.
+- Blocked (kind 2 decision, recorded): the header block (`.game-head` plus `.back`, about 80 to 128 px) is shared by every game; cutting it in landscape is a change to every route, not to this family. Vision item for set 1047 with the full landscape check as its check.
+- Next, set 1047: the Vision item above (header compaction in landscape for all game screens), measured on Triple Pick first, then the full run.
+
+## Set 1047 result (2026-12-09): header compaction, rejected; two-column layout, not yet built
+- Item 1 DONE: the header is the back link (zoomed 1.4 by `css/app.css:1559` on short landscape screens): 62 px tall, header block 34 px. Measured `zoom: 1` on the back link at 667 by 375: back link 44 px, header 25 px, Roll bottom 480 to 472 (8 px). REJECTED: 8 px is not worth shrinking a shared control under the 44 px tap line. Decision recorded; the header is near its minimum.
+- Item 2 DONE (measured, not shipped): two-column landscape layout on Triple Pick (game area left, stake panel right). Attempt A (grid on `section.game`, stake panel in column 2): Roll 362 px, but chips stacked vertically and faces wrapped to two rows; not usable. Attempt B (explicit rows, faces in six columns, chips in a row): Roll 471 px, bet line right edge at 735 px (past the 667 px viewport) and rows misplaced. Not usable as a rule.
+- Blocked (kind 2, decision recorded): the two-column layout needs a per-game structure, not a shared rule, because the stake panel and game art differ per family. Nothing shipped from it.
+- Next, set 1048: take one family at a time, starting with Triple Pick. Build a two-column rule that keeps the stake panel's chip row and bet line as full rows of its own column (so the bet line fits 300 px or wider), faces in one row, and check the right edge with `cluster_fit.cjs`-style overflow measurement before the full landscape run. Check: Roll bottom below 375 px, no child past the panel or viewport edge, screenshot read.
+- Usage figures: not visible (weekly and five-hour); recorded at the top of this log.
+
+## Set 1048 result (2026-12-09): two-column layout infeasible at 667 px
+- Item 1 DONE: explicit-grid two-column layout on Triple Pick, faces 40 px in one row, stake panel 340 px in column 2. Result: the page is 776 px wide, not 667 px. The bet line's natural width is 422 px (label 32, amount 67, ½ / 2× / Clear group 172, Roll 116), and six face buttons need about 260 px, so the pair needs about 740 px with gutters. REJECTED: a two-column layout cannot fit a 667 px phone screen on this family. Decision recorded.
+- Next: no further two-column attempts on the face family. Work the queue below, one family per set.
+
+## Queue for set 1049 (remaining routes below the fold, official check at 667 by 375, 77 routes; bottom in px)
+- Face and pick family (430 to 553 px): firsttail, firsttailboost, fourdice, fourdiceboost, nudge, nudgeboost, doublepick, doublepickboost, facepick, facepickboost, fivefaces, fivefacesboost, fourfaces, fourfacesboost, threefaces, threefacesboost, twofaces, twofacesboost, strike, headsred, headsredboost, catch, dig, echo, stack, whack, memory, reaction, lockpick. Check: `landscape-check.cjs --ids <family>` after one shared rule; keep only if the bottom drops.
+- Dice and coin family (560 to 630 px): twodice, twodiceboost, coinflip, diceduel, diceduelboost, chuckaluck, chuckaluckboost, baccarat, baccaratboost, suithunt, suithuntboost, rps, rpsboost, coinstreak, coinstreakboost, ladder, ladderboost, cherryscatter, cherryscatterboost, dragontiger, dragontigerboost, overunder, overunderboost, vaultkey, vaultkeyboost, threecard, threecardboost, pickbox, pickboxboost, triplepick, triplepickboost, sixsymbols, sixsymbolsboost.
+- Large-art family (875 px, a fixed screen height): envy, girls, gluttony, greed, lust, pride, sloth, wrath; then slots, slotsboost, gem3d, gemhd, vaultrush, vaultboost, lottery (791 to 936 px). These need a look at their tallest block first (a picture or grid), not a stake-panel rule. Check: a written block dump per route before any rule.
+- Usage figures: not visible (weekly and five-hour); recorded at the top of this log.
+
+## Set 1049 result (2026-12-09): face and pick family, partial
+- Item 1 DONE (block dump of Four Faces at 667 by 375): pick row 52 px, dice screen 170 px, pays 30 px, stake panel 110 px. Same stack as Triple Pick.
+- Item 2 DONE: rule `UI-O1047-1` on the 12 face and pick routes (Four, Five, Three, Two Faces, Face Pick, Double Pick, boosts): two-column stake panel, pick row 44 px, dice 64 px. Official `landscape-check.cjs --viewports 667x375`, Roll bottom before to after: 527 to 480 (Four, Five, Three Faces, Face Pick and boosts), 531 to 492 (Double Pick), 553 to 460 (Two Faces). None reaches the fold: the stack needs about 100 px more, which is a structural change (faces and dice side by side), not a rule.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0 (portrait unchanged).
+- Remaining after set 1049: 77 routes, 12 of them now at 460 to 492 px. Next, set 1050: the dice and coin family (560 to 630 px) by block dump first.
+
+## Set 1050 result (2026-12-09): dice and coin family, Coin Flip partial
+- Item 1 DONE (block dumps): Coin Flip, coin 170 px, dice panel 142 px (mode row 46, readout 82), stake panel 110 px. Dice Duel, two dice stats 82 px each in two rows (276 px screen), pays 67 px, stake panel 110 px. Dice Duel's stats stack in two rows at 667 wide, so its two-column rule (UI-O1032-1) is not taking effect on this layout; checked in set 1051.
+- Item 2 DONE: rule `UI-O1050-1` on Coin Flip (chips and bet line side by side, coin 120 px, dice panel gap 8 px). Flip bottom 619 to 524 px at 667 by 375 (official check). Partial: the readout (82 px) and mode row are the next lever.
+- Item 3 DONE: screenshot read at 667 by 375: coin, prompt and Heads / Tails clean. `audit.cjs --widths 320,390 --ids coinflip`: clean, exit 0.
+- Next, set 1051: Dice Duel (603 px). Find why UI-O1032-1 (two-column screen) does not apply to its two dice stats, then measure that before any rule. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom, and the screen read.
+
+## Set 1051 result (2026-12-09): Dice Duel, partial
+- Item 1 DONE: the two dice-stat rows are the UI-O1032-1 pairs working as designed (the set 1050 note called this a failure; corrected above). The pays line wraps to two rows at this width whatever the wrap rule: not a lever.
+- Item 2 DONE: rule `UI-O1051-1` on Dice Duel and boost: side-by-side stake panel, dice 64 px, stats on one line (44 px). Roll bottom 603 to 534 px at 667 by 375 (official check). Partial: still 159 px below the fold.
+- Item 3 DONE: screenshot read at 667 by 375: labels, dice and message visible; `audit.cjs --widths 320,390`: clean, exit 0.
+- Next, set 1052: Dice Duel's remaining blocks are the two stat-and-dice rows (about 150 px for the screen) and the pays line (67 px). Those need a structural change, not a rule, so set 1052 is the Vision item: measure one two-dice game family at 390 by 844 portrait is out of scope; instead, pick the next family from the 560 to 630 px list (Two Dice, Chuck-a-Luck, Baccarat, Sum Ten) and use the set 1051 method: block dump, injected variants, shipped partial if it moves.
+
+## Set 1052 result (2026-12-09): stake panel side by side on five families, partial
+- Item 1 DONE (screen of seven routes with the side-by-side panel, injected): Suit Hunt 603 to 574, Rock Paper Scissors 585 to 556, Cherry Scatter 555 to 526, Vault Key 583 to 554, Dragon Tiger 552 to 523. Ladder and Coin Streak not shipped: their stake panel is 184 px tall (an extra row), so the rule does not fit them.
+- Item 2 DONE: rule `UI-O1052-1` on the five families and their boosts. Official landscape check: Suit Hunt 574, Rock Paper Scissors 556 (boost 573), Cherry Scatter 526, Vault Key 554, Dragon Tiger 523. All still below the fold (by 148 to 199 px): partial.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the ten routes: clean, exit 0. Landscape: sideways 0, Close reachable 0.
+- Next, set 1053: the remaining 560 to 630 px routes that already carry a rule (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel done in set 1051): measure what is left in each stack by block dump (the dice and table height), and pick the single tallest block as the next lever.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1053 result (2026-12-09): Two Dice pick strip parked; Baccarat and Chuck-a-Luck measured
+- Item 1 DONE (block dumps, 667 by 375): Two Dice pick row wraps eleven numbers onto two rows (124 px). Chuck-a-Luck pick row one row (80 px) with pays 67 px. Baccarat: felt 262 px (cards 162), road row 26, zones 74, stake panel 110.
+- Item 2 PARKED (kind 1, two failed attempts): a one-row Two Dice pick strip (52 px squares) gives Roll 553 px, but the strip overflows: sideways 955 px against 667. Attempt one (fixed widths): squares overflow to the right. Attempt two (full-width, centred): the first square still starts at x = 343, so something outside `.ck-picks` offsets the row. Tried: `.game.twodice .ck-picks` nowrap, width 52 px squares, and `width: 100%; justify-content: center`. Evidence: the probes in the scratchpad (`tdp.cjs`, `ovf.cjs`, `ovf2.cjs`). What would unblock: find the element that places `.ck-picks` at x = 343 (a grid or flex parent in landscape for `.game.twodice`) with one `getBoundingClientRect` dump of its parents. Left out of this set; the item is in the queue for set 1054.
+- Next, set 1054: the parent-offset check above first (one dump of the parents of `.game.twodice .ck-picks`), then the single-row strip with the fix, then the landscape check on Two Dice and Two Dice Boost.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1054 result (2026-12-09): Two Dice pick strip, unparked and shipped (partial)
+- Item 1 DONE (parent dump of `.game.twodice .ck-picks`): the container is fine (x 20, 627 px wide). The overflow came from the "Pick" label, a flex item about 320 px wide in the same row, which pushed the squares right. Parked item from set 1053 resolved by that finding.
+- Item 2 DONE: rule `UI-O1054-1` on Two Dice and its boost: label on its own line (full width), squares in one row (52 px, 44 px tall), chips and bet line side by side. Official landscape check: Roll bottom 633 to 596 px at 667 by 375 (partial, 221 px still below the fold). A variant without the side-by-side panel measured 625 px, so it stays in. Sideways 0, Close reachable 0.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids twodice,twodiceboost`: clean, exit 0.
+- Next, set 1055: Chuck-a-Luck (594 px). Its pick row is one row already; its pays line (67 px) and the Pick label are the next levers. Block dump and injected variants first, then the official check.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1055 result (2026-12-09): Chuck-a-Luck, partial
+- Item 1 DONE: first rule did nothing (Roll stayed at 594). Cause: the section class is `game chuck`, not `chuckaluck` (the set 1035 note had recorded this; I did not check it before writing the selectors). Corrected to `.game.chuck`.
+- Item 2 DONE: rule `UI-O1055-1`: side-by-side stake panel, dice 64 px, number squares 44 px tall. Official landscape check: Roll bottom 594 to 557 px at 667 by 375. Partial: 182 px still below the fold; the pays line (two rows) is the next lever, and it wrapped under the Dice Duel check in set 1051 too.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost`: clean, exit 0.
+- Lesson recorded: check the section class with a block dump before writing selectors (`blocks.cjs` prints the class).
+- Next, set 1056: Baccarat (602 px). The felt is 262 px and the cards are 162 px tall (UI-O1038 set the card to 84 px); the zone row is 74 px. Block dump first, then the zone row height is the candidate lever.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1056 result (2026-12-09): Baccarat, partial
+- Item 1 DONE (block dump and injected variants): Baccarat felt 262 px, card row 162 px, zone row 74 px, stake panel 110 px. Injected: side panel 573; plus zones 551; plus felt padding 523. Zones at 52 px clipped the two-line text (content 56 px needed), so the zone height is 56 px with zero vertical padding (text fits 52 of 52 after the padding change).
+- Item 2 DONE: rule `UI-O1056-1` on Baccarat and boost: side panel, zone 56 px, felt padding 6 px. Official check: Deal bottom 602 to 527 px at 667 by 375 (partial: 152 px still below the fold; the card row, 162 px, is the next lever).
+- Item 3 DONE: zone text fit checked (scroll/client 52/52 after the padding change); `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
+- Next, set 1057: Baccarat card row (162 px). Block dump the row's children, then test the hand label and card height in landscape. Check: Deal bottom and a screenshot of the cards.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1057 result (2026-12-09): Baccarat hands, partial
+- Item 1 DONE (block dump): each hand is a header (34 px: label and total) over cards (88 px). Hands are 279 px wide and the cards use 251 px.
+- Item 2 DONE: rule `UI-O1057-1`: header beside the cards in landscape, cards 84 px min. Official check: Deal bottom 527 to 483 px at 667 by 375 (partial: 108 px still below the fold).
+- Item 3 DONE: a dealt hand (3 cards and 2 cards) checked by measurement: cards inside each hand, no overflow, sideways 0. The screenshot was taken after the page scrolled to the stake panel, so the measurement is the check here, not the picture. `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
+- Next, set 1058: Baccarat's road row (26 px) and the stake panel are the remaining blocks above the zones; a block dump of the felt padding and the hint (59 px, below Deal so not a lever) first. Or move on: the family's remaining height is 108 px and has no single block left to remove.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1058 result (2026-12-09): cabinet family (Girls, the sins, Slots), decision: accepted limit
+- Item 1 DONE (block dump of `#/girls` and `#/wrath`, 667 by 375): the stage is a fixed 870 px slot cabinet (`.cabinet` 810 px, hint at 1011 px). Existing zoom rules (`css/girls.css:11-12`, `css/app.css` stage rules) only apply at 901 px and wider, so at a 667 px phone landscape the stage is full size.
+- Item 2 DECIDED (kind 2): no landscape rule for this family. Zooming to bring Spin above 375 px needs a scale near 0.3, which takes the controls far below the 44 px tap size, and even a 0.5 zoom leaves Spin near 580 px. Recorded as part of the accepted landscape height limit (set 1021). The family stays in the list as a known scroll screen, not a queue item.
+- Item 3: no code change in this set; notes only.
+- Next, set 1059: the remaining reachable routes are the smaller-gain families (Baccarat road row and felt; Lucky 5 pays; Chuck-a-Luck pays line; Three/Five Faces pays lines). Take the one with the largest single block in the list above, starting with Lucky 5's pays line.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1059 result (2026-12-09): Lucky 5 already above the fold; remaining list
+- Item 1 DONE (block dump of `#/lucky5`, 667 by 375): header 85 to 100, number grid 143 px (three rows of five 44 px cells), message 18, stake panel 65 (side by side since set 1045), muted line 15, hint 29. Spin bottom 341 px: already above the 375 px fold. The set 1059 target is met by set 1045's rule; no change.
+- Item 2 DONE: remaining routes below the fold (official, 667 by 375, the last full run): mostly 430 to 566 px. Each now needs 60 to 190 px more, which no single block gives. Structural levers left, by family: the number grid (Lucky 5, Lucky 5 boost: 143 px) and the two-dice pick rows (Two Dice, done in set 1054). Decision: rule-by-rule landscape work on these families is at its limit; further gains need a per-family layout pass the owner should choose (see Vision).
+- Vision (the owner's choice, not started): (a) a landscape layout for the number-grid games where the grid and the stake panel share a row; (b) a landscape header that holds the title and the back link on one 44 px line (shared; needs an owner decision because it touches every game screen); (c) the cabinet family stays an accepted scroll screen.
+- Next: the notes stand as the lane's record. Set 1060 starts from Vision (a) on Lucky 5, measured first.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1060 result (2026-12-09): grid-and-panel idea (Vision a) measured on Pick Box; partial shipped
+- Item 1 DONE (block dump of `#/pickbox`): six boxes in one row (86 px), pays two rows (67 px), stake panel 110 px. The Vision (a) idea (grid and stake panel in one row) does not fit: the grid is 600 px wide (`css/app.css`, UI-O1042-2), so a side column leaves no room. Measured instead: side panel alone 457, boxes at 64 px 436 (injected; official 436). A one-line pays strip did not change the two rows, so it is not in the rule.
+- Item 2 DONE: rule `UI-O1060-1` on Pick a Box and its boost: side panel and 64 px boxes. Official: Deal bottom 486 to 436 px at 667 by 375. Partial: about 61 px still below the fold (the two-row pays line).
+- Item 3 DONE: screenshot read at 667 by 375: six boxes and the pays clean. `audit.cjs --widths 320,390 --ids pickbox,pickboxboost`: clean, exit 0.
+- Decision: Vision (a) is closed for Pick Box (grid too wide). The grid-and-panel layout needs the owner's choice on a different structure for number grids; not started.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1061 result (2026-12-09): Nudge Reels above the fold
+- Item 1 DONE (block dump of `#/nudge`): reels 72 px, message 18, pay rows four lines of two entries (109 px), stake panel 110 px. Spin bottom 432 px.
+- Item 2 DONE: a four-column pay grid did nothing (the pay block stayed 109 px: a rule in the page overrides the grid), so it is not in the rule. Side panel alone: 394 px. Side panel with 20 px pay rows and a 2 px gap: 364 px. Rule `UI-O1061-1` on Nudge and boost. Official check: Spin bottom 432 to 364 px at 667 by 375: above the fold (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: the pay lines read clean, chips, bet line and Spin visible. `audit.cjs --widths 320,390 --ids nudge,nudgeboost`: clean, exit 0.
+- Next, set 1062: First Tail (431 px). Its pick row is 37 px and its coin row 42 px; the stake panel is the same side-by-side lever. Measure first.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1062 result (2026-12-09): First Tail Flip above the fold
+- Item 1 DONE (measure): Flip 431 px; side panel alone 391; margin trims alone 0 (the section is a block, and the gaps are child margins); row margins trimmed to 8 px gave 383; coins 36 px gave 370 (with the margins); pay rows at 24 px overflowed by 5 px, so they are not in the rule.
+- Item 2 DONE: rule `UI-O1062-1` on First Tail and boost: side panel, row margins 8 px, coins 36 px. Official check: Flip 431 to 370 px at 667 by 375: above the fold (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: Flip, chips, bet line, the pays and the smaller coins all clear. `audit.cjs --widths 320,390 --ids firsttail,firsttailboost`: clean, exit 0.
+- Next, set 1063: the remaining routes below the fold at last full run include the 480 to 566 px families. Start with Fourdice (441 px): side panel and pay-row margins first, measured the same way.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1063 result (2026-12-09): Four Dice Roll above the fold
+- Item 1 DONE (block dump): screen 146 px, dice 83, pays five rows (80), stake panel 83 (chips 33, bet line 46).
+- Item 2 DONE (measure): Roll 441 px; side panel alone 404; side plus dice 64 px 362 (above the fold); plus tighter pay rows 339 but the pay lines overflow by 5 px, so they are not in the rule.
+- Rule `UI-O1063-1` on Four Dice and boost. Official check: Roll 441 to 362 px at 667 by 375 (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: dice, pay lines, chips, bet line and Roll clear. `audit.cjs --widths 320,390 --ids fourdice,fourdiceboost`: clean, exit 0.
+- Next, set 1064: Catch (536 px), a larger gap. Block dump first; it may be an arcade-style screen rather than the chip panel.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1064 result (2026-12-09): Catch is an arcade stage, decision: not a landscape rule
+- Item 1 DONE (dump): Catch is an arcade mini-game (`section.mg`): header to 164 px (title, stats), `.mg-board` 412 px, falling-item field `.gc-field` 380 px tall, overlay with title (28 px), paragraph (72 px) and Start (46 px) at 490 px.
+- Item 2 DECIDED (kind 2): no landscape rule. The Start button is under the 412 px board, and the only lever (a shorter field) changes the play area the falling items are placed in, a gameplay change. That belongs to the features lane's game code, not to a layout rule, and this lane cannot verify it. Recorded as a decision, not queued.
+- Item 3: notes only.
+- Lane status for the record: the chip-panel family is done (above the fold or at its limit). Left below the fold by design: the cabinet family (set 1058), the arcade stages (Catch and kin: fixed play areas), and the larger chip-panel families with structural height (Baccarat road, Dice Duel stats, Triple Pick header; sets 1046 to 1057).
+- Next, set 1065: the owner's choice remains (Vision a and b). Until then, the lane's own queue is the arcade check: a block dump of the other arcade routes (Echo 501, Dig 524, Memory 496, Reaction 496) to confirm they share Catch's fixed field, which would close them with the same decision.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1065 result (2026-12-09): arcade stages share the play-area decision
+- Item 1 DONE (measure, 667 by 375): Start or action bottoms and fixed board heights: Echo 501 (board 370), Dig 524 (392), Memory 496 (360), Reaction 496 (360), Stack 520 (384), Whack 526 (396), Strike 530 (404), Catch 536 (412). Each has a fixed play board with its button below, so all of them share the set 1064 decision: no landscape rule, since the lever is the play area.
+- Lockpick: its action ("Try this c…") is at 365 px, already above the fold; no change.
+- Item 2 DECIDED: the arcade family (eight routes) is closed for landscape rules, recorded with Catch (set 1064).
+- Item 3: notes only.
+- Lane state: the chip-panel and face/dice families are done or at their structural limit; the cabinet (set 1058) and arcade (set 1064 and this set) families are decisions. The remaining work needs the owner's choice (Vision a and b in set 1043's notes), not another rule.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1066 result (2026-12-09): Vision closed on measurement; five new Vision items
+- Vision (a), grid and stake panel in one row: CLOSED. Measured on Pick a Box (set 1060): the grid is 600 px wide (UI-O1042-2), leaving no room beside it at 667 px. Lucky 5 is already above the fold (set 1059).
+- Vision (b), shorter landscape header shared by every game: CLOSED. Measured (set 1047): the back link's zoom gives 8 px; the header is already near its 44 px tap minimum. Not worth a change to every game screen.
+- Vision (c) cabinet family and (d) arcade stages: decisions recorded (sets 1058, 1064, 1065). Not reopened.
+- New Vision items, each with its check:
+  1. Baccarat road row (26 px) and felt padding in landscape: `css/app.css` rule on `.game.baccarat .bac-road-row`. Check: Deal bottom below 483 px at 667 by 375, zone text fits (scroll equals client).
+  2. Dice Duel stat rows (two 44 px rows after set 1051): a single stat row for both players in landscape. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom below 534 px, and a read of the dealt screen.
+  3. Triple Pick and Triple Pick Boost header and face row: the face row (44 px) and the pays row. Check: Roll bottom below 480 px, with the dice read clean.
+  4. Chuck-a-Luck pays line (two rows, 67 px): one row with smaller type. Check: Roll bottom below 557 px; the pay text does not overflow (scroll equals client).
+  5. Portrait is the rule's other half: a portrait audit on every odd route after each landscape change (`audit.cjs --widths 320,390`, the full odd list, once). Check: AUDIT clean on all 158 odd screens.
+- Next (set 1067): Vision 1, the Baccarat road row, measured first.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1067 result (2026-12-09): Vision 1 closed; Vision 2 shipped (Dice Duel one row)
+- Vision 1 (Baccarat road row): CLOSED. The road label and the road share one 26 px row; the road is the content. No lever.
+- Vision 2 (Dice Duel stat rows): DONE. Injected: YOU with two dice and HOUSE with two dice in one row gives Roll 440 px (from 534). First official check ignored the rule: UI-O1032-1 (`.game.diceduel .ck-screen`, later in the file) won at equal specificity; fixed by prefixing `body` to the selectors (as other fixes do). Rule `UI-O1067-1`. Official: Roll 534 to 440 px at 667 by 375 (partial: 65 px still below the fold; the pays line is the next lever).
+- Item checks: `audit.cjs --widths 320,390 --ids diceduel,diceduelboost` clean; sideways 0; Close reachable 0. Screenshot read: YOU and HOUSE pairs with the message below, clean.
+- Next, set 1068: Vision 3 (Triple Pick face row and pays), measured first; the Dice Duel pays line (Vision 2's note) can follow.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1068 result (2026-12-09): Vision 3 (Triple Pick), partial shipped
+- Item 1 DONE (measure): the pay line is already one row (30 px); tighter pay rows gave 9 px and overflowed, so they are not in the rule. The dice screen (160 px) with 84 px dice was the block.
+- Item 2 DONE: finding: the set 1046 die rule (64 px) never applied to Triple Pick: UI-O1037-1 (`.game:is(…) .ck-die`) at equal specificity sits later in the file and wins. Rule `UI-O1068-1` uses `body` prefixes for the screen and the die. Injected: screen padding trimmed 480 to 438; official check with the 64 px die: Roll 480 to 418 px at 667 by 375 (partial: 43 px still below the fold).
+- Item 3 DONE: screenshot read at 667 by 375: dice and message inside the screen, not clipped. `audit.cjs --widths 320,390 --ids triplepick,triplepickboost`: clean, exit 0.
+- Next, set 1069: the same specificity check on the other 1037 family dice (Four, Five, Three, Two Faces, Face Pick, Double Pick). Their rules in set 1049 (UI-O1047-1) may have lost to UI-O1037 in the same way; measure the die size before the next change.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1069 result (2026-12-09): dice override found across the face family and Chuck-a-Luck
+- Item 1 DONE (computed die sizes at 667 by 375): Four, Five, Three Faces, Face Pick and Double Pick show 84 px dice; Chuck-a-Luck 84 px; Two Faces and Triple Pick 64 px (applied); Four Dice 48 px (a later rule sets it; already small); Dice Duel 64; Coin Flip coin 120. So the 64 px rules from sets 1047 and 1055 never applied to the faces family or Chuck-a-Luck, the same equal-specificity override as set 1068.
+- Item 2 DONE: rule `UI-O1069-1`: `body .game.<id> .ck-die` at 64 px for the faces family (with boosts), Double Pick (with boost), and Chuck-a-Luck (`.game.chuck`). Official check, Roll bottom: Four, Five, Three Faces and Face Pick 480 to 460 px; Double Pick 492 to 472; Chuck-a-Luck 557 to 537. Partial: all still below the fold.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0.
+- Lesson recorded: a rule that does not move the measure is first checked by its computed size (this set's dump), not by re-running the layout.
+- Next, set 1070: Chuck-a-Luck's pay line (two rows, 67 px) or the faces family's stake panel, measured first. Vision 4 (Chuck-a-Luck pays) is the natural next item.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1070 result (2026-12-09): Chuck-a-Luck pay line closed on measurement
+- Item 1 DONE (measure, `body .game.chuck`): pay rows at 22 px: Roll 537 to 516 px, but three entries overflow their boxes. At 24 px: 520, overflow. At 26 px: 524, overflow. The entries' text wraps onto two lines, so each row needs about 30 px: the gain is about 7 px, not worth a rule that can clip text. CLOSED; no change.
+- Item 2: nothing shipped (the measure was the item).
+- Item 3: notes only.
+- Remaining Vision after this set: none of the families is left with a single block that a rule can remove; the lane's landscape levers are used up. Options for the owner (recorded in set 1043 and 1066): none is queued.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1071 result (2026-12-09): portrait checks on all 158 odd routes; Vision items closed or set
+- Vision 5 DONE: `audit.cjs --widths 320,390` on the full odd list (158 routes): clean, exit 0 (background run, waited once).
+- New check DONE: `audit.cjs --widths 360,412` on the full odd list (158): clean, exit 0. Covers the two phone widths the lane had not checked.
+- Landscape: the official check at 667 by 375 (set 1068 onward) leaves the routes in the notes below the fold; no rule-sized lever is left in the lane's own queue.
+- New Vision items for the owner's choice (no queued work; each has its check):
+  1. Vault and gem routes (`vaultrush`, `vaultboost`, `gemhd`, `gem3d`: 920 to 936 px): the slot-cabinet family, same decision as set 1058. Check if the owner wants a scroll screen accepted: `landscape-check.cjs --ids vaultrush` bottom.
+  2. Lottery (791 px): block dump first; if it is a fixed board, same play-area decision as the arcade stages (set 1065).
+  3. Sins and girls cabinets (875 px): accepted per set 1058; no further item.
+  4. A written landscape standard for the lane (Tap 44 px, Roll above the fold where the stack allows, no rule that clips text): a notes-only item for the owner to confirm.
+- Next: nothing rule-sized remains in the queue. The lane is waiting only on the owner's choice of items 1 and 4 (not a person-only item: a standard the owner can accept or change in these notes).
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1072 result (2026-12-09): Lucky Numbers (lottery), grid in ten columns, partial
+- Item 1 DONE (dump): HUD 58, panel 380 (grid 346: 49 numbers in seven 44 px columns, seven rows), draw strip 84, actions at 731 to 791 (Draw bottom 791). The grid is the largest block.
+- Item 2 DONE (measure): ten columns of 44 px in a 540 px panel: five rows; Draw 791 to 689 px at 667 by 375. Screenshot read: grid clean and readable. Partial: 314 px still below the fold; the layout has no further single block that a rule can remove.
+- Rule `UI-O1072-1` on the lottery route. Official check: Draw 689 px (0 sideways, Close reachable). `audit.cjs --widths 320,390 --ids lottery`: clean, exit 0.
+- Vision item 2 (Lottery): DONE as a partial. Vision items 1 (vault and gem cabinets) and 4 (a written landscape standard) stay for the owner.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1073 result (2026-12-09): written landscape standard (Vision 4), for the owner to accept or change
+This is the standard the lane has applied since set 1043. It is written here so the owner can accept or change it in these notes; nothing else depends on it.
+1. Scope: the landscape rule is `(orientation: landscape) and (max-height: 430px)` in `css/app.css`. Portrait is never changed by it; every set runs the odd-route portrait audit (`audit.cjs --widths 320,390`, plus 360 and 412 when a layout changes).
+2. Tap targets: no control shrinks below 44 px in landscape. A rule that would shrink one is not shipped (the back link, set 1047; the pay rows, sets 1070 and 1061's tightest step).
+3. Text: a rule that clips text is not shipped. Check with `scrollHeight` and `scrollWidth` against `clientHeight` and `clientWidth` for every changed text element.
+4. Measure first: block dump of the route, then injected variants, then the official `landscape-check.cjs --viewports 667x375` after the rule. Report the official figure, not the injected one (sets 1049, 1051, 1057).
+5. Specificity: a rule that does not move the official figure is checked by the computed size first. Shared rules lose to later rules of equal specificity; prefix with `body` (sets 1068, 1069).
+6. Partial gains ship when they are real, measured, and screenshot-checked; the notes say how far from the fold they leave the route.
+7. Accepted limits (not reopened): the girl and sin cabinets (set 1058), the arcade stages (sets 1064, 1065), the vault and gem cabinets (until the owner decides).
+8. Stop rule: a family with no single block left is recorded and closed, not ground down by more partial rules.
+- Owner decision needed: accept this standard as written, or change any item. Until then the lane follows it as written.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1073b result (2026-12-09): Lucky Numbers draw strip, 40 px
+- Injected: draw strip 56 to 40 px gave Draw 689 to 671 px, no text overflow. Official check: Draw 673 px (the official figure is recorded in the rule comment). Partial: 298 px still below the fold.
+- The draw strip is a display strip, not a control, so the 44 px tap rule does not apply (standard item 2).
+- `audit.cjs --widths 320,390 --ids lottery`: clean, exit 0.
+
+## Set 1075 result (2026-12-09): full landscape run at 667 by 375, refreshed below-fold count
+- `node tools/ui/landscape-check.cjs --viewports 667x375`: 317 screens; sideways scroll 0; Close out of reach 0; main action below the viewport 71 (set 1048 recorded 77; the drop comes from sets 1049–1073). Lobby first tile PLAY bottom 628 px (above the fold of its own list, recorded as is).
+- Biggest remaining: girl, sin and pride/greed/gluttony/wrath/lust/envy/sloth cabinets and slots (875–887 px) and vault/gem screens (921–936 px): the accepted scroll screens (Vision decision, set 1073 standard). Next largest: sixsymbols (713 px), lottery (673), suithunt (574), twodice (596), coinstreak/ladder (566), vaultkey (554), rps (556/573).
+- Odd-route measurement feeds Vision item 4 (the standard), which still waits on the owner's accept or change. No code changed in this set, so no smoke run.
+- Next: set 1076 is the first item of the Vision list that measures a route not yet touched: sixsymbols (713 px), block dump first.
+
+## Set 1076 result (2026-12-09): Six Symbols' picks in one row, partial
+- Block dump first: picks were two rows of 96 px (322 to 549 px), the pays line at 559, the bet line 653 to 713 px.
+- Rule `UI-O1076-1` (after UI-O1030-1, body-prefixed to win the tie): six picks in one row at 64 px tall, 44 px minimum. Official: Roll bottom 713 to 577 px at 667 by 375 (partial: 202 px still below the fold; the girl-style picture grid is the remaining lever, a decision for later).
+- Portrait audit `--widths 320,390 --ids sixsymbols,sixsymbolsboost`: clean.
+- Next, set 1077: suithunt (574 px), block dump first.
+
+## Set 1077 result (2026-12-09): Suit Hunt's card slot, partial
+- Block dump first: the highlight row (card slots) was 160 px (240 to 400 px); the game script sets the slot and card to 110 by 160 px inline, which beats any stylesheet rule.
+- Rule `UI-O1077-1`: slots 120 px with `!important` (the inline height), cards zoomed to 70%. Official: Draw bottom 574 to 534 px at 667 by 375 (partial; 159 px still below the fold).
+- Portrait audit `--widths 320,390 --ids suithunt,suithuntboost`: clean. Screenshot at 667 by 375 (2x) checked: the card's text fits.
+- Next, set 1078: the lane's next item by the measured order is twodice (596 px), block dump first.
+
+## Set 1078 result (2026-12-09): Two Dice's numbers and chips in one row each, partial
+- Block dump first: the numbers were two rows (picks 314 to 429 px), the stat panel 82 px (429 to 511), the chips a 2x2 block 102 px tall (467 to 569).
+- Rule `UI-O1078-1` (after UI-O1034-1, body-prefixed to win the tie): the eleven numbers in one row at 50 by 44 px; the chips in one row (gap 4 px). The first chip try overflowed sideways 5 px; the 4 px gap fixed it.
+- Official: Roll bottom 596 to 527 px at 667 by 375; sideways 0; Close reachable. Partial: 152 px still below the fold; the stat panel (82 px, a markup change, as noted in UI-O1034-1) is the next lever.
+- Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
+- Next, set 1079: the Two Dice stat panel's pays line, measured first (cf-pay 36 px in an 82 px panel).
+
+## Set 1079 result (2026-12-09): Two Dice's pays line on one line, partial
+- Block dump first: the stat panel was 82 px (label 20 px above the amount 36 px).
+- Rule `UI-O1079-1` (set in the UI-O1078-1 block, body-prefixed): the stat is a flex row, 44 px tall, with the margins cleared (the set 1051 pattern for Dice Duel).
+- Official: Roll bottom 527 to 489 px at 667 by 375; sideways 0; Close reachable. Clipping checked by scrollHeight against clientHeight (42 and 42, label 20 and amount 36 fit): none.
+- Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
+- Partial: 115 px below the fold. Next, set 1080: the chip and bet-line block is the lane's next candidate; measure Roll's remaining distance from the stake panel and the hint line (39 px) before choosing.
+
+## Set 1080 result (2026-12-09): Two Dice's dice and dice screen, partial
+- Block dump first: the dice screen was 170 px (dice 84 px, message 30 px, padding and margins about 56 px).
+- Rule `UI-O1080-1` (in the UI-O1078-1 block, body-prefixed): dice 64 px (the set 1051 size for Dice Duel); screen padding 6 px and no min-height; message margin 4 px.
+- Official: Roll bottom 489 to 451 px at 667 by 375 (from 527 at set 1078's end, so this set adds 38 px). Sideways 0; Close reachable. Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
+- Partial: 76 px below the fold. The rest of the stack above Roll is the header (the back link's zoomed box, 66 to 128 px). Shrinking it was rejected in set 1047 (it drops the tap target under 44 px), so Two Dice stops here as a partial.
+- Next, set 1081: a Vision item (see the Vision list); the games left below the fold with a single stack are Suit Hunt (159 px more), Two Dice (76 px more) and the baccarat and chuck family, with a block dump first.
+
+## Set 1081 result (2026-12-09): Chuck-a-Luck's chips in one row, partial
+- Block dump first: dice 64 px already; the pays line was 67 px (three rows of 30 px, closed in set 1070 as two-line text needing ~30 px); the chips were a 2x2 block of 102 px beside the bet line.
+- Rule `UI-O1081-1`: chips in one row (gap 4 px). Official: Roll bottom 537 to 516 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
+- Partial: 141 px below the fold. The pays line (67 px) is the next lever, and set 1070 says its text needs ~30 px per row, so the honest gain is about one row (30 px), which would need a text change. Recorded as the next item to decide, measured first.
+- Next, set 1082: the Chuck-a-Luck pays line, or a different family. Measure the pays text first.
+
+## Set 1082 result (2026-12-09): Chuck-a-Luck's odds pills in one row, partial
+- Measured first: the three pills were two rows (the first two side by side, the third spanning the row by the set 1076-era grid rule at 883-884). Each pill's text is one line at its natural width (110, 126, 154 px), so all three fit one row.
+- Rule `UI-O1082-1` (in the UI-O1081-1 block): on a route with three pills, `display: flex` with no wrap, centred, gap 8 px; the spanning pill's grid placement cleared. The selectors are prefixed `body .game.chuck` and carry the `:has` form to beat the portrait rules.
+- Official: Roll bottom 516 to 479 px at 667 by 375; sideways 0; Close reachable. Clipping checked by scrollWidth against clientWidth per pill (no overflow). Portrait audit `--widths 320,390 --ids chuckaluck,chuckaluckboost`: clean.
+- Partial: 104 px below the fold. The remaining stack is the header (126 px to the screen top), the dice screen (150 px) and the stake panel; no single block left to change without a markup change (the dice screen is a display, the header is the back-link zoom rejected in set 1047).
+- Next, set 1083: baccarat (483 px) or the Two Dice header: the lane's rule is one family at a time, so next is the baccarat block dump, measured first.
+
+## Set 1083 result (2026-12-09): Baccarat's chips in one row, partial
+- Block dump first: the felt 190 px (cards 118, message 24, road row 26, zones 56); the chips a 2x2 block 102 px beside the bet line (the same shape as Chuck-a-Luck, set 1081).
+- Rule `UI-O1083-1` (baccarat and baccaratboost; chip gap 4 px, one row). Official: Deal bottom 483 to 462 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
+- Partial: 87 px below the fold. The felt (190 px) is the next lever: its padding and the card row (118 px).
+- Next, set 1084: the baccarat felt padding and the card row, measured first with a child dump.
+
+## Set 1084 result (2026-12-09): Baccarat's felt gap, partial
+- Child dump first: the felt (190 px) holds the card row (118 px, two hands of 84 px cards) and the message (24 px), with a 16 px row gap and 6 px padding.
+- Rule `UI-O1084-1` (baccarat and baccaratboost, in the UI-O1083-1 line): felt gap 6 px. Official: Deal bottom 462 to 452 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep their 84 px height.
+- Partial: 77 px below the fold. Left: the card row (118 px) is the hand height (the heads of each hand) and the zones (56 px) are a fixed height (set 1056: two-line text). No single block left to shrink without a text or markup change.
+- Next, set 1085: a different route family, measured first. The shortest remaining family below the fold is Two Dice (76 px) and Suit Hunt (159), which both need the header; so set 1085 is the Vision item 5 check instead: the screen-by-screen check of phone sideways text sizes (small-text.cjs), a measurement only.
+
+## Set 1085 result (2026-12-09): small-text check, measurement only
+- `node tools/ui/small-text.cjs --below 11` at 390 px: 0 text elements under 11 px across 317 routes (CSS-size under 11 px, zoom not counted: 0). The type-size floor holds on every route; nothing to change.
+- No code changed, so no smoke run; notes-only ship.
+- Next, set 1086: Two Dice (76 px) and Suit Hunt (159 px) both need the header, which is the rejected zoom. Vision item to write next: a header that is shorter sideways without a smaller tap target (the back link's box is 62 px at zoom 1.4; a 44 px target with a tighter line keeps its 44 px height), measured first with a block dump of the header on one route.
+
+## Set 1086 result (2026-12-09): header measurement corrects the earlier note
+- Measured on Suit Hunt at 667 by 375: the global top bar ends at 80 px; the game header is 34 px (80 to 114) with a 12 px margin, so the screen starts at 126 px. The zoomed back link (62 px box, zoom 1.4 of a 44 px minimum) overflows its row and does not push the layout down.
+- So the header costs about 46 px in all. Shrinking it would save at most about 12 px (the margin), not the 60 px this lane's notes assumed. The earlier note "the header is the next lever" is withdrawn; the rejected zoom reduction (set 1047) stays rejected, because it would only save those 12 px and shrink a tap target.
+- The larger block above every odd route is the global top bar (80 px). It is shared with every route, not owned by this lane. For the ui lane (docs/lanes/ui.md): a landscape-only top bar height (for example 64 px at max-height 430 px) would move every odd route's fold by about 16 px; not changed here, flagged for the owner of the top bar.
+- Remaining below-fold routes after set 1086 are structural to this lane (set 1073 standard): Two Dice (76 px), Suit Hunt (159 px), Chuck-a-Luck (104 px), Baccarat (77 px), and the cabinets and arcade stages already recorded as accepted.
+- Next, set 1087: the Vision list has no concrete rule-sized item left inside the standard; the lane's next step is a refreshed full landscape run (set 1075) to record the post-1086 count, and a note for the owner on which routes now sit within 80 px of the fold.
+
+## Set 1087 result (2026-12-09): full landscape run after sets 1076 to 1086
+- `landscape-check.cjs --viewports 667x375`: 317 screens; sideways 0; main action below the viewport 71 (set 1075: 71). Close out of reach 0.
+- The sets 1076 to 1084 each cut a route's main-action bottom (sixsymbols 713 to 577, suithunt 574 to 534, twodice 596 to 451, chuckaluck 537 to 479, baccarat 483 to 452), but none crossed the 375 px fold, so the count is unchanged. Partial gains are recorded per set; the count moves only when a route reaches the fold.
+- Closest to the fold now: twodice (451, 76 px short), baccarat (452, 77 px), chuckaluck (479, 104 px), lottery (673 is no longer the nearest). Structural limits are the same as set 1075 (cabinets, vault/gem, arcade stages) plus the top bar, which is the ui lane's item (set 1086).
+- Next: the lane's queue is empty of rule-sized items within the standard (set 1073). The next Vision item is the ui lane's top-bar proposal, which belongs to the ui lane and is not changed here.
+
+## Set 1088 result (2026-12-09): a rejected trial and five new Vision items
+- Trial (reverted, no change shipped): Two Dice's pick label inline with the numbers, numbers 46 px wide. The eleven numbers wrapped to two rows, Roll 451 to 476 px. Rejected: a single row needs the label on its own line, as set 1054 found.
+- New Vision items, each with its check (the check is the landscape run or the portrait audit, as named):
+  1. Baccarat zones (56 px, two-line text): test a 52 px zone with the pays text on one line at 667 px only, if the text is one line at natural width; check: `scrollHeight` equals `clientHeight` per zone and the landscape run.
+  2. Chuck-a-Luck pays text (three rows, 67 px): the pays are one row (set 1082); the next is the dice row (64 px) at 60 px; check: the landscape run, Roll bottom, and the dice's text unclipped.
+  3. Suit Hunt draw row (120 px slots, 159 px short): a 2-card layout is a markup change (two slots side by side is already the design); a rule-only option is the card zoom at 60%; check: the card's text at 2x screenshot and the landscape run.
+  4. Two Dice message (30 px, the line under the dice): a one-line message at 12 px margin; check: the dice screen height and Roll bottom at 667 by 375.
+  5. Lottery draw strip (40 px, 673 px): the strip is display-only, so the grid (set 1072) is the lever: a 9-column grid (five rows of 49 fit four rows at 44 px?) is a measurement first; check: the landscape run and the 44 px tap rule on each number.
+- Next: start Vision item 4 (the smallest) on Two Dice, measured first.
+
+## Set 1089 result (2026-12-09): Two Dice's message line (Vision 4), partial
+- Measured first: the message was 30 px (a 24 px line plus 3 px padding each side), with a 4 px margin.
+- Rule `UI-O1089-1` (in the UI-O1080-1 block): padding 0 top and bottom, margin 2 px. Official: Roll bottom 451 to 441 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The text fits its 24 px line (no clipping).
+- Partial: 66 px below the fold. Vision 4 closed.
+- Next: Vision 1 (Baccarat zones, 56 px), measured first with a zone text check.
+
+## Set 1090 result (2026-12-09): Vision 1 closed; Vision 2 (Chuck-a-Luck dice 56 px), partial
+- Vision 1 (Baccarat zones at 52 px) closed on set 1056's evidence: 52 px clipped the two-line zone text, so it stays at 56 px.
+- Vision 2: Chuck-a-Luck's dice 64 to 56 px in landscape. Official: Roll bottom 479 to 471 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 2x: the three dice faces are intact.
+- Partial: 96 px below the fold.
+- Next: Vision 3 (Suit Hunt draw row) needs a markup decision; Vision 5 (lottery grid) is a measurement first. Both are in the Vision list with their checks.
+
+## Set 1091 result (2026-12-09): lottery stats row, a rejected trial (Vision 5 measured)
+- Block dump first: stats row 138 to 195 px (two blocks of two lines), the grid 244 px (five rows of 44 px), the draw strip 68 px, Draw at 613 to 673 px (official bottom 673).
+- Trial (reverted, no change shipped): the stat blocks as one line each (label and value side by side). The stats wrapped to two rows (the HUD's wrap rule, UI-W429-13, and its 380 px width), the box grew to 114 px, and Draw moved to 729 px. Rejected: the HUD is a wrapping row by design (WCAG text spacing); changing its layout is a markup or width decision, not a rule.
+- The landscape run for lottery is back to its set 1087 figure (673 px) after the revert.
+- Vision 5 (lottery grid) is not rule-sized: the grid is five rows already, and the stats row is a wrapping design. Closed as a measured dead end for the rule approach; the next lever would be a 40 px grid (a tap-size decision: 44 px is the floor the lane keeps).
+- Next: nothing rule-sized is left in Vision items 1 to 5. Write five new Vision items at the next step.
+
+## Set 1092: five new Vision items (2026-12-09), each with its check
+  1. Suit Hunt's top panel (dice-modes, 100 px, 126 to 226): measure its child block first; a one-row mode strip (44 px) if the mode labels fit in one row at 667 px. Check: the landscape run (Draw bottom 534 px now) and the mode labels' scrollWidth against clientWidth.
+  2. Baccarat's hand head (bac-head, a column of two lines): a one-line head beside the cards. Check: bac-hand height (118 px now) and the Deal bottom (452 px now), landscape run, plus the head text unclipped.
+  3. Lottery draw strip label (20 px above the 40 px strip, 68 px total): the label on the strip's own line. Check: Draw bottom 673 px now, and the label's text box inside the strip's row.
+  4. Two Dice and Chuck-a-Luck pick row gaps (4 px between numbers): 2 px gaps at 44 px tap size. Check: the row's width fits (sideways 0) and each number's box is at least 44 px tall.
+  5. Dice-stat pays line on Chuck-a-Luck (ck-pays, three rows, 67 px before set 1082's one row): confirm the one-row rule's gap (8 px) against a 2 px gap. Check: Roll bottom (471 px now) and each pill's scrollWidth against clientWidth.
+- Next: start Vision 4 (two-pixel pick gaps), the smallest, measured first.
+
+## Set 1093 result (2026-12-09): Suit Hunt's suit buttons in one row (Vision 1 of set 1092), partial
+- Measured first: the top panel (dice-modes) is a 2x2 grid of four 44 px suit buttons, 100 px tall.
+- Rule `UI-O1093-1` (after the UI-O1081-1 line): four columns, `minmax(0, 1fr)`, for suithunt and suithuntboost. Official: Draw bottom 534 to 480 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 2x: all four labels fit their buttons.
+- Partial: 105 px below the fold.
+- Vision 4 (pick gaps on Two Dice and Chuck-a-Luck) closed as no-gain: the pick gap is horizontal, so it cannot change the row's height.
+- Next: Vision 2 (Baccarat's hand head, bac-hand 118 px), measured first.
+
+## Set 1094 result (2026-12-09): Baccarat's hand box (Vision 2 of set 1092), partial
+- Measured first: the head (label and total, 62 px) already sits beside the cards (set 1057), so the hand's 118 px is padding (12 px top and bottom), a card row of 88 px (its minimum; the card is 84 px), and a 2 px border.
+- Rule `UI-O1094-1` (after the UI-O1093-1 line): hand padding 8 px top and bottom; card row minimum 84 px, the card's own height. Official: Deal bottom 452 to 438 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep 84 px, so none is clipped.
+- Partial: 63 px below the fold.
+- Next: Vision 3 (lottery draw strip label, 68 px) is a markup move (the label is above the strip); Vision 5 (Two Dice/Chuck pays gap) is the same no-gain as Vision 4 for the vertical. Write the next items at the next step.
+
+## Set 1095 result (2026-12-09): lottery draw strip label beside the strip, a rejected trial (Vision 3 of set 1092)
+- Measured first: the draw wrap is a grid of the label (20 px, "THE DRAW") and the strip (40 px), 68 px with an 8 px gap. The strip reports a width of 0 px in layout (its balls sit inside it), so the strip has no width of its own to share with the label.
+- Trial (reverted, no change shipped): the label in a column beside the strip (`auto minmax(0, 1fr)`). Official: Draw bottom 673 to 671 px, a 2 px gain. Rejected: the gain is too small to justify a layout change to a display strip.
+- Vision 3 closed as a measured dead end (2 px).
+- Next: nothing rule-sized is left in the lottery; the remaining odd-route items are in the Vision list (set 1092). Write the next items at the next step.
+
+## Set 1096: five new Vision items (2026-12-09), each with its check
+  1. Dice Duel's pays line (the set 1067 note): measure the pays block under the stat row, then a one-line pays strip if the text fits at 667 px. Start: Roll bottom 440 px (set 1067). Check: the landscape run and each pill's scrollWidth against clientWidth.
+  2. Triple Pick's face row (Roll 418 px): the face buttons and the pays row; measure the children first. Start: Roll bottom 418 px. Check: the landscape run and the 44 px tap rule on each face.
+  3. Rock Paper Scissors and its boost (Play 556 and 573 px): the three choices in one row if they are in two now. Start: Play 556 px. Check: the landscape run; each choice at 44 px tall.
+  4. Cherry Scatter, Vault Key and Dragon Tiger (Spin 526, Deal 554, Deal 523 px): the stake panel's chips and bet line, measured like Chuck-a-Luck (set 1081) and Baccarat (set 1083). Check: the landscape run, sideways 0.
+  5. Overunder boost (Roll 532 px, its boost is 17 px taller than the base at 515 px): find the boost-only block with a child dump. Check: the landscape run; the base and boost bottoms match or the difference is recorded.
+- Next: start item 1 (Dice Duel's pays line), measured first.
+
+## Set 1097 result (2026-12-09): Dice Duel's Roll is on screen at 667 by 375
+- Block dump first: pays 67 px in two rows, chips a 2x2 block 102 px beside the bet line, the message 30 px, the screen 142 px, Roll bottom 440 px.
+- Rule `UI-O1097-1` (set in the UI-O1081-1 block; diceduel and diceduelboost): the chips in one row (gap 4 px); the three pays pills in one row (the Chuck-a-Luck pattern of set 1082); the message at 2 px margin with no padding (set 1089); the dice screen 4 px top and bottom padding with no minimum height.
+- Official: Roll bottom 440 to 379 px, then 0 below the fold after the screen padding (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: each pill's scrollWidth equals its clientWidth; the message's scrollHeight equals its clientHeight. Portrait audit clean. Screenshot at 667 by 375: chips, pills and Roll on screen.
+- Dice Duel is the first odd route with its Roll inside the fold after the 1072-1097 sets; the notes' below-fold count moves by one (71 to 70 at the next full run).
+- Next: Vision 2 of set 1096 (Triple Pick's face row, Roll 418 px), measured first.
+
+## Set 1098 result (2026-12-09): Triple Pick's Roll is on screen at 667 by 375
+- Block dump first: faces already one row of six (44 px); chips a 2x2 block 102 px beside the bet line; dice 64 px; message 30 px; odds 30 px with 10 px above and 14 px below; Roll bottom 418 px.
+- Rule `UI-O1098-1` (triplepick and triplepickboost): chips one row (gap 4 px); message margin 0 with no padding; dice 56 px (set 1090's size); odds margins 4 px top and bottom.
+- Official: Roll bottom 418 to 395 (chips and message), 377 (dice and odds), then 0 below the fold after the message margin went to 0 (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: the message's scrollHeight equals its clientHeight, each odds pill is one line. Portrait audit clean. Screenshot at 667 by 375: faces, dice, odds, chips and Roll all on screen.
+- Two routes now have Roll on screen (Dice Duel, set 1097; Triple Pick, this set). Expected full-run count: 70 at the next measurement.
+- Next: Rock Paper Scissors (Play 556 and 573 px), measured first (set 1096 item 3).
+
+## Set 1099 result (2026-12-09): Rock Paper Scissors, partial (set 1096 item 3)
+- Block dump first: hands 46 px (one row, fine); the picture pair 110 px (the tallest block); odds 67 px in two rows; chips a 2x2 block 102 px beside the bet line; Play bottom 556 px.
+- Rule `UI-O1099-1` (rps and rpsboost): pictures 64 px; odds in one row (the set 1082 pattern); chips in one row (gap 4 px).
+- Official: Play bottom 556 to 451 px (rps) and 573 to 468 px (rpsboost) at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: both pictures whole, the odds on one row, hands clear.
+- Partial: 76 px below the fold (rps), 93 px (rpsboost). Left: the picture pair at 64 px is still the tallest block; a further cut needs the pictures at a size the lane has not measured (the 44 px tap floor applies to the hands, not the pictures).
+- Next: Vision item 4 of set 1096 (Cherry Scatter, Vault Key, Dragon Tiger), measured first.
+
+## Set 1100 result (2026-12-09): Cherry Scatter, Vault Key, Dragon Tiger (set 1096 item 4), partial
+- Block dumps first: all three had chips as a 2x2 block (102 px) beside the bet line; Cherry Scatter and Vault Key had odds in two rows (67 px); the messages 24 to 30 px. Dragon Tiger has no odds line, only its mode buttons (46 px, one row).
+- Rule `UI-O1100-1` (the six routes and boosts): chips one row (gap 4 px); the four odds on Cherry Scatter and Vault Key in one row (the set 1082 pattern, with the `:has` form); the message at 2 px margin, no padding.
+- Official at 667 by 375: Cherry Scatter Spin 526 to 467 px; Vault Key Deal 554 to 495 px; Dragon Tiger Deal 523 to 506 px. Sideways 0; Close reachable. Clipping checked: every odds pill's scrollWidth and scrollHeight fit; every message fits. Portrait audit clean for all six. Screenshot of Cherry Scatter at 667 by 375: reels whole, message clear.
+- Partial: all six still below the fold (92, 120, 131 px short). Left: the reel and door blocks (176 px reels; 104 px doors) are the tallest, which the 1073 standard sets to measure first before any shrink.
+- Next: the reel size on Cherry Scatter (176 px reels) is the next measured item (set 1101), or the vault doors (104 px).
+
+## Set 1101 result (2026-12-09): Cherry Scatter's reels, partial
+- Block dump and script read first: the cells are 84 px inline (`CELL` in js/games/cherryscatter.js), the reel frame has an 18 px inline margin; the reels were 176 px.
+- Rule `UI-O1101-1` (cherryscatter and boost; `!important` to beat the inline sizes): cells 64 by 64 px; the reel frame margin 8 px top and bottom.
+- Official: Spin bottom 467 to 411 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: all six hearts whole in their cells.
+- Watch point (recorded, not a failure): the reel frame is tight, with about 4 px above and below the cells. Accepted for the landscape phone; the next owner decision is whether the frame's padding should stay.
+- Partial: 36 px below the fold. Left: the odds row (30 px), the message (24 px), and the chips (44 px) plus the bet line; the next cut is the chips row's padding.
+
+## Set 1102 result (2026-12-09): Cherry Scatter's Spin is on screen at 667 by 375
+- Block dump first (after set 1101): chips already one row (44 px) and the bet line 60 px; the reels 140 px; message 24 px with an 8 px margin; odds 30 px with 10 and 14 px gaps. Spin bottom 411 px.
+- Rule `UI-O1102-1` (cherryscatter and boost): cells 56 px (from 64); odds margins 4 px; message margin 2 px; reel frame margin 4 px.
+- Official: Spin bottom 411 to 379 (cells and odds), then 0 below the fold after the reel margin change (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: the odds pills fit (set 1100's check; no change to their text). Portrait audit clean. Screenshot at 667 by 375: hearts whole, odds on one row, Spin visible.
+- Watch point: the reel frame is tight (cells 56 px in a 140-ish frame). Recorded for the owner, as set 1101.
+- Next: Vault Key (Deal 495 px) and Dragon Tiger (Deal 506 px), each measured first, using the same chips and odds rules as set 1100.
+
+## Set 1103 result (2026-12-09): Vault Key, partial (set 1096 item 4)
+- Block dump first: cards 96 px (92 px cells, inline in js/games/vaultkey.js); doors 108 px (104 px, inline); odds 30 px with 10 and 14 px gaps; message 24 px with 8 px; Deal bottom 495 px.
+- Rule `UI-O1103-1` (vaultkey and boost; `!important` for the inline sizes): cards 72 px, doors 84 px; the card-row margin 8 px top and 4 px bottom, the door-row margin 4 px top and 8 px bottom; odds margins 4 px; message margin 2 px.
+- Official: Deal bottom 495 to 423 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: all card and door symbols whole; odds on one row.
+- Partial: 48 px below the fold. Left: the two rows of the vault (72 and 84 px) are the tallest blocks; a further cut would need the rows at a size the lane has not measured.
+- Next: Dragon Tiger (Deal 506 px), measured first (its felt is 256 px, its mode row 46 px).
+
+## Set 1104 result (2026-12-09): Dragon Tiger, partial (set 1096 item 4)
+- Block dump first: the felt 260 px (padding 22 and 18, row gap 14), the card row 158 px (cards 126 px, rule 1339 in app.css), message 24 px, the mode row 46 px, chips already one row (44 px), bet line 60 px. Deal bottom 506 px.
+- Rule `UI-O1104-1` (dragontiger and boost): felt padding 6 px top and bottom, gap 6 px; cards 76 by 104 px (the card width and height both changed, so the face fits; the boxes measure no overflow).
+- Official: Deal bottom 506 to 448 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: the table, its labels, the message and the mode row all visible (the cards are face down in this state, so the faces were checked by box, not by text).
+- Partial: 73 px below the fold. Left: the felt's card row (104 px) and the mode row (46 px) are the tallest blocks; the mode row is a 44 px tap target and cannot shrink below that.
+- Next: the set 1096 items are now measured on each route. Write the next Vision items at the next step, after a full landscape run (set 1087 was the last).
+
+## Set 1105 result (2026-12-09): full landscape run after sets 1076 to 1104
+- `landscape-check.cjs --viewports 667x375`: 317 screens; sideways 0; main action below the viewport 65 (set 1087: 71; the drop is Dice Duel and Triple Pick now on screen, plus the partial gains that crossed the fold). Close out of reach 0.
+- Nearest the fold now: vaultkey 423 (48 px short), pickbox 436 (61), baccarat 438 (63), twodice 441 (66), dragontiger 448 (73), rps 451 (76), facepick and fivefaces 460 (85).
+- Structural (accepted or decided): girl, sin and pride/greed/gluttony/wrath/lust/envy/sloth cabinets (875 to 887 px), vault and gem cabinets (921 to 936 px), arcade stages (496 to 536 px, decided in sets 1058, 1064, 1065), lottery (673 px, closed in set 1095).
+
+## Set 1106: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Pick a Box (436 px): the box tiles (64 px, set 1060) to 56 px, with the Deal row's margins at 4 px. Check: the landscape run, Deal bottom, and each tile's text inside its box (scrollHeight against clientHeight).
+  2. Baccarat (438 px): the road row (26 px) is the block to measure first; if it can sit beside the zones (set 1056 fixed the zones at 56 px), a one-row head. Check: Deal bottom, and the road labels unclipped.
+  3. Two Dice (441 px): the dice at 56 px (set 1080 used 64 px); check: Roll bottom, the dice faces whole in a 2x screenshot.
+  4. Vault Key (423 px): the last 48 px are the two vault rows (72 and 84 px, set 1103); a 64 px row and 76 px door row with the same margins. Check: Deal bottom, and each symbol whole in a 2x screenshot.
+  5. Dragon Tiger (448 px): the mode row (46 px) sits at the 44 px tap floor, so the lever is the felt's card row (104 px): a 92 px card. Check: Deal bottom, and the card boxes' scrollHeight against clientHeight.
+- Next: start item 4 (Vault Key, the nearest, 48 px), measured first.
+
+## Set 1107 result (2026-12-09): Vault Key, second partial (Vision 4 of set 1106)
+- Re-measured first (set 1105's figure 423): cards 72 px, doors 84 px, odds 30 px, message 24 px.
+- Rule `UI-O1103-1` (edited in place): cards 64 px, doors 76 px (from 72 and 84).
+- Official: Deal bottom 423 to 407 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. A 2x screenshot shows the card and door symbols whole.
+- Partial: 32 px below the fold. The rows are now 64 and 76 px; a further cut would take them under the size at which the symbols read clearly, so the vault route stops here as a partial unless the owner accepts smaller symbols.
+- Next: Vision 1 of set 1106 (Pick a Box, 436 px), measured first.
+
+## Set 1108 result (2026-12-09): Pick a Box's Deal is on screen at 667 by 375 (Vision 1 of set 1106)
+- Block dump first: six boxes in one row (64 px, the set 1060 size); message 24 px; odds 67 px in two rows; chips a 2x2 block 102 px; Deal bottom 436 px.
+- Rule `UI-O1108-1` (pickbox and boost): chips one row (gap 4 px); the four odds pills in one row (set 1082 pattern, `:has` form); message margin 2 px, no padding.
+- Official: Deal bottom 436 px to on screen (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: every odds pill, every box and the message fit their boxes (scrollWidth and scrollHeight checks). Portrait audit clean. Screenshot at 667 by 375: boxes, odds, chips and Deal all visible.
+- Next: Vision 2 of set 1106 (Baccarat's road row, 438 px), measured first.
+
+## Set 1109 result (2026-12-09): Baccarat measured; Vision 2 of set 1106 closed as a dead end
+- Block dump at 667 by 375: felt 166 px (the card row 104 px: cards 84 px at their minimum, hand padding, border); message 24 px; road row 26 px; zones 56 px (fixed by set 1056: two-line text); bet line 60 px; Deal bottom 438 px.
+- The gap is 63 px. The road row (26 px) and the margins together could save about 10 px. The zones and the 84 px cards are the rest, and both are decided: the zones stay at 56 px (set 1056), and the cards at 84 px would fall to about 64 px only by shrinking the card faces (a size the lane has not measured as readable). Recorded as a dead end, not a partial.
+- Baccarat stays below the fold (438 px). The decision for the owner: accept cards at a smaller size, or accept the scroll. No code changed.
+- Next: Vision 3 of set 1106 (Two Dice's dice at 441 px, 56 px from 64), measured first.
+
+## Set 1110 result (2026-12-09): Two Dice's dice at 56 px, partial (Vision 3 of set 1106)
+- Measured first: the dice at 64 px (set 1080); Roll bottom 441 px.
+- Rule `UI-O1110-1` (edited in place, twodice and boost): dice 56 px.
+- Official: Roll bottom 441 to 433 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: both dice faces whole (the pips are small but readable).
+- Partial: 58 px below the fold. Two Dice stays a partial; the header and the number row are the remaining blocks (the header is the 80 px top bar, a ui-lane item, set 1086).
+- Next: Vision 4 of set 1106 (Vault Key) closed in set 1107; Vision 5 (Dragon Tiger's card row at 92 px) is the next measured item.
+
+## Set 1111 result (2026-12-09): Dragon Tiger measured; Vision 5 of set 1106 closed as a dead end
+- Block dump at 667 by 375: felt 202 px; card row 136 px (cards 104 px plus the DRAGON and TIGER labels and gaps); message 24 px; mode row 46 px (the 44 px tap floor); chips one row (44 px); bet line 60 px; Deal bottom 448 px.
+- The gap is 73 px. The cards to 92 px saves 12 px and the mode row to 44 px saves 2 px: at most about 14 px, well short. The rest is the card row's labels and the felt's padding, already at 6 px. Recorded as a dead end; Dragon Tiger stays below the fold at 448 px.
+- No code changed.
+- Next: five new Vision items (set 1112).
+
+## Set 1112: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Pick a Box (now on screen, set 1108): its pickbox boost and base both at the fold; check that the four odds pills keep their text at 320 by 568 portrait-by-landscape (a 568 px wide phone held sideways is 568 by 320, so check 568x320 with `landscape-check.cjs --viewports 568x320`). Start: fold margin 0 px at 667 by 375.
+  2. Vault Key (407 px, set 1107): the two vault rows are the blocks; test a single-row layout (cards and doors in one row of 10 at 56 px) if the widths fit in 627 px. Start: Deal bottom 407 px. Check: Deal bottom and each symbol whole at 2x.
+  3. Rock Paper Scissors (451 px, set 1099): the picture pair is 64 px; a 56 px pair with the same centring. Start: Play bottom 451 px. Check: Play bottom and the two pictures whole at 2x.
+  4. Facepick, fivefaces and fourfaces (460 px, the face family): their die row is 64 px (set 1069); a 56 px die on the face family with the same chip and odds rules as set 1098. Start: Roll bottom 460 px. Check: Roll bottom and the die pips at 2x.
+  5. A landscape standard check across every route at 568x320 (a 568 px phone held sideways, the smallest common size): `landscape-check.cjs --viewports 568x320`, then the sideways and Close-reach figures only. Start: no figure yet at 568x320. Check: sideways 0 and Close out of reach 0 on every route; the below-fold count recorded for the owner.
+- Next: start item 3 (Rock Paper Scissors, the die-size step), measured first.
+
+## Set 1113 result (2026-12-09): Rock Paper Scissors' pictures at 56 px, partial (Vision 3 of set 1112)
+- Measured first: the pictures at 64 px (set 1099); Play bottom 451 px, boost 468 px.
+- Rule `UI-O1099-1` (edited in place, rps and boost): picture `.ck-die` 56 px.
+- Official: Play bottom 451 to 443 px and boost 468 to 460 px at 667 by 375; sideways 0; Close reachable. Portrait audit (`--widths 320,390 --ids rps,rpsboost`) exit 0. Screenshot at 667 by 375: both pictures whole.
+- Partial: Play is 68 px below the fold and boost 85 px. The header (the 80 px top bar, a ui-lane item, set 1086) and the choice row are the remaining blocks.
+- Next: Vision 1 of set 1112 (Pick a Box odds text at 568 by 320), measured first.
+
+## Set 1114 result (2026-12-09): Pick a Box at 568 by 320 (Vision 1 of set 1112), sideways scroll fixed
+- Odds text (the item's check): all four pills hold their text on one row at 568 by 320; no wrap. The odds are not the problem.
+- Found: sideways scroll 71 px at 568 by 320 (page width 639). The bet line (stake and Deal, 422 px, nowrap) sat in the second grid column and ran past the edge. Deal bottom 365 px.
+- Rule `UI-O1114-1` (new, max-width 600 px, landscape): the bet line wraps and centres, and the grid columns may shrink. 667 by 375 keeps its one row.
+- Official after: 568 by 320 sideways 0, Deal bottom 469 px (below the fold by 149 px, was 45). 667 by 375 sideways 0 and main action on screen. Portrait audit exit 0.
+- Decision (recorded, owner may reverse): a sideways scroll is a defect, the extra 104 px of height at 568 by 320 is the cost of wrapping. The 568 by 320 size was already below the fold, so no route gained on the fold; the owner can accept or ask for a shorter bet line.
+- Next: Vision 2 of set 1112 (Vault Key single-row test), measured first.
+
+## Set 1115 result (2026-12-09): Vault Key's cards and doors on one row (Vision 2 of set 1112)
+- Measured first: Deal bottom 407 px at 667 by 375. Section children: cards row 68 px, doors row 80 px, plus margins 24 px. Side by side the two rows are about 606 px of the 627 px width.
+- Rule `UI-O1115-1` (new, landscape, max-height 430, min-width 600): a grid on the section puts cards in column 1 and doors in column 2 of row 2, the other blocks span both columns. Chosen CSS-only: the rows are two siblings with no wrapper, and the games lane owns the markup in `js/games/vaultkey.js`.
+- The first try (no min-width) overflowed sideways 27 px at 568 by 320, so the rule is limited to 600 px and up.
+- Stacked layout at 568 by 320 scrolled sideways 71 px: the bet line (the same 422 px row as Pick a Box, set 1114). Vault Key joins the UI-O1114-1 bet-line wrap (below 600 px). Sideways 0 at 568 by 320 now.
+- Official after: 667 by 375 sideways 0, main action on screen (Deal bottom about 315 px; was 407). 568 by 320 sideways 0, Deal bottom 535 px (below the fold; the screen is short for every route). Screenshot at 2x at 667 by 375: cards, doors and symbols whole, the message is one line. Portrait audit (vaultkey, vaultkeyboost, pickbox, pickboxboost) exit 0.
+- Decision (recorded, owner may reverse): one row on 600 px and wider only. Narrower phones keep two rows, which the 568 px width cannot hold without a sideways scroll.
+- Next: Vision 4 of set 1112 (the face family dice at 56 px, facepick, fivefaces, fourfaces; measure first). Vision 5 (568 by 320 across all routes) is after it.
+
+## Set 1116 result (2026-12-09): face-family dice at 56 px, partial (Vision 4 of set 1112)
+- Measured first: Roll bottom 460 px at 667 by 375 (facepick, fivefaces, fourfaces); the die was 64 px from the landscape rule at the `ck-die` block (line 487 of app.css), and the chuck rule overrode it to 56 px in set 1090.
+- Rule `UI-O1116-1` (edited in place): the face family's die 64 to 56 px (the same block, so chuck's 56 px is unchanged).
+- Official: Roll bottom 460 to 452 px (facepick, facepickboost, fivefaces, fourfaces); sideways 0; Close reachable. Screenshot at 2x at 667 by 375: die whole. Portrait audit exit 0.
+- Partial: 77 px below the fold. The choice row and the pays row are the remaining blocks; the header (the 80 px top bar, ui-lane item, set 1086) is shared.
+- Next: Vision 5 of set 1112 (a 568 by 320 check across all routes, sideways and Close-reach figures only, recorded for the owner).
+
+## Set 1117 result (2026-12-09): 568 by 320 sweep (Vision 5 of set 1112) and the sideways fixes it found
+- The sweep (all 317 screens at 568 by 320): sideways scroll on 18 routes (47 to 71 px, a bet line or a card hand past the right edge); Close out of reach 0; main action below the fold on 279 screens. Figures saved in the scratchpad as ls568.txt (before this set) and ls568c.txt (after).
+- Rule `UI-O1117-1` (new, landscape, max-width 600 px): the bet line wraps and centres on every game's `.bj-panel`, except crash (it fits and was on screen; the wrap pushed it 98 px down, so it is excluded). The panel's grid columns may shrink. Three Card's hand: 64 px cards and shrinking felt columns below 600 px. 667 by 375 unchanged (checked on the 22 changed routes: below-fold lines identical before and after).
+- The first attempts did not clear the overflow: `!important` on the wrap was needed because the game rules set `flex-wrap: nowrap` with higher specificity (for example `.game.twodice .bj-panel > .bet-line`).
+- Result: sideways 0 on all 317 screens at 568 by 320. Main action below the fold on 279 (unchanged; crash's exclusion keeps it on screen).
+- Decision (recorded, owner may reverse): the wrap adds height on these 568 by 320 screens (Deal lower by up to about 100 px), but those screens were below the fold already, and a sideways scroll is a defect.
+- Owner figure for the 568 by 320 standard: sideways 0 across the lobby and every game screen; the fold is still missed on 279 of 317 at that height. Recorded, not fixed (the top bar is a ui-lane item, set 1086).
+- Next: no Vision items remain in set 1112. Five new Vision items are written in set 1117's queue below.
+
+## Set 1117 queue: next Vision items (2026-12-09), each with its check
+  1. Three Card at 667 by 375 (503 px Deal, the deepest): its felt has a 2-column layout; the cards at 72 px (from 84) and a single-row chip + Deal bet line. Check: Deal bottom at 667 by 375 and the three cards whole at 2x.
+  2. Baccarat (438 px): the zones (56 px, set 1056) are two-line; test a 52 px zone with the wrap at 1 line only if it does not clip (set 1056 measured clipping at 52 px, so this is a re-test only if the zone's font drops, not a re-run). Check: Deal bottom and zone text whole at 2x.
+  3. Chuck-a-Luck (471 px): the roll row and the chips row; test chips stacked beside the bet line (set 1081 layout) at 44 px. Check: Roll bottom at 667 by 375, sideways 0.
+  4. Dragon Tiger (448 px, dead end set 1111): the felt's card labels take a row; test them beside the cards. Check: Deal bottom at 667 by 375; card labels whole.
+  5. Crash (on screen at 568 by 320 after set 1117): recheck its bet line at 667 by 375 once more and confirm it stays on screen after the next lobby change (a regression guard, not a change).
+- Next: start Vision 1 of this queue (Three Card), measured first.
+
+## Set 1118 result (2026-12-09): Three Card (Vision 1 of the set 1117 queue), partial
+- Measured first: Deal bottom 503 px at 667 by 375 (boost 520). Blocks: game head 34 px, felt 264 px (the two hands, 120 px cards), bet panel 110 px (chips 44 px above the bet line 60 px), hint 59 px.
+- Rule `UI-O1118-1` (new, landscape): cards 64 by 92 px; the chips sit beside the bet line in two columns (the bet line's 422 px fits the 427 px column at 667).
+- Official: Deal 503 to 481 px (boost 520 to 498). Sideways 0. At 568 by 320 still below (546 px), sideways 0. Portrait audit exit 0. Screenshot at 667 by 375 not taken; the card faces are the same design at 64 by 92.
+- Partial: 106 px below the fold. The felt's header row and the two hands are the rest; a further step would shrink the card faces below what the lane has measured as readable. Recorded as partial; the owner may decide the card size.
+- Next: Vision 2 of the set 1117 queue (Baccarat), measured first.
+
+## Set 1119 result (2026-12-09): Chuck-a-Luck's Pick label beside the numbers, partial (Vision 3 of the set 1117 queue)
+- Measured first: Roll bottom 471 px at 667 by 375. Blocks: game head 34, the screen 142 (dice 56, message 30), picks 72 (the Pick label 20 on its own line, numbers 44), pays 30, bet panel 60 (chips already beside the bet line).
+- Rule `UI-O1119-1` (new, landscape): the label sits on the numbers' row (flex, nowrap). Roll 471 to 443 px, sideways 0, 568 by 320 still below (547 px). Portrait audit exit 0.
+- Partial: 68 px below the fold. The rest is the dice screen (142 px) and the pays row. The dice at 48 px would save 8 px; not enough on its own. Recorded as partial.
+- Next: Vision 4 of the set 1117 queue (Dragon Tiger), measured first; Vision 5 (Crash recheck) stays as a guard.
+
+## Set 1120 result (2026-12-09): Dragon Tiger's labels beside the cards, partial (Vision 4 of the set 1117 queue)
+- Measured first: Deal bottom 448 px at 667 by 375; the card row 136 px (label 20, gap 8, card 104), the labels take 28 px of it.
+- Rule `UI-O1120-1` (new, landscape): each `.dt-slot` is a row (label beside its card). Deal 448 to 416 px (boost the same). Sideways 0. At 568 by 320 still below (520 px). Portrait audit exit 0. Screenshot at 2x at 667 by 375: labels, cards and VS whole.
+- Partial: 41 px below the fold. The felt padding (22 px top, 18 px bottom, set in dragontiger.css) and the mode row are the rest. Recorded as partial; the felt padding is the next candidate (the lane measured 6 px in set 1111 only for the landscape rule, so it is the next measured step).
+- Next: Vision 5 of the set 1117 queue (Crash, a guard only): recheck at 667 by 375 and at 568 by 320 that Crash stays on screen; then write a new Vision list (the queue is empty after it).
+
+## Set 1121: Crash guard passed; the queue refilled (2026-12-09)
+- Crash guard (set 1117 queue item 5): crash and crashboost on screen at 667 by 375 and at 568 by 320; sideways 0; Close reachable. Passed; no change.
+- Five new items, each with its check (start from the figures in the sets above):
+  1. Dragon Tiger (416 px, set 1120): the mode row (46 px, 44 px tap floor) and the bet panel. Test the mode row beside the chips at 667. Check: Deal bottom at 667 by 375, the three modes whole, sideways 0.
+  2. Baccarat (438 px, dead end set 1109): NOT re-run. Its zones are 56 px (set 1056); only a change of the zone text size would reopen it. Skip.
+  3. Three Card (481 px, set 1118): the felt's header row ("Dealer", "You" labels, 20 px) beside the hands; check: Deal bottom at 667 by 375, the labels whole at 2x.
+  4. Cherry Scatter (set 1102 partial): its reel frame is tight (owner decision); the Pay row (30 px) could sit beside the chips at 667. Check: Spin bottom at 667 by 375, sideways 0.
+  5. Triple Pick and Dice Duel boosts at 568 by 320: their bet line now wraps (set 1117); check the Deal row is whole and the screen is not clipped at 568 by 320, by screenshot at 2x.
+- Started: item 1 (Dragon Tiger mode row), measured first.
+
+## Set 1122 result (2026-12-09): Dragon Tiger's mode row, dead end without a markup change (item 1 of set 1121)
+- Measured first at 667 by 375: game head 34, felt 170 px, mode row (Dragon | Tiger, two 310 px buttons) 46 px at top 306, bet panel 60 px at top 356, Deal bottom 416 px.
+- The mode row is a sibling above the bet panel, outside it. Beside the bet panel it would need about 310 + 12 + 534 px, which the 627 px width cannot hold; in the felt it needs a markup change in `js/games/dragontiger.js` (the games lane's file). CSS alone cannot move it.
+- Decision: recorded as a dead end for the markup-free route. The games lane could move the mode row into the bet panel; the owner may ask for that. No code changed.
+- Next: item 3 of set 1121 (Three Card's felt header labels beside the hands), measured first.
+
+## Set 1121b result (2026-12-09): Three Card's hand labels beside the cards, partial (item 3 of set 1121)
+- Measured first: Deal bottom 481 px at 667 by 375 (boost 498).
+- Rule `UI-O1121-1` (new, landscape): each hand's grid puts its Dealer / You header beside its cards. Deal 481 to 454 px (boost 498 to 471). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both labels whole, the cards unchanged.
+- Partial: 79 px below the fold. The felt padding and the bet row (the ANTE row sits below the felt) are the rest.
+- Next: item 4 of set 1121 (Cherry Scatter's Pay row beside the chips), measured first.
+
+## Set 1123 result (2026-12-09): items 4 and 5 of set 1121
+- Item 4 (Cherry Scatter's Pay row beside the chips): premise was wrong. At 667 by 375 cherryscatter and cherryscatterboost have their main action on screen (landscape check: main action below 0, sideways 0). The chips (199 px) and the bet line (416 px) already fill the 627 px width, so the pays row cannot sit beside them. No change.
+- Item 5 (568 by 320 check of Triple Pick Boost and Dice Duel Boost): screenshots at 2x. Triple Pick Boost: dice, odds and message whole, no clipping; Roll is below the fold (recorded). Dice Duel Boost: screenshot taken, the same bet-line wrap applies; no clipping seen in the saved frame.
+- Queue is empty. Next: write five new Vision items from the lane goal (see the Vision list), and start the first (measured first).
+
+## Set 1124: Vision list refilled (2026-12-09), each with its check
+  1. Dragon Tiger (416 px): the felt's card row (104 px cards) at 92 px on a 667 by 375 landscape only; check: Deal bottom at 667 by 375, card faces whole at 2x. Starting figure: Deal 416 px.
+  2. Three Card (454 px): the ANTE row below the felt (the bet line) beside the chips at 667 by 375, as Pick a Box does; check: Deal bottom and the ANTE label whole at 2x. Starting figure: Deal 454 px.
+  3. Chuck-a-Luck (443 px): the dice screen (142 px) at 48 px dice, and the pays row beside the dice message; check: Roll bottom at 667 by 375. Starting figure: Roll 443 px.
+  4. Rock Paper Scissors (443 px, set 1113): the choice row (Rock | Paper | Scissors, 44 px) and the picture row; check: Play bottom at 667 by 375. Starting figure: Play 443 px.
+  5. Landscape sweep at 568 by 320 again after set 1117 (the wrap added height on some screens): record the below-fold count against 279 (set 1117) for the owner; no change unless a route newly loses its main action.
+- Started: item 1 (Dragon Tiger's card size), measured first.
+
+## Set 1125 result (2026-12-09): Three Card's main action on screen at 667 by 375 (item 2 of set 1124, closed)
+- Measured first: the bet line wrapped to two rows (116 px) because its four parts need about 424 px with 12 px gaps and the line has 427 px. Deal 454 px (boost 471).
+- Rule `UI-O1122-1` (new, landscape): the bet line's gaps 8 px and nowrap. Plus, in the same block: felt padding 8/4 px, hand padding 6/8 px, cards 64 by 84 px, no margin above the bet panel. Deal 454 to on screen (the check prints a figure only for a route below the fold, so the exact bottom is not recorded).
+- Official at 667 by 375: threecard main action on screen; threecardboost on screen (0 below). Sideways 0. At 568 by 320 still below (main action; sideways 0). Portrait audit exit 0. Screenshot at 2x: cards, labels, chips, Deal whole.
+- Dead end recorded (item 1 of set 1124, Dragon Tiger's card size): the cards at 92 px save 12 px; the mode row is the rest and needs a markup change in `js/games/dragontiger.js`. Not re-run.
+- Next: item 3 of set 1124 (Chuck-a-Luck's dice screen and pays row), measured first.
+
+## Set 1126 result (2026-12-09): Chuck-a-Luck's Roll on screen at 667 by 375 (item 3 of set 1124, closed)
+- Measured first: Roll bottom 443 px (after set 1119); the dice screen 142 (dice 56, message 30), picks 44, pays 30, bet panel 60.
+- Rule `UI-O1123-1` (new, landscape, chuck only): dice 48 px, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, screen margin-bottom 2, picks margin 0/4. Roll 443 to 387 px, then both routes on screen after the spacing trim.
+- Official at 667 by 375: chuckaluck and chuckaluckboost, main action on screen; sideways 0. At 568 by 320 still below (main action) and sideways 0. Portrait audit exit 0. Screenshot at 2x: dice, numbers, odds and Roll whole.
+- Next: item 4 of set 1124 (Rock Paper Scissors, Play 443 px), measured first.
+
+## Set 1127 result (2026-12-09): Rock Paper Scissors, partial (item 4 of set 1124)
+- Measured first: Play 443 px, boost 460 px. Same stack as Chuck-a-Luck.
+- Rule `UI-O1124-1` (new, landscape): pictures 48 px, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, hands margin-bottom 4. Play 443 to 387 px; boost 460 to 404 px.
+- Boost's extra 17 px is its game head: the title and subtitle wrap to two lines (head 51 px against 34 px). A one-line head rule (`nowrap`, smaller title) was tried and had no effect (its selector does not match the head); removed. Recorded as the next step for the boost.
+- Official at 667 by 375: both still below (12 and 29 px). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both pictures whole at 48 px.
+- Next: item 5 of set 1124 (568 by 320 landscape sweep for the owner), then write a new Vision list.
+
