@@ -4475,3 +4475,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Item 5 (568 by 320 check of Triple Pick Boost and Dice Duel Boost): screenshots at 2x. Triple Pick Boost: dice, odds and message whole, no clipping; Roll is below the fold (recorded). Dice Duel Boost: screenshot taken, the same bet-line wrap applies; no clipping seen in the saved frame.
 - Queue is empty. Next: write five new Vision items from the lane goal (see the Vision list), and start the first (measured first).
 
+## Set 1124: Vision list refilled (2026-12-09), each with its check
+  1. Dragon Tiger (416 px): the felt's card row (104 px cards) at 92 px on a 667 by 375 landscape only; check: Deal bottom at 667 by 375, card faces whole at 2x. Starting figure: Deal 416 px.
+  2. Three Card (454 px): the ANTE row below the felt (the bet line) beside the chips at 667 by 375, as Pick a Box does; check: Deal bottom and the ANTE label whole at 2x. Starting figure: Deal 454 px.
+  3. Chuck-a-Luck (443 px): the dice screen (142 px) at 48 px dice, and the pays row beside the dice message; check: Roll bottom at 667 by 375. Starting figure: Roll 443 px.
+  4. Rock Paper Scissors (443 px, set 1113): the choice row (Rock | Paper | Scissors, 44 px) and the picture row; check: Play bottom at 667 by 375. Starting figure: Play 443 px.
+  5. Landscape sweep at 568 by 320 again after set 1117 (the wrap added height on some screens): record the below-fold count against 279 (set 1117) for the owner; no change unless a route newly loses its main action.
+- Started: item 1 (Dragon Tiger's card size), measured first.
+
