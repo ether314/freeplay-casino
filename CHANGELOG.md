@@ -1,3 +1,7 @@
+## UI lane: Suit Hunt's card slot is shorter on a phone held sideways
+
+On a phone held sideways, Suit Hunt's card slot was 160 px tall, which pushed the Draw button down. The slot is now 120 px and the card is drawn at 70%, so Draw moves up from 574 to 534 px at 667 by 375. The card's text stays readable, and the portrait layout is unchanged.
+
 ## UI lane: Six Symbols' six picks sit in one row on a phone held sideways
 
 On a phone held sideways, Six Symbols' six picks took two rows of tall buttons. They now sit in one row of six, 64 px tall, so the Roll button moves up from 713 to 577 px at 667 by 375. Each pick is still a full-size tap target, and the portrait layout is unchanged.

@@ -47506,3 +47506,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1407. Vision: the layout audit (`--widths 568`) on the six chip games still clean after set 1236's measurements (guard). Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0 (to be re-run).
 - Start: queue item 1405.
 
+## Set 1237 (1405 to 1407 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1405 (dock buttons at least 44 px tall at 568 × 844): no visible dock button under 44 px on any of the six. Passes.
+- Item 1406 ("Your numbers" in view after scrolling 400 px at 568 × 844): in view on all six. Passes.
+- Item 1407 (layout audit at 568 px on the six chip games, guard): `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1408. Vision: the six chip games' dock buttons keep their tap height at least 44 px at 320 × 568 (the smallest phone). Check: each visible `.bj-panel button` at least 44 px tall at 320 × 568 (to be measured).
+  1409. Vision: "Your numbers" is in view after scrolling 400 px at 320 × 568 on the six chip games (the smallest phone). Check: the button's box intersects the viewport at scroll 400 (to be measured).
+  1410. Vision: the short-phone rules leave the six chip games' dock buttons unchanged at 320 × 568 versus 390 × 844 (the same button count per route). Check: the visible `.bj-panel button` count on each route is equal at 320 × 568 and 390 × 844 (to be measured).
+- Start: queue item 1408.
+
