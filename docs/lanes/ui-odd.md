@@ -5627,3 +5627,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Dice Climb (360 px, diceclimb and diceclimbboost), then Star Pair (363 px), measured the same way.
 
+## Set 1232 (2026-12-09): Dice Climb and Star Pair at 568 by 320, trial reverted
+- Measured: diceclimb and diceclimbboost, Roll at 358 px (the pick rows are two rows of 35 px with a 6 px gap, the dice row is 44 px with 14 px margins); starpair and starpairboost, Deal at 351 px (the tile board is 90 px in two rows of 42 px, with 18 px margins; the paytable row is 45 px).
+- Trial: pick-row and dice margins 4 px, the tile board margin 4 px, paytable margin 0, the dice at zoom 0.8, and a 2 px tile row gap. Result: diceclimb 326 px (still 6 px over); starpair 329 px (still 9 px over; the tile row gap did not apply, the board's rows are not a flex gap). No route came into view, so the trial is reverted by the keep rule.
+- Next: diceclimb needs 6 px more, which the dice zoom did not supply with the pick row as it is; starpair needs 9 px from the tile board's own layout (measure the board's grid, not its gap). Not started.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
