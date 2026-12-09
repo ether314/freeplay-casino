@@ -13771,7 +13771,9 @@ Queue 918 (2026-12-09, DONE, PASS, no change): SPIN pills at 1366x768@1.375, thr
 Queue 919 (2026-12-09, DONE, PASS, no change): SPIN pills at 1280x800@1.25, three runs: normal `spin-gem-128` at 121 by 65 px, 45.6 dB; boost `spin-gem-boost-128` at 121 by 65 px, 43.5 dB. Both kept.
 Queue 920 (2026-12-09, DONE, PASS, no change): boost SPIN at 1280x720@1.25, three runs: `spin-gem-boost-128` at 112 by 60 px, 45.9 dB (kept). The 43.5 dB at 1280x800@1.25 in queue 919 is also kept (over 41).
 Queue 921 (2026-12-09, DONE, PASS, no change): lobby at 390x844@2, three runs, 11 copy pairs, all at or above 39 dB; the lowest reads in this run were `reel-velvet` at 42.7 dB and `crown-256` at 43.9 dB (both kept). The harness's own RESULT line says every measured copy passes the bar.
-Queue 922 next, from the Vision list: the lobby at 360x800@1.5 (the smallest common phone width at the 1.5 density in the lobby), three runs, read only. Same rule as before.
+Queue 922 (2026-12-09, DONE, PASS, no change): lobby at 360x800@1.5, three runs: lowest copy reel-velvet 483 by 483 px, 43.1 dB (tiled cover, kept); all other reads 44.8 to 65.7 dB.
+Queue 923 (2026-12-09, DONE, PASS, no change): lobby at 1280x800@1.25, three runs: lowest copy crown-174 at 145 px, 44.6 dB; reel-velvet 44.7 dB; all others 45.7 to 50.8 dB. All kept.
+Queue 924 next, from the Vision list: the lobby at 1920x1080@1 (the common 1x desktop, not yet in the lobby notes), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
