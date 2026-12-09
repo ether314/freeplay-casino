@@ -49921,3 +49921,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1519. Vision: `odds-split.cjs --widths 768 --ids packrip,cyclecount,repeatroll` (odds at a tablet width on three games). Check: exit 0.
   1520. Vision: `dot-start.cjs --widths 533 --ids packrip,cyclecount,repeatroll` (the top of the dot range on three games). Check: 0 findings, exit 0.
 - Start: queue item 1518.
+
+## Set 1414 (items 1518, 1519 and 1520 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1518: `audit.cjs --ids lobby,repeatroll,cyclecount --widths 768`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1519: `odds-split.cjs --widths 768 --ids packrip,cyclecount,repeatroll`: clean on 3 screens, 2 with no "N to M" phrase (a count), exit 0.
+- Item 1520: `dot-start.cjs --widths 533 --ids packrip,cyclecount,repeatroll`: 3 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1521. Vision: `audit.cjs --ids lobby --widths 1280` as the standing desktop lobby check after this run's changes. Check: AUDIT clean, exit 0.
+  1522. Vision: `header` guard at 768 for the Cycle Count pair and three-word titles (threecard, tripleheadsboost). Check: HEADER clean or each finding named here.
+  1523. Vision: `text-widows.cjs --widths 768 --ids threecard,tripleheadsboost,cyclecount,packrip` (the three-word titles at a tablet width). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1521.
