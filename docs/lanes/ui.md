@@ -48201,3 +48201,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1558. Vision: the lobby's filter row fits without sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` ≤ 390 at 390 × 844 on the lobby.
   1559. Vision: the lobby's filter row fits without sideways scroll at 768 × 1024. Check: `document.documentElement.scrollWidth` ≤ 768 at 768 × 1024 on the lobby.
 - Start: queue item 1557.
+
+## Set 1288 (1557, 1558 and 1559 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1557 (lobby without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1558 (lobby without sideways scroll at 390 × 844): scrollWidth 390, viewport 390. Passes.
+- Item 1559 (lobby without sideways scroll at 768 × 1024): scrollWidth 768, viewport 768. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1560. Vision: keno's Play button is inside the viewport at 320 × 568 after a page load (no sideways scroll). Check: keno's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1561. Vision: roulette has no sideways scroll at 320 × 568. Check: roulette's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1562. Vision: crash has no sideways scroll at 320 × 568. Check: crash's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+- Start: queue item 1560.
