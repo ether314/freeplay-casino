@@ -1,6 +1,10 @@
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: the face and pick games' dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, the single or paired dice in Three Faces, Four Faces, Five Faces, Facepick, Double Pick and Triple Pick are 84 px instead of 110 px. Roll sits 529 px down (or 533 px for Double and Triple Pick) instead of 555 px (or 559 px), boost versions included. In portrait nothing changes.
+
 ## UI lane: Over or Under's dice are a little smaller on a phone held sideways
 
 On a phone turned sideways, Over or Under's two dice are 84 px instead of 110 px, so the Roll button is 517 px down instead of 543 px (Over or Under Boost: 534 px instead of 560 px). In portrait nothing changes.
