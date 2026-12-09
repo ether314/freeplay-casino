@@ -4001,3 +4001,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Vision (the owner's choice, not started): (a) a landscape layout for the number-grid games where the grid and the stake panel share a row; (b) a landscape header that holds the title and the back link on one 44 px line (shared; needs an owner decision because it touches every game screen); (c) the cabinet family stays an accepted scroll screen.
 - Next: the notes stand as the lane's record. Set 1060 starts from Vision (a) on Lucky 5, measured first.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1060 result (2026-12-09): grid-and-panel idea (Vision a) measured on Pick Box; partial shipped
+- Item 1 DONE (block dump of `#/pickbox`): six boxes in one row (86 px), pays two rows (67 px), stake panel 110 px. The Vision (a) idea (grid and stake panel in one row) does not fit: the grid is 600 px wide (`css/app.css`, UI-O1042-2), so a side column leaves no room. Measured instead: side panel alone 457, boxes at 64 px 436 (injected; official 436). A one-line pays strip did not change the two rows, so it is not in the rule.
+- Item 2 DONE: rule `UI-O1060-1` on Pick a Box and its boost: side panel and 64 px boxes. Official: Deal bottom 486 to 436 px at 667 by 375. Partial: about 61 px still below the fold (the two-row pays line).
+- Item 3 DONE: screenshot read at 667 by 375: six boxes and the pays clean. `audit.cjs --widths 320,390 --ids pickbox,pickboxboost`: clean, exit 0.
+- Decision: Vision (a) is closed for Pick Box (grid too wide). The grid-and-panel layout needs the owner's choice on a different structure for number grids; not started.
+- Usage figures: not visible (weekly and five-hour).
