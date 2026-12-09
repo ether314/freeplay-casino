@@ -4612,3 +4612,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Tried the 2 px screen gap on the face family: Roll 452 to 450 px only. Reverted (git checkout of css/app.css; tree clean). The face family's block is the face-choice row and the picks, not the screen gap.
 - Next: read the face family's computed block sizes (choice row, picks, pays, panel) before the next change.
 
+## Set 1143 result (2026-12-09): face family's chips beside the bet line, partial (item 4 of set 1141)
+- Measured first: the bet panel 102 px for the chips (two rows) above the bet line (60), Roll 452 px.
+- Rule `UI-O1130-1` (new, landscape, face family and boosts): the panel is a two-column grid (chips | bet line) as Chuck-a-Luck's is (set 1081); chips on one row. Roll 452 to 431 px.
+- Partial: 56 px below the fold. The choice row (44 px) and the picks row (the face chooser) are the rest. Sideways 0. Portrait audit exit 0.
+- Note: the screenshot at 2x cut above the bottom panel (Roll is below the fold), so the chips were checked by the measure only (the panel shrank by the same 21 px).
+- Next: the face-chooser row and the die screen (measured first).
+
