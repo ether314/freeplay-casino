@@ -47863,3 +47863,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1489. Vision: the press state works at 320 × 568 on the chip games' dock primary buttons (the smallest phone). Check: a real press changes the dock `.btn-primary` transform on each chip game at 320 × 568 (to be measured).
 - Start: queue item 1487.
 
+## Set 1264 (1487 and 1489 restated; 1488 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1487 (dock primary real press on each chip game at 390 × 844): crash, mines and sicbo press (`transform` changes while held). Keno (Play), pickthree (Draw) and roulette (Spin) show no change because their primary buttons are DISABLED on load (no bet placed). The press rule is `:active:not(:disabled)`, so a disabled button should not press. Restated: the check needs a bet placed first; re-measured as 1490. Not counted as a failure.
+- Item 1488 (dock primary press after scrolling to the bottom, crash, 390 × 844): changes while held. Passes.
+- Item 1489 (dock primary press at 320 × 568): crash, mines and sicbo press; keno, pickthree and roulette are disabled on load (restated as in 1487, re-measured as 1491). Passes on the enabled three.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1490. Vision: after a bet is placed, the dock primary on keno, pickthree and roulette presses at 390 × 844 (a real press changes its transform). Check: place a chip or pick (the game's own first step), then a real press changes the dock primary transform on each (to be measured).
+  1491. Vision: a disabled dock primary looks disabled (its opacity is below 1) on keno, pickthree and roulette at 390 × 844 and 320 × 568. Check: computed `opacity` of the disabled `.btn-primary` is below 1 (to be measured).
+  1492. Vision: the disabled dock primary on keno, pickthree and roulette becomes enabled after a bet is placed (the state changes with the game's first step). Check: the `disabled` property flips to false after the first chip or pick on each (to be measured).
+- Start: queue item 1490.
+

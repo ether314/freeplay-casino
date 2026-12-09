@@ -4327,3 +4327,16 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Deal bottom 506 to 448 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: the table, its labels, the message and the mode row all visible (the cards are face down in this state, so the faces were checked by box, not by text).
 - Partial: 73 px below the fold. Left: the felt's card row (104 px) and the mode row (46 px) are the tallest blocks; the mode row is a 44 px tap target and cannot shrink below that.
 - Next: the set 1096 items are now measured on each route. Write the next Vision items at the next step, after a full landscape run (set 1087 was the last).
+
+## Set 1105 result (2026-12-09): full landscape run after sets 1076 to 1104
+- `landscape-check.cjs --viewports 667x375`: 317 screens; sideways 0; main action below the viewport 65 (set 1087: 71; the drop is Dice Duel and Triple Pick now on screen, plus the partial gains that crossed the fold). Close out of reach 0.
+- Nearest the fold now: vaultkey 423 (48 px short), pickbox 436 (61), baccarat 438 (63), twodice 441 (66), dragontiger 448 (73), rps 451 (76), facepick and fivefaces 460 (85).
+- Structural (accepted or decided): girl, sin and pride/greed/gluttony/wrath/lust/envy/sloth cabinets (875 to 887 px), vault and gem cabinets (921 to 936 px), arcade stages (496 to 536 px, decided in sets 1058, 1064, 1065), lottery (673 px, closed in set 1095).
+
+## Set 1106: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Pick a Box (436 px): the box tiles (64 px, set 1060) to 56 px, with the Deal row's margins at 4 px. Check: the landscape run, Deal bottom, and each tile's text inside its box (scrollHeight against clientHeight).
+  2. Baccarat (438 px): the road row (26 px) is the block to measure first; if it can sit beside the zones (set 1056 fixed the zones at 56 px), a one-row head. Check: Deal bottom, and the road labels unclipped.
+  3. Two Dice (441 px): the dice at 56 px (set 1080 used 64 px); check: Roll bottom, the dice faces whole in a 2x screenshot.
+  4. Vault Key (423 px): the last 48 px are the two vault rows (72 and 84 px, set 1103); a 64 px row and 76 px door row with the same margins. Check: Deal bottom, and each symbol whole in a 2x screenshot.
+  5. Dragon Tiger (448 px): the mode row (46 px) sits at the 44 px tap floor, so the lever is the felt's card row (104 px): a 92 px card. Check: Deal bottom, and the card boxes' scrollHeight against clientHeight.
+- Next: start item 4 (Vault Key, the nearest, 48 px), measured first.
