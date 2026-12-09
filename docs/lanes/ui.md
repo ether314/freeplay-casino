@@ -50561,3 +50561,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1675. Vision: `small-text.cjs --below 11 --width 320`. Check: exit 0; count recorded.
   1676. Vision: `dot-start.cjs --widths 320`. Check: 0 findings, exit 0.
 - Start: queue item 1674.
+
+## Set 1467 (item 1674 done; correction to sets 1464 and 1465)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction: sets 1464 and 1465 said the extra height came from the "Calm or Wild pay tables". That was wrong. The pay table is the Paytable dialog (`showPaytable`, `js/games/cyclecount.js` around line 130), which is not on the stage. The stage gained the Calm and Wild radio row (`.cc-risk`, `js/games/cyclecount.js` line 42, styles in `css/cyclecount.css` lines 14 to 17): the risk buttons are `min-height: 44px` each, so the row adds about 44 px above the Deal or Spin button.
+- Item 1674 result: row height measured from the game's own CSS (44 px minimum per button, the row is one line of buttons), so the extra height is about 44 px plus the 8 px gap. The five folds at 360 by 740 (784, 784, 743, 769, 773 px bottoms) follow from that.
+- Decision (kind 2, recorded): the ui lane does not reflow the game's stage. The risk row is a games-lane design choice, so the request went to the games lane in `docs/lanes/cross-lane.md` (the 2026-12-09 ui lane entry for queue 1674). Not fixed here.
+- No game or shared file changed in this set beyond the cross-lane request line. Checks only.
+- Queue (open), new Vision items:
+  1675. Vision: `small-text.cjs --below 11 --width 320`. Check: exit 0; count recorded.
+  1676. Vision: `dot-start.cjs --widths 320`. Check: 0 findings, exit 0.
+  1677. Vision: `odds-split.cjs --paytable --widths 390`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1675.
