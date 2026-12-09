@@ -1,0 +1,25 @@
+/* Map Colors (games lane): six regions on a ring with a line between each touching pair; the map is colored with as few colors as it can. */
+.mapcolors { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mapcolors .game-head { width: 100%; }
+.mc-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.mc-svg { display: block; width: 100%; max-width: 206px; height: auto; margin: 0 auto; overflow: visible; }
+.mc-edge { stroke: rgba(255, 255, 255, 0.12); stroke-width: 2; stroke-dasharray: 3 5; opacity: 0.35; }
+.mc-edge.on { stroke: #e8dcc0; stroke-width: 4; stroke-dasharray: none; opacity: 1; }
+.mc-node circle { fill: #3a2f52; stroke: rgba(255, 255, 255, 0.55); stroke-width: 3; transition: fill 0.25s; }
+.mc-node text { fill: #fff; font: 800 18px var(--display); pointer-events: none; }
+.mc-node.c0 circle { fill: #f2c75c; } .mc-node.c1 circle { fill: #7fd0c4; } .mc-node.c2 circle { fill: #d99ad8; } .mc-node.c3 circle { fill: #ff9f7a; } .mc-node.c4 circle { fill: #9ec5ff; } .mc-node.c5 circle { fill: #b6e88a; }
+.mc-node[class*=" c"] text { fill: #1b1230; }
+.mc-total { margin-top: 4px; min-height: 24px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--gold2); }
+.mc-bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
+.mc-band { padding: 6px 0; border-radius: 6px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-weight: 800; font-size: 13px; }
+.mc-band.on { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
+@media (prefers-reduced-motion: reduce) { .mc-node circle { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .mapcolors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .mapcolors .game-head { grid-column: 1 / -1; }
+  .mapcolors .mc-board { grid-column: 1; grid-row: 2 / span 3; }
+  .mapcolors .mc-svg { max-width: 190px; }
+  .mapcolors .dice-message, .mapcolors .bj-panel, .mapcolors .hint { grid-column: 2; width: 100%; margin: 0; }
+  .mapcolors .hint { display: none; }
+  .mapcolors .bj-panel { gap: 6px; }
+}
