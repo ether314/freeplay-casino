@@ -5428,3 +5428,14 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Next (item 2): for the 46 near routes, try one rule that trims the game header or stage height at 320 by 568 landscape only (`@media (orientation: landscape) and (max-height: 330px) and (max-width: 360px)`). Check: landscape-check at 320x568 lists fewer than 46 near routes, the fold-check at 390 by 844 stays at 0, and the audit at 320 and 390 stays clean for those routes. If a rule moves a route's button into view, keep it; if it does not, reject it and record why.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1206 item 2 result (2026-12-09): no single rule
+- Tried, reverted: `body .game .game-head { margin-bottom: 4px }` and `body .game p.hint { margin: 2px 0 }` at (landscape, max-height 330px). Result unchanged: 290 routes below the 320 by 568 viewport, 46 near (bottom 578 to 640). The header and hint spacing are not what pushes the buttons down.
+- Measured on the near example `catch` (an arcade route, zoom 1, not zoomed): the stage (`.mg-stage`, min-height 170 px in landscape) holds a 412 px board, and the board is set by the game's own content. A generic cap on `.mg-board` children would clip play areas, so none was made.
+- Decision: no generic landscape rule for the 46 near routes. Each near route needs its own content measured; that is set 1207's job, and it is not a blocker for the lane.
+
+## Set 1207 queue (2026-12-09), with checks
+1. Arcade near routes: for the arcade routes among the 46 (`catch`, `strike`, and the others in docs/lanes/reports/landscape320-main-bottom.txt), measure each board's content height (the canvas or SVG element inside `.mg-board`) at 568 by 320. Check: a table in docs/lanes/reports/arcade-board-heights320.txt with each board's content height and whether it is clipped by `overflow: hidden`.
+2. For any route whose content can shrink without clipping, one route-scoped rule in app.css (`body .mg.<id> ...`), then re-run `landscape-check.cjs --viewports 320x568`; keep if the route's Start or Deal button comes in, reject otherwise.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

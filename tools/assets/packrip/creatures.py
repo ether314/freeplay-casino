@@ -653,10 +653,44 @@ def night_props(c, rng, fit):
     return props
 
 
+def frost_props(c, rng, fit):
+    """Frostveil's props: ice crystals, snowflake stars, drifting snow and, from Epic, thin rings of frost."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 2 == 0:
+            m = principled("icecrystal", hsl(rng.uniform(190, 215), 0.45, 0.88), rough=0.05, coat=1.0, trans=0.6, emit=hsl(200, 0.6, 0.75), estr=0.9)
+            props.append(gem_mesh("ice", P, (0.08 * s, 0.08 * s, 0.30 * s), m, rot_euler(rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0, 3))))
+        else:
+            props.append(star_mesh("flake", P, 0.2 * s, 0.07 * s, 0.025, emissive("fl", hsl(rng.uniform(190, 205), 0.5, 0.92), 6.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(24 + c["rarity"] * 10):  # snow
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.02, 0.05)
+        props.append(ell("snow", P, (r, r, r), emissive("sn", (0.95, 0.98, 1.0, 1), 12.0), seg=8, rings=6))
+    if c["rarity"] >= 3:
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.6 + 0.45 * k, minor_radius=0.025, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(190 + 30 * k, 0.7, 0.82), 5.0))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
         return night_props(c, rng, fit)
+    if c.get("set") == "frostveil":
+        return frost_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
