@@ -4561,3 +4561,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official now: 667 by 375 main action on screen, sideways 0; 568 by 320 sideways 0, Roll below (the screen is short). Portrait audit exit 0.
 - Next: Vision items 4 and 5 of set 1130 are guards; then write five new Vision items (the Rock Paper Scissors picture stack and Dragon Tiger's mode row are the two open partials).
 
+## Set 1136 result (2026-12-09): Rock Paper Scissors' Play on screen at 667 by 375 (item 3 of set 1130, closed)
+- The gap found in set 1135 applies here too: the picture screen had a 14 px flex gap between the pictures and the message. Gap 2 px (rule UI-O1124-1, edited in place).
+- Official at 667 by 375: rps and rpsboost main action on screen; sideways 0. 568 by 320: sideways 0, Play below (the screen is short). Portrait audit exit 0. Screenshot at 2x: pictures whole, Play on screen.
+- The set 1132 trim (hands margin, 44 px pictures) had no effect; the gap was the real block. Recorded as the lesson: read the computed gap of the flex screen before trimming margins.
+- Open partials now: Dragon Tiger (mode row, markup change) only. Next: five new Vision items.
+
