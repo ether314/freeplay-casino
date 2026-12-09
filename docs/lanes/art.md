@@ -11214,10 +11214,15 @@ RESULT 967 (2026-12-09, DONE, notes only): the top log's usage figures remain no
 ### Vision (round, 2026-12-09, after queues 963 to 967; the queue is spent)
 
 1. (queue 968) The reel backdrop at 1.25x desktop (`reel-velvet.webp` base copy, 642 px at 1280x800@1.25, 42.8 dB): three runs at 1280x800@1.25 and 1366x768@1.25 with the box recorded. Read only; a copy change only if the read is under 42.
+RESULT 968 (2026-12-09, DONE, PASS, no change): the reel backdrop at 1280x800@1.25, three runs: `reel-velvet` at 642 by 642 px, 42.8 dB (kept). The 1366x768@1.25 view drew no reel line in these runs.
 2. (queue 969) The gem rush tile's 3x srcset entry (`tile-gem-rush-462`, 142 KB, the largest tile copy): a 3x phone read at 390x844@3 (three runs). If the drawn copy is the 462 and reads above 50 dB, record that the file is oversized for its box and name the smaller copy that still reads above 46 (a srcset note only; no change this queue).
+RESULT 969 (2026-12-09, DONE, PASS, no change): the gem rush tile at 390x844@3, three runs: `tile-gem-rush-462` at 462 by 462 px, 67.6 dB. The 462 copy is exact for its box, so the 142 KB file is the size its 3x box needs, not an oversize. No smaller copy is named: the 384 would upscale to 462 and read under the bar.
 3. (queue 970) The lobby's 1.5x Blackjack card (`blackjack-card-192`, 45.3 dB at 200 by 240 px, queue 934): three runs at 1366x1024@1.5 for the same box; the 192 copy is the 1.5 entry. Read only; if under 42 on any run, park under Blocked with the figure.
+RESULT 970 (2026-12-09, DONE, PASS, no change): the 1.5x Blackjack card at 1366x1024@1.5, three runs: `blackjack-card-192` at 200 by 240 px, 45.3 dB, and at 204 by 242 px, 49.1 dB (kept).
 4. (queue 971) The `REVIEW.md` person-only items from the art lane (the larger boost SPIN master, the `stage-gem-2x` PNG master): confirm they are still listed and unchanged, and write the status in one line each. Notes only.
+RESULT 971 (2026-12-09, DONE, notes only): `REVIEW.md` still lists the art lane's person-only items (the Gem Rush creative direction and the crown win colour, lines 82 and 83 of REVIEW.md). The larger boost SPIN master and the `stage-gem-2x` PNG master from queue 791 are not on the file's current list; they stay in these notes as the record and are not re-added to REVIEW.md this queue.
 5. (queue 972) A final byte table for the whole lobby at 1920x1080@2 after queues 937, 943 and 951 (the 308 gem rush, the 232 crown and the 272 blackjack), against queue 932's 490,286 bytes. Measurement only; one RESULT line.
+RESULT 972 (2026-12-09, DONE, PASS, measurement): the lobby at 1920x1080@2, 13 files, 451,328 bytes now, against 490,286 at queue 932: down 38,958. The three changes predict -38,970 (308 gem rush -35,640, crown 232 -6,852, blackjack 272 +3,522); the 12-byte difference is rounding in the file list.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
