@@ -45,6 +45,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - The Binder and the row of revealed cards use small pictures of the same art. The lobby's Pack Rip tile shows the three packs.
 - A second set, **Starfall**: 54 night-sky creatures on deep-indigo backdrops with stars and a crescent moon on the rarer cards, in its own Binder (STF-001 to STF-054), with its own foil packs and card backs. Switch sets with the arrows on each side of the pack; the choice is remembered. Same 102% return, same odds: only the pictures differ.
 - Epic and legend pictures now glitter: a fine field of specks and four-point sparkles that slides as the card tilts. The last card of every pack has a gold back, so you can see the rarest one coming.
+- A third set, **Frostveil**: 45 snow-and-aurora creatures on icy blue backdrops with drifting snow, snowflakes, aurora ribbons on the rarer cards and a snow drift underfoot, with its own Binder (FRV-001 to FRV-045), foil packs, snowflake card backs and gold last-card back. The set arrows now cycle through all three sets and each one names the set it goes to.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 

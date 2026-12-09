@@ -53,6 +53,26 @@ const LIST_STARFALL = {
   mythic: [['The Moonlit Monarch', 250, 1, 7], ['The Star Regent', 48, 3, 7]],
 };
 
+// The third set, Frostveil: 45 creatures of the snow and the northern lights, same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_FROSTVEIL = {
+  common: [
+    ['Snowpip', 205, 0, 0], ['Flurrykit', 190, 0, 0], ['Icicub', 195, 4, 0], ['Mittenmole', 330, 2, 0], ['Frostmoth', 215, 1, 2], ['Sleetfin', 200, 3, 6],
+    ['Cocoapup', 25, 2, 0], ['Puffoot', 185, 0, 5], ['Hailtoad', 160, 2, 4], ['Snuggowl', 255, 1, 2], ['Rimewisp', 280, 3, 5], ['Slushling', 175, 0, 6],
+    ['Pinecap', 120, 4, 5], ['Chillbug', 235, 3, 4], ['Mistlamb', 300, 2, 0],
+  ],
+  uncommon: [
+    ['Glacierpup', 195, 2, 0], ['Snowshoe Hare', 210, 1, 0], ['Icetail Fox', 20, 3, 4], ['Winterwren', 225, 0, 2], ['Blizzard Bat', 270, 1, 2], ['Frostfawn', 180, 3, 3],
+    ['Tundra Ram', 200, 2, 1], ['Pinegrove Elk', 135, 1, 3], ['Crystalfin', 190, 3, 6], ['Aurorafox', 150, 4, 0], ['Cocoa Bear', 28, 2, 0], ['Sleighbell Hog', 350, 2, 1],
+  ],
+  rare: [
+    ['Frostmane Lynx', 200, 2, 0], ['Icicle Stag', 185, 1, 3], ['Snowowl Sage', 240, 1, 2], ['Hoarfrost Wolf', 215, 4, 0], ['Auroramoth', 165, 1, 2],
+    ['Glacier Whale', 205, 2, 6], ['Candlewick Fox', 40, 3, 4], ['Shiverdrake', 195, 3, 1],
+  ],
+  epic: [['Permafrost Bull', 210, 2, 1], ['Snowstorm Roc', 225, 1, 2], ['Crystal Stag', 180, 1, 3], ['Yulefire Phoenix', 15, 1, 2], ['Hailstorm Wyrm', 250, 3, 1]],
+  legend: [['Iceheart Lion', 195, 2, 5], ['Aurora Leviathan', 160, 2, 6], ['Winter Phoenix', 200, 1, 2]],
+  mythic: [['The Frostveil Queen', 205, 1, 7], ['The Evergleam Hart', 170, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -64,6 +84,7 @@ const build = (list, set) => {
 export const SETS = [
   { id: 'glowfen', name: 'Glowfen', code: 'GLF', creatures: build(LIST_GLOWFEN, 'glowfen') },
   { id: 'starfall', name: 'Starfall', code: 'STF', creatures: build(LIST_STARFALL, 'starfall') },
+  { id: 'frostveil', name: 'Frostveil', code: 'FRV', creatures: build(LIST_FROSTVEIL, 'frostveil') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -116,6 +137,28 @@ const CLOSER_STAR = [
   ['Its halo brightens with every sunset.', 'Few have seen its halo turn.'],
 ];
 const GRAND_STAR = ['The sky holds its breath when it passes.', 'Stars lean closer to watch it.', 'Its song is heard once in a hundred nights.'];
+// Frostveil's own lines
+const OPENER_FROST = {
+  ember: ['It keeps a small fire in its chest all winter.', 'Its breath melts a ring in the snow.', 'It warms the whole burrow on the coldest night.'],
+  aurum: ['Its coat glints like frost in the first light.', 'It leaves a trail of golden frost behind.', 'It shines like a lantern through the snowfall.'],
+  grove: ['It sleeps under the pines until the thaw.', 'Green light ripples across its coat.', 'Snow never settles on its back.'],
+  gale: ['It rides the blizzard from peak to peak.', 'A thin, cold wind follows it everywhere.', 'It glides over the drifts without a sound.'],
+  tide: ['It swims beneath the ice and sings to the stars.', 'Ice forms wherever it rests.', 'It drinks only from frozen streams.'],
+  umbra: ['It appears in the long polar night.', 'Its shadow is always a little bluer than it is.', 'It counts snowflakes until it falls asleep.'],
+};
+const CLOSER_FROST = [
+  ['Its ears twitch at the sound of falling snow.', 'It hears the thaw coming long before spring.'],
+  ['Icicles gather on its horns like a crown.', 'It carves little caves with its horns.'],
+  ['Its wings are lace made of frost.', 'It glides through snow clouds as if on silk.'],
+  ['Snow rests on its antlers like cotton.', 'Its antlers chime softly in the wind.'],
+  ['Its tail leaves a ribbon of frost.', 'Its tail sweeps the snow into swirls.'],
+  ['Its crest glitters whenever it laughs.', 'Its crest turns white when winter comes.'],
+  ['Its fins cut the ice like skates.', 'Its fins shimmer like the northern lights.'],
+  ['Its halo glows like a winter sunrise.', 'Few have seen its halo melt the snow.'],
+];
+const GRAND_FROST = ['The snow stops falling when it passes.', 'The aurora bends to watch it.', 'Its song is heard once in a long winter.'];
+// each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST] };
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
@@ -124,10 +167,8 @@ export function cardInfo(c) {
   const [lo, span] = LEVELS[c.rarity];
   const level = lo + (c.id % span);
   const el = elementOf(c.hue);
-  const star = c.set === 'starfall';
-  const lore = star
-    ? `${OPENER_STAR[el][c.id % 3]} ${c.rarity >= 4 ? GRAND_STAR[c.id % 3] : CLOSER_STAR[c.feature][(c.id >> 1) % 2]}`
-    : `${OPENER[el][c.id % 3]} ${c.rarity >= 4 ? GRAND[c.id % 3] : CLOSER[c.feature][(c.id >> 1) % 2]}`;
+  const [opener, closer, grand] = LORE[c.set] || LORE.glowfen;
+  const lore = `${opener[el][c.id % 3]} ${c.rarity >= 4 ? grand[c.id % 3] : closer[c.feature][(c.id >> 1) % 2]}`;
   const atk = Math.round((level * 230 + ((c.id * 53) % 6) * 100) / 50) * 50;
   const def = Math.round((level * 190 + ((c.id * 29) % 7) * 100) / 50) * 50;
   return { level, element: el, elementName: ELEMENT_NAMES[el], race: RACE[c.feature], typeLine: `[${ELEMENT_NAMES[el]} / ${RACE[c.feature]}]`, lore, atk, def, code: `${setById(c.set).code}-${String(c.id + 1).padStart(3, '0')}` };
