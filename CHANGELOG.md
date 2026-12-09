@@ -1,3 +1,7 @@
+## UI lane: Hi-Lo's chips and bet tools are full tap size on a phone held sideways at the shortest sizes
+
+At 568 by 320 and similar heights, Hi-Lo's chips and half, double and clear buttons were drawn at 33 px. They are now sized so they draw at 44 px. The portrait layout and the larger landscape sizes are unchanged.
+
 ## UI lane: the shared header's buttons are 44 px tall on a phone held sideways at the shortest sizes
 
 On a phone held sideways at 568 by 320 and similar heights, the Sound, menu and Your numbers buttons are 44 px tall (they were 36 to 40 px). The header height is unchanged. The portrait layout is unchanged.

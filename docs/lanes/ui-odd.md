@@ -5123,3 +5123,8 @@ Decision: 568 by 320 is the shortest phone size and is not one of the lane's fol
 ## Set 1187 item 1 result (2026-12-09): shared header at 568 by 320
 
 Rule UI-O1164-1 (landscape, max-height 330 px): the header's icon buttons are 44 px (were 36 to 40 px). Header height unchanged at 58 px. The tap probe (buttons under 44 px with their top edge in view) is clean for dicerace, overunder, hilo, sicbo and penalty. Whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`): exit 0, errors none. Portrait audit clean for hilo and dicerace at 320 and 390.
+
+## Set 1188 item 1 result (2026-12-09): Hi-Lo chips at 568 by 320
+
+Decision (set 1188): 568 by 320 is a tap-size target (every visible control at least 44 px drawn), not a fold target. Hi-Lo's chips and bet tools were drawn at 33 px. Cause: the existing rule at app.css line 1631 zooms the game screen to 0.75 wherever the viewport is 561 px or wider and 420 px or shorter. Rule UI-O1165-1 sets the chips and bet tools to 59 px at max-height 330 px, which draws at 44 px. Check: the sub-44 probe (visible controls, on or off screen) is clean for hilo and hiloboost; clipall clean at 667 by 375 and 844 by 390; portrait audit clean at 320 and 390.
+- Systemic finding (queued as set 1188 item 2): the same zoom applies to every landscape route at 561 to 420 px tall, so their controls are drawn 25 percent smaller than their CSS size, including at 667 by 375. A tap-size probe with drawn sizes (getBoundingClientRect) on every route at 667 by 375 would list them.
