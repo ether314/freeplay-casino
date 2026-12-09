@@ -3747,4 +3747,37 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If the cause is one rule in `css/app.css` (UI-owned), the same three-column or shorter-height change as set 1031, measured with `landscape-check.cjs --ids diceduel,diceduelboost`. Check: Roll bottom drops, and the portrait audit is unchanged. Else write it under Blocked.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids diceduel,diceduelboost`. Check: exit 0 (only if item 2 changed CSS).
 
-- Next: item 1 of set 1032 (trace Dice Duel).
+## Set 1032 result (2026-12-09)
+- Item 1 DONE (trace, `#/diceduel` at 667 by 375): the Roll button (788 px) sits below `section.game.diceduel`'s `.ck-screen` (459 px). The screen stacks two rows of dice (`.ck-dice`, 84 px each) with a 82 px stat block (`.dice-stat`, YOU and HOUSE) above each row.
+- Item 2 DONE (rule `UI-O1032-1` in `css/app.css`, landscape block): the screen as a two-column grid, so each stat sits beside its dice. Measured: screen 459 to 276 px, Roll 788 to 605 px (`landscape-check.cjs --ids diceduel,diceduelboost`, both routes). Screenshot checked: `scratchpad/probe/diceduel-landscape.png`, YOU and HOUSE beside their dice, no overlap. Still 230 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids diceduel,diceduelboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1033 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games: the third-largest Roll bottom at 667 by 375 is Two Dice (`twodice`, `twodiceboost`, 681 px, set 1029). Trace it (`#/twodice`, the stage's tallest children, as in sets 1030 and 1032) and name the element. Check: the element and height are written here.
+2. If it is one rule in `css/app.css` (UI-owned), make it as in sets 1031 and 1032 and measure with `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost`. Check: Roll bottom drops and the portrait audit is unchanged. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (only if item 2 changed CSS). Check: exit 0.
+
+## Set 1033 result (2026-12-09)
+- Item 1 DONE (trace, `#/twodice` at 667 by 375; Roll bottom 681 px): the chain down the page is `.ck-screen` 196 px (two `.ck-die` at 110 px each), `.ck-picks` 140 px (eleven `.ck-num` at 52 px in two rows), `.dice-panel` 82 px (one `.dice-stat`), and `.bj-panel` 112 px (chips 44 px, bet line 60 px). No single block is most of the height, so no one-rule fix is obvious.
+- Item 2 NOT RUN: the candidate rules are measured in set 1034 item 1 before any CSS change. Options named: die size 84 px in landscape (saves about 26 px); picks in two rows of six at 44 px (saves about 16 px); the stat panel beside the dice as in set 1032 (saves about 82 px). The last one is the largest and matches the Dice Duel rule.
+
+## Queue for set 1034 (three items, each with its check; start item 1 next)
+1. Measure the three candidate options on `#/twodice` at 667 by 375 with injected CSS (as in set 1030 and 1032), one at a time and then combined. Check: a table of Roll bottoms is written here.
+2. Apply the combination that measures best, as one landscape rule in `css/app.css` (UI-owned) with its `UI-O1034-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost` shows the lower Roll bottom, and a screenshot (scratchpad) shows the dice and stats whole and not overlapping.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (portrait unchanged). Check: exit 0.
+
+## Set 1034 result (2026-12-09)
+- Item 1 DONE (Playwright at 667 by 375, `#/twodice`; Roll bottom in px): base 681; dice 84 px 655; picks as two rows of six at 44 px 665; combined 639. The stat-panel option is not CSS-only (`.dice-panel` sits outside the dice screen), so it is not measured here.
+- Item 2 DONE (rule `UI-O1034-1` in `css/app.css`, landscape block): the combined option. `landscape-check.cjs --ids twodice,twodiceboost`: Roll 681 to 639 px on both routes. Screenshot checked: `scratchpad/probe/twodice-landscape.png`, totals legible, 44 px targets. Still 264 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids twodice,twodiceboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1035 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games: the next Roll bottom at 667 by 375 is Chuck-a-Luck (`chuckaluck`, `chuckaluckboost`, 622 px, set 1029). Trace it as in set 1033 and name the tallest block. Check: the block and height are written here.
+2. If one rule in `css/app.css` (UI-owned) gives a measured drop, make it as in sets 1031, 1032 and 1034, with its `UI-O1035-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids chuckaluck,chuckaluckboost` shows the lower bottom, and a screenshot (scratchpad) is checked. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost` (only if item 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1035 (trace Chuck-a-Luck).
