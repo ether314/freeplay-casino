@@ -4727,3 +4727,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Full-run count after set 1156: 37 below the fold (Coin Flip is one of them, still).
 - Stay in the lane: the cabinet and arcade routes (SPIN at 875 px and below, Start at 496 to 566 px) are the next Vision candidates. The arcade ones live in the features lane's files, so they need a cross-lane note before any change.
 
+## Set 1158 result (2026-12-09): Coin Flip on screen at 667 by 375 (finishes set 1157)
+
+- Rule UI-O1140-1: coin 88 to 80 px, no screen padding, payout line padding 0 and line-height 1.1. Flip 390 to 378 (coin) to on screen (payout line). Sideways 0, Close out of reach 0, portrait audit clean.
+- Tried and reverted: the back-link padding (no effect; the header height is not set by the link).
+- Next: the remaining below-the-fold routes at 667 by 375 (the arcade Start buttons, features lane files; the cabinet SPIN buttons, owner-accepted). Pick a non-features game from the list in the full-run file.
+

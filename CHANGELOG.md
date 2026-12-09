@@ -1,3 +1,7 @@
+## UI lane: Coin Flip's Flip button is on screen on a phone held sideways
+
+On a phone held sideways (667 by 375), Coin Flip's coin is a little smaller (80 px), the payout line is tighter, and the screen has no extra padding, so Flip is on screen (it was 524 px before this lane's work). The portrait layout is unchanged.
+
 ## UI lane: Coin Flip's Flip button is closer to the top on a phone held sideways
 
 On a phone held sideways (667 by 375), Coin Flip's chips now sit beside the bet line, the coin is smaller, and the mode buttons, readout and Flip button are a little shorter. Flip moves up from 524 to 390 px. It is still about 15 px below the bottom edge, so this is a partial step. The portrait layout is unchanged.
