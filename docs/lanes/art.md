@@ -13305,7 +13305,15 @@ Queue 758 (2026-12-09):
 
 1 RESULT (2026-12-09, DONE, measured in the browser): the frame's drawn box is 546 by 340 px at 1280 by 800 (aspect 1.604) and 780 by 487 px at 1920 by 1080 (aspect 1.601). The ring sits 39 px outside each side, so its box is 624 by 418 (aspect 1.49) at 1280 and 858 by 565 (aspect 1.52) at 1920, against the viewBox's 1.567. The stretch is about 5% at 1280 by 800 and about 3% at 1920 by 1080, under the 10% bar. The ring draws `bulb-ring-wide.svg` at both sizes (computed style checked).
 
-Start: queue 758 item 2 (standing audit; run after the next srcset or css change).
+Queue 758 item 2, standing: no srcset or css change this cycle, so the audit was not run.
+
+Queue 759 (2026-12-09):
+1 RESULT (DONE, one run): `ROUTES=lobby,slots,slotsboost` at density 1 on 320 by 568 and 390 by 844: 61 pairs, every copy at or above 39 dB, none under 41.
+2. Vision: the density-1 phone sweep at 412 by 915 and 430 by 932 (the two common Android sizes), one run, same routes. Check: the count and the lowest reading, in these notes.
+3. Vision: the paytable icons (the 48 CSS px icons, `js/games/slots.js` PAYTABLE_BANDS) at 1280 by 800 and 390 by 844 at 2x: read each icon's reading once. Check: the lowest reading per view.
+4. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 759 item 2.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
