@@ -5,6 +5,7 @@
 # ART_DIR holds label-<tier>.png (1024 by 1600); OUT_DIR gets pack-<tier>.png (1024 by 1600).
 import math
 import os
+import subprocess
 import sys
 
 import bmesh
@@ -19,6 +20,7 @@ RES_W = int(os.environ.get("PACK_RES", "1024"))
 SET = os.environ.get("PACK_SET", "")  # the set whose label is wrapped: its softbox ramp follows the label colors (pack rounds, round 2)
 W, H = 1.0, 1.5625
 ZIG, TOOTH, ZROWS = 0.024, 0.0625, 8  # round 16: tooth depth, tooth pitch (16 teeth across) and the rows the cut tapers over
+EMBOSS = float(os.environ.get("PACK_EMBOSS", "0.6"))  # round 18: strength of the label-brightness bump
 SEAL = 0.12  # the crimped seals take this fraction of the height at each end
 
 
@@ -124,7 +126,25 @@ def render(tier):
     bump.inputs["Strength"].default_value = 0.1
     bump.inputs["Distance"].default_value = 0.01
     nt.links.new(noise_t.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    # pack rounds, round 18: the label's own brightness is a second bump, so the gold lettering, the frame and the gems stand proud like stamped foil and catch the softbox at their edges
+    # the label carries film grain, and as bump it made smooth bodies gritty: the height is the label's brightness blurred 1.4 px (ImageMagick; Blender's own python has no numpy), so edges stay crisp and the grain drops out
+    hp = os.path.join(OUT, "height-%s.png" % tier)
+    subprocess.run(["convert", os.path.join(ART, "label-%s.png" % tier), "-colorspace", "Gray", "-blur", "0x1.4", "-depth", "8", hp], check=True)
+    himg = bpy.data.images.load(hp)
+    himg.colorspace_settings.name = "Non-Color"
+    himg.pack()
+    os.remove(hp)
+    htex = nt.nodes.new("ShaderNodeTexImage")
+    htex.image = himg
+    htex.interpolation = "Cubic"
+    bw = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(htex.outputs["Color"], bw.inputs["Color"])
+    emboss = nt.nodes.new("ShaderNodeBump")
+    emboss.inputs["Strength"].default_value = EMBOSS
+    emboss.inputs["Distance"].default_value = 0.01
+    nt.links.new(bw.outputs["Val"], emboss.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], emboss.inputs["Normal"])
+    nt.links.new(emboss.outputs["Normal"], bsdf.inputs["Normal"])
     bsdf.inputs["Metallic"].default_value = 0.55
     bsdf.inputs["Roughness"].default_value = 0.34
     bsdf.inputs["Coat Weight"].default_value = 0.35
