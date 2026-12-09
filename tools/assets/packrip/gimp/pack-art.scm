@@ -234,6 +234,13 @@
           (gimp-context-set-gradient "FG to BG (RGB)")
           (gimp-edit-blend gold BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE 0 262 0 440)
           (gimp-selection-none image)
+          ; pack rounds, round 20: a four-point glint on the last letter's top corner, as if the light caught the gold
+          (let ((gl (new-layer image "glint" W H LAYER-MODE-SCREEN 100)) (cx (min 850 (- (/ (+ W tw) 2) 34))) (cy 300))
+            (fill-ellipse image gl cx cy 30 30 '(170 120 60) 0)
+            (fill-poly image gl (list cx (- cy 78) (+ cx 7) cy cx (+ cy 78) (- cx 7) cy) '(255 250 230))
+            (fill-poly image gl (list (- cx 100) cy cx (- cy 7) (+ cx 100) cy cx (+ cy 7)) '(255 250 230))
+            (fill-ellipse image gl cx cy 11 11 '(255 255 255) 0)
+            (plug-in-gauss RUN-NONINTERACTIVE image gl 1.2 1.2 0))
           (gimp-image-remove-layer image tx))))
     ; the tier ribbon and its text
     (let ((rb (new-layer image "ribbon" W H LAYER-MODE-NORMAL 100)))
