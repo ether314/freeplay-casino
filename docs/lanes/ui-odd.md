@@ -5488,4 +5488,6 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 2. Contrast on the odd routes at 390 and 1280 (`audit.cjs contrast --ids <odd>`): run it next, in the foreground with a 500 s limit (about four minutes per the README); record the exit code and the count.
 3. Ship notes with `node tools/lane/ship.cjs`.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Item 2 PASS: `audit.cjs contrast --ids <odd>`: `CONTRAST: clean (332 screens at 390, 1280 px)`, exit 0. Note: 332 is the whole route list, so `contrast` did not apply `--ids` to its screen count; the result covers every route, which is stronger than the odd list. Recorded so the next session does not read the count as the odd list.
+- Set 1211 item 3: ship (this commit). Set 1211 closed. Next: write set 1212 from the lane goal.
 
