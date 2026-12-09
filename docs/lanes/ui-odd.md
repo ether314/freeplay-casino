@@ -4792,3 +4792,13 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Owner decision list: write the Ladder Climb trade-off and the Lottery scroll screen into REVIEW.md as Person-only items (they do not block the lane). Check: the lines exist in REVIEW.md.
 - Started: item 1 (run the Blackjack Boost route alone twice).
 - Set 1167 result: item 1 (Blackjack Boost on screen in two runs in a row) passed; item 5 (two Person-only lines in REVIEW.md for Ladder Climb and the Lottery board) written.
+- Set 1167 items 2, 3 and 4 passed: the nine arcade routes at 568 by 320 have sideways 0 (Start 344 to 368, the recorded height limit, no rule added); Coin Flip's 80 px coin is whole in the 2x screenshot; Ladder's rung labels are legible at 2x with no overlap (the Climb row's top edge shows at the bottom of the frame, as recorded).
+
+## Set 1168 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Heads or Reds at 568 by 320 (Play 471): a 2x screenshot at 568 by 320 to see whether the card and odds stay legible when cramped. Check: screenshot reviewed; card and odds readable; sideways 0. Start: sideways 0 already.
+  2. Over or Under and Six Symbols at 390 by 844 (portrait): confirm the chip-beside-bet-line grid did not change portrait (it is landscape-only). Check: `node tools/ui/audit.cjs --widths 390 --ids overunder,sixsymbols` clean.
+  3. Suit Hunt card at 2x (the zoom 0.47 and slot 76 px): a screenshot at 667 by 375 to confirm the card's edges and the suit labels are whole. Check: screenshot reviewed; no clipping.
+  4. Arcade Start cards at 667 by 375: a 2x screenshot of Memory to confirm the overlay's heading and copy are not crowded at the top of the stage. Check: screenshot reviewed; heading and copy readable.
+  5. Ladder Climb row: draft (not ship) a two-column rung option in a scratch file, measured at 667 by 375, so the owner can compare it with the single column before the Person-only decision. Check: the measured Climb bottom recorded in notes; no change to js/games/ladder.js or css/app.css.
+- Started: item 1 (Heads or Reds at 568 by 320, screenshot).
+
