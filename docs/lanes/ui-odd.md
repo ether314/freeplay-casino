@@ -3933,3 +3933,9 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 2 DONE: rule `UI-O1047-1` on the 12 face and pick routes (Four, Five, Three, Two Faces, Face Pick, Double Pick, boosts): two-column stake panel, pick row 44 px, dice 64 px. Official `landscape-check.cjs --viewports 667x375`, Roll bottom before to after: 527 to 480 (Four, Five, Three Faces, Face Pick and boosts), 531 to 492 (Double Pick), 553 to 460 (Two Faces). None reaches the fold: the stack needs about 100 px more, which is a structural change (faces and dice side by side), not a rule.
 - Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0 (portrait unchanged).
 - Remaining after set 1049: 77 routes, 12 of them now at 460 to 492 px. Next, set 1050: the dice and coin family (560 to 630 px) by block dump first.
+
+## Set 1050 result (2026-12-09): dice and coin family, Coin Flip partial
+- Item 1 DONE (block dumps): Coin Flip, coin 170 px, dice panel 142 px (mode row 46, readout 82), stake panel 110 px. Dice Duel, two dice stats 82 px each in two rows (276 px screen), pays 67 px, stake panel 110 px. Dice Duel's stats stack in two rows at 667 wide, so its two-column rule (UI-O1032-1) is not taking effect on this layout; checked in set 1051.
+- Item 2 DONE: rule `UI-O1050-1` on Coin Flip (chips and bet line side by side, coin 120 px, dice panel gap 8 px). Flip bottom 619 to 524 px at 667 by 375 (official check). Partial: the readout (82 px) and mode row are the next lever.
+- Item 3 DONE: screenshot read at 667 by 375: coin, prompt and Heads / Tails clean. `audit.cjs --widths 320,390 --ids coinflip`: clean, exit 0.
+- Next, set 1051: Dice Duel (603 px). Find why UI-O1032-1 (two-column screen) does not apply to its two dice stats, then measure that before any rule. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom, and the screen read.
