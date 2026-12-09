@@ -1,6 +1,9 @@
 ## UI lane: Flip and Deal on 12 more games are on screen on a phone held sideways at 568 by 320
 
 The coins are drawn a little smaller and the card table has less space above and below it in that size, so the Flip and Deal buttons end on the screen for Coin Match Three, Double Heads, Majority Coins, Mixed Coins, Triple Heads, Card Run and their boosts. The routes below 320 px go from 191 to 179.
+## Games lane: Gap Fill and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 84 draws). Wild pays nothing when the smallest gap is 1 and moves the money to gaps 2, 3 and 4 (1×, 5×, 10.64×; 15.68× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 
 ## UI lane: Deal and Flip buttons on 24 more games are on screen on a phone held sideways at 568 by 320
 

@@ -50453,3 +50453,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1653. Vision: `dot-start.cjs --widths 768`. Check: 0 findings, exit 0.
   1654. Vision: `audit.cjs --ids lobby,packrip,dice --widths 1280`. Check: AUDIT clean, exit 0 (the lobby route id is included only if the tool accepts it; otherwise the lobby is checked by default).
 - Start: queue item 1652.
+
+## Set 1458 (items 1652 to 1654 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1652: `odds-split.cjs --widths 768`: ODDS clean on 329 game screens at 768 px, exit 0. NO-ODDS 139 of 329 is a count.
+- Item 1653: `dot-start.cjs --widths 768`: 330 screens, 0 findings, exit 0.
+- Item 1654: `audit.cjs --ids dice,keno,packrip --widths 1280`: AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1655. Vision: `text-widows.cjs --widths 1024`. Check: 0 one-word last lines, exit 0.
+  1656. Vision: `name-check.cjs`, full run, at the start of the next section. Check: exit 0 (set 1605 ran it; repeat after the shared-file changes since).
+  1657. Vision: `title-check.cjs`, full run. Check: 0 mismatches, exit 0 (set 1604 ran it; repeat).
+- Start: queue item 1655.
+
+## Set 1459 (items 1655 to 1657 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1655: `text-widows.cjs --widths 1024`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1656: `name-check.cjs` (full run): 329 tiles, 329 headings compared (320 exact, 9 by containment), 0 without a heading, 0 mismatches, exit 0. The two PAGE lines are the Arcade and "Your numbers" pages, which name their routes.
+- Item 1657: `title-check.cjs` (full run): 329 game routes, 329 titles name the game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1658. Vision: `return-text.cjs --paytable`. Check: exit 0, or each mismatch named with its note.
+  1659. Vision: `focus-return.cjs --width 533`. Check: exit 0 on every opener.
+  1660. Vision: `landscape-check.cjs --viewports 568x320 --ids dice,keno,packrip`. Check: sideways 0; any below-viewport count recorded as a height limit.
+- Start: queue item 1658.
