@@ -13429,7 +13429,14 @@ Queue 782 item 2 RESULT (DONE, no change): the paytable icons at 1280 by 720 at 
 Queue 782 item 3 RESULT (DONE, no change): the lobby symbols at 1280 by 720 at 2x: 9 pairs, lowest 43.9 dB.
 Queue 782 item 4 RESULT (DONE, no change): the lobby dice at 1280 by 720 at 1x, scrolled: 24 unique pairs, lowest 42.5 dB.
 Queue 782 item 5, standing: the audit ran after the srcset change in item 1 (clean, see above).
-Queue 782 is done. Queue 783 is written from the Vision list in the next run.
+Queue 782 is done.
+
+Queue 783 (2026-12-09), next to start: item 1.
+1. Vision: `topaz-128.webp` reads 42.0 dB at the 119 device px box at 1280 by 720 at 1.25x (queue 782 item 1 read 42.0; on the line). Same method as emerald and amethyst: a lossless 119 topaz copy (`assets/symbols-3d/webp/topaz-119.webp`, from `assets/symbols-3d/topaz.png`) added to the sharp srcset for topaz only in `js/games/slots.js`; measure at 1280 by 720 at 1.25x, 1280 by 800 at 1.25x and 1366 by 768 at 1.25x (`ROUTES=slots VIEWS=... tools/playtest/machine-draws.cjs`), and adopt only if the 119 box reads 42 or higher and the 128 and 129 boxes stay at their readings. Check: the readings in these notes.
+2. Vision: the reel symbols at 1280 by 720 at 1.25x, three runs after item 1 (the lowest distinct copies). Check: no copy under 41.
+3. Vision: the paytable icons at 1280 by 720 at 1.25x after item 1 (`pt60.py`). Check: the lowest reading in these notes.
+4. Vision: the lobby symbols at 1280 by 720 at 1x after item 1 (`WINDOWS=1280x720 DS=1 MIN=42`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 1. Vision: the reel symbols at 1280 by 720 at 1.25x, three runs (`ROUTES=slots VIEWS=1280x720@1.25 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; any reading under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1280 by 720 at 1.25x (`VIEWS=1280x720@1.25 tools/playtest/paytable-icons-probe.cjs`), scored at 60 device px with `pt60.py`. Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1280 by 720 at 2x (`WINDOWS=1280x720 DS=2 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
