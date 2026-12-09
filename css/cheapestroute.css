@@ -1,0 +1,28 @@
+/* Cheapest Route (games lane): a 3x3 grid of tolls with the cheapest route lit, a running cost and the pay bands. */
+.cheapestroute { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cheapestroute .game-head { width: 100%; }
+.cr-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.cr-grid { display: grid; grid-template-columns: repeat(3, 58px); grid-auto-rows: 58px; gap: 6px; justify-content: center; }
+.cr-cell { position: relative; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-family: var(--display); font-size: 30px; font-weight: 800; color: #1b1230; border: 2px solid transparent; transition: transform 0.2s, box-shadow 0.2s; }
+.cr-cell.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); }
+.cr-cell.t1 { background: linear-gradient(180deg, #d9f5e4, #a9e3c2); }
+.cr-cell.t2 { background: linear-gradient(180deg, #fff0c4, #f2d27a); }
+.cr-cell.t3 { background: linear-gradient(180deg, #ffd7c4, #f09a7a); }
+.cr-cell.path { border-color: #fff; box-shadow: 0 0 0 3px var(--gold), 0 0 16px rgba(255, 220, 120, 0.85); transform: scale(1.05); }
+.cr-tag { position: absolute; top: 3px; left: 5px; font-size: 9px; font-style: normal; font-weight: 800; letter-spacing: 0.06em; color: #1b1230; opacity: 0.75; }
+.cr-total { margin-top: 6px; min-height: 24px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--gold2); }
+.cr-bands { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 8px; }
+.cr-band { padding: 6px 0; border-radius: 6px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-weight: 800; font-size: 12px; }
+.cr-band.on { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
+@media (max-width: 360px) { .cr-grid { grid-template-columns: repeat(3, 54px); grid-auto-rows: 54px; gap: 5px; } .cr-cell { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .cr-cell { transition: none; } .cr-cell.path { transform: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .cheapestroute { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .cheapestroute .game-head { grid-column: 1 / -1; }
+  .cheapestroute .cr-board { grid-column: 1; grid-row: 2 / span 3; }
+  .cheapestroute .cr-grid { grid-template-columns: repeat(3, 52px); grid-auto-rows: 52px; gap: 5px; }
+  .cheapestroute .cr-cell { font-size: 26px; }
+  .cheapestroute .dice-message, .cheapestroute .bj-panel, .cheapestroute .hint { grid-column: 2; width: 100%; margin: 0; }
+  .cheapestroute .hint { display: none; }
+  .cheapestroute .bj-panel { gap: 6px; }
+}

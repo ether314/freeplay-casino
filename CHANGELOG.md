@@ -1,3 +1,7 @@
+## Games lane: Cheapest Route, a toll-grid game (NEW)
+
+- A 3×3 grid of tolls, each 1, 2 or 3, is dealt. A traveler goes from the top-left cell to the bottom-right cell, moving right or down, and pays every cell on the way; the game finds the cheapest of the six routes and walks it, adding the tolls up. The cheapest cost, 5 to 15, decides the pay: 5 pays 12×, 6 pays 3×, 7 pays 0.9×, 8 to 10 pay 0.4×, 0.2× and 0.3×, 11 pays 0.8×, 12 pays 3.02× and 13 or more pay 6.32×. Return 96.0000%, exact over all 19,683 grids (`node tools/simulate-cheapestroute.mjs`, with a dynamic-programming check of every cost). **Cheapest Route Boost** (player-favored) pays 4.34× for 12 and 8.06× for 13 or more and returns 102.0000%. With reduced motion the route shows at once.
+
 ## UI lane: Hi-Lo's chips and bet tools are full tap size on a phone held sideways at the shortest sizes
 
 At 568 by 320 and similar heights, Hi-Lo's chips and half, double and clear buttons were drawn at 33 px. They are now sized so they draw at 44 px. The portrait layout and the larger landscape sizes are unchanged.
