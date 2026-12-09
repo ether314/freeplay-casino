@@ -11162,6 +11162,7 @@ RESULT 947 (2026-12-09, DONE, measurement): files that still name `tile-gem-rush
 4. (queue 948) The lobby's symbols at 1024x768@2 (a tablet landscape at 2x, not yet read in the lobby notes): three runs, read only. Lowest copy and its box recorded.
 RESULT 948 (2026-12-09, DONE, PASS, no change): lobby at 1024x768@2, three runs: the lowest copies are the same family as the other 2x lobby reads: `blackjack-card-256` at 271 by 323 px 42.7 dB, `reel-velvet` at 607 px 42.8 dB, `crest-gem-240` at 146 px 43.2 dB. All kept.
 5. (queue 949) The Boost sheen at 390x844@1.5 in the lobby's stage cover is parked as not-readable from the idle state (queue 881). Check whether the boost route with `CLICK=1` (the harness's spin) draws the sheen; if it does not, park again with the reason. Read only.
+RESULT 949 (2026-12-09, PARKED, no change): `tools/playtest/machine-draws.cjs` has no click or spin option (a grep for CLICK finds nothing in that file; the paytable sweep has one, but it does not start a spin on the machine). So the boost sheen and the boost cover cannot be drawn in a spin from this harness, which is the same blocker as queue 881. Unblock: a `SPIN=1` step in the harness that clicks `.btn-spin` once and waits for the boost class, a shared-tooling change any lane may make (say so in the commit). Parked under Blocked, not started, because the lane's next item does not depend on it.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
