@@ -4607,3 +4607,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Vault Key (on screen at 667 since set 1115): the Deal row's bottom at 667 by 375 should stay at or under 375; a guard after the next bet-line change. Check: vaultkey and vaultkeyboost on screen.
 - Started: item 4 (sort the below-fold routes by bottom), measured first.
 
+## Set 1142 result (2026-12-09): face family screen gap, 2 px only, reverted (item 4 of set 1141)
+- Sorted the 51 below-fold routes by bottom: baccarat 438; face family 452 (facepick, fivefaces, fourfaces, threefaces, doublepick and boosts); twofaces and doublepick 460 to 464; suithunt 480.
+- Tried the 2 px screen gap on the face family: Roll 452 to 450 px only. Reverted (git checkout of css/app.css; tree clean). The face family's block is the face-choice row and the picks, not the screen gap.
+- Next: read the face family's computed block sizes (choice row, picks, pays, panel) before the next change.
+
