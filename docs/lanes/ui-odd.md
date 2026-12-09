@@ -5785,3 +5785,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Blocked on the games lane: the risk rows of these boards and of Switch Grid and Zigzag (see docs/lanes/cross-lane.md). A risk row inside the bet panel would clear about 40 px on each.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: confirm which of the 342 px members have a risk row; then the 384 to 415 px two-column routes (cluster pop, colour runs, multiplier duo: the same grid, 164 px bet line), with the same column trick measured first.
+
+## Set 1252 (2026-12-09): the two-column routes at 384 px (3 routes, 2 cleared)
+- Rule UI-O1251-3: Cluster Pop and boost, Colour Runs and boost, Multiplier Duo and boost: the same column split as the 408 px family (board 220 px, controls the rest), the board at 80%, bet line gaps 2 and 8 px, bet button padding 10 px.
+- Cleared: Colour Runs and boost (384 px before), Multiplier Duo (384 px). Multiplier Duo boost is at 335 px (was 401).
+- Still open: Cluster Pop and boost (366 px): the colour row (44 px), the chip row (44 px) and a 98 px bet line stack in the controls column; clearing it needs trims to all three (about 46 px). Recorded for the next set, not a single rule.
+- Screenshot of Colour Runs at 568 by 320 checked: Deal on screen, the slots readable.
+- Count 123 to 120. Newly below: none. Audit at 320 and 390 clean (6 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Cluster Pop (above), then Multiplier Duo boost (335 px), then the 407 to 415 px routes (first tail, coin pattern, top die), measured.

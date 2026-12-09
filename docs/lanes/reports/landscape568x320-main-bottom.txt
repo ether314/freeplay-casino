@@ -1,4 +1,5 @@
 bottom_px	route
+335	multiplierduoboost
 336	compasspick
 336	dominochain
 336	orbitmatch
@@ -34,6 +35,8 @@ bottom_px	route
 359	cheapestrouteboost
 359	mirrormazeboost
 359	roombookingboost
+366	clusterpop
+366	clusterpopboost
 372	catch
 372	dig
 372	lockpick
@@ -42,16 +45,10 @@ bottom_px	route
 372	whack
 383	pickbox
 383	pickboxboost
-384	clusterpop
-384	clusterpopboost
-384	colorruns
-384	colorrunsboost
-384	multiplierduo
 384	zigzag
 384	zigzagboost
 396	sumtoten
 396	sumtotenboost
-401	multiplierduoboost
 407	firsttail
 407	firsttailboost
 412	coinpattern

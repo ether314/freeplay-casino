@@ -1,3 +1,6 @@
+## UI lane: Deal on Colour Runs and Multiplier Duo is on screen on a phone held sideways at 568 by 320
+
+The board sits on a narrower column and the bet controls get the room they need in that size, so Deal ends on the screen for Colour Runs, its boost and Multiplier Duo. The routes below 320 px go from 123 to 120.
 ## Games lane: Color Runs and its Boost get a Calm or Wild pay table
 
 Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 2,187 rows). Wild pays nothing for five or more runs and moves the money to one to four runs (259.84× for one run, 15×, 3×, 0.5×; 303.58× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
