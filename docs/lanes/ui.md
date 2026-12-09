@@ -47902,3 +47902,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1498. Vision: roulette's spin result line (`.rl-msg`) is inside the viewport after a spin at 390 × 844 (no hidden result). Check: `.rl-msg` top and bottom inside 0 to 844 after a spin (to be measured).
 - Start: queue item 1496.
 
+
+## Set 1267 (1496, 1497 and 1498 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1496 (roulette's bet spots press, real mouse press, 390 × 844): the first enabled `.spot` changes its transform to `matrix(1, 0, 0, 1, 0, -1)` while held. Passes.
+- Item 1497 (roulette's Repeat presses, real mouse press, 390 × 844): Repeat is disabled on a fresh table and while a bet is on the table (`rebetBtn.disabled = busy || total() > 0 || lastBets.size === 0` in `js/games/roulette.js`). After a bet, a spin and a wait of 9 s, it is enabled and its transform changes to `matrix(1, 0, 0, 1, 0, -1)` while held. Passes. The first try waited 3 s and found it still disabled; that was the wait, not the control.
+- Item 1498 (roulette's result line `.rl-msg` inside the viewport after a spin, 390 × 844): the earlier −219 px reading came after `scrollIntoView` on a bet spot. At scroll 0 after a spin, `.rl-msg` measures top 259, bottom 289, inside 0 to 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set, so nothing ships to the player yet.
+- Queue (open; three items):
+  1499. Vision: roulette's bet spots press at 320 × 568 (a real press on a `.spot` changes its transform). Check: real press on the first enabled `.spot` at 320 × 568 changes its computed transform.
+  1500. Vision: roulette's Repeat looks disabled before any round (opacity 0.75 on load, 390 × 844). Check: computed opacity of Repeat on a fresh table is 0.75, and it is 1 once a round has settled.
+  1501. Vision: roulette's `.rl-msg` result line stays inside the viewport after a spin at 320 × 568. Check: `.rl-msg` top ≥ 0 and bottom ≤ 568 at scroll 0 after a spin, or recorded as a finding if it is below the fold.
+- Start: queue item 1499.
