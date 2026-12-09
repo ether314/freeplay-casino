@@ -11322,6 +11322,10 @@ RESULT 1028 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@1.5, three r
 RESULT 1029 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x667@2, three runs, no UNDER: the emerald and topaz 128 copies at 108 px read 45.7 to 46.0 dB.
 RESULT 1030 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 1280x800@1.5, one run (no WIN): no UNDER line. The harness change of queue 1010 only touches the WIN path.
 RESULT 1031 (2026-12-09, DONE, PASS, shipped as a cross-lane change for the games lane, `js/games/slots.js`; the 304 copy and the star-only request, mirrored in the harness): `WIN=1` at 834x1112@2, five runs: the star burst 304 copy reads 44.7 dB (307 px, two runs), 49.3 (278 px) and 52.7 (226 px); no UNDER. The queue 1022 reading of 40.0 dB at 311 px is closed. Regression check at 1600x900@2 and 1440x900@2 (two runs): the star still draws the 288 copy (42.7 to 46.3 dB) and no 304 copy is picked there. Byte cost: the 304 copy is 63 KB, drawn only where the request is 289 to 304 px. Logged in `docs/lanes/cross-lane.md`.
+RESULT 1032 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x800@1 and 1440x900@1, two runs, no UNDER. The lowest halo or burst line reads 42.4 dB at 117 px (NEAR, kept), the rest read higher.
+RESULT 1033 (2026-12-09, DONE, PASS, no change): `BOOST=1` slotsboost at 1280x800@1.5, one run, no UNDER.
+RESULT 1034 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 390x844@2, one run, no UNDER. The lowest tile line is the crest gem at 169 px (42.3 dB, the lobby's own value, kept).
+RESULT 1035 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1026 to 1030, and the queue 1031 star fix is closed in the queue 1022 line. The parked Blocked bullets for queues 1012 and 1027 (the crown at 412 by 915) are the current parked items.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11406,10 +11410,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 ### Vision (round, 2026-12-09, after queues 1026 to 1030; the queue is spent)
 
 1. (queue 1031, DONE, shipped, see its RESULT below) The 304 star burst trial, measured this time: cut `star-burst-304.webp` from the 384 master (lossless, the lane recipe, `tools/assets/star-burst-304-lossless.py`, written only if missing), add it to the win ladder (star only) and the harness ladder, and measure `WIN=1` at 834x1112@2 over five runs. Check: every star line reads 41 dB or better; if not, revert the copy and the code, and record the reads. Byte check: the copy is about 63 KB, drawn only in that window.
-2. (queue 1032) The seven halo at 1280x800@1 and 1440x900@1 (the 1x desktop), `WIN=1`, two runs each. Measurement, one RESULT line with the lowest halo; check: no UNDER.
-3. (queue 1033) The boosted state at 1280x800@1.5, `BOOST=1` alone (no WIN), one run. Check: no SPIN or sheen line under 41 dB.
-4. (queue 1034) The phone tile check after the queue 1010 change, `ROUTES=lobby VIEWS=390x844@2` one run. Check: no UNDER line; a RESULT line with the lowest tile.
-5. (queue 1035) Notes housekeeping: the header names this list; each queue 1031 to 1034 has its RESULT line; the Blocked bullets for queues 1012, 1022 and 1027 name the current state. Notes only.
+2. (queue 1032, DONE, see its RESULT below) The seven halo at 1280x800@1 and 1440x900@1 (the 1x desktop), `WIN=1`, two runs each. Measurement, one RESULT line with the lowest halo; check: no UNDER.
+3. (queue 1033, DONE, see its RESULT below) The boosted state at 1280x800@1.5, `BOOST=1` alone (no WIN), one run. Check: no SPIN or sheen line under 41 dB.
+4. (queue 1034, DONE, see its RESULT below) The phone tile check after the queue 1010 change, `ROUTES=lobby VIEWS=390x844@2` one run. Check: no UNDER line; a RESULT line with the lowest tile.
+5. (queue 1035, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1031 to 1034 has its RESULT line; the Blocked bullets for queues 1012, 1022 and 1027 name the current state. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
