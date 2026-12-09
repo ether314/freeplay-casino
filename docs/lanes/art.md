@@ -13432,7 +13432,18 @@ Queue 782 item 5, standing: the audit ran after the srcset change in item 1 (cle
 Queue 782 is done.
 
 Queue 783 item 1 RESULT (2026-12-09, DONE, shipped, cross-lane change for the games lane; logged in `docs/lanes/cross-lane.md`): `topaz-128.webp` read 42.0 dB at the 119 device px box at 1280 by 720 at 1.25x. Fix: an exact lossless 119 topaz copy (`assets/symbols-3d/webp/topaz-119.webp`, from `assets/symbols-3d/topaz.png`) in the sharp srcset for topaz only (`js/games/slots.js`). Readings: 119 box 67.9 dB; the 128 and 129 boxes at 1280 by 800 and 1366 by 768 at 1.25x, 47.0 dB, unchanged. Lowest across the three views is the stage cover (41.4, unchanged). Audit at 390 and 540 px: clean.
-Queue 783, items 2 to 5: next.
+Queue 783 item 2 RESULT (DONE, no change to copies): the reel at 1280 by 720 at 1.25x after item 1, three runs (two here plus item 1's run): the lowest distinct copies are the stage cover 41.4 (NEAR, known), reel-velvet 42.8, ruby-128 at 119 px 43.1, diamond-143 at 119 px 43.8. Nothing under 41.
+Queue 783 item 3 RESULT (DONE, no change): the paytable at 1280 by 720 at 1.25x after item 1: lowest 48.7 dB (diamond, 60 device px).
+Queue 783 item 4 RESULT (DONE, no change): the lobby symbols at 1280 by 720 at 1x: 9 pairs, lowest 42.65 dB.
+Queue 783 item 5, standing: the audit ran after the srcset change in item 1 (clean).
+Queue 783 is done.
+
+Queue 784 (2026-12-09), next to start: item 1.
+1. Vision: `ruby-128.webp` at the 119 device px box reads 43.1 dB at 1280 by 720 at 1.25x (above the line, but the same 119 family as emerald, amethyst and topaz). Check whether the ruby's 119 box is at or above 42 at 1280 by 800 and 1366 by 768 at 1.25x too (`ROUTES=slots VIEWS=... tools/playtest/machine-draws.cjs`). Adopt a lossless ruby 119 only if a box reads under 42. Check: the readings in these notes.
+2. Vision: the reel symbols at 1440 by 900 at 1.25x, three runs. Check: no copy under 41.
+3. Vision: the paytable icons at 1440 by 900 at 1.25x (`pt60.py`). Check: the lowest reading in these notes.
+4. Vision: the lobby symbols at 1440 by 900 at 1x (`WINDOWS=1440x900 DS=1 MIN=42`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 1. Vision: `topaz-128.webp` reads 42.0 dB at the 119 device px box at 1280 by 720 at 1.25x (queue 782 item 1 read 42.0; on the line). Same method as emerald and amethyst: a lossless 119 topaz copy (`assets/symbols-3d/webp/topaz-119.webp`, from `assets/symbols-3d/topaz.png`) added to the sharp srcset for topaz only in `js/games/slots.js`; measure at 1280 by 720 at 1.25x, 1280 by 800 at 1.25x and 1366 by 768 at 1.25x (`ROUTES=slots VIEWS=... tools/playtest/machine-draws.cjs`), and adopt only if the 119 box reads 42 or higher and the 128 and 129 boxes stay at their readings. Check: the readings in these notes.
 2. Vision: the reel symbols at 1280 by 720 at 1.25x, three runs after item 1 (the lowest distinct copies). Check: no copy under 41.
 3. Vision: the paytable icons at 1280 by 720 at 1.25x after item 1 (`pt60.py`). Check: the lowest reading in these notes.
