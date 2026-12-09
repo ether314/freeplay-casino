@@ -1,3 +1,7 @@
+## UI lane: Rock Paper Scissors' Play is on screen on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' Play sat 12 px below the bottom edge. The gap between the pictures and their message is tighter, so Play is on screen at 667 by 375 for both the base game and the boost (they were 387 and 404 px). The pictures stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Two Dice's Roll is on screen on a phone held sideways
 
 On a phone held sideways, Two Dice's Roll sat 19 px below the bottom edge. The dice screen has less space between its rows, the stat strip is 40 px, and the totals' row is tighter, so Roll is on screen at 667 by 375 (it was 394 px). On a narrower 568 by 320 screen the Your total label drops onto its own line, so nothing scrolls sideways. The dice stay whole, and the portrait layout is unchanged.

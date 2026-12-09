@@ -48299,3 +48299,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1579. Vision: blackjack's result line stays inside the viewport at 390 × 844 after a hand. Check: blackjack's `.dice-message` bottom ≤ 844 at scroll 0 after a hand.
   1580. Vision: dice's result line stays inside the viewport at 390 × 844 after a roll. Check: dice's `.dice-message` bottom ≤ 844 at scroll 0 after a roll.
 - Start: queue item 1578.
+
+## Set 1295 (1578, 1579 and 1580 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1578 (crash's result line inside the viewport at 390 × 844, scroll 0, after a round): the first probe found no message because no round started; the second probe read `.crash-message` at 419 to 443 px ("Crashed at 1.68× before you cashed out."). Passes.
+- Item 1579 (blackjack's result line inside the viewport at 390 × 844, scroll 0): the first probe found no `.dice-message`, because blackjack's message class is `.bj-message`. Read it at 480 to 514 px, inside 844. Caveat: the hand was still in play ("Hit, stand or double?"), so this is a mid-hand line, not a settled result. Passes for the position; a settled read is not in this set.
+- Item 1580 (dice's result line inside the viewport at 390 × 844, scroll 0, after a roll): the probe read the prompt "Pick your odds, then roll." at 410 to 434 px, not a roll result, because the roll had no odds picked. Inside 844. Passes for the position; the settled result is not in this set.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1581. Vision: blackjack's settled result line stays inside the viewport at 390 × 844 after a hand finishes. Check: `.bj-message` bottom ≤ 844 at scroll 0 once the hand has settled (text starts with "You win", "You lose" or "Push").
+  1582. Vision: dice's settled result line stays inside the viewport at 390 × 844 after a roll with odds picked. Check: `.dice-message` bottom ≤ 844 at scroll 0 after a roll whose text is a result.
+  1583. Vision: crash's cash-out result line stays inside the viewport at 320 × 568. Check: `.crash-message` bottom ≤ 568 at scroll 0 after a crash round at 320 × 568.
+- Start: queue item 1581.
