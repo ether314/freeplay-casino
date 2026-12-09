@@ -16,6 +16,10 @@ export const BAND_LABELS = ['0', '1', '2', '3', '4', '5', '6–7', '8+'];
 export const PAYS = [5, 0.2, 0.4, 0.7, 1.5, 2.2, 4.24, 13.2];
 /** The Boost: 6 to 7 bounces pay 5.09x and 8 or more pay 15.84x, for a 102% return. */
 export const BOOST_PAYS = [5, 0.2, 0.4, 0.7, 1.5, 2.2, 5.09, 15.84];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the long beams. One or two bounces pay nothing; 3 bounces pay 0.5x, 4 pay 2x, 5 pay 4x, 6 to 7 pay 5.56x and 8 or more 21.98x. */
+export const WILD_PAYS = [5, 0, 0, 0.5, 2, 4, 5.56, 21.98];
+/** The Boost's Wild table: the same 102.0000% return, 6 to 7 bounces 6.41x and 8 or more 24.62x. */
+export const BOOST_WILD_PAYS = [5, 0, 0, 0.5, 2, 4, 6.41, 24.62];
 
 /** The direction after a mirror: "/" turns right to up, up to right, left to down, down to left; "\" turns right to down, down to right, left to up, up to left. */
 export const turn = (mirror, dr, dc) => (mirror === SLASH ? [-dc, -dr] : [dc, dr]);
