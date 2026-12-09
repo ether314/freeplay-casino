@@ -3952,3 +3952,9 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: `audit.cjs --widths 320,390` on the ten routes: clean, exit 0. Landscape: sideways 0, Close reachable 0.
 - Next, set 1053: the remaining 560 to 630 px routes that already carry a rule (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel done in set 1051): measure what is left in each stack by block dump (the dice and table height), and pick the single tallest block as the next lever.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1053 result (2026-12-09): Two Dice pick strip parked; Baccarat and Chuck-a-Luck measured
+- Item 1 DONE (block dumps, 667 by 375): Two Dice pick row wraps eleven numbers onto two rows (124 px). Chuck-a-Luck pick row one row (80 px) with pays 67 px. Baccarat: felt 262 px (cards 162), road row 26, zones 74, stake panel 110.
+- Item 2 PARKED (kind 1, two failed attempts): a one-row Two Dice pick strip (52 px squares) gives Roll 553 px, but the strip overflows: sideways 955 px against 667. Attempt one (fixed widths): squares overflow to the right. Attempt two (full-width, centred): the first square still starts at x = 343, so something outside `.ck-picks` offsets the row. Tried: `.game.twodice .ck-picks` nowrap, width 52 px squares, and `width: 100%; justify-content: center`. Evidence: the probes in the scratchpad (`tdp.cjs`, `ovf.cjs`, `ovf2.cjs`). What would unblock: find the element that places `.ck-picks` at x = 343 (a grid or flex parent in landscape for `.game.twodice`) with one `getBoundingClientRect` dump of its parents. Left out of this set; the item is in the queue for set 1054.
+- Next, set 1054: the parent-offset check above first (one dump of the parents of `.game.twodice .ck-picks`), then the single-row strip with the fix, then the landscape check on Two Dice and Two Dice Boost.
+- Usage figures: not visible (weekly and five-hour).
