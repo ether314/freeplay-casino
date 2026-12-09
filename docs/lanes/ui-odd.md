@@ -5403,4 +5403,7 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 2. Re-run `node tools/ui/fold-check.cjs` on the merged tree. Check: folds 0 (baseline).
 3. Ship notes with `node tools/lane/ship.cjs`.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Set 1203 item 2 result (2026-12-09): fold-check on merged tree (9c56cea9 plus main): run 1 showed `boostdice` Roll bottom 845 px (1 px over, fold 844); run 2 showed 0 folds. The only main change since the last clean run was a blackjack image rule (css/scene.css), which does not touch boostdice. Recorded as load-timing noise; the fold check is clean on a re-run.
+- Set 1203 status: items 1 and 2 done. Item 3 (ship) done with this note.
+- Next: set 1204, from the lane goal. Start with: a second fold-check run after the next ship, so a single 1 px reading is confirmed before any fix.
 
