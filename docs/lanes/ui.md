@@ -47260,3 +47260,30 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1351. Vision: the covered-control probe on the six chip games at 320 × 568 and 390 × 844 runs with the restated count (buttons below the top bar only) and passes, as a regression guard after set 1217. Check: 0 covered at each size, top and bottom scroll (to be re-run).
 - Start: queue item 1349.
 
+## Set 1218 (1349 passes; 1350 fixed on pickthree at 320 × 568; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1349 (sicbo's result line clears the dock at 360 × 640 and 375 × 667, scroll 0): 360 × 640 result bottom 410 vs dock top 444; 375 × 667 result bottom 410 vs dock top 463. Passes.
+- Item 1350 (result line clears the dock at 320 × 568, scroll 0, chip games):
+  - sicbo: 361 vs 364. Passes (set 1217).
+  - pickthree: the result line was 325 to 379 px (two lines at 16 px) against the dock at 364 px, a 15 px overlap. Fixed with UI-B1350-1 in `css/app.css` (max-width 360 and max-height 600): the chip board gap 6 px and dice 52 px (face 38 px). Now 309 to 363 px. Passes. Checks: pickthree audit clean at 320, 360 and 390 px; covered-control probe 0 covered at each size, top and bottom; fold check exits 0.
+  - crash and roulette: no `.dice-message` on the screen, so nothing can overlap; passes by absence.
+  - keno and mines: the first `.dice-message` on those pages is not the visible one, so the message measure does not apply. Their dock controls were measured clear at 320 × 568 in item 1346 (set 1216), and keno's bet line is covered by its own fix (set 1214). Restated, not counted.
+- Queue (open; three items):
+  1351. Vision: the covered-control probe on the six chip games at 320 × 568 and 390 × 844 passes after the sicbo and pickthree board changes (regression guard, counting only buttons below the top bar). Check: 0 covered at each size, top and bottom scroll (to be re-run).
+  1352. Vision: the short-phone board rules (`max-width: 360px and max-height: 600px`) leave the sicbo and pickthree dice faces readable at 320 × 568: the dice text fits its box (scrollWidth at most clientWidth for each `.ck-die` and `.craps-die`). Check: measured on both games at 320 × 568 (to be measured).
+  1353. Vision: the result line on each chip game at 320 × 568 keeps two lines or fewer (no three-line wrap that would push it under the dock). Check: `.dice-message` height at most 54 px at 320 × 568 on sicbo and pickthree (to be measured).
+- Start: queue item 1351.
+
+## Set 1219 (1351 to 1353 pass; sicbo's pips shrunk at 320 × 568; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1351 (covered-control guard on the six chip games, 320 × 568 and 390 × 844, buttons below the top bar only, top and bottom scroll): 0 covered on every route, after the sicbo and pickthree changes. Crash's multipliers at the bottom scroll are under the top bar and are not counted (set 1216). Passes.
+- Item 1352 (dice text fits its box at 320 × 568 on sicbo and pickthree): first run, sicbo's three dice overflowed their 60 px box by 2 px (the fixed 16 px pips on a three-across grid). Fixed in `css/sicbo.css` (UI-B1348-1, same short-phone block): pips 13 px at this size. Re-measured: 0 clipped on sicbo (3 dice) and pickthree (3 dice). Passes.
+- Item 1353 (result line at most two lines at 320 × 568 on sicbo and pickthree): sicbo 45 px, pickthree 54 px (two lines each). Passes. Sicbo's result line still clears the dock: 361 vs 364.
+- Queue (open; three items):
+  1354. Vision: sicbo's dice stay centred in the felt at 360 × 640 and 320 × 568 (the dice's centre is within 2 px of the felt's centre). Check: measured on both sizes (to be measured).
+  1355. Vision: the short-phone rules do not change the board above 360 px: at 375 × 667 sicbo's dice are 84 px and pickthree's are 60 px, as before. Check: `.craps-die` on sicbo and `.ck-die` on pickthree at 375 × 667 keep their sizes (to be measured).
+  1356. Vision: sicbo's dice pips at 320 × 568 are all inside their die faces (no pip beyond the die's border box). Check: each `.craps-die .pip` bounding box lies inside its `.craps-die` at 320 × 568 (to be measured).
+- Start: queue item 1354.
+

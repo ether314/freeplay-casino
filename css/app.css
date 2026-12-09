@@ -444,7 +444,7 @@ body.shake #app { animation: shake 0.5s; }
 /* Set 1056 (item 893): the landscape chips were 40 px, under the 44 px tap rule; 44 px now. The bet dock grows 4 px. */
 @media (orientation: landscape) and (max-height: 430px) { .chip { width: 44px; height: 44px; font-size: 12px; } .step { width: 44px; height: 44px; } } /* set 1059 (item 900): the bet steppers were 34 px on a phone held sideways (slots at 568 by 320) */
 
-@media (orientation: landscape) and (max-height: 430px) { .bj-panel { margin-top: 8px; gap: 8px; } }
+@media (orientation: landscape) and (max-height: 430px) { .bj-panel { margin-top: 4px; gap: 6px; } }
 .felt { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); position: relative; max-width: 780px; margin: 0 auto; padding: 26px 20px 22px; border-radius: 32px; border: 10px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 70px rgba(0, 0, 0, 0.45), 0 0 0 3px #2a1608; display: grid; gap: 14px; }
 .felt::before { content: 'BLACKJACK PAYS 3 TO 2'; position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--display); font-size: 15px; letter-spacing: 0.34em; color: rgba(255, 226, 138, 0.28); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); pointer-events: none; }
 .hand { min-height: 134px; position: relative; z-index: 1; }
@@ -1162,6 +1162,9 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
      (.dice-message, z-index 61, kept above the coin shower), so the ½ and 2× buttons were hidden when scrolled 400 px at 390 by 844.
      The bet line paints above the result line. Only keno, so the other docks keep their stacking under the top bar. */
   body .game.keno .bj-panel > .bet-line { z-index: 62; }
+  /* UI-B1350-1: on a 320 by 568 phone, Pick Three's result line sat 15 px into the pinned dock (its 2-line text is 54 px tall, after a 14 px gap and 60 px dice).
+     A shorter board on a short phone clears it; the dice keep their faces. */
+  @media (max-width: 360px) and (max-height: 600px) { body .game.pickthree .ck-screen { gap: 6px; } body .game.pickthree .ck-dice .ck-die { width: 52px !important; height: 52px !important; font-size: 38px !important; } }
   /* UI-L165-1: Spin joins Clear and Repeat last on one row, so the pinned panel is about 58 px shorter and clears the wheel's rim at 390 by 844 */
   /* UI-S1031-1: on a phone up to 700 px tall the crash graph is shorter (300 by 108 instead of 300 by 160), so Bet clears the 640 px fold
      at 320 by 640 (measured: Bet 589 to 641 at 118, 632 at 108). At 390 by 844 the rule does not apply. 320 by 568 stays below the fold (a recorded limit). */

@@ -1,3 +1,7 @@
+## UI lane: Pick Three's result line clears the bet dock on a short phone
+
+On a phone 320 px wide and 568 px tall, Pick Three's result line sat over the top of the pinned bet dock. The board is a little shorter on phones this small (the dice are 52 px and the gap above the result line is smaller), so the line sits above the dock. The dice keep their faces.
+
 ## UI lane: sicbo's result line clears the bet dock on a short phone
 
 On a phone 320 px wide and 568 px tall, Sicbo's result line ("Pick a bet, set your stake, then roll.") sat over the first row of chips at the top of the page. The board is now a little shorter on phones this small (the dice are 60 px, not 84 px), so the line sits above the bet dock. The dice keep their faces and every bet button is where it was.
@@ -9,6 +13,10 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: the stake panel is a little tighter on a phone held sideways
+
+On a phone turned sideways, the stake panel sits 4 px closer to the table and its rows are 6 px apart, so two more games (Longest Run and Repeat Roll family members) bring their main button above the fold. In portrait nothing changes.
+
 ## UI lane: Pick Box's six boxes sit in one row on a phone held sideways
 
 On a phone turned sideways, Pick Box's six boxes are one row of six, not two rows of three, so Deal is 488 px down instead of 629 px (Pick Box and Pick Box Boost). In portrait nothing changes.
