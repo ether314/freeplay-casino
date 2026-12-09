@@ -1,3 +1,7 @@
+## Games lane: Orbit Match and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0004%, or 101.9993% on the Boost, exact over all 16,777,216 ring pairs; the Wild table is solved so its sum equals the Calm one to the hundredth). Wild pays nothing for two matches or fewer and moves the money to 3 to 6 matches (0.2×, 2.16×, 12.98×, 105.65× for six; 147.02× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
 ## UI lane: Deal, Spin, Roll and Play on 14 more games are on screen on a phone held sideways at 568 by 320
 
 The reels, coins, cards and dice are drawn a little smaller and their rows sit closer to the paytable in that size, so the main button ends on the screen for Bell Bonus, Five Card, Longest Run, Repeat Roll, Stardouble, Triple Seven, Wild Triple and their boosts. The routes below 320 px go from 145 to 131.
