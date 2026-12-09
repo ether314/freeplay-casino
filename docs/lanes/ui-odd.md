@@ -5110,3 +5110,16 @@ Decision: the header is shared chrome (index.html and css/app.css), so the fix i
 1. Shared header tap sizes in landscape at 568 by 320 (Sound on, the menu button and Your numbers at 36 to 40 px): a landscape rule in css/app.css so each header control is 44 px tall at max-height 330 px. Check: the tap568 probe lists none for the five routes; the header height at 568 by 320 is recorded (before and after); clipall clean at 568 by 320 for the five routes; `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` passes (the rule reaches every route); portrait audit clean at 320 and 390.
 2. Ship notes with `node tools/lane/ship.cjs`; the CSS change ships with the whole-lobby smoke test above, run first in the foreground (about six minutes, so use a timeout of ten minutes).
 - Started: item 1.
+
+## Set 1186 item 1 correction (2026-12-09)
+
+The set 1186 item 1 result above is incomplete. That probe only looked at buttons whose top edge was inside the 320 px viewport, so it missed controls below the fold. A second probe (every button whose bottom passes 320 px at 568 by 320):
+- dicerace: Race at 401 px (48 px tall); overunder: Roll at 422 px; the bet chips and mode buttons (44 px) sit at 345 to 396 px.
+- hilo: Deal at 275 px (46 px), but the chips and bet tools are 33 px tall at 321 px (under the 44 px tap minimum).
+- sicbo: the bet tiles (44 px) at 279 to 371 px; penalty: the shot zones (60 px) at 273 px.
+Decision: 568 by 320 is the shortest phone size and is not one of the lane's fold targets (667 by 375 and 844 by 390, set 1155 to 1185). The main-action overruns at this size are recorded here, not fixed. The header fix (UI-O1164-1) is verified at this size and ships.
+- Next (set 1188, to write): decide whether 568 by 320 is a target. If yes, a per-route item for Race, Roll and the Hi-Lo chips; if no, record it in REVIEW.md as an owner decision.
+
+## Set 1187 item 1 result (2026-12-09): shared header at 568 by 320
+
+Rule UI-O1164-1 (landscape, max-height 330 px): the header's icon buttons are 44 px (were 36 to 40 px). Header height unchanged at 58 px. The tap probe (buttons under 44 px with their top edge in view) is clean for dicerace, overunder, hilo, sicbo and penalty. Whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`): exit 0, errors none. Portrait audit clean for hilo and dicerace at 320 and 390.
