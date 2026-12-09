@@ -48370,3 +48370,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1590. Vision: blackjack's Stand button keeps one line at 320 × 568. Check: blackjack's Stand button counts one rendered text line at 320 × 568.
   1591. Vision: keno's bet-line labels keep one line at 320 × 568. Check: every visible button in keno's `.bet-line` counts one rendered text line at 320 × 568.
 - Start: queue item 1589.
+
+## Set 1300 (1591 passes; 1589 is a finding and decided; 1590 re-scoped; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1591 (keno's bet-line labels one line at 320 × 568): all 7 visible buttons count one rendered line. Passes.
+- Item 1589 (dice's Roll on screen at scroll 0, 320 × 568): fails. The exact "Roll" button sits at 733 to 785 px, below the 568 px screen, and it is not inside any sticky or fixed element, so a player must scroll to press it. The fold check (`node tools/ui/fold-check.cjs`) runs at 390 × 844 and does not cover this size, so it did not flag it.
+  - Decision: a known limit for dice at 320 × 568, not fixed in this set. The stage is taller than the screen, and pinning a dock would change a layout that earlier sets verified, which is a larger change than a measurement set should make. The choice is queued as item 1592 to evaluate, with its check, so the next section decides it with the numbers.
+- Item 1590 (blackjack's Stand one line at 320 × 568): not measured. Stand is not on blackjack's opening screen (it appears once a hand is dealt), so the empty read is not a result. Re-scoped: deal a hand first, then count Stand's lines.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set and a decision.
+- Queue (open; three items):
+  1590. Vision: blackjack's Stand keeps one line at 320 × 568 once a hand is dealt. Check: after a bet and Deal, blackjack's Stand button counts one rendered text line at 320 × 568.
+  1592. Vision: decide whether dice's Roll should be pinned at 320 × 568. Check: measure dice's Roll and the odds stage at 320 × 568 with a candidate dock (or record why not), and write the decision with the numbers.
+  1593. Vision: dice's odds buttons keep one line each at 320 × 568. Check: every visible `.dice-mode` and odds button on #/dice counts one rendered text line at 320 × 568.
+- Start: queue item 1590.
