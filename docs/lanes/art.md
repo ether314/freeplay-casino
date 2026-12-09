@@ -13313,7 +13313,9 @@ Queue 759 (2026-12-09):
 3. Vision: the paytable icons (the 48 CSS px icons, `js/games/slots.js` PAYTABLE_BANDS) at 1280 by 800 and 390 by 844 at 2x: read each icon's reading once. Check: the lowest reading per view.
 4. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 759 item 2.
+2 RESULT (DONE, one run): density 1 at 412 by 915 and 430 by 932 on `lobby,slots,slotsboost`: 54 pairs, every copy at or above 39 dB, none under 41.
+
+Start: queue 759 item 3.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
