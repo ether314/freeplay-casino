@@ -3804,4 +3804,16 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. The double and triple pick family (`doublepick`, `triplepick`, 559 px): the same trace and rule if the block matches. Check: the same as item 1.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids fourfaces,fourfacesboost,doublepick,doublepickboost,triplepick,triplepickboost` (only if items 1 or 2 changed CSS). Check: exit 0.
 
-- Next: item 1 of set 1037 (trace Four Faces).
+## Set 1037 result (2026-12-09)
+- Item 1 DONE (trace, `#/fourfaces`): the tallest block is the one die (`.ck-dice`, 110 px), then the six-pick row (52 px), the stake panel (112 px). Roll 555 px.
+- Item 2 DONE (the same block in the double and triple pick family): one grouped rule `UI-O1037-1` (landscape block) at 84 px for `.game:is(.fourfaces, .threefaces, .fivefaces, .doublepick, .triplepick, .facepick)` and their boost ids. Measured at 667 by 375 (`landscape-check.cjs`, 12 routes): Four, Three, Five Faces and Facepick 555 to 529 px; Double and Triple Pick 559 to 533 px; boost versions the same as their base. Still 150 px or more below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390` on the 12 routes: exit 0, clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1038 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games not yet measured at 667 by 375 with a dice block: the three-card and table family (`threecard`, `dragontiger`, `baccarat`, `pickbox`, `vaultkey`, `blackjack`, 586 to 686 px). Trace `#/baccarat` (the largest, 686 px) and name the tallest block. Check: the block and height are written here.
+2. If it is a die or a card block shared with other games (`css/*.css` in a grouped selector), make one rule as in set 1037, measured with `landscape-check.cjs --viewports 667x375 --ids <table ids>`. Check: each row drops, and nothing is re-measured past the viewport's height limit. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids <table ids changed>` (only if item 2 changes CSS). Check: exit 0.
+
+- Next: item 1 of set 1038 (trace Baccarat).
