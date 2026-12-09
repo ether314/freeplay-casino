@@ -1,3 +1,7 @@
+## UI lane: the arcade mini-games' Start button is on screen on a phone held sideways
+
+On a phone held sideways (667 by 375), the arcade mini-games' start card sits at the top of the play area instead of the middle, the play area is shorter, and the header and stat row are a little tighter. Start moves up on Gem Pairs, Reaction, Echo, Catch, Dig, Lockpick, Stack, Strike and Whack, so it is on screen with nothing cut off. Coin Streak and Ladder are not changed yet. The portrait layout is unchanged.
+
 ## UI lane: Six Symbols' Roll button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), Six Symbols' chips sit beside the bet line, the pick row is one line with its label, and the dice are a little smaller (50 px). Roll moves up from 577 to 375 px, so it is on screen. The boost matches. The portrait layout is unchanged.
