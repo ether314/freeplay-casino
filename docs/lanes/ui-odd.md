@@ -4008,3 +4008,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: screenshot read at 667 by 375: six boxes and the pays clean. `audit.cjs --widths 320,390 --ids pickbox,pickboxboost`: clean, exit 0.
 - Decision: Vision (a) is closed for Pick Box (grid too wide). The grid-and-panel layout needs the owner's choice on a different structure for number grids; not started.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1061 result (2026-12-09): Nudge Reels above the fold
+- Item 1 DONE (block dump of `#/nudge`): reels 72 px, message 18, pay rows four lines of two entries (109 px), stake panel 110 px. Spin bottom 432 px.
+- Item 2 DONE: a four-column pay grid did nothing (the pay block stayed 109 px: a rule in the page overrides the grid), so it is not in the rule. Side panel alone: 394 px. Side panel with 20 px pay rows and a 2 px gap: 364 px. Rule `UI-O1061-1` on Nudge and boost. Official check: Spin bottom 432 to 364 px at 667 by 375: above the fold (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: the pay lines read clean, chips, bet line and Spin visible. `audit.cjs --widths 320,390 --ids nudge,nudgeboost`: clean, exit 0.
+- Next, set 1062: First Tail (431 px). Its pick row is 37 px and its coin row 42 px; the stake panel is the same side-by-side lever. Measure first.
+- Usage figures: not visible (weekly and five-hour).
