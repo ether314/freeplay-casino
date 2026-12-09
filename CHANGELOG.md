@@ -1,3 +1,7 @@
+## Games lane: Dial Spread and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 1,000 outcomes). Wild pays nothing for spreads 3 to 7 and moves the money to the tight and wide ends (25.2× for three equal dials, 3× and 2× next; 31.2× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
 ## UI lane: Flip and Deal on 12 more games are on screen on a phone held sideways at 568 by 320
 
 The coins are drawn a little smaller and the card table has less space above and below it in that size, so the Flip and Deal buttons end on the screen for Coin Match Three, Double Heads, Majority Coins, Mixed Coins, Triple Heads, Card Run and their boosts. The routes below 320 px go from 191 to 179.
