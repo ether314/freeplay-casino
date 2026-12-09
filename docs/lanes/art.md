@@ -13491,7 +13491,13 @@ Queue 791 (2026-12-09), results at 390x844@2 (phone):
 3. RESULT: lobby symbols at 390x844 DS=2: 6 pairs at or above 42, lowest 43.88 dB.
 4. RESULT: lobby dice at 390x844@2 (`score_tiles.py`): lowest 45.60 dB.
 5. Standing audit: not run; no srcset or css change shipped.
-Measurement status: every sweep in queues 786 to 791 passes at its listed check. The remaining open items are parked (Blocked) and need masters a person can supply, recorded in REVIEW.md (art lane, queue 791 person-only item). Queue 792 next: the four sweeps once more at 1280 by 800 at 1.25x and 1920 by 1080 at 1x (the desktop tile reader), to keep the readings current after any shared change in these files.
+Measurement status: every sweep in queues 786 to 791 passes at its listed check. The remaining open items are parked (Blocked) and need masters a person can supply, recorded in REVIEW.md (art lane, queue 791 person-only item). Queue 792 (2026-12-09), results:
+1. RESULT: reel symbols at 1280x800@1.25, three runs: diamond-143 at 129 device px 40.9 dB UNDER (the parked diamond family; the same reading as 1366 by 768 in queue 788, so it spans both sizes; no copy changed), stage-gem cover 41.4 NEAR. Only the diamond is under 41, and it is already in Blocked.
+2. RESULT: paytable icons at 1280x800@1.25 (60 device px): lowest diamond 48.73 dB.
+3. RESULT: lobby symbols at 1280x800 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
+4. RESULT: lobby dice at 1920x1080@1: lowest 42.46 dB.
+5. Standing audit: not run; no srcset or css change shipped.
+Queue 793 next: the reel symbols at 1440 by 900 at 1x (a desktop density the reel queues have not covered), three runs, then the lobby symbols at 1440 by 900 at DS=1.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
