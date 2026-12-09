@@ -1,5 +1,4 @@
 bottom_px	route
-335	multiplierduoboost
 336	compasspick
 336	dominochain
 336	orbitmatch
