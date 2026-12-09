@@ -13713,7 +13713,9 @@ Queue 881 (2026-12-09), results at 390x844@1.5, three runs: stage-gem-portrait c
 Queue 882 (2026-12-09), portrait cover at 360x800@1.5x, read only: 686 by 1055 and 688 by 1058 px, 42.1 dB both (kept, at the bar). Nothing under 41.
 Queue 883 (2026-12-09), portrait cover at 430x932@1.5x, read only, three runs: 753 by 1159 and 755 by 1162 px, 41.5 to 41.6 dB (NEAR, kept).
 Queue 884 (2026-12-09), portrait cover at 412x915@1.5x, read only, three runs: 743 by 1143 and 745 by 1147 px, 41.6 dB (NEAR, kept).
-Queue 885 next, from the Vision list: the portrait cover at 540x960@1.5x (three runs, read only), to see whether the 1.5 band holds at the widest phone-band width. Same rule as before.
+Queue 885 (2026-12-09), portrait cover at 540x960@1.5x, read only, three runs: 808 by 1244 and 810 by 1246 px, 41.4 dB (NEAR, kept). The same run found an UNDER line, so the sweep exited 1 (see queue 886).
+Queue 886 (2026-12-09, DONE, PASS; cross-lane change for the ui lane, `css/scene.css`, one rule after the queue 765 block): the normal SPIN in the 481 to 599 px phone band at 1.5 to 2.49 density takes `spin-gem-784.webp`. Before: 304 copy 38.9 to 39.0 dB at 1.5x (592 to 715 device px) and 384 copy 39.8 dB at 2x (882 px), both UNDER. After (same views): 784 copy 46.8, 45.1, 46.3, 46.4 and 45.1 dB. Boost copies unchanged (their rules are above and still 304-q100 and 408-q95). Logged in `docs/lanes/cross-lane.md`.
+Queue 887 next, from the Vision list: the boost SPIN in the same band at 1.5x (it stays on 304-q100, measured under the bar in the earlier sweep). Read first, then decide per the Blocked note for the boost SPIN 1.5x. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
