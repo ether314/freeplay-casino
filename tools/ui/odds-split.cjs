@@ -4,6 +4,7 @@
 //   node tools/ui/odds-split.cjs --widths 390          one width (or 320,390 and so on)
 //   node tools/ui/odds-split.cjs --ids acefirst,aces5  limit the routes (route ids as audit.cjs lists them)
 //   node tools/ui/odds-split.cjs --report FILE         also write the findings to FILE, which ends in "DONE exit=N"
+//   node tools/ui/odds-split.cjs --paytable            the open Paytable dialog of each route that has one (set 1381)
 // It reads each paragraph inside a game screen, word by word, with the Range rectangles, so a line break is measured, not
 // guessed. The script exits 1 on any split. A fix is a copy change in the game's own file (a non-breaking space between the
 // words, written as   in the source), which the games lane owns: name the file in the commit and log it in cross-lane.md.
@@ -18,6 +19,8 @@ const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 ? arg
 const list = (v) => String(v).split(',').map((x) => x.trim()).filter(Boolean);
 const widths = opt('widths') ? list(opt('widths')).map(Number) : [1280, 390];
 const reportFile = opt('report');
+// --paytable: the Paytable dialog of each route that has one is read, instead of the screen's paragraphs
+const PAYTABLE = argv.includes('--paytable');
 
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -39,10 +42,10 @@ if (opt('ids')) {
 }
 
 // Runs in the page: for each game paragraph, the words with the line each one starts on, then every "N to M" that spans two lines.
-const SPLITS = () => {
+const SPLITS = (sel = '.game p, .game .hint') => {
   const out = [];
   const ODDS = /\d[\d,.]*\s+to\s+\d[\d,.]*/g; // "3 to 1", "4.33 to 1", "1,500 to 1" (a non-breaking space counts as a space)
-  for (const el of document.querySelectorAll('.game p, .game .hint')) {
+  for (const el of document.querySelectorAll(sel)) {
     if (!el.offsetParent) continue;
     const words = [];
     let text = '';
@@ -86,11 +89,28 @@ const SPLITS = () => {
   try {
     browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--no-sandbox'] });
     let screens = 0;
+    let paytables = 0;
+    let noPaytable = 0;
     for (const w of widths) {
       for (const id of ids) {
         const page = await browser.newPage({ viewport: { width: w, height: Math.round(w * 2.16) } });
         await page.goto(base + '#/' + id, { waitUntil: 'load' });
         await page.waitForTimeout(500);
+        if (PAYTABLE) {
+          // --paytable: open the route's Paytable control (where it has one) and read the dialog; a route without one is skipped, and counted
+          const clicked = await page.evaluate(() => {
+            const e = [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim().toLowerCase() === 'paytable' && x.offsetParent !== null);
+            if (e) e.click();
+            return !!e;
+          });
+          if (!clicked) { noPaytable++; await page.close(); continue; }
+          await page.waitForTimeout(600);
+          const found = await page.evaluate(SPLITS, '[role="dialog"] p, [role="dialog"] li, [role="dialog"] td, [role="dialog"] .hint, [role="dialog"] .muted');
+          paytables++;
+          for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} Paytable: ${f} (an odds phrase breaks across two lines)`);
+          await page.close();
+          continue;
+        }
         const found = await page.evaluate(SPLITS);
         screens++;
         for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} ${f} (an odds phrase breaks across two lines)`);
@@ -98,7 +118,8 @@ const SPLITS = () => {
       }
     }
     const sorted = [...lines].sort();
-    sorted.push(lines.length ? `ODDS: ${lines.length} odds phrase(s) split across lines on ${screens} screens at ${widths.join(', ')} px` : `ODDS: clean (${screens} game screens at ${widths.join(', ')} px; no "N to M" phrase breaks across a line)`);
+    const where = PAYTABLE ? `${paytables} Paytable dialogs (${noPaytable} routes without a Paytable control, skipped) at ${widths.join(', ')} px` : `${screens} game screens at ${widths.join(', ')} px`;
+    sorted.push(lines.length ? `ODDS: ${lines.length} odds phrase(s) split across lines on ${where}` : `ODDS: clean (${where}; no "N to M" phrase breaks across a line)`);
     sorted.forEach((l) => console.log(l));
     code = lines.length ? 1 : 0;
     if (reportFile && reportFile !== true) fs.writeFileSync(reportFile, sorted.join('\n') + `\nDONE exit=${code}\n`);

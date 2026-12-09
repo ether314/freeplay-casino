@@ -1048,9 +1048,14 @@ server.listen(0, '127.0.0.1', async () => {
       if (hud.status !== 0 && !hudFindings.length) hudFindings.push(`hud      arcade-hud.cjs exited ${hud.status}: ${(hud.stderr || hud.stdout || '').trim().slice(0, 200)}`);
       // the odds sweep (tools/ui/odds-split.cjs) at 390 px: each "split" line is a finding; its DONE and summary lines are not
       const oddsArgs = [path.join(__dirname, 'odds-split.cjs'), '--widths', '390', ...(opt.ids ? ['--ids', String(opt.ids)] : [])];
-      const odds = require('child_process').spawnSync(process.execPath, oddsArgs, { encoding: 'utf8' });
-      const oddsFindings = (odds.stdout || '').split('\n').filter((l) => /^split /.test(l)).map((l) => `odds     ${l.replace(/^split\s+/, '').trim()}`);
-      if (odds.status !== 0 && !oddsFindings.length) oddsFindings.push(`odds     odds-split.cjs exited ${odds.status}: ${(odds.stderr || odds.stdout || '').trim().slice(0, 200)}`);
+      // and the same check on each Paytable dialog (--paytable, set 1381); both print "split" lines as findings
+      const payArgs = [path.join(__dirname, 'odds-split.cjs'), '--paytable', '--widths', '390', ...(opt.ids ? ['--ids', String(opt.ids)] : [])];
+      const oddsFindings = [];
+      for (const args of [oddsArgs, payArgs]) {
+        const r = require('child_process').spawnSync(process.execPath, args, { encoding: 'utf8' });
+        oddsFindings.push(...(r.stdout || '').split('\n').filter((l) => /^split /.test(l)).map((l) => `odds     ${l.replace(/^split\s+/, '').trim()}`));
+        if (r.status !== 0 && !oddsFindings.some((f) => f.includes('exited'))) oddsFindings.push(`odds     odds-split.cjs exited ${r.status}: ${(r.stderr || r.stdout || '').trim().slice(0, 200)}`);
+      }
       const lines = [...layout.findings, ...contrasts.findings, ...keys.findings, ...headers.findings, ...oddsFindings, ...hudFindings].sort();
       for (const k of KNOWN_LIMITS) if (layout.accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${layout.accepted[k.sel]}  ${k.why}`);
       const total = layout.findings.length + contrasts.findings.length + keys.findings.length + headers.findings.length + oddsFindings.length + hudFindings.length;
