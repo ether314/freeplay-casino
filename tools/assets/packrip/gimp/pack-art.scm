@@ -254,8 +254,9 @@
       (gimp-edit-fill rb FILL-FOREGROUND)
       (gimp-selection-shrink image 8)
       ; pack rounds, round 10: the ribbon is lit from above, a bright top shading to a deep bottom (it was one flat color)
-      (gimp-context-set-foreground (scale-color mid 1.5))
-      (gimp-context-set-background (scale-color mid 0.72))
+      ; Cloudreach's mid color is a pale sky, which left the cream lettering unreadable: its ribbon is built from the deep dark color instead
+      (gimp-context-set-foreground (scale-color (if sky dark mid) 1.5))
+      (gimp-context-set-background (scale-color (if sky dark mid) 0.72))
       (gimp-context-set-gradient "FG to BG (RGB)")
       (gimp-edit-blend rb BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE 0 1216 0 1320)
       (gimp-selection-none image))
