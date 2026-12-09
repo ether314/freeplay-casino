@@ -50054,3 +50054,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1552. Vision: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
   1553. Vision: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1551.
+
+## Set 1425 (items 1551, 1552 and 1553 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1551: `audit.cjs --ids geartrain,slots,packrip --widths 533`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1552: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1553: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`: 1344 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1554. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 768` (a tablet width, on the sample games). Check: AUDIT clean, exit 0.
+  1555. Vision: `odds-split.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
+  1556. Vision: `dot-start.cjs --paytable --widths 390 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1554.
