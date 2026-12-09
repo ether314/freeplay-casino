@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { SLOTS, PAYS, meetRound, returnFor } from './bracket-math.js';
+import { SLOTS, PAYS, WILD_PAYS, meetRound, returnFor } from './bracket-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -16,12 +16,16 @@ const WHO = { 1: '1 in 7', 2: '2 in 7', 3: '4 in 7' };
 const SLOT_COUNT = { 1: 8, 2: 16, 3: 32 }; // of the 56 equally likely slot pairs, counted in tools/simulate-bracket.mjs
 
 export function mount(root, ctx) {
-  return mountBracket(root, ctx, { pays: PAYS, title: 'Bracket', pct: 96 });
+  return mountBracket(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Bracket', pct: 96 });
 }
 
 /** Shared by Bracket (96%) and its Boost (102%): the same draw and rule, a bigger round-1 pay. */
-export function mountBracket(root, ctx, { pays, title, pct }) {
+export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.bracket.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -39,8 +43,18 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'br-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'br-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -53,6 +67,7 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   async function deal() {
@@ -81,6 +96,7 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     if (dead) return;
     const a = order.indexOf(1), b = order.indexOf(2);
     const round = meetRound(a, b);
+    const pays = tables();
     const ret = returnFor(stake, order, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -96,11 +112,11 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(round === 1 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
@@ -114,26 +130,29 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = [1, 2, 3].map((r) => h('tr', {}, h('td', { text: { 1: 'Round 1 (same first-round pair)', 2: 'Round 2 (same half)', 3: 'The final (opposite halves)' }[r] }), h('td', { text: fmtX(pays[r]) }), h('td', { text: `${WHO[r]} (${SLOT_COUNT[r]} of 56)` })));
+    const rows = [1, 2, 3].map((r) => h('tr', {}, h('td', { text: { 1: 'Round 1 (same first-round pair)', 2: 'Round 2 (same half)', 3: 'The final (opposite halves)' }[r] }), h('td', { text: fmtX(calmPays[r]) }), h('td', { text: wildPays[r] === 0 ? 'Nothing' : fmtX(wildPays[r]) }), h('td', { text: `${WHO[r]} (${SLOT_COUNT[r]} of 56)` })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'Eight teams, seeded 1 (strongest) to 8, are drawn into the eight slots of a knockout bracket at random. Slots 1-2, 3-4, 5-6 and 7-8 play each other in round 1, the winners of each half of four meet in round 2, and the halves meet in the final. The two strongest teams, seeds 1 and 2, can only meet in one round, and the earlier it is, the more your bet pays, as a multiple of your stake with the stake back inside it.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Seeds 1 and 2 meet' }), h('th', { text: 'Pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Seeds 1 and 2 meet' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: 'There are 56 equally likely pairs of slots for seeds 1 and 2 (8 slots times 7 left). Only where they sit matters; the other six teams are just along for the draw.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 56 equally likely slot pairs. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `Eight teams drawn into a bracket. Seeds 1 and 2 meeting in round 1 pays ${fmtX(tables()[1])}, in round 2 ${fmtX(tables()[2])}, in the final ${tables()[3] === 0 ? 'nothing' : fmtX(tables()[3])}. A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game bracket' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `Eight teams drawn into a bracket. Seeds 1 and 2 meeting in round 1 pays ${fmtX(pays[1])}, in round 2 ${fmtX(pays[2])}, in the final ${fmtX(pays[3])}. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };

@@ -236,7 +236,7 @@
 
 
 @media (min-width: 700px) and (min-height: 940px) { .packrip { --pw: 250px; --cw: 268px; } }
-@media (max-width: 340px) { .packrip { --pw: 150px; --cw: 156px; } .pr-tier b { font-size: 13px; } .pr-tier .pr-chase { font-size: 10px; } }
+@media (max-width: 340px) { .packrip { --pw: 150px; --cw: 156px; } .pr-tier b { font-size: 13px; } .pr-tier .pr-chase { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) {
   .pr-float, .pr-sheen, .pr-card.rise, .pr-card.deal, .pr-card.flipped[data-rarity='mythic'], .r-legend .pr-foil::after, .r-mythic .pr-foil::after, .pr-stage[data-charge]::before { animation: none; }
   .pr-flip, .pr-lid, .pr-bodypack, .pr-glow, .pr-pack.spring .pr-lid, .pr-pack.torn .pr-lid, .pr-pack.torn .pr-bodypack { transition: none; }

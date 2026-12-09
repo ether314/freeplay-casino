@@ -10,6 +10,11 @@ export const ROUNDS = 3;
 export const PAYS = { 1: 3.12, 2: 1, 3: 0.4 };
 /** The Boost: a round-1 meeting pays 3.54, for a 102% return. */
 export const BOOST_PAYS = { 1: 3.54, 2: 1, 3: 0.4 };
+/** The Wild table: the same 96% return, but a meeting in the final (32 of the 56 slot pairs) pays nothing and the money moves to rounds 1 and 2.
+ * 8 x 3.72 + 16 x 1.5 = 53.76 = 0.96 x 56, exact (tools/simulate-bracket.mjs). */
+export const WILD_PAYS = { 1: 3.72, 2: 1.5, 3: 0 };
+/** The Boost's Wild table: the same +0.42 on a round-1 meeting as the Calm Boost, so 4.14 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = { 1: 4.14, 2: 1.5, 3: 0 };
 
 /** The round (1 to 3) in which the teams in slots a and b (0 to 7, a different from b) would meet. */
 export function meetRound(a, b) {

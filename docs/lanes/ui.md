@@ -50539,3 +50539,120 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1672. Vision: `small-text.cjs` honours `--widths` (shared tooling). Check: `--widths 1280` prints 1280 px in its summary, exit 0.
   1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1671.
+
+## Set 1465 (item 1671 partly done: the five bottoms re-measured; the row-height decision is still open)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1671 measured: `fold-check.cjs --width 360 --height 740 --ids cyclecount,cyclecountboost,zigzag,zigzagboost,dialspreadboost`: 5 routes, 5 buttons, 5 folds: cyclecount Deal 784 px, cyclecountboost Deal 784 px, dialspreadboost Spin 743 px, zigzag Deal 769 px, zigzagboost Deal 773 px. The same figures as set 1464, so the measurement is stable. Exit 1, recorded as the small-height limit.
+- Item 1671 decision still open (it needs the pay-table row height, not yet measured). Carried into item 1674 below.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1672. Vision: `small-text.cjs` honours `--widths` (shared tooling). Check: `--widths 1280` prints 1280 px in its summary, exit 0.
+  1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+  1674. Vision: measure the Calm or Wild pay-table row height on cyclecount and zigzag (the table's own CSS class and its row count, read from the game's file and the DOM), then decide per set 1464's options. Check: the row height in px and the total extra height written here, and the decision.
+- Start: queue item 1672.
+
+## Set 1466 (items 1672 and 1673 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1463: `small-text.cjs` takes `--width` (singular, as its header says), not `--widths`. Item 1669 passed `--widths 1280`, which the tool ignored, so that run was at 390 px. Item 1672 (changed): `small-text.cjs --below 11 --width 1280`: 0 text elements under 11 px at 1280 px across 333 routes, exit 0. No tool change needed; the usage line is already correct.
+- Item 1673: `text-widows.cjs --widths 320 --ids dice,keno,packrip`: 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1674. Vision: measure the Calm or Wild pay-table row height on cyclecount and zigzag (the table's own CSS class and its row count, read from the game's file and the DOM), then decide per set 1464's options. Check: the row height in px and the total extra height written here, and the decision.
+  1675. Vision: `small-text.cjs --below 11 --width 320`. Check: exit 0; count recorded.
+  1676. Vision: `dot-start.cjs --widths 320`. Check: 0 findings, exit 0.
+- Start: queue item 1674.
+
+## Set 1467 (item 1674 done; correction to sets 1464 and 1465)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction: sets 1464 and 1465 said the extra height came from the "Calm or Wild pay tables". That was wrong. The pay table is the Paytable dialog (`showPaytable`, `js/games/cyclecount.js` around line 130), which is not on the stage. The stage gained the Calm and Wild radio row (`.cc-risk`, `js/games/cyclecount.js` line 42, styles in `css/cyclecount.css` lines 14 to 17): the risk buttons are `min-height: 44px` each, so the row adds about 44 px above the Deal or Spin button.
+- Item 1674 result: row height measured from the game's own CSS (44 px minimum per button, the row is one line of buttons), so the extra height is about 44 px plus the 8 px gap. The five folds at 360 by 740 (784, 784, 743, 769, 773 px bottoms) follow from that.
+- Decision (kind 2, recorded): the ui lane does not reflow the game's stage. The risk row is a games-lane design choice, so the request went to the games lane in `docs/lanes/cross-lane.md` (the 2026-12-09 ui lane entry for queue 1674). Not fixed here.
+- No game or shared file changed in this set beyond the cross-lane request line. Checks only.
+- Queue (open), new Vision items:
+  1675. Vision: `small-text.cjs --below 11 --width 320`. Check: exit 0; count recorded.
+  1676. Vision: `dot-start.cjs --widths 320`. Check: 0 findings, exit 0.
+  1677. Vision: `odds-split.cjs --paytable --widths 390`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1675.
+
+## Set 1468 (items 1675 to 1677 done; one fix)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1675: `small-text.cjs --below 11 --width 320` first measured 3 text elements under 11 px on one route (packrip, the chase label "Mythic 1 in ..." in `.pr-tier .pr-chase`, 10 px). The 10 px comes from a deliberate rule at 340 px and narrower (`css/packrip.css` line 239). Fix (minimal, one value): 10 px to 11 px in that rule, which is the size the screen uses at wider widths. Commit names it as a cross-lane change (logged in `docs/lanes/cross-lane.md`, set 1468). After the fix: small-text 0 under 11 px at 320 px across 333 routes; audit clean on packrip, dice and keno at 320 px; text-widows 0 one-word last lines on packrip at 320 px (671 measured).
+- Item 1676: `dot-start.cjs --widths 320`: 330 screens, 0 findings, exit 0.
+- Item 1677: `odds-split.cjs --paytable --widths 390`: ODDS clean on 63 Paytable dialogs at 390 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Queue (open), new Vision items:
+  1678. Vision: `small-text.cjs --below 11 --width 390 --list`. Check: exit 0; any element under 11 px named with its class and fixed or recorded.
+  1679. Vision: `audit.cjs --ids packrip --widths 340`. Check: AUDIT clean, exit 0 (the 340 px rule's own width).
+  1680. Vision: `small-text.cjs --below 11 --width 533`. Check: exit 0; count recorded.
+- Start: queue item 1678.
+
+## Set 1469 (items 1678 to 1680 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1678: `small-text.cjs --below 11 --width 390 --list`: 0 text elements under 11 px across 333 routes, exit 0.
+- Item 1679: `audit.cjs --ids packrip --widths 340`: AUDIT clean (the one game screen and the lobby), exit 0.
+- Item 1680: `small-text.cjs --below 11 --width 533`: 0 text elements under 11 px across 333 routes, exit 0.
+- Changelog: a UI lane entry for the Pack Rip chase label size (set 1468 change), at the top of CHANGELOG.md.
+- Queue (open), new Vision items:
+  1681. Vision: `fold-check.cjs --width 340 --height 600 --ids packrip,dice,keno`. Check: counts recorded; any fold named with its height.
+  1682. Vision: `text-widows.cjs --widths 533`. Check: 0 one-word last lines, exit 0.
+  1683. Vision: `title-sizes.cjs` at widths 533 (if the tool has the option; otherwise its default run, recorded). Check: at most two title sizes per width.
+- Start: queue item 1681.
+
+## Set 1470 (items 1681 to 1683 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1681: `fold-check.cjs --width 340 --height 600 --ids packrip,dice,keno`: 3 routes, 2 buttons measured, 2 folds: dice Roll bottom 785 px, keno Play bottom 1575 px, exit 1. Recorded as the small-height limit (the same family as sets 1450, 1451 and 1456). Packrip is above the fold.
+- Item 1682: `text-widows.cjs --widths 533`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1683: `title-sizes.cjs`: the tool has no width option, so its default run was used: 320, 390 and 1280 px. Each width has 2 sizes (22px and 22.4px at 320; 26px and 22.4px at 390; 26px and 30.4px at 1280), exit 0. The counts of routes without a visible title moved by one or two between runs (18, 20, 19 here; 19, 18, 20 in set 1446). Recorded as a measurement that varies at the margin; the title-size rule still holds (at most two per width).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1684. Vision: `audit.cjs --ids packrip,dice,keno --widths 390`. Check: AUDIT clean, exit 0.
+  1685. Vision: `odds-split.cjs --widths 533`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1686. Vision: `return-text.cjs --lobby`. Check: exit 0; mismatches 0.
+- Start: queue item 1684.
+
+## Set 1471 (items 1684 to 1686 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1684: `audit.cjs --ids packrip,dice,keno --widths 390`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1685: `odds-split.cjs --widths 533`: ODDS clean on 329 game screens at 533 px, exit 0. NO-ODDS 139 of 329 is a count.
+- Item 1686: `return-text.cjs --lobby`: exit 0, no mismatch lines printed. 329 tiles, 303 stating a return, 290 compared with the header, 4 with the note, 11 screens with no return at all (a recorded gap). Note: the summary line now has no explicit "mismatches" count (sets 1443 and 1460 printed "mismatches 0"); the exit code is the result, and it is 0. Recorded; not changed.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1687. Vision: `return-text.cjs --lobby` summary: confirm whether the "mismatches" count was dropped from the line, and if so restore it (shared tooling, small change, commit names it). Check: the line prints "mismatches 0" and exit 0.
+  1688. Vision: `fold-check.cjs --width 390 --height 844 --ids packrip,dice,keno`. Check: counts recorded; any fold named.
+  1689. Vision: `audit.cjs contrast --report` in the foreground. Check: CONTRAST clean, DONE, exit 0.
+- Start: queue item 1687.
+
+## Set 1472 (items 1688 and 1689 done; 1687 withdrawn)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1471: `return-text.cjs --lobby` does print `mismatches 0` on its summary line. My note said it did not; the cause was my own `cut -c1-200` on the command, which cut the line before the count. Item 1687 is withdrawn: there is nothing to restore. The check's own result (exit 0, mismatches 0) stands.
+- Item 1688: `fold-check.cjs --width 390 --height 844 --ids packrip,dice,keno`: 2 buttons measured, 0 folds, exit 0.
+- Item 1689: `audit.cjs contrast --report` in the foreground: CONTRAST clean on 662 screens at 390 and 1280 px, report ends DONE, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1690. Vision: `dot-start.cjs --paytable --widths 390`. Check: 0 findings, exit 0.
+  1691. Vision: `focus-return.cjs --width 390` (repeat after the Pack Rip CSS change in set 1468). Check: exit 0.
+  1692. Vision: `arcade-hud.cjs --widths 390 --control`. Check: POSITIVE CONTROL reported, exit 0.
+- Start: queue item 1690.
+
+## Set 1473 (items 1690 to 1692 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1690: `dot-start.cjs --paytable --widths 390`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1691: `focus-return.cjs --width 390`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1692: `arcade-hud.cjs --widths 390 --control`: POSITIVE CONTROL reported (the deliberately long value is caught at phone width), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1693. Vision: `picture-gap.cjs --min 10 --widths 320`. Check: 0 pictures closer than 10 px, exit 0.
+  1694. Vision: `landscape-check.cjs --viewports 844x390`, full run. Check: sideways 0 on every route; any below-viewport count recorded as the height limit.
+  1695. Vision: `dialog-widows.cjs --width 533`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1693.
+
+## Set 1474 (items 1693 to 1695 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1693: `picture-gap.cjs --min 10 --widths 320`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. The width option is accepted.
+- Item 1694: `landscape-check.cjs --viewports 844x390` (full run): 333 screens, 0 sideways scroll, 0 dialogs with Close out of reach, 396 dialogs opened, 19 main actions below the 390 px viewport, exit 1. The 19 are the recorded landscape height limit, which the tool counts and exits 1 on by design (set 1402 recorded the family). For comparison, the default landscape run recorded 40 in an earlier set; 19 now is fewer, and no route is newly reported as sideways or unreachable. Recorded; no fix in this set, because the buttons sit inside stages the games lane sizes.
+- Item 1695: `dialog-widows.cjs --width 533`: 395 dialogs at 533 px, 875 paragraphs, 0 one-word last lines, exit 0. The tool now names the width in its summary (set 1455).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1696. Vision: list the 19 landscape below-viewport routes from set 1474 (`landscape-check.cjs --viewports 844x390` with its per-route output saved to the scratchpad) and write their ids here. Check: 19 ids named, each with its button bottom px.
+  1697. Vision: `focus-return.cjs --width 533`. Check: exit 0.
+  1698. Vision: `text-widows.cjs --widths 1280 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1696.

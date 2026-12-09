@@ -1,3 +1,35 @@
+## UI lane: Deal, Spin, Roll and Play on 14 more games are on screen on a phone held sideways at 568 by 320
+
+The reels, coins, cards and dice are drawn a little smaller and their rows sit closer to the paytable in that size, so the main button ends on the screen for Bell Bonus, Five Card, Longest Run, Repeat Roll, Stardouble, Triple Seven, Wild Triple and their boosts. The routes below 320 px go from 145 to 131.
+## Games lane: Switch Grid and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 65,536 press sets). Wild pays nothing for 4 or 5 presses and moves the money to the other counts (50× for 1 press, 7×, 1.5×, 0.5×, 25× for 7; 382.16× for an already dark board, 627.92× on the Boost). The Paytable shows both columns; the choice is remembered in this browser. Grid cells are 48 px (were 52) so Deal stays above the fold.
+
+## UI lane: Pack Rip's chase labels ("Mythic 1 in 10,000") are 11 px on a phone 340 px wide and narrower, not 10 px
+
+The labels under each tier name match the size they have on wider phones, so they are easier to read on the smallest screens. Nothing else on the screen changes.
+
+## UI lane: Deal, Flip and Roll on 8 more games are on screen on a phone held sideways at 568 by 320
+
+The cards and dice are drawn a little smaller and the message sits closer to the paytable in that size, so the main button ends on the screen for Face Cards, Exactly Two, Quad Heads, Red Dog and their boosts. The routes below 320 px go from 153 to 145.
+## Games lane: Bracket and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each draw. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 56 slot pairs of seeds 1 and 2). Wild pays nothing when seeds 1 and 2 meet in the final and moves the money to rounds 1 and 2 (3.72× and 1.5×; 4.14× in round 1 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Roll on Craps and Craps Boost is on screen on a phone held sideways at 568 by 320
+
+The felt is a little shorter, the dice are drawn smaller and the bet button is a little shorter in that size, so Roll ends on the screen. The routes below 320 px go from 155 to 153.
+
+## UI lane: Deal on Pick a Color, Pick a Rank and Pick a Suit is on screen on a phone held sideways at 568 by 320
+
+The rank buttons and the slots sit closer to the paytable, and the slots are drawn a little smaller, so Deal ends on the screen for the three pick games and their boosts. The routes below 320 px go from 161 to 155.
+## Games lane: Tangle and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 120 orders). Wild pays nothing for 4 to 6 inversions and moves the money to the tidier and more backwards rows (24.6× for 0 or 10, then 3×, 1.5×, 0.5×; 28.2× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Play, Deal, Roll and Flip on 10 more games are on screen on a phone held sideways at 568 by 320
+
+The cards and dice are drawn a little smaller, the paytable rows sit closer together, and the bet buttons are a little shorter in that size, so the main button ends on the screen for Ace First, Flush Three, Four Dice, Odd Three and Rising, and their boosts. The routes below 320 px go from 171 to 161.
 ## Games lane: Balance Beam and its Boost get a Calm or Wild pay table
 
 Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 20 splits). Wild pays nothing when the pans differ by 1 or 3 and moves the money to 5, 7 and 9 (1.5×, 3×, 3.6×; 4.2× at 9 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.

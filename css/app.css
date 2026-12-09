@@ -1896,3 +1896,89 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
   body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
 }
+
+/* UI-O1243-1: the 358 px group at 568 by 320 (Ace First, Flush Three, Four Dice, Odd Three, Rising and their boosts): the Play, Deal or Roll button ends 35 to 38px below the edge. Close the paytable gaps, trim the card table and message margins, and draw the card rows and the Ace First slots a little smaller; the bet buttons get 10px padding instead of 14. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.acefirst, .acefirstboost) .af-table { margin: 4px 0 !important; }
+  body .game:is(.acefirst, .acefirstboost) .af-slot { zoom: 0.85; }
+  body .game:is(.acefirst, .acefirstboost, .flushthree, .flushthreeboost, .fourdice, .fourdiceboost, .oddthree, .oddthreeboost, .rising, .risingboost) .ck-pays { row-gap: 0 !important; margin-top: 0 !important; }
+  body .game:is(.acefirst, .acefirstboost, .flushthree, .flushthreeboost, .fourdice, .fourdiceboost, .oddthree, .oddthreeboost, .rising, .risingboost) .ck-screen { margin-bottom: 0 !important; }
+  body .game:is(.flushthree, .flushthreeboost, .oddthree, .oddthreeboost, .rising, .risingboost) .hl-row { zoom: 0.8; }
+  body .game:is(.flushthree, .flushthreeboost, .oddthree, .oddthreeboost, .rising, .risingboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.acefirst, .acefirstboost, .flushthree, .flushthreeboost, .fourdice, .fourdiceboost, .oddthree, .oddthreeboost, .rising, .risingboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+/* UI-O1243-2: Four Dice at 568 by 320: its bet line wraps onto two rows with a 12px gap, and the screen has 16px of top padding, so Roll ends 17px below the edge. Close the wrapped row gap and the top padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.fourdice, .fourdiceboost) .bet-line { row-gap: 2px; }
+  body .game:is(.fourdice, .fourdiceboost) .ck-screen { padding-top: 6px; }
+}
+
+/* UI-O1244-1: Pick Color, Pick Rank and Pick Suit and their boosts at 568 by 320: the rank buttons and the slot table have 12 to 14px margins, the paytable a 4px top margin and the bet button 14px padding, so Play ends 36px below the edge. Trim the margins, draw the slots at 90%, and close the paytable gap. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-ranks { margin: 4px 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-table { margin: 4px 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-slot { zoom: 0.85; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1245-1: Craps and Craps Boost at 568 by 320: the felt is 174px tall and its dice 71px, so Flip, Roll or Throw ends about 35px below the edge. Trim the felt's padding, draw the dice at 80% and close the bet button padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.craps, .crapsboost) .craps-felt { padding-top: 6px !important; padding-bottom: 6px !important; }
+  body .game:is(.craps, .crapsboost) .craps-dice { zoom: 0.8; }
+  body .game:is(.craps, .crapsboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1246-1: the 347 to 348 px group at 568 by 320 (Faces, Exactly Two, Quad Heads, Red Dog and their boosts): the card row or die is tall, the message has a 16px top margin, and the bet button ends 27 to 28px below the edge. Draw the dice or card row at 80 to 85%, trim the message and paytable margins, and give the bet button 10px padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost) .hl-row { zoom: 0.85; }
+  body .game:is(.exactlytwo, .exactlytwoboost) .ck-dice { zoom: 0.8; }
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost, .exactlytwo, .exactlytwoboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost, .exactlytwo, .exactlytwoboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.exactlytwo, .exactlytwoboost) .ck-screen { margin-bottom: 0 !important; padding-top: 6px; }
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost, .exactlytwo, .exactlytwoboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+/* UI-O1246-2: Quad Heads and Red Dog at 568 by 320: Quad Heads' die is 58px tall and its screen has 20px of top padding, so Flip ends 23px below the edge; Red Dog's card row is 1px too low. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.quadheads, .quadheadsboost) .ck-dice { zoom: 0.8; }
+  body .game:is(.quadheads, .quadheadsboost) .ck-screen { padding-top: 6px; }
+  body .game:is(.reddog, .reddogboost) .hl-row { zoom: 0.8; }
+}
+
+/* UI-O1247-1: the 360 to 372 px card and dice routes at 568 by 320 (bell bonus, five card, longest run, repeat roll, stack, stardouble, switch grid, triple, wild triple and boosts): the paytable has 4 to 6px gaps and margins, the message 16px, and the bet button 14px padding. Trim those and draw the reels or cards a little smaller. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.bellbonus, .bellbonusboost, .fivecard, .fivecardboost, .longestrun, .longestrunboost, .repeatroll, .repeatrollboost, .stack, .stardouble, .stardoubleboost, .switchgrid, .switchgridboost, .triple, .tripleboost, .wildtriple, .wildtripleboost) .ck-pays { row-gap: 0 !important; margin-top: 0 !important; }
+  body .game:is(.bellbonus, .bellbonusboost, .fivecard, .fivecardboost, .longestrun, .longestrunboost, .repeatroll, .repeatrollboost, .stack, .stardouble, .stardoubleboost, .switchgrid, .switchgridboost, .triple, .tripleboost, .wildtriple, .wildtripleboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.bellbonus, .bellbonusboost, .fivecard, .fivecardboost, .longestrun, .longestrunboost, .repeatroll, .repeatrollboost, .stack, .stardouble, .stardoubleboost, .switchgrid, .switchgridboost, .triple, .tripleboost, .wildtriple, .wildtripleboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.bellbonus, .bellbonusboost) .bb-reels { margin: 4px 0 !important; }
+  body .game:is(.bellbonus, .bellbonusboost) .bb-reel { zoom: 0.85; }
+}
+/* UI-O1247-2: Bell Bonus and Five Card at 568 by 320: the reels and the five-card hand are tall; draw them smaller in that size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.bellbonus, .bellbonusboost) .bb-reel { zoom: 0.8; }
+  body .game:is(.fivecard, .fivecardboost) .fc-hand { zoom: 0.85; }
+}
+/* UI-O1247-3: Triple, Wild Triple, Stardouble and Longest Run at 568 by 320: the reel or coin rows have 18px margins above and below, so Deal or Roll ends 28 to 30px below the edge. Trim the margins to 4px and draw the reels or coins smaller (85%, or 80% where a route is still a few pixels over). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.triple, .tripleboost) .tr-reels { margin: 4px 0 !important; }
+  body .game:is(.triple, .tripleboost) .tr-reel { zoom: 0.8; }
+  body .game:is(.wildtriple, .wildtripleboost) .ww-reels { margin: 4px 0 !important; }
+  body .game:is(.wildtriple, .wildtripleboost) .ww-reel { zoom: 0.8; }
+  body .game:is(.stardouble, .stardoubleboost) .sd-reels { margin: 4px 0 !important; }
+  body .game:is(.stardouble, .stardoubleboost) .sd-reel { zoom: 0.75; }
+  body .game:is(.longestrun, .longestrunboost) .lr-coins { margin: 4px 0 !important; }
+  body .game:is(.longestrun, .longestrunboost) .lr-coin { zoom: 0.85; }
+  body .game:is(.fivecard, .fivecardboost) .fc-hand { zoom: 0.8; }
+}
+/* UI-O1247-4: Repeat Roll and Switch Grid at 568 by 320: Repeat Roll's pick and dice rows have 14px margins that collapse, and its die and bet button are tall, so Roll ends 44px below the edge; Switch Grid's 196px grid is the main height, so Deal ends 36px below. Trim the margins and draw the dice and grid a little smaller. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 0.85; }
+  body .game:is(.repeatroll, .repeatrollboost) .rr-dice { margin: 4px 0 !important; }
+  body .game:is(.repeatroll, .repeatrollboost) .rr-die { zoom: 0.8; }
+  body .game:is(.repeatroll, .repeatrollboost, .switchgrid, .switchgridboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.switchgrid, .switchgridboost) .sg-grid { zoom: 0.7; }
+}
+/* UI-O1247-5: Switch Grid at 568 by 320: its bet line wraps onto two rows with a 12px gap, and its grid is drawn at 70%, so Deal ends 10px below the edge (322 px). The row gap is closed here; the rest is recorded in the notes. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.switchgrid, .switchgridboost) .bet-line { row-gap: 2px; }
+}
