@@ -11160,6 +11160,7 @@ RESULT 946 (2026-12-09, DONE, PASS, no change): the stage's crown at 1280x800@1.
 3. (queue 947) The `tile-gem-rush-384` file is no longer drawn by the page (queue 937); list the files that still name it (`grep -rln`), and write the list into the notes. Do not delete it: the reports and tools cite it. Measurement only.
 RESULT 947 (2026-12-09, DONE, measurement): files that still name `tile-gem-rush-384` (grep, outside .git): REVIEW.md, tools/assets/tile-gem-rush-288.py, docs/lanes/art.md, docs/lanes/art-copies.md, docs/lanes/reports/q643-seven.txt, docs/lanes/reports/q593-phone2x.txt, docs/lanes/reports/q594-devices.txt, docs/lanes/cross-lane.md. No runtime file (js or css) names it after queue 937. The file stays; the cutting script and the reports are the record.
 4. (queue 948) The lobby's symbols at 1024x768@2 (a tablet landscape at 2x, not yet read in the lobby notes): three runs, read only. Lowest copy and its box recorded.
+RESULT 948 (2026-12-09, DONE, PASS, no change): lobby at 1024x768@2, three runs: the lowest copies are the same family as the other 2x lobby reads: `blackjack-card-256` at 271 by 323 px 42.7 dB, `reel-velvet` at 607 px 42.8 dB, `crest-gem-240` at 146 px 43.2 dB. All kept.
 5. (queue 949) The Boost sheen at 390x844@1.5 in the lobby's stage cover is parked as not-readable from the idle state (queue 881). Check whether the boost route with `CLICK=1` (the harness's spin) draws the sheen; if it does not, park again with the reason. Read only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
