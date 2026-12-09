@@ -1,3 +1,7 @@
+## UI lane: Coin Flip's H sits inside the coin on a phone held sideways
+
+On a phone held sideways, the H on Coin Flip's coin is a little smaller, so it sits inside the gold rim instead of running past it. Flip stays on screen at 667 by 375 and 844 by 390. The portrait layout is unchanged.
+
 ## UI lane: the arcade stat row has a little air above it on a phone held sideways
 
 On a phone held sideways, the arcade mini-games' score, attempts and best boxes sit 4 px below the Lobby link, so the two no longer touch. Start stays on screen on every arcade game. The portrait layout is unchanged.
