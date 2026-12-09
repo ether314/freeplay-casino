@@ -48143,3 +48143,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1546. Vision: crash's auto-cashout buttons keep one line each at 320 × 568. Check: every visible button in crash's dock has one rendered text line at 320 × 568.
   1547. Vision: mines' readout stat labels stay on one line at 320 × 568. Check: every `.dice-stat .label` on mines has one rendered text line at 320 × 568.
 - Start: queue item 1545.
+
+## Set 1284 (1545, 1546 and 1547 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1545 (lobby `h1` at most two lines at 390 × 844): two rendered lines, 63 px tall at a 32 px line-height. Passes.
+- Item 1546 (crash's dock buttons one line each at 320 × 568): all 13 visible buttons (Off, the multipliers, the bet ladder, ½, 2×, Clear, Bet) count one rendered line. Passes.
+- Item 1547 (mines' stat labels one line at 320 × 568): MULTIPLIER and PROFIT, one line each. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1548. Vision: crash's dock labels stay one line at 390 × 844. Check: every visible button in crash's dock counts one rendered text line at 390 × 844.
+  1549. Vision: keno's dock labels stay one line at 320 × 568. Check: every visible button in keno's dock counts one rendered text line at 320 × 568.
+  1550. Vision: roulette's dock labels stay one line at 390 × 844. Check: every visible button in roulette's `.bet-line` counts one rendered text line at 390 × 844.
+- Start: queue item 1548.
