@@ -49933,3 +49933,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1522. Vision: `header` guard at 768 for the Cycle Count pair and three-word titles (threecard, tripleheadsboost). Check: HEADER clean or each finding named here.
   1523. Vision: `text-widows.cjs --widths 768 --ids threecard,tripleheadsboost,cyclecount,packrip` (the three-word titles at a tablet width). Check: 0 one-word last lines, exit 0.
 - Start: queue item 1521.
+
+## Set 1415 (items 1521, 1522 and 1523 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1521: `audit.cjs --ids lobby --widths 1280`: AUDIT clean, exit 0.
+- Item 1522: `audit.cjs header --widths 768 --ids cyclecount,threecard,tripleheadsboost`: HEADER clean on 3 screens, exit 0.
+- Item 1523: `text-widows.cjs --widths 768 --ids threecard,tripleheadsboost,cyclecount,packrip`: 680 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1524. Vision: `odds-split.cjs --paytable --widths 768` on the Paytable dialogs of three games (packrip, geartrain, slots). Check: exit 0.
+  1525. Vision: `dot-start.cjs --paytable --widths 320 --ids packrip,geartrain,slots` (the dot check with the Paytable open, at 320). Check: 0 findings, exit 0.
+  1526. Vision: `audit.cjs --ids packrip,geartrain,slots --widths 768`. Check: AUDIT clean, exit 0.
+- Start: queue item 1524.
+
+## Set 1416 (items 1524, 1525 and 1526 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1524: `odds-split.cjs --paytable --widths 768 --ids packrip,geartrain,slots`: 3 Paytable dialogs, no split, 2 with no "N to M" phrase (a count), exit 0.
+- Item 1525: `dot-start.cjs --paytable --widths 320 --ids packrip,geartrain,slots`: 3 dialogs checked, 0 findings, exit 0.
+- Item 1526: `audit.cjs --ids packrip,geartrain,slots --widths 768`: AUDIT clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1527. Vision: `audit.cjs --ids lobby,packrip,geartrain,slots --widths 320` (the smallest phone, one lobby and three games). Check: AUDIT clean, exit 0.
+  1528. Vision: `odds-split.cjs --paytable --widths 320 --ids packrip,geartrain,slots`. Check: exit 0.
+  1529. Vision: `text-widows.cjs --widths 320 --ids packrip,geartrain,slots,lobby`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1527.
