@@ -13257,7 +13257,11 @@ Queue 753 (remaining):
 4. Vision: the star at 1280 by 800 at 1x and 2x, four runs each. Check: the readings, or none under 41.
 5. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 753 item 2.
+2 RESULT (2026-12-09, DONE, four runs): the diamond at 1280 by 800 at 1.5x draws `diamond-176` at 154 px, 43.0 dB, on three of four runs (the fourth drew no diamond). Holds at 43.0.
+3 RESULT (2026-12-09, DONE, four runs at 1x and 2x): gems at 1x draw the 128 copy at 103 px (amethyst 46.3, emerald 46.4, ruby 47.0, topaz 46.5); at 2x the 224 copy at 206 px (amethyst 42.6, emerald 42.7, ruby 44.5, topaz 43.5). Seven gem: 51.3 at 1x, 45.5 at 2x. Nothing under 41.
+4 RESULT (2026-12-09, DONE, four runs at 1x and 2x): star at 1x draws `star-144` at 103 px, 52.4 dB; at 2x `star-288` at 206 px, 53.6 dB. Nothing under 41.
+
+Start: queue 753 item 5 (standing audit; run after the next srcset or css change).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
