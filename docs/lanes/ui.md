@@ -50150,3 +50150,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1576. Vision: `odds-split.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette`. Check: exit 0.
   1577. Vision: `text-widows.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1575.
+
+## Set 1433 (items 1575, 1576 and 1577 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1575: `dot-start.cjs --widths 533` on gembreaker, crash, dicerace, roulette: 4 screens, 0 findings, exit 0.
+- Item 1576: `odds-split.cjs --widths 533` on the same four: clean on 4 screens, exit 0.
+- Item 1577: `text-widows.cjs --widths 533` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four-game sample is clean at 320, 390, 533, 1280 px and on the tablet width checks. The next items widen the sample to a fresh four games.
+  1578. Vision: `audit.cjs --ids lobby,gembreaker,crash,dicerace,roulette --widths 533` (lobby and the four, at the top of the phone range). Check: AUDIT clean, exit 0.
+  1579. Vision: `text-widows.cjs --widths 320 --ids lobby,gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+  1580. Vision: `dot-start.cjs --paytable --widths 320 --ids lobby,gembreaker,crash,dicerace,roulette`. Check: 0 findings, exit 0.
+- Start: queue item 1578.
