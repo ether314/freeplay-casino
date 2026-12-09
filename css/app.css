@@ -1978,7 +1978,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.repeatroll, .repeatrollboost, .switchgrid, .switchgridboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.switchgrid, .switchgridboost) .sg-grid { zoom: 0.7; }
 }
-/* UI-O1247-5: Switch Grid at 568 by 320: its bet line wraps onto two rows with a 12px gap, and its grid is drawn at 70%, so Deal ends 10px below the edge (322 px). The row gap is closed here; the rest is recorded in the notes. */
+/* UI-O1247-5: Switch Grid at 568 by 320: the bet line's row gap is closed. The Calm or Wild risk row (games lane, commit 06d6f423) sits below the bet panel and still leaves Deal 26px below the edge; see docs/lanes/ui-odd.md, set 1248. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.switchgrid, .switchgridboost) .bet-line { row-gap: 2px; }
 }

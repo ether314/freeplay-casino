@@ -5745,3 +5745,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
   - Stack and boost (372 px): an arcade screen. Its stage is 384 px tall (the board is 380). Arcade layouts are features-lane files (css/minigames.css); a height cap would clip the board art. Recorded as structural; not fixed here.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Switch Grid width limit (above), then the 372 px dice family (catch, dig, lockpick, strike, whack are arcade-style, measured by their own rules).
+
+## Set 1248 (2026-12-09): Switch Grid, a correction and a blocked item
+- Correction: set 1247 recorded Switch Grid at 322 px. That was measured before the games lane added the Calm or Wild pay table with a risk row (commit 06d6f423, after our last merge). The current shipped state is 346 px (checked in a fresh browser profile, so this is not stored state).
+- Tried, all with the risk row present: the panel span 100% (the risk row then moved to a second block, 346 px, rejected); the panel margin 0 and the column gap 6 px (no change); the grid count margin 2 px (no change); grid zoom 0.65 and risk row zoom 0.85 (322 px); grid zoom 0.6 (no change: the grid is not the limiting element). The risk row is a separate block after the bet panel (top 330 px), so no size trim inside the CSS fits it.
+- Kept: the bet line's row gap 2 px (harmless, the bet line wraps less). Switch Grid stays below the edge.
+- Blocked (kind 1: waits on a game file another lane owns): the risk row needs to sit inside the bet panel, or the Calm or Wild control needs a shorter layout, at 568 by 320. Written to docs/lanes/cross-lane.md for the games lane. Not changed here: it is their feature and their file.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 372 px dice family (arcade screens stack, catch, dig, lockpick, strike and whack are measured by their own rules; stack is structural, see set 1247).
