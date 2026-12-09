@@ -1,6 +1,9 @@
 ## UI lane: Deal, Flip and Roll on 8 more games are on screen on a phone held sideways at 568 by 320
 
 The cards and dice are drawn a little smaller and the message sits closer to the paytable in that size, so the main button ends on the screen for Face Cards, Exactly Two, Quad Heads, Red Dog and their boosts. The routes below 320 px go from 153 to 145.
+## Games lane: Bracket and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each draw. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 56 slot pairs of seeds 1 and 2). Wild pays nothing when seeds 1 and 2 meet in the final and moves the money to rounds 1 and 2 (3.72× and 1.5×; 4.14× in round 1 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 
 ## UI lane: Roll on Craps and Craps Boost is on screen on a phone held sideways at 568 by 320
 
