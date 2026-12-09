@@ -13759,7 +13759,8 @@ Queue 906 (2026-12-09, DONE, PASS, no change): boost at the two band ends, three
 Queue 907 (2026-12-09, DONE, PASS, no change): boost SPIN at the top of the bar window, three runs: 760x900@1.5 draws `spin-gem-boost-bar-1060` at 952 by 99 px, 51.4 dB; 760x900@2 draws `spin-gem-boost-bar-1290` at 1270 by 132 px, 48.7 dB. Both kept.
 Queue 908 (2026-12-09, DONE, PASS, no change): normal SPIN at 760x900, three runs: 1.5x draws `spin-gem-bar-1060` at 952 by 99 px, 51.0 dB; 2x draws `spin-gem-bar-1290` at 1270 by 132 px, 48.4 dB. Both kept.
 Queue 909 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@2, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept).
-Queue 910 next, from the Vision list: the portrait cover at 390x844@3 (the 3x density the notes record only at the cover's sizes from earlier queues), three runs, read only. Same rule as before.
+Queue 910 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@3, three runs: 1432 by 2203 and 1436 by 2208 px, 41.4 dB (NEAR, kept).
+Queue 911 next, from the Vision list: the portrait cover at 430x932@2 (the 2x read of the 430 box, the 1.5x read is in queue 883), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
