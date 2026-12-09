@@ -49624,3 +49624,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1430. Vision: `audit.cjs all` accepts `--halves k/n` the way odds-split does, so a whole-lobby audit can be timed in halves. Check: `audit.cjs all --halves 1/2` runs and exits 0 or 1 with its ALL line.
   1431. Vision: the NO-ODDS report file's family list names the game screens with no odds phrase by their lobby name, not their route id. Check: the report line for a known family (dicerace) shows its lobby name.
 - Start: queue item 1429.
+
+## Set 1389 (items 1429 and 1430 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1429: `odds-split.cjs --lobby --widths 1280` is clean: 323 lobby tile descriptions (7 "N to M" phrases), exit 0.
+- Item 1430: `audit.cjs all --halves k/n` runs the k-th of n parts of the game routes in every check; the lobby and non-game pages are not in a part. Shipped as be115ed7. The check ran for `--halves 1/2`: it finished in 622 seconds, printed its ALL line and exited 1. The 8 findings were all "dot" findings on repeatroll and repeatrollboost at 320 px: the "·" started a line in the pick button "N rolls · X to 1".
+- Decision: the dot is attached to "rolls" with a non-breaking space (`rolls ·`) in js/games/repeatroll.js, the games lane's file. Copy only, logged in cross-lane.md. Rejected: moving the dot to the odds side (which would change the label's meaning). Re-checked at 320 px on both routes: clean. Shipped as d25bf2af after the cross-lane merge conflict (kept both sides).
+- The 2/2 half is not yet run; it is queue item 1432.
+- Test paths: two more report files were written one level above the repo and removed (`/home/user/scratchpad_rr.txt`). The check now runs with reports only inside the scratchpad.
+- Queue (open):
+  1431. Vision: the NO-ODDS report file's family list names the game screens by their lobby name, not their route id. Check: the report line for dicerace shows its lobby name.
+  1432. The second half: `audit.cjs all --halves 2/2 --report FILE` in the background (about 10 minutes; a wait marker). Check: the ALL line is printed and the findings, if any, are recorded here with their routes.
+  1433. Vision: `audit.cjs --ids repeatroll,repeatrollboost --widths 390` runs the layout check at 390 px as well as 320, so the dot fix is checked at the next width too. Check: the command exits 0.
+- Start: queue item 1433 (it is quick), then 1432.
