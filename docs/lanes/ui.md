@@ -49355,3 +49355,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1382. Vision: the audit's header check covers every phone-width game route at 390 px. Check: `node tools/ui/audit.cjs --widths 390` reports no header finding on the lobby's games.
   1383. Vision: 1343 is not in this queue. Replace with: Lucky Seven Cards Boost's header at 412 × 915. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 396 px on luckysevenboost.
 - Start: queue item 1381.
+
+## Set 1369 (the regression guard 1381 and 1382 done; tooling change; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Tooling change (tools/ui/audit.cjs, shared tooling): a new `header` mode. On each game screen it measures the title (`.game-head h1:not(.sr)`) against the back link (`.game-head a.back`) and reports any title that sits below its link. "Beside" means the two share a row: their vertical extents overlap. The first version used a 20 px top-to-top test and flagged Cycle Count Boost (21 px above its link's top, a two-line title centred on the link), so it was changed to the overlap test. `header` is not part of `all`; it takes about a minute.
+- Item 1381 (guard) passes: `node tools/ui/audit.cjs header --report FILE` on the fixed tree reports "HEADER: clean (581 game screens at 320, 390 px; each title beside its Lobby link)", exit 0. The negative test: with the phone rule removed from css/app.css (temporarily, then restored from a saved copy; git shows css/app.css unchanged), `header --ids cherryscatterboost,fourdiceboost,scratchboost --widths 390` reported all three titles 46 px below the link and exited 1.
+- Item 1382 (the audit covers every phone-width game route): the same run covered 581 game screens at 320 and 390 px and found none below their link. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Queue (open; three items):
+  1383. Vision: Lucky Seven Cards Boost's header at 412 × 915. Check: `node tools/ui/audit.cjs header --ids luckysevenboost --widths 412` reports clean.
+  1384. Vision: the `header` mode at 360 and 412 px across every game. Check: `node tools/ui/audit.cjs header --widths 360,412` reports clean on all game screens; any title below its link is named in the report.
+  1385. Vision: the `header` mode joins `all`, so the full run covers it. Check: `node tools/ui/audit.cjs all --ids dice,keno --report FILE` prints a HEADER line in the report, and exits 0 on the fixed tree.
+- Start: queue item 1383.
