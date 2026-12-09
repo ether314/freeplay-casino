@@ -4831,3 +4831,17 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Item 5: nothing to do (the owner items are in REVIEW.md).
 - Next: the set 1171 queue (write it before the next run).
 
+## Set 1171 result (2026-12-09): checks on the changed routes
+- Contrast (coinflip, ladder, headsred, overunder, sixsymbols, memory, suithunt, at 390 and 1280): clean, 14 screens. Passed.
+- Focus return (every dialog at 390): 367 opened and closed by Escape, 0 not returned to the opener. Passed.
+- Widows (every screen at 320, 390 and 1280): 5,178 paragraphs and titles, 0 one-word last lines. Passed.
+- Landscape at 844 by 390 (coinflip, headsred, overunder, sixsymbols, ladder, memory, suithunt, catch): sideways 0, main action on screen on all eight. Passed.
+
+## Set 1172 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Desktop: the landscape-only rules must not reach 1280 by 720. Probe the computed display of the bj-panel on coinflip, ladder and memory at 1280 by 720. Check: none is grid. Start: not yet measured.
+  2. Keyboard reach on the changed routes at 1280 by 720: `node tools/ui/audit.cjs keyboard --ids coinflip,ladder,memory,overunder` (if the flag exists; otherwise the full keyboard run in the background). Check: no unreachable control. Start: not yet run.
+  3. A 2x screenshot of Over or Under at 667 by 375 (the 50 px dice and the 44 px mode buttons after set 1169): the dice are whole and the mode labels are clear. Check: screenshot reviewed.
+  4. Small text on the changed routes at 390: `node tools/ui/small-text.cjs --below 11` on coinflip, ladder and memory: the count is recorded, with the landscape-only 13 px rung text not counted at 390. Check: a number recorded; no change at 390.
+  5. Memory's Start at 568 by 320 (344 px, below the fold): decide with the recorded short-screen limit (set 1167), no rule added unless it clears with sideways 0. Check: decision written in the notes.
+- Started: item 1 (desktop computed display).
+
