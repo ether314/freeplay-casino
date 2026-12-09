@@ -13359,6 +13359,14 @@ Queue 772 item 1 RESULT (2026-12-09, DONE, no change): `ROUTES=slots VIEWS=1600x
 Queue 772 item 2 RESULT (2026-12-09, DONE, no change): the lobby dice at 1600 by 900 at 1.25x, scrolled (`lobbytiles.cjs`, `score_tiles.py`): 24 unique copy-and-box pairs, the same copies and boxes as at 1280 by 800 at 1.25x (`die-N-288` at 133 to 136 device px). Lowest 43.6 dB (`die-6-288` at 136), all at or above 42.
 Queue 772 item 3, standing: no srcset or css change this queue; audit not due.
 Queue 772 is done. The next queue is written from the Vision list in the next run.
+Queue 773 item 1 RESULT (2026-12-09, DONE, no change): `ROUTES=slots VIEWS=1536x864@1.25`, three runs. Reel copies: all above 41.3 dB (the lowest drawn copies are not under 41). The stage cover `stage-gem.webp` (1378 by 861 to 1381 by 863 px, cover): 41.3 dB in every run, NEAR, kept by the rule (the same stage family as the 1x stage decision, queue 760 item 3 in the notes).
+Queue 773 item 2 RESULT (2026-12-09, DONE, no change): the paytable icons at 1536 by 864 at 1.25x draw at 60 device px from the 96 copies (48 CSS px). Scored at 60 device px: crown 49.2, diamond 48.7, seven-gem 51.3 (source `webp/seven-gem.webp`), bars 52.8, emerald 50.5, amethyst 49.6, topaz 50.4, ruby 50.6 dB. All above 42.
+Queue 773 item 3, standing: no srcset or css change this queue; audit not due.
+
+Queue 773 (2026-12-09):
+1. Vision: the reel symbols at 1536 by 864 at 1.25x, three runs (`ROUTES=slots VIEWS=1536x864@1.25 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing unless a reading is under 41.
+2. Vision: the paytable icons at 1536 by 864 at 1.25x: `VIEWS=1536x864@1.25 tools/playtest/paytable-icons-probe.cjs`, then score each drawn copy at its device box against its source (the scratchpad `pt48.py` with the size changed). Check: the lowest reading in these notes; adopt nothing under 41.
+3. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 1. Vision: the reel symbols at 1600 by 900 at 1x, three runs (`ROUTES=slots VIEWS=1600x900@1 tools/playtest/machine-draws.cjs`; the crown appears at random, so repeat). Check: the lowest reading per copy in these notes; adopt nothing unless a reading is under 41.
 2. Vision: the lobby dice at 1600 by 900 at 1.25x, scrolled (`VIEWS=1600x900@1.25` with the lobby reader in the scratchpad, then `score_tiles.py`). Check: the lowest reading in these notes.
 3. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
