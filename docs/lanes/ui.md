@@ -49497,3 +49497,163 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1410. Vision: the Paytable dialogs of Cheapest Route and Gap Fill at 390 px. Check: no "N to M" phrase in either dialog splits across lines (the probe in set 1378 reads `[role="dialog"]` after the Paytable control is clicked).
   1411. Vision: the odds sweep and the Paytable probe at 320 px for Pack Rip. Check: the dialog's odds phrases, if any, are whole on their lines at 320 × 568.
 - Start: queue item 1409.
+
+## Set 1379 (1409 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1409 (Heads and High's result sentence "Not heads with a 4 to 6. Not this time." at 390 × 844): one rendered line. Passes, with a caveat: the probe put the sentence in a paragraph at the top of the game screen, to read its line layout at the page's width, and did not roll the game. The game's own message box is a little narrower, so the check should be repeated after a real roll if a split is ever reported.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1410. Vision: the Paytable dialogs of Cheapest Route and Gap Fill at 390 × 844. Check: no "N to M" phrase in either dialog splits across rendered lines (click the Paytable control, read `[role="dialog"]`, and use the line probe).
+  1411. Vision: Pack Rip's Paytable dialog at 320 × 568. Check: any "N to M" phrase in it is whole on its rendered line (the dialog has none at 390 px, so this is a check for the narrower width).
+  1412. Vision: the Heads and High result sentence after a real roll at 390 × 844. Check: the sentence "Not heads with a 4 to 6." is on one rendered line in the game's own message element, after a roll, with the game's own layout.
+- Start: queue item 1410.
+
+## Set 1380 (1410 and 1411 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1410 (the Paytable dialogs of Cheapest Route and Gap Fill at 390 × 844): both open. Cheapest Route has two "N to M" phrases and Gap Fill has one; none splits across rendered lines. Passes.
+- Item 1411 (Pack Rip's Paytable at 320 × 568): the dialog opens and has no "N to M" phrase, so nothing can split. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1413. Vision: Multiplier Duo's Paytable dialog at 390 × 844. Check: the dialog opens by its Paytable control and no "N to M" phrase in it splits across rendered lines (the set 1380 probe).
+  1414. Vision: Ring Echo's Paytable dialog at 390 × 844. Check: as 1413.
+  1415. Vision: Domino Chain's Paytable dialog at 390 × 844. Check: as 1413.
+- Start: queue item 1413.
+
+## Set 1381 (1413, 1414 and 1415 pass; queue refilled with the sweep's Paytable mode)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Items 1413 (Multiplier Duo), 1414 (Ring Echo) and 1415 (Domino Chain) at 390 × 844: each Paytable dialog opens, and none has an "N to M" phrase, so nothing can split. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1416. Tool: `tools/ui/odds-split.cjs --paytable`, which opens each route's Paytable control (where it has one) at 390 px and checks the dialog's odds lines as the sweep checks the screen. Check: `node tools/ui/odds-split.cjs --paytable --ids multiplierduo,ringecho,dominochain,cheapestroute,gapfill,packrip` runs and prints "ODDS (Paytable) ... clean" with DONE exit=0 in its report.
+  1417. Vision: the Paytable mode at 320 px. Check: `node tools/ui/odds-split.cjs --paytable --widths 320 --ids multiplierduo,ringecho,dominochain` is clean.
+  1418. Vision: the Boost Paytables (Multiplier Duo Boost, Ring Echo Boost, Domino Chain Boost) at 390 px. Check: the Paytable mode reports clean for those three ids.
+- Start: queue item 1416.
+
+## Set 1382 (1416, 1417 and 1418 pass; the Paytable mode in the sweep and in `all`; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Tooling change (tools/ui/odds-split.cjs): a `--paytable` mode. For each route it opens the Paytable control (where the route has one, skipping and counting the rest) and reads the `[role="dialog"]` text with the same line probe. Default widths are 1280 and 390 when no `--widths` is given.
+- Tooling change (tools/ui/audit.cjs): `all` runs the Paytable mode at 390 px after the screen sweep, and counts both in its odds total.
+- Item 1416 (the Paytable mode on six routes at 1280 and 390 px): 12 dialogs opened (two routes without a control skipped), clean, DONE exit=0. Passes.
+- Item 1417 (the Paytable mode at 320 px on the newer games): six dialogs, clean, exit 0. Passes.
+- Item 1418 (the three Boost Paytables at 390 px): three dialogs, clean, exit 0. Passes.
+- Item 1419 (the Paytable check in `all`): `all --ids packrip,dice --report FILE` reports "ALL: clean", DONE exit=0. Passes.
+- Negative test not repeated for the Paytable mode: the same line probe that caught the Ace First split (set 1372) reads the dialog, and no Paytable split existed to test against.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Changed: tools/ui/odds-split.cjs, tools/ui/audit.cjs, docs/lanes/ui.md.
+- Queue (open; three items):
+  1420. Vision: the Paytable mode at 390 px on every route that has a Paytable control. Check: `node tools/ui/odds-split.cjs --paytable --widths 390 --report FILE` ends "DONE exit=0" (about three minutes: run it on its own, under a 290-second limit, or split the ids in two halves).
+  1421. Vision: the Paytable mode at 1280 px on the same routes. Check: `node tools/ui/odds-split.cjs --paytable --widths 1280 --report FILE` ends "DONE exit=0".
+  1422. Vision: the odds sweep's report names a route that has no visible text to read (a count of skipped screens). Check: the summary line of the screen mode says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count.
+- Start: queue item 1420.
+
+## Set 1383 (1420 passes; 1421 running; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1420 (the Paytable mode at 390 px on every route): 53 Paytable dialogs opened and clean; 266 routes have no Paytable control and were skipped. Report ends "DONE exit=0". Passes.
+- Item 1421 (the same at 1280 px): run in the background (a foreground run of 290 seconds was cut off, exit 124). Result recorded in the next set.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No game or shared file changed in this set.
+- Queue (open; three items):
+  1421. Paytable mode at 1280 px on every route, running in the background (see above); check: its report ends "DONE exit=0".
+  1422. Vision: the screen sweep's summary says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count. Check: `node tools/ui/odds-split.cjs --widths 390 --report FILE` shows that count on its summary line.
+  1423. Vision: the sweep's background run for every route (a run that takes over 290 seconds) has a `--ids` split option, so the full run is written in two halves. Check: `--ids` with the first and second half of the route list each finish within 290 seconds.
+- Start: queue item 1422.
+
+## Set 1384 (item 1421 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1421 (Paytable mode at 1280 px, background run, pid 32763): ODDS clean. 53 Paytable dialogs checked, 266 routes without a Paytable control skipped. Report ends "DONE exit=0".
+- No game or shared file changed in this set. The lane-waiting marker was removed once the pid exited.
+- Queue (open; two items):
+  1422. Vision: the screen sweep's summary says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count. Check: `node tools/ui/odds-split.cjs --widths 390 --report FILE` shows that count on its summary line.
+  1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
+- Start: queue item 1422.
+
+## Set 1385 (item 1422 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1422: `tools/ui/odds-split.cjs` now prints a NO-ODDS count: how many game screens have no "N to M" phrase at all, against the screen total. The count is information, not a finding, so it does not change the exit code. Full run at 390 px: ODDS clean on 323 screens; NO-ODDS 135 of 323 (listed in the report file, which ends "DONE exit=0"). Checked on three routes first: acefirst has a phrase, dice and keno do not.
+- Decision: the count lives in the report file's tail list, not in stdout, so the console stays short. Rejected: one console line per screen (about 135 lines of noise).
+- The tool change is not user-visible, so no CHANGELOG entry.
+- Queue (open):
+  1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
+  1424. Vision: the same NO-ODDS count for `--paytable` mode, so the Paytable sweep is read against a count too. Check: `node tools/ui/odds-split.cjs --paytable --widths 390` prints the NO-ODDS line.
+  1425. Vision: group the no-odds list in the report file by game family, one line per family. Check: the report has one line per family and the same route total as the NO-ODDS count.
+- Start: queue item 1424.
+
+## Set 1386 (items 1424 and 1425 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1424: `odds-split.cjs --paytable` prints a NO-ODDS count, as 1422 does for screens. Full run at 390 px (background, pid 22479): ODDS clean on 57 Paytable dialogs (266 routes without a Paytable control skipped). NO-ODDS 39 of 57. Report ends "DONE exit=0".
+- Item 1425: the report file lists the no-odds screens one line per game family, boost variants folded into their base (`dicerace: dicerace@390, diceraceboost@390`). Checked on five routes, then shipped. Stdout and the exit code are unchanged.
+- Decision: the family key is the route id with a trailing "boost" removed. Rejected: a per-genre grouping from the lobby, which would need a lobby read the tool does not do.
+- No game or shared file changed. Tooling only, so no CHANGELOG entry.
+- Queue (open):
+  1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
+  1426. Vision: `audit.cjs all` prints the odds-split NO-ODDS counts (screens and Paytable) in its summary line, so a clean `all` run shows them. Check: the `all` summary line includes both counts.
+  1427. Vision: `odds-split.cjs --lobby` reads the lobby tiles' descriptions for "N to M" splits at 390 px, the way it reads game screens. Check: `--lobby --widths 390` exits 0 and prints its own summary line.
+- Start: queue item 1423.
+
+## Set 1387 (item 1423 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1423: the 390 px screen sweep split into two halves, by the `--ids` list from `audit.cjs list` (323 routes: 162 and 161). Half 1 finished in 127 seconds (exit 0), half 2 in 113 seconds (exit 0). Both under 290. The totals match the full run: 162 + 161 = 323 screens, and NO-ODDS 115 + 20 = 135, the same count as item 1422.
+- The first attempt did nothing: `/usr/bin/time` is not installed on this machine, so both halves failed at once. The rerun used shell `date` for the timing. Recorded so the next session does not repeat it.
+- No game or shared file changed. The split is run by hand with `--ids`, so no tool change.
+- Queue (open):
+  1426. Vision: `audit.cjs all` prints the odds-split NO-ODDS counts (screens and Paytable) in its summary line. Check: the `all` summary line includes both counts.
+  1427. Vision: `odds-split.cjs --lobby` reads the lobby tiles' descriptions for "N to M" splits at 390 px. Check: `--lobby --widths 390` exits 0 and prints its own summary line.
+  1428. Vision: `odds-split.cjs --halves 1/2` runs one half of the route list, so the two-half run is one command each. Check: `--halves 1/2` and `--halves 2/2` each finish under 290 seconds, and their screen counts sum to 323.
+- Start: queue item 1426.
+
+## Set 1388 (items 1426, 1427 and 1428 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1426: `audit.cjs all` prints two information lines before the ALL line: the odds NO-ODDS counts for game screens and Paytable dialogs. They are counts, not findings, so the ALL total and the exit code are unchanged. Checked on dice, keno and packrip (3 of 3 screens, 1 of 1 dialog). Shipped as 601e3ada.
+- Item 1427: `odds-split.cjs --lobby` reads the lobby tiles' .tile-blurb text at 390 px. Result: clean, 323 tile descriptions, 7 "N to M" phrases, exit 0. The first version counted phrases as tiles, which was wrong; fixed to count the visible tiles and the phrases separately.
+- Item 1428: `odds-split.cjs --halves k/n` runs the k-th of n runs of the route list in order. Both halves at 390 px: 1/2 finished in 140 seconds (162 screens, 115 no-odds, exit 0), 2/2 in 114 seconds (161 screens, 20 no-odds, exit 0). 162 + 161 = 323, the full count.
+- Decision: `--halves` slices the route list after `--ids` filtering, so the two options combine. Rejected: a separate half-size flag, which would need its own argument rules.
+- A bad argument (`--halves 3/2`) exits 1 with a message. Checked.
+- Two stray report files were written outside the repo during testing and removed: `/home/user/scratchpad_probe.txt` and `/home/user/x`. Recorded so the next session checks its test paths.
+- The item 1423 run before this one failed silently: `/usr/bin/time` is not installed. Shell `date` is used for timing now.
+- No game or shared file changed. Tooling only, so no CHANGELOG entry.
+- Queue (open):
+  1429. Vision: `odds-split.cjs --lobby` also runs at 1280 px, with the same summary line, so a desktop-width lobby check exists. Check: `--lobby --widths 1280` exits 0 and prints its own summary line.
+  1430. Vision: `audit.cjs all` accepts `--halves k/n` the way odds-split does, so a whole-lobby audit can be timed in halves. Check: `audit.cjs all --halves 1/2` runs and exits 0 or 1 with its ALL line.
+  1431. Vision: the NO-ODDS report file's family list names the game screens with no odds phrase by their lobby name, not their route id. Check: the report line for a known family (dicerace) shows its lobby name.
+- Start: queue item 1429.
+
+## Set 1389 (items 1429 and 1430 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1429: `odds-split.cjs --lobby --widths 1280` is clean: 323 lobby tile descriptions (7 "N to M" phrases), exit 0.
+- Item 1430: `audit.cjs all --halves k/n` runs the k-th of n parts of the game routes in every check; the lobby and non-game pages are not in a part. Shipped as be115ed7. The check ran for `--halves 1/2`: it finished in 622 seconds, printed its ALL line and exited 1. The 8 findings were all "dot" findings on repeatroll and repeatrollboost at 320 px: the "·" started a line in the pick button "N rolls · X to 1".
+- Decision: the dot is attached to "rolls" with a non-breaking space (`rolls ·`) in js/games/repeatroll.js, the games lane's file. Copy only, logged in cross-lane.md. Rejected: moving the dot to the odds side (which would change the label's meaning). Re-checked at 320 px on both routes: clean. Shipped as d25bf2af after the cross-lane merge conflict (kept both sides).
+- The 2/2 half is not yet run; it is queue item 1432.
+- Test paths: two more report files were written one level above the repo and removed (`/home/user/scratchpad_rr.txt`). The check now runs with reports only inside the scratchpad.
+- Queue (open):
+  1431. Vision: the NO-ODDS report file's family list names the game screens by their lobby name, not their route id. Check: the report line for dicerace shows its lobby name.
+  1432. The second half: `audit.cjs all --halves 2/2 --report FILE` in the background (about 10 minutes; a wait marker). Check: the ALL line is printed and the findings, if any, are recorded here with their routes.
+  1433. Vision: `audit.cjs --ids repeatroll,repeatrollboost --widths 390` runs the layout check at 390 px as well as 320, so the dot fix is checked at the next width too. Check: the command exits 0.
+- Start: queue item 1433 (it is quick), then 1432.
+
+## Set 1390 (items 1432 and 1433 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1433: `audit.cjs --ids repeatroll,repeatrollboost --widths 390` is clean, exit 0 (the dot fix from set 1389 holds at 390 px too).
+- Item 1432: `audit.cjs all --halves 2/2` finished in 464 seconds: ALL clean (layout 162 screens, contrast 324, keyboard 162, arcade HUD 9 routes), exit 0. The first half (1/2, set 1389) finished in 622 seconds, after its 8 dot findings were fixed the two routes are clean at 320 px; its full re-run is queue item 1434.
+- Queue (open):
+  1434. The first half again, so its result is on record after the dot fix: `audit.cjs all --halves 1/2 --report FILE` in the background. Check: ALL is clean, or any finding is written here with its route. Time it: the run should finish under 600 seconds.
+  1435. Vision: other button labels with a middle dot after a space ("X · Y", as the repeatroll pick button had) get the same non-breaking dot, where the audit's dot check shows one at a line start. Check: `audit.cjs --ids <the routes with such labels> --widths 320` is clean. Find the routes with `grep -l " · " js/games/*.js` first.
+  1436. Vision: the dot check runs at 390 px in the lobby too (the lobby's tile titles and blurbs). Check: `audit.cjs --ids lobby --widths 390` is clean, and its finding count is written here.
+- Start: queue item 1434.
+
+## Set 1391 (item 1434 done, its time target missed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1434: `audit.cjs all --halves 1/2` after the dot fix: ALL clean (layout 164 screens, contrast 328, keyboard 164, arcade HUD 9 routes), exit 0. The first half now has no findings, so the 8 dot findings of set 1389 are gone.
+- Missed target: the run took 640 seconds, above the 600 I wrote. Decision: keep the halves as they are and run them in the background with the wait marker, because a part this size is over the ten-minute foreground limit. Recorded here, not hidden. Queue item 1437 splits the run into three parts so each part is shorter.
+- Queue (open):
+  1435. Vision: other button labels with a middle dot after a space get the same non-breaking dot where the audit's dot check shows one at a line start. Check: `audit.cjs --ids <the routes with such labels> --widths 320` is clean. Find the routes with `grep -l " · " js/games/*.js` first.
+  1436. Vision: the dot check runs on the lobby at 390 px too. Check: `audit.cjs --ids lobby --widths 390` is clean, and its finding count is written here.
+  1437. Vision: `audit.cjs all --halves k/3` (three parts) so each part finishes under 600 seconds. Check: `--halves 1/3`, `2/3` and `3/3` each finish under 600 seconds and their screen counts sum to the full count.
+- Start: queue item 1435.

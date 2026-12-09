@@ -1,0 +1,22 @@
+/* Tide Pools (games lane): six columns of blocks drawn in SVG, rain filling the dips between them, a water counter and the pay bands. */
+.tidepools { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tidepools .game-head { width: 100%; }
+.tp-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.tp-svg { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto; overflow: visible; }
+.tp-bg { fill: rgba(255, 255, 255, 0.04); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.tp-block { fill: #e3b45e; stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; }
+.tp-water { fill: #4aa8ff; fill-opacity: 0.85; stroke: #bfe0ff; stroke-width: 1.5; }
+.tp-ground { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+.tp-total { margin-top: 6px; min-height: 24px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--gold2); }
+.tp-bands { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 6px; }
+.tp-band { padding: 6px 0; border-radius: 6px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-weight: 800; font-size: 12px; }
+.tp-band.on { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
+@media (orientation: landscape) and (max-height: 430px) {
+  .tidepools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .tidepools .game-head { grid-column: 1 / -1; }
+  .tidepools .tp-board { grid-column: 1; grid-row: 2 / span 3; }
+  .tidepools .tp-svg { max-width: 240px; }
+  .tidepools .dice-message, .tidepools .bj-panel, .tidepools .hint { grid-column: 2; width: 100%; margin: 0; }
+  .tidepools .hint { display: none; }
+  .tidepools .bj-panel { gap: 6px; }
+}

@@ -909,6 +909,15 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-09 art lane (queue 817): `css/scene.css` phone band 1.25 to 1.34 density: the reel light bar is lightbar.webp (was lightbar-448). At 540 by 960 at 1.25x the 448 copy was upscaled and read 38.6 dB UNDER; now 52.5. One value changed.
 
 - 2026-12-09, from the ui lane (ui-odd): owner decision, Coin Streak step labels. Change "Rung 1" to "Rung 5" to "Flip 1" to "Flip 5" in js/games/ladder.js (the games lane's file, shared with the ladder). The ui lane is not making the change.
+- ui lane, set 1388 (item 1430 audit): js/games/repeatroll.js, the pick button label "N rolls · X to 1" now joins the dot to "rolls" with a non-breaking space (`rolls ·`). The 320 px audit put the dot at a line start on repeatroll and repeatrollboost (8 "dot" findings in the first half). Copy only; the games lane may keep or move it.
+
+- 2026-12-09, queue 886 (art lane): `css/scene.css`, one rule after the queue 765 block: the normal SPIN at 481 to 599 px wide and 1.5 to 2.49 density takes `spin-gem-784.webp` (was the 304 copy at 1.5x, 39.0 dB, and the 384 copy at 2x, 39.8 dB; now 45.1 to 46.8 dB on the same views). Boost unchanged. The ui lane owns the file; this is for them to see.
+
+- 2026-12-09, queue 900 (art lane): `css/scene.css`, one rule after the queue 886 rule: the boost SPIN at 481 to 599 px and 1.5 to 2.49 density takes `spin-gem-boost-904.webp` (was 304-q100 at 1.5x, 38.9 dB, and 408-q95 at 2x, 40.0 dB; now 44.4 to 46.5 dB). Cost: 19 to 22 KB becomes 63 KB for the boost pill in this band only. Measured on the same five views.
+
+- 2026-12-09, queue 901 (art lane): `css/scene.css`, the boost SPIN rule at exactly 600 px and 1.5 to 1.99 density now takes `spin-gem-boost-904.webp` (was `spin-gem-boost-784.webp`, 39.7 dB at 741 device px, UNDER; now 46.1 dB). The 2x rule at exactly 600 is unchanged.
+
+- 2026-12-09, queue 902 (art lane): `css/scene.css`, the exact-600 boost rule now runs to 2.49 density and takes `spin-gem-boost-904.webp` (the 2x boost at 600 px read 40.1 dB on the 408 copy, now 44.4 dB). The 1.5x value is unchanged at 46.1 dB.
 
 - 2026-12-09, owner decision (art lane recording it): close cloning of a reference game's look, layout, mechanics and presentation is allowed; copying its names, characters, artwork, card text or logos is not. Rule added to `CLAUDE.md` ("Reference games"); it supersedes the "no card layout" part of the games lane's "Original IP only" line. First use: the Pack Rip card frame (name plate, element orb, level stars, art window, text box, stat strip) and its rarity foil ladder, art lane.
 

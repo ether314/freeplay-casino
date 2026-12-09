@@ -1036,6 +1036,14 @@ server.listen(0, '127.0.0.1', async () => {
     } else if (mode === 'shots') {
       await shots(browser, base);
     } else if (mode === 'all') {
+      // item 1430: --halves k/n runs only the k-th of n parts of the game routes (in order), in every check; the lobby and the non-game pages are not in a part, so the whole run covers them
+      if (opt.halves) {
+        const [k, n] = String(opt.halves).split('/').map(Number);
+        if (!(n >= 1 && k >= 1 && k <= n)) { console.error(`--halves wants k/n with 1 <= k <= n, got ${opt.halves}`); process.exit(2); }
+        const games = await gameIds(await browser.newPage(), base);
+        const size = Math.ceil(games.length / n);
+        opt.ids = games.slice((k - 1) * size, k * size).join(',');
+      }
       // the three checks in turn, on one browser, then the arcade stat boxes (tools/ui/arcade-hud.cjs, its own browser).
       // About eight minutes: run it in the background with --report.
       const layout = await check(browser, base);
@@ -1048,12 +1056,21 @@ server.listen(0, '127.0.0.1', async () => {
       if (hud.status !== 0 && !hudFindings.length) hudFindings.push(`hud      arcade-hud.cjs exited ${hud.status}: ${(hud.stderr || hud.stdout || '').trim().slice(0, 200)}`);
       // the odds sweep (tools/ui/odds-split.cjs) at 390 px: each "split" line is a finding; its DONE and summary lines are not
       const oddsArgs = [path.join(__dirname, 'odds-split.cjs'), '--widths', '390', ...(opt.ids ? ['--ids', String(opt.ids)] : [])];
-      const odds = require('child_process').spawnSync(process.execPath, oddsArgs, { encoding: 'utf8' });
-      const oddsFindings = (odds.stdout || '').split('\n').filter((l) => /^split /.test(l)).map((l) => `odds     ${l.replace(/^split\s+/, '').trim()}`);
-      if (odds.status !== 0 && !oddsFindings.length) oddsFindings.push(`odds     odds-split.cjs exited ${odds.status}: ${(odds.stderr || odds.stdout || '').trim().slice(0, 200)}`);
+      // and the same check on each Paytable dialog (--paytable, set 1381); both print "split" lines as findings
+      const payArgs = [path.join(__dirname, 'odds-split.cjs'), '--paytable', '--widths', '390', ...(opt.ids ? ['--ids', String(opt.ids)] : [])];
+      const oddsFindings = [];
+      // item 1426: the NO-ODDS counts (a screen or dialog with no "N to M" phrase at all) are information, printed before the ALL line, never a finding
+      const oddsInfo = [];
+      for (const args of [oddsArgs, payArgs]) {
+        const r = require('child_process').spawnSync(process.execPath, args, { encoding: 'utf8' });
+        for (const l of (r.stdout || '').split('\n')) { const m = /^NO-ODDS: (\d+) of (\d+) (game screens|Paytable dialogs)/.exec(l); if (m) oddsInfo.push(`info     odds: ${m[1]} of ${m[2]} ${m[3]} have no "N to M" phrase`); }
+        oddsFindings.push(...(r.stdout || '').split('\n').filter((l) => /^split /.test(l)).map((l) => `odds     ${l.replace(/^split\s+/, '').trim()}`));
+        if (r.status !== 0 && !oddsFindings.some((f) => f.includes('exited'))) oddsFindings.push(`odds     odds-split.cjs exited ${r.status}: ${(r.stderr || r.stdout || '').trim().slice(0, 200)}`);
+      }
       const lines = [...layout.findings, ...contrasts.findings, ...keys.findings, ...headers.findings, ...oddsFindings, ...hudFindings].sort();
       for (const k of KNOWN_LIMITS) if (layout.accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${layout.accepted[k.sel]}  ${k.why}`);
       const total = layout.findings.length + contrasts.findings.length + keys.findings.length + headers.findings.length + oddsFindings.length + hudFindings.length;
+      lines.push(...oddsInfo);
       lines.push(total ? `ALL: ${total} finding(s): layout ${layout.findings.length}, contrast ${contrasts.findings.length}, keyboard ${keys.findings.length}, header ${headers.findings.length}, odds ${oddsFindings.length}, arcade HUD ${hudFindings.length}` :`ALL: clean (layout ${layout.screens} screens, contrast ${contrasts.screens} screens, keyboard ${keys.screens} screens, arcade HUD 9 routes)`);
       lines.forEach((l) => console.log(l));
       code = total ? 1 : 0;
