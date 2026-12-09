@@ -4177,3 +4177,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 516 to 479 px at 667 by 375; sideways 0; Close reachable. Clipping checked by scrollWidth against clientWidth per pill (no overflow). Portrait audit `--widths 320,390 --ids chuckaluck,chuckaluckboost`: clean.
 - Partial: 104 px below the fold. The remaining stack is the header (126 px to the screen top), the dice screen (150 px) and the stake panel; no single block left to change without a markup change (the dice screen is a display, the header is the back-link zoom rejected in set 1047).
 - Next, set 1083: baccarat (483 px) or the Two Dice header: the lane's rule is one family at a time, so next is the baccarat block dump, measured first.
+
+## Set 1083 result (2026-12-09): Baccarat's chips in one row, partial
+- Block dump first: the felt 190 px (cards 118, message 24, road row 26, zones 56); the chips a 2x2 block 102 px beside the bet line (the same shape as Chuck-a-Luck, set 1081).
+- Rule `UI-O1083-1` (baccarat and baccaratboost; chip gap 4 px, one row). Official: Deal bottom 483 to 462 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
+- Partial: 87 px below the fold. The felt (190 px) is the next lever: its padding and the card row (118 px).
+- Next, set 1084: the baccarat felt padding and the card row, measured first with a child dump.
