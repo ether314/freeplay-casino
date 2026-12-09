@@ -36,7 +36,7 @@ PAIRS = [("assets/machine", "assets/machine"), ("assets/symbols-3d/webp", "asset
 # a copy derived from a shipped webp rather than its PNG: the shipped stage render carries the contact shadows, so the PNG differs
 REFERENCE = {
     "assets/machine/stage-gem-800.webp": "assets/machine/stage-gem.webp",
-    "assets/machine/stage-gem-portrait-512.webp": "assets/machine/stage-gem-portrait.webp",
+    "assets/machine/stage-gem-portrait-600.webp": "assets/machine/stage-gem-portrait.webp",
 }
 
 # known differences that are not defects; a pair listed here reports its figure and does not fail

@@ -1982,3 +1982,57 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.switchgrid, .switchgridboost) .bet-line { row-gap: 2px; }
 }
+
+/* UI-O1249-2: Lucky Five and boost at 568 by 320: the number grid has 18px margins above and below and 44px cells, so Roll ends about 54px below the edge. Trim the margins, draw the cells at 85%, and give the bet button 10px padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.lucky5, .lucky5boost) .lk-grid { margin: 4px 0 !important; }
+  body .game:is(.lucky5, .lucky5boost) .lk-cell { zoom: 0.85; }
+  body .game:is(.lucky5, .lucky5boost) .bet-line { row-gap: 2px; }
+  body .game:is(.lucky5, .lucky5boost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1249-3: Nudge and Pick Box at 568 by 320: their bet lines wrap onto two rows. Nudge's bet column is 262px and its controls need about 323px; Pick Box's line is 1px narrower than its controls. Give Nudge's bet column the space the chips do not need, and tighten the bet-line gaps on both. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.nudge, .nudgeboost) .bj-panel { grid-template-columns: auto minmax(0, 1fr) !important; }
+  body .game:is(.nudge, .nudgeboost, .pickbox, .pickboxboost) .bet-line { column-gap: 8px; row-gap: 2px; }
+}
+/* UI-O1249-4: Nudge at 568 by 320, continued: its reel row has 18px margins and tall reels, and its paytable a 4px top margin. Trim the margins and draw the reels a little smaller. Pick Box's grid layout was tried and made it worse (383 to 399 px), so it is not changed here (see docs/lanes/ui-odd.md, set 1250). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.nudge, .nudgeboost) .tr-reels { margin: 4px 0 !important; }
+  body .game:is(.nudge, .nudgeboost) .tr-reel { zoom: 0.65; }
+  body .game:is(.nudge, .nudgeboost) .ck-pays { margin-top: 0 !important; row-gap: 4px !important; }
+  body .game:is(.nudge, .nudgeboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1251-2: the 408 px board family at 568 by 320: the game is a board on the left (274px) and the message and bet panel on the right (244px), and the bet line wraps onto three or four rows. Give the controls column the room (the board takes 220px, drawn at 80% so it does not overflow) so the bet line fits on one or two rows. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) { grid-template-columns: 220px minmax(0, 1fr) !important; }
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) > .game-head + * { zoom: 0.8; }
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) .bet-line { row-gap: 2px; column-gap: 8px; }
+}
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1251-3: Cluster Pop, Colour Runs and Multiplier Duo at 568 by 320: the same two-column game (board left, controls right) with a 164px bet line in a 302px column, so Deal ends about 64px below the edge. Use the same column split and board scale as the 408 px family. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) { grid-template-columns: 220px minmax(0, 1fr) !important; }
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) > .game-head + * { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) .bet-line { row-gap: 2px; column-gap: 8px; }
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1252-1: Multiplier Duo and boost at 568 by 320: the controls column is 298px, so the bet line wraps onto two rows and stacks under a 48px message and a 44px chip row; Deal ends 15px below the edge. Draw the message and the chips a little smaller in that size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.multiplierduo, .multiplierduoboost) .dice-message { zoom: 0.85; }
+  body .game:is(.multiplierduo, .multiplierduoboost) .bj-panel > .chips { zoom: 0.8; }
+}
+
+/* UI-O1254-1: Cluster Pop and boost at 568 by 320: the controls column stacks a 48px message, a 44px colour row, a 44px chip row and a 98px bet line, so Deal ends 46px below the edge. Draw the message, the colour row and the chips a little smaller in that size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.clusterpop, .clusterpopboost) .dice-message { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .cp-colors { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .bet-line > .btn.big { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
+  body .game:is(.clusterpop, .clusterpopboost) .bet-line { zoom: 0.9; }
+}

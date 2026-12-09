@@ -9,6 +9,11 @@ export const SLOTS = 6;
 export const PAYS = [0, 0, 0.2, 0.6, 1.8, 6, 104.15];
 /** The Boost: a score of 6 pays 145.52, for a 101.9993% return. */
 export const BOOST_PAYS = [0, 0, 0.2, 0.6, 1.8, 6, 145.52];
+/** The Wild table: scores 0 to 2 (about 33% of pairs) pay nothing and the money moves to scores 3 to 6. Solved so the sum over all 16,777,216 pairs equals
+ * the Calm table's to the hundredth of a stake unit (tools/simulate-orbitmatch.mjs checks it equals exactly), so the return is the same 96.0004%. */
+export const WILD_PAYS = [0, 0, 0, 0.2, 2.16, 12.98, 105.65];
+/** The Boost's Wild table: the same +41.37 on a score of 6 as the Calm Boost, so the same 101.9993%. */
+export const BOOST_WILD_PAYS = [0, 0, 0, 0.2, 2.16, 12.98, 147.02];
 
 /** { score, rotation, matches } for an outer ring and an inner ring (arrays of six symbol indexes): the best score, the smallest rotation that gets it,
  * and the outer positions that match at that rotation. Inner slot (i + rotation) mod 6 meets outer slot i. */

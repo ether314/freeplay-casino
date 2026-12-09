@@ -1,3 +1,36 @@
+## UI lane: Deal on Cluster Pop and its boost is on screen on a phone held sideways at 568 by 320
+
+The message, the colour row, the chips and the bet line are drawn a little smaller in that size, so Deal and the board both fit on the screen. The routes below 320 px go from 119 to 117.
+
+## UI lane: Deal on Multiplier Duo Boost is on screen on a phone held sideways at 568 by 320
+
+The message and chips are drawn a little smaller in that size, so the bet line and Deal end on the screen. The routes below 320 px go from 120 to 119.
+
+## UI lane: Deal on Colour Runs and Multiplier Duo is on screen on a phone held sideways at 568 by 320
+
+The board sits on a narrower column and the bet controls get the room they need in that size, so Deal ends on the screen for Colour Runs, its boost and Multiplier Duo. The routes below 320 px go from 123 to 120.
+## Games lane: Color Runs and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 2,187 rows). Wild pays nothing for five or more runs and moves the money to one to four runs (259.84× for one run, 15×, 3×, 0.5×; 303.58× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Deal on Tile Flip, Dial Spread and their boosts is on screen on a phone held sideways at 568 by 320
+
+The board sits on a narrower column and the bet controls get the room they need in that size, so the bet line is shorter and Deal ends on the screen. The routes below 320 px go from 127 to 123.
+## Games lane: Compass Pick and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact for every pick). Wild pays nothing from two steps away and moves the money to the exact hit and one step away (6.08× and 0.8×; 6.56× on an exact hit on the Boost). The Paytable shows both columns; the choice is remembered in this browser. A zero pay now reads "Pays nothing".
+
+## UI lane: Spin on Nudge Reels and Nudge Reels Boost is on screen on a phone held sideways at 568 by 320
+
+The reels are drawn smaller and the paytable rows and bet controls sit closer together in that size, so Spin ends on the screen. The routes below 320 px go from 129 to 127.
+
+## UI lane: Spin on Lucky Five and Lucky Five Boost is on screen on a phone held sideways at 568 by 320
+
+The number grid has less space above and below it and its cells are drawn a little smaller in that size, and the bet controls sit closer together, so Spin ends on the screen. The routes below 320 px go from 131 to 129.
+## Games lane: Orbit Match and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0004%, or 101.9993% on the Boost, exact over all 16,777,216 ring pairs; the Wild table is solved so its sum equals the Calm one to the hundredth). Wild pays nothing for two matches or fewer and moves the money to 3 to 6 matches (0.2×, 2.16×, 12.98×, 105.65× for six; 147.02× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
 ## UI lane: Deal, Spin, Roll and Play on 14 more games are on screen on a phone held sideways at 568 by 320
 
 The reels, coins, cards and dice are drawn a little smaller and their rows sit closer to the paytable in that size, so the main button ends on the screen for Bell Bonus, Five Card, Longest Run, Repeat Roll, Stardouble, Triple Seven, Wild Triple and their boosts. The routes below 320 px go from 145 to 131.

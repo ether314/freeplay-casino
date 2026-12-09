@@ -5753,3 +5753,58 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Blocked (kind 1: waits on a game file another lane owns): the risk row needs to sit inside the bet panel, or the Calm or Wild control needs a shorter layout, at 568 by 320. Written to docs/lanes/cross-lane.md for the games lane. Not changed here: it is their feature and their file.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 372 px dice family (arcade screens stack, catch, dig, lockpick, strike and whack are measured by their own rules; stack is structural, see set 1247).
+
+## Set 1249 (2026-12-09): the 373 to 420 px band at 568 by 320 (Lucky Five, 2 routes)
+- Generic trial first: paytable row gap 0, message margin 4 px and bet button padding 10 px on all 44 routes in the band. It cleared nothing, and it pushed fourdice, justonebig and samehalf back down by 4 px (the 4 px message margin overrode their tuned values). Reverted; the band is boards and mixed layouts, so it needs per-family rules.
+- Rule UI-O1249-2 (Lucky Five and boost): number grid margin 4 px (was 18), cells at 85%, bet button padding 10 px, bet line row gap 2 px. Spin was at 374 px; now clear (about 319 px).
+- Count 131 to 129. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot of Lucky Five at 568 by 320 checked (Spin on the edge).
+- Measured, not changed (each needs its own rule): Nudge and boost (391 px: reels with 18 px margins and an 88 px bet line; the reel trim alone is about 42 px of 71); Zigzag and boost (392 px: the risk row (`.zz-risk`, a games-lane addition like Switch Grid) sits below the board; structural); Pick Box and boost (383 px: a 100 px grid, a 60 px wrapped bet line).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Nudge and Pick Box families (their bet lines wrap like Switch Grid; measure the panel width first), then the 420 to 460 px band.
+
+## Set 1250 (2026-12-09): Nudge Reels at 568 by 320 (2 routes), and a Pick Box attempt
+- Rule UI-O1249-4 (Nudge and boost): reel row margin 4 px (was 18), reels at 65%, paytable margin-top 0, paytable row gap 4 px, bet button padding 10 px. Spin was at 383 px (the bet-line wrap was already cut by 8 px in the earlier step of this set); now clear (about 319 px).
+- Checked by screenshot: a 0 row gap made the paytable pills touch and overlap, so it was opened to 2 px and then 4 px (the pills read clearly at 4 px). The reels are small, the accepted scale of the reel family.
+- Also this set: the bet line column gap 8 px and row gap 2 px for nudge and pick box, and nudge's bet column (grid auto + 1fr). Both kept.
+- Pick Box and boost: a grid layout for the chips beside the bet line was tried and made Deal worse (383 to 399 px, the bet column too narrow for its controls). Reverted; Pick Box is still at 383 px, recorded for a later set (its grid is 100 px and its bet line wraps).
+- Count 129 to 127. Newly below: none. Audit at 320 and 390 clean (2 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Pick Box and boost (383 px), then the 420 to 460 px band.
+
+## Set 1251 (2026-12-09): the 408 px board family at 568 by 320 (structural, nothing shipped)
+- Measured: Tile Flip, Tangle and the others at 408 px (Bracket, Dial Spread, Gap Fill, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking, Cheapest Route, Balance Beam, Tidepools and boosts). The bet line is 164 px tall and sits in a 244 px column: the game's grid puts the board and the bet panel side by side in two columns at this width.
+- Tried: the bet panel at 100% width and the bet-line gaps at 2 and 8 px. The panel stayed 244 px wide (the grid column sets it), and Deal moved from 408 to 388 px; still 68 px below the edge. Reverted.
+- Decision (recorded, not fixed here): these routes need the game's two-column grid changed at phone-landscape widths, or the board moved above the bet panel. That is a layout change to the shared game screen, so it is a design choice for the lane, not a margin trim. Next: pick the layout (board on top, bet panel full width below) as a single rule for this family, measured the same way.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1251b (2026-12-09): the 408 px board family at 568 by 320 (4 cleared, the rest measured)
+- Replaces the structural note above: the board family is a two-column game (board left, controls right). Its controls column was 244 px, so the bet line wrapped onto 3 or 4 rows (164 px). Rule UI-O1251-2: the grid's columns are 220 px (board) and the rest (controls); the board is zoomed to 80% so it does not overflow (at full size it was cut off at the left edge in the screenshot); the bet line has 2 px row gap and 8 px column gap; the bet button 10 px padding.
+- Cleared: Tile Flip and boost, Dial Spread and boost (408 to 326 px). Screenshot of Tile Flip at 568 by 320 checked: the board is inside its frame and Deal is on screen.
+- Measured, still below the edge: Bracket, Tangle, Gap Fill, Gear Train, Hailstone, Map Colors, Room Booking, Tidepools, Balance Beam and Cheapest Route (342 px). Bracket and Tangle each have a risk row (br-risk, tg-risk): the games lane's addition (06d6f423 and its neighbours), the same block as Switch Grid and Zigzag. The other members at 342 probably have one too; to verify in the next set. Their boosts are at 359 px (Balance Beam, Cheapest Route, Mirror Maze, Room Booking).
+- Count 127 to 123. Newly below: none. Audit at 320 and 390 clean (6 screens).
+- Blocked on the games lane: the risk rows of these boards and of Switch Grid and Zigzag (see docs/lanes/cross-lane.md). A risk row inside the bet panel would clear about 40 px on each.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: confirm which of the 342 px members have a risk row; then the 384 to 415 px two-column routes (cluster pop, colour runs, multiplier duo: the same grid, 164 px bet line), with the same column trick measured first.
+
+## Set 1252 (2026-12-09): the two-column routes at 384 px (3 routes, 2 cleared)
+- Rule UI-O1251-3: Cluster Pop and boost, Colour Runs and boost, Multiplier Duo and boost: the same column split as the 408 px family (board 220 px, controls the rest), the board at 80%, bet line gaps 2 and 8 px, bet button padding 10 px.
+- Cleared: Colour Runs and boost (384 px before), Multiplier Duo (384 px). Multiplier Duo boost is at 335 px (was 401).
+- Still open: Cluster Pop and boost (366 px): the colour row (44 px), the chip row (44 px) and a 98 px bet line stack in the controls column; clearing it needs trims to all three (about 46 px). Recorded for the next set, not a single rule.
+- Screenshot of Colour Runs at 568 by 320 checked: Deal on screen, the slots readable.
+- Count 123 to 120. Newly below: none. Audit at 320 and 390 clean (6 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Cluster Pop (above), then Multiplier Duo boost (335 px), then the 407 to 415 px routes (first tail, coin pattern, top die), measured.
+
+## Set 1253 (2026-12-09): Multiplier Duo Boost (1 route cleared)
+- Rule UI-O1252-1 (Multiplier Duo and boost): the message at 85% and the chip row at 80%. The boost's controls column is 298 px and the bet line (411 px of controls) wraps to two rows under them, so Deal ended at 335 px; the message and chips take 15 px. Now clear.
+- Tried first: the card row at 85% (no effect: the card row is in the board column; the limit is the controls column).
+- Count 120 to 119. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot checked (Deal on screen; the header's return wraps to two lines, which is accepted).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Cluster Pop and boost (366 px, the stacked colour row, chip row and bet line); then the 407 to 415 px routes (First Tail, Coin Pattern, Top Die), measured.
+
+## Set 1254 (2026-12-09): Cluster Pop and Boost (2 routes cleared)
+- Rule UI-O1254-1 (Cluster Pop and boost): the message at 80%, the colour row at 80%, the chip row at 80%, the bet button padding 6px with line-height 1.2, and the bet line at 90%. The controls column (298 px) stacks a 41 px message, a 35 px colour row, a 35 px chip row and a 2-row bet line (44 px tools plus a 52 px Deal on its own row), so Deal ended at 366 px at the start and 324 px before the bet line zoom.
+- Tried: bet button line-height alone saved 8 px (the padding did most of it); a message zoom of 0.85 left Deal at 324 px, and 0.8 cleared it.
+- Count 119 to 117. Newly below: none. Audit at 320 and 390 clean (6 screens). Screenshot checked (cp568.png: Deal on screen, board and bet line readable).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 407 to 415 px routes (First Tail and boost, Coin Pattern and boost, Top Die and boost), measured with stack.cjs and cols.cjs first.
