@@ -5361,3 +5361,21 @@ No change; all checks pass on the current main.
 - Report: docs/lanes/reports/portrait360-drawn44.txt.
 - Next: item 3 (routes with one or two small controls at 320; none left after item 1 except Dig's board cells, accepted above). Item 4: ship notes.
 
+
+## Set 1201 queue (2026-12-09), with checks
+
+Written from the lane goal, after the Vision list ran out. Each item names its checker and its pass rule.
+1. Dialog widows at 390 by 844: `node tools/ui/dialog-widows.cjs` exits 0 on the odd routes' dialogs (the "Your numbers" and Paytable paragraphs). Check: exit 0, or each one-word last line fixed by a copy-free CSS rule.
+2. Text widows at 320 by 568: `node tools/ui/text-widows.cjs` on the odd routes; a route with one-word last lines in its screen paragraphs gets a `text-wrap: balance` rule. Check: the checker's odd-route count drops, and `audit --widths 320 --ids <odd routes>` stays clean.
+3. Arcade HUD at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0 on the arcade routes. Check: exit 0.
+4. Picture gap at 390 by 844: `node tools/ui/picture-gap.cjs --min 10` exits 0 on the odd routes. Check: exit 0, or a route's gap raised by one rule with the audit re-run.
+- Started: item 1 (dialog widows at 390).
+- Set 1201 item 1 PASS: `dialog-widows.cjs` 0 one-word last lines (859 paragraphs in 395 dialogs).
+- Set 1201 item 2 FAIL (kept as a finding): `text-widows.cjs` at 320 and 390 reports 48 one-word last lines, all in game and arcade titles ("All Different Boost", "Lucky Seven Cards"). Tried: `text-wrap: balance` on `.game-head h1` and `.mg-head h2` at widths up to 533 px; the count stayed at 48, so the rule was reverted. Not yet known why: the title may be one line that the checker splits, or the title box may be sized to its text. Next look: measure one title's line boxes at 390 before any further rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: item 3 (arcade HUD), then item 4 (picture gap).
+- Set 1201 item 3 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes.
+- Set 1201 item 4 PASS: `picture-gap.cjs --min 10`: 101 of 332 pictures, 0 closer than 10 px.
+- Set 1201 status: items 1, 3, 4 pass; item 2 open (48 title widows, one attempt, reverted). Blocked list unchanged.
+- Next: set 1202, to be written from the lane goal: first item measures one title's line boxes at 390 (finishes set 1201 item 2).
+
