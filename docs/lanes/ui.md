@@ -48385,3 +48385,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1592. Vision: decide whether dice's Roll should be pinned at 320 × 568. Check: measure dice's Roll and the odds stage at 320 × 568 with a candidate dock (or record why not), and write the decision with the numbers.
   1593. Vision: dice's odds buttons keep one line each at 320 × 568. Check: every visible `.dice-mode` and odds button on #/dice counts one rendered text line at 320 × 568.
 - Start: queue item 1590.
+
+## Set 1301 (1590 and 1593 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1590 (blackjack's Stand one line at 320 × 568, once a hand is dealt): after a chip and Deal, Stand counts one rendered line. Passes.
+- Item 1593 (dice's buttons keep one line at 320 × 568): no visible dice button with more than one rendered line (the filter checks buttons whose text is under 24 characters, which covers the mode, odds and bet buttons). Passes.
+- Item 1592 is still open: the decision on pinning dice's Roll at 320 × 568 (see set 1300).
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1592. Vision: decide whether dice's Roll should be pinned at 320 × 568. Check: measure dice's Roll and the odds stage at 320 × 568 with a candidate dock (or record why not), and write the decision with the numbers.
+  1594. Vision: blackjack's Hit keeps one line at 320 × 568 once a hand is dealt. Check: after a bet and Deal, blackjack's Hit button counts one rendered text line at 320 × 568.
+  1595. Vision: blackjack's Deal keeps one line at 390 × 844 with a hand not yet dealt. Check: blackjack's Deal button counts one rendered text line at 390 × 844.
+- Start: queue item 1592.
