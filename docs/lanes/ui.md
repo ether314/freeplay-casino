@@ -50174,3 +50174,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1582. Vision: `text-widows.cjs --widths 390 --ids lobby,roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
   1583. Vision: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 320`. Check: AUDIT clean, exit 0.
 - Start: queue item 1581.
+
+## Set 1435 (items 1581, 1582 and 1583 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1581: `dot-start.cjs --paytable --widths 390 --ids roulette,dicerace,packrip,geartrain`: 4 screens, 2 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1582: `text-widows.cjs --widths 390` on the lobby and the four: 1349 measured, 0 one-word last lines, exit 0.
+- Item 1583: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 320`: AUDIT clean (4 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1584. Vision: `odds-split.cjs --paytable --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: at least 1 Paytable dialog checked, exit 0.
+  1585. Vision: `audit.cjs header --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: HEADER clean, exit 0.
+  1586. Vision: `dot-start.cjs --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: 0 findings, exit 0.
+- Start: queue item 1584.
