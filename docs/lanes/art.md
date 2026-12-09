@@ -13485,7 +13485,13 @@ Queue 790 (2026-12-09), results at 1536x864:
 3. RESULT: lobby symbols at 1536x864 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
 4. RESULT: lobby dice at 1536x864@1: lowest 42.46 dB.
 5. Standing audit: not run; no srcset or css change shipped.
-Queue 791 next, from the Vision list: the reel and the paytable icons at the phone size 390 by 844 at 2x, three runs for the reel (its box is fluid on phones, so the lowest reading is the one to read), then the lobby symbols at 390 by 844 at DS=2.
+Queue 791 (2026-12-09), results at 390x844@2 (phone):
+1. RESULT: reel symbols, three runs: lowest stage-gem-portrait cover 41.4 dB (NEAR, known family), spin-gem-560 at 601 by 132 px 42.4, emerald-128 at 114 px 42.8. Nothing under 41.
+2. RESULT: paytable icons at the phone box (36 css px, 72 device px, `pt72.py`): lowest diamond 46.04 dB.
+3. RESULT: lobby symbols at 390x844 DS=2: 6 pairs at or above 42, lowest 43.88 dB.
+4. RESULT: lobby dice at 390x844@2 (`score_tiles.py`): lowest 45.60 dB.
+5. Standing audit: not run; no srcset or css change shipped.
+Measurement status: every sweep in queues 786 to 791 passes at its listed check. The remaining open items are parked (Blocked) and need masters a person can supply, recorded in REVIEW.md (art lane, queue 791 person-only item). Queue 792 next: the four sweeps once more at 1280 by 800 at 1.25x and 1920 by 1080 at 1x (the desktop tile reader), to keep the readings current after any shared change in these files.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
