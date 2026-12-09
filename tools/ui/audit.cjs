@@ -983,7 +983,11 @@ async function pills(browser, base) {
 // ---- `header`: the game title sits beside its "← Lobby" link at a phone width (UI-1361-1). A title wider than the row used to drop
 // onto its own line below the link. Beside means the title's top is within 20 px of the link's top (they share a row). HEADER_ACCEPTED
 // names a route with the reason. Only the phone widths are checked: the rule that keeps the title beside the link is phone-only.
-const HEADER_ACCEPTED = {};
+const HEADER_ACCEPTED = {
+  // item 1486: the title takes its own row on purpose (UI-O1168-1, css/app.css: flex-basis 100%), so the status and the Paytable link do not squeeze it into three lines
+  cyclecount: 'UI-O1168-1: the title takes its own row',
+  cyclecountboost: 'UI-O1168-1: the title takes its own row',
+};
 const headerOf = () => {
   const head = document.querySelector('.game-head');
   const back = head && head.querySelector('a.back');

@@ -5511,3 +5511,30 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Set 1213 closed. Next: write set 1214 from the lane goal.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1214 queue and results (2026-12-09)
+1. PASS: `audit.cjs --widths 360,412 --ids <odd>`: `AUDIT: clean (166 game screens and the lobby)`, exit 0.
+2. Read with care: `text-widows.cjs --widths 390` reports 0 one-word lines over 1796 paragraphs. This is not the same measure as the earlier 390 check: with `--widths`, the checker measures the routes' text only and skips titles (titles run at 320 only). So "0" here says the paragraphs are clean at 390; the title widows (set 1201) are still open, and are measured at 320 by the default run. Recorded so the two numbers are not compared.
+3. Vision: at 360 by 740 (the narrowest common Android), the drawn-size count was 318 of 318 clean (set 1200 item 2). Re-measure after main's next merge: `drawn360.cjs` with the route list, count unchanged or lower. Check: exit 0 and a count of routes with any control under 44 px.
+4. Vision: fold-check at 390 by 844 after each merge (baseline 0 folds, set 1204). Check: folds 0.
+5. Ship notes (this commit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1214 items 3 and 4 results (2026-12-09)
+- Item 3 PASS: drawn sizes at 360 by 740 on current main: 318 of 318 routes with no control under 44 px (same as set 1200).
+- Item 4 PASS: fold-check at 390 by 844 on current main: 0 folds (332 routes, 325 action buttons).
+- Set 1214 closed. Next: write set 1215 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1215 result (2026-12-09): visual review pass
+- Screenshots at 390 (shots of six routes, `audit.cjs shots --after tileflipboost --count 6`, in the scratchpad): read dominochain at 390 by 844. Title, stake chips, bet tools, Deal and the footer all sit in their boxes, with no overlap or clipping. Looks clean.
+- Read of the state: every guard and measurement in sets 1204 to 1214 passes on current main. What remains open is either an owner decision (REVIEW.md: the title widows at 390, the Ladder and Baccarat rows at 667, the 33 px chips on phones held sideways, the 320-tall height limit) or another lane's file (packrip's 11 px labels, in cross-lane.md). None is an unblocked item in this lane's files.
+- Honest status: the lane's queue has no open item that changes the game screens without a person's decision. The next real change would be one of those owner decisions, which the lane does not take on itself. Next runs should either take a new Vision item with a measurable target, or stop at the usage limit.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1216 (2026-12-09): one Vision item taken from the 568 by 320 list
+- Target: the routes whose main button ends closest to the 320 px bottom edge (hilo and hiloboost at 321 px, 1 px over).
+- Found: the Deal button (`div.hl-calls`, 275 to 321 px) sits under a 12 px top margin (scene.css line 1856). Rule UI-O1208-1: `body .game:is(.hilo, .hiloboost) .hl-calls { margin-top: 6px; }` at (landscape, max-height 330px). Shipped bba67459.
+- Check: landscape-check at 568 by 320: hilo and hiloboost are no longer in the below-viewport list; total 295 to 293. Audit at 320 and 390 on hilo, hiloboost: clean. Smoke: hilo, hiloboost, dice, slots passed.
+- Next target from the same list: the 340-px routes (twobag, twobagboost, newhigh, newhighboost, rollflip, rollflipboost, at 335 and 340 px). Same method: find the element that holds the main button, then one route-scoped rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

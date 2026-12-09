@@ -49816,3 +49816,45 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1488. Vision: `text-widows.cjs --widths 390 --ids lobby` after the heading change, for the lobby's tile titles (the lobby's three-word titles are a recorded limit, section 104). Check: the count it prints is the recorded count, or lower.
 - Start: queue item 1487 (quick), then 1488, then 1486.
 - Items 1487 and 1488 done (set 1405): `audit.cjs --ids lobby --widths 390` clean, exit 0; `text-widows.cjs --widths 390 --ids lobby`: 0 one-word last lines in 1336 measured, exit 0. Queue now: 1486.
+
+## Set 1406 (item 1486 done; a regression from set 1404 found and fixed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1486: `audit.cjs header --widths 320,390`, every game route (background run, 48 seconds): the first run flagged 4 titles below their Lobby link: cyclecount and cyclecountboost at both widths.
+- Cause, two parts. (a) My set 1404 change bound the last two words of every heading, so the two-word title "Cycle Count" became one unbreakable unit that no longer fit beside the link. Fixed in js/ui.js: the binding applies only to headings of three or more words, so two-word titles still break and can sit beside the link. (b) The rest is the older rule UI-O1168-1 (css/app.css, the Cycle Count route only): flex-basis 100% gives the title its own row, so it sits below the link by design (it was made that way so the status and the Paytable link do not squeeze it into three lines). The header guard did not know that rule.
+- Decision for (b): the two Cycle Count routes are listed in HEADER_ACCEPTED in tools/ui/audit.cjs with the reason, the lane's existing exception mechanism, and the CSS is unchanged. Rejected: removing the rule (the three-line title comes back).
+- Re-run: `audit.cjs header --widths 320,390`, every game route: HEADER clean on 609 screens, exit 0. Widows at 320 px after the change: 0 one-word last lines (1793 measured), exit 0.
+- Shipped with the changelog entry of set 1404 (unchanged).
+- Queue (open):
+  1489. Vision: `audit.cjs header --widths 412,533`, every game route. Check: HEADER clean, exit 0.
+  1490. Vision: `text-widows.cjs --widths 390`, every route, after the binding change. Check: 0 one-word last lines, exit 0.
+  1491. Vision: `dialog-widows.cjs --widths 320` after the heading change (dialog headings share the helper). Check: exit 0.
+- Start: queue item 1490.
+
+## Set 1407 (items 1489 to 1495 and 1497 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1489: `audit.cjs header --widths 412,533`, every game route: HEADER clean on 609 screens, exit 0.
+- Item 1490: `text-widows.cjs --widths 390`, every route: 0 one-word last lines in 1793 measured, exit 0.
+- Item 1491: `dialog-widows.cjs --widths 320`: 395 dialogs, 865 paragraphs, 0 one-word last lines, exit 0.
+- Item 1492: `text-widows.cjs --widths 320 --ids cyclecount,cyclecountboost`: 674 measured, 0 one-word last lines. The accepted header routes do not wrap to a three-line title.
+- Item 1493: `name-check.cjs` and `title-check.cjs`: exit 0 (329 game routes, 0 mismatches).
+- Item 1494: `title-sizes.cjs`: exit 0. The same note as set 1404: 19 routes have no visible game-head title, recorded.
+- Item 1495: `odds-split.cjs --widths 320 --ids cyclecount,cyclecountboost`: no split phrase; both screens have no "N to M" phrase (a count). Exit 0.
+- Item 1497: `return-text.cjs --ids cyclecount,cyclecountboost`: 2 routes, 2 header returns, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1496. Vision: `return-text.cjs --paytable` across every route with a Paytable (each dialog's return against its note). Check: exit 0, or each mismatch named here with its file. (A long run: background with a wait marker if it passes 280 seconds.)
+  1498. Vision: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost` (the dot check on the accepted pair). Check: 0 findings, exit 0.
+  1499. Vision: `audit.cjs --ids cyclecount,cyclecountboost --widths 390` (the full layout check on the accepted pair). Check: AUDIT clean, exit 0.
+- Start: queue item 1498.
+
+## Set 1408 (items 1496, 1498 and 1499 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1496: `return-text.cjs --paytable`, every route (background, 44 seconds): 332 routes, 63 Paytables opened, 60 returns checked, 0 mismatches, exit 0. Gap recorded: 3 Paytables have no note return to compare (vaultrush shows 99%, and its note does not state a return). Queued as item 1500 (a games-lane file, so a cross-lane change).
+- Item 1498: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost`: 4 screens, 0 findings, exit 0.
+- Item 1499: `audit.cjs --ids cyclecount,cyclecountboost --widths 390`: AUDIT clean, exit 0.
+- No game or shared file changed in this set.
+- Queue (open):
+  1500. Vision: vaultrush's note states its return (99%), so `return-text.cjs --paytable` can compare it. A games-lane copy change, logged in cross-lane.md. Check: "no figure to compare" drops by one, and mismatches stay at 0.
+  1501. Vision: `return-text.cjs` (the screen headers, every route) after set 1407. Check: exit 0.
+  1502. Vision: `fold-check.cjs --width 320 --height 568` if the tool takes those options (else add them first): the small-phone folds, recorded against the known limits. Check: each fold named here, or none.
+- Start: queue item 1501 (quick), then 1500.

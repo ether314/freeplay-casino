@@ -193,6 +193,23 @@ srv.listen(0, '127.0.0.1', async () => {
       // queue 953 (shared tooling, art lane): BOOST=1 puts the boost class on the machine's stage, the state a bonus spin gives, so the boost sheen and cover
       // can be read without a spin; the class is the one the CSS keys on (`.stage.machine-gem-rush.boost`). Idle reads are unchanged when BOOST is unset.
       if (process.env.BOOST === '1' && route) { await pg.evaluate(() => { const st = document.querySelector('.stage.machine-gem-rush'); if (st) st.classList.add('boost'); }); await pg.waitForTimeout(600); }
+      // queue 989 (shared tooling, art lane): WIN=1 puts the Gem Rush win pictures on the first three reel cells of each symbol that has one, the same attributes
+      // js/games/slots.js sets on a win (its lines 432 to 470): src = the 288 halo, srcset = the 64 (not crown), 128 (the four halos with one) and 288 copies, then the master at 384.
+      // The map and the ladder are copied from slots.js (WIN_128, NO_64, GEM_WIN_PICTURES). Unset, nothing changes.
+      if (process.env.WIN === '1' && route) { await pg.evaluate(() => {
+        const PICS = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' };
+        const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
+        const NO_64 = new Set(['crown-halo']);
+        const seen = {};
+        for (const el of document.querySelectorAll('.strip img[data-sym]')) {
+          const name = PICS[el.dataset.sym]; if (!name) continue;
+          seen[el.dataset.sym] = (seen[el.dataset.sym] || 0) + 1; if (seen[el.dataset.sym] > 3) continue;
+          const base = `assets/symbols-3d/webp/${name}`;
+          const picture = `${base}-288.webp`;
+          const ladder = [name.endsWith('-halo') && !NO_64.has(name) ? `${base}-64.webp 64w` : null, WIN_128.has(name) ? `${base}-128.webp 128w` : null, `${picture} 288w`, `${base}.webp 384w`].filter(Boolean).join(', ');
+          el.removeAttribute('srcset'); el.src = picture; el.srcset = ladder; el.classList.add('win');
+        }
+      }); await pg.waitForTimeout(600); }
       // queue 572: a picture takes its candidate once it is in the page, so wait for each one (8 s at most) before the read; any left is NOT MEASURED
       await pg.waitForFunction(() => [...document.querySelectorAll('img')].every((i) => !/\/assets\/(machine|symbols-3d\/webp)\//.test(`${i.getAttribute('src') || ''} ${i.getAttribute('srcset') || ''}`) || !!i.currentSrc), null, { timeout: 8000 }).catch(() => {});
       const drawn = await pg.evaluate(DRAWN);

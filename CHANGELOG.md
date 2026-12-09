@@ -1,3 +1,7 @@
+## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways at 568 by 320
+
+The call block above Deal has 6 px less top margin in that size, so Deal ends above the bottom edge. Hi-Lo is the first route that clears; the list of routes below 320 px goes from 295 to 293.
+
 ## UI lane: a game title keeps its last two words together, so a phone never shows one word alone on a line
 
 A three-word title such as Three Card Poker or Triple Heads Boost left its last word by itself on a second line at 320 pixels. The shared heading helper in js/ui.js now joins the last two words of every heading with a non-breaking space. The text-widows check reads zero one-word lines at 320, 390 and 1280 pixels.
@@ -59,6 +63,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A second set, **Starfall**: 54 night-sky creatures on deep-indigo backdrops with stars and a crescent moon on the rarer cards, in its own Binder (STF-001 to STF-054), with its own foil packs and card backs. Switch sets with the arrows on each side of the pack; the choice is remembered. Same 102% return, same odds: only the pictures differ.
 - Epic and legend pictures now glitter: a fine field of specks and four-point sparkles that slides as the card tilts. The last card of every pack has a gold back, so you can see the rarest one coming.
 - A third set, **Frostveil**: 45 snow-and-aurora creatures on icy blue backdrops with drifting snow, snowflakes, aurora ribbons on the rarer cards and a snow drift underfoot, with its own Binder (FRV-001 to FRV-045), foil packs, snowflake card backs and gold last-card back. The set arrows now cycle through all three sets and each one names the set it goes to.
+- A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 
