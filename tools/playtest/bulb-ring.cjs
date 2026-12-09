@@ -64,7 +64,15 @@ function readRing(file) {
 const RINGS = { narrow: readRing('bulb-ring.svg'), mid: readRing('bulb-ring-mid.svg'), wide: readRing('bulb-ring-wide.svg') };
 
 // the bulb centres on the screen: the picture is stretched to the ring's box
+// how the picture is laid in the ring box, read from the page's own background-size: '100% 100%' stretches it to fill the box;
+// 'contain' fits it at its own aspect and centres it (the case the lit test must follow, not assume a stretch)
 function bulbPoints(g, ring) {
+  if (g.size === 'contain') {
+    const s = Math.min(g.ring.w / ring.w, g.ring.h / ring.h);
+    const ox = g.ring.x + (g.ring.w - ring.w * s) / 2;
+    const oy = g.ring.y + (g.ring.h - ring.h * s) / 2;
+    return ring.bulbs.map(([cx, cy]) => ({ x: ox + cx * s, y: oy + cy * s }));
+  }
   const sx = g.ring.w / ring.w;
   const sy = g.ring.h / ring.h;
   return ring.bulbs.map(([cx, cy]) => ({ x: g.ring.x + cx * sx, y: g.ring.y + cy * sy }));
@@ -83,6 +91,7 @@ function geometry() {
     frame: { x: r.left, y: r.top, w: r.width, h: r.height, right: r.right, bottom: r.bottom },
     position: cs.position,
     picture: bf.backgroundImage,
+    size: bf.backgroundSize.trim(),
     ring: { x: r.left + bl + L, y: r.top + bt + T, w: f.clientWidth - L - R, h: f.clientHeight - T - B },
     vw: window.innerWidth,
     vh: window.innerHeight,
@@ -173,7 +182,8 @@ server.listen(0, '127.0.0.1', async () => {
         const g = await page.evaluate(geometry);
         const kind = width >= WIDE_FROM ? 'wide' : width >= MID_FROM ? 'mid' : 'narrow';
         const ring = RINGS[kind];
-        const stretch = Math.abs((g.ring.w / ring.w) / (g.ring.h / ring.h) - 1) * 100;
+        // a 'contain' picture keeps its own aspect, so it is never stretched; a stretched one is out by the box's aspect
+        const stretch = g.size === 'contain' ? 0 : Math.abs((g.ring.w / ring.w) / (g.ring.h / ring.h) - 1) * 100;
         const pts = bulbPoints(g, ring);
 
         // signed distance from each bulb centre to the gold frame's outer edge: positive outside the frame, negative inside
