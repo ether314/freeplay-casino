@@ -1,3 +1,15 @@
+## UI lane: Baccarat's felt is tighter on a phone held sideways
+
+On a phone held sideways, the felt spaced its cards and message 16 px apart. The spacing is now 6 px, so Deal moves up from 462 to 452 px at 667 by 375. The cards keep their size, and the portrait layout is unchanged.
+
+## UI lane: Baccarat's chips sit in one row on a phone held sideways
+
+On a phone held sideways, Baccarat's four chips stacked in a block, 102 px tall. They now sit in one row, so Deal moves up from 483 to 462 px at 667 by 375. The chips keep their tap size, and the portrait layout is unchanged.
+
+## UI lane: Chuck-a-Luck's odds fit one row on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's three odds pills took two rows, the third spanning the full width. They now sit in one row, so Roll moves up from 516 to 479 px at 667 by 375. Each pill keeps its full text on one line, and the portrait layout is unchanged.
+
 ## UI lane: Chuck-a-Luck's chips sit in one row on a phone held sideways
 
 On a phone held sideways, Chuck-a-Luck's four chips stacked in a block, 102 px tall. They now sit in one row, so Roll moves up from 537 to 516 px at 667 by 375. The chips keep their tap size, and the portrait layout is unchanged.

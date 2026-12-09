@@ -47571,3 +47571,30 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1422. Vision: the result line's text colour is the same on all six chip games where it appears (one style for the result line). Check: the computed `color` of `.dice-message` is one value across keno, mines, sicbo and pickthree at 390 × 844 (to be measured).
 - Start: queue item 1420.
 
+## Set 1242 (1420 to 1422 measured: 1421 and 1422 pass; 1420 passes on the colour, with one difference recorded; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measurement note: a first probe picked the wrong element (a wrapper, transparent). The check now takes the first visible sticky element of at least 200 × 40 px inside `.game`, which is the dock on each route.
+- Item 1420 (dock background the same on the six chip games at 390 × 844): crash, mines, sicbo, pickthree and roulette use `rgba(20, 10, 40, 0.97)`. Keno's pinned `.bet-line` computes to `rgb(20, 10, 40)` (opaque), so the board does not show through it. Same hue; alpha differs. Passes on the colour. The alpha difference is recorded as queue item 1423 (a decision to make: match 0.97 or keep keno opaque).
+- Item 1421 (dock has its top shadow on the six chip games at 390 × 844): all six have a box-shadow. Passes.
+- Item 1422 (result-line colour the same where it appears): keno, mines, sicbo and pickthree all compute to `rgb(255, 250, 242)`. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1423. Vision: keno's pinned bet line uses the same 0.97 background as the other five docks at 390 × 844, so the board does not show through only on keno (a decision: match the 0.97 alpha, since the others let the board show faintly; keep the hue). Check: computed `background-color` of keno's `.bet-line` at 390 × 844 is `rgba(20, 10, 40, 0.97)` (to be fixed in `css/app.css` and then measured).
+  1424. Vision: the six chip games' docks share the same padding at 390 × 844 (10 px sides, 12 px bottom). Check: computed `padding` of each dock (the sticky element) is `10px 10px 12px` on each route (to be measured).
+  1425. Vision: keno's dock `margin-top` (14 px in the keno rule) is recorded against the others' 8 px, so the next session knows the gap above the dock differs on purpose. Check: note the keno margin and the others' margin, and confirm each route's computed `margin-top` (to be measured).
+- Start: queue item 1423.
+
+## Set 1243 (1423 decided and kept; 1424 passes; 1425 measured; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1423 (keno's bet line background 0.97 like the other docks): DECIDED, no change. The rule `body .game.keno .bj-panel > .bet-line { background-color: rgb(20, 10, 40); }` (UI-V413-1, app.css) makes the keno bet line opaque on purpose: at 0.97 the board's numbers showed through faintly beside BET. Rejected: matching 0.97, which brings that back. The hue is the same as the others.
+- Item 1424 (dock padding the same on the six chip games at 390 × 844): `10px 10px 12px` on all six. Passes.
+- Item 1425 (dock top margin): crash 8 px, keno 14 px, mines 6 px, sicbo 8 px, pickthree 8 px, roulette 8 px. Measured and recorded. Keno's 14 px is its own rule (app.css, the keno dock rule). Mines' 6 px has no comment in the rules I read; queued as 1426 to decide.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1426. Vision: decide mines' dock top margin (6 px against the 8 px of the other four). Decision: find the rule that sets 6 px; if it has no reason in its comment, set it to 8 px and check that the dock still clears the result line at 320 × 568 and 390 × 844 (the scroll-0 and bottom-scroll checks from set 1229). Check: computed `margin-top` on mines' dock is 8 px, and the result-line clearance holds at both sizes (to be measured).
+  1427. Vision: the six chip games' dock shadows are the same at 390 × 844 (a computed `box-shadow` equal on each dock). Check: the shadow strings match across the six (to be measured).
+  1428. Vision: the keno dock's 14 px top margin still leaves its result line clear at 390 × 844 (the margin is larger than the others; the check guards the bottom scroll). Check: `.dice-message` bottom at most the bet line top at the bottom scroll on keno at 390 × 844 (to be measured).
+- Start: queue item 1426.
+

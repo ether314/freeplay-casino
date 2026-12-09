@@ -4170,3 +4170,22 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1081-1`: chips in one row (gap 4 px). Official: Roll bottom 537 to 516 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
 - Partial: 141 px below the fold. The pays line (67 px) is the next lever, and set 1070 says its text needs ~30 px per row, so the honest gain is about one row (30 px), which would need a text change. Recorded as the next item to decide, measured first.
 - Next, set 1082: the Chuck-a-Luck pays line, or a different family. Measure the pays text first.
+
+## Set 1082 result (2026-12-09): Chuck-a-Luck's odds pills in one row, partial
+- Measured first: the three pills were two rows (the first two side by side, the third spanning the row by the set 1076-era grid rule at 883-884). Each pill's text is one line at its natural width (110, 126, 154 px), so all three fit one row.
+- Rule `UI-O1082-1` (in the UI-O1081-1 block): on a route with three pills, `display: flex` with no wrap, centred, gap 8 px; the spanning pill's grid placement cleared. The selectors are prefixed `body .game.chuck` and carry the `:has` form to beat the portrait rules.
+- Official: Roll bottom 516 to 479 px at 667 by 375; sideways 0; Close reachable. Clipping checked by scrollWidth against clientWidth per pill (no overflow). Portrait audit `--widths 320,390 --ids chuckaluck,chuckaluckboost`: clean.
+- Partial: 104 px below the fold. The remaining stack is the header (126 px to the screen top), the dice screen (150 px) and the stake panel; no single block left to change without a markup change (the dice screen is a display, the header is the back-link zoom rejected in set 1047).
+- Next, set 1083: baccarat (483 px) or the Two Dice header: the lane's rule is one family at a time, so next is the baccarat block dump, measured first.
+
+## Set 1083 result (2026-12-09): Baccarat's chips in one row, partial
+- Block dump first: the felt 190 px (cards 118, message 24, road row 26, zones 56); the chips a 2x2 block 102 px beside the bet line (the same shape as Chuck-a-Luck, set 1081).
+- Rule `UI-O1083-1` (baccarat and baccaratboost; chip gap 4 px, one row). Official: Deal bottom 483 to 462 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
+- Partial: 87 px below the fold. The felt (190 px) is the next lever: its padding and the card row (118 px).
+- Next, set 1084: the baccarat felt padding and the card row, measured first with a child dump.
+
+## Set 1084 result (2026-12-09): Baccarat's felt gap, partial
+- Child dump first: the felt (190 px) holds the card row (118 px, two hands of 84 px cards) and the message (24 px), with a 16 px row gap and 6 px padding.
+- Rule `UI-O1084-1` (baccarat and baccaratboost, in the UI-O1083-1 line): felt gap 6 px. Official: Deal bottom 462 to 452 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep their 84 px height.
+- Partial: 77 px below the fold. Left: the card row (118 px) is the hand height (the heads of each hand) and the zones (56 px) are a fixed height (set 1056: two-line text). No single block left to shrink without a text or markup change.
+- Next, set 1085: a different route family, measured first. The shortest remaining family below the fold is Two Dice (76 px) and Suit Hunt (159), which both need the header; so set 1085 is the Vision item 5 check instead: the screen-by-screen check of phone sideways text sizes (small-text.cjs), a measurement only.
