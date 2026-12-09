@@ -17,6 +17,10 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: Baccarat's table and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Baccarat and its boost put the chip row beside the bet line, use shorter zone buttons and a tighter felt, so Deal sits about 75 px higher. In portrait nothing changes.
+
 ## UI lane: Chuck-a-Luck's stake panel and dice sit higher on a phone held sideways
 
 On a phone held sideways, Chuck-a-Luck and its boost put the chip row beside the bet line, use smaller dice and number squares, so the Roll button sits about 37 px higher. In portrait nothing changes.
