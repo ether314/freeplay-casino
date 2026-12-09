@@ -39,6 +39,14 @@ Shipped (section 8, 2026-12-09): the fifth set, **Cindervale** (queue item 4; 45
 Lesson (pack label art): a dark cone on a red field vanishes (only its bright lava runs show, and they read as a stool's legs): give a dark shape a lit rim one shade lighter underneath, and let the fire, not the cone, carry the picture.
 Rule from the owner (2026-12-09, a direct message): "just keep recursively improving the pack images over and over". The queue below leads with that: rounds of render, critique, one change, re-render, keep or revert; one line per round in the log.
 
+Pack rounds (2026-12-09, the owner's rule: "keep recursively improving the pack images over and over"). Method: `$SP/rounds/preview.sh` paints one label and renders a 512 px, 24-sample pack in about 30 seconds; look at the old and new side by side, keep or revert, one line per round. A batch of kept rounds is then re-rendered for every set at full quality (1024 px, 96 samples, about 3.3 minutes a pack) and shipped.
+- Round 1 KEPT: the foil washes a label toward the grey it mirrors, so `pack-art.scm` raises saturation 38 and contrast 0.14 on the flat label before the grain (richer ribbons, warmer mascot, a visible flame).
+- Round 2 KEPT: `packs.py` brings its own softbox ramp per set (`PACK_SET`): the one ramp was green and cyan for every Sprout pack, so a red label went olive. Cindervale, Starfall and Frostveil now have their own; Glowfen and Tidepool keep the default.
+- Round 3 KEPT, reshaped: a full-label rainbow (17%, then 6%) drowned the set's colors and turned them muddy green, so the spectrum (`Full saturation spectrum CCW`, sawtooth) is screened at 22% over the two crimp seals only: an iridescent edge.
+- Round 4 KEPT: a dark gold-edged chamfered plate behind "5 CARDS", which sank into the crimp ridges.
+- Round 5 REJECTED twice: a soft dark shadow behind the mascot changed the picture by under 1%; a dark rim grown round the silhouette outlined the floating props as dark specks.
+- Round 6 REJECTED: a long strip light (0.32 by 4.6 m, 700 to 1500 W, near the camera axis or to the side) gave no streak on the flat pouch, only sparkle noise.
+
 Queue (each item names its check): (1) the Glowfen full-frame halo and lattice (see the section 2 lesson): recompose Glowfen with the masked halo, compare against the shipped art at 390 px, ship only if the backdrops stay readable; (2) a different mascot on each set's pack per visit (check: `tools/assets/check-assets.cjs`); (3) DONE (section 7, the holo seal); (4) DONE (section 8, Cindervale); (0) the pack images, recursively (see the pack rounds log below); (5) DONE (section 6, the set rack).
 
 

@@ -16,6 +16,7 @@ ART, OUT = argv[0], argv[1]
 TIERS = argv[2].split(",") if len(argv) > 2 else ["sprout", "ember", "prism"]
 SAMPLES = int(os.environ.get("PACK_SAMPLES", "96"))
 RES_W = int(os.environ.get("PACK_RES", "1024"))
+SET = os.environ.get("PACK_SET", "")  # the set whose label is wrapped: its softbox ramp follows the label colors (pack rounds, round 2)
 W, H = 1.0, 1.5625
 SEAL = 0.12  # the crimped seals take this fraction of the height at each end
 
@@ -148,6 +149,23 @@ def render(tier):
         "ember": [(0.0, (0.25, 0.08, 0.05)), (0.25, (1.0, 0.8, 0.5)), (0.45, (0.3, 0.1, 0.08)), (0.65, (1.0, 0.55, 0.35)), (0.85, (0.2, 0.06, 0.05)), (1.0, (1.0, 0.85, 0.5))],
         "prism": [(0.0, (1.0, 0.5, 0.7)), (0.2, (0.6, 0.5, 1.0)), (0.4, (0.4, 0.95, 1.0)), (0.6, (0.7, 1.0, 0.5)), (0.8, (1.0, 0.85, 0.4)), (1.0, (1.0, 0.5, 0.8))],
     }[tier]
+    # a set's own reflected light: a red label under a green softbox washes toward olive, so the sets with a strong palette bring their own ramps
+    own = {
+        "starfall": {
+            "sprout": [(0.0, (0.05, 0.1, 0.3)), (0.25, (0.6, 0.8, 1.0)), (0.45, (0.1, 0.15, 0.35)), (0.65, (0.55, 0.95, 1.0)), (0.85, (0.06, 0.1, 0.28)), (1.0, (0.8, 0.9, 1.0))],
+            "ember": [(0.0, (0.2, 0.05, 0.2)), (0.25, (1.0, 0.6, 0.85)), (0.45, (0.25, 0.08, 0.25)), (0.65, (0.95, 0.5, 1.0)), (0.85, (0.15, 0.05, 0.2)), (1.0, (1.0, 0.75, 0.9))],
+        },
+        "frostveil": {
+            "sprout": [(0.0, (0.1, 0.2, 0.35)), (0.25, (0.85, 0.95, 1.0)), (0.45, (0.15, 0.3, 0.45)), (0.65, (0.7, 0.9, 1.0)), (0.85, (0.1, 0.2, 0.3)), (1.0, (0.9, 1.0, 1.0))],
+            "ember": [(0.0, (0.22, 0.08, 0.2)), (0.25, (1.0, 0.75, 0.9)), (0.45, (0.28, 0.1, 0.24)), (0.65, (0.95, 0.6, 0.85)), (0.85, (0.18, 0.07, 0.18)), (1.0, (1.0, 0.85, 0.95))],
+        },
+        "cindervale": {
+            "sprout": [(0.0, (0.25, 0.05, 0.04)), (0.25, (1.0, 0.68, 0.38)), (0.45, (0.3, 0.07, 0.06)), (0.65, (1.0, 0.42, 0.28)), (0.85, (0.2, 0.05, 0.05)), (1.0, (1.0, 0.78, 0.45))],
+            "ember": [(0.0, (0.3, 0.14, 0.04)), (0.25, (1.0, 0.9, 0.5)), (0.45, (0.35, 0.17, 0.05)), (0.65, (1.0, 0.68, 0.28)), (0.85, (0.25, 0.1, 0.04)), (1.0, (1.0, 0.9, 0.55))],
+        },
+    }.get(SET, {}).get(tier)
+    if own:
+        stops = own
     els = er.color_ramp.elements
     els[0].position, els[0].color = stops[0][0], lin(stops[0][1])
     els[1].position, els[1].color = stops[-1][0], lin(stops[-1][1])
@@ -156,10 +174,13 @@ def render(tier):
     ee.inputs["Strength"].default_value = 0.8
     sheet.data.materials.append(em)
 
-    def area(name, loc, e, size, col=(1, 1, 1)):
+    def area(name, loc, e, size, col=(1, 1, 1), size_y=None):
         d = bpy.data.lights.new(name, "AREA")
         d.energy = e
         d.size = size
+        if size_y:  # a long thin strip: its mirror image is a bright streak down the foil (pack rounds, round 6)
+            d.shape = "RECTANGLE"
+            d.size_y = size_y
         d.color = col
         ob = bpy.data.objects.new(name, d)
         bpy.context.collection.objects.link(ob)
@@ -168,6 +189,8 @@ def render(tier):
 
     area("key", (-2.0, -3.5, 2.6), 380, 3.0, (1.0, 0.96, 0.9))
     area("rim", (2.4, -1.0, -1.5), 120, 2.5, (0.9, 0.95, 1.0))
+    # pack rounds, round 6 (rejected): a long strip light (rectangular area light, 0.32 by 4.6, at 700 to 1500 W, near the camera axis or off to the side) gave no
+    # visible streak on this flat pouch, only sparkle noise at low samples; the foil's look comes from the softbox sheet and the key light.
     cam = bpy.data.cameras.new("cam")
     cam.type = "ORTHO"
     cam.ortho_scale = H * 1.02
