@@ -1,3 +1,7 @@
+## Games lane: Cycle Count and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 120 arrangements). Wild pays nothing for one or two cycles and moves the money to three, four and five cycles (0.5×, 6×, 37.7×; 44.9× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
 ## UI lane: Six Count's Roll button is on screen on a phone held sideways at 568 by 320
 
 The paytable's two lines sit flush in that size, so Roll ends just above the bottom edge. The routes below 320 px go from 231 to 229.
