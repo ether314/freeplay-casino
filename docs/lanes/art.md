@@ -13323,7 +13323,11 @@ Queue 760 (2026-12-09):
 
 1 RESULT (2026-12-09, PARTLY DONE; mechanism found): the paytable icons are the reel symbol files, requested with a `?pt` query so the browser keeps them apart from the reel's own copies (`js/games/slots.js` around lines 202 to 216), sized by `PAYTABLE_SIZES` (from `PAYTABLE_BANDS`, line 72, for the paytable's 48 CSS px icons, with the (min-width: 481px) clause). They exist in the page only while the Paytable dialog is open, so the idle harness (`machine-draws.cjs`, which reads the page as loaded) never sees them. Next step: a small probe that opens the Paytable (its own button), then reads each `img[src*="?pt"]` box and its file, the same way `reel-sizes-probe.cjs` reads reel sizes. Not written yet.
 
-Start: queue 760 item 1 (the probe, then its readings).
+1 RESULT (2026-12-09, DONE): probe committed as `tools/playtest/paytable-icons-probe.cjs`. Paytable icons (48 CSS px): at 1280 by 800 at 2x each draws its exact 96 copy (96 device px). At 390 by 844 at 2x the box is 36 CSS px (72 device px) and the browser draws the 96 copy resampled to 72. Screen reading (a Python composite-then-Lanczos PSNR, a quick screen, not the premultiplied method of `machine-draws.cjs`): crown 46.1, diamond 46.0, bars 50.0, emerald 47.4, amethyst 46.9, topaz 47.7, ruby 47.8 dB at 72 px; all above 42. The seven gem has no PNG master, so it is not scored (a tool gap, recorded). Exact 96 readings are 99 (identical).
+
+Queue 760 item 2, standing: no srcset or css change this cycle; audit not run.
+
+Start: queue 761 (write it next session or the next run: the seven gem's master, then the paytable at 1.5x).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
