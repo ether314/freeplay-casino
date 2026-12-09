@@ -1,3 +1,7 @@
+## UI lane: Coin Flip and Over or Under keep their 44 px buttons on a phone held sideways
+
+On a phone held sideways (667 by 375), the mode buttons on Coin Flip and Over or Under were shrunk to 34 px in an earlier change. They are 44 px tall again, so they are easy to tap. Coin Flip's coin is 72 px and Over or Under's dice are 50 px to make the height up, and both Flip and Roll stay on screen. The portrait layout is unchanged.
+
 ## UI lane: Ladder's Start button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), Ladder's rungs are closer together and the chips sit beside the bet line, so Start moves up from 566 to 348 px and is on screen. Climb and Cash out sit just below the bottom edge, 35 px lower, and are the next item. The portrait layout is unchanged.

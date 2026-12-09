@@ -4810,3 +4810,16 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Item 5 (two-column ladder, scratch page only): Climb at 302 to 350 px (on screen) against 362 to 410 px single column; Start 240 against 300. Recorded in REVIEW.md for the owner's decision; no file changed.
 - Next: the set 1169 queue (write it before the next run; the Vision list is empty of unstarted items).
 
+## Set 1169 result (2026-12-09): tap sizes restored on Coin Flip and Over or Under (UI-O1149-1, UI-O1150-1, UI-O1150-2)
+- Found by a tap-size measurement on the changed routes: Coin Flip's Heads and Tails and Over or Under's Over and Under were 34 px tall, cut there by UI-O1137-1 and UI-O1143-1 (a regression of this lane's own, below the 44 px rule). Fixed: mode buttons 44 px; Coin Flip coin 72 px; Over or Under dice 50 px and gaps 2 px (the boost Roll was 3 px below the fold until the gaps came in).
+- Measured after: no on-screen button under 44 px on coinflip, headsred, overunder, sixsymbols, ladder, memory; Flip and Roll on screen at 667 by 375 (both base and boost); sideways 0; portrait audit clean.
+- Lesson: a tap-size check belongs with every landscape trim. The check is in the set 1169 queue below.
+
+## Set 1170 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Tap-size check on every landscape route I changed in sets 1155 to 1169 (coinstreak, ladder, headsred, sixsymbols, memory and the eight other arcade routes, suithunt): no on-screen button under 44 px at 667 by 375. Start: measured clean on six routes; the other arcade routes and suithunt are not yet measured.
+  2. Full 667 by 375 run again after set 1169 (record against 18): the count must not rise. Start: 18.
+  3. Suit Hunt's card top touches the suit row (set 1168 item 3): add a 2 px gap only if Draw stays on screen. Check: gap at least 2 px, Draw on screen, sideways 0.
+  4. Baccarat (Deal at 438 px): a new look, not a rule: measure the card row alone and record whether a smaller card would bring Deal on screen. Check: the figure recorded; no change without a measured fit.
+  5. Owner items: the Ladder Climb row and Lottery board are in REVIEW.md; nothing to do until the owner answers.
+- Started: item 1 (the tap-size check on the arcade routes and suithunt).
+
