@@ -5081,3 +5081,21 @@ At 667 by 375 the second row (3 to 6) still ends at 399 px, 24 px over. Recorded
 4. Vision (to write): the Dice Race and Over or Under bet rows at 320 by 568 (phone held sideways, shortest width) for tap-size only. Check: tapsz clean at 568 by 320.
 5. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke sicbo,sicboboost,dice,slots`.
 - Started: item 1 (Sic Bo at 667 by 375).
+
+## Set 1185 item 1 result (2026-12-09): Sic Bo at 667 by 375
+
+Rule UI-O1163-1 (667 by 375 only, max-width 700 with landscape): dice 52 px, tiles at the 44 px minimum, gaps 4 px. Clipall clean at 667 by 375 and 844 by 390 for sicbo and sicboboost; tap-size check clean; portrait audit clean at 320 and 390.
+- Next: item 2 (Penalty pitch bottom at 667 by 375).
+
+## Set 1185 items 2 and 3 results (2026-12-09)
+
+- Item 2 (Penalty pitch at 667 by 375): the pitch (decoration, `.pen-pitch`) ends at 406 px, 31 px under the fold; at 844 by 390 it ends at 392 px. Every shot zone ends at or above 332 px, so all tap targets are on screen. Decision: accepted; the pitch is art, and cutting it would change the field's look. Not changed.
+- Item 3 (Hi-Lo Deal): measured by its label. Deal ends at 321 px at 667 by 375 and at 308 px at 844 by 390, both on screen. Not changed.
+- Set 1185 closed. Next: set 1186 (to be written from the lane's Vision list).
+
+## Set 1186 queue (2026-12-09)
+
+1. Tap sizes at 568 by 320 (the shortest phone held sideways) for dicerace, overunder, hilo, sicbo and penalty: a probe that lists every visible button under 44 px tall. Check: the list is empty, or each entry is recorded here with its reason. Carries set 1185 item 4.
+2. Penalty and Sic Bo at 568 by 320: clipall at that size, recorded as a number (no change unless a main action is under the fold).
+3. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke sicbo,dice,penalty,slots`.
+- Started: item 1 (tap sizes at 568 by 320).

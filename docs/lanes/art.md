@@ -13560,7 +13560,13 @@ Queue 806 (2026-12-09), results:
 2. Unchanged: 600x900@2 at 42.0 (362 copy), 601x900@2 at 48.0 (452 copy), 600x900@1.5 at 48.2 (the 362 copy, since the rule covers 1.5 to 2.49 density).
 3. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
 4. Usage figures: not visible to this session (the notes' rule: stop only at 98% once visible).
-Queue 807 next: the logo at 598 by 900 at 2x (the width just below the new rule, three runs), then the logo at 600 by 900 at 3x (the 3x copy set, three runs). Same rule as before.
+Queue 807 (2026-12-09), results:
+1. FOUND: the logo at 598x900@2 read the 368 copy UNDER at 40.5 dB (three runs, box 362 by 90). The exact 362 rule covered 599 to 600 only, and the phone band's 368 copy is under 41 across the band.
+2. FIXED (replaces the exact 362 rule and its copy, which are removed): the phone band's 1.5 to 2.49 density copy is now `logo-gem-rush-512.webp` (`css/scene.css`, the `max-width: 600px` rule, the 368 copy's place). It reads 52.4 dB at 598 by 900 at 2x, 52.3 at 599, 52.4 at 600 (2x), 52.9 at 390 by 844 at 2x, 52.9 at 360 by 800 at 2x, 52.6 at 430 by 932 at 3x, 52.9 at 600 by 900 at 1.5x. The 601 width (452 copy) reads 48.0, unchanged. `logo-gem-rush-362.webp` is deleted (it was only the exact 600 rule).
+3. Cost, recorded: the 512 copy is 61.6 KB against 26.4 KB for the 368 copy, paid only by phone-band users at 1.5 to 2.49 density. A smaller copy at 384 to 400 px would cost less; not tried, since it is the same family and the 512 already clears 52 dB everywhere.
+4. Also at 600x900@3 (512 copy, 48.5 dB, unchanged) and 540x960@2 (52.7, was 44.6 on the 368 copy).
+5. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
+Queue 808 next: the logo's 1x copy in the phone band (`logo-gem-rush-*` at 1x, 390 by 844 at 1x and 360 by 800 at 1x, three runs each), then the boost logo at 390 by 844 at 2x, read only, by its own rule (boost is served by its own 404 copy).
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.

@@ -1,3 +1,7 @@
+## UI lane: Sic Bo's second row of bet tiles is on screen at 667 by 375
+
+On the shorter phone held sideways (667 by 375), Sic Bo's dice and bet tiles are a little smaller, so the second row of bet tiles ends on screen. The tiles stay at the 44 px tap minimum. The portrait layout and the 844 by 390 layout are unchanged.
+
 ## UI lane: Sic Bo's bet tiles are on screen on a phone held sideways
 
 On a phone held sideways, Sic Bo's dice, felt and bet tiles are smaller, so the first two rows of bet tiles end on screen at 844 by 390 (the first row ended at 423 px before). The portrait layout is unchanged.
