@@ -5704,3 +5704,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 175 to 171. Newly below: none. Audit at 320 and 390 clean (4 screens); screenshot of walk at 568 by 320 checked (Walk on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 353 to 358 px band (compasspickboost, dominochainboost, orbitmatchboost, craps and boost, pickcolor, pickrank, picksuit and boosts, acefirst and boost, flushthree, fourdice, oddthree, rising and boosts), measured with stack.cjs per family from the fresh list.
+
+## Set 1243 (2026-12-09): the 358 px group at 568 by 320 (10 routes)
+- Rule UI-O1243-1 (landscape, max-height 330px): Ace First and boost: table margin 4 px (was 18), slots at zoom 0.85. Flush Three, Odd Three, Rising and boosts: card row at zoom 0.8, message margin 4 px (was 16). All ten: paytable row gap 0 and margin 0, screen margin-bottom 0, and the big bet button padding 10 px (was 14).
+- Rule UI-O1243-2 (Four Dice and boost): the bet line's row gap 2 px (it wrapped with the 12 px gap) and the screen padding-top 6 px (was 16). Roll was at 343 px, then 337 px; now clear.
+- The Four Dice dice stay small (the same accepted scale as the dice family); Roll is on screen.
+- Count 171 to 161. Newly below: none. Audit at 320 and 390 clean (10 screens); screenshot of Four Dice at 568 by 320 checked.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 356 px band (pickcolor, pickrank, picksuit and boosts), then the 353 px band (compasspickboost, dominochainboost, orbitmatchboost: two-row bet lines, see the earlier structural note), and craps and boost (355 px).

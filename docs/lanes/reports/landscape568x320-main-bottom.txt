@@ -26,16 +26,6 @@ bottom_px	route
 356	pickrankboost
 356	picksuit
 356	picksuitboost
-358	acefirst
-358	acefirstboost
-358	flushthree
-358	flushthreeboost
-358	fourdice
-358	fourdiceboost
-358	oddthree
-358	oddthreeboost
-358	rising
-358	risingboost
 360	switchgrid
 360	switchgridboost
 361	fivecard

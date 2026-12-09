@@ -1896,3 +1896,19 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
   body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
 }
+
+/* UI-O1243-1: the 358 px group at 568 by 320 (Ace First, Flush Three, Four Dice, Odd Three, Rising and their boosts): the Play, Deal or Roll button ends 35 to 38px below the edge. Close the paytable gaps, trim the card table and message margins, and draw the card rows and the Ace First slots a little smaller; the bet buttons get 10px padding instead of 14. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.acefirst, .acefirstboost) .af-table { margin: 4px 0 !important; }
+  body .game:is(.acefirst, .acefirstboost) .af-slot { zoom: 0.85; }
+  body .game:is(.acefirst, .acefirstboost, .flushthree, .flushthreeboost, .fourdice, .fourdiceboost, .oddthree, .oddthreeboost, .rising, .risingboost) .ck-pays { row-gap: 0 !important; margin-top: 0 !important; }
+  body .game:is(.acefirst, .acefirstboost, .flushthree, .flushthreeboost, .fourdice, .fourdiceboost, .oddthree, .oddthreeboost, .rising, .risingboost) .ck-screen { margin-bottom: 0 !important; }
+  body .game:is(.flushthree, .flushthreeboost, .oddthree, .oddthreeboost, .rising, .risingboost) .hl-row { zoom: 0.8; }
+  body .game:is(.flushthree, .flushthreeboost, .oddthree, .oddthreeboost, .rising, .risingboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.acefirst, .acefirstboost, .flushthree, .flushthreeboost, .fourdice, .fourdiceboost, .oddthree, .oddthreeboost, .rising, .risingboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+/* UI-O1243-2: Four Dice at 568 by 320: its bet line wraps onto two rows with a 12px gap, and the screen has 16px of top padding, so Roll ends 17px below the edge. Close the wrapped row gap and the top padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.fourdice, .fourdiceboost) .bet-line { row-gap: 2px; }
+  body .game:is(.fourdice, .fourdiceboost) .ck-screen { padding-top: 6px; }
+}

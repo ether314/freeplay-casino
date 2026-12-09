@@ -9,6 +9,10 @@
 .tg-tag { padding: 1px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.14); color: var(--text); font-weight: 800; font-size: 13px; }
 .tg-tag.ok { background: #5fcf92; color: #0c2a1a; }
 .tg-board.done[data-inv='0'] .tg-tile, .tg-board.done[data-inv='10'] .tg-tile { background: linear-gradient(180deg, #ffe9a8, #f2c75c); box-shadow: 0 0 14px rgba(255, 220, 120, 0.8); }
+.tg-risk { display: flex; gap: 8px; justify-content: center; }
+.tg-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.tg-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.tg-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .tangle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .tangle .game-head { grid-column: 1 / -1; }
@@ -16,5 +20,6 @@
   .tangle .tg-tile { max-height: 64px; font-size: 28px; }
   .tangle .dice-message, .tangle .bj-panel, .tangle .hint { grid-column: 2; width: 100%; margin: 0; }
   .tangle .hint { display: none; }
+  .tangle .tg-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .tangle .bj-panel { gap: 6px; }
 }
