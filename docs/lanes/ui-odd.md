@@ -4881,3 +4881,17 @@ This is the standard the lane has applied since set 1043. It is written here so 
 ## Set 1174 result (2026-12-09): item 1 (the arcade Lobby link touches the stat row)
 - Measured: the Lobby link's bottom and the stat row's top at the same pixel (gap 0) at 667 by 375 and 844 by 390. Start had 30 and 62 px to spare. Rule: 4 px top margin on the stat row, landscape only (it was zeroed in set 1163). Gap 4 px at both sizes; Start on screen on all nine arcade routes at 667 by 375; sideways 0; portrait audit clean.
 
+## Set 1174 result (2026-12-09)
+- Item 2 (Coin Streak at 667 by 375, 2x): no coin glyph on this screen (its rungs are text rows), so the set 1173 defect cannot occur here. Passed. Copy finding for the games lane: Coin Streak labels its steps "Rung 1" to "Rung 5" (the ladder's wording); not changed here (the copy is the games lane's file).
+- Item 3 (Six Symbols at 667 by 375, 2x): the symbols sit whole in the 50 px dice. Passed.
+- Item 4 (Heads or Reds at 844 by 390, 2x): the coin, card, odds and Play read clearly. Passed.
+- Item 5 (568 by 320 sideways guard, coinflip, overunder, memory): sideways 0. Heights (Flip 479, Roll 470, Start 348) are the recorded short-screen limits; Coin Flip is 10 px lower than set 1167 (the 44 px buttons and the 8 px message gap), recorded. Passed.
+
+## Set 1175 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. The copy finding for the games lane (Coin Streak's "Rung" labels): add one Person-only line to REVIEW.md so the owner sees it (it is copy, not a lane change). Check: the line is in REVIEW.md.
+  2. Full 667 by 375 count after set 1174 (record against 17): must not rise. Check: 17 or fewer.
+  3. Arcade values at 390 (the stat boxes): `node tools/ui/arcade-hud.cjs --widths 320,390` must exit 0 after the stat-row margin (landscape only, so portrait should be unchanged). Check: exit 0.
+  4. Desktop guard for the arcade stat margin: at 1280 by 720, the `body .mg .mg-hud` margin-top must stay 0 (the rule is landscape only). Start: unmeasured.
+  5. Ladder rung labels at 568 by 320 (2x): legibility of the 13 px rung text on the short screen. Check: screenshot reviewed; labels whole.
+- Started: item 1 (the REVIEW.md copy line).
+
