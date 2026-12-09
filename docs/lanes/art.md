@@ -13684,7 +13684,11 @@ Queue 853 (2026-12-09), results at 390x844@1, three runs: portrait stage cover (
 Queue 854 (2026-12-09), results at 360x800@1, three runs: portrait cover at 457 by 703 px 42.4 dB (above 42, kept). Together with queue 853 (42.1 at 390 by 844 at 1x), the 1x phone portrait reads above 42 on both widths; the parked family is the 1.25 density (queues 819 to 832).
 Queue 855 (2026-12-09), results at 360x800: light bar lightbar-384 at 257 by 9 px 45.9 dB at 1x (three runs); lightbar.webp at 321 by 11 px 53.2 dB at 1.25x (one run). Both above 42.
 Queue 856 (2026-12-09), results at 390x844@3, three runs: light bar lightbar.webp at 853 by 27 px 51.0 dB (kept). The lowest copy in that view is above 42 too. The light bar's density set is now read at 1x, 1.25x, 2x and 3x on phones, and at 1x, 1.25x, 1.5x-equivalent desktops, 2x and 1.5x.
-Queue 857 next: the lobby symbols at 390 by 844 at 3x (`WINDOWS=390x844 DS=3 MIN=42`) were read in queue 813 at 60.13 dB; this view is covered. Next, from the Vision list: the reel at 412 by 915 at 2.625x (a common Android density), three runs, read only. Same rule as before.
+Queue 857 (2026-12-09), results at 412x915@2.625, three runs: stage-gem-portrait cover at 1300 by 2001 px 41.4 dB (NEAR, known portrait family, kept); reel-velvet-768 42.8. Nothing under 41.
+Queue 858 (2026-12-09), results at 412x915@2.625: the paytable box is 36 css px, 94.5 device px; the drawn copies are 144 (lowest crown 48.59 dB at 94 px, scored at the rounded 94). All above 42.
+Queue 859 (2026-12-09), results at 412x915 DS=2.625: lobby symbols 6 pairs, lowest 48.61 dB. Above 42.
+Queue 860 (2026-12-09), results at 412x915@2.625: lobby dice lowest 42.22 dB, all six at or above 42 (a thinner margin than the other views, 0.2 dB; kept).
+Queue 861 next: the lobby dice at 412 by 915 at 2.625x is the lowest reading of the Android sweep. Read it three more times, read only, to see whether it holds above 42. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
