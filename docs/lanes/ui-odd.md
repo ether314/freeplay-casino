@@ -4802,3 +4802,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Ladder Climb row: draft (not ship) a two-column rung option in a scratch file, measured at 667 by 375, so the owner can compare it with the single column before the Person-only decision. Check: the measured Climb bottom recorded in notes; no change to js/games/ladder.js or css/app.css.
 - Started: item 1 (Heads or Reds at 568 by 320, screenshot).
 
+## Set 1168 result (2026-12-09): queue items 1 to 5
+- Item 1 (Heads or Reds at 568 by 320, 2x): the felt, coin, card, message and odds read clearly; the controls are below the fold, as recorded. Passed.
+- Item 2 (portrait audit, Over or Under and Six Symbols at 390): clean. Passed.
+- Item 3 (Suit Hunt at 667 by 375, 2x): the card is whole and the labels are clear; the card's top edge touches the bottom of the suit row (a small crowding trade-off, recorded, not changed). Passed with that note.
+- Item 4 (Memory's start card at 667 by 375, 2x): the heading and copy are readable and not crowded. Passed.
+- Item 5 (two-column ladder, scratch page only): Climb at 302 to 350 px (on screen) against 362 to 410 px single column; Start 240 against 300. Recorded in REVIEW.md for the owner's decision; no file changed.
+- Next: the set 1169 queue (write it before the next run; the Vision list is empty of unstarted items).
+
