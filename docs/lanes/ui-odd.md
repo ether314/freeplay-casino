@@ -5086,3 +5086,9 @@ At 667 by 375 the second row (3 to 6) still ends at 399 px, 24 px over. Recorded
 
 Rule UI-O1163-1 (667 by 375 only, max-width 700 with landscape): dice 52 px, tiles at the 44 px minimum, gaps 4 px. Clipall clean at 667 by 375 and 844 by 390 for sicbo and sicboboost; tap-size check clean; portrait audit clean at 320 and 390.
 - Next: item 2 (Penalty pitch bottom at 667 by 375).
+
+## Set 1185 items 2 and 3 results (2026-12-09)
+
+- Item 2 (Penalty pitch at 667 by 375): the pitch (decoration, `.pen-pitch`) ends at 406 px, 31 px under the fold; at 844 by 390 it ends at 392 px. Every shot zone ends at or above 332 px, so all tap targets are on screen. Decision: accepted; the pitch is art, and cutting it would change the field's look. Not changed.
+- Item 3 (Hi-Lo Deal): measured by its label. Deal ends at 321 px at 667 by 375 and at 308 px at 844 by 390, both on screen. Not changed.
+- Set 1185 closed. Next: set 1186 (to be written from the lane's Vision list).
