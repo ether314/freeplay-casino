@@ -13176,6 +13176,11 @@ NOTE: the model's crown table still lists 97 to 102 px requests (100.582, 101.78
 
 2 RESULT (2026-12-09, DECIDED by the art lane; the ui lane has not answered): `docs/lanes/cross-lane.md` has no ui-lane reply to the queue 726 lightbar question (searched `ui.md`, `ui-odd.md` and `cross-lane.md`). DECISION: the phone band's light bar stays on `lightbar-448.webp` (`css/scene.css`, queue 425 item 3), with no width split. Reason: the bar is 9 CSS px high and fills the reel width, so its box is fluid (it changes with each window width), and no discrete width gives a copy that reads 42 across the band. A split would need a copy per width, which is the lightbar case queue 726 recorded. Rejected: a split at a few widths (each would leave some widths under 41).
 
+Queue 746 (written 2026-12-09, after the crown item was parked):
+1. Vision: the sizes clause for the reel at density 1.54: read the `sizes` string the reel sets (`js/games/slots.js`, the function that builds the reel picture around line 262), and compare it with the 158 px box measured in this entry. Check: one line naming the clause and whether it matches the table's px column.
+2. Vision: the logo's 700 by 600 and 800 by 700 views (no logo drawn in queue 745): check the layout at those heights in the browser before measuring them again. Check: whether the logo is drawn there at all.
+3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
 Next (queue 745, written 2026-12-09):
 1. Vision: the logo's 2x band at 601 to 900 px (the 320 copy in `css/scene.css:380` to 382 at density 1.5 to 1.99, and the 368 copy from 768 px): read each once at 600, 700, 800 and 900 px wide, 2x. Check: the readings, or "all at or above 42".
 2. Vision: the crown's 97 to 102 px requests now sit in `js/games/slots.js` `REEL_BANDS` (regenerated in queue 744); find the reel views that draw them with repeat runs at densities 1.326 to 1.336, 1.347 and 1.536 to 1.546 at heights 741 to 800 px. Check: the draws, or "not reached in three runs each".
@@ -13183,4 +13188,6 @@ Next (queue 745, written 2026-12-09):
 
 1 RESULT (2026-12-09, DONE, measured, no change): `ROUTES=slots` at 2x: 600 by 700 px draws `logo-gem-rush-368` at 363 px, 41.1 dB (NEAR, the known 600 px case); 700 by 900 draws the 484 copy at 423 px, 46.2 dB; 800 by 900 draws the 512 copy at 484 px, 50.8 dB; 900 by 900 draws the 512 copy at 493 px, 50.4 dB. The 700 by 600 and 800 by 700 views drew no logo in this run (the logo's rule is for heights 501 to 740 and 741 to 900; the run's layout did not show it at those heights). Not re-run; no reading for those two.
 
-Start: queue 745 item 2.
+2 RESULT (2026-12-09, PARKED under Blocked, two failed attempts): four more runs each at 1920 by 780 and 1600 by 790, at densities 1.33, 1.347 and 1.54 (queues 743 and 745). The crown drew 137 (3 runs), 138 (1 run) and 158 device px (4 runs) at 1.33, 1.347 and 1.54, with 43.8, 43.8 and 48.9 dB. The 1600 by 790 views drew no crown. No 97 to 102 px request was drawn in any run. Blocked (kind 1, tried twice): the crown's 97 to 102 px requests in `REEL_BANDS` cannot be reached at these densities and heights; the drawn boxes do not match the table's px column (a 158 device px box at 1.54 is 102.6 CSS px, so the table's 101.89 would draw a 160 copy, not 220). Unblock: a reading of how the browser sizes the reel at density 1.54 (the `sizes` clause in `js/games/slots.js`, the reel's CSS width), not more sampling.
+
+Start: queue 746 item 1 (the blocked crown item is parked; the lane takes the next item).
