@@ -5776,3 +5776,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Tried: the bet panel at 100% width and the bet-line gaps at 2 and 8 px. The panel stayed 244 px wide (the grid column sets it), and Deal moved from 408 to 388 px; still 68 px below the edge. Reverted.
 - Decision (recorded, not fixed here): these routes need the game's two-column grid changed at phone-landscape widths, or the board moved above the bet panel. That is a layout change to the shared game screen, so it is a design choice for the lane, not a margin trim. Next: pick the layout (board on top, bet panel full width below) as a single rule for this family, measured the same way.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1251b (2026-12-09): the 408 px board family at 568 by 320 (4 cleared, the rest measured)
+- Replaces the structural note above: the board family is a two-column game (board left, controls right). Its controls column was 244 px, so the bet line wrapped onto 3 or 4 rows (164 px). Rule UI-O1251-2: the grid's columns are 220 px (board) and the rest (controls); the board is zoomed to 80% so it does not overflow (at full size it was cut off at the left edge in the screenshot); the bet line has 2 px row gap and 8 px column gap; the bet button 10 px padding.
+- Cleared: Tile Flip and boost, Dial Spread and boost (408 to 326 px). Screenshot of Tile Flip at 568 by 320 checked: the board is inside its frame and Deal is on screen.
+- Measured, still below the edge: Bracket, Tangle, Gap Fill, Gear Train, Hailstone, Map Colors, Room Booking, Tidepools, Balance Beam and Cheapest Route (342 px). Bracket and Tangle each have a risk row (br-risk, tg-risk): the games lane's addition (06d6f423 and its neighbours), the same block as Switch Grid and Zigzag. The other members at 342 probably have one too; to verify in the next set. Their boosts are at 359 px (Balance Beam, Cheapest Route, Mirror Maze, Room Booking).
+- Count 127 to 123. Newly below: none. Audit at 320 and 390 clean (6 screens).
+- Blocked on the games lane: the risk rows of these boards and of Switch Grid and Zigzag (see docs/lanes/cross-lane.md). A risk row inside the bet panel would clear about 40 px on each.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: confirm which of the 342 px members have a risk row; then the 384 to 415 px two-column routes (cluster pop, colour runs, multiplier duo: the same grid, 164 px bet line), with the same column trick measured first.

@@ -1,3 +1,6 @@
+## UI lane: Deal on Tile Flip, Dial Spread and their boosts is on screen on a phone held sideways at 568 by 320
+
+The board sits on a narrower column and the bet controls get the room they need in that size, so the bet line is shorter and Deal ends on the screen. The routes below 320 px go from 127 to 123.
 ## Games lane: Compass Pick and its Boost get a Calm or Wild pay table
 
 Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact for every pick). Wild pays nothing from two steps away and moves the money to the exact hit and one step away (6.08× and 0.8×; 6.56× on an exact hit on the Boost). The Paytable shows both columns; the choice is remembered in this browser. A zero pay now reads "Pays nothing".
