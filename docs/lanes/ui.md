@@ -47637,3 +47637,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1437. Vision: the dock's total height at 320 × 568 is at most 240 px on each chip game (the same limit on the smallest phone). Check: measured on the six (to be measured).
 - Start: queue item 1435.
 
+## Set 1247 (1435 passes; 1436 and 1437 fail on crash, queued as 1438; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1435 (primary label on one line at 320 × 568): every dock primary button is one line on all six (counted with a text range, not a height guess). Passes.
+- Item 1436 (dock height at most 240 px at 390 × 844, bottom scroll): crash 292 px FAILS; mines 200, sicbo 212, pickthree 212, roulette 206 pass; keno's sticky bet line is 75 px. Queued as 1438.
+- Item 1437 (dock height at most 240 px at 320 × 568, bottom scroll): crash 334 px FAILS; mines 172, sicbo 204, pickthree 204, roulette 172 pass; keno's dock was not measured at this width (the sticky bet line search returned nothing), queued as 1439.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1438. Vision: crash's pinned dock is at most 240 px tall at 390 × 844 and 320 × 568 (it is 292 and 334 px now). Check: the crash `.bj-panel` height at most 240 px at both sizes at the bottom scroll; find which row (the multiplier row, the stake row) makes it tall, and shorten it on phones only (to be fixed in `css/app.css` or `css/crash.css`, then measured).
+  1439. Vision: keno's pinned bet line is measured at 320 × 568 (its height at most 240 px, and its result line clear of it at the bottom scroll). Check: `.bj-panel > .bet-line` height at 320 × 568 at the bottom scroll (to be measured; the sticky search found nothing there, so use the bet-line element directly).
+  1440. Vision: crash's result rows still clear the top bar and do not overlap the dock after 1438 (a guard). Check: at 390 × 844 and 320 × 568, the top bar and the crash dock do not overlap at scroll 0 and 200 (to be re-measured after 1438).
+- Start: queue item 1438.
+
