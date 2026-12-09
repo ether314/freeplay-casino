@@ -13204,7 +13204,15 @@ Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-
 
 1 RESULT (2026-12-09, DONE, four runs each at 1920 by 700): density 1.0 draws `diamond-143` at box 95 px, 48.6 dB (four of four runs). Density 2.0 draws `diamond-220` at box 191 px, 43.9 dB (two of four runs; the other two runs drew no diamond at this view). Both at or above 42. No change.
 
-Start: queue 748 item 2 (standing audit; no srcset change this cycle, so it is not run).
+2 RESULT (2026-12-09, DONE, whole-lobby smoke, standing): `GAMES=all SMOKE_JOBS=6 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` on the merged tree: exit 0, 314 routes, every route "errors": "none". Usage figures this run: weekly figure: not visible; five-hour figure: not visible.
+No srcset or css change this cycle, so the layout audit was not run.
+
+Start: queue 749 item 1.
+
+Queue 749 (written 2026-12-09):
+1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
+2. Vision: the logo's boost copy at 600 px (40.3 dB) has no copy between 368 and 404 at that box: measure the 404 boost copy at 600 px wide (box 363) with a css swap restored by `cmp`. Adopt only at 42 or higher with no view below its baseline. Check: the readings in these notes.
+3. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
 Queue 748 (written 2026-12-09):
 1. Vision: measure the diamond at 1920 by 700 at density 1.0 and 2.0 (class A clauses 119.437 and 106.517 px), four runs each: the drawn copy, box and reading. Check: the readings in these notes; adopt nothing unless a reading is under 41.
