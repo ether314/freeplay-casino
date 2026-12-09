@@ -4396,3 +4396,12 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Decision (recorded, owner may reverse): a sideways scroll is a defect, the extra 104 px of height at 568 by 320 is the cost of wrapping. The 568 by 320 size was already below the fold, so no route gained on the fold; the owner can accept or ask for a shorter bet line.
 - Next: Vision 2 of set 1112 (Vault Key single-row test), measured first.
 
+## Set 1115 result (2026-12-09): Vault Key's cards and doors on one row (Vision 2 of set 1112)
+- Measured first: Deal bottom 407 px at 667 by 375. Section children: cards row 68 px, doors row 80 px, plus margins 24 px. Side by side the two rows are about 606 px of the 627 px width.
+- Rule `UI-O1115-1` (new, landscape, max-height 430, min-width 600): a grid on the section puts cards in column 1 and doors in column 2 of row 2, the other blocks span both columns. Chosen CSS-only: the rows are two siblings with no wrapper, and the games lane owns the markup in `js/games/vaultkey.js`.
+- The first try (no min-width) overflowed sideways 27 px at 568 by 320, so the rule is limited to 600 px and up.
+- Stacked layout at 568 by 320 scrolled sideways 71 px: the bet line (the same 422 px row as Pick a Box, set 1114). Vault Key joins the UI-O1114-1 bet-line wrap (below 600 px). Sideways 0 at 568 by 320 now.
+- Official after: 667 by 375 sideways 0, main action on screen (Deal bottom about 315 px; was 407). 568 by 320 sideways 0, Deal bottom 535 px (below the fold; the screen is short for every route). Screenshot at 2x at 667 by 375: cards, doors and symbols whole, the message is one line. Portrait audit (vaultkey, vaultkeyboost, pickbox, pickboxboost) exit 0.
+- Decision (recorded, owner may reverse): one row on 600 px and wider only. Narrower phones keep two rows, which the 568 px width cannot hold without a sideways scroll.
+- Next: Vision 4 of set 1112 (the face family dice at 56 px, facepick, fivefaces, fourfaces; measure first). Vision 5 (568 by 320 across all routes) is after it.
+
