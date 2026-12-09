@@ -48439,3 +48439,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1601. Vision: dice's odds slider is on screen at scroll 0 at 390 × 844. Check: the visible `input[type=range]` on #/dice has its top and bottom inside 0 to 844 px.
   1602. Vision: crash's Bet is on screen at scroll 0 at 390 × 844. Check: crash's exact "Bet" button's top and bottom are inside 0 to 844 px.
 - Start: queue item 1600.
+
+## Set 1305 (1600, 1601 and 1602 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1600 (blackjack's Double one line at 390 × 844, hand dealt): one rendered line. Passes.
+- Item 1601 (dice's odds slider on screen at scroll 0, 390 × 844): top 572, bottom 616, inside 844. Passes.
+- Item 1602 (crash's Bet on screen at scroll 0, 390 × 844): top 683, bottom 743, inside 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1603. Vision: keno's Play is on screen at scroll 0 at 390 × 844 (the pinned dock case from set 1282 is tested on the phone size). Check: keno's exact "Play" button top and bottom are inside 0 to 844 px at scroll 0.
+  1604. Vision: pick three's Draw is on screen at scroll 0 at 390 × 844. Check: pick three's exact "Draw" button top and bottom are inside 0 to 844 px at scroll 0.
+  1605. Vision: sicbo's Roll is on screen at scroll 0 at 390 × 844. Check: sicbo's visible "Roll" or "Shake" button top and bottom are inside 0 to 844 px at scroll 0.
+- Start: queue item 1603.
+
+## Set 1306 (1603, 1604 and 1605 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1603 (keno's Play on screen at scroll 0, 390 × 844): top 779, bottom 832. Passes.
+- Item 1604 (pick three's Draw on screen at scroll 0, 390 × 844): top 702, bottom 762. Passes.
+- Item 1605 (sicbo's Roll on screen at scroll 0, 390 × 844): top 720, bottom 780. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1606. Vision: keno's Play is on screen at scroll 0 at 320 × 568. Check: keno's exact "Play" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (the known limit may apply; record it either way).
+  1607. Vision: pick three's Draw is on screen at scroll 0 at 320 × 568. Check: pick three's exact "Draw" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
+  1608. Vision: sicbo's Roll is on screen at scroll 0 at 320 × 568. Check: sicbo's visible "Roll" or "Shake" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
+- Start: queue item 1606.
