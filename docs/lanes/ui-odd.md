@@ -4470,3 +4470,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 79 px below the fold. The felt padding and the bet row (the ANTE row sits below the felt) are the rest.
 - Next: item 4 of set 1121 (Cherry Scatter's Pay row beside the chips), measured first.
 
+## Set 1123 result (2026-12-09): items 4 and 5 of set 1121
+- Item 4 (Cherry Scatter's Pay row beside the chips): premise was wrong. At 667 by 375 cherryscatter and cherryscatterboost have their main action on screen (landscape check: main action below 0, sideways 0). The chips (199 px) and the bet line (416 px) already fill the 627 px width, so the pays row cannot sit beside them. No change.
+- Item 5 (568 by 320 check of Triple Pick Boost and Dice Duel Boost): screenshots at 2x. Triple Pick Boost: dice, odds and message whole, no clipping; Roll is below the fold (recorded). Dice Duel Boost: screenshot taken, the same bet-line wrap applies; no clipping seen in the saved frame.
+- Queue is empty. Next: write five new Vision items from the lane goal (see the Vision list), and start the first (measured first).
+
