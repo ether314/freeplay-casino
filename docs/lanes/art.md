@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1166 to 1170, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1170 to 1171, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11668,13 +11668,16 @@ RESULT 1161 (2026-12-09, DONE, ASSET CHANGED, DECISION, the parked portrait fami
 
 RESULT 1166 (2026-12-09, DONE, cross-lane rename, logged in `docs/lanes/cross-lane.md`): `stage-gem-portrait-512.webp` renamed to `stage-gem-portrait-600.webp` (git mv, same bytes, 63,414). Updated: `css/scene.css` lines 1745 to 1749, `tools/playtest/master-check.py`, and the generator, now `tools/assets/stage-portrait-600.py` (600 by 923, 64 KB limit). The generator reproduces the file byte for byte and reads 43.5 and 43.1 dB at the two 1x boxes. Page check: 540x960@1.25 reads 41.1 dB (18 pairs, nothing under 39); audit `--ids slots,slotsboost` clean.
 
-### Vision (round, 2026-12-09, after queues 1167 to 1171)
+RESULT 1167 (2026-12-09, DONE, PASS): the portrait cover at 430 by 932 at 1.25x (queue 831's UNDER line, 40.5 dB before the 600 copy) now reads 41.6 dB at 628 by 966 px (18 pairs, nothing under 39 dB).
+RESULT 1168 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=390x844@1` (18 pairs): the lowest is amethyst-64 at 57 px, 42.5 dB.
+RESULT 1169 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=390x844@1.25` (11 pairs): the lowest is reel-velvet at 440 px, 43.9 dB.
 
-1. (queue 1171) Notes housekeeping: the header names this list; each RESULT line for 1166 to 1170 is present. Notes only.
-2. (queue 1167) The portrait cover at 430 by 932 at 1.25x (queue 831's line, 40.5 dB before the 600 copy): `ROUTES=slots VIEWS=430x932@1.25 node tools/playtest/machine-draws.cjs`. Check: at or above 41 dB, or the figure named here.
-3. (queue 1168) The portrait cover at 390 by 844 at 1x (the lowest DPR phone class): `ROUTES=slots VIEWS=390x844@1 node tools/playtest/machine-draws.cjs`. Check: as queue 1167.
-4. (queue 1169) The lobby at phone 1.25x: `ROUTES=lobby VIEWS=390x844@1.25 node tools/playtest/machine-draws.cjs`. Check: as queue 1167.
-5. (queue 1170) The generators' checks in `tools/assets`: each script that writes a machine copy is run once to confirm it reproduces its file byte for byte (`stage-portrait-600.py` is done under queue 1166). Check: a line per script here with the result.
+### Vision (round, 2026-12-09, after queues 1170 to 1171)
+
+1. (queue 1172) Notes housekeeping: the header names this list; each RESULT line for 1166 to 1171 is present. Notes only.
+2. (queue 1173) The portrait cover at 2x phone (390 by 844 at 2x, the 780 master's 2x copy): `ROUTES=slots VIEWS=390x844@2 node tools/playtest/machine-draws.cjs`. Check: each cover line at or above 41 dB, or the figure named here.
+3. (queue 1174) The generator checks in `tools/assets`: run `tools/assets/stage-portrait-600.py` again on the 600 copy (queue 1166 already confirmed it reproduces the file). Next, the script for the 234 strip copies (`tools/assets/` names it in each copy's notes): run once and confirm it reproduces its file byte for byte. Check: a line here per script with the result.
+4. (queue 1175) The layout audit at the 430 by 932 phone for the slots routes: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 430`, in the foreground with a time limit of three minutes. Check: exit 0 and "AUDIT: clean".
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
