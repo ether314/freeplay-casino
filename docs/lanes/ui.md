@@ -49909,3 +49909,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1516. Vision: `dialog-widows.cjs --widths 533`. Check: exit 0.
   1517. Vision: `fold-check.cjs --width 768 --height 1024` (a tablet portrait): the folds count recorded here. Check: the count is written here, and the stage gaps outside the band are 0.
 - Start: queue item 1516 (quick), then 1515, then 1517.
+
+## Set 1413 (items 1515, 1516 and 1517 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1515: `text-widows.cjs --widths 1024`, every route (background, 30 seconds): 333 screens and the lobby, 1796 paragraphs and titles, 0 one-word last lines, exit 0.
+- Item 1516: `dialog-widows.cjs --widths 533`: 395 dialogs, 869 paragraphs, 0 one-word last lines, exit 0.
+- Item 1517: `fold-check.cjs --width 768 --height 1024` (a tablet portrait): 323 action buttons, 0 folds, 100 stages, 0 gaps outside the band, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the checks at the phone and tablet widths all pass. The next Vision items are new ones, to be written at the start of the next set.
+  1518. Vision: `audit.cjs --ids lobby,repeatroll,cyclecount --widths 768` (a tablet landscape-ish width for the lobby and two games). Check: AUDIT clean, exit 0.
+  1519. Vision: `odds-split.cjs --widths 768 --ids packrip,cyclecount,repeatroll` (odds at a tablet width on three games). Check: exit 0.
+  1520. Vision: `dot-start.cjs --widths 533 --ids packrip,cyclecount,repeatroll` (the top of the dot range on three games). Check: 0 findings, exit 0.
+- Start: queue item 1518.
