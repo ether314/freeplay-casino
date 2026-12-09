@@ -4022,3 +4022,11 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: screenshot read at 667 by 375: Flip, chips, bet line, the pays and the smaller coins all clear. `audit.cjs --widths 320,390 --ids firsttail,firsttailboost`: clean, exit 0.
 - Next, set 1063: the remaining routes below the fold at last full run include the 480 to 566 px families. Start with Fourdice (441 px): side panel and pay-row margins first, measured the same way.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1063 result (2026-12-09): Four Dice Roll above the fold
+- Item 1 DONE (block dump): screen 146 px, dice 83, pays five rows (80), stake panel 83 (chips 33, bet line 46).
+- Item 2 DONE (measure): Roll 441 px; side panel alone 404; side plus dice 64 px 362 (above the fold); plus tighter pay rows 339 but the pay lines overflow by 5 px, so they are not in the rule.
+- Rule `UI-O1063-1` on Four Dice and boost. Official check: Roll 441 to 362 px at 667 by 375 (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: dice, pay lines, chips, bet line and Roll clear. `audit.cjs --widths 320,390 --ids fourdice,fourdiceboost`: clean, exit 0.
+- Next, set 1064: Catch (536 px), a larger gap. Block dump first; it may be an arcade-style screen rather than the chip panel.
+- Usage figures: not visible (weekly and five-hour).
