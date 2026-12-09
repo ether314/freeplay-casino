@@ -4677,3 +4677,14 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 32 px below the fold. The rest is the card row (100 px) and the odds (30 px); a card row of 84 px would save 16 and is not measured as readable yet. Sideways 0. Portrait audit exit 0.
 - Next: item 2 is a dead end (baccarat, not re-run); item 3 is a guard (Pick a Box on screen); a fresh refill follows.
 
+## Set 1152 result (2026-12-09): blackjack boost flake not reproduced; route count 39 (item 4 of set 1150)
+- Full 667 by 375 run (319 screens): blackjackboost on screen (not reported); main action below the fold on 39 (40 at set 1148; 39 after set 1151's Suit Hunt gaps). Sideways 0; Close out of reach 0. Scratchpad: ls667d.txt. The set 1148 reading is closed as a flake.
+
+## Set 1152 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Suit Hunt (407 px, set 1151): the card row (hl-slot 100 px) to 84 px and the odds row beside the message; check: Draw bottom at 667 by 375 under 375; cards whole at 2x. Start: 407 px.
+  2. Route count guard: the next full 667 check after sets 1151 to 1152; record against 39; sideways 0. Start: 39.
+  3. Twofaces and the face family (on screen): guard only after the next bet-line change; check: nine routes on screen at 667 by 375.
+  4. Pick a Box at 568 by 320 (Deal 415 px after set 1140): a 2x screenshot of the stacked chips to confirm the chips are whole; no change unless a chip is clipped. Start: 415 px.
+  5. Baccarat (438 px): dead end set 1109; not re-run.
+- Started: item 1 (Suit Hunt's card row), measured first.
+
