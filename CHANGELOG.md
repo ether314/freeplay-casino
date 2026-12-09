@@ -1,3 +1,7 @@
+## UI lane: Ladder's Start button is on screen on a phone held sideways
+
+On a phone held sideways (667 by 375), Ladder's rungs are closer together and the chips sit beside the bet line, so Start moves up from 566 to 348 px and is on screen. Climb and Cash out sit just below the bottom edge, 35 px lower, and are the next item. The portrait layout is unchanged.
+
 ## UI lane: Ladder's Start button is a little higher on a phone held sideways
 
 On a phone held sideways (667 by 375), Ladder's rungs are shorter, and the chips sit beside the bet line, so Start moves up from 566 to 459 px. It is still below the bottom edge, so this is a partial step. Climb and Cash out sit lower still, under the Start row. The portrait layout is unchanged.
