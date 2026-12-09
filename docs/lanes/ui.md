@@ -48885,3 +48885,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1691. Vision: blackjack's dock labels stay one line at 320 × 568 once a hand is dealt. Check: after a bet and Deal at 320 × 568, every visible button in blackjack's dock counts one rendered text line.
   1692. Vision: sicbo's dock labels stay one line at 320 × 568 (repeat after set 1285's check at 390). Check: every visible button in sicbo's dock counts one rendered text line at 320 × 568.
 - Start: queue item 1690.
+
+## Set 1336 (1690, 1691 and 1692 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1690 (keno's dock labels one line at 320 × 568): all 7 count one rendered line. Passes.
+- Item 1691 (blackjack's dock labels one line at 320 × 568 once a hand is dealt): all 3 count one rendered line. Passes.
+- Item 1692 (sicbo's dock labels one line at 320 × 568): all 8 count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1693. Vision: pick three's dock labels stay one line at 320 × 568. Check: every visible button in pick three's dock counts one rendered text line at 320 × 568.
+  1694. Vision: dice's bet-line labels stay one line at 320 × 568. Check: every visible button in dice's `.bet-line` counts one rendered text line at 320 × 568.
+  1695. Vision: baccarat's dock labels stay one line at 320 × 568. Check: every visible button in baccarat's dock counts one rendered text line at 320 × 568.
+- Start: queue item 1693.
