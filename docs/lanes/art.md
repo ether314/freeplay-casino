@@ -13414,7 +13414,14 @@ Queue 780 (2026-12-09), results:
 3 RESULT (DONE, no change): the lobby symbols at 1366 by 768 at 2x: 9 pairs, lowest 43.9 dB.
 4 RESULT (DONE, no change): the lobby dice at 1366 by 768 at 1x, scrolled: 24 unique pairs, lowest 42.5 dB.
 5 standing: no srcset or css change in queue 780; audit not due.
-Queue 780 is done. Queue 781 is written from the Vision list in the next run.
+Queue 780 is done.
+
+Queue 781 (2026-12-09), next to start: item 1.
+1. Vision: the reel symbols at 1600 by 900 at 1.5x, three runs (`ROUTES=slots VIEWS=1600x900@1.5 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; any reading under 41 goes to Blocked with its family.
+2. Vision: the paytable icons at 1600 by 900 at 1.5x (`VIEWS=1600x900@1.5 tools/playtest/paytable-icons-probe.cjs`), scored at 72 device px with `pt72.py`. Check: the lowest reading in these notes.
+3. Vision: the lobby symbols at 1600 by 900 at 2x (`WINDOWS=1600x900 DS=2 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
+4. Vision: the lobby dice at 1600 by 900 at 1x, scrolled (the lobby reader `VIEWS=1600x900@1` then `score_tiles.py`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs (`ROUTES=slots VIEWS=1366x768@1.25 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing under 41.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`), scored at 60 device px with `pt60.py`. Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 2x (`WINDOWS=1366x768 DS=2 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
