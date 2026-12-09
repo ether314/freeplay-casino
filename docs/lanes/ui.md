@@ -49497,3 +49497,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1410. Vision: the Paytable dialogs of Cheapest Route and Gap Fill at 390 px. Check: no "N to M" phrase in either dialog splits across lines (the probe in set 1378 reads `[role="dialog"]` after the Paytable control is clicked).
   1411. Vision: the odds sweep and the Paytable probe at 320 px for Pack Rip. Check: the dialog's odds phrases, if any, are whole on their lines at 320 × 568.
 - Start: queue item 1409.
+
+## Set 1379 (1409 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1409 (Heads and High's result sentence "Not heads with a 4 to 6. Not this time." at 390 × 844): one rendered line. Passes, with a caveat: the probe put the sentence in a paragraph at the top of the game screen, to read its line layout at the page's width, and did not roll the game. The game's own message box is a little narrower, so the check should be repeated after a real roll if a split is ever reported.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1410. Vision: the Paytable dialogs of Cheapest Route and Gap Fill at 390 × 844. Check: no "N to M" phrase in either dialog splits across rendered lines (click the Paytable control, read `[role="dialog"]`, and use the line probe).
+  1411. Vision: Pack Rip's Paytable dialog at 320 × 568. Check: any "N to M" phrase in it is whole on its rendered line (the dialog has none at 390 px, so this is a check for the narrower width).
+  1412. Vision: the Heads and High result sentence after a real roll at 390 × 844. Check: the sentence "Not heads with a 4 to 6." is on one rendered line in the game's own message element, after a roll, with the game's own layout.
+- Start: queue item 1410.
