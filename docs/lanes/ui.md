@@ -50344,3 +50344,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1627. Vision: `arcade-hud.cjs --widths 1024 --control`. Check: exit 0, which proves the control check still catches one deliberately wide value.
   1628. Vision: `landscape-check.cjs --viewports 667x375 --ids dice,keno,packrip`. Check: sideways 0 on the three; any below-viewport count recorded as a height limit.
 - Start: queue item 1626.
+
+## Set 1449 (items 1626 to 1628 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1626: `odds-split.cjs --paytable --widths 1024`: ODDS clean on 63 Paytable dialogs at 1024 px (266 routes without a Paytable control skipped), exit 0. NO-ODDS count 39 of 63 is a count, not a finding.
+- Item 1627: `arcade-hud.cjs --widths 1024 --control` exited 1 with "POSITIVE CONTROL FAILED". Not a regression: the script's own header says the control value is nowrap only at 480 px and below, so at 1024 px the long value wraps and is correctly not reported. Decision: the control is a phone-width check. Reran `arcade-hud.cjs --widths 320,390 --control`: POSITIVE CONTROL reported, exit 0. The 1024 px run is not a valid control; recorded here, and the script is unchanged.
+- Item 1628: `landscape-check.cjs --viewports 667x375 --ids dice,keno,packrip`: 3 screens, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1629. Vision: `arcade-hud.cjs --widths 320,390` (no control). Check: exit 0, no overflow or null text on the nine arcade routes.
+  1630. Vision: `audit.cjs --ids dice,keno,packrip --widths 533`. Check: AUDIT clean, exit 0.
+  1631. Vision: `fold-check.cjs --width 320 --height 568 --ids dice,keno,packrip`. Check: counts recorded; any below-fold route is a known small-height limit, not a regression.
+- Start: queue item 1629.
