@@ -1,7 +1,13 @@
+## UI lane: a game title keeps its last two words together, so a phone never shows one word alone on a line
+
+A three-word title such as Three Card Poker or Triple Heads Boost left its last word by itself on a second line at 320 pixels. The shared heading helper in js/ui.js now joins the last two words of every heading with a non-breaking space. The text-widows check reads zero one-word lines at 320, 390 and 1280 pixels.
+
 ## UI lane: the Mines board is wider on a 320-pixel phone, so its cells are full tap size
 
 The grid is 264 pixels wide instead of 232, so each cell draws at 44 pixels or more on a 320-pixel phone held upright.
 ## Games lane: Hailstone, a 3n+1 game (NEW)
+
+- Hailstone has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 20 steps or fewer (more than two deals in three) and moving that money to the long falls, up to 5.31× (5.76× on the Boost). The Paytable shows both.
 
 - A number from 1 to 63 is drawn. The game follows the hailstone rule, halving an even number and tripling an odd number and adding 1, until it reaches 1, drawing the path as a glowing line chart as it goes, and the number of steps pays: 0 to 10 steps 0.4×, 11 to 20 0.5×, 21 to 30 0.7×, 31 to 60 1.2×, and 61 or more 3.86× (27 climbs to 9,232 before it falls, in 111 steps). Return 96.0000%, exact over all 63 numbers (`node tools/simulate-hailstone.mjs`, which counts the steps a second way and checks known values). **Hailstone Boost** (player-favored) pays 1.26× for 31 to 60 steps and 4.31× for 61 or more and returns 102.0000%. With reduced motion the whole path shows at once. It has its own lobby picture too (the path of 27).
 
@@ -19,6 +25,8 @@ On a phone held sideways at 844 by 390 and similar heights, the header's Sound, 
 
 ## Games lane: Room Booking, a scheduling game (NEW)
 
+- Room Booking has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 3 rooms (about half of the deals) and moving that money to the rare rows: 1 room 119.21×, 5 rooms 9.96× (136.2× and 11.52× on the Boost). The Paytable shows both. The timetable is drawn a little smaller so Deal stays above the fold.
+
 - Five bookings land on an 8-hour day, each starting at hour 0 to 5 and lasting 1 to 3 hours. The booking desk then sorts them into rooms (two bookings share a room only if they do not overlap), each bar sliding to its room, and the busiest hours light up. The fewest rooms that will do pays: one room 46.84×, two 0.9×, three 0.5×, four 1.5×, five 5.46×. Return 96.0000%, exact over all 1,889,568 booking sets (`node tools/simulate-roombooking.mjs`, which also proves the desk's method uses exactly the busiest-hour number of rooms). **Room Booking Boost** (player-favored) pays 63.83× for one room and 7.02× for five and returns 102.0000%. With reduced motion the bars appear in their rooms at once.
 
 ## UI lane: the progress page's Open the chest button is on screen on a phone held upright
@@ -26,6 +34,8 @@ On a phone held sideways at 844 by 390 and similar heights, the header's Sound, 
 On a 390 by 844 phone, the daily chest card on the progress page is a little tighter (less space above its status line), so Open the chest ends on screen. The layout on larger screens is unchanged.
 
 ## Games lane: Tide Pools, a rainfall game (NEW)
+
+- Tide Pools has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 0, 1 or 2 units of water (more than half of the deals) and moving that money to the big rows, up to 15× (17.36× on the Boost). The Paytable shows both.
 
 - Six columns of 0 to 3 blocks are dealt. Rain then fills every dip between taller columns, a unit of water at a time, and the total water pays: a dry row pays nothing, 1 unit pays 0.2×, 4 units 1×, 7 units 4.12×, and 8 or more 11.84× (a row can hold up to 12). Return 96.0000%, exact over all 4,096 column sets (`node tools/simulate-tidepools.mjs`, which counts the water a second way, level by level, as a check). **Tide Pools Boost** (player-favored) pays 5.29× for 7 units and 13.22× for 8 or more and returns 102.0000%. With reduced motion the water shows at once.
 

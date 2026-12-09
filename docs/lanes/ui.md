@@ -49772,3 +49772,60 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1471. Vision: `dot-start.cjs --height 568 --widths 320` across every route (a small phone, portrait). Check: 0 findings, exit 0.
   1472. Vision: `landscape-check.cjs --viewports 320x568` (a 568-high phone held sideways). Check: exit 0, or each finding named here with its route.
 - Start: queue item 1471.
+
+## Set 1402 (items 1470, 1471, 1475 and 1476 done; 1472 recorded as a known limit)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1470: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, focus returned on all, exit 0.
+- Item 1471: `dot-start.cjs --height 568 --widths 320`, every route: 330 screens, 0 findings, exit 0.
+- Item 1472: `landscape-check.cjs --viewports 320x568`. Note: that size is portrait (320 wide, 568 high), not a phone held sideways. Result: sideways 0, Close out of reach 0, main action below the viewport 290, exit 1. The README (`docs/lanes/README.md`, the landscape-check line) says the button count is a height limit, recorded rather than fixed. So this item is recorded as a known limit, not a pass. Decision: no layout change here (290 screens would need a redesign of their stage order). I did not name all 290 routes; the count and this rule are the record.
+- Landscape at the tool's default sizes (844 × 390 and 667 × 375): 666 screens, sideways 0, Close out of reach 0, main action below the viewport 40 (the same recorded height limit), exit 1. Recorded here as item 1473.
+- Item 1475: `picture-gap.cjs --min 10`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- Item 1476: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1474. Vision: `small-text.cjs --below 11` at 390 px, the count of visible text under 11 px, recorded per class in this file. Check: the tool exits 0 and its count line is written here.
+  1477. Vision: `fold-check.cjs` at 390 by 844 px, the list of games whose main action ends below the fold, recorded against the known-limit list (slots, baccarat, keno, dice). Check: the list matches the recorded limits, or each new name is written here.
+  1478. Vision: `return-text.cjs --lobby` (each lobby tile's "N% return" against its note). Check: exit 0, or each mismatch named here with its file.
+- Start: queue item 1474.
+
+## Set 1404 (items 1474, 1477, 1478, 1479, 1480, 1481 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1474: `small-text.cjs --below 11`: 0 elements under 11 px at 390 px, on 0 of 333 routes. Exit 0.
+- Item 1477: `fold-check.cjs` at 390 × 844: 326 action buttons measured, 0 folds, 0 stage gaps outside the band. Exit 0.
+- Item 1478: `return-text.cjs --lobby`: 329 lobby tiles, 303 stating a return, 0 mismatches. Exit 0.
+- Item 1479: `title-sizes.cjs`: exit 0. It notes 20 routes with no visible game-head h1 (slots, gem3d, vaultrush, and others, plus the progress and arcade pages). Those are the games whose screen has no game-head title; the check counts only the others, so it is recorded rather than changed.
+- Item 1480: `text-widows.cjs --widths 320` had 33 one-word last lines: game titles such as "Three Card Poker", "Triple Heads Boost", where the last word wrapped alone. Tried first: CSS `text-wrap: balance` on the game head's title, which did not change the count (three words in two lines still end on one word; balance gives "All Different" / "Boost"). Removed that rule. Fixed in js/ui.js: the shared `h()` helper keeps the last two words of every h1 together (a non-breaking space before the last word), so the title's last line holds two words. The check now reads 0 one-word last lines at 320 px (1796 measured), 390 px (1797) and 1280 px (1790). Name-check, title-check (329 routes, 0 mismatches) and the header guard (`audit.cjs header` at 320 and 390 px, 8 screens, each title beside its Lobby link) pass after the change. Decision: a fix in the shared helper, not in 300 game files; rejected: editing each game's title.
+- Item 1481: `arcade-hud.cjs --control`: the positive control was reported, exit 0.
+- Ship: js/ui.js (a shared file, the ui lane's) and CHANGELOG.md (a UI lane entry).
+- Queue (open):
+  1482. Vision: `text-widows.cjs --widths 533` (the top of the phone range). Check: 0 one-word last lines, exit 0.
+  1483. Vision: `audit.cjs header --widths 412,533 --ids threecard,tripleheadsboost`: each title beside its Lobby link at those widths. Check: HEADER clean, exit 0.
+  1484. Vision: `name-check.cjs` and `title-check.cjs` after any heading change, as the standing check for 1480's helper. Check: both exit 0 (run now as part of this set; they passed).
+- Start: queue item 1482.
+
+## Set 1405 (items 1482, 1483 and 1485 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1482: `text-widows.cjs --widths 533`: 1793 paragraphs and titles, 0 one-word last lines, exit 0.
+- Item 1483: `audit.cjs header --widths 412,533 --ids threecard,tripleheadsboost`: HEADER clean on 4 game screens, exit 0.
+- Item 1484: `name-check.cjs` and `title-check.cjs` after the heading change (set 1404): both exit 0 (329 game routes, 0 mismatches).
+- Item 1485: `audit.cjs --ids lobby --widths 320`: AUDIT clean, exit 0.
+- No further change in this set. The heading fix (set 1404) is the only shared-file change, and its checks pass.
+- Queue (open):
+  1486. Vision: `audit.cjs header --widths 320,390` across every game route, in the background (a long run, with a wait marker). Check: HEADER clean, or each title beside-link finding named here with its route.
+  1487. Vision: `audit.cjs --ids lobby --widths 390` as the standing lobby layout check after the heading change. Check: AUDIT clean, exit 0.
+  1488. Vision: `text-widows.cjs --widths 390 --ids lobby` after the heading change, for the lobby's tile titles (the lobby's three-word titles are a recorded limit, section 104). Check: the count it prints is the recorded count, or lower.
+- Start: queue item 1487 (quick), then 1488, then 1486.
+- Items 1487 and 1488 done (set 1405): `audit.cjs --ids lobby --widths 390` clean, exit 0; `text-widows.cjs --widths 390 --ids lobby`: 0 one-word last lines in 1336 measured, exit 0. Queue now: 1486.
+
+## Set 1406 (item 1486 done; a regression from set 1404 found and fixed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1486: `audit.cjs header --widths 320,390`, every game route (background run, 48 seconds): the first run flagged 4 titles below their Lobby link: cyclecount and cyclecountboost at both widths.
+- Cause, two parts. (a) My set 1404 change bound the last two words of every heading, so the two-word title "Cycle Count" became one unbreakable unit that no longer fit beside the link. Fixed in js/ui.js: the binding applies only to headings of three or more words, so two-word titles still break and can sit beside the link. (b) The rest is the older rule UI-O1168-1 (css/app.css, the Cycle Count route only): flex-basis 100% gives the title its own row, so it sits below the link by design (it was made that way so the status and the Paytable link do not squeeze it into three lines). The header guard did not know that rule.
+- Decision for (b): the two Cycle Count routes are listed in HEADER_ACCEPTED in tools/ui/audit.cjs with the reason, the lane's existing exception mechanism, and the CSS is unchanged. Rejected: removing the rule (the three-line title comes back).
+- Re-run: `audit.cjs header --widths 320,390`, every game route: HEADER clean on 609 screens, exit 0. Widows at 320 px after the change: 0 one-word last lines (1793 measured), exit 0.
+- Shipped with the changelog entry of set 1404 (unchanged).
+- Queue (open):
+  1489. Vision: `audit.cjs header --widths 412,533`, every game route. Check: HEADER clean, exit 0.
+  1490. Vision: `text-widows.cjs --widths 390`, every route, after the binding change. Check: 0 one-word last lines, exit 0.
+  1491. Vision: `dialog-widows.cjs --widths 320` after the heading change (dialog headings share the helper). Check: exit 0.
+- Start: queue item 1490.

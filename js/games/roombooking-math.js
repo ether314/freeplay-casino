@@ -17,6 +17,10 @@ export const BAND_LABELS = ['1 room', '2 rooms', '3 rooms', '4 rooms', '5 rooms'
 export const PAYS = [46.84, 0.9, 0.5, 1.5, 5.46];
 /** The Boost: one room pays 63.83x and five rooms 7.02x, for a 102% return. */
 export const BOOST_PAYS = [63.83, 0.9, 0.5, 1.5, 7.02];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the rare rows. Three rooms pay nothing, two pay 0.2x, four pay 3x, five 9.96x and one room 119.21x. */
+export const WILD_PAYS = [119.21, 0.2, 0, 3, 9.96];
+/** The Boost's Wild table: the same 102.0000% return, one room 136.2x and five rooms 11.52x. */
+export const BOOST_WILD_PAYS = [136.2, 0.2, 0, 3, 11.52];
 
 /** How many bookings are in progress during each hour, for five slot numbers. */
 export function busyByHour(slotIds) {

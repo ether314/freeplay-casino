@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { MAX_START, OUTCOMES, BAND_LABELS, PAYS, path, bandOf, returnFor } from './hailstone-math.js';
+import { MAX_START, OUTCOMES, BAND_LABELS, PAYS, WILD_PAYS, path, bandOf, returnFor } from './hailstone-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -17,12 +17,16 @@ const svg = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag);
 const W = 300, H = 120; // the chart: steps across, the height of each number (on a log scale) up
 
 export function mount(root, ctx) {
-  return mountHail(root, ctx, { pays: PAYS, title: 'Hailstone', pct: 96 });
+  return mountHail(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Hailstone', pct: 96 });
 }
 
 /** Shared by Hailstone (96%) and its Boost (102%): the same numbers and rule, bigger pays for 31 to 60 and for 61 or more steps. */
-export function mountHail(root, ctx, { pays, title, pct }) {
+export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.hailstone.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -37,6 +41,8 @@ export function mountHail(root, ctx, { pays, title, pct }) {
   const nowEl = h('div', { class: 'hs-now', 'aria-hidden': 'true', text: '' });
   const totalEl = h('div', { class: 'hs-total', 'aria-hidden': 'true', text: '' });
   const bandsRow = h('div', { class: 'hs-bands', 'aria-hidden': 'true' }, BAND_LABELS.map((t, i) => h('span', { class: 'hs-band', 'data-b': String(i), text: t })));
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'hs-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'hs-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const board = h('div', { class: 'hs-board', role: 'img', 'aria-label': 'A number from 1 to 63, not drawn yet' }, startEl, stage, nowEl, totalEl, bandsRow);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then draw a number. The longer it takes to fall to 1, the more it pays.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -46,6 +52,14 @@ export function mountHail(root, ctx, { pays, title, pct }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -58,6 +72,7 @@ export function mountHail(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   /** The chart point for step i of a path whose highest number is `top`: steps spread across the width, heights on a log scale. */
@@ -102,7 +117,7 @@ export function mountHail(root, ctx, { pays, title, pct }) {
       totalEl.textContent = `Step ${i}`;
       if (!reducedMotion() && i < steps) { if (per >= 90) sfx('click'); await sleep(per); if (dead) return; }
     }
-    const ret = returnFor(stake, start, pays);
+    const ret = returnFor(stake, start, tables());
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const bandIdx = bandOf(steps);
@@ -113,7 +128,7 @@ export function mountHail(root, ctx, { pays, title, pct }) {
     board.dataset.steps = String(steps);
     board.dataset.band = String(bandIdx);
     board.setAttribute('aria-label', `The number ${start} reaches 1 after ${steps} step${steps === 1 ? '' : 's'}, climbing as high as ${top}.`);
-    const pay = pays[bandIdx];
+    const pay = tables()[bandIdx];
     const lineText = `${start} falls to 1 in ${steps} step${steps === 1 ? '' : 's'}`;
     if (ret < stake) {
       sfx('click');
@@ -136,26 +151,30 @@ export function mountHail(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = pays.map((p, b) => h('tr', {}, h('td', { text: b === 4 ? '61 or more' : BAND_LABELS[b].replace('–', ' to ') }), h('td', { text: fmtX(p) }), h('td', { text: `${COUNTS[b]} of ${OUTCOMES}` })));
+    const rows = calmPays.map((p, b) => h('tr', {}, h('td', { text: b === 4 ? '61 or more' : BAND_LABELS[b].replace('–', ' to ') }), h('td', { text: fmtX(p) }), h('td', { text: wildPays[b] === 0 ? 'Nothing' : fmtX(wildPays[b]) }), h('td', { text: `${COUNTS[b]} of ${OUTCOMES}` })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'A number from 1 to 63 is drawn, all 63 equally likely. The game follows the hailstone rule until it reaches 1: if the number is even, halve it; if it is odd, triple it and add 1. The number of steps that takes decides the pay.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Steps to reach 1' }), h('th', { text: 'Pays' }), h('th', { text: 'Start numbers' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Steps to reach 1' }), h('th', { text: 'Calm' }), h('th', { text: 'Wild' }), h('th', { text: 'Start numbers' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: 'You choose Calm or Wild before each deal. Both pay back exactly the same on average; Wild pays nothing for 20 steps or fewer (more than two deals in three) and moves that money to the long falls.' }),
         h('p', { class: 'muted small', text: 'The 8 numbers that take 61 steps or more are 27, 31, 41, 47, 54, 55, 62 and 63. The number 27 climbs to 9,232 before it falls, in 111 steps.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all ${OUTCOMES} equally likely start numbers. Most numbers fall to 1 quickly and pay under the stake. Any single deal swings far from the average, and each number is drawn on its own.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `A number from 1 to 63 halves when even and triples plus one when odd until it reaches 1. ${risk === 'wild' ? 'Wild: 20 steps or fewer pay nothing, 61 or more pays ' + fmtX(tables()[4]) + '.' : 'Calm: under 11 steps pays ' + fmtX(tables()[0]) + ', 61 or more pays ' + fmtX(tables()[4]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game hailstone' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `A number from 1 to 63 halves when even and triples plus one when odd until it reaches 1. Under 11 steps pays ${fmtX(pays[0])}, 61 or more pays ${fmtX(pays[4])}. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };
