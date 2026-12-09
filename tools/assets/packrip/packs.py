@@ -1,0 +1,186 @@
+# Pack Rip foil packs (art lane): wraps the label painted by gimp/pack-art.scm around a pillowy foil pouch with crimped top and bottom seals and a
+# crinkled, mirror-like skin, lit by a rainbow softbox the camera cannot see, and renders it straight on with a transparent background.
+#
+#   blender -b --python tools/assets/packrip/packs.py -- ART_DIR OUT_DIR [sprout,ember,prism]
+# ART_DIR holds label-<tier>.png (1024 by 1600); OUT_DIR gets pack-<tier>.png (1024 by 1600).
+import math
+import os
+import sys
+
+import bmesh
+import bpy
+from mathutils import Vector, noise
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+ART, OUT = argv[0], argv[1]
+TIERS = argv[2].split(",") if len(argv) > 2 else ["sprout", "ember", "prism"]
+SAMPLES = int(os.environ.get("PACK_SAMPLES", "96"))
+RES_W = int(os.environ.get("PACK_RES", "1024"))
+W, H = 1.0, 1.5625
+SEAL = 0.12  # the crimped seals take this fraction of the height at each end
+
+
+def lin(c):
+    return (c[0] ** 2.2, c[1] ** 2.2, c[2] ** 2.2, 1.0)
+
+
+def smoothstep(a, b, x):
+    t = max(0.0, min(1.0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def build_pouch(mat):
+    nx, ny = 150, 240
+    bm = bmesh.new()
+    verts = []
+    for j in range(ny + 1):
+        row = []
+        for i in range(nx + 1):
+            u = i / nx
+            v = j / ny
+            x = (u - 0.5) * W
+            z = (v - 0.5) * H
+            a = abs(2 * u - 1)  # 0 centre, 1 side
+            b = abs(2 * v - 1)  # 0 middle, 1 end
+            edge = 1.0 - SEAL * 2  # where the seal starts, in |2v-1|
+            body = smoothstep(1.0 - SEAL * 2 * 1.35, 1.0 - SEAL * 2 * 0.55, 1.0 - b) if False else 1.0 - smoothstep(0.70, 0.86, b)
+            side = max(0.0, 1.0 - a ** 5) ** 0.55
+            depth = 0.015 + (0.26 - 0.015) * body * side
+            # the crimp: fine ridges across the seals, fading into the body
+            seal_w = smoothstep(0.70, 0.88, b)
+            ridge = 0.012 * (0.5 + 0.5 * math.cos(2 * math.pi * x / 0.026)) * seal_w
+            # crinkles: wide soft creases in the body, tighter ones in the seals
+            wr = noise.turbulence(Vector((x * 3.0, z * 3.0, 0.5)), 3, False) * 0.018 * body + noise.turbulence(Vector((x * 7.0, z * 7.0, 2.5)), 2, False) * 0.004
+            y = -(depth + ridge + wr)
+            row.append(bm.verts.new((x, y, z)))
+        verts.append(row)
+    for j in range(ny):
+        for i in range(nx):
+            bm.faces.new((verts[j][i], verts[j][i + 1], verts[j + 1][i + 1], verts[j + 1][i]))
+    uv = bm.loops.layers.uv.new("uv")
+    for f in bm.faces:
+        for lp in f.loops:
+            co = lp.vert.co
+            lp[uv].uv = (co.x / W + 0.5, co.z / H + 0.5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("pouch")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("pouch", me)
+    bpy.context.collection.objects.link(ob)
+    for p in me.polygons:
+        p.use_smooth = True
+    ob.data.materials.append(mat)
+    return ob
+
+
+def render(tier):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = SAMPLES
+    sc.cycles.use_denoising = False
+    sc.cycles.max_bounces = 6
+    sc.cycles.glossy_bounces = 4
+    sc.render.resolution_x = RES_W
+    sc.render.resolution_y = int(RES_W * 1.5625)
+    sc.render.film_transparent = True
+    sc.render.film_transparent = True
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.exposure = -0.15
+    world = bpy.data.worlds.new("w")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.3, 0.3, 0.34, 1)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.35
+    sc.world = world
+
+    m = bpy.data.materials.new("foil")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    img = bpy.data.images.load(os.path.join(ART, "label-%s.png" % tier))
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.interpolation = "Cubic"
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    noise_t = nt.nodes.new("ShaderNodeTexNoise")
+    noise_t.inputs["Scale"].default_value = 9.0
+    noise_t.inputs["Detail"].default_value = 6.0
+    noise_t.inputs["Roughness"].default_value = 0.6
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(coord.outputs["Object"], noise_t.inputs["Vector"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.1
+    bump.inputs["Distance"].default_value = 0.01
+    nt.links.new(noise_t.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Metallic"].default_value = 0.55
+    bsdf.inputs["Roughness"].default_value = 0.34
+    bsdf.inputs["Coat Weight"].default_value = 0.35
+    bsdf.inputs["Coat Roughness"].default_value = 0.1
+    build_pouch(m)
+
+    # a softbox behind the camera that the camera cannot see: the foil mirrors it, so the crinkles flash in rainbow bands
+    bpy.ops.mesh.primitive_plane_add(size=6.0, location=(0, -2.6, 0.2), rotation=(-math.pi / 2, 0, 0))
+    sheet = bpy.context.object
+    sheet.visible_camera = False
+    em = bpy.data.materials.new("sheet")
+    em.use_nodes = True
+    et = em.node_tree
+    et.nodes.clear()
+    eo = et.nodes.new("ShaderNodeOutputMaterial")
+    ee = et.nodes.new("ShaderNodeEmission")
+    ec = et.nodes.new("ShaderNodeTexCoord")
+    emap = et.nodes.new("ShaderNodeMapping")
+    emap.inputs["Rotation"].default_value = (0, 0, 0.5)
+    eg = et.nodes.new("ShaderNodeTexGradient")
+    er = et.nodes.new("ShaderNodeValToRGB")
+    et.links.new(ec.outputs["Generated"], emap.inputs["Vector"])
+    et.links.new(emap.outputs["Vector"], eg.inputs["Vector"])
+    et.links.new(eg.outputs["Fac"], er.inputs["Fac"])
+    et.links.new(er.outputs["Color"], ee.inputs["Color"])
+    et.links.new(ee.outputs[0], eo.inputs[0])
+    stops = {
+        "sprout": [(0.0, (0.1, 0.25, 0.2)), (0.25, (0.7, 1.0, 0.8)), (0.45, (0.15, 0.3, 0.3)), (0.65, (0.6, 0.95, 1.0)), (0.85, (0.1, 0.2, 0.25)), (1.0, (0.8, 1.0, 0.7))],
+        "ember": [(0.0, (0.25, 0.08, 0.05)), (0.25, (1.0, 0.8, 0.5)), (0.45, (0.3, 0.1, 0.08)), (0.65, (1.0, 0.55, 0.35)), (0.85, (0.2, 0.06, 0.05)), (1.0, (1.0, 0.85, 0.5))],
+        "prism": [(0.0, (1.0, 0.5, 0.7)), (0.2, (0.6, 0.5, 1.0)), (0.4, (0.4, 0.95, 1.0)), (0.6, (0.7, 1.0, 0.5)), (0.8, (1.0, 0.85, 0.4)), (1.0, (1.0, 0.5, 0.8))],
+    }[tier]
+    els = er.color_ramp.elements
+    els[0].position, els[0].color = stops[0][0], lin(stops[0][1])
+    els[1].position, els[1].color = stops[-1][0], lin(stops[-1][1])
+    for pos, col in stops[1:-1]:
+        els.new(pos).color = lin(col)
+    ee.inputs["Strength"].default_value = 0.8
+    sheet.data.materials.append(em)
+
+    def area(name, loc, e, size, col=(1, 1, 1)):
+        d = bpy.data.lights.new(name, "AREA")
+        d.energy = e
+        d.size = size
+        d.color = col
+        ob = bpy.data.objects.new(name, d)
+        bpy.context.collection.objects.link(ob)
+        ob.location = loc
+        ob.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+
+    area("key", (-2.0, -3.5, 2.6), 380, 3.0, (1.0, 0.96, 0.9))
+    area("rim", (2.4, -1.0, -1.5), 120, 2.5, (0.9, 0.95, 1.0))
+    cam = bpy.data.cameras.new("cam")
+    cam.type = "ORTHO"
+    cam.ortho_scale = H * 1.02
+    co = bpy.data.objects.new("cam", cam)
+    bpy.context.collection.objects.link(co)
+    co.location = (0, -6, 0)
+    co.rotation_euler = (math.pi / 2, 0, 0)
+    sc.camera = co
+    sc.render.filepath = os.path.join(OUT, "pack-%s.png" % tier)
+    bpy.ops.render.render(write_still=True)
+    print("rendered pack", tier, flush=True)
+
+
+os.makedirs(OUT, exist_ok=True)
+for t in TIERS:
+    render(t)
