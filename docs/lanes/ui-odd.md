@@ -4878,3 +4878,6 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Landscape guard after the set 1173 changes: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids coinflip,overunder,memory` must show sideways 0 (the short-screen heights are recorded). Check: sideways 0.
 - Started: item 1 (measure the Memory pill gap).
 
+## Set 1174 result (2026-12-09): item 1 (the arcade Lobby link touches the stat row)
+- Measured: the Lobby link's bottom and the stat row's top at the same pixel (gap 0) at 667 by 375 and 844 by 390. Start had 30 and 62 px to spare. Rule: 4 px top margin on the stat row, landscape only (it was zeroed in set 1163). Gap 4 px at both sizes; Start on screen on all nine arcade routes at 667 by 375; sideways 0; portrait audit clean.
+
