@@ -49271,3 +49271,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill is 50 px tall or less.
   1365. Vision: the header rule stays phone-only. Check: at 600 × 800, cherryscatterboost's title is one line beside its link or the desktop layout is unchanged from before UI-1361-1 (measure the h1 width and the back link's top: the rule does not apply above 560 px).
 - Start: queue item 1363.
+
+## Set 1363 (1363, 1364 and 1365 measured; 1363 re-scoped; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1363, re-scoped: the check as first written (the link's bottom and the title's top 0 to 12 px apart) was wrong for a title that sits beside its link. Beside means the two share a row, so their vertical extents overlap: the link spans 129 to 173 px and the title starts at 127 px, which is correct. The check is now the horizontal gap and the gutter: on cherryscatterboost the title starts 14 px right of the link's right edge at both 320 and 390 px, and its right edge is at 304 px (320 wide, gutter 16 px) and 374 px (390 wide). Passes.
+- Item 1364 (Player-favored pill at 320 × 568): the pill is 50 px tall and its two-line text sits inside its box. Passes.
+- Item 1365 (the header rule stays phone-only): the rule sits inside `@media (max-width: 560px)` in css/app.css, so at 600 × 800 the header is exactly what it was before UI-1361-1. Measured there: cherryscatterboost's title is one line 280 px wide beside the link. Passes by construction and by measurement; the wider desktop layout is not changed.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1366. Vision: Four Dice Hands Boost's title right edge stays inside the 16 px gutter at 320 × 568. Check: the h1's right edge is at most 304 px on fourdiceboost at 320 × 568.
+  1367. Vision: Scratch Card Boost's title right edge stays inside the gutter at 390 × 844. Check: the h1's right edge is at most 374 px on scratchboost at 390 × 844.
+  1368. Vision: Lucky Seven Cards Boost's header at 320 × 568. Check: the h1 sits beside its back link (its top within 20 px of the link's top) and its right edge is at most 304 px.
+- Start: queue item 1366.
