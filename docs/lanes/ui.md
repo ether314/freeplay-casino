@@ -47545,3 +47545,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1416. Vision: the default layout audit (all routes at the phone widths) stays clean after the sicbo, pickthree and mines changes. Check: `node tools/ui/audit.cjs` exits 0 (to be run in the foreground, about two minutes; a limit of three minutes or more).
 - Start: queue item 1414.
 
+## Set 1240 (1414 to 1416 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1414 (keno's pinned buttons unobscured at 390 × 844, scroll 400 px): 3 buttons on screen, 0 covered. Passes.
+- Item 1415 (landscape check on the six chip games at 568 × 320): exit 0; 6 screens; sideways 0; main action below 0; dialogs Close out of reach 0. Passes.
+- Item 1416 (default layout audit, all routes at the phone widths): `node tools/ui/audit.cjs` exits 0 ("AUDIT: clean (313 game screens and the lobby)"). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1417. Vision: contrast passes on the six chip games after the board changes. Check: `node tools/ui/audit.cjs contrast --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run, a few minutes; in the foreground with a limit of at least four minutes).
+  1418. Vision: keyboard check passes on the six chip games after the board changes. Check: `node tools/ui/audit.cjs keyboard --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run).
+  1419. Vision: the picture gap on the routes with a picture stays at least 10 px after the board changes. Check: `node tools/ui/picture-gap.cjs --min 10` exits 0 (to be run, about a minute).
+- Start: queue item 1417.
+
