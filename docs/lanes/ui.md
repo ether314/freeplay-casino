@@ -48787,3 +48787,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1670. Vision: the lobby's tile ENTER labels are 44 px tall at 412 × 915. Check: every `.tile-play` measures at least 44 px tall at 412 × 915.
   1671. Vision: the lobby's hero title keeps two lines at 412 × 915. Check: the lobby `h1` counts at most 2 rendered text lines at 412 × 915.
 - Start: queue item 1669.
+
+## Set 1329 (1669, 1670 and 1671 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1669 (lobby tile descriptions at most three lines at 412 × 915): the second child of each `.tile-info` counts at most 2 rendered lines across all 315. Passes.
+- Item 1670 (lobby ENTER labels at least 44 px tall at 412 × 915): the smallest `.tile-play` is 44 px. Passes.
+- Item 1671 (lobby hero title at most two lines at 412 × 915): the `h1` counts 2 rendered lines. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1672. Vision: the lobby's tiles stay inside the screen width at 412 × 915 (no tile box past the right edge). Check: every `a.tile` has `getBoundingClientRect().right` ≤ 412 at 412 × 915.
+  1673. Vision: the lobby's ENTER labels stay inside their tiles at 412 × 915. Check: every `.tile-play` box is inside its `a.tile` box at 412 × 915.
+  1674. Vision: the lobby's filter row wraps without overlapping at 412 × 915. Check: no two visible `.filter` boxes overlap at 412 × 915.
+- Start: queue item 1672.
