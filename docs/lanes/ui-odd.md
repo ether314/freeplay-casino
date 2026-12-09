@@ -4388,3 +4388,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: Play is 68 px below the fold and boost 85 px. The header (the 80 px top bar, a ui-lane item, set 1086) and the choice row are the remaining blocks.
 - Next: Vision 1 of set 1112 (Pick a Box odds text at 568 by 320), measured first.
 
+## Set 1114 result (2026-12-09): Pick a Box at 568 by 320 (Vision 1 of set 1112), sideways scroll fixed
+- Odds text (the item's check): all four pills hold their text on one row at 568 by 320; no wrap. The odds are not the problem.
+- Found: sideways scroll 71 px at 568 by 320 (page width 639). The bet line (stake and Deal, 422 px, nowrap) sat in the second grid column and ran past the edge. Deal bottom 365 px.
+- Rule `UI-O1114-1` (new, max-width 600 px, landscape): the bet line wraps and centres, and the grid columns may shrink. 667 by 375 keeps its one row.
+- Official after: 568 by 320 sideways 0, Deal bottom 469 px (below the fold by 149 px, was 45). 667 by 375 sideways 0 and main action on screen. Portrait audit exit 0.
+- Decision (recorded, owner may reverse): a sideways scroll is a defect, the extra 104 px of height at 568 by 320 is the cost of wrapping. The 568 by 320 size was already below the fold, so no route gained on the fold; the owner can accept or ask for a shorter bet line.
+- Next: Vision 2 of set 1112 (Vault Key single-row test), measured first.
+
