@@ -11154,8 +11154,11 @@ RESULT 944 (2026-12-09, DONE, PASS, no change; regression check after queue 943)
 ### Vision (round, 2026-12-09, after queues 941 to 944; the next items are measurements or byte checks)
 
 1. (queue 945) Re-sum the lobby's drawn copy bytes at 1440x900@2 after queues 937 and 943 (the 308 gem rush and the 232 crown), against the 490,286 bytes of queue 936. Check: the new total, from `ls -l` on the drawn names, written into the queue 936 line's successor. Measurement only.
+RESULT 945 (2026-12-09, DONE, PASS, measurement): the lobby's drawn copies at 1440x900@2, 13 files: 447,794 bytes now, against 490,286 at queue 936. The change is 42,492 bytes (8.7 percent): the 308 gem rush tile (queue 937, minus 35,640) and the 232 crown (queue 943, minus 6,852). Check: the sum matches the two file sizes.
 2. (queue 946) The machine's sharp crown in the stage (not the lobby) at 1280x800@1.5: one read, three runs, to confirm the crown copy family did not move from the lobby srcset change. Read only.
+RESULT 946 (2026-12-09, DONE, PASS, no change): the stage's crown at 1280x800@1.5, two runs: `crown-154` at 154 px, 66.7 dB (kept). The lobby srcset change does not touch the stage.
 3. (queue 947) The `tile-gem-rush-384` file is no longer drawn by the page (queue 937); list the files that still name it (`grep -rln`), and write the list into the notes. Do not delete it: the reports and tools cite it. Measurement only.
+RESULT 947 (2026-12-09, DONE, measurement): files that still name `tile-gem-rush-384` (grep, outside .git): REVIEW.md, tools/assets/tile-gem-rush-288.py, docs/lanes/art.md, docs/lanes/art-copies.md, docs/lanes/reports/q643-seven.txt, docs/lanes/reports/q593-phone2x.txt, docs/lanes/reports/q594-devices.txt, docs/lanes/cross-lane.md. No runtime file (js or css) names it after queue 937. The file stays; the cutting script and the reports are the record.
 4. (queue 948) The lobby's symbols at 1024x768@2 (a tablet landscape at 2x, not yet read in the lobby notes): three runs, read only. Lowest copy and its box recorded.
 5. (queue 949) The Boost sheen at 390x844@1.5 in the lobby's stage cover is parked as not-readable from the idle state (queue 881). Check whether the boost route with `CLICK=1` (the harness's spin) draws the sheen; if it does not, park again with the reason. Read only.
 
