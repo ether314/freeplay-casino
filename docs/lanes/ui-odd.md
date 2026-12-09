@@ -4653,3 +4653,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - One route reported below in this run only: blackjackboost (Deal 641 px). Re-run on its own: on screen (sideways 0, below 0). No rule of this lane touches blackjack; recorded as a timing artifact of the full run, not a regression. Re-check at the next full run.
 - Next: item 1 of set 1147 (Suit Hunt card row 120 to 100 px), measured first.
 
+## Set 1149 result (2026-12-09): Suit Hunt's card slot 100 px, partial (item 1 of set 1147)
+- Measured first: Draw 459 px; the slot 120 px (set 1077) and card zoom 0.7.
+- Rule `UI-O1077-1` (edited in place, suithunt and boost): slot 100 px (`!important` kept), card zoom 0.6. Draw 459 to 439 px.
+- Partial: 64 px below the fold. Sideways 0. Portrait audit exit 0. Screenshot at 2x: the card slot whole.
+- Next: item 5 of set 1147 (Suit Hunt at 568 by 320, sideways and a 2x screenshot), then refill the Vision list.
+
