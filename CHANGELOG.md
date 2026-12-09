@@ -1,3 +1,7 @@
+## UI lane: Pack Rip's chase labels ("Mythic 1 in 10,000") are 11 px on a phone 340 px wide and narrower, not 10 px
+
+The labels under each tier name match the size they have on wider phones, so they are easier to read on the smallest screens. Nothing else on the screen changes.
+
 ## UI lane: Deal, Flip and Roll on 8 more games are on screen on a phone held sideways at 568 by 320
 
 The cards and dice are drawn a little smaller and the message sits closer to the paytable in that size, so the main button ends on the screen for Face Cards, Exactly Two, Quad Heads, Red Dog and their boosts. The routes below 320 px go from 153 to 145.
