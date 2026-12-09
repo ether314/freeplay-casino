@@ -13202,7 +13202,9 @@ Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-
 
 2 RESULT (2026-12-09, PROBE ONLY; no draws measured): `reel-sizes-probe.cjs` at 1920 by 700 (class A). Diamond: density 1.0 takes the class A clause 119.437 px, density 2.0 takes 106.517 px (1.86 to 2.01 band), density 1.5 takes the generic 95 px clause. Gems: density 1.0 takes the generic 117 px clause, 1.5 and 2.0 the generic 95 px clause. So the class A rows are live for the diamond at 1.0 and 2.0 and not for the gems. Draws at those views are not measured yet (next: queue 748 item 1).
 
-Start: queue 748 item 1.
+1 RESULT (2026-12-09, DONE, four runs each at 1920 by 700): density 1.0 draws `diamond-143` at box 95 px, 48.6 dB (four of four runs). Density 2.0 draws `diamond-220` at box 191 px, 43.9 dB (two of four runs; the other two runs drew no diamond at this view). Both at or above 42. No change.
+
+Start: queue 748 item 2 (standing audit; no srcset change this cycle, so it is not run).
 
 Queue 748 (written 2026-12-09):
 1. Vision: measure the diamond at 1920 by 700 at density 1.0 and 2.0 (class A clauses 119.437 and 106.517 px), four runs each: the drawn copy, box and reading. Check: the readings in these notes; adopt nothing unless a reading is under 41.
