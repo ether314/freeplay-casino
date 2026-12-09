@@ -163,6 +163,7 @@
               (gimp-layer-set-opacity halo 85)
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)))
         (gimp-image-lower-item image halo)))
+    ; pack rounds, round 21 (rejected): a second, tight aura (blur 14, the set's light color, 60%) changed the pack by 2.1% RMSE, render noise included, and nothing a player would see.
     ; pack rounds, round 5 (rejected): a soft drop shadow changed the picture by under 1%; a dark rim grown 16 px round the silhouette only outlined the floating props as dark specks.
     ; the crimp seals: darker bands with fine vertical ridges
     (let ((seal (new-layer image "seal" W H LAYER-MODE-NORMAL 100)))
