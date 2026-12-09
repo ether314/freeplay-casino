@@ -50573,3 +50573,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1676. Vision: `dot-start.cjs --widths 320`. Check: 0 findings, exit 0.
   1677. Vision: `odds-split.cjs --paytable --widths 390`. Check: exit 0; NO-ODDS count recorded.
 - Start: queue item 1675.
+
+## Set 1468 (items 1675 to 1677 done; one fix)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1675: `small-text.cjs --below 11 --width 320` first measured 3 text elements under 11 px on one route (packrip, the chase label "Mythic 1 in ..." in `.pr-tier .pr-chase`, 10 px). The 10 px comes from a deliberate rule at 340 px and narrower (`css/packrip.css` line 239). Fix (minimal, one value): 10 px to 11 px in that rule, which is the size the screen uses at wider widths. Commit names it as a cross-lane change (logged in `docs/lanes/cross-lane.md`, set 1468). After the fix: small-text 0 under 11 px at 320 px across 333 routes; audit clean on packrip, dice and keno at 320 px; text-widows 0 one-word last lines on packrip at 320 px (671 measured).
+- Item 1676: `dot-start.cjs --widths 320`: 330 screens, 0 findings, exit 0.
+- Item 1677: `odds-split.cjs --paytable --widths 390`: ODDS clean on 63 Paytable dialogs at 390 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Queue (open), new Vision items:
+  1678. Vision: `small-text.cjs --below 11 --width 390 --list`. Check: exit 0; any element under 11 px named with its class and fixed or recorded.
+  1679. Vision: `audit.cjs --ids packrip --widths 340`. Check: AUDIT clean, exit 0 (the 340 px rule's own width).
+  1680. Vision: `small-text.cjs --below 11 --width 533`. Check: exit 0; count recorded.
+- Start: queue item 1678.
