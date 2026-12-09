@@ -47480,3 +47480,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1401. Vision: the result line of keno, mines, sicbo and pickthree starts inside the viewport at scroll 0 at 568 × 844. Check: `.dice-message` top at least 0 and at most 844 on each (to be measured).
 - Start: queue item 1399.
 
+## Set 1235 (1399 to 1401 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1399 (sicbo's dice not clipped at 568 × 844): 3 dice, 0 clipped. Passes.
+- Item 1400 (pickthree's dice not clipped at 568 × 844): 3 dice, 0 clipped. Passes.
+- Item 1401 (result lines start inside the viewport at scroll 0, 568 × 844): keno 704 px, mines 649 px, sicbo 345 px, pickthree 272 px; all within 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1402. Vision: every visible dock button on the six chip games has its label unclipped at 568 × 844 (scrollWidth at most clientWidth). Check: measured at 568 × 844 on each route (to be measured).
+  1403. Vision: the focus-return check passes on the six chip games' Paytable and "Your numbers" dialogs at 390 px. Check: `node tools/ui/focus-return.cjs` exits 0 (to be run).
+  1404. Vision: the small-text count under 11 px on the six chip games at 390 px is recorded, so the next session can see any rise. Check: `node tools/ui/small-text.cjs --below 11` output for the six routes is copied into the notes (a measurement; exits 0).
+- Start: queue item 1402.
+
