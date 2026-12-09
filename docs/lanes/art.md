@@ -11374,6 +11374,10 @@ RESULT 1076 (2026-12-09, DONE, read only, NEAR pinned): the SPIN `spin-gem-320` 
 RESULT 1077 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 390x844@3, three runs, no UNDER. The lowest copy reads 41.4 dB (NEAR, kept).
 RESULT 1078 (2026-12-09, DONE, PASS, no change): the lobby at 1024x768@2, one run, no UNDER. The lowest tile line reads 42.8 dB.
 RESULT 1079 (2026-12-09, DONE, PASS, no change): the lobby at 1440x900@1, one run, no UNDER. The lowest tile line reads 42.6 dB.
+RESULT 1081 (2026-12-09, DONE, PASS, no change): the boosted win state at 412x915@1, three runs, no UNDER. The lowest copy reads 41.9 dB (the stage cover `stage-gem-portrait-512`, NEAR, kept).
+RESULT 1082 (2026-12-09, DONE, PASS, no change): the boosted idle reel at 1024x768@2, three runs, no UNDER. The lowest reads 41.9 dB (the crown at 206 px, NEAR, kept).
+RESULT 1083 (2026-12-09, DONE, PASS, no change): the idle reel at 390x844@1.5, three runs, no UNDER. The lowest reads 41.8 dB (the stage cover, NEAR, kept).
+RESULT 1084 (2026-12-09, DONE, PASS, NEAR kept, no change): the boosted win state at 1280x800@1.5, two runs, no UNDER. The lowest reads 41.3 dB, the desktop stage cover `stage-gem.webp` (NEAR, kept; the cover is the owner's byte budget item from queue 976).
 RESULT 1080 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1071 to 1075, and each queue 1076 to 1079 has its RESULT line. The lobby reads clean at 1x and 2x (lowest 42.6 dB), the phone idle at 3x has NEAR stage-cover reads only (41.4 dB, kept).
 RESULT 1075 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1066 to 1070, and queues 1071 to 1074 have their RESULT lines. The SPIN family stays NEAR (41.0 to 41.4 dB at 1x and 2x desktops); the q95 and 320 and 384 copies are kept under the rule.
 RESULT 1065 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1056 to 1060, and each queue 1061 to 1064 has its RESULT line. The 2x and 3x phone classes and the 2x tablet portrait read clean, lowest 43.4 dB.
@@ -11550,10 +11554,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1076 to 1080; the boosted states at the 1x and 1.5x phone classes are next)
 
-1. (queue 1081) The boosted win state at 412x915@1 (`BOOST=1 WIN=1`), three runs. Check: every halo, burst, SPIN and sheen line reads 41 dB or better; a line under goes to Blocked with its box.
-2. (queue 1082) The boosted idle reel at 1024x768@2 (`BOOST=1`), three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
-3. (queue 1083) The idle reel at 390x844@1.5, three runs. Check: every symbol line reads 41 dB or better.
-4. (queue 1084) The boosted win state at 1280x800@1.5 (`BOOST=1 WIN=1`), two runs. Check: as queue 1081.
+1. (queue 1081, DONE, see its RESULT below) The boosted win state at 412x915@1 (`BOOST=1 WIN=1`), three runs. Check: every halo, burst, SPIN and sheen line reads 41 dB or better; a line under goes to Blocked with its box.
+2. (queue 1082, DONE, see its RESULT below) The boosted idle reel at 1024x768@2 (`BOOST=1`), three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
+3. (queue 1083, DONE, see its RESULT below) The idle reel at 390x844@1.5, three runs. Check: every symbol line reads 41 dB or better.
+4. (queue 1084, DONE, see its RESULT below) The boosted win state at 1280x800@1.5 (`BOOST=1 WIN=1`), two runs. Check: as queue 1081.
 5. (queue 1085) Notes housekeeping: the header names this list; each queue 1081 to 1084 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
