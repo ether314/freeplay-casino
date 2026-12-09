@@ -1,3 +1,6 @@
+## UI lane: odds such as "pays 3 to 1" stay on one line
+
+An odds phrase in a game's note or a lobby blurb no longer breaks between its numbers at the end of a line: "pays 3 to 1" and "1,500 to 1" move to the next line whole, not as "pays 3 to" then "1". This was on about 35 games at 320 px, and on about 9 more at 1280 px. The fix is one line in the shared text helper; the figures are unchanged (the return checks report no mismatch).
 ## Games lane: Cheapest Route, a toll-grid game (NEW)
 
 - A 3×3 grid of tolls, each 1, 2 or 3, is dealt. A traveler goes from the top-left cell to the bottom-right cell, moving right or down, and pays every cell on the way; the game finds the cheapest of the six routes and walks it, adding the tolls up. The cheapest cost, 5 to 15, decides the pay: 5 pays 12×, 6 pays 3×, 7 pays 0.9×, 8 to 10 pay 0.4×, 0.2× and 0.3×, 11 pays 0.8×, 12 pays 3.02× and 13 or more pay 6.32×. Return 96.0000%, exact over all 19,683 grids (`node tools/simulate-cheapestroute.mjs`, with a dynamic-programming check of every cost). **Cheapest Route Boost** (player-favored) pays 4.34× for 12 and 8.06× for 13 or more and returns 102.0000%. With reduced motion the route shows at once.
