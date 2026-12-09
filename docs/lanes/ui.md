@@ -50102,3 +50102,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1564. Vision: `odds-split.cjs --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: exit 0.
   1565. Vision: `dot-start.cjs --paytable --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 findings, exit 0.
 - Start: queue item 1563.
+
+## Set 1429 (items 1563, 1564 and 1565 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1563: `text-widows.cjs --widths 320` on packrip, cyclecountboost, threecard, tripleheadsboost: 680 measured, 0 one-word last lines, exit 0.
+- Item 1564: `odds-split.cjs --widths 320` on the same four: clean on 4 screens, exit 0.
+- Item 1565: `dot-start.cjs --paytable --widths 320` on the same four: 4 screens, 2 Paytable dialogs checked, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four-game sample is now clean at every width the checks use. The next Vision item moves to a fresh sample of four other games, so the coverage keeps widening.
+  1566. Vision: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 390` (four other games at phone width). Check: AUDIT clean, exit 0.
+  1567. Vision: `text-widows.cjs --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+  1568. Vision: `dot-start.cjs --paytable --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: 0 findings, exit 0.
+- Start: queue item 1566.
