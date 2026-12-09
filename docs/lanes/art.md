@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1086 to 1089, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1090 to 1095, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11577,14 +11577,20 @@ RESULT 1087 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids slots,slots
 RESULT 1088 (2026-12-09, DONE, measurement): lossless copies this lane added, bytes: star-burst-304.webp 63,362; crown-halo-288.webp 80,488; crown-halo-128.webp 20,378; crown-232.webp 35,380; the 234 strip copies amethyst 32,686, crown 35,822, topaz 31,560, emerald 30,980, ruby 27,966; tile-gem-rush-308.webp 63,746 (machine tile); blackjack-card-272-q95.webp 23,892 (q95, not lossless).
 RESULT 1089 (2026-12-09, DONE, PASS): `node tools/ui/return-text.cjs` exited 0: 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches.
 
-### Vision (round, 2026-12-09, after queues 1086 to 1089)
+RESULT 1091 (2026-12-09, DONE, PASS): `ROUTES=slots VIEWS=390x844@1` (phone 1x idle reel, 18 pairs): every measured copy at or above 39 dB; the lowest reads are 42.1 dB (stage-gem-portrait-512 at 477 by 734 px and 478 by 736 px). Nothing under 41.
+RESULT 1092 (2026-12-09, DONE, PASS): `BOOST=1 WIN=1 VIEWS=834x1112@2` (tablet boosted win, 11 pairs, 9 masters with no PNG skipped): the lowest is spin-gem-boost-408-q95 at 276 by 148 px, 41.3 dB (NEAR, kept under the rule); reel-velvet-1024 reads 42.8 dB.
+RESULT 1093 (2026-12-09, DONE, PASS): `node tools/ui/picture-gap.cjs --min 10`, exit 0: 101 pictures of 332 routes; 0 closer than 10 px.
+RESULT 1094 (2026-12-09, DONE, measurement): `node tools/ui/small-text.cjs --below 11`, exit 0: 0 text elements under 11 px at 390 px across 333 routes.
+RESULT 1095 (2026-12-09, DONE, PASS): `node tools/ui/title-check.cjs`, exit 0: lobby title "Freeplay"; 329 game routes, all 329 titles name their game; 0 mismatches.
 
-1. (queue 1090) Notes housekeeping: this header names this list; each queue 1086 to 1089 has its RESULT line. Notes only. Check: the header and the RESULT lines agree.
-2. (queue 1091) The phone 1x idle reel at 390x844@1, the lowest-DPR phone class: `ROUTES=slots VIEWS=390x844@1 node tools/playtest/machine-draws.cjs`. Check: every symbol line reads 41 dB or better, or each NEAR or UNDER line is named here with its figure.
-3. (queue 1092) The boosted win state at 834x1112@2, the tablet class with the star 304 copy: `ROUTES=slots BOOST=1 WIN=1 VIEWS=834x1112@2 node tools/playtest/machine-draws.cjs`. Check: as queue 1091.
-4. (queue 1093) The picture gaps on the game screens at phone width: `node tools/ui/picture-gap.cjs --min 10`, in the foreground with a time limit of three minutes. Check: exit 0.
-5. (queue 1094) The small text on the game screens at 390 px, a measurement only: `node tools/ui/small-text.cjs --below 11`. Check: the count and the classes are recorded here; exit 0.
-6. (queue 1095) The title check for the game routes: `node tools/ui/title-check.cjs`. Check: exit 0.
+### Vision (round, 2026-12-09, after queues 1090 to 1095)
+
+1. (queue 1096) Notes housekeeping: this header names this list; each queue 1091 to 1095 has its RESULT line. Notes only. Check: the header and the RESULT lines agree.
+2. (queue 1097) The boosted win at the phone 1.5x class: `ROUTES=slots BOOST=1 WIN=1 VIEWS=390x844@1.5 node tools/playtest/machine-draws.cjs`. Check: every copy at or above 41 dB, or each NEAR or UNDER line named here with its figure.
+3. (queue 1098) The tablet boosted win's no-PNG masters, named: the nine masters skipped in queue 1092 are listed here with their drawn sizes, so the next run knows what it did not measure. Measurement and notes. Check: each skipped master named with its drawn box, or "none" if the harness now reads them.
+4. (queue 1099) The audit at the in-between phone widths: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 320,360,390`, in the foreground with a time limit of three minutes. Check: exit 0 and "AUDIT: clean".
+5. (queue 1100) The contrast check after the last colour changes, on the slots routes only: `node tools/ui/audit.cjs contrast --ids slots,slotsboost --report <scratchpad>/q1100.txt`, in the foreground with a time limit of three minutes. Check: exit 0, or each failing line recorded here with its figure.
+6. (queue 1101) Notes housekeeping after queues 1096 to 1100: the header names this list; each RESULT line is present. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
