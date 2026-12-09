@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1146 to 1150, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1151 to 1155, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11647,13 +11647,20 @@ RESULT 1147 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=1024x768@2` (15 pairs)
 RESULT 1148 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slots VIEWS=390x844@1.5` (25 pairs): the lowest is the stage-gem-portrait cover at 718 by 1104 px, 41.8 dB (NEAR, kept).
 RESULT 1149 (2026-12-09, DONE, PASS): `audit.cjs --ids lobby,slots,slotsboost --widths 1280`, exit 0, "AUDIT: clean (3 game screens and the lobby)".
 
-### Vision (round, 2026-12-09, after queues 1146 to 1150)
+RESULT 1150 (2026-12-09, DONE, notes only): the header names the list after queues 1146 to 1149; each RESULT for 1146 to 1149 is present.
+RESULT 1151 (2026-12-09, DONE, notes only): housekeeping read after queues 1146 to 1150; each RESULT for 1146 to 1149 is present.
+RESULT 1152 (2026-12-09, DONE, PASS): `BOOST=1 ROUTES=slotsboost VIEWS=1280x800@1.5` (18 pairs): the lowest is the stage-gem cover at 1503 by 940 px, 41.3 dB (NEAR, kept).
+RESULT 1153 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slots VIEWS=1280x800@1.5` (26 pairs): the lowest is the same stage-gem cover, 41.3 dB (NEAR, kept).
+RESULT 1154 (2026-12-09, DONE, PASS, route noted): `BOOST=1 ROUTES=slots VIEWS=390x844@2` (18 pairs). The item named slotsboost; the run used slots, so the boosted phone 2x state of the plain route is what was read. The lowest is the stage-gem-portrait cover at 41.4 dB (NEAR, kept).
+RESULT 1155 (2026-12-09, DONE, PASS): `audit.cjs keyboard --ids lobby,slots,slotsboost`, exit 0, "KEYBOARD: clean (3 screens)".
 
-1. (queue 1151) Notes housekeeping: the header names this list; each RESULT line for 1146 to 1149 is present. Notes only. Check: the header and the RESULT lines agree.
-2. (queue 1152) The boosted lobby at 1280 by 800 at 1.5x: `BOOST=1 ROUTES=slotsboost VIEWS=1280x800@1.5 node tools/playtest/machine-draws.cjs`. Check: every copy at or above 41 dB, or each NEAR or UNDER line named here.
-3. (queue 1153) The Paytable at 1280 by 800 at 1.5x: `PAYTABLE=1 ROUTES=slots VIEWS=1280x800@1.5 node tools/playtest/machine-draws.cjs`. Check: as queue 1152.
-4. (queue 1154) The phone 2x boosted reels: `BOOST=1 ROUTES=slotsboost VIEWS=390x844@2 node tools/playtest/machine-draws.cjs`. Check: as queue 1152.
-5. (queue 1155) The keyboard check on the lobby and the slots routes, in the background with one wait for its exit: `node tools/ui/audit.cjs keyboard --ids lobby,slots,slotsboost --report <scratchpad>/q1155.txt`. Check: exit 0, or each unreachable control or missing outline named here.
+### Vision (round, 2026-12-09, after queues 1151 to 1155)
+
+1. (queue 1156) Notes housekeeping: the header names this list; each RESULT line for 1151 to 1155 is present. Notes only. Check: the header and the RESULT lines agree.
+2. (queue 1157) The boosted phone 2x run on the `slotsboost` route, as queue 1154 meant it: `BOOST=1 ROUTES=slotsboost VIEWS=390x844@2 node tools/playtest/machine-draws.cjs`. Check: every copy at or above 41 dB, or each NEAR or UNDER line named here.
+3. (queue 1158) The Paytable at 1440 by 900 at 1x: `PAYTABLE=1 ROUTES=slots VIEWS=1440x900@1 node tools/playtest/machine-draws.cjs`. Check: as queue 1157.
+4. (queue 1159) The lobby at 390 by 844 at 1x, the lowest DPR phone class for the lobby: `ROUTES=lobby VIEWS=390x844@1 node tools/playtest/machine-draws.cjs`. Check: as queue 1157.
+5. (queue 1160) The picture gaps at phone width, all routes: `node tools/ui/picture-gap.cjs --min 10`, in the foreground with a time limit of three minutes. Check: exit 0.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
