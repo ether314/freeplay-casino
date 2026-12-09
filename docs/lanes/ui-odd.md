@@ -4257,3 +4257,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1094-1` (after the UI-O1093-1 line): hand padding 8 px top and bottom; card row minimum 84 px, the card's own height. Official: Deal bottom 452 to 438 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep 84 px, so none is clipped.
 - Partial: 63 px below the fold.
 - Next: Vision 3 (lottery draw strip label, 68 px) is a markup move (the label is above the strip); Vision 5 (Two Dice/Chuck pays gap) is the same no-gain as Vision 4 for the vertical. Write the next items at the next step.
+
+## Set 1095 result (2026-12-09): lottery draw strip label beside the strip, a rejected trial (Vision 3 of set 1092)
+- Measured first: the draw wrap is a grid of the label (20 px, "THE DRAW") and the strip (40 px), 68 px with an 8 px gap. The strip reports a width of 0 px in layout (its balls sit inside it), so the strip has no width of its own to share with the label.
+- Trial (reverted, no change shipped): the label in a column beside the strip (`auto minmax(0, 1fr)`). Official: Draw bottom 673 to 671 px, a 2 px gain. Rejected: the gain is too small to justify a layout change to a display strip.
+- Vision 3 closed as a measured dead end (2 px).
+- Next: nothing rule-sized is left in the lottery; the remaining odd-route items are in the Vision list (set 1092). Write the next items at the next step.
