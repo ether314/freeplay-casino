@@ -48073,3 +48073,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1531. Vision: crash's Bet button is at least 44 px tall at 390 × 844. Check: crash's Bet button measures at least 44 px tall at 390 × 844.
   1532. Vision: Pick Three's Draw button is at least 44 px tall at 320 × 568. Check: Pick Three's Draw button measures at least 44 px tall at 320 × 568.
 - Start: queue item 1530.
+
+## Set 1279 (1530, 1531 and 1532 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1530 (keno's Play at least 44 px tall, 390 × 844): 53 px. Passes.
+- Item 1531 (crash's Bet at least 44 px tall, 390 × 844): 60 px. Passes.
+- Item 1532 (Pick Three's Draw at least 44 px tall, 320 × 568): 52 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set. Every tap-size check so far passes, so the next checks look for something the earlier sets did not cover.
+- Queue (open; three items):
+  1533. Vision: the bet dock's chip buttons are at least 44 px tall on keno at 320 × 568. Check: every visible `.chip` in keno's dock measures at least 44 px tall at 320 × 568.
+  1534. Vision: the "Your numbers" dialog's close control is at least 44 px tall at 390 × 844 (on any game that opens it). Check: the dialog's close button measures at least 44 px tall at 390 × 844.
+  1535. Vision: the lobby's filter chips are at least 44 px tall at 320 × 568. Check: every visible `.filter` in the lobby measures at least 44 px tall at 320 × 568.
+- Start: queue item 1533.
