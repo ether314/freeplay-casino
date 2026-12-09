@@ -1,3 +1,7 @@
+## UI lane: Flip on Coin Pattern and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and coins sit on the left and the message, pay row and bet panel on the right in that size, so Flip fits on the screen. The routes below 320 px go from 115 to 113.
+
 ## UI lane: Flip on First Tail and its boost is on screen on a phone held sideways at 568 by 320
 
 The picks, the coins, the message, the pay pills and the bet panel sit in two columns in that size, so Flip and the bet line fit on the screen. The routes below 320 px go from 117 to 115.

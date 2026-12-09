@@ -5815,3 +5815,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 117 to 115. Newly below: none. Audit at 320 and 390 clean (5 screens). Screenshot checked (ft568.png: Flip on screen, pick buttons and bet line readable).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Coin Pattern and boost (412 px), then Top Die and boost (415 px), then the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under).
+
+## Set 1256 (2026-12-09): Coin Pattern and Boost (2 routes cleared)
+- Rule UI-O1256-1 (Coin Pattern and boost): the same two-column split as First Tail. The pick rows (zoom 80%: they wrap to four rows in the 220 px column) and coins on the left, the message, pay row and bet panel on the right. Single column was 412 px; Flip now ends above 320 px.
+- Tried first without the 80% zoom on the picks: the pick rows took 168 px in the left column and Flip ended at 371 px. The zoom brings them to 101 px.
+- Trade-off recorded: at this size the pick buttons draw about 35 px tall (zoom of a 44 px minimum). The audit only runs at 320 and 390 px, so it does not cover this size; the screenshot (cp256.png) shows them readable.
+- Count 115 to 113. Newly below: none. Audit at 320 and 390 clean (5 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Top Die and boost (415 px), then the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under).
