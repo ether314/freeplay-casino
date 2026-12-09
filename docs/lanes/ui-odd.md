@@ -5681,3 +5681,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 215 to 191. Diff against the last run: only the 24 target routes changed. Audit at 320 and 390 clean (24 screens); screenshot of bothblack at 568 by 320 checked (Deal on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 12 routes left in the 349 family (cardrun,cardrunboost,coinmatch3,coinmatch3boost,doubleheads,doubleheadsboost,majoritycoins,majoritycoinsboost,mixedcoins,mixedcoinsboost,tripleheads,tripleheadsboost), then the 352 px group, measured with stack.cjs.
+
+## Set 1240 (2026-12-09): the rest of the 349 px family at 568 by 320 (12 routes)
+- Rule UI-O1240-1 (landscape, max-height 330px), coin routes (coinmatch3, doubleheads, majoritycoins, mixedcoins, tripleheads and boosts): the coin wrapper (.ck-dice, not .ck-die, which is the dice class) at zoom 0.7, ck-screen padding-top 12 px (was 20), paytable margin-top 0. Flip ended at 352 px; now clear.
+- Rule UI-O1240-2 (cardrun, cardrunboost): card table margin 0 (was 18 px top and bottom) and paytable margin-top 0. Deal ended at 349 px; now clear.
+- The first coin trial used .ck-die, which does not match these routes, so it saved only 4 px. Found with a probe of the children (the coin is 96 px CSS, drawn at 72 px).
+- Count 191 to 179. Newly below: none. Audit at 320 and 390 clean (12 screens); screenshot of coinmatch3 at 568 by 320 checked (Flip on screen, coins clear).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 352 px group (about 4 routes plus the 353 to 356 px routes), measured with stack.cjs from a fresh list.
