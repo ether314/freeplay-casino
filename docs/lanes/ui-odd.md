@@ -5491,3 +5491,8 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Item 2 PASS: `audit.cjs contrast --ids <odd>`: `CONTRAST: clean (332 screens at 390, 1280 px)`, exit 0. Note: 332 is the whole route list, so `contrast` did not apply `--ids` to its screen count; the result covers every route, which is stronger than the odd list. Recorded so the next session does not read the count as the odd list.
 - Set 1211 item 3: ship (this commit). Set 1211 closed. Next: write set 1212 from the lane goal.
 
+## Set 1212 result (2026-12-09)
+- Item 1 PASS: `audit.cjs keyboard --ids <odd>`: `KEYBOARD: clean (166 screens)`, exit 0 (Tab reaches every visible control; every focused control has an outline).
+- Item 2: ship (this commit). Set 1212 closed. Next: set 1213 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
