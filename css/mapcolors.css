@@ -2,7 +2,7 @@
 .mapcolors { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .mapcolors .game-head { width: 100%; }
 .mc-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
-.mc-svg { display: block; width: 100%; max-width: 206px; height: auto; margin: 0 auto; overflow: visible; }
+.mc-svg { display: block; width: 100%; max-width: 158px; height: auto; margin: 0 auto; overflow: visible; }
 .mc-edge { stroke: rgba(255, 255, 255, 0.12); stroke-width: 2; stroke-dasharray: 3 5; opacity: 0.35; }
 .mc-edge.on { stroke: #e8dcc0; stroke-width: 4; stroke-dasharray: none; opacity: 1; }
 .mc-node circle { fill: #3a2f52; stroke: rgba(255, 255, 255, 0.55); stroke-width: 3; transition: fill 0.25s; }
@@ -13,6 +13,10 @@
 .mc-bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
 .mc-band { padding: 6px 0; border-radius: 6px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-weight: 800; font-size: 13px; }
 .mc-band.on { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
+.mc-risk { display: flex; gap: 8px; justify-content: center; }
+.mc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.mc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.mc-riskbtn:disabled { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) { .mc-node circle { transition: none; } }
 @media (orientation: landscape) and (max-height: 430px) {
   .mapcolors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
@@ -21,5 +25,6 @@
   .mapcolors .mc-svg { max-width: 190px; }
   .mapcolors .dice-message, .mapcolors .bj-panel, .mapcolors .hint { grid-column: 2; width: 100%; margin: 0; }
   .mapcolors .hint { display: none; }
+  .mapcolors .mc-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .mapcolors .bj-panel { gap: 6px; }
 }

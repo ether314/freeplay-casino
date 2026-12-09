@@ -25,6 +25,9 @@ On a phone held sideways at 844 by 390 and similar heights, the header's Sound, 
 
 ## Games lane: Map Colors, a map-coloring game (NEW)
 
+- Map Colors has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 3 colors (more than two maps in three) and moving that money to the rare rows: 4 colors 4×, 5 colors 40×, the two extreme maps 930.64× (44× and 1,571.68× on the Boost). The Paytable shows both. The map is drawn smaller so Deal stays above the fold.
+- Hailstone, Room Booking and Map Colors say "Pays nothing" instead of "Pays ×0" when a Wild table pays nothing.
+
 - Six regions sit on a ring, and a line joins every pair that touches (each of the 15 pairs touches or not, on its own). The game then colors the map so no two touching regions share a color, trying 1 color, then 2, until one works, and the fewest colors it needs pays: 2 colors 1×, 3 colors 0.4×, 4 colors 2×, 5 colors 30×, and the two extreme maps, nothing touching (1 color) and everything touching (6 colors), share a 1,058.24× top pay. Return 96.0000%, exact over all 32,768 maps (`node tools/simulate-mapcolors.mjs`, which finds the colors a second way and checks every coloring). **Map Colors Boost** (player-favored) pays 1,699.28× for the extremes and 34× for 5 colors and returns 102.0000%. With reduced motion the colored map shows at once.
 
 ## Games lane: Room Booking, a scheduling game (NEW)

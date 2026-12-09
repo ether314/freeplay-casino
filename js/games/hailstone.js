@@ -133,15 +133,15 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${lineText}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${lineText}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${lineText}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${lineText}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(bandIdx >= 3 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `${lineText}! Pays ${fmtX(pay)}. You win ${fmt(ret - stake)}.`;
+      message.textContent = `${lineText}! ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. You win ${fmt(ret - stake)}.`;
       coinShower(bandIdx >= 3 ? 90 : 40);
       if (bandIdx === 4) winBanner('LONG FALL', ret - stake);
     }
