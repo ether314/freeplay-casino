@@ -183,6 +183,8 @@ html { scroll-padding-top: 140px; }
 @media (hover: hover) { .filter:not(.on):hover { border-color: rgba(227, 180, 94, 0.75); color: #f8df9c; } } /* UI-L153-1: an unselected filter shows a gold edge on hover */
 /* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
 body .filter:active:not(:disabled) { transform: translateY(2px); }
+/* UI-V1480-1: "Your numbers" in the top bar drops 2 px while held, like the dock and filter buttons, so a press reads on a phone. */
+body .numbers-btn:active:not(:disabled) { transform: translateY(2px); }
 body .filter:not(.on):active:not(:disabled) { border-color: rgba(227, 180, 94, 0.75); background: linear-gradient(rgba(227, 180, 94, 0.22), rgba(227, 180, 94, 0.08)); } /* UI-F571-1: a press on an unselected filter answers in colour (it had no change at all); the colour stays under reduced motion */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
 /* UI-W434-1: on the three-column desktop grid (860 px and up) a lone last tile sat at the left of its row (280 tiles: 93 full rows and one tile). It now sits in the middle column. Two-column widths (560 to 859 px) are unchanged. */
