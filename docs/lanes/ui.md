@@ -48857,3 +48857,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1685. Vision: the lobby's filters are at least 44 px tall at 320 × 568 (repeat after the filter wrap decision in set 1286). Check: every visible `.filter` measures at least 44 px tall at 320 × 568.
   1686. Vision: the lobby's tiles are inside the screen width at 768 × 1024. Check: every `a.tile` has `getBoundingClientRect().right` ≤ 768.5 at 768 × 1024.
 - Start: queue item 1684.
+
+## Set 1334 (1684, 1685 and 1686 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1684 (lobby ENTER labels at least 44 px tall at 768 × 1024): smallest of 315 is 44 px. Passes.
+- Item 1685 (lobby filters at least 44 px tall at 320 × 568): 44, 44, 44, 50, 50 px. Passes. (The two 50 px pills are the two-line "Player-favored" and "Free play" labels, decided in set 1286.)
+- Item 1686 (lobby tiles inside the screen width at 768 × 1024): 0 of 315 past 768 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1687. Vision: the lobby's ENTER labels are at least 44 px tall at 390 × 844 (repeat after the set 1333 and 1334 changes). Check: every `.tile-play` measures at least 44 px tall at 390 × 844.
+  1688. Vision: the lobby's tiles are inside the screen width at 390 × 844. Check: every `a.tile` has `getBoundingClientRect().right` ≤ 390.5 at 390 × 844.
+  1689. Vision: the lobby has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` ≤ 390 on the lobby at 390 × 844.
+- Start: queue item 1687.
