@@ -4120,3 +4120,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 8. Stop rule: a family with no single block left is recorded and closed, not ground down by more partial rules.
 - Owner decision needed: accept this standard as written, or change any item. Until then the lane follows it as written.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1073b result (2026-12-09): Lucky Numbers draw strip, 40 px
+- Injected: draw strip 56 to 40 px gave Draw 689 to 671 px, no text overflow. Official check: Draw 673 px (the official figure is recorded in the rule comment). Partial: 298 px still below the fold.
+- The draw strip is a display strip, not a control, so the 44 px tap rule does not apply (standard item 2).
+- `audit.cjs --widths 320,390 --ids lottery`: clean, exit 0.
