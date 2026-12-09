@@ -4183,3 +4183,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1083-1` (baccarat and baccaratboost; chip gap 4 px, one row). Official: Deal bottom 483 to 462 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
 - Partial: 87 px below the fold. The felt (190 px) is the next lever: its padding and the card row (118 px).
 - Next, set 1084: the baccarat felt padding and the card row, measured first with a child dump.
+
+## Set 1084 result (2026-12-09): Baccarat's felt gap, partial
+- Child dump first: the felt (190 px) holds the card row (118 px, two hands of 84 px cards) and the message (24 px), with a 16 px row gap and 6 px padding.
+- Rule `UI-O1084-1` (baccarat and baccaratboost, in the UI-O1083-1 line): felt gap 6 px. Official: Deal bottom 462 to 452 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep their 84 px height.
+- Partial: 77 px below the fold. Left: the card row (118 px) is the hand height (the heads of each hand) and the zones (56 px) are a fixed height (set 1056: two-line text). No single block left to shrink without a text or markup change.
+- Next, set 1085: a different route family, measured first. The shortest remaining family below the fold is Two Dice (76 px) and Suit Hunt (159), which both need the header; so set 1085 is the Vision item 5 check instead: the screen-by-screen check of phone sideways text sizes (small-text.cjs), a measurement only.
