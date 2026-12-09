@@ -13642,7 +13642,11 @@ Queue 825 (2026-12-09), results at 390x844@3, three runs:
 Queue 826 (2026-12-09), results at 1x, three runs each:
 1. RESULT: stage cover at 1600x900@1 and 1440x900@1: stage-gem cover at 1102 to 1105 by 689 px, 42.0 dB on every run (at the line, kept). The lowest copy in each view is that cover. Nothing under 41.
 2. Standing audit: not run; no srcset or css change shipped.
-Queue 827 next, from the Vision list: the desktop stage cover at 2x is the one stage view no queue has read at 1600 by 900 (`stage-gem-2x`, the parked family: no PNG master, so the harness skips it). Read only what the harness can score: the cover at 1600 by 900 at 1.25x (three runs), then the stage's boost cover at 1440 by 900 at 1x (three runs, if the harness draws it). Same rule as before.
+Queue 827 (2026-12-09), results:
+1. RESULT: stage cover at 1600x900@1.25, three runs: stage-gem cover at 1378 to 1381 by 861 px 41.3 dB (NEAR, the known desktop stage family, kept).
+2. NOT READ: the boost cover at 1440x900@1 is not drawn in the idle state (the harness draws no boost frame), so no reading. The parked stage-gem-2x item is unchanged.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 828 next: the desktop stage at 1.25 density has now read NEAR (41.3 to 41.4) at 1366 by 768, 1600 by 900 and 1280 by 720 at 1x and 1.25x; the next check is the same stage at 1920 by 1080 at 1.5x (three runs), where no queue has read the cover. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
