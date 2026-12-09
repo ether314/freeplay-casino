@@ -1,9 +1,9 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
-; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "deep" (Tidepool) bubble rings and a starfish; theme "cinder" (Cindervale) a ring of flame tongues and embers; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "deep" (Tidepool) bubble rings and a starfish; theme "cinder" (Cindervale) a ring of flame tongues and embers; theme "sky" (Cloudreach) a ring of cloud puffs and sparkles; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -134,6 +134,25 @@
                       (fill-ellipse image em x y rad rad (list 255 (ri (between r 100 200)) (ri (between r 30 80))) 0))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image em 0.6 0.6 0)))
+    ; Cloudreach: a ring of ten cloud puffs around the compass star, with sparkles between them and a few drifting puffs (wholly inside the canvas, clear of the title bands)
+    (if sky
+        (let ((cl (new-layer image "clouds" W H LAYER-MODE-NORMAL 96)) (sp (new-layer image "sparkles" W H LAYER-MODE-SCREEN 100)))
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (- (* k 0.62832) 1.5708)) (x (+ cx (* 214 (cos a)))) (y (+ cy (* 214 (sin a)))) (s (if (even? k) 1.0 0.78)))
+                  (fill-ellipse image cl x y (* 40 s) (* 26 s) '(255 255 255) 8)
+                  (fill-ellipse image cl (+ x (* 26 s)) (- y (* 8 s)) (* 26 s) (* 20 s) '(246 250 255) 6)
+                  (fill-ellipse image cl (- x (* 28 s)) (+ y (* 4 s)) (* 24 s) (* 17 s) '(240 246 255) 6)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image cl 1.2 1.2 0)
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2 5)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 76000)
+                      (begin
+                        (fill-poly image sp (list x (- y (* rad 3)) (+ x (* rad 0.7)) (- y (* rad 0.7)) (+ x (* rad 3)) y (+ x (* rad 0.7)) (+ y (* rad 0.7)) x (+ y (* rad 3)) (- x (* rad 0.7)) (+ y (* rad 0.7)) (- x (* rad 3)) y (- x (* rad 0.7)) (- y (* rad 0.7))) '(255 250 226))))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image sp 0.6 0.6 0)))
     ; the compass star: eight points, long on the axes
     (let ((st (new-layer image "star" W H LAYER-MODE-NORMAL 100)))
       (let loop ((k 0))

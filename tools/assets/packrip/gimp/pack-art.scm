@@ -10,6 +10,7 @@
          (frost (and (> (length job) 10) (equal? (list-ref job 10) "frost")))
          (deep (and (> (length job) 10) (equal? (list-ref job 10) "deep")))
          (cinder (and (> (length job) 10) (equal? (list-ref job 10) "cinder")))
+         (sky (and (> (length job) 10) (equal? (list-ref job 10) "sky")))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -42,7 +43,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
     ; pack rounds, round 14: the 18 equal wedges read as flat beige bands across the whole label; they now alternate wide and narrow and fade out with the distance from the mascot (a radial layer mask), a sunburst that glows from the middle
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder) 26 42))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky) 26 42))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a (if (even? k) 0.15 0.06))) (R 1400))
@@ -138,6 +139,9 @@
                   (fill-ellipse image em x y rad rad (list 255 (ri (between r 100 200)) (ri (between r 30 80))) 0)
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image em 0.9 0.9 0)))
+    ; Cloudreach: the card backdrop's sky (a sun, a rainbow arch behind the mascot, floating islands, puffs, birds and a cloud bank), re-laid for the tall label:
+    ; a smaller arch centred behind the mascot's head and the bank lifted above the ribbon
+    (if sky (sky-land image W H 3 r dark mid mid glow 0.36 0.62 0.2))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -146,7 +150,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost deep cinder)
+        (if (or night frost deep cinder sky)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
@@ -181,8 +185,8 @@
               (gimp-edit-fill seal FILL-FOREGROUND)
               (loop (+ x 14)))))
       (gimp-selection-none image)
-      (gimp-layer-set-opacity seal 55)
-      (gimp-layer-set-mode seal LAYER-MODE-OVERLAY))
+      ; Cloudreach's sky covers the whole label, so an overlay left the seals pale: they are laid on in normal mode, deep blue
+      (if sky (begin (gimp-layer-set-opacity seal 78) (gimp-layer-set-mode seal LAYER-MODE-NORMAL)) (begin (gimp-layer-set-opacity seal 55) (gimp-layer-set-mode seal LAYER-MODE-OVERLAY))))
     ; pack rounds, round 9: the tear line the game cuts along (13.4% of the height, y 214) is marked as a pack's perforation: a row of short dashes and a notch at each edge
     (let ((pf (new-layer image "perforation" W H LAYER-MODE-NORMAL 88)))
       (let loop ((x 60))
