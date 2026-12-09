@@ -48101,3 +48101,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1537. Vision: the lobby's tile "ENTER" label is at least 44 px tall at 390 × 844. Check: every `.tile-play` in the lobby's first screen measures at least 44 px tall at 390 × 844.
   1538. Vision: the top bar's back link is at least 44 px tall at 390 × 844 on keno. Check: the `.back` link measures at least 44 px tall on #/keno at 390 × 844.
 - Start: queue item 1536.
+
+## Set 1281 (1536, 1537 and 1538 pass; 1537 reworded; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1536 (lobby filter chips at least 44 px tall, 390 × 844): 44 px each, five chips. Passes.
+- Item 1537 (lobby tile ENTER labels at least 44 px tall, 390 × 844), reworded: the first draft said "on the first screen", but the first tile's label sits at 1774 px, below the first screen, so no label is on screen at scroll 0. The check now covers all 313 `.tile-play` labels on the lobby. Their heights are all 44 px (min 44, max 44). Passes.
+- Item 1538 (keno's back link at least 44 px tall, 390 × 844): `.back` is 44 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1539. Vision: the lobby's first tile's ENTER label is inside the tile at 390 × 844 (no label outside its tile's box). Check: every `.tile-play`'s box is inside its `a.tile`'s box on the lobby at 390 × 844.
+  1540. Vision: the lobby's hero text does not wrap a one-word last line at 390 × 844. Check: `node tools/ui/text-widows.cjs` reports 0 one-word last lines for the lobby at 390.
+  1541. Vision: keno's back link is at least 44 px wide at 320 × 568. Check: `.back` measures at least 44 px wide on #/keno at 320 × 568.
+- Start: queue item 1539.
