@@ -250,6 +250,16 @@
            (w (car (gimp-drawable-width tt))))
       (gimp-layer-set-offsets tt (/ (- W w) 2) 1226)
       (gimp-text-layer-set-color tt '(255 244 205)))
+    ; pack rounds, round 15: a faceted gem at each end of the ribbon, in the tier's own light color with a gold edge, so the three tiers read apart before the lettering does
+    (let ((gm (new-layer image "gems" W H LAYER-MODE-NORMAL 100)))
+      (for-each
+        (lambda (cx)
+          (fill-poly image gm (list cx 1232 (+ cx 30) 1268 cx 1304 (- cx 30) 1268) '(255 214 120))
+          (fill-poly image gm (list cx 1241 (+ cx 22) 1268 cx 1295 (- cx 22) 1268) (scale-color light 0.85))
+          (fill-poly image gm (list cx 1241 (+ cx 22) 1268 cx 1268 (- cx 22) 1268) '(255 252 236))
+          (fill-poly image gm (list cx 1241 cx 1268 (- cx 22) 1268) (scale-color light 1.0))
+          (fill-poly image gm (list cx 1268 (+ cx 22) 1268 cx 1295) (scale-color mid 0.9)))
+        (list 124 900)))
     ; pack rounds, round 4: a dark chamfered plate with a thin gold edge behind the count, so it no longer sinks into the crimp ridges.
     ; round 12: the plate (1440 to 1512) sat wholly inside the bottom crimp (it starts at 1408, SEAL 0.12), whose ridges still printed through the lettering; the ribbon is now 20 px shorter and the plate sits in the gap above the crimp
     (let ((pl (new-layer image "plate" W H LAYER-MODE-NORMAL 100)))
