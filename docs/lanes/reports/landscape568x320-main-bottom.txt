@@ -1,12 +1,4 @@
 bottom_px	route
-321	hilo
-321	hiloboost
-335	newhigh
-335	newhighboost
-335	rollflip
-335	rollflipboost
-340	twobag
-340	twobagboost
 347	aces5
 347	aces5boost
 347	redfive

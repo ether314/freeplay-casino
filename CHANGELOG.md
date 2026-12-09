@@ -1,3 +1,11 @@
+## UI lane: New High and Two Bag's main buttons are on screen on a phone held sideways at 568 by 320
+
+The gaps above the pick row and the board are tighter in that size, as on Roll Flip. The routes below 320 px go from 291 to 287.
+
+## UI lane: Roll Flip's Roll button is on screen on a phone held sideways at 568 by 320
+
+The gaps above the table and the pick row are tighter in that size, so the Roll button ends above the bottom edge. The routes below 320 px go from 293 to 291 with Hi-Lo.
+
 ## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways at 568 by 320
 
 The call block above Deal has 6 px less top margin in that size, so Deal ends above the bottom edge. Hi-Lo is the first route that clears; the list of routes below 320 px goes from 295 to 293.
