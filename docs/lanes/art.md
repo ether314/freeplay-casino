@@ -11252,6 +11252,14 @@ RESULT 981 DECIDED (2026-12-09, no change): seven-gem at the 234 strip box reads
 5. (queue 983) After queues 978 to 981: `node tools/ui/audit.cjs --ids slots,slotsboost` in the foreground, exit code recorded, so the layout is confirmed clean after the strip change.
 RESULT 983 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids slots,slotsboost` in the foreground, exit code 0 (the audit's last line is recorded in its output). The strip change of queue 978 did not move any layout finding.
 
+### Vision (round, 2026-12-09, after queues 978 to 983; the queue is spent)
+
+1. (queue 984) The halo win pictures (queue 980, Blocked): read the win path in `js/games/slots.js` from line 432 to its end, and write the exact cell attributes a win sets (src, srcset, sizes, the master name) into the notes as the spec for a `WIN=1` harness step. Notes only; no harness change this queue.
+2. (queue 985) Lobby: the 1.25x Gem Rush tile (`tile-gem-rush-224`, 44.9 dB at 193 px, queue 942): a check at 1366x768@1.25 (three runs; the reel view there drew no tile line earlier). Read only.
+3. (queue 986) The `REVIEW.md` lines for the art lane (queue 971): the boost SPIN master and the stage-gem-2x PNG master are still person-only and not on REVIEW.md's current list. Add the two lines back to REVIEW.md as `- [ ]` items (the lane's rule: person-only work goes in REVIEW.md), with the queue numbers. A notes and REVIEW change only.
+4. (queue 987) The byte total of the whole machine route at 1440x900@1.5 (BOOST=1 and idle), after queues 978 and 953, against queue 959's 421,008 bytes. Measurement, one RESULT line.
+5. (queue 988) Notes housekeeping: the top log of `docs/lanes/art.md` states the usage figures are not visible; confirm that line is at the top and dated 2026-12-09. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
