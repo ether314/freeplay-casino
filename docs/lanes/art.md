@@ -13143,4 +13143,7 @@ Queue 742 (written 2026-12-08):
 1. Vision: a 2x copy for the logo's 501 to 600 px widths: measure `logo-gem-rush-320.webp` against `logo-gem-rush-384`-class copies at boxes 339, 350 and 363 px (2x, 560 by 995 and 600 by 1066), then cut the smallest lossless copy at or above 363 px that reads 42 or higher. Check: the readings at each box, in these notes, before and after the cut.
 2. Vision: the css rule for that band (`css/scene.css`, cross-lane for the ui lane, the 501 to 600 px at density 2), written like the 256 rule. Check: `node tools/playtest/machine-draws.cjs` on those two views reads 42 or higher, and `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exits 0.
 
-Start: queue 742 item 1.
+1a RESULT (2026-12-09, measured; the 320 copy by box, one run each, `ROUTES=slots`, 2x): 308 px 41.0 (510 by 900), 320 px 61.8 (530 by 900, the exact box), 333 px 38.7 (550 by 900), 345 px 37.9 (570 by 900), 357 px 37.0 (590 by 900), 363 px 37.3 (600 by 1066). The 320 copy reads only at its own box. The copies already in `assets/machine` are 340, 368 and 404 (base and boost), so the cut is a choice among them, not a new file yet.
+1b NEXT (not run): a swap test of the 340 copy at the 333 px box and the 368 copy at the 345 to 363 px boxes, one css change per test, restored with `cmp` after each. Adopt a copy for a box only at 42 or higher and no box below its baseline (the 320 copy above). The css change is cross-lane (`css/scene.css`, ui lane), so it is logged in `docs/lanes/cross-lane.md`.
+
+Start: queue 742 item 1b.
