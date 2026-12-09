@@ -1,3 +1,7 @@
+## UI lane: Six Symbols shows its six picks in three columns on a phone held sideways
+
+On a phone turned sideways (about 375 to 430 px tall), Six Symbols stacked its six picks in two columns, so the Roll button sat about 618 px below the screen and you had to scroll past the whole board to reach it. The picks are now three columns of 96 px, and the Roll button is 715 px down instead of 993 px. In portrait nothing changes.
+
 ## UI lane: the bet dock stays on screen on a phone for every chip game
 
 On a phone in portrait, only roulette's bet dock stuck to the foot of the screen. Crash, keno, mines, sicbo and pickthree scrolled their Bet, Deal, Play or Spin button away with the board. All six docks now stick like roulette's, so the main action stays in reach while the board scrolls.

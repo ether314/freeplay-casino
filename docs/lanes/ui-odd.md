@@ -3735,4 +3735,16 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` (portrait widths must not change). Check: exit 0.
 3. `node tools/ui/audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` at the landscape-sized check in `KNOWN_LIMITS` terms (the audit's own widths). Check: exit 0; if a landscape row fails, revert item 1 and write the result here.
 
-- Next: item 1 of set 1031 (the landscape pick-grid rule for Six Symbols).
+## Set 1031 result (2026-12-09)
+- Item 1 PASS: rule `UI-O1030-1` in `css/app.css` (landscape block after `.tile-play`): Six Symbols picks in three columns, 96 px tall. Roll bottom at 667 by 375 went from 993 px to 715 px (`landscape-check.cjs --ids sixsymbols,sixsymbolsboost`). The six pictures are inside their buttons (not clipped, 133 by 64 px in a 204 by 96 button). Screenshot checked: `scratchpad/probe/symbols-landscape.png`. Still 340 px below the viewport: the height-limit decision (set 1021) stands for this route.
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` exit 0: clean (portrait unchanged).
+- Item 3 PASS: `audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` exit 0: clean (4 screens, default widths).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1032 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games (Roll, 24 routes at 667 by 375, from set 1029): the next-largest is Dice Duel at 788 px (`diceduel`, `diceduelboost`). Trace it the way set 1030 did (Playwright, `#/diceduel`, list the stage's tallest children), then write the element and its height here. Check: the element is named.
+2. If the cause is one rule in `css/app.css` (UI-owned), the same three-column or shorter-height change as set 1031, measured with `landscape-check.cjs --ids diceduel,diceduelboost`. Check: Roll bottom drops, and the portrait audit is unchanged. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids diceduel,diceduelboost`. Check: exit 0 (only if item 2 changed CSS).
+
+- Next: item 1 of set 1032 (trace Dice Duel).
