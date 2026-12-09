@@ -48568,3 +48568,22 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1628. Vision: blackjack's dealt Hit and Stand are on screen at scroll 0 at 360 × 640. Check: after a bet and Deal at 360 × 640, the exact "Hit" and "Stand" buttons' bottoms are at most 640 px.
   1629. Vision: dice's Roll is on screen at scroll 0 at 412 × 915. Check: dice's exact "Roll" button bottom is at most 915 px at scroll 0 at 412 × 915.
 - Start: queue item 1627.
+
+## Set 1314 (1627 and 1628 pass; 1629 is a finding; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1627 (blackjack's Deal on screen at 412 × 915, and the short-phone rules must not apply): Deal bottom 692 px, inside 915. The felt is 333 px, above 276 px, so the 276 px and 222 px rules do not apply. Passes.
+- Item 1628 (blackjack's dealt Hit and Stand at 360 × 640): bottoms at 562 px, inside 640. Passes.
+- Item 1629 (dice's Roll on screen at scroll 0, 412 × 915): fails. Roll's bottom is at 1044 px, 129 px below the screen. The stack at 412 × 915, against 390 × 844 (for comparison):
+  - game head 139 to 205 (both)
+  - felt 217, 271 px tall (390 × 844: 239 px)
+  - dice panel 498, 348 px tall (390 × 844: 248 px)
+  - bet dock (`.bj-panel`) 854, 190 px tall (390 × 844: 114 px). Its bet line wraps at this width.
+  - Decision: not fixed in this set. The fix is in dice's bet line and dice panel at widths between 390 and 420 px. It is queued as item 1630 with a check, so the next section decides it with the numbers. Reached by scrolling for now; Roll reachable after a scroll (set 1313 measured the same at 360 × 640).
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set and a finding.
+- Queue (open; three items):
+  1630. Vision: dice's Roll is on screen at scroll 0 at 412 × 915. Check: dice's exact "Roll" button bottom is at most 915 px at scroll 0 at 412 × 915. Files: `js/games/dice.js` (bet line markup) and `css/app.css` (the dice rules near lines 1194 and 1325).
+  1631. Vision: dice's Roll stays on screen at scroll 0 at 390 × 844 after 1630. Check: dice's exact "Roll" button bottom is at most 844 px at 390 × 844 (regression check on the 1630 change).
+  1632. Vision: crash's Bet is on screen at scroll 0 at 412 × 915. Check: crash's exact "Bet" button bottom is at most 915 px at 412 × 915.
+- Start: queue item 1630.
