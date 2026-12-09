@@ -1,3 +1,7 @@
+## UI lane: the lobby's header controls and brand are full tap size on a phone held sideways
+
+On a phone held sideways at 844 by 390 and similar heights, the header's Sound, menu, Your numbers and brand controls are 44 px tall (they were 34 to 40 px). The header height is unchanged. The portrait layout is unchanged.
+
 ## Games lane: Map Colors, a map-coloring game (NEW)
 
 - Six regions sit on a ring, and a line joins every pair that touches (each of the 15 pairs touches or not, on its own). The game then colors the map so no two touching regions share a color, trying 1 color, then 2, until one works, and the fewest colors it needs pays: 2 colors 1×, 3 colors 0.4×, 4 colors 2×, 5 colors 30×, and the two extreme maps, nothing touching (1 color) and everything touching (6 colors), share a 1,058.24× top pay. Return 96.0000%, exact over all 32,768 maps (`node tools/simulate-mapcolors.mjs`, which finds the colors a second way and checks every coloring). **Map Colors Boost** (player-favored) pays 1,699.28× for the extremes and 34× for 5 colors and returns 102.0000%. With reduced motion the colored map shows at once.
@@ -21,6 +25,13 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 ## Games lane: Symmetry Grid, a pattern game (NEW)
 
 - A 3×3 grid of light and dark cells is dealt, and the game turns and flips it, one move at a time, to see whether it looks the same: a quarter turn, a half turn, a left-right mirror, an up-down mirror and the two diagonal mirrors. The set of moves that match decides the pay: no symmetry 0.2×, one mirror line 1×, a half turn only 3×, two diagonal or two straight mirrors 6×, all eight 15.24×. Return 96.0000%, exact over all 512 patterns (`node tools/simulate-symmetrygrid.mjs`, with a Burnside's-lemma check of every move). **Symmetry Grid Boost** (player-favored) pays 19.08× for all eight and returns 102.0000%. With reduced motion the result shows at once.
+
+## Art lane: Pack Rip is a trading-card game now (Glowfen, 81 cards)
+
+- The 81 creatures are Blender-modeled vinyl-toy monsters painted in GIMP onto a backdrop of their element (Ember, Aurum, Grove, Gale, Tide, Umbra), and every card follows the trading-card genre's layout as closely as the owner allowed (2026-12-09, `CLAUDE.md` "Reference games"): a name bar with an attribute orb, 1 to 12 level stars, the picture, a set code (GLF-001 to GLF-081), a type line such as [Grove / Pounce Beast], two lines of text and an ATK and DEF line, in a metal frame that is bronze, silver, gold, rose gold, bright gold or prismatic by rarity. The creatures, names, text and pictures are all this project's own. ATK and DEF are flavor only; a card still pays only its rarity's multiple (shown on the star row), so the 102% return is untouched.
+- Foil finishes climb with rarity: a moving sheen from Uncommon, a gold-foil name from Rare, a rainbow holo picture from Epic, and a crosshatch prismatic foil with a hue-shifting aura on Mythic. The card tilts and its foil follows your finger or pointer.
+- The packs are Blender foil pouches (crimped seals, crinkles, a rainbow softbox in the foil) with a GIMP-painted label. Drag across the top to peel the lid along a jagged tear: light leaks out of the gap, the lid flies off, a burst of sparks and a spray of rays follow, and the first card rises out. Rarer cards charge (rays, a pulse, a shaking card) before they flip, then flash with a burst of stars; Legend and Mythic shake the stage. Each tier has its own card back. With reduced motion on, every effect is off and a tap opens the pack.
+- The Binder and the row of revealed cards use small pictures of the same art. The lobby's Pack Rip tile shows the three packs.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 

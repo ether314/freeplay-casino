@@ -213,7 +213,7 @@ export const artPickThree = () => h('div', { class: 'art art-keno' }, h('div', {
 export const artDoubles = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 6));
 export const artAceHunt = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artSuitHunt = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false)); // one card (art lane, 2026-11-24)
-export const artPackRip = () => fanCards([['C', '✦', false], ['R', '✦', true], ['E', '✦', false]]); // Pack Rip (games lane, 2026-12-08): three cards fanned; the art lane can replace it
+export const artPackRip = () => h('div', { class: 'art art-pr' }, h('div', { class: 'art-rays' }), ...['sprout', 'ember', 'prism'].map((t) => h('img', { class: 'pr-tp ' + t, src: `assets/packrip/pack-${t}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }))); // Pack Rip (art lane, 2026-12-09): the three foil packs, Ember in front
 export const artWildTriple = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('bell', 'r'));
 export const artBellBonus = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('bell-gold', 'l'), sym('bell-gold', 'c'), sym('bell-gold', 'r'));
 export const artStarDouble = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('star', 'l'), sym('star', 'c'), sym('seven', 'r'));

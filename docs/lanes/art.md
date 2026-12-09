@@ -2,6 +2,27 @@
 
 > **Current queue: the last Vision list at the end of this file (round after queues 560 to 564: queues 566 to 569 are done; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
+## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
+
+weekly figure: not visible. five-hour figure: not visible. (A session cannot read the usage display; it works as usual and stops at 98% once a figure shows.)
+
+Shipped (section 1): the whole look of `js/games/packrip.js`, `css/packrip.css`, `js/games/packrip-cards.js` (card data only), the new `js/games/packrip-fx.js` and `assets/packrip/`. The cross-lane edit to the games lane's files is the owner's direct request (log line in `cross-lane.md`); the math (`packrip-math.js`) is untouched, the return stays 102.0000% on every tier.
+
+- 81 creatures (the same table as before) rendered by Blender (`tools/assets/packrip/creatures.py`, from `creatures.json` made by `export-creatures.mjs`), composed in GIMP onto an element backdrop (`compose.py` + `gimp/compose.scm`), `webp.sh` writes `assets/packrip/glowfen/art/NN.webp` (512 px) and `thumb/NN.webp` (160 px).
+- Six frames (`frame_maps.py maps`, `frames.py`, `frame_maps.py post`): exact signed-distance shapes rendered as bump-mapped metal, 960 px wide, so the boxes in `css/packrip.css` (percentages of 640 by 896) match the art to the pixel. `frame_maps.py css` prints the layout.
+- Six element orbs (`orbs.py`, 256 px, trimmed to 128), three card backs (`card_back.py` + `gimp/card-back.scm`), three foil packs (`pack_art.py` + `gimp/pack-art.scm` paint the label; `packs.py` wraps it on a Blender pouch; 560 px and a 200 px copy for the lobby tile).
+- Layout (CSS only): name bar and orb, level stars (CSS stars), art box, set code, type line, lore, ATK / DEF. The payout is on the star row ("Pays ×8"), the rarity word under the art. Foil by rarity: sheen from Uncommon, foil name from Rare, holo picture from Epic, crosshatch prismatic from Mythic.
+- Ceremony: the pack's lid and body are one picture cut along a jagged tear; the drag peels the lid (pivot at the end you pull toward), light leaks out of the gap, the lid flies off, `packrip-fx.js` throws sparks and rays; rare cards charge before they turn (the existing `BEAT` times) and burst when they do; Legend and Mythic flash and shake the stage. Reduced motion draws none of it.
+
+Decisions (and what was rejected): (1) stars and the foil are CSS, not images: a Blender star gem cost a render pass for 7 px; (2) the card text is real DOM text over a frame image with holes, not baked into the picture, so it scales, wraps and is read by a screen reader; the frame is `aria-hidden`; (3) a pull past 55% of the pack width commits the tear on release (the old rule needed 100%); (4) the tear needs a 50-50 jagged edge shared by two clip-paths rather than a mask image, so it costs no file; (5) rejected: one canvas per card for holo (heavy on phones), a WebGL card (a second renderer for one game).
+
+Lessons (GIMP): a Script-Fu error inside `-b '(begin ... (gimp-quit 0))'` skips the quit and GIMP waits forever, so the drivers pass a second `-b '(gimp-quit 0)'`; `load` inside a function defines the helpers only in that function, so load `compose.scm` at the top level. Blender: Cycles here has no denoiser (`use_denoising = False`), so supersample.
+
+Person-only: see `REVIEW.md` (look at the cards and the tear on a real phone, listen to the reveal sounds with the new flashes).
+
+Queue (each item names its check): (1) a second set with its own creatures, packs and backs (the same 102% math; a set switch on the tier row, a Binder per set; check: `tools/playtest/packrip.cjs` extended for the second set); (2) a glitter texture for the epic and legend holo (GIMP noise, `assets/packrip/foil-glitter.webp`; check: the screenshots at 390 and 1280); (3) a second card back per rarity pull (a gold back for the 5th card; check: the deck screenshot); (4) pack art per tier with a different mascot each visit (check: `tools/assets/check-assets.cjs`).
+
+
 ## How to check the copy table (2026-12-08, queue 612 item 1)
 
 Three commands, run from the repo root:
@@ -13735,7 +13756,17 @@ Queue 903 (2026-12-09, DONE, PASS, no change): boost SPIN at 601x900@2 and 700x9
 Queue 904 (2026-12-09, DONE, PASS, no change): normal SPIN at exactly 600 px: 2x draws the 784 copy at 988 by 132 px, 45.1 dB; 1.5x draws it at 741 by 99 px, 46.3 dB (both kept).
 Queue 905 (2026-12-09, DONE, PASS, no change): normal SPIN at the two ends of the 481 to 599 band, three runs each: 599x900@1.5 draws the 784 copy at 740 by 99 px, 46.3 dB; 481x900@2 draws it at 772 by 132 px, 45.1 dB. Both kept.
 Queue 906 (2026-12-09, DONE, PASS, no change): boost at the two band ends, three runs each: pill 904 copy 740 by 99 px at 46.1 dB and 772 by 132 px at 44.9 dB; sheen 311 by 158 px at 55.4 dB and 324 by 211 px at 55.6 dB. The 904 change did not move the sheen. All kept.
-Queue 907 next, from the Vision list: the boost SPIN at 760x900@1.5 and 760x900@2 (the top of the bar window, 601 to 760 px, the last span not measured at 1.5x), three runs, read only. Same rule as before.
+Queue 907 (2026-12-09, DONE, PASS, no change): boost SPIN at the top of the bar window, three runs: 760x900@1.5 draws `spin-gem-boost-bar-1060` at 952 by 99 px, 51.4 dB; 760x900@2 draws `spin-gem-boost-bar-1290` at 1270 by 132 px, 48.7 dB. Both kept.
+Queue 908 (2026-12-09, DONE, PASS, no change): normal SPIN at 760x900, three runs: 1.5x draws `spin-gem-bar-1060` at 952 by 99 px, 51.0 dB; 2x draws `spin-gem-bar-1290` at 1270 by 132 px, 48.4 dB. Both kept.
+Queue 909 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@2, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept).
+Queue 910 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@3, three runs: 1432 by 2203 and 1436 by 2208 px, 41.4 dB (NEAR, kept).
+Queue 911 (2026-12-09, DONE, PASS, no change): portrait stage cover at 430x932@2, three runs: 1004 by 1545 and 1007 by 1550 px, 41.4 dB (NEAR, kept).
+Queue 912 (2026-12-09, DONE, PASS, no change): boost stage cover at 390x844@2 on slotsboost, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept). The boost cover reads the same as the normal cover at this box.
+Queue 913 (2026-12-09, DONE, PASS, no change): boost stage cover at 430x932@2, three runs: 1004 by 1545 and 1007 by 1550 px, 41.4 dB (NEAR, kept), the same as the normal cover in queue 911.
+Queue 914 (2026-12-09, DONE, PASS, no change): portrait stage cover at 412x915@2, three runs: 991 by 1524 and 994 by 1529 px, 41.4 dB (NEAR, kept).
+Queue 915 (2026-12-09, DONE, PASS, no change): desktop stage cover at 1366x768@1.375, three runs: 1378 by 861 and 1382 by 864 px, 41.3 dB (NEAR, kept; the same desktop family as queue 893).
+Queue 916 (2026-12-09, DONE, PASS, no change): logo at 1366x768@1.375, three runs: `logo-gem-rush-288` at 237 by 59 px, 45.6 dB (kept).
+Queue 917 next, from the Vision list: the boost logo at the same window on slotsboost (`logo-gem-rush-boost-320`, read at 1280x800@1.5 in queue 894 at 45.8 dB), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
