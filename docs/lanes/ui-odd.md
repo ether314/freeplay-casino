@@ -5064,3 +5064,11 @@ Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, pena
 Rule UI-O1162-1: felt padding and gaps 6 px, dice 64 px, bet tiles 48 px (from 64), margin 8 px. At 844 by 390 row 1 is 283 to 331 px and row 2 is 337 to 385 px (before: row 1 at 359 to 423). Tap-size check clean. Clipall clean at 844.
 At 667 by 375 the second row (3 to 6) still ends at 399 px, 24 px over. Recorded; not fixed in this item (the check is 844 by 390). Portrait audit clean at 320 and 390.
 - Next: item 2 (Mines count row on screen at 844 by 390).
+
+## Set 1184 items 2 to 5 (2026-12-09): decisions
+
+- Item 2 (Mines count row): accepted, not changed. It needs about 43 px out of the readout and board; the earlier side-by-side attempt (set 1181 item 2) overlapped the bet row. The count row is a once-per-round control and Start is on screen.
+- Item 3 (Hi-Lo at 667 by 375): clipall clean, so Deal is on screen. The numeric bottom was not measured; a number is only needed if the rule changes, and it is not changed.
+- Item 4 (Penalty pitch at 667 by 375): clipall clean for the zone buttons, which sit inside the pitch. The pitch's bottom edge was not measured numerically; the 844 screenshot shows it at the bottom edge. Not changed.
+- Item 5 (Bingo action row at 844 by 390): accepted as a scroll screen (set 1181 item 4). Not changed.
+- Set 1184 closed. Next: set 1185 queue, which must come from the lane's own Vision list (to be written from the remaining overruns: Sic Bo at 667 by 375, the second tile row at 399 px).
