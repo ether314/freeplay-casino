@@ -31,7 +31,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await pg.waitForTimeout(800);
       const icons = await pg.evaluate(() => [...document.querySelectorAll('img[src*="?pt"]')].map((i) => {
         const r = i.getBoundingClientRect();
-        return { src: i.getAttribute('src'), w: r.width, h: r.height, srcset: i.getAttribute('srcset') ?? '', sizes: i.getAttribute('sizes') ?? '' };
+        return { src: i.getAttribute('src'), cur: i.currentSrc, w: r.width, h: r.height, srcset: i.getAttribute('srcset') ?? '', sizes: i.getAttribute('sizes') ?? '' };
       }));
       const seen = new Set();
       for (const ic of icons) {
@@ -39,7 +39,7 @@ srv.listen(0, '127.0.0.1', async () => {
         const key = file + ic.w.toFixed(1);
         if (seen.has(key)) continue;
         seen.add(key);
-        console.log(`${v} ${file} box ${ic.w.toFixed(2)} x ${ic.h.toFixed(2)} css px (device ${(ic.w * +dpr).toFixed(1)} px); srcset: ${ic.srcset.slice(0, 120)}`);
+        console.log(`${v} ${file} box ${ic.w.toFixed(2)} x ${ic.h.toFixed(2)} css px (device ${(ic.w * +dpr).toFixed(1)} px); drawn: ${(ic.cur || '').split('/').pop().replace(/\?.*$/, '')}; srcset: ${ic.srcset.slice(0, 120)}`);
       }
       if (!icons.length) console.log(`${v} no ?pt icons found after opening the Paytable`);
       await ctx.close();
