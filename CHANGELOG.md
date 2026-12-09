@@ -48,6 +48,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 
 ## Games lane: Mirror Maze, a light-beam game (NEW)
 
+- Mirror Maze has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 1 or 2 bounces (about 2 deals in 3) and moving that money to the long beams: 6 to 7 bounces 5.56×, 8 or more 21.98× (6.41× and 24.62× on the Boost). The Paytable shows both. The maze is drawn smaller so Deal stays above the fold, and a zero pay reads "Pays nothing".
+
 - A 3×3 grid holds "/" and "\" mirrors in some cells. A beam of light enters the left edge of the middle row and bounces off every mirror in its way, drawn piece by piece, until it leaves the grid. The number of bounces pays: none (a straight shot) 5×, one to three 0.2× to 0.7×, four 1.5×, five 2.2×, six or seven 4.24×, eight or more 13.2×. Return 96.0000%, exact over all 19,683 layouts (`node tools/simulate-mirrormaze.mjs`, which also checks that every beam retraces itself from its exit). **Mirror Maze Boost** (player-favored) pays 5.09× for six or seven bounces and 15.84× for eight or more and returns 102.0000%. With reduced motion the beam shows at once.
 
 ## Games lane: Symmetry Grid, a pattern game (NEW)
