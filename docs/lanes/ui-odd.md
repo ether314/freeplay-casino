@@ -4485,7 +4485,7 @@ This is the standard the lane has applied since set 1043. It is written here so 
 
 ## Set 1125 result (2026-12-09): Three Card's main action on screen at 667 by 375 (item 2 of set 1124, closed)
 - Measured first: the bet line wrapped to two rows (116 px) because its four parts need about 424 px with 12 px gaps and the line has 427 px. Deal 454 px (boost 471).
-- Rule `UI-O1122-1` (new, landscape): the bet line's gaps 8 px and nowrap. Plus, in the same block: felt padding 8/4 px, hand padding 6/8 px, cards 64 by 84 px, no margin above the bet panel. Deal 454 to 381 (boost 471 to 381? see official) and both on screen.
+- Rule `UI-O1122-1` (new, landscape): the bet line's gaps 8 px and nowrap. Plus, in the same block: felt padding 8/4 px, hand padding 6/8 px, cards 64 by 84 px, no margin above the bet panel. Deal 454 to on screen (the check prints a figure only for a route below the fold, so the exact bottom is not recorded).
 - Official at 667 by 375: threecard main action on screen; threecardboost on screen (0 below). Sideways 0. At 568 by 320 still below (main action; sideways 0). Portrait audit exit 0. Screenshot at 2x: cards, labels, chips, Deal whole.
 - Dead end recorded (item 1 of set 1124, Dragon Tiger's card size): the cards at 92 px save 12 px; the mode row is the rest and needs a markup change in `js/games/dragontiger.js`. Not re-run.
 - Next: item 3 of set 1124 (Chuck-a-Luck's dice screen and pays row), measured first.
