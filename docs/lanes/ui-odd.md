@@ -4271,3 +4271,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Cherry Scatter, Vault Key and Dragon Tiger (Spin 526, Deal 554, Deal 523 px): the stake panel's chips and bet line, measured like Chuck-a-Luck (set 1081) and Baccarat (set 1083). Check: the landscape run, sideways 0.
   5. Overunder boost (Roll 532 px, its boost is 17 px taller than the base at 515 px): find the boost-only block with a child dump. Check: the landscape run; the base and boost bottoms match or the difference is recorded.
 - Next: start item 1 (Dice Duel's pays line), measured first.
+
+## Set 1097 result (2026-12-09): Dice Duel's Roll is on screen at 667 by 375
+- Block dump first: pays 67 px in two rows, chips a 2x2 block 102 px beside the bet line, the message 30 px, the screen 142 px, Roll bottom 440 px.
+- Rule `UI-O1097-1` (set in the UI-O1081-1 block; diceduel and diceduelboost): the chips in one row (gap 4 px); the three pays pills in one row (the Chuck-a-Luck pattern of set 1082); the message at 2 px margin with no padding (set 1089); the dice screen 4 px top and bottom padding with no minimum height.
+- Official: Roll bottom 440 to 379 px, then 0 below the fold after the screen padding (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: each pill's scrollWidth equals its clientWidth; the message's scrollHeight equals its clientHeight. Portrait audit clean. Screenshot at 667 by 375: chips, pills and Roll on screen.
+- Dice Duel is the first odd route with its Roll inside the fold after the 1072-1097 sets; the notes' below-fold count moves by one (71 to 70 at the next full run).
+- Next: Vision 2 of set 1096 (Triple Pick's face row, Roll 418 px), measured first.

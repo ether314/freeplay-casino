@@ -1,3 +1,7 @@
+## UI lane: Dice Duel's Roll button is on screen on a phone held sideways
+
+On a phone held sideways, Dice Duel's Roll button sat 65 px below the bottom edge. Its three odds pills now sit in one row, its chips in one row, and the message and table padding are tighter, so Roll is on screen at 667 by 375. Each pill and the message keep their full text, and the portrait layout is unchanged.
+
 ## UI lane: Baccarat's hands are shorter on a phone held sideways
 
 On a phone held sideways, Baccarat's hand boxes had 12 px of padding above and below and a card row 4 px taller than its 84 px cards. The padding is 8 px and the card row is 84 px, so Deal moves up from 452 to 438 px at 667 by 375. The cards keep their size, and the portrait layout is unchanged.
