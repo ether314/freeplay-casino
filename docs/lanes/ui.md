@@ -47401,3 +47401,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1383. Vision: the full audit's layout on mines at 320 and 390 px stays clean after 1381. Check: `node tools/ui/audit.cjs --ids mines --widths 320,390` exits 0 (to be re-run).
 - Start: queue item 1381.
 
+## Set 1229 (1381 to 1383 pass: mines' result line is on screen at 320 × 568; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Container restart note: the worker restarted during set 1229's audit (exit 137) and the static server was down; restarted it with `python3 -m http.server 8765 --bind 127.0.0.1`. The uncommitted mines rule survived.
+- Item 1381 (mines' result line in the viewport at scroll 0, 320 × 568): the board was 264 px. Fix: UI-B1381-1 in `css/app.css`, a short-phone rule (max-width 360 and max-height 600): grid 224 px, gaps 5 px, padding 4 px, board gap 6 px. The result line now ends at 566 px (was 614). Passes.
+- Item 1382 (mines' dock clears the result line at the bottom scroll): 320 × 568 result bottom 96, dock top 158; 390 × 844 result bottom 364, dock top 426. Passes.
+- Item 1383 (mines audit and fold check): `node tools/ui/audit.cjs --ids mines --widths 320,360,390` exits 0; `node tools/ui/fold-check.cjs` exits 0 (0 folds, 0 gaps outside the band). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1384. Vision: the short-phone board rules on sicbo, pickthree and mines leave each game's Start or Roll button in view at scroll 0 at 320 × 568 (the fold check's main action at this width). Check: `node tools/ui/fold-check.cjs` shows no new main action below the fold for those three at 390 × 844 and the landscape check at 320 × 568 shows no new finding (to be run).
+  1385. Vision: the mines board at 360 × 640 keeps its cells at least 36 px (the rule is max-width 360, so 360 wide is the edge of it). Check: `.mn-cell` width at least 36 px at 360 × 640 (to be measured).
+  1386. Vision: the mines and sicbo short-phone rules do not apply at 390 × 844 (the cells and dice keep their 390 sizes). Check: mines `.mn-cell` and sicbo `.craps-die` at 390 × 844 match their sizes recorded in set 1217 and set 1220 (to be measured).
+- Start: queue item 1384.
+

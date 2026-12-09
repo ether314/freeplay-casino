@@ -1,3 +1,7 @@
+## UI lane: mines' result line is on screen at 320 by 568
+
+On the smallest phones, mines' result line sat below the fold. The board is a little shorter there (a 224 px grid and tighter gaps), so the result line ends inside the screen and the bet dock still clears it. The cells keep their numbers and gems.
+
 ## UI lane: Pick Three's result line clears the bet dock on a short phone
 
 On a phone 320 px wide and 568 px tall, Pick Three's result line sat over the top of the pinned bet dock. The board is a little shorter on phones this small (the dice are 52 px and the gap above the result line is smaller), so the line sits above the dock. The dice keep their faces.
