@@ -5152,5 +5152,5 @@ Decision: this is a real regression for landscape tap targets. The fix is not a 
 
 ## Set 1189 item 0 result (2026-12-09)
 
-The 11 routes the sweep missed were probed in a second run: arcade, catch, dig, echo, lockpick, memory, play-money, reaction, stack and strike have no small drawn controls at 667 by 375; progress has 4 (added to docs/lanes/reports/drawn667.txt). Total: 128 routes with none, 180 with at least one, of 318 (the count 180 is unchanged; 4 more routes have nothing small only if the progress page counts as clean, which it does not).
+The 11 routes the sweep missed were probed in a second run: arcade, catch, dig, echo, lockpick, memory, play-money, reaction, stack and strike have no small drawn controls at 667 by 375; progress has 4 (added to docs/lanes/reports/drawn667.txt). Total of 318 routes: 137 with no small drawn control, 181 with at least one (the first run's 127 clean and 180 with one, plus the second run's 10 clean and progress).
 - Next: set 1189 item 1 (measure the zoom's effect on the fold).
