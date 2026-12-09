@@ -1,3 +1,7 @@
+## UI lane: Sic Bo's bet tiles are on screen on a phone held sideways
+
+On a phone held sideways, Sic Bo's dice, felt and bet tiles are smaller, so the first two rows of bet tiles end on screen at 844 by 390 (the first row ended at 423 px before). The portrait layout is unchanged.
+
 ## UI lane: Penalty Shootout's goal is on screen on a phone held sideways
 
 On a phone held sideways, the Penalty Shootout goal is narrower (216 px, from 380), so its lowest shot zones end on screen at 844 by 390 and 667 by 375. The portrait layout is unchanged.

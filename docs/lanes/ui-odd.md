@@ -5058,3 +5058,9 @@ Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, pena
 3. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke dice,slots,sicbo,mines` (and `--smoke` routes touched).
 
 - Next: item 1 of set 1184.
+
+## Set 1184 item 1 result (2026-12-09): Sic Bo row 1 on screen at 844 by 390
+
+Rule UI-O1162-1: felt padding and gaps 6 px, dice 64 px, bet tiles 48 px (from 64), margin 8 px. At 844 by 390 row 1 is 283 to 331 px and row 2 is 337 to 385 px (before: row 1 at 359 to 423). Tap-size check clean. Clipall clean at 844.
+At 667 by 375 the second row (3 to 6) still ends at 399 px, 24 px over. Recorded; not fixed in this item (the check is 844 by 390). Portrait audit clean at 320 and 390.
+- Next: item 2 (Mines count row on screen at 844 by 390).
