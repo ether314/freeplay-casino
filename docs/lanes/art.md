@@ -13667,7 +13667,8 @@ Queue 838 (2026-12-09), refresh of the Blocked boxes, read only:
 2. Diamond at 1024x768@1.25: the box jitters by one pixel between runs. Four runs: 41.9 dB at 128 px on three, 40.9 dB at 129 px on one. The 129 reading is the parked diamond family (UNDER); the 128 reading is NEAR-above. No copy changed.
 3. Stage cover at 1600x900@1.25: 41.3 dB (NEAR, kept).
 Queue 839 (2026-12-09), results at 1366x768@1.5, three runs for the reel: stage cover at 1503 by 940 px 41.3 dB (NEAR, known family); amethyst-160 at 154 by 154 px 41.4 dB (NEAR, kept). Nothing under 41. Lobby symbols at 1366x768 DS=1.5: 9 pairs at or above 42, lowest 44.84 dB.
-Queue 840 next: the amethyst-160 NEAR box at 154 px (1366 by 768 at 1.5x) is the second 160-family NEAR reading on desktop; read it three more times at 1366 by 768 at 1.5x and once at 1280 by 800 at 1.5x (read only). A copy changes only if a read is under 41. Same rule as before.
+Queue 840 (2026-12-09), results: amethyst-160 at 154 by 154 px reads 41.4 dB on all three runs at 1366x768@1.5 and once at 1280x800@1.5 (NEAR, kept, stable). No copy changed.
+Queue 841 next: the amethyst at 1.5x is stable at 41.4. Next, the topaz and emerald at the same 154 px box (the 160 family at 1.5x, not yet read on this box): read three runs each at 1366 by 768 at 1.5x. A copy changes only if a read is under 41. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
