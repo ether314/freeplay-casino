@@ -49026,3 +49026,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1721. Vision: roulette's Repeat one line at 412 × 915 after a spin. Check: Repeat counts one rendered text line at 412 × 915 after the round settles.
   1722. Vision: keno's Play one line at 412 × 915. Check: keno's exact "Play" button counts one rendered text line at 412 × 915.
 - Start: queue item 1720.
+
+## Set 1346 (1720, 1721 and 1722 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1720 (dice's Roll one line at 412 × 915 once odds are picked): the Roll button counts one rendered line. It is enabled and its bottom sits at 1044 px, below the fold: the known limit already recorded in set 1297's notes. The line count passes; the reach by scrolling stays as recorded.
+- Item 1721 (roulette's Repeat one line at 412 × 915): the button's text is "Repeat last", one rendered line, bottom at 898 px. It is disabled because no round has been placed yet. The line count does not depend on that state. Passes.
+- Item 1722 (keno's Play one line at 412 × 915): one rendered line, disabled with no bet, bottom at 903 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set. It is a measurement set; the merge brought in other lanes' changes first.
+- Queue (open; three items):
+  1723. Vision: keno's "Quick pick" one line at 320 × 568. Check: "Quick pick" counts one rendered text line at 320 × 568.
+  1724. Vision: roulette's "Repeat last" one line at 320 × 568. Check: "Repeat last" counts one rendered text line at 320 × 568.
+  1725. Vision: dice's Roll one line at 320 × 568. Check: dice's exact "Roll" button counts one rendered text line at 320 × 568. The reach by scrolling stays a known limit.
+- Start: queue item 1723.

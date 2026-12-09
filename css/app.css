@@ -1715,3 +1715,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (orientation: landscape) and (max-height: 430px) { body .game:is(.overunder, .overunderboost) .ck-pays { margin-top: 2px; } }
 /* UI-O1153-1: Coin Flip, an 8 px gap between the coin and the message on a phone held sideways (the coin's H glyph ran into "Call it, set your stake" at 844 by 390 and touched it at 667 by 375, set 1173). Check: gap at least 8 px, Flip on screen at 667 by 375 and 844 by 390, sideways 0. */
 @media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .dice-message { padding-top: 8px; } }
+/* UI-O1154-1: Coin Flip, the coin's H sits inside the rim on a phone held sideways (the face's text is a fixed 74 px, larger than the 72 px coin, so the H spilled past the rim). The text is 40 px here. Check: the H inside the rim in a 2x screenshot at 568 by 320 and 667 by 375; Flip on screen (set 1176). */
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .coin-face { font-size: 40px; } }
