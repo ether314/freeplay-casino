@@ -723,6 +723,42 @@ def tide_props(c, rng, fit):
     return props
 
 
+def cinder_props(c, rng, fit):
+    """Cindervale's props: obsidian shards with a glowing edge, glowing lava stones, drifting embers and, from Epic, thin rings of fire."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:
+            m = principled("obsidian", (0.03, 0.02, 0.05, 1), rough=0.08, metal=0.3, coat=1.0, emit=hsl(rng.uniform(8, 28), 0.95, 0.5), estr=1.4)
+            props.append(gem_mesh("obs", P, (0.08 * s, 0.08 * s, 0.30 * s), m, rot_euler(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+        elif i % 3 == 1:
+            r = 0.1 * s
+            m = principled("lavastone", (0.08, 0.05, 0.04, 1), rough=0.7, emit=hsl(rng.uniform(10, 30), 1.0, 0.5), estr=2.2)
+            props.append(ell("stone", P, (r * 1.2, r, r * 0.9), m, seg=14, rings=10))
+        else:
+            props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(25, 45), 1.0, 0.62), 9.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(22 + c["rarity"] * 9):  # drifting embers
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.015, 0.045)
+        props.append(ell("ember", P, (r, r, r), emissive("em", hsl(rng.uniform(18, 42), 1.0, 0.6), 16.0), seg=8, rings=6))
+    if c["rarity"] >= 3:
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.6 + 0.45 * k, minor_radius=0.03, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(14 + 18 * k, 1.0, 0.58), 6.0))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -731,6 +767,8 @@ def spawn_props(c, rng, fit):
         return frost_props(c, rng, fit)
     if c.get("set") == "tidepool":
         return tide_props(c, rng, fit)
+    if c.get("set") == "cindervale":
+        return cinder_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

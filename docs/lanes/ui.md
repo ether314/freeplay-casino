@@ -49981,3 +49981,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1534. Vision: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip` (the three sample games at phone width). Check: 0 one-word last lines, exit 0.
   1535. Vision: `audit.cjs --ids geartrain --widths 390` (the layout audit on geartrain). Check: AUDIT clean, exit 0.
 - Start: queue item 1534 (quick), then 1535, then 1533.
+
+## Set 1419 (items 1533, 1534 and 1535 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1533: `fold-check.cjs --width 320 --height 568 --ids geartrain`: Spin bottom 736 px (the same figure as set 1418), 1 fold, exit 1. Recorded as the known small-height limit, not a new one; the value did not move.
+- Item 1534: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1535: `audit.cjs --ids geartrain --widths 390`: AUDIT clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1536. Vision: `odds-split.cjs --widths 390 --ids geartrain,slots,packrip` (odds on the three sample screens at phone width). Check: exit 0.
+  1537. Vision: `dot-start.cjs --widths 390 --ids geartrain,slots,packrip` (the dot check on the same three). Check: 0 findings, exit 0.
+  1538. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 1280` (the desktop layout of the three). Check: AUDIT clean, exit 0.
+- Start: queue item 1536.
