@@ -4442,3 +4442,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 68 px below the fold. The rest is the dice screen (142 px) and the pays row. The dice at 48 px would save 8 px; not enough on its own. Recorded as partial.
 - Next: Vision 4 of the set 1117 queue (Dragon Tiger), measured first; Vision 5 (Crash recheck) stays as a guard.
 
+## Set 1120 result (2026-12-09): Dragon Tiger's labels beside the cards, partial (Vision 4 of the set 1117 queue)
+- Measured first: Deal bottom 448 px at 667 by 375; the card row 136 px (label 20, gap 8, card 104), the labels take 28 px of it.
+- Rule `UI-O1120-1` (new, landscape): each `.dt-slot` is a row (label beside its card). Deal 448 to 416 px (boost the same). Sideways 0. At 568 by 320 still below (520 px). Portrait audit exit 0. Screenshot at 2x at 667 by 375: labels, cards and VS whole.
+- Partial: 41 px below the fold. The felt padding (22 px top, 18 px bottom, set in dragontiger.css) and the mode row are the rest. Recorded as partial; the felt padding is the next candidate (the lane measured 6 px in set 1111 only for the landscape rule, so it is the next measured step).
+- Next: Vision 5 of the set 1117 queue (Crash, a guard only): recheck at 667 by 375 and at 568 by 320 that Crash stays on screen; then write a new Vision list (the queue is empty after it).
+

@@ -1,3 +1,7 @@
+## UI lane: Dragon Tiger's card labels sit beside the cards on a phone held sideways
+
+On a phone held sideways, Dragon Tiger's DRAGON and TIGER labels sat above their cards. Each label now sits beside its card, so Deal moves up from 448 to 416 px at 667 by 375. The cards and the VS keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: Chuck-a-Luck's Pick label sits beside its numbers on a phone held sideways
 
 On a phone held sideways, Chuck-a-Luck's Pick label had a line of its own above the six numbers. The label now sits beside them, so Roll moves up from 471 to 443 px at 667 by 375. The numbers keep their size, and the portrait layout is unchanged.
