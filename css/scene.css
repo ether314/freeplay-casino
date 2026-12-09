@@ -423,6 +423,10 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 @media (max-width: 600px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-384.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 /* queue 424 item 1 (art lane, cross-lane change for the ui lane, 2026-12-04): the same phone band (600 px wide or less, 1.25 to 1.34 density): the light bar draws 356 device px at 1.25x, and the 640 copy the image-set gave it drew at 1.8 times (46.7 dB). The 384 copy read 41.8 dB there (1.08 times) but 40.6 dB at the 1.34 end (379 px), under the 41 target. queue 425 item 3 takes lightbar-448 instead: 45.8 dB at 356 px (1.26 times) and 44.5 at 379 px (1.18 times). */
 @media (max-width: 600px) and (min-resolution: 1.25dppx) and (max-resolution: 1.34dppx) { .machine-gem-rush { --lightbar-set: url('../assets/machine/lightbar-448.webp'); } }
+/* queue 765 item 2 (art lane, cross-lane change for the ui lane, 2026-12-09): a window exactly 600 px wide at 1.35 density and up falls in the phone band above, and the 640 copy is stretched to 956 device px by 18 at 2x (38.1 dB, UNDER); the 1024 copy takes it (51.3 dB at 601 px, the 601 to 900 px rule) */
+@media (min-width: 600px) and (max-width: 600px) and (min-resolution: 1.35dppx) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
+/* and at 1x the 384 copy is stretched to 478 device px by 9 (37.1 dB, UNDER); the 640 copy is drawn smaller than itself */
+@media (min-width: 600px) and (max-width: 600px) and (max-resolution: 1.24dppx) { .machine-gem-rush { --lightbar-set: url('../assets/machine/lightbar-640.webp'); } }
 .machine-gem-rush .reels { position: relative; }
 .machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--lightbar-set) center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }
 

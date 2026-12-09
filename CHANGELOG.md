@@ -2,6 +2,10 @@
 
 On a 568 by 320 screen held sideways, 18 game screens (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel, Dragon Tiger, Rock Paper Scissors, Triple Pick, Cherry Scatter, Pick a Box, Vault Key and boosts) ran 47 to 71 px past the right edge, and Three Card 47 px. The bet line now wraps on those screens, and Three Card's hand uses smaller cards, so no screen scrolls sideways. Crash keeps its layout. At 667 by 375 nothing moves, and the portrait layout is unchanged.
 
+## UI lane: Mines' cells are 40 px on the smallest phones
+
+On a 320 by 568 phone, Mines' board cells were 38 px, below the 40 px we aim for. They are 40 px now (a 232 px board with a 3 px stack gap). The result line still ends inside the screen, at 568 px. The change applies only to short phones up to 360 px wide (and 600 px tall). A 390 by 844 phone keeps its 45 px cells.
+
 ## UI lane: the face-family dice are a little smaller on a phone held sideways
 
 On a phone held sideways, the face-family games' dice (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) were 64 px. They are 56 px, so Roll moves up from 460 to 452 px at 667 by 375. The die stays whole, and the portrait layout is unchanged.

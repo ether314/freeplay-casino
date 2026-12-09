@@ -47972,3 +47972,76 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1512. Vision: roulette's result line stays inside the viewport at 412 × 915 after a spin (scroll 0). Check: `.rl-msg` top ≥ 0 and bottom ≤ 915.
   1513. Vision: roulette's Spin is fully lit after a bet at 412 × 915. Check: after a chip and a spot, Spin's `disabled` is false and its computed opacity is 1.
 - Start: queue item 1511.
+
+## Set 1272 (1511, 1512 and 1513 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1511 (bet spots press at 360 × 640, real mouse press): transform `matrix(1, 0, 0, 1, 0, -1)` while held. Passes.
+- Item 1512 (result line inside the viewport at 412 × 915, scroll 0, after a spin): `.rl-msg` top 229, bottom 259, viewport height 915. Passes.
+- Item 1513 (Spin fully lit after a bet at 412 × 915): `disabled` false, opacity 1. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set. The presses and the result line pass everywhere measured, so the next checks look at tap-target size, which could still fail.
+- Queue (open; three items):
+  1514. Vision: roulette's bet spots are at least 44 × 44 px at 320 × 568 (phone tap-target size). Check: the first enabled `.spot`'s bounding box is at least 44 px in both width and height.
+  1515. Vision: roulette's Repeat is at least 44 px tall at 320 × 568. Check: Repeat's bounding box height is at least 44 px at 320 × 568.
+  1516. Vision: roulette's Undo and Clear are at least 44 px tall at 320 × 568. Check: both bounding boxes are at least 44 px tall at 320 × 568.
+- Start: queue item 1514.
+
+## Set 1273 (1514, 1515 and 1516 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1514 (bet spot at least 44 px, 320 × 568): the first enabled `.spot` measures 158 × 48 px. Passes.
+- Item 1515 (Repeat at least 44 px tall, 320 × 568): 82 × 46 px after a bet ("Repeat last"). Passes.
+- Item 1516 (Undo and Clear at least 44 px tall, 320 × 568): 68 × 46 px each. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1517. Vision: roulette's text passes the contrast check at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids roulette --report FILE` exits 0.
+  1518. Vision: roulette's keyboard Tab reaches every visible control and each has a focus outline. Check: `node tools/ui/audit.cjs keyboard --ids roulette --report FILE` exits 0.
+  1519. Vision: roulette's bet controls stay above the fold at 390 × 844 (the fold check). Check: `node tools/ui/fold-check.cjs` prints no fold for roulette.
+- Start: queue item 1517.
+
+## Set 1274 (1517, 1518 and 1519 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1517 (roulette contrast): `node tools/ui/audit.cjs contrast --ids roulette` prints "CONTRAST: clean (2 screens at 390, 1280 px)" and exits 0. Passes.
+- Item 1518 (roulette keyboard): `node tools/ui/audit.cjs keyboard --ids roulette` prints "KEYBOARD: clean (1 screens)" and exits 0. Passes.
+- Item 1519 (roulette above the fold, the fold check): `node tools/ui/fold-check.cjs` reports 0 folds across 316 routes, and 0 stage gaps outside the 8 to 24 px band. Passes for roulette and every other route.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set. Every check on roulette passes, so the next items move to other games' tap targets.
+- Queue (open; three items):
+  1520. Vision: crash's dock buttons are at least 44 px tall at 320 × 568. Check: every visible `button` in the crash dock measures at least 44 px tall at 320 × 568.
+  1521. Vision: keno's Play button is at least 44 px tall at 320 × 568. Check: keno's Play button measures at least 44 px tall at 320 × 568.
+  1522. Vision: mines' cells are at least 40 px square at 320 × 568. Check: the first `.mn-cell` measures at least 40 px in both width and height at 320 × 568.
+- Start: queue item 1520.
+
+## Set 1275 (1520 and 1521 pass; 1522 fails at 320 × 568 and is decided; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1520 (crash's dock buttons at least 44 px tall, 320 × 568): the Off, multiplier, Clear and the bet ladder buttons measure 44 px; the chips 60 px; Bet 52 px. Passes.
+- Item 1521 (keno's Play at least 44 px tall, 320 × 568): 50 px. Passes.
+- Item 1522 (mines cells at least 40 px, 320 × 568): the first `.mn-cell` is 38 × 38 px. Fails at the 40 px target I set. Measured at 390 × 844 the cells are 45 × 45 px, which passes the audit's 44 px floor.
+  - Decision: keep the 224 px board at 320 × 568. The short-phone rule in `css/app.css` (UI-B1381-1, set 1266) sets the grid to 224 px so the result line stays on screen at 566 px. A 232 px board (40 px cells) adds about 8 px of height and pushes that line past 568 px. Rejected: enlarging to 40 px and moving the result line to a new place; that changes the layout the other sets verified. Recorded as a known limit for 320 × 568 only.
+  - Follow-up: item 1523 looks for the spare vertical space that lets the cells reach 40 px without moving the result line.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1523. Vision: mines' cells reach 40 px at 320 × 568 without moving the result line below 568 px. Check: the first `.mn-cell` measures at least 40 px and `.mn-msg`'s bottom is at most 568 px, after the board's padding or header is trimmed in the short-phone block (UI-B1381-1).
+  1524. Vision: roulette's bet spots are at least 44 px at 390 × 844. Check: the first enabled `.spot` measures at least 44 px in both width and height at 390 × 844.
+  1525. Vision: keno's number cells are at least 44 px at 390 × 844. Check: the first `.kn-cell` measures at least 44 px in both width and height at 390 × 844.
+- Start: queue item 1523.
+
+## Set 1276 (1523 passes; 1522 closed by it; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1523 (mines' cells reach 40 px at 320 × 568 without moving the result line below 568 px): `css/app.css` UI-1523-1 sets the short-phone board to 232 px, 3 px padding and a 3 px stack gap. Measured on the live file: cells 40 × 40 px, the result line bottom 568 px (inside the viewport), the stat boxes fit their 80 px readout. At 360 × 600 the cells are 40 px and the result line ends at 558 px. Passes.
+  - Rejected on the way: a 72 px readout (the stat boxes are 80 px tall, so they overflowed it); a 2 px board padding with a 4 px gap (the result line went to 570 px).
+- Item 1522 is closed by 1523. Set 1275's known limit (38 px cells at 320 × 568) no longer applies.
+- Checks: `node tools/ui/audit.cjs --ids mines --widths 320,390` prints "AUDIT: clean (1 game screens and the lobby)" and exits 0. `node tools/ui/fold-check.cjs` reports 0 folds across 316 routes, 0 stage gaps outside the band.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Changelog: "UI lane: Mines' cells are 40 px on the smallest phones".
+- Queue (open; three items):
+  1524. Vision: roulette's bet spots are at least 44 px at 390 × 844. Check: the first enabled `.spot` measures at least 44 px in both width and height at 390 × 844.
+  1525. Vision: keno's number cells are at least 44 px at 390 × 844. Check: the first `.kn-cell` measures at least 44 px in both width and height at 390 × 844.
+  1526. Vision: mines' cells are at least 44 px at 390 × 844. Check: the first `.mn-cell` measures at least 44 px in both width and height at 390 × 844 (set 1275 measured 45 px; confirm it after this change).
+- Start: queue item 1524.
