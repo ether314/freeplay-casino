@@ -4022,3 +4022,19 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: screenshot read at 667 by 375: Flip, chips, bet line, the pays and the smaller coins all clear. `audit.cjs --widths 320,390 --ids firsttail,firsttailboost`: clean, exit 0.
 - Next, set 1063: the remaining routes below the fold at last full run include the 480 to 566 px families. Start with Fourdice (441 px): side panel and pay-row margins first, measured the same way.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1063 result (2026-12-09): Four Dice Roll above the fold
+- Item 1 DONE (block dump): screen 146 px, dice 83, pays five rows (80), stake panel 83 (chips 33, bet line 46).
+- Item 2 DONE (measure): Roll 441 px; side panel alone 404; side plus dice 64 px 362 (above the fold); plus tighter pay rows 339 but the pay lines overflow by 5 px, so they are not in the rule.
+- Rule `UI-O1063-1` on Four Dice and boost. Official check: Roll 441 to 362 px at 667 by 375 (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: dice, pay lines, chips, bet line and Roll clear. `audit.cjs --widths 320,390 --ids fourdice,fourdiceboost`: clean, exit 0.
+- Next, set 1064: Catch (536 px), a larger gap. Block dump first; it may be an arcade-style screen rather than the chip panel.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1064 result (2026-12-09): Catch is an arcade stage, decision: not a landscape rule
+- Item 1 DONE (dump): Catch is an arcade mini-game (`section.mg`): header to 164 px (title, stats), `.mg-board` 412 px, falling-item field `.gc-field` 380 px tall, overlay with title (28 px), paragraph (72 px) and Start (46 px) at 490 px.
+- Item 2 DECIDED (kind 2): no landscape rule. The Start button is under the 412 px board, and the only lever (a shorter field) changes the play area the falling items are placed in, a gameplay change. That belongs to the features lane's game code, not to a layout rule, and this lane cannot verify it. Recorded as a decision, not queued.
+- Item 3: notes only.
+- Lane status for the record: the chip-panel family is done (above the fold or at its limit). Left below the fold by design: the cabinet family (set 1058), the arcade stages (Catch and kin: fixed play areas), and the larger chip-panel families with structural height (Baccarat road, Dice Duel stats, Triple Pick header; sets 1046 to 1057).
+- Next, set 1065: the owner's choice remains (Vision a and b). Until then, the lane's own queue is the arcade check: a block dump of the other arcade routes (Echo 501, Dig 524, Memory 496, Reaction 496) to confirm they share Catch's fixed field, which would close them with the same decision.
+- Usage figures: not visible (weekly and five-hour).
