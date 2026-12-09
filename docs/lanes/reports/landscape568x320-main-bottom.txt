@@ -34,8 +34,6 @@ bottom_px	route
 359	cheapestrouteboost
 359	mirrormazeboost
 359	roombookingboost
-366	clusterpop
-366	clusterpopboost
 372	catch
 372	dig
 372	lockpick

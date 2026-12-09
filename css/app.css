@@ -2027,3 +2027,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.multiplierduo, .multiplierduoboost) .dice-message { zoom: 0.85; }
   body .game:is(.multiplierduo, .multiplierduoboost) .bj-panel > .chips { zoom: 0.8; }
 }
+
+/* UI-O1254-1: Cluster Pop and boost at 568 by 320: the controls column stacks a 48px message, a 44px colour row, a 44px chip row and a 98px bet line, so Deal ends 46px below the edge. Draw the message, the colour row and the chips a little smaller in that size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.clusterpop, .clusterpopboost) .dice-message { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .cp-colors { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .bet-line > .btn.big { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
+  body .game:is(.clusterpop, .clusterpopboost) .bet-line { zoom: 0.9; }
+}
