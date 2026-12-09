@@ -5673,3 +5673,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 221 to 215. Diff against the last run: only the six target routes changed. Audit at 320 and 390 clean (6 screens); screenshot of acehunt at 568 by 320 checked (card still clear, Draw on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 349 px family (36 routes), measured with stack.cjs from a fresh list (the reports file is regenerated from this run).
+
+## Set 1239 (2026-12-09): the 349 px family at 568 by 320 (24 of 36 routes)
+- Rule UI-O1239-1 (landscape, max-height 330px), 24 routes (bothblack, bothhigh, bothlow, doubleace, luckyseven and boosts, plus the others listed in the rule): dice-message margin-top 4 px (was 16), and the card row (hl-row) drawn at zoom 0.8. Deal ended at 349 px; now clear (about 320 px, on the edge).
+- The first try applied the route list without a descendant part, so zoom hit the whole game screen and the header grew: fixed (the rule now targets .dice-message and .hl-row inside each route). Count from that bug was 370 px on bothblack; reverted by rewriting the rule.
+- Coin-flip routes in the family (coinmatch3, doubleheads, majoritycoins, mixedcoins, tripleheads and boosts, plus cardrun) are left out: the message trim made them 3 px worse (352 px), and cardrun did not move. Their card or coin rows are a different structure; they are next, measured with stack.cjs.
+- Count 215 to 191. Diff against the last run: only the 24 target routes changed. Audit at 320 and 390 clean (24 screens); screenshot of bothblack at 568 by 320 checked (Deal on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 12 routes left in the 349 family (cardrun,cardrunboost,coinmatch3,coinmatch3boost,doubleheads,doubleheadsboost,majoritycoins,majoritycoinsboost,mixedcoins,mixedcoinsboost,tripleheads,tripleheadsboost), then the 352 px group, measured with stack.cjs.

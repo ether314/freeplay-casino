@@ -1,3 +1,7 @@
+## UI lane: Deal and Flip buttons on 24 more games are on screen on a phone held sideways at 568 by 320
+
+The card row is drawn a little smaller and the message sits closer to it in that size, so Deal ends on the screen for both-black, both-high, both-low, double ace, lucky seven and their boosts. The routes below 320 px go from 215 to 191.
+
 ## UI lane: Ace Hunt, Ace or King and Top Card's Draw button is on screen on a phone held sideways at 568 by 320
 
 The card row is drawn a little smaller and the message sits closer to it in that size, so Draw ends on the screen. The routes below 320 px go from 221 to 215.
