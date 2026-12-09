@@ -1,4 +1,4 @@
-// Lobby tile pictures for the seven games added on 2026-12-09 (games lane): Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking and Map Colors.
+// Lobby tile pictures for the eight games added on 2026-12-09 (games lane): Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking, Map Colors and Hailstone.
 // Each is a small inline SVG drawn from the game's own idea (meshed gears, a grid of tolls with the cheapest route lit, a symmetric pattern, a beam bouncing off mirrors, columns
 // with water between them, booking bars in rooms, a colored map). They are decoration (aria-hidden) and the art lane can replace any of them. Styles: css/newgameart.css.
 import { h } from './../ui.js';
@@ -85,4 +85,12 @@ export const artMapColors = () => {
   const out = edges.map(([a, b]) => el('line', { x1: pts[a][0], y1: pts[a][1], x2: pts[b][0], y2: pts[b][1], stroke: '#e8dcc0', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
   pts.forEach(([x, y], i) => out.push(el('circle', { cx: x, cy: y, r: 14, fill: colors[i], stroke: 'rgba(255,255,255,0.75)', 'stroke-width': 3 })));
   return frame('map', ...out);
+};
+
+export const artHailstone = () => {
+  // the 3n+1 path of 27, drawn on a log scale: it climbs, falls, climbs again and ends on the axis
+  const path = [27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566, 283, 850, 425, 1276, 638, 319, 958, 479, 1438, 719, 2158, 1079, 3238, 1619, 4858, 2429, 7288, 3644, 1822, 911, 2734, 1367, 4102, 2051, 6154, 3077, 9232, 4616, 2308, 1154, 577, 1732, 866, 433, 1300, 650, 325, 976, 488, 244, 122, 61, 184, 92, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1];
+  const top = Math.log(9232);
+  const pts = path.map((v, i) => `${(18 + (i / (path.length - 1)) * 164).toFixed(1)},${(118 - (Math.log(v) / top) * 100).toFixed(1)}`).join(' ');
+  return frame('hail', el('line', { x1: 14, y1: 120, x2: 186, y2: 120, stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2, 'stroke-linecap': 'round' }), el('polyline', { points: pts, fill: 'none', stroke: '#ffe28a', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }), el('circle', { cx: 182, cy: 118, r: 5, fill: '#fff', stroke: GOLD, 'stroke-width': 2.5 }));
 };

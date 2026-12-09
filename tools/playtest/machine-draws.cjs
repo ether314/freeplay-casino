@@ -190,6 +190,9 @@ srv.listen(0, '127.0.0.1', async () => {
       for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
       await pg.waitForTimeout(800);
       if ((STATE === 'lowbet' || STATE === 'midbet' || STATE === 'highbet') && route) { for (let k = 0; k < 6; k++) await pg.locator('button.step[aria-label="Lower bet"]').first().click(); for (let k = 0; k < ({ midbet: 2, highbet: 6 }[STATE] ?? 0); k++) await pg.locator('button.step[aria-label="Raise bet"]').first().click(); await pg.waitForTimeout(600); }
+      // queue 953 (shared tooling, art lane): BOOST=1 puts the boost class on the machine's stage, the state a bonus spin gives, so the boost sheen and cover
+      // can be read without a spin; the class is the one the CSS keys on (`.stage.machine-gem-rush.boost`). Idle reads are unchanged when BOOST is unset.
+      if (process.env.BOOST === '1' && route) { await pg.evaluate(() => { const st = document.querySelector('.stage.machine-gem-rush'); if (st) st.classList.add('boost'); }); await pg.waitForTimeout(600); }
       // queue 572: a picture takes its candidate once it is in the page, so wait for each one (8 s at most) before the read; any left is NOT MEASURED
       await pg.waitForFunction(() => [...document.querySelectorAll('img')].every((i) => !/\/assets\/(machine|symbols-3d\/webp)\//.test(`${i.getAttribute('src') || ''} ${i.getAttribute('srcset') || ''}`) || !!i.currentSrc), null, { timeout: 8000 }).catch(() => {});
       const drawn = await pg.evaluate(DRAWN);

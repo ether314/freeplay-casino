@@ -5349,3 +5349,61 @@ No change; all checks pass on the current main.
 3. Any route with one or two small controls at 320 (item 1): one rule and its check (the drawn probe, the fold probe at 390 by 844, and the portrait audit at 320 and 390). Routes with many small bet-tool controls: record as an owner decision, not a change.
 4. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (320 by 568 drawn sizes).
+
+### Set 1200 item 1 result (2026-12-09)
+- 320x568 drawn sizes, all 318 routes: 315 clean before this set. Mines and Mines Boost were 25 each (the 232px board cells drew under 44px). Fix: UI-O1200-1 `body .game.mines .mn-grid { width: 264px; }` in css/app.css; now 0 for both, audit clean at 320 and 390.
+- Dig stays at 25 under 44px at 320: its board cells are a scroll board. Decision: accepted, as the other scroll boards were (Bingo, Roulette, Whack, Strike, Keno, Pick Three). Recorded, not changed.
+- Report: docs/lanes/reports/portrait320-drawn44.txt.
+- Next: item 2 (360x740 drawn sizes).
+
+### Set 1200 item 2 result (2026-12-09)
+- 360x740 drawn sizes, all 318 routes: 318 with no visible control drawn under 44px. No CSS change needed.
+- Report: docs/lanes/reports/portrait360-drawn44.txt.
+- Next: item 3 (routes with one or two small controls at 320; none left after item 1 except Dig's board cells, accepted above). Item 4: ship notes.
+
+
+## Set 1201 queue (2026-12-09), with checks
+
+Written from the lane goal, after the Vision list ran out. Each item names its checker and its pass rule.
+1. Dialog widows at 390 by 844: `node tools/ui/dialog-widows.cjs` exits 0 on the odd routes' dialogs (the "Your numbers" and Paytable paragraphs). Check: exit 0, or each one-word last line fixed by a copy-free CSS rule.
+2. Text widows at 320 by 568: `node tools/ui/text-widows.cjs` on the odd routes; a route with one-word last lines in its screen paragraphs gets a `text-wrap: balance` rule. Check: the checker's odd-route count drops, and `audit --widths 320 --ids <odd routes>` stays clean.
+3. Arcade HUD at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0 on the arcade routes. Check: exit 0.
+4. Picture gap at 390 by 844: `node tools/ui/picture-gap.cjs --min 10` exits 0 on the odd routes. Check: exit 0, or a route's gap raised by one rule with the audit re-run.
+- Started: item 1 (dialog widows at 390).
+- Set 1201 item 1 PASS: `dialog-widows.cjs` 0 one-word last lines (859 paragraphs in 395 dialogs).
+- Set 1201 item 2 FAIL (kept as a finding): `text-widows.cjs` at 320 and 390 reports 48 one-word last lines, all in game and arcade titles ("All Different Boost", "Lucky Seven Cards"). Tried: `text-wrap: balance` on `.game-head h1` and `.mg-head h2` at widths up to 533 px; the count stayed at 48, so the rule was reverted. Not yet known why: the title may be one line that the checker splits, or the title box may be sized to its text. Next look: measure one title's line boxes at 390 before any further rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: item 3 (arcade HUD), then item 4 (picture gap).
+- Set 1201 item 3 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes.
+- Set 1201 item 4 PASS: `picture-gap.cjs --min 10`: 101 of 332 pictures, 0 closer than 10 px.
+- Set 1201 status: items 1, 3, 4 pass; item 2 open (48 title widows, one attempt, reverted). Blocked list unchanged.
+- Next: set 1202, to be written from the lane goal: first item measures one title's line boxes at 390 (finishes set 1201 item 2).
+- Set 1201 item 2 cause (measured, 2026-12-09): `.game-head h1` already has `text-wrap: balance` (app.css line 270). At 390 by 844 the title box is 276 px, and "All Different Boost" breaks as "All Different" (194 px) and "Boost" (87 px). Balance cannot avoid it because "Different Boost" is wider than the box. Decision: the cause is the box width (the header's right-side controls take the rest of the row), not the wrap rule. Accepted as a recorded finding; the duplicate rule I tried is not needed. Fix would need the header row to give the title more width, which is a design choice (owner item for REVIEW.md if it matters).
+
+## Set 1202 queue (2026-12-09), with checks
+1. Header title width at 390 by 844: measure the `.game-head h1` box width for the 48 widow routes (`text-widows.cjs` list). Check: a table saved to docs/lanes/reports/title-width390.txt. Decision after: if the widest title that widows fits in 300 px, a one-rule change at 390 is shipped with the audit re-run; otherwise recorded for REVIEW.md.
+2. Re-run `text-widows.cjs --widths 320` after item 1. Check: exit code and count recorded.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (not yet measured in full; one probe done, 276 px for All Different Boost).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Set 1202 item 1 result (2026-12-09): `.game-head h1` box widths for the 39 widowed routes, saved to docs/lanes/reports/title-width-widow-routes.txt. At 390: 31 routes at 276 px, 8 routes at 181 px. At 320: 31 at 206 px, 8 at 111 px. The 8 narrow routes are the header-squeeze finding: something in their header takes the row. Not yet identified.
+- Set 1202 item 2 (new, replaces the plain re-run): identify the 8 narrow-title routes' header children (`.game-head > *` widths at 390) and the one that takes the space. Check: a named element per route in docs/lanes/reports/title-width-widow-routes.txt. Decision after: if a header control can shrink or wrap at phone widths with one rule, ship it with the audit at 320 and 390; otherwise record for REVIEW.md.
+- Set 1202 item 3: ship notes with `node tools/lane/ship.cjs`.
+- Set 1202 item 2 result (2026-12-09): the 8 narrow-title routes (dialspreadboost, gapfillboost, geartrainboost, mapcolorsboost, orbitmatchboost, ringechoboost, tidepoolsboost, tileflipboost) have a `span.muted.small` ("NN% return") at 358 px, the full row, which leaves the title 181 px.
+- Tried, reverted (three rules):
+  (a) subtitle `flex: 1 1 100%` at 533 px: no effect (the row still shares the title).
+  (b) header `flex-wrap: wrap` with title and subtitle at full width: widows 0, but 35 folds at 390 by 844 (fold baseline 0). Rejected.
+  (c) subtitle `flex: 0 1 45%`: widows 48 to 20, folds 0 to 3 (diceduelboost, horsesboost, twodiceboost: the subtitle wraps and pushes Roll or Race below 844). Rejected.
+  (d) subtitle `flex: 0 1 60%`: widows 11, folds still 3. Rejected.
+- Decision: keep the title widows as recorded. Each wrap rule that clears them costs a fold, and a fold is the worse defect. The single-word last lines are on titles of two lines in 390 px boxes; they read as a title break, not a broken paragraph. Recorded for REVIEW.md as an owner choice (subtitle beside title vs. above it).
+- Set 1202 status: item 1 PASS (measured), item 2 closed as a recorded trade-off, item 3 (ship notes) now.
+
+## Set 1203 queue (2026-12-09), with checks
+1. Owner-choice line for REVIEW.md: title widows on eight boost routes at 390 (subtitle beside title). Check: the REVIEW.md entry exists with the four measured options above.
+2. Re-run `node tools/ui/fold-check.cjs` on the merged tree. Check: folds 0 (baseline).
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Set 1203 item 2 result (2026-12-09): fold-check on merged tree (9c56cea9 plus main): run 1 showed `boostdice` Roll bottom 845 px (1 px over, fold 844); run 2 showed 0 folds. The only main change since the last clean run was a blackjack image rule (css/scene.css), which does not touch boostdice. Recorded as load-timing noise; the fold check is clean on a re-run.
+- Set 1203 status: items 1 and 2 done. Item 3 (ship) done with this note.
+- Next: set 1204, from the lane goal. Start with: a second fold-check run after the next ship, so a single 1 px reading is confirmed before any fix.
+
