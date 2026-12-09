@@ -12,11 +12,16 @@
 .cr-b.on.first { border-radius: 4px 0 0 4px; } .cr-b.on.last { border-radius: 0 4px 4px 0; } .cr-b.on.first.last { border-radius: 4px; }
 .cr-b.on:not(.last) { margin-right: -4px; } /* a run's bar joins across the gap between its gems */
 @media (prefers-reduced-motion: reduce) { .cr-gem { transition: none; } }
+.cr-risk { display: flex; gap: 8px; justify-content: center; }
+.cr-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.cr-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.cr-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .colorruns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .colorruns .game-head { grid-column: 1 / -1; }
   .colorruns .cr-board { grid-column: 1; grid-row: 2 / span 3; }
   .colorruns .dice-message, .colorruns .bj-panel, .colorruns .hint { grid-column: 2; width: 100%; margin: 0; }
   .colorruns .hint { display: none; }
+  .colorruns .cr-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .colorruns .bj-panel { gap: 6px; }
 }
