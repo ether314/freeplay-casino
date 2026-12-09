@@ -13,6 +13,10 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: Longest Run puts its chips and bet line side by side on a phone held sideways
+
+On Longest Run and Longest Run Boost, a phone held sideways shows the chip row on the left and the bet line on the right, so the Flip button sits above the fold. In portrait nothing changes.
+
 ## UI lane: the stake panel is a little tighter on a phone held sideways
 
 On a phone turned sideways, the stake panel sits 4 px closer to the table and its rows are 6 px apart, so two more games (Longest Run and Repeat Roll family members) bring their main button above the fold. In portrait nothing changes.
