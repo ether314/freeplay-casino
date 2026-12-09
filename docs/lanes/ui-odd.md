@@ -5272,3 +5272,22 @@ All five filter chips are 44 px tall at 320, 360, 390 and 844 px (tap size met).
 
 Probe (tiles.cjs, every visible .tile-title): no title reaches three lines. About 40 titles take two lines, almost all the Boost variants (for example Two From the Bag Boost, European Roulette Boost, Three Card Poker Boost, Over or Under Seven and its Boost, Cherry Scatter Boost). Decision (the rule: fix only three-line titles): no change. The two-line titles keep the full name and the tile height holds them.
 - Next: set 1195 item 2 (lobby hero against the first tile row at 844 by 390).
+
+## Set 1195 items 2 to 4 results (2026-12-09)
+
+- Item 2 (lobby hero at 844 by 390): hero 75 to 171 px, filters 195 to 239 px, first tile from 318 px. No overlap. Pass.
+- Item 3 (arcade hub play buttons at 320 by 568): 4 play-type controls, none under 44 px. Pass.
+- Item 4 (game-screen titles at 390 by 844, all 318 routes; docs/lanes/reports/game-title-lines-390.txt): 231 routes have a one-line title, 60 have two, 1 has three (cyclecountboost). 12 routes have no game header (arcade, memory, progress and similar pages); 14 report zero (their title box has no computed line height; not measured). Decision: two-line titles are accepted (as the lobby's, set 1195 item 1). The one three-line title (cyclecountboost) is queued below for a one-rule check.
+- Set 1195 items 1 to 4 are done; item 5 is the notes.
+
+## Set 1196 queue (2026-12-09), with checks
+
+1. cyclecountboost at 390 by 844: its title is three lines. Measure the title's text and width; one rule (a shorter title size at ≤400 px for this route only, or a smaller letter-spacing) if a rule brings it to two lines. Check: the title is two lines or fewer at 390 by 844 and 320 by 568; the portrait audit clean for cyclecountboost.
+2. The 14 routes with zero lines (the title box has no line height): measure their title height in px at 390 by 844 and record it. Check: each route's title height recorded.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (cyclecountboost title).
+
+## Set 1196 item 1 result (2026-12-09): Cycle Count titles on one line
+
+Rule UI-O1168-1 (section class game cyclecount, shared by the plain and Boost screens): the header wraps and the title takes a full row. The title was three lines at 390 by 844 (181 px wide beside the back link; the status text took its own row). Now one line (29 px tall) at 390 by 844 and 320 by 568. Audit for cyclecount and cyclecountboost: see the commit's audit run.
+- Next: set 1196 item 2 (the 14 routes with zero title lines: record their title height).
