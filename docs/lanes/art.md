@@ -13279,7 +13279,13 @@ Queue 755 (2026-12-09):
 
 2 RESULT (2026-12-09, DECIDED, tool limit recorded): `stage-gem-2x.webp` is a shipped lossy derivative (2560 by 1600, WebP quality 80) with the desktop caustic light pools painted onto it (`tools/assets/stage-caustic-desktop.py`). No PNG master exists for the pooled 2x picture, and the lane's rule is that a lossy webp is not a reference. So the 2x stage cannot be measured by `machine-draws.cjs`, and no new master is made here. Recorded as a permanent limit of the harness for this picture; the 1x stage (41.3 at 1920 by 1080) is the one to watch.
 
-Start: queue 755 item 3.
+3 RESULT (2026-12-09, DECIDED, no change): the 1x stage is one fixed file, `stage-gem.webp` (1280 by 800), drawn with `background-size: cover` (`css/scene.css:1702` and `:1705`, no srcset). Its drawn box is fluid: `cover` sizes it by both viewport width and height, so 1920 by 1080 draws 1377 by 861 px, 1.076 times the file, reading 41.3 dB (NEAR, kept). A copy cut for one box is exact at one aspect ratio only, which is the fluid-box case (lightbar, queue 726). Decision: no cut; the 41.3 stays as the recorded NEAR reading for this view.
+
+Queue 756 (2026-12-09):
+1. Vision: measure the stage at 1600 by 900 and 1440 by 900 at 1x (the cover box at each), once each, to see whether the 41.3 is the lowest 1x stage reading at the common desktop sizes. Check: the readings in these notes.
+2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 756 item 1.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.

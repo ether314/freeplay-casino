@@ -47744,3 +47744,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1462. Vision: the result-line weight matches at 320 × 568 on keno, mines, sicbo and pickthree. Check: one distinct `.dice-message` `font-weight` at 320 × 568 (to be measured).
 - Start: queue item 1460.
 
+## Set 1255 (1460 to 1462 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1460 (readout gradient matches at 320 × 568): one distinct `background-image` across six routes. Passes.
+- Item 1461 (100 chip gradient matches at 320 × 568): one distinct value across six routes with the chip. Passes.
+- Item 1462 (result-line weight matches at 320 × 568): weight 800 on keno, mines, sicbo and pickthree. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1463. Vision: the chip games' dock buttons share one font weight at 390 × 844 (the dock's type is one style). Check: the computed `font-weight` of the visible `.bj-panel button` values is one value per route and the same across routes (to be measured).
+  1464. Vision: the dock primary buttons share one font family at 390 × 844 (the Cinzel-style display face for the main action). Check: the computed `font-family` of each visible `.btn-primary` in a dock is one value across the six (to be measured).
+  1465. Vision: the top bar's "Your numbers" button keeps the same font family as the dock buttons at 390 × 844 (one button face across the chrome). Check: `font-family` of "Your numbers" equals the dock's primary button font-family (to be measured).
+- Start: queue item 1463.
+
