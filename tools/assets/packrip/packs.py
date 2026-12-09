@@ -18,6 +18,7 @@ SAMPLES = int(os.environ.get("PACK_SAMPLES", "96"))
 RES_W = int(os.environ.get("PACK_RES", "1024"))
 SET = os.environ.get("PACK_SET", "")  # the set whose label is wrapped: its softbox ramp follows the label colors (pack rounds, round 2)
 W, H = 1.0, 1.5625
+ZIG, TOOTH, ZROWS = 0.024, 0.0625, 8  # round 16: tooth depth, tooth pitch (16 teeth across) and the rows the cut tapers over
 SEAL = 0.12  # the crimped seals take this fraction of the height at each end
 
 
@@ -53,6 +54,11 @@ def build_pouch(mat):
             # crinkles: wide soft creases in the body, tighter ones in the seals
             wr = noise.turbulence(Vector((x * 3.0, z * 3.0, 0.5)), 3, False) * 0.018 * body + noise.turbulence(Vector((x * 7.0, z * 7.0, 2.5)), 2, False) * 0.004
             y = -(depth + ridge + wr)
+            # pack rounds, round 16: a serrated (pinked) edge on both seals, like a sealed foil pack: the last ZROWS rows are pulled in by a triangle wave, tapering to nothing so the grid cannot fold
+            k = min(j, ny - j)
+            if k < ZROWS:
+                tri = abs(((x / TOOTH) % 1.0) * 2 - 1)
+                z += (-1 if j > ny / 2 else 1) * ZIG * tri * (1.0 - k / ZROWS)
             row.append(bm.verts.new((x, y, z)))
         verts.append(row)
     for j in range(ny):
