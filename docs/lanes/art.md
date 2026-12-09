@@ -13249,7 +13249,15 @@ Queue 752 (2026-12-09):
 3 RESULT (2026-12-09, DONE, from `--phone --ks 1.08,1.09,1.1`): gems (amethyst, emerald, topaz, ruby) have 121 pairs under 41 at 1.08 (lowest 39.9), 35 at 1.09 (lowest 39.9), and none at 1.1 (not printed). So 1.1 stays: 1.09 is the largest margin that still fails. No change.
 4 RESULT (2026-12-09, DONE, `ROUTES=slots` at 1280 by 800 at 1x, 1.5x, 2x, one run): diamond at 1x draws `diamond-143` at 103 px, 47.4 dB; at 1.5x `diamond-176` at 154 px, 43.0 dB. At 2x no diamond line printed in this run (the reel drew no diamond there). Every copy at or above 39 dB, no reading under 41. Not repeated; the 2x diamond is unmeasured in this run.
 
-Start: queue 752 item 5 (standing audit; run after the next srcset or css change).
+Queue 753 (2026-12-09), item 1 RESULT (DONE): four runs at 1280 by 800 at 2x drew the diamond three times: `diamond-206` at 206 px, 70.9 dB (the exact copy for the box; the 2x diamond gap in queue 752 item 4 is closed).
+
+Queue 753 (remaining):
+2. Vision: the diamond's 1.5x copy at 1280 by 800 (`diamond-176` at 154 px, 43.0 dB, queue 752): repeat four runs to confirm the 43.0 holds. Check: the readings in these notes.
+3. Vision: the gems at 1280 by 800 at 1x and 2x, four runs each, for any reading under 41. Check: the readings, or none under 41.
+4. Vision: the star at 1280 by 800 at 1x and 2x, four runs each. Check: the readings, or none under 41.
+5. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 753 item 2.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
