@@ -50030,3 +50030,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1546. Vision: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
   1547. Vision: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
 - Start: queue item 1545.
+
+## Set 1423 (items 1545, 1546 and 1547 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1545: the header guard leaves out `slots`. Its game-head title is `h1.sr` (js/games/slots.js:575, the screen-reader-only heading), and the guard reads only visible titles (`h1:not(.sr)`). So slots has no visible title to sit beside the link, by design. geartrain and packrip are measured. Recorded with the route id, as the item asks.
+- Item 1546: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1547: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`: 3 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1548. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 320` (the layout audit at the smallest phone). Check: AUDIT clean, exit 0.
+  1549. Vision: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`. Check: exit 0.
+  1550. Vision: `header --widths 320 --ids geartrain,packrip` (the header guard at the smallest phone, on the two titled screens). Check: HEADER clean, exit 0.
+- Start: queue item 1548.
