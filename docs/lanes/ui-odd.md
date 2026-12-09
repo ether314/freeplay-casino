@@ -4405,3 +4405,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Decision (recorded, owner may reverse): one row on 600 px and wider only. Narrower phones keep two rows, which the 568 px width cannot hold without a sideways scroll.
 - Next: Vision 4 of set 1112 (the face family dice at 56 px, facepick, fivefaces, fourfaces; measure first). Vision 5 (568 by 320 across all routes) is after it.
 
+## Set 1116 result (2026-12-09): face-family dice at 56 px, partial (Vision 4 of set 1112)
+- Measured first: Roll bottom 460 px at 667 by 375 (facepick, fivefaces, fourfaces); the die was 64 px from the landscape rule at the `ck-die` block (line 487 of app.css), and the chuck rule overrode it to 56 px in set 1090.
+- Rule `UI-O1116-1` (edited in place): the face family's die 64 to 56 px (the same block, so chuck's 56 px is unchanged).
+- Official: Roll bottom 460 to 452 px (facepick, facepickboost, fivefaces, fourfaces); sideways 0; Close reachable. Screenshot at 2x at 667 by 375: die whole. Portrait audit exit 0.
+- Partial: 77 px below the fold. The choice row and the pays row are the remaining blocks; the header (the 80 px top bar, ui-lane item, set 1086) is shared.
+- Next: Vision 5 of set 1112 (a 568 by 320 check across all routes, sideways and Close-reach figures only, recorded for the owner).
+
