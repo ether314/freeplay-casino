@@ -48759,3 +48759,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1664. Vision: dice's dock labels stay one line at 412 × 915. Check: every visible button in dice's `.bet-line` counts one rendered text line at 412 × 915.
   1665. Vision: mines' dock labels stay one line at 412 × 915. Check: every visible button in mines' dock counts one rendered text line at 412 × 915.
 - Start: queue item 1663.
+
+## Set 1327 (1663, 1664 and 1665 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1663 (pick three's dock labels one line at 412 × 915): all 8 count one rendered line. Passes.
+- Item 1664 (dice's bet-line labels one line at 412 × 915): all 4 count one rendered line. Passes.
+- Item 1665 (mines' dock labels one line at 412 × 915): all 11 count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1666. Vision: the lobby's tiles keep their names on one line at 412 × 915. Check: every `.tile` name element on the lobby counts at most two rendered text lines at 412 × 915.
+  1667. Vision: the lobby's filter pills keep their text inside them at 412 × 915. Check: every visible `.filter` at 412 × 915 has `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth`.
+  1668. Vision: the lobby has no sideways scroll at 412 × 915. Check: `document.documentElement.scrollWidth` ≤ 412 on the lobby at 412 × 915.
+- Start: queue item 1666.
+
+## Set 1328 (1666, 1667 and 1668 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1666 (lobby tile names at most two lines at 412 × 915): the first child of each `.tile-info` (the name) counts at most 2 rendered lines across all 315 measured. Passes. (The first draft used `.name`, `h3` and `strong` selectors, which matched nothing; the real name is the first child of `.tile-info`.)
+- Item 1667 (lobby filter text fits its pill at 412 × 915): all 5 pass. Passes.
+- Item 1668 (lobby without sideways scroll at 412 × 915): scrollWidth 412, viewport 412. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1669. Vision: the lobby's tile descriptions keep at most three rendered lines at 412 × 915. Check: every `.tile-info` element's second child counts at most 3 rendered text lines at 412 × 915.
+  1670. Vision: the lobby's tile ENTER labels are 44 px tall at 412 × 915. Check: every `.tile-play` measures at least 44 px tall at 412 × 915.
+  1671. Vision: the lobby's hero title keeps two lines at 412 × 915. Check: the lobby `h1` counts at most 2 rendered text lines at 412 × 915.
+- Start: queue item 1669.
