@@ -5043,3 +5043,18 @@ Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, pena
 2. Contrast check on the same routes (`audit.cjs contrast --ids hilo,hiloboost,penalty,dicerace`): clean (8 screens at 390 and 1280). Done.
 3. Next: the owner-line items are open for a person (REVIEW.md); the lane takes the next concrete item from its Vision list when one is written. Write at least five Vision items from the landscape work (the Mines count row, the Baccarat card size, the Ladder Climb row) as concrete items with checks, and start the first.
 - Started: item 3 (write the set 1184 Vision list).
+
+## Vision (set 1184, written 2026-12-09; from the landscape fold work)
+
+1. Sic Bo at 844 by 390: the first row of bet tiles (sb-bets, from 359 px, tiles 64 px tall) fully on screen. Check: sb-bets row 1 bottom at or under 390 at 844 by 390 (clipall and cf844), without shrinking any tile below 44 px (tapsz).
+2. Mines at 844 by 390: the mine-count row (3, 5, 10 mines; 387 to 433 px) ends at or under 390 by tightening the readout and board padding in landscape only. Check: clipall clean at 844 by 390 for mines and minesboost; the board's cells stay 14 px or more apart (no overlap with the bet row).
+3. Hi-Lo at 667 by 375: the Deal button ends at or under 375 (clipall, currently clean; record the measured bottom). Check: a measured bottom with its margin, recorded in notes; no CSS change unless it is over.
+4. Penalty at 667 by 375: the stage's bottom edge (pitch) is visible on screen, not clipped. Check: pen-pitch bottom at or under 375 at 667 by 375 (cf probe), with the zone buttons still inside it.
+5. Bingo's action row (820 to 880 px at 844 by 390): a landscape rule that reduces the card's cell height so the row can sit on screen, cells staying 44 px tall or more. Check: tapsz clean and the action row bottom at or under 390; if no fit, record as accepted scroll screen.
+
+## Queue for set 1184 (start item 1 next)
+1. Vision 1 above: Sic Bo row 1 on screen at 844 by 390. Check as stated.
+2. Vision 2 above: Mines count row on screen at 844 by 390. Check as stated.
+3. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke dice,slots,sicbo,mines` (and `--smoke` routes touched).
+
+- Next: item 1 of set 1184.
