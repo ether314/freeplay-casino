@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1179 to 1183, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1184 to 1186, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11684,11 +11684,18 @@ RESULT 1179 (2026-12-09, DONE, TOOLING ADDED): `tools/assets/lossless-copies-232
 RESULT 1180 (2026-12-09, DONE, PASS): the generators re-run together after the change: `star-burst-304-lossless.py` identical; `symbol-234-lossless.py` 0 of 5 changed (queue 1176); `lossless-copies-232-308.py` 0 of 2 changed; `stage-portrait-600.py` (queue 1166) reproduces the portrait file.
 FINDING (not a script yet): `blackjack-card-272-q95.webp` (23,892 bytes) is lossy q95; it has no generator in `tools/assets`. Recorded for the next item.
 
-### Vision (round, 2026-12-09, after queues 1179 to 1183)
+RESULT 1181 (2026-12-09, DONE, TOOLING ADDED): `tools/assets/blackjack-card-272-q95.py` writes `blackjack-card-272-q95.webp` from `blackjack-card.png` (272 by 358, q95, method 6): 23,892 bytes, byte-identical (the finding above is closed).
+RESULT 1182 (2026-12-09, DONE, notes only): housekeeping after queues 1181.
+RESULT 1183 (2026-12-09, DONE, ESTIMATE): a loose name search finds about 50 copies under `assets/machine` and `assets/symbols-3d/webp` with no generator name in `tools/assets` (the search matches the base name, so a few may be covered by a generator that builds them by pattern). A precise list needs each generator's output names; that is the next item.
 
-1. (queue 1181) Write `tools/assets/blackjack-card-272-q95.py` (or find its source): reproduce `assets/machine/blackjack-card-272-q95.webp` from its master (`assets/machine/` PNG). Check: the script's output is byte-identical to the shipped file, or the difference is named here.
-2. (queue 1182) Notes housekeeping after queues 1181: the header names this list; each RESULT line is present. Notes only.
-3. (queue 1183) List every machine and symbol copy under `assets/` that has no generator in `tools/assets` (a search by file name), and record the count with the names. Measurement only. Check: a count and the names here.
+RESULT 1184 (2026-12-09, DONE, notes only): housekeeping after queues 1181 to 1183.
+RESULT 1185 (2026-12-09, DONE, INVENTORY, `docs/lanes/art-generators.md`): 556 copies under `assets/machine` and `assets/symbols-3d/webp` checked against the scripts in `tools/assets`. An exact-name and base-name search finds 52 with no literal match. A correction in that file: the 52 are the `gemrush-frame-band`, `gemrush-frame-boost-band`, `gemrush-plaque-band` and `gemrush-plaque-boost-band` copies, which the `gemrush-frame*` and `gemrush-plaque` generators write by a pattern. So none is unmatched in the strict sense; whether each generator reproduces its shipped bytes is queue 1186.
+
+### Vision (round, 2026-12-09, after queues 1184 to 1186)
+
+1. (queue 1186) Check the gemrush band generators reproduce their shipped bytes: run `tools/assets/gemrush-frame.py` (or the script that writes `gemrush-frame-band-480.webp`) into a scratch directory, not the repo, and compare the byte sizes and contents with `assets/machine/gemrush-frame-band-480.webp`. Check: identical, or each difference named here with its size.
+2. (queue 1187) The same check for one plaque band copy (`gemrush-plaque-band-304-lossless.webp`, from `gemrush-plaque.py`). Check: as queue 1186.
+3. (queue 1188) Notes housekeeping after queues 1186 to 1187: the header names this list; each RESULT line is present. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
