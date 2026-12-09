@@ -32,6 +32,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image sh 14 14 0))
     ; pack rounds, round 3 (kept as the seals only): a holographic rainbow along the two crimp seals. The same spectrum over the whole label (17% and 6%) drowned
     ; the set's own colors (a red set went rainbow, then muddy green), so the iridescence stays on the foil's edges where it reads as a hologram strip.
+    ; round 19 (rejected): 10 instead of 22 dulled the seals and lost the hologram strip; the label did not change
     (let ((ho (new-layer image "holo" W H LAYER-MODE-SCREEN 22)))
       (gimp-context-set-gradient "Full saturation spectrum CCW")
       (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 0 W 190)
