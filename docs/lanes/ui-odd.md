@@ -4143,3 +4143,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1077-1`: slots 120 px with `!important` (the inline height), cards zoomed to 70%. Official: Draw bottom 574 to 534 px at 667 by 375 (partial; 159 px still below the fold).
 - Portrait audit `--widths 320,390 --ids suithunt,suithuntboost`: clean. Screenshot at 667 by 375 (2x) checked: the card's text fits.
 - Next, set 1078: the lane's next item by the measured order is twodice (596 px), block dump first.
+
+## Set 1078 result (2026-12-09): Two Dice's numbers and chips in one row each, partial
+- Block dump first: the numbers were two rows (picks 314 to 429 px), the stat panel 82 px (429 to 511), the chips a 2x2 block 102 px tall (467 to 569).
+- Rule `UI-O1078-1` (after UI-O1034-1, body-prefixed to win the tie): the eleven numbers in one row at 50 by 44 px; the chips in one row (gap 4 px). The first chip try overflowed sideways 5 px; the 4 px gap fixed it.
+- Official: Roll bottom 596 to 527 px at 667 by 375; sideways 0; Close reachable. Partial: 152 px still below the fold; the stat panel (82 px, a markup change, as noted in UI-O1034-1) is the next lever.
+- Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
+- Next, set 1079: the Two Dice stat panel's pays line, measured first (cf-pay 36 px in an 82 px panel).
