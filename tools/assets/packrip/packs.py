@@ -21,6 +21,16 @@ SET = os.environ.get("PACK_SET", "")  # the set whose label is wrapped: its soft
 W, H = 1.0, 1.5625
 ZIG, TOOTH, ZROWS = 0.024, 0.0625, 8  # round 16: tooth depth, tooth pitch (16 teeth across) and the rows the cut tapers over
 EMBOSS = float(os.environ.get("PACK_EMBOSS", "0.6"))  # round 18: strength of the label-brightness bump
+# a bright (sky) label already reflects a lot, and the softbox mirror, the key and rim lights and the clear coat on top of it blow out white patches and a milky haze:
+# Cloudreach takes a dimmer softbox, dimmer lights, a thinner coat and less metal (a metal foil reflects the dark room, which turned a pale sky grey and
+# the rocks black). (softbox strength, exposure, light scale, coat weight, metallic);
+# PACK_SHEET, PACK_EXPO, PACK_LIGHT, PACK_COAT and PACK_METAL override them for a test render
+SHEET_K, EXPO, LIGHT_K, COAT, METAL = {"cloudreach": (0.35, -0.1, 0.6, 0.12, 0.25)}.get(SET, (0.8, -0.15, 1.0, 0.35, 0.55))
+SHEET_K = float(os.environ.get("PACK_SHEET", SHEET_K))
+EXPO = float(os.environ.get("PACK_EXPO", EXPO))
+LIGHT_K = float(os.environ.get("PACK_LIGHT", LIGHT_K))
+COAT = float(os.environ.get("PACK_COAT", COAT))
+METAL = float(os.environ.get("PACK_METAL", METAL))
 SEAL = 0.12  # the crimped seals take this fraction of the height at each end
 
 
@@ -100,7 +110,7 @@ def render(tier):
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
     sc.view_settings.view_transform = "Standard"
-    sc.view_settings.exposure = -0.15
+    sc.view_settings.exposure = EXPO
     world = bpy.data.worlds.new("w")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.3, 0.3, 0.34, 1)
@@ -145,9 +155,9 @@ def render(tier):
     nt.links.new(bw.outputs["Val"], emboss.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], emboss.inputs["Normal"])
     nt.links.new(emboss.outputs["Normal"], bsdf.inputs["Normal"])
-    bsdf.inputs["Metallic"].default_value = 0.55
+    bsdf.inputs["Metallic"].default_value = METAL
     bsdf.inputs["Roughness"].default_value = 0.34
-    bsdf.inputs["Coat Weight"].default_value = 0.35
+    bsdf.inputs["Coat Weight"].default_value = COAT
     bsdf.inputs["Coat Roughness"].default_value = 0.1
     build_pouch(m)
 
@@ -198,7 +208,7 @@ def render(tier):
     els[1].position, els[1].color = stops[-1][0], lin(stops[-1][1])
     for pos, col in stops[1:-1]:
         els.new(pos).color = lin(col)
-    ee.inputs["Strength"].default_value = 0.8
+    ee.inputs["Strength"].default_value = SHEET_K
     sheet.data.materials.append(em)
 
     def area(name, loc, e, size, col=(1, 1, 1), size_y=None):
@@ -214,8 +224,8 @@ def render(tier):
         ob.location = loc
         ob.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
-    area("key", (-2.0, -3.5, 2.6), 380, 3.0, (1.0, 0.96, 0.9))
-    area("rim", (2.4, -1.0, -1.5), 120, 2.5, (0.9, 0.95, 1.0))
+    area("key", (-2.0, -3.5, 2.6), 380 * LIGHT_K, 3.0, (1.0, 0.96, 0.9))
+    area("rim", (2.4, -1.0, -1.5), 120 * LIGHT_K, 2.5, (0.9, 0.95, 1.0))
     # pack rounds, round 6 (rejected): a long strip light (rectangular area light, 0.32 by 4.6, at 700 to 1500 W, near the camera axis or off to the side) gave no
     # visible streak on this flat pouch, only sparkle noise at low samples; the foil's look comes from the softbox sheet and the key light.
     cam = bpy.data.cameras.new("cam")

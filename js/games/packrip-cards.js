@@ -113,6 +113,26 @@ const LIST_CINDERVALE = {
   mythic: [['The Cindervale Queen', 12, 1, 7], ['The Obsidian Crown Hart', 270, 3, 7]],
 };
 
+// The sixth set, Cloudreach: 45 creatures of a sunlit sky (clouds, wind, rainbows and floating islands), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_CLOUDREACH = {
+  common: [
+    ['Puffkin', 210, 0, 0], ['Cloudlet', 200, 2, 4], ['Breezepup', 185, 0, 0], ['Wispit', 195, 3, 2], ['Driftkit', 215, 0, 4], ['Nimbuff', 270, 2, 0],
+    ['Zephling', 182, 3, 5], ['Mistmouse', 225, 0, 0], ['Skybun', 205, 1, 0], ['Cumulop', 340, 2, 4], ['Fluffwing', 50, 3, 2], ['Gustling', 190, 0, 5],
+    ['Haloit', 46, 2, 5], ['Pillowpip', 330, 2, 0], ['Rainlet', 215, 3, 6],
+  ],
+  uncommon: [
+    ['Gale Fox', 185, 1, 0], ['Cirrus Cat', 272, 1, 4], ['Breeze Hare', 335, 1, 0], ['Updraft Wren', 212, 0, 2], ['Sunbeam Finch', 48, 0, 5], ['Nimbus Seal', 205, 3, 6],
+    ['Skyskip Frog', 125, 0, 6], ['Thermal Owl', 40, 0, 2], ['Rainbow Newt', 330, 3, 4], ['Mist Moth', 280, 0, 2], ['Zephyr Pup', 195, 0, 0], ['Cloudhop Lamb', 210, 2, 1],
+  ],
+  rare: [
+    ['Thunder Stag', 220, 1, 3], ['Aerie Lynx', 190, 2, 0], ['Storm Ram', 235, 2, 1], ['Gustwing Bat', 270, 1, 2], ['Cumulus Drake', 205, 3, 1], ['Halo Wolf', 48, 2, 0],
+    ['Skyfin Ray', 190, 2, 6], ['Lightning Boar', 55, 4, 1],
+  ],
+  epic: [['Tempest Bull', 222, 2, 1], ['Zenith Roc', 46, 1, 2], ['Cirrus Hart', 275, 3, 3], ['Gale Wyrm', 188, 0, 4], ['Sunrise Salamander', 20, 3, 4]],
+  legend: [['Zephyr Lion', 190, 2, 5], ['Stormheart Drake', 225, 3, 1], ['Dawnwing Phoenix', 40, 1, 2]],
+  mythic: [['The Cloudreach Queen', 205, 1, 7], ['The Skyglass Crown Hart', 275, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -127,6 +147,7 @@ export const SETS = [
   { id: 'frostveil', name: 'Frostveil', code: 'FRV', creatures: build(LIST_FROSTVEIL, 'frostveil') },
   { id: 'tidepool', name: 'Tidepool', code: 'TDP', creatures: build(LIST_TIDEPOOL, 'tidepool') },
   { id: 'cindervale', name: 'Cindervale', code: 'CDV', creatures: build(LIST_CINDERVALE, 'cindervale') },
+  { id: 'cloudreach', name: 'Cloudreach', code: 'CLR', creatures: build(LIST_CLOUDREACH, 'cloudreach') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -239,8 +260,28 @@ const CLOSER_CINDER = [
   ['Its halo glows like sunrise over the crater.', 'Few have seen its halo flare.'],
 ];
 const GRAND_CINDER = ['The mountain holds its breath when it passes.', 'Every volcano bows to it.', 'Its song is heard once in a thousand eruptions.'];
+// Cloudreach's own lines
+const OPENER_CLOUD = {
+  ember: ['It blushes pink at every sunrise.', 'It warms the clouds it sleeps on.', 'It paints the dusk with its tail.'],
+  aurum: ['It naps in a shaft of sunlight.', 'Golden light follows it across the sky.', 'It shines brightest at noon.'],
+  grove: ['It grows a tuft of grass on its cloud.', 'It waters the hanging gardens with rain.', 'Seeds ride the breeze in its fur.'],
+  gale: ['It rides the wind for the fun of it.', 'It never stays on one cloud for long.', 'Its laugh is a gust through the clouds.'],
+  tide: ['It sprinkles rain on the sleepy isles.', 'It collects dew from the morning mist.', 'It leaves a rainbow wherever it lands.'],
+  umbra: ['It naps in the shade of a thunderhead.', 'It follows the evening clouds home.', 'It counts the first stars before it dozes.'],
+};
+const CLOSER_CLOUD = [
+  ['Its ears catch every whisper of the wind.', 'Its ears swivel toward the far-off thunder.'],
+  ['Its horns crackle on stormy days.', 'It rubs its horns on drifting clouds.'],
+  ['Its wings never need a single flap.', 'Its wings are made of morning mist.'],
+  ['Little clouds gather in its antlers.', 'Its antlers catch the first light of dawn.'],
+  ['Its tail leaves a ribbon of mist.', 'Its tail is soft as a cloud.'],
+  ['Its crest ruffles when the wind turns.', 'Its crest glows at the edge of a storm.'],
+  ['Its fins ripple through the thin air.', 'It swims through the sky as if it were a sea.'],
+  ['Its halo glows like the sun through a cloud.', 'Few have seen its halo flare.'],
+];
+const GRAND_CLOUD = ['The whole sky goes quiet when it passes.', 'Every cloud parts to let it through.', 'Its song is heard once in a thousand sunrises.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER] };
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD] };
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
