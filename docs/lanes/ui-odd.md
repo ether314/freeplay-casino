@@ -5407,3 +5407,13 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1203 status: items 1 and 2 done. Item 3 (ship) done with this note.
 - Next: set 1204, from the lane goal. Start with: a second fold-check run after the next ship, so a single 1 px reading is confirmed before any fix.
 
+## Set 1204 results (2026-12-09)
+- Item 1 PASS: `fold-check.cjs` on current main: 0 folds (332 routes, 326 action buttons); the 1 px `boostdice` reading from set 1203 did not recur.
+- Item 2 PASS: `small-text.cjs --below 11`: 0 CSS sizes under 11 px across 333 routes.
+
+## Set 1205 queue (2026-12-09), with checks
+1. Landscape check at 320 by 568 (the narrowest phone held sideways): `node tools/ui/landscape-check.cjs --viewports 320x568` prints sideways scroll, buttons below the viewport, and unreachable dialog Close buttons. Check: exit 0, or each finding recorded with a one-rule fix or an owner item.
+2. Dialog reach at 320 by 568: `node tools/ui/focus-return.cjs` exits 0 at 320 (it runs at 390 by default; if `--widths` is not accepted, record that and run at 390). Check: exit 0.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
