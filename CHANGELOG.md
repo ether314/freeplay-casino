@@ -1,3 +1,7 @@
+## UI lane: sicbo's result line clears the bet dock on a short phone
+
+On a phone 320 px wide and 568 px tall, Sicbo's result line ("Pick a bet, set your stake, then roll.") sat over the first row of chips at the top of the page. The board is now a little shorter on phones this small (the dice are 60 px, not 84 px), so the line sits above the bet dock. The dice keep their faces and every bet button is where it was.
+
 ## UI lane: keno's pinned bet row takes taps over the result line on a phone
 
 On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sat over the ½ and 2× buttons of the bet row once the page was scrolled down, so a tap could land on the hint instead of the button. The bet row now paints above the result line on keno at phone widths. The result line still shows at the top of the page.
