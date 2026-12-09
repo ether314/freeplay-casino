@@ -1,3 +1,7 @@
+## UI lane: Gem Echo's gems sit in one row on a phone held sideways
+
+On a phone held sideways, Gem Echo's four gems are one row of squares instead of two rows, so the whole board is on screen (its bottom row was 30 px below the bottom edge). The portrait layout is unchanged.
+
 ## UI lane: Ladder's Climb button is fully on screen on a wider phone held sideways
 
 On a phone held sideways at 844 by 390, Ladder's Climb button was 6 px cut off at the bottom edge. The rungs are 2 px shorter, so Climb and Cash out sit wholly on screen. At 667 by 375 Climb is still below the fold, a little higher (25 px below, from 35). The portrait layout is unchanged.
