@@ -48703,3 +48703,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1652. Vision: pick three's Draw is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, pick three's exact "Draw" button's top and bottom are inside 0 to 640 px.
   1653. Vision: sicbo's Roll is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, sicbo's visible "Roll" or "Shake" button's top and bottom are inside 0 to 640 px.
 - Start: queue item 1651.
+
+## Set 1323 (1651, 1652 and 1653 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1651 (keno's Play reachable by scrolling, 360 × 640): after scrolling, Play sits at 318 to 371 px. Passes.
+- Item 1652 (pick three's Draw reachable by scrolling, 360 × 640): after scrolling, Draw sits at 358 to 410 px. Passes.
+- Item 1653 (sicbo's Roll reachable by scrolling, 360 × 640): after scrolling, Roll sits at 319 to 371 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1654. Vision: mines' Start is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, mines' exact "Start" button's top and bottom are inside 0 to 640 px.
+  1655. Vision: baccarat's Deal is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, baccarat's exact "Deal" button's top and bottom are inside 0 to 640 px.
+  1656. Vision: dice's Roll is reachable by scrolling at 412 × 915 and 360 × 640 together (a regression pass after the 1630 and 1647 checks). Check: after `window.scrollTo(0, 1e6)`, dice's exact "Roll" button's top and bottom are inside 0 to the viewport height at both sizes.
+- Start: queue item 1654.
