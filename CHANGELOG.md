@@ -1,3 +1,7 @@
+## UI lane: Deal, Spin, Roll and Play on 14 more games are on screen on a phone held sideways at 568 by 320
+
+The reels, coins, cards and dice are drawn a little smaller and their rows sit closer to the paytable in that size, so the main button ends on the screen for Bell Bonus, Five Card, Longest Run, Repeat Roll, Stardouble, Triple Seven, Wild Triple and their boosts. The routes below 320 px go from 145 to 131.
+
 ## UI lane: Deal, Flip and Roll on 8 more games are on screen on a phone held sideways at 568 by 320
 
 The cards and dice are drawn a little smaller and the message sits closer to the paytable in that size, so the main button ends on the screen for Face Cards, Exactly Two, Quad Heads, Red Dog and their boosts. The routes below 320 px go from 153 to 145.

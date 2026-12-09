@@ -5733,3 +5733,15 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Structural, recorded, not fixed by margin trims: compasspickboost, dominochainboost, orbitmatchboost (353 px). The header wraps to 51 px at this width (the title and the subtitle take three lines), and the bet line wraps onto three rows (116 px). A fix would change the header or the bet controls, so these are left for a decision about the header and bet line at 568 px, not for a margin rule.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 360 to 372 px group (switchgrid, fivecard, longestrun, stardouble, repeatroll, bellbonus, catch, dig, lockpick, stack, strike, triple, whack, wildtriple and boosts), measured by family.
+
+## Set 1247 (2026-12-09): the 360 to 372 px group at 568 by 320 (14 cleared, 3 open)
+- Shared trims (route-scoped, the paytable and message margins, the bet button padding 10 px, and the card or reel rows at 80 to 85%): 17 routes measured; the coin- and reel-style gaps differ by family, so each family got its own rule.
+- Rule UI-O1247-1/2/3: Bell Bonus and boost (reels at 80%, the common trims), Five Card and boost (hand at 80%), Triple and boost, Wild Triple and boost (the reels use ww-reel and tr-reel classes), Stardouble and boost, Longest Run and boost (their reels and coin rows had 18 px margins, now 4 px). Triple was at 372 px, Stardouble 369, Longest Run 365, Wild Triple 372.
+- Rule UI-O1247-4: Repeat Roll and boost: pick and dice rows 4 px margins (were 14, which collapsed), pick row at 85%, dice at 80%, bet button padding 10 px. Repeat Roll was at 370 px; now clear.
+- Rule UI-O1247-5: Switch Grid and boost: the bet line's row gap 2 px and the grid at 70%. Deal went from 360 px to 322 px; still 2 px over (structure below).
+- Count 145 to 131. Newly below: none. Audit at 320 and 390 clean (14 screens); screenshot of Triple at 568 by 320 checked (Spin on the edge, reels readable).
+- Left open, measured:
+  - Switch Grid and boost (322 px): the bet line is 98 px tall, with the Deal button on its own row. Column gap changes did nothing, so the wrap comes from a width limit on the bet line, not its spacing. Next: find that width limit (the bet line's parent, likely the panel's max-width or a grid column), and do not change the grid's copy.
+  - Stack and boost (372 px): an arcade screen. Its stage is 384 px tall (the board is 380). Arcade layouts are features-lane files (css/minigames.css); a height cap would clip the board art. Recorded as structural; not fixed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Switch Grid width limit (above), then the 372 px dice family (catch, dig, lockpick, strike, whack are arcade-style, measured by their own rules).
