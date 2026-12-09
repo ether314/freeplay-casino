@@ -50777,3 +50777,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1723. Vision: `fold-check.cjs --width 390 --height 844 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: the four Calm or Wild routes measured at phone height; any fold named.
   1724. Vision: `arcade-hud.cjs --widths 1024`. Check: exit 0, no overflow or null text.
 - Start: queue item 1722.
+
+## Set 1485 (items 1722 to 1724 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1722: `dot-start.cjs --paytable --widths 320`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1723: `fold-check.cjs --width 390 --height 844 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 buttons measured, 0 folds at phone height, exit 0. The Calm or Wild rows fold only at the 320 by 568 and 360 by 740 heights (sets 1464 and 1483), not at the 390 by 844 phone.
+- Item 1724: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes at 1024 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1725. Vision: `text-widows.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: 0 one-word last lines, exit 0.
+  1726. Vision: `dot-start.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: 0 findings, exit 0.
+  1727. Vision: `small-text.cjs --below 11 --width 320 --list`. Check: exit 0; any element named.
+- Start: queue item 1725.
