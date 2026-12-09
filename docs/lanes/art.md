@@ -13497,7 +13497,12 @@ Measurement status: every sweep in queues 786 to 791 passes at its listed check.
 3. RESULT: lobby symbols at 1280x800 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
 4. RESULT: lobby dice at 1920x1080@1: lowest 42.46 dB.
 5. Standing audit: not run; no srcset or css change shipped.
-Queue 793 next: the reel symbols at 1440 by 900 at 1x (a desktop density the reel queues have not covered), three runs, then the lobby symbols at 1440 by 900 at DS=1.
+Queue 793 (2026-12-09), results at 1440x900@1:
+1. FOUND AND FIXED: reel symbols at 1440x900@1 read three copies UNDER 41 at the 117 px box: emerald-119 39.3 dB, amethyst-119 39.0 dB (under the bar), topaz-119 39.8 dB. The 119 copies from queue 782 were picked by the 117 request (a 1.7% resample). Fix: exact lossless 117 copies (`emerald-117.webp`, `amethyst-117.webp`, `topaz-117.webp`, cut from the PNG masters with the house recipe), added to the sharp srcset for those three only, before 119 (`js/games/slots.js`, games lane, one line). Readings after: 68.2, 67.9 and 68.1 dB at 1440x900@1. Also checked at 1280x800@1.25, 1366x768@1.25, 1024x768@1.25, 1920x1080@1.25 and 390x844@2: all three read at or above 42 (the 128, 129 and 183 px boxes read 46 to 47 dB and 42.8 to 43.3 dB).
+2. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0, clean.
+3. Also at 1440x900@1: the rest of the 117 box reads 42.7 dB or higher (star 50.3, bars 45.5, seven-gem 49.0, ruby 43.1, diamond 44.4, crown 44.5).
+4. Lobby symbols at 1440x900 DS=1: all 9 pairs at or above 42, lowest 42.65 dB.
+Queue 794 next: the reel symbols at 1600 by 900 at 1x and at 1280 by 720 at 1x (the 1x density the reel queues have covered least), three runs each, then the lobby symbols at 1600 by 900 at DS=1. Any copy under 41 goes to the same fix (an exact copy at that box, then the sharp srcset) and a Blocked entry if it fails twice.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
