@@ -49171,3 +49171,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1745. Vision: pick three's main action one line at 390 × 844. Check: the game's action button, named by its text on the route, counts one rendered text line at 390 × 844; record the label used.
   1746. Vision: lobby's filter pills one line each at 390 × 844 (the "Player-favored · 144" pill is the recorded two-line exception at 320 only). Check: each filter pill's label counts one rendered line at 390 × 844, except any that the set records.
 - Start: queue item 1735.
+
+## Set 1356 (1745 and 1746 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1745 (pick three's main action at 390 × 844): the action's label is "Draw", one rendered line, bottom at 762 px, on screen. Passes. The check named "Draw" because the route's action carries that text, not "Play".
+- Item 1746 (lobby filter pills at 390 × 844): all five pills, "All games · 315", "Slots · 20", "Table games · 132", "Player-favored · 145" and "Free play · 18", are one rendered line each and 44 px tall. Passes. The two-line "Player-favored" case is the 320-wide exception recorded in set 1584's notes, not 390.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1747. Vision: lobby's filter pills one line each at 320 × 568, the "Player-favored" pill the only exception. Check: each pill's label counts one rendered line at 320 × 568; any pill that wraps is named in the set, with its height.
+  1748. Vision: pick three's "Draw" one line at 320 × 568. Check: "Draw" counts one rendered text line at 320 × 568 and its bottom is measured.
+- Start: queue item 1735.
