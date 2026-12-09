@@ -49565,3 +49565,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1422. Vision: the screen sweep's summary says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count. Check: `node tools/ui/odds-split.cjs --widths 390 --report FILE` shows that count on its summary line.
   1423. Vision: the sweep's background run for every route (a run that takes over 290 seconds) has a `--ids` split option, so the full run is written in two halves. Check: `--ids` with the first and second half of the route list each finish within 290 seconds.
 - Start: queue item 1422.
+
+## Set 1384 (item 1421 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1421 (Paytable mode at 1280 px, background run, pid 32763): ODDS clean. 53 Paytable dialogs checked, 266 routes without a Paytable control skipped. Report ends "DONE exit=0".
+- No game or shared file changed in this set. The lane-waiting marker was removed once the pid exited.
+- Queue (open; two items):
+  1422. Vision: the screen sweep's summary says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count. Check: `node tools/ui/odds-split.cjs --widths 390 --report FILE` shows that count on its summary line.
+  1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
+- Start: queue item 1422.
