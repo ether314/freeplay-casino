@@ -1,3 +1,7 @@
+## UI lane: Cherry Scatter, Vault Key and Dragon Tiger are shorter on a phone held sideways
+
+On a phone held sideways, these three screens stacked their chips in a block, and Cherry Scatter and Vault Key put their odds in two rows. The chips and odds now sit on one row each, and the messages are tighter, so Spin moves up from 526 to 467 px, Deal on Vault Key from 554 to 495 px, and Deal on Dragon Tiger from 523 to 506 px at 667 by 375. Each pill and message keeps its text, and the portrait layout is unchanged.
+
 ## UI lane: Rock Paper Scissors' picture and odds are shorter on a phone held sideways
 
 On a phone held sideways, Rock Paper Scissors' two pictures were 110 px tall and its odds took two rows, and its chips stacked. The pictures are 64 px, the odds sit on one row and the chips on one, so Play moves up from 556 to 451 px at 667 by 375 (the boost from 573 to 468 px). The pictures keep their full face, and the portrait layout is unchanged.

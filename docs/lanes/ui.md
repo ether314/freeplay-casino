@@ -47783,3 +47783,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1471. Vision: the top bar's "Your numbers" colour is the same at 390 and 320 px (the chrome does not change colour between phone widths). Check: computed `color` of "Your numbers" equal at 390 × 844 and 320 × 568 (to be measured).
 - Start: queue item 1469.
 
+## Set 1258 (1469 to 1471 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1469 (dock button weight unchanged on press, 390 × 844): crash 800 to 800; keno, mines, sicbo, pickthree and roulette 400 to 400. Passes.
+- Item 1470 (ghost button colour the same across the chip games, 390 × 844): one value, `rgb(255, 250, 242)`, on all six. Passes.
+- Item 1471 (Your numbers colour the same at 390 and 320 px): `rgb(255, 250, 242)` at both. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1472. Vision: the dock ghost buttons keep their colour at 320 × 568 (one value across the six, as at 390 px). Check: one distinct computed `color` for the first visible `.btn-ghost` in each dock at 320 × 568 (to be measured).
+  1473. Vision: the dock button weight stays unchanged on press at 320 × 568 (the same check as 1469 at the smallest phone). Check: weight before and after a pointer press is equal on each chip game at 320 × 568 (to be measured).
+  1474. Vision: the top bar's "Your numbers" weight is the same on the six chip games at 390 × 844 (one chrome weight). Check: computed `font-weight` of "Your numbers" is one value across the six (to be measured).
+- Start: queue item 1472.
+
