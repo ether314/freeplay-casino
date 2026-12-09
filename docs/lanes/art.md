@@ -13578,7 +13578,11 @@ Queue 810 (2026-12-09), results at 390x844@1:
 1. RESULT: lobby symbols at 390x844 DS=1: 6 pairs at or above 42, lowest 42.65 dB.
 2. RESULT: lobby dice at 390x844@1: lowest 42.46 dB. The first try failed because the static server (`python3 -m http.server 8766`, started from the repo root) had stopped with the worker restart; it was started again and the dice re-read. Note for the next session: start the server from the repo root, not the scratchpad.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 811 next: the reel symbols at 1024 by 768 at 1.25x one more time after the star-95 and crown-117 copies (three runs), then the lobby dice at 1024 by 768 at 1.25x. Same rule as before.
+Queue 811 (2026-12-09), results:
+1. RESULT: reel symbols at 1024x768@1.25, three runs: diamond-143 at 129 device px 40.9 dB UNDER. This is the parked diamond family (queues 780, 788 and 792 read the same box at 1366 and 1280 by 800). It read 41.9 at 128 px in queue 786, so the box width moves the reading across the line. Already in Blocked; the family's exact-copy tries failed, so no copy changed. Also stage-gem cover 41.4 NEAR.
+2. RESULT: lobby dice at 1024x768@1.25: lowest 43.59 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 812 next: the paytable icons at 1024 by 768 at 1x (`pt48.py` after `VIEWS=1024x768@1`), then the lobby symbols at 1024 by 768 at DS=1 (`WINDOWS=1024x768 DS=1 MIN=42`). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
