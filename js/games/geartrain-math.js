@@ -21,6 +21,10 @@ export const BANDS = [
 export const PAYS = [0.1, 0.3, 0.6, 1, 1.6, 2.5, 7.77];
 /** The Boost: the top band pays 9.39x instead of 7.77x, for a 102% return. */
 export const BOOST_PAYS = [0.1, 0.3, 0.6, 1, 1.6, 2.5, 9.39];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the long trains. Up to 6 turns pay nothing (more than three deals in five); 8 to 10 pay 0.4x, 12 to 15 pay 2x, 18 to 20 pay 5x and 36 or more 11.77x. */
+export const WILD_PAYS = [0, 0, 0, 0.4, 2, 5, 11.77];
+/** The Boost's Wild table: the same 102.0000% return, 36 or more turns pay 13.39x. */
+export const BOOST_WILD_PAYS = [0, 0, 0, 0.4, 2, 5, 13.39];
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const lcm = (a, b) => (a / gcd(a, b)) * b;

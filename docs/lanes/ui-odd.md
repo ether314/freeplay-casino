@@ -5588,3 +5588,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The lever for these arcade routes is the overlay's own stack (its title, copy and Start), not the padding. Recorded as the next measurement, not started.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1226 (2026-12-09): arcade overlay stack, measured; trial rejected and recorded as a height limit
+- echo overlay at 568 by 320: title 21 px, copy 48 px (three lines), action row 46 px with a 6 px top margin; 6 px gaps. The Start button bottom is 348 px.
+- Trial: gaps 3 px, action margin 2 px, overlay side padding 12 px. Result: Start 338 px (catch 362); still 18 px over; no route came into view; the count stayed at 281. Rejected and reverted.
+- Decision: the arcade overlays (echo, reaction, memory, catch, orbitmatch, ringecho and their boost versions) cannot reach the 320 px landscape edge without changing the arcade screens' own copy or stage height, which the features and games lanes own. Recorded as the height limit for arcade overlays at 568 by 320, not a fix for this lane. Person-only item only if the owner wants a shorter arcade copy at this size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
