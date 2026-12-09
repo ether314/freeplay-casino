@@ -35,7 +35,37 @@
 
 (define (scale-color c k) (list (min 255 (ri (* (car c) k))) (min 255 (ri (* (cadr c) k))) (min 255 (ri (* (caddr c) k)))))
 
-(define (paint-backdrop image W H rarity r dark mid light glow element)
+; Starfall's sky: the element's backdrop pulled toward night blue, a field of stars and sparkles, and for the rarer cards a crescent moon.
+(define (night-sky image W H rarity r light glow)
+  (let ((nt (new-layer image "night" W H LAYER-MODE-NORMAL 64)))
+    ; deep indigo overhead, a lighter blue-violet toward the horizon
+    (gimp-context-set-foreground '(8 10 76))
+    (gimp-context-set-background '(58 52 150))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend nt BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE
+                     (* W 0.5) 0 (* W 0.5) (* H 0.85)))
+  (let ((st (new-layer image "stars" W H LAYER-MODE-SCREEN 100)) (u (/ W 768.0)))
+    (let loop ((k 0))
+      (if (< k 110)
+          (let ((rad (* u (between r 0.8 2.4))))
+            (fill-ellipse image st (between r 0 W) (between r 0 (* H 0.8)) rad rad (scale-color '(255 248 226) (between r 0.35 1.0)) 0)
+            (loop (+ k 1)))))
+    (let loop ((k 0))
+      (if (< k (+ 5 rarity))
+          (let* ((x (between r (* W 0.06) (* W 0.94))) (y (between r (* H 0.05) (* H 0.7))) (a (* u (between r 7 16))))
+            (fill-poly image st (list x (- y a) (+ x (* a 0.16)) (- y (* a 0.16)) (+ x a) y (+ x (* a 0.16)) (+ y (* a 0.16)) x (+ y a) (- x (* a 0.16)) (+ y (* a 0.16)) (- x a) y (- x (* a 0.16)) (- y (* a 0.16))) '(255 244 200))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image st 0.5 0.5 0))
+  (if (>= rarity 2)
+      (let ((mg (new-layer image "moonglow" W H LAYER-MODE-SCREEN 92)) (mn (new-layer image "moon" W H LAYER-MODE-SCREEN 92)) (cx (* W 0.8)) (cy (* H 0.17)) (rr (* W 0.07)))
+        ; the glow has a layer of its own: the crescent's cut-out must not erase it
+        (fill-ellipse image mg cx cy (* rr 2.6) (* rr 2.6) (scale-color glow 0.35) (* rr 1.6))
+        (fill-ellipse image mn cx cy rr rr '(255 244 205) 0)
+        (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- cx rr) (* rr 0.55)) (- (- cy rr) (* rr 0.18)) (* rr 2) (* rr 2))
+        (gimp-edit-clear mn)
+        (gimp-selection-none image))))
+
+(define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
     ; a lit gradient: light in the middle-upper, dark at the edges
@@ -96,6 +126,7 @@
           (fill-poly image mo (list x (- y (* s 1.6)) (+ x s) y x (+ y (* s 1.6)) (- x s) y) (scale-color glow (between r 0.6 1.1)))
           (loop (+ k 1)))))))
       (plug-in-gauss RUN-NONINTERACTIVE image mo 0.8 0.8 0))
+    (if (equal? theme "night") (night-sky image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
     (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
@@ -103,13 +134,13 @@
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
-         (light (list-ref job 8)) (glow (list-ref job 9)) (element (list-ref job 10))
+         (light (list-ref job 8)) (glow (list-ref job 9)) (element (list-ref job 10)) (theme (if (> (length job) 11) (list-ref job 11) ""))
          (r (rng-make seed))
          (src (car (gimp-file-load RUN-NONINTERACTIVE in-path in-path)))
          (W (car (gimp-image-width src)))
          (H (car (gimp-image-height src)))
          (image (car (gimp-image-new W H RGB))))
-    (paint-backdrop image W H rarity r dark mid light glow element)
+    (paint-backdrop image W H rarity r dark mid light glow element theme)
     ; the creature: a glow behind it, a contact shadow, then the render itself
     (let* ((crt (car (gimp-layer-new-from-drawable (car (gimp-image-get-active-layer src)) image)))
            (shadow (new-layer image "shadow" W H LAYER-MODE-MULTIPLY 70)))
@@ -123,6 +154,13 @@
         (plug-in-gauss RUN-NONINTERACTIVE image halo (* W 0.055) (* W 0.055) 0)
         (gimp-drawable-colorize-hsl halo 0 0 0)
         (gimp-context-set-foreground glow)
+        ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
+        ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
+        (if (equal? theme "night")
+            (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
+              (gimp-layer-add-mask halo mk)
+              (gimp-layer-set-edit-mask halo FALSE)
+              (gimp-layer-set-opacity halo (min 100 (+ 74 (* 5 rarity))))))
         (gimp-drawable-edit-fill halo FILL-FOREGROUND)
         (gimp-image-lower-item image halo)
         (gimp-image-lower-item image halo))

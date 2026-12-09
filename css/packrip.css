@@ -35,10 +35,19 @@
 @keyframes pr-flash { from { opacity: 0.95; } to { opacity: 0; } }
 @keyframes pr-shake { 0%, 100% { transform: none; } 15% { transform: translate(-5px, 3px) rotate(-0.5deg); } 30% { transform: translate(5px, -3px) rotate(0.5deg); } 45% { transform: translate(-4px, -2px); } 60% { transform: translate(3px, 3px); } 80% { transform: translate(-2px, 1px); } }
 
+/* the set switch: an arrow on each side of the pack */
+.pr-setbtn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20, 12, 40, 0.78); color: var(--gold2); font-size: 28px; line-height: 1; padding: 0 0 4px; cursor: pointer; }
+.pr-setbtn.prev { left: 4px; }
+.pr-setbtn.next { right: 4px; }
+.pr-setbtn:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+
 /* the sealed foil pack: its picture is a Blender render (assets/packrip/pack-<tier>.webp); the lid and the body are the same picture cut along a jagged tear */
-.pr-pack { --pimg: url('../assets/packrip/pack-sprout.webp'); position: relative; width: var(--pw); aspect-ratio: 1024 / 1600; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; --tear: 0; --mx: 50%; --my: 30%; --sg: -1; --ox: 100%; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.55)); }
-.pr-pack[data-tier='ember'] { --pimg: url('../assets/packrip/pack-ember.webp'); }
-.pr-pack[data-tier='prism'] { --pimg: url('../assets/packrip/pack-prism.webp'); }
+.pr-pack { --pimg: url('../assets/packrip/glowfen/pack-sprout.webp'); position: relative; width: var(--pw); aspect-ratio: 1024 / 1600; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; --tear: 0; --mx: 50%; --my: 30%; --sg: -1; --ox: 100%; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.55)); }
+.pr-pack[data-tier='ember'] { --pimg: url('../assets/packrip/glowfen/pack-ember.webp'); }
+.pr-pack[data-tier='prism'] { --pimg: url('../assets/packrip/glowfen/pack-prism.webp'); }
+.pr-pack[data-set='starfall'] { --pimg: url('../assets/packrip/starfall/pack-sprout.webp'); }
+.pr-pack[data-set='starfall'][data-tier='ember'] { --pimg: url('../assets/packrip/starfall/pack-ember.webp'); }
+.pr-pack[data-set='starfall'][data-tier='prism'] { --pimg: url('../assets/packrip/starfall/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -66,9 +75,12 @@
 .pr-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); transform: rotateX(var(--rx)) rotateY(var(--ry)); }
 .pr-card.flipped .pr-flip { transform: rotateX(var(--rx)) rotateY(calc(180deg + var(--ry))); }
 .pr-back, .pr-card .pr-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.pr-back { display: flex; align-items: center; justify-content: center; border-radius: 4.2% / 3%; overflow: hidden; background: url('../assets/packrip/back-sprout.webp') center / cover no-repeat, repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.1) 0 7deg, transparent 7deg 14deg), radial-gradient(circle at 50% 45%, var(--pk2), var(--pk) 60%, #0c1a12); border: 3.5% solid transparent; box-shadow: inset 0 0 0 3px #f6dc9a, inset 0 0 0 6px rgba(80, 50, 10, 0.7), 0 14px 26px rgba(0, 0, 0, 0.5); }
-.pr-card[data-tier='ember'] .pr-back { background-image: url('../assets/packrip/back-ember.webp'), repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.1) 0 7deg, transparent 7deg 14deg), radial-gradient(circle at 50% 45%, var(--pk2), var(--pk) 60%, #0c1a12); }
-.pr-card[data-tier='prism'] .pr-back { background-image: url('../assets/packrip/back-prism.webp'), repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.1) 0 7deg, transparent 7deg 14deg), radial-gradient(circle at 50% 45%, var(--pk2), var(--pk) 60%, #0c1a12); }
+.pr-back { display: flex; align-items: center; justify-content: center; border-radius: 4.2% / 3%; overflow: hidden; background: var(--bimg, url('../assets/packrip/glowfen/back-sprout.webp')) center / cover no-repeat, repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.1) 0 7deg, transparent 7deg 14deg), radial-gradient(circle at 50% 45%, var(--pk2), var(--pk) 60%, #0c1a12); border: 3.5% solid transparent; box-shadow: inset 0 0 0 3px #f6dc9a, inset 0 0 0 6px rgba(80, 50, 10, 0.7), 0 14px 26px rgba(0, 0, 0, 0.5); }
+.pr-card[data-tier='ember'] { --bimg: url('../assets/packrip/glowfen/back-ember.webp'); }
+.pr-card[data-tier='prism'] { --bimg: url('../assets/packrip/glowfen/back-prism.webp'); }
+.pr-card[data-set='starfall'] { --bimg: url('../assets/packrip/starfall/back-sprout.webp'); }
+.pr-card[data-set='starfall'][data-tier='ember'] { --bimg: url('../assets/packrip/starfall/back-ember.webp'); }
+.pr-card[data-set='starfall'][data-tier='prism'] { --bimg: url('../assets/packrip/starfall/back-prism.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }

@@ -28,6 +28,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Foil finishes climb with rarity: a moving sheen from Uncommon, a gold-foil name from Rare, a rainbow holo picture from Epic, and a crosshatch prismatic foil with a hue-shifting aura on Mythic. The card tilts and its foil follows your finger or pointer.
 - The packs are Blender foil pouches (crimped seals, crinkles, a rainbow softbox in the foil) with a GIMP-painted label. Drag across the top to peel the lid along a jagged tear: light leaks out of the gap, the lid flies off, a burst of sparks and a spray of rays follow, and the first card rises out. Rarer cards charge (rays, a pulse, a shaking card) before they flip, then flash with a burst of stars; Legend and Mythic shake the stage. Each tier has its own card back. With reduced motion on, every effect is off and a tap opens the pack.
 - The Binder and the row of revealed cards use small pictures of the same art. The lobby's Pack Rip tile shows the three packs.
+- A second set, **Starfall**: 54 night-sky creatures on deep-indigo backdrops with stars and a crescent moon on the rarer cards, in its own Binder (STF-001 to STF-054), with its own foil packs and card backs. Switch sets with the arrows on each side of the pack; the choice is remembered. Same 102% return, same odds: only the pictures differ.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 

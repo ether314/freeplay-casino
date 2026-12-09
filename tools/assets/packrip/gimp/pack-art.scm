@@ -1,10 +1,12 @@
 ; Pack Rip foil pack label (art lane), painted in GIMP 2.10 batch mode at 1024 by 1600: a tier-colored gradient, light rays, crimp-seal bands at the top and
 ; bottom, a gold frame, the mascot creature with a halo, the set title in a gold gradient and a ribbon with the tier's name. Blender (packs.py) wraps it on the foil.
-; Run through tools/assets/packrip/pack_art.py, which fills in the job: (out mascot title tier-name sub dark mid light glow seed)
+; Run through tools/assets/packrip/pack_art.py, which fills in the job: (out mascot title tier-name sub dark mid light glow seed [theme])
+; Theme "night" (Starfall) adds a star field and a crescent moon, and confines the mascot's halo to the mascot's own glow.
 (define (pack-art-job job here)
   (load (string-append here "/compose.scm"))
   (let* ((out (list-ref job 0)) (mascot (list-ref job 1)) (title (list-ref job 2)) (tier (list-ref job 3)) (sub (list-ref job 4))
          (dark (list-ref job 5)) (mid (list-ref job 6)) (light (list-ref job 7)) (glow (list-ref job 8)) (seed (list-ref job 9))
+         (night (and (> (length job) 10) (equal? (list-ref job 10) "night")))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -26,13 +28,32 @@
               (loop (+ k 1)))))
       (plug-in-gauss RUN-NONINTERACTIVE image sh 14 14 0))
     ; rays behind the mascot
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN 34)))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if night 20 34))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a 0.11)) (R 1400))
               (fill-poly image ray (list (* W 0.5) (* H 0.55) (+ (* W 0.5) (* R (cos a))) (+ (* H 0.55) (* R (sin a))) (+ (* W 0.5) (* R (cos a2))) (+ (* H 0.55) (* R (sin a2)))) (scale-color light 0.9))
               (loop (+ k 1)))))
       (plug-in-gauss RUN-NONINTERACTIVE image ray 5 5 0))
+    ; Starfall: a field of stars and a crescent moon behind the mascot
+    (if night
+        (let ((sky (new-layer image "sky" W H LAYER-MODE-SCREEN 100)) (mn (new-layer image "moon" W H LAYER-MODE-NORMAL 100)))
+          (let loop ((k 0))
+            (if (< k 260)
+                (let* ((x (between r 80 (- W 80))) (y (between r 250 1350)) (rad (between r 1.4 4.6)))
+                  (fill-ellipse image sky x y rad rad (scale-color '(255 248 226) (between r 0.4 1.0)) 0)
+                  (loop (+ k 1)))))
+          (let loop ((k 0))
+            (if (< k 9)
+                (let* ((x (between r 120 (- W 120))) (y (between r 520 1150)) (a (between r 14 34)))
+                  (fill-poly image sky (list x (- y a) (+ x (* a 0.16)) (- y (* a 0.16)) (+ x a) y (+ x (* a 0.16)) (+ y (* a 0.16)) x (+ y a) (- x (* a 0.16)) (+ y (* a 0.16)) (- x a) y (- x (* a 0.16)) (- y (* a 0.16))) '(255 244 200))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image sky 1.2 1.2 0)
+          (fill-ellipse image mn 790 620 92 92 '(255 240 196) 0)
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- 790 92) 52) (- 620 106) 190 190)
+          (gimp-edit-clear mn)
+          (gimp-selection-none image)
+          (plug-in-gauss RUN-NONINTERACTIVE image mn 2 2 0)))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -40,13 +61,23 @@
       (gimp-layer-set-offsets m 52 (- (* H 0.56) 470))
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
-        (gimp-layer-set-lock-alpha halo TRUE)
         (gimp-context-set-foreground glow)
-        (gimp-drawable-edit-fill halo FILL-FOREGROUND)
-        (gimp-layer-set-lock-alpha halo FALSE)
-        (gimp-layer-set-mode halo LAYER-MODE-SCREEN)
-        (gimp-layer-set-opacity halo 85)
-        (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
+        (if night
+            ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
+            (begin
+              (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
+              (gimp-layer-add-mask halo (car (gimp-layer-create-mask halo ADD-MASK-ALPHA)))
+              (gimp-layer-set-edit-mask halo FALSE)
+              (gimp-drawable-edit-fill halo FILL-FOREGROUND)
+              (gimp-layer-set-mode halo LAYER-MODE-SCREEN)
+              (gimp-layer-set-opacity halo 90))
+            (begin
+              (gimp-layer-set-lock-alpha halo TRUE)
+              (gimp-drawable-edit-fill halo FILL-FOREGROUND)
+              (gimp-layer-set-lock-alpha halo FALSE)
+              (gimp-layer-set-mode halo LAYER-MODE-SCREEN)
+              (gimp-layer-set-opacity halo 85)
+              (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)))
         (gimp-image-lower-item image halo)))
     ; the crimp seals: darker bands with fine vertical ridges
     (let ((seal (new-layer image "seal" W H LAYER-MODE-NORMAL 100)))
@@ -81,7 +112,7 @@
       (gimp-selection-none image)
       (gimp-layer-set-opacity fr 85))
     ; title, in a gold gradient with a dark rim
-    (let* ((tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE 168 PIXELS "Cinzel Bold")))
+    (let* ((tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE (if (> (string-length title) 7) 148 168) PIXELS "Cinzel Bold")))
            (tw (car (gimp-drawable-width tx))))
       (gimp-layer-set-offsets tx (/ (- W tw) 2) 262)
       (let ((rim (new-layer image "rim" W H LAYER-MODE-NORMAL 100)))
