@@ -48632,3 +48632,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1637. Vision: baccarat's Deal is reachable by scrolling at 412 × 915. Check: after `window.scrollTo(0, 1e6)` at 412 × 915, baccarat's exact "Deal" button's top and bottom are inside 0 to 915 px.
   1638. Vision: mines' Start is on screen at scroll 0 at 412 × 915. Check: mines' exact "Start" button bottom is at most 915 px at scroll 0 at 412 × 915.
 - Start: queue item 1636.
+
+## Set 1318 (1636, 1637 and 1638 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1636 (roulette's Spin on screen at scroll 0, 412 × 915, after a chip and a spot): bottom 903 px, inside 915. Passes.
+- Item 1637 (baccarat's Deal reachable by scrolling, 412 × 915): after scrolling to the bottom, Deal sits at 618 to 678 px. Passes.
+- Item 1638 (mines' Start on screen at scroll 0, 412 × 915): bottom 903 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Note: set 1317 was on the branch when the worker restarted; it shipped on the next run (main 17ce59ef). The static server on 8765 was restarted.
+- Queue (open; three items):
+  1639. Vision: blackjack's Deal is on screen at scroll 0 at 390 × 844 (a regression check after the 1623 and 1305 felt rules). Check: blackjack's exact "Deal" button bottom is at most 844 px at scroll 0 at 390 × 844.
+  1640. Vision: crash's Bet is on screen at scroll 0 at 390 × 844. Check: crash's exact "Bet" button bottom is at most 844 px at scroll 0 at 390 × 844.
+  1641. Vision: roulette's Spin is on screen at scroll 0 at 390 × 844 after a chip and a spot. Check: roulette's exact "Spin" button bottom is at most 844 px at scroll 0 at 390 × 844.
+- Start: queue item 1639.
