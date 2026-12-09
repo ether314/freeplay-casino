@@ -5801,3 +5801,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 120 to 119. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot checked (Deal on screen; the header's return wraps to two lines, which is accepted).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Cluster Pop and boost (366 px, the stacked colour row, chip row and bet line); then the 407 to 415 px routes (First Tail, Coin Pattern, Top Die), measured.
+
+## Set 1254 (2026-12-09): Cluster Pop and Boost (2 routes cleared)
+- Rule UI-O1254-1 (Cluster Pop and boost): the message at 80%, the colour row at 80%, the chip row at 80%, the bet button padding 6px with line-height 1.2, and the bet line at 90%. The controls column (298 px) stacks a 41 px message, a 35 px colour row, a 35 px chip row and a 2-row bet line (44 px tools plus a 52 px Deal on its own row), so Deal ended at 366 px at the start and 324 px before the bet line zoom.
+- Tried: bet button line-height alone saved 8 px (the padding did most of it); a message zoom of 0.85 left Deal at 324 px, and 0.8 cleared it.
+- Count 119 to 117. Newly below: none. Audit at 320 and 390 clean (6 screens). Screenshot checked (cp568.png: Deal on screen, board and bet line readable).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 407 to 415 px routes (First Tail and boost, Coin Pattern and boost, Top Die and boost), measured with stack.cjs and cols.cjs first.
