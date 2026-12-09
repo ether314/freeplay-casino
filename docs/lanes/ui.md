@@ -47493,3 +47493,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1404. Vision: the small-text count under 11 px on the six chip games at 390 px is recorded, so the next session can see any rise. Check: `node tools/ui/small-text.cjs --below 11` output for the six routes is copied into the notes (a measurement; exits 0).
 - Start: queue item 1402.
 
+## Set 1236 (1402 to 1404 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1402 (dock labels not clipped at 568 × 844): crash 13, keno 7, mines 8, sicbo 8, pickthree 8, roulette 8 visible dock buttons; 0 clipped on each. Passes.
+- Item 1403 (focus return on the Paytable and "Your numbers" dialogs at 390 px): `node tools/ui/focus-return.cjs` exits 0; 363 dialogs opened and closed by Escape; 0 not opened; 0 focus not returned. Passes.
+- Item 1404 (small text under 11 px on the chip games at 390 px): `node tools/ui/small-text.cjs --below 11` exits 0 (a measurement); none of the six chip routes is named in its list. Recorded as none on the chip games. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1405. Vision: the dock buttons on the six chip games keep their tap height at least 44 px at 568 × 844 (the tap-target floor at this width). Check: each visible `.bj-panel button` at least 44 px tall at 568 × 844 (to be measured).
+  1406. Vision: the top bar's "Your numbers" button is in view on the six chip games at 568 × 844 after scrolling 400 px. Check: the button's box intersects the viewport at scroll 400 (to be measured).
+  1407. Vision: the layout audit (`--widths 568`) on the six chip games still clean after set 1236's measurements (guard). Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0 (to be re-run).
+- Start: queue item 1405.
+
