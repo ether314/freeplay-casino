@@ -2003,3 +2003,13 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.nudge, .nudgeboost) .ck-pays { margin-top: 0 !important; row-gap: 4px !important; }
   body .game:is(.nudge, .nudgeboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-O1251-2: the 408 px board family at 568 by 320: the game is a board on the left (274px) and the message and bet panel on the right (244px), and the bet line wraps onto three or four rows. Give the controls column the room (the board takes 220px, drawn at 80% so it does not overflow) so the bet line fits on one or two rows. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) { grid-template-columns: 220px minmax(0, 1fr) !important; }
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) > .game-head + * { zoom: 0.8; }
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) .bet-line { row-gap: 2px; column-gap: 8px; }
+}
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
