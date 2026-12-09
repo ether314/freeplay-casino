@@ -11317,6 +11317,10 @@ RESULT 1022 (2026-12-09, DONE, UNDER at 41 (kept above the harness bar of 39), p
 RESULT 1023 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1600x900@2, three runs, no UNDER: the star burst 288 reads 48.4 dB at 161 px, 43.8 at 238 px and 45.0 at 219 px.
 RESULT 1024 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@2, three runs, no UNDER: the crown 128 copy at 120 px reads 41.7 dB (NEAR, kept, all three runs) and the emerald 128 copy at 114 px reads 42.9 dB (all three).
 RESULT 1025 (2026-12-09, DONE, read only, box table for the queue 1012 unblock): the crown's phone box at 2x, the request-matched copy drawn, per window and run:
+RESULT 1026 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1022 to 1025, and queues 1022 and 1027 are recorded under Blocked.
+RESULT 1028 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@1.5, three runs, no UNDER: the crown 128 copy at 89 to 90 px reads 49.0 to 49.4 dB.
+RESULT 1029 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x667@2, three runs, no UNDER: the emerald and topaz 128 copies at 108 px read 45.7 to 46.0 dB.
+RESULT 1030 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 1280x800@1.5, one run (no WIN): no UNDER line. The harness change of queue 1010 only touches the WIN path.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11391,11 +11395,11 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1022 to 1025; the queue is spent)
 
-1. (queue 1026) Header and notes housekeeping: the header names this list; each queue 1022 to 1025 has its RESULT line; the queue 1012 and 1022 Blocked bullets are the current parked items. Notes only.
+1. (queue 1026, DONE, see its RESULT below) Header and notes housekeeping: the header names this list; each queue 1022 to 1025 has its RESULT line; the queue 1012 and 1022 Blocked bullets are the current parked items. Notes only.
 2. (queue 1027) The 412 by 915 crown window, the one that moves by a device pixel (queue 1025): five runs, `WIN=1` at 412x915@2, recording each run's box and reading. Read only. Check: a table of runs in this file, so the Blocked fix (a sizes clause for that window) can be chosen from measured boxes.
-3. (queue 1028) The 390 by 844 at 1.5x crown (the 1x-to-1.5x phone box), `WIN=1`, three runs. Check: every crown 128 or 144 copy line reads 41 dB or better.
-4. (queue 1029) The emerald and topaz 128 copies at 375 by 667 at 2x, `WIN=1`, three runs. Check: each reads 41 dB or better, any under goes to Blocked with its box.
-5. (queue 1030) The lobby tile check after the queue 1010 harness change: `ROUTES=lobby` at 1280x800@1.5, one run, no `WIN`. Check: no lobby line under 41 dB; confirms the harness change touched only the WIN path.
+3. (queue 1028, DONE, see its RESULT below) The 390 by 844 at 1.5x crown (the 1x-to-1.5x phone box), `WIN=1`, three runs. Check: every crown 128 or 144 copy line reads 41 dB or better.
+4. (queue 1029, DONE, see its RESULT below) The emerald and topaz 128 copies at 375 by 667 at 2x, `WIN=1`, three runs. Check: each reads 41 dB or better, any under goes to Blocked with its box.
+5. (queue 1030, DONE, see its RESULT below) The lobby tile check after the queue 1010 harness change: `ROUTES=lobby` at 1280x800@1.5, one run, no `WIN`. Check: no lobby line under 41 dB; confirms the harness change touched only the WIN path.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
