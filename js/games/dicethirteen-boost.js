@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Dice Thirteen Boost',
     subtitle: 'Three dice · 101.99% return',
-    note: 'Three dice. A total of exactly 13 (21 of 216 rolls) pays 9.49 to 1 on your stake, with the stake back. Any other total loses. The return is 101.99% on average.',
+    note: 'Three dice. A total of exactly 13 (21 of 216 rolls) pays 9.49\u00a0to\u00a01 on your stake, with the stake back. Any other total loses. The return is 101.99% on average.',
   });
 }

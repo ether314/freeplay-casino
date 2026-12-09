@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Small Doubles',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. A double of 1, 2 or 3 (3 of 36 rolls) pays 10.52 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
+    note: 'Two dice. A double of 1, 2 or 3 (3 of 36 rolls) pays 10.52\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

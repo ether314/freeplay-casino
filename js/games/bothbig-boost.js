@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Both Big Boost',
     subtitle: 'Two dice · 102% return',
-    note: 'Two dice. Both showing a 5 or 6 (4 of 36 rolls) pays 8.18 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
+    note: 'Two dice. Both showing a 5 or 6 (4 of 36 rolls) pays 8.18\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }

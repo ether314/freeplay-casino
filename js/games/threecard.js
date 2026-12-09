@@ -27,7 +27,7 @@ function slots(label) {
   return { box: h('div', { class: 'tcp-hand' }, h('div', { class: 'tcp-head' }, h('span', { class: 'label', text: label }), name), cards), cards, name };
 }
 
-const BASE_NOTE = 'Play a second bet equal to your ante, or fold. The dealer needs Queen high or better; if not, the ante pays 1 to 1. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. The return is 97.99% when you follow the suggestion.';
+const BASE_NOTE = 'Play a second bet equal to your ante, or fold. The dealer needs Queen high or better; if not, the ante pays 1 to 1. An ante bonus pays on your hand either way: straight flush 5\u00a0to\u00a01, three of a kind 4 to 1, straight 1 to 1. The return is 97.99% when you follow the suggestion.';
 
 export function mount(root, ctx) {
   return mountThreeCard(root, ctx, { pay: 1, title: 'Three Card Poker', subtitle: 'Ante, then play or fold · 98% return', note: BASE_NOTE });

@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Low Dice',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. A total of 4 or less (6 of the 36 rolls) pays 4.76 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
+    note: 'Two dice. A total of 4 or less (6 of the 36 rolls) pays 4.76\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

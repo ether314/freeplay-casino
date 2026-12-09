@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Face Pick Boost',
     subtitle: 'Player-favored · 102% return',
-    note: 'Player-favored: the same die, with 5.12 to 1 when your face comes up (1 in 6). The return is 102% on average, so over time the house pays back more than it takes.',
+    note: 'Player-favored: the same die, with 5.12\u00a0to\u00a01 when your face comes up (1 in 6). The return is 102% on average, so over time the house pays back more than it takes.',
   });
 }

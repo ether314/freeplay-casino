@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Five Card Deal Boost',
     subtitle: 'Best five-card hand · 102% return',
-    note: 'Five cards, no draw. A pair pays only when it is jacks or better, 2.18 to 1; two pair 3.25 to 1; three of a kind 8.54 to 1; a straight 12.77 to 1; a flush 19.16 to 1; a full house 42.48 to 1; four of a kind 159.13 to 1; a straight flush 530.36 to 1. The stake comes back on a win. Lower pairs and high card lose. The return is 102.00% on average.',
+    note: 'Five cards, no draw. A pair pays only when it is jacks or better, 2.18 to 1; two pair 3.25 to 1; three of a kind 8.54\u00a0to\u00a01; a straight 12.77 to 1; a flush 19.16 to 1; a full house 42.48\u00a0to\u00a01; four of a kind 159.13 to 1; a straight flush 530.36 to 1. The stake comes back on a win. Lower pairs and high card lose. The return is 102.00% on average.',
   });
 }

@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Both Big',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. Both showing a 5 or 6 (4 of 36 rolls) pays 7.64 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
+    note: 'Two dice. Both showing a 5 or 6 (4 of 36 rolls) pays 7.64\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

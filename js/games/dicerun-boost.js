@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Dice Run Boost',
     subtitle: 'Three dice · 102% return',
-    note: 'Three dice. Three consecutive values in any order (24 of 216 rolls) pays 8.18 to 1 on your stake, with the stake back. Anything else loses. The return is 102.00% on average.',
+    note: 'Three dice. Three consecutive values in any order (24 of 216 rolls) pays 8.18\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 102.00% on average.',
   });
 }

@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Heads and Red Boost',
     subtitle: 'Coin and card · 102% return',
-    note: 'One coin and one card. Heads with a red card (hearts or diamonds, one in four combinations) pays 3.08 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
+    note: 'One coin and one card. Heads with a red card (hearts or diamonds, one in four combinations) pays 3.08\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }
