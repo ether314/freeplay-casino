@@ -1,3 +1,7 @@
+## UI lane: the face-family games' chips sit beside the bet line on a phone held sideways
+
+On a phone held sideways, the face-family games (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) had their chips on two rows above the bet line. The chips are on one row beside it, so Roll moves up from 452 to 431 px at 667 by 375. The chips and the bet line keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: Pick a Box's Deal is higher on a short phone held sideways
 
 On a 568 by 320 screen held sideways, Pick a Box's chips now sit above the bet line, not beside it, so the bet line fits on one row. Deal moves up from 469 to 415 px. The screen is still short, and the layout at 667 by 375 and in portrait is unchanged.
