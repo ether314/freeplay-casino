@@ -1,3 +1,11 @@
+## Games lane: Compass Pick and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact for every pick). Wild pays nothing from two steps away and moves the money to the exact hit and one step away (6.08× and 0.8×; 6.56× on an exact hit on the Boost). The Paytable shows both columns; the choice is remembered in this browser. A zero pay now reads "Pays nothing".
+
+## UI lane: Spin on Nudge Reels and Nudge Reels Boost is on screen on a phone held sideways at 568 by 320
+
+The reels are drawn smaller and the paytable rows and bet controls sit closer together in that size, so Spin ends on the screen. The routes below 320 px go from 129 to 127.
+
 ## UI lane: Spin on Lucky Five and Lucky Five Boost is on screen on a phone held sideways at 568 by 320
 
 The number grid has less space above and below it and its cells are drawn a little smaller in that size, and the bet controls sit closer together, so Spin ends on the screen. The routes below 320 px go from 131 to 129.

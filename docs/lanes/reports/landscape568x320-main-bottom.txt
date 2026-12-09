@@ -27,8 +27,6 @@ bottom_px	route
 384	multiplierduo
 384	zigzag
 384	zigzagboost
-391	nudge
-391	nudgeboost
 396	sumtoten
 396	sumtotenboost
 401	multiplierduoboost
