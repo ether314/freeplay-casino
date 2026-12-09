@@ -1,3 +1,7 @@
+## UI lane: Play, Deal, Roll and Flip on 10 more games are on screen on a phone held sideways at 568 by 320
+
+The cards and dice are drawn a little smaller, the paytable rows sit closer together, and the bet buttons are a little shorter in that size, so the main button ends on the screen for Ace First, Flush Three, Four Dice, Odd Three and Rising, and their boosts. The routes below 320 px go from 171 to 161.
+
 ## UI lane: Plus Three and Random Walk's buttons are on screen on a phone held sideways at 568 by 320
 
 The slot and step rows are drawn a little smaller and sit closer to the paytable in that size, so Deal and Walk end on the screen. The routes below 320 px go from 175 to 171.
