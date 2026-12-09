@@ -1036,6 +1036,7 @@ server.listen(0, '127.0.0.1', async () => {
     } else if (mode === 'shots') {
       await shots(browser, base);
     } else if (mode === 'all') {
+      let halfNote = null; // item 1439: which part of the routes a --halves run covered, printed before the ALL line
       // item 1430: --halves k/n runs only the k-th of n parts of the game routes (in order), in every check; the lobby and the non-game pages are not in a part, so the whole run covers them
       if (opt.halves) {
         const [k, n] = String(opt.halves).split('/').map(Number);
@@ -1043,6 +1044,7 @@ server.listen(0, '127.0.0.1', async () => {
         const games = await gameIds(await browser.newPage(), base);
         const size = Math.ceil(games.length / n);
         opt.ids = games.slice((k - 1) * size, k * size).join(',');
+        halfNote = `part ${k}/${n}: ${games.slice((k - 1) * size, k * size).length} of ${games.length} game routes`;
       }
       // the three checks in turn, on one browser, then the arcade stat boxes (tools/ui/arcade-hud.cjs, its own browser).
       // About eight minutes: run it in the background with --report.
@@ -1071,6 +1073,7 @@ server.listen(0, '127.0.0.1', async () => {
       for (const k of KNOWN_LIMITS) if (layout.accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${layout.accepted[k.sel]}  ${k.why}`);
       const total = layout.findings.length + contrasts.findings.length + keys.findings.length + headers.findings.length + oddsFindings.length + hudFindings.length;
       lines.push(...oddsInfo);
+      if (halfNote) lines.push('info     ' + halfNote);
       lines.push(total ? `ALL: ${total} finding(s): layout ${layout.findings.length}, contrast ${contrasts.findings.length}, keyboard ${keys.findings.length}, header ${headers.findings.length}, odds ${oddsFindings.length}, arcade HUD ${hudFindings.length}` :`ALL: clean (layout ${layout.screens} screens, contrast ${contrasts.screens} screens, keyboard ${keys.screens} screens, arcade HUD 9 routes)`);
       lines.forEach((l) => console.log(l));
       code = total ? 1 : 0;
