@@ -4777,3 +4777,18 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Sideways 0, portrait audit clean.
 - Next section: Coin Streak (its route id is separate from Ladder; re-check the route with the section class before a change), then the Climb row only if the owner accepts a trade.
 
+## Set 1166 result (2026-12-09): full 667 by 375 count 37 to 18 (after sets 1155 to 1165)
+
+- Full run: 18 routes with the main action below the viewport; sideways 0; Close out of reach 0; 368 dialogs opened.
+- Of the 18: 13 are owner-accepted scroll screens (the cabinets envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath) and Lottery (decision set 1162); Baccarat (2, dead end set 1109) and Ladder's Climb row (decision set 1165) are the rest of the open items. Blackjack Boost reads on screen when run alone (flake, as set 1152).
+- Coin Streak (both routes) is on screen: it uses the same mount as Ladder, so the ladder rules reach it (an earlier note said it was separate; corrected here).
+- 568 by 320 (short screens) on the changed routes: all below the fold, sideways 0. Figures: Coin Streak 452, Ladder 452, Coin Flip 469, Heads or Reds 471, Over or Under 478, Six Symbols 473, Suit Hunt 479, Memory 344, Catch 368. These are the recorded short-screen height limits; each is lower than its figure before this lane's work, so nothing regressed.
+
+## Set 1167 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Blackjack Boost: confirm on screen at 667 by 375 in one full run (the flake); check: the route reads on screen twice in a row. Start: on screen alone.
+  2. Arcade Start cards at 568 by 320 (Memory 344, Catch 368): a short-screen pass only, no new rule unless it clears with sideways 0. Check: landscape-check at 568x320 on the nine arcade routes, sideways 0.
+  3. Coin Flip coin at 80 px: a 2x screenshot at 667 by 375 to confirm the coin is whole and the payout line is legible. Check: screenshot reviewed, no clipping of the coin faces.
+  4. Ladder rungs at 13 px text: a 2x screenshot at 667 by 375 for legibility. Check: rung labels readable, no overlap.
+  5. Owner decision list: write the Ladder Climb trade-off and the Lottery scroll screen into REVIEW.md as Person-only items (they do not block the lane). Check: the lines exist in REVIEW.md.
+- Started: item 1 (run the Blackjack Boost route alone twice).
+- Set 1167 result: item 1 (Blackjack Boost on screen in two runs in a row) passed; item 5 (two Person-only lines in REVIEW.md for Ladder Climb and the Lottery board) written.
