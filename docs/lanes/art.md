@@ -13595,7 +13595,11 @@ Queue 814 (2026-12-09), results:
 2. CORRECTION AND TOOLING: the paytable probe printed only the `src` attribute (the fallback), not the copy the browser draws from `srcset`. At 390 by 844 at 3x it looked like a 96 copy at a 108 px box (33.7 dB, UNDER on a reading that was wrong). The browser draws the 144 copy there: 46.80 dB, lowest crown, at 108 px. `tools/playtest/paytable-icons-probe.cjs` now prints `drawn:` (the chosen copy, from `currentSrc`) on each line; the old fields are kept.
 3. Re-checked every paytable view with the drawn copy (`ptdrawn.py`, scratchpad): 1024 by 768 at 1.25x (drawn 96 at 60 px) lowest 48.73; 390 by 844 at 2x (96 at 72 px) 46.04; 1024 by 768 at 1x (64 at 48 px) 45.69; 390 by 844 at 1x (64 at 36 px) 48.41; 1440 by 900 at 1.25x (96 at 60 px) 48.73. All above 42. The earlier paytable readings in these notes used the 96 copy; at the 1x views the drawn copy is 64, which scores above 45 dB too.
 4. Standing audit: not run; no srcset or css change shipped.
-Queue 815 next: the paytable at 1280 by 800 at 1.25x and 1920 by 1080 at 1x, read with the corrected probe (`drawn:` lines through `ptdrawn.py`), then the same check for the lobby dice at the phone 2x view. Same rule as before.
+Queue 815 (2026-12-09), results with the drawn copy:
+1. RESULT: paytable at 1280x800@1.25 (drawn 96 at 60 px): lowest diamond 48.73 dB.
+2. RESULT: paytable at 1920x1080@1 (drawn 64 at 48 px): lowest crown 45.69 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 816 next: the paytable at 1366 by 768 at 1x (drawn copy, `ptdrawn.py` at 48 px), then the lobby dice at 390 by 844 at 2x (`lobbytiles.cjs`, `score_tiles.py`). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
