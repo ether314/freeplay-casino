@@ -47287,3 +47287,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1356. Vision: sicbo's dice pips at 320 × 568 are all inside their die faces (no pip beyond the die's border box). Check: each `.craps-die .pip` bounding box lies inside its `.craps-die` at 320 × 568 (to be measured).
 - Start: queue item 1354.
 
+## Set 1220 (1354 to 1356 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1354 (sicbo's dice centred in the felt): 0 px offset at 360 × 640 and at 320 × 568. Passes.
+- Item 1355 (the short-phone rules do not change the board above 360 px): at 375 × 667, sicbo's dice are 84 px and pickthree's are 60 px, as before. Passes.
+- Item 1356 (sicbo's pips inside their dice at 320 × 568): 27 pips on 9 dice, 0 outside their die's box. Passes.
+- Queue (open; three items):
+  1357. Vision: pickthree's chips in the pinned dock stay at least 44 px at 320 × 568 (the dock was not changed, but the board above it was). Check: each visible `.chip` in a pinned `.bj-panel` on pickthree is at least 44 × 44 px at 320 × 568 (to be measured).
+  1358. Vision: the layout audit stays clean on sicbo and pickthree after the short-phone board rules, at 320, 360 and 390 px. Check: `node tools/ui/audit.cjs --ids sicbo,pickthree --widths 320,360,390` exits 0 (to be re-run).
+  1359. Vision: the fold check stays clean after the sicbo and pickthree board changes. Check: `node tools/ui/fold-check.cjs` exits 0 and reports no new below-the-fold action or gap (to be re-run).
+- Start: queue item 1357.
+
