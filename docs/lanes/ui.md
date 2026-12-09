@@ -49585,3 +49585,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1424. Vision: the same NO-ODDS count for `--paytable` mode, so the Paytable sweep is read against a count too. Check: `node tools/ui/odds-split.cjs --paytable --widths 390` prints the NO-ODDS line.
   1425. Vision: group the no-odds list in the report file by game family, one line per family. Check: the report has one line per family and the same route total as the NO-ODDS count.
 - Start: queue item 1424.
+
+## Set 1386 (items 1424 and 1425 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1424: `odds-split.cjs --paytable` prints a NO-ODDS count, as 1422 does for screens. Full run at 390 px (background, pid 22479): ODDS clean on 57 Paytable dialogs (266 routes without a Paytable control skipped). NO-ODDS 39 of 57. Report ends "DONE exit=0".
+- Item 1425: the report file lists the no-odds screens one line per game family, boost variants folded into their base (`dicerace: dicerace@390, diceraceboost@390`). Checked on five routes, then shipped. Stdout and the exit code are unchanged.
+- Decision: the family key is the route id with a trailing "boost" removed. Rejected: a per-genre grouping from the lobby, which would need a lobby read the tool does not do.
+- No game or shared file changed. Tooling only, so no CHANGELOG entry.
+- Queue (open):
+  1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
+  1426. Vision: `audit.cjs all` prints the odds-split NO-ODDS counts (screens and Paytable) in its summary line, so a clean `all` run shows them. Check: the `all` summary line includes both counts.
+  1427. Vision: `odds-split.cjs --lobby` reads the lobby tiles' descriptions for "N to M" splits at 390 px, the way it reads game screens. Check: `--lobby --widths 390` exits 0 and prints its own summary line.
+- Start: queue item 1423.
