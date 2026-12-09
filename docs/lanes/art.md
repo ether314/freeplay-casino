@@ -11415,6 +11415,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 1034, DONE, see its RESULT below) The phone tile check after the queue 1010 change, `ROUTES=lobby VIEWS=390x844@2` one run. Check: no UNDER line; a RESULT line with the lowest tile.
 5. (queue 1035, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1031 to 1034 has its RESULT line; the Blocked bullets for queues 1012, 1022 and 1027 name the current state. Notes only.
 
+
+### Vision (round, 2026-12-09, after queues 1031 to 1035; the queue is spent)
+
+1. (queue 1036) The win state at a 3x phone, 375 by 812 at 3x (the 375-wide 3x class), `WIN=1`, two runs. Check: every halo and burst line reads 41 dB or better; a line under 41 goes to Blocked with its box.
+2. (queue 1037) The win state at a 3x large phone, 430 by 932 at 3x, `WIN=1`, two runs. Check: as queue 1036.
+3. (queue 1038) The win state at a 2x small phone, 360 by 780 at 2x, `WIN=1`, two runs. Check: as queue 1036.
+4. (queue 1039) The idle byte total at 390 by 844 at 3x (the queue 1004 method). Measurement, one RESULT line with the file count and total.
+5. (queue 1040) Notes housekeeping: the header names this list; each queue 1036 to 1039 has its RESULT line. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
