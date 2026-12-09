@@ -47930,3 +47930,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1503. Vision: roulette's Clear presses at 320 × 568 (a real press changes its transform). Check: real press on the dock's `.btn-ghost` labelled Clear, after a bet, changes its computed transform.
   1504. Vision: roulette's result line stays inside the viewport at landscape 844 × 390 after a spin (scroll 0). Check: `.rl-msg` top ≥ 0 and bottom ≤ 390, or recorded as a finding if it is below the fold.
 - Start: queue item 1502.
+
+## Set 1269 (1502, 1503 and 1504 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1502 (Repeat fully lit after a settled round, 390 × 844): after a spin and a 9 s wait, opacity 1 and `disabled` false. Passes. This closes the second half of 1500.
+- Item 1503 (roulette's Clear presses, real mouse press, 390 × 844, after a bet): transform changes to `matrix(1, 0, 0, 1, 0, -1)` while held. Passes.
+- Item 1504 (result line inside the viewport in landscape, 844 × 390, scroll 0, after a spin): `.rl-msg` top 254, bottom 284, viewport height 390. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1505. Vision: roulette's Undo presses at 320 × 568 (a real press changes its transform). Check: real press on the dock's `.btn-ghost` labelled Undo, after a bet, changes its computed transform.
+  1506. Vision: roulette's Spin looks disabled while the wheel turns (390 × 844). Check: during a spin, Spin's `disabled` is true and its computed opacity is 0.75.
+  1507. Vision: roulette's Repeat presses at 320 × 568 after a round (a real press changes its transform). Check: after a spin and a settle, a real press on Repeat changes its computed transform.
+- Start: queue item 1505.
