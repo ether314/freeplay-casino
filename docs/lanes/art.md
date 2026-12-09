@@ -13321,7 +13321,9 @@ Queue 760 (2026-12-09):
 1. Vision: a reader for the paytable icons (the 48 CSS px icons: `PAYTABLE_BANDS` in `js/games/slots.js`, `paytable-*` files), read the drawn icon box and its copy at 1280 by 800 and 390 by 844 at 2x. Check: each icon's reading, or a recorded tool limit if no master exists.
 2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 760 item 1.
+1 RESULT (2026-12-09, PARTLY DONE; mechanism found): the paytable icons are the reel symbol files, requested with a `?pt` query so the browser keeps them apart from the reel's own copies (`js/games/slots.js` around lines 202 to 216), sized by `PAYTABLE_SIZES` (from `PAYTABLE_BANDS`, line 72, for the paytable's 48 CSS px icons, with the (min-width: 481px) clause). They exist in the page only while the Paytable dialog is open, so the idle harness (`machine-draws.cjs`, which reads the page as loaded) never sees them. Next step: a small probe that opens the Paytable (its own button), then reads each `img[src*="?pt"]` box and its file, the same way `reel-sizes-probe.cjs` reads reel sizes. Not written yet.
+
+Start: queue 760 item 1 (the probe, then its readings).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
