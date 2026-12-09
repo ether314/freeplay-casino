@@ -49157,3 +49157,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1743. Vision: mines' "Start" one line at 390 × 844. Check: "Start" counts one rendered text line at 390 × 844 and its bottom is measured.
   1744. Vision: baccarat's "Deal" one line at 390 × 844. Check: "Deal" counts one rendered text line at 390 × 844 and its bottom is measured; reach by scrolling stays a known limit if it is below the fold.
 - Start: queue item 1735.
+
+## Set 1355 (1743 and 1744 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1743 (mines' "Start" one line at 390 × 844): one rendered line, bottom at 832 px, on screen. Passes.
+- Item 1744 (baccarat's "Deal" one line at 390 × 844): one rendered line, bottom at 839 px, on screen. Passes. At 412 × 915 the same button is below the fold (set 1350), so the phone width at 390 is fine.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1745. Vision: pick three's main action one line at 390 × 844. Check: the game's action button, named by its text on the route, counts one rendered text line at 390 × 844; record the label used.
+  1746. Vision: lobby's filter pills one line each at 390 × 844 (the "Player-favored · 144" pill is the recorded two-line exception at 320 only). Check: each filter pill's label counts one rendered line at 390 × 844, except any that the set records.
+- Start: queue item 1735.
