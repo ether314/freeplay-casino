@@ -13196,4 +13196,11 @@ NEXT (queue 746 item 1, now the real check): read the reel img's `sizes` attribu
 1 RESULT (2026-12-09, DONE; the blocked crown item is UNPARKED and resolved): the earlier sampling was at height 780, which is class B1 (741 to 800 px high). The 97 to 102 px crown bands are class A (501 to 740 px high, `REEL_CLASSES` at `js/games/slots.js:33`). New tool: `tools/playtest/reel-sizes-probe.cjs` prints the first matching `sizes` clause per reel group at each view. At 1920 by 700: density 1.33 and 1.347 match the class A clause 101.371 px (1.32599 to 1.34737), density 1.54 matches 101.89 px (1.53563 to 1.54613).
 Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-143` 42.1 dB (twice); density 1.347 box 128 px, `crown-143` 42.0 (twice), box 129 px, 42.2 (once); density 1.54 box 147 px, `crown-160` 41.6 dB (three times). No reading under 41; the 41.6 is NEAR and is kept without change (queue 701 rule). DECISION: no srcset change for the crown's 97 to 102 px requests.
 
-Start: queue 746 item 2.
+2 RESULT (2026-12-09, DONE, correction): re-run at 700 by 600 and 800 by 700 (2x), both draw the logo: 700 by 600 draws the 484 copy at 423 px, 46.2 dB; 800 by 700 draws the 512 copy at 484 px, 50.8 dB. The earlier "no logo" line (queue 745) did not reproduce.
+
+Start: queue 747 item 1.
+
+Queue 747 (written 2026-12-09):
+1. Vision: the crown's 1.54 density reading at 147 px (41.6 dB, NEAR): measure a lossless 147 crown copy under the class A band for 1.53563 to 1.54613 only, and adopt only if the 147 px box reads 42 or higher and the 1.33 and 1.347 views stay at their baselines (42.0 to 42.2). Check: the readings in these notes.
+2. Vision: `tools/playtest/reel-sizes-probe.cjs` at heights 501 to 740 for the other reel groups (diamond, gems) at the same densities, to check the class A clause against the draws. Check: one line per group naming the clause and the drawn box.
+3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
