@@ -49681,3 +49681,40 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1442. Vision: the lobby odds check at 320 px. Check: `odds-split.cjs --lobby --widths 320` exits 0.
   1443. Vision: the lobby dot check at 1280 px. Check: `audit.cjs --ids lobby --widths 1280` is clean.
 - Start: queue item 1441.
+
+## Set 1394 (items 1441, 1442 and 1443 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1441: `audit.cjs --ids lobby --widths 320` clean, exit 0.
+- Item 1442: `odds-split.cjs --lobby --widths 320` clean on 327 tile descriptions (7 "N to M" phrases), exit 0.
+- Item 1443: `audit.cjs --ids lobby --widths 1280` clean, exit 0.
+- No game or shared file changed. Checks only.
+- Queue (open):
+  1444. Vision: the lobby dot check at the top of the dot range, 533 px (the audit's dot check runs up to 533 px). Check: `audit.cjs --ids lobby --widths 533` is clean.
+  1445. Vision: the lobby odds check at the same top width, 533 px. Check: `odds-split.cjs --lobby --widths 533` exits 0.
+  1446. Vision: the repeatroll pair at the dot-check top width, 533 px. Check: `audit.cjs --ids repeatroll,repeatrollboost --widths 533` is clean.
+- Start: queue item 1444.
+
+## Set 1395 (items 1444 to 1449 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1444: `audit.cjs --ids lobby --widths 533` clean, exit 0.
+- Item 1445: `odds-split.cjs --lobby --widths 533` clean on 327 tile descriptions, exit 0.
+- Item 1446: `audit.cjs --ids repeatroll,repeatrollboost --widths 533` clean, exit 0.
+- Item 1447: `audit.cjs --ids lobby --widths 412` clean, exit 0.
+- Item 1448: `odds-split.cjs --lobby --widths 412` clean on 327 tile descriptions, exit 0.
+- Item 1449: `audit.cjs --ids repeatroll,repeatrollboost --widths 412` clean, exit 0.
+- No game or shared file changed. Checks only: the dot and odds fixes from sets 1376 and 1389 hold across the lobby and repeatroll at 320 to 533 px.
+- Queue (open): these checks are now all passing. The next work is the lane's Vision list: write new items from the lane goal, each with its check.
+  1450. Vision: a lobby-tile odds phrase check for the blurbs that have no "N to M" at all, counted, so the lobby's own count of phrase-less tiles is on record (the same count as the screens' NO-ODDS line). Check: `odds-split.cjs --lobby --widths 390` prints a NO-ODDS count line.
+  1451. Vision: the dot check on the game Paytable dialogs at 320 px (the dialog is the other place a label can wrap). Check: `audit.cjs --ids <three paytable routes> --widths 320` clean, with a Paytable open (a check mode, or `--paytable` added to the header check).
+  1452. Vision: the lobby's tile blurbs at 390 px: a count of blurbs whose last line holds one word (the text-widows check, read for the lobby). Check: `text-widows.cjs` names the lobby count and exits 0 or lists the blurbs.
+- Start: queue item 1450.
+
+## Set 1396 (item 1450 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1450: `odds-split.cjs --lobby --widths 390` prints "NO-ODDS: 320 of 327 lobby tile descriptions have no "N to M" phrase (a count, not a finding)", exit 0. The 7 with a phrase are the 7 counted as "N to M" phrases. Decision: the count is per tile (one tile, one phrase test), not per phrase, so the two counts add up to the tile total.
+- Tooling only: `tools/ui/odds-split.cjs`. No game or shared file changed, no CHANGELOG entry.
+- Queue (open):
+  1451. Vision: the dot check on game Paytable dialogs at 320 px (the dialog is the other place a label can wrap). Check: `audit.cjs --ids <three Paytable routes> --widths 320` clean, with the Paytable open (a check mode, or `--paytable` added to the header check).
+  1452. Vision: the lobby's tile blurbs at 390 px: a count of blurbs whose last line holds one word (the text-widows check, read for the lobby). Check: `text-widows.cjs` names the lobby count and exits 0 or lists the blurbs.
+  1453. Vision: the lobby NO-ODDS count at 1280 px equals the 390 px count (320 of 327). Check: `odds-split.cjs --lobby --widths 1280` prints the same NO-ODDS number and exits 0.
+- Start: queue item 1453 (quick), then 1451.
