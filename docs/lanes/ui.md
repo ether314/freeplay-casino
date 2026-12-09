@@ -47571,3 +47571,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1422. Vision: the result line's text colour is the same on all six chip games where it appears (one style for the result line). Check: the computed `color` of `.dice-message` is one value across keno, mines, sicbo and pickthree at 390 × 844 (to be measured).
 - Start: queue item 1420.
 
+## Set 1242 (1420 to 1422 measured: 1421 and 1422 pass; 1420 passes on the colour, with one difference recorded; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measurement note: a first probe picked the wrong element (a wrapper, transparent). The check now takes the first visible sticky element of at least 200 × 40 px inside `.game`, which is the dock on each route.
+- Item 1420 (dock background the same on the six chip games at 390 × 844): crash, mines, sicbo, pickthree and roulette use `rgba(20, 10, 40, 0.97)`. Keno's pinned `.bet-line` computes to `rgb(20, 10, 40)` (opaque), so the board does not show through it. Same hue; alpha differs. Passes on the colour. The alpha difference is recorded as queue item 1423 (a decision to make: match 0.97 or keep keno opaque).
+- Item 1421 (dock has its top shadow on the six chip games at 390 × 844): all six have a box-shadow. Passes.
+- Item 1422 (result-line colour the same where it appears): keno, mines, sicbo and pickthree all compute to `rgb(255, 250, 242)`. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1423. Vision: keno's pinned bet line uses the same 0.97 background as the other five docks at 390 × 844, so the board does not show through only on keno (a decision: match the 0.97 alpha, since the others let the board show faintly; keep the hue). Check: computed `background-color` of keno's `.bet-line` at 390 × 844 is `rgba(20, 10, 40, 0.97)` (to be fixed in `css/app.css` and then measured).
+  1424. Vision: the six chip games' docks share the same padding at 390 × 844 (10 px sides, 12 px bottom). Check: computed `padding` of each dock (the sticky element) is `10px 10px 12px` on each route (to be measured).
+  1425. Vision: keno's dock `margin-top` (14 px in the keno rule) is recorded against the others' 8 px, so the next session knows the gap above the dock differs on purpose. Check: note the keno margin and the others' margin, and confirm each route's computed `margin-top` (to be measured).
+- Start: queue item 1423.
+
