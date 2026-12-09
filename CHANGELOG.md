@@ -1,3 +1,7 @@
+## UI lane: Ace Hunt, Ace or King and Top Card's Draw button is on screen on a phone held sideways at 568 by 320
+
+The card row is drawn a little smaller and the message sits closer to it in that size, so Draw ends on the screen. The routes below 320 px go from 221 to 215.
+
 ## UI lane: Heads and High's and Tails and Seven's Play button is on screen on a phone held sideways at 568 by 320
 
 The die is drawn a little smaller in that size, so the chip row and the bet line fit above the bottom edge and Play ends on the screen. The routes below 320 px go from 225 to 221.

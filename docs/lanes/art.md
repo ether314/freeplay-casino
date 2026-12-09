@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1066 to 1070, queues 1071 to 1075, 2026-12-09; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1071 to 1075, queues 1076 to 1080, 2026-12-09; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11374,6 +11374,7 @@ RESULT 1076 (2026-12-09, DONE, read only, NEAR pinned): the SPIN `spin-gem-320` 
 RESULT 1077 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 390x844@3, three runs, no UNDER. The lowest copy reads 41.4 dB (NEAR, kept).
 RESULT 1078 (2026-12-09, DONE, PASS, no change): the lobby at 1024x768@2, one run, no UNDER. The lowest tile line reads 42.8 dB.
 RESULT 1079 (2026-12-09, DONE, PASS, no change): the lobby at 1440x900@1, one run, no UNDER. The lowest tile line reads 42.6 dB.
+RESULT 1080 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1071 to 1075, and each queue 1076 to 1079 has its RESULT line. The lobby reads clean at 1x and 2x (lowest 42.6 dB), the phone idle at 3x has NEAR stage-cover reads only (41.4 dB, kept).
 RESULT 1075 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1066 to 1070, and queues 1071 to 1074 have their RESULT lines. The SPIN family stays NEAR (41.0 to 41.4 dB at 1x and 2x desktops); the q95 and 320 and 384 copies are kept under the rule.
 RESULT 1065 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1056 to 1060, and each queue 1061 to 1064 has its RESULT line. The 2x and 3x phone classes and the 2x tablet portrait read clean, lowest 43.4 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
@@ -11544,7 +11545,16 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 2. (queue 1077, DONE, see its RESULT below) The idle reel at 390x844@3, three runs. Check: every symbol line reads 41 dB or better.
 3. (queue 1078, DONE, see its RESULT below) The lobby at 1024x768@2, one run (no WIN). Check: no lobby line under 41 dB.
 4. (queue 1079, DONE, see its RESULT below) The lobby at 1440x900@1, one run. Check: as queue 1078.
-5. (queue 1080) Notes housekeeping: the header names this list; each queue 1076 to 1079 has its RESULT line. Notes only.
+5. (queue 1080, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1076 to 1079 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1076 to 1080; the boosted states at the 1x and 1.5x phone classes are next)
+
+1. (queue 1081) The boosted win state at 412x915@1 (`BOOST=1 WIN=1`), three runs. Check: every halo, burst, SPIN and sheen line reads 41 dB or better; a line under goes to Blocked with its box.
+2. (queue 1082) The boosted idle reel at 1024x768@2 (`BOOST=1`), three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
+3. (queue 1083) The idle reel at 390x844@1.5, three runs. Check: every symbol line reads 41 dB or better.
+4. (queue 1084) The boosted win state at 1280x800@1.5 (`BOOST=1 WIN=1`), two runs. Check: as queue 1081.
+5. (queue 1085) Notes housekeeping: the header names this list; each queue 1081 to 1084 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
