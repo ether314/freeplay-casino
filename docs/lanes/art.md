@@ -13467,7 +13467,13 @@ Queue 787 (2026-12-09), results:
 3. RESULT: paytable icons at 1920x1080@1.25, 60 device px: lowest diamond 48.73 dB, all above 42 (same boxes as 1024 by 768).
 4. RESULT: lobby symbols at 1920x1080 DS=1.25 MIN=42: all 10 pairs at or above 42, lowest 44.61 dB.
 5. Standing audit: not run; no srcset or css change shipped.
-Queue 788 (2026-12-09), next to start: item 1.
+Queue 788 (2026-12-09), results:
+1. RESULT: reel symbols at 1366x768@1.25, three runs: diamond-143 at 129 device px 40.9 dB UNDER (the parked diamond family, queue 780 item 1 and queue 573 item 39; no copy changed); stage-gem cover 41.4 NEAR; reel-velvet 42.8. Only the diamond is under 41, and it is already in Blocked.
+2. RESULT: paytable icons at 1366x768@1.25, 60 device px: lowest diamond 48.73 dB, all above 42.
+3. RESULT: lobby symbols at 1366x768 DS=1.25 MIN=42: all 10 pairs at or above 42, lowest 44.61 dB.
+4. RESULT: lobby dice at 1920x1080@1, scrolled, `score_tiles.py`: lowest 42.46 dB, all six at or above 42 (the same reading as 1024 by 768).
+5. Standing audit: not run; no srcset or css change shipped.
+Queue 789 next, from the Vision list: the same four sweeps at 1280 by 720 at 1.25x (reel three runs, paytable, lobby symbols, then the lobby dice at 1280 by 720 at 1x), then the standing audit if any srcset changes.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
