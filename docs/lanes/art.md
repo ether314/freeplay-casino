@@ -13779,7 +13779,8 @@ Queue 923 (2026-12-09, DONE, PASS, no change): lobby at 1280x800@1.25, three run
 Queue 924 (2026-12-09, DONE, PASS, no change): lobby at 1920x1080@1, three runs: lowest `diamond-144` at 124 px, 42.6 dB (kept, above 42); all others 44.2 to 49.4 dB.
 Queue 925 (2026-12-09, DONE, PASS, no change): lobby at 1440x900@2, three runs: lowest `blackjack-card-256` at 271 by 323 px, 42.7 dB; `reel-velvet` 42.8 dB; `crest-gem-240` 42.9 dB; all others 43.1 to 51.5 dB. All kept (above 42).
 Queue 926 (2026-12-09, DONE, PASS, no change): lobby at 768x1024@2, three runs: lowest `crest-gem-240` at 166 px, 42.4 dB (kept, above 42); `crest-gem-boost-240` 42.7 dB; the rest 42.7 to 51.5 dB.
-Queue 927 next, from the Vision list: the lobby at 1024x1366@2 (an iPad Pro portrait, the largest tablet box), three runs, read only. Same rule as before.
+Queue 927 (2026-12-09, DONE, PASS, no change): lobby at 1024x1366@2, three runs: lowest `blackjack-card-256` at 271 by 323 px, 42.7 dB; `reel-velvet` 42.8 dB; `crest-gem-240` 43.2 dB; the rest 43.5 to 51.5 dB. All kept.
+Queue 928 next, from the Vision list: the lobby at 1366x1024@1.5 (a landscape tablet at the 1.5 density, the lobby's landscape case), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
