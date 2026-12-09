@@ -5191,3 +5191,9 @@ The fold work at 667 by 375 has no unowned item left. The lane's next items, eac
 4. Game-screen zoom at 1280 by 720 desktop: confirm the zoom rule does not apply (it is limited to 420 px tall), and record a count of controls drawn under 44 px at desktop. Check: the count is recorded; zero or a named list.
 5. Ship notes with `node tools/lane/ship.cjs`; any CSS change in this set ships with its own smoke test.
 - Started: item 1 (portrait fold at 390 by 844).
+
+## Set 1191 item 1 and item 2 results (2026-12-09)
+
+Item 1 (portrait fold at 390 by 844, all 318 routes; probe portrait.cjs, list in the session scratch file, counts recorded here): 8 routes have a control past 844 px. Of these: kenoboost 6 and keno 6, roulette 1 and rouletteboost 1 (scroll boards, owner line in REVIEW.md); pride 2 (the cabinet steppers, owner item); pachinko 1 ("Reset the counts", a secondary ghost button), coinpusher 1 ("Clear the shelf", secondary), progress 1 (Open the chest, the page's main action). Decision: secondary buttons are accepted; the progress main action is fixed (item 2).
+Item 2 (progress chest): rule UI-O1166-1 (max-width 560 and max-height 900 only): the chest card's padding-top 8 px and its status-line margins 2 px bring Open the chest to a bottom of 844 px or less; progress is clean at 390 by 844 (probe 0). Portrait audit clean for progress at 320 and 390.
+- Next: set 1191 item 3 (the shared topbar's height at 320 by 568 portrait).
