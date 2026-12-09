@@ -20,7 +20,7 @@ export const noBreakOdds = (text) => (typeof text === 'string' ? text.replace(/(
 
 /** h('div', { class, text, onclick, ...attrs }, ...children) */
 // UI-1398-2: a heading keeps its last two words on one line, so a phone width never leaves one word alone ("Three Card Poker" at 320 px put "Poker" by itself)
-export const lastWordsTogether = (text) => (typeof text === 'string' ? text.replace(/ (\S+)$/, '\u00a0$1') : text);
+export const lastWordsTogether = (text) => (typeof text === 'string' && text.trim().split(/\s+/).length >= 3 ? text.replace(/ (\S+)$/, '\u00a0$1') : text); // two-word titles (Cycle Count) stay breakable, so they can still sit beside the link
 
 export function h(tag, props = {}, ...kids) {
   const el = document.createElement(tag);
