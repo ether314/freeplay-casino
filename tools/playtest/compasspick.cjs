@@ -25,11 +25,14 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'compasspick', pays: math.PAYS, pct: 96 }, { route: 'compasspickboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'compasspick', pays: math.PAYS, pct: 96, risk: 'calm' }, { route: 'compasspick', pays: math.WILD_PAYS, pct: 96, risk: 'wild' }, { route: 'compasspickboost', pays: math.BOOST_PAYS, pct: 102, risk: 'calm' }, { route: 'compasspickboost', pays: math.BOOST_WILD_PAYS, pct: 102, risk: 'wild' }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
+      await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.cp2-compass');
       await page.waitForTimeout(400);
+      await page.locator(`.cp2-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.cp2-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.locator(`.cp2-dir[data-i="${i}"]`).click();
