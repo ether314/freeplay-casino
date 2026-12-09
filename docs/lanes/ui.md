@@ -49787,3 +49787,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1477. Vision: `fold-check.cjs` at 390 by 844 px, the list of games whose main action ends below the fold, recorded against the known-limit list (slots, baccarat, keno, dice). Check: the list matches the recorded limits, or each new name is written here.
   1478. Vision: `return-text.cjs --lobby` (each lobby tile's "N% return" against its note). Check: exit 0, or each mismatch named here with its file.
 - Start: queue item 1474.
+
+## Set 1404 (items 1474, 1477, 1478, 1479, 1480, 1481 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1474: `small-text.cjs --below 11`: 0 elements under 11 px at 390 px, on 0 of 333 routes. Exit 0.
+- Item 1477: `fold-check.cjs` at 390 × 844: 326 action buttons measured, 0 folds, 0 stage gaps outside the band. Exit 0.
+- Item 1478: `return-text.cjs --lobby`: 329 lobby tiles, 303 stating a return, 0 mismatches. Exit 0.
+- Item 1479: `title-sizes.cjs`: exit 0. It notes 20 routes with no visible game-head h1 (slots, gem3d, vaultrush, and others, plus the progress and arcade pages). Those are the games whose screen has no game-head title; the check counts only the others, so it is recorded rather than changed.
+- Item 1480: `text-widows.cjs --widths 320` had 33 one-word last lines: game titles such as "Three Card Poker", "Triple Heads Boost", where the last word wrapped alone. Tried first: CSS `text-wrap: balance` on the game head's title, which did not change the count (three words in two lines still end on one word; balance gives "All Different" / "Boost"). Removed that rule. Fixed in js/ui.js: the shared `h()` helper keeps the last two words of every h1 together (a non-breaking space before the last word), so the title's last line holds two words. The check now reads 0 one-word last lines at 320 px (1796 measured), 390 px (1797) and 1280 px (1790). Name-check, title-check (329 routes, 0 mismatches) and the header guard (`audit.cjs header` at 320 and 390 px, 8 screens, each title beside its Lobby link) pass after the change. Decision: a fix in the shared helper, not in 300 game files; rejected: editing each game's title.
+- Item 1481: `arcade-hud.cjs --control`: the positive control was reported, exit 0.
+- Ship: js/ui.js (a shared file, the ui lane's) and CHANGELOG.md (a UI lane entry).
+- Queue (open):
+  1482. Vision: `text-widows.cjs --widths 533` (the top of the phone range). Check: 0 one-word last lines, exit 0.
+  1483. Vision: `audit.cjs header --widths 412,533 --ids threecard,tripleheadsboost`: each title beside its Lobby link at those widths. Check: HEADER clean, exit 0.
+  1484. Vision: `name-check.cjs` and `title-check.cjs` after any heading change, as the standing check for 1480's helper. Check: both exit 0 (run now as part of this set; they passed).
+- Start: queue item 1482.
