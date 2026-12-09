@@ -47678,3 +47678,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1447. Vision: sicbo's result line text is not clipped at 390 × 844 (scrollHeight at most clientHeight plus 1). Check: `.dice-message` on sicbo at 390 × 844 (to be measured).
 - Start: queue item 1445.
 
+## Set 1250 (1445 to 1447 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1445 (crash's auto buttons at least 44 px at 390 × 844, bottom scroll): five buttons, each 44 px. Passes.
+- Item 1446 (crash's chips at least 44 px at 320 × 568, bottom scroll): four chips in view, each 60 px. Passes.
+- Item 1447 (sicbo's result line not clipped at 390 × 844): scrollHeight 24, clientHeight 24. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1448. Vision: the layout audit stays clean on crash at 320 and 390 px after set 1249's decision (guard). Check: `node tools/ui/audit.cjs --ids crash --widths 320,390` exits 0 (to be run).
+  1449. Vision: crash's dock rows keep their order at 390 × 844 (auto row above the chip row above the bet line). Check: the three dock children's top values increase in that order (to be measured).
+  1450. Vision: the result lines of sicbo, pickthree and mines are not clipped at 320 × 568 (scrollHeight at most clientHeight plus 1). Check: `.dice-message` on each route at 320 × 568 (to be measured).
+- Start: queue item 1448.
+
