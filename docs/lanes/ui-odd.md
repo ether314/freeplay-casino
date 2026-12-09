@@ -5566,3 +5566,15 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible. (A cross-session message said the five-hour limit resets at 8pm UTC; this session cannot read the usage display, so it is recorded as the message's claim, not as a figure.)
 - Next: the 348 px group (compasspick, dominochain, echo, letitride, memory, orbitmatch, reaction, ringecho) and the 350 and 354 groups, measured the same way as set 1221.
 
+## Set 1222 (2026-12-09): Let It Ride at 568 by 320 (shipped 08655bb2)
+- Rule UI-O1222-1 (landscape, max-height 330px): table margin 0 top, 2 px bottom; choice row 2 px top and bottom; message margin 0; panel top 0; header bottom 4 px. Two routes: letitride, letitrideboost. Deal was at 347 px; now clear. Count 283 to 281.
+- Deferred, with the measurement: dominochain (348 px, its tiles are 108 px tall in a 134 px row; the bet-line is 116 px). It needs a tile-height cap, which may clip the tile art, so it is a separate item. Its stack is in the set 1222 measurement, not changed.
+- Still at 348 to 355 px: compasspick, echo, memory, orbitmatch, reaction, ringecho, ringechoboost, dominochain, edgewalk, edgewalkboost, pickcoin, pickcoinboost, tworeel, tworeelboost, and the boost versions of the same families. Each to be measured the same way.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1223 (2026-12-09): the 348 px group, measured, not changed
+- compasspick and dominochain: the same structure. The chip row is 44 px and the bet line is 116 px (the bet tools wrap onto a second row under Deal), so the panel is about 160 px. A landscape fix would be to lay the bet line in one row, which changes the bet-line pattern on every route that uses it (many routes). Not done in a single set: recorded as a structural item with its count to be measured first (which routes have a 116 px bet line at 568 by 320).
+- memory (an arcade route): the board is 32 px and the overlay is 166 px, with the Start in the overlay, like catch (set 1207). The overlay's own stack is the lever, not the board; not changed.
+- Next: measure how many routes have the two-row bet line at 568 by 320 (the 116 px bet line) before any shared change, so one rule is sized by its count.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
