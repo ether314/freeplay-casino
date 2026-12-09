@@ -4015,3 +4015,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: screenshot read at 667 by 375: the pay lines read clean, chips, bet line and Spin visible. `audit.cjs --widths 320,390 --ids nudge,nudgeboost`: clean, exit 0.
 - Next, set 1062: First Tail (431 px). Its pick row is 37 px and its coin row 42 px; the stake panel is the same side-by-side lever. Measure first.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1062 result (2026-12-09): First Tail Flip above the fold
+- Item 1 DONE (measure): Flip 431 px; side panel alone 391; margin trims alone 0 (the section is a block, and the gaps are child margins); row margins trimmed to 8 px gave 383; coins 36 px gave 370 (with the margins); pay rows at 24 px overflowed by 5 px, so they are not in the rule.
+- Item 2 DONE: rule `UI-O1062-1` on First Tail and boost: side panel, row margins 8 px, coins 36 px. Official check: Flip 431 to 370 px at 667 by 375: above the fold (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: Flip, chips, bet line, the pays and the smaller coins all clear. `audit.cjs --widths 320,390 --ids firsttail,firsttailboost`: clean, exit 0.
+- Next, set 1063: the remaining routes below the fold at last full run include the 480 to 566 px families. Start with Fourdice (441 px): side panel and pay-row margins first, measured the same way.
+- Usage figures: not visible (weekly and five-hour).
