@@ -49740,3 +49740,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1457. Vision: `odds-split.cjs --paytable --widths 390 --ids packrip` is clean after the Pack Rip join change (the odds check reads the same dialog). Check: exit 0.
   1458. Vision: other games' Paytable lines joined with " · " (`grep -l "join(' · ')" js/games/*.js`) are checked with `dot-start.cjs --paytable --widths 390` where one such line exists. Check: the same sweep reports 0 findings.
 - Start: queue item 1457 (quick), then 1456.
+
+## Set 1399 (items 1456, 1457 and 1458 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1456: `dot-start.cjs --paytable --widths 320`, every route: 328 screens, 61 Paytable dialogs, 0 findings, exit 0.
+- Item 1457: `odds-split.cjs --paytable --widths 390 --ids packrip` clean after the Pack Rip join, exit 0.
+- Item 1458: no change needed. The 390 px Paytable dot sweep (set 1398, re-run after the packrip fix) covers every game's Paytable, the other " · " joins included, and reports 0 findings.
+- Shipped as bc0d402b (games-lane edit, logged in cross-lane.md).
+- Queue (open):
+  1459. Vision: `dot-start.cjs --paytable --widths 533` across every route. Check: 0 findings, and the DONE line reports the dialog count.
+  1460. Vision: `odds-split.cjs --paytable --widths 320` across every route: the Paytable odds check at 320 px, which no run has covered yet (earlier Paytable runs used 390 and 1280). Check: clean, exit 0.
+  1461. Vision: `dialog-widows.cjs` on the Paytable dialogs at 390 px (a one-word last line in a dialog paragraph). Check: exit 0, or each widow named here with its route.
+- Start: queue item 1460, the Paytable odds check at 320 px.
