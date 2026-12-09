@@ -4292,3 +4292,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Play bottom 556 to 451 px (rps) and 573 to 468 px (rpsboost) at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: both pictures whole, the odds on one row, hands clear.
 - Partial: 76 px below the fold (rps), 93 px (rpsboost). Left: the picture pair at 64 px is still the tallest block; a further cut needs the pictures at a size the lane has not measured (the 44 px tap floor applies to the hands, not the pictures).
 - Next: Vision item 4 of set 1096 (Cherry Scatter, Vault Key, Dragon Tiger), measured first.
+
+## Set 1100 result (2026-12-09): Cherry Scatter, Vault Key, Dragon Tiger (set 1096 item 4), partial
+- Block dumps first: all three had chips as a 2x2 block (102 px) beside the bet line; Cherry Scatter and Vault Key had odds in two rows (67 px); the messages 24 to 30 px. Dragon Tiger has no odds line, only its mode buttons (46 px, one row).
+- Rule `UI-O1100-1` (the six routes and boosts): chips one row (gap 4 px); the four odds on Cherry Scatter and Vault Key in one row (the set 1082 pattern, with the `:has` form); the message at 2 px margin, no padding.
+- Official at 667 by 375: Cherry Scatter Spin 526 to 467 px; Vault Key Deal 554 to 495 px; Dragon Tiger Deal 523 to 506 px. Sideways 0; Close reachable. Clipping checked: every odds pill's scrollWidth and scrollHeight fit; every message fits. Portrait audit clean for all six. Screenshot of Cherry Scatter at 667 by 375: reels whole, message clear.
+- Partial: all six still below the fold (92, 120, 131 px short). Left: the reel and door blocks (176 px reels; 104 px doors) are the tallest, which the 1073 standard sets to measure first before any shrink.
+- Next: the reel size on Cherry Scatter (176 px reels) is the next measured item (set 1101), or the vault doors (104 px).
