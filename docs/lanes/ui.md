@@ -47770,3 +47770,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1468. Vision: "Your numbers" keeps the Cinzel family at 320 × 568 (one chrome face at the smallest phone). Check: its computed `font-family` begins with Cinzel at 320 × 568 (to be measured).
 - Start: queue item 1466.
 
+## Set 1257 (1466 to 1468 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1466 (dock button weights the same at 320 × 568): each route uses 400, 700 and 800. Passes.
+- Item 1467 (dock primary family the same at 320 × 568): one value, Cinzel with the serif fallbacks, across the six. Passes.
+- Item 1468 ("Your numbers" in Cinzel at 320 × 568): the family begins with Cinzel. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1469. Vision: the dock buttons keep their weight at 390 × 844 after a press (the pressed state does not change the weight, so the type stays steady under the finger). Check: `font-weight` of a dock button is unchanged after a pointer down and up on the chip games at 390 × 844 (to be measured).
+  1470. Vision: the dock buttons' text colour is the same across the six chip games at 390 × 844 for the same button type (ghost buttons read the same everywhere). Check: computed `color` of the first `.btn-ghost` in each dock is one value across the routes that have one (to be measured).
+  1471. Vision: the top bar's "Your numbers" colour is the same at 390 and 320 px (the chrome does not change colour between phone widths). Check: computed `color` of "Your numbers" equal at 390 × 844 and 320 × 568 (to be measured).
+- Start: queue item 1469.
+
