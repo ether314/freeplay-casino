@@ -5225,3 +5225,10 @@ All 318 routes at 1280 by 720 (list: docs/lanes/reports/desktop-drawn44.txt, rou
 3. From item 1 and 2: if a route has one or two small controls, fix it with one rule and its check (the drawn probe, the fold probe, the portrait audit); if a route has many (the bet-tool rows), record it as an owner decision in REVIEW.md, not a change.
 4. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (portrait drawn sizes at 390 by 844).
+
+## Set 1193 items 1 to 3 results (2026-12-09)
+
+- Item 1, portrait 390 by 844, all 318 routes: none under 44 px drawn (docs/lanes/reports/portrait-drawn44.txt, 318 of 318 clean). The zoom applies only in landscape, so portrait is not affected.
+- Item 2, landscape 844 by 390, all 318 routes: 138 have none; 180 have some (docs/lanes/reports/landscape844-drawn44.txt). The counts: 142 routes have 7 (the bet chips and the half, double and clear row), 12 have 9, the rest 4 to 25.
+- Item 3: no route has one or two small controls, so the per-route path does not apply. The count is one shared pattern (the bet chips and tools under the 0.75 zoom), which is the trade-off set 1189 item 2 tested and rejected (106 routes worse). Recorded as an owner decision in REVIEW.md: enlarging the chips costs fold space on 106 routes; keeping them draws 33 px.
+- Set 1193 closed. Next: set 1194 (to write from the Vision list).
