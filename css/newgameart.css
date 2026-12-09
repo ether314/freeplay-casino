@@ -1,0 +1,9 @@
+/* Lobby tile pictures for Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking and Map Colors (games lane, js/games/new-game-art.js). */
+.art-ga .ga-svg { position: relative; z-index: 2; width: 82%; max-width: 250px; height: auto; max-height: 94%; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
+.art-ga-gear { background: radial-gradient(circle at 50% 45%, #7a4a1f, #3b210f 70%); }
+.art-ga-route { background: radial-gradient(circle at 50% 45%, #1f7a64, #0a3a30 72%); }
+.art-ga-symmetry { background: radial-gradient(circle at 50% 45%, #5a3fb0, #251552 72%); }
+.art-ga-maze { background: radial-gradient(circle at 50% 45%, #1f4f8a, #0a1f3a 72%); }
+.art-ga-tide { background: radial-gradient(circle at 50% 45%, #1f6f9a, #0a2d4a 72%); }
+.art-ga-rooms { background: radial-gradient(circle at 50% 45%, #8a3a5a, #3a0f24 72%); }
+.art-ga-map { background: radial-gradient(circle at 50% 45%, #4a6a2a, #1c2a0f 72%); }

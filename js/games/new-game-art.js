@@ -1,0 +1,88 @@
+// Lobby tile pictures for the seven games added on 2026-12-09 (games lane): Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking and Map Colors.
+// Each is a small inline SVG drawn from the game's own idea (meshed gears, a grid of tolls with the cheapest route lit, a symmetric pattern, a beam bouncing off mirrors, columns
+// with water between them, booking bars in rooms, a colored map). They are decoration (aria-hidden) and the art lane can replace any of them. Styles: css/newgameart.css.
+import { h } from './../ui.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  e.append(...kids);
+  return e;
+};
+const frame = (name, ...kids) => h('div', { class: 'art art-ga art-ga-' + name, 'aria-hidden': 'true' }, h('div', { class: 'art-rays' }), el('svg', { class: 'ga-svg', viewBox: '0 0 200 150' }, ...kids));
+const GOLD = '#e3b45e', TEAL = '#7fd0c4', PINK = '#d99ad8', PEACH = '#ff9f7a', SKY = '#9ec5ff', INK = '#1b1230';
+
+/** A gear: a thick dashed ring for teeth, a body, a hub and a mark at the top. */
+const gear = (cx, cy, r, fill) => el('g', { transform: `translate(${cx} ${cy})` },
+  el('circle', { r, fill, stroke: fill, 'stroke-width': 9, 'stroke-dasharray': `${(Math.PI * 2 * r) / (r * 0.55)} ${(Math.PI * 2 * r) / (r * 0.55)}` }),
+  el('circle', { r: r * 0.62, fill: 'rgba(27,18,48,0.5)' }),
+  el('circle', { r: r * 0.16, fill: INK }),
+  el('circle', { cy: -r * 0.8, r: 3.2, fill: '#fff', stroke: INK, 'stroke-width': 1.2 }));
+
+export const artGearTrain = () => frame('gear', gear(52, 76, 28, GOLD), gear(110, 76, 24, TEAL), gear(158, 76, 18, PINK));
+
+export const artCheapestRoute = () => {
+  const tolls = [3, 2, 1, 3, 1, 1, 2, 3, 2];
+  const path = new Set([0, 1, 4, 5, 8]);
+  const tone = ['#d9f5e4', '#fff0c4', '#ffd7c4'];
+  const cells = [];
+  tolls.forEach((t, i) => {
+    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 40;
+    cells.push(el('rect', { x, y, width: 40, height: 34, rx: 7, fill: tone[t - 1], stroke: path.has(i) ? GOLD : 'none', 'stroke-width': 4 }));
+    const text = el('text', { x: x + 20, y: y + 24, 'text-anchor': 'middle', fill: INK, 'font-size': 20, 'font-weight': 800 });
+    text.textContent = String(t);
+    cells.push(text);
+  });
+  return frame('route', ...cells);
+};
+
+export const artSymmetryGrid = () => {
+  const dark = new Set([1, 3, 4, 5, 7]); // a plus shape: symmetric every way
+  const cells = [];
+  for (let i = 0; i < 9; i++) cells.push(el('rect', { x: 52 + (i % 3) * 32, y: 12 + Math.floor(i / 3) * 32, width: 28, height: 28, rx: 6, fill: dark.has(i) ? '#4a3b8c' : '#f2c75c', stroke: 'rgba(255,255,255,0.5)', 'stroke-width': 2 }));
+  return frame('symmetry', ...cells, el('line', { x1: 100, y1: 6, x2: 100, y2: 118, stroke: '#fff', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0.55 }));
+};
+
+export const artMirrorMaze = () => {
+  const out = [];
+  for (let i = 0; i < 9; i++) out.push(el('rect', { x: 46 + (i % 3) * 36, y: 14 + Math.floor(i / 3) * 36, width: 32, height: 32, rx: 6, fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1.5 }));
+  const m = (r, c, slash) => { const x = 46 + c * 36, y = 14 + r * 36; out.push(el('line', { x1: x + (slash ? 6 : 6), y1: y + (slash ? 26 : 6), x2: x + 26, y2: y + (slash ? 6 : 26), stroke: '#cfe6ff', 'stroke-width': 5, 'stroke-linecap': 'round' })); };
+  m(1, 0, true); m(0, 0, true); m(0, 2, false); m(2, 2, true);
+  // the beam: in at the left of the middle row, up at the first mirror, along the top, down at the right, back left along the bottom
+  out.push(el('polyline', { points: '28,66 62,66 62,30 134,30 134,102 28,102', fill: 'none', stroke: '#ffe28a', 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  return frame('maze', ...out);
+};
+
+export const artTidePools = () => {
+  const heights = [3, 1, 2, 0, 2, 3];
+  const water = [0, 2, 1, 3, 1, 0];
+  const out = [];
+  heights.forEach((hh, c) => {
+    for (let r = 0; r < 3; r++) {
+      const x = 14 + c * 29, y = 14 + (2 - r) * 34;
+      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
+      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
+    }
+  });
+  out.push(el('line', { x1: 8, y1: 118, x2: 192, y2: 118, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('tide', ...out);
+};
+
+export const artRoomBooking = () => {
+  // five bookings in three rooms across an 8-hour day
+  const bars = [[1, 3, 0, GOLD], [3, 6, 0, TEAL], [3, 5, 1, PEACH], [4, 6, 2, PINK], [0, 2, 1, SKY]];
+  const out = [];
+  for (let t = 0; t <= 8; t++) out.push(el('line', { x1: 20 + t * 20, y1: 14, x2: 20 + t * 20, y2: 112, stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 1.5 }));
+  bars.forEach(([a, b, row, fill]) => out.push(el('rect', { x: 22 + a * 20, y: 22 + row * 30, width: (b - a) * 20 - 4, height: 24, rx: 6, fill, stroke: 'rgba(255,255,255,0.6)', 'stroke-width': 2 })));
+  return frame('rooms', ...out);
+};
+
+export const artMapColors = () => {
+  const pts = Array.from({ length: 6 }, (_, i) => { const a = (-90 + i * 60) * (Math.PI / 180); return [100 + 48 * Math.cos(a), 66 + 48 * Math.sin(a)]; });
+  const edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3], [1, 4]];
+  const colors = [GOLD, TEAL, GOLD, PINK, GOLD, TEAL];
+  const out = edges.map(([a, b]) => el('line', { x1: pts[a][0], y1: pts[a][1], x2: pts[b][0], y2: pts[b][1], stroke: '#e8dcc0', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+  pts.forEach(([x, y], i) => out.push(el('circle', { cx: x, cy: y, r: 14, fill: colors[i], stroke: 'rgba(255,255,255,0.75)', 'stroke-width': 3 })));
+  return frame('map', ...out);
+};
