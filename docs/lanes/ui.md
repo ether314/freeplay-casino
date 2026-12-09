@@ -48325,3 +48325,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1583. Vision: crash's cash-out result line stays inside the viewport at 320 × 568. Check: `.crash-message` bottom ≤ 568 at scroll 0 after a crash round at 320 × 568.
   1584. Vision: blackjack's settled result line stays inside the viewport at 320 × 568. Check: `.bj-message` bottom ≤ 568 at scroll 0 after a settled hand at 320 × 568.
 - Start: queue item 1582.
+
+## Set 1297 (1583 and 1584 pass; 1582 is not yet measured and is re-scoped; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1583 (crash's cash-out result line inside the viewport at 320 × 568, scroll 0): `.crash-message` reads "Crashed at 2.60× before you cashed out." at a bottom of 366 px, inside 568. Passes.
+- Item 1584 (blackjack's settled result line inside the viewport at 320 × 568, scroll 0): `.bj-message` reads "Dealer wins." at a bottom of 442 px, inside 568. Passes.
+- Item 1582 (dice's settled result line at 390 × 844): not measured. Two probes read the opening prompt "Pick your odds, then roll." (bottom 434), not a roll result. The Roll button is disabled until a bet is placed (`rollBtn.disabled = busy || bet < MIN_BET` in `js/games/dice.js`), and the probe's chip click did not start a roll. The item is re-scoped to check the enabled Roll first, then its result.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1582. Vision: dice's Roll enables after one chip at 390 × 844 and a roll gives a result line inside the viewport. Check: after one chip, `rollBtn.disabled` is false, and after a roll the `.dice-message` bottom ≤ 844 at scroll 0.
+  1585. Vision: dice's odds slider stays inside the viewport at 320 × 568. Check: the `input[type=range]` on #/dice has a bounding box inside 0 to 320 px wide and 0 to 568 px tall at 320 × 568.
+  1586. Vision: crash's auto buttons (1.5×, 2×, 5×, 10×) keep one line each at 390 × 844. Check: each visible crash auto button counts one rendered text line at 390 × 844.
+- Start: queue item 1582.
