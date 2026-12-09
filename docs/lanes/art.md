@@ -13171,4 +13171,7 @@ Next (queue 744, written 2026-12-09):
 3. Vision: the logo's 2x 601 to 900 px band at density 1.5 to 1.99 (the 320 copy at `css/scene.css:380` to 382, the 368 copy at 768 and up) read once at 600 px wide and 800 px wide per density. Check: the readings, or "all at or above 42".
 4. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 744 item 1.
+1 RESULT (2026-12-09, DONE, shipped with the commit below; cross-lane change for the games lane, logged in `docs/lanes/cross-lane.md`): `reel-bands.py --check` failed on `REEL_BANDS` only (crown, gems, diamond and star rows); WIN_BANDS and PAYTABLE_BANDS matched. The model's own summary shows 0 readings under 41 dB after the bands, so the file was stale, not wrong. The generator has no `--write`: its printed block was copied into `js/games/slots.js`, and `--check` now exits 0. Audit clean.
+NOTE: the model's crown table still lists 97 to 102 px requests (100.582, 101.785, 101.89); after this regeneration they are in the file as well, so queue 741's "no request found" stays a sampling result, not a table result.
+
+Start: queue 744 item 2.
