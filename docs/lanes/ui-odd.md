@@ -4894,4 +4894,4 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Desktop guard for the arcade stat margin: at 1280 by 720, the `body .mg .mg-hud` margin-top must stay 0 (the rule is landscape only). Start: unmeasured.
   5. Ladder rung labels at 568 by 320 (2x): legibility of the 13 px rung text on the short screen. Check: screenshot reviewed; labels whole.
 - Started: item 1 (the REVIEW.md copy line).
-
+- Set 1175 item 1 done: the Coin Streak copy finding is a REVIEW.md line (games lane's copy, with the suggested wording).
