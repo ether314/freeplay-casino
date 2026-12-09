@@ -13599,7 +13599,11 @@ Queue 815 (2026-12-09), results with the drawn copy:
 1. RESULT: paytable at 1280x800@1.25 (drawn 96 at 60 px): lowest diamond 48.73 dB.
 2. RESULT: paytable at 1920x1080@1 (drawn 64 at 48 px): lowest crown 45.69 dB.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 816 next: the paytable at 1366 by 768 at 1x (drawn copy, `ptdrawn.py` at 48 px), then the lobby dice at 390 by 844 at 2x (`lobbytiles.cjs`, `score_tiles.py`). Same rule as before.
+Queue 816 (2026-12-09), results:
+1. RESULT: paytable at 1366x768@1 (drawn 64 at 48 px, `ptdrawn.py`): lowest crown 45.69 dB.
+2. RESULT: lobby dice at 390x844@2: lowest 45.60 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 817 next: the phone logo and the light bar at 1.25 density, which the phone band's 1.25 to 1.34 rules serve but no queue has read: the logo at 390 by 844 at 1.25x and 540 by 960 at 1.25x (three runs for the logo), and the light bar at 390 by 844 at 1.25x. Check: no copy under 41; any under 41 gets a rule at its width, one line, and a Blocked entry after two failures.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
