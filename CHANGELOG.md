@@ -1,3 +1,7 @@
+## Games lane: Bracket and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each draw. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 56 slot pairs of seeds 1 and 2). Wild pays nothing when seeds 1 and 2 meet in the final and moves the money to rounds 1 and 2 (3.72× and 1.5×; 4.14× in round 1 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
 ## UI lane: Roll on Craps and Craps Boost is on screen on a phone held sideways at 568 by 320
 
 The felt is a little shorter, the dice are drawn smaller and the bet button is a little shorter in that size, so Roll ends on the screen. The routes below 320 px go from 155 to 153.

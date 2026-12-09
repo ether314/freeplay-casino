@@ -10,6 +10,10 @@
 .br-rounds { margin-top: 8px; row-gap: 4px; }
 .br-bar { height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 12px; font-weight: 800; }
 .br-bar.meet { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 12px rgba(255, 220, 120, 0.9); }
+.br-risk { display: flex; gap: 8px; justify-content: center; }
+.br-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.br-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.br-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .bracket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .bracket .game-head { grid-column: 1 / -1; }
@@ -17,5 +21,6 @@
   .bracket .br-slot { max-height: 52px; font-size: 18px; }
   .bracket .dice-message, .bracket .bj-panel, .bracket .hint { grid-column: 2; width: 100%; margin: 0; }
   .bracket .hint { display: none; }
+  .bracket .br-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .bracket .bj-panel { gap: 6px; }
 }
