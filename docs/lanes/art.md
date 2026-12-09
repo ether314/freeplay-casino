@@ -13399,7 +13399,14 @@ Queue 778 (2026-12-09), results:
 5 standing: no srcset or css change in queue 778; audit not due.
 Queue 778 is done.
 
-Queue 779 (2026-12-09), next to start: item 1.
+Queue 779 (2026-12-09), results:
+1 RESULT (DONE, no change): `ROUTES=slots VIEWS=1920x1080@1`, three runs. The lowest is the stage cover `stage-gem.webp` at 41.3 dB (NEAR, kept, the known stage family). Reel copies: `lightbar-640` 42.1 dB at 732 by 9 px; `crown-160` 42.3 at 146 px; `amethyst-160` 42.7; `emerald-160` 42.9; `reel-velvet-768` 43.0.
+2 RESULT (DONE, no change): the lobby symbols at 1920 by 1080 at 1x: 9 pairs, lowest 42.65 dB.
+3 RESULT (DONE, no change): the paytable icons at 1920 by 1080 at 1x draw at 48 device px; scored: lowest 49.9 dB (diamond), all above 42.
+4 RESULT (DONE, no change): the lobby dice at 1920 by 1080 at 1x, scrolled: 24 unique pairs, lowest 42.5 dB.
+5 standing: no srcset or css change in queue 779; audit not due.
+Queue 779 is done. Queue 780 is written from the Vision list in the next run.
+
 1. Vision: the reel symbols at 1920 by 1080 at 1x, three runs (`ROUTES=slots VIEWS=1920x1080@1 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing under 41.
 2. Vision: the lobby symbols at 1920 by 1080 at 1x (`WINDOWS=1920x1080 DS=1 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
 3. Vision: the paytable icons at 1920 by 1080 at 1x (`VIEWS=1920x1080@1 tools/playtest/paytable-icons-probe.cjs`), scored at 48 device px with `pt48.py`. Check: the lowest reading in these notes.
