@@ -4755,3 +4755,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Decision: the Lottery's 50-number board (five rows of 44 px tiles, Draw at 673 px) stays as a scroll screen. Getting Draw on screen would need tiles under the 44 px tap height, or a different board, so it is not a CSS trim. Recorded like the cabinets (owner-accepted scroll screens), not hidden.
 - Next: the arcade mini-games in the below-the-fold list (Start at 496 to 566 px: memory, reaction, echo, dig, stack, lockpick, whack, strike, ladder, coinstreak). They use the arcade markup (mg- classes, not section.game), and their CSS is in css/minigames.css, which the features lane owns. Before the first change: a cross-lane note in docs/lanes/cross-lane.md, then the smallest landscape rule per route, measured.
 
+## Set 1163 result (2026-12-09): arcade start cards on screen at 667 by 375 (UI-O1147-1)
+
+- Rule in css/app.css, every selector prefixed with `body .mg` because css/minigames.css loads after app.css (a single-class rule lost on source order; the first try moved Start only 8 px). Start at 496 px (Memory) to 377, then 345 with the header and HUD margins trimmed.
+- On screen at 667 by 375: Gem Pairs (memory), Reaction, Echo, Catch, Dig, Lockpick, Stack, Strike, Whack (9 of 11 routes measured). Each Start button sits inside its stage; no overlay clips (scrollHeight equals clientHeight).
+- Not changed: Coin Streak and Ladder (Start at 566 px). Their start card is different; next item.
+- No features-lane file was edited (the rule is in css/app.css), so no cross-lane note was needed.
+- Portrait audit clean on the nine routes.
+
