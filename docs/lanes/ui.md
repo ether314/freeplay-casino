@@ -50584,3 +50584,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1679. Vision: `audit.cjs --ids packrip --widths 340`. Check: AUDIT clean, exit 0 (the 340 px rule's own width).
   1680. Vision: `small-text.cjs --below 11 --width 533`. Check: exit 0; count recorded.
 - Start: queue item 1678.
+
+## Set 1469 (items 1678 to 1680 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1678: `small-text.cjs --below 11 --width 390 --list`: 0 text elements under 11 px across 333 routes, exit 0.
+- Item 1679: `audit.cjs --ids packrip --widths 340`: AUDIT clean (the one game screen and the lobby), exit 0.
+- Item 1680: `small-text.cjs --below 11 --width 533`: 0 text elements under 11 px across 333 routes, exit 0.
+- Changelog: a UI lane entry for the Pack Rip chase label size (set 1468 change), at the top of CHANGELOG.md.
+- Queue (open), new Vision items:
+  1681. Vision: `fold-check.cjs --width 340 --height 600 --ids packrip,dice,keno`. Check: counts recorded; any fold named with its height.
+  1682. Vision: `text-widows.cjs --widths 533`. Check: 0 one-word last lines, exit 0.
+  1683. Vision: `title-sizes.cjs` at widths 533 (if the tool has the option; otherwise its default run, recorded). Check: at most two title sizes per width.
+- Start: queue item 1681.
