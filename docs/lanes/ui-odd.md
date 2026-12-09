@@ -5389,4 +5389,18 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1202 item 1 result (2026-12-09): `.game-head h1` box widths for the 39 widowed routes, saved to docs/lanes/reports/title-width-widow-routes.txt. At 390: 31 routes at 276 px, 8 routes at 181 px. At 320: 31 at 206 px, 8 at 111 px. The 8 narrow routes are the header-squeeze finding: something in their header takes the row. Not yet identified.
 - Set 1202 item 2 (new, replaces the plain re-run): identify the 8 narrow-title routes' header children (`.game-head > *` widths at 390) and the one that takes the space. Check: a named element per route in docs/lanes/reports/title-width-widow-routes.txt. Decision after: if a header control can shrink or wrap at phone widths with one rule, ship it with the audit at 320 and 390; otherwise record for REVIEW.md.
 - Set 1202 item 3: ship notes with `node tools/lane/ship.cjs`.
+- Set 1202 item 2 result (2026-12-09): the 8 narrow-title routes (dialspreadboost, gapfillboost, geartrainboost, mapcolorsboost, orbitmatchboost, ringechoboost, tidepoolsboost, tileflipboost) have a `span.muted.small` ("NN% return") at 358 px, the full row, which leaves the title 181 px.
+- Tried, reverted (three rules):
+  (a) subtitle `flex: 1 1 100%` at 533 px: no effect (the row still shares the title).
+  (b) header `flex-wrap: wrap` with title and subtitle at full width: widows 0, but 35 folds at 390 by 844 (fold baseline 0). Rejected.
+  (c) subtitle `flex: 0 1 45%`: widows 48 to 20, folds 0 to 3 (diceduelboost, horsesboost, twodiceboost: the subtitle wraps and pushes Roll or Race below 844). Rejected.
+  (d) subtitle `flex: 0 1 60%`: widows 11, folds still 3. Rejected.
+- Decision: keep the title widows as recorded. Each wrap rule that clears them costs a fold, and a fold is the worse defect. The single-word last lines are on titles of two lines in 390 px boxes; they read as a title break, not a broken paragraph. Recorded for REVIEW.md as an owner choice (subtitle beside title vs. above it).
+- Set 1202 status: item 1 PASS (measured), item 2 closed as a recorded trade-off, item 3 (ship notes) now.
+
+## Set 1203 queue (2026-12-09), with checks
+1. Owner-choice line for REVIEW.md: title widows on eight boost routes at 390 (subtitle beside title). Check: the REVIEW.md entry exists with the four measured options above.
+2. Re-run `node tools/ui/fold-check.cjs` on the merged tree. Check: folds 0 (baseline).
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
 
