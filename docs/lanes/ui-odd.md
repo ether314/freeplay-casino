@@ -4631,3 +4631,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1132-1` (new, landscape, twofaces and boost): chips beside the bet line (grid), die 56 px, the face family's screen and chooser spacing. Roll on screen at 667 by 375 (both). Sideways 0. 568 by 320 sideways 0, below (short screen). Portrait audit exit 0. Screenshot at 2x: the whole stack and Roll visible.
 - Next: suithunt (480 px, Draw), then baccarat (dead end). Measure suithunt first.
 
+## Set 1146 result (2026-12-09): Suit Hunt's chips beside the bet line, partial
+- Measured first: Draw 480 px; chips 102 px on two rows above the bet line (60 px); the card row 120 px (set 1077).
+- Rule `UI-O1133-1` (new, landscape, suithunt and boost): chips beside the bet line (grid), one row. Draw 480 to 459 px. Sideways 0. Portrait audit exit 0.
+- Partial: 84 px below the fold. The card row (120 px) is the largest block; 100 px cards would save 20 more and still leave the screen short. Recorded as partial.
+- Next: baccarat (dead end, not re-run). Then refill the Vision list from the current below-fold set.
+

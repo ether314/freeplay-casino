@@ -1,3 +1,7 @@
+## UI lane: Suit Hunt's chips sit beside the bet line on a phone held sideways
+
+On a phone held sideways, Suit Hunt's chips were on two rows above the bet line. They sit beside it on one row, so Draw moves up from 480 to 459 px at 667 by 375 (the boost matches). The cards and the bet line keep their sizes, and the portrait layout is unchanged. Draw is still below the bottom edge.
+
 ## UI lane: Two Faces' Roll is on screen on a phone held sideways
 
 On a phone held sideways, Two Faces (and its boost) has its Roll button on screen at 667 by 375 (it was 460 px). The chips sit beside the bet line, the die is 56 px, and the spacing around the dice screen is tighter. The layout and the portrait layout are otherwise unchanged.
