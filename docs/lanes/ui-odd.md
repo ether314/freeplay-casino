@@ -4688,3 +4688,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Baccarat (438 px): dead end set 1109; not re-run.
 - Started: item 1 (Suit Hunt's card row), measured first.
 
+## Set 1153 result (2026-12-09): Suit Hunt's card slot 84 px, partial (item 1 of set 1152)
+- Measured first: Draw 407 px; slot 100 px, card zoom 0.6.
+- Rule `UI-O1077-1` (edited in place, suithunt and boost): slot 84 px, card zoom 0.5. Draw 407 to 391 px.
+- Partial: 16 px below the fold. The odds row (30 px) and the bet panel are the rest. Sideways 0. Portrait audit exit 0. Screenshot at 2x: the card back whole; Draw partly visible.
+- Next: item 3 of set 1152 (the face family guard) and item 4 (Pick a Box screenshot at 568 by 320). Measure before any change.
+
