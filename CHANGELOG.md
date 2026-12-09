@@ -1,3 +1,7 @@
+## UI lane: the Mines board is wider on a 320-pixel phone, so its cells are full tap size
+
+The grid is 264 pixels wide instead of 232, so each cell draws at 44 pixels or more on a 320-pixel phone held upright.
+
 ## UI lane: Cycle Count's title is on one line on a phone
 
 On a phone, the Cycle Count and Cycle Count Boost titles took three lines, because the status text ("102% return") pushed the title into a narrow column. The title now takes its own row, so it stays on one line. The other games are unchanged.
