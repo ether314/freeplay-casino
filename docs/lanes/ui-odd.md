@@ -5578,3 +5578,13 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Next: measure how many routes have the two-row bet line at 568 by 320 (the 116 px bet line) before any shared change, so one rule is sized by its count.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1224 (2026-12-09): the two-row bet line is common; no shared rule
+- Counted at 568 by 320 over all 318 routes (docs/lanes/reports/betline-height568x320.tsv): 81 routes have a bet line 100 px or taller. They include the dice, card and coin families (dicerace, coinflip, dragontiger, chuckaluck, baccarat, threecard, twodice, sixsymbols, ladder, overunder, coinstreak, diceduel, suithunt, switchgrid, geartrain, dialspread, bracket, balancebeam, cyclecount, tangle, zigzag, gapfill, and the boost versions).
+- Decision: no shared bet-line rule. A single rule would change 81 screens to fix 2 or 3 of them at 348 px. Each short route gets its own rule, measured as the earlier sets did.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1225 (2026-12-09): arcade stat-row padding trial, rejected
+- echo, reaction, memory (arcade, 348 px): the header is 44 px (kept, the tap size), the stat row 65 px, the stage 170 px, and Start sits in the overlay. Trial: stat-row padding 2 px and the row's top margin 0 at 568 by 320. Result: Start 348 to 340 px on echo, reaction and memory; catch 364 px; the below-viewport count stayed at 281, so no route came into view. Rejected by the keep rule; reverted.
+- The lever for these arcade routes is the overlay's own stack (its title, copy and Start), not the padding. Recorded as the next measurement, not started.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
