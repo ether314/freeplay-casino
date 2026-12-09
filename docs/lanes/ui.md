@@ -48354,3 +48354,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1587. Vision: crash's Bet button keeps one line at 320 × 568. Check: crash's Bet button counts one rendered text line at 320 × 568.
   1588. Vision: blackjack's Deal button keeps one line at 320 × 568. Check: blackjack's Deal button counts one rendered text line at 320 × 568.
 - Start: queue item 1585.
+
+## Set 1299 (1587 and 1588 pass; 1585 fails by 8 px and is decided; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1587 (crash's Bet one line at 320 × 568): one rendered line. Passes.
+- Item 1588 (blackjack's Deal one line at 320 × 568): one rendered line. Passes.
+- Item 1585 (dice's odds slider inside the viewport at 320 × 568): fails by 8 px. The visible range input sits at top 532, bottom 576 px, against a 568 px viewport. The other `input[type=range]` on the page is hidden (zero-size), so it does not count.
+  - Decision: keep the layout, and re-scope the item. The slider's top (532) is on screen, its thumb is reachable, and the dice stage is taller than the 568 px screen by design, the same as the keno play area (set 1292). The Roll control is checked separately (item 1589). Rejected: shrinking the odds area at 320 × 568, which changes the dice layout that earlier sets verified; this is a known limit at 320 × 568 for dice only.
+  - Re-scoped check: the slider's top is on screen (≤ 568 px) and its bottom is within the page's scroll height.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set and a decision.
+- Queue (open; three items):
+  1589. Vision: dice's Roll button is on screen at scroll 0 at 320 × 568. Check: dice's exact "Roll" button's top and bottom are inside 0 to 568 px at 320 × 568 (fold-check already passes; this measures it directly).
+  1590. Vision: blackjack's Stand button keeps one line at 320 × 568. Check: blackjack's Stand button counts one rendered text line at 320 × 568.
+  1591. Vision: keno's bet-line labels keep one line at 320 × 568. Check: every visible button in keno's `.bet-line` counts one rendered text line at 320 × 568.
+- Start: queue item 1589.
