@@ -1,3 +1,7 @@
+## UI lane: Suit Hunt's card is a little smaller on a phone held sideways
+
+On a phone held sideways, Suit Hunt's card slot is 84 px tall (from 100), and the card is a little smaller, so Draw moves up from 407 to 391 px at 667 by 375 (the boost matches). The card stays whole, and the portrait layout is unchanged. Draw is still just below the bottom edge.
+
 ## UI lane: blackjack's Deal button is on screen at 320 by 568
 
 On the smallest phones (320 by 568), blackjack's felt was 252 px tall, so the Deal button ended 30 px below the screen. The felt is 222 px there now, and Deal sits at 568 px, the bottom of the screen, with nothing cut off in the felt. Larger phones keep their felt.
