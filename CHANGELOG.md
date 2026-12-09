@@ -1,3 +1,7 @@
+## UI lane: Dice Race's Race button is on screen on a phone held sideways
+
+On a phone held sideways, Dice Race's chips sit beside the bet line, and the pick buttons, race lanes and die are closer together. The Race button moves up from 474 to 389 px at 667 by 375; the boost matches. The die and the race lanes stay whole. The portrait layout is unchanged.
+
 ## UI lane: long game titles sit beside the Lobby link on a phone
 
 On a phone, a game's title that is wider than the row beside the "← Lobby" link now wraps beside the link instead of dropping onto its own line below it. Cherry Scatter Boost, Four Dice Hands Boost and Scratch Card Boost were the cases (the title was 316 to 332 px wide and sat below the link at 390 px); the title is two lines beside the link at 390 and 320 px. Titles that already fit beside the link keep their one line, and the game screens' layout audit and fold check are clean.
