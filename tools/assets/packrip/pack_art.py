@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip foil packs, step one: paint each tier's label with GIMP (tools/assets/packrip/gimp/pack-art.scm).
 
-    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall]
+    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall|frostveil]
 
 RAWDIR holds the Blender creature renders (NN.png); OUTDIR gets label-<tier>.png (1024 by 1600). Step two is packs.py (Blender).
 """
@@ -17,7 +17,12 @@ TIERS = {
     "ember": ("GLOWFEN", "EMBER PACK", "5 CARDS", (60, 8, 8), (192, 52, 28), (255, 190, 120), (255, 170, 90)),
     "prism": ("GLOWFEN", "PRISM PACK", "5 CARDS", (28, 10, 70), (112, 60, 200), (255, 190, 245), (255, 220, 160)),
 }
-# Starfall: the same tiers under a night sky (the job's theme "night" adds stars and a crescent moon); its mascots are Moonpip, Supernova Lion and The Moonlit Monarch
+# Starfall: the same tiers under a night sky (the job's theme "night" adds stars and a crescent moon); its mascots are Moonpip, Supernova Lion and The Moonlit Monarch; Frostveil (theme "frost") has Snowpip, Iceheart Lion and The Frostveil Queen
+FROSTVEIL = {
+    "sprout": ("FROSTVEIL", "SPROUT PACK", "5 CARDS", (4, 26, 54), (24, 104, 170), (200, 238, 255), (170, 236, 255)),
+    "ember": ("FROSTVEIL", "EMBER PACK", "5 CARDS", (44, 14, 42), (150, 66, 130), (255, 214, 232), (255, 190, 190)),
+    "prism": ("FROSTVEIL", "PRISM PACK", "5 CARDS", (20, 14, 62), (84, 70, 190), (230, 220, 255), (210, 230, 255)),
+}
 STARFALL = {
     "sprout": ("STARFALL", "SPROUT PACK", "5 CARDS", (2, 10, 40), (14, 62, 138), (150, 215, 255), (150, 240, 230)),
     "ember": ("STARFALL", "EMBER PACK", "5 CARDS", (30, 6, 42), (130, 34, 122), (255, 182, 204), (255, 160, 120)),
@@ -28,17 +33,18 @@ STARFALL = {
 def main():
     a = sys.argv[1:]
     raw, out = a[0], a[1]
-    night = "--set" in a and a[a.index("--set") + 1] == "starfall"
-    table = STARFALL if night else TIERS
+    setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL}[setid]
+    theme = {"starfall": "night", "frostveil": "frost"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
-    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else ([3, 48, 52] if night else [0, 74, 78])
+    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 74, 78], "starfall": [3, 48, 52], "frostveil": [0, 40, 43]}[setid]
     os.makedirs(out, exist_ok=True)
     jobs = []
     for i, t in enumerate(tiers):
         title, tier, sub, d, m, l, g = table[t]
         jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (
             os.path.join(out, "label-%s.png" % t), os.path.join(raw, "%02d.png" % mascots[list(table).index(t)]), title, tier, sub,
-            *d, *m, *l, *g, 777 + i * 13, ' "night"' if night else ""))
+            *d, *m, *l, *g, 777 + i * 13, ' "%s"' % theme if theme else ""))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prpack-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *pack-jobs* '(\n" + "\n".join(jobs) + "\n))\n")

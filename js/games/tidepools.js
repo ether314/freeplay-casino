@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { COLUMNS, LEVELS, MAX_HEIGHT, OUTCOMES, BAND_LABELS, PAYS, waterPerColumn, totalWater, bandOf, returnFor } from './tidepools-math.js';
+import { COLUMNS, LEVELS, MAX_HEIGHT, OUTCOMES, BAND_LABELS, PAYS, WILD_PAYS, waterPerColumn, totalWater, bandOf, returnFor } from './tidepools-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -17,12 +17,16 @@ const svg = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag);
 const CELL = 44;
 
 export function mount(root, ctx) {
-  return mountPools(root, ctx, { pays: PAYS, title: 'Tide Pools', pct: 96 });
+  return mountPools(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Tide Pools', pct: 96 });
 }
 
 /** Shared by Tide Pools (96%) and its Boost (102%): the same columns and rain, bigger pays for 7 and for 8 or more units of water. */
-export function mountPools(root, ctx, { pays, title, pct }) {
+export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.tidepools.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -46,6 +50,8 @@ export function mountPools(root, ctx, { pays, title, pct }) {
   stage.append(svg('line', { x1: '-4', y1: String(hgt + 3), x2: String(w + 4), y2: String(hgt + 3), class: 'tp-ground' }));
   const totalEl = h('div', { class: 'tp-total', 'aria-hidden': 'true', text: '' });
   const bandsRow = h('div', { class: 'tp-bands', 'aria-hidden': 'true' }, BAND_LABELS.map((t, i) => h('span', { class: 'tp-band', 'data-b': String(i), text: t })));
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'tp-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'tp-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const board = h('div', { class: 'tp-board', role: 'img', 'aria-label': 'Six columns, not dealt yet' }, stage, totalEl, bandsRow);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal six columns. The rain fills every dip, and more water pays more.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -55,6 +61,14 @@ export function mountPools(root, ctx, { pays, title, pct }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -67,6 +81,7 @@ export function mountPools(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   const clearSlot = (g) => { g.querySelector('.tp-block, .tp-water')?.remove(); g.classList.remove('block', 'water'); };
@@ -109,7 +124,7 @@ export function mountPools(root, ctx, { pays, title, pct }) {
         }
       }
     }
-    const ret = returnFor(stake, heights, pays);
+    const ret = returnFor(stake, heights, tables());
     if (ret > 0) store.payout(ret);
     store.finishRound();
     totalEl.textContent = water === 0 ? 'Dry row: no water' : `Water: ${water}`;
@@ -118,7 +133,7 @@ export function mountPools(root, ctx, { pays, title, pct }) {
     board.dataset.water = String(water);
     board.dataset.band = String(bandIdx);
     board.setAttribute('aria-label', `${board.getAttribute('aria-label')} The pools hold ${water} unit${water === 1 ? '' : 's'} of water.`);
-    const pay = pays[bandIdx];
+    const pay = tables()[bandIdx];
     const line = water === 0 ? 'A dry row' : `${water} unit${water === 1 ? '' : 's'} of water`;
     if (ret < stake) {
       sfx(ret === 0 ? 'lose' : 'click');
@@ -141,26 +156,30 @@ export function mountPools(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = pays.map((p, b) => h('tr', {}, h('td', { text: b === 8 ? '8 or more' : BAND_LABELS[b] }), h('td', { text: p === 0 ? 'Nothing' : fmtX(p) }), h('td', { text: `${COUNTS[b].toLocaleString('en-US')} of ${OUTCOMES.toLocaleString('en-US')}` })));
+    const rows = calmPays.map((p, b) => h('tr', {}, h('td', { text: b === 8 ? '8 or more' : BAND_LABELS[b] }), h('td', { text: p === 0 ? 'Nothing' : fmtX(p) }), h('td', { text: wildPays[b] === 0 ? 'Nothing' : fmtX(wildPays[b]) }), h('td', { text: `${COUNTS[b].toLocaleString('en-US')} of ${OUTCOMES.toLocaleString('en-US')}` })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'Six columns stand side by side, each 0, 1, 2 or 3 blocks tall, drawn on its own (all 4,096 sets equally likely). Rain falls and fills every dip between taller columns: a column holds water up to the lower of the tallest column on its left and the tallest on its right (counting itself), minus its own height. The units of water in all the pools decide the pay.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Water' }), h('th', { text: 'Pays' }), h('th', { text: 'Column sets' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Water' }), h('th', { text: 'Calm' }), h('th', { text: 'Wild' }), h('th', { text: 'Column sets' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: 'You choose Calm or Wild before each deal. Both pay back exactly the same on average; Wild pays nothing for 0, 1 or 2 units of water (more than half of the deals) and moves that money to the big rows.' }),
         h('p', { class: 'muted small', text: 'The most a row can hold is 12 units, when two 3-block columns stand at the ends and the four between them are empty: 1 set in 4,096.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all ${OUTCOMES.toLocaleString('en-US')} equally likely column sets. A dry row (1 in 7 deals) pays nothing. Any single deal swings far from the average, and each set is drawn on its own.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `Six columns of 0 to 3 blocks. The rain fills every dip between taller columns, and the water pays: ${tables()[0] === 0 ? 'none pays nothing' : 'none pays ' + fmtX(tables()[0])}, 8 or more pays up to ${fmtX(tables()[8])}. ${risk === 'wild' ? 'Wild: the big rows pay more.' : 'Calm: pays are spread out.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game tidepools' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `Six columns of 0 to 3 blocks. The rain fills every dip between taller columns, and the water pays: none pays nothing, 1 unit pays ${fmtX(pays[1])}, 8 or more pays up to ${fmtX(pays[8])}. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };

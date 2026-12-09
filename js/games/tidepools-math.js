@@ -13,6 +13,10 @@ export const BAND_LABELS = ['0', '1', '2', '3', '4', '5', '6', '7', '8+'];
 export const PAYS = [0, 0.2, 0.4, 0.7, 1, 1.6, 2.4, 4.12, 11.84];
 /** The Boost: 7 units pay 5.29x and 8 or more pay 13.22x, for a 102% return. */
 export const BOOST_PAYS = [0, 0.2, 0.4, 0.7, 1, 1.6, 2.4, 5.29, 13.22];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the big rows. 0, 1 and 2 units pay nothing; 3 units pay 0.3x up to 15x for 8 or more. */
+export const WILD_PAYS = [0, 0, 0, 0.3, 0.8, 1.6, 4, 6.72, 15];
+/** The Boost's Wild table: the same 102.0000% return, 7 units 6.94x and 8 or more 17.36x. */
+export const BOOST_WILD_PAYS = [0, 0, 0, 0.3, 0.8, 1.6, 4, 6.94, 17.36];
 
 /** Units of water above each column: min(tallest on the left, tallest on the right) minus its own height, both sides counting the column itself. */
 export function waterPerColumn(heights) {

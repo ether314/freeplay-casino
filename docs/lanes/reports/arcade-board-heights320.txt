@@ -1,0 +1,47 @@
+route	board_h	kids	kid_max_h	overflow
+catch	412	1	380	hidden
+colorrunsboost	no-board
+strike	400	2	300	hidden
+whack	392	1	360	hidden
+doubleheads	no-board
+mixedcoins	no-board
+quadheads	no-board
+gapfill	no-board
+longestrun	no-board
+doubleheadsboost	no-board
+mixedcoinsboost	no-board
+quadheadsboost	no-board
+longestrunboost	no-board
+gapfillboost	no-board
+bigdie	no-board
+bigdieboost	no-board
+doubles	no-board
+lowthree	no-board
+lowthreeboost	no-board
+nosix	no-board
+nosixboost	no-board
+odddie	no-board
+odddieboost	no-board
+oddtotal	no-board
+oddtotalboost	no-board
+exactlytwo	no-board
+majoritycoins	no-board
+tripleheads	no-board
+lucky5	no-board
+lucky5boost	no-board
+doublesboost	no-board
+coinmatch3	no-board
+coinmatch3boost	no-board
+exactlytwoboost	no-board
+majoritycoinsboost	no-board
+tripleheadsboost	no-board
+oddthree	no-board
+oddthreeboost	no-board
+threecolor	no-board
+threecolorboost	no-board
+tangle	no-board
+redfive	no-board
+redfiveboost	no-board
+pickcoin	no-board
+tangleboost	no-board
+pickcoinboost	no-board

@@ -299,7 +299,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(/^×2 owned$/.test(await rp.locator('.pr-card .pr-dupe').innerText()) && await rp.locator('.pr-card .pr-new:not(.pr-dupe)').count() === 0, 'a repeat card shows "×2 owned" and no NEW tag');
     await rc.close();
 
-    // ---- 6. the second set: Starfall (54 cards, STF-001 to STF-054), its own Binder, the same 102% math ----
+    // ---- 6. the other sets: Starfall (54 cards, STF) and Frostveil (45 cards, FRV), each with its own Binder and the same 102% math ----
+    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }];
     const sc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const sp = await sc.newPage();
     const serrors = [];
@@ -308,45 +309,52 @@ server.listen(0, '127.0.0.1', async () => {
     await sp.goto(base + '#/packrip', { waitUntil: 'load' });
     await sp.waitForSelector('.pr-pack');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && /Glowfen set/.test(await sp.locator('.game-head .muted').innerText()), 'the first visit starts on the Glowfen set');
-    await sp.locator('.pr-setbtn.next').click();
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'starfall' && /Starfall set/.test(await sp.locator('.game-head .muted').innerText()), 'the set arrow switches to Starfall and the header names it');
-    await sp.waitForTimeout(500);
-    await sp.screenshot({ path: path.join(outDir, 'packrip-starfall-sealed-390.png') });
-    for (const t of ['sprout', 'ember', 'prism']) {
-      await sp.locator(`.pr-tier[data-tier="${t}"]`).click();
-      const img = await sp.$eval('.pr-pack', (el) => getComputedStyle(el).getPropertyValue('--pimg'));
-      check(img.includes(`starfall/pack-${t}.webp`), `the Starfall ${t} pack wears its own foil art`);
+    for (const S of OTHER) {
+      await sp.locator('.pr-setbtn.next').click();
+      check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id && new RegExp(S.name + ' set').test(await sp.locator('.game-head .muted').innerText()), `the set arrow switches to ${S.name} and the header names it`);
+      await sp.waitForTimeout(500);
+      await sp.screenshot({ path: path.join(outDir, `packrip-${S.id}-sealed-390.png`) });
+      for (const t of ['sprout', 'ember', 'prism']) {
+        await sp.locator(`.pr-tier[data-tier="${t}"]`).click();
+        const img = await sp.$eval('.pr-pack', (el) => getComputedStyle(el).getPropertyValue('--pimg'));
+        check(img.includes(`${S.id}/pack-${t}.webp`), `the ${S.name} ${t} pack wears its own foil art`);
+      }
+      await sp.locator('.pr-tier[data-tier="sprout"]').click();
+      const sb = await balance(sp);
+      await sp.locator('.pr-pack').click();
+      await sp.waitForSelector('.pr-card', { timeout: 5000 });
+      check((await sp.$eval('.pr-card', (el) => getComputedStyle(el).getPropertyValue('--bimg'))).includes(`${S.id}/back-sprout.webp`), `a ${S.name} card is dealt face down on its own back`);
+      await sp.getByRole('button', { name: 'Reveal all' }).click();
+      await sp.waitForFunction(() => /Rip another/.test(document.querySelector('.pr-actions .btn-primary').textContent), null, { timeout: 8000 });
+      const sCards = await revealed(sp);
+      const sExp = Math.round((100 * sCards.reduce((s, c) => s + X[c.rarity[0].toUpperCase() + c.rarity.slice(1)], 0)) / 100);
+      check((await balance(sp)) === sb - 100 + sExp, `a ${S.name} pack pays by the same table (${sExp}): the wallet is exact`);
+      await sp.locator('.pr-pip.on').last().click();
+      await sp.waitForSelector('[role="dialog"] .pr-face.big');
+      await sp.waitForTimeout(400);
+      const sface = await sp.evaluate(() => { const f = document.querySelector('[role="dialog"] .pr-face.big'); const ok = (i) => !!i && i.complete && i.naturalWidth > 0; return { code: f.querySelector('.pr-code').textContent, set: f.dataset.set, art: ok(f.querySelector('.pr-art img')), frame: ok(f.querySelector('.pr-frame')) }; });
+      check(new RegExp(`^${S.code}-\\d{3}$`).test(sface.code) && sface.set === S.id && sface.art && sface.frame, `a ${S.name} card carries its own code (${sface.code}) and its art and frame load`);
+      await sp.screenshot({ path: path.join(outDir, `packrip-${S.id}-view-390.png`) });
+      await sp.keyboard.press('Escape');
+      await sp.getByRole('button', { name: 'Binder' }).click();
+      await sp.waitForSelector('[role="dialog"]');
+      check(new RegExp(`Binder: \\d+ of ${S.n} found`).test(await sp.locator('[role="dialog"]').getAttribute('aria-label')) && await sp.locator('.pr-bind').count() === S.n && new RegExp(`Common \\d+/${S.c} · Uncommon \\d+/${S.u}`).test(await sp.locator('.pr-progress').innerText()), `the ${S.name} Binder has ${S.n} slots and counts its own progress`);
+      const stored = await sp.evaluate((id) => ({ glowfen: localStorage.getItem('freeplay.packrip.binder.v1'), own: localStorage.getItem(`freeplay.packrip.binder.${id}.v1`) }), S.id);
+      check(!stored.glowfen && !!stored.own && Object.keys(JSON.parse(stored.own)).length >= 1, `the ${S.name} cards are kept apart from the Glowfen Binder`);
+      await sp.keyboard.press('Escape');
+      await sp.reload({ waitUntil: 'load' });
+      await sp.waitForSelector('.pr-pack');
+      check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id, `${S.name} is remembered on the next visit`);
     }
-    await sp.locator('.pr-tier[data-tier="sprout"]').click();
-    const sb = await balance(sp);
-    await sp.locator('.pr-pack').click();
-    await sp.waitForSelector('.pr-card', { timeout: 5000 });
-    await sp.getByRole('button', { name: 'Reveal all' }).click();
-    await sp.waitForFunction(() => /Rip another/.test(document.querySelector('.pr-actions .btn-primary').textContent), null, { timeout: 8000 });
-    const sCards = await revealed(sp);
-    const sExp = Math.round((100 * sCards.reduce((s, c) => s + X[c.rarity[0].toUpperCase() + c.rarity.slice(1)], 0)) / 100);
-    check((await balance(sp)) === sb - 100 + sExp, `a Starfall pack pays by the same table (${sExp}): the wallet is exact`);
-    await sp.locator('.pr-pip.on').last().click();
-    await sp.waitForSelector('[role="dialog"] .pr-face.big');
-    await sp.waitForTimeout(400);
-    const sface = await sp.evaluate(() => { const f = document.querySelector('[role="dialog"] .pr-face.big'); const ok = (i) => !!i && i.complete && i.naturalWidth > 0; return { code: f.querySelector('.pr-code').textContent, set: f.dataset.set, art: ok(f.querySelector('.pr-art img')), frame: ok(f.querySelector('.pr-frame')) }; });
-    check(/^STF-\d{3}$/.test(sface.code) && sface.set === 'starfall' && sface.art && sface.frame, `a Starfall card carries its own code (${sface.code}) and its art and frame load`);
-    await sp.screenshot({ path: path.join(outDir, 'packrip-starfall-view-390.png') });
-    await sp.keyboard.press('Escape');
-    await sp.getByRole('button', { name: 'Binder' }).click();
-    await sp.waitForSelector('[role="dialog"]');
-    check(/Binder: \d+ of 54 found/.test(await sp.locator('[role="dialog"]').getAttribute('aria-label')) && await sp.locator('.pr-bind').count() === 54 && /Common \d+\/18 · Uncommon \d+\/14/.test(await sp.locator('.pr-progress').innerText()), 'the Starfall Binder has 54 slots and counts its own progress');
-    const stored = await sp.evaluate(() => ({ glowfen: localStorage.getItem('freeplay.packrip.binder.v1'), starfall: localStorage.getItem('freeplay.packrip.binder.starfall.v1') }));
-    check(!stored.glowfen && !!stored.starfall && Object.keys(JSON.parse(stored.starfall)).length >= 1, 'the Starfall cards are kept apart from the Glowfen Binder');
-    await sp.keyboard.press('Escape');
-    await sp.reload({ waitUntil: 'load' });
-    await sp.waitForSelector('.pr-pack');
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'starfall', 'the chosen set is remembered on the next visit');
+    await sp.locator('.pr-setbtn.next').click();
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen', 'the next arrow wraps from the last set back to Glowfen');
     await sp.locator('.pr-setbtn.prev').click();
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && /Glowfen set/.test(await sp.locator('.game-head .muted').innerText()), 'the other arrow goes back to Glowfen');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'frostveil', 'the previous arrow wraps back to the last set');
+    const arrowNames = await sp.$$eval('.pr-setbtn', (els) => els.map((e) => e.getAttribute('aria-label')));
+    check(arrowNames.length === 2 && arrowNames[0] !== arrowNames[1] && /Switch set to Starfall/.test(arrowNames[0]) && /Switch set to Glowfen/.test(arrowNames[1]), 'each set arrow names the set it goes to: ' + arrowNames.join(' | '));
     const sSmall = await sp.$$eval('.pr-setbtn', (els) => els.filter((e) => e.offsetParent !== null).map((e) => Math.round(Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height))).filter((n) => n < 44));
     check(sSmall.length === 0, 'the set arrows are at least 44 px');
-    check(serrors.length === 0, 'the Starfall set loads with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
+    check(serrors.length === 0, 'the extra sets load with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
     await sc.close();
 
     // ---- 7. glitter: epic and legend pictures get the speck texture, common and mythic do not ----
