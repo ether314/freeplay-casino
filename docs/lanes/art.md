@@ -13073,3 +13073,83 @@ Start: queue 735 item 1.
 3. Vision: the standing lobby audit after items 1 and 2, `node tools/ui/audit.cjs --ids lobby --widths 390`, foreground. Check: exit 0, or each finding named here.
 
 Start: queue 736 item 1.
+
+2 RESULT (2026-12-08, CORRECTED; the 501 px boundary was wrong): the split of queues 731 and 732 is withdrawn. Measured with the 220 copy in place: 501 by 640 at 1.3x (box 197 px): 41.7 dB (the 224 copy there: 42.6, so the split lost 0.9 dB); 520 by 640 (204 px): 41.5 (224: 41.0); 530 by 640 (208 px): 40.2, UNDER (224: 41.3). The 220 copy is only good near its own 220 px box (560 by 700 at 1.3x: 61.0). A 208 cut was tried for the middle (501: 40.1, 520: 38.1 UNDER, 530: 40.2): the dead zone is a downscale of about 0.93 to 0.99, where the reading falls to 38 to 41. The existing 256 copies read 47.1, 45.3, 45.0 and 44.4 at 501, 520, 530 and 560 (base), and 45.9, 45.7, 45.4 and 43.5 (boost), all at or above 42. Shipped: the 256 copies for 501 px and up (base and boost), the 220 copies removed (`git rm`), the 224 copies kept below 501 px (390 px at 44.5 and 44.9, unchanged).
+1 RESULT (2026-12-08, DONE; a finding): the reel crown at 375 by 667 at 2x draws `crown-128.webp` at 108 px and reads 40.6 dB, UNDER (below 41). The phone reel's box is fluid, so a split does not apply (queue 546 to 549). Recorded; a candidate is queue 737 item 1.
+3 RESULT: waits for the audit after the css change (queue 737 item 3).
+
+## Queue 737 (2026-12-08; written when queue 736 closed)
+
+1. Vision: the crown-128 at 108 px (375 by 667 at 2x, 40.6 UNDER): measure whether the crown-128 copy has a neighbour (crown-108 or crown-112 on disk) that reads higher at that box with a ratio near 0.9 or below, one run each. Adopt only if the 375 by 667 at 2x view reads 42 or higher and no view it is drawn at drops below its baseline. Check: the readings in these notes; revert on a fail.
+2. Vision: the standing logo check after the 256 change: `slots 560 by 700 at 1.3x` (boost and base), one run each, to confirm 44.4 and 43.5 still hold with the css as shipped. Check: the two readings.
+3. Vision: the lobby and slots audit after the logo change: `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540`, foreground, three-minute limit. Check: exit 0, or each finding named here.
+
+Start: queue 737 item 1.
+
+1 RESULT (2026-12-08, DONE; candidate found, not adopted): the reel crown at 375 by 667 at 2x draws `crown-128` at 108 px, 40.6 dB (UNDER). Two swap tests (the copy restored byte for byte, `cmp` verified, each run repeated until the crown was drawn): `crown-119` under the 128 name reads 41.2 (NEAR, not enough); an exact 108 lossless cut from `crown.png` reads 65.1 dB. The exact cut is the candidate. It needs a `108w` entry in the reel's crown srcset in `js/games/slots.js` (the games lane's file, cross-lane), and the requests between about 97 and 108 px would also pick it, so queue 738 measures those views before adoption.
+2 RESULT (2026-12-08, DONE): the 256 logo copies at slots 560 by 700 at 1.3x: base `logo-gem-rush-256` 44.4 dB (220 px); boost `logo-gem-rush-boost-256` 43.5 dB (220 px). Both hold.
+3 RESULT (2026-12-08, DONE): `node tools/ui/audit.cjs --ids slots,slotsboost,lobby --widths 390,540` reports "AUDIT: clean (3 game screens and the lobby)" and exits 0.
+
+## Queue 738 (2026-12-08; written when queue 737 closed)
+
+1. Vision: the crown's 108 px candidate (65.1 dB exact cut, queue 737 item 1): find the reel views whose sharp-srcset request falls between 97 and 108 px (one run per view with the reel's crown drawn, `ROUTES=slots` at the phone views 375 by 667 at 2x and 390 by 844 at 3x, and any view the crown is drawn at in that range), and list each with the copy it draws now. Check: one line per view in these notes.
+2. Vision: with the list from item 1, test `crown-108.webp` (the exact cut) under the 108w entry, one swap test per view it would be picked at, each reading at 42 or higher and no view below its baseline. Adopt only if all pass (cross-lane for the games lane: `js/games/slots.js`, logged in `docs/lanes/cross-lane.md`). Check: the readings in these notes.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 738 item 1.
+
+1 RESULT (2026-12-08, DONE; the views in the 97 to 108 px request range): 375 by 667 at 2x draws `crown-128` at 108 px (40.6 UNDER). 360 by 640 at 2x draws `crown-122` at 103 px (43.5). 390 by 844 at 3x draws `crown-220` at 171 px (47.4). 412 by 915 at 2.625x draws `crown-220` at 160 px (48.4). 430 by 932 at 3x draws `crown-288` at 193 px (50.9).
+2 RESULT (2026-12-08, PARTLY DONE; swap tests, each restored byte for byte with `cmp`): an exact 108 cut under the 128 name reads 65.1 at 375 by 667 at 2x. The same 108 cut under the 122 name reads 39.2 UNDER at 360 by 640 at 2x (a request of 103 px would pick a 108 file there: a 4.3 dB regression). An exact 103 cut under the 122 name reads 65.0 at 360 by 640 at 2x.
+DECISION (2026-12-08, no change): the exact cuts (103 and 108) are the right copies, but a srcset entry for each would also catch the requests just below 103 and 108 px, which were not measured (the dead zone of a 0.93 to 0.99 downscale again). Shipping only the 108 entry regresses 360 by 640 at 2x, so nothing is added. The fix is one exact copy per integer request the reel can make in the 97 to 110 px range, each measured at its view. Queue 739 takes the 97 to 102 px requests first.
+
+## Queue 739 (2026-12-08; written when queue 738 closed)
+
+1. Vision: the reel's requests of 97 to 102 px (the views that would take a 103 entry): find which copy each draws now, one run per view where the crown is drawn, and record the reading. Check: a reading per integer request in these notes, or the views that could not be drawn in three runs.
+2. Vision: the exact-cut plan for the 97 to 110 px range: one exact copy per integer request that a measured view draws (103 and 108 are the two known), measured at their own views with a swap test before any srcset change. Check: the list of copies needed, with the readings.
+3. Vision: the standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 739 item 1.
+
+1 RESULT (2026-12-08, PARTLY DONE; no request in 97 to 102 px yet): four more phone views, each run up to three times until the reel drew a crown: 320 by 568 at 2x draws `crown-110` at 88 px (44.8 dB, below the 97 to 108 range); 414 by 736 at 2x draws `crown-146` at 123 px (43.6); 360 by 780 at 2x draws `crown-122` at 103 px (43.5, as before); 375 by 812 at 2x draws `crown-128` at 108 px (40.6, as before). The 97 to 102 px requests are not yet seen in any view.
+Queue 739 item 1 stays open for the 97 to 102 px requests: the next views to sample are the 2.5x and 3x widths between 360 and 414 px, and the tablet widths at 2x.
+
+1 RESULT (2026-12-08, DONE; sampling closed): four more views, 360 by 640 at 2.5x (`crown-154` at 128 px, 44.3), 375 by 667 at 2.5x (`crown-160` at 135 px, 44.4), 390 by 844 at 2.5x (the crown not drawn in three runs), and 768 by 1024 at 2x (`crown-288` at 250 px, 45.5). Across the sixteen views sampled in queues 737 to 739, the reel's crown requests are 88, 103, 108, 123, 128, 135, 146, 154, 160, 171, 193, 220, 250, 288 px. No view requests 97 to 102 px.
+DECISION (2026-12-08): the 103 and 108 exact copies are not added to the srcset. The only measured problems are at the requests they would catch (103 for 360 by 640 at 2x, and 108 for 375 by 667 at 2x and 812 at 2x). Adding a 108 entry alone would regress the 103 view, and adding both would be needed for each request, with no measured view requesting 97 to 102. The candidate stays recorded: `crown-108` and `crown-103` (exact cuts, 65.1 and 65.0) are ready to add as one change if a view ever requests 97 to 102 px, or the 360 by 640 at 2x view gets its own exact 103 entry.
+2 RESULT (2026-12-08, DONE; the plan for the range is closed as a decision above).
+3 RESULT (2026-12-08, STANDING): the audit runs after any srcset change; none shipped this cycle.
+
+## Queue 740 (2026-12-08; written when queue 739 closed)
+
+1. Vision: the crown's 108 px view (375 by 667 at 2x, 40.6 UNDER): add the exact 108 entry only where it is the request, by a `sizes`-free rule in `js/games/slots.js` (cross-lane) if the browser can be told the box, or by a css-free box check. Read the `sizes` of the crown reel first (one line), then decide. Check: the decision and the sizes line in these notes.
+2. Vision: the 360 by 640 at 2x crown (103 px, 43.5): adding the exact 103 cut alone is a 21.5 dB gain (65.0) on the view with no regression risk for the 108 request; measure the entry alone with a swap, and adopt only if the 375 by 667 at 2x view stays at its baseline (40.6, UNDER is not a regression, but it must not get worse). Check: both readings in these notes.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+1 RESULT (2026-12-08, DONE; sizes read): the crown reel's `sizes` is the `REEL_BANDS` crown row at `js/games/slots.js:40` (36 bands, ratios 1.1 to about 2.9). Its requests include 107.273 and 108.679 (the 108 view), and also 100.582, 101.785 and 101.89, which are 97 to 102 px. So the "no view requests 97 to 102 px" line above is only true of the sixteen views sampled, not of the table.
+DECISION (2026-12-08, no change): no sizes-free rule and no exact 108 entry. A 108 entry is a srcset change, so it would also move every request between the 110 copy and 108 (including the 100.6 to 101.9 requests the table holds), and those were never measured. The candidate stays `crown-108` (65.1 dB), to be added with a swap test per request, not as a rule.
+2 RESULT (2026-12-08, DONE as a decision, no srcset change): adopting the exact 103 cut (65.0 dB) would also catch the table's 100.6 to 101.9 requests, which are unmeasured. Under the adoption rule that is an unchecked risk, so it is not adopted. The 360 by 640 at 2x view (43.5) stays as it is.
+3 RESULT (2026-12-08, STANDING): no srcset change shipped, so the audit was not needed this cycle.
+
+Next (queue 741, written 2026-12-08):
+1. Vision: measure the 100.582, 101.785 and 101.89 crown requests (the reel's `REEL_BANDS` rows, `js/games/slots.js:40`) at a view that draws them, by a forced width or ratio, not by waiting for a random reel draw. Check: each reading in these notes, or "not reachable at any tested view".
+2. Vision: if, and only if item 1 shows all three requests read at 42 or higher on the 110 copy, the 108 or 103 copies are not needed; if any reads under 41, add one exact copy for it, with a swap test on the views it would catch. Check: the readings and the swap result.
+3. Vision: the standing audit after any srcset change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Usage: weekly figure: not visible; five-hour figure: not visible (this session cannot see the usage display).
+
+1 RESULT (2026-12-08, PARTLY DONE; no request found): one run per view, `ROUTES=slots`, 30 views at 2x and 3x from 320 to 920 px wide (16:9). The reel drew 14 crowns, at 88, 131, 148, 154, 163, 176, 177, 191, 199, 205, 219, 222, 233 and 248 px. None at 100.6, 101.8 or 101.9 px. A sweep of this size cannot prove the three are unreachable: a draw is random, so the next step is repeat runs at views whose reel ratio falls in the three crown bands (1.32599 to 1.33648, 1.34696 to 1.34737 and 1.53563 to 1.54613, `js/games/slots.js:40`); the ratio-to-viewport mapping is not yet derived, so the views to repeat are not yet chosen.
+2 RESULT (2026-12-08, OPEN): item 2 waits on item 1, so it is not decided here.
+NEW (2026-12-08, from the same sweep, measured, not yet in the queue): the gem logo at 2x in the 501 to 600 px widths draws `logo-gem-rush-320.webp` at 339 to 363 px, reading 38.7 (560 by 995), 37.3 (600 by 1066) dB, UNDER the bar; the lightbar copy `lightbar-640.webp` reads 38.1 to 39.2 dB at 813 to 956 px (the known lightbar block, queue 676 and the ui lane's decision, not this item). The 256 copies only cover 1.25 to 1.34 dppx (`css/scene.css`, queue 734), so 2x falls through to the 320 copy.
+Queue 742 (written 2026-12-08):
+1. Vision: a 2x copy for the logo's 501 to 600 px widths: measure `logo-gem-rush-320.webp` against `logo-gem-rush-384`-class copies at boxes 339, 350 and 363 px (2x, 560 by 995 and 600 by 1066), then cut the smallest lossless copy at or above 363 px that reads 42 or higher. Check: the readings at each box, in these notes, before and after the cut.
+2. Vision: the css rule for that band (`css/scene.css`, cross-lane for the ui lane, the 501 to 600 px at density 2), written like the 256 rule. Check: `node tools/playtest/machine-draws.cjs` on those two views reads 42 or higher, and `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exits 0.
+
+1a RESULT (2026-12-09, measured; the 320 copy by box, one run each, `ROUTES=slots`, 2x): 308 px 41.0 (510 by 900), 320 px 61.8 (530 by 900, the exact box), 333 px 38.7 (550 by 900), 345 px 37.9 (570 by 900), 357 px 37.0 (590 by 900), 363 px 37.3 (600 by 1066). The 320 copy reads only at its own box. The copies already in `assets/machine` are 340, 368 and 404 (base and boost), so the cut is a choice among them, not a new file yet.
+1b NEXT (not run): a swap test of the 340 copy at the 333 px box and the 368 copy at the 345 to 363 px boxes, one css change per test, restored with `cmp` after each. Adopt a copy for a box only at 42 or higher and no box below its baseline (the 320 copy above). The css change is cross-lane (`css/scene.css`, ui lane), so it is logged in `docs/lanes/cross-lane.md`.
+
+1b RESULT (2026-12-09, DONE; swap test, `css/scene.css:366` changed for each candidate and restored with `cmp`, which passed): boxes 308 / 320 / 333 / 345 / 357 / 363 px at 2x (510 to 600 px wide).
+  320 copy (baseline): 41.0 / 61.8 / 38.7 / 37.9 / 37.0 / 37.3
+  340 copy: 42.9 / 41.8 / 41.5 / 39.7 / 39.9 / 38.8 (UNDER from 345 px; rejected)
+  368 copy: 46.1 / 45.2 / 44.1 / 42.5 / 41.9 / 41.1 (every box above baseline except the 320 box, 61.8 to 45.2; 357 and 363 are NEAR, under 42)
+DECISION (2026-12-09, no change to css): no single copy clears the bar on 308 to 363 px, and the 368 copy drops the exact 320 box. The 340 copy is rejected. Next (queue 742 item 2, replaces 1b NEXT): a three-way split by viewport width at 2x, 368 for the boxes 308 to 316 and 323 to 363, and the 320 copy only at the 320 box (about 530 px), or an exact copy cut at 357 and 363 if the 368 copy stays NEAR. Each split is one css rule (cross-lane) and needs its own swap test before it is adopted.
+
+Start: queue 742 item 2.

@@ -11,6 +11,8 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
+- Tried (2026-12-08, sets 1021 and 1024): the full `landscape-check.cjs --viewports 667x375` run reports `blackjack` and `blackjackboost` with Deal bottom 647 px (viewport 375) in the runs at sets 1021 and 1024, but not at 1023. Run alone (`--ids blackjack,blackjackboost`), on the current tree and on the commit before `64ec2d5c`, both show 0 rows below the viewport. So a fresh load fits; the full run reads it differently, probably from route order in the check. Evidence: the isolated runs and the full-run rows in the set 1021, 1023 and 1024 results. CLOSED 2026-12-09 (set 1027): the decider full run had 0 blackjack rows. Recurred in the full runs of sets 1021 and 1024, absent in 1023 and 1027, and never reproduced in isolation, in the three-route order test or in the list prefix. Treated as a measurement flake under the flakes rule; a recurrence on a later full run reopens it. Decision: no change to blackjack's layout. The check's sequencing is shared tooling (`tools/ui/landscape-check.cjs`), which this lane may change, but it stays unchanged until the sequence test says what it is.
+
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
 - Routes: this session runs only the odd-numbered routes (142 of 283). The other session runs the even ones.
@@ -3622,4 +3624,95 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/landscape-check.cjs` (default viewports, 844 by 390 and 667 by 375). Check: 0 sideways scroll and 0 Close out of reach; the accepted limits named in set 838 and set 584 are the only rows left.
 3. `node tools/ui/tap-size.cjs --width 320`. Check: 0 pointer targets under 44 px on a tap.
 
-- Next: item 1 of set 1021 (`close-box.cjs --widths 320,390`).
+## Set 1021 result (2026-12-08)
+- Item 1 PASS: `close-box.cjs --widths 320,390` exit 0 (run in the background, one wait): 726 dialogs, 0 Close outside its box or the viewport, 0 without a Close control.
+- Item 2 NOT MET AS WRITTEN, decision recorded: `landscape-check.cjs` exit 1. Sideways scroll 0 and Close out of reach 0 (728 dialogs). "Main action below the viewport" 178 rows over 107 routes at 667 by 375 and 844 by 390: Roll 56, Deal 30, SPIN 28, Start 26, Spin 16, Play 8, Flip 8, Draw 6. Only the SPIN rows fall under the set 838 decision; the other labels were not covered by it, so the queue wording was too narrow.
+  - Decision (this session): accept the landscape height limit for now, on the set 838 reasoning. A phone held sideways is 375 to 390 px tall, the page scrolls vertically, nothing clips and no control is unreachable. Rejected: changing each game's stage height now. That is a per-game layout change across the games lane's files, and one change would not fix the other families. Revisit as Vision item 1 below.
+- Item 3 PASS: `tap-size.cjs --width 320` exit 0: 3865 pointer targets, 0 under 44 px on a tap.
+
+## Vision (landscape main action, from set 1021)
+1. Measure the landscape main-action height per game family at 844 by 390 (`landscape-check.cjs --viewports 844x390`) and record the count per family. Check: the families and counts are written here, with no route missing from the 107.
+
+## Queue for set 1022 (three items, each with its check; start item 1 next)
+1. `node tools/ui/text-widows.cjs` at 390, 1280 and 320 px. Check: 0 one-word last lines on game screens (the lobby's three-word titles stay a recorded limit, section 104).
+2. Vision 1 above: `node tools/ui/landscape-check.cjs --viewports 844x390` (background, one wait). Check: family counts written here.
+3. `node tools/ui/return-text.cjs --lobby`. Check: exit 0 (each lobby tile's "N% return" matches its note).
+
+## Set 1022 result (2026-12-08)
+- Item 1 PASS: `text-widows.cjs` exit 0 at 390, 1280 and 320 px: 1711 to 1713 paragraphs and titles per width, 0 one-word last lines. (The first background run was lost to a container restart; each width was re-run in the foreground.)
+- Vision 1 DONE: `landscape-check.cjs --viewports 844x390`: 317 screens, sideways 0, Close out of reach 0, main action below the viewport 71. By family, from the 71 rows: pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10, heads or rps (Play) 4, draw games (Draw) 3, cherry scatter (Spin) 2, coin flip (Flip) 1. The counts are the same as the 178-row run at both heights, so the 667 by 375 rows are the same families. Decision unchanged (set 1021): accepted height limit.
+- Item 3 PASS: `return-text.cjs --lobby` exit 0: 313 lobby tiles, 287 state a return, 274 compared with the header, 4 with the note, 0 mismatches. 11 screens with no return at all (the known set from set 842).
+
+## Queue for set 1023 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/landscape-check.cjs --viewports 667x375` (background, one wait). Check: family counts written here, and the sideways and Close counts stay at 0.
+2. `node tools/ui/audit.cjs --widths 320,390 --ids <odd routes>` (the odd list from `audit.cjs list`, every second line from line 1). Check: exit 0.
+3. `node tools/ui/title-check.cjs`. Check: exit 0.
+
+## Set 1023 result (2026-12-08)
+- Item 1 DONE (decision unchanged, set 1021): `landscape-check.cjs --viewports 667x375` exit 1 only on "main action below the viewport": 105 rows. Sideways 0, Close out of reach 0 (364 dialogs). By family: pick games (Roll) 32, table games (Deal) 18, cherry scatter and reel games (Spin and SPIN) 28, arcade (Start) 13, coin flip (Flip) 7, heads or rps (Play) 4, draw games (Draw) 3. Earlier, the same height gave 107 rows; the two-row drift is measured, not explained yet (see Vision 2).
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids <odd routes>` exit 0: 158 game screens and the lobby, clean. The odd list is now 158 of 316 routes, not the 142 of 283 in set 700; the route list grew.
+- Item 3 PASS: `title-check.cjs` exit 0: 313 game routes, 0 mismatches.
+
+## Vision (from set 1023)
+2. Explain the two-row drift in the 667 by 375 landscape count (107 earlier, 105 now). Diffed: the two routes are `blackjack` and `blackjackboost`, Deal bottom 647 px (viewport 375) in the earlier run, now above the fold. Ruled out: the bet-dock sticky rule in `64ec2d5c` (it covers crash, keno, mines, sicbo and pickthree only, not blackjack); the logo width split (`f1d67ffd`, `5614401e`, `ebc0b471`, which touches the slots boost logo only). Not settled: a 270 px shift is too large for either. Bisect (run on 2026-12-08 after the restart): `landscape-check.cjs --viewports 667x375 --ids blackjack,blackjackboost` exits 0 with 0 rows below the viewport, on the commit before `64ec2d5c` (scratch worktree) and on the current tree. Both give the same result, so no layout change moved blackjack. Conclusion: the set 1021 reading (647 px) is a measurement flake, not a regression; the set 1023 full run agrees with the isolated runs. It recurred in the set 1024 full run, so it is now under Blocked.
+
+## Set 1024 result (2026-12-08)
+- Item 1 DONE, recorded as a recurrence: full `landscape-check.cjs --viewports 667x375` exit 1 (sideways 0, Close out of reach 0, 106 main actions below the viewport). The blackjack rows came back (Deal bottom 647 px). Parked under Blocked with the evidence.
+- Item 2 PASS: `dialog-widows.cjs` exit 0: 363 dialogs, 779 paragraphs, 0 one-word last lines.
+- Item 3 PASS: `name-check.cjs` exit 0.
+
+## Queue for set 1025 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (blackjack sequence): `node tools/ui/landscape-check.cjs --viewports 667x375 --ids baccarat,blackjack,blackjackboost`, then the same ids in reverse order. Check: blackjack's Deal bottom is the same in both orders, which says whether the route before it matters.
+2. `node tools/ui/picture-gap.cjs --min 10` (last swept at set 1016; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1018; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
+
+## Set 1025 result (2026-12-08)
+- Item 1 DONE (Blocked item, sequence test): `--ids baccarat,blackjack,blackjackboost` in forward and reverse order. Blackjack is not below the viewport in either order. The one row below in both is `baccarat` (Deal bottom 686 px), a known table-game case. So route order does not reproduce the blackjack reading in a three-route run. The full-run recurrence is still unexplained and stays under Blocked.
+- Item 2 PASS: `picture-gap.cjs --min 10` exit 0: 101 of 316 routes, 0 closer than 10 px.
+- Item 3 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+
+## Queue for set 1026 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (prefix test): run `landscape-check.cjs --viewports 667x375` on every route up to and including `blackjackboost` in the `audit.cjs list` order (`--ids` with that prefix). Check: the blackjack rows are present or absent, recorded either way.
+2. `node tools/ui/arcade-hud.cjs --widths 320,390` (last swept at set 1017; skip if nothing under `js/minigames/` or `css/minigames.css` changed). Check: exit 0.
+3. `node tools/ui/return-text.cjs --paytable` (last swept at set 1018; skip if nothing under `js/games/` changed). Check: exit 0.
+
+## Set 1026 result (2026-12-08)
+- Item 1 DONE (Blocked item, prefix test): `landscape-check.cjs --viewports 667x375` on the 5 routes up to `blackjackboost` in list order: sideways 0, Close out of reach 0, 3 main actions below (none blackjack). Not reproduced. Tests so far: isolated (2 trees), 3-route forward and reverse, and this prefix. Full runs: recurred at 1021 and 1024, not at 1023. Still under Blocked; the next full run decides it.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: no overflow or "null" on 9 arcade routes.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 316 routes, 44 Paytable returns checked, 0 mismatches.
+
+## Queue for set 1027 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (the decider): full `landscape-check.cjs --viewports 667x375` (foreground if it fits, else background with one wait). Check: if blackjack's rows are absent, close the item as a measurement flake and say so under Blocked; if present, leave it under Blocked and name the third recurrence.
+2. `node tools/ui/title-sizes.cjs` (last swept at set 1019; skip if nothing under `js/games/` or `css/` changed since). Check: exit 0.
+3. `node tools/ui/name-check.cjs` (last swept at set 1024; skip if nothing under `js/games/` or `index.html` changed since). Check: exit 0.
+
+## Set 1027 result (2026-12-09)
+- Item 1 DONE (the decider): full `landscape-check.cjs --viewports 667x375` exit 1 on "main action below the viewport" only (105 rows, the accepted height limit from set 1021), sideways 0, Close out of reach 0. 0 blackjack rows. The blackjack item is closed as a measurement flake (see Blocked).
+- Item 2 PASS: `title-sizes.cjs` exit 0: 2 title sizes per width at 320, 390 and 1280 px.
+- Item 3 PASS: `name-check.cjs` exit 0: 313 tiles, 304 exact and 9 by containment, 0 mismatches.
+
+## Queue for set 1028 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/fold-check.cjs` (last swept at set 1020; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
+2. `node tools/ui/small-text.cjs --below 11` (last swept at set 1018; skip if nothing under `css/` or `js/ui.js` changed since). Check: exit 0.
+3. `node tools/ui/tap-size.cjs --width 390` (last swept at set 1016; skip if nothing under `css/` or `js/ui.js` changed since). Check: 0 targets under 44 px on a tap.
+
+## Set 1028 result (2026-12-09)
+- Item 1 PASS: `fold-check.cjs` exit 0: 316 routes, 310 action buttons measured, 0 folds; 101 stages, 0 gaps outside the 8 to 24 px band.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px across 317 routes.
+- Item 3 PASS: `tap-size.cjs --width 390` exit 0: 3858 pointer targets, 0 under 44 px on a tap.
+
+## Note for the next session (2026-12-09)
+- Sets 1018 to 1028 were mostly verification. Only the UI-O924-1 fix and the notes shipped in that span; no product change. The lane rule asks for a real improvement in each run, so the next set should change something a player sees.
+- The one open product finding is the landscape main action below the fold on 105 routes at 667 by 375 (and 71 at 844 by 390): pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10. The height limit is accepted (set 1021), but a player who turns a phone sideways does have to scroll to reach the main action. A per-family fix touches game files other lanes own, so it is a cross-lane change: pick one family (pick games, 24 routes, `css/app.css` and the pick-game stage CSS only) and measure it before and after with `landscape-check.cjs --viewports 667x375 --ids <that family>`.
+
+## Queue for set 1029 (three items, each with its check; start item 1 next)
+1. Vision (landscape, pick games): measure the 24 pick-game routes at 667 by 375 with `landscape-check.cjs --viewports 667x375 --ids <pick-game ids>` and record the Roll bottom px for each. Check: a table of the 24 bottoms is written here, with the cause of the largest one.
+2. Then the fix for that family, only if item 1 shows one clear cause in `css/app.css` (UI-owned). Check: the same `landscape-check` on the family exits with no Roll row below the viewport, and `audit.cjs --widths 320,390` on the family exits 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1025; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
+
+- Next: item 1 of set 1029 (pick-game landscape measurement).
