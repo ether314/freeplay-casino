@@ -48187,3 +48187,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1555. Vision: the lobby's filter pills keep their text inside them at 768 × 1024. Check: every visible `.filter` at 768 × 1024 has `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth`.
   1556. Vision: the lobby's filter pills keep at least 44 px tall at 768 × 1024. Check: every visible `.filter` at 768 × 1024 measures at least 44 px tall.
 - Start: queue item 1554.
+
+## Set 1287 (1554, 1555 and 1556 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1554 (lobby filter text fits its pill at 390 × 844): all 5 pass. Passes.
+- Item 1555 (lobby filter text fits its pill at 768 × 1024): all 5 pass. Passes.
+- Item 1556 (lobby filters at least 44 px tall at 768 × 1024): 44 px each. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1557. Vision: the lobby's filter row fits without sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` ≤ 320 at 320 × 568 on the lobby.
+  1558. Vision: the lobby's filter row fits without sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` ≤ 390 at 390 × 844 on the lobby.
+  1559. Vision: the lobby's filter row fits without sideways scroll at 768 × 1024. Check: `document.documentElement.scrollWidth` ≤ 768 at 768 × 1024 on the lobby.
+- Start: queue item 1557.
