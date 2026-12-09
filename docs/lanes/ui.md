@@ -48913,3 +48913,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1697. Vision: mines' dock labels stay one line at 320 × 568. Check: every visible button in mines' dock counts one rendered text line at 320 × 568.
   1698. Vision: roulette's dock labels stay one line at 320 × 568 after a bet. Check: after a chip and a spot at 320 × 568, every visible button in roulette's `.bet-line` counts one rendered text line.
 - Start: queue item 1696.
+
+## Set 1338 (1696, 1697 and 1698 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1696 (crash's dock labels one line at 320 × 568): all 13 count one rendered line. Passes.
+- Item 1697 (mines' dock labels one line at 320 × 568): all 11 count one rendered line. Passes.
+- Item 1698 (roulette's bet-line labels one line at 320 × 568 after a bet): all 4 count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1699. Vision: the bet-line labels on each chip game stay one line at 360 × 640. Check: every visible button in keno's, pick three's and sicbo's dock counts one rendered text line at 360 × 640.
+  1700. Vision: the lobby's filters are reachable by scrolling at 360 × 640 (the filter row is on screen after a scroll). Check: after `window.scrollTo(0, 1e6)`, at least one visible `.filter` is inside 0 to 640 px.
+  1701. Vision: crash's Bet is on screen at scroll 0 at 360 × 640. Check: crash's exact "Bet" button bottom is at most 640 px at scroll 0 at 360 × 640 (record it either way).
+- Start: queue item 1699.
