@@ -47731,3 +47731,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1459. Vision: the result line's font weight is the same on keno, mines, sicbo and pickthree at 390 × 844. Check: computed `font-weight` of `.dice-message` is one value across them (to be measured).
 - Start: queue item 1457.
 
+## Set 1254 (1457 to 1459 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1457 (readout gradient the same on the six): one distinct `background-image` across six routes. Passes.
+- Item 1458 (100 chip gradient the same): one distinct `background-image` across six routes with a `.chip.c100` (keno's board carries the chip too). Passes.
+- Item 1459 (result-line weight the same): weight 800 on keno, mines, sicbo and pickthree. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1460. Vision: the chip games' readout gradient matches at 320 × 568 as well (the same single value at the smallest phone). Check: one distinct `.bet-amount` `background-image` across the six at 320 × 568 (to be measured).
+  1461. Vision: the 100 chip's gradient matches at 320 × 568 as well. Check: one distinct `.chip.c100` `background-image` across the six at 320 × 568 (to be measured).
+  1462. Vision: the result-line weight matches at 320 × 568 on keno, mines, sicbo and pickthree. Check: one distinct `.dice-message` `font-weight` at 320 × 568 (to be measured).
+- Start: queue item 1460.
+
