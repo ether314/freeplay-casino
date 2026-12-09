@@ -13315,7 +13315,13 @@ Queue 759 (2026-12-09):
 
 2 RESULT (DONE, one run): density 1 at 412 by 915 and 430 by 932 on `lobby,slots,slotsboost`: 54 pairs, every copy at or above 39 dB, none under 41.
 
-Start: queue 759 item 3.
+3 RESULT (2026-12-09, PARTLY DONE; scope gap): `ROUTES=lobby,slots,slotsboost` at 1280 by 800 at 2x and 390 by 844 at 2x: 59 machine-copy pairs, every copy at or above 39 dB, none under 41. But the paytable icons are not machine copies: `machine-draws.cjs` does not report them (no paytable line in its output), so this item did not measure them. Next: the paytable icons need their own reader (their PAYTABLE_BANDS copies in `js/games/slots.js`), recorded as queue 760 item 1.
+
+Queue 760 (2026-12-09):
+1. Vision: a reader for the paytable icons (the 48 CSS px icons: `PAYTABLE_BANDS` in `js/games/slots.js`, `paytable-*` files), read the drawn icon box and its copy at 1280 by 800 and 390 by 844 at 2x. Check: each icon's reading, or a recorded tool limit if no master exists.
+2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 760 item 1.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
