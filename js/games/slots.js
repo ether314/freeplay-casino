@@ -105,6 +105,8 @@ const WIN_BANDS = {
 };
 // art lane, queues 1022 and 1031 (cross-lane change for the games lane): the star burst on 801 to 900 by 1001 to 1200 at 2x draws 256 to 311 device px boxes; a 152 CSS px request (304 device px) takes the lossless 304 copy there.
 const WIN_STAR_TABLET_SIZES = '(min-width: 801px) and (max-width: 900px) and (min-height: 1001px) and (max-height: 1200px) and (min-resolution: 1.99dppx) and (max-resolution: 2.01dppx) 152px';
+// art lane, queue 1046 (cross-lane change for the games lane): the crown on the 2x phone and 428 windows (401 to 460 wide, 851 px high and up) draws 126 to 135 px boxes, and the 128 copy reads 37.8 to 41.7 dB there; a 136 device px request takes the 288 copy, a downscale that reads higher. It sits ahead of WIN_PHONE_SIZES, whose MID_2X clause asks 64 CSS px and would win first.
+const WIN_CROWN_PHONE_SIZES = '(min-width: 401px) and (max-width: 460px) and (min-height: 851px) and (min-resolution: 1.99dppx) and (max-resolution: 2.01dppx) 68px';
 const WIN_GROUP = { crown: 'crown', diamond: 'diamond', star: 'star', cherry: 'gems', lemon: 'gems', grape: 'gems', bell: 'gems', bar: 'bars', seven: 'seven' };
 const WIN_BAND_SIZES = Object.fromEntries(['crown', 'diamond', 'star', 'gems', 'bars', 'seven'].map((group) => [group, Object.entries(WIN_BANDS).flatMap(([cls, groups]) => (groups[group] || []).map(([lo, hi, px]) => `(min-resolution: ${lo}dppx) and (max-resolution: ${hi}dppx) and ${REEL_CLASSES[cls]} ${px}px`)).join(', ')]));
 // The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
@@ -468,7 +470,7 @@ export function mount(root, ctx) {
               // queue 573 item 64 (art lane): the win picture's own density bands (WIN_BANDS) come ahead of the reel symbol's `sizes`, kept in `data-reel-sizes` so a cell that
               // two wins pay through is not prefixed twice (the next spin builds new cells)
               // queue 573 item 83 (art lane): on a phone the win picture keeps the request the reel made before PHONE_BOX (WIN_PHONE_SIZES), ahead of the desktop bands and the reel's own `sizes`
-              const winBands = gemRush ? [WIN_PHONE_SIZES, cell.dataset.sym === 'star' ? WIN_STAR_TABLET_SIZES : '', WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
+              const winBands = gemRush ? [cell.dataset.sym === 'crown' ? WIN_CROWN_PHONE_SIZES : '', WIN_PHONE_SIZES, cell.dataset.sym === 'star' ? WIN_STAR_TABLET_SIZES : '', WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
               if (winBands) {
                 cell.dataset.reelSizes ??= cell.getAttribute('sizes') ?? '';
                 cell.setAttribute('sizes', cell.dataset.reelSizes ? `${winBands}, ${cell.dataset.reelSizes}` : winBands);

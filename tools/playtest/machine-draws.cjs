@@ -200,7 +200,9 @@ srv.listen(0, '127.0.0.1', async () => {
       // (lines 34 to 145, the reel and win tables), evaluated here, and passed to the page, so the harness's win request is the game's request.
       if (process.env.WIN === '1' && route) { const gameWin = (() => {
         const lines = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'js', 'games', 'slots.js'), 'utf8').split('\n');
-        return new Function(lines.slice(33, 145).join('\n').replace(/^export /gm, '') + '\nreturn { WIN_PHONE_SIZES, WIN_BAND_SIZES, WIN_GROUP, WIN_SIZES, WIN_STAR_TABLET_SIZES };')();
+        // the tables run from the first `const REEL_CLASSES` to the line before `const TOP_SYMBOLS` (queue 1046: a fixed line range drifted)
+        const from = lines.findIndex((l) => l.startsWith('const REEL_CLASSES')), to = lines.findIndex((l) => l.startsWith('const TOP_SYMBOLS'));
+        return new Function(lines.slice(from, to).join('\n').replace(/^export /gm, '') + '\nreturn { WIN_PHONE_SIZES, WIN_BAND_SIZES, WIN_GROUP, WIN_SIZES, WIN_STAR_TABLET_SIZES, WIN_CROWN_PHONE_SIZES };')();
       })(); await pg.evaluate((gw) => {
         const PICS = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' };
         const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
@@ -214,7 +216,7 @@ srv.listen(0, '127.0.0.1', async () => {
           const ladder = [name.endsWith('-halo') && !NO_64.has(name) ? `${base}-64.webp 64w` : null, WIN_128.has(name) ? `${base}-128.webp 128w` : null, name === 'star-burst' ? `${base}-304.webp 304w` : null, `${picture} 288w`, `${base}.webp 384w`].filter(Boolean).join(', ');
           el.removeAttribute('srcset'); el.src = picture; el.srcset = ladder; el.classList.add('win');
           // the game's win sizes: the phone and band requests ahead of the reel's own `sizes` (the reel's value is kept once, as the game does)
-          const winBands = [gw.WIN_PHONE_SIZES, el.dataset.sym === 'star' ? gw.WIN_STAR_TABLET_SIZES : '', gw.WIN_BAND_SIZES[gw.WIN_GROUP[el.dataset.sym]]].filter(Boolean).join(', ');
+          const winBands = [el.dataset.sym === 'crown' ? gw.WIN_CROWN_PHONE_SIZES : '', gw.WIN_PHONE_SIZES, el.dataset.sym === 'star' ? gw.WIN_STAR_TABLET_SIZES : '', gw.WIN_BAND_SIZES[gw.WIN_GROUP[el.dataset.sym]]].filter(Boolean).join(', ');
           el.dataset.reelSizes ??= el.getAttribute('sizes') ?? '';
           el.setAttribute('sizes', el.dataset.reelSizes ? `${winBands}, ${el.dataset.reelSizes}` : winBands);
         }
