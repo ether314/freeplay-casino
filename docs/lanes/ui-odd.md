@@ -3715,4 +3715,14 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. Then the fix for that family, only if item 1 shows one clear cause in `css/app.css` (UI-owned). Check: the same `landscape-check` on the family exits with no Roll row below the viewport, and `audit.cjs --widths 320,390` on the family exits 0.
 3. `node tools/ui/focus-return.cjs` (last swept at set 1025; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
 
-- Next: item 1 of set 1029 (pick-game landscape measurement).
+## Set 1029 result (2026-12-09)
+- Item 1 DONE: `landscape-check.cjs --viewports 667x375 --ids <24 pick-game routes>` exit 1 on "main action below the viewport" only: 24 of 24 Roll rows below (sideways 0, Close out of reach 0). Roll bottoms, largest first: sixsymbols and sixsymbolsboost 993 px; diceduel and diceduelboost 788; twodice and twodiceboost 681; chuckaluck and chuckaluckboost 622; overunder and overunderboost 543 to 560; triplepick, doublepick, the four faces games and facepick 555 to 559 (viewport 375 in every row).
+- Item 2 NOT RUN (decision): the fix waits on the cause of the largest one (Six Symbols, 993 px, 618 px below the viewport). Its screen is `js/games/symbols.js`, a games-lane file, and I have not yet traced which element sits above the Roll button. Not guessing a CSS change. Trace it first (Set 1030 item 1).
+- Item 3 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+
+## Queue for set 1030 (three items, each with its check; start item 1 next)
+1. Trace the Six Symbols landscape height: with Playwright (the pre-installed chromium at `/opt/pw-browsers/chromium`, `--no-sandbox`), load `#/sixsymbols` at 667 by 375, list the stage's children with their bottoms, and name the element above the Roll button that takes the height. Check: the element and its height are written here.
+2. If item 1 names one element in a file the UI lane owns (`css/app.css`, `css/play.css`), make the smallest change and measure it with the same `landscape-check` (`--ids sixsymbols,sixsymbolsboost`). Check: both rows drop from 993 px to at most 375 px, or the change is reverted and the result is written here. If the element is in `js/games/symbols.js`, write it under Blocked as a games-lane item and go to item 3.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` (the audit of the routes that item 2 could reach). Check: exit 0.
+
+- Next: item 1 of set 1030 (trace the Six Symbols stage).
