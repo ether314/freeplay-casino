@@ -3965,3 +3965,11 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: `audit.cjs --widths 320,390 --ids twodice,twodiceboost`: clean, exit 0.
 - Next, set 1055: Chuck-a-Luck (594 px). Its pick row is one row already; its pays line (67 px) and the Pick label are the next levers. Block dump and injected variants first, then the official check.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1055 result (2026-12-09): Chuck-a-Luck, partial
+- Item 1 DONE: first rule did nothing (Roll stayed at 594). Cause: the section class is `game chuck`, not `chuckaluck` (the set 1035 note had recorded this; I did not check it before writing the selectors). Corrected to `.game.chuck`.
+- Item 2 DONE: rule `UI-O1055-1`: side-by-side stake panel, dice 64 px, number squares 44 px tall. Official landscape check: Roll bottom 594 to 557 px at 667 by 375. Partial: 182 px still below the fold; the pays line (two rows) is the next lever, and it wrapped under the Dice Duel check in set 1051 too.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost`: clean, exit 0.
+- Lesson recorded: check the section class with a block dump before writing selectors (`blocks.cjs` prints the class).
+- Next, set 1056: Baccarat (602 px). The felt is 262 px and the cards are 162 px tall (UI-O1038 set the card to 84 px); the zone row is 74 px. Block dump first, then the zone row height is the candidate lever.
+- Usage figures: not visible (weekly and five-hour).
