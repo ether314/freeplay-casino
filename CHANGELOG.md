@@ -25,6 +25,8 @@ On a phone held sideways at 844 by 390 and similar heights, the header's Sound, 
 
 ## Games lane: Room Booking, a scheduling game (NEW)
 
+- Room Booking has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 3 rooms (about half of the deals) and moving that money to the rare rows: 1 room 119.21×, 5 rooms 9.96× (136.2× and 11.52× on the Boost). The Paytable shows both. The timetable is drawn a little smaller so Deal stays above the fold.
+
 - Five bookings land on an 8-hour day, each starting at hour 0 to 5 and lasting 1 to 3 hours. The booking desk then sorts them into rooms (two bookings share a room only if they do not overlap), each bar sliding to its room, and the busiest hours light up. The fewest rooms that will do pays: one room 46.84×, two 0.9×, three 0.5×, four 1.5×, five 5.46×. Return 96.0000%, exact over all 1,889,568 booking sets (`node tools/simulate-roombooking.mjs`, which also proves the desk's method uses exactly the busiest-hour number of rooms). **Room Booking Boost** (player-favored) pays 63.83× for one room and 7.02× for five and returns 102.0000%. With reduced motion the bars appear in their rooms at once.
 
 ## UI lane: the progress page's Open the chest button is on screen on a phone held upright
