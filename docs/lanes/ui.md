@@ -50477,3 +50477,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1659. Vision: `focus-return.cjs --width 533`. Check: exit 0 on every opener.
   1660. Vision: `landscape-check.cjs --viewports 568x320 --ids dice,keno,packrip`. Check: sideways 0; any below-viewport count recorded as a height limit.
 - Start: queue item 1658.
+
+## Set 1460 (items 1658 to 1660 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1658: `return-text.cjs --paytable`: 332 routes, 305 with a header return, 62 Paytables opened, 59 Paytable returns checked, 0 mismatches, 3 with no figure to compare, exit 0. 270 routes have no Paytable control (nothing checked there, a count).
+- Item 1659: `focus-return.cjs --width 533`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1660: `landscape-check.cjs --viewports 568x320 --ids dice,keno,packrip`: 3 screens, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1661. Vision: `return-text.cjs` (header returns, full run). Check: exit 0.
+  1662. Vision: `odds-split.cjs --paytable --widths 533`. Check: exit 0; any NO-ODDS count recorded.
+  1663. Vision: `arcade-hud.cjs --widths 533`. Check: exit 0, no overflow or null text.
+- Start: queue item 1661.
