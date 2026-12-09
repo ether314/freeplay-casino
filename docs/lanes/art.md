@@ -13673,7 +13673,8 @@ Queue 842 (2026-12-09), results at 1366x768@1.5, three runs: crown-154 at 154 px
 Queue 843 (2026-12-09), results at 1366x768@1.5 (paytable box 72 device px, drawn copy 96): lowest diamond-96 46.04 dB, crown-96 46.08 dB. All above 42.
 Queue 844 (2026-12-09), results at 1366x768@1.5: lobby dice lowest 42.76 dB, all six at or above 42.
 Queue 845 (2026-12-09), results at 1280x720 DS=1.5 and 1280x720@1.5: lobby symbols 9 pairs, lowest 44.84 dB; lobby dice lowest 42.76 dB. Both above 42.
-Queue 846 next: the lobby is read at every desktop density in the list above. Next, the reel at 1280 by 720 at 1.5x, three runs (read only). Same rule as before.
+Queue 846 (2026-12-09), results at 1280x720@1.5, three runs: stage cover at 1503 by 939 px 41.3 dB (NEAR, known family); spin-gem at 135 by 72 px 42.4 dB. Nothing under 41.
+Queue 847 next: the desktop 1.5x and 1.25x sweeps are read across 1280 by 720, 1366 by 768, 1600 by 900 and 1920 by 1080. The notes' Blocked families are unchanged. Next (read only): the reel at 800 by 600 at 1x, a small desktop window no queue has read, three runs. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
