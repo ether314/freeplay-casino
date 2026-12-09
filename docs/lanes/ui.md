@@ -50513,3 +50513,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1668. Vision: `fold-check.cjs --width 360 --height 740`. Check: counts recorded; any fold named with its height (the 360 by 740 folds were recorded in earlier sets).
   1669. Vision: `small-text.cjs --below 11 --widths 1280`, if the tool accepts it (otherwise its default width, recorded). Check: exit 0.
 - Start: queue item 1667.
+
+## Set 1463 (items 1667 to 1669 done; 1668 shows a count change to investigate)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1667: `audit.cjs --widths 1024` (full sweep): AUDIT clean (329 game screens and the lobby), exit 0, under ten minutes in the foreground.
+- Item 1668: `fold-check.cjs --width 360 --height 740`: 325 action buttons measured, 117 folds, exit 1. Set 1503 recorded 112 folds at the same width and height with the same 325 buttons. Five more folds on the same route set is a change to investigate, not a known figure. Not fixed in this set. Queued as item 1670 to find the five.
+- Item 1669: `small-text.cjs --below 11 --widths 1280`: the tool reports at 390 px (its width option is not read); 0 text elements under 11 px across 333 routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1670. Vision: find the five extra 360 by 740 folds. Method: a git worktree of the commit that recorded set 1503 under the scratchpad, `fold-check.cjs --width 360 --height 740` there, and a diff of the FOLD lines against the current run. Check: the list of routes that differ, and the commit range that changed them (`git log -- <files>`), written in the notes.
+  1671. Vision: make `small-text.cjs` honour `--widths`. Check: `--widths 1280` prints 1280 px in its summary line, exit 0.
+  1672. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1670.
