@@ -368,7 +368,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(serrors.length === 0, 'the extra sets load with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
     await sc.close();
 
-    // ---- 7. glitter: epic and legend pictures get the speck texture, common and mythic do not ----
+    // ---- 7. glitter: epic and legend pictures get the speck texture, common and mythic do not; the Mythic picture wears the holo seal and no other rarity does ----
     const gc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await gc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 81 }, (_, i) => [i, 1])))));
     const gp = await gc.newPage();
@@ -377,16 +377,31 @@ server.listen(0, '127.0.0.1', async () => {
     await gp.goto(base + '#/packrip', { waitUntil: 'load' });
     await gp.waitForSelector('.pr-pack');
     const glitter = {};
-    for (const rar of ['Common', 'Epic', 'Legend']) {
+    const seal = {};
+    for (const rar of ['Common', 'Epic', 'Legend', 'Mythic']) {
       if (!(await gp.locator('.pr-binder').count())) { await gp.getByRole('button', { name: 'Binder' }).click(); await gp.waitForSelector('.pr-binder'); }
       await gp.locator('.pr-filter', { hasText: rar }).first().click();
       await gp.locator('.pr-bind:not([hidden])').first().click();
       await gp.waitForSelector('[role="dialog"] .pr-face.big');
       glitter[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => getComputedStyle(el, '::after').backgroundImage);
+      seal[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); const box = el.getBoundingClientRect(); const w = parseFloat(a.width), h = parseFloat(a.height); return { img: a.backgroundImage, anim: a.animationName, w, h, ratio: w / box.width, left: parseFloat(a.left), bottom: parseFloat(a.bottom), box: [box.width, box.height] }; });
       await gp.keyboard.press('Escape');
     }
     check(/foil-glitter\.webp/.test(glitter.Epic) && /foil-glitter\.webp/.test(glitter.Legend) && !/foil-glitter/.test(glitter.Common), 'epic and legend pictures carry the glitter, a common one does not');
-    check(gerrors.length === 0, 'the glitter tile loads' + (gerrors.length ? ': ' + gerrors[0] : ''));
+    check(!/foil-glitter/.test(glitter.Mythic), 'the Mythic picture has no glitter (its foil is the crosshatch and the seal)');
+    check(/foil-stamp\.webp/.test(seal.Mythic.img) && !/foil-stamp/.test(seal.Common.img + seal.Epic.img + seal.Legend.img), 'the Mythic picture wears the holo seal and no other rarity does');
+    check(Math.abs(seal.Mythic.w - seal.Mythic.h) < 1 && seal.Mythic.ratio > 0.12 && seal.Mythic.ratio < 0.24 && seal.Mythic.left >= 0 && seal.Mythic.bottom >= 0 && seal.Mythic.w + seal.Mythic.left < seal.Mythic.box[0], `the seal is round, ${Math.round(seal.Mythic.ratio * 100)}% of the picture's width, and inside the picture`);
+    check(seal.Mythic.anim === 'pr-seal', 'the seal turns its colors (pr-seal)');
+    await gp.emulateMedia({ reducedMotion: 'reduce' });
+    await gp.getByRole('button', { name: 'Binder' }).click().catch(() => {});
+    if (!(await gp.locator('.pr-binder').count())) { await gp.getByRole('button', { name: 'Binder' }).click(); }
+    await gp.waitForSelector('.pr-binder');
+    await gp.locator('.pr-filter', { hasText: 'Mythic' }).first().click();
+    await gp.locator('.pr-bind:not([hidden])').first().click();
+    await gp.waitForSelector('[role="dialog"] .pr-face.big');
+    const still = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); return { anim: a.animationName, img: a.backgroundImage }; });
+    check(/foil-stamp/.test(still.img) && still.anim === 'none', 'with reduced motion the seal stays and stops turning');
+    check(gerrors.length === 0, 'the glitter tile and the seal load' + (gerrors.length ? ': ' + gerrors[0] : ''));
     await gc.close();
 
     // desktop width: a revealed pack keeps the page inside the window and the main button in view

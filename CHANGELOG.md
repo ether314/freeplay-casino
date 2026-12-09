@@ -65,6 +65,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A third set, **Frostveil**: 45 snow-and-aurora creatures on icy blue backdrops with drifting snow, snowflakes, aurora ribbons on the rarer cards and a snow drift underfoot, with its own Binder (FRV-001 to FRV-045), foil packs, snowflake card backs and gold last-card back. The set arrows now cycle through all three sets and each one names the set it goes to.
 - A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 - The set arrows are gone: a **set rack** of four mini packs now stands on each side of the pack (GLF, STF, FRV, TDP), the chosen set lifted and ringed in gold. Tap one to switch; the left and right keys walk the ring, Home and End jump to the ends, and the mini packs follow the tier you picked (Sprout, Ember or Prism). Each chip is 44 px or larger and names its set and card count.
+- Mythic cards wear a **holo seal**: a round foil stamp (a gold rim of beads around a rainbow sunburst with a white eight-point star) in the lower left corner of the picture, its colors slowly turning. It stays still, without the turning, when you ask for reduced motion.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 
