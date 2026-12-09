@@ -5445,3 +5445,22 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Next: set 1207 item 2 on catch, strike and whack only (one route-scoped rule each, re-run the landscape check). Then set 1208: measure the 43 non-arcade near routes' button and content heights, the same way.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1207 item 2 result (2026-12-09): rejected
+- Tried: `body .mg .mg-board { padding: 6px }` at (landscape, max-height 330px). The board dropped from 412 to 392 px, but Start stayed at bottom 578 (catch), 584 (strike) and 587 (whack). The button sits in the stage's overlay (`.mg-overlay`, centred and flex-start in landscape), not below the board, so board padding is not the lever. Reverted.
+- Next lever, if a later set wants it: the overlay's own stack (title, copy and Start) at 568 by 320. Not started; it is one item in set 1208 if the 43 non-arcade routes show the same overlay pattern.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## CORRECTION (2026-12-09): sets 1205 to 1207 measured portrait, not landscape
+- `landscape-check.cjs --viewports 320x568` takes WxH: width 320, height 568. That is a portrait phone (the checker's own comment says so). So the "landscape 320 by 568" results in sets 1205, 1206 and 1207 are portrait results. The 290 below-viewport routes and the 46 near ones are portrait screens: the main button sits below 568 px tall.
+- Why the landscape rules did nothing: they are `(orientation: landscape) and (max-height: 330px)`, which never matches a 320-wide, 568-tall screen. The header-spacing rule and the arcade-padding rule were therefore never tested. Their rejections stand, but the reason is the premise, not the rule.
+- The real landscape 320-tall phone (568 by 320) is probed separately: the 3 arcade boards at 568 by 320 (set 1207 item 1 table) were measured correctly, because that probe set width 568 and height 320 itself. The button-chain probe (docs/lanes/reports/...) also used 568 by 320: its button bottoms 347 to 420 px are below 320, so those are the landscape-320 numbers and need their own list.
+- Re-scoped queue (set 1208): (1) rerun landscape at 568 by 320 for all routes and save the list (the landscape-check default is 844x390 and 667x375; 568x320 is not in its defaults, so use the probe pattern, not the checker, or pass --viewports 568x320). (2) For the portrait 320 by 568 problem, record it as the portrait height limit already accepted in set 1200 (the portrait drawn sizes were the lane's check). No portrait rule is queued.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1208 item 1 result (2026-12-09): real landscape at 568 by 320
+- `landscape-check.cjs --viewports 568x320`: sideways 0; dialogs opened 396, Close out of reach 0; main action below the 320 px height on 295 routes. The list is in docs/lanes/reports/landscape568x320-main-bottom.txt (route and bottom edge, sorted). Counted from the file: 192 of the 295 end at or above 400 px (within 80 px of the viewport's bottom); the rest sit lower, up to the scroll boards.
+- Decision: this is the 320-tall height limit the checker records. A phone held sideways at 320 px tall cannot show the header, stage and main button together on most screens; no single rule can close it without clipping play areas. Recorded as an accepted height limit, like the portrait 320 by 568 case in set 1200. Not an owner item unless the owner wants scrolling screens at 320 px tall changed.
+- Set 1208 status: item 1 done (measured and recorded). Items 2 and 3 are retired with the premise correction above.
+- Next (set 1209, from the lane goal): the next clean measurement with a real effect is the 844 by 390 landscape button bottoms on the odd routes, to confirm the set-1100 results still hold after the other lanes' merges. Check: `landscape-check.cjs` (default viewports) exits 0 for folds and sideways scroll; record the count.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
