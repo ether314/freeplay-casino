@@ -1,3 +1,7 @@
+## UI lane: Aces Five and Red Five's Deal button is on screen on a phone held sideways at 568 by 320
+
+The message, paytable and bet panel sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 287 to 283.
+
 ## UI lane: New High and Two Bag's main buttons are on screen on a phone held sideways at 568 by 320
 
 The gaps above the pick row and the board are tighter in that size, as on Roll Flip. The routes below 320 px go from 291 to 287.
