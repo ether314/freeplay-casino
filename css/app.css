@@ -1719,3 +1719,5 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .coin-face { font-size: 40px; } }
 /* UI-O1155-1: Gem Echo on a phone held sideways. The four gems sit in one row (squares of about 70 px) instead of a 2 by 2 grid of 143 px squares, so the bottom row is on screen. The grid is one of the arcade's, and minigames.css loads later, so the rules carry a body prefix. Check: no gem bottom below 375 px at 667 by 375 (set 1179). */
 @media (orientation: landscape) and (max-height: 430px) { body .mg .ge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 360px); gap: 10px; } }
+/* UI-O1156-1: Reaction on a phone held sideways. The pad is a 130 px circle (from 300 px), so the pad ends on screen at 667 by 375 (it ended at 528 px). minigames.css loads later, so the rule carries a body prefix. Check: no button past 375 px at 667 by 375; the pad's bottom visible (set 1179). */
+@media (orientation: landscape) and (max-height: 430px) { body .mg .qd-pad { width: min(100%, 130px); } }
