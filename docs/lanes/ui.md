@@ -48955,3 +48955,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1706. Vision: sicbo's Roll keeps one line at 360 × 640. Check: sicbo's visible "Roll" or "Shake" button counts one rendered text line at 360 × 640.
   1707. Vision: baccarat's Deal keeps one line at 412 × 915. Check: baccarat's exact "Deal" button counts one rendered text line at 412 × 915.
 - Start: queue item 1705.
+
+## Set 1341 (1705, 1706 and 1707 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1705 (pick three's Draw one line at 412 × 915): one rendered line. Passes.
+- Item 1706 (sicbo's Roll one line at 360 × 640): one rendered line. Passes.
+- Item 1707 (baccarat's Deal one line at 412 × 915): one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1708. Vision: keno's Play keeps one line at 412 × 915. Check: keno's exact "Play" button counts one rendered text line at 412 × 915.
+  1709. Vision: blackjack's Stand keeps one line at 412 × 915 after a deal. Check: after a bet and Deal at 412 × 915, blackjack's Stand counts one rendered text line.
+  1710. Vision: dice's Roll keeps one line at 360 × 640. Check: dice's exact "Roll" button counts one rendered text line at 360 × 640.
+- Start: queue item 1708.
