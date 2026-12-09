@@ -13287,7 +13287,15 @@ Queue 756 (2026-12-09):
 
 1 RESULT (2026-12-09, PARTLY DONE, one run): 1600 by 900 at 1x draws the stage at 1105 by 691 px, 42.0 dB (and 1102 by 689, 42.0). At 1440 by 900 at 1x the run printed no stage line (not measured; the stage picture may not be drawn at that size). So the 1920 by 1080 reading (41.3) is the lowest measured 1x stage so far; 1600 by 900 is 42.0.
 
-Start: queue 756 item 2 (standing audit; run after the next srcset or css change).
+Queue 756 item 1, completed (2026-12-09): 1440 by 900 at 1x draws the stage at 1105 by 691 px, 42.0 dB (the same cover box as 1600 by 900, since the height sets it). The earlier empty result was one run that drew no stage, not a gap. So the 1x stage reads 41.3 (1920 by 1080) to 42.0 (1440 and 1600 by 900).
+Note: the same run reports `bulb-ring-wide.svg` as NOT MEASURED (an SVG, which the harness does not measure); a known limit, not a finding.
+
+Queue 757 (2026-12-09):
+1. Vision: the 1x stage at 1366 by 768 and 1280 by 720 (the cover boxes), one run each, to close the desktop stage survey. Check: the readings in these notes.
+2. Vision: the bulb ring (`bulb-ring-wide.svg`) at 1440 by 900: the harness cannot measure SVG; check its drawn size and that it is not clipped at 1x. Check: the size in these notes.
+3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 757 item 1.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
