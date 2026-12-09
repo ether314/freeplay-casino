@@ -4951,4 +4951,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
 
 ## Set 1178 item 1 (2026-12-09): Gem Echo's gems in one row (UI-O1155-1)
 - Measured: the 2 by 2 grid of 143 px squares ended at 405 px at 667 by 375. Rule: four gems in one row (about 70 px squares), landscape only; the bottom is now above the bottom edge (probe: no button past 375), the main action on screen, sideways 0, a 2x look after Start shows four whole gems. Portrait audit clean.
+## Set 1178 item 2 (2026-12-09): Quick Draw's pad (UI-O1156-1)
+- Measured: the 300 px circle ended at 528 px at 667 by 375. Rule: a 130 px circle, landscape only. No button past 375 px (probe, both sizes); the pad is whole and legible at 2x after Start (its label wraps to three lines). Sideways 0, portrait audit clean. Passed.
+
+## Set 1178 items 3 and 4 (2026-12-09): decision, Dig and Whack are scroll screens in landscape
+- Dig: five rows of cells, the grid starts near 270 px, so five rows need about 270 px at tap-sized cells (44 px); the screen has about 100 px for them. Whack: three rows of holes, the same problem. Decision: scroll screens in landscape (like the Lottery board, set 1162), not shrunk below the 44 px tap height. Written to REVIEW.md as a Person-only line (set 1179), so the owner can overrule it.
+- Strike (item 5): the gauge is a vertical 96 by 300 px pill (bottom at 579 px). To fit at 375 px it would need to be under 90 px, too short for its sweet spot, or the gauge would have to turn horizontal (a change to the game's logic, not CSS). Decision: a scroll screen in landscape, covered by the same REVIEW.md line as Dig and Whack.
+- Set 1178 queue is done (items 1 to 5). Next: set 1179 (write it before the next run).
 

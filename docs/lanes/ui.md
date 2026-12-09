@@ -49128,3 +49128,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1739. Vision: sicbo's "Roll" one line at 390 × 844. Check: "Roll" counts one rendered text line at 390 × 844 and its bottom is measured.
   1740. Vision: blackjack's "Hit" one line at 390 × 844 after a deal. Check: "Hit" counts one rendered text line at 390 × 844 after a deal.
 - Start: queue item 1738.
+
+## Set 1353 (1738, 1739 and 1740 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1738 (keno's "Play" one line at 390 × 844): one rendered line, bottom at 832 px. Passes.
+- Item 1739 (sicbo's "Roll" one line at 390 × 844): one rendered line, bottom at 780 px. Passes.
+- Item 1740 (blackjack's "Hit" one line at 390 × 844 after a deal): one rendered line, bottom at 599 px. Passes.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1741. Vision: keno's "Play" one line at 320 × 568. Check: "Play" counts one rendered text line at 320 × 568; its position is recorded.
+  1742. Vision: sicbo's "Roll" one line at 320 × 568. Check: "Roll" counts one rendered text line at 320 × 568; its position is recorded.
+- Start: queue item 1735.
