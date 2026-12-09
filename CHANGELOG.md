@@ -1,3 +1,7 @@
+## UI lane: Spin on Lucky Five and Lucky Five Boost is on screen on a phone held sideways at 568 by 320
+
+The number grid has less space above and below it and its cells are drawn a little smaller in that size, and the bet controls sit closer together, so Spin ends on the screen. The routes below 320 px go from 131 to 129.
+
 ## UI lane: Deal, Spin, Roll and Play on 14 more games are on screen on a phone held sideways at 568 by 320
 
 The reels, coins, cards and dice are drawn a little smaller and their rows sit closer to the paytable in that size, so the main button ends on the screen for Bell Bonus, Five Card, Longest Run, Repeat Roll, Stardouble, Triple Seven, Wild Triple and their boosts. The routes below 320 px go from 145 to 131.

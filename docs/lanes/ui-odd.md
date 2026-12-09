@@ -5753,3 +5753,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Blocked (kind 1: waits on a game file another lane owns): the risk row needs to sit inside the bet panel, or the Calm or Wild control needs a shorter layout, at 568 by 320. Written to docs/lanes/cross-lane.md for the games lane. Not changed here: it is their feature and their file.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 372 px dice family (arcade screens stack, catch, dig, lockpick, strike and whack are measured by their own rules; stack is structural, see set 1247).
+
+## Set 1249 (2026-12-09): the 373 to 420 px band at 568 by 320 (Lucky Five, 2 routes)
+- Generic trial first: paytable row gap 0, message margin 4 px and bet button padding 10 px on all 44 routes in the band. It cleared nothing, and it pushed fourdice, justonebig and samehalf back down by 4 px (the 4 px message margin overrode their tuned values). Reverted; the band is boards and mixed layouts, so it needs per-family rules.
+- Rule UI-O1249-2 (Lucky Five and boost): number grid margin 4 px (was 18), cells at 85%, bet button padding 10 px, bet line row gap 2 px. Spin was at 374 px; now clear (about 319 px).
+- Count 131 to 129. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot of Lucky Five at 568 by 320 checked (Spin on the edge).
+- Measured, not changed (each needs its own rule): Nudge and boost (391 px: reels with 18 px margins and an 88 px bet line; the reel trim alone is about 42 px of 71); Zigzag and boost (392 px: the risk row (`.zz-risk`, a games-lane addition like Switch Grid) sits below the board; structural); Pick Box and boost (383 px: a 100 px grid, a 60 px wrapped bet line).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Nudge and Pick Box families (their bet lines wrap like Switch Grid; measure the panel width first), then the 420 to 460 px band.
