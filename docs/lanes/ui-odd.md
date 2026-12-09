@@ -4895,3 +4895,18 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Ladder rung labels at 568 by 320 (2x): legibility of the 13 px rung text on the short screen. Check: screenshot reviewed; labels whole.
 - Started: item 1 (the REVIEW.md copy line).
 - Set 1175 item 1 done: the Coin Streak copy finding is a REVIEW.md line (games lane's copy, with the suggested wording).
+
+## Set 1175 result (2026-12-09)
+- Item 2 (full 667 by 375): 17 below the fold, unchanged. Passed.
+- Item 3 (arcade stat boxes at 320 and 390, arcade-hud): all nine routes ok, no overflow or null text. Passed.
+- Item 4 (desktop guard): at 1280 by 720 the stat-row margin is 14 px, the page's own default, so the landscape-only rule does not reach desktop. The queue's "0" was the wrong expected value; the guard holds. Passed.
+- Item 5 (Ladder at 568 by 320, 2x): the rung labels and multipliers are whole and legible; the controls are below the fold (the recorded limit). Passed.
+
+## Set 1176 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Coin Flip at 568 by 320 (2x screenshot): after the 44 px mode buttons and the 8 px message gap, nothing is clipped on the coin or the message. Check: screenshot reviewed. Start: Flip 479 px (below the fold, recorded).
+  2. Over or Under at 844 by 390 (2x): the dice and the mode buttons read clearly on the wider phone. Check: screenshot reviewed.
+  3. Suit Hunt at 844 by 390 (2x): the card, suit row and Draw read clearly. Check: screenshot reviewed.
+  4. Full 667 by 375 count after set 1175 (record against 17). Check: 17 or fewer.
+  5. Portrait audit of every route changed in sets 1155 to 1175 at 390: `node tools/ui/audit.cjs --widths 390 --ids coinflip,headsred,overunder,sixsymbols,ladder,coinstreak,memory,catch,dig,lockpick,stack,strike,whack,reaction,echo,suithunt,suithuntboost`. Check: clean.
+- Started: item 1 (Coin Flip at 568 by 320).
+
