@@ -13372,7 +13372,17 @@ Queue 774 (2026-12-09), results:
 5 standing: no srcset or css change in queue 774; audit not due.
 Queue 774 is done.
 
-Queue 775 (2026-12-09), next to start: item 1.
+Queue 775 (2026-12-09), results:
+1 RESULT (DONE, no change): `ROUTES=slots VIEWS=1024x768@1`, three runs. Lowest: `crown-117.webp` at 103 px, 42.3 dB in both runs it drew; the stage cover `stage-gem.webp` (1002 by 626 px) 42.5 dB. Nothing under 42.
+2 RESULT (DONE, no change): the lobby symbols at 390 by 844 at 2x, with `tools/playtest/lobby-symbol-sweep.cjs` (`WINDOWS=390x844 DS=2 MIN=42`): 6 symbol pairs, lowest 43.9 dB. This replaces the Save-Data gem check, which the lobby sweep covers.
+3 standing: no srcset or css change in queue 775; audit not due.
+Queue 775 is done.
+
+Queue 776 (2026-12-09), next to start: item 1.
+1. Vision: the lobby symbols at 1024 by 768 at 1x, scrolled, the same sweep (`WINDOWS=1024x768 DS=1 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes; adopt nothing under 41.
+2. Vision: the lobby symbols at 1280 by 800 at 1.5x (`WINDOWS=1280x800 DS=1.5 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
+3. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
 1. Vision: the reel symbols at 1024 by 768 at 1x, three runs (`ROUTES=slots VIEWS=1024x768@1 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing unless a reading is under 41.
 2. Vision: the Save-Data sprite gems at 390 by 844 at 2x (`SAVE_DATA=1 TRUTH=1 IDS= CLICK=0 SIZES=390x844@2 SELECTOR='img[src*="symbols"]' node tools/playtest/paytable-sweep.cjs` if that is the reader for it; otherwise the lobby reader in the scratchpad with `VIEWS=390x844@2`). Check: the lowest reading in these notes.
 3. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.

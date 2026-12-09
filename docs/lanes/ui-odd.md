@@ -4653,3 +4653,21 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - One route reported below in this run only: blackjackboost (Deal 641 px). Re-run on its own: on screen (sideways 0, below 0). No rule of this lane touches blackjack; recorded as a timing artifact of the full run, not a regression. Re-check at the next full run.
 - Next: item 1 of set 1147 (Suit Hunt card row 120 to 100 px), measured first.
 
+## Set 1149 result (2026-12-09): Suit Hunt's card slot 100 px, partial (item 1 of set 1147)
+- Measured first: Draw 459 px; the slot 120 px (set 1077) and card zoom 0.7.
+- Rule `UI-O1077-1` (edited in place, suithunt and boost): slot 100 px (`!important` kept), card zoom 0.6. Draw 459 to 439 px.
+- Partial: 64 px below the fold. Sideways 0. Portrait audit exit 0. Screenshot at 2x: the card slot whole.
+- Next: item 5 of set 1147 (Suit Hunt at 568 by 320, sideways and a 2x screenshot), then refill the Vision list.
+
+## Set 1150 result (2026-12-09): Suit Hunt at 568 by 320 (item 5 of set 1147)
+- Sideways 0 (both routes). Draw below the fold (543 px) on this short height, as before the set. The card is whole at 2x (screenshot c1150-suithunt568.png in the scratchpad).
+- Recorded for the owner: at 568 by 320 the main action is below the fold on 279 screens (set 1128 sweep); no route newly lost its fold in this set.
+
+## Set 1150 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Suit Hunt (439 px, set 1149): the highlight row's hl-slot height at 100 px and the choice row (46 px) beside the picks; check: Draw bottom at 667 by 375 under 375; cards whole at 2x. Start: 439 px.
+  2. Baccarat (438 px): dead end set 1109; not re-run.
+  3. Pick a Box (on screen at 667; 469 px at 568 set 1140): a guard after the next bet-line change; check: pickbox and pickboxboost on screen at 667 by 375 and sideways 0 at 568 by 320.
+  4. Blackjack boost (one reading of 641 px in the set 1148 full run, on screen alone): re-run the full 667 check and check that blackjackboost is on screen; if not, find its block with the blk dump. Start: on screen.
+  5. Cherry Scatter (on screen at 667): the reel frame (set 1102 owner decision) stays; check sideways 0 at 568 by 320 once more; no change.
+- Started: item 1 (Suit Hunt's highlight row and choice row), measured first in the next turn.
+
