@@ -5673,3 +5673,55 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 221 to 215. Diff against the last run: only the six target routes changed. Audit at 320 and 390 clean (6 screens); screenshot of acehunt at 568 by 320 checked (card still clear, Draw on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 349 px family (36 routes), measured with stack.cjs from a fresh list (the reports file is regenerated from this run).
+
+## Set 1239 (2026-12-09): the 349 px family at 568 by 320 (24 of 36 routes)
+- Rule UI-O1239-1 (landscape, max-height 330px), 24 routes (bothblack, bothhigh, bothlow, doubleace, luckyseven and boosts, plus the others listed in the rule): dice-message margin-top 4 px (was 16), and the card row (hl-row) drawn at zoom 0.8. Deal ended at 349 px; now clear (about 320 px, on the edge).
+- The first try applied the route list without a descendant part, so zoom hit the whole game screen and the header grew: fixed (the rule now targets .dice-message and .hl-row inside each route). Count from that bug was 370 px on bothblack; reverted by rewriting the rule.
+- Coin-flip routes in the family (coinmatch3, doubleheads, majoritycoins, mixedcoins, tripleheads and boosts, plus cardrun) are left out: the message trim made them 3 px worse (352 px), and cardrun did not move. Their card or coin rows are a different structure; they are next, measured with stack.cjs.
+- Count 215 to 191. Diff against the last run: only the 24 target routes changed. Audit at 320 and 390 clean (24 screens); screenshot of bothblack at 568 by 320 checked (Deal on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 12 routes left in the 349 family (cardrun,cardrunboost,coinmatch3,coinmatch3boost,doubleheads,doubleheadsboost,majoritycoins,majoritycoinsboost,mixedcoins,mixedcoinsboost,tripleheads,tripleheadsboost), then the 352 px group, measured with stack.cjs.
+
+## Set 1240 (2026-12-09): the rest of the 349 px family at 568 by 320 (12 routes)
+- Rule UI-O1240-1 (landscape, max-height 330px), coin routes (coinmatch3, doubleheads, majoritycoins, mixedcoins, tripleheads and boosts): the coin wrapper (.ck-dice, not .ck-die, which is the dice class) at zoom 0.7, ck-screen padding-top 12 px (was 20), paytable margin-top 0. Flip ended at 352 px; now clear.
+- Rule UI-O1240-2 (cardrun, cardrunboost): card table margin 0 (was 18 px top and bottom) and paytable margin-top 0. Deal ended at 349 px; now clear.
+- The first coin trial used .ck-die, which does not match these routes, so it saved only 4 px. Found with a probe of the children (the coin is 96 px CSS, drawn at 72 px).
+- Count 191 to 179. Newly below: none. Audit at 320 and 390 clean (12 screens); screenshot of coinmatch3 at 568 by 320 checked (Flip on screen, coins clear).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 352 px group (about 4 routes plus the 353 to 356 px routes), measured with stack.cjs from a fresh list.
+
+## Set 1241 (2026-12-09): Pick a Card and Three Colour at 568 by 320 (4 routes)
+- Rule UI-O1241-1 (landscape, max-height 330px): pickcard and boost: pick row margin 4 px (was 18), pick cards at zoom 0.9, paytable margin-top 0. Play was at 350 px; now clear.
+- threecolor and boost: slot table margin 4 px (was 14), slots at zoom 0.85, paytable margin-top 0. Deal was at 350 px; now clear (about 319 px).
+- Left for later (measured, different structure): plus3 and plus3boost (351 px: the paytable has five rows of pay lines and the step rows are not fixed), walk and walkboost (352 px: a steps row and a step line between picks and paytable). The first pick-row trial also applied to these and did not clear them.
+- Count 179 to 175. Newly below: none. Audit at 320 and 390 clean (4 screens); screenshot of pickcard at 568 by 320 checked (Play on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: plus3, plus3boost, walk, walkboost (351 to 352 px), then the 353 to 358 px band.
+
+## Set 1242 (2026-12-09): Plus Three and Random Walk at 568 by 320 (4 routes)
+- Rule UI-O1242-1 (landscape, max-height 330px): plus3 and boost: slot table margin 4 px (was 14), slots at zoom 0.85, paytable row gap 0. Deal was at 351 px; now clear.
+- walk and boost: pick row and step row margin 4 px (was 14), pick row at zoom 0.9, step row at zoom 0.8, paytable row gap 0. Walk was at 352 px; now clear.
+- Count 175 to 171. Newly below: none. Audit at 320 and 390 clean (4 screens); screenshot of walk at 568 by 320 checked (Walk on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 353 to 358 px band (compasspickboost, dominochainboost, orbitmatchboost, craps and boost, pickcolor, pickrank, picksuit and boosts, acefirst and boost, flushthree, fourdice, oddthree, rising and boosts), measured with stack.cjs per family from the fresh list.
+
+## Set 1243 (2026-12-09): the 358 px group at 568 by 320 (10 routes)
+- Rule UI-O1243-1 (landscape, max-height 330px): Ace First and boost: table margin 4 px (was 18), slots at zoom 0.85. Flush Three, Odd Three, Rising and boosts: card row at zoom 0.8, message margin 4 px (was 16). All ten: paytable row gap 0 and margin 0, screen margin-bottom 0, and the big bet button padding 10 px (was 14).
+- Rule UI-O1243-2 (Four Dice and boost): the bet line's row gap 2 px (it wrapped with the 12 px gap) and the screen padding-top 6 px (was 16). Roll was at 343 px, then 337 px; now clear.
+- The Four Dice dice stay small (the same accepted scale as the dice family); Roll is on screen.
+- Count 171 to 161. Newly below: none. Audit at 320 and 390 clean (10 screens); screenshot of Four Dice at 568 by 320 checked.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 356 px band (pickcolor, pickrank, picksuit and boosts), then the 353 px band (compasspickboost, dominochainboost, orbitmatchboost: two-row bet lines, see the earlier structural note), and craps and boost (355 px).
+
+## Set 1244 (2026-12-09): Pick Color, Pick Rank and Pick Suit at 568 by 320 (6 routes)
+- Rule UI-O1244-1 (landscape, max-height 330px), the six routes and boosts: rank buttons and slot table margin 4 px (was 12 and 14, where the two gaps collapse), slots at zoom 0.85, paytable margin-top 0, big bet button padding 10 px (was 14). Deal was at 356 px; now clear (about 319 px).
+- The first trial (slots at 90%) left them at 321 px, one pixel over; 85% cleared them.
+- Count 161 to 155. Newly below: none. Audit at 320 and 390 clean (6 screens); screenshot of Pick a Color at 568 by 320 checked.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Craps and Craps Boost (355 px: the felt is 174 px and the die 71 px), then the 353 px band (compass pick, domino chain and orbit match boosts: two-row bet lines, see the earlier structural note).
+
+## Set 1245 (2026-12-09): Craps and Craps Boost at 568 by 320 (2 routes)
+- Rule UI-O1245-1 (landscape, max-height 330px): felt padding 6 px top and bottom (was larger), dice at zoom 0.8, bet button padding 10 px. Roll was at 355 px; now clear (about 320 px, on the edge: the bet line measures 37 px).
+- Count 155 to 153. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot of Craps at 568 by 320 checked (Roll on screen, dice readable).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 353 px band (compass pick boost, domino chain boost, orbit match boost). Their two-row bet lines are the structural case recorded in set 1223; measure each with stack.cjs and decide per route, not with a shared rule.

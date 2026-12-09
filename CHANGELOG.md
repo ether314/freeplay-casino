@@ -1,3 +1,42 @@
+## UI lane: Roll on Craps and Craps Boost is on screen on a phone held sideways at 568 by 320
+
+The felt is a little shorter, the dice are drawn smaller and the bet button is a little shorter in that size, so Roll ends on the screen. The routes below 320 px go from 155 to 153.
+
+## UI lane: Deal on Pick a Color, Pick a Rank and Pick a Suit is on screen on a phone held sideways at 568 by 320
+
+The rank buttons and the slots sit closer to the paytable, and the slots are drawn a little smaller, so Deal ends on the screen for the three pick games and their boosts. The routes below 320 px go from 161 to 155.
+## Games lane: Tangle and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 120 orders). Wild pays nothing for 4 to 6 inversions and moves the money to the tidier and more backwards rows (24.6× for 0 or 10, then 3×, 1.5×, 0.5×; 28.2× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Play, Deal, Roll and Flip on 10 more games are on screen on a phone held sideways at 568 by 320
+
+The cards and dice are drawn a little smaller, the paytable rows sit closer together, and the bet buttons are a little shorter in that size, so the main button ends on the screen for Ace First, Flush Three, Four Dice, Odd Three and Rising, and their boosts. The routes below 320 px go from 171 to 161.
+## Games lane: Balance Beam and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 20 splits). Wild pays nothing when the pans differ by 1 or 3 and moves the money to 5, 7 and 9 (1.5×, 3×, 3.6×; 4.2× at 9 on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Plus Three and Random Walk's buttons are on screen on a phone held sideways at 568 by 320
+
+The slot and step rows are drawn a little smaller and sit closer to the paytable in that size, so Deal and Walk end on the screen. The routes below 320 px go from 175 to 171.
+
+## UI lane: Play and Deal on Pick a Card and Three Colour are on screen on a phone held sideways at 568 by 320
+
+The pick cards and slots are drawn a little smaller and the rows sit closer to the paytable in that size, so Play and Deal end on the screen. The routes below 320 px go from 179 to 175.
+## Games lane: Dial Spread and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 1,000 outcomes). Wild pays nothing for spreads 3 to 7 and moves the money to the tight and wide ends (25.2× for three equal dials, 3× and 2× next; 31.2× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Flip and Deal on 12 more games are on screen on a phone held sideways at 568 by 320
+
+The coins are drawn a little smaller and the card table has less space above and below it in that size, so the Flip and Deal buttons end on the screen for Coin Match Three, Double Heads, Majority Coins, Mixed Coins, Triple Heads, Card Run and their boosts. The routes below 320 px go from 191 to 179.
+## Games lane: Gap Fill and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 84 draws). Wild pays nothing when the smallest gap is 1 and moves the money to gaps 2, 3 and 4 (1×, 5×, 10.64×; 15.68× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Deal and Flip buttons on 24 more games are on screen on a phone held sideways at 568 by 320
+
+The card row is drawn a little smaller and the message sits closer to it in that size, so Deal ends on the screen for both-black, both-high, both-low, double ace, lucky seven and their boosts. The routes below 320 px go from 215 to 191.
 ## Games lane: Zigzag and its Boost get a Calm or Wild pay table
 
 Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 720 orders). Wild pays nothing for three or four turns and moves the money to rows with fewer turns (19.6×, 3×, 2×; 41.2× with no turns on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
@@ -137,6 +176,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 - A fifth set, **Cindervale**: 45 creatures of a volcanic valley (CDV-001 to CDV-045) on smoldering red-black backdrops with a volcano, drifting ash smoke, rising embers and a lava river underfoot, with its own Binder, foil packs with a volcano and flame plume, flame-ring card backs and a gold last-card back. Same odds and 102% return as every set.
 - Every foil pack was re-rendered for all five sets: richer, more saturated labels so the foil no longer washes them out, the foil's reflected light now follows each set's colors (no more olive cast on Cindervale's red pack), iridescent rainbow strips along the crimped seals, and a dark gold plate behind the card count so it reads.
+- The foil packs were re-rendered a second time, all fifteen: a faceted gem in the tier's color at each end of the ribbon (so Sprout, Ember and Prism read apart at a glance), "5 CARDS" moved up out of the bottom crimp so the ridges no longer print through it, a soft glow behind the set name, a torn-sheet perforation line under the top seal, a lit gradient on the ribbon, a sunburst that fades out from the mascot so the field behind it is deeper, and mascots drawn from sharper 1024 px renders. Cindervale's volcano is lit from its crater with lava runs.
 - The set arrows are gone: a **set rack** of mini packs now stands beside the pack (GLF, STF, FRV, TDP, CDV), the chosen set lifted and ringed in gold. Tap one to switch; the left and right keys walk the ring, Home and End jump to the ends, and the mini packs follow the tier you picked (Sprout, Ember or Prism). Each chip is 44 px or larger and names its set and card count.
 - Mythic cards wear a **holo seal**: a round foil stamp (a gold rim of beads around a rainbow sunburst with a white eight-point star) in the lower left corner of the picture, its colors slowly turning. It stays still, without the turning, when you ask for reduced motion.
 
