@@ -3725,4 +3725,14 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If item 1 names one element in a file the UI lane owns (`css/app.css`, `css/play.css`), make the smallest change and measure it with the same `landscape-check` (`--ids sixsymbols,sixsymbolsboost`). Check: both rows drop from 993 px to at most 375 px, or the change is reverted and the result is written here. If the element is in `js/games/symbols.js`, write it under Blocked as a games-lane item and go to item 3.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` (the audit of the routes that item 2 could reach). Check: exit 0.
 
-- Next: item 1 of set 1030 (trace the Six Symbols stage).
+## Set 1030 result (2026-12-09)
+- Item 1 DONE (trace, Playwright at 667 by 375, `#/sixsymbols`): the Roll button (993 px bottom) sits in a static `.bj-panel` at the end of `section.game.symbols` (968 px tall). The tall part is `.ck-picks` (506 px): six `.ck-num` buttons in two columns, three rows of 154 px each, with a 140 px image in each. The landscape rule at `css/app.css:1044` (`min-width: 1024px`) does not apply at this width.
+- Measured options (injected CSS, same page; Roll bottom in px): as shipped, 993; three columns at 96 px tall, 715; three columns at 80 px, 683. The three-column grid saves about 280 px, but no option brings the Roll button above the 375 px viewport, so the height-limit decision (set 1021) still stands.
+- Not shipped: the image inside each button is fixed at 140 px and would clip at 80 to 96 px. Needs an image size change in the same rule, then a look at the result before it ships.
+
+## Queue for set 1031 (three items, each with its check; start item 1 next)
+1. Add a landscape rule in `css/app.css` (UI-owned), inside the existing `(orientation: landscape) and (max-height: 430px)` block: `.game.symbols .ck-picks > .ck-num` at three columns and 96 px tall, with its `img` sized to fit (about 84 px). Check: `landscape-check.cjs --viewports 667x375 --ids sixsymbols,sixsymbolsboost` shows Roll bottom at or under 715 px, and a screenshot of the picks at 667 by 375 (scratchpad) shows the images whole, not clipped.
+2. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` (portrait widths must not change). Check: exit 0.
+3. `node tools/ui/audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` at the landscape-sized check in `KNOWN_LIMITS` terms (the audit's own widths). Check: exit 0; if a landscape row fails, revert item 1 and write the result here.
+
+- Next: item 1 of set 1031 (the landscape pick-grid rule for Six Symbols).
