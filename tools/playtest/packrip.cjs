@@ -310,8 +310,8 @@ server.listen(0, '127.0.0.1', async () => {
     await sp.waitForSelector('.pr-pack');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && /Glowfen set/.test(await sp.locator('.game-head .muted').innerText()), 'the first visit starts on the Glowfen set');
     for (const S of OTHER) {
-      await sp.locator('.pr-setbtn.next').click();
-      check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id && new RegExp(S.name + ' set').test(await sp.locator('.game-head .muted').innerText()), `the set arrow switches to ${S.name} and the header names it`);
+      await sp.locator(`.pr-setchip[data-set="${S.id}"]`).click();
+      check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id && new RegExp(S.name + ' set').test(await sp.locator('.game-head .muted').innerText()) && (await sp.locator(`.pr-setchip[data-set="${S.id}"]`).getAttribute('aria-checked')) === 'true', `the ${S.name} pack on the rack switches to it, the header names it and the chip is checked`);
       await sp.waitForTimeout(500);
       await sp.screenshot({ path: path.join(outDir, `packrip-${S.id}-sealed-390.png`) });
       for (const t of ['sprout', 'ember', 'prism']) {
@@ -346,18 +346,29 @@ server.listen(0, '127.0.0.1', async () => {
       await sp.waitForSelector('.pr-pack');
       check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id, `${S.name} is remembered on the next visit`);
     }
-    await sp.locator('.pr-setbtn.next').click();
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen', 'the next arrow wraps from the last set back to Glowfen');
-    await sp.locator('.pr-setbtn.prev').click();
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'tidepool', 'the previous arrow wraps back to the last set');
-    const arrowNames = await sp.$$eval('.pr-setbtn', (els) => els.map((e) => e.getAttribute('aria-label')));
-    check(arrowNames.length === 2 && arrowNames[0] !== arrowNames[1] && /Switch set to Frostveil/.test(arrowNames[0]) && /Switch set to Glowfen/.test(arrowNames[1]), 'each set arrow names the set it goes to: ' + arrowNames.join(' | '));
-    const sSmall = await sp.$$eval('.pr-setbtn', (els) => els.filter((e) => e.offsetParent !== null).map((e) => Math.round(Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height))).filter((n) => n < 44));
-    check(sSmall.length === 0, 'the set arrows are at least 44 px');
+    // the rack: all four sets at once, one checked, each chip 44 px or larger and named, the keys walk the ring
+    const chips = await sp.$$eval('.pr-setchip', (els) => els.map((e) => ({ id: e.dataset.set, on: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), img: e.querySelector('img').complete && e.querySelector('img').naturalWidth > 0, code: e.querySelector('.pr-chipcode').textContent })));
+    check(chips.length === 4 && chips.filter((c) => c.on === 'true').length === 1 && chips.find((c) => c.on === 'true').id === 'tidepool', 'the rack shows all four sets with exactly one checked: ' + chips.map((c) => c.code + (c.on === 'true' ? '*' : '')).join(' '));
+    check(chips.every((c) => c.img && /set, \d+ cards, [A-Z]{3}$/.test(c.label)) && new Set(chips.map((c) => c.label)).size === 4, 'every chip shows its own pack picture and names its set and card count');
+    check(chips.every((c) => c.w >= 44 && c.h >= 44), 'every rack chip is at least 44 px: ' + chips.map((c) => c.w + 'x' + c.h).join(' '));
+    const overlap = await sp.evaluate(() => { const pk = document.querySelector('.pr-pack').getBoundingClientRect(); return [...document.querySelectorAll('.pr-setchip')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > pk.left + 2 && r.left < pk.right - 2; }).length; });
+    check(overlap === 0, 'no rack chip covers the pack');
+    await sp.locator('.pr-setchip[aria-checked="true"]').focus();
+    await sp.keyboard.press('ArrowRight');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && await sp.evaluate(() => document.activeElement.dataset.set) === 'glowfen', 'the right key wraps from the last set to Glowfen and keeps the focus on its chip');
+    await sp.keyboard.press('ArrowLeft');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'tidepool', 'the left key wraps back to the last set');
+    await sp.keyboard.press('Home');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen', 'Home chooses the first set');
+    await sp.keyboard.press('End');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'tidepool', 'End chooses the last set');
+    await sp.locator('.pr-tier[data-tier="prism"]').click();
+    check(await sp.$$eval('.pr-chipimg', (els) => els.every((e) => /pack-prism-200\.webp$/.test(e.getAttribute('src')))), 'the rack follows the chosen tier: every chip shows the Prism pack');
+    await sp.locator('.pr-tier[data-tier="sprout"]').click();
     check(serrors.length === 0, 'the extra sets load with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
     await sc.close();
 
-    // ---- 7. glitter: epic and legend pictures get the speck texture, common and mythic do not ----
+    // ---- 7. glitter: epic and legend pictures get the speck texture, common and mythic do not; the Mythic picture wears the holo seal and no other rarity does ----
     const gc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await gc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 81 }, (_, i) => [i, 1])))));
     const gp = await gc.newPage();
@@ -366,16 +377,31 @@ server.listen(0, '127.0.0.1', async () => {
     await gp.goto(base + '#/packrip', { waitUntil: 'load' });
     await gp.waitForSelector('.pr-pack');
     const glitter = {};
-    for (const rar of ['Common', 'Epic', 'Legend']) {
+    const seal = {};
+    for (const rar of ['Common', 'Epic', 'Legend', 'Mythic']) {
       if (!(await gp.locator('.pr-binder').count())) { await gp.getByRole('button', { name: 'Binder' }).click(); await gp.waitForSelector('.pr-binder'); }
       await gp.locator('.pr-filter', { hasText: rar }).first().click();
       await gp.locator('.pr-bind:not([hidden])').first().click();
       await gp.waitForSelector('[role="dialog"] .pr-face.big');
       glitter[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => getComputedStyle(el, '::after').backgroundImage);
+      seal[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); const box = el.getBoundingClientRect(); const w = parseFloat(a.width), h = parseFloat(a.height); return { img: a.backgroundImage, anim: a.animationName, w, h, ratio: w / box.width, left: parseFloat(a.left), bottom: parseFloat(a.bottom), box: [box.width, box.height] }; });
       await gp.keyboard.press('Escape');
     }
     check(/foil-glitter\.webp/.test(glitter.Epic) && /foil-glitter\.webp/.test(glitter.Legend) && !/foil-glitter/.test(glitter.Common), 'epic and legend pictures carry the glitter, a common one does not');
-    check(gerrors.length === 0, 'the glitter tile loads' + (gerrors.length ? ': ' + gerrors[0] : ''));
+    check(!/foil-glitter/.test(glitter.Mythic), 'the Mythic picture has no glitter (its foil is the crosshatch and the seal)');
+    check(/foil-stamp\.webp/.test(seal.Mythic.img) && !/foil-stamp/.test(seal.Common.img + seal.Epic.img + seal.Legend.img), 'the Mythic picture wears the holo seal and no other rarity does');
+    check(Math.abs(seal.Mythic.w - seal.Mythic.h) < 1 && seal.Mythic.ratio > 0.12 && seal.Mythic.ratio < 0.24 && seal.Mythic.left >= 0 && seal.Mythic.bottom >= 0 && seal.Mythic.w + seal.Mythic.left < seal.Mythic.box[0], `the seal is round, ${Math.round(seal.Mythic.ratio * 100)}% of the picture's width, and inside the picture`);
+    check(seal.Mythic.anim === 'pr-seal', 'the seal turns its colors (pr-seal)');
+    await gp.emulateMedia({ reducedMotion: 'reduce' });
+    await gp.getByRole('button', { name: 'Binder' }).click().catch(() => {});
+    if (!(await gp.locator('.pr-binder').count())) { await gp.getByRole('button', { name: 'Binder' }).click(); }
+    await gp.waitForSelector('.pr-binder');
+    await gp.locator('.pr-filter', { hasText: 'Mythic' }).first().click();
+    await gp.locator('.pr-bind:not([hidden])').first().click();
+    await gp.waitForSelector('[role="dialog"] .pr-face.big');
+    const still = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); return { anim: a.animationName, img: a.backgroundImage }; });
+    check(/foil-stamp/.test(still.img) && still.anim === 'none', 'with reduced motion the seal stays and stops turning');
+    check(gerrors.length === 0, 'the glitter tile and the seal load' + (gerrors.length ? ': ' + gerrors[0] : ''));
     await gc.close();
 
     // desktop width: a revealed pack keeps the page inside the window and the main button in view
