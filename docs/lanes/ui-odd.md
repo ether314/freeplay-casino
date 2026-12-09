@@ -4949,3 +4949,6 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Strike's control at 667 by 375: measure the 300 px control and decide (start 596). Check: the decision recorded.
 - Started: item 1 (Echo's gem cells, by probe).
 
+## Set 1178 item 1 (2026-12-09): Gem Echo's gems in one row (UI-O1155-1)
+- Measured: the 2 by 2 grid of 143 px squares ended at 405 px at 667 by 375. Rule: four gems in one row (about 70 px squares), landscape only; the bottom is now above the bottom edge (probe: no button past 375), the main action on screen, sideways 0, a 2x look after Start shows four whole gems. Portrait audit clean.
+
