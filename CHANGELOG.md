@@ -1,3 +1,7 @@
+## UI lane: the arcade stat row has a little air above it on a phone held sideways
+
+On a phone held sideways, the arcade mini-games' score, attempts and best boxes sit 4 px below the Lobby link, so the two no longer touch. Start stays on screen on every arcade game. The portrait layout is unchanged.
+
 ## UI lane: Coin Flip's coin clears its message on a phone held sideways
 
 On a phone held sideways, the coin's H now sits clear above "Call it, set your stake, then flip." (the H's foot ran into the line on a wider landscape phone). The message has 8 px more space above it, and Flip stays on screen at 667 by 375 and 844 by 390. The portrait layout is unchanged.
