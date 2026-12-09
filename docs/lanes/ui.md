@@ -47757,3 +47757,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1465. Vision: the top bar's "Your numbers" button keeps the same font family as the dock buttons at 390 × 844 (one button face across the chrome). Check: `font-family` of "Your numbers" equals the dock's primary button font-family (to be measured).
 - Start: queue item 1463.
 
+## Set 1256 (1463 to 1465 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1463 (dock button weights the same across the chip games at 390 × 844): each route uses the same set, 400, 700 and 800. Passes.
+- Item 1464 (dock primary button family the same): one value, Cinzel with the serif fallbacks, across the six. Passes.
+- Item 1465 ("Your numbers" in the same family as the dock primary buttons): the same Cinzel value. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1466. Vision: the dock button weights match at 320 × 568 as well (one set across the six). Check: the set of computed `font-weight` values across visible `.bj-panel button` is the same on each route at 320 × 568 (to be measured).
+  1467. Vision: the dock primary button family matches at 320 × 568 (one value across the six). Check: one distinct `font-family` for the visible `.btn-primary` in each dock at 320 × 568 (to be measured).
+  1468. Vision: "Your numbers" keeps the Cinzel family at 320 × 568 (one chrome face at the smallest phone). Check: its computed `font-family` begins with Cinzel at 320 × 568 (to be measured).
+- Start: queue item 1466.
+
