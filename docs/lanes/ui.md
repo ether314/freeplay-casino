@@ -47192,3 +47192,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1337. Vision: the chip-game docks keep their chips at least 44 px at 390 × 844 with the dock pinned. Check: each visible `.chip` in a pinned `.bj-panel` is at least 44 × 44 px at 390 × 844 (to be measured).
   1338. Vision: the crash, keno and mines docks show their primary action label at 320 × 568 without clipping. Check: each primary button's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
 - Start: queue item 1336.
+
+## Set 1213 (1336 to 1338 measured; 1336 and 1337 pass, 1338 passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1336 (Clear control at least 44 px tall with the dock pinned at 390 × 844, after scrolling 400 px): crash 44, mines 44, sicbo 44, pickthree 44, roulette 46 px. Keno has no Clear control, so it is not applicable (restated, not counted). Passes.
+- Item 1337 (chips at least 44 px in the pinned dock at 390 × 844): crash 60, keno 60, mines 48, sicbo 60, pickthree 60, roulette 60 px. Passes.
+- Item 1338 (primary action label not clipped at 320 × 568 on crash, keno, mines): each dock button's scrollWidth is at most its clientWidth on all three (crash 13 buttons, keno 7, mines 8; 0 clipped). Passes.
+- Queue (open; three items):
+  1339. Vision: the chip-game docks' buttons show their labels without clipping at 390 × 844 on the other three chip games (sicbo, pickthree, roulette). Check: scrollWidth at most clientWidth on every visible `.bj-panel` button at 390 × 844 (to be measured).
+  1340. Vision: the pinned dock's controls are not covered by another element at scroll 400 px at 390 × 844. Check: `elementFromPoint` at the centre of each visible `.bj-panel` button returns that button or one of its children on each chip game (to be measured).
+  1341. Vision: the title and name guards still pass after the dock change. Check: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` both exit 0 (to be run).
+- Start: queue item 1339.
