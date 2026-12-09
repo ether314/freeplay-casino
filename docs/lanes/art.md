@@ -13706,7 +13706,8 @@ Queue 875 (2026-12-09), results at 1920x1080@1.25 (60 device px, drawn 96 copies
 Queue 876 (2026-12-09), results at 1920x1080 DS=1.5: lobby symbols 9 pairs, lowest 44.84 dB. Above 42.
 Queue 877 (2026-12-09), results at 1920x1080@1.5: lobby dice lowest 42.76 dB, all six above 42.
 Queue 878 (2026-12-09), results at 1024x768@1.5, three runs: stage cover 41.3 dB (NEAR, known family); amethyst-160 at 154 px 41.4 dB (NEAR, kept, the same as at 1366 by 768 at 1.5x in queue 840). Nothing under 41.
-Queue 879 next: the desktop 1.5x reel reads are NEAR at 41.3 to 41.4 for the stage and the 160 amethyst, and above 42 for the others. Read only, from the Vision list: the 1.5x desktop logo at 1024 by 768 (three runs), to add the logo to the 1.5x set. Same rule as before.
+Queue 879 (2026-12-09), results at 1024x768@1.5, three runs: logo-gem-rush-320 at 259 by 65 px 45.8 dB (kept).
+Queue 880 next: the 1.5x logo and reel are read. Next, from the Vision list: the logo at 1024 by 768 at 1x (three runs), so the 1x desktop logo has a reading at that width too (queues 833 read 1440 and 1920). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
