@@ -5483,3 +5483,25 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1210 closed. Next: write set 1211 from the lane goal.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1211 queue and result (2026-12-09)
+1. PASS: `audit.cjs --widths 320,390` on the odd routes of current main (166 game screens and the lobby): `AUDIT: clean`, exit 0. (The odd list is now 166 routes; it was 142 at set 700, because the other lanes added screens.)
+2. Contrast on the odd routes at 390 and 1280 (`audit.cjs contrast --ids <odd>`): run it next, in the foreground with a 500 s limit (about four minutes per the README); record the exit code and the count.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Item 2 PASS: `audit.cjs contrast --ids <odd>`: `CONTRAST: clean (332 screens at 390, 1280 px)`, exit 0. Note: 332 is the whole route list, so `contrast` did not apply `--ids` to its screen count; the result covers every route, which is stronger than the odd list. Recorded so the next session does not read the count as the odd list.
+- Set 1211 item 3: ship (this commit). Set 1211 closed. Next: write set 1212 from the lane goal.
+
+## Set 1212 result (2026-12-09)
+- Item 1 PASS: `audit.cjs keyboard --ids <odd>`: `KEYBOARD: clean (166 screens)`, exit 0 (Tab reaches every visible control; every focused control has an outline).
+- Item 2: ship (this commit). Set 1212 closed. Next: set 1213 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1213 queue and results (2026-12-09)
+Written from the lane goal (the Vision list is empty; these are the five items it now holds, each with its check):
+1. Guards on current main: name-check, title-check, return-text. PASS: name-check exit 0 (every page names its route); title-check exit 0 (329 game routes, 0 mismatches); return-text exit 0 (292 headers, 320 body returns, 0 mismatches).
+2. Text under 12 px at 390: `small-text.cjs --below 12`. Result: 3 labels at 11 px, all on packrip (`pr-chase` inside `pr-tier`, 11.0 px). Passes the lane's 11 px floor (`--below 11`: 0). Not changed: packrip is not this lane's file; recorded as a finding for its owner (the games or art lane), see cross-lane request below.
+3. Ship notes (this commit).
+4. Vision: rerun `arcade-hud.cjs --control` to confirm the arcade check still catches an overflow on purpose (a check that cannot fail is no check). Check: exit 1 with the deliberate overflow reported.
+5. Vision: re-measure the 568 by 320 landscape height list after main's next merge, and compare its count with 295 (docs/lanes/reports/landscape568x320-main-bottom.txt). Check: the count is equal or lower; a higher count is a finding.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

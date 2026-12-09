@@ -1,3 +1,7 @@
+## UI lane: a game title keeps its last two words together, so a phone never shows one word alone on a line
+
+A three-word title such as Three Card Poker or Triple Heads Boost left its last word by itself on a second line at 320 pixels. The shared heading helper in js/ui.js now joins the last two words of every heading with a non-breaking space. The text-widows check reads zero one-word lines at 320, 390 and 1280 pixels.
+
 ## UI lane: the Mines board is wider on a 320-pixel phone, so its cells are full tap size
 
 The grid is 264 pixels wide instead of 232, so each cell draws at 44 pixels or more on a 320-pixel phone held upright.
