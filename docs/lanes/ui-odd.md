@@ -5232,3 +5232,16 @@ All 318 routes at 1280 by 720 (list: docs/lanes/reports/desktop-drawn44.txt, rou
 - Item 2, landscape 844 by 390, all 318 routes: 138 have none; 180 have some (docs/lanes/reports/landscape844-drawn44.txt). The counts: 142 routes have 7 (the bet chips and the half, double and clear row), 12 have 9, the rest 4 to 25.
 - Item 3: no route has one or two small controls, so the per-route path does not apply. The count is one shared pattern (the bet chips and tools under the 0.75 zoom), which is the trade-off set 1189 item 2 tested and rejected (106 routes worse). Recorded as an owner decision in REVIEW.md: enlarging the chips costs fold space on 106 routes; keeping them draws 33 px.
 - Set 1193 closed. Next: set 1194 (to write from the Vision list).
+
+## Set 1194 item 1 result (2026-12-09): lobby tap sizes
+
+Probe (lobbytap.cjs): the lobby at 390 by 844 has no control drawn under 44 px. At 844 by 390 four header controls were 34 to 40 px (brand, Sound, menu, Your numbers). Rule UI-O1164-1 now covers landscape up to 430 px tall (was 330) and the brand link. Result: the lobby is clean at both sizes; the header height is unchanged (53 px at 844 by 390, 58 px at 568 by 320). The rule reaches every route, so the whole-lobby smoke test runs before the push (in the background, one wait).
+
+## Set 1194 queue (2026-12-09), with checks
+
+1. Done above (the lobby's header). Check: lobbytap clean at 390 by 844 and 844 by 390.
+2. Lobby filter chips at 390 wide: the drawn size of each filter chip (min 44 px tall) and the chip row's height. Check: the count of chips under 44 px recorded; a fix only if a chip row wraps to a third line.
+3. Keyboard focus outline on the lobby tiles (the ENTER pill) at 1280 by 720: the outline contrast at 3 to 1 (keyboard audit covers it; record the measured ratio). Check: the ratio recorded.
+4. Text sizes under 11 px on the lobby at 390 (small-text tool): the count recorded; no change unless a label is under 11 px.
+5. Ship notes with `node tools/lane/ship.cjs --smoke lobby` style routes (the header is shared; run the whole-lobby smoke before the push).
+- Started: item 2 (lobby filter chips).
