@@ -5560,3 +5560,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Next set: 1221 starts with aces5 and redfive (the 347 px pair), measured as the earlier sets did.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1221 (2026-12-09): Aces Five and Red Five at 568 by 320 (shipped 53f7766d)
+- Rule UI-O1221-1 (landscape, max-height 330px): message top 4 px (!important, the cause was a more specific rule), paytable row 4 px top and 0 bottom, panel top 0, header bottom 4 px. Four routes: aces5, aces5boost, redfive, redfiveboost. Deal was at 347 px; now clear. Count 287 to 283.
+- Flake recorded: one run showed blackjack and blackjackboost below the edge (Deal at 641 px); the next run did not, and no rule of this set matches those routes. Treated as measurement noise; if it recurs, the blackjack panel gets its own item.
+- Usage: weekly figure: not visible. Five-hour figure: not visible. (A cross-session message said the five-hour limit resets at 8pm UTC; this session cannot read the usage display, so it is recorded as the message's claim, not as a figure.)
+- Next: the 348 px group (compasspick, dominochain, echo, letitride, memory, orbitmatch, reaction, ringecho) and the 350 and 354 groups, measured the same way as set 1221.
+
