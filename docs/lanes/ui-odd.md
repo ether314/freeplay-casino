@@ -4712,3 +4712,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Kept, shipped: card slot 84 to 76 px, card zoom 0.5 to 0.47 (fits the slot, bottom 247 against the slot's 246), with the set 1154 trim (dice-panel 44 px, odds and suit-row margins 0). Draw 391, then 383, then on screen (main action below the viewport 0, sideways 0, Close out of reach 0).
 - Rejected: moving the odds row beside the chips (the bet line fills the width beside them, so it cannot fit in CSS).
 - Portrait audit at 320 and 390 is clean.
+
+## Set 1156 result (2026-12-09): route-count guard at 667 by 375 (item 2 of set 1154)
+
+- Full run: 37 routes with the main action below the viewport (was 39 at set 1152, 40 at set 1148). Sideways 0, Close out of reach 0, 368 dialogs opened. The one lobby line (first tile's PLAY at 628 px) is the lobby's own, not a game screen.
+- Shipped with set 1155 (Suit Hunt Draw on screen).
+- Next: item 5 (Chuck-a-Luck Roll guard at 667 by 375), then the queue of set 1154's Vision items.
+
