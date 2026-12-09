@@ -11,6 +11,11 @@ export const MAX_INVERSIONS = 10;
 export const PAYS = [27.5, 3, 1, 0.4, 0.1, 0.1];
 /** The Boost: a perfectly tidy or perfectly backwards row pays 31.1x, for a 102% return. */
 export const BOOST_PAYS = [31.1, 3, 1, 0.4, 0.1, 0.1];
+/** The Wild table: the same 96% return, but distances 4 and 5 (62 orders in 120) pay nothing and the money moves to the other four.
+ * 2 x 24.6 + 8 x 3 + 18 x 1.5 + 30 x 0.5 = 115.2 = 0.96 x 120, exact (tools/simulate-tangle.mjs). */
+export const WILD_PAYS = [24.6, 3, 1.5, 0.5, 0, 0];
+/** The Boost's Wild table: the same +3.6 on the two extremes as the Calm Boost, so 28.2 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = [28.2, 3, 1.5, 0.5, 0, 0];
 
 /** The inverted pairs [i, j] (positions i < j with order[i] > order[j]) of a row. */
 export function inversionPairs(order) {
