@@ -48801,3 +48801,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1673. Vision: the lobby's ENTER labels stay inside their tiles at 412 × 915. Check: every `.tile-play` box is inside its `a.tile` box at 412 × 915.
   1674. Vision: the lobby's filter row wraps without overlapping at 412 × 915. Check: no two visible `.filter` boxes overlap at 412 × 915.
 - Start: queue item 1672.
+
+## Set 1330 (1672, 1673 and 1674 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1672 (lobby tiles inside the screen width at 412 × 915): 0 of 315 tiles extend past the right edge (412 px). Passes.
+- Item 1673 (lobby ENTER labels inside their tiles at 412 × 915): 0 outside their tile. Passes.
+- Item 1674 (lobby filters do not overlap at 412 × 915): 0 overlapping pairs among the visible filters. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1675. Vision: the lobby's tiles stay inside the screen width at 320 × 568 (no tile box past the right edge). Check: every `a.tile` has `getBoundingClientRect().right` ≤ 320.5 at 320 × 568.
+  1676. Vision: the lobby's ENTER labels stay inside their tiles at 320 × 568. Check: every `.tile-play` box is inside its `a.tile` box at 320 × 568.
+  1677. Vision: the lobby's filter pills do not overlap at 320 × 568. Check: no two visible `.filter` boxes overlap at 320 × 568.
+- Start: queue item 1675.
