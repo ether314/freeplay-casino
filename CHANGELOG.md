@@ -1,3 +1,7 @@
+## UI lane: Rock Paper Scissors' Play is closer to the edge on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' pictures are 48 px and the spacing around them is tighter. Play moves up from 443 to 387 px at 667 by 375, and the boost from 460 to 404 px. Both pictures stay whole, and the portrait layout is unchanged. Play is still below the bottom edge.
+
 ## UI lane: Chuck-a-Luck's Roll is on screen on a phone held sideways
 
 On a phone held sideways, Chuck-a-Luck's Roll sat 67 px below the bottom edge. The dice are 48 px, and the spacing around the dice screen and the number row is tighter, so Roll is on screen at 667 by 375 (it was 471 px; the boost matched). The dice, numbers and odds stay whole, and the portrait layout is unchanged.

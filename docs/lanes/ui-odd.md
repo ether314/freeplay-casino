@@ -4496,3 +4496,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official at 667 by 375: chuckaluck and chuckaluckboost, main action on screen; sideways 0. At 568 by 320 still below (main action) and sideways 0. Portrait audit exit 0. Screenshot at 2x: dice, numbers, odds and Roll whole.
 - Next: item 4 of set 1124 (Rock Paper Scissors, Play 443 px), measured first.
 
+## Set 1127 result (2026-12-09): Rock Paper Scissors, partial (item 4 of set 1124)
+- Measured first: Play 443 px, boost 460 px. Same stack as Chuck-a-Luck.
+- Rule `UI-O1124-1` (new, landscape): pictures 48 px, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, hands margin-bottom 4. Play 443 to 387 px; boost 460 to 404 px.
+- Boost's extra 17 px is its game head: the title and subtitle wrap to two lines (head 51 px against 34 px). A one-line head rule (`nowrap`, smaller title) was tried and had no effect (its selector does not match the head); removed. Recorded as the next step for the boost.
+- Official at 667 by 375: both still below (12 and 29 px). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both pictures whole at 48 px.
+- Next: item 5 of set 1124 (568 by 320 landscape sweep for the owner), then write a new Vision list.
+
