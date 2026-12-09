@@ -13768,7 +13768,8 @@ Queue 915 (2026-12-09, DONE, PASS, no change): desktop stage cover at 1366x768@1
 Queue 916 (2026-12-09, DONE, PASS, no change): logo at 1366x768@1.375, three runs: `logo-gem-rush-288` at 237 by 59 px, 45.6 dB (kept).
 Queue 917 (2026-12-09, DONE, PASS, no change): boost logo at 1366x768@1.375 on slotsboost, three runs: `logo-gem-rush-boost-288` at 237 by 59 px, 45.9 dB (kept).
 Queue 918 (2026-12-09, DONE, PASS, no change): SPIN pills at 1366x768@1.375, three runs: normal `spin-gem-14477` at 133 by 71 px, 46.2 dB; boost `spin-gem-boost-14477` at 133 by 71 px, 46.4 dB; sheens 99.0 and 84.9 dB. All kept.
-Queue 919 next, from the Vision list: the SPIN pills at 1280x800@1.25 (the common desktop window the queue 429 note covers at 1.25 with the 216 copy), three runs, read only, to confirm it still holds after the band rules of queues 886 to 902. Same rule as before.
+Queue 919 (2026-12-09, DONE, PASS, no change): SPIN pills at 1280x800@1.25, three runs: normal `spin-gem-128` at 121 by 65 px, 45.6 dB; boost `spin-gem-boost-128` at 121 by 65 px, 43.5 dB. Both kept.
+Queue 920 next, from the Vision list: the boost SPIN at the 1280x800@1.25 pill has the 128 copy at 43.5 (below the 1.48x copies). Read at 1280x720@1.25 (a shorter window, the pill may take a different rule), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
