@@ -5450,3 +5450,10 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Next lever, if a later set wants it: the overlay's own stack (title, copy and Start) at 568 by 320. Not started; it is one item in set 1208 if the 43 non-arcade routes show the same overlay pattern.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## CORRECTION (2026-12-09): sets 1205 to 1207 measured portrait, not landscape
+- `landscape-check.cjs --viewports 320x568` takes WxH: width 320, height 568. That is a portrait phone (the checker's own comment says so). So the "landscape 320 by 568" results in sets 1205, 1206 and 1207 are portrait results. The 290 below-viewport routes and the 46 near ones are portrait screens: the main button sits below 568 px tall.
+- Why the landscape rules did nothing: they are `(orientation: landscape) and (max-height: 330px)`, which never matches a 320-wide, 568-tall screen. The header-spacing rule and the arcade-padding rule were therefore never tested. Their rejections stand, but the reason is the premise, not the rule.
+- The real landscape 320-tall phone (568 by 320) is probed separately: the 3 arcade boards at 568 by 320 (set 1207 item 1 table) were measured correctly, because that probe set width 568 and height 320 itself. The button-chain probe (docs/lanes/reports/...) also used 568 by 320: its button bottoms 347 to 420 px are below 320, so those are the landscape-320 numbers and need their own list.
+- Re-scoped queue (set 1208): (1) rerun landscape at 568 by 320 for all routes and save the list (the landscape-check default is 844x390 and 667x375; 568x320 is not in its defaults, so use the probe pattern, not the checker, or pass --viewports 568x320). (2) For the portrait 320 by 568 problem, record it as the portrait height limit already accepted in set 1200 (the portrait drawn sizes were the lane's check). No portrait rule is queued.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

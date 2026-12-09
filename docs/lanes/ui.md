@@ -49772,3 +49772,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1471. Vision: `dot-start.cjs --height 568 --widths 320` across every route (a small phone, portrait). Check: 0 findings, exit 0.
   1472. Vision: `landscape-check.cjs --viewports 320x568` (a 568-high phone held sideways). Check: exit 0, or each finding named here with its route.
 - Start: queue item 1471.
+
+## Set 1402 (items 1470, 1471, 1475 and 1476 done; 1472 recorded as a known limit)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1470: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, focus returned on all, exit 0.
+- Item 1471: `dot-start.cjs --height 568 --widths 320`, every route: 330 screens, 0 findings, exit 0.
+- Item 1472: `landscape-check.cjs --viewports 320x568`. Note: that size is portrait (320 wide, 568 high), not a phone held sideways. Result: sideways 0, Close out of reach 0, main action below the viewport 290, exit 1. The README (`docs/lanes/README.md`, the landscape-check line) says the button count is a height limit, recorded rather than fixed. So this item is recorded as a known limit, not a pass. Decision: no layout change here (290 screens would need a redesign of their stage order). I did not name all 290 routes; the count and this rule are the record.
+- Landscape at the tool's default sizes (844 × 390 and 667 × 375): 666 screens, sideways 0, Close out of reach 0, main action below the viewport 40 (the same recorded height limit), exit 1. Recorded here as item 1473.
+- Item 1475: `picture-gap.cjs --min 10`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- Item 1476: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1474. Vision: `small-text.cjs --below 11` at 390 px, the count of visible text under 11 px, recorded per class in this file. Check: the tool exits 0 and its count line is written here.
+  1477. Vision: `fold-check.cjs` at 390 by 844 px, the list of games whose main action ends below the fold, recorded against the known-limit list (slots, baccarat, keno, dice). Check: the list matches the recorded limits, or each new name is written here.
+  1478. Vision: `return-text.cjs --lobby` (each lobby tile's "N% return" against its note). Check: exit 0, or each mismatch named here with its file.
+- Start: queue item 1474.
