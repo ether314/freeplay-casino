@@ -3780,4 +3780,28 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If one rule in `css/app.css` (UI-owned) gives a measured drop, make it as in sets 1031, 1032 and 1034, with its `UI-O1035-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids chuckaluck,chuckaluckboost` shows the lower bottom, and a screenshot (scratchpad) is checked. Else write it under Blocked.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost` (only if item 2 changed CSS). Check: exit 0.
 
-- Next: item 1 of set 1035 (trace Chuck-a-Luck).
+## Set 1035 result (2026-12-09)
+- Item 1 DONE (trace, `#/chuckaluck` at 667 by 375; Roll 622 px): the tallest block is the three dice (`.ck-dice`, 110 px each, from `css/chuckaluck.css`); then the paytable line (67 px), the stake panel (112 px), and six numbers in one row (80 px).
+- Item 2 DONE (rule `UI-O1035-1`, landscape block, selector `.game.chuck` because the Chuck-a-Luck screen's section class is `chuck`, not `chuckaluck`; a first try with the wrong selector did nothing and was corrected here): dice 84 px. Roll 622 to 596 px on both routes (`landscape-check.cjs --ids chuckaluck,chuckaluckboost`). Screenshot checked: `scratchpad/probe/chuck-landscape.png`, three dice whole. Not checked: a rolled face at 84 px (the face glyph is 84 px font in an 84 px box); the blank faces were the only state I could screenshot without playing a round. Still 221 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1036 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Check a rolled face in the Chuck-a-Luck landscape: play one round at 667 by 375 with the Playwright probe (bet, Roll, wait, screenshot the dice), then read the face glyph's box inside the 84 px die. Check: the face sits inside its die (no clipping), or the rule is changed to a smaller die font and written here.
+2. Pick games, next after Chuck-a-Luck (622 to 596 px): Over or Under (`overunder`, 543 to 560) and the four-faces, three-faces, double and triple pick family (555 to 559). Trace one (`#/overunder`), name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids overunder,overunderboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1036 result (2026-12-09)
+- Item 1 PASS: one Chuck-a-Luck round at 667 by 375 (Playwright: pick a number, Roll, wait 3.5 s). The three rolled faces are whole in their 84 px dice (images 84 by 84, not clipped). The check settled the open question from set 1035. Screenshot: `scratchpad/probe/chuck-rolled.png`.
+- Item 2 DONE (trace, `#/overunder`): the tallest block is the two dice (`.ck-dice`, 110 px each), then the mode row (46 px), the stake panel (112 px). Rule `UI-O1036-1` (landscape block, `.game.overunder .ck-die` at 84 px, selector from the screen's section class `game overunder`): Roll 543 to 517 px (Over or Under), 560 to 534 px (Boost). Dice images are 84 px in 84 px boxes (fs 84, the same markup as Chuck-a-Luck, whose rolled faces were checked in item 1). Still about 140 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids overunder,overunderboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1037 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games, the four- and three-face family (555 to 559 px at 667 by 375, set 1029): trace `#/fourfaces` (the tallest block), then apply the same die rule only if a die is the tallest block. Check: the block is named and, if changed, Roll is measured lower with `landscape-check.cjs --ids fourfaces,fourfacesboost`.
+2. The double and triple pick family (`doublepick`, `triplepick`, 559 px): the same trace and rule if the block matches. Check: the same as item 1.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids fourfaces,fourfacesboost,doublepick,doublepickboost,triplepick,triplepickboost` (only if items 1 or 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1037 (trace Four Faces).
