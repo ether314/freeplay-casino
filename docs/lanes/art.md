@@ -13246,7 +13246,10 @@ Queue 752 (2026-12-09):
 
 2 RESULT (2026-12-09, DONE): `VIEWS=phones4x ROUTES=lobby,slots,slotsboost`: 75 pairs, every copy at or above 39 dB, none under 41. The crown at density 4 draws `crown-288` (50.1 at 205 px, 360 by 800; 47.8 at 228 px, 390 by 844). No change.
 
-Start: queue 752 item 3.
+3 RESULT (2026-12-09, DONE, from `--phone --ks 1.08,1.09,1.1`): gems (amethyst, emerald, topaz, ruby) have 121 pairs under 41 at 1.08 (lowest 39.9), 35 at 1.09 (lowest 39.9), and none at 1.1 (not printed). So 1.1 stays: 1.09 is the largest margin that still fails. No change.
+4 RESULT (2026-12-09, DONE, `ROUTES=slots` at 1280 by 800 at 1x, 1.5x, 2x, one run): diamond at 1x draws `diamond-143` at 103 px, 47.4 dB; at 1.5x `diamond-176` at 154 px, 43.0 dB. At 2x no diamond line printed in this run (the reel drew no diamond there). Every copy at or above 39 dB, no reading under 41. Not repeated; the 2x diamond is unmeasured in this run.
+
+Start: queue 752 item 5 (standing audit; run after the next srcset or css change).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
