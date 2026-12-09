@@ -5211,3 +5211,17 @@ The zoom rule (561 px or wider and 420 px or shorter) does not apply at 1280 by 
   2. The Ladder Climb row at 667 by 375 (the owner item): no change in this lane; a person decides.
   3. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (desktop sample, the other routes).
+
+## Set 1192 item 1 result (2026-12-09): desktop drawn sizes, all routes
+
+All 318 routes at 1280 by 720 (list: docs/lanes/reports/desktop-drawn44.txt, route and count of visible controls drawn under 44 px). 20 routes have none; 298 have at least one, mostly 3 to 5 bet chips and tools. Decision (as set 1191 item 4): accepted for desktop, a mouse target is not the 44 px touch rule, and the smallest drawn control is about 33 px, above the WCAG AA minimum of 24 px. Not changed.
+- Set 1192 item 2 (the Ladder Climb row) is an owner item in REVIEW.md; not started in this lane.
+- Set 1192 is closed. Next: write set 1193 from the Vision list.
+
+## Set 1193 queue (2026-12-09)
+
+1. Portrait drawn sizes at 390 by 844, all 318 routes: the count of visible controls drawn under 44 px per route (the same probe as the desktop one, at 390 by 844). Check: a complete count saved to docs/lanes/reports/portrait-drawn44.txt; the routes with the most are listed here. No change in this item.
+2. Landscape drawn sizes at 844 by 390, all 318 routes: the same count (the phone target the lane's fold work covers). Check: a complete count saved to docs/lanes/reports/landscape844-drawn44.txt; any route with a main action under 44 px named here.
+3. From item 1 and 2: if a route has one or two small controls, fix it with one rule and its check (the drawn probe, the fold probe, the portrait audit); if a route has many (the bet-tool rows), record it as an owner decision in REVIEW.md, not a change.
+4. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (portrait drawn sizes at 390 by 844).

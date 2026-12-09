@@ -13722,7 +13722,12 @@ Queue 890 (2026-12-09, DONE, PASS, no change): rerun of 900x700@2 drew the 384 S
 Queue 891 (2026-12-09, DONE, PASS, no change): normal SPIN at 1.5x, 700x900 draws the bar copy 873 by 99 px at 51.0 dB; 800x900 draws the 304 copy 207 by 111 px at 41.4 dB (NEAR, kept); 880x800 printed no SPIN line in that run (random draw, as in queue 890).
 Queue 892 (2026-12-09, DONE, PASS, no change): SPIN at 880x800@1.5 draws the 304 copy 207 by 111 px at 41.4 dB (NEAR, kept).
 Queue 893 (2026-12-09, DONE, PASS, no change): stage cover at 1280x800@1.5, three runs: 1503 by 940 and 1507 by 942 px, 41.3 dB (NEAR, kept; same as the desktop family in the notes).
-Queue 894 next, from the Vision list: the boost stage cover at 1280x800@1.5 on slotsboost, three runs, read only (the boost cover was recorded as not readable from the idle state; if the harness draws the idle copy again, record that and park it). Same rule as before.
+Queue 894 (2026-12-09, DONE, PASS, no change): boost stage cover at 1280x800@1.5 on slotsboost, three runs: 41.3 dB (NEAR, kept); boost logo 259 by 65 px at 45.8 dB (kept). The boost logo reads on this route, so the queue 881 blocker is narrower than the notes said: only the boost cover at the phone widths needs a spin.
+Queue 895 (2026-12-09, DONE, PASS, no change): boost SPIN at 1280x800@1.5 on slotsboost, three runs: pill 145 by 78 px at 50.9 dB (`spin-gem-boost-192`), sheen 61 by 124 px at 52.6 dB. Both kept; the desktop boost pill is not the parked family.
+Queue 896 (2026-12-09, DONE, PASS, no change): boost SPIN at 390x844@1.5, three runs: pill 451 by 99 px at 43.8 dB (`spin-gem-boost-560`, kept); sheen 189 by 158 px at 59.3 dB.
+Queue 897 (2026-12-09, DONE, PASS, no change): normal SPIN at 390x844@1.5, three runs: pill 451 by 99 px at 44.1 dB (`spin-gem-560`, kept); sheen 189 by 158 px at 60.5 dB. Pairs with queue 896 (normal and boost both kept on the 390 phone).
+Queue 898 (2026-12-09, DONE, PASS, no change): SPIN at 360x800@1.5, three runs each: normal pill 409 by 99 px at 44.2 dB, boost pill 409 by 99 px at 44.0 dB; sheens 57.8 and 56.5 dB. All kept.
+Queue 899 next, from the Vision list: the boost SPIN at 412x915@2 (the 2x phone band the 784 rule does not reach, 2x above 481 px is the 408 family), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
