@@ -3973,3 +3973,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Lesson recorded: check the section class with a block dump before writing selectors (`blocks.cjs` prints the class).
 - Next, set 1056: Baccarat (602 px). The felt is 262 px and the cards are 162 px tall (UI-O1038 set the card to 84 px); the zone row is 74 px. Block dump first, then the zone row height is the candidate lever.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1056 result (2026-12-09): Baccarat, partial
+- Item 1 DONE (block dump and injected variants): Baccarat felt 262 px, card row 162 px, zone row 74 px, stake panel 110 px. Injected: side panel 573; plus zones 551; plus felt padding 523. Zones at 52 px clipped the two-line text (content 56 px needed), so the zone height is 56 px with zero vertical padding (text fits 52 of 52 after the padding change).
+- Item 2 DONE: rule `UI-O1056-1` on Baccarat and boost: side panel, zone 56 px, felt padding 6 px. Official check: Deal bottom 602 to 527 px at 667 by 375 (partial: 152 px still below the fold; the card row, 162 px, is the next lever).
+- Item 3 DONE: zone text fit checked (scroll/client 52/52 after the padding change); `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
+- Next, set 1057: Baccarat card row (162 px). Block dump the row's children, then test the hand label and card height in landscape. Check: Deal bottom and a screenshot of the cards.
+- Usage figures: not visible (weekly and five-hour).
