@@ -11306,6 +11306,10 @@ RESULT 1013 (2026-12-09, DONE, PASS, NEAR kept): `WIN=1` at 768x1024@2, three ru
 RESULT 1014 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1024x768@1.5, one run, no UNDER. The lowest is the seven halo 288 at 154 px (46.1 dB); the star burst 48.6, the crown 51.7, the amethyst 51.8.
 RESULT 1015 (2026-12-09, DONE, PASS, no change): `BOOST=1 WIN=1` at 1440x900@2, one run, no UNDER: the diamond halo 288 at 234 px reads 41.8 dB (NEAR, kept), the star burst 43.2, the crown 46.5. The boost route check at the same window (`BOOST=1 ROUTES=slotsboost`) has no UNDER line either.
 RESULT 1016 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1006 to 1011, every queue 1012 to 1015 has its RESULT line, and the queue 1012 crown trial is recorded under Blocked with its revert.
+RESULT 1017 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1024x768@2, four runs: the crown halo drew twice, at 214 px (49.8 dB) and 219 px (49.4 dB), no UNDER. The crown halo did not draw in the other two runs (the reel shows random symbols).
+RESULT 1018 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@3, two runs: the seven halo drew once, at 171 px (45.6 dB), no UNDER. Drawn in one run only, as the reel is random.
+RESULT 1019 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1600x900@1.25, one run, no UNDER. The lowest is the diamond halo 288 at 147 px (44.8 dB); the seven halo 46.2, the amethyst 51.9.
+RESULT 1020 (2026-12-09, DONE, measurement, no change): idle slots at 1024x768@2, one run: 16 measured files, 395,872 bytes (`stat -c %s` on each drawn name, the method of 1004). Phone idle 1004 was 306,904 bytes at 390x844@2, the 1280x800@2 idle was 380,466 (1008).
 RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 1440x900@2, one run: 18 measured pairs, 2 masters skipped (stage-gem-2x has no PNG). The 18 unique drawn files total 720,054 bytes (`stat -c %s` on each name, found under `assets/`; the win state adds the 288 halos and the star burst on top of the idle state). No halo or burst line fell under 41 dB, so no file changes.
 
 ### Vision (round, 2026-12-09, after queue 990; the queue is spent)
@@ -11355,10 +11359,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1012 to 1016; the queue is spent)
 
-1. (queue 1017) The crown halo at a 2x tablet: `WIN=1` at 1024x768@2, three runs. Check: every crown halo line reads 41 dB or better; a copy under 41 is written as UNDER with its box, and the phone family is not re-opened here.
-2. (queue 1018) The seven halo at a 3x phone: `WIN=1` at 390x844@3, two runs. Check: every seven halo line reads 41 dB or better.
-3. (queue 1019) The win state at 1600x900@1.25: `WIN=1`, one run. Check: no UNDER line; a RESULT line with the lowest halo and burst.
-4. (queue 1020) Idle byte survey at 1024x768@2 against the queue 1008 and 1004 figures: measurement only, one RESULT line with the file count and total.
+1. (queue 1017, DONE, see its RESULT below) The crown halo at a 2x tablet: `WIN=1` at 1024x768@2, three runs. Check: every crown halo line reads 41 dB or better; a copy under 41 is written as UNDER with its box, and the phone family is not re-opened here.
+2. (queue 1018, DONE, see its RESULT below) The seven halo at a 3x phone: `WIN=1` at 390x844@3, two runs. Check: every seven halo line reads 41 dB or better.
+3. (queue 1019, DONE, see its RESULT below) The win state at 1600x900@1.25: `WIN=1`, one run. Check: no UNDER line; a RESULT line with the lowest halo and burst.
+4. (queue 1020, DONE, see its RESULT below) Idle byte survey at 1024x768@2 against the queue 1008 and 1004 figures: measurement only, one RESULT line with the file count and total.
 5. (queue 1021) Notes housekeeping: the header names this list; each queue 1017 to 1020 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
