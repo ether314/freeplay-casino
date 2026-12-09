@@ -13516,7 +13516,12 @@ Queue 796 (2026-12-09), results:
 2. Checked at 1366x768@1 (star-144 52.4 dB), 1024x768@1.25 (star-144 48.0), 1280x800@1.25 (star-144 48.0) and 390x844@2 (star-144 51.1): unchanged, all above 42.
 3. Stage cover at 1x: 42.5 dB at 1366 by 768 and 1280 by 720, read only (no copy changed).
 4. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
-Queue 797 next: the reel symbols at 1024 by 768 at 1x and 1366 by 768 at 1x, three runs each, to check the 1x density after the 117 and 95 copies; then the lobby symbols at 1366 by 768 at DS=1. Any copy under 41 goes to the same fix (an exact copy at that box, then the sharp or default srcset, one line) and to Blocked after two failures.
+Queue 797 (2026-12-09), results at 1x, three runs each:
+1. RESULT: reel symbols at 1024x768@1: lowest crown-117 at 103 px 42.3 dB, stage-gem cover 42.5. Nothing under 41.
+2. RESULT: reel symbols at 1366x768@1: the same two lowest, crown-117 42.3, stage cover 42.5. Nothing under 41.
+3. RESULT: lobby symbols at 1366x768 DS=1: all 9 pairs at or above 42, lowest 42.65 dB.
+4. Standing audit: not run; no srcset or css change shipped in this queue.
+Queue 798 next: the reel symbols at 1920 by 1080 at 1x, three runs, then the lobby symbols at 1920 by 1080 at DS=1. Same rule as before: any copy under 41 gets an exact copy at its box, one line in the srcset, and a Blocked entry after two failures.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
