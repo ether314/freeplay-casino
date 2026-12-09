@@ -11,6 +11,10 @@ export const BAND_LABELS = ['0–10', '11–20', '21–30', '31–60', '61+'];
 export const PAYS = [0.4, 0.5, 0.7, 1.2, 3.86];
 /** The Boost: 31 to 60 steps pay 1.26x and 61 or more pay 4.31x, for a 102% return. */
 export const BOOST_PAYS = [0.4, 0.5, 0.7, 1.26, 4.31];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the long falls. 0 to 20 steps pay nothing; 21 to 30 pay 1x, 31 to 60 pay 3x, 61 or more 5.31x. */
+export const WILD_PAYS = [0, 0, 1, 3, 5.31];
+/** The Boost's Wild table: the same 102.0000% return, 31 to 60 steps 3.06x and 61 or more 5.76x. */
+export const BOOST_WILD_PAYS = [0, 0, 1, 3.06, 5.76];
 
 /** The next number in the hailstone rule. */
 export const next = (n) => (n % 2 === 0 ? n / 2 : 3 * n + 1);
