@@ -47986,3 +47986,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1515. Vision: roulette's Repeat is at least 44 px tall at 320 × 568. Check: Repeat's bounding box height is at least 44 px at 320 × 568.
   1516. Vision: roulette's Undo and Clear are at least 44 px tall at 320 × 568. Check: both bounding boxes are at least 44 px tall at 320 × 568.
 - Start: queue item 1514.
+
+## Set 1273 (1514, 1515 and 1516 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1514 (bet spot at least 44 px, 320 × 568): the first enabled `.spot` measures 158 × 48 px. Passes.
+- Item 1515 (Repeat at least 44 px tall, 320 × 568): 82 × 46 px after a bet ("Repeat last"). Passes.
+- Item 1516 (Undo and Clear at least 44 px tall, 320 × 568): 68 × 46 px each. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1517. Vision: roulette's text passes the contrast check at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids roulette --report FILE` exits 0.
+  1518. Vision: roulette's keyboard Tab reaches every visible control and each has a focus outline. Check: `node tools/ui/audit.cjs keyboard --ids roulette --report FILE` exits 0.
+  1519. Vision: roulette's bet controls stay above the fold at 390 × 844 (the fold check). Check: `node tools/ui/fold-check.cjs` prints no fold for roulette.
+- Start: queue item 1517.
+
+## Set 1274 (1517, 1518 and 1519 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1517 (roulette contrast): `node tools/ui/audit.cjs contrast --ids roulette` prints "CONTRAST: clean (2 screens at 390, 1280 px)" and exits 0. Passes.
+- Item 1518 (roulette keyboard): `node tools/ui/audit.cjs keyboard --ids roulette` prints "KEYBOARD: clean (1 screens)" and exits 0. Passes.
+- Item 1519 (roulette above the fold, the fold check): `node tools/ui/fold-check.cjs` reports 0 folds across 316 routes, and 0 stage gaps outside the 8 to 24 px band. Passes for roulette and every other route.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set. Every check on roulette passes, so the next items move to other games' tap targets.
+- Queue (open; three items):
+  1520. Vision: crash's dock buttons are at least 44 px tall at 320 × 568. Check: every visible `button` in the crash dock measures at least 44 px tall at 320 × 568.
+  1521. Vision: keno's Play button is at least 44 px tall at 320 × 568. Check: keno's Play button measures at least 44 px tall at 320 × 568.
+  1522. Vision: mines' cells are at least 40 px square at 320 × 568. Check: the first `.mn-cell` measures at least 40 px in both width and height at 320 × 568.
+- Start: queue item 1520.
