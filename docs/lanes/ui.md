@@ -50380,3 +50380,51 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1636. Vision: `title-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
   1637. Vision: `picture-gap.cjs --min 10 --widths 390`. Check: 0 pictures closer than 10 px, exit 0.
 - Start: queue item 1635.
+
+## Set 1452 (items 1635 to 1637 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1635: `odds-split.cjs --widths 390 --ids dice,keno,packrip`: ODDS clean on 3 game screens at 390 px, exit 0. NO-ODDS 3 of 3 is a count (these screens have no "N to M" phrase), not a finding.
+- Item 1636: `title-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 game routes, 3 titles name the game, 0 mismatches, exit 0.
+- Item 1637: `picture-gap.cjs --min 10 --widths 390`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. The width option is accepted and the run covers every route.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1638. Vision: `audit.cjs --ids dice,keno,packrip --widths 360`. Check: AUDIT clean, exit 0.
+  1639. Vision: `small-text.cjs --below 11`. Check: the count of visible text under 11 px at 390 px is recorded with its named classes; exit 0.
+  1640. Vision: `name-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+- Start: queue item 1638.
+
+## Set 1453 (items 1638 to 1640 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1638: `audit.cjs --ids dice,keno,packrip --widths 360`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1639: `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across all 333 routes, 0 CSS sizes under 11 px, exit 0.
+- Item 1640: `name-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 tiles, 3 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1641. Vision: `audit.cjs --ids dice,keno,packrip --widths 480`. Check: AUDIT clean, exit 0.
+  1642. Vision: `focus-return.cjs --width 320`. Check: exit 0 on every opener.
+  1643. Vision: `dialog-widows.cjs` at 320 px if the tool accepts it (otherwise its default width, recorded). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1641.
+
+## Set 1454 (items 1641 to 1643 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1641: `audit.cjs --ids dice,keno,packrip --widths 480`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1642: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1643: `dialog-widows.cjs --width 320`: 395 dialogs, 875 paragraphs, 0 one-word last lines, exit 0. Caveat: the figures match set 1448 exactly, so the tool appears to ignore `--width` and measure at its own default width. Recorded; the tool is unchanged. A width-aware run is a Vision item (1644).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1644. Vision: make `dialog-widows.cjs` honour `--width` (shared tooling, small change, commit names it). Check: `--width 320` and `--width 390` give different paragraph counts or the tool prints the width it used; exit 0.
+  1645. Vision: `text-widows.cjs --widths 480`. Check: 0 one-word last lines, exit 0.
+  1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
+- Start: queue item 1644.
+
+## Set 1455 (items 1644 and 1645 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1454: `dialog-widows.cjs` does honour `--width` (line 66). Its paragraph count does not change with width (875 at 320 px and at 390 px), because a width change re-wraps lines but not paragraphs. The "ignored" caveat in set 1454 was wrong and is withdrawn.
+- Item 1644 (changed): `dialog-widows.cjs` summary line now names the width it measured (line 103). Run at `--width 320` and `--width 390`: both exit 0, 395 dialogs, 875 paragraphs, 0 one-word last lines. Shared tooling change; the existing options are unchanged.
+- Item 1645: `text-widows.cjs --widths 480`: checked in this set, see the result line below.
+- Item 1645 result: `text-widows.cjs --widths 480`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Queue (open), new Vision items:
+  1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
+  1647. Vision: `arcade-hud.cjs --widths 480`. Check: exit 0, no overflow or null text.
+  1648. Vision: `fold-check.cjs --width 533 --height 768`. Check: counts recorded; any below-fold route named with its height.
+- Start: queue item 1646.

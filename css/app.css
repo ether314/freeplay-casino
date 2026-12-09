@@ -1843,3 +1843,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.sixcount, .sixcountboost) .ck-pays { row-gap: 0 !important; }
 }
+
+/* UI-O1236-1: Just One Big and Same Half at 568 by 320: the Roll/Deal button ends about 8px below the edge. Trim the paytable and dice gaps, and the Roll button's padding (its row sits 5px too low). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .ck-screen { margin-bottom: 0 !important; }
+  body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}

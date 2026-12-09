@@ -100,6 +100,6 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
       console.log(`WIDOW ${r.id.padEnd(20)} ${r.label.padEnd(12)} ${JSON.stringify(w)}`);
     }
   }
-  console.log(`dialogs measured ${dialogs} (routes ${ids.length}); paragraphs ${paragraphs}; one-word last lines ${widows}`);
+  console.log(`dialogs measured ${dialogs} (routes ${ids.length}) at ${WIDTH} px; paragraphs ${paragraphs}; one-word last lines ${widows}`);
   process.exit(widows ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
