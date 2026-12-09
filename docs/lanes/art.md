@@ -13709,7 +13709,8 @@ Queue 877 (2026-12-09), results at 1920x1080@1.5: lobby dice lowest 42.76 dB, al
 Queue 878 (2026-12-09), results at 1024x768@1.5, three runs: stage cover 41.3 dB (NEAR, known family); amethyst-160 at 154 px 41.4 dB (NEAR, kept, the same as at 1366 by 768 at 1.5x in queue 840). Nothing under 41.
 Queue 879 (2026-12-09), results at 1024x768@1.5, three runs: logo-gem-rush-320 at 259 by 65 px 45.8 dB (kept).
 Queue 880 (2026-12-09), results at 1024x768@1, three runs: logo-gem-rush-224 at 172 by 43 px 45.2 dB (kept).
-Queue 881 next: the logo's readings across the set are all above 42. Next, from the Vision list: the boost logo, which is drawn only in the boost state; the harness draws no boost frame, so this item is recorded as not readable and parked under Blocked with that reason, and the next item is the stage portrait at 390 by 844 at 1.5x, three runs, read only. Same rule as before.
+Queue 881 (2026-12-09), results at 390x844@1.5, three runs: stage-gem-portrait cover at 716 to 718 by 1101 to 1104 px, 41.8 to 41.9 dB (NEAR, kept; the 1.5 density is above the parked 1.25 family). Nothing under 41.
+Queue 882 next: the portrait at 1.5x reads NEAR on phone boxes. Next, from the Vision list: the portrait cover at 360 by 800 at 1.5x (three runs), a second phone width at this density, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
