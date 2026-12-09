@@ -9,11 +9,16 @@
 .gf-gap { position: absolute; transform: translateX(-50%); min-width: 22px; padding: 0 6px; height: 22px; line-height: 22px; text-align: center; border-radius: 11px; background: rgba(255, 255, 255, 0.14); color: var(--text); font-weight: 800; font-size: 13px; }
 .gf-gap.min { background: var(--gold); color: #1b1230; }
 @media (prefers-reduced-motion: reduce) { .gf-cell { transition: none; } }
+.gf-risk { display: flex; gap: 8px; justify-content: center; }
+.gf-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.gf-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.gf-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .gapfill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .gapfill .game-head { grid-column: 1 / -1; }
   .gapfill .gf-line { grid-column: 1; grid-row: 2 / span 3; }
   .gapfill .dice-message, .gapfill .bj-panel, .gapfill .hint { grid-column: 2; width: 100%; margin: 0; }
   .gapfill .hint { display: none; }
+  .gapfill .gf-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .gapfill .bj-panel { gap: 6px; }
 }
