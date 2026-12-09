@@ -47796,3 +47796,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1474. Vision: the top bar's "Your numbers" weight is the same on the six chip games at 390 × 844 (one chrome weight). Check: computed `font-weight` of "Your numbers" is one value across the six (to be measured).
 - Start: queue item 1472.
 
+## Set 1259 (1472 to 1474 pass; queue refilled with a change of direction)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1472 (ghost colour the same at 320 × 568): one value, `rgb(255, 250, 242)`, on the six. Passes.
+- Item 1473 (weight unchanged on press at 320 × 568): equal before and after a press on all six. Passes.
+- Item 1474 ("Your numbers" weight the same across the six at 390 × 844): one value, 600. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Direction note: the last twelve sets were consistency guards. They pass, but they add little for a player. The next queue items change the look, each with a check that proves it.
+- Queue (open; three items):
+  1475. Vision: the chip games' result line gets a short win/lose tint only where the result is a win or a loss (the `.dice-message.win` and `.lose` colours exist; check they differ from the default text colour on the six at 390 × 844). Check: `.dice-message.win` and `.lose` computed colours differ from the default `rgb(255, 250, 242)` where the classes exist on the routes (to be measured after a win or loss is shown, or read from the CSS rule).
+  1476. Vision: the dock's primary button shows a visible pressed state on a phone (a darker or pushed-in face while the finger is down). Check: the computed `transform` or `box-shadow` of a `.btn-primary` changes between pointer down and up on crash at 390 × 844 (to be measured; if no change, design the press state in `css/app.css` and re-measure).
+  1477. Vision: the Bet and Roll labels on the dock primary buttons are at least 16 px at 390 × 844 for readability on a phone in sunlight. Check: the computed `font-size` of each dock `.btn-primary` is at least 16 px on the six (to be measured).
+- Start: queue item 1475.
+
