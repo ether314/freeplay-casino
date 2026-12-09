@@ -1,6 +1,9 @@
 ## UI lane: Deal and Flip buttons on 24 more games are on screen on a phone held sideways at 568 by 320
 
 The card row is drawn a little smaller and the message sits closer to it in that size, so Deal ends on the screen for both-black, both-high, both-low, double ace, lucky seven and their boosts. The routes below 320 px go from 215 to 191.
+## Games lane: Zigzag and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 720 orders). Wild pays nothing for three or four turns and moves the money to rows with fewer turns (19.6×, 3×, 2×; 41.2× with no turns on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 
 ## UI lane: Ace Hunt, Ace or King and Top Card's Draw button is on screen on a phone held sideways at 568 by 320
 
