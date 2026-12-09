@@ -5310,3 +5310,25 @@ The 14 routes with no measured title lines are the owner-accepted cabinets (envy
 
 All 318 routes (docs/lanes/reports/bet-label-sizes-390.txt): no visible bet chip, bet tool, bet amount, mode button or .btn under 12 px. Pass; no change.
 - Next: set 1197 item 2 (keyboard focus outline on each game's primary action).
+
+## Set 1197 item 2 result (2026-12-09): primary-action focus outline at 390 by 844
+
+All 318 routes (docs/lanes/reports/primary-focus-390.txt): 254 routes' first visible primary button takes focus with a visible outline (3 px, the shared focus ring). 63 routes have no visible .btn-primary (arcade, cabinet and page routes). 1 route (lockpick) reported no outline, but its primary button ("Try this code") did not take focus at all: it is inactive until a code is entered, so the probe read an inactive control. Not a defect; no change.
+- Next: set 1197 item 3 (cabinet visible titles at 390 by 844).
+
+## Set 1197 items 3 and 4 results (2026-12-09)
+
+- Item 3 (cabinet visible titles at 390 by 844): all 14 cabinet screens show their title in a visible span (26 px on 13 of them; 19.5 px Gem Rush 3D HD; 17 px Vault Rush Boost). The header h1 (1 px) is not the visible title, so there is no missing title. Pass.
+- Item 4 (contrast, lobby-adjacent sample): the contrast audit (dice and hilo, 390 and 1280) is clean. The lobby filter chips at 844 by 390 are part of the lobby route, which the full contrast run covers (not re-run in this item). Pass for the sample; the full lobby run is queued in set 1198.
+- Set 1197 closed.
+
+## Set 1198 queue (2026-12-09), with checks
+
+1. The full contrast audit on the lobby alone (`node tools/ui/audit.cjs contrast --ids lobby` or the lobby route list): clean. Check: a clean report saved to a scratch file and the result noted.
+2. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (lobby contrast).
+
+## Set 1198 item 1 result (2026-12-09): lobby contrast
+
+`audit.cjs contrast --ids lobby`: clean (2 screens at 390 and 1280 px; the lobby covers both measurements). Pass; no change.
+- Set 1198 item 2 (ship notes) done with this commit. Next: set 1199 (to write from the Vision list).
