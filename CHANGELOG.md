@@ -1,3 +1,7 @@
+## Games lane: Mirror Maze, a light-beam game (NEW)
+
+- A 3×3 grid holds "/" and "\" mirrors in some cells. A beam of light enters the left edge of the middle row and bounces off every mirror in its way, drawn piece by piece, until it leaves the grid. The number of bounces pays: none (a straight shot) 5×, one to three 0.2× to 0.7×, four 1.5×, five 2.2×, six or seven 4.24×, eight or more 13.2×. Return 96.0000%, exact over all 19,683 layouts (`node tools/simulate-mirrormaze.mjs`, which also checks that every beam retraces itself from its exit). **Mirror Maze Boost** (player-favored) pays 5.09× for six or seven bounces and 15.84× for eight or more and returns 102.0000%. With reduced motion the beam shows at once.
+
 ## Games lane: Symmetry Grid, a pattern game (NEW)
 
 - A 3×3 grid of light and dark cells is dealt, and the game turns and flips it, one move at a time, to see whether it looks the same: a quarter turn, a half turn, a left-right mirror, an up-down mirror and the two diagonal mirrors. The set of moves that match decides the pay: no symmetry 0.2×, one mirror line 1×, a half turn only 3×, two diagonal or two straight mirrors 6×, all eight 15.24×. Return 96.0000%, exact over all 512 patterns (`node tools/simulate-symmetrygrid.mjs`, with a Burnside's-lemma check of every move). **Symmetry Grid Boost** (player-favored) pays 19.08× for all eight and returns 102.0000%. With reduced motion the result shows at once.
