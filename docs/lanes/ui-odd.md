@@ -3945,3 +3945,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 2 DONE: rule `UI-O1051-1` on Dice Duel and boost: side-by-side stake panel, dice 64 px, stats on one line (44 px). Roll bottom 603 to 534 px at 667 by 375 (official check). Partial: still 159 px below the fold.
 - Item 3 DONE: screenshot read at 667 by 375: labels, dice and message visible; `audit.cjs --widths 320,390`: clean, exit 0.
 - Next, set 1052: Dice Duel's remaining blocks are the two stat-and-dice rows (about 150 px for the screen) and the pays line (67 px). Those need a structural change, not a rule, so set 1052 is the Vision item: measure one two-dice game family at 390 by 844 portrait is out of scope; instead, pick the next family from the 560 to 630 px list (Two Dice, Chuck-a-Luck, Baccarat, Sum Ten) and use the set 1051 method: block dump, injected variants, shipped partial if it moves.
+
+## Set 1052 result (2026-12-09): stake panel side by side on five families, partial
+- Item 1 DONE (screen of seven routes with the side-by-side panel, injected): Suit Hunt 603 to 574, Rock Paper Scissors 585 to 556, Cherry Scatter 555 to 526, Vault Key 583 to 554, Dragon Tiger 552 to 523. Ladder and Coin Streak not shipped: their stake panel is 184 px tall (an extra row), so the rule does not fit them.
+- Item 2 DONE: rule `UI-O1052-1` on the five families and their boosts. Official landscape check: Suit Hunt 574, Rock Paper Scissors 556 (boost 573), Cherry Scatter 526, Vault Key 554, Dragon Tiger 523. All still below the fold (by 148 to 199 px): partial.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the ten routes: clean, exit 0. Landscape: sideways 0, Close reachable 0.
+- Next, set 1053: the remaining 560 to 630 px routes that already carry a rule (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel done in set 1051): measure what is left in each stack by block dump (the dice and table height), and pick the single tallest block as the next lever.
+- Usage figures: not visible (weekly and five-hour).
