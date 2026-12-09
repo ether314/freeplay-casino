@@ -1816,3 +1816,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game .game-head { margin-bottom: 0; }
   body .game .ck-die { zoom: 0.55; }
 }
+
+/* UI-O1231-1: Six Again at 568 by 320: the pick row, the dice row, the total and the message take smaller margins, so Roll ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.sixagain, .sixagainboost) .sa-picks { margin: 0 !important; }
+  body .game:is(.sixagain, .sixagainboost) .sa-dice { margin: 0 !important; }
+  body .game:is(.sixagain, .sixagainboost) .dice-message { margin-top: 2px !important; }
+  body .game:is(.sixagain, .sixagainboost) .bj-panel { margin-top: 0 !important; }
+  body .game:is(.sixagain, .sixagainboost) .game-head { margin-bottom: 0; }
+}

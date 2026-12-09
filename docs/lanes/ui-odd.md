@@ -5620,3 +5620,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 358 px group (sixagain, sixagainboost, then diceclimb at 360 px).
 
+## Set 1231 (2026-12-09): Six Again at 568 by 320 (shipped 3fdbdd64)
+- Rule UI-O1231-1 (landscape, max-height 330px): pick row and dice row margins 0; message top 2 px; panel top 0; header bottom 0. Two routes: sixagain, sixagainboost. Roll was at 355 px; now clear. Count 237 to 235.
+- Tried and removed in this set: a dice zoom of 0.85 and a dice-row height of 44 px; neither moved Roll (the dice row's height is set elsewhere). Recorded so the next session does not repeat them.
+- Audit at 320 and 390 clean (2 screens); smoke test on sixagain, sixagainboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Dice Climb (360 px, diceclimb and diceclimbboost), then Star Pair (363 px), measured the same way.
+
