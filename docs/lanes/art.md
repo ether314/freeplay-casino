@@ -13639,7 +13639,10 @@ Queue 825 (2026-12-09), results at 390x844@3, three runs:
 1. RESULT: spin-gem-904 at 902 by 198 px 43.5 dB (above 42), spin-sheen-256 57.0 dB. The lowest copy is the stage cover (`stage-gem-portrait` at 1432 by 2203 px) 41.4 dB (NEAR, the known stage family). Nothing under 41.
 2. Not read: the boost spin at desktop 2x (the boost state is not drawn in idle; the harness does not trigger a spin start, so it is left for a later queue that adds a spin-start step).
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 826 next: the NEAR spin family (41.0 to 41.4 dB at desktop 2x) is read and kept. Next: the stage's 1x desktop cover (`stage-gem.webp` at 1280 by 800 at 1x, the 42.5 reading) read at 1600 by 900 at 1x and 1440 by 900 at 1x, three runs each. Same rule as before.
+Queue 826 (2026-12-09), results at 1x, three runs each:
+1. RESULT: stage cover at 1600x900@1 and 1440x900@1: stage-gem cover at 1102 to 1105 by 689 px, 42.0 dB on every run (at the line, kept). The lowest copy in each view is that cover. Nothing under 41.
+2. Standing audit: not run; no srcset or css change shipped.
+Queue 827 next, from the Vision list: the desktop stage cover at 2x is the one stage view no queue has read at 1600 by 900 (`stage-gem-2x`, the parked family: no PNG master, so the harness skips it). Read only what the harness can score: the cover at 1600 by 900 at 1.25x (three runs), then the stage's boost cover at 1440 by 900 at 1x (three runs, if the harness draws it). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
