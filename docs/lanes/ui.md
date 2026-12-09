@@ -1020,6 +1020,7 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
    RECURRED 2026-11-29 (run `all771`, five lines, the same five). The diagnostic gives the sample point of each line: Deal at 745,644 (the canvas box 240,124, 800 by 600, on top), ₿5 at 603,571, Place your bet at 640,326, ₿10 at 677,571, and For adults (18+). at 640,783 on `div.chips` (box 499,740, 282 by 60). The Deal line is the strong one: the pixels under the Deal text are rgb(17,10,14), dark felt, where the gold button is at rest, so in that screenshot the canvas was painted over the button. The reason is CSS stacking: `.bj3d` is absolute with z-index 0 and `.btn` is static, so the canvas paints over any static control it overlaps. Two readings are open. (a) The canvas does overlap the button at that moment. (b) The button sits 200 px higher than my probe finds it (745,644 against 745,844 at 900 px), so the layout differed when the audit read it. Not yet told apart: the probes at 800 and 900 px and the isolated contrast runs never show the overlap. Next step when it recurs: read the Deal's own rect and the `.felt` class at the failing screenshot, then either give the controls above the canvas a stacking rule in `css/bj3d.css` (games lane file: a cross-lane change, logged in `docs/lanes/cross-lane.md`) or fix the layout that moved them. Never exempt the line.
 
 ## Blocked
+- UI-1649 sixsymbols and sixsymbolsboost stage at 533 by 768 (Roll bottom 1076 px, set 1456): the stage that makes the button tall is not yet named. Tried: one headless probe script that lists the tall elements on the route. The run was refused by the auto-mode permission check, so no element was measured. Not retried. What would settle it: a route-level measurement of the stage heights, run by a path the permission check allows, or a reading of js/games/symbols.js for the tall block. Item 1649 is parked; the rest of the queue continues.
 - Keno landscape bet row (queue 1343, set 1214): at 568 × 320 the result line covers the ½ and 2× buttons, and at 844 × 390 the `bet-amount` label and another dock button cover the ₿1 to ₿50 row (scroll 400 px). Tried: (1) raising the `.bj-panel` z-index (no effect: keno's `.bj-panel` is `display: contents`); (2) `body .game.keno .bj-panel > .bet-line { z-index: 62 }` (fixed portrait 390 × 844 only; landscape still covered). Evidence: `elementFromPoint` probe, set 1214. Unblock: find which landscape rule gives the result line and the amount label their stacking, and give keno's bet row one stacking order for landscape.
 
 - RESOLVED UI-W429-13 (was UI-W429-7): the arcade stat row `.gs-hud` may wrap (`css/app.css`, one rule). Under WCAG 1.4.12 spacing the lottery and marbles stat blocks pushed the row past the screen; the row now wraps instead. Full list at 390 by 844 under spacing: clean (284 routes). The two earlier attempts stay as evidence: wrapping the labels alone broke normal text, and a wider column also broke 361 px.
@@ -50440,3 +50441,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1650. Vision: `fold-check.cjs --width 390 --height 844` (the default phone fold). Check: counts recorded; the folds named.
   1651. Vision: `text-widows.cjs --widths 768`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1649.
+
+## Set 1457 (items 1650 and 1651 done; 1649 parked)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1649: parked under Blocked (UI-1649). The probe run that would name the tall stage was refused by the auto-mode permission check, so the stage is still unmeasured. Not retried; the item stays in the Blocked list with what would settle it.
+- Item 1650: `fold-check.cjs --width 390 --height 844`: 325 action buttons measured, 100 stages measured, 0 folds, 0 gaps outside the band, exit 0.
+- Item 1651: `text-widows.cjs --widths 768`: 1790 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1652. Vision: `odds-split.cjs --widths 768`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1653. Vision: `dot-start.cjs --widths 768`. Check: 0 findings, exit 0.
+  1654. Vision: `audit.cjs --ids lobby,packrip,dice --widths 1280`. Check: AUDIT clean, exit 0 (the lobby route id is included only if the tool accepts it; otherwise the lobby is checked by default).
+- Start: queue item 1652.

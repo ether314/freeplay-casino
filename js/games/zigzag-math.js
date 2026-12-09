@@ -9,6 +9,11 @@ export const ORDERS = 720;
 export const PAYS = [20.4, 4, 1, 0.5, 0.2];
 /** The Boost: a row with no turns pays 42, for a 102% return. */
 export const BOOST_PAYS = [42, 4, 1, 0.5, 0.2];
+/** The Wild table: the same 96% return, but three and four turns (422 orders in 720) pay nothing and the money moves to fewer turns.
+ * 2 x 19.6 + 60 x 3 + 236 x 2 = 691.2 = 0.96 x 720, exact (tools/simulate-zigzag.mjs). */
+export const WILD_PAYS = [19.6, 3, 2, 0, 0];
+/** The Boost's Wild table: the same +21.6 on a row with no turns as the Calm Boost, so 41.2 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = [41.2, 3, 2, 0, 0];
 
 /** The number of turns in an order of heights (an array of numbers). */
 export function turns(heights) {
