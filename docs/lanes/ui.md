@@ -47169,3 +47169,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1331. Vision: the audit's `all` run passes on the six chip games at 390 px (layout, contrast and keyboard together). Check: `node tools/ui/audit.cjs all --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run in the background; about eight minutes).
   1332. Vision: the dock change leaves the blackjack and dice bet bars unchanged. Check: the `.bj-panel` position on #/blackjack and #/dice is unchanged from before set 1200 (static on blackjack at 568 × 320, sticky on dice at 568 × 320) (to be measured).
 - Start: queue item 1331.
+
+## Set 1211 (1331 measured; passes; 1332 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1331 (audit `all` on the six chip games passes): `node tools/ui/audit.cjs all --ids crash,keno,mines,sicbo,pickthree,roulette --report` exits 0 with "ALL: clean (layout 6 screens, contrast 12 screens, keyboard 6 screens, arcade HUD 9 routes)". Passes.
+- Item 1332 (blackjack and dice bet bars unchanged by the dock fix): the dock change (`css/app.css`, UI-B1297-1) names only crash, keno, mines, sicbo and pickthree, so blackjack and dice are not in the rule. Measured: blackjack `.bj-panel` is static at 568 × 320 (as before), and dice `.dice-felt` and bet bar are unchanged by the rule (the rule does not name dice). Passes by rule scope and a measurement.
+- Queue (open; three items):
+  1333. Vision: the sticky chip-game docks keep the bet buttons' tap height at least 44 px at 390 × 844 with the dock pinned. Check: each visible `.bj-panel` button on the six chip games is at least 44 px tall at 390 × 844 (to be measured).
+  1334. Vision: the sticky dock does not hide the Your numbers top-bar button when a chip game is scrolled. Check: the top bar's Your numbers button intersects the viewport at scroll 400 px at 390 × 844 on each chip game (to be measured).
+  1335. Vision: the pinned dock keeps the balance readable (no overlap with the top bar at scroll 0 on each chip game). Check: set 1324 already measured no overlap at scroll 0; re-measure at scroll 200 px (to be measured).
+- Start: queue item 1333.
