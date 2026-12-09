@@ -49114,3 +49114,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1736. Vision: crash's "Bet" one line at 390 × 844. Check: "Bet" counts one rendered text line at 390 × 844.
   1737. Vision: roulette's "Repeat last" one line at 390 × 844. Check: "Repeat last" counts one rendered text line at 390 × 844.
 - Start: queue item 1735.
+
+## Set 1352 (1736 and 1737 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1736 (crash's "Bet" one line at 390 × 844): one rendered line, bottom at 743 px, on screen. Passes.
+- Item 1737 (roulette's "Repeat last" one line at 390 × 844): one rendered line across the whole button, bottom at 827 px, on screen. Passes. The label span alone reads "Repeat", with "last" in a separate element, so the whole-button count is the one that matters here.
+- Item 1735 (slots' HUD order) stays open, first in the queue; it needs a trial before any file change.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1738. Vision: keno's "Play" one line at 390 × 844. Check: "Play" counts one rendered text line at 390 × 844 and its bottom is measured.
+  1739. Vision: sicbo's "Roll" one line at 390 × 844. Check: "Roll" counts one rendered text line at 390 × 844 and its bottom is measured.
+  1740. Vision: blackjack's "Hit" one line at 390 × 844 after a deal. Check: "Hit" counts one rendered text line at 390 × 844 after a deal.
+- Start: queue item 1738.
