@@ -13655,7 +13655,8 @@ Queue 830 (2026-12-09), results at 390x844@1.5, three runs for the reel:
 Queue 831 (2026-12-09), results at 430x932@1.25, three runs: stage-gem-portrait-512 at 627 by 966 px 40.5 dB (UNDER, the same parked portrait family; added to its Blocked entry). No copy changed.
 Queue 832 (2026-12-09), results at 390x844@1.25, three runs: stage-gem-portrait-512 at 596 by 918 px 40.8 dB (UNDER; the parked portrait family, now at four widths). Trial copies, q90 40.9 dB and q95 42.1 dB at 63.8 KB, recorded under Blocked; none shipped (one copy per width, and the stage byte budget is the owner's decision).
 Queue 833 (2026-12-09), results at 1x desktop, three runs each: the logo is logo-gem-rush-288 at 197 by 49 px (1440 by 900, 48.5 dB) and at 246 by 62 px (1920 by 1080, 44.1 dB). Both above 42; nothing under 41 in either view.
-Queue 834 next: the logo at 1440 by 900 at 1.25x and 1920 by 1080 at 1.5x (three runs each), the density rules the logo has not been read at on desktop. Same rule as before.
+Queue 834 (2026-12-09), results, three runs each: the logo at 1440x900@1.25 is logo-gem-rush-320 at 246 by 62 px, 46.7 dB; at 1920x1080@1.5 it is logo-gem-rush-512 at 370 by 92 px, 52.4 dB. Both above 42.
+Queue 835 next: the light bar at desktop 1920 by 1080 at 1x and 1.25x (three runs each), the one desktop density set not read for the bar since queue 818. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
