@@ -49552,3 +49552,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1421. Vision: the Paytable mode at 1280 px on the same routes. Check: `node tools/ui/odds-split.cjs --paytable --widths 1280 --report FILE` ends "DONE exit=0".
   1422. Vision: the odds sweep's report names a route that has no visible text to read (a count of skipped screens). Check: the summary line of the screen mode says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count.
 - Start: queue item 1420.
+
+## Set 1383 (1420 passes; 1421 running; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1420 (the Paytable mode at 390 px on every route): 53 Paytable dialogs opened and clean; 266 routes have no Paytable control and were skipped. Report ends "DONE exit=0". Passes.
+- Item 1421 (the same at 1280 px): run in the background (a foreground run of 290 seconds was cut off, exit 124). Result recorded in the next set.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No game or shared file changed in this set.
+- Queue (open; three items):
+  1421. Paytable mode at 1280 px on every route, running in the background (see above); check: its report ends "DONE exit=0".
+  1422. Vision: the screen sweep's summary says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count. Check: `node tools/ui/odds-split.cjs --widths 390 --report FILE` shows that count on its summary line.
+  1423. Vision: the sweep's background run for every route (a run that takes over 290 seconds) has a `--ids` split option, so the full run is written in two halves. Check: `--ids` with the first and second half of the route list each finish within 290 seconds.
+- Start: queue item 1422.
