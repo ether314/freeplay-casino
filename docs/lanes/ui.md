@@ -49829,3 +49829,20 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1490. Vision: `text-widows.cjs --widths 390`, every route, after the binding change. Check: 0 one-word last lines, exit 0.
   1491. Vision: `dialog-widows.cjs --widths 320` after the heading change (dialog headings share the helper). Check: exit 0.
 - Start: queue item 1490.
+
+## Set 1407 (items 1489 to 1495 and 1497 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1489: `audit.cjs header --widths 412,533`, every game route: HEADER clean on 609 screens, exit 0.
+- Item 1490: `text-widows.cjs --widths 390`, every route: 0 one-word last lines in 1793 measured, exit 0.
+- Item 1491: `dialog-widows.cjs --widths 320`: 395 dialogs, 865 paragraphs, 0 one-word last lines, exit 0.
+- Item 1492: `text-widows.cjs --widths 320 --ids cyclecount,cyclecountboost`: 674 measured, 0 one-word last lines. The accepted header routes do not wrap to a three-line title.
+- Item 1493: `name-check.cjs` and `title-check.cjs`: exit 0 (329 game routes, 0 mismatches).
+- Item 1494: `title-sizes.cjs`: exit 0. The same note as set 1404: 19 routes have no visible game-head title, recorded.
+- Item 1495: `odds-split.cjs --widths 320 --ids cyclecount,cyclecountboost`: no split phrase; both screens have no "N to M" phrase (a count). Exit 0.
+- Item 1497: `return-text.cjs --ids cyclecount,cyclecountboost`: 2 routes, 2 header returns, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1496. Vision: `return-text.cjs --paytable` across every route with a Paytable (each dialog's return against its note). Check: exit 0, or each mismatch named here with its file. (A long run: background with a wait marker if it passes 280 seconds.)
+  1498. Vision: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost` (the dot check on the accepted pair). Check: 0 findings, exit 0.
+  1499. Vision: `audit.cjs --ids cyclecount,cyclecountboost --widths 390` (the full layout check on the accepted pair). Check: AUDIT clean, exit 0.
+- Start: queue item 1498.
