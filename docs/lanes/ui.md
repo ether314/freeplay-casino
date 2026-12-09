@@ -49383,3 +49383,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1387. Vision: the header check at 320 px for the boost titles. Check: `node tools/ui/audit.cjs header --ids cherryscatterboost,fourdiceboost,scratchboost --widths 320` is clean.
   1388. Vision: a route whose title is wider than the row at 320 px is named by the header mode. Check: `node tools/ui/audit.cjs header --ids cherryscatterboost --widths 320` reports clean and its report file ends with DONE exit=0.
 - Start: queue item 1386.
+
+## Set 1371 (1386, 1387 and 1388 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1386 (`all` reports a header finding when the phone rule is removed): the rule was removed from css/app.css temporarily, `all --ids cherryscatterboost --report FILE` printed "header   cherryscatterboost@390 ... 46px below the Lobby link's top" and "ALL: 1 finding(s): ... header 1", exit 1. css/app.css was restored from a saved copy; `git status` shows no change to it. Passes.
+- Item 1387 (the boost titles at 320 px): `header --ids cherryscatterboost,fourdiceboost,scratchboost --widths 320`: clean on 3 screens, exit 0. Passes.
+- Item 1388 (Cherry Scatter Boost alone at 320 px): clean on 1 screen, report ends "DONE exit=0". Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No game file changed in this set.
+- Queue (open; three items):
+  1389. Vision: Ace First's note keeps "pays 3 to 1" on one line at 1280 px. Check: the text "pays 3 to" and "1" are on one rendered line at 1280 × 800 on acefirst (the Vision item "Keep N to 1 on one line", from block 1076's review). Measure first; the fix is CSS only (a nowrap span or a non-breaking space in the note's markup if the file has one; a file change in the games lane's js is a cross-lane change).
+  1390. Vision: the desktop game header keeps the title and the Lobby link on one row at 1280 × 800 on dice, keno and cherryscatterboost. Check: each title's top is within 20 px of the back link's top and the title is one line.
+  1391. Vision: the header title's subtitle (the `small` span beside the title) keeps its own row at 390 × 844 on cherryscatterboost. Check: the span's top is below the title's bottom, and the span's text is one line.
+- Start: queue item 1389.
