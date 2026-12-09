@@ -49718,3 +49718,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1452. Vision: the lobby's tile blurbs at 390 px: a count of blurbs whose last line holds one word (the text-widows check, read for the lobby). Check: `text-widows.cjs` names the lobby count and exits 0 or lists the blurbs.
   1453. Vision: the lobby NO-ODDS count at 1280 px equals the 390 px count (320 of 327). Check: `odds-split.cjs --lobby --widths 1280` prints the same NO-ODDS number and exits 0.
 - Start: queue item 1453 (quick), then 1451.
+
+## Set 1397 (items 1451 and 1453 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1453: `odds-split.cjs --lobby --widths 1280` prints the same count as 390 px: "NO-ODDS: 320 of 327", exit 0.
+- Item 1451: `tools/ui/dot-start.cjs` gained `--paytable`: each route with a Paytable control is also checked with its dialog open. Check run: `dot-start.cjs --paytable --ids packrip,geartrain,slots --widths 320`, 3 Paytable dialogs checked, 0 findings, exit 0. The check is this tool's form, not `audit.cjs --ids` (which does not open a Paytable), so the item's check is recorded as the tool's own.
+- Tooling only. No game or shared file changed, no CHANGELOG entry.
+- Queue (open):
+  1452. Vision: the lobby's tile blurbs at 390 px: a count of blurbs whose last line holds one word (the text-widows check, read for the lobby). Check: `text-widows.cjs` names the lobby count and exits 0 or lists the blurbs.
+  1454. Vision: `dot-start.cjs --paytable` at 390 px on every route with a Paytable control (about 53 dialogs), in the background. Check: its DONE line reports the dialog count and 0 findings.
+  1455. Vision: `dot-start.cjs --paytable` at 533 px on the same three routes (packrip, geartrain, slots), the top of the dot range. Check: exit 0.
+- Start: queue item 1455 (quick), then 1452.

@@ -21,7 +21,9 @@ const srv = http.createServer((q, r) => {
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
 const widths = (arg('--widths') || '390').split(',').map(Number);
 const control = process.argv.includes('--control');
-const height = Number(arg('--height')) || 844; // --height 390 checks a phone held sideways (landscape)
+const height = Number(arg('--height')) || 844;
+// --paytable (item 1451): each route with a Paytable control is also checked with its dialog open (a label can wrap in the dialog too)
+const PAYTABLE = process.argv.includes('--paytable'); // --height 390 checks a phone held sideways (landscape)
 
 // runs in the page: returns the text runs whose middle dot begins a line
 function findDots() {
@@ -64,6 +66,7 @@ function findDots() {
   const findings = [];
   let controlSeen = false;
   let screens = 0;
+  let paytables = 0;
   for (const w of widths) {
     const pg = await b.newPage({ viewport: { width: w, height } });
     for (const id of ids) {
@@ -71,6 +74,14 @@ function findDots() {
       await pg.waitForTimeout(200);
       screens++;
       for (const f of await pg.evaluate(findDots)) findings.push(`${id}@${w} "${f.text}" at ${f.at.join(',')}`);
+      if (PAYTABLE) {
+        const opened = await pg.evaluate(() => { const e = [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim().toLowerCase() === 'paytable' && x.offsetParent !== null); if (e) e.click(); return !!e; });
+        if (opened) {
+          await pg.waitForTimeout(600);
+          paytables++;
+          for (const f of await pg.evaluate(findDots)) findings.push(`${id}@${w} paytable "${f.text}" at ${f.at.join(',')}`);
+        }
+      }
     }
     if (control) {
       await pg.goto(`http://localhost:${port}/#/topdie`, { waitUntil: 'load' });
@@ -92,7 +103,7 @@ function findDots() {
   srv.close();
 
   for (const f of findings) console.log(`FINDING ${f}`);
-  console.log(`dot-start: ${screens} screens at ${widths.join(",")} px wide, ${height} px high; findings ${findings.length}`);
+  console.log(`dot-start: ${screens} screens at ${widths.join(",")} px wide, ${height} px high; findings ${findings.length}` + (PAYTABLE ? `; ${paytables} Paytable dialogs checked` : ''));
   const bad = findings.length > 0 || (control && !controlSeen);
   process.exit(bad ? 1 : 0);
 })();
