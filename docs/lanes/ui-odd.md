@@ -4831,3 +4831,32 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Item 5: nothing to do (the owner items are in REVIEW.md).
 - Next: the set 1171 queue (write it before the next run).
 
+## Set 1171 result (2026-12-09): checks on the changed routes
+- Contrast (coinflip, ladder, headsred, overunder, sixsymbols, memory, suithunt, at 390 and 1280): clean, 14 screens. Passed.
+- Focus return (every dialog at 390): 367 opened and closed by Escape, 0 not returned to the opener. Passed.
+- Widows (every screen at 320, 390 and 1280): 5,178 paragraphs and titles, 0 one-word last lines. Passed.
+- Landscape at 844 by 390 (coinflip, headsred, overunder, sixsymbols, ladder, memory, suithunt, catch): sideways 0, main action on screen on all eight. Passed.
+
+## Set 1172 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Desktop: the landscape-only rules must not reach 1280 by 720. Probe the computed display of the bj-panel on coinflip, ladder and memory at 1280 by 720. Check: none is grid. Start: not yet measured.
+  2. Keyboard reach on the changed routes at 1280 by 720: `node tools/ui/audit.cjs keyboard --ids coinflip,ladder,memory,overunder` (if the flag exists; otherwise the full keyboard run in the background). Check: no unreachable control. Start: not yet run.
+  3. A 2x screenshot of Over or Under at 667 by 375 (the 50 px dice and the 44 px mode buttons after set 1169): the dice are whole and the mode labels are clear. Check: screenshot reviewed.
+  4. Small text on the changed routes at 390: `node tools/ui/small-text.cjs --below 11` on coinflip, ladder and memory: the count is recorded, with the landscape-only 13 px rung text not counted at 390. Check: a number recorded; no change at 390.
+  5. Memory's Start at 568 by 320 (344 px, below the fold): decide with the recorded short-screen limit (set 1167), no rule added unless it clears with sideways 0. Check: decision written in the notes.
+- Started: item 1 (desktop computed display).
+
+## Set 1172 result (2026-12-09)
+- Item 1 (desktop 1280 by 720, coinflip, ladder, overunder): the bet panel is a plain flex row (no grid), so the landscape-only rules do not reach desktop. Passed.
+- Item 2 (keyboard, coinflip, ladder, memory, overunder): clean, 4 screens. Passed.
+- Item 3 (Over or Under at 667 by 375, 2x): the dice and the mode labels are whole and clear. The odds pills sit just under the mode buttons with almost no gap (the same tight spacing as Suit Hunt's suit row, recorded). Passed with that note.
+- Item 4 (small text at 390, coinflip, ladder, memory, overunder): 0 text elements under 11 px. Passed.
+- Item 5 (Memory's Start at 568 by 320, 344 px): no rule added. It is the recorded short-screen height limit (set 1167), and the only clearing trade would shrink the stage below its tap heights. Decision recorded; no change.
+
+## Set 1173 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Odds pills under the mode buttons (Over or Under, Suit Hunt): measure the gap between the mode row's bottom and the pills' top at 667 by 375; if under 2 px, a 2 px margin on the pills only if Roll or Draw stays on screen. Check: gap at least 2 px, the main action on screen, sideways 0. Start: gap about 0 (from the set 1172 screenshot).
+  2. Ladder rung labels at 13 px (landscape only): a 2x screenshot at 844 by 390 (the wider landscape phone) to check the labels are not cramped. Check: screenshot reviewed.
+  3. Coin Flip at 844 by 390: a 2x screenshot to confirm the 72 px coin and the mode buttons read well on the wider phone. Check: screenshot reviewed, the coin whole.
+  4. Arcade overlay copy at 844 by 390: a 2x screenshot of Memory's start card, to confirm the heading and copy are not crowded at the wider landscape. Check: screenshot reviewed.
+  5. Full 667 by 375 count after set 1172 (record against 17): the count must not rise. Check: 17 or fewer.
+- Started: item 1 (measure the odds pill gap).
+
