@@ -13152,4 +13152,12 @@ Queue 742 (written 2026-12-08):
   368 copy: 46.1 / 45.2 / 44.1 / 42.5 / 41.9 / 41.1 (every box above baseline except the 320 box, 61.8 to 45.2; 357 and 363 are NEAR, under 42)
 DECISION (2026-12-09, no change to css): no single copy clears the bar on 308 to 363 px, and the 368 copy drops the exact 320 box. The 340 copy is rejected. Next (queue 742 item 2, replaces 1b NEXT): a three-way split by viewport width at 2x, 368 for the boxes 308 to 316 and 323 to 363, and the 320 copy only at the 320 box (about 530 px), or an exact copy cut at 357 and 363 if the 368 copy stays NEAR. Each split is one css rule (cross-lane) and needs its own swap test before it is adopted.
 
-Start: queue 742 item 2.
+2 RESULT (2026-12-09, DONE, shipped `a797d838e`; cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`): `css/scene.css:366` gives the 2x band (600 px and under) the 368 copy for the base and boost logo, and a new rule gives the 320 copies at 529 to 530 px only. Base: 510 px 41.0 to 46.1, 528 px 44.7, 532 px 44.8 (was 40.8), 550 px 38.7 to 44.1, 570 px 37.9 to 42.5, 590 px 37.0 to 41.9, 600 px 37.3 to 41.1 (NEAR). Boost (baseline 41.3, 41.0, 38.6, 37.2, 36.4 at 510, 528, 550, 590, 600 px) now 45.7, 44.6, 44.4, 42.3, 40.3. Every view at or above its baseline. Standing audit `--ids slots,slotsboost --widths 390,540`: clean.
+CHANGELOG: an art lane entry at the top.
+
+Next (queue 743, written 2026-12-09):
+1. Vision: the 2x logo's 363 px box (600 px wide) reads 41.1 (NEAR) with the 368 copy: cut a lossless 363 copy (`tools/assets/logo-gem-rush-*.py`, the 340 and 368 cuts are the model) and measure it at 600 px and 590 px only, adopt only if both read 42 or higher and no view drops below its baseline. Check: the two readings in these notes.
+2. Vision: the crown's 97 to 102 px requests (`js/games/slots.js:40`): measure with repeat runs at the viewports whose reel ratio is in the three bands (see queue 741 item 1), once each. Check: the readings, or "not reachable at any tested view".
+3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 743 item 1.
