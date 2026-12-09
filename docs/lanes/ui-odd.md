@@ -4320,3 +4320,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Deal bottom 495 to 423 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: all card and door symbols whole; odds on one row.
 - Partial: 48 px below the fold. Left: the two rows of the vault (72 and 84 px) are the tallest blocks; a further cut would need the rows at a size the lane has not measured.
 - Next: Dragon Tiger (Deal 506 px), measured first (its felt is 256 px, its mode row 46 px).
+
+## Set 1104 result (2026-12-09): Dragon Tiger, partial (set 1096 item 4)
+- Block dump first: the felt 260 px (padding 22 and 18, row gap 14), the card row 158 px (cards 126 px, rule 1339 in app.css), message 24 px, the mode row 46 px, chips already one row (44 px), bet line 60 px. Deal bottom 506 px.
+- Rule `UI-O1104-1` (dragontiger and boost): felt padding 6 px top and bottom, gap 6 px; cards 76 by 104 px (the card width and height both changed, so the face fits; the boxes measure no overflow).
+- Official: Deal bottom 506 to 448 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: the table, its labels, the message and the mode row all visible (the cards are face down in this state, so the faces were checked by box, not by text).
+- Partial: 73 px below the fold. Left: the felt's card row (104 px) and the mode row (46 px) are the tallest blocks; the mode row is a 44 px tap target and cannot shrink below that.
+- Next: the set 1096 items are now measured on each route. Write the next Vision items at the next step, after a full landscape run (set 1087 was the last).
