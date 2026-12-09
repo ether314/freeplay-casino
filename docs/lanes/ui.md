@@ -47415,3 +47415,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1386. Vision: the mines and sicbo short-phone rules do not apply at 390 × 844 (the cells and dice keep their 390 sizes). Check: mines `.mn-cell` and sicbo `.craps-die` at 390 × 844 match their sizes recorded in set 1217 and set 1220 (to be measured).
 - Start: queue item 1384.
 
+## Set 1230 (1384 and 1385 pass; 1386 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1384 (no new fold or landscape finding after the short-phone rules): `node tools/ui/fold-check.cjs` exits 0 (0 folds, 0 gaps); `node tools/ui/landscape-check.cjs --ids sicbo,pickthree,mines --viewports 320x568` exits 0 (3 screens, 0 sideways, 0 action below, 0 dialogs out of reach). Passes.
+- Item 1385 (mines' cells at least 36 px at 360 × 640): 45 px. The 320 rule does not apply at 640 tall, so this is the unchanged size. Passes.
+- Item 1386 (the short-phone rules do not change the 390 px board): mines' cells 45 px at 390 × 844 (the rule is max-width 360 only); sicbo's dice 84 px at 390 × 844, as in set 1220. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1387. Vision: mines' cells keep at least 36 px at 320 × 568 after the short-phone rule (the rule sets a 224 px grid, so 5 cells is about 38 px each). Check: `.mn-cell` width at least 36 px at 320 × 568 (to be measured).
+  1388. Vision: the title and name guards still pass after the mines and sicbo changes. Check: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` both exit 0 (to be run).
+  1389. Vision: the contrast check passes on mines' result line at 320 × 568 (the line sits over the mines board). Check: `node tools/ui/audit.cjs contrast --ids mines` exits 0 (to be run).
+- Start: queue item 1387.
+
