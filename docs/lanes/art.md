@@ -13761,7 +13761,8 @@ Queue 908 (2026-12-09, DONE, PASS, no change): normal SPIN at 760x900, three run
 Queue 909 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@2, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept).
 Queue 910 (2026-12-09, DONE, PASS, no change): portrait stage cover at 390x844@3, three runs: 1432 by 2203 and 1436 by 2208 px, 41.4 dB (NEAR, kept).
 Queue 911 (2026-12-09, DONE, PASS, no change): portrait stage cover at 430x932@2, three runs: 1004 by 1545 and 1007 by 1550 px, 41.4 dB (NEAR, kept).
-Queue 912 next, from the Vision list: the boost stage cover at 390x844@2 on slotsboost (the cover read on the boost route at desktop 1.5x only, queue 894), three runs, read only; if it reads under 41, park it under Blocked with the master figures. Same rule as before.
+Queue 912 (2026-12-09, DONE, PASS, no change): boost stage cover at 390x844@2 on slotsboost, three runs: 955 by 1469 and 957 by 1472 px, 41.4 dB (NEAR, kept). The boost cover reads the same as the normal cover at this box.
+Queue 913 next, from the Vision list: the boost cover at 430x932@2 on slotsboost, three runs, read only, the pair to queue 911. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
