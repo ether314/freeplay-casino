@@ -5600,3 +5600,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: edgewalk and edgewalkboost (Deal at 350 px; a pick row with 14 px margins, a 38 px track with 14 px margins, a muted line, a message at 10 px top, a panel at 4 px top). Same method.
 
+## Set 1228 (2026-12-09): Edge Walk at 568 by 320 (shipped f78f8783)
+- Rule UI-O1228-1 (landscape, max-height 330px): pick row and track margins 4 px; message top 2 px; panel top 0; header bottom 0. Two routes: edgewalk, edgewalkboost. Deal was at 350 px; now clear. Count 279 to 277.
+- Audit at 320 and 390 clean (2 screens); smoke test on edgewalk, edgewalkboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: pickcoin and pickcoinboost (Play at 354 px; the 354 px group also has ringecho, ringechoboost, orbitmatch as arcade overlays, recorded in set 1226). Measure pickcoin's stack first.
+
