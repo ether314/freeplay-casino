@@ -11352,6 +11352,10 @@ RESULT 1052 (2026-12-09, DONE, UNDER found and fixed, shipped as a cross-lane ch
 RESULT 1053 (2026-12-09, DONE, PASS, no change): `WIN=1` at 428x926@2, three runs: the halo 288 at 128 px reads 45.7 dB (all three).
 RESULT 1054 (2026-12-09, DONE, PASS, NEAR kept, no change): `WIN=1` at 412x915@2, three runs: the 128 copies at 122 px read 41.3 to 41.4 dB (the same family as queue 991's 122 px reads; kept as NEAR).
 RESULT 1055 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1046 to 1050, and queues 1051 to 1054 have their RESULT lines. The 1x phone halo finding (queue 1052) is fixed and logged in `docs/lanes/cross-lane.md`.
+RESULT 1056 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x667@1 and 375x812@1, three runs, no UNDER. The lowest halo or burst line reads 42.6 dB; the 128 and 288 copies in this window read 42.6 to 52.9 dB. Kept (the 42.6 is above the 41 target).
+RESULT 1057 (2026-12-09, DONE, PASS, no change): `WIN=1` at 360x780@1 and 320x568@1, three runs, no UNDER. The lowest reads 43.5 dB.
+RESULT 1058 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@1, three runs, no UNDER. The clause of queue 1052 covers this width: the lowest reads 49.2 dB.
+RESULT 1059 (2026-12-09, DONE, PASS, no change): `WIN=1` at 768x1024@1, three runs, no UNDER. The lowest reads 45.6 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11480,10 +11484,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1051 to 1055; the 1x phone family is the next sweep)
 
-1. (queue 1056) The 1x phone widths outside the 401 to 460 clause: `WIN=1` at 375x667@1 and 375x812@1, three runs. Check: every halo and burst line reads 41 dB or better; a line under goes to Blocked with its box, and a clause for that width is written here.
-2. (queue 1057) The 1x small phone: `WIN=1` at 360x780@1 and 320x568@1, three runs. Check: as queue 1056.
-3. (queue 1058) The 1x large phone inside the clause: `WIN=1` at 430x932@1, three runs. Check: every halo reads 41 dB or better after queue 1052.
-4. (queue 1059) The 1x tablet portrait: `WIN=1` at 768x1024@1, three runs. Check: as queue 1056.
+1. (queue 1056, DONE, see its RESULT below) The 1x phone widths outside the 401 to 460 clause: `WIN=1` at 375x667@1 and 375x812@1, three runs. Check: every halo and burst line reads 41 dB or better; a line under goes to Blocked with its box, and a clause for that width is written here.
+2. (queue 1057, DONE, see its RESULT below) The 1x small phone: `WIN=1` at 360x780@1 and 320x568@1, three runs. Check: as queue 1056.
+3. (queue 1058, DONE, see its RESULT below) The 1x large phone inside the clause: `WIN=1` at 430x932@1, three runs. Check: every halo reads 41 dB or better after queue 1052.
+4. (queue 1059, DONE, see its RESULT below) The 1x tablet portrait: `WIN=1` at 768x1024@1, three runs. Check: as queue 1056.
 5. (queue 1060) Notes housekeeping: the header names this list; each queue 1056 to 1059 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
