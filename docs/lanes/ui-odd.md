@@ -5470,3 +5470,9 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1209 status: done. Next: set 1210, from the lane goal, to be written from this list (one route at a time, with its own check) or from the Vision list.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1210 queue (2026-12-09), with checks
+1. Route-by-route match of the 20 set-1209 routes against the notes and REVIEW.md: for each route, one line: the accepted or owner item it appears under (by its note), or "NEW". Check: docs/lanes/reports/landscape-default-match.txt has one line per route; any "NEW" is a queued item in this file, not a silent accept.
+2. For any NEW route: measure its main button bottom at 844 by 390 and 667 by 375 with the fold probe pattern, and decide (one rule if it fits, else an accepted or owner item with the measured number).
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
