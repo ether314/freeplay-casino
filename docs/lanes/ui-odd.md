@@ -3759,4 +3759,13 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If it is one rule in `css/app.css` (UI-owned), make it as in sets 1031 and 1032 and measure with `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost`. Check: Roll bottom drops and the portrait audit is unchanged. Else write it under Blocked.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (only if item 2 changed CSS). Check: exit 0.
 
-- Next: item 1 of set 1033 (trace Two Dice).
+## Set 1033 result (2026-12-09)
+- Item 1 DONE (trace, `#/twodice` at 667 by 375; Roll bottom 681 px): the chain down the page is `.ck-screen` 196 px (two `.ck-die` at 110 px each), `.ck-picks` 140 px (eleven `.ck-num` at 52 px in two rows), `.dice-panel` 82 px (one `.dice-stat`), and `.bj-panel` 112 px (chips 44 px, bet line 60 px). No single block is most of the height, so no one-rule fix is obvious.
+- Item 2 NOT RUN: the candidate rules are measured in set 1034 item 1 before any CSS change. Options named: die size 84 px in landscape (saves about 26 px); picks in two rows of six at 44 px (saves about 16 px); the stat panel beside the dice as in set 1032 (saves about 82 px). The last one is the largest and matches the Dice Duel rule.
+
+## Queue for set 1034 (three items, each with its check; start item 1 next)
+1. Measure the three candidate options on `#/twodice` at 667 by 375 with injected CSS (as in set 1030 and 1032), one at a time and then combined. Check: a table of Roll bottoms is written here.
+2. Apply the combination that measures best, as one landscape rule in `css/app.css` (UI-owned) with its `UI-O1034-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost` shows the lower Roll bottom, and a screenshot (scratchpad) shows the dice and stats whole and not overlapping.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (portrait unchanged). Check: exit 0.
+
+- Next: item 1 of set 1034 (measure the Two Dice options).
