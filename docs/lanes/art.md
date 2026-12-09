@@ -13262,6 +13262,7 @@ Queue 753 (remaining):
 4 RESULT (2026-12-09, DONE, four runs at 1x and 2x): star at 1x draws `star-144` at 103 px, 52.4 dB; at 2x `star-288` at 206 px, 53.6 dB. Nothing under 41.
 
 Queue 754 (2026-12-09):
+3 RESULT (DONE, four runs at 1280 by 800, 1x and 2x, `ROUTES=lobby`): 120 readings, none under 41 dB.
 2 RESULT (DONE, listing, no measurement): `WIN_BANDS` (js/games/slots.js) has 24 rows: class A crown 3 (densities 1.27369 to 1.32599, requests 157.5 to 162.6 CSS px), class B2 crown 3, class C crown 3, class B1 diamond 2, B2 diamond 4, C diamond 4, C star 3, B2 star 2. The win picture's box is its own halo size, so these requests are untested here; the drawn box needs a forced win (not in the harness). Gap recorded, not measured.
 1 RESULT (DONE, four runs at 1280 by 800, 1x and 2x, `ROUTES=slotsboost`): 136 readings, none under 41 dB.
 2. Vision: the win pictures (halos and bursts, `WIN_BANDS`) at 1280 by 800: a forced win in a run is not in the harness, so read the win bands' own rows (`js/games/slots.js` `WIN_BANDS`) and list the requests they set for each class. Check: the list, in these notes, with any row whose px differs from its drawn box.
