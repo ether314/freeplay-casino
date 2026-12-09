@@ -48511,3 +48511,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1616. Vision: blackjack's Deal is on screen at scroll 0 at 390 × 844 with the felt at its normal height. Check: blackjack's exact "Deal" button bottom is at most 844 px at scroll 0 at 390 × 844 (confirm the 222 px rule did not change larger phones).
   1617. Vision: blackjack's dealt hand keeps its cards inside the felt at 320 × 568. Check: after a deal, no `.felt` descendant's bottom is below the felt's bottom at 320 × 568.
 - Start: queue item 1615.
+
+## Set 1310 (1616 and 1617 pass; 1615 decided as a known limit; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1616 (blackjack's Deal on screen at 390 × 844 with the normal felt): Deal's bottom is 673 px, and the felt is 313 px, unchanged. The 222 px rule applies only at `max-width: 360px` and `max-height: 600px`, so larger phones keep their felt. Passes.
+- Item 1617 (blackjack's dealt cards inside the felt at 320 × 568): the felt is 222 px, and no element inside it extends below its bottom edge after a deal. Passes.
+- Item 1615 (baccarat's Deal on screen at scroll 0, 320 × 568): decided as a known limit, with the numbers. The layout is: the felt is 350 px (203 to 553), the road row 553 to 579, the bet zones 579 to 657, the bet panel 666 to 780 with Deal at 780. Getting Deal's bottom to 568 would take about 212 px out of the felt and the road row, which is a redesign of the baccarat table, not a rule change. The panel is not in a sticky dock, and a sticky dock would cover the bet zones. So the bet zones and Deal are reached by scrolling at 320 × 568, the same as keno's play area (set 1307). Not changed in CSS.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set beyond set 1309's rule. It is a measurement and a decision.
+- Queue (open; three items):
+  1618. Vision: baccarat's bet zones are reachable by scrolling at 320 × 568. Check: after `window.scrollTo(0, 1e6)` at 320 × 568, the bac-zones' top and bottom are inside 0 to 568 px.
+  1619. Vision: baccarat's Deal is on screen at scroll 0 at 390 × 844. Check: baccarat's exact "Deal" button bottom is at most 844 px at scroll 0 at 390 × 844.
+  1620. Vision: blackjack's felt keeps its normal height at 360 × 800 (not a short phone, so the 222 px rule must not apply). Check: `.game.blackjack .felt` height is above 222 px at 360 × 800.
+- Start: queue item 1618.
