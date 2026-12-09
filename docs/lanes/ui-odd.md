@@ -4567,3 +4567,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The set 1132 trim (hands margin, 44 px pictures) had no effect; the gap was the real block. Recorded as the lesson: read the computed gap of the flex screen before trimming margins.
 - Open partials now: Dragon Tiger (mode row, markup change) only. Next: five new Vision items.
 
+## Set 1137 result (2026-12-09): Dragon Tiger's felt gap 2 px, 4 px gained; still a dead end without a markup change
+- Measured first: Deal 416 px. The felt's gap (rule UI-O1104-1, edited in place: gap 6 to 2 px) gives 412 px (boost the same). Still 37 px below the fold. Sideways 0. Portrait audit exit 0.
+- Lesson: a new rule placed before an older rule in the same block loses on source order; the first try (set 1137, a new rule) had no effect until the older rule itself was edited.
+- Remaining blocks: the mode row (46 px, sibling above the bet panel) needs a markup change in `js/games/dragontiger.js`. That is a games-lane change; recorded, not made.
+
