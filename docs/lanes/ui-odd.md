@@ -5519,3 +5519,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. Ship notes (this commit).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1214 items 3 and 4 results (2026-12-09)
+- Item 3 PASS: drawn sizes at 360 by 740 on current main: 318 of 318 routes with no control under 44 px (same as set 1200).
+- Item 4 PASS: fold-check at 390 by 844 on current main: 0 folds (332 routes, 325 action buttons).
+- Set 1214 closed. Next: write set 1215 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
