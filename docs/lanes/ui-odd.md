@@ -3860,7 +3860,22 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. The closest remaining family to the fold from item 1: trace one route and name the tallest block. Check: the block and height are written here.
 3. `node tools/ui/audit.cjs --widths 320,390` on the odd routes (the list from set 1023). Check: exit 0.
 
-- Next: item 1 of set 1043 (full landscape table of the remaining families).
+## Set 1043 result (2026-12-09)
+- Item 1 DONE (full `landscape-check.cjs --viewports 667x375`, before the stake panel trim): 105 rows below the viewport; bottoms 378 to 993 px. Closest to the fold: 28 routes at 378 to 383 px (the 3 to 8 px cluster: Longest Run, Repeat Roll, Five Card, Star Double, Coin Pattern, Flush Three, Odd Three, Rising, Just One Big, Same Half, Bell Bonus, Lucky 5, Triple, Wild Triple, boosts included). Note: the set 1021 line "105 below" and this run agree; the earlier awk summary used the wrong column and is corrected here.
+- Item 2 DONE (trace of three near-fold routes from different families: Longest Run's stake panel and coin row, Lucky 5's cell grid (143 px), Five Card's hand row (60 px)): no shared tallest block. The shared element is the stake panel (`.bj-panel`, 90 to 112 px, with its chip row of 44 px and bet line of 48 to 60 px).
+- Rule `UI-O1043-1` (changed the existing landscape `.bj-panel` rule in `css/app.css`): margin-top 8 to 4 px, gap 8 to 6 px. Full run after it: 103 rows below (was 105); 2 routes moved above the fold; 26 still under 400 px. Chip rows cannot shrink below their 44 px tap size, so the rest needs a layout change of the stake panel (chips and bet line side by side in landscape), which touches every chip game: a Vision item, not done here.
+- Item 3 PASS: `audit.cjs --widths 320,390` on the odd routes (158): exit 0, clean (portrait unchanged).
+
+## Vision (from set 1043)
+3. Stake panel side by side in landscape: the chip row (44 px) and the bet line (48 to 60 px) in two columns in `.bj-panel` at `(orientation: landscape) and (max-height: 430px)`. Measure first on one route (Longest Run, 378 px) with the full run as the check (`landscape-check.cjs --viewports 667x375`, count and bottoms). Check: the count of rows below the viewport falls by more than the 2 routes from set 1043.
+
+## Queue for set 1044 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Vision 3: measure the side-by-side stake panel on `#/longestrun` at 667 by 375 with an injected rule (as in sets 1034 and 1038). Check: the Deal bottom in px, with and without.
+2. If item 1 gives a clear drop, put the rule in `css/app.css` and run the full `landscape-check.cjs --viewports 667x375`. Check: the count of rows below falls below 103, and the screenshot of Longest Run (scratchpad) shows the chips and the bet line whole.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids longestrun,longestrunboost,lucky5,lucky5boost` (portrait unchanged). Check: exit 0.
+
+- Next: item 1 of set 1044 (stake panel side by side, measured).
 
 ## Queue for set 1042 (three items, each with its check; start item 1 next)
 Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
