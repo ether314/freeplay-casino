@@ -13511,7 +13511,12 @@ Queue 795 (2026-12-09), results:
 1. RESULT: paytable icons at 1280x720@1 (48 device px, `pt48.py`): lowest diamond 49.88 dB, all above 42.
 2. RESULT: lobby dice at 1280x720@1 re-read: lowest 42.46 dB (as queues 786 to 792).
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 796 next: the star's 95 px box, the one NEAR reading in queue 794 (41.1 dB at 1280 by 720 at 1x), three runs at 1280 by 720@1 and once at 1366 by 768@1, to see if it holds; then the stage cover's NEAR family at 1x (stage-gem cover, 41.4 to 42.5 across sizes), read only, no copy changed.
+Queue 796 (2026-12-09), results:
+1. FIXED: star-96 at the 95 px box (1280 by 720 at 1x) read 41.1 dB on three runs (NEAR). Fix: exact lossless `star-95.webp` (cut from the 384 px `star.png` master), added to the default srcset for star only, before 96 (`js/games/slots.js`, games lane, one line). It reads 67.1 dB on three runs. The star is drawn in some reel spins only, so one run in three may miss it; three runs were needed to see it.
+2. Checked at 1366x768@1 (star-144 52.4 dB), 1024x768@1.25 (star-144 48.0), 1280x800@1.25 (star-144 48.0) and 390x844@2 (star-144 51.1): unchanged, all above 42.
+3. Stage cover at 1x: 42.5 dB at 1366 by 768 and 1280 by 720, read only (no copy changed).
+4. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
+Queue 797 next: the reel symbols at 1024 by 768 at 1x and 1366 by 768 at 1x, three runs each, to check the 1x density after the 117 and 95 copies; then the lobby symbols at 1366 by 768 at DS=1. Any copy under 41 goes to the same fix (an exact copy at that box, then the sharp or default srcset, one line) and to Blocked after two failures.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
