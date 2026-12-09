@@ -3875,7 +3875,12 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If item 1 gives a clear drop, put the rule in `css/app.css` and run the full `landscape-check.cjs --viewports 667x375`. Check: the count of rows below falls below 103, and the screenshot of Longest Run (scratchpad) shows the chips and the bet line whole.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids longestrun,longestrunboost,lucky5,lucky5boost` (portrait unchanged). Check: exit 0.
 
-- Next: item 1 of set 1044 (stake panel side by side, measured).
+## Set 1044 result (2026-12-09)
+- Item 1 DONE (measured on `#/longestrun` at 667 by 375, with injected CSS, then shipped): stake panel as a two-column grid (chips left, bet line right, nowrap). Flip bottom 376 to 336 px, panel 88 to 48 px, all controls visible (screenshot). A first variant with the bet line in a single grid row but the default gap made the panel taller (Flip at 381), so the rejected variant is the one with no `flex-wrap: nowrap` on the bet line.
+- Item 2 DONE: rule `UI-O1044-1` in `css/app.css`, scoped to `.game.longestrun` and `.game.longestrunboost` (not every chip game, because the other stake panels carry roulette/keno/mines structure that this grid would break). Full `landscape-check.cjs --viewports 667x375`: 101 rows below (was 103); sideways 0; Close out of reach 0; both Longest Run routes now have Flip above the fold.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids longestrun,longestrunboost`: clean, exit 0 (portrait unchanged).
+- Next, for set 1045 (Vision 3 applied to the next family): the same grid on the other chip-and-bet games in the 378 to 383 px cluster (Five Card, Star Double, Coin Pattern, Flush Three, Odd Three, Rising, Just One Big, Same Half, Bell Bonus, Lucky 5, Triple, Wild Triple). Check each by measuring Flip/Deal bottom before and after with the same probe (`lr_side.cjs`/`lr_var.cjs` in the scratchpad), keep only routes that move above 375 and show all controls in a screenshot.
+- Usage figures: not visible (weekly and five-hour); noted at the top of this log.
 
 ## Queue for set 1042 (three items, each with its check; start item 1 next)
 Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
