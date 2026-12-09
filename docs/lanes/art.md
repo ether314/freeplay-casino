@@ -13356,7 +13356,9 @@ Queue 771 (2026-12-09), results:
 3 standing: no srcset or css change this queue; audit not due.
 Queue 771 is done. The queue is now empty; the next queue is written from the Vision list in the next run.
 Queue 772 item 1 RESULT (2026-12-09, DONE, no change): `ROUTES=slots VIEWS=1600x900@1 tools/playtest/machine-draws.cjs`, three runs, 18 pairs each run. Lowest: `amethyst-128.webp` at 117 px, 42.0 dB in all three runs; `emerald-128` at 117 px 42.3; the stage `stage-gem.webp` (cover, 1102 by 689 px) 42.0 in all three. Nothing under 41; the 42.0 readings sit on the line and are kept.
-Queue 772, next: item 2 (the lobby dice at 1600 by 900 at 1.25x, scrolled).
+Queue 772 item 2 RESULT (2026-12-09, DONE, no change): the lobby dice at 1600 by 900 at 1.25x, scrolled (`lobbytiles.cjs`, `score_tiles.py`): 24 unique copy-and-box pairs, the same copies and boxes as at 1280 by 800 at 1.25x (`die-N-288` at 133 to 136 device px). Lowest 43.6 dB (`die-6-288` at 136), all at or above 42.
+Queue 772 item 3, standing: no srcset or css change this queue; audit not due.
+Queue 772 is done. The next queue is written from the Vision list in the next run.
 1. Vision: the reel symbols at 1600 by 900 at 1x, three runs (`ROUTES=slots VIEWS=1600x900@1 tools/playtest/machine-draws.cjs`; the crown appears at random, so repeat). Check: the lowest reading per copy in these notes; adopt nothing unless a reading is under 41.
 2. Vision: the lobby dice at 1600 by 900 at 1.25x, scrolled (`VIEWS=1600x900@1.25` with the lobby reader in the scratchpad, then `score_tiles.py`). Check: the lowest reading in these notes.
 3. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
