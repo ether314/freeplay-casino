@@ -49099,3 +49099,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1736. Vision: crash's "Bet" one line at 390 × 844. Check: "Bet" counts one rendered text line at 390 × 844.
   1737. Vision: roulette's "Repeat last" one line at 390 × 844. Check: "Repeat last" counts one rendered text line at 390 × 844.
 - Start: queue item 1735.
+
+## Set 1351 (1735 trials recorded; queue reset to three open items)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1735 trial 1 (cabinet max-height at 320 × 568: 600, 560 and 520 px): SPIN's bottom stays at 747 px in every case, and the reels' bottom stays at 420 px. The cabinet is not the blocker, and the item's first design is rejected.
+- Item 1735 trial 2 (the HUD as a two-column grid): SPIN's bottom stays at 747 px. Rejected.
+- Item 1735 trial 3 (hiding the bet cell `.hud-cell.stack-3`): the HUD shrinks from 238 to 163 px, but SPIN's bottom stays at 747 px. So SPIN sits 86 px below the HUD's top (681 px), with cells above it in the HUD's flow. The cause is the HUD's order, not its height. Hidden cells are not a fix, since the bet cell belongs in the game.
+- Decision: keep SPIN below the fold at 320 × 568, recorded as a known limit beside baccarat's Deal. Item 1735 now asks for a trial of the HUD's order (the cells above SPIN) with the bet cell still visible. It needs the game's markup, so it belongs to the games lane's slots file; the ui lane can change only the CSS for it, and needs a cross-lane line if it does.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: the HUD order at 320 × 568 (slots). Check: with the bet cell still visible, the order or position of the cells above SPIN brings SPIN's bottom to 568 px or less, and every HUD cell's text stays one line. Trial in the page first; any file change is a cross-lane change for the games lane.
+  1736. Vision: crash's "Bet" one line at 390 × 844. Check: "Bet" counts one rendered text line at 390 × 844.
+  1737. Vision: roulette's "Repeat last" one line at 390 × 844. Check: "Repeat last" counts one rendered text line at 390 × 844.
+- Start: queue item 1735.
