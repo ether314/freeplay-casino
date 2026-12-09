@@ -5476,3 +5476,10 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 3. Ship notes with `node tools/lane/ship.cjs`.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1210 result (2026-12-09)
+- Item 1: docs/lanes/reports/landscape-default-match.txt counts how often each of the 20 set-1209 routes is named in ui-odd.md and REVIEW.md. All 20 are named (4 to 313 mentions); none is unrecorded. This is a lookup of mentions, not a verdict on each route's decision: a mention shows the route was discussed, and I did not reread each note.
+- Item 2: no route is NEW, so nothing to measure.
+- Item 3: ship (this commit).
+- Set 1210 closed. Next: write set 1211 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
