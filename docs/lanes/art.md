@@ -13703,7 +13703,8 @@ Queue 872 (2026-12-09), results at 1280x800@1, three runs: crown-117 at 103 px 4
 Queue 873 (2026-12-09), results at 1280x800@1, three runs: amethyst-117 43.4 dB, emerald-117 43.6 dB, topaz-117 43.8 dB (all at 103 px). Above 42; the 117 family's margins are 1.3 to 1.8 dB here.
 Queue 874 (2026-12-09), results at 1920x1080@1.25, three runs: stage cover at 1721 by 1076 px 41.3 dB (NEAR, known family, kept); diamond-206 at 183 px 43.0. Nothing under 41.
 Queue 875 (2026-12-09), results at 1920x1080@1.25 (60 device px, drawn 96 copies): lowest diamond-96 48.73 dB, crown-96 49.15 dB. Above 42.
-Queue 876 next: the set is current. Next, from the Vision list: the lobby symbols at 1920 by 1080 at 1.5x (`WINDOWS=1920x1080 DS=1.5 MIN=42`), read only. Same rule as before.
+Queue 876 (2026-12-09), results at 1920x1080 DS=1.5: lobby symbols 9 pairs, lowest 44.84 dB. Above 42.
+Queue 877 next, from the Vision list: the lobby dice at 1920 by 1080 at 1.5x (`lobbytiles.cjs` with `VIEWS=1920x1080@1.5`, then `score_tiles.py`), read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
