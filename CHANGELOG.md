@@ -1,3 +1,7 @@
+## UI lane: Edge Walk's Deal button is on screen on a phone held sideways at 568 by 320
+
+The pick row, the track and the message sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 279 to 277.
+
 ## UI lane: Two Reel's Spin button is on screen on a phone held sideways at 568 by 320
 
 The reel row, the message and the paytable sit a few pixels closer in that size, so Spin ends above the bottom edge. The routes below 320 px go from 281 to 279.
