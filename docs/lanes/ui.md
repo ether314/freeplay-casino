@@ -47876,3 +47876,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1492. Vision: the disabled dock primary on keno, pickthree and roulette becomes enabled after a bet is placed (the state changes with the game's first step). Check: the `disabled` property flips to false after the first chip or pick on each (to be measured).
 - Start: queue item 1490.
 
+## Set 1265 (1490 to 1492 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1490 (dock primary presses once enabled, 390 × 844, real mouse press): keno after 10 distinct cells, pickthree after 3 numbers, roulette after a chip and one spot: each changes its transform while held. Passes.
+- Item 1491 (disabled dock primary looks disabled): opacity 0.75 on keno, pickthree and roulette at 390 × 844 and keno at 320 × 568. Passes.
+- Item 1492 (disabled primary enables after the first step): keno enables after 10 picks, pickthree after 3 numbers, roulette after a chip and a spot. The `disabled` flag flips to false in each case. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1493. Vision: roulette's Clear control presses at 390 × 844 (a real press changes its transform). Check: real press on the roulette dock's `.btn-ghost` labelled Clear changes its transform (to be measured).
+  1494. Vision: roulette's Undo control presses at 390 × 844 (a real press changes its transform). Check: real press on the roulette dock's `.btn-ghost` labelled Undo changes its transform (to be measured).
+  1495. Vision: roulette's Spin button shows the enabled look (opacity 1) after its first step at 390 × 844. Check: computed opacity of the enabled Spin is 1 after a chip and a spot (to be measured).
+- Start: queue item 1493.
+
