@@ -1,3 +1,7 @@
+## UI lane: Just One Big and Same Half's Roll button is on screen on a phone held sideways at 568 by 320
+
+The dice row has no gap below it, the paytable sits flush against the bet line, and the Roll button has less padding in that size, so Roll ends on the screen. The routes below 320 px go from 229 to 225.
+
 ## UI lane: Six Count's Roll button is on screen on a phone held sideways at 568 by 320
 
 The paytable's two lines sit flush in that size, so Roll ends just above the bottom edge. The routes below 320 px go from 231 to 229.

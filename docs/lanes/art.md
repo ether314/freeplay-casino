@@ -11366,6 +11366,7 @@ RESULT 1067 (2026-12-09, DONE, PASS, no change): the idle reel at 375x667@1, thr
 RESULT 1068 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 1024x768@2, three runs, no UNDER. The lowest is the SPIN button `spin-gem-288-q95` at 194 by 104 px, 41.4 dB (NEAR; a q95 file, kept as NEAR by the rule; the crown at 206 px reads 41.9 dB).
 RESULT 1069 (2026-12-09, DONE, PASS, no change): `BOOST=1` idle at 390x844@2, three runs, no UNDER. The lowest boost SPIN or sheen reads 42.1 dB.
 RESULT 1070 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1061 to 1064, and each queue 1066 to 1069 has its RESULT line. The idle reel reads clean at 1x and 2x, with one NEAR (the SPIN at 41.4 dB, kept).
+RESULT 1071 (2026-12-09, DONE, no change; the trials reverted): the NEAR SPIN at 1024x768@2 (`spin-gem-288-q95.webp`, 194 by 104 px, 41.4 dB at queue 1068, 11,798 bytes). Trials, measured on the file at the same window: a q100 copy (17,080 bytes, +5.3 KB) reads 41.7 dB in three runs (NEAR, +0.3 dB, not 42); a lossless copy (41,046 bytes, +29.2 KB) is over the 10 KB rule and was not measured. The q95 copy is used in ten SPIN windows in `css/scene.css`, so a file swap is a family change. Kept at q95 (NEAR): the q100 gain is too small to pay 5 KB across ten windows, and lossless is outside the byte rule.
 RESULT 1065 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1056 to 1060, and each queue 1061 to 1064 has its RESULT line. The 2x and 3x phone classes and the 2x tablet portrait read clean, lowest 43.4 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
@@ -11518,6 +11519,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 3. (queue 1068, DONE, see its RESULT below) The idle reel at 1024x768@2: three runs. Check: as queue 1066.
 4. (queue 1069, DONE, see its RESULT below) The boosted idle reel at 390x844@2 (`BOOST=1`, no WIN): three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
 5. (queue 1070, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1066 to 1069 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1066 to 1070; the NEAR SPIN at 41.4 is the first item)
+
+1. (queue 1071, DONE, no change, see its RESULT below) The NEAR SPIN at 1024x768@2: `spin-gem-288-q95.webp` reads 41.4 dB at 194 by 104 px (queue 1068). Try a lossless `spin-gem-288.webp` cut from the SPIN master with the lane recipe (the same method as the other lossless cuts), and measure three runs at 1024x768@2. Check: the SPIN reads 42 dB or better; the file is written only if it is at most 10 KB larger than the q95 copy (the owner's byte rule), else the q95 stays and the reading is recorded as NEAR.
+2. (queue 1072) The NEAR SPIN's other windows: the same q95 copy at 1280x800@2 and 1440x900@2, three runs each. Check: every SPIN line reads 41 dB or better; a window under 41 is recorded in this file.
+3. (queue 1073) The idle reel at 1024x768@1 (the 1x tablet landscape): three runs. Check: every symbol line reads 41 dB or better.
+4. (queue 1074) The idle reel at 1366x1024@2 (the 4:3 tablet at 2x): three runs. Check: as queue 1073.
+5. (queue 1075) Notes housekeeping: the header names this list; each queue 1071 to 1074 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
