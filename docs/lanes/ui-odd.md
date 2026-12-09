@@ -4359,3 +4359,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The gap is 63 px. The road row (26 px) and the margins together could save about 10 px. The zones and the 84 px cards are the rest, and both are decided: the zones stay at 56 px (set 1056), and the cards at 84 px would fall to about 64 px only by shrinking the card faces (a size the lane has not measured as readable). Recorded as a dead end, not a partial.
 - Baccarat stays below the fold (438 px). The decision for the owner: accept cards at a smaller size, or accept the scroll. No code changed.
 - Next: Vision 3 of set 1106 (Two Dice's dice at 441 px, 56 px from 64), measured first.
+
+## Set 1110 result (2026-12-09): Two Dice's dice at 56 px, partial (Vision 3 of set 1106)
+- Measured first: the dice at 64 px (set 1080); Roll bottom 441 px.
+- Rule `UI-O1110-1` (edited in place, twodice and boost): dice 56 px.
+- Official: Roll bottom 441 to 433 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: both dice faces whole (the pips are small but readable).
+- Partial: 58 px below the fold. Two Dice stays a partial; the header and the number row are the remaining blocks (the header is the 80 px top bar, a ui-lane item, set 1086).
+- Next: Vision 4 of set 1106 (Vault Key) closed in set 1107; Vision 5 (Dragon Tiger's card row at 92 px) is the next measured item.

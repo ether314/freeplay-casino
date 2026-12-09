@@ -1,3 +1,7 @@
+## UI lane: Two Dice's dice are a little smaller on a phone held sideways
+
+On a phone held sideways, Two Dice's two dice were 64 px. They are 56 px, so Roll moves up from 441 to 433 px at 667 by 375. The dice faces stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Pick a Box's Deal button is on screen on a phone held sideways
 
 On a phone held sideways, Pick a Box's Deal button sat below the bottom edge. Its chips and four odds now sit on one row each, and the message is tighter, so Deal is on screen at 667 by 375 (it was 436 px). The boxes, odds and chips keep their sizes, and the portrait layout is unchanged.
