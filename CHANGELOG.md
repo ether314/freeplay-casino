@@ -1,3 +1,7 @@
+## UI lane: Two Dice's dice and spacing are tighter on a phone held sideways
+
+On a phone held sideways, Two Dice's dice were 84 px and the dice screen had spare space around them. The dice are now 64 px and the screen is closer to them, so Roll moves up from 489 to 451 px at 667 by 375. The numbers, chips and pays line keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: Two Dice's pays line sits on one line on a phone held sideways
 
 On a phone held sideways, Two Dice's pays line took 82 px, with its label above the amount. The label and amount now sit on one line, 44 px tall, so Roll moves up from 527 to 489 px at 667 by 375. Nothing is clipped, and the portrait layout is unchanged.

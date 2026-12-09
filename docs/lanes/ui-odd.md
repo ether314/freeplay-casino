@@ -4157,3 +4157,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 527 to 489 px at 667 by 375; sideways 0; Close reachable. Clipping checked by scrollHeight against clientHeight (42 and 42, label 20 and amount 36 fit): none.
 - Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
 - Partial: 115 px below the fold. Next, set 1080: the chip and bet-line block is the lane's next candidate; measure Roll's remaining distance from the stake panel and the hint line (39 px) before choosing.
+
+## Set 1080 result (2026-12-09): Two Dice's dice and dice screen, partial
+- Block dump first: the dice screen was 170 px (dice 84 px, message 30 px, padding and margins about 56 px).
+- Rule `UI-O1080-1` (in the UI-O1078-1 block, body-prefixed): dice 64 px (the set 1051 size for Dice Duel); screen padding 6 px and no min-height; message margin 4 px.
+- Official: Roll bottom 489 to 451 px at 667 by 375 (from 527 at set 1078's end, so this set adds 38 px). Sideways 0; Close reachable. Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
+- Partial: 76 px below the fold. The rest of the stack above Roll is the header (the back link's zoomed box, 66 to 128 px). Shrinking it was rejected in set 1047 (it drops the tap target under 44 px), so Two Dice stops here as a partial.
+- Next, set 1081: a Vision item (see the Vision list); the games left below the fold with a single stack are Suit Hunt (159 px more), Two Dice (76 px more) and the baccarat and chuck family, with a block dump first.
