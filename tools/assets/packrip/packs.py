@@ -5,6 +5,7 @@
 # ART_DIR holds label-<tier>.png (1024 by 1600); OUT_DIR gets pack-<tier>.png (1024 by 1600).
 import math
 import os
+import subprocess
 import sys
 
 import bmesh
@@ -18,6 +19,8 @@ SAMPLES = int(os.environ.get("PACK_SAMPLES", "96"))
 RES_W = int(os.environ.get("PACK_RES", "1024"))
 SET = os.environ.get("PACK_SET", "")  # the set whose label is wrapped: its softbox ramp follows the label colors (pack rounds, round 2)
 W, H = 1.0, 1.5625
+ZIG, TOOTH, ZROWS = 0.024, 0.0625, 8  # round 16: tooth depth, tooth pitch (16 teeth across) and the rows the cut tapers over
+EMBOSS = float(os.environ.get("PACK_EMBOSS", "0.6"))  # round 18: strength of the label-brightness bump
 SEAL = 0.12  # the crimped seals take this fraction of the height at each end
 
 
@@ -51,8 +54,14 @@ def build_pouch(mat):
             seal_w = smoothstep(0.70, 0.88, b)
             ridge = 0.012 * (0.5 + 0.5 * math.cos(2 * math.pi * x / 0.026)) * seal_w
             # crinkles: wide soft creases in the body, tighter ones in the seals
+            # pack rounds, round 17 (rejected): 0.034 instead of 0.018 on the wide crinkle mottled the mascot's face like smudges
             wr = noise.turbulence(Vector((x * 3.0, z * 3.0, 0.5)), 3, False) * 0.018 * body + noise.turbulence(Vector((x * 7.0, z * 7.0, 2.5)), 2, False) * 0.004
             y = -(depth + ridge + wr)
+            # pack rounds, round 16: a serrated (pinked) edge on both seals, like a sealed foil pack: the last ZROWS rows are pulled in by a triangle wave, tapering to nothing so the grid cannot fold
+            k = min(j, ny - j)
+            if k < ZROWS:
+                tri = abs(((x / TOOTH) % 1.0) * 2 - 1)
+                z += (-1 if j > ny / 2 else 1) * ZIG * tri * (1.0 - k / ZROWS)
             row.append(bm.verts.new((x, y, z)))
         verts.append(row)
     for j in range(ny):
@@ -117,7 +126,25 @@ def render(tier):
     bump.inputs["Strength"].default_value = 0.1
     bump.inputs["Distance"].default_value = 0.01
     nt.links.new(noise_t.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    # pack rounds, round 18: the label's own brightness is a second bump, so the gold lettering, the frame and the gems stand proud like stamped foil and catch the softbox at their edges
+    # the label carries film grain, and as bump it made smooth bodies gritty: the height is the label's brightness blurred 1.4 px (ImageMagick; Blender's own python has no numpy), so edges stay crisp and the grain drops out
+    hp = os.path.join(OUT, "height-%s.png" % tier)
+    subprocess.run(["convert", os.path.join(ART, "label-%s.png" % tier), "-colorspace", "Gray", "-blur", "0x1.4", "-depth", "8", hp], check=True)
+    himg = bpy.data.images.load(hp)
+    himg.colorspace_settings.name = "Non-Color"
+    himg.pack()
+    os.remove(hp)
+    htex = nt.nodes.new("ShaderNodeTexImage")
+    htex.image = himg
+    htex.interpolation = "Cubic"
+    bw = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(htex.outputs["Color"], bw.inputs["Color"])
+    emboss = nt.nodes.new("ShaderNodeBump")
+    emboss.inputs["Strength"].default_value = EMBOSS
+    emboss.inputs["Distance"].default_value = 0.01
+    nt.links.new(bw.outputs["Val"], emboss.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], emboss.inputs["Normal"])
+    nt.links.new(emboss.outputs["Normal"], bsdf.inputs["Normal"])
     bsdf.inputs["Metallic"].default_value = 0.55
     bsdf.inputs["Roughness"].default_value = 0.34
     bsdf.inputs["Coat Weight"].default_value = 0.35
