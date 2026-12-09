@@ -4137,3 +4137,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1076-1` (after UI-O1030-1, body-prefixed to win the tie): six picks in one row at 64 px tall, 44 px minimum. Official: Roll bottom 713 to 577 px at 667 by 375 (partial: 202 px still below the fold; the girl-style picture grid is the remaining lever, a decision for later).
 - Portrait audit `--widths 320,390 --ids sixsymbols,sixsymbolsboost`: clean.
 - Next, set 1077: suithunt (574 px), block dump first.
+
+## Set 1077 result (2026-12-09): Suit Hunt's card slot, partial
+- Block dump first: the highlight row (card slots) was 160 px (240 to 400 px); the game script sets the slot and card to 110 by 160 px inline, which beats any stylesheet rule.
+- Rule `UI-O1077-1`: slots 120 px with `!important` (the inline height), cards zoomed to 70%. Official: Draw bottom 574 to 534 px at 667 by 375 (partial; 159 px still below the fold).
+- Portrait audit `--widths 320,390 --ids suithunt,suithuntboost`: clean. Screenshot at 667 by 375 (2x) checked: the card's text fits.
+- Next, set 1078: the lane's next item by the measured order is twodice (596 px), block dump first.
