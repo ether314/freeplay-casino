@@ -4073,3 +4073,11 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: screenshot read at 667 by 375: dice and message inside the screen, not clipped. `audit.cjs --widths 320,390 --ids triplepick,triplepickboost`: clean, exit 0.
 - Next, set 1069: the same specificity check on the other 1037 family dice (Four, Five, Three, Two Faces, Face Pick, Double Pick). Their rules in set 1049 (UI-O1047-1) may have lost to UI-O1037 in the same way; measure the die size before the next change.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1069 result (2026-12-09): dice override found across the face family and Chuck-a-Luck
+- Item 1 DONE (computed die sizes at 667 by 375): Four, Five, Three Faces, Face Pick and Double Pick show 84 px dice; Chuck-a-Luck 84 px; Two Faces and Triple Pick 64 px (applied); Four Dice 48 px (a later rule sets it; already small); Dice Duel 64; Coin Flip coin 120. So the 64 px rules from sets 1047 and 1055 never applied to the faces family or Chuck-a-Luck, the same equal-specificity override as set 1068.
+- Item 2 DONE: rule `UI-O1069-1`: `body .game.<id> .ck-die` at 64 px for the faces family (with boosts), Double Pick (with boost), and Chuck-a-Luck (`.game.chuck`). Official check, Roll bottom: Four, Five, Three Faces and Face Pick 480 to 460 px; Double Pick 492 to 472; Chuck-a-Luck 557 to 537. Partial: all still below the fold.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0.
+- Lesson recorded: a rule that does not move the measure is first checked by its computed size (this set's dump), not by re-running the layout.
+- Next, set 1070: Chuck-a-Luck's pay line (two rows, 67 px) or the faces family's stake panel, measured first. Vision 4 (Chuck-a-Luck pays) is the natural next item.
+- Usage figures: not visible (weekly and five-hour).
