@@ -5016,3 +5016,45 @@ Mines at 844 by 390: the mine-count row (3, 5, 10 mines) sits at 387 to 433 px; 
 - Penalty at 844 by 390: the shot zones (the goal's 3 by 3 buttons) ended at 413 px. Rule UI-O1161-1 sets the stage to 216 px wide in landscape. Clipall clean at 844 by 390 and 667 by 375; tap-size check clean; portrait audit clean at 320 and 390.
 - Bingo at 844 by 390: the card (bg-grid, 351 to 701 px) and its action row (820 to 880 px) are a scroll screen, like Keno. Decision: accepted scroll screen, not changed. Add to the scroll-screen owner line in REVIEW.md on the next owner pass.
 - Next: item 5 (full sweep of the changed routes at both sizes, to record a count against the set 1179 list).
+
+## Set 1181 item 5 result (2026-12-09): sweep of the changed routes
+
+Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, penalty, sixsymbols, ladder, overunder, overunderboost, coinstreak, suithunt, suithuntboost, whack, stack, reaction, catch, echo, strike, lockpick, dig, at 667 by 375 and 844 by 390. Buttons past the bottom edge:
+- ladder, coinstreak at 667: Climb and Cash out (352 to 400 px). Owner item (Ladder Climb row, REVIEW.md).
+- whack at 667 and 844, strike at 667 and 844, dig at 667 and 844: scroll boards (owner line, REVIEW.md).
+- Nothing else. Set 1181 is closed.
+
+## Set 1182 queue (2026-12-09)
+
+1. Roulette at 844 by 390 (522 px) and 667 by 375 (479 px): measure the overrun's source; one rule if it is a spacer or a bet-row wrap. Check: clipall clean at both sizes for roulette; portrait audit clean at 320 and 390.
+2. Gemswap at 844 by 390 (415 px): measure; the same method. Check: clipall clean at 844 by 390; portrait audit clean.
+3. Bingo at 844 by 390: the card and action row are a scroll screen (set 1181 item 4). Measure whether the card can be made shorter in landscape without shrinking the tap cells below 44 px. Check: tapsz clean; if no fit, record as accepted.
+- Started: item 1 (Roulette).
+
+## Set 1182 result (2026-12-09)
+
+1. Roulette at 844 by 390 (522 px) and 667 by 375 (479 px): the number board (rt-grid, 334 to 636 px) is a scroll board like Sic Bo; the bet line (322 to 378 px) is on screen. Decision: accepted scroll board, not changed.
+2. Gemswap at 844 by 390 (415 px): the gem board (gw-grid, 184 to 534 px) is a scroll board; the action row is ghost buttons (587 to 633 px), not the main action. Decision: accepted, not changed.
+3. Bingo: accepted as a scroll screen (set 1181 item 4). No change.
+
+## Set 1183 queue (2026-12-09)
+
+1. Keyboard check on the routes changed in set 1181 (`audit.cjs keyboard --ids hilo,hiloboost,penalty,dicerace`): clean (4 screens). Done.
+2. Contrast check on the same routes (`audit.cjs contrast --ids hilo,hiloboost,penalty,dicerace`): clean (8 screens at 390 and 1280). Done.
+3. Next: the owner-line items are open for a person (REVIEW.md); the lane takes the next concrete item from its Vision list when one is written. Write at least five Vision items from the landscape work (the Mines count row, the Baccarat card size, the Ladder Climb row) as concrete items with checks, and start the first.
+- Started: item 3 (write the set 1184 Vision list).
+
+## Vision (set 1184, written 2026-12-09; from the landscape fold work)
+
+1. Sic Bo at 844 by 390: the first row of bet tiles (sb-bets, from 359 px, tiles 64 px tall) fully on screen. Check: sb-bets row 1 bottom at or under 390 at 844 by 390 (clipall and cf844), without shrinking any tile below 44 px (tapsz).
+2. Mines at 844 by 390: the mine-count row (3, 5, 10 mines; 387 to 433 px) ends at or under 390 by tightening the readout and board padding in landscape only. Check: clipall clean at 844 by 390 for mines and minesboost; the board's cells stay 14 px or more apart (no overlap with the bet row).
+3. Hi-Lo at 667 by 375: the Deal button ends at or under 375 (clipall, currently clean; record the measured bottom). Check: a measured bottom with its margin, recorded in notes; no CSS change unless it is over.
+4. Penalty at 667 by 375: the stage's bottom edge (pitch) is visible on screen, not clipped. Check: pen-pitch bottom at or under 375 at 667 by 375 (cf probe), with the zone buttons still inside it.
+5. Bingo's action row (820 to 880 px at 844 by 390): a landscape rule that reduces the card's cell height so the row can sit on screen, cells staying 44 px tall or more. Check: tapsz clean and the action row bottom at or under 390; if no fit, record as accepted scroll screen.
+
+## Queue for set 1184 (start item 1 next)
+1. Vision 1 above: Sic Bo row 1 on screen at 844 by 390. Check as stated.
+2. Vision 2 above: Mines count row on screen at 844 by 390. Check as stated.
+3. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke dice,slots,sicbo,mines` (and `--smoke` routes touched).
+
+- Next: item 1 of set 1184.
