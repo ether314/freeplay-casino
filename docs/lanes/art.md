@@ -13570,7 +13570,11 @@ Queue 808 (2026-12-09), results, three runs each where noted:
 1. RESULT: logo at 390x844@1 and 360x800@1 (three runs each): logo-gem-rush-192 at 146 by 36 px 44.1 dB, the same copy on both. Above 42.
 2. RESULT: logo at 390x844@2: logo-gem-rush-512 at 291 by 73 px 52.9 dB (the phone 2x copy from queue 807). The boost logo is not drawn in the idle state, so it is not read here.
 3. Standing audit: not run; no srcset or css change shipped in this queue.
-Queue 809 next: the reel symbols at 390 by 844 at 1x, three runs (the phone 1x reel), then the paytable icons at 390 by 844 at 1x (`pt48.py`, the 1x phone icon box). Same rule as before.
+Queue 809 (2026-12-09), results at 390x844@1, three runs:
+1. RESULT: reel symbols: lowest stage-gem-portrait-512 cover at 477 by 734 px 42.1 dB, amethyst-64 at 57 px 42.5. Nothing under 41.
+2. RESULT: paytable icons at the phone 1x box (36 device px, `pt36.py`; `pt48.py` scored the wrong size at first): lowest diamond 50.47 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 810 next: the lobby symbols and the lobby dice at 390 by 844 at 1x (`WINDOWS=390x844 DS=1 MIN=42`, then `lobbytiles.cjs` with `VIEWS=390x844@1` and `score_tiles.py`). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
