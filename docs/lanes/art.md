@@ -13234,7 +13234,17 @@ Queue 751 (remaining):
 2 RESULT (2026-12-09, DONE, shipped with the crown change): `tools/assets/tablet-reel-bands.py --phone`: margin 1.18 leaves 715 crown pairs under 41 (lowest 40.5 at 320 wide, density 2.44, box 107); 1.19 leaves 708, 1.2 leaves 481, 1.21 leaves 111, 1.22 leaves 0 (of 761,229), 1.25 and 1.3 leave 0. The file's comment ("1.17 leaves 13") is out of date against today's copy set.
 DECISION: crown `PHONE_K` 1.18 to 1.22 in `js/games/slots.js` (cross-lane for the games lane, logged below); diamond stays at 1.18 (0 under at 1.18). Device sweep (slots, 305 pairs): no reading under 41; 375 by 667 at 2x draws `crown-143` at 108 px, 46.6 dB (was 40.6, the queue 740 finding now closed). Lowest crown reading in the sweep: 41.6 (1536 by 864 at 1.25x, 147 px, NEAR, kept). Standing audit clean.
 
-Start: queue 751 item 3.
+3 RESULT (2026-12-09, DONE, from the 1.18 and 1.1 runs): the diamond has no pairs under 41 dB at 1.18 (the generator prints a line only for groups under 41). At 1.1 it has 2,658 (lowest 39.0), so 1.18 is needed.
+Star and seven gem (from the 1.05 run, `--phone --ks 1.05,1.1`): no pairs under 41 at 1.05 (the 1.05 run prints gems, crown and diamond only). The gems (amethyst, emerald, topaz, ruby) have 780 to 1,066 under at 1.05, which is why they take 1.1.
+
+Queue 752 (2026-12-09):
+1. DONE: update the stale margin comment in `js/games/slots.js` (the `PHONE_K` note) to the current figures (cross-lane, comment only).
+2. Vision: a device sweep of the three phone routes at 4x density (`VIEWS=phones4x ROUTES=lobby,slots,slotsboost`), to check the crown 1.22 margin at density 4. Check: any reading under 41, named here.
+3. Vision: the gems' phone margin at 1.1: the generator's own check at 1.08 and 1.09 (the gems have 0 at 1.1?). Check: the counts at each K, in these notes.
+4. Vision: the diamond's large-screen srcset (`js/games/slots.js`, 176, 195, 206 copies): one sweep at 1280 by 800 at 1x, 1.5x and 2x, for any reading under 41. Check: the readings, or none under 41.
+5. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 752 item 2.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
