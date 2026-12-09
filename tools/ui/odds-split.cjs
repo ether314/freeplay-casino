@@ -44,6 +44,7 @@ if (opt('ids')) {
 // Runs in the page: for each game paragraph, the words with the line each one starts on, then every "N to M" that spans two lines.
 const SPLITS = (sel = '.game p, .game .hint') => {
   const out = [];
+  let odds = 0; // every "N to M" phrase seen on the screen, split or not (set 1384, item 1422)
   const ODDS = /\d[\d,.]*\s+to\s+\d[\d,.]*/g; // "3 to 1", "4.33 to 1", "1,500 to 1" (a non-breaking space counts as a space)
   for (const el of document.querySelectorAll(sel)) {
     if (!el.offsetParent) continue;
@@ -71,13 +72,14 @@ const SPLITS = (sel = '.game p, .game .hint') => {
     ODDS.lastIndex = 0;
     let mm;
     while ((mm = ODDS.exec(text))) {
+      odds++;
       const s = mm.index, e = mm.index + mm[0].length;
       const covered = words.filter((w) => w.end > s && w.start < e);
       const lines = [...new Set(covered.map((w) => w.line))];
       if (lines.length > 1) out.push(`${mm[0]}  (${covered.map((w) => w.word).join(' ')})`);
     }
   }
-  return out;
+  return { splits: out, odds };
 };
 
 (async () => {
@@ -91,6 +93,7 @@ const SPLITS = (sel = '.game p, .game .hint') => {
     let screens = 0;
     let paytables = 0;
     let noPaytable = 0;
+    const noOdds = []; // game screens with no "N to M" phrase at all (item 1422): a count, not a finding
     for (const w of widths) {
       for (const id of ids) {
         const page = await browser.newPage({ viewport: { width: w, height: Math.round(w * 2.16) } });
@@ -105,14 +108,16 @@ const SPLITS = (sel = '.game p, .game .hint') => {
           });
           if (!clicked) { noPaytable++; await page.close(); continue; }
           await page.waitForTimeout(600);
-          const found = await page.evaluate(SPLITS, '[role="dialog"] p, [role="dialog"] li, [role="dialog"] td, [role="dialog"] .hint, [role="dialog"] .muted');
+          const found = (await page.evaluate(SPLITS, '[role="dialog"] p, [role="dialog"] li, [role="dialog"] td, [role="dialog"] .hint, [role="dialog"] .muted')).splits;
           paytables++;
           for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} Paytable: ${f} (an odds phrase breaks across two lines)`);
           await page.close();
           continue;
         }
-        const found = await page.evaluate(SPLITS);
+        const res = await page.evaluate(SPLITS);
+        const found = res.splits;
         screens++;
+        if (!res.odds) noOdds.push(id + '@' + w);
         for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} ${f} (an odds phrase breaks across two lines)`);
         await page.close();
       }
@@ -120,9 +125,10 @@ const SPLITS = (sel = '.game p, .game .hint') => {
     const sorted = [...lines].sort();
     const where = PAYTABLE ? `${paytables} Paytable dialogs (${noPaytable} routes without a Paytable control, skipped) at ${widths.join(', ')} px` : `${screens} game screens at ${widths.join(', ')} px`;
     sorted.push(lines.length ? `ODDS: ${lines.length} odds phrase(s) split across lines on ${where}` : `ODDS: clean (${where}; no "N to M" phrase breaks across a line)`);
+    if (!PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${screens} game screens have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? `; listed in the report` : ''));
     sorted.forEach((l) => console.log(l));
     code = lines.length ? 1 : 0;
-    if (reportFile && reportFile !== true) fs.writeFileSync(reportFile, sorted.join('\n') + `\nDONE exit=${code}\n`);
+    if (reportFile && reportFile !== true) fs.writeFileSync(reportFile, sorted.join('\n') + (noOdds.length ? '\nno odds phrase: ' + noOdds.join(', ') : '') + `\nDONE exit=${code}\n`);
   } catch (e) {
     console.error('ODDS failed to run: ' + e.message);
     code = 2;
