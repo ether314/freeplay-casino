@@ -13285,7 +13285,9 @@ Queue 756 (2026-12-09):
 1. Vision: measure the stage at 1600 by 900 and 1440 by 900 at 1x (the cover box at each), once each, to see whether the 41.3 is the lowest 1x stage reading at the common desktop sizes. Check: the readings in these notes.
 2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 756 item 1.
+1 RESULT (2026-12-09, PARTLY DONE, one run): 1600 by 900 at 1x draws the stage at 1105 by 691 px, 42.0 dB (and 1102 by 689, 42.0). At 1440 by 900 at 1x the run printed no stage line (not measured; the stage picture may not be drawn at that size). So the 1920 by 1080 reading (41.3) is the lowest measured 1x stage so far; 1600 by 900 is 42.0.
+
+Start: queue 756 item 2 (standing audit; run after the next srcset or css change).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
