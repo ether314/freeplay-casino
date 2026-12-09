@@ -4823,3 +4823,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Owner items: the Ladder Climb row and Lottery board are in REVIEW.md; nothing to do until the owner answers.
 - Started: item 1 (the tap-size check on the arcade routes and suithunt).
 
+## Set 1170 result (2026-12-09)
+- Item 1 (tap sizes, arcade routes, Suit Hunt, Coin Streak, Dragon Tiger at 667 by 375): no on-screen button under 44 px. Passed.
+- Item 2 (full 667 by 375 run): 17 routes below the fold (was 18 at set 1166; Blackjack Boost now on screen). Remaining: Baccarat (2), the owner-accepted cabinets and Lottery. Passed.
+- Item 3 (Suit Hunt card 2 px from the suit row): four trials (margin 2 px; dice panel 40, 42, 48 px; message line height). The suit row's bottom is set by the dice panel, so each height change moved the row and Draw. Reverted to the set 1169 state: Draw on screen (373 to 375 px), sideways 0, the 2 px touch kept as the recorded trade-off (set 1168). Recorded, not shipped.
+- Item 4 (Baccarat, the card row alone): Deal 438 px, 63 px below the fold. Cards would need about 60 px (now 84), zones 40 px (now 56) and no message line. Card size is the owner's decision (set 1102 and 1109), so it is a Person-only line in REVIEW.md; no change.
+- Item 5: nothing to do (the owner items are in REVIEW.md).
+- Next: the set 1171 queue (write it before the next run).
+
