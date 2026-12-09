@@ -4107,3 +4107,16 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Rule `UI-O1072-1` on the lottery route. Official check: Draw 689 px (0 sideways, Close reachable). `audit.cjs --widths 320,390 --ids lottery`: clean, exit 0.
 - Vision item 2 (Lottery): DONE as a partial. Vision items 1 (vault and gem cabinets) and 4 (a written landscape standard) stay for the owner.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1073 result (2026-12-09): written landscape standard (Vision 4), for the owner to accept or change
+This is the standard the lane has applied since set 1043. It is written here so the owner can accept or change it in these notes; nothing else depends on it.
+1. Scope: the landscape rule is `(orientation: landscape) and (max-height: 430px)` in `css/app.css`. Portrait is never changed by it; every set runs the odd-route portrait audit (`audit.cjs --widths 320,390`, plus 360 and 412 when a layout changes).
+2. Tap targets: no control shrinks below 44 px in landscape. A rule that would shrink one is not shipped (the back link, set 1047; the pay rows, sets 1070 and 1061's tightest step).
+3. Text: a rule that clips text is not shipped. Check with `scrollHeight` and `scrollWidth` against `clientHeight` and `clientWidth` for every changed text element.
+4. Measure first: block dump of the route, then injected variants, then the official `landscape-check.cjs --viewports 667x375` after the rule. Report the official figure, not the injected one (sets 1049, 1051, 1057).
+5. Specificity: a rule that does not move the official figure is checked by the computed size first. Shared rules lose to later rules of equal specificity; prefix with `body` (sets 1068, 1069).
+6. Partial gains ship when they are real, measured, and screenshot-checked; the notes say how far from the fold they leave the route.
+7. Accepted limits (not reopened): the girl and sin cabinets (set 1058), the arcade stages (sets 1064, 1065), the vault and gem cabinets (until the owner decides).
+8. Stop rule: a family with no single block left is recorded and closed, not ground down by more partial rules.
+- Owner decision needed: accept this standard as written, or change any item. Until then the lane follows it as written.
+- Usage figures: not visible (weekly and five-hour).
