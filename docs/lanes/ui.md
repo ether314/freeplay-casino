@@ -48927,3 +48927,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1700. Vision: the lobby's filters are reachable by scrolling at 360 × 640 (the filter row is on screen after a scroll). Check: after `window.scrollTo(0, 1e6)`, at least one visible `.filter` is inside 0 to 640 px.
   1701. Vision: crash's Bet is on screen at scroll 0 at 360 × 640. Check: crash's exact "Bet" button bottom is at most 640 px at scroll 0 at 360 × 640 (record it either way).
 - Start: queue item 1699.
+
+## Set 1339 (1699 and 1701 pass; 1700 is re-scoped and linked to a person-only item; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1699 (chip games' dock labels one line at 360 × 640): keno 7, pick three 8, sicbo 8 buttons, each one rendered line. Passes.
+- Item 1701 (crash's Bet at scroll 0, 360 × 640): bottom 628 px, inside 640. Passes.
+- Item 1700 (lobby filters reachable at 360 × 640): the first draft scrolled to the bottom, which puts the filters 112,000 px above the screen. It was the wrong check. Measured at scroll 0 instead: the filters sit at 1320 to 1472 px, below the hero. The lobby's hero and welcome cards are tall on phones, and the first tile starts about 1,570 px down at 390 by 844. This is the owner's question already in `REVIEW.md` ("the first game tile starts 1129px down at 844 by 390 ... whether the hero should be shorter on a short screen"). It is person-only, so it is not changed here. Re-scoped check: the filters' top is measured at scroll 0 and recorded (no pass or fail is claimed on the layout itself).
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set and a link to a person-only item.
+- Queue (open; three items):
+  1702. Vision: crash's Bet keeps one line at 412 × 915 (repeat with the dock checks). Check: crash's Bet counts one rendered text line at 412 × 915.
+  1703. Vision: mines' Start is on screen at scroll 0 at 360 × 640 (record it either way). Check: mines' exact "Start" button bottom is at most 640 px at scroll 0 at 360 × 640.
+  1704. Vision: the lobby's first tile name is inside the screen width at 320 × 568 after a scroll to the tiles. Check: after `window.scrollTo(0, 1600)` at 320 × 568, the first visible `a.tile` has its right edge at most 320.5 px.
+- Start: queue item 1702.
