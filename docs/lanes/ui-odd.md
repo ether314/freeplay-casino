@@ -5549,3 +5549,8 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Left for the next set: twobag and twobagboost (Draw at 340 px) and newhigh and newhighboost (Roll at 335 px). They sit on the same bet-line pattern, with a different pick row. Same method: list the children above the panel, find the gap that is not an inline style, and override it with a route-scoped rule.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1219 (2026-12-09): New High and Two Bag at 568 by 320 (shipped 66c31188)
+- Rule UI-O1219-1 (landscape, max-height 330px): the same three gap changes as Roll Flip, for nh-picks and nh-dice (New High) and tb-picks and tb-balls (Two Bag); their boost versions included; the game-head bottom margin is 0 on all four. Inline pick-row margins overridden with !important; no change to newhigh.js or twobag.js.
+- Measured: New High Roll 335 px and Two Bag Draw 340 px both clear 320; below-viewport count 291 to 287. Audit clean at 320 and 390 (4 screens); smoke test on newhigh, twobag, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
