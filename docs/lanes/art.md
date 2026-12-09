@@ -13679,7 +13679,8 @@ Queue 848 (2026-12-09), results at 800x600@1.25, three runs: stage cover at 1634
 Queue 849 (2026-12-09), results at 800x600@1: lobby symbols 6 pairs, lowest 42.65 dB; lobby dice lowest 42.46 dB. Both above 42.
 Queue 850 (2026-12-09), review of this lane's cross-lane edits at their own boxes, one run per view: 117 copies at 1440x900@1 (67.9 dB), at 1280x720@1 (95 px box, 45.7 to 46.1), at 540x960@1.25 (106 px box, 42.1 to 42.5); star-95 and the 512 logo and the light bars at 390x844@2, 540x960@2 (51.5 to 52.9). The lowest is amethyst-117 at 42.1 dB. Nothing under 42.
 Queue 851 (2026-12-09), results: amethyst-117 at 106 px, 540x960@1.25, three runs: 42.1 dB each time. Holds above 42 (the least margin of this lane's edits, kept).
-Queue 852 next, from the Vision list: the desktop 1x 117 box family (`crown-117`, 42.3 in queue 797) is the next NEAR-margin copy; read it at 1024 by 768 at 1x and 1366 by 768 at 1x, three runs each, read only. Same rule as before.
+Queue 852 (2026-12-09), results at 1x, three runs each: crown-117 at 103 px 42.3 dB at 1024x768 and at 1366x768 (above 42, kept). Nothing under 41 in either view.
+Queue 853 next: the crown-117 margin is 0.3 dB; no change is needed. Next, the portrait stage at the phone 1x box (`390x844@1`, three runs), read only, to add a reading for the 1x phone portrait (queue 809 read the cover at 42.1 there). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
