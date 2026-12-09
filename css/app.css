@@ -2013,3 +2013,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.tileflip, .tileflipboost, .tangle, .tangleboost, .bracket, .bracketboost, .dialspread, .dialspreadboost, .gapfill, .gapfillboost, .geartrain, .geartrainboost, .hailstone, .hailstoneboost, .mapcolors, .mapcolorsboost, .mirrormaze, .roombooking, .cheapestroute, .balancebeam, .tidepools, .tidepoolsboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-O1251-3: Cluster Pop, Colour Runs and Multiplier Duo at 568 by 320: the same two-column game (board left, controls right) with a 164px bet line in a 302px column, so Deal ends about 64px below the edge. Use the same column split and board scale as the 408 px family. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) { grid-template-columns: 220px minmax(0, 1fr) !important; }
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) > .game-head + * { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) .bet-line { row-gap: 2px; column-gap: 8px; }
+  body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
