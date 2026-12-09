@@ -49341,3 +49341,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1379. Vision: Lucky Five Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on lucky5boost.
   1380. Vision: Heads and Red Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on headsredboost.
 - Start: queue item 1378.
+
+## Set 1368 (1378, 1379 and 1380 pass; queue refilled, with a regression guard first)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1378 (overunder, Over or Under Seven, at 320 × 568): beside its link (title top 127 px, link top 129 px), right edge 304 px. Passes.
+- Item 1379 (lucky5boost at 320 × 568): beside its link (title top 137 px, link top 127 px), right edge 304 px. Passes.
+- Item 1380 (headsredboost at 320 × 568): beside its link (127 px and 129 px), right edge 304 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1381. Guard (the regression check for UI-1361-1): add a header check to `tools/ui/audit.cjs`, so a game title that drops below its Lobby link at a phone width fails the audit. Check: `node tools/ui/audit.cjs --ids cherryscatterboost,fourdiceboost --widths 390` passes on the fixed tree, and it fails when the phone rule is removed in a page-injected test (`.game-head > h1:not(.sr) { flex: initial; min-width: auto; }` at 390 px makes the audit report the route).
+  1382. Vision: the audit's header check covers every phone-width game route at 390 px. Check: `node tools/ui/audit.cjs --widths 390` reports no header finding on the lobby's games.
+  1383. Vision: 1343 is not in this queue. Replace with: Lucky Seven Cards Boost's header at 412 × 915. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 396 px on luckysevenboost.
+- Start: queue item 1381.
