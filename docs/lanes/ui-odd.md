@@ -5554,3 +5554,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Measured: New High Roll 335 px and Two Bag Draw 340 px both clear 320; below-viewport count 291 to 287. Audit clean at 320 and 390 (4 screens); smoke test on newhigh, twobag, dice, slots passed.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1220 (2026-12-09): the 568 by 320 list refreshed on current main
+- Below-viewport count: 287 routes (was 295 at set 1208). Sideways 0; dialogs out of reach 0. Saved to docs/lanes/reports/landscape568x320-main-bottom.txt (refreshed).
+- The nearest remaining routes end at 347 to 355 px, so each needs 27 to 35 px: aces5, aces5boost, redfive, redfiveboost (347); compasspick, dominochain, echo, letitride, letitrideboost, memory, orbitmatch, reaction, ringecho, ringechoboost (348); edgewalk, edgewalkboost (350); pickcoin, pickcoinboost (354); tworeel, tworeelboost (355). These are bigger than the gaps the last sets trimmed: the next step is the element that holds the main button's stage (its height at this size), measured the same way, with a route-scoped cap only where its content can shrink without clipping.
+- Next set: 1221 starts with aces5 and redfive (the 347 px pair), measured as the earlier sets did.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
