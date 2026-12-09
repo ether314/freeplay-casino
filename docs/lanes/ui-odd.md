@@ -5202,3 +5202,12 @@ Item 2 (progress chest): rule UI-O1166-1 (max-width 560 and max-height 900 only)
 
 The shared topbar wraps to three rows at every phone width: 320 by 568 is 105 px tall, 360 by 740 and 390 by 844 are 117 px tall. The lane's rule says to change a topbar that wraps to three rows, but the fix is a design choice (what to drop or shrink on the top row), not a measured overflow: the three rows hold the brand, the balance and the sound, menu and numbers controls, and nothing is clipped or below the fold on the routes checked. Decision: accepted; no change. Recorded here, and the balance pill is the first candidate if a person asks for a shorter header.
 - Next: set 1191 item 4 (game-screen zoom at desktop, 1280 by 720: confirm the zoom rule does not apply and count controls under 44 px drawn).
+
+## Set 1191 item 4 result (2026-12-09): desktop at 1280 by 720
+
+The zoom rule (561 px or wider and 420 px or shorter) does not apply at 1280 by 720, so desktop controls keep their CSS size. Sample: the first 40 routes. 4 have no control drawn under 44 px; 36 have 3 to 5 (slots, gem3d and vaultrush have 5; most dice and card games have 3, the bet chips and tools). Smallest drawn control about 33 px, above the WCAG AA minimum of 24 px. Decision: accepted for desktop. The 44 px tap rule is for touch and the lane's targets are phone widths; a mouse user is not affected by a 33 px control. Not changed.
+- Set 1191 closed. Set 1192 queue (2026-12-09), with checks:
+  1. Desktop sample, the other 278 routes: the same drawn-size count, recorded; no change (check: a complete count in the notes).
+  2. The Ladder Climb row at 667 by 375 (the owner item): no change in this lane; a person decides.
+  3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (desktop sample, the other routes).
