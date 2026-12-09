@@ -48243,3 +48243,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1567. Vision: slots has no sideways scroll at 320 × 568. Check: `#/slots` `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
   1568. Vision: blackjack has no sideways scroll at 320 × 568. Check: `#/blackjack` `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
 - Start: queue item 1566.
+
+## Set 1291 (1566, 1567 and 1568 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1566 (dice without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1567 (slots without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1568 (blackjack without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1569. Vision: baccarat has no sideways scroll at 320 × 568. Check: `#/baccarat` `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1570. Vision: roulette's `.rl-msg` stays inside the viewport at 320 × 568 after a spin. Check: `.rl-msg` top ≥ 0 and bottom ≤ 568 after a spin (set 1271 measured 268 to 298 px at landscape; this is portrait).
+  1571. Vision: keno's result line stays inside the viewport at 390 × 844 after a round. Check: the keno result line's bottom ≤ 844 at scroll 0 after a round.
+- Start: queue item 1569.
