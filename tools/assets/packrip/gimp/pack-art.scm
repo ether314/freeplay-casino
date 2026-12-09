@@ -8,6 +8,7 @@
          (dark (list-ref job 5)) (mid (list-ref job 6)) (light (list-ref job 7)) (glow (list-ref job 8)) (seed (list-ref job 9))
          (night (and (> (length job) 10) (equal? (list-ref job 10) "night")))
          (frost (and (> (length job) 10) (equal? (list-ref job 10) "frost")))
+         (deep (and (> (length job) 10) (equal? (list-ref job 10) "deep")))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -29,7 +30,7 @@
               (loop (+ k 1)))))
       (plug-in-gauss RUN-NONINTERACTIVE image sh 14 14 0))
     ; rays behind the mascot
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost) 20 34))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep) 20 34))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a 0.11)) (R 1400))
@@ -70,6 +71,21 @@
                   (loop (+ k 1)))))
           (flake image sn 790 620 100 '(250 253 255))
           (plug-in-gauss RUN-NONINTERACTIVE image sn 1.2 1.2 0)))
+    ; Tidepool: bubble rings and a starfish where Starfall has its moon (every shape wholly inside the canvas)
+    (if deep
+        (let ((bb (new-layer image "bubbles" W H LAYER-MODE-NORMAL 90)) (sf (new-layer image "starfish" W H LAYER-MODE-NORMAL 100)))
+          (let loop ((k 0))
+            (if (< k 70)
+                (let* ((rad (between r 5 22)) (x (between r (+ rad 80) (- W rad 80))) (y (between r (+ rad 250) (- 1350 rad))))
+                  (fill-ellipse image bb x y rad rad (scale-color '(225 250 255) (between r 0.5 1.0)) 0)
+                  (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- x rad) 2.4) (+ (- y rad) 2.4) (- (* 2 rad) 4.8) (- (* 2 rad) 4.8))
+                  (gimp-edit-clear bb)
+                  (gimp-selection-none image)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image bb 0.8 0.8 0)
+          (starfish image sf 790 620 92 '(255 150 112))
+          (starfish image sf 190 1040 52 '(255 176 130))
+          (plug-in-gauss RUN-NONINTERACTIVE image sf 1.0 1.0 0)))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -78,7 +94,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost)
+        (if (or night frost deep)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
