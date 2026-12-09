@@ -1799,3 +1799,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.edgewalk, .edgewalkboost) .bj-panel { margin-top: 0 !important; }
   body .game:is(.edgewalk, .edgewalkboost) .game-head { margin-bottom: 0; }
 }
+
+/* UI-O1229-1: Pick Coin at 568 by 320: the coin row and the paytable row take smaller margins, so Play ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.pickcoin, .pickcoinboost) .ck-picks { margin: 4px 0 !important; }
+  body .game:is(.pickcoin, .pickcoinboost) .ck-pays { margin: 4px 0 0 !important; }
+  body .game:is(.pickcoin, .pickcoinboost) .bj-panel { margin-top: 0 !important; }
+  body .game:is(.pickcoin, .pickcoinboost) .game-head { margin-bottom: 0; }
+}
