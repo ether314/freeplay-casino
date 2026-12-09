@@ -48115,3 +48115,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1540. Vision: the lobby's hero text does not wrap a one-word last line at 390 × 844. Check: `node tools/ui/text-widows.cjs` reports 0 one-word last lines for the lobby at 390.
   1541. Vision: keno's back link is at least 44 px wide at 320 × 568. Check: `.back` measures at least 44 px wide on #/keno at 320 × 568.
 - Start: queue item 1539.
+
+## Set 1282 (1539, 1540 and 1541 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1539 (lobby ENTER labels inside their tiles, 390 × 844): all 313 `.tile-play` boxes lie inside their `a.tile`. 0 outside. Passes.
+- Item 1540 (lobby text has no one-word last line): `node tools/ui/text-widows.cjs` measured 5148 paragraphs and titles across 317 screens and the lobby at 390, 1280 and 320 px; one-word last lines 0. Exit 0. Passes.
+- Item 1541 (keno's back link at least 44 px wide, 320 × 568): `.back` is 68 × 44 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1542. Vision: the lobby's hero title keeps its line count at 320 × 568 (no three-line wrap of the title). Check: the hero title's height is at most two line-heights at 320 × 568.
+  1543. Vision: roulette's dock buttons keep their labels on one line at 320 × 568. Check: every visible `button` in roulette's `.bet-line` has a single-line label (height at most 1.5 × its font size) at 320 × 568.
+  1544. Vision: the top bar's back link on lobby filters stays inside 320 px. Check: no element with a `.back` class extends past x = 320 on any route at 320 × 568 (sideways scroll zero).
+- Start: queue item 1542.
