@@ -4647,3 +4647,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Suit Hunt's Deal row at 568 by 320: the chips-beside-bet-line grid (set 1146) at the short height; check sideways 0 and a 2x screenshot.
 - Started: item 4 (route count), in the next turn.
 
+## Set 1148 result (2026-12-09): route count guard at 667 by 375 is 40 (item 4 of set 1147)
+- Full run (319 screens): main action below the fold on 40 (51 at set 1141). Sideways 0; Close out of reach 0. Scratchpad: ls667c.txt.
+- Moved on screen since set 1141: the face family (facepick, fivefaces, fourfaces, threefaces, doublepick, boosts), Two Faces (both).
+- One route reported below in this run only: blackjackboost (Deal 641 px). Re-run on its own: on screen (sideways 0, below 0). No rule of this lane touches blackjack; recorded as a timing artifact of the full run, not a regression. Re-check at the next full run.
+- Next: item 1 of set 1147 (Suit Hunt card row 120 to 100 px), measured first.
+
