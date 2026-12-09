@@ -5612,3 +5612,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the remaining routes in the 340 to 360 px range, from a fresh list (the reports file is from before these sets). Regenerate the 568 by 320 list, then take the nearest non-arcade route.
 
+## Set 1230 (2026-12-09): the dice family at 568 by 320 (shipped 7c8fe717)
+- The 364 px family (All Different, Big Die, Any Pair, Six Again, and about 35 more with boost versions) shares the `.ck-screen`, `.ck-pays` and `.ck-die` classes. Rule UI-O1230-1 (landscape, max-height 330px): dice screen bottom margin 2 px; paytable 4 px top and 0 bottom; panel top 0; header bottom 0; dice at zoom 0.55.
+- Measured: the below-viewport count 275 to 237. No route newly falls below (compared route by route). Screenshot of alldiff at 568 by 320 reads correctly: dice, stake chips and Roll all on screen.
+- Trade-off, recorded for the owner (REVIEW.md): the dice on these screens are drawn at about 55 percent of their size at this phone size, to bring Roll into view. A larger zoom keeps the dice bigger but leaves Roll below the edge on the family.
+- Audit at 320 and 390 clean on 5 routes; smoke test on alldiff, alldiffboost, bigdie, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 358 px group (sixagain, sixagainboost, then diceclimb at 360 px).
+
