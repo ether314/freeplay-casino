@@ -50308,3 +50308,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1618. Vision: `title-sizes.cjs`. Check: at most two game-title font sizes per width, as its usage states.
   1619. Vision: `audit.cjs --ids dice,keno,packrip --widths 768`. Check: AUDIT clean, exit 0, at a tablet width.
 - Start: queue item 1617.
+
+## Set 1446 (items 1617 to 1619 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1617: `audit.cjs keyboard --report`: KEYBOARD clean on 330 screens, exit 0. Run in the foreground.
+- Item 1618: `title-sizes.cjs`: at 320 px 2 sizes (22px, 22.4px); at 390 px 2 sizes (26px, 22.4px); at 1280 px 2 sizes (26px, 30.4px). Each width has at most two, exit 0. 18 to 20 routes per width have no visible `.game-head h1` (slots and the other screen-reader-only titles, plus the non-game pages), a recorded fact, not a finding.
+- Item 1619: `audit.cjs --ids dice,keno,packrip --widths 768`: AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1620. Vision: `audit.cjs --ids dice,keno,packrip --widths 1024`. Check: AUDIT clean, exit 0.
+  1621. Vision: `fold-check.cjs --width 1024 --height 768`. Check: action buttons measured; any below-fold result recorded with its route.
+  1622. Vision: `text-widows.cjs --widths 1280`. Check: 0 one-word last lines.
+- Start: queue item 1620.
