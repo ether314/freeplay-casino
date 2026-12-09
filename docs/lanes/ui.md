@@ -49299,3 +49299,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1370. Vision: the header at 412 × 915 keeps the title beside its link on cherryscatterboost. Check: the h1's top is within 20 px of the back link's top and the right edge is at most 396 px.
   1371. Vision: the header at 360 × 640 on the boost routes keeps the title beside its link. Check: on cherryscatterboost and fourdiceboost at 360 × 640 the h1's top is within 20 px of the back link's top.
 - Start: queue item 1369.
+
+## Set 1365 (1369, 1370 and 1371 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1369 (European Roulette Boost, id rouletteboost, at 390 × 844): beside its link (title top 139 px, link top 146 px), right edge 374 px. Passes. The wrap the block 1084 lap saw is gone with UI-1361-1.
+- Item 1370 (cherryscatterboost at 412 × 915): beside its link, right edge 396 px (412 less the 16 px gutter). Passes.
+- Item 1371 (cherryscatterboost and fourdiceboost at 360 × 640): beside their links (title top 139 px, link top 141 px), right edges 344 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1372. Vision: cherryscatterboost's header at 561 × 800, just above the phone rule's 560 px edge. Check: the h1 and the back link are both on the first row or the title is beside its link (the rule does not apply here, so this is the desktop layout), and the h1's right edge is at most 545 px.
+  1373. Vision: European Roulette Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on rouletteboost.
+  1374. Vision: Pick a Color Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on pickcolorboost.
+- Start: queue item 1372.
