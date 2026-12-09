@@ -1,3 +1,7 @@
+## UI lane: the shared header's buttons are 44 px tall on a phone held sideways at the shortest sizes
+
+On a phone held sideways at 568 by 320 and similar heights, the Sound, menu and Your numbers buttons are 44 px tall (they were 36 to 40 px). The header height is unchanged. The portrait layout is unchanged.
+
 ## UI lane: Sic Bo's second row of bet tiles is on screen at 667 by 375
 
 On the shorter phone held sideways (667 by 375), Sic Bo's dice and bet tiles are a little smaller, so the second row of bet tiles ends on screen. The tiles stay at the 44 px tap minimum. The portrait layout and the 844 by 390 layout are unchanged.
