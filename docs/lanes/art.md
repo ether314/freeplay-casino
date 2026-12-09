@@ -13688,7 +13688,8 @@ Queue 857 (2026-12-09), results at 412x915@2.625, three runs: stage-gem-portrait
 Queue 858 (2026-12-09), results at 412x915@2.625: the paytable box is 36 css px, 94.5 device px; the drawn copies are 144 (lowest crown 48.59 dB at 94 px, scored at the rounded 94). All above 42.
 Queue 859 (2026-12-09), results at 412x915 DS=2.625: lobby symbols 6 pairs, lowest 48.61 dB. Above 42.
 Queue 860 (2026-12-09), results at 412x915@2.625: lobby dice lowest 42.22 dB, all six at or above 42 (a thinner margin than the other views, 0.2 dB; kept).
-Queue 861 next: the lobby dice at 412 by 915 at 2.625x is the lowest reading of the Android sweep. Read it three more times, read only, to see whether it holds above 42. Same rule as before.
+Queue 861 (2026-12-09), results: lobby dice at 412x915@2.625, three runs: 42.22 dB each time. Stable above 42 (kept).
+Queue 862 next, from the Vision list: the 2.625x Android density is covered. Next: the lobby tile reader at 412 by 915 at 1x (the 1x density on the same width, read only), then the paytable at 412 by 915 at 1x (`pt36.py` at the 36 device px box). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
