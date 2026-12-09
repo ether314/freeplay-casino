@@ -1,3 +1,7 @@
+## UI lane: odds such as "pays 3 to 1" stay on one line
+
+An odds phrase in a game's note or a lobby blurb no longer breaks between its numbers at the end of a line: "pays 3 to 1" and "1,500 to 1" move to the next line whole, not as "pays 3 to" then "1". This was on about 35 games at 320 px, and on about 9 more at 1280 px. The fix is one line in the shared text helper; the figures are unchanged (the return checks report no mismatch).
+
 ## UI lane: Hi-Lo's chips and bet tools are full tap size on a phone held sideways at the shortest sizes
 
 At 568 by 320 and similar heights, Hi-Lo's chips and half, double and clear buttons were drawn at 33 px. They are now sized so they draw at 44 px. The portrait layout and the larger landscape sizes are unchanged.

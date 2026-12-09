@@ -14,19 +14,23 @@ export const fmtDuration = (ms) => {
   return hh ? `${hh}h ${mm}m` : mm ? `${mm}m ${String(ss).padStart(2, '0')}s` : `${ss}s`;
 };
 
+// UI-1375-1: an odds phrase, "3 to 1" or "1,500 to 1", never breaks across a line: the spaces either side of "to" become no-break
+// spaces (set 1375; the sweep is tools/ui/odds-split.cjs). Only digits on both sides of " to " are changed, so other copy is untouched.
+export const noBreakOdds = (text) => (typeof text === 'string' ? text.replace(/(\d) to (\d)/g, '$1 to $2') : text);
+
 /** h('div', { class, text, onclick, ...attrs }, ...children) */
 export function h(tag, props = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
-    else if (k === 'text') el.textContent = v;
+    else if (k === 'text') el.textContent = noBreakOdds(v);
     else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
     else el.setAttribute(k, v === true ? '' : v);
   }
   for (const kid of kids.flat(Infinity)) {
     if (kid == null || kid === false) continue;
-    el.append(kid.nodeType ? kid : document.createTextNode(kid));
+    el.append(kid.nodeType ? kid : document.createTextNode(noBreakOdds(kid)));
   }
   // a result line ('dice-message', 'rl-result', 'message') is announced when its text changes (section 109)
   if (!el.hasAttribute('aria-live') && /(^|\s|-)(message|result)(\s|$)/.test(el.className || '')) el.setAttribute('aria-live', 'polite');

@@ -49454,3 +49454,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1402. Vision: the odds-split sweep joins the audit's `all` run, so the full run covers it. Check: `node tools/ui/audit.cjs all --ids dice,keno` runs and reports nothing extra, exit 0.
   1403. Vision: the "N to M" splits in the lobby's blurbs (js/main.js, a shared file). Check: a split in a lobby tile's blurb at 320 px is named by a measurement on #/ and recorded as a cross-lane item before any change.
 - Start: queue item 1401.
+
+## Set 1376 (1401 and 1402 pass; a shared fix (js/ui.js) for odds on one line; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1401 (the odds sweep at 320 px): the first sweep found about 35 split phrases on the narrowest phone, the same pattern as set 1375 (one game file at a time would have meant dozens of cross-lane copy edits). The fix is in js/ui.js, the ui lane's own helper: `noBreakOdds` joins the two spaces of each "N to M" (digits on both sides only) with non-breaking spaces, and `h()` applies it to the `text` prop and to plain string children. That covers the game notes, the blurbs and the paragraphs of every screen. After it: the sweep is clean at 320 px (315 game screens), at 390 px (315) and at 1280 px (315). The per-file copy edits from set 1375 stay; they are now redundant and harmless.
+- Lobby blurbs (item 1403, re-scoped: the sweep reads only game screens): a measurement at 320 × 568 of the seven lobby tiles with an odds phrase in their blurb: none breaks across a line. Passes.
+- Item 1402 (the odds sweep in `all`): `tools/ui/audit.cjs` runs `odds-split.cjs --widths 390` (passing `--ids` through) and counts its "split" lines as findings. `all --ids dice,keno --report FILE`: "ALL: clean", DONE exit=0. Passes.
+- Checks on the shared change: `audit --ids lobby,lowdice,tworeel,threecard,dice,keno --widths 320,390`: clean, exit 0. `return-text` on five routes and its `--lobby` mode (315 tiles): 0 mismatches.
+- CHANGELOG.md: an entry at the top under "UI lane: odds such as ... stay on one line".
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Changed: js/ui.js (the helper, shared by every screen; ui lane's file), tools/ui/audit.cjs (odds in `all`), CHANGELOG.md, docs/lanes/ui.md.
+- Queue (open; three items):
+  1404. Vision: the odds sweep's report file at 320 px ends with DONE. Check: `node tools/ui/odds-split.cjs --widths 320 --report FILE` writes a file whose last line is "DONE exit=0".
+  1405. Vision: a regression guard for the shared helper. Check: `node -e` on js/ui.js's `noBreakOdds` shows "3 to 1" becomes "3 to 1", "pays 3.5 to 2" becomes "3.5 to 2", and "Pick a to b" is unchanged (no digits both sides).
+  1406. Vision: the odds sweep after the games lane's next merge. Check: `node tools/ui/odds-split.cjs --widths 390` reports clean on the tree at origin/main (a split that a games-lane copy change brings back is named and fixed in the same run).
+- Start: queue item 1404.
