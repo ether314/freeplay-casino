@@ -13720,7 +13720,11 @@ Queue 888 (2026-12-09, DONE, PASS, no change): normal SPIN 560 copy below the 48
 Queue 889 (2026-12-09, DONE, PASS, no change): normal SPIN at 2x, 700x900 draws the bar copy 1164 by 132 px at 48.4 dB; 800x900 draws the 384 copy 276 by 148 px at 41.2 dB (NEAR, kept); 900x700 printed no SPIN line in that run (not measured, no pill on that view).
 Queue 890 (2026-12-09, DONE, PASS, no change): rerun of 900x700@2 drew the 384 SPIN copy at 276 by 148 px, 41.2 dB (NEAR, kept). The earlier missing line was a random draw, not a view problem.
 Queue 891 (2026-12-09, DONE, PASS, no change): normal SPIN at 1.5x, 700x900 draws the bar copy 873 by 99 px at 51.0 dB; 800x900 draws the 304 copy 207 by 111 px at 41.4 dB (NEAR, kept); 880x800 printed no SPIN line in that run (random draw, as in queue 890).
-Queue 892 next, from the Vision list: rerun 880x800@1.5 once for the SPIN line, read only, and record it. Same rule as before.
+Queue 892 (2026-12-09, DONE, PASS, no change): SPIN at 880x800@1.5 draws the 304 copy 207 by 111 px at 41.4 dB (NEAR, kept).
+Queue 893 (2026-12-09, DONE, PASS, no change): stage cover at 1280x800@1.5, three runs: 1503 by 940 and 1507 by 942 px, 41.3 dB (NEAR, kept; same as the desktop family in the notes).
+Queue 894 (2026-12-09, DONE, PASS, no change): boost stage cover at 1280x800@1.5 on slotsboost, three runs: 41.3 dB (NEAR, kept); boost logo 259 by 65 px at 45.8 dB (kept). The boost logo reads on this route, so the queue 881 blocker is narrower than the notes said: only the boost cover at the phone widths needs a spin.
+Queue 895 (2026-12-09, DONE, PASS, no change): boost SPIN at 1280x800@1.5 on slotsboost, three runs: pill 145 by 78 px at 50.9 dB (`spin-gem-boost-192`), sheen 61 by 124 px at 52.6 dB. Both kept; the desktop boost pill is not the parked family.
+Queue 896 next, from the Vision list: the boost SPIN at 390x844@1.5 (below the 481 px band, so the default rules draw it), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
