@@ -49858,3 +49858,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1501. Vision: `return-text.cjs` (the screen headers, every route) after set 1407. Check: exit 0.
   1502. Vision: `fold-check.cjs --width 320 --height 568` if the tool takes those options (else add them first): the small-phone folds, recorded against the known limits. Check: each fold named here, or none.
 - Start: queue item 1501 (quick), then 1500.
+
+## Set 1409 (items 1500, 1501 and 1502 closed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1501: `return-text.cjs`, every route: 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches, exit 0.
+- Item 1500: closed as a decision, no change made. vaultrush's Paytable states "about 99%", but no note the checker reads states a return, so the three Paytables with no figure to compare stay as they are. The note is the games lane's to write; a request is in cross-lane.md (set 1409). Rejected: adding the figure to a games-lane note from the ui lane.
+- Item 1502: `fold-check.cjs --width 320 --height 568`: 304 folds of 326 action buttons, 0 stage gaps outside the band, exit 1. This is the recorded small-height limit (the README and set 1404's notes: the action button sits below the fold on the smallest phones), not a regression. Recorded as a known limit; no layout change here (it would be a stage-order redesign).
+- No game or shared file changed in this set. Notes and a cross-lane request only.
+- Queue (open):
+  1503. Vision: `fold-check.cjs --width 360 --height 740` (a common Android portrait size). Check: the folds count is recorded here, and the stage gaps outside the band are 0.
+  1504. Vision: `landscape-check.cjs --viewports 568x320` (the smallest phone held sideways). Check: sideways 0 and Close out of reach 0; the below-viewport count recorded as the height limit.
+  1505. Vision: `text-widows.cjs --widths 360` (a common Android width). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1505 (quick), then 1504, then 1503.
+
+## Set 1410 (items 1503, 1504 and 1505 done, with two recorded limits)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1505: `text-widows.cjs --widths 360`: 1793 measured, 0 one-word last lines, exit 0.
+- Item 1504: `landscape-check.cjs --viewports 568x320` (the smallest phone held sideways): 333 screens, sideways 0, Close out of reach 0, main action below the viewport 293, exit 1. The 293 is the same recorded height limit as set 1402 (the README: the button count is a height limit, recorded rather than fixed). Recorded as a known limit, not a pass.
+- Item 1503: `fold-check.cjs --width 360 --height 740`: 325 action buttons measured, 112 folds, 0 stage gaps outside the band, exit 1. The 112 are the recorded small-height fold limit (set 1409's 304 at 320 × 568 is the same family). Recorded as a known limit: the fold count at 360 × 740 is the figure to compare the next time the layout changes.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): these three items are done or recorded. The lane's standing work now is the Vision list. Next items:
+  1506. Vision: `fold-check.cjs --width 390 --height 844` (the reference phone) after set 1409's changes. Check: its folds count is the one recorded in set 1404 (0), or the difference is named here.
+  1507. Vision: `audit.cjs --ids lobby --widths 360` (a common Android width, lobby layout). Check: AUDIT clean, exit 0.
+  1508. Vision: `dot-start.cjs --widths 360` on every route (a common Android width, the dot check). Check: 0 findings, exit 0.
+- Start: queue item 1506 (quick), then 1507, then 1508.

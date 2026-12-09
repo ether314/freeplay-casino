@@ -1,0 +1,85 @@
+; Pack Rip holo seal (art lane): the round foil stamp a Mythic card wears on its picture. A 192 px disc: a gold rim with a ring of dots, a sixteen-wedge
+; rainbow sunburst under a pearl glow, and a white eight-point star with a four-point flare. css/packrip.css draws it over the picture and shifts its hue
+; with the tilt. Every shape is wholly inside the canvas (see the glitter lesson in docs/lanes/art.md). Needs compose.scm's helpers (the driver loads it first).
+; Run through tools/assets/packrip/stamp.py.
+(define pi 3.14159265)
+(define (disc-sel image cx cy r op)
+  (gimp-image-select-ellipse image op (- cx r) (- cy r) (* 2 r) (* 2 r)))
+
+(define (lerp3 a b f) (list (ri (+ (car a) (* f (- (car b) (car a))))) (ri (+ (cadr a) (* f (- (cadr b) (cadr a))))) (ri (+ (caddr a) (* f (- (caddr b) (caddr a)))))))
+
+(define (star-pts cx cy n ro rin rot)
+  (let loop ((k 0) (acc '()))
+    (if (= k (* 2 n))
+        (reverse acc)
+        (let* ((a (+ rot (* k (/ pi n)))) (rr (if (even? k) ro rin)))
+          (loop (+ k 1) (cons (+ cy (* rr (sin a))) (cons (+ cx (* rr (cos a))) acc)))))))
+
+(define (stamp-run out)
+  (let* ((S 192) (c 96)
+         (image (car (gimp-image-new S S RGB)))
+         (bands (list '(255 110 150) '(255 170 80) '(255 236 100) '(140 236 120) '(100 226 222) '(110 160 255) '(184 130 255) '(250 120 214))))
+    (gimp-context-set-antialias TRUE)
+    ; the dark outline and the gold disc
+    (let ((ol (new-layer image "outline" S S LAYER-MODE-NORMAL 100)))
+      (fill-ellipse image ol c c 94 94 '(58 34 8) 0))
+    (let ((gd (new-layer image "gold" S S LAYER-MODE-NORMAL 100)))
+      (fill-ellipse image gd c c 91 91 '(150 98 20) 0))
+    ; the rainbow: sixteen wedges, each clipped to the inner disc
+    (let ((rb (new-layer image "rainbow" S S LAYER-MODE-NORMAL 100)))
+      (let loop ((i 0))
+        (if (< i 16)
+            (let* ((f (/ i 2.0)) (k (inexact->exact (floor f))) (col (lerp3 (list-ref bands (modulo k 8)) (list-ref bands (modulo (+ k 1) 8)) (- f k)))
+                   (a0 (* i (/ (* 2 pi) 16))) (a1 (* (+ i 1) (/ (* 2 pi) 16))) (am (/ (+ a0 a1) 2)))
+              (gimp-context-set-foreground col)
+              (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8
+                (list->vector (list c c (+ c (* 84 (cos a0))) (+ c (* 84 (sin a0))) (+ c (* 88 (cos am))) (+ c (* 88 (sin am))) (+ c (* 84 (cos a1))) (+ c (* 84 (sin a1)))))) 
+              (disc-sel image c c 79 CHANNEL-OP-INTERSECT)
+              (gimp-edit-fill rb FILL-FOREGROUND)
+              (gimp-selection-none image)
+              (loop (+ i 1)))))
+      (plug-in-gauss RUN-NONINTERACTIVE image rb 1.4 1.4 0))
+    ; a pearl glow in the middle, a dark rim shade at the edge
+    (let ((pe (new-layer image "pearl" S S LAYER-MODE-NORMAL 52)))
+      (disc-sel image c c 78 CHANNEL-OP-REPLACE)
+      (gimp-context-set-foreground '(255 255 255))
+      (gimp-edit-blend pe BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE c c (+ c 66) c)
+      (gimp-selection-none image))
+    ; the gold rim: a ring from r 79 to 91 filled with a diagonal gold gradient
+    (let ((rm (new-layer image "rim" S S LAYER-MODE-NORMAL 100)))
+      (disc-sel image c c 91 CHANNEL-OP-REPLACE)
+      (disc-sel image c c 79 CHANNEL-OP-SUBTRACT)
+      (gimp-context-set-foreground '(255 240 170))
+      (gimp-context-set-background '(150 98 18))
+      (gimp-context-set-gradient "FG to BG (RGB)")
+      (gimp-edit-blend rm BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE 40 24 150 170)
+      (gimp-selection-none image)
+      ; thin dark lines inside and outside the rim, so the rim reads as a bevel
+      (disc-sel image c c 79 CHANNEL-OP-REPLACE)
+      (disc-sel image c c 77.2 CHANNEL-OP-SUBTRACT)
+      (gimp-context-set-foreground '(92 56 10))
+      (gimp-edit-fill rm FILL-FOREGROUND)
+      (gimp-selection-none image)
+      ; a ring of 24 small beads on the rim
+      (let loop ((k 0))
+        (if (< k 24)
+            (let ((a (* k (/ (* 2 pi) 24))))
+              (fill-ellipse image rm (+ c (* 85 (cos a))) (+ c (* 85 (sin a))) 1.7 1.7 '(255 250 224) 0)
+              (loop (+ k 1))))))
+    ; the star: a dark violet shadow, a soft glow, then the white star and a four-point flare
+    (let ((sh (new-layer image "starshadow" S S LAYER-MODE-NORMAL 60)))
+      (fill-poly image sh (star-pts (+ c 2) (+ c 3) 8 58 20 (/ pi 8)) '(70 28 120))
+      (plug-in-gauss RUN-NONINTERACTIVE image sh 2.2 2.2 0))
+    (let ((gl (new-layer image "starglow" S S LAYER-MODE-NORMAL 100)))
+      (fill-poly image gl (star-pts c c 8 56 19 (/ pi 8)) '(255 255 255))
+      (plug-in-gauss RUN-NONINTERACTIVE image gl 7 7 0))
+    (let ((st (new-layer image "star" S S LAYER-MODE-NORMAL 100)))
+      (fill-poly image st (star-pts c c 8 56 19 (/ pi 8)) '(255 255 255))
+      (fill-poly image st (star-pts c c 4 66 6 (/ pi 4)) '(255 252 232))
+      (fill-ellipse image st c c 7 7 '(255 255 255) 0))
+    ; a soft gloss across the upper left
+    (let ((gs (new-layer image "gloss" S S LAYER-MODE-NORMAL 34)))
+      (fill-ellipse image gs 72 60 44 20 '(255 255 255) 9))
+    (let ((flat (car (gimp-image-merge-visible-layers image CLIP-TO-IMAGE))))
+      (file-png-save-defaults RUN-NONINTERACTIVE image flat out out))
+    (gimp-image-delete image)))
