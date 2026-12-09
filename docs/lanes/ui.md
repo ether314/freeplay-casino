@@ -47249,3 +47249,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1348. Vision: sicbo's result line at 320 × 568 (top of page) does not overlap its first chip row. Check: the `.dice-message` box does not intersect any visible sicbo chip box at scroll 0 at 320 × 568 (to be fixed: the message wraps to two lines and overlaps the chips; a fix in `css/app.css` or `css/dice.css`, then re-measure).
 - Start: queue item 1348.
 
+## Set 1217 (1348 passes; 1346 restated and passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1348 (sicbo's result line clear of the first chip row at 320 × 568, scroll 0): the result line was 360 to 408 px and the pinned dock starts at 364 px, so it overlapped by 44 px. Cause: the board (felt, dice, readout) is taller than the space above the dock on a 568 px-tall phone. Fix: `css/sicbo.css` (UI-B1348-1), a short-phone rule (max-width 360 and max-height 600): felt gap 4 px and padding 8/16/6, dice 60 px, readout min-height 1.2em, result line 15 px. The result line now sits at 316 to 361 px, above the dock at 364 px. Result line still wraps to two lines (the same as before). Checks: `node tools/ui/audit.cjs --ids sicbo --widths 320,360,390` exits 0 ("AUDIT: clean"); the covered-control probe on sicbo at 320 × 568 and 390 × 844 (top and bottom) finds 0 covered; `node tools/ui/fold-check.cjs` exits 0. Passes.
+- Item 1346 (restated): the covered-control probe on the six chip games at 320 × 568 and 390 × 844, counting only buttons below the top bar's bottom edge. Result: 0 covered at 390 × 844 (top and bottom) and at 320 × 568 (bottom and top) for keno, mines, pickthree, roulette and sicbo (after the fix). Crash at the bottom scroll at 320 × 568 has five multiplier buttons under the top bar (scrolled content, not the dock); not counted. Passes.
+- Queue (open; three items):
+  1349. Vision: sicbo's result line clears the dock at 360 × 640 and 375 × 667 as well as 320 × 568 (the fix is a max-width 360 rule, so 375 is measured as the next width up). Check: the result line's bottom is at most the dock's top at scroll 0 at 360 × 640 and 375 × 667 (to be measured).
+  1350. Vision: the result line of each chip game clears the pinned dock at 320 × 568 at scroll 0 (pickthree was the next closest: its ₿1 box overlapped the message box in set 1216). Check: for crash, keno, mines, pickthree and roulette, the `.dice-message` bottom is at most the dock's top at 320 × 568 and scroll 0 (to be measured).
+  1351. Vision: the covered-control probe on the six chip games at 320 × 568 and 390 × 844 runs with the restated count (buttons below the top bar only) and passes, as a regression guard after set 1217. Check: 0 covered at each size, top and bottom scroll (to be re-run).
+- Start: queue item 1349.
+
