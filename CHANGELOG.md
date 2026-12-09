@@ -5,6 +5,22 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: the face and pick games' dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, the single or paired dice in Three Faces, Four Faces, Five Faces, Facepick, Double Pick and Triple Pick are 84 px instead of 110 px. Roll sits 529 px down (or 533 px for Double and Triple Pick) instead of 555 px (or 559 px), boost versions included. In portrait nothing changes.
+
+## UI lane: Over or Under's dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, Over or Under's two dice are 84 px instead of 110 px, so the Roll button is 517 px down instead of 543 px (Over or Under Boost: 534 px instead of 560 px). In portrait nothing changes.
+
+## UI lane: Chuck-a-Luck's dice are a little smaller on a phone held sideways
+
+On a phone turned sideways, Chuck-a-Luck's three dice are 84 px instead of 110 px, so the Roll button is 596 px down instead of 622 px (Chuck-a-Luck and Chuck-a-Luck Boost). In portrait nothing changes.
+
+## UI lane: Two Dice fits a little more on a phone held sideways
+
+On a phone turned sideways, Two Dice's dice are a little smaller and its eleven totals sit in two rows of six and five, so the Roll button is 639 px down instead of 681 px. Totals keep their 44 px tap size. In portrait nothing changes.
+
 ## Art lane: the gem logo at 2x from 501 to 600 px is sharper
 
 The logo at double density on phones and small windows now draws a 368 copy, with the 320 copy kept for the one width where its box is exact. The logo reads 41 to 46 dB there, up from 37 to 39.
