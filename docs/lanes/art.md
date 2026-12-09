@@ -13207,6 +13207,8 @@ Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-
 2 RESULT (2026-12-09, DONE, whole-lobby smoke, standing): `GAMES=all SMOKE_JOBS=6 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` on the merged tree: exit 0, 314 routes, every route "errors": "none". Usage figures this run: weekly figure: not visible; five-hour figure: not visible.
 No srcset or css change this cycle, so the layout audit was not run.
 
+2 RESULT (2026-12-09, DONE, shipped with this commit; cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`): boost logo copy 404 at the 2x band: 48.3 / 48.0 / 46.7 / 45.1 / 44.7 dB at 510 / 528 / 550 / 590 / 600 px, against the 368 baseline 45.7 / 44.6 / 44.4 / 42.3 / 40.3. Adopted (every view above baseline and 42). Standing audit clean.
+
 Start: queue 749 item 1.
 
 Queue 749 (written 2026-12-09):
