@@ -4914,4 +4914,16 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The coin face's text is a fixed 74 px (bonus.css), larger than the 72 px landscape coin, so the H spilled past the rim. Rule: 40 px face text, landscape only. The H is inside the rim at 568 by 320 (2x), Flip on screen at 667 by 375 and 844 by 390, sideways 0, portrait audit clean.
 - Lesson (repeat of set 1173): a screenshot is the check that finds a clipped glyph; a box measurement does not. Every coin or icon size change gets a 2x look.
 - Items 2 to 5 of set 1176 are next.
+- Item 2 (Over or Under at 844 by 390, 2x): the dice, the modes, the odds pills and Roll are whole and on screen. Passed.
+- Item 3 (Suit Hunt at 844 by 390, 2x): the card, suit labels and Draw are whole and on screen; the card's top still touches the suit row (the recorded trade-off). Passed with that note.
+- Item 4 (full 667 by 375): 17 below the fold, unchanged. Passed.
+- Item 5 (portrait audit, 17 changed routes at 390): clean. Passed.
+
+## Set 1177 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Heads or Reds at 568 by 320 (2x), after the 100 px card slot: the card and coin are whole, not clipped. Check: screenshot reviewed. Start: set 1168 item 1 read it clear; re-check after any later change (none since).
+  2. Over or Under at 568 by 320 (2x): the dice at 50 px are whole. Check: screenshot reviewed.
+  3. Ladder at 844 by 390 (2x): the Climb row's flush bottom edge is the recorded trade-off; confirm no button is clipped by the frame (not just below it). Check: the Climb button's bottom at or above 390 px (by a probe), recorded.
+  4. Full 667 by 375 count after set 1176 (record against 17). Check: 17 or fewer.
+  5. Contrast on the changed routes after the Coin Flip face change (text colour unchanged, size changed): `node tools/ui/audit.cjs contrast --ids coinflip,overunder,suithunt,memory --report <scratchpad file>`. Check: clean.
+- Started: item 3 (Ladder's Climb button bottom at 844 by 390, by probe).
 
