@@ -759,6 +759,49 @@ def cinder_props(c, rng, fit):
     return props
 
 
+def cloud_props(c, rng, fit):
+    """Cloudreach's props: puffs of cloud, sun-gold sparkles, drifting feathers and, from Epic, a stack of thin rainbow rings."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:  # a cloud puff: three overlapping soft spheres
+            m = principled("cloud", (0.96, 0.97, 1.0, 1), rough=0.85, emit=(0.75, 0.85, 1.0, 1), estr=0.35)
+            for dx, dz, k in ((0.0, 0.0, 1.0), (0.13, -0.02, 0.8), (-0.12, -0.03, 0.75)):
+                r = 0.16 * s * k
+                props.append(ell("puff", P + Vector((dx * s, 0, dz * s)), (r * 1.15, r, r * 0.9), m, seg=14, rings=10))
+        elif i % 3 == 1:  # a feather
+            m = principled("feather", hsl(rng.uniform(180, 340), 0.45, 0.88), rough=0.5, emit=hsl(rng.uniform(180, 340), 0.6, 0.8), estr=0.6)
+            props.append(ell("feather", P, (0.05 * s, 0.014 * s, 0.15 * s), m, rot=rot_euler(0, rng.uniform(-1.0, 1.0), 0), seg=12, rings=8))
+        else:  # a sun-gold sparkle
+            props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(38, 56), 1.0, 0.7), 8.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(18 + c["rarity"] * 7):  # tiny drifting motes of light
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.014, 0.04)
+        props.append(ell("mote", P, (r, r, r), emissive("mote", hsl(rng.uniform(190, 330), 0.5, 0.85), 12.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # a rainbow: four thin rings, red to blue
+        for k, hue in enumerate((2, 42, 130, 215)):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.6 + 0.06 * k, minor_radius=0.03, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("rainbow", hsl(hue, 1.0, 0.6), 5.0))
+            props.append(ob)
+        if c["rarity"] >= 5:
+            bpy.ops.mesh.primitive_torus_add(major_radius=2.1, minor_radius=0.025, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring2", hsl(46, 1.0, 0.72), 6.0))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -769,6 +812,8 @@ def spawn_props(c, rng, fit):
         return tide_props(c, rng, fit)
     if c.get("set") == "cindervale":
         return cinder_props(c, rng, fit)
+    if c.get("set") == "cloudreach":
+        return cloud_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
