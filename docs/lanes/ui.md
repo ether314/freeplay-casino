@@ -50608,3 +50608,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1685. Vision: `odds-split.cjs --widths 533`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
   1686. Vision: `return-text.cjs --lobby`. Check: exit 0; mismatches 0.
 - Start: queue item 1684.
+
+## Set 1471 (items 1684 to 1686 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1684: `audit.cjs --ids packrip,dice,keno --widths 390`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1685: `odds-split.cjs --widths 533`: ODDS clean on 329 game screens at 533 px, exit 0. NO-ODDS 139 of 329 is a count.
+- Item 1686: `return-text.cjs --lobby`: exit 0, no mismatch lines printed. 329 tiles, 303 stating a return, 290 compared with the header, 4 with the note, 11 screens with no return at all (a recorded gap). Note: the summary line now has no explicit "mismatches" count (sets 1443 and 1460 printed "mismatches 0"); the exit code is the result, and it is 0. Recorded; not changed.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1687. Vision: `return-text.cjs --lobby` summary: confirm whether the "mismatches" count was dropped from the line, and if so restore it (shared tooling, small change, commit names it). Check: the line prints "mismatches 0" and exit 0.
+  1688. Vision: `fold-check.cjs --width 390 --height 844 --ids packrip,dice,keno`. Check: counts recorded; any fold named.
+  1689. Vision: `audit.cjs contrast --report` in the foreground. Check: CONTRAST clean, DONE, exit 0.
+- Start: queue item 1687.
