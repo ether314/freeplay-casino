@@ -5566,3 +5566,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible. (A cross-session message said the five-hour limit resets at 8pm UTC; this session cannot read the usage display, so it is recorded as the message's claim, not as a figure.)
 - Next: the 348 px group (compasspick, dominochain, echo, letitride, memory, orbitmatch, reaction, ringecho) and the 350 and 354 groups, measured the same way as set 1221.
 
+## Set 1222 (2026-12-09): Let It Ride at 568 by 320 (shipped 08655bb2)
+- Rule UI-O1222-1 (landscape, max-height 330px): table margin 0 top, 2 px bottom; choice row 2 px top and bottom; message margin 0; panel top 0; header bottom 4 px. Two routes: letitride, letitrideboost. Deal was at 347 px; now clear. Count 283 to 281.
+- Deferred, with the measurement: dominochain (348 px, its tiles are 108 px tall in a 134 px row; the bet-line is 116 px). It needs a tile-height cap, which may clip the tile art, so it is a separate item. Its stack is in the set 1222 measurement, not changed.
+- Still at 348 to 355 px: compasspick, echo, memory, orbitmatch, reaction, ringecho, ringechoboost, dominochain, edgewalk, edgewalkboost, pickcoin, pickcoinboost, tworeel, tworeelboost, and the boost versions of the same families. Each to be measured the same way.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
