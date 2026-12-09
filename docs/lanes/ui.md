@@ -50730,3 +50730,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1713. Vision: `text-widows.cjs --widths 320` (repeat). Check: 0 one-word last lines, exit 0.
   1714. Vision: `audit.cjs --ids dice,keno,packrip --widths 320,390,533` (three widths in one run, if the tool takes a list; otherwise three runs). Check: AUDIT clean, exit 0 each.
 - Start: queue item 1712.
+
+## Set 1481 (items 1712 to 1714 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1712: `picture-gap.cjs --min 10 --widths 320`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. (Set 1480 counted 100 at 390 px; the picture count differs by one between widths, and the gap result is 0 at both.)
+- Item 1713: `text-widows.cjs --widths 320`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1714: `audit.cjs --ids dice,keno,packrip --widths 320,390,533`: the tool takes the list in one run; AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1715. Vision: `fold-check.cjs --width 320 --height 568` (repeat, the small-height family). Check: counts recorded; 0 new routes beyond the family named in sets 1450 and 1451.
+  1716. Vision: `focus-return.cjs --width 320` (repeat). Check: exit 0.
+  1717. Vision: `odds-split.cjs --paytable --widths 320` (repeat). Check: exit 0.
+- Start: queue item 1715.
