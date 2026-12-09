@@ -1,3 +1,7 @@
+## UI lane: Baccarat's hands are shorter on a phone held sideways
+
+On a phone held sideways, Baccarat's hand boxes had 12 px of padding above and below and a card row 4 px taller than its 84 px cards. The padding is 8 px and the card row is 84 px, so Deal moves up from 452 to 438 px at 667 by 375. The cards keep their size, and the portrait layout is unchanged.
+
 ## UI lane: Suit Hunt's four suits sit in one row on a phone held sideways
 
 On a phone held sideways, Suit Hunt's four suit buttons sat in two rows. They now sit in one row, so Draw moves up from 534 to 480 px at 667 by 375. The labels fit their buttons, and the portrait layout is unchanged.
