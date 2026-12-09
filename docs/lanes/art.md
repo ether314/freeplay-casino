@@ -13697,7 +13697,8 @@ Queue 866 (2026-12-09), results at 412x915@1.25, three runs: light bar lightbar.
 Queue 867 (2026-12-09), results at 360x800@1.25: lobby symbols 6 pairs, lowest 45.66 dB; lobby dice lowest 43.59 dB. Both above 42.
 Queue 868 (2026-12-09), results at 360x800@1.25: the paytable box is 28 css px, 35 device px (drawn 64 copies, `ptdrawn.py`): lowest crown-64 48.63 dB. Above 42.
 Queue 869 (2026-12-09), results at 1600x900@1.5: the paytable box is 48 css px, 72 device px, drawn 96 copies: lowest diamond-96 46.04 dB, crown-96 46.08 dB. Above 42.
-Queue 870 next, from the Vision list: the lobby dice at 1600 by 900 at 1.5x (`lobbytiles.cjs`, `score_tiles.py`), read only, to complete the 1600-wide set. Same rule as before.
+Queue 870 (2026-12-09), results at 1600x900@1.5: lobby dice lowest 42.76 dB, all six at or above 42.
+Queue 871 next: the Blocked families are unchanged. The next read, from the Vision list: the star and the seven-gem at 1x desktop 1280 by 800 (`ROUTES=slots VIEWS=1280x800@1`, three runs, read only), to confirm the 95 star copy from queue 796 holds in the 1280-wide set. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
