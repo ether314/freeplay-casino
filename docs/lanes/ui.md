@@ -48871,3 +48871,45 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1688. Vision: the lobby's tiles are inside the screen width at 390 × 844. Check: every `a.tile` has `getBoundingClientRect().right` ≤ 390.5 at 390 × 844.
   1689. Vision: the lobby has no sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` ≤ 390 on the lobby at 390 × 844.
 - Start: queue item 1687.
+
+## Set 1335 (1687, 1688 and 1689 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1687 (lobby ENTER labels at least 44 px tall at 390 × 844): smallest of 315 is 44 px. Passes.
+- Item 1688 (lobby tiles inside the screen width at 390 × 844): 0 of 315 past 390 px. Passes.
+- Item 1689 (lobby without sideways scroll at 390 × 844): scrollWidth 390, viewport 390. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1690. Vision: keno's dock labels stay one line at 320 × 568 (repeat after the set 1325 and 1326 checks at 412). Check: every visible button in keno's dock counts one rendered text line at 320 × 568.
+  1691. Vision: blackjack's dock labels stay one line at 320 × 568 once a hand is dealt. Check: after a bet and Deal at 320 × 568, every visible button in blackjack's dock counts one rendered text line.
+  1692. Vision: sicbo's dock labels stay one line at 320 × 568 (repeat after set 1285's check at 390). Check: every visible button in sicbo's dock counts one rendered text line at 320 × 568.
+- Start: queue item 1690.
+
+## Set 1336 (1690, 1691 and 1692 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1690 (keno's dock labels one line at 320 × 568): all 7 count one rendered line. Passes.
+- Item 1691 (blackjack's dock labels one line at 320 × 568 once a hand is dealt): all 3 count one rendered line. Passes.
+- Item 1692 (sicbo's dock labels one line at 320 × 568): all 8 count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1693. Vision: pick three's dock labels stay one line at 320 × 568. Check: every visible button in pick three's dock counts one rendered text line at 320 × 568.
+  1694. Vision: dice's bet-line labels stay one line at 320 × 568. Check: every visible button in dice's `.bet-line` counts one rendered text line at 320 × 568.
+  1695. Vision: baccarat's dock labels stay one line at 320 × 568. Check: every visible button in baccarat's dock counts one rendered text line at 320 × 568.
+- Start: queue item 1693.
+
+## Set 1337 (1693, 1694 and 1695 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1693 (pick three's dock labels one line at 320 × 568): all 8 count one rendered line. Passes.
+- Item 1694 (dice's bet-line labels one line at 320 × 568): all 4 count one rendered line. Passes.
+- Item 1695 (baccarat's dock labels one line at 320 × 568): all 8 count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1696. Vision: crash's dock labels stay one line at 320 × 568 (repeat after the set 1260s checks). Check: every visible button in crash's dock counts one rendered text line at 320 × 568.
+  1697. Vision: mines' dock labels stay one line at 320 × 568. Check: every visible button in mines' dock counts one rendered text line at 320 × 568.
+  1698. Vision: roulette's dock labels stay one line at 320 × 568 after a bet. Check: after a chip and a spot at 320 × 568, every visible button in roulette's `.bet-line` counts one rendered text line.
+- Start: queue item 1696.
