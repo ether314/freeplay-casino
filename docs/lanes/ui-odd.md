@@ -4744,3 +4744,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule UI-O1143-1: chips beside the bet line, dice 56 px, Roll 48 px, mode buttons, odds and message rows tighter. Roll 515 (boost 532) to on screen in one pass. Sideways 0, Close out of reach 0. Portrait audit clean.
 - Next: the Sixes route (Roll at 577 px, base and boost) with the same pattern, then the Lottery Draw (673 px, the largest in this group; a bigger change).
 
+## Set 1161 result (2026-12-09): Six Symbols, Roll on screen at 667 by 375
+
+- The section class is `game symbols` (not the route id); the dice have an inline 92 px size, so the rule uses `!important`. Lesson: check the section class in js/games/*.js before writing a route rule.
+- Rules UI-O1144-1 (chips beside the bet line, Roll 48 px, number tiles 44 px, dice 56 px), UI-O1145-1 (pick row on one line), UI-O1146-1 (dice 50 px, no screen padding). Roll 577, 423, 387, then on screen. Sideways 0, Close out of reach 0. Portrait audit clean.
+- Next: Lottery Draw (673 px), the largest left in this group; then the arcade routes in the features lane (cross-lane note first).
+
