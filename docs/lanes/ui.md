@@ -48257,3 +48257,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1570. Vision: roulette's `.rl-msg` stays inside the viewport at 320 × 568 after a spin. Check: `.rl-msg` top ≥ 0 and bottom ≤ 568 after a spin (set 1271 measured 268 to 298 px at landscape; this is portrait).
   1571. Vision: keno's result line stays inside the viewport at 390 × 844 after a round. Check: the keno result line's bottom ≤ 844 at scroll 0 after a round.
 - Start: queue item 1569.
+
+## Set 1292 (1569 and 1570 pass; 1571 restated; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1569 (baccarat without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1570 (roulette's `.rl-msg` inside the viewport after a spin at 320 × 568, scroll 0): top 229, bottom 257, viewport 568. Passes.
+- Item 1571 (keno's result line inside the viewport at 390 × 844 at scroll 0 after a round): restated, not a new finding. The result line (`.dice-message`) measures top 1263, bottom 1287, below the 844 px viewport. Set 1282 recorded the same position for keno (item 1375): the keno play area is long, and the result is reached by scrolling, with the Play control kept in the pinned dock. The check is re-scoped to read the result after `scrollIntoView` on the result, and it is kept as a measurement rather than a fix.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1572. Vision: baccarat's dock labels stay one line at 320 × 568. Check: every visible button in baccarat's dock counts one rendered text line at 320 × 568.
+  1573. Vision: roulette's `.rl-msg` is not covered by the dock at 390 × 844 after a spin. Check: `document.elementFromPoint` at the centre of `.rl-msg` returns `.rl-msg` or one of its descendants, at scroll 0.
+  1574. Vision: sicbo's result line stays inside the viewport at 390 × 844 after a roll. Check: sicbo's `.dice-message` bottom ≤ 844 at scroll 0 after a roll.
+- Start: queue item 1572.
