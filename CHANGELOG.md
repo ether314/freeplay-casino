@@ -1,3 +1,7 @@
+## UI lane: Suit Hunt's four suits sit in one row on a phone held sideways
+
+On a phone held sideways, Suit Hunt's four suit buttons sat in two rows. They now sit in one row, so Draw moves up from 534 to 480 px at 667 by 375. The labels fit their buttons, and the portrait layout is unchanged.
+
 ## UI lane: Chuck-a-Luck's dice are a little smaller on a phone held sideways
 
 On a phone held sideways, Chuck-a-Luck's three dice were 64 px. They are 56 px now, so Roll moves up from 479 to 471 px at 667 by 375. The dice faces are intact, and the portrait layout is unchanged.
