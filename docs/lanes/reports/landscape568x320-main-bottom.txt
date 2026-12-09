@@ -15,10 +15,6 @@ bottom_px	route
 348	reaction
 348	reddog
 348	reddogboost
-351	plus3
-351	plus3boost
-352	walk
-352	walkboost
 353	compasspickboost
 353	dominochainboost
 353	orbitmatchboost

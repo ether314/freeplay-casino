@@ -5697,3 +5697,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 179 to 175. Newly below: none. Audit at 320 and 390 clean (4 screens); screenshot of pickcard at 568 by 320 checked (Play on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: plus3, plus3boost, walk, walkboost (351 to 352 px), then the 353 to 358 px band.
+
+## Set 1242 (2026-12-09): Plus Three and Random Walk at 568 by 320 (4 routes)
+- Rule UI-O1242-1 (landscape, max-height 330px): plus3 and boost: slot table margin 4 px (was 14), slots at zoom 0.85, paytable row gap 0. Deal was at 351 px; now clear.
+- walk and boost: pick row and step row margin 4 px (was 14), pick row at zoom 0.9, step row at zoom 0.8, paytable row gap 0. Walk was at 352 px; now clear.
+- Count 175 to 171. Newly below: none. Audit at 320 and 390 clean (4 screens); screenshot of walk at 568 by 320 checked (Walk on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 353 to 358 px band (compasspickboost, dominochainboost, orbitmatchboost, craps and boost, pickcolor, pickrank, picksuit and boosts, acefirst and boost, flushthree, fourdice, oddthree, rising and boosts), measured with stack.cjs per family from the fresh list.
