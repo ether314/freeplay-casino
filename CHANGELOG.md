@@ -1,3 +1,7 @@
+## UI lane: long game titles sit beside the Lobby link on a phone
+
+On a phone, a game's title that is wider than the row beside the "← Lobby" link now wraps beside the link instead of dropping onto its own line below it. Cherry Scatter Boost, Four Dice Hands Boost and Scratch Card Boost were the cases (the title was 316 to 332 px wide and sat below the link at 390 px); the title is two lines beside the link at 390 and 320 px. Titles that already fit beside the link keep their one line, and the game screens' layout audit and fold check are clean.
+
 ## UI lane: Quick Draw's pad is on screen on a phone held sideways
 
 On a phone held sideways, Quick Draw's round pad is a 130 px circle (it was 300 px), so the whole pad sits on screen at 667 by 375. Its label wraps onto three lines, and it stays legible. The portrait layout is unchanged.
