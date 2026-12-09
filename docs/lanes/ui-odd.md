@@ -4306,3 +4306,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Spin bottom 467 to 411 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: all six hearts whole in their cells.
 - Watch point (recorded, not a failure): the reel frame is tight, with about 4 px above and below the cells. Accepted for the landscape phone; the next owner decision is whether the frame's padding should stay.
 - Partial: 36 px below the fold. Left: the odds row (30 px), the message (24 px), and the chips (44 px) plus the bet line; the next cut is the chips row's padding.
+
+## Set 1102 result (2026-12-09): Cherry Scatter's Spin is on screen at 667 by 375
+- Block dump first (after set 1101): chips already one row (44 px) and the bet line 60 px; the reels 140 px; message 24 px with an 8 px margin; odds 30 px with 10 and 14 px gaps. Spin bottom 411 px.
+- Rule `UI-O1102-1` (cherryscatter and boost): cells 56 px (from 64); odds margins 4 px; message margin 2 px; reel frame margin 4 px.
+- Official: Spin bottom 411 to 379 (cells and odds), then 0 below the fold after the reel margin change (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: the odds pills fit (set 1100's check; no change to their text). Portrait audit clean. Screenshot at 667 by 375: hearts whole, odds on one row, Spin visible.
+- Watch point: the reel frame is tight (cells 56 px in a 140-ish frame). Recorded for the owner, as set 1101.
+- Next: Vault Key (Deal 495 px) and Dragon Tiger (Deal 506 px), each measured first, using the same chips and odds rules as set 1100.

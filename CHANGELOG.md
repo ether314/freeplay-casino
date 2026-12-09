@@ -1,3 +1,7 @@
+## UI lane: Cherry Scatter's Spin button is on screen on a phone held sideways
+
+On a phone held sideways, Cherry Scatter's Spin button sat just below the bottom edge. Its reels, odds and message are a few pixels tighter, so Spin is on screen at 667 by 375. The reels keep their hearts whole, and the portrait layout is unchanged.
+
 ## UI lane: Cherry Scatter's reels are shorter on a phone held sideways
 
 On a phone held sideways, Cherry Scatter's six cells were 84 px tall inside a frame with 18 px of space above and below. The cells are 64 px and the space is 8 px, so Spin moves up from 467 to 411 px at 667 by 375 (and the boost to the same). The hearts stay whole, and the portrait layout is unchanged.
