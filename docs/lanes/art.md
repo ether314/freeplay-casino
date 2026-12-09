@@ -11291,6 +11291,9 @@ RESULT 1003 (2026-12-09, DONE, NEAR, no change): `WIN=1` at 768x1024@2, two runs
 RESULT 1004 (2026-12-09, DONE, measurement, no change): idle slots at 390x844@2, one run: 16 measured files, 306,904 bytes (`stat -c %s` on each drawn name under `assets/`). Queue 959's 421,008 bytes was a different view (1440x900@1.5, boosted), so this figure is the phone idle baseline for the next comparison, not a change from 959.
 RESULT 1005 (2026-12-09, DONE, notes only): the header names the Vision list after queues 996 to 1000, and every queue 1001 to 1004 has its RESULT line under it.
 RESULT 1006 (2026-12-09, DONE, UNDER, parked under Blocked, see the bullet there; no image or code change shipped): `WIN=1` at 768x1024@2.5 (the diamond 288 at 250 px is not in the 2.5x reads) and 834x1112@2, two runs. The star burst 288 copy at 302 px on 834 by 1112 at 2x reads 40.6 dB (run 1) and at 278 px reads 42.1 dB (run 2, 384 master not drawn). The diamond at 250 px on 768 by 1024 at 2x reads 41.0 dB, so 1006's check (41.0 or better) is met there. A 304 star burst copy and a window-scoped star request (151 CSS px at 2x) were tried in the game code, then reverted: the harness's WIN ladder does not read the game's win sizes, so the change could not be measured (see the Blocked bullet).
+RESULT 1007 (2026-12-09, DONE, PASS, no change): `BOOST=1` at 1100x700@1.25, one run, 17 pairs, no UNDER. The lowest copy is the boost sheen 48 at 47 by 96 px (41.5 dB, NEAR, kept); the boost SPIN 128 at 112 by 60 px reads 45.9 dB.
+RESULT 1008 (2026-12-09, DONE, measurement, no change): idle slots at 1280x800@2, one run: 16 measured files, 380,466 bytes (`stat -c %s`, the method of 1004). A second data point beside the phone figure of 1004 (306,904 bytes).
+RESULT 1009 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x1024@1, two runs, no UNDER. The halos draw at 146 px on the 288 copies: diamond 44.9 dB (both runs), seven 46.1 dB.
 RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 1440x900@2, one run: 18 measured pairs, 2 masters skipped (stage-gem-2x has no PNG). The 18 unique drawn files total 720,054 bytes (`stat -c %s` on each name, found under `assets/`; the win state adds the 288 halos and the star burst on top of the idle state). No halo or burst line fell under 41 dB, so no file changes.
 
 ### Vision (round, 2026-12-09, after queue 990; the queue is spent)
@@ -11323,9 +11326,9 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 ### Vision (round, 2026-12-09, after queues 1001 to 1005; the queue is spent)
 
 1. (queue 1006, DONE as UNDER and parked, see its RESULT below) The diamond halo at its tablet box: `WIN=1` at 768x1024@2.5 and 834x1112@2, two runs. The 250 px box reads 41.0 dB (queue 1003, NEAR). Check: the diamond line reads 41.0 or better at both; a line under 41 gets a Blocked bullet with its box and the 264 copy as the candidate fix.
-2. (queue 1007) The boost state at a 1.25x desktop with a narrow window: `BOOST=1` at 1100x700@1.25, one run. Check: every SPIN and sheen line reads 41 dB or better.
-3. (queue 1008) The idle machine at 2x desktop, `1280x800@2`, one run, byte total with the queue 1004 method. Measurement; the comparison is to queue 1004's phone figure only as a second data point.
-4. (queue 1009) The win state at a 5:4 box, `WIN=1` at 1280x1024@1, two runs. Check: every halo and burst line reads 41 dB or better.
+2. (queue 1007, DONE, see its RESULT below) The boost state at a 1.25x desktop with a narrow window: `BOOST=1` at 1100x700@1.25, one run. Check: every SPIN and sheen line reads 41 dB or better.
+3. (queue 1008, DONE, see its RESULT below) The idle machine at 2x desktop, `1280x800@2`, one run, byte total with the queue 1004 method. Measurement; the comparison is to queue 1004's phone figure only as a second data point.
+4. (queue 1009, DONE, see its RESULT below) The win state at a 5:4 box, `WIN=1` at 1280x1024@1, two runs. Check: every halo and burst line reads 41 dB or better.
 5. (queue 1010) Notes housekeeping: the header names this list, and every queue 1006 to 1009 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
