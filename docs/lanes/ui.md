@@ -47232,3 +47232,20 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1347. Vision: the same covered-control check at 390 × 844 scrolled to the bottom on the six chip games. Check: zero covered buttons on each (to be measured).
 - Start: queue item 1344.
 
+## Set 1216 (1344 fails at 320 × 568 on sicbo; 1346 measured; 1347 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1346 (covered dock controls at 320 × 568, scroll 0 and the bottom, six chip games): 
+  - crash, bottom: Off, 1.5×, 2×, 5× and 10× read as covered. Not a dock problem: at the bottom scroll those multipliers sit at top 13 px, under the top bar (`.bal-num`), which paints over scrolled content. The check counted them because it only skipped the viewport edges. Restated: count only buttons whose centre is below the top bar's bottom edge.
+  - sicbo, top: ₿1, ₿5, ₿10 and ₿50 read as covered. Cause: `.dice-message` (48 px tall at 320 px, z-index 61) wraps to two lines and sits over the first chip row (message 360 to 408 px; chips 374 to 434 px). This is a real overlap. Queued as 1348.
+  - pickthree, top: the ₿1 box overlaps the message box, but the ₿1 centre is hit. Not a covered control; noted.
+  - All other route and scroll pairs: 0 covered controls at 320 × 568 bottom; 0 covered at 390 × 844 bottom and top.
+- Item 1347 (covered-control check at 390 × 844, bottom scroll, six chip games): 0 covered on each. Passes.
+- Item 1344 (keno result line not covering a bet button at scroll 0, 390 × 844): passes (the message box touches no visible keno bet button at the top). It is the same check as 1346 at 390 × 844 top, which had no msgOverlapsButton.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1346 (restated). Vision: the covered-control check counts only buttons below the top bar's bottom edge, on the six chip games at 320 × 568 and 390 × 844, top and bottom. Check: 0 covered on each (to be re-run with the restated count).
+  1347. Vision: the covered-control check at 390 × 844 bottom scroll on the six chip games (passed here; keep as a guard). Check: 0 covered on each (passed in set 1216).
+  1348. Vision: sicbo's result line at 320 × 568 (top of page) does not overlap its first chip row. Check: the `.dice-message` box does not intersect any visible sicbo chip box at scroll 0 at 320 × 568 (to be fixed: the message wraps to two lines and overlaps the chips; a fix in `css/app.css` or `css/dice.css`, then re-measure).
+- Start: queue item 1348.
+
