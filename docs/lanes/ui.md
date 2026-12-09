@@ -48843,3 +48843,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1682. Vision: the lobby's tile descriptions keep at most three lines at 768 × 1024. Check: every `.tile-info` second child counts at most 3 rendered text lines at 768 × 1024.
   1683. Vision: the lobby has no sideways scroll at 768 × 1024. Check: `document.documentElement.scrollWidth` ≤ 768 on the lobby at 768 × 1024 (repeat after 1668 and 1557).
 - Start: queue item 1681.
+
+## Set 1333 (1681, 1682 and 1683 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1681 (lobby hero title at most two lines at 768 × 1024): the `h1` counts 2 lines. Passes.
+- Item 1682 (lobby tile descriptions at most three lines at 768 × 1024): at most 2 across all 315. Passes.
+- Item 1683 (lobby without sideways scroll at 768 × 1024): scrollWidth 768, viewport 768. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1684. Vision: the lobby's ENTER labels are at least 44 px tall at 768 × 1024. Check: every `.tile-play` measures at least 44 px tall at 768 × 1024.
+  1685. Vision: the lobby's filters are at least 44 px tall at 320 × 568 (repeat after the filter wrap decision in set 1286). Check: every visible `.filter` measures at least 44 px tall at 320 × 568.
+  1686. Vision: the lobby's tiles are inside the screen width at 768 × 1024. Check: every `a.tile` has `getBoundingClientRect().right` ≤ 768.5 at 768 × 1024.
+- Start: queue item 1684.
