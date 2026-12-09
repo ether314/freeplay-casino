@@ -13162,4 +13162,13 @@ Next (queue 743, written 2026-12-09):
 
 1 RESULT (2026-12-09, DONE as a decision, no change): the 600 px box is 362 px (not 363), and the 590 px box is 356 px. Swap tests on the 2x band, css restored with `cmp`: 364 copy 45.1 / 44.2 / 43.1 / 42.1 / 41.1 / 41.8 at 510, 528, 550, 570, 590, 600 px (boxes 308 to 363); 363 copy 45.4 / 44.3 / 42.7 / 42.4 / 41.0 / 41.8 at the same widths. Neither clears 42 at both 590 and 600 px, and 368 reads 41.9 and 41.1 there, so the 368 copy stays. The two test copies were deleted (never committed). Only a width split at 590 px and above would reach 42 with an exact copy, and that split is worth one view at a time; not pursued.
 
-Start: queue 743 item 2.
+2 RESULT (2026-12-09, PARTLY DONE; not reached): the reel's density bands are keyed by device density (`tools/assets/reel-bands.py`: the box is the CSS size times density, and the desktop box depends on height). Three runs each at 1000 by 780 and 1280 by 780 at densities 1.33, 1.347 and 1.54 drew crowns at 137, 138 and 158 device px (43.8, 43.8, 48.9 dB), not the 100 to 102 px requests the table lists for those densities. The table's px column and the drawn device box do not reconcile here (a 158 px box at 1.54 is 102.6 CSS px, which is the 741 to 800 height box, but the table's 101.89 at 1.54 would draw a 160 copy). Not reconciled; no change.
+DECISION (2026-12-09): the 97 to 102 px requests stay unmeasured and no srcset change is made for them. The table is the generator's output and `reel-bands.py --check` is the authority for it; a reading from the generator, not from guesses, is the next step.
+
+Next (queue 744, written 2026-12-09):
+1. Vision: run `python3 tools/assets/reel-bands.py --check` (about 80 s, foreground) and read the crown rows it prints for 97 to 102 px: which density and height the model assumes for each, and whether the model's own check is clean. Check: the printed rows and the exit code, in these notes.
+2. Vision: the lightbar 448 px decision (ui lane, `docs/lanes/cross-lane.md`) is still open: read the ui lane's notes for an answer, and if none, record the lightbar as the ui lane's decision in these notes. Check: one line in the notes naming the answer or the lack of one.
+3. Vision: the logo's 2x 601 to 900 px band at density 1.5 to 1.99 (the 320 copy at `css/scene.css:380` to 382, the 368 copy at 768 and up) read once at 600 px wide and 800 px wide per density. Check: the readings, or "all at or above 42".
+4. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 744 item 1.
