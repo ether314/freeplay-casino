@@ -3816,4 +3816,16 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If it is a die or a card block shared with other games (`css/*.css` in a grouped selector), make one rule as in set 1037, measured with `landscape-check.cjs --viewports 667x375 --ids <table ids>`. Check: each row drops, and nothing is re-measured past the viewport's height limit. Else write it under Blocked.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids <table ids changed>` (only if item 2 changes CSS). Check: exit 0.
 
-- Next: item 1 of set 1038 (trace Baccarat).
+## Set 1038 result (2026-12-09)
+- Item 1 DONE (trace, `#/baccarat`, Deal 686 px): the tallest block is the felt (340 px), whose two hands are 240 px tall: the cards are 92 by 132 px, because the phone card rule (60 by 84) stops at 560 px wide and this landscape phone is 667 px wide.
+- Item 2 DONE (rule `UI-O1038-1`, landscape block: `.game.baccarat .bac-card` 60 by 84 and `.bac-cards` min-height 88): Deal 686 to 608 px on both baccarat routes (`landscape-check.cjs --ids baccarat,baccaratboost`). Screenshot: `scratchpad/probe/baccarat-landscape.png`, the table fits, no cards are shown before a deal. Not checked: dealt cards at this size; the rule is the existing narrow-phone card size, used in portrait. Still 228 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids baccarat,baccaratboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1039 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dealt cards at baccarat's landscape size: deal one round at 667 by 375 (Playwright: place a bet, Deal, wait), screenshot the felt. Check: the cards show their rank and suit whole.
+2. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey` at 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
+
+- Next: item 1 of set 1039 (deal one baccarat round in landscape).

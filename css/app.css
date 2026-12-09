@@ -1278,6 +1278,8 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 @media (orientation: landscape) and (max-height: 430px) { .game.overunder .ck-die { width: 84px; height: 84px; } }
 /* UI-O1037-1: the face, pair and triple pick games' dice at 84 px instead of 110 on a phone held sideways (the dice were the tallest block, as on Over or Under). Measured in set 1037. */
 @media (orientation: landscape) and (max-height: 430px) { .game:is(.fourfaces, .threefaces, .fivefaces, .doublepick, .triplepick, .facepick, .fourfacesboost, .threefacesboost, .fivefacesboost, .doublepickboost, .triplepickboost, .facepickboost) .ck-die { width: 84px; height: 84px; } }
+/* UI-O1038-1: Baccarat's cards at the phone size (60 by 84, with a 88 px card row) on a phone held sideways. The phone rule for the cards stops at 560 px wide, so a 667 px landscape phone kept the 132 px cards and the two hands were 240 px tall. */
+@media (orientation: landscape) and (max-height: 430px) { .game.baccarat .bac-card { width: 60px; height: 84px; } .game.baccarat .bac-cards { min-height: 88px; gap: 6px; } }
 /* P1 (ui block 1019 queue): on a desktop window 800 px tall, Pachinko's Drop a ball ended at 808 px, 8 px under the fold: the 380 px board is 565 px
    tall, and the game head and the HUD sit above it. Above 560 px wide the board's width follows the window height, (100vh - 255px) × 0.67, which is
    365 px at 800 px tall and puts Drop at about 786 px; a window 822 px or taller keeps the full 380 px. Phones are not changed (the 560 px rule above). */
