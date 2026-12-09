@@ -49425,3 +49425,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1396. Vision: Five Card Aces' note keeps "1,500 to 1" on one rendered line at 1280 × 800. Check: the probe finds the words "1,500", "to" and "1" on one line on aces5 (the note is the games lane's text; if it splits, the fix is a non-breaking space in that note, logged as a cross-lane change).
   1397. Vision: dice's subtitle keeps its own row at 1280 × 800. Check: the subtitle's top is within 20 px of the title's top (beside, one line) on dice.
 - Start: queue item 1395.
+
+## Set 1374 (1395, 1396 and 1397 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1395 (Ace First's odds at 320 × 568): "3 to 1" (twice) and "4.33 to 1" each stay whole on their rendered lines. Passes.
+- Item 1396 (Five Card Aces' "1,500 to 1" at 1280 × 800): the line reads "...four pay 1,500 to 1, with the", so the odds are whole. Passes.
+- Item 1397 (dice's subtitle at 1280 × 800): one line, top 88 px, within 20 px of the title's top at 83 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1398. Tool, the sweep for the Vision item "Keep N to 1 on one line": a new `tools/ui/odds-split.cjs` that, for each game route at 1280 and 390 px, reads the rendered lines of every game paragraph and reports any "to" split from its "1" (or any "N to" line end followed by "1" at the start of the next). Exit 1 on any. Check: `node tools/ui/odds-split.cjs --ids acefirst,aces5` runs and reports 0 splits on those two (the cases fixed in set 1372 and checked in set 1374).
+  1399. Vision: the sweep at 390 px over every game route. Check: `node tools/ui/odds-split.cjs --widths 390` lists each split by route, and any split is either fixed (CSS, or a non-breaking space in the game's note logged as a cross-lane change) or recorded as a known limit with its reason.
+  1400. Vision: the sweep's report is written to a file with a DONE line, like the audit's. Check: `node tools/ui/odds-split.cjs --report FILE` ends with "DONE exit=0" or "DONE exit=1".
+- Start: queue item 1398.
