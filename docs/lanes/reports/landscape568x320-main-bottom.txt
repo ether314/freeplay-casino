@@ -1,8 +1,4 @@
 bottom_px	route
-332	headshigh
-332	headshighboost
-332	tailseven
-332	tailsevenboost
 336	compasspick
 336	dominochain
 336	orbitmatch

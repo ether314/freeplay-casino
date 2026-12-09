@@ -1850,3 +1850,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.justonebig, .justonebigboost, .samehalf, .samehalfboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-O1237-1: Heads and High and Tails and Seven at 568 by 320: the chip row and the bet line stack, and the die is 67px tall, so the Deal button ends about 12px below the edge. A smaller die (zoom 0.8) brings it on screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.headshigh, .headshighboost, .tailseven, .tailsevenboost) .ck-dice { zoom: 0.8; }
+}
