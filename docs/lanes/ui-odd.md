@@ -4927,3 +4927,7 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Contrast on the changed routes after the Coin Flip face change (text colour unchanged, size changed): `node tools/ui/audit.cjs contrast --ids coinflip,overunder,suithunt,memory --report <scratchpad file>`. Check: clean.
 - Started: item 3 (Ladder's Climb button bottom at 844 by 390, by probe).
 
+## Set 1177 item 3 (2026-12-09): Ladder's Climb was cut off at 844 by 390 (fixed, UI-O1148-2)
+- Found by a probe of the button positions: Climb at 348 to 396 px at 844 by 390, so the bottom 6 px were off the screen (the screenshot in set 1165 had shown it flush). The earlier check counted only the main action, so it missed this. Rule: rungs 24 px (was 26). Climb 338 to 386 at 844 by 390 (on screen); at 667 by 375 Climb moves to 352 to 400 (25 px below; the owner item in REVIEW.md now reads 25 px, not 35). Sideways 0.
+- Lesson: check every button's bottom against the viewport, not only the main action.
+
