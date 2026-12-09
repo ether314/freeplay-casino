@@ -49397,3 +49397,45 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1390. Vision: the desktop game header keeps the title and the Lobby link on one row at 1280 × 800 on dice, keno and cherryscatterboost. Check: each title's top is within 20 px of the back link's top and the title is one line.
   1391. Vision: the header title's subtitle (the `small` span beside the title) keeps its own row at 390 × 844 on cherryscatterboost. Check: the span's top is below the title's bottom, and the span's text is one line.
 - Start: queue item 1389.
+
+## Set 1372 (1389, 1390 and 1391 pass; one cross-lane change; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1389 (Ace First's note keeps "pays 3 to 1" on one line at 1280 px): the first measure showed "pays 3 to" at the end of a line and "1, an ace after two cards" at the start of the next (the Vision item "Keep N to 1 on one line"). The fix is a copy-only change in js/games/acefirst.js (games lane's file, so a cross-lane change): the three odds in the note, "3 to 1" twice and "4.33 to 1" once, now join their words with non-breaking spaces (the JavaScript escape  ; the first try wrote a raw Latin-1 byte and broke the file's UTF-8, which was caught and redone from git). Measured after: each rendered line holds "3 to 1" whole. return-text acefirst: 0 mismatches, 1 route, its header return and body returns unchanged. Logged in docs/lanes/cross-lane.md for the games lane.
+- Item 1390 (the desktop header row at 1280 × 800 on dice, keno and cherryscatterboost): title top 83 px, link top 85 px, one line each, the subtitle beside them at 88 px. Passes.
+- Item 1391 (the subtitle's own row at 390 × 844 on cherryscatterboost): the title's two lines end at 196 px, and the subtitle starts at 198 px on its own row, one line. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Changed: js/games/acefirst.js (one line, the note's text; cross-lane, logged), docs/lanes/cross-lane.md (one line).
+- Queue (open; three items):
+  1392. Vision: the Ace First note's other splits at 390 × 844 (the 390 phone width). Check: no "N to 1" pair is split across two rendered lines at 390 × 844 on acefirst (count the words on each line with the range-rect probe).
+  1393. Vision: the header subtitle keeps its row at 320 × 568 on cherryscatterboost. Check: the subtitle's top is below the title's bottom and its text is one line at 320 × 568.
+  1394. Vision: the header title on 1280 × 800 stays one line on dice. Check: the h1 is one rendered line at 1280 × 800 and its top is within 20 px of the back link's top.
+- Start: queue item 1392.
+
+## Set 1373 (1392, 1393 and 1394 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1392 (Ace First's odds at 390 × 844): each of "3 to 1" (twice) and "4.33 to 1" stays whole on its rendered line (the lines read "first pays 3 to 1, an ace after one card pays 3 to 1, an ace", then "after two cards pays 4.33 to 1, all on your stake, with the"). Passes.
+- Item 1393 (the subtitle's row at 320 × 568 on cherryscatterboost): the title's two lines end at 175 px, the subtitle starts at 177 px on its own row, one line. Passes.
+- Item 1394 (dice's title at 1280 × 800): one rendered line, top 83 px against the link's 85 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1395. Vision: Ace First's odds at 320 × 568 keep "N to 1" whole on every line. Check: the range-rect probe finds no "to" and "1" split across lines on acefirst at 320 × 568.
+  1396. Vision: Five Card Aces' note keeps "1,500 to 1" on one rendered line at 1280 × 800. Check: the probe finds the words "1,500", "to" and "1" on one line on aces5 (the note is the games lane's text; if it splits, the fix is a non-breaking space in that note, logged as a cross-lane change).
+  1397. Vision: dice's subtitle keeps its own row at 1280 × 800. Check: the subtitle's top is within 20 px of the title's top (beside, one line) on dice.
+- Start: queue item 1395.
+
+## Set 1374 (1395, 1396 and 1397 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1395 (Ace First's odds at 320 × 568): "3 to 1" (twice) and "4.33 to 1" each stay whole on their rendered lines. Passes.
+- Item 1396 (Five Card Aces' "1,500 to 1" at 1280 × 800): the line reads "...four pay 1,500 to 1, with the", so the odds are whole. Passes.
+- Item 1397 (dice's subtitle at 1280 × 800): one line, top 88 px, within 20 px of the title's top at 83 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1398. Tool, the sweep for the Vision item "Keep N to 1 on one line": a new `tools/ui/odds-split.cjs` that, for each game route at 1280 and 390 px, reads the rendered lines of every game paragraph and reports any "to" split from its "1" (or any "N to" line end followed by "1" at the start of the next). Exit 1 on any. Check: `node tools/ui/odds-split.cjs --ids acefirst,aces5` runs and reports 0 splits on those two (the cases fixed in set 1372 and checked in set 1374).
+  1399. Vision: the sweep at 390 px over every game route. Check: `node tools/ui/odds-split.cjs --widths 390` lists each split by route, and any split is either fixed (CSS, or a non-breaking space in the game's note logged as a cross-lane change) or recorded as a known limit with its reason.
+  1400. Vision: the sweep's report is written to a file with a DONE line, like the audit's. Check: `node tools/ui/odds-split.cjs --report FILE` ends with "DONE exit=0" or "DONE exit=1".
+- Start: queue item 1398.

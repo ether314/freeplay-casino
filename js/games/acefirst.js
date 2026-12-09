@@ -30,7 +30,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Ace First',
     subtitle: 'Turn cards · 96% return',
-    note: 'Cards are turned one at a time until the first ace. An ace first pays 3 to 1, an ace after one card pays 3 to 1, an ace after two cards pays 4.33 to 1, all on your stake, with the stake back. Three cards with no ace lose. The return is 96.00% on average.',
+    note: 'Cards are turned one at a time until the first ace. An ace first pays 3\u00a0to\u00a01, an ace after one card pays 3\u00a0to\u00a01, an ace after two cards pays 4.33\u00a0to\u00a01, all on your stake, with the stake back. Three cards with no ace lose. The return is 96.00% on average.',
   });
 }
 

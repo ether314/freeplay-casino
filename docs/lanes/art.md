@@ -13566,7 +13566,31 @@ Queue 807 (2026-12-09), results:
 3. Cost, recorded: the 512 copy is 61.6 KB against 26.4 KB for the 368 copy, paid only by phone-band users at 1.5 to 2.49 density. A smaller copy at 384 to 400 px would cost less; not tried, since it is the same family and the 512 already clears 52 dB everywhere.
 4. Also at 600x900@3 (512 copy, 48.5 dB, unchanged) and 540x960@2 (52.7, was 44.6 on the 368 copy).
 5. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
-Queue 808 next: the logo's 1x copy in the phone band (`logo-gem-rush-*` at 1x, 390 by 844 at 1x and 360 by 800 at 1x, three runs each), then the boost logo at 390 by 844 at 2x, read only, by its own rule (boost is served by its own 404 copy).
+Queue 808 (2026-12-09), results, three runs each where noted:
+1. RESULT: logo at 390x844@1 and 360x800@1 (three runs each): logo-gem-rush-192 at 146 by 36 px 44.1 dB, the same copy on both. Above 42.
+2. RESULT: logo at 390x844@2: logo-gem-rush-512 at 291 by 73 px 52.9 dB (the phone 2x copy from queue 807). The boost logo is not drawn in the idle state, so it is not read here.
+3. Standing audit: not run; no srcset or css change shipped in this queue.
+Queue 809 (2026-12-09), results at 390x844@1, three runs:
+1. RESULT: reel symbols: lowest stage-gem-portrait-512 cover at 477 by 734 px 42.1 dB, amethyst-64 at 57 px 42.5. Nothing under 41.
+2. RESULT: paytable icons at the phone 1x box (36 device px, `pt36.py`; `pt48.py` scored the wrong size at first): lowest diamond 50.47 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 810 (2026-12-09), results at 390x844@1:
+1. RESULT: lobby symbols at 390x844 DS=1: 6 pairs at or above 42, lowest 42.65 dB.
+2. RESULT: lobby dice at 390x844@1: lowest 42.46 dB. The first try failed because the static server (`python3 -m http.server 8766`, started from the repo root) had stopped with the worker restart; it was started again and the dice re-read. Note for the next session: start the server from the repo root, not the scratchpad.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 811 (2026-12-09), results:
+1. RESULT: reel symbols at 1024x768@1.25, three runs: diamond-143 at 129 device px 40.9 dB UNDER. This is the parked diamond family (queues 780, 788 and 792 read the same box at 1366 and 1280 by 800). It read 41.9 at 128 px in queue 786, so the box width moves the reading across the line. Already in Blocked; the family's exact-copy tries failed, so no copy changed. Also stage-gem cover 41.4 NEAR.
+2. RESULT: lobby dice at 1024x768@1.25: lowest 43.59 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 812 (2026-12-09), results:
+1. RESULT: paytable icons at 1024x768@1 (48 device px, `pt48.py`): lowest diamond 49.88 dB.
+2. RESULT: lobby symbols at 1024x768 DS=1: all 9 pairs at or above 42, lowest 42.65 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 813 (2026-12-09), results at 390x844@3, three runs for the reel:
+1. RESULT: reel symbols at 390x844@3: lowest stage-gem-portrait cover 41.4 dB (NEAR, the known stage family), reel-velvet-768 42.8. Nothing under 41.
+2. RESULT: lobby symbols at 390x844 DS=3: 6 pairs, lowest 60.13 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 814 next: the lobby dice at 390 by 844 at 3x (`lobbytiles.cjs` with `VIEWS=390x844@3`, then `score_tiles.py`), then the paytable icons at 390 by 844 at 3x, read with the probe (`VIEWS=390x844@3 tools/playtest/paytable-icons-probe.cjs`) and the box it names (36 css px times 3). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
