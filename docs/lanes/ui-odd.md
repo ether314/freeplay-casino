@@ -4066,3 +4066,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item checks: `audit.cjs --widths 320,390 --ids diceduel,diceduelboost` clean; sideways 0; Close reachable 0. Screenshot read: YOU and HOUSE pairs with the message below, clean.
 - Next, set 1068: Vision 3 (Triple Pick face row and pays), measured first; the Dice Duel pays line (Vision 2's note) can follow.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1068 result (2026-12-09): Vision 3 (Triple Pick), partial shipped
+- Item 1 DONE (measure): the pay line is already one row (30 px); tighter pay rows gave 9 px and overflowed, so they are not in the rule. The dice screen (160 px) with 84 px dice was the block.
+- Item 2 DONE: finding: the set 1046 die rule (64 px) never applied to Triple Pick: UI-O1037-1 (`.game:is(…) .ck-die`) at equal specificity sits later in the file and wins. Rule `UI-O1068-1` uses `body` prefixes for the screen and the die. Injected: screen padding trimmed 480 to 438; official check with the 64 px die: Roll 480 to 418 px at 667 by 375 (partial: 43 px still below the fold).
+- Item 3 DONE: screenshot read at 667 by 375: dice and message inside the screen, not clipped. `audit.cjs --widths 320,390 --ids triplepick,triplepickboost`: clean, exit 0.
+- Next, set 1069: the same specificity check on the other 1037 family dice (Four, Five, Three, Two Faces, Face Pick, Double Pick). Their rules in set 1049 (UI-O1047-1) may have lost to UI-O1037 in the same way; measure the die size before the next change.
+- Usage figures: not visible (weekly and five-hour).
