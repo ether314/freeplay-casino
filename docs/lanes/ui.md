@@ -50489,3 +50489,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1662. Vision: `odds-split.cjs --paytable --widths 533`. Check: exit 0; any NO-ODDS count recorded.
   1663. Vision: `arcade-hud.cjs --widths 533`. Check: exit 0, no overflow or null text.
 - Start: queue item 1661.
+
+## Set 1461 (items 1661 to 1663 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1661: `return-text.cjs` (header returns, full run): 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches, exit 0.
+- Item 1662: `odds-split.cjs --paytable --widths 533`: ODDS clean on 63 Paytable dialogs at 533 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1663: `arcade-hud.cjs --widths 533`: no overflow or null text on 9 arcade routes at 533 px, exit 0.
+- No game or shared file changed in this set. Checks only. Note for the owner: the last several sets are measurement sweeps and found no regression to fix. The one open layout gap with a known cause is the Blocked item UI-1649 (sixsymbols at 533 by 768), and the keno landscape item (queue 1343) is still parked.
+- Queue (open), new Vision items:
+  1664. Vision: `fold-check.cjs --width 1280 --height 800`. Check: counts recorded; any fold named with its height.
+  1665. Vision: `text-widows.cjs --widths 390`. Check: 0 one-word last lines, exit 0.
+  1666. Vision: `dot-start.cjs --paytable --widths 533`. Check: 0 findings, exit 0.
+- Start: queue item 1664.
