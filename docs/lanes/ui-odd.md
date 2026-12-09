@@ -5578,3 +5578,8 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Next: measure how many routes have the two-row bet line at 568 by 320 (the 116 px bet line) before any shared change, so one rule is sized by its count.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1224 (2026-12-09): the two-row bet line is common; no shared rule
+- Counted at 568 by 320 over all 318 routes (docs/lanes/reports/betline-height568x320.tsv): 81 routes have a bet line 100 px or taller. They include the dice, card and coin families (dicerace, coinflip, dragontiger, chuckaluck, baccarat, threecard, twodice, sixsymbols, ladder, overunder, coinstreak, diceduel, suithunt, switchgrid, geartrain, dialspread, bracket, balancebeam, cyclecount, tangle, zigzag, gapfill, and the boost versions).
+- Decision: no shared bet-line rule. A single rule would change 81 screens to fix 2 or 3 of them at 348 px. Each short route gets its own rule, measured as the earlier sets did.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
