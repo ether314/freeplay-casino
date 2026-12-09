@@ -1790,3 +1790,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.tworeel, .tworeelboost) .bj-panel { margin-top: 0 !important; }
   body .game:is(.tworeel, .tworeelboost) .game-head { margin-bottom: 0; }
 }
+
+/* UI-O1228-1: Edge Walk at 568 by 320: the pick row, the track and the message take smaller margins, so Deal ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.edgewalk, .edgewalkboost) .ew-picks { margin: 4px 0 !important; }
+  body .game:is(.edgewalk, .edgewalkboost) .ew-track { margin: 4px 0 !important; }
+  body .game:is(.edgewalk, .edgewalkboost) .dice-message { margin-top: 2px !important; }
+  body .game:is(.edgewalk, .edgewalkboost) .bj-panel { margin-top: 0 !important; }
+  body .game:is(.edgewalk, .edgewalkboost) .game-head { margin-bottom: 0; }
+}
