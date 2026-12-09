@@ -4867,4 +4867,14 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Item 2 (Ladder at 844 by 390, 2x): the rung labels and multipliers read clearly; Climb is flush with the bottom edge (the recorded trade-off). Passed.
 - Item 3 (Coin Flip at 844 by 390, 2x): found a defect. The coin's H glyph runs past the 72 px coin's edge and touches "Call it, set your stake" (the earlier 667 shot was taken at 80 px, before the 72 px change). Rule UI-O1153-1: the message has 8 px of top padding, landscape only. Result: the H clears the line, Flip on screen at 667 by 375 and 844 by 390, sideways 0, portrait audit clean. Passed after the fix.
 - Lesson: a screenshot must be taken after the last size change. The 667 screenshot in set 1167 predated the 72 px coin.
+- Item 4 (Memory's start card at 844 by 390, 2x): the heading and copy read clearly. The Lobby pill nearly touches the stat row (set 1163's header margin), with no overlap; recorded as a small crowding trade-off. Passed.
+- Item 5 (full 667 by 375): 17 routes below the fold, unchanged (the owner-accepted cabinets and Lottery, and Baccarat). Passed.
+
+## Set 1174 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Memory's Lobby pill and stat row (set 1173 item 4): measure the gap at 844 by 390 and 667 by 375; if under 4 px, a 4 px margin on the stat row only if Start stays on screen. Check: gap at least 4 px, Start on screen, sideways 0. Start: gap about 1 px.
+  2. Coin face glyphs on the other coin game (Coin Streak, 80 px coin or smaller): a 2x screenshot at 667 by 375 to see whether the glyph runs past the coin and touches its message (the defect found on Coin Flip in set 1173). Check: screenshot reviewed; no glyph touches a line.
+  3. Six Symbols' symbols at 50 px dice: a 2x screenshot at 667 by 375 to confirm the symbol pictures sit whole in the dice. Check: screenshot reviewed; no clipping.
+  4. Heads or Reds at 844 by 390 (2x): the card, odds and Play read clearly on the wider landscape phone. Check: screenshot reviewed.
+  5. Landscape guard after the set 1173 changes: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids coinflip,overunder,memory` must show sideways 0 (the short-screen heights are recorded). Check: sideways 0.
+- Started: item 1 (measure the Memory pill gap).
 
