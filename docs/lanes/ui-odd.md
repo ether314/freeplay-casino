@@ -4412,3 +4412,20 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 77 px below the fold. The choice row and the pays row are the remaining blocks; the header (the 80 px top bar, ui-lane item, set 1086) is shared.
 - Next: Vision 5 of set 1112 (a 568 by 320 check across all routes, sideways and Close-reach figures only, recorded for the owner).
 
+## Set 1117 result (2026-12-09): 568 by 320 sweep (Vision 5 of set 1112) and the sideways fixes it found
+- The sweep (all 317 screens at 568 by 320): sideways scroll on 18 routes (47 to 71 px, a bet line or a card hand past the right edge); Close out of reach 0; main action below the fold on 279 screens. Figures saved in the scratchpad as ls568.txt (before this set) and ls568c.txt (after).
+- Rule `UI-O1117-1` (new, landscape, max-width 600 px): the bet line wraps and centres on every game's `.bj-panel`, except crash (it fits and was on screen; the wrap pushed it 98 px down, so it is excluded). The panel's grid columns may shrink. Three Card's hand: 64 px cards and shrinking felt columns below 600 px. 667 by 375 unchanged (checked on the 22 changed routes: below-fold lines identical before and after).
+- The first attempts did not clear the overflow: `!important` on the wrap was needed because the game rules set `flex-wrap: nowrap` with higher specificity (for example `.game.twodice .bj-panel > .bet-line`).
+- Result: sideways 0 on all 317 screens at 568 by 320. Main action below the fold on 279 (unchanged; crash's exclusion keeps it on screen).
+- Decision (recorded, owner may reverse): the wrap adds height on these 568 by 320 screens (Deal lower by up to about 100 px), but those screens were below the fold already, and a sideways scroll is a defect.
+- Owner figure for the 568 by 320 standard: sideways 0 across the lobby and every game screen; the fold is still missed on 279 of 317 at that height. Recorded, not fixed (the top bar is a ui-lane item, set 1086).
+- Next: no Vision items remain in set 1112. Five new Vision items are written in set 1117's queue below.
+
+## Set 1117 queue: next Vision items (2026-12-09), each with its check
+  1. Three Card at 667 by 375 (503 px Deal, the deepest): its felt has a 2-column layout; the cards at 72 px (from 84) and a single-row chip + Deal bet line. Check: Deal bottom at 667 by 375 and the three cards whole at 2x.
+  2. Baccarat (438 px): the zones (56 px, set 1056) are two-line; test a 52 px zone with the wrap at 1 line only if it does not clip (set 1056 measured clipping at 52 px, so this is a re-test only if the zone's font drops, not a re-run). Check: Deal bottom and zone text whole at 2x.
+  3. Chuck-a-Luck (471 px): the roll row and the chips row; test chips stacked beside the bet line (set 1081 layout) at 44 px. Check: Roll bottom at 667 by 375, sideways 0.
+  4. Dragon Tiger (448 px, dead end set 1111): the felt's card labels take a row; test them beside the cards. Check: Deal bottom at 667 by 375; card labels whole.
+  5. Crash (on screen at 568 by 320 after set 1117): recheck its bet line at 667 by 375 once more and confirm it stays on screen after the next lobby change (a regression guard, not a change).
+- Next: start Vision 1 of this queue (Three Card), measured first.
+

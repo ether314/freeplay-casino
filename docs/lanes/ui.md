@@ -48045,3 +48045,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1525. Vision: keno's number cells are at least 44 px at 390 × 844. Check: the first `.kn-cell` measures at least 44 px in both width and height at 390 × 844.
   1526. Vision: mines' cells are at least 44 px at 390 × 844. Check: the first `.mn-cell` measures at least 44 px in both width and height at 390 × 844 (set 1275 measured 45 px; confirm it after this change).
 - Start: queue item 1524.
+
+## Set 1277 (1524, 1525 and 1526 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1524 (roulette's bet spots at least 44 px at 390 × 844): the first enabled `.spot` is 206 × 48 px. Passes.
+- Item 1525 (keno's number cells at least 44 px at 390 × 844): `.kn-cell` is 52 × 52 px. Passes.
+- Item 1526 (mines' cells at least 44 px at 390 × 844, after 1523): `.mn-cell` is 45 × 45 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1527. Vision: keno's number cells are at least 40 px at 320 × 568. Check: the first `.kn-cell` measures at least 40 px in both width and height at 320 × 568.
+  1528. Vision: Pick Three's dice are at least 44 px at 320 × 568. Check: every `.ck-die` measures at least 44 px in both width and height at 320 × 568.
+  1529. Vision: sicbo's dice are at least 44 px at 320 × 568. Check: every `.craps-die` in `.sb-dice` measures at least 44 px in both width and height at 320 × 568.
+- Start: queue item 1527.
