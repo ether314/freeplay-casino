@@ -50752,3 +50752,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1717. Vision: `odds-split.cjs --paytable --widths 320` (repeat). Check: exit 0; NO-ODDS count recorded.
   1718. Vision: find the one extra 320 by 568 fold (set 1409 had 304, set 1482 has 305) with the set 1464 method: a scratch worktree of the set 1409 commit, `fold-check.cjs --width 320 --height 568` there, and a diff of the FOLD lines. Check: the route and the commit that moved it, written here.
 - Start: queue item 1716.
+
+## Set 1483 (items 1716 to 1718 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1716: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1717: `odds-split.cjs --paytable --widths 320`: ODDS clean on 63 Paytable dialogs at 320 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1718: the extra 320 by 568 fold since set 1409 (304 then, 305 now). Method as set 1464: a scratch worktree of 3770c0d0 (set 1409), then a diff of the FOLD lines. Result: colorruns and colorrunsboost are new (Deal 615 px, fold 568); roulette is no longer a fold (it was one at set 1409 and is not now, after the roulette cross-lane changes in ffdfc945 and f0270ba3). Cause of the new pair: the Calm or Wild row added in `9f6a9dee` (games lane), the same pattern as the Cycle Count row in set 1467. Decision (kind 2): not fixed by the ui lane; logged as a request to the games lane in `docs/lanes/cross-lane.md` (set 1483). The scratch worktree was removed.
+- No game or shared file changed in this set beyond the cross-lane request line. Checks only.
+- Queue (open), new Vision items:
+  1719. Vision: `text-widows.cjs --widths 768`. Check: 0 one-word last lines, exit 0.
+  1720. Vision: `audit.cjs --ids colorruns,colorrunsboost,cyclecount --widths 320`. Check: AUDIT clean, exit 0 (the two Calm or Wild stages, checked for layout even though the fold is the games lane's).
+  1721. Vision: `odds-split.cjs --widths 320`. Check: ODDS clean, exit 0.
+- Start: queue item 1719.
