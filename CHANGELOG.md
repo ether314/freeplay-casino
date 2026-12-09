@@ -1,3 +1,7 @@
+## UI lane: Two Dice's numbers and chips fit higher on a phone held sideways
+
+On a phone held sideways, Two Dice's eleven numbers took two rows, and the four chips stacked in a block. The numbers now sit in one row and the chips in one row, so Roll moves up from 596 to 527 px at 667 by 375. The buttons keep their 44 px tap size, and the portrait layout is unchanged.
+
 ## UI lane: Suit Hunt's card slot is shorter on a phone held sideways
 
 On a phone held sideways, Suit Hunt's card slot was 160 px tall, which pushed the Draw button down. The slot is now 120 px and the card is drawn at 70%, so Draw moves up from 574 to 534 px at 667 by 375. The card's text stays readable, and the portrait layout is unchanged.
