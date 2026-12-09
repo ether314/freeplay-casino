@@ -47850,3 +47850,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1486. Vision: the keno cell press state (a real press on a `.kn-cell`) changes its transform at 390 × 844. Check: real press on a `.kn-cell` at 390 × 844 changes the transform (to be measured).
 - Start: queue item 1484.
 
+## Set 1263 (1484 to 1486 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1484 (lobby tile real press at 320 × 568): transform `matrix(0.985, 0, 0, 0.985, 0, -1)` while held. Passes.
+- Item 1485 (sicbo's dock primary real press at 390 × 844): `matrix(1, 0, 0, 1, 0, 2)` while held. Passes.
+- Item 1486 (keno cell real press at 390 × 844): `matrix(1, 0, 0, 1, 0, 2)` while held. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1487. Vision: every interactive control on the six chip games presses visibly at 390 × 844 (a real press changes the transform on the dock `.chip`, `.btn-ghost`, `.btn-primary` and the board's own cells). Check: one real press per control type on each route changes its transform (to be measured).
+  1488. Vision: the press state is not lost at the bottom scroll on a chip game (the sticky dock still presses). Check: a real press on a dock `.btn-primary` after scrolling to the bottom on crash at 390 × 844 changes its transform (to be measured).
+  1489. Vision: the press state works at 320 × 568 on the chip games' dock primary buttons (the smallest phone). Check: a real press changes the dock `.btn-primary` transform on each chip game at 320 × 568 (to be measured).
+- Start: queue item 1487.
+
