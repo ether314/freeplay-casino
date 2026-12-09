@@ -1,3 +1,7 @@
+## UI lane: Coin Flip's coin clears its message on a phone held sideways
+
+On a phone held sideways, the coin's H now sits clear above "Call it, set your stake, then flip." (the H's foot ran into the line on a wider landscape phone). The message has 8 px more space above it, and Flip stays on screen at 667 by 375 and 844 by 390. The portrait layout is unchanged.
+
 ## UI lane: Over or Under's odds sit a little lower on a phone held sideways
 
 On a phone held sideways (667 by 375), the odds pills under Over or Under's two buttons have a 2 px gap above them, so they no longer touch the buttons. Roll stays on screen. The portrait layout is unchanged.

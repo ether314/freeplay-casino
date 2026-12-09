@@ -4864,4 +4864,7 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Measured: Over or Under's odds pills started at the mode row's bottom (gap 0), Roll at 347 px. Rule UI-O1152-1: 2 px margin above the odds row, landscape only. Gap 2 px, Roll 349 px, sideways 0, portrait audit clean.
 - Suit Hunt is not this case: its odds sit under the card (gap 114 px), so nothing changed there.
 - Next: items 2 to 5 of set 1173 (the 844 by 390 screenshots and the 667 by 375 count).
+- Item 2 (Ladder at 844 by 390, 2x): the rung labels and multipliers read clearly; Climb is flush with the bottom edge (the recorded trade-off). Passed.
+- Item 3 (Coin Flip at 844 by 390, 2x): found a defect. The coin's H glyph runs past the 72 px coin's edge and touches "Call it, set your stake" (the earlier 667 shot was taken at 80 px, before the 72 px change). Rule UI-O1153-1: the message has 8 px of top padding, landscape only. Result: the H clears the line, Flip on screen at 667 by 375 and 844 by 390, sideways 0, portrait audit clean. Passed after the fix.
+- Lesson: a screenshot must be taken after the last size change. The 667 screenshot in set 1167 predated the 72 px coin.
 
