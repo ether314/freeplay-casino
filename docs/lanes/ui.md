@@ -48014,3 +48014,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1521. Vision: keno's Play button is at least 44 px tall at 320 × 568. Check: keno's Play button measures at least 44 px tall at 320 × 568.
   1522. Vision: mines' cells are at least 40 px square at 320 × 568. Check: the first `.mn-cell` measures at least 40 px in both width and height at 320 × 568.
 - Start: queue item 1520.
+
+## Set 1275 (1520 and 1521 pass; 1522 fails at 320 × 568 and is decided; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1520 (crash's dock buttons at least 44 px tall, 320 × 568): the Off, multiplier, Clear and the bet ladder buttons measure 44 px; the chips 60 px; Bet 52 px. Passes.
+- Item 1521 (keno's Play at least 44 px tall, 320 × 568): 50 px. Passes.
+- Item 1522 (mines cells at least 40 px, 320 × 568): the first `.mn-cell` is 38 × 38 px. Fails at the 40 px target I set. Measured at 390 × 844 the cells are 45 × 45 px, which passes the audit's 44 px floor.
+  - Decision: keep the 224 px board at 320 × 568. The short-phone rule in `css/app.css` (UI-B1381-1, set 1266) sets the grid to 224 px so the result line stays on screen at 566 px. A 232 px board (40 px cells) adds about 8 px of height and pushes that line past 568 px. Rejected: enlarging to 40 px and moving the result line to a new place; that changes the layout the other sets verified. Recorded as a known limit for 320 × 568 only.
+  - Follow-up: item 1523 looks for the spare vertical space that lets the cells reach 40 px without moving the result line.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1523. Vision: mines' cells reach 40 px at 320 × 568 without moving the result line below 568 px. Check: the first `.mn-cell` measures at least 40 px and `.mn-msg`'s bottom is at most 568 px, after the board's padding or header is trimmed in the short-phone block (UI-B1381-1).
+  1524. Vision: roulette's bet spots are at least 44 px at 390 × 844. Check: the first enabled `.spot` measures at least 44 px in both width and height at 390 × 844.
+  1525. Vision: keno's number cells are at least 44 px at 390 × 844. Check: the first `.kn-cell` measures at least 44 px in both width and height at 390 × 844.
+- Start: queue item 1523.
