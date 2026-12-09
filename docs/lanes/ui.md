@@ -47958,3 +47958,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1509. Vision: roulette's bet spots press in landscape (568 × 320). Check: a real press on the first enabled `.spot` changes its computed transform.
   1510. Vision: roulette's result line stays inside the viewport in landscape at 568 × 320 after a spin (scroll 0). Check: `.rl-msg` top ≥ 0 and bottom ≤ 320.
 - Start: queue item 1508.
+
+## Set 1271 (1508, 1509 and 1510 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1508 (Spin enabled and fully lit after a bet, 320 × 568): `disabled` false, opacity 1. Passes.
+- Item 1509 (bet spots press in landscape, 568 × 320, real mouse press): transform `matrix(1, 0, 0, 1, 0, -1)` while held. Passes.
+- Item 1510 (result line inside the viewport in landscape, 568 × 320, scroll 0, after a spin): `.rl-msg` top 268, bottom 298, viewport height 320. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1511. Vision: roulette's bet spots press at 360 × 640 (a real press changes the transform). Check: real press on the first enabled `.spot` changes its computed transform at 360 × 640.
+  1512. Vision: roulette's result line stays inside the viewport at 412 × 915 after a spin (scroll 0). Check: `.rl-msg` top ≥ 0 and bottom ≤ 915.
+  1513. Vision: roulette's Spin is fully lit after a bet at 412 × 915. Check: after a chip and a spot, Spin's `disabled` is false and its computed opacity is 1.
+- Start: queue item 1511.
