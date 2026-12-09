@@ -1,6 +1,9 @@
 ## UI lane: Deal on Pick a Color, Pick a Rank and Pick a Suit is on screen on a phone held sideways at 568 by 320
 
 The rank buttons and the slots sit closer to the paytable, and the slots are drawn a little smaller, so Deal ends on the screen for the three pick games and their boosts. The routes below 320 px go from 161 to 155.
+## Games lane: Tangle and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 120 orders). Wild pays nothing for 4 to 6 inversions and moves the money to the tidier and more backwards rows (24.6× for 0 or 10, then 3×, 1.5×, 0.5×; 28.2× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 
 ## UI lane: Play, Deal, Roll and Flip on 10 more games are on screen on a phone held sideways at 568 by 320
 
