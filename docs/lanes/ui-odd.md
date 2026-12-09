@@ -4694,3 +4694,16 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 16 px below the fold. The odds row (30 px) and the bet panel are the rest. Sideways 0. Portrait audit exit 0. Screenshot at 2x: the card back whole; Draw partly visible.
 - Next: item 3 of set 1152 (the face family guard) and item 4 (Pick a Box screenshot at 568 by 320). Measure before any change.
 
+## Set 1154 result (2026-12-09): guards passed (items 3 and 4 of set 1152)
+- Item 3: the 14 face-family and Pick a Box routes (facepick, fivefaces, fourfaces, threefaces, doublepick, twofaces and boosts; pickbox and boost) on screen at 667 by 375; sideways 0.
+- Item 4: Pick a Box at 568 by 320, 2x screenshot: the stacked chips are whole (the chips show at the bottom edge of the short screen, as recorded in set 1140).
+- Item 1 (Suit Hunt, 391 px, set 1153): partial; next step is the odds row beside the message.
+
+## Set 1154 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Suit Hunt (391 px, set 1153): the odds row (30 px) beside the bet panel's chips; check: Draw bottom at 667 by 375 under 375; odds text whole at 2x. Start: 391 px.
+  2. Route count guard after set 1153: full 667 by 375 check; record against 39; sideways 0.
+  3. Baccarat (438 px): dead end (set 1109); not re-run.
+  4. Cherry Scatter (on screen at 667): the reel frame (owner decision set 1102) stays; check sideways 0 at 568 by 320 again; no change.
+  5. Chuck-a-Luck (on screen at 667 since set 1126): a guard after the next bet-line change; check: chuckaluck and boost on screen at 667 by 375.
+- Started: item 1 (Suit Hunt's odds row), measured first.
+
