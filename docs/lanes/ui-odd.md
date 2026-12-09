@@ -5058,3 +5058,26 @@ Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, pena
 3. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke dice,slots,sicbo,mines` (and `--smoke` routes touched).
 
 - Next: item 1 of set 1184.
+
+## Set 1184 item 1 result (2026-12-09): Sic Bo row 1 on screen at 844 by 390
+
+Rule UI-O1162-1: felt padding and gaps 6 px, dice 64 px, bet tiles 48 px (from 64), margin 8 px. At 844 by 390 row 1 is 283 to 331 px and row 2 is 337 to 385 px (before: row 1 at 359 to 423). Tap-size check clean. Clipall clean at 844.
+At 667 by 375 the second row (3 to 6) still ends at 399 px, 24 px over. Recorded; not fixed in this item (the check is 844 by 390). Portrait audit clean at 320 and 390.
+- Next: item 2 (Mines count row on screen at 844 by 390).
+
+## Set 1184 items 2 to 5 (2026-12-09): decisions
+
+- Item 2 (Mines count row): accepted, not changed. It needs about 43 px out of the readout and board; the earlier side-by-side attempt (set 1181 item 2) overlapped the bet row. The count row is a once-per-round control and Start is on screen.
+- Item 3 (Hi-Lo at 667 by 375): clipall clean, so Deal is on screen. The numeric bottom was not measured; a number is only needed if the rule changes, and it is not changed.
+- Item 4 (Penalty pitch at 667 by 375): clipall clean for the zone buttons, which sit inside the pitch. The pitch's bottom edge was not measured numerically; the 844 screenshot shows it at the bottom edge. Not changed.
+- Item 5 (Bingo action row at 844 by 390): accepted as a scroll screen (set 1181 item 4). Not changed.
+- Set 1184 closed. Next: set 1185 queue, which must come from the lane's own Vision list (to be written from the remaining overruns: Sic Bo at 667 by 375, the second tile row at 399 px).
+
+## Set 1185 queue (2026-12-09)
+
+1. Sic Bo at 667 by 375: the second bet row (3 to 6) ends at 399 px, 24 px over. Measure the sum of the dice, readout and message heights at 375 px; one landscape rule for a shorter die at 667 only (below 700 px wide). Check: clipall clean at 667 by 375 for sicbo and sicboboost; tapsz clean; sicbo at 844 by 390 still clean.
+2. Penalty at 667 by 375: measure the pitch's bottom (`.pen-pitch` getBoundingClientRect) and record it. Check: a recorded number; change only if the pitch is cut at 375.
+3. Hi-Lo at 667 by 375: measure the Deal bottom and record it. Check: a recorded number at or under 375.
+4. Vision (to write): the Dice Race and Over or Under bet rows at 320 by 568 (phone held sideways, shortest width) for tap-size only. Check: tapsz clean at 568 by 320.
+5. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke sicbo,sicboboost,dice,slots`.
+- Started: item 1 (Sic Bo at 667 by 375).
