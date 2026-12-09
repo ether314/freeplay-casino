@@ -48,6 +48,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 
 ## Games lane: Mirror Maze, a light-beam game (NEW)
 
+- Mirror Maze has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 1 or 2 bounces (about 2 deals in 3) and moving that money to the long beams: 6 to 7 bounces 5.56×, 8 or more 21.98× (6.41× and 24.62× on the Boost). The Paytable shows both. The maze is drawn smaller so Deal stays above the fold, and a zero pay reads "Pays nothing".
+
 - A 3×3 grid holds "/" and "\" mirrors in some cells. A beam of light enters the left edge of the middle row and bounces off every mirror in its way, drawn piece by piece, until it leaves the grid. The number of bounces pays: none (a straight shot) 5×, one to three 0.2× to 0.7×, four 1.5×, five 2.2×, six or seven 4.24×, eight or more 13.2×. Return 96.0000%, exact over all 19,683 layouts (`node tools/simulate-mirrormaze.mjs`, which also checks that every beam retraces itself from its exit). **Mirror Maze Boost** (player-favored) pays 5.09× for six or seven bounces and 15.84× for eight or more and returns 102.0000%. With reduced motion the beam shows at once.
 
 ## Games lane: Symmetry Grid, a pattern game (NEW)
@@ -65,6 +67,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A third set, **Frostveil**: 45 snow-and-aurora creatures on icy blue backdrops with drifting snow, snowflakes, aurora ribbons on the rarer cards and a snow drift underfoot, with its own Binder (FRV-001 to FRV-045), foil packs, snowflake card backs and gold last-card back. The set arrows now cycle through all three sets and each one names the set it goes to.
 - A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 - The set arrows are gone: a **set rack** of four mini packs now stands on each side of the pack (GLF, STF, FRV, TDP), the chosen set lifted and ringed in gold. Tap one to switch; the left and right keys walk the ring, Home and End jump to the ends, and the mini packs follow the tier you picked (Sprout, Ember or Prism). Each chip is 44 px or larger and names its set and card count.
+- Mythic cards wear a **holo seal**: a round foil stamp (a gold rim of beads around a rainbow sunburst with a white eight-point star) in the lower left corner of the picture, its colors slowly turning. It stays still, without the turning, when you ask for reduced motion.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 
