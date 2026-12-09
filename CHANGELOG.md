@@ -1,3 +1,7 @@
+## UI lane: Chuck-a-Luck's Pick label sits beside its numbers on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's Pick label had a line of its own above the six numbers. The label now sits beside them, so Roll moves up from 471 to 443 px at 667 by 375. The numbers keep their size, and the portrait layout is unchanged.
+
 ## UI lane: Three Card's chips sit beside the bet line on a phone held sideways
 
 On a phone held sideways, Three Card's chip row sat above its bet line, and the cards were 84 by 120 px. The chips now sit beside the bet line, and the cards are 64 by 92 px. Deal moves up from 503 to 481 px at 667 by 375 (the boost from 520 to 498). The cards stay readable, and the portrait layout is unchanged.
