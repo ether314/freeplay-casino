@@ -13682,7 +13682,8 @@ Queue 851 (2026-12-09), results: amethyst-117 at 106 px, 540x960@1.25, three run
 Queue 852 (2026-12-09), results at 1x, three runs each: crown-117 at 103 px 42.3 dB at 1024x768 and at 1366x768 (above 42, kept). Nothing under 41 in either view.
 Queue 853 (2026-12-09), results at 390x844@1, three runs: portrait stage cover (512 copy) at 477 by 734 px 42.1 dB (above 42 at the phone 1x box, kept); amethyst-64 at 57 px 42.5. Nothing under 41.
 Queue 854 (2026-12-09), results at 360x800@1, three runs: portrait cover at 457 by 703 px 42.4 dB (above 42, kept). Together with queue 853 (42.1 at 390 by 844 at 1x), the 1x phone portrait reads above 42 on both widths; the parked family is the 1.25 density (queues 819 to 832).
-Queue 855 next: the 1.25 density is the parked family. No new queue item is needed for it (the owner's budget decision is recorded). Next, from the Vision list: the 1x and 1.25x phone light bars at 360 by 800 (three runs at 1x, one at 1.25x), read only. Same rule as before.
+Queue 855 (2026-12-09), results at 360x800: light bar lightbar-384 at 257 by 9 px 45.9 dB at 1x (three runs); lightbar.webp at 321 by 11 px 53.2 dB at 1.25x (one run). Both above 42.
+Queue 856 next: the phone light bars are read at 1x, 1.25x and 2x on 360 to 540 wide boxes. The remaining density set not read for the bar is 3x on phones: `390x844@3`, three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
