@@ -50368,3 +50368,39 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1633. Vision: `text-widows.cjs --widths 390 --ids dice,keno,packrip`. Check: 0 one-word last lines.
   1634. Vision: `dot-start.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 findings, exit 0.
 - Start: queue item 1632.
+
+## Set 1451 (items 1632 to 1634 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1632: `fold-check.cjs --width 390 --height 664 --ids dice,keno,packrip`: 2 action buttons measured, 2 folds: dice Roll bottom 799 px, keno Play bottom 1458 px, exit 1. Recorded as the known small-height limit (the same stage-height family as set 1450 and the 360 by 740 folds in earlier sets), not a new regression. Decision: no fix in this set, as in set 1450.
+- Item 1633: `text-widows.cjs --widths 390 --ids dice,keno,packrip`: 677 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1634: `dot-start.cjs --widths 320 --ids dice,keno,packrip`: 3 screens at 320 px, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1635. Vision: `odds-split.cjs --widths 390 --ids dice,keno,packrip`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1636. Vision: `title-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+  1637. Vision: `picture-gap.cjs --min 10 --widths 390`. Check: 0 pictures closer than 10 px, exit 0.
+- Start: queue item 1635.
+
+## Set 1452 (items 1635 to 1637 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1635: `odds-split.cjs --widths 390 --ids dice,keno,packrip`: ODDS clean on 3 game screens at 390 px, exit 0. NO-ODDS 3 of 3 is a count (these screens have no "N to M" phrase), not a finding.
+- Item 1636: `title-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 game routes, 3 titles name the game, 0 mismatches, exit 0.
+- Item 1637: `picture-gap.cjs --min 10 --widths 390`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. The width option is accepted and the run covers every route.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1638. Vision: `audit.cjs --ids dice,keno,packrip --widths 360`. Check: AUDIT clean, exit 0.
+  1639. Vision: `small-text.cjs --below 11`. Check: the count of visible text under 11 px at 390 px is recorded with its named classes; exit 0.
+  1640. Vision: `name-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+- Start: queue item 1638.
+
+## Set 1453 (items 1638 to 1640 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1638: `audit.cjs --ids dice,keno,packrip --widths 360`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1639: `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across all 333 routes, 0 CSS sizes under 11 px, exit 0.
+- Item 1640: `name-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 tiles, 3 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1641. Vision: `audit.cjs --ids dice,keno,packrip --widths 480`. Check: AUDIT clean, exit 0.
+  1642. Vision: `focus-return.cjs --width 320`. Check: exit 0 on every opener.
+  1643. Vision: `dialog-widows.cjs` at 320 px if the tool accepts it (otherwise its default width, recorded). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1641.
