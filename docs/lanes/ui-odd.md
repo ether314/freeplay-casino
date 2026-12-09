@@ -4353,3 +4353,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1108-1` (pickbox and boost): chips one row (gap 4 px); the four odds pills in one row (set 1082 pattern, `:has` form); message margin 2 px, no padding.
 - Official: Deal bottom 436 px to on screen (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: every odds pill, every box and the message fit their boxes (scrollWidth and scrollHeight checks). Portrait audit clean. Screenshot at 667 by 375: boxes, odds, chips and Deal all visible.
 - Next: Vision 2 of set 1106 (Baccarat's road row, 438 px), measured first.
+
+## Set 1109 result (2026-12-09): Baccarat measured; Vision 2 of set 1106 closed as a dead end
+- Block dump at 667 by 375: felt 166 px (the card row 104 px: cards 84 px at their minimum, hand padding, border); message 24 px; road row 26 px; zones 56 px (fixed by set 1056: two-line text); bet line 60 px; Deal bottom 438 px.
+- The gap is 63 px. The road row (26 px) and the margins together could save about 10 px. The zones and the 84 px cards are the rest, and both are decided: the zones stay at 56 px (set 1056), and the cards at 84 px would fall to about 64 px only by shrinking the card faces (a size the lane has not measured as readable). Recorded as a dead end, not a partial.
+- Baccarat stays below the fold (438 px). The decision for the owner: accept cards at a smaller size, or accept the scroll. No code changed.
+- Next: Vision 3 of set 1106 (Two Dice's dice at 441 px, 56 px from 64), measured first.
