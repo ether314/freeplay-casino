@@ -13662,7 +13662,16 @@ Queue 837 (2026-12-09), results at 1920x1080@1.25, read only:
 1. RESULT: lobby symbols at 1920x1080 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
 2. RESULT: lobby dice at 1920x1080@1.25: lowest 43.59 dB.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 838 next: the blocked-family check, read only, to refresh the list in Blocked: the portrait stage at 1.25 (40.0 to 40.8), the diamond at 129 px (40.9), and the stage cover (41.3 NEAR). Each read once at its own box, to confirm none has moved since its Blocked entry; no copy changes. Same rule as before.
+Queue 838 (2026-12-09), refresh of the Blocked boxes, read only:
+1. Portrait stage at 540x960@1.25: 40.0 dB (unchanged; parked family).
+2. Diamond at 1024x768@1.25: the box jitters by one pixel between runs. Four runs: 41.9 dB at 128 px on three, 40.9 dB at 129 px on one. The 129 reading is the parked diamond family (UNDER); the 128 reading is NEAR-above. No copy changed.
+3. Stage cover at 1600x900@1.25: 41.3 dB (NEAR, kept).
+Queue 839 (2026-12-09), results at 1366x768@1.5, three runs for the reel: stage cover at 1503 by 940 px 41.3 dB (NEAR, known family); amethyst-160 at 154 by 154 px 41.4 dB (NEAR, kept). Nothing under 41. Lobby symbols at 1366x768 DS=1.5: 9 pairs at or above 42, lowest 44.84 dB.
+Queue 840 (2026-12-09), results: amethyst-160 at 154 by 154 px reads 41.4 dB on all three runs at 1366x768@1.5 and once at 1280x800@1.5 (NEAR, kept, stable). No copy changed.
+Queue 841 (2026-12-09), results at 1366x768@1.5, three runs: emerald-160 at 154 px 41.7 dB (NEAR-above, kept), topaz-160 at 154 px 42.3 dB. Nothing under 41.
+Queue 842 (2026-12-09), results at 1366x768@1.5, three runs: crown-154 at 154 px 66.7 dB, seven-gem-192 at 154 px 51.5 dB. Both well above 42.
+Queue 843 (2026-12-09), results at 1366x768@1.5 (paytable box 72 device px, drawn copy 96): lowest diamond-96 46.04 dB, crown-96 46.08 dB. All above 42.
+Queue 844 next, from the Vision list: the paytable at 1366 by 768 at 1.5x is read; the lobby symbols at the same view (`WINDOWS=1366x768 DS=1.5 MIN=42`) were read in queue 839. Next: the lobby dice at 1366 by 768 at 1.5x (`lobbytiles.cjs`, `score_tiles.py`), read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.

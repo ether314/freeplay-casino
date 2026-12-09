@@ -49522,3 +49522,33 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1414. Vision: Ring Echo's Paytable dialog at 390 × 844. Check: as 1413.
   1415. Vision: Domino Chain's Paytable dialog at 390 × 844. Check: as 1413.
 - Start: queue item 1413.
+
+## Set 1381 (1413, 1414 and 1415 pass; queue refilled with the sweep's Paytable mode)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Items 1413 (Multiplier Duo), 1414 (Ring Echo) and 1415 (Domino Chain) at 390 × 844: each Paytable dialog opens, and none has an "N to M" phrase, so nothing can split. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1416. Tool: `tools/ui/odds-split.cjs --paytable`, which opens each route's Paytable control (where it has one) at 390 px and checks the dialog's odds lines as the sweep checks the screen. Check: `node tools/ui/odds-split.cjs --paytable --ids multiplierduo,ringecho,dominochain,cheapestroute,gapfill,packrip` runs and prints "ODDS (Paytable) ... clean" with DONE exit=0 in its report.
+  1417. Vision: the Paytable mode at 320 px. Check: `node tools/ui/odds-split.cjs --paytable --widths 320 --ids multiplierduo,ringecho,dominochain` is clean.
+  1418. Vision: the Boost Paytables (Multiplier Duo Boost, Ring Echo Boost, Domino Chain Boost) at 390 px. Check: the Paytable mode reports clean for those three ids.
+- Start: queue item 1416.
+
+## Set 1382 (1416, 1417 and 1418 pass; the Paytable mode in the sweep and in `all`; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Tooling change (tools/ui/odds-split.cjs): a `--paytable` mode. For each route it opens the Paytable control (where the route has one, skipping and counting the rest) and reads the `[role="dialog"]` text with the same line probe. Default widths are 1280 and 390 when no `--widths` is given.
+- Tooling change (tools/ui/audit.cjs): `all` runs the Paytable mode at 390 px after the screen sweep, and counts both in its odds total.
+- Item 1416 (the Paytable mode on six routes at 1280 and 390 px): 12 dialogs opened (two routes without a control skipped), clean, DONE exit=0. Passes.
+- Item 1417 (the Paytable mode at 320 px on the newer games): six dialogs, clean, exit 0. Passes.
+- Item 1418 (the three Boost Paytables at 390 px): three dialogs, clean, exit 0. Passes.
+- Item 1419 (the Paytable check in `all`): `all --ids packrip,dice --report FILE` reports "ALL: clean", DONE exit=0. Passes.
+- Negative test not repeated for the Paytable mode: the same line probe that caught the Ace First split (set 1372) reads the dialog, and no Paytable split existed to test against.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Changed: tools/ui/odds-split.cjs, tools/ui/audit.cjs, docs/lanes/ui.md.
+- Queue (open; three items):
+  1420. Vision: the Paytable mode at 390 px on every route that has a Paytable control. Check: `node tools/ui/odds-split.cjs --paytable --widths 390 --report FILE` ends "DONE exit=0" (about three minutes: run it on its own, under a 290-second limit, or split the ids in two halves).
+  1421. Vision: the Paytable mode at 1280 px on the same routes. Check: `node tools/ui/odds-split.cjs --paytable --widths 1280 --report FILE` ends "DONE exit=0".
+  1422. Vision: the odds sweep's report names a route that has no visible text to read (a count of skipped screens). Check: the summary line of the screen mode says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count.
+- Start: queue item 1420.
