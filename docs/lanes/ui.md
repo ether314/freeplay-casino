@@ -49068,3 +49068,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1730. Vision: mines' "Start" one line at 320 × 568. Check: "Start" counts one rendered text line at 320 × 568.
   1731. Vision: slots' "Spin" one line at 320 × 568. Check: a button whose exact text is "Spin" counts one rendered text line at 320 × 568; if the slots route names it differently, record the label used.
 - Start: queue item 1729.
+
+## Set 1349 (1729, 1730 and 1731 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1729 (baccarat's "Deal" one line at 320 × 568): one rendered line, bottom at 780 px, below the fold: the recorded known limit. The line count passes; reach by scrolling stays as recorded.
+- Item 1730 (mines' "Start" one line at 320 × 568): one rendered line, bottom at 556 px, on screen. Passes.
+- Item 1731 (slots' "Spin" one line at 320 × 568): the button's text is "SPIN" in capitals. One rendered line, bottom at 747 px, below the fold. It passes on line count with the label as it is written.
+- Measurement note: a button with an icon counts the icon's rows as lines. Count the label's own text span (`.pm-btn span` on slots). Slots' "Turbo" and "Auto spins" measure one line each on the label at 320 and 390 px; a whole-button count showed three, which was the icon, and is not a finding.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1732. Vision: slots' "SPIN" one line at 412 × 915. Check: the label text of the button "SPIN" counts one rendered line at 412 × 915.
+  1733. Vision: mines' "Start" one line at 320 × 568 (already on screen). Check: "Start" counts one rendered text line at 320 × 568 and its bottom stays within 568 px.
+  1734. Vision: baccarat's "Deal" one line at 412 × 915. Check: "Deal" counts one rendered text line at 412 × 915.
+- Start: queue item 1732.
