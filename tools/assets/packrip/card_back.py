@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Pack Rip card backs: one per pack tier, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
+"""Pack Rip card backs: one per pack tier, and a gold one for the last card of every pack, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
 
-    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism] [--set starfall]
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall]
 
 OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
 """
@@ -16,12 +16,14 @@ TIERS = {
     "sprout": ("GLOWFEN", (4, 34, 30), (24, 130, 100), (170, 245, 210), (150, 255, 190)),
     "ember": ("GLOWFEN", (50, 6, 6), (190, 56, 30), (255, 200, 140), (255, 160, 80)),
     "prism": ("GLOWFEN", (22, 8, 60), (110, 60, 200), (255, 200, 250), (255, 215, 150)),
+    "gold": ("GLOWFEN", (38, 20, 2), (134, 86, 12), (255, 228, 150), (255, 214, 110)),  # the last card of every pack
 }
 # Starfall: the same three tiers under a night sky (the job's theme "night" adds the stars and the crescent)
 STARFALL = {
     "sprout": ("STARFALL", (2, 8, 34), (12, 38, 104), (170, 225, 255), (160, 245, 235)),
     "ember": ("STARFALL", (22, 5, 34), (84, 22, 92), (255, 192, 204), (255, 170, 130)),
     "prism": ("STARFALL", (8, 5, 42), (42, 34, 142), (228, 212, 255), (255, 236, 172)),
+    "gold": ("STARFALL", (30, 16, 4), (112, 72, 14), (255, 226, 150), (255, 214, 110)),
 }
 
 
@@ -35,7 +37,7 @@ def main():
     jobs = []
     for i, t in enumerate(tiers):
         title, d, m, l, g = table[t]
-        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + i, ' "night"' if night else ""))
+        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + list(table).index(t), ' "night"' if night else (' "gold"' if t == "gold" else "")))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prback-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *back-jobs* '(\n" + "\n".join(jobs) + "\n))\n")
