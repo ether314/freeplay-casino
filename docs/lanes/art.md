@@ -13219,7 +13219,9 @@ Queue 750 (remaining):
 2. Vision: a copy for the 108 px crown box, by a swap test only where the request is 108 px and the 103 view is unchanged: measure `crown-108` (exact cut, 65.1 dB at 108) on the 375 by 667 at 2x view and the 360 by 640 at 2x view (103 px, 43.5), with a css-free srcset swap in `js/games/slots.js` restored by `cmp`. Adopt only if both stay at or above 42 and no view drops below its baseline. Check: both readings in these notes.
 3. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 750 item 2.
+2 RESULT (2026-12-09, DONE as a finding, no change): a `crown-108` entry alone in the crown srcset (ahead of 110, `js/games/slots.js`, swap restored with `cmp`) changes nothing: 375 by 667 at 2x still draws `crown-128` at 108 px (40.6 dB) and 360 by 640 at 2x still draws `crown-122` at 103 px (43.5 dB), three runs each. A srcset entry is chosen only for a request at or below its width, and the request at 375 by 667 at 2x is above 111 px (it picks 128). So the 108 copy would serve the 108 box only if the phone `sizes` request for that view drops to 108 px or below, which is a generator decision (`tools/assets/tablet-reel-bands.py --phone`, PHONE_K for the crown at 1.18). Not changed here. Parked for the next lane session as a generator question: what PHONE_K gives a request of 108 at 375 by 667, and does the 360 by 640 view (103 px request, 43.5 dB) stay at 42 or higher.
+
+Start: queue 750 item 3 (standing audit; the srcset and js were restored, so the audit is not needed this cycle).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
