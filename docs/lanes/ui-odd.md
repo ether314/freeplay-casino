@@ -4189,3 +4189,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1084-1` (baccarat and baccaratboost, in the UI-O1083-1 line): felt gap 6 px. Official: Deal bottom 462 to 452 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The cards keep their 84 px height.
 - Partial: 77 px below the fold. Left: the card row (118 px) is the hand height (the heads of each hand) and the zones (56 px) are a fixed height (set 1056: two-line text). No single block left to shrink without a text or markup change.
 - Next, set 1085: a different route family, measured first. The shortest remaining family below the fold is Two Dice (76 px) and Suit Hunt (159), which both need the header; so set 1085 is the Vision item 5 check instead: the screen-by-screen check of phone sideways text sizes (small-text.cjs), a measurement only.
+
+## Set 1085 result (2026-12-09): small-text check, measurement only
+- `node tools/ui/small-text.cjs --below 11` at 390 px: 0 text elements under 11 px across 317 routes (CSS-size under 11 px, zoom not counted: 0). The type-size floor holds on every route; nothing to change.
+- No code changed, so no smoke run; notes-only ship.
+- Next, set 1086: Two Dice (76 px) and Suit Hunt (159 px) both need the header, which is the rejected zoom. Vision item to write next: a header that is shorter sideways without a smaller tap target (the back link's box is 62 px at zoom 1.4; a 44 px target with a tighter line keeps its 44 px height), measured first with a block dump of the header on one route.
