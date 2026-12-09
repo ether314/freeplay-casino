@@ -4975,3 +4975,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Mines (and boost): 433 at 844, 667 clean. Check: clipall clean at 844 by 390.
 - Started: item 1 (Dice Race, by probe of its blocks).
 
+## Set 1180 item 1 (2026-12-09): Dice Race (UI-O1157-1)
+- Measured: Race 474 px (chips stacked above the bet line; the picks and race carry 14 px margins). Rule: chips beside the bet line, Race 48 px, the die 48 px, message spacing 0. The first pass left Race at 393; the remaining 18 px were the script's inline margins (14 px on the picks and race, 10 px on the die, an 8 px lane gap), so the rule needed `!important`. Result: no button past the viewport at 667 by 375 or 844 by 390 (clipall, both boost and base). The race is on screen at 389 px (the bottom of the button's box is 2 px above the edge).
+- Lesson: check inline `style` attributes in js/games/*.js before writing CSS for the same element.
+- Items 2 to 5 of set 1180 are next (Keno, Pick Three, Hi-Lo, Mines).
+
