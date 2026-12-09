@@ -50246,3 +50246,41 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1600. Vision: `text-widows.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
   1601. Vision: `dot-start.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 findings, exit 0.
 - Start: queue item 1599.
+
+## Set 1441 (items 1599, 1600 and 1601 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1599: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 533`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1600: `text-widows.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`: 682 measured, 0 one-word last lines, exit 0.
+- Item 1601: `dot-start.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new items for the four new games:
+  1602. Vision: `fold-check.cjs --width 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: each main action button reported above the fold, or the gap recorded as a known limit.
+  1603. Vision: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: report read and any finding recorded with its height.
+  1604. Vision: `title-check.cjs`. Check: exit 0 on every game route, the four included.
+- Start: queue item 1602.
+
+## Set 1442 (items 1602, 1603 and 1604 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1602: `fold-check.cjs --width 390 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 action buttons measured, 0 below the fold, exit 0.
+- Item 1603: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 action buttons measured, 0 below the fold, exit 0.
+- Item 1604: `title-check.cjs`: 329 game routes, 329 titles name the game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four new games are clean on every check in sets 1440 to 1442. Next: Vision items.
+  1605. Vision: `name-check.cjs`. Check: exit 0 on every game screen heading and Paytable title.
+  1606. Vision: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: counts reported, any class under 11 px named in the notes.
+  1607. Vision: `focus-return.cjs --width 390`. Check: exit 0 on every Paytable opened (games with a Paytable control only).
+- Start: queue item 1605.
+
+## Set 1443 (items 1605 to 1610 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1605: `name-check.cjs`: 329 tiles, 328 headings compared (319 exact, 9 by containment), 1 without a heading, 0 mismatches, exit 0.
+- Item 1606: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`: 0 text elements under 11 px at 390 px on 4 routes, exit 0.
+- Item 1607: `focus-return.cjs --width 390`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1608: `return-text.cjs --lobby`: 303 tiles state a return, 289 compared with the header, 4 with the note, 0 mismatches, exit 0. The 12 screens with no return at all are a recorded gap, not a mismatch.
+- Item 1610: `picture-gap.cjs --min 10`: 100 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1611. Vision: `landscape-check.cjs --viewports 844x390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: sideways scroll 0 on the four; any below-viewport count recorded as a height limit.
+  1612. Vision: `dot-start.cjs --paytable --widths 390`. Check: 0 findings on every Paytable dialog.
+  1613. Vision: `odds-split.cjs --widths 320`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1611.

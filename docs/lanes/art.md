@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1012 to 1016, queues 1017 to 1021, 2026-12-09; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1031 to 1035, queues 1036 to 1040, 2026-12-09; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11326,6 +11326,10 @@ RESULT 1032 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x800@1 and 1440x
 RESULT 1033 (2026-12-09, DONE, PASS, no change): `BOOST=1` slotsboost at 1280x800@1.5, one run, no UNDER.
 RESULT 1034 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 390x844@2, one run, no UNDER. The lowest tile line is the crest gem at 169 px (42.3 dB, the lobby's own value, kept).
 RESULT 1035 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1026 to 1030, and the queue 1031 star fix is closed in the queue 1022 line. The parked Blocked bullets for queues 1012 and 1027 (the crown at 412 by 915) are the current parked items.
+RESULT 1036 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x812@3, two runs, no UNDER: the lowest halo reads 44.3 dB at 162 px (the seven and the emerald copies), the rest read up to 45.9 dB.
+RESULT 1037 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@3 and 360x780@2, two runs each, no UNDER. At 430 by 932 at 3x the lowest is 43.4 dB at 193 px and the rest read 45 to 54 dB; at 360 by 780 at 2x the lowest is 45.3 dB at 107 px.
+RESULT 1038 (2026-12-09, DONE, measurement, no change): idle slots at 390x844@3, one run: 17 measured files, 478,574 bytes (`stat -c %s` on each drawn name, the method of 1004). The 3x phone idle total is above the 2x phone total of 306,904 (1004) by the 3x copies, as expected.
+RESULT 1040 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1031 to 1035, and each queue 1036 to 1039 has its RESULT line.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11414,6 +11418,24 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 3. (queue 1033, DONE, see its RESULT below) The boosted state at 1280x800@1.5, `BOOST=1` alone (no WIN), one run. Check: no SPIN or sheen line under 41 dB.
 4. (queue 1034, DONE, see its RESULT below) The phone tile check after the queue 1010 change, `ROUTES=lobby VIEWS=390x844@2` one run. Check: no UNDER line; a RESULT line with the lowest tile.
 5. (queue 1035, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1031 to 1034 has its RESULT line; the Blocked bullets for queues 1012, 1022 and 1027 name the current state. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1031 to 1035; the queue is spent)
+
+1. (queue 1036, DONE, see its RESULT below) The win state at a 3x phone, 375 by 812 at 3x (the 375-wide 3x class), `WIN=1`, two runs. Check: every halo and burst line reads 41 dB or better; a line under 41 goes to Blocked with its box.
+2. (queue 1037, DONE, see its RESULT below) The win state at a 3x large phone, 430 by 932 at 3x, `WIN=1`, two runs. Check: as queue 1036.
+3. (queue 1038, DONE, see its RESULT below) The win state at a 2x small phone, 360 by 780 at 2x, `WIN=1`, two runs. Check: as queue 1036.
+4. (queue 1039, DONE, see its RESULT below) The idle byte total at 390 by 844 at 3x (the queue 1004 method). Measurement, one RESULT line with the file count and total.
+5. (queue 1040, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1036 to 1039 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1036 to 1040; the queue is spent)
+
+1. (queue 1041) The crown at 412 by 915 at 2x, the box study for the parked Blocked item: ten runs, recording the crown box in each run (the table format of queue 1025). Read only. Check: a table in this file with ten boxes and readings, so a sizes value for that window can be chosen from measured boxes.
+2. (queue 1042) The crown at 411 by 914 at 2x, the same ten-run study (queue 1012 measured it once). Read only. Check: a table with ten rows.
+3. (queue 1043) The crown at 428 by 926 at 2x (the 430-wide class), `WIN=1`, three runs. Check: every crown line reads 41 dB or better; a line under goes to Blocked with its box.
+4. (queue 1044) The lobby crest and gem tiles at 412 by 915 at 2x, `ROUTES=lobby`, one run. Check: no lobby line under 41 dB.
+5. (queue 1045) Notes housekeeping: the header names this list; each queue 1041 to 1044 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
