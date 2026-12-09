@@ -1,3 +1,7 @@
+## UI lane: Suit Hunt's card slot is shorter on a phone held sideways
+
+On a phone held sideways, Suit Hunt's card slot is 100 px tall (from 120), and the card inside is scaled a little smaller, so Draw moves up from 459 to 439 px at 667 by 375 (the boost matches). The card stays whole, and the portrait layout is unchanged.
+
 ## UI lane: Suit Hunt's chips sit beside the bet line on a phone held sideways
 
 On a phone held sideways, Suit Hunt's chips were on two rows above the bet line. They sit beside it on one row, so Draw moves up from 480 to 459 px at 667 by 375 (the boost matches). The cards and the bet line keep their sizes, and the portrait layout is unchanged. Draw is still below the bottom edge.
