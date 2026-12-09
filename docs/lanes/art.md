@@ -13382,7 +13382,14 @@ Queue 776 (2026-12-09), results:
 1 RESULT (DONE, no change): the lobby symbols at 1024 by 768 at 1x (`lobby-symbol-sweep.cjs`, `WINDOWS=1024x768 DS=1 MIN=42`): 9 symbol pairs, lowest 42.65 dB.
 2 RESULT (DONE, no change): the lobby symbols at 1280 by 800 at 1.5x (`WINDOWS=1280x800 DS=1.5 MIN=42`): 9 symbol pairs, lowest 44.84 dB.
 3 standing: no srcset or css change in queue 776; audit not due.
-Queue 776 is done. Queue 777 is next, written from the Vision list in the next run.
+Queue 776 is done. Queue 777 is written below.
+Queue 777 (2026-12-09), next to start: item 1.
+1. Vision: the reel symbols at 1440 by 900 at 1.5x, three runs (`ROUTES=slots VIEWS=1440x900@1.5 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing under 41.
+2. Vision: the paytable icons at 1440 by 900 at 1.5x: `VIEWS=1440x900@1.5 tools/playtest/paytable-icons-probe.cjs`, each drawn copy scored at its device box with `pt72.py` (72 px). Check: the lowest reading in these notes.
+3. Vision: the lobby symbols at 1440 by 900 at 2x (`WINDOWS=1440x900 DS=2 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes.
+4. Vision: the lobby dice at 1440 by 900 at 1x, scrolled (the lobby reader in the scratchpad, `VIEWS=1440x900@1`, then `score_tiles.py`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
 
 Queue 776 (2026-12-09), next to start: item 1.
 1. Vision: the lobby symbols at 1024 by 768 at 1x, scrolled, the same sweep (`WINDOWS=1024x768 DS=1 MIN=42 node tools/playtest/lobby-symbol-sweep.cjs`). Check: the lowest reading in these notes; adopt nothing under 41.
