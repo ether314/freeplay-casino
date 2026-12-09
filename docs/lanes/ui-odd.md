@@ -4547,3 +4547,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The fall from 65 to 57 is the sets 1115 to 1130 work (Vault Key, face family, Three Card, Chuck-a-Luck, Dragon Tiger, Pick a Box, Rock Paper Scissors partial, Two Dice partial).
 - Next: item 1 of set 1130 (Rock Paper Scissors Boost's head wrap), measured first from the DOM class of the game head.
 
+## Set 1134 result (2026-12-09): Rock Paper Scissors Boost's head on one line (item 1 of set 1130), partial
+- Found: the boost route shares the section class `game rps` (not `rpsboost`), so the earlier boost-only selectors (set 1127) never matched. The head's h1 is 23 px and wraps at 318 px (needs about 340 px).
+- Rule `UI-O1127-1` (new, landscape): `body .game.rps .game-head h1` 20 px and nowrap. Both routes share it. Play boost 404 to 387 px; base unchanged at 387.
+- Official: both 12 px below the fold. Sideways 0. Portrait audit exit 0.
+- Recorded side effect: the base Rock Paper Scissors title is 20 px in landscape too (it was 23 px). The owner may reverse it.
+- Next: Vision items 2 to 5 of set 1130, measured first; item 2 (Two Dice 394 px) is the next candidate.
+
