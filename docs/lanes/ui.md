@@ -50620,3 +50620,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1688. Vision: `fold-check.cjs --width 390 --height 844 --ids packrip,dice,keno`. Check: counts recorded; any fold named.
   1689. Vision: `audit.cjs contrast --report` in the foreground. Check: CONTRAST clean, DONE, exit 0.
 - Start: queue item 1687.
+
+## Set 1472 (items 1688 and 1689 done; 1687 withdrawn)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1471: `return-text.cjs --lobby` does print `mismatches 0` on its summary line. My note said it did not; the cause was my own `cut -c1-200` on the command, which cut the line before the count. Item 1687 is withdrawn: there is nothing to restore. The check's own result (exit 0, mismatches 0) stands.
+- Item 1688: `fold-check.cjs --width 390 --height 844 --ids packrip,dice,keno`: 2 buttons measured, 0 folds, exit 0.
+- Item 1689: `audit.cjs contrast --report` in the foreground: CONTRAST clean on 662 screens at 390 and 1280 px, report ends DONE, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1690. Vision: `dot-start.cjs --paytable --widths 390`. Check: 0 findings, exit 0.
+  1691. Vision: `focus-return.cjs --width 390` (repeat after the Pack Rip CSS change in set 1468). Check: exit 0.
+  1692. Vision: `arcade-hud.cjs --widths 390 --control`. Check: POSITIVE CONTROL reported, exit 0.
+- Start: queue item 1690.
