@@ -158,6 +158,8 @@ const GAMES = [
   { id: 'mirrormazeboost', name: 'Mirror Maze Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a beam and mirrors · a long path pays 15.84× · 102% return', mod: lazy('./games/mirrormaze-boost.js'), art: lobby.artPickBox },
   { id: 'tidepools', name: 'Tide Pools', cat: 'table', badge: 'NEW', blurb: 'Six columns · rain fills the dips · more water pays more · 96% return', mod: lazy('./games/tidepools.js'), art: lobby.artPickBox },
   { id: 'tidepoolsboost', name: 'Tide Pools Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six columns and rain · a flood pays 13.22× · 102% return', mod: lazy('./games/tidepools-boost.js'), art: lobby.artPickBox },
+  { id: 'roombooking', name: 'Room Booking', cat: 'table', badge: 'NEW', blurb: 'Five bookings sorted into rooms · fewer rooms pays big · 96% return', mod: lazy('./games/roombooking.js'), art: lobby.artPickBox },
+  { id: 'roombookingboost', name: 'Room Booking Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five bookings and rooms · one room pays 63.83× · 102% return', mod: lazy('./games/roombooking-boost.js'), art: lobby.artPickBox },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },
@@ -513,6 +515,8 @@ TRACK_FOR.mirrormaze = 'lounge';
 TRACK_FOR.mirrormazeboost = 'lounge';
 TRACK_FOR.tidepools = 'lounge';
 TRACK_FOR.tidepoolsboost = 'lounge';
+TRACK_FOR.roombooking = 'lounge';
+TRACK_FOR.roombookingboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

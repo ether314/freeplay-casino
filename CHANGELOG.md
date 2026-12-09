@@ -1,3 +1,7 @@
+## Games lane: Room Booking, a scheduling game (NEW)
+
+- Five bookings land on an 8-hour day, each starting at hour 0 to 5 and lasting 1 to 3 hours. The booking desk then sorts them into rooms (two bookings share a room only if they do not overlap), each bar sliding to its room, and the busiest hours light up. The fewest rooms that will do pays: one room 46.84×, two 0.9×, three 0.5×, four 1.5×, five 5.46×. Return 96.0000%, exact over all 1,889,568 booking sets (`node tools/simulate-roombooking.mjs`, which also proves the desk's method uses exactly the busiest-hour number of rooms). **Room Booking Boost** (player-favored) pays 63.83× for one room and 7.02× for five and returns 102.0000%. With reduced motion the bars appear in their rooms at once.
+
 ## UI lane: the progress page's Open the chest button is on screen on a phone held upright
 
 On a 390 by 844 phone, the daily chest card on the progress page is a little tighter (less space above its status line), so Open the chest ends on screen. The layout on larger screens is unchanged.
