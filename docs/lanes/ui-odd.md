@@ -5341,3 +5341,11 @@ All 318 routes (docs/lanes/reports/primary-focus-390.txt): 254 routes' first vis
 - keyboard (lobby and dice): clean, 2 screens. Pass.
 No change; all checks pass on the current main.
 - Next: set 1200 (write from the Vision list in this lane's notes).
+
+## Set 1200 queue (2026-12-09), with checks
+
+1. Portrait drawn sizes at 320 by 568 (the narrowest phone), all 318 routes: the count of visible controls drawn under 44 px. Check: a complete count saved to docs/lanes/reports/portrait320-drawn44.txt; the routes with the most named here.
+2. Portrait drawn sizes at 360 by 740, all 318 routes: the same count, saved to docs/lanes/reports/portrait360-drawn44.txt. Check: complete.
+3. Any route with one or two small controls at 320 (item 1): one rule and its check (the drawn probe, the fold probe at 390 by 844, and the portrait audit at 320 and 390). Routes with many small bet-tool controls: record as an owner decision, not a change.
+4. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (320 by 568 drawn sizes).
