@@ -11361,6 +11361,10 @@ RESULT 1061 (2026-12-09, DONE, PASS, no change): `WIN=1` at 360x780@2 and 375x81
 RESULT 1062 (2026-12-09, DONE, PASS, no change): `WIN=1` at 320x568@3, three runs, no UNDER. The lowest reads 45.4 dB.
 RESULT 1063 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@3, three runs, no UNDER. The lowest reads 43.4 dB, so the 1x and 2x clauses do not leak into the 3x class with a copy under the bar.
 RESULT 1064 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1024x1366@2, three runs, no UNDER. The lowest reads 44.5 dB.
+RESULT 1066 (2026-12-09, DONE, PASS, NEAR kept): the idle reel at 412x915@1, three runs, no UNDER. The lowest copies read 41.9 dB: the stage cover `stage-gem-portrait-512` at 497 by 765 px (cover, the stage's own copy, NEAR). The bulb-ring SVG lines are NOT MEASURED, which the harness records for SVGs (queue 709), so they are not part of the read.
+RESULT 1067 (2026-12-09, DONE, PASS, no change): the idle reel at 375x667@1, three runs, no UNDER. The lowest reads 42.2 dB.
+RESULT 1068 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 1024x768@2, three runs, no UNDER. The lowest is the SPIN button `spin-gem-288-q95` at 194 by 104 px, 41.4 dB (NEAR; a q95 file, kept as NEAR by the rule; the crown at 206 px reads 41.9 dB).
+RESULT 1069 (2026-12-09, DONE, PASS, no change): `BOOST=1` idle at 390x844@2, three runs, no UNDER. The lowest boost SPIN or sheen reads 42.1 dB.
 RESULT 1065 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1056 to 1060, and each queue 1061 to 1064 has its RESULT line. The 2x and 3x phone classes and the 2x tablet portrait read clean, lowest 43.4 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
@@ -11508,10 +11512,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1061 to 1064; the win state is clean, so the idle reel is next)
 
-1. (queue 1066) The idle reel at 412x915@1 (no WIN): three runs. Check: every reel symbol line reads 41 dB or better; the 1x phone reel is the class queue 1052 found under for the win pictures, and this checks the idle copies there.
-2. (queue 1067) The idle reel at 375x667@1: three runs. Check: as queue 1066.
-3. (queue 1068) The idle reel at 1024x768@2: three runs. Check: as queue 1066.
-4. (queue 1069) The boosted idle reel at 390x844@2 (`BOOST=1`, no WIN): three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
+1. (queue 1066, DONE, see its RESULT below) The idle reel at 412x915@1 (no WIN): three runs. Check: every reel symbol line reads 41 dB or better; the 1x phone reel is the class queue 1052 found under for the win pictures, and this checks the idle copies there.
+2. (queue 1067, DONE, see its RESULT below) The idle reel at 375x667@1: three runs. Check: as queue 1066.
+3. (queue 1068, DONE, see its RESULT below) The idle reel at 1024x768@2: three runs. Check: as queue 1066.
+4. (queue 1069, DONE, see its RESULT below) The boosted idle reel at 390x844@2 (`BOOST=1`, no WIN): three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
 5. (queue 1070) Notes housekeeping: the header names this list; each queue 1066 to 1069 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
