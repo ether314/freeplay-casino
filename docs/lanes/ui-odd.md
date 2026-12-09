@@ -5483,3 +5483,9 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1210 closed. Next: write set 1211 from the lane goal.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1211 queue and result (2026-12-09)
+1. PASS: `audit.cjs --widths 320,390` on the odd routes of current main (166 game screens and the lobby): `AUDIT: clean`, exit 0. (The odd list is now 166 routes; it was 142 at set 700, because the other lanes added screens.)
+2. Contrast on the odd routes at 390 and 1280 (`audit.cjs contrast --ids <odd>`): run it next, in the foreground with a 500 s limit (about four minutes per the README); record the exit code and the count.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
