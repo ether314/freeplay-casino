@@ -196,7 +196,12 @@ srv.listen(0, '127.0.0.1', async () => {
       // queue 989 (shared tooling, art lane): WIN=1 puts the Gem Rush win pictures on the first three reel cells of each symbol that has one, the same attributes
       // js/games/slots.js sets on a win (its lines 432 to 470): src = the 288 halo, srcset = the 64 (not crown), 128 (the four halos with one) and 288 copies, then the master at 384.
       // The map and the ladder are copied from slots.js (WIN_128, NO_64, GEM_WIN_PICTURES). Unset, nothing changes.
-      if (process.env.WIN === '1' && route) { await pg.evaluate(() => {
+      // queue 1010 (art lane, shared tooling): WIN=1 now applies the game's own win sizes. The constants are read from js/games/slots.js
+      // (lines 34 to 145, the reel and win tables), evaluated here, and passed to the page, so the harness's win request is the game's request.
+      if (process.env.WIN === '1' && route) { const gameWin = (() => {
+        const lines = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'js', 'games', 'slots.js'), 'utf8').split('\n');
+        return new Function(lines.slice(33, 145).join('\n').replace(/^export /gm, '') + '\nreturn { WIN_PHONE_SIZES, WIN_BAND_SIZES, WIN_GROUP, WIN_SIZES };')();
+      })(); await pg.evaluate((gw) => {
         const PICS = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' };
         const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
         const NO_64 = new Set(['crown-halo']);
@@ -208,8 +213,12 @@ srv.listen(0, '127.0.0.1', async () => {
           const picture = `${base}-288.webp`;
           const ladder = [name.endsWith('-halo') && !NO_64.has(name) ? `${base}-64.webp 64w` : null, WIN_128.has(name) ? `${base}-128.webp 128w` : null, `${picture} 288w`, `${base}.webp 384w`].filter(Boolean).join(', ');
           el.removeAttribute('srcset'); el.src = picture; el.srcset = ladder; el.classList.add('win');
+          // the game's win sizes: the phone and band requests ahead of the reel's own `sizes` (the reel's value is kept once, as the game does)
+          const winBands = [gw.WIN_PHONE_SIZES, gw.WIN_BAND_SIZES[gw.WIN_GROUP[el.dataset.sym]]].filter(Boolean).join(', ');
+          el.dataset.reelSizes ??= el.getAttribute('sizes') ?? '';
+          el.setAttribute('sizes', el.dataset.reelSizes ? `${winBands}, ${el.dataset.reelSizes}` : winBands);
         }
-      }); await pg.waitForTimeout(600); }
+      }, gameWin); await pg.waitForTimeout(600); }
       // queue 572: a picture takes its candidate once it is in the page, so wait for each one (8 s at most) before the read; any left is NOT MEASURED
       await pg.waitForFunction(() => [...document.querySelectorAll('img')].every((i) => !/\/assets\/(machine|symbols-3d\/webp)\//.test(`${i.getAttribute('src') || ''} ${i.getAttribute('srcset') || ''}`) || !!i.currentSrc), null, { timeout: 8000 }).catch(() => {});
       const drawn = await pg.evaluate(DRAWN);
