@@ -1,3 +1,7 @@
+## UI lane: Chuck-a-Luck's dice are a little smaller on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's three dice were 64 px. They are 56 px now, so Roll moves up from 479 to 471 px at 667 by 375. The dice faces are intact, and the portrait layout is unchanged.
+
 ## UI lane: Two Dice's message line is tighter on a phone held sideways
 
 On a phone held sideways, Two Dice's message line had padding above and below it. It now sits on its 24 px line with a 2 px margin, so Roll moves up from 451 to 441 px at 667 by 375. The text is not clipped, and the portrait layout is unchanged.

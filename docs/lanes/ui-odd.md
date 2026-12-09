@@ -4223,3 +4223,24 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1089-1` (in the UI-O1080-1 block): padding 0 top and bottom, margin 2 px. Official: Roll bottom 451 to 441 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The text fits its 24 px line (no clipping).
 - Partial: 66 px below the fold. Vision 4 closed.
 - Next: Vision 1 (Baccarat zones, 56 px), measured first with a zone text check.
+
+## Set 1090 result (2026-12-09): Vision 1 closed; Vision 2 (Chuck-a-Luck dice 56 px), partial
+- Vision 1 (Baccarat zones at 52 px) closed on set 1056's evidence: 52 px clipped the two-line zone text, so it stays at 56 px.
+- Vision 2: Chuck-a-Luck's dice 64 to 56 px in landscape. Official: Roll bottom 479 to 471 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 2x: the three dice faces are intact.
+- Partial: 96 px below the fold.
+- Next: Vision 3 (Suit Hunt draw row) needs a markup decision; Vision 5 (lottery grid) is a measurement first. Both are in the Vision list with their checks.
+
+## Set 1091 result (2026-12-09): lottery stats row, a rejected trial (Vision 5 measured)
+- Block dump first: stats row 138 to 195 px (two blocks of two lines), the grid 244 px (five rows of 44 px), the draw strip 68 px, Draw at 613 to 673 px (official bottom 673).
+- Trial (reverted, no change shipped): the stat blocks as one line each (label and value side by side). The stats wrapped to two rows (the HUD's wrap rule, UI-W429-13, and its 380 px width), the box grew to 114 px, and Draw moved to 729 px. Rejected: the HUD is a wrapping row by design (WCAG text spacing); changing its layout is a markup or width decision, not a rule.
+- The landscape run for lottery is back to its set 1087 figure (673 px) after the revert.
+- Vision 5 (lottery grid) is not rule-sized: the grid is five rows already, and the stats row is a wrapping design. Closed as a measured dead end for the rule approach; the next lever would be a 40 px grid (a tap-size decision: 44 px is the floor the lane keeps).
+- Next: nothing rule-sized is left in Vision items 1 to 5. Write five new Vision items at the next step.
+
+## Set 1092: five new Vision items (2026-12-09), each with its check
+  1. Suit Hunt's top panel (dice-modes, 100 px, 126 to 226): measure its child block first; a one-row mode strip (44 px) if the mode labels fit in one row at 667 px. Check: the landscape run (Draw bottom 534 px now) and the mode labels' scrollWidth against clientWidth.
+  2. Baccarat's hand head (bac-head, a column of two lines): a one-line head beside the cards. Check: bac-hand height (118 px now) and the Deal bottom (452 px now), landscape run, plus the head text unclipped.
+  3. Lottery draw strip label (20 px above the 40 px strip, 68 px total): the label on the strip's own line. Check: Draw bottom 673 px now, and the label's text box inside the strip's row.
+  4. Two Dice and Chuck-a-Luck pick row gaps (4 px between numbers): 2 px gaps at 44 px tap size. Check: the row's width fits (sideways 0) and each number's box is at least 44 px tall.
+  5. Dice-stat pays line on Chuck-a-Luck (ck-pays, three rows, 67 px before set 1082's one row): confirm the one-row rule's gap (8 px) against a 2 px gap. Check: Roll bottom (471 px now) and each pill's scrollWidth against clientWidth.
+- Next: start Vision 4 (two-pixel pick gaps), the smallest, measured first.

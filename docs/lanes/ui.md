@@ -47663,3 +47663,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1442. Vision: crash's auto cash-out row is at most 44 px tall at 390 × 844 (its label sits beside the buttons, not above them). Check: `.crash-autos` height at most 44 px at 390 × 844 at the bottom scroll (to be measured after the change).
 - Start: queue item 1441.
 
+## Set 1249 (1438 restated and decided; 1441 and 1442 closed; 1443 and 1444 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1438 (crash's dock at most 240 px): DECIDED, restated. The 240 px ceiling was my number, not a rule from the notes. Crash's dock carries five auto cash-out buttons that the other docks do not have, so its dock is taller by design. Arithmetic: even with the auto row at 44 px, a 48 px chip row, and the current bet line, the dock stays about 262 px, so a 240 px target would mean removing controls, which is not this lane's call. Kept at 292 px (390 × 844) and 334 px (320 × 568). The other five docks stay within 240 px (set 1247). Crash's top bar and dock do not overlap (set 1248).
+- Item 1441 (crash's bet line in one row): CLOSED, not pursued (follows from the 1438 decision).
+- Item 1442 (crash's auto row at most 44 px): CLOSED, not pursued (follows from the 1438 decision).
+- Item 1443 (crash's five auto buttons not clipped at 320 × 568): 5 auto buttons, 0 clipped. Passes.
+- Item 1444 (mines' primary button in view at scroll 0, 390 × 844): top 772, bottom within 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1445. Vision: crash's five auto buttons are at least 44 px tall at 390 × 844 (the tap target on the auto row). Check: each visible `.crash-auto` is at least 44 px tall at 390 × 844 (to be measured).
+  1446. Vision: crash's chip row is at least 44 px tall at 320 × 568 (the chips are the stake controls). Check: each visible chip in crash's dock is at least 44 px at 320 × 568 (to be measured).
+  1447. Vision: sicbo's result line text is not clipped at 390 × 844 (scrollHeight at most clientHeight plus 1). Check: `.dice-message` on sicbo at 390 × 844 (to be measured).
+- Start: queue item 1445.
+
+## Set 1250 (1445 to 1447 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1445 (crash's auto buttons at least 44 px at 390 × 844, bottom scroll): five buttons, each 44 px. Passes.
+- Item 1446 (crash's chips at least 44 px at 320 × 568, bottom scroll): four chips in view, each 60 px. Passes.
+- Item 1447 (sicbo's result line not clipped at 390 × 844): scrollHeight 24, clientHeight 24. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1448. Vision: the layout audit stays clean on crash at 320 and 390 px after set 1249's decision (guard). Check: `node tools/ui/audit.cjs --ids crash --widths 320,390` exits 0 (to be run).
+  1449. Vision: crash's dock rows keep their order at 390 × 844 (auto row above the chip row above the bet line). Check: the three dock children's top values increase in that order (to be measured).
+  1450. Vision: the result lines of sicbo, pickthree and mines are not clipped at 320 × 568 (scrollHeight at most clientHeight plus 1). Check: `.dice-message` on each route at 320 × 568 (to be measured).
+- Start: queue item 1448.
+
