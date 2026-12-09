@@ -49257,3 +49257,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1363. Vision: the Lobby link and the title's second line keep a 4 px gap at 320 px on the two-line titles. Check: the gap between the link's bottom and the title's top is at least 0 and at most 12 px on cherryscatterboost at 320 × 568.
   1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill's height is 50 px or less.
 - Start: queue item 1362.
+
+## Set 1362 (item 1362 passes; the wrapped-boost-title item is closed for its 13 flagged routes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1362 (re-measure the flagged boost titles after UI-1361-1, at 390 and 320 px): rollflipboost, twobagboost, smalldoublesboost, headshighboost, pickcolorboost and plus3boost each sit beside their Lobby link at both widths, two lines each (the link's top at 146 px and 129 px, the title's top at 139 px and 127 px: 7 and 2 px apart). No sideways scroll. Passes.
+- The same header check on the flagged routes from the earlier lap also passes: over14boost, luckysevenboost, dicethirteenboost and scratchboost sit beside their links at 390 px.
+- So the Vision item "Boost titles that wrap under the Lobby link at 390 px" is closed for the 13 routes it names in the review laps (Cherry Scatter Boost, Four Dice Hands Boost, Scratch Card Boost, Small Doubles Boost, Heads and High Boost, Pick a Color Boost, Roll and Flip Boost, Two From the Bag Boost, 21 Plus Three Boost, Over Fourteen Boost, Lucky Seven Cards Boost, Dice Thirteen Boost, and Lucky Seven Cards Boost's header). Any new wrapped title is a new item.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1363. Vision: the two-line header title's gap at 320 × 568 on cherryscatterboost. Check: the back link's bottom and the title's top are at most 12 px apart and do not overlap.
+  1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill is 50 px tall or less.
+  1365. Vision: the header rule stays phone-only. Check: at 600 × 800, cherryscatterboost's title is one line beside its link or the desktop layout is unchanged from before UI-1361-1 (measure the h1 width and the back link's top: the rule does not apply above 560 px).
+- Start: queue item 1363.
