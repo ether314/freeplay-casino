@@ -50670,3 +50670,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1698. Vision: `text-widows.cjs --widths 1280 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
   1699. Vision: `small-text.cjs --below 11 --width 1024`. Check: exit 0; count recorded.
 - Start: queue item 1697.
+
+## Set 1476 (items 1697 to 1699 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1697: `focus-return.cjs --width 533`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1698: `text-widows.cjs --widths 1280 --ids dice,keno,packrip`: 677 measured, 0 one-word last lines, exit 0.
+- Item 1699: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px across 333 routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1700. Vision: `audit.cjs --ids packrip,dice,keno --widths 1280`. Check: AUDIT clean, exit 0.
+  1701. Vision: `odds-split.cjs --paytable --widths 1280`. Check: exit 0; NO-ODDS count recorded.
+  1702. Vision: `title-check.cjs --ids dice,keno,packrip` (repeat). Check: exit 0.
+- Start: queue item 1700.
