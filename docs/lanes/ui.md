@@ -49083,3 +49083,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1733. Vision: mines' "Start" one line at 320 × 568 (already on screen). Check: "Start" counts one rendered text line at 320 × 568 and its bottom stays within 568 px.
   1734. Vision: baccarat's "Deal" one line at 412 × 915. Check: "Deal" counts one rendered text line at 412 × 915.
 - Start: queue item 1732.
+
+## Set 1350 (1732, 1733 and 1734 pass; slots' SPIN recorded as a known limit; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1732 (slots' "SPIN" one line at 412 × 915): the label is one rendered line, bottom at 839 px. Passes.
+- Item 1733 (mines' "Start" one line at 320 × 568): one rendered line, bottom at 556 px, on screen. Passes.
+- Item 1734 (baccarat's "Deal" one line at 412 × 915): one rendered line, bottom at 1010 px, below the fold: the known limit recorded earlier. Passes on the line count.
+- Audit (`node tools/ui/audit.cjs --ids slots,mines,baccarat,keno --widths 320,390`): clean.
+- Decision: slots' SPIN is below the fold at 320 × 568 (681 to 747 px). The cause is the cabinet, 623 px tall, with the stage at 683 px. A fixed bar at the screen's bottom (502 to 568 px) would cover the Turbo and Auto row (519 to 589 px), so the fix is rejected. SPIN stays reachable by scrolling, recorded as a known limit beside baccarat's Deal. The cabinet height is a Vision item to trial (see the queue).
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' cabinet at 320 × 568 must leave SPIN on screen. Check: trial-inject a shorter `.stage.gem` height in the page only, measure SPIN's bottom, and keep only a change that puts SPIN's bottom at or above 568 px while the reels stay fully visible (reels-wrap bottom under the Turbo row).
+  1736. Vision: crash's "Bet" one line at 390 × 844. Check: "Bet" counts one rendered text line at 390 × 844.
+  1737. Vision: roulette's "Repeat last" one line at 390 × 844. Check: "Repeat last" counts one rendered text line at 390 × 844.
+- Start: queue item 1735.
