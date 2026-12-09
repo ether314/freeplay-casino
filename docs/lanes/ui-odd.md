@@ -5572,3 +5572,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Still at 348 to 355 px: compasspick, echo, memory, orbitmatch, reaction, ringecho, ringechoboost, dominochain, edgewalk, edgewalkboost, pickcoin, pickcoinboost, tworeel, tworeelboost, and the boost versions of the same families. Each to be measured the same way.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1223 (2026-12-09): the 348 px group, measured, not changed
+- compasspick and dominochain: the same structure. The chip row is 44 px and the bet line is 116 px (the bet tools wrap onto a second row under Deal), so the panel is about 160 px. A landscape fix would be to lay the bet line in one row, which changes the bet-line pattern on every route that uses it (many routes). Not done in a single set: recorded as a structural item with its count to be measured first (which routes have a 116 px bet line at 568 by 320).
+- memory (an arcade route): the board is 32 px and the overlay is 166 px, with the Start in the overlay, like catch (set 1207). The overlay's own stack is the lever, not the board; not changed.
+- Next: measure how many routes have the two-row bet line at 568 by 320 (the 116 px bet line) before any shared change, so one rule is sized by its count.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
