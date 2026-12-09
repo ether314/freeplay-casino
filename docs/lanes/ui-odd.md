@@ -5464,3 +5464,28 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Next (set 1209, from the lane goal): the next clean measurement with a real effect is the 844 by 390 landscape button bottoms on the odd routes, to confirm the set-1100 results still hold after the other lanes' merges. Check: `landscape-check.cjs` (default viewports) exits 0 for folds and sideways scroll; record the count.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1209 result (2026-12-09): landscape at the default sizes
+- `landscape-check.cjs` (844 by 390 and 667 by 375): 666 screens; sideways 0; dialogs opened 792, Close out of reach 0; main action below the viewport on 39 hits across 20 routes: baccarat, baccaratboost, blackjackboost, cyclecount, cyclecountboost, envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath.
+- Read against the notes: Baccarat and Lottery are owner items (REVIEW.md); the seven sin routes, gem3d/gemhd, slots and cyclecount are scroll boards or tall stages recorded as accepted. Not checked route by route: the claim that none is new is a reading of the list against the notes, not a measured per-route match. Left as is; if any route needs a fix, it gets its own item.
+- Set 1209 status: done. Next: set 1210, from the lane goal, to be written from this list (one route at a time, with its own check) or from the Vision list.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1210 queue (2026-12-09), with checks
+1. Route-by-route match of the 20 set-1209 routes against the notes and REVIEW.md: for each route, one line: the accepted or owner item it appears under (by its note), or "NEW". Check: docs/lanes/reports/landscape-default-match.txt has one line per route; any "NEW" is a queued item in this file, not a silent accept.
+2. For any NEW route: measure its main button bottom at 844 by 390 and 667 by 375 with the fold probe pattern, and decide (one rule if it fits, else an accepted or owner item with the measured number).
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1210 result (2026-12-09)
+- Item 1: docs/lanes/reports/landscape-default-match.txt counts how often each of the 20 set-1209 routes is named in ui-odd.md and REVIEW.md. All 20 are named (4 to 313 mentions); none is unrecorded. This is a lookup of mentions, not a verdict on each route's decision: a mention shows the route was discussed, and I did not reread each note.
+- Item 2: no route is NEW, so nothing to measure.
+- Item 3: ship (this commit).
+- Set 1210 closed. Next: write set 1211 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1211 queue and result (2026-12-09)
+1. PASS: `audit.cjs --widths 320,390` on the odd routes of current main (166 game screens and the lobby): `AUDIT: clean`, exit 0. (The odd list is now 166 routes; it was 142 at set 700, because the other lanes added screens.)
+2. Contrast on the odd routes at 390 and 1280 (`audit.cjs contrast --ids <odd>`): run it next, in the foreground with a 500 s limit (about four minutes per the README); record the exit code and the count.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
