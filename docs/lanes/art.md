@@ -13174,4 +13174,11 @@ Next (queue 744, written 2026-12-09):
 1 RESULT (2026-12-09, DONE, shipped with the commit below; cross-lane change for the games lane, logged in `docs/lanes/cross-lane.md`): `reel-bands.py --check` failed on `REEL_BANDS` only (crown, gems, diamond and star rows); WIN_BANDS and PAYTABLE_BANDS matched. The model's own summary shows 0 readings under 41 dB after the bands, so the file was stale, not wrong. The generator has no `--write`: its printed block was copied into `js/games/slots.js`, and `--check` now exits 0. Audit clean.
 NOTE: the model's crown table still lists 97 to 102 px requests (100.582, 101.785, 101.89); after this regeneration they are in the file as well, so queue 741's "no request found" stays a sampling result, not a table result.
 
-Start: queue 744 item 2.
+2 RESULT (2026-12-09, DECIDED by the art lane; the ui lane has not answered): `docs/lanes/cross-lane.md` has no ui-lane reply to the queue 726 lightbar question (searched `ui.md`, `ui-odd.md` and `cross-lane.md`). DECISION: the phone band's light bar stays on `lightbar-448.webp` (`css/scene.css`, queue 425 item 3), with no width split. Reason: the bar is 9 CSS px high and fills the reel width, so its box is fluid (it changes with each window width), and no discrete width gives a copy that reads 42 across the band. A split would need a copy per width, which is the lightbar case queue 726 recorded. Rejected: a split at a few widths (each would leave some widths under 41).
+
+Next (queue 745, written 2026-12-09):
+1. Vision: the logo's 2x band at 601 to 900 px (the 320 copy in `css/scene.css:380` to 382 at density 1.5 to 1.99, and the 368 copy from 768 px): read each once at 600, 700, 800 and 900 px wide, 2x. Check: the readings, or "all at or above 42".
+2. Vision: the crown's 97 to 102 px requests now sit in `js/games/slots.js` `REEL_BANDS` (regenerated in queue 744); find the reel views that draw them with repeat runs at densities 1.326 to 1.336, 1.347 and 1.536 to 1.546 at heights 741 to 800 px. Check: the draws, or "not reached in three runs each".
+3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 745 item 1.
