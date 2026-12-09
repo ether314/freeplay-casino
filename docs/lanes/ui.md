@@ -50138,3 +50138,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1573. Vision: `text-widows.cjs --widths 1280 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
   1574. Vision: `audit.cjs header --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: HEADER clean, exit 0.
 - Start: queue item 1572.
+
+## Set 1432 (items 1572, 1573 and 1574 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1572: `odds-split.cjs --paytable --widths 390 --ids packrip,geartrain,slots,threecard`: 3 Paytable dialogs checked, 1 route without a Paytable control skipped, clean, exit 0.
+- Item 1573: `text-widows.cjs --widths 1280 --ids gembreaker,crash,dicerace,roulette`: 681 measured, 0 one-word last lines, exit 0.
+- Item 1574: `audit.cjs header --widths 390 --ids gembreaker,crash,dicerace,roulette`: HEADER clean on 4 game screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1575. Vision: `dot-start.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette` (the dot check at the top of the phone range, on the four). Check: 0 findings, exit 0.
+  1576. Vision: `odds-split.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette`. Check: exit 0.
+  1577. Vision: `text-widows.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1575.
