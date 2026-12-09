@@ -9,6 +9,11 @@ export const SPLITS = 20;
 export const PAYS = { 1: 0.1, 3: 0.4, 5: 1, 7: 2, 9: 4.1 };
 /** The Boost: a difference of 9 pays 4.7, for a 102% return. */
 export const BOOST_PAYS = { 1: 0.1, 3: 0.4, 5: 1, 7: 2, 9: 4.7 };
+/** The Wild table: the same 96% return, but differences of 1 and 3 (12 splits in 20) pay nothing and the money moves to 5, 7 and 9.
+ * 4 x 1.5 + 2 x 3 + 2 x 3.6 = 19.2 = 0.96 x 20, exact (tools/simulate-balancebeam.mjs). */
+export const WILD_PAYS = { 1: 0, 3: 0, 5: 1.5, 7: 3, 9: 3.6 };
+/** The Boost's Wild table: the same +0.6 on a difference of 9 as the Calm Boost, so 4.2 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = { 1: 0, 3: 0, 5: 1.5, 7: 3, 9: 4.2 };
 
 const TOTAL = CHIPS.reduce((a, b) => a + b, 0);
 

@@ -1886,3 +1886,13 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.threecolor, .threecolorboost) .tc-table { margin: 4px 0 !important; }
   body .game:is(.threecolor, .threecolorboost) .pr-slot { zoom: 0.85; }
 }
+
+/* UI-O1242-1: Plus Three and Walk at 568 by 320: Plus Three's slot table has 14px margins, and its paytable five rows with 5px gaps; Walk's pick row, step row and paytable are tall. Trim the margins and gaps, and draw the slots, step row and pick buttons a little smaller in that size, so Deal and Walk end on the screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.plus3, .plus3boost) .plus3-table { margin: 4px 0 !important; }
+  body .game:is(.plus3, .plus3boost) .pr-slot { zoom: 0.85; }
+  body .game:is(.plus3, .plus3boost) .ck-pays { row-gap: 0 !important; }
+  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 0.9; }
+  body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
+  body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
+}

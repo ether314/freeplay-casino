@@ -9,11 +9,16 @@
 .bb-post { position: absolute; left: 50%; bottom: 0; width: 14px; height: 120px; margin-left: -7px; border-radius: 7px 7px 0 0; background: linear-gradient(180deg, #8c5b14, #4a2f0a); }
 .bb-board.done[data-diff='9'] .bb-beam { box-shadow: 0 0 14px rgba(255, 220, 120, 0.9); }
 @media (prefers-reduced-motion: reduce) { .bb-beam { transition: none; } }
+.bb-risk { display: flex; gap: 8px; justify-content: center; }
+.bb-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.bb-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.bb-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .balancebeam { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .balancebeam .game-head { grid-column: 1 / -1; }
   .balancebeam .bb-board { grid-column: 1; grid-row: 2 / span 3; }
   .balancebeam .dice-message, .balancebeam .bj-panel, .balancebeam .hint { grid-column: 2; width: 100%; margin: 0; }
   .balancebeam .hint { display: none; }
+  .balancebeam .bb-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .balancebeam .bj-panel { gap: 6px; }
 }
