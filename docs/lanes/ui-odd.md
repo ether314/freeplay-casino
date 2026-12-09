@@ -5291,3 +5291,8 @@ Probe (tiles.cjs, every visible .tile-title): no title reaches three lines. Abou
 
 Rule UI-O1168-1 (section class game cyclecount, shared by the plain and Boost screens): the header wraps and the title takes a full row. The title was three lines at 390 by 844 (181 px wide beside the back link; the status text took its own row). Now one line (29 px tall) at 390 by 844 and 320 by 568. Audit for cyclecount and cyclecountboost: see the commit's audit run.
 - Next: set 1196 item 2 (the 14 routes with zero title lines: record their title height).
+
+## Set 1196 item 2 result (2026-12-09): the zero-line routes
+
+The 14 routes with no measured title lines are the owner-accepted cabinets (envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath). Their game-head h1 box is 1 px tall at 390 by 844 (32 px font): the cabinet screens draw their own title, so the header h1 is not the visible title. Nothing wraps; no change.
+- Set 1196 closed. Next: set 1197 (to write from the Vision list in this lane's notes).
