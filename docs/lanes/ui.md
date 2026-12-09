@@ -48481,3 +48481,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1610. Vision: mines' Cash out (or the main action) is on screen at scroll 0 at 320 × 568. Check: mines' main action button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
   1611. Vision: crash's Bet is on screen at scroll 0 at 320 × 568. Check: crash's exact "Bet" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
 - Start: queue item 1609.
+
+## Set 1308 (1609, 1610 and 1611 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1609 (keno's Play reachable after a scroll, 320 × 568): after scrolling to the bottom, Play sits at 249 to 299 px, inside 568. Passes. This is the reachability the set 1307 restatement relies on.
+- Item 1610 (mines' main action on screen at scroll 0, 320 × 568): "Start" at 508 to 556 px, inside 568. Passes.
+- Item 1611 (crash's Bet on screen at scroll 0, 320 × 568): top 504, bottom 556, inside 568. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1612. Vision: roulette's Spin is on screen at scroll 0 at 320 × 568 after a bet. Check: roulette's exact "Spin" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 after a chip and a spot.
+  1613. Vision: baccarat's Deal is on screen at scroll 0 at 320 × 568 after a bet. Check: baccarat's exact "Deal" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 after a chip and a side bet.
+  1614. Vision: blackjack's Deal is on screen at scroll 0 at 320 × 568 after a chip. Check: blackjack's exact "Deal" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 after a chip.
+- Start: queue item 1612.
