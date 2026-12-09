@@ -13727,7 +13727,8 @@ Queue 895 (2026-12-09, DONE, PASS, no change): boost SPIN at 1280x800@1.5 on slo
 Queue 896 (2026-12-09, DONE, PASS, no change): boost SPIN at 390x844@1.5, three runs: pill 451 by 99 px at 43.8 dB (`spin-gem-boost-560`, kept); sheen 189 by 158 px at 59.3 dB.
 Queue 897 (2026-12-09, DONE, PASS, no change): normal SPIN at 390x844@1.5, three runs: pill 451 by 99 px at 44.1 dB (`spin-gem-560`, kept); sheen 189 by 158 px at 60.5 dB. Pairs with queue 896 (normal and boost both kept on the 390 phone).
 Queue 898 (2026-12-09, DONE, PASS, no change): SPIN at 360x800@1.5, three runs each: normal pill 409 by 99 px at 44.2 dB, boost pill 409 by 99 px at 44.0 dB; sheens 57.8 and 56.5 dB. All kept.
-Queue 899 next, from the Vision list: the boost SPIN at 412x915@2 (the 2x phone band the 784 rule does not reach, 2x above 481 px is the 408 family), three runs, read only. Same rule as before.
+Queue 899 (2026-12-09, DONE, PASS, no change): boost SPIN at 412x915@2, three runs: pill 643 by 132 px at 42.2 dB (`spin-gem-boost-560`, kept); sheen 270 by 211 px at 57.1 dB.
+Queue 900 next, from the Vision list: the boost SPIN at 540x960@2 (the 408 copy at 882 px read 40.0 dB in queue 887), three runs, read only, to see whether the run-to-run spread is near the bar. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
