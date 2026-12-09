@@ -50550,3 +50550,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
   1674. Vision: measure the Calm or Wild pay-table row height on cyclecount and zigzag (the table's own CSS class and its row count, read from the game's file and the DOM), then decide per set 1464's options. Check: the row height in px and the total extra height written here, and the decision.
 - Start: queue item 1672.
+
+## Set 1466 (items 1672 and 1673 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1463: `small-text.cjs` takes `--width` (singular, as its header says), not `--widths`. Item 1669 passed `--widths 1280`, which the tool ignored, so that run was at 390 px. Item 1672 (changed): `small-text.cjs --below 11 --width 1280`: 0 text elements under 11 px at 1280 px across 333 routes, exit 0. No tool change needed; the usage line is already correct.
+- Item 1673: `text-widows.cjs --widths 320 --ids dice,keno,packrip`: 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1674. Vision: measure the Calm or Wild pay-table row height on cyclecount and zigzag (the table's own CSS class and its row count, read from the game's file and the DOM), then decide per set 1464's options. Check: the row height in px and the total extra height written here, and the decision.
+  1675. Vision: `small-text.cjs --below 11 --width 320`. Check: exit 0; count recorded.
+  1676. Vision: `dot-start.cjs --widths 320`. Check: 0 findings, exit 0.
+- Start: queue item 1674.
