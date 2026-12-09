@@ -5211,3 +5211,9 @@ The zoom rule (561 px or wider and 420 px or shorter) does not apply at 1280 by 
   2. The Ladder Climb row at 667 by 375 (the owner item): no change in this lane; a person decides.
   3. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (desktop sample, the other routes).
+
+## Set 1192 item 1 result (2026-12-09): desktop drawn sizes, all routes
+
+All 318 routes at 1280 by 720 (list: docs/lanes/reports/desktop-drawn44.txt, route and count of visible controls drawn under 44 px). 20 routes have none; 298 have at least one, mostly 3 to 5 bet chips and tools. Decision (as set 1191 item 4): accepted for desktop, a mouse target is not the 44 px touch rule, and the smallest drawn control is about 33 px, above the WCAG AA minimum of 24 px. Not changed.
+- Set 1192 item 2 (the Ladder Climb row) is an owner item in REVIEW.md; not started in this lane.
+- Set 1192 is closed. Next: write set 1193 from the Vision list.
