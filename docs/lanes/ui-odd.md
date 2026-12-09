@@ -3701,4 +3701,18 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/small-text.cjs --below 11` (last swept at set 1018; skip if nothing under `css/` or `js/ui.js` changed since). Check: exit 0.
 3. `node tools/ui/tap-size.cjs --width 390` (last swept at set 1016; skip if nothing under `css/` or `js/ui.js` changed since). Check: 0 targets under 44 px on a tap.
 
-- Next: item 1 of set 1028 (`fold-check.cjs`).
+## Set 1028 result (2026-12-09)
+- Item 1 PASS: `fold-check.cjs` exit 0: 316 routes, 310 action buttons measured, 0 folds; 101 stages, 0 gaps outside the 8 to 24 px band.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px across 317 routes.
+- Item 3 PASS: `tap-size.cjs --width 390` exit 0: 3858 pointer targets, 0 under 44 px on a tap.
+
+## Note for the next session (2026-12-09)
+- Sets 1018 to 1028 were mostly verification. Only the UI-O924-1 fix and the notes shipped in that span; no product change. The lane rule asks for a real improvement in each run, so the next set should change something a player sees.
+- The one open product finding is the landscape main action below the fold on 105 routes at 667 by 375 (and 71 at 844 by 390): pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10. The height limit is accepted (set 1021), but a player who turns a phone sideways does have to scroll to reach the main action. A per-family fix touches game files other lanes own, so it is a cross-lane change: pick one family (pick games, 24 routes, `css/app.css` and the pick-game stage CSS only) and measure it before and after with `landscape-check.cjs --viewports 667x375 --ids <that family>`.
+
+## Queue for set 1029 (three items, each with its check; start item 1 next)
+1. Vision (landscape, pick games): measure the 24 pick-game routes at 667 by 375 with `landscape-check.cjs --viewports 667x375 --ids <pick-game ids>` and record the Roll bottom px for each. Check: a table of the 24 bottoms is written here, with the cause of the largest one.
+2. Then the fix for that family, only if item 1 shows one clear cause in `css/app.css` (UI-owned). Check: the same `landscape-check` on the family exits with no Roll row below the viewport, and `audit.cjs --widths 320,390` on the family exits 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1025; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
+
+- Next: item 1 of set 1029 (pick-game landscape measurement).
