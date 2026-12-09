@@ -36,7 +36,7 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
   const payOf = (k) => (multiples[k] - 1).toFixed(2).replace(/0$/, '');
 
   const dice = Array.from({ length: 7 }, () => h('div', { class: 'rr-die', style: BLANK, text: '?' }));
-  const pickBtns = COUNTS.map((k) => h('button', { class: 'btn btn-ghost rr-pick', type: 'button', 'aria-pressed': 'false', 'aria-label': `${k} rolls`, text: `${k} rolls · ${Number(payOf(k))} to 1`, onclick: () => choose(k) }));
+  const pickBtns = COUNTS.map((k) => h('button', { class: 'btn btn-ghost rr-pick', type: 'button', 'aria-pressed': 'false', 'aria-label': `${k} rolls`, text: `${k} rolls\u00a0· ${Number(payOf(k))} to 1`, onclick: () => choose(k) }));
   const message = h('div', { class: 'dice-message', text: 'Pick how many rolls it takes, set your stake, then roll.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const rollBtn = h('button', { class: 'btn btn-primary big', type: 'button', text: 'Roll', disabled: true, onclick: () => roll() });
