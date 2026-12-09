@@ -11139,7 +11139,9 @@ RESULT 938 (2026-12-09, PARKED, same family, no change): the portrait cover at 4
 ### Vision (round, 2026-12-09, after queues 934 to 938)
 
 1. (queue 939) The lobby's 1x Blackjack card (`blackjack-card-136`, 44.9 dB at 133 by 160 px) is the lobby's lowest 1x read: check three runs at 1280x800@1 and 1024x768@1 for the same box. Read only.
+RESULT 939 (2026-12-09, DONE, PASS, no change): 1024x768@1, three runs: the Blackjack card at 133 by 160 px reads 44.9 dB and at 136 by 161 px 49.7 dB, the same as at 1280x800@1 (queue 934). Above 42 at both, kept.
 2. (queue 940) The machine's Boost logo at 390x844@1.5 (not yet measured at this width; the logo rule at 1.5 to 2.49 density on the phone band uses the 512 copy since queue 807). Check three runs, read only.
+RESULT 940 (2026-12-09, DONE, PASS, no change): boost logo at 390x844@1.5, three runs: `logo-gem-rush-boost-404` at 218 by 55 px, 51.3 dB (kept). The 404 copy is the one the logo rule draws at this box, not the 512.
 3. (queue 941) The lobby's Roulette wheel at 1366x1024@2 (`roulette-wheel-384`, 48.2 dB at 360 px on 1440x900@2): measure whether a 360 lossless copy is smaller than the 384 file and reads above 48 (a byte candidate only if the file shrinks by at least 10 KB). Check: sizes of both and three reads.
 4. (queue 942) The Gem Rush tile at 1.5x (`tile-gem-rush-231`, 65.7 dB): a byte table for its srcset alternatives (224, 216, 224-145, 231); report which one each 1.25 to 1.5x width draws. Measurement only.
 5. (queue 943) The sharp symbols' `sizes` clause: the crown copy at 1440x900@2 (`crown-256` at 232 px, 43.9 dB, the lobby's lowest symbol at 2x). Check three runs at 1440x900@2 and 1920x1080@2 for 232 px; a 232 lossless copy is a candidate only if it reads above 46 and costs under 10 KB more.
