@@ -4313,3 +4313,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Spin bottom 411 to 379 (cells and odds), then 0 below the fold after the reel margin change (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: the odds pills fit (set 1100's check; no change to their text). Portrait audit clean. Screenshot at 667 by 375: hearts whole, odds on one row, Spin visible.
 - Watch point: the reel frame is tight (cells 56 px in a 140-ish frame). Recorded for the owner, as set 1101.
 - Next: Vault Key (Deal 495 px) and Dragon Tiger (Deal 506 px), each measured first, using the same chips and odds rules as set 1100.
+
+## Set 1103 result (2026-12-09): Vault Key, partial (set 1096 item 4)
+- Block dump first: cards 96 px (92 px cells, inline in js/games/vaultkey.js); doors 108 px (104 px, inline); odds 30 px with 10 and 14 px gaps; message 24 px with 8 px; Deal bottom 495 px.
+- Rule `UI-O1103-1` (vaultkey and boost; `!important` for the inline sizes): cards 72 px, doors 84 px; the card-row margin 8 px top and 4 px bottom, the door-row margin 4 px top and 8 px bottom; odds margins 4 px; message margin 2 px.
+- Official: Deal bottom 495 to 423 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: all card and door symbols whole; odds on one row.
+- Partial: 48 px below the fold. Left: the two rows of the vault (72 and 84 px) are the tallest blocks; a further cut would need the rows at a size the lane has not measured.
+- Next: Dragon Tiger (Deal 506 px), measured first (its felt is 256 px, its mode row 46 px).
