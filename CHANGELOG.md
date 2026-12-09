@@ -1,3 +1,7 @@
+## UI lane: keno's pinned bet row takes taps over the result line on a phone
+
+On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sat over the ½ and 2× buttons of the bet row once the page was scrolled down, so a tap could land on the hint instead of the button. The bet row now paints above the result line on keno at phone widths. The result line still shows at the top of the page.
+
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
