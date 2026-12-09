@@ -4201,3 +4201,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The larger block above every odd route is the global top bar (80 px). It is shared with every route, not owned by this lane. For the ui lane (docs/lanes/ui.md): a landscape-only top bar height (for example 64 px at max-height 430 px) would move every odd route's fold by about 16 px; not changed here, flagged for the owner of the top bar.
 - Remaining below-fold routes after set 1086 are structural to this lane (set 1073 standard): Two Dice (76 px), Suit Hunt (159 px), Chuck-a-Luck (104 px), Baccarat (77 px), and the cabinets and arcade stages already recorded as accepted.
 - Next, set 1087: the Vision list has no concrete rule-sized item left inside the standard; the lane's next step is a refreshed full landscape run (set 1075) to record the post-1086 count, and a note for the owner on which routes now sit within 80 px of the fold.
+
+## Set 1087 result (2026-12-09): full landscape run after sets 1076 to 1086
+- `landscape-check.cjs --viewports 667x375`: 317 screens; sideways 0; main action below the viewport 71 (set 1075: 71). Close out of reach 0.
+- The sets 1076 to 1084 each cut a route's main-action bottom (sixsymbols 713 to 577, suithunt 574 to 534, twodice 596 to 451, chuckaluck 537 to 479, baccarat 483 to 452), but none crossed the 375 px fold, so the count is unchanged. Partial gains are recorded per set; the count moves only when a route reaches the fold.
+- Closest to the fold now: twodice (451, 76 px short), baccarat (452, 77 px), chuckaluck (479, 104 px), lottery (673 is no longer the nearest). Structural limits are the same as set 1075 (cabinets, vault/gem, arcade stages) plus the top bar, which is the ui lane's item (set 1086).
+- Next: the lane's queue is empty of rule-sized items within the standard (set 1073). The next Vision item is the ui lane's top-bar proposal, which belongs to the ui lane and is not changed here.
