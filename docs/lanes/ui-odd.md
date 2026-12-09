@@ -5386,4 +5386,7 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 3. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (not yet measured in full; one probe done, 276 px for All Different Boost).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Set 1202 item 1 result (2026-12-09): `.game-head h1` box widths for the 39 widowed routes, saved to docs/lanes/reports/title-width-widow-routes.txt. At 390: 31 routes at 276 px, 8 routes at 181 px. At 320: 31 at 206 px, 8 at 111 px. The 8 narrow routes are the header-squeeze finding: something in their header takes the row. Not yet identified.
+- Set 1202 item 2 (new, replaces the plain re-run): identify the 8 narrow-title routes' header children (`.game-head > *` widths at 390) and the one that takes the space. Check: a named element per route in docs/lanes/reports/title-width-widow-routes.txt. Decision after: if a header control can shrink or wrap at phone widths with one rule, ship it with the audit at 320 and 390; otherwise record for REVIEW.md.
+- Set 1202 item 3: ship notes with `node tools/lane/ship.cjs`.
 
