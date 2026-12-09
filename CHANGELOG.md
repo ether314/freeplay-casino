@@ -1,3 +1,7 @@
+## UI lane: Ladder's Start button is a little higher on a phone held sideways
+
+On a phone held sideways (667 by 375), Ladder's rungs are shorter, and the chips sit beside the bet line, so Start moves up from 566 to 459 px. It is still below the bottom edge, so this is a partial step. Climb and Cash out sit lower still, under the Start row. The portrait layout is unchanged.
+
 ## UI lane: the arcade mini-games' Start button is on screen on a phone held sideways
 
 On a phone held sideways (667 by 375), the arcade mini-games' start card sits at the top of the play area instead of the middle, the play area is shorter, and the header and stat row are a little tighter. Start moves up on Gem Pairs, Reaction, Echo, Catch, Dig, Lockpick, Stack, Strike and Whack, so it is on screen with nothing cut off. Coin Streak and Ladder are not changed yet. The portrait layout is unchanged.
