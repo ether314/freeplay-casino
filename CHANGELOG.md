@@ -1,3 +1,7 @@
+## UI lane: Deal on Cluster Pop and its boost is on screen on a phone held sideways at 568 by 320
+
+The message, the colour row, the chips and the bet line are drawn a little smaller in that size, so Deal and the board both fit on the screen. The routes below 320 px go from 119 to 117.
+
 ## UI lane: Deal on Multiplier Duo Boost is on screen on a phone held sideways at 568 by 320
 
 The message and chips are drawn a little smaller in that size, so the bet line and Deal end on the screen. The routes below 320 px go from 120 to 119.
