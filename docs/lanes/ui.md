@@ -50539,3 +50539,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1672. Vision: `small-text.cjs` honours `--widths` (shared tooling). Check: `--widths 1280` prints 1280 px in its summary, exit 0.
   1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1671.
+
+## Set 1465 (item 1671 partly done: the five bottoms re-measured; the row-height decision is still open)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1671 measured: `fold-check.cjs --width 360 --height 740 --ids cyclecount,cyclecountboost,zigzag,zigzagboost,dialspreadboost`: 5 routes, 5 buttons, 5 folds: cyclecount Deal 784 px, cyclecountboost Deal 784 px, dialspreadboost Spin 743 px, zigzag Deal 769 px, zigzagboost Deal 773 px. The same figures as set 1464, so the measurement is stable. Exit 1, recorded as the small-height limit.
+- Item 1671 decision still open (it needs the pay-table row height, not yet measured). Carried into item 1674 below.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1672. Vision: `small-text.cjs` honours `--widths` (shared tooling). Check: `--widths 1280` prints 1280 px in its summary, exit 0.
+  1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+  1674. Vision: measure the Calm or Wild pay-table row height on cyclecount and zigzag (the table's own CSS class and its row count, read from the game's file and the DOM), then decide per set 1464's options. Check: the row height in px and the total extra height written here, and the decision.
+- Start: queue item 1672.

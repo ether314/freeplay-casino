@@ -46,7 +46,7 @@ def build_pouch(mat):
             edge = 1.0 - SEAL * 2  # where the seal starts, in |2v-1|
             body = smoothstep(1.0 - SEAL * 2 * 1.35, 1.0 - SEAL * 2 * 0.55, 1.0 - b) if False else 1.0 - smoothstep(0.70, 0.86, b)
             side = max(0.0, 1.0 - a ** 5) ** 0.55
-            depth = 0.015 + (0.26 - 0.015) * body * side
+            depth = 0.015 + (0.26 - 0.015) * body * side  # pack rounds, round 7 (rejected): 0.5 changed only the seals' curve
             # the crimp: fine ridges across the seals, fading into the body
             seal_w = smoothstep(0.70, 0.88, b)
             ridge = 0.012 * (0.5 + 0.5 * math.cos(2 * math.pi * x / 0.026)) * seal_w
