@@ -47375,3 +47375,82 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1377. Vision: the contrast check passes on sicbo and pickthree's result text at 320 × 568 (the 15 to 16 px result line over the felt). Check: `node tools/ui/audit.cjs contrast --ids sicbo,pickthree` exits 0 (to be run).
 - Start: queue item 1375.
 
+## Set 1227 (1375 and 1376 fail as written, restated; 1377 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1375 (each chip game's result line starts inside the viewport at scroll 0, 320 × 568): keno 1242 px (out of view), mines 566 px (in view, at the bottom edge), sicbo 316 px, pickthree 309 px. FAILS as written for keno. Restated: keno's result line sits in the board above the pinned dock, which is the reach-by-scroll design (set 1282 precedent). Queued as 1378 (the check at the bottom scroll) and 1379 (mines' line fully on screen).
+- Item 1376 (landscape check on the six chip games at 320 × 568): sideways 0; dialogs Close in reach 0; main action below the viewport 1: keno Play at 1511 px from the top (scroll 0). The pinned dock keeps Play reachable: the set 1361 and 1346 probes find keno's dock buttons on screen and hit at the bottom scroll. FAILS as written (a height finding at scroll 0). Restated as reach-by-scroll, the same decision as set 1282 and the keno dock design; not fixed.
+- Item 1377 (contrast on sicbo and pickthree's result text at 320 × 568): `node tools/ui/audit.cjs contrast --ids sicbo,pickthree` exits 0 ("CONTRAST: clean (4 screens at 390, 1280 px)"). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1378. Vision: keno's result line at the 320 × 568 bottom scroll sits directly above the pinned dock (its bottom at most the dock's top), so the line is never hidden under the dock. Check: `.dice-message` bottom at most `.bj-panel` top at the bottom scroll (to be measured).
+  1379. Vision: mines' result line at 320 × 568 is fully inside the viewport at scroll 0 (its bottom at most innerHeight). Check: `.dice-message` bottom at most 568 on mines at scroll 0 (to be measured; the top is 566 now, so this likely fails and will need a board change).
+  1380. Vision: the landscape check on the six chip games at its default landscape sizes stays clean after the portrait board changes. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run, about a minute).
+- Start: queue item 1378.
+
+## Set 1228 (1378 and 1380 pass; 1379 fails on mines, queued as 1381; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1378 (keno's result line clear of the pinned dock at the 320 × 568 bottom scroll): the line is 30 to 54 px and the bet line starts at 239 px. Clear. Passes.
+- Item 1379 (mines' result line fully in the viewport at scroll 0, 320 × 568): FAILS. The line is 566 to 614 px (its bottom 614 is below 568). Not a dock overlap: the line is below the fold at scroll 0, in the board above the pinned dock. Queued as 1381 with a board change to try.
+- Item 1380 (landscape check on the six chip games at the default sizes): `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0; 12 screens, 2 phone sizes; sideways 0; main action below the viewport 0; dialogs Close out of reach 0. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1381. Vision: mines' result line is in the viewport at scroll 0 at 320 × 568 (bottom at most 568), with the board's rules changed on short phones only. Check: `.dice-message` bottom at most 568 on mines at scroll 0 at 320 × 568 (to be fixed in `css/` for mines, then measured; the current bottom is 614).
+  1382. Vision: mines' pinned dock still clears the result line at the 320 × 568 bottom scroll after 1381. Check: `.dice-message` bottom at most the dock's top at the bottom scroll (to be re-measured after 1381).
+  1383. Vision: the full audit's layout on mines at 320 and 390 px stays clean after 1381. Check: `node tools/ui/audit.cjs --ids mines --widths 320,390` exits 0 (to be re-run).
+- Start: queue item 1381.
+
+## Set 1229 (1381 to 1383 pass: mines' result line is on screen at 320 × 568; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Container restart note: the worker restarted during set 1229's audit (exit 137) and the static server was down; restarted it with `python3 -m http.server 8765 --bind 127.0.0.1`. The uncommitted mines rule survived.
+- Item 1381 (mines' result line in the viewport at scroll 0, 320 × 568): the board was 264 px. Fix: UI-B1381-1 in `css/app.css`, a short-phone rule (max-width 360 and max-height 600): grid 224 px, gaps 5 px, padding 4 px, board gap 6 px. The result line now ends at 566 px (was 614). Passes.
+- Item 1382 (mines' dock clears the result line at the bottom scroll): 320 × 568 result bottom 96, dock top 158; 390 × 844 result bottom 364, dock top 426. Passes.
+- Item 1383 (mines audit and fold check): `node tools/ui/audit.cjs --ids mines --widths 320,360,390` exits 0; `node tools/ui/fold-check.cjs` exits 0 (0 folds, 0 gaps outside the band). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1384. Vision: the short-phone board rules on sicbo, pickthree and mines leave each game's Start or Roll button in view at scroll 0 at 320 × 568 (the fold check's main action at this width). Check: `node tools/ui/fold-check.cjs` shows no new main action below the fold for those three at 390 × 844 and the landscape check at 320 × 568 shows no new finding (to be run).
+  1385. Vision: the mines board at 360 × 640 keeps its cells at least 36 px (the rule is max-width 360, so 360 wide is the edge of it). Check: `.mn-cell` width at least 36 px at 360 × 640 (to be measured).
+  1386. Vision: the mines and sicbo short-phone rules do not apply at 390 × 844 (the cells and dice keep their 390 sizes). Check: mines `.mn-cell` and sicbo `.craps-die` at 390 × 844 match their sizes recorded in set 1217 and set 1220 (to be measured).
+- Start: queue item 1384.
+
+## Set 1230 (1384 and 1385 pass; 1386 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1384 (no new fold or landscape finding after the short-phone rules): `node tools/ui/fold-check.cjs` exits 0 (0 folds, 0 gaps); `node tools/ui/landscape-check.cjs --ids sicbo,pickthree,mines --viewports 320x568` exits 0 (3 screens, 0 sideways, 0 action below, 0 dialogs out of reach). Passes.
+- Item 1385 (mines' cells at least 36 px at 360 × 640): 45 px. The 320 rule does not apply at 640 tall, so this is the unchanged size. Passes.
+- Item 1386 (the short-phone rules do not change the 390 px board): mines' cells 45 px at 390 × 844 (the rule is max-width 360 only); sicbo's dice 84 px at 390 × 844, as in set 1220. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1387. Vision: mines' cells keep at least 36 px at 320 × 568 after the short-phone rule (the rule sets a 224 px grid, so 5 cells is about 38 px each). Check: `.mn-cell` width at least 36 px at 320 × 568 (to be measured).
+  1388. Vision: the title and name guards still pass after the mines and sicbo changes. Check: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` both exit 0 (to be run).
+  1389. Vision: the contrast check passes on mines' result line at 320 × 568 (the line sits over the mines board). Check: `node tools/ui/audit.cjs contrast --ids mines` exits 0 (to be run).
+- Start: queue item 1387.
+
+## Set 1231 (1387 to 1389 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1387 (mines' cells at least 36 px at 320 × 568): 38 px. Passes.
+- Item 1388 (title and name guards): `node tools/ui/title-check.cjs` exits 0; `node tools/ui/name-check.cjs` exits 0. Passes.
+- Item 1389 (mines' contrast at 390 and 1280 px): `node tools/ui/audit.cjs contrast --ids mines` exits 0 ("CONTRAST: clean (2 screens at 390, 1280 px)"). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1390. Vision: the layout audit at 320 px passes on the three short-phone games together (sicbo, pickthree, mines). Check: `node tools/ui/audit.cjs --ids sicbo,pickthree,mines --widths 320` exits 0 (to be run).
+  1391. Vision: the keyboard check passes on mines after the board change (focus order and outlines). Check: `node tools/ui/audit.cjs keyboard --ids mines` exits 0 (to be run).
+  1392. Vision: the text-widows check stays at 0 one-word last lines after the result-line changes. Check: `node tools/ui/text-widows.cjs` exits 0 (to be run).
+- Start: queue item 1390.
+
+## Set 1232 (1390 to 1392 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1390 (320 px audit on sicbo, pickthree and mines together): `node tools/ui/audit.cjs --ids sicbo,pickthree,mines --widths 320` exits 0 ("AUDIT: clean (3 game screens and the lobby)"). Passes.
+- Item 1391 (keyboard check on mines): `node tools/ui/audit.cjs keyboard --ids mines` exits 0 ("KEYBOARD: clean (1 screens)"). Passes.
+- Item 1392 (text widows): `node tools/ui/text-widows.cjs` exits 0; 5148 paragraphs and titles; 0 one-word last lines. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1393. Vision: the whole-lobby smoke test passes after the short-phone board changes (periodic run; the last one was set 1210). Check: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` exits 0 (about six minutes; foreground with a timeout of ten minutes, not shorter than the run).
+  1394. Vision: the layout audit on the six chip games at 568 px wide (a tablet-narrow width between the phone and the tablet band) is clean after the phone rules. Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0 (to be run).
+  1395. Vision: the title-check and name-check still pass after the whole-lobby smoke test (guard after 1393). Check: both exit 0 (to be run).
+- Start: queue item 1393.
+

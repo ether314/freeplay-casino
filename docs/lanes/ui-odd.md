@@ -3927,3 +3927,91 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Dice and coin family (560 to 630 px): twodice, twodiceboost, coinflip, diceduel, diceduelboost, chuckaluck, chuckaluckboost, baccarat, baccaratboost, suithunt, suithuntboost, rps, rpsboost, coinstreak, coinstreakboost, ladder, ladderboost, cherryscatter, cherryscatterboost, dragontiger, dragontigerboost, overunder, overunderboost, vaultkey, vaultkeyboost, threecard, threecardboost, pickbox, pickboxboost, triplepick, triplepickboost, sixsymbols, sixsymbolsboost.
 - Large-art family (875 px, a fixed screen height): envy, girls, gluttony, greed, lust, pride, sloth, wrath; then slots, slotsboost, gem3d, gemhd, vaultrush, vaultboost, lottery (791 to 936 px). These need a look at their tallest block first (a picture or grid), not a stake-panel rule. Check: a written block dump per route before any rule.
 - Usage figures: not visible (weekly and five-hour); recorded at the top of this log.
+
+## Set 1049 result (2026-12-09): face and pick family, partial
+- Item 1 DONE (block dump of Four Faces at 667 by 375): pick row 52 px, dice screen 170 px, pays 30 px, stake panel 110 px. Same stack as Triple Pick.
+- Item 2 DONE: rule `UI-O1047-1` on the 12 face and pick routes (Four, Five, Three, Two Faces, Face Pick, Double Pick, boosts): two-column stake panel, pick row 44 px, dice 64 px. Official `landscape-check.cjs --viewports 667x375`, Roll bottom before to after: 527 to 480 (Four, Five, Three Faces, Face Pick and boosts), 531 to 492 (Double Pick), 553 to 460 (Two Faces). None reaches the fold: the stack needs about 100 px more, which is a structural change (faces and dice side by side), not a rule.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0 (portrait unchanged).
+- Remaining after set 1049: 77 routes, 12 of them now at 460 to 492 px. Next, set 1050: the dice and coin family (560 to 630 px) by block dump first.
+
+## Set 1050 result (2026-12-09): dice and coin family, Coin Flip partial
+- Item 1 DONE (block dumps): Coin Flip, coin 170 px, dice panel 142 px (mode row 46, readout 82), stake panel 110 px. Dice Duel, two dice stats 82 px each in two rows (276 px screen), pays 67 px, stake panel 110 px. Dice Duel's stats stack in two rows at 667 wide, so its two-column rule (UI-O1032-1) is not taking effect on this layout; checked in set 1051.
+- Item 2 DONE: rule `UI-O1050-1` on Coin Flip (chips and bet line side by side, coin 120 px, dice panel gap 8 px). Flip bottom 619 to 524 px at 667 by 375 (official check). Partial: the readout (82 px) and mode row are the next lever.
+- Item 3 DONE: screenshot read at 667 by 375: coin, prompt and Heads / Tails clean. `audit.cjs --widths 320,390 --ids coinflip`: clean, exit 0.
+- Next, set 1051: Dice Duel (603 px). Find why UI-O1032-1 (two-column screen) does not apply to its two dice stats, then measure that before any rule. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom, and the screen read.
+
+## Set 1051 result (2026-12-09): Dice Duel, partial
+- Item 1 DONE: the two dice-stat rows are the UI-O1032-1 pairs working as designed (the set 1050 note called this a failure; corrected above). The pays line wraps to two rows at this width whatever the wrap rule: not a lever.
+- Item 2 DONE: rule `UI-O1051-1` on Dice Duel and boost: side-by-side stake panel, dice 64 px, stats on one line (44 px). Roll bottom 603 to 534 px at 667 by 375 (official check). Partial: still 159 px below the fold.
+- Item 3 DONE: screenshot read at 667 by 375: labels, dice and message visible; `audit.cjs --widths 320,390`: clean, exit 0.
+- Next, set 1052: Dice Duel's remaining blocks are the two stat-and-dice rows (about 150 px for the screen) and the pays line (67 px). Those need a structural change, not a rule, so set 1052 is the Vision item: measure one two-dice game family at 390 by 844 portrait is out of scope; instead, pick the next family from the 560 to 630 px list (Two Dice, Chuck-a-Luck, Baccarat, Sum Ten) and use the set 1051 method: block dump, injected variants, shipped partial if it moves.
+
+## Set 1052 result (2026-12-09): stake panel side by side on five families, partial
+- Item 1 DONE (screen of seven routes with the side-by-side panel, injected): Suit Hunt 603 to 574, Rock Paper Scissors 585 to 556, Cherry Scatter 555 to 526, Vault Key 583 to 554, Dragon Tiger 552 to 523. Ladder and Coin Streak not shipped: their stake panel is 184 px tall (an extra row), so the rule does not fit them.
+- Item 2 DONE: rule `UI-O1052-1` on the five families and their boosts. Official landscape check: Suit Hunt 574, Rock Paper Scissors 556 (boost 573), Cherry Scatter 526, Vault Key 554, Dragon Tiger 523. All still below the fold (by 148 to 199 px): partial.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the ten routes: clean, exit 0. Landscape: sideways 0, Close reachable 0.
+- Next, set 1053: the remaining 560 to 630 px routes that already carry a rule (Two Dice, Chuck-a-Luck, Baccarat, Dice Duel done in set 1051): measure what is left in each stack by block dump (the dice and table height), and pick the single tallest block as the next lever.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1053 result (2026-12-09): Two Dice pick strip parked; Baccarat and Chuck-a-Luck measured
+- Item 1 DONE (block dumps, 667 by 375): Two Dice pick row wraps eleven numbers onto two rows (124 px). Chuck-a-Luck pick row one row (80 px) with pays 67 px. Baccarat: felt 262 px (cards 162), road row 26, zones 74, stake panel 110.
+- Item 2 PARKED (kind 1, two failed attempts): a one-row Two Dice pick strip (52 px squares) gives Roll 553 px, but the strip overflows: sideways 955 px against 667. Attempt one (fixed widths): squares overflow to the right. Attempt two (full-width, centred): the first square still starts at x = 343, so something outside `.ck-picks` offsets the row. Tried: `.game.twodice .ck-picks` nowrap, width 52 px squares, and `width: 100%; justify-content: center`. Evidence: the probes in the scratchpad (`tdp.cjs`, `ovf.cjs`, `ovf2.cjs`). What would unblock: find the element that places `.ck-picks` at x = 343 (a grid or flex parent in landscape for `.game.twodice`) with one `getBoundingClientRect` dump of its parents. Left out of this set; the item is in the queue for set 1054.
+- Next, set 1054: the parent-offset check above first (one dump of the parents of `.game.twodice .ck-picks`), then the single-row strip with the fix, then the landscape check on Two Dice and Two Dice Boost.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1054 result (2026-12-09): Two Dice pick strip, unparked and shipped (partial)
+- Item 1 DONE (parent dump of `.game.twodice .ck-picks`): the container is fine (x 20, 627 px wide). The overflow came from the "Pick" label, a flex item about 320 px wide in the same row, which pushed the squares right. Parked item from set 1053 resolved by that finding.
+- Item 2 DONE: rule `UI-O1054-1` on Two Dice and its boost: label on its own line (full width), squares in one row (52 px, 44 px tall), chips and bet line side by side. Official landscape check: Roll bottom 633 to 596 px at 667 by 375 (partial, 221 px still below the fold). A variant without the side-by-side panel measured 625 px, so it stays in. Sideways 0, Close reachable 0.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids twodice,twodiceboost`: clean, exit 0.
+- Next, set 1055: Chuck-a-Luck (594 px). Its pick row is one row already; its pays line (67 px) and the Pick label are the next levers. Block dump and injected variants first, then the official check.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1055 result (2026-12-09): Chuck-a-Luck, partial
+- Item 1 DONE: first rule did nothing (Roll stayed at 594). Cause: the section class is `game chuck`, not `chuckaluck` (the set 1035 note had recorded this; I did not check it before writing the selectors). Corrected to `.game.chuck`.
+- Item 2 DONE: rule `UI-O1055-1`: side-by-side stake panel, dice 64 px, number squares 44 px tall. Official landscape check: Roll bottom 594 to 557 px at 667 by 375. Partial: 182 px still below the fold; the pays line (two rows) is the next lever, and it wrapped under the Dice Duel check in set 1051 too.
+- Item 3 DONE: `audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost`: clean, exit 0.
+- Lesson recorded: check the section class with a block dump before writing selectors (`blocks.cjs` prints the class).
+- Next, set 1056: Baccarat (602 px). The felt is 262 px and the cards are 162 px tall (UI-O1038 set the card to 84 px); the zone row is 74 px. Block dump first, then the zone row height is the candidate lever.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1056 result (2026-12-09): Baccarat, partial
+- Item 1 DONE (block dump and injected variants): Baccarat felt 262 px, card row 162 px, zone row 74 px, stake panel 110 px. Injected: side panel 573; plus zones 551; plus felt padding 523. Zones at 52 px clipped the two-line text (content 56 px needed), so the zone height is 56 px with zero vertical padding (text fits 52 of 52 after the padding change).
+- Item 2 DONE: rule `UI-O1056-1` on Baccarat and boost: side panel, zone 56 px, felt padding 6 px. Official check: Deal bottom 602 to 527 px at 667 by 375 (partial: 152 px still below the fold; the card row, 162 px, is the next lever).
+- Item 3 DONE: zone text fit checked (scroll/client 52/52 after the padding change); `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
+- Next, set 1057: Baccarat card row (162 px). Block dump the row's children, then test the hand label and card height in landscape. Check: Deal bottom and a screenshot of the cards.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1057 result (2026-12-09): Baccarat hands, partial
+- Item 1 DONE (block dump): each hand is a header (34 px: label and total) over cards (88 px). Hands are 279 px wide and the cards use 251 px.
+- Item 2 DONE: rule `UI-O1057-1`: header beside the cards in landscape, cards 84 px min. Official check: Deal bottom 527 to 483 px at 667 by 375 (partial: 108 px still below the fold).
+- Item 3 DONE: a dealt hand (3 cards and 2 cards) checked by measurement: cards inside each hand, no overflow, sideways 0. The screenshot was taken after the page scrolled to the stake panel, so the measurement is the check here, not the picture. `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
+- Next, set 1058: Baccarat's road row (26 px) and the stake panel are the remaining blocks above the zones; a block dump of the felt padding and the hint (59 px, below Deal so not a lever) first. Or move on: the family's remaining height is 108 px and has no single block left to remove.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1058 result (2026-12-09): cabinet family (Girls, the sins, Slots), decision: accepted limit
+- Item 1 DONE (block dump of `#/girls` and `#/wrath`, 667 by 375): the stage is a fixed 870 px slot cabinet (`.cabinet` 810 px, hint at 1011 px). Existing zoom rules (`css/girls.css:11-12`, `css/app.css` stage rules) only apply at 901 px and wider, so at a 667 px phone landscape the stage is full size.
+- Item 2 DECIDED (kind 2): no landscape rule for this family. Zooming to bring Spin above 375 px needs a scale near 0.3, which takes the controls far below the 44 px tap size, and even a 0.5 zoom leaves Spin near 580 px. Recorded as part of the accepted landscape height limit (set 1021). The family stays in the list as a known scroll screen, not a queue item.
+- Item 3: no code change in this set; notes only.
+- Next, set 1059: the remaining reachable routes are the smaller-gain families (Baccarat road row and felt; Lucky 5 pays; Chuck-a-Luck pays line; Three/Five Faces pays lines). Take the one with the largest single block in the list above, starting with Lucky 5's pays line.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1059 result (2026-12-09): Lucky 5 already above the fold; remaining list
+- Item 1 DONE (block dump of `#/lucky5`, 667 by 375): header 85 to 100, number grid 143 px (three rows of five 44 px cells), message 18, stake panel 65 (side by side since set 1045), muted line 15, hint 29. Spin bottom 341 px: already above the 375 px fold. The set 1059 target is met by set 1045's rule; no change.
+- Item 2 DONE: remaining routes below the fold (official, 667 by 375, the last full run): mostly 430 to 566 px. Each now needs 60 to 190 px more, which no single block gives. Structural levers left, by family: the number grid (Lucky 5, Lucky 5 boost: 143 px) and the two-dice pick rows (Two Dice, done in set 1054). Decision: rule-by-rule landscape work on these families is at its limit; further gains need a per-family layout pass the owner should choose (see Vision).
+- Vision (the owner's choice, not started): (a) a landscape layout for the number-grid games where the grid and the stake panel share a row; (b) a landscape header that holds the title and the back link on one 44 px line (shared; needs an owner decision because it touches every game screen); (c) the cabinet family stays an accepted scroll screen.
+- Next: the notes stand as the lane's record. Set 1060 starts from Vision (a) on Lucky 5, measured first.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1060 result (2026-12-09): grid-and-panel idea (Vision a) measured on Pick Box; partial shipped
+- Item 1 DONE (block dump of `#/pickbox`): six boxes in one row (86 px), pays two rows (67 px), stake panel 110 px. The Vision (a) idea (grid and stake panel in one row) does not fit: the grid is 600 px wide (`css/app.css`, UI-O1042-2), so a side column leaves no room. Measured instead: side panel alone 457, boxes at 64 px 436 (injected; official 436). A one-line pays strip did not change the two rows, so it is not in the rule.
+- Item 2 DONE: rule `UI-O1060-1` on Pick a Box and its boost: side panel and 64 px boxes. Official: Deal bottom 486 to 436 px at 667 by 375. Partial: about 61 px still below the fold (the two-row pays line).
+- Item 3 DONE: screenshot read at 667 by 375: six boxes and the pays clean. `audit.cjs --widths 320,390 --ids pickbox,pickboxboost`: clean, exit 0.
+- Decision: Vision (a) is closed for Pick Box (grid too wide). The grid-and-panel layout needs the owner's choice on a different structure for number grids; not started.
+- Usage figures: not visible (weekly and five-hour).
+
+## Set 1061 result (2026-12-09): Nudge Reels above the fold
+- Item 1 DONE (block dump of `#/nudge`): reels 72 px, message 18, pay rows four lines of two entries (109 px), stake panel 110 px. Spin bottom 432 px.
+- Item 2 DONE: a four-column pay grid did nothing (the pay block stayed 109 px: a rule in the page overrides the grid), so it is not in the rule. Side panel alone: 394 px. Side panel with 20 px pay rows and a 2 px gap: 364 px. Rule `UI-O1061-1` on Nudge and boost. Official check: Spin bottom 432 to 364 px at 667 by 375: above the fold (0 routes below for both).
+- Item 3 DONE: screenshot read at 667 by 375: the pay lines read clean, chips, bet line and Spin visible. `audit.cjs --widths 320,390 --ids nudge,nudgeboost`: clean, exit 0.
+- Next, set 1062: First Tail (431 px). Its pick row is 37 px and its coin row 42 px; the stake panel is the same side-by-side lever. Measure first.
+- Usage figures: not visible (weekly and five-hour).

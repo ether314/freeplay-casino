@@ -1,3 +1,7 @@
+## UI lane: mines' result line is on screen at 320 by 568
+
+On the smallest phones, mines' result line sat below the fold. The board is a little shorter there (a 224 px grid and tighter gaps), so the result line ends inside the screen and the bet dock still clears it. The cells keep their numbers and gems.
+
 ## UI lane: Pick Three's result line clears the bet dock on a short phone
 
 On a phone 320 px wide and 568 px tall, Pick Three's result line sat over the top of the pinned bet dock. The board is a little shorter on phones this small (the dice are 52 px and the gap above the result line is smaller), so the line sits above the dock. The dice keep their faces.
@@ -13,6 +17,46 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: Nudge Reels fits its Spin button above the fold on a phone held sideways
+
+On a phone held sideways, Nudge Reels and its boost put the chips beside the bet line and tighten the pay rows, so Spin sits above the fold. In portrait nothing changes.
+
+## UI lane: Pick a Box's boxes and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Pick a Box and its boost use smaller boxes and put the chip row beside the bet line, so Deal sits about 50 px higher. In portrait nothing changes.
+
+## UI lane: Baccarat's hands sit beside their totals on a phone held sideways
+
+On a phone held sideways, Baccarat and its boost show each hand's total beside its cards, so the table is shorter and Deal sits about 45 px higher. In portrait nothing changes.
+
+## UI lane: Baccarat's table and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Baccarat and its boost put the chip row beside the bet line, use shorter zone buttons and a tighter felt, so Deal sits about 75 px higher. In portrait nothing changes.
+
+## UI lane: Chuck-a-Luck's stake panel and dice sit higher on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck and its boost put the chip row beside the bet line, use smaller dice and number squares, so the Roll button sits about 37 px higher. In portrait nothing changes.
+
+## UI lane: Two Dice's number squares fit one row on a phone held sideways
+
+On a phone held sideways, Two Dice and its boost put the Pick label on its own line and the eleven number squares in one row, so the Roll button sits about 40 px higher. In portrait nothing changes.
+
+## UI lane: five more games put the chip row beside the bet line on a phone held sideways
+
+Suit Hunt, Rock Paper Scissors, Cherry Scatter, Vault Key and Dragon Tiger (and their boosts) now show the chips and bet line side by side in landscape, so the main button sits about 30 px higher. In portrait nothing changes.
+
+## UI lane: Dice Duel's stake panel and stats sit higher on a phone held sideways
+
+On a phone held sideways, Dice Duel and its boost put the chip row beside the bet line, use smaller dice and show each stat on one line, so Roll sits about 70 px higher. In portrait nothing changes.
+
+## UI lane: Coin Flip's coin and stake panel sit higher on a phone held sideways
+
+On a phone held sideways, Coin Flip shows a smaller coin, puts the chip row beside the bet line, and tightens the space in its dice panel, so Flip sits about 95 px higher. In portrait nothing changes.
+
+## UI lane: the face and pick games sit a little higher on a phone held sideways
+
+Four, Five, Three and Two Faces, Face Pick, Double Pick and their boosts put the chip row beside the bet line in landscape, with slightly smaller pick and dice squares. Their main button moves up by about 35 to 60 px. In portrait nothing changes.
+
 ## UI lane: Triple Pick sits a little higher on a phone held sideways
 
 On a phone held sideways, Triple Pick and Triple Pick Boost show the chip row beside the bet line and use slightly smaller dice and face buttons, so the Roll button is about 50 px higher. In portrait nothing changes.
