@@ -50222,3 +50222,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1594. Vision: `text-widows.cjs --widths 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
   1595. Vision: `dot-start.cjs --paytable --widths 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 findings, exit 0.
 - Start: queue item 1593.
+
+## Set 1439 (items 1593, 1594 and 1595 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1593: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1594: `text-widows.cjs --widths 390` on the same four: 682 measured, 0 one-word last lines, exit 0.
+- Item 1595: `dot-start.cjs --paytable --widths 390` on the same four: 4 screens, 0 findings, exit 0. Caveat: 0 Paytable dialogs checked (none of the four has a Paytable control), so the Paytable part covered nothing here, as in sets 1430 and 1434.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1596. Vision: `odds-split.cjs --paytable --widths 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: exit 0 (and the count of dialogs checked is written here).
+  1597. Vision: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 320`. Check: AUDIT clean, exit 0.
+  1598. Vision: `text-widows.cjs --widths 320 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1596.
