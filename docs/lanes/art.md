@@ -13734,7 +13734,8 @@ Queue 902 (2026-12-09, DONE, PASS; cross-lane change for the ui lane, `css/scene
 Queue 903 (2026-12-09, DONE, PASS, no change): boost SPIN at 601x900@2 and 700x900@2, three runs: `spin-gem-boost-bar-1290` at 990 by 132 px, 48.8 dB, and at 1164 by 132 px, 48.7 dB. The 601 to 760 window is on the bar copy, not the 408 family, so no change.
 Queue 904 (2026-12-09, DONE, PASS, no change): normal SPIN at exactly 600 px: 2x draws the 784 copy at 988 by 132 px, 45.1 dB; 1.5x draws it at 741 by 99 px, 46.3 dB (both kept).
 Queue 905 (2026-12-09, DONE, PASS, no change): normal SPIN at the two ends of the 481 to 599 band, three runs each: 599x900@1.5 draws the 784 copy at 740 by 99 px, 46.3 dB; 481x900@2 draws it at 772 by 132 px, 45.1 dB. Both kept.
-Queue 906 next, from the Vision list: the boost SPIN sheen (`spin-sheen-boost`) at the same two band ends, three runs, read only, to check the sheen did not drop under the bar on the 904 change. Same rule as before.
+Queue 906 (2026-12-09, DONE, PASS, no change): boost at the two band ends, three runs each: pill 904 copy 740 by 99 px at 46.1 dB and 772 by 132 px at 44.9 dB; sheen 311 by 158 px at 55.4 dB and 324 by 211 px at 55.6 dB. The 904 change did not move the sheen. All kept.
+Queue 907 next, from the Vision list: the boost SPIN at 760x900@1.5 and 760x900@2 (the top of the bar window, 601 to 760 px, the last span not measured at 1.5x), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
