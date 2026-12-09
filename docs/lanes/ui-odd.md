@@ -5505,3 +5505,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. Vision: re-measure the 568 by 320 landscape height list after main's next merge, and compare its count with 295 (docs/lanes/reports/landscape568x320-main-bottom.txt). Check: the count is equal or lower; a higher count is a finding.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1213 items 4 and 5 results (2026-12-09)
+- Item 4 PASS: `arcade-hud.cjs --widths 320,390 --control`: exit 0 and `POSITIVE CONTROL: the deliberately long value was reported`. The check still catches a deliberate overflow.
+- Item 5 PASS: landscape at 568 by 320 on current main: main action below the viewport on 295 routes, the same count as the 295 baseline; sideways 0; dialogs out of reach 0.
+- Set 1213 closed. Next: write set 1214 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
