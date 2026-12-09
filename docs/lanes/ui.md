@@ -50428,3 +50428,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1647. Vision: `arcade-hud.cjs --widths 480`. Check: exit 0, no overflow or null text.
   1648. Vision: `fold-check.cjs --width 533 --height 768`. Check: counts recorded; any below-fold route named with its height.
 - Start: queue item 1646.
+
+## Set 1456 (items 1646 to 1648 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1646: `odds-split.cjs --paytable --widths 320`: ODDS clean on 63 Paytable dialogs at 320 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1647: `arcade-hud.cjs --widths 480`: no overflow or null text on 9 arcade routes at 480 px, exit 0.
+- Item 1648: `fold-check.cjs --width 533 --height 768`: 326 action buttons measured, 27 folds, exit 1. The folds: 26 are a stage whose main button sits 782 to 915 px down (baccarat, bingo, boostdice, coinpusher, dice, envy, gem3d, gembreaker, gemhd, gemstack, girls, gluttony, greed, lottery, lust, plinko, plinkoboost, pride, slots, slotsboost, sloth, vaultboost, vaultrush, wrath, and baccaratboost), the same stage-height family as the 320 by 568 and 390 by 664 limits (sets 1450, 1451). One is larger: sixsymbols and sixsymbolsboost, Roll bottom 1076 px. Recorded as known limits at 533 by 768. Decision: no fix in this set. A fix would reflow stages owned by the games lane (js/games/*) and the shared stylesheet, and the lane's rule is to record a height-limit family, not reflow it. The sixsymbols pair is the next candidate and is queued as item 1649.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1649. Vision: measure `sixsymbols` at 533 by 768 to see which stage is 1076 px tall (`fold-check.cjs --width 533 --height 768 --ids sixsymbols`). Check: the stage named and its height recorded; if it is the shared stylesheet, record the cause for the owning lane.
+  1650. Vision: `fold-check.cjs --width 390 --height 844` (the default phone fold). Check: counts recorded; the folds named.
+  1651. Vision: `text-widows.cjs --widths 768`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1649.
