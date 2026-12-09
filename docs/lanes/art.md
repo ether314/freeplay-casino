@@ -13611,7 +13611,11 @@ Queue 818 (2026-12-09), results:
 1. RESULT: light bar at 600x900@1.25, three runs: lightbar-640 at 598 by 11 px 44.4 dB (the 599 to 600 rule). Above 42.
 2. RESULT: light bar at desktop 1280x800@1.25: lightbar.webp at 643 by 8 px 52.6 dB.
 3. Standing audit: not run; no srcset or css change shipped in this queue.
-Queue 819 next: the lobby symbols at 540 by 960 at 1.25x (`WINDOWS=540x960 DS=1.25 MIN=42`), then the reel symbols at 540 by 960 at 1.25x, three runs. Same rule as before.
+Queue 819 (2026-12-09), results at 540x960@1.25:
+1. RESULT: lobby symbols at 540x960 DS=1.25: all 6 pairs at or above 42, lowest 44.61 dB.
+2. RESULT: reel symbols at 540x960@1.25, three runs: stage-gem-portrait-512 cover at 673 by 1036 px 40.0 dB (UNDER). This is the parked portrait-stage family (queue 677 item 3, 39.6 dB at 712 by 1096; queue 694: the lossless 512 that reads higher is 763 KB, over budget). No copy changed. spin-gem-384 at 552 by 82 px 41.3 (NEAR, kept).
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 820 next: the portrait-stage family's byte-budget question, read only: the stage cover at 540 by 960 at 1.25x and at 600 by 900 at 1.25x, three runs each, with the stage's current 1.25 rule's copy named, to see whether the 40.0 reading is the same family at a second box (the parked item's unblock is a copy that fits the byte budget). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
