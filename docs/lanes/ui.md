@@ -48467,3 +48467,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1607. Vision: pick three's Draw is on screen at scroll 0 at 320 × 568. Check: pick three's exact "Draw" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
   1608. Vision: sicbo's Roll is on screen at scroll 0 at 320 × 568. Check: sicbo's visible "Roll" or "Shake" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
 - Start: queue item 1606.
+
+## Set 1307 (1607 and 1608 pass; 1606 restated; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1606 (keno's Play on screen at scroll 0, 320 × 568): restated, not a new finding. Play sits at 1461 to 1511 px, below the 568 px screen, the same position recorded for item 1376 (set 1266). The keno play area is long by design; Play is reached by scrolling and stays in the pinned dock.
+- Item 1607 (pick three's Draw on screen at scroll 0, 320 × 568): top 504, bottom 556, inside 568. Passes.
+- Item 1608 (sicbo's Roll on screen at scroll 0, 320 × 568): top 504, bottom 556, inside 568. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1609. Vision: keno's Play is reachable from the pinned dock at 320 × 568 after a scroll. Check: after `window.scrollTo(0, 1e6)` at 320 × 568, keno's exact "Play" button top and bottom are inside 0 to 568 px.
+  1610. Vision: mines' Cash out (or the main action) is on screen at scroll 0 at 320 × 568. Check: mines' main action button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
+  1611. Vision: crash's Bet is on screen at scroll 0 at 320 × 568. Check: crash's exact "Bet" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 (record it either way).
+- Start: queue item 1609.
