@@ -50296,3 +50296,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1615. Vision: `arcade-hud.cjs --widths 320,390`. Check: exit 0; each stat label and value inside its box.
   1616. Vision: `contrast` mode of audit.cjs in the background with `--report`. Check: report ends DONE and any line that fails on a second measurement is recorded or fixed.
 - Start: queue item 1614.
+
+## Set 1445 (items 1614 to 1616 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1614: `text-widows.cjs --widths 320`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1615: `arcade-hud.cjs --widths 320,390`: no overflow and no "null" text on 9 arcade routes, exit 0.
+- Item 1616: `audit.cjs contrast --report`: CONTRAST clean on 662 screens at 390 and 1280 px, report ends DONE, exit 0. Run in the foreground (under ten minutes).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1617. Vision: `audit.cjs keyboard --report FILE`, in the foreground with a limit of ten minutes. Check: exit 0 and no control Tab cannot reach, or each one recorded.
+  1618. Vision: `title-sizes.cjs`. Check: at most two game-title font sizes per width, as its usage states.
+  1619. Vision: `audit.cjs --ids dice,keno,packrip --widths 768`. Check: AUDIT clean, exit 0, at a tablet width.
+- Start: queue item 1617.
