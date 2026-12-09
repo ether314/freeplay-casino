@@ -46,6 +46,7 @@ Pack rounds (2026-12-09, the owner's rule: "keep recursively improving the pack 
 - Round 4 KEPT: a dark gold-edged chamfered plate behind "5 CARDS", which sank into the crimp ridges.
 - Round 5 REJECTED twice: a soft dark shadow behind the mascot changed the picture by under 1%; a dark rim grown round the silhouette outlined the floating props as dark specks.
 - Round 6 REJECTED: a long strip light (0.32 by 4.6 m, 700 to 1500 W, near the camera axis or to the side) gave no streak on the flat pouch, only sparkle noise.
+- Batch 1 SHIPPED (rounds 1 to 4): the three mascots of Glowfen, Starfall, Frostveil and Tidepool were re-rendered (`creatures.py --ids`), all 15 labels repainted (`pack_art.py --set <id>`) and all 15 packs rendered at 1024 px, 96 samples (`PACK_SET=<id>`, 9.3 minutes a set, 47 minutes in all), converted to 560 and 200 px WebP (about 8.1 MB for `assets/packrip`, up from 8.0). Old and new side by side, every pack is richer and the count reads. Checks: playtest, `audit.cjs --ids packrip`, `check-assets.cjs --static`.
 
 Queue (each item names its check): (1) the Glowfen full-frame halo and lattice (see the section 2 lesson): recompose Glowfen with the masked halo, compare against the shipped art at 390 px, ship only if the backdrops stay readable; (2) a different mascot on each set's pack per visit (check: `tools/assets/check-assets.cjs`); (3) DONE (section 7, the holo seal); (4) DONE (section 8, Cindervale); (0) the pack images, recursively (see the pack rounds log below); (5) DONE (section 6, the set rack).
 
