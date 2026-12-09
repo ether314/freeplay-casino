@@ -1,8 +1,9 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
-; Job: (out title dark mid light glow seed). Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -12,21 +13,28 @@
     (gimp-context-set-gradient "FG to BG (RGB)")
     (gimp-edit-blend bg BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE cx cy cx (+ cy 430))
     ; a fine diamond lattice
-    (let ((lat (new-layer image "lattice" W H LAYER-MODE-SCREEN 16)))
+    (let ((lat (new-layer image "lattice" W H LAYER-MODE-SCREEN (if night 6 16))))
       (gimp-context-set-foreground light)
       (let loop ((k -900))
         (if (< k 900)
             (begin
-              (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8 (vector k 0 (+ k 2) 0 (+ k 2 H) H (+ k H) H))
-              (gimp-edit-fill lat FILL-FOREGROUND)
-              (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8 (vector (- k) 0 (- 2 k) 0 (- (+ 2 H) k) H (- (+ H 0) k) H))
-              (gimp-edit-fill lat FILL-FOREGROUND)
+              ; a line wholly off the canvas selects nothing, and filling "no selection" fills the whole layer: that flood is part of the shipped
+              ; Glowfen backs' look, but it would wash a night sky out, so the night theme skips those lines
+              (if (or (not night) (and (> (+ k H) 0) (< k W)))
+                  (begin
+                    (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8 (vector k 0 (+ k 2) 0 (+ k 2 H) H (+ k H) H))
+                    (gimp-edit-fill lat FILL-FOREGROUND)))
+              (if (or (not night) (and (> k (- W)) (< k H)))
+                  (begin
+                    (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8 (vector (- k) 0 (- 2 k) 0 (- (+ 2 H) k) H (- (+ H 0) k) H))
+                    (gimp-edit-fill lat FILL-FOREGROUND)))
               (loop (+ k 26)))))
       (gimp-selection-none image))
     ; the glow behind the star
     (let ((g (new-layer image "glow" W H LAYER-MODE-SCREEN 90)))
-      (fill-ellipse image g cx cy 230 230 (scale-color glow 0.55) 120)
-      (fill-ellipse image g cx cy 120 120 (scale-color glow 0.9) 60))
+      (let ((k (if (equal? theme "night") 0.5 1.0)))   ; a night sky keeps its depth: the glow is half as strong
+        (fill-ellipse image g cx cy 230 230 (scale-color glow (* 0.55 k)) 120)
+        (fill-ellipse image g cx cy 120 120 (scale-color glow (* 0.9 k)) 60)))
     ; two gold rings and a ring of petals
     (let ((ring (new-layer image "ring" W H LAYER-MODE-NORMAL 100)))
       (gimp-context-set-foreground '(255 214 120))
@@ -47,6 +55,21 @@
                    (xb (+ cx (* 222 (cos (+ a w))))) (yb (+ cy (* 222 (sin (+ a w))))))
               (fill-poly image ring (list x0 y0 xa ya x1 y1 xb yb) '(255 226 150))
               (loop (+ k 1))))))
+    ; Starfall: a field of stars and a crescent moon behind the compass star
+    (if (equal? theme "night")
+        (let ((sky (new-layer image "sky" W H LAYER-MODE-SCREEN 100)) (mn (new-layer image "moon" W H LAYER-MODE-NORMAL 100)))
+          (let loop ((k 0))
+            (if (< k 150)
+                (let* ((x (between r 30 (- W 30))) (y (between r 30 (- H 30))) (rad (between r 0.9 2.6)))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 50000)
+                      (fill-ellipse image sky x y rad rad (scale-color '(255 248 226) (between r 0.4 1.0)) 0))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image sky 0.6 0.6 0)
+          (fill-ellipse image mn (- cx 22) cy 158 158 '(255 240 196) 0)
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- cx 22 132) 46) (- cy 142) 284 284)
+          (gimp-edit-clear mn)
+          (gimp-selection-none image)
+          (plug-in-gauss RUN-NONINTERACTIVE image mn 1.2 1.2 0)))
     ; the compass star: eight points, long on the axes
     (let ((st (new-layer image "star" W H LAYER-MODE-NORMAL 100)))
       (let loop ((k 0))
@@ -83,7 +106,7 @@
       (for-each (lambda (p) (fill-poly image bd (list (car p) (- (cadr p) 15) (+ (car p) 15) (cadr p) (car p) (+ (cadr p) 15) (- (car p) 15) (cadr p)) '(255 226 150)))
                 (list (list 40 40) (list (- W 40) 40) (list 40 (- H 40)) (list (- W 40) (- H 40)))))
     ; foil sheen across the top left and grain
-    (let ((sh (new-layer image "sheen" W H LAYER-MODE-SCREEN 30)))
+    (let ((sh (new-layer image "sheen" W H LAYER-MODE-SCREEN (if night 18 30))))
       (fill-poly image sh (list 0 0 360 0 0 560) (scale-color light 0.8))
       (plug-in-gauss RUN-NONINTERACTIVE image sh 60 60 0))
     (let ((flat (car (gimp-image-flatten image))))
