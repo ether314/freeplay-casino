@@ -4503,3 +4503,13 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official at 667 by 375: both still below (12 and 29 px). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both pictures whole at 48 px.
 - Next: item 5 of set 1124 (568 by 320 landscape sweep for the owner), then write a new Vision list.
 
+## Set 1128: 568 by 320 sweep recorded; Vision list refilled (2026-12-09)
+- Sweep at 568 by 320 (317 screens): sideways 0. Main action below the fold on 279 screens, the same set of routes as after set 1117 (diff empty: no route lost or gained its main action in sets 1118 to 1127). Figures in the scratchpad as ls568d.txt.
+- Five new Vision items, each with its check and starting figure:
+  1. Rock Paper Scissors Boost (404 px, set 1127): its game head wraps to two lines (51 px against 34). Find the head's real class in the DOM first (the set 1127 selector did not match), then keep the title on one line in landscape. Check: boost Play bottom at 667 by 375; head height 34 px.
+  2. Two Dice (433 px, set 1110): the Pick label on its own line above the numbers, as Chuck-a-Luck had (set 1119). Check: Roll bottom at 667 by 375. Starting figure: Roll 433 px.
+  3. Triple Pick (roll row, measured first): the same stack as Chuck-a-Luck (set 1126); the dice 48 px and spacing trim. Check: Roll bottom at 667 by 375. Starting figure: measure first.
+  4. Dice Duel (screen and Roll, measured first): the Roll row after the two-column screen (set 1032); the spacing trim. Check: Roll bottom at 667 by 375.
+  5. Dragon Tiger: recorded dead end (set 1122). Not re-run; skip.
+- Started: item 2 (Two Dice's Pick label), measured first.
+
