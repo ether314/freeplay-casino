@@ -49681,3 +49681,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1442. Vision: the lobby odds check at 320 px. Check: `odds-split.cjs --lobby --widths 320` exits 0.
   1443. Vision: the lobby dot check at 1280 px. Check: `audit.cjs --ids lobby --widths 1280` is clean.
 - Start: queue item 1441.
+
+## Set 1394 (items 1441, 1442 and 1443 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1441: `audit.cjs --ids lobby --widths 320` clean, exit 0.
+- Item 1442: `odds-split.cjs --lobby --widths 320` clean on 327 tile descriptions (7 "N to M" phrases), exit 0.
+- Item 1443: `audit.cjs --ids lobby --widths 1280` clean, exit 0.
+- No game or shared file changed. Checks only.
+- Queue (open):
+  1444. Vision: the lobby dot check at the top of the dot range, 533 px (the audit's dot check runs up to 533 px). Check: `audit.cjs --ids lobby --widths 533` is clean.
+  1445. Vision: the lobby odds check at the same top width, 533 px. Check: `odds-split.cjs --lobby --widths 533` exits 0.
+  1446. Vision: the repeatroll pair at the dot-check top width, 533 px. Check: `audit.cjs --ids repeatroll,repeatrollboost --widths 533` is clean.
+- Start: queue item 1444.
