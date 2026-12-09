@@ -47889,3 +47889,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1495. Vision: roulette's Spin button shows the enabled look (opacity 1) after its first step at 390 × 844. Check: computed opacity of the enabled Spin is 1 after a chip and a spot (to be measured).
 - Start: queue item 1493.
 
+## Set 1266 (1493 and 1494 pass; 1495 passes on a re-read; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1493 (roulette's Clear presses, real mouse press, 390 × 844, after a bet): transform changes while held. Passes.
+- Item 1494 (roulette's Undo presses, real mouse press, 390 × 844, after a bet): transform changes while held. Passes.
+- Item 1495 (enabled Spin looks enabled): the first read (0.75) came after Clear and Undo, which clear the bet and disable Spin again, so it was the wrong state. Re-read straight after the bet: opacity 1, `disabled` false. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1496. Vision: roulette's bet spots press at 390 × 844 (a real press on a `.spot` changes its transform). Check: real press on the first enabled `.spot` changes its computed transform (to be measured).
+  1497. Vision: roulette's Repeat control presses at 390 × 844 (a real press on the ghost button labelled Repeat changes its transform). Check: measured (to be measured).
+  1498. Vision: roulette's spin result line (`.rl-msg`) is inside the viewport after a spin at 390 × 844 (no hidden result). Check: `.rl-msg` top and bottom inside 0 to 844 after a spin (to be measured).
+- Start: queue item 1496.
+

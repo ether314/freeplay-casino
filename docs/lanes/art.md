@@ -13327,7 +13327,10 @@ Queue 760 (2026-12-09):
 
 Queue 760 item 2, standing: no srcset or css change this cycle; audit not run.
 
-Start: queue 761 (write it next session or the next run: the seven gem's master, then the paytable at 1.5x).
+Queue 761 item 1 RESULT (2026-12-09, DONE): the seven gem's copies (`seven-gem-*`) are cut from `assets/symbols-3d/webp/seven-gem.webp` (384, lossy; `tools/assets/seven-gem-96.py` scores against it), NOT from `assets/symbols-3d/seven.png`. A first score against `seven.png` read 30.6 dB and was WRONG: `seven.png` is the master of `seven-96` and `seven-144` (both 99.0 at their own size), not of the seven gem. Against the right source: `seven-gem-96` at its own size 99.0 dB; at 72 px (the paytable on a 2x phone) 49.3 dB, above 42. `seven-gem-288` at its own size 44.6 dB. No change.
+Queue 761, next: the paytable at 1.5x (the 1280 by 800 at 1.5x icon box, 72 CSS px, not measured yet) with `tools/playtest/paytable-icons-probe.cjs` at `VIEWS=1280x800@1.5`, then score the drawn copy against its source as above.
+
+Start: queue 761 item 2.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
