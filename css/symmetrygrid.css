@@ -2,19 +2,23 @@
 .symmetrygrid { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .symmetrygrid .game-head { width: 100%; }
 .sg2-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
-.sg2-grid { display: grid; grid-template-columns: repeat(3, 46px); grid-auto-rows: 46px; gap: 5px; justify-content: center; padding: 4px 0; }
+.sg2-grid { display: grid; grid-template-columns: repeat(3, 34px); grid-auto-rows: 34px; gap: 4px; justify-content: center; padding: 2px 0; }
 .sg2-cell { border-radius: 10px; border: 2px solid transparent; }
 .sg2-cell.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); }
 .sg2-cell.light { background: linear-gradient(180deg, #fff3c4, #f2c75c); border-color: rgba(255, 255, 255, 0.6); }
 .sg2-cell.dark { background: linear-gradient(180deg, #4a3b8c, #2a1f55); border-color: rgba(190, 170, 255, 0.4); }
 .sg2-note { margin-top: 2px; min-height: 22px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--gold2); }
-.sg2-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
-.sg2-move { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 2px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); text-align: center; }
+.sg2-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; }
+.sg2-move { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 2px 2px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); text-align: center; }
 .sg2-move b { font-size: 16px; font-weight: 800; line-height: 1.1; }
 .sg2-move span { font-size: 10px; line-height: 1.1; }
 .sg2-move.now { border-color: var(--gold); color: var(--text); }
 .sg2-move.yes { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
 .sg2-move.no { opacity: 0.55; }
+.sg2-risk { display: flex; gap: 8px; justify-content: center; }
+.sg2-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.sg2-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.sg2-riskbtn:disabled { opacity: 0.6; }
 @media (max-width: 360px) { .sg2-grid { grid-template-columns: repeat(3, 42px); grid-auto-rows: 42px; } }
 @media (prefers-reduced-motion: reduce) { .sg2-grid { transition: none !important; } }
 @media (orientation: landscape) and (max-height: 430px) {
@@ -24,5 +28,6 @@
   .symmetrygrid .sg2-grid { grid-template-columns: repeat(3, 44px); grid-auto-rows: 44px; }
   .symmetrygrid .dice-message, .symmetrygrid .bj-panel, .symmetrygrid .hint { grid-column: 2; width: 100%; margin: 0; }
   .symmetrygrid .hint { display: none; }
+  .symmetrygrid .sg2-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .symmetrygrid .bj-panel { gap: 6px; }
 }

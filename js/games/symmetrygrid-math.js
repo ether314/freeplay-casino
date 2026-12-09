@@ -22,6 +22,10 @@ export const BAND_LABELS = ['No symmetry', 'One mirror line', 'Half turn only', 
 export const PAYS = [0.2, 1, 3, 6, 6, 15.24];
 /** The Boost: all eight symmetries pay 19.08x instead of 15.24x, for a 102% return. */
 export const BOOST_PAYS = [0.2, 1, 3, 6, 6, 19.08];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the symmetric patterns. No symmetry pays nothing (more than half of the deals); one mirror line pays 0.5x, a half turn 5x, two diagonals or two straight mirrors 12x and all eight 20.44x. */
+export const WILD_PAYS = [0, 0.5, 5, 12, 12, 20.44];
+/** The Boost's Wild table: the same 102.0000% return, all eight pay 24.28x. */
+export const BOOST_WILD_PAYS = [0, 0.5, 5, 12, 12, 24.28];
 
 /** The ids of the moves that leave a grid (nine values, row by row) looking the same. */
 export function symmetries(grid) {
