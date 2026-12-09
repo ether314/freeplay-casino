@@ -13231,7 +13231,10 @@ Queue 751 (remaining):
 3. Vision: the diamond phone margin (1.18 for the diamond too; 85 pairs under 41 at 1.09 in the sweep): confirm the diamond's count at its own K. Check: the count in these notes.
 4. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 751 item 2.
+2 RESULT (2026-12-09, DONE, shipped with the crown change): `tools/assets/tablet-reel-bands.py --phone`: margin 1.18 leaves 715 crown pairs under 41 (lowest 40.5 at 320 wide, density 2.44, box 107); 1.19 leaves 708, 1.2 leaves 481, 1.21 leaves 111, 1.22 leaves 0 (of 761,229), 1.25 and 1.3 leave 0. The file's comment ("1.17 leaves 13") is out of date against today's copy set.
+DECISION: crown `PHONE_K` 1.18 to 1.22 in `js/games/slots.js` (cross-lane for the games lane, logged below); diamond stays at 1.18 (0 under at 1.18). Device sweep (slots, 305 pairs): no reading under 41; 375 by 667 at 2x draws `crown-143` at 108 px, 46.6 dB (was 40.6, the queue 740 finding now closed). Lowest crown reading in the sweep: 41.6 (1536 by 864 at 1.25x, 147 px, NEAR, kept). Standing audit clean.
+
+Start: queue 751 item 3.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
