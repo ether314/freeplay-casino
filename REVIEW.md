@@ -357,3 +357,5 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 - [ ] Person-only (ui lane, 2026-12-09, set 1170 item 4): Baccarat's Deal sits 63 px below the fold at 667 by 375 (bottom 438 px). Bringing it up needs cards of about 60 px (now a 84 px row), zones 40 px (now 56) and no message line. Do you accept Baccarat's card size as it is (Deal below the fold on a phone held sideways), or want smaller cards?
 
 - [ ] Person-only (art lane, 2026-12-09, queue 791): the parked art items need masters a person can supply: (1) a boost SPIN master larger than 560 by 300 (the 784 px copy for the 1.5x boost reads 39.7 dB, and a larger master would make the cut a downscale); (2) a PNG master for `stage-gem-2x.webp` (the harness skips it, so the desktop 2x stage cannot be scored). Add either and the lane measures it.
+- [ ] Copy (ui lane, 2026-12-09, set 1175 item 1, for the games lane): Coin Streak labels its five steps "Rung 1" to "Rung 5" because it shares the ladder's screen code (js/games/ladder.js, mountLadder). Suggested copy: "Flip 1" to "Flip 5", or "Step 1" to "Step 5". This is a copy change in the games lane's file, so it is not made here.
+
