@@ -47299,3 +47299,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1359. Vision: the fold check stays clean after the sicbo and pickthree board changes. Check: `node tools/ui/fold-check.cjs` exits 0 and reports no new below-the-fold action or gap (to be re-run).
 - Start: queue item 1357.
 
+## Set 1221 (1357 to 1359 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1357 (pickthree's pinned chips at 320 × 568): four visible chips, each 60 × 60 px. Passes.
+- Item 1358 (audit on sicbo and pickthree at 320, 360 and 390 px): `node tools/ui/audit.cjs --ids sicbo,pickthree --widths 320,360,390` exits 0 ("AUDIT: clean"). Passes.
+- Item 1359 (fold check after the board changes): `node tools/ui/fold-check.cjs` exits 0; 316 routes, 310 action buttons measured, 0 folds, 101 stages, 0 gaps outside the band. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1360. Vision: pickthree's result line clears the pinned dock at 360 × 640 (the next width up from 320 × 568, where the board rule does not apply). Check: `.dice-message` bottom at most the dock's top at scroll 0 at 360 × 640 (to be measured).
+  1361. Vision: sicbo's bet buttons are in view at the bottom scroll at 320 × 568 (every on-screen dock button is hit at its centre, and at least one bet button is in view). Check: `elementFromPoint` on sicbo's dock buttons at the bottom scroll, 320 × 568 (to be measured).
+  1362. Vision: pickthree's result line does not cover its chips in landscape at 844 × 390 (the result line is above the chips or clear of them). Check: no `.dice-message` box intersects a visible `.bj-panel .chip` at 844 × 390, scroll 400 px (to be measured).
+- Start: queue item 1360.
+
