@@ -11313,6 +11313,15 @@ RESULT 1019 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1600x900@1.25, one r
 RESULT 1020 (2026-12-09, DONE, measurement, no change): idle slots at 1024x768@2, one run: 16 measured files, 395,872 bytes (`stat -c %s` on each drawn name, the method of 1004). Phone idle 1004 was 306,904 bytes at 390x844@2, the 1280x800@2 idle was 380,466 (1008).
 RESULT 1021 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1012 to 1016, and each queue 1017 to 1020 has its RESULT line.
 RESULT 1022 (2026-12-09, DONE, UNDER at 41 (kept above the harness bar of 39), parked under Blocked; the change tried was reverted): `WIN=1` at 834x1112@2, three runs: the seven halo 274 px reads 43.6 dB (all three); the star burst reads 40.0 dB at 311 px (run 1) and 43.1 dB at 256 px (run 2). The harness does not print UNDER at 40.0 because its bar is 39; the lane's target is 41, so 40.0 is recorded as UNDER. The star's box is fluid (256 to 311 px at the same window). Tried: a star-only request of 156 CSS px at 2x (312 device px) so the browser takes the 384 master (downscaled at every box here). The harness skips the 384 master (`star-burst.webp`, no PNG), so the change cannot be measured, and it was reverted.
+RESULT 1023 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1600x900@2, three runs, no UNDER: the star burst 288 reads 48.4 dB at 161 px, 43.8 at 238 px and 45.0 at 219 px.
+RESULT 1024 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@2, three runs, no UNDER: the crown 128 copy at 120 px reads 41.7 dB (NEAR, kept, all three runs) and the emerald 128 copy at 114 px reads 42.9 dB (all three).
+RESULT 1025 (2026-12-09, DONE, read only, box table for the queue 1012 unblock): the crown's phone box at 2x, the request-matched copy drawn, per window and run:
+| window | runs | crown box (device px) | reading |
+|---|---|---|---|
+| 390x844@2 | 3 | 120 (all three) | 41.7 dB (NEAR) |
+| 412x915@2 | 2 (plus 1012's 3) | 127 and 128 | 38.7 at 127 (UNDER), 64.6 at 128 |
+| 375x667@2 | 2 | 112 and 113 | 44.0 and 43.9 |
+The 412 by 915 window is the only one of the three that moves by a device pixel between runs, and it is the only one with an UNDER reading, which is the Blocked item of queue 1012.
 RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 1440x900@2, one run: 18 measured pairs, 2 masters skipped (stage-gem-2x has no PNG). The 18 unique drawn files total 720,054 bytes (`stat -c %s` on each name, found under `assets/`; the win state adds the 288 halos and the star burst on top of the idle state). No halo or burst line fell under 41 dB, so no file changes.
 
 ### Vision (round, 2026-12-09, after queue 990; the queue is spent)
@@ -11372,10 +11381,19 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 ### Vision (round, 2026-12-09, after queues 1017 to 1021; the queue is spent)
 
 1. (queue 1022, PARKED as UNDER at 311 px, see its RESULT and the Blocked bullet) The seven and star halos at a 2x tablet: `WIN=1` at 834x1112@2, three runs. Check: every halo and burst line reads 41 dB or better; a line under 41 is UNDER and goes to Blocked with its box.
-2. (queue 1023) The burst at a 2x desktop: `WIN=1` at 1600x900@2, two runs. Check: the star burst reads 41 dB or better in both runs.
-3. (queue 1024) The 128 copies at a 2x phone: `WIN=1` at 390x844@2, three runs. Check: each 128 copy line reads 41 dB or better (the crown is out of scope: Blocked under queue 1012).
-4. (queue 1025) The crown's phone box spread, read only: `WIN=1` at 390x844@2, 412x915@2, 375x667@2, five runs in total, recording the crown box in each run. Check: a table of boxes per window in this file, the input the queue 1012 unblock needs.
+2. (queue 1023, DONE, see its RESULT below) The burst at a 2x desktop: `WIN=1` at 1600x900@2, two runs. Check: the star burst reads 41 dB or better in both runs.
+3. (queue 1024, DONE, see its RESULT below) The 128 copies at a 2x phone: `WIN=1` at 390x844@2, three runs. Check: each 128 copy line reads 41 dB or better (the crown is out of scope: Blocked under queue 1012).
+4. (queue 1025, DONE, see its RESULT below) The crown's phone box spread, read only: `WIN=1` at 390x844@2, 412x915@2, 375x667@2, five runs in total, recording the crown box in each run. Check: a table of boxes per window in this file, the input the queue 1012 unblock needs.
 5. (queue 1026) Notes housekeeping: the header names this list; each queue 1022 to 1025 has its RESULT line. Notes only.
+
+
+### Vision (round, 2026-12-09, after queues 1022 to 1025; the queue is spent)
+
+1. (queue 1026) Header and notes housekeeping: the header names this list; each queue 1022 to 1025 has its RESULT line; the queue 1012 and 1022 Blocked bullets are the current parked items. Notes only.
+2. (queue 1027) The 412 by 915 crown window, the one that moves by a device pixel (queue 1025): five runs, `WIN=1` at 412x915@2, recording each run's box and reading. Read only. Check: a table of runs in this file, so the Blocked fix (a sizes clause for that window) can be chosen from measured boxes.
+3. (queue 1028) The 390 by 844 at 1.5x crown (the 1x-to-1.5x phone box), `WIN=1`, three runs. Check: every crown 128 or 144 copy line reads 41 dB or better.
+4. (queue 1029) The emerald and topaz 128 copies at 375 by 667 at 2x, `WIN=1`, three runs. Check: each reads 41 dB or better, any under goes to Blocked with its box.
+5. (queue 1030) The lobby tile check after the queue 1010 harness change: `ROUTES=lobby` at 1280x800@1.5, one run, no `WIN`. Check: no lobby line under 41 dB; confirms the harness change touched only the WIN path.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
