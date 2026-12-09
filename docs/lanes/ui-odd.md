@@ -3987,3 +3987,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: a dealt hand (3 cards and 2 cards) checked by measurement: cards inside each hand, no overflow, sideways 0. The screenshot was taken after the page scrolled to the stake panel, so the measurement is the check here, not the picture. `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
 - Next, set 1058: Baccarat's road row (26 px) and the stake panel are the remaining blocks above the zones; a block dump of the felt padding and the hint (59 px, below Deal so not a lever) first. Or move on: the family's remaining height is 108 px and has no single block left to remove.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1058 result (2026-12-09): cabinet family (Girls, the sins, Slots), decision: accepted limit
+- Item 1 DONE (block dump of `#/girls` and `#/wrath`, 667 by 375): the stage is a fixed 870 px slot cabinet (`.cabinet` 810 px, hint at 1011 px). Existing zoom rules (`css/girls.css:11-12`, `css/app.css` stage rules) only apply at 901 px and wider, so at a 667 px phone landscape the stage is full size.
+- Item 2 DECIDED (kind 2): no landscape rule for this family. Zooming to bring Spin above 375 px needs a scale near 0.3, which takes the controls far below the 44 px tap size, and even a 0.5 zoom leaves Spin near 580 px. Recorded as part of the accepted landscape height limit (set 1021). The family stays in the list as a known scroll screen, not a queue item.
+- Item 3: no code change in this set; notes only.
+- Next, set 1059: the remaining reachable routes are the smaller-gain families (Baccarat road row and felt; Lucky 5 pays; Chuck-a-Luck pays line; Three/Five Faces pays lines). Take the one with the largest single block in the list above, starting with Lucky 5's pays line.
+- Usage figures: not visible (weekly and five-hour).
