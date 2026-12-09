@@ -40,13 +40,21 @@
       (gimp-selection-none image)
       (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder) 20 34))))
+    ; pack rounds, round 14: the 18 equal wedges read as flat beige bands across the whole label; they now alternate wide and narrow and fade out with the distance from the mascot (a radial layer mask), a sunburst that glows from the middle
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder) 26 42))))
       (let loop ((k 0))
         (if (< k 18)
-            (let* ((a (* k (/ 6.2832 18))) (a2 (+ a 0.11)) (R 1400))
+            (let* ((a (* k (/ 6.2832 18))) (a2 (+ a (if (even? k) 0.15 0.06))) (R 1400))
               (fill-poly image ray (list (* W 0.5) (* H 0.55) (+ (* W 0.5) (* R (cos a))) (+ (* H 0.55) (* R (sin a))) (+ (* W 0.5) (* R (cos a2))) (+ (* H 0.55) (* R (sin a2)))) (scale-color light 0.9))
               (loop (+ k 1)))))
-      (plug-in-gauss RUN-NONINTERACTIVE image ray 5 5 0))
+      (plug-in-gauss RUN-NONINTERACTIVE image ray 5 5 0)
+      (let ((mk (car (gimp-layer-create-mask ray ADD-MASK-WHITE))))
+        (gimp-layer-add-mask ray mk)
+        (gimp-selection-none image)
+        (gimp-context-set-foreground '(255 255 255))
+        (gimp-context-set-background '(36 36 36))
+        (gimp-context-set-gradient "FG to BG (RGB)")
+        (gimp-edit-blend mk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.55) (* W 0.5) (+ (* H 0.55) 760))))
     ; Starfall: a field of stars and a crescent moon behind the mascot
     (if night
         (let ((sky (new-layer image "sky" W H LAYER-MODE-SCREEN 100)) (mn (new-layer image "moon" W H LAYER-MODE-NORMAL 100)))
