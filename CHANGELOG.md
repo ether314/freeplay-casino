@@ -1,3 +1,7 @@
+## UI lane: the face-family dice are a little smaller on a phone held sideways
+
+On a phone held sideways, the face-family games' dice (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) were 64 px. They are 56 px, so Roll moves up from 460 to 452 px at 667 by 375. The die stays whole, and the portrait layout is unchanged.
+
 ## UI lane: Vault Key's cards and doors share one row on a phone held sideways
 
 On a phone held sideways (667 by 375 and wider), Vault Key's four cards and three doors sit on one row, not two. Deal moves up from 407 to about 315 px, so it is on screen. On a narrower 568 by 320 screen the bet line wraps, which stops a 71 px sideways scroll. Deal is lower there (535 px), as it is on that screen for every route. Portrait is unchanged.

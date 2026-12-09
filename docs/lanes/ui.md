@@ -47972,3 +47972,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1512. Vision: roulette's result line stays inside the viewport at 412 × 915 after a spin (scroll 0). Check: `.rl-msg` top ≥ 0 and bottom ≤ 915.
   1513. Vision: roulette's Spin is fully lit after a bet at 412 × 915. Check: after a chip and a spot, Spin's `disabled` is false and its computed opacity is 1.
 - Start: queue item 1511.
+
+## Set 1272 (1511, 1512 and 1513 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1511 (bet spots press at 360 × 640, real mouse press): transform `matrix(1, 0, 0, 1, 0, -1)` while held. Passes.
+- Item 1512 (result line inside the viewport at 412 × 915, scroll 0, after a spin): `.rl-msg` top 229, bottom 259, viewport height 915. Passes.
+- Item 1513 (Spin fully lit after a bet at 412 × 915): `disabled` false, opacity 1. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set. The presses and the result line pass everywhere measured, so the next checks look at tap-target size, which could still fail.
+- Queue (open; three items):
+  1514. Vision: roulette's bet spots are at least 44 × 44 px at 320 × 568 (phone tap-target size). Check: the first enabled `.spot`'s bounding box is at least 44 px in both width and height.
+  1515. Vision: roulette's Repeat is at least 44 px tall at 320 × 568. Check: Repeat's bounding box height is at least 44 px at 320 × 568.
+  1516. Vision: roulette's Undo and Clear are at least 44 px tall at 320 × 568. Check: both bounding boxes are at least 44 px tall at 320 × 568.
+- Start: queue item 1514.
