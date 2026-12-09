@@ -50525,3 +50525,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1671. Vision: make `small-text.cjs` honour `--widths`. Check: `--widths 1280` prints 1280 px in its summary line, exit 0.
   1672. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1670.
+
+## Set 1464 (item 1670 done: the five extra 360 by 740 folds)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1670 method: a scratch worktree of a929131d (the set 1410 commit that recorded the 1503 figure), `fold-check.cjs --width 360 --height 740` there: 326 buttons, 113 folds. Current main: 325 buttons, 117 folds. Diff of the FOLD lines:
+  - New folds (bottom px, fold 740): cyclecount Deal 784, cyclecountboost Deal 784, dialspreadboost Spin 743, zigzag Deal 769, zigzagboost Deal 773.
+  - No longer folds: plinkoboost (now above the fold; it was 774 px before).
+- Cause: the games lane's "Calm or Wild" pay tables, shipped 2026-12-09 in e04b0569 (Cycle Count and Boost), c8ac47af (Zigzag and Boost) and 191b3e52 (Dial Spread and Boost). Each adds rows to the pay table in the stage, so the main button sits 3 to 44 px lower on a 740 px phone. This is a height-limit family, not a ui-lane CSS regression. The count change is not a bug in the new tables; the tables are correct per their own checks.
+- Decision (recorded per the Blocked rule, kind 2): no fix in this set. The fix options are (a) a tighter pay-table row height in the shared stylesheet, or (b) moving the Calm or Wild table below the button. Option (a) would change every game's stage height, so it is not made without a measurement across all routes; recorded as queue item 1671 for this lane. Option (b) is a games-lane layout choice and is left to that lane.
+- No game or shared file changed in this set. The scratch worktree was removed.
+- Queue (open), new Vision items:
+  1671. Vision: measure the pay-table row height that the three Calm or Wild stages add (`fold-check.cjs --width 360 --height 740 --ids cyclecount,zigzag,dialspreadboost`), and decide between a tighter row (shared stylesheet, measured across every route) and a games-lane change. Check: each of the five stage bottoms named with its px, and the decision written here.
+  1672. Vision: `small-text.cjs` honours `--widths` (shared tooling). Check: `--widths 1280` prints 1280 px in its summary, exit 0.
+  1673. Vision: `text-widows.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1671.
