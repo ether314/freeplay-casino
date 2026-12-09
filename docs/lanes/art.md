@@ -13295,7 +13295,9 @@ Queue 757 (2026-12-09):
 2. Vision: the bulb ring (`bulb-ring-wide.svg`) at 1440 by 900: the harness cannot measure SVG; check its drawn size and that it is not clipped at 1x. Check: the size in these notes.
 3. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 757 item 1.
+1 RESULT (2026-12-09, DONE, one run): the 1x stage at 1366 by 768 and at 1280 by 720 both draw the cover box at 1002 to 1005 by 626 to 628 px, 42.5 dB. The desktop 1x stage survey now reads 41.3 (1920 by 1080), 42.0 (1440 and 1600 by 900), 42.5 (1280 by 720 and 1366 by 768). Only 1920 by 1080 is under 42; it stays NEAR.
+
+Start: queue 757 item 2.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
