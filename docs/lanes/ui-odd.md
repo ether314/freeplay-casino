@@ -4229,3 +4229,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Vision 2: Chuck-a-Luck's dice 64 to 56 px in landscape. Official: Roll bottom 479 to 471 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 2x: the three dice faces are intact.
 - Partial: 96 px below the fold.
 - Next: Vision 3 (Suit Hunt draw row) needs a markup decision; Vision 5 (lottery grid) is a measurement first. Both are in the Vision list with their checks.
+
+## Set 1091 result (2026-12-09): lottery stats row, a rejected trial (Vision 5 measured)
+- Block dump first: stats row 138 to 195 px (two blocks of two lines), the grid 244 px (five rows of 44 px), the draw strip 68 px, Draw at 613 to 673 px (official bottom 673).
+- Trial (reverted, no change shipped): the stat blocks as one line each (label and value side by side). The stats wrapped to two rows (the HUD's wrap rule, UI-W429-13, and its 380 px width), the box grew to 114 px, and Draw moved to 729 px. Rejected: the HUD is a wrapping row by design (WCAG text spacing); changing its layout is a markup or width decision, not a rule.
+- The landscape run for lottery is back to its set 1087 figure (673 px) after the revert.
+- Vision 5 (lottery grid) is not rule-sized: the grid is five rows already, and the stats row is a wrapping design. Closed as a measured dead end for the rule approach; the next lever would be a 40 px grid (a tap-size decision: 44 px is the floor the lane keeps).
+- Next: nothing rule-sized is left in Vision items 1 to 5. Write five new Vision items at the next step.
