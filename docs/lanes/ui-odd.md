@@ -4931,3 +4931,21 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Found by a probe of the button positions: Climb at 348 to 396 px at 844 by 390, so the bottom 6 px were off the screen (the screenshot in set 1165 had shown it flush). The earlier check counted only the main action, so it missed this. Rule: rungs 24 px (was 26). Climb 338 to 386 at 844 by 390 (on screen); at 667 by 375 Climb moves to 352 to 400 (25 px below; the owner item in REVIEW.md now reads 25 px, not 35). Sideways 0.
 - Lesson: check every button's bottom against the viewport, not only the main action.
 
+## Set 1178 finding (2026-12-09): play areas below the fold on the arcade screens (every visible button, not only the main action)
+- Measured with a probe (every visible button whose bottom passes the viewport, 667 by 375 and 844 by 390):
+  - Ladder, Ladder Boost, Coin Streak: Climb and Cash out below the fold at 667 by 375 (352 to 400 px; the recorded trade-off). At 844 by 390 they are on screen (set 1177).
+  - Dig: the second cell row at 329 to 388 px at 667 by 375; the third at 377 to 436 px at 844 by 390.
+  - Whack: the holes 4 to 6 (second row) at 352 to 464 px at 667 by 375 and 335 to 447 at 844 by 390.
+  - Reaction: the reaction pad at 228 to 528 px at 667 by 375 and 211 to 511 at 844 by 390 (the pad is 300 px tall).
+  - Echo: the gem cells at 262 to 405 px at 667 by 375 (the bottom 30 px off the screen).
+  - Strike: the "Stop the market" control at 296 to 596 px (a tall control).
+- These are play areas, not start buttons, so the landscape check (which tests the main action) did not catch them. A player must scroll to reach them in landscape. Decision: fix the cell and pad sizes first (Echo, Dig, Reaction), measured; the Whack holes and the Strike control need a layout decision and go to REVIEW.md if they cannot fit.
+
+## Set 1178 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Echo's gem cells at 667 by 375: shrink the cells in landscape so their bottom is at or above 375 px (start 405). Check: a probe shows no cell bottom past 375; sideways 0; a 2x look.
+  2. Reaction's pad at 667 by 375: a pad of about 200 px so it ends on screen (start 528). Check: the probe shows the pad bottom at or above 375; Start still on screen.
+  3. Dig's cells at 667 by 375: the cells at 50 px so the second row ends at or above 375 (start 388). Check: the probe; a 2x look.
+  4. Whack's holes at 667 by 375: measure the three rows; decide whether all holes can fit (start: holes 4 to 6 at 464), or record a REVIEW.md item. Check: the decision recorded.
+  5. Strike's control at 667 by 375: measure the 300 px control and decide (start 596). Check: the decision recorded.
+- Started: item 1 (Echo's gem cells, by probe).
+
