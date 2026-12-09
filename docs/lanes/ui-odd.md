@@ -5660,3 +5660,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens); smoke test on the four routes, dice, slots.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: headshigh, headshighboost, tailseven, tailsevenboost (332 px), measured the same way.
+
+## Set 1237 (2026-12-09): Heads and High and Tails and Seven at 568 by 320
+- Rule UI-O1237-1 (landscape, max-height 330px): ck-dice zoom 0.8 on headshigh, headshighboost, tailseven and tailsevenboost. The die is 67 px tall and the chips and bet line stack, so Play ended at 336 px. Zoom 0.8 brings it on screen.
+- Rejected: putting chips and bet line side by side (the grid rule). The bet line wrapped inside its column and grew to 82 px, which made Play end lower (336 px).
+- Count 225 to 221. Diff against the last run: only the four target routes changed. Audit at 320 and 390 clean (4 screens); screenshot at 568 by 320 checked (Play on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 345 px group (acehunt, aceorking, topcard and boosts), measured with stack.cjs first.

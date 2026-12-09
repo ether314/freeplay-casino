@@ -1,3 +1,10 @@
+## UI lane: Heads and High's and Tails and Seven's Play button is on screen on a phone held sideways at 568 by 320
+
+The die is drawn a little smaller in that size, so the chip row and the bet line fit above the bottom edge and Play ends on the screen. The routes below 320 px go from 225 to 221.
+
+## Games lane: Cycle Count and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 120 arrangements). Wild pays nothing for one or two cycles and moves the money to three, four and five cycles (0.5×, 6×, 37.7×; 44.9× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 ## UI lane: Just One Big and Same Half's Roll button is on screen on a phone held sideways at 568 by 320
 
 The dice row has no gap below it, the paytable sits flush against the bet line, and the Roll button has less padding in that size, so Roll ends on the screen. The routes below 320 px go from 229 to 225.
