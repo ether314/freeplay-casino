@@ -13454,12 +13454,13 @@ Queue 785 item 4 RESULT (DONE, no change): the lobby symbols at 1920 by 1080 at 
 Queue 785 item 5, standing: no srcset change shipped in queue 785 (the 147 change was reverted); audit not due.
 Queue 785 is done.
 
-Queue 786 (2026-12-09), next to start: item 1.
-1. Vision: the reel symbols at 1024 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
-2. Vision: the paytable icons at 1024 by 768 at 1.25x (`pt60.py`). Check: the lowest reading in these notes.
-3. Vision: the lobby symbols at 1024 by 768 at 1.25x (`WINDOWS=1024x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
-4. Vision: the lobby dice at 1024 by 768 at 1x, scrolled (the lobby reader `VIEWS=1024x768@1` then `score_tiles.py`). Check: the lowest reading in these notes.
-5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+Queue 786 (2026-12-09), measured at 1024 by 768 (no copy changed, nothing shipped in the srcset or css):
+1. RESULT: reel symbols at 1024x768@1.25, three runs. Lowest: stage-gem cover 41.4 dB (NEAR, known family), diamond-143 at 128 px 41.9 dB (NEAR), reel-velvet 42.8, spin-sheen-48 43.0. Nothing under 41.
+2. RESULT: paytable icons at 1024x768@1.25, 60 device px (`pt60c.py`): lowest diamond 48.73 dB; crown 49.15, seven-gem 51.32, bars 52.82, emerald 50.51, amethyst 49.55, topaz 50.41, ruby 50.62. All above 42.
+3. RESULT: lobby symbols at 1024x768 DS=1.25 MIN=42: all 10 pairs at or above 42, lowest 44.61 dB.
+4. RESULT: lobby dice at 1024x768@1 (tile reader, scrolled), `score_tiles.py`: lowest 42.46 dB, all six at or above 42.
+5. Standing audit: not run; no srcset or css change shipped in this queue.
+Queue 787 next: the first item of the list that follows, the crown-160 at 147 device px at 1440 by 900 at 1.25x (item 1 there), then its three follow-ups.
 1. Vision: the crown-160 at 147 device px (41.6 dB, NEAR) at 1440 by 900 at 1.25x: the same family as the 146 and 147 crown boxes of queues 542 and 692. Cut an exact 147 lossless crown copy (`assets/symbols-3d/webp/crown-147.webp`, from `assets/symbols-3d/crown.png`), add it to the sharp srcset for the crown only in `js/games/slots.js` (the 146 and 160 entries are at the same place), and measure at 1440 by 900 at 1.25x, 1280 by 800 at 1.25x and 1920 by 1080 at 1.25x. Adopt only if the 147 box reads 42 or higher and the neighbouring boxes stay at their readings. Check: the readings in these notes.
 2. Vision: the reel symbols at 1920 by 1080 at 1.25x, three runs after item 1. Check: no copy under 41.
 3. Vision: the paytable icons at 1920 by 1080 at 1.25x after item 1 (`pt60.py`). Check: the lowest reading in these notes.
