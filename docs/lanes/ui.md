@@ -47691,3 +47691,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1450. Vision: the result lines of sicbo, pickthree and mines are not clipped at 320 × 568 (scrollHeight at most clientHeight plus 1). Check: `.dice-message` on each route at 320 × 568 (to be measured).
 - Start: queue item 1448.
 
+## Set 1251 (1448 to 1450 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1448 (crash audit at 320 and 390 px): `node tools/ui/audit.cjs --ids crash --widths 320,390` exits 0 ("AUDIT: clean"). Passes.
+- Item 1449 (crash's dock rows in order at 390 × 844): auto row 473 px, chip row 555 px, bet line 627 px (top values increase). Passes.
+- Item 1450 (result lines not clipped at 320 × 568): sicbo 45 of 45, pickthree 54 of 54, mines 48 of 48. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1451. Vision: the dock's bet-amount readout is not clipped on the six chip games at 320 × 568 (scrollWidth at most clientWidth plus 1 on each visible `.bet-amount`). Check: measured on each route (to be measured).
+  1452. Vision: the chip labels in each dock are not clipped on the six chip games at 320 × 568 (scrollWidth at most clientWidth plus 1 on each visible `.chip`). Check: measured on each route (to be measured).
+  1453. Vision: crash's auto cash-out label is visible at 390 × 844 (the `.crash-autos > .label` has a box at least 60 px wide and is not hidden). Check: measured at 390 × 844 (to be measured).
+- Start: queue item 1451.
+
