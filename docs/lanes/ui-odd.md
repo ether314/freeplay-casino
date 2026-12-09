@@ -5154,3 +5154,12 @@ Decision: this is a real regression for landscape tap targets. The fix is not a 
 
 The 11 routes the sweep missed were probed in a second run: arcade, catch, dig, echo, lockpick, memory, play-money, reaction, stack and strike have no small drawn controls at 667 by 375; progress has 4 (added to docs/lanes/reports/drawn667.txt). Total of 318 routes: 137 with no small drawn control, 181 with at least one (the first run's 127 clean and 180 with one, plus the second run's 10 clean and progress).
 - Next: set 1189 item 1 (measure the zoom's effect on the fold).
+
+## Set 1189 item 1 result (2026-12-09): the zoom's effect on the fold, at 667 by 375
+
+Probe over HTTP (all 318 routes; the file:// run was invalid because module scripts do not load from file://, and an earlier background run died at 167 routes). Per route: the count of visible buttons whose top is in view and whose bottom passes 375 px, with the game screen's zoom as shipped, and with its zoom set to 1. List: docs/lanes/reports/zoom-fold667.txt (route, zoom on, zoom off).
+- Zoom on: 22 routes have a control below the fold (roulette 14, lottery 10, keno and keno boost 10 each, pick three 5, dig 5, bingo 5, and others).
+- Zoom off: 98 routes have one.
+- Removing the zoom never reduces a crossing (0 routes), and it adds 76 routes that have one.
+Decision: keep the zoom. It holds the fold for 76 routes. The drawn 33 px chips (route list in the set 1189 sweep) are the cost; a fix that enlarges them (59 px CSS) adds about 11 px per chip row and could move the 22 routes that are already over the fold further down, so it needs a per-route fit test rather than one rule. Rejected: removing the zoom (98 routes below the fold).
+- Next: set 1189 item 2, reworded as a fit test: enlarge the chips and bet tools to 59 px at max-height 380 on a route only if its fold count stays at or below the zoom-on count above, and record the route's new count. Start with the 22 routes in the list, and do not change any route that gets worse.
