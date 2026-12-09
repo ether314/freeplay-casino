@@ -48984,3 +48984,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1712. Vision: baccarat's Deal keeps one line at 360 × 640. Check: baccarat's exact "Deal" button counts one rendered text line at 360 × 640.
   1713. Vision: mines' Start keeps one line at 412 × 915. Check: mines' exact "Start" button counts one rendered text line at 412 × 915.
 - Start: queue item 1711.
+
+## Set 1343 (1711, 1712 and 1713 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1711 (roulette's Spin one line at 360 × 640 after a chip and a spot): one rendered line. Passes.
+- Item 1712 (baccarat's Deal one line at 360 × 640): one rendered line. Passes.
+- Item 1713 (mines' Start one line at 412 × 915): one rendered line. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1714. Vision: keno's dock labels keep one line at 360 × 640. Check: every visible button in keno's dock counts one rendered text line at 360 × 640.
+  1715. Vision: crash's Bet keeps one line at 360 × 640. Check: crash's exact "Bet" button counts one rendered text line at 360 × 640.
+  1716. Vision: blackjack's Deal keeps one line at 360 × 640. Check: blackjack's exact "Deal" button counts one rendered text line at 360 × 640.
+- Start: queue item 1714.
