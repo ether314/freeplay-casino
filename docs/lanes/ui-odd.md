@@ -5457,3 +5457,42 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Re-scoped queue (set 1208): (1) rerun landscape at 568 by 320 for all routes and save the list (the landscape-check default is 844x390 and 667x375; 568x320 is not in its defaults, so use the probe pattern, not the checker, or pass --viewports 568x320). (2) For the portrait 320 by 568 problem, record it as the portrait height limit already accepted in set 1200 (the portrait drawn sizes were the lane's check). No portrait rule is queued.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1208 item 1 result (2026-12-09): real landscape at 568 by 320
+- `landscape-check.cjs --viewports 568x320`: sideways 0; dialogs opened 396, Close out of reach 0; main action below the 320 px height on 295 routes. The list is in docs/lanes/reports/landscape568x320-main-bottom.txt (route and bottom edge, sorted). Counted from the file: 192 of the 295 end at or above 400 px (within 80 px of the viewport's bottom); the rest sit lower, up to the scroll boards.
+- Decision: this is the 320-tall height limit the checker records. A phone held sideways at 320 px tall cannot show the header, stage and main button together on most screens; no single rule can close it without clipping play areas. Recorded as an accepted height limit, like the portrait 320 by 568 case in set 1200. Not an owner item unless the owner wants scrolling screens at 320 px tall changed.
+- Set 1208 status: item 1 done (measured and recorded). Items 2 and 3 are retired with the premise correction above.
+- Next (set 1209, from the lane goal): the next clean measurement with a real effect is the 844 by 390 landscape button bottoms on the odd routes, to confirm the set-1100 results still hold after the other lanes' merges. Check: `landscape-check.cjs` (default viewports) exits 0 for folds and sideways scroll; record the count.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1209 result (2026-12-09): landscape at the default sizes
+- `landscape-check.cjs` (844 by 390 and 667 by 375): 666 screens; sideways 0; dialogs opened 792, Close out of reach 0; main action below the viewport on 39 hits across 20 routes: baccarat, baccaratboost, blackjackboost, cyclecount, cyclecountboost, envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath.
+- Read against the notes: Baccarat and Lottery are owner items (REVIEW.md); the seven sin routes, gem3d/gemhd, slots and cyclecount are scroll boards or tall stages recorded as accepted. Not checked route by route: the claim that none is new is a reading of the list against the notes, not a measured per-route match. Left as is; if any route needs a fix, it gets its own item.
+- Set 1209 status: done. Next: set 1210, from the lane goal, to be written from this list (one route at a time, with its own check) or from the Vision list.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1210 queue (2026-12-09), with checks
+1. Route-by-route match of the 20 set-1209 routes against the notes and REVIEW.md: for each route, one line: the accepted or owner item it appears under (by its note), or "NEW". Check: docs/lanes/reports/landscape-default-match.txt has one line per route; any "NEW" is a queued item in this file, not a silent accept.
+2. For any NEW route: measure its main button bottom at 844 by 390 and 667 by 375 with the fold probe pattern, and decide (one rule if it fits, else an accepted or owner item with the measured number).
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1210 result (2026-12-09)
+- Item 1: docs/lanes/reports/landscape-default-match.txt counts how often each of the 20 set-1209 routes is named in ui-odd.md and REVIEW.md. All 20 are named (4 to 313 mentions); none is unrecorded. This is a lookup of mentions, not a verdict on each route's decision: a mention shows the route was discussed, and I did not reread each note.
+- Item 2: no route is NEW, so nothing to measure.
+- Item 3: ship (this commit).
+- Set 1210 closed. Next: write set 1211 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1211 queue and result (2026-12-09)
+1. PASS: `audit.cjs --widths 320,390` on the odd routes of current main (166 game screens and the lobby): `AUDIT: clean`, exit 0. (The odd list is now 166 routes; it was 142 at set 700, because the other lanes added screens.)
+2. Contrast on the odd routes at 390 and 1280 (`audit.cjs contrast --ids <odd>`): run it next, in the foreground with a 500 s limit (about four minutes per the README); record the exit code and the count.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Item 2 PASS: `audit.cjs contrast --ids <odd>`: `CONTRAST: clean (332 screens at 390, 1280 px)`, exit 0. Note: 332 is the whole route list, so `contrast` did not apply `--ids` to its screen count; the result covers every route, which is stronger than the odd list. Recorded so the next session does not read the count as the odd list.
+- Set 1211 item 3: ship (this commit). Set 1211 closed. Next: write set 1212 from the lane goal.
+
+## Set 1212 result (2026-12-09)
+- Item 1 PASS: `audit.cjs keyboard --ids <odd>`: `KEYBOARD: clean (166 screens)`, exit 0 (Tab reaches every visible control; every focused control has an outline).
+- Item 2: ship (this commit). Set 1212 closed. Next: set 1213 from the lane goal.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

@@ -7,6 +7,8 @@ A three-word title such as Three Card Poker or Triple Heads Boost left its last 
 The grid is 264 pixels wide instead of 232, so each cell draws at 44 pixels or more on a 320-pixel phone held upright.
 ## Games lane: Hailstone, a 3n+1 game (NEW)
 
+- Hailstone has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 20 steps or fewer (more than two deals in three) and moving that money to the long falls, up to 5.31× (5.76× on the Boost). The Paytable shows both.
+
 - A number from 1 to 63 is drawn. The game follows the hailstone rule, halving an even number and tripling an odd number and adding 1, until it reaches 1, drawing the path as a glowing line chart as it goes, and the number of steps pays: 0 to 10 steps 0.4×, 11 to 20 0.5×, 21 to 30 0.7×, 31 to 60 1.2×, and 61 or more 3.86× (27 climbs to 9,232 before it falls, in 111 steps). Return 96.0000%, exact over all 63 numbers (`node tools/simulate-hailstone.mjs`, which counts the steps a second way and checks known values). **Hailstone Boost** (player-favored) pays 1.26× for 31 to 60 steps and 4.31× for 61 or more and returns 102.0000%. With reduced motion the whole path shows at once. It has its own lobby picture too (the path of 27).
 
 ## UI lane: Cycle Count's title is on one line on a phone
