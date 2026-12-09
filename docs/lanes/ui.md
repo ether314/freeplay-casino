@@ -49483,3 +49483,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1407. Vision: the odds sweep reads the open Paytable dialog's paragraphs at 390 px. Check: a Paytable opened on dice at 390 × 844 has no "N to M" phrase split across lines (the sweep currently reads only `.game p` and `.game .hint`; a dialog outside `.game` is not read yet, so the first step is to extend the selector and measure).
   1408. Vision: the text set by code (textContent, not h()) carrying an odds phrase. Check: `grep -n "textContent = " js/games/*.js` lists any odds phrase set that way; each one either goes through noBreakOdds or is named in the set with its reason.
 - Start: queue item 1406.
+
+## Set 1378 (1406 and 1407 pass; 1408 named for a measurement; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1406 (the odds sweep on the current main at 390 px): clean on 317 game screens, exit 0. Passes.
+- Item 1407 (the Paytable dialog's odds at 390 px), re-scoped: dice, keno, Low Dice and Two Reels have no Paytable control at all (`return-text --paytable`: "without a Paytable control: 4"). The Paytable control is on the newer games (Pack Rip, Gear Train, Cheapest Route, Compass Pick, Domino Chain, Gap Fill, Ring Echo, Multiplier Duo; found by grep). Pack Rip's Paytable opens at 390 px and has no "N to M" phrase in it, so nothing can split. Passes for Pack Rip; the other Paytables are for a later item.
+- Item 1408 (text set by code with an odds phrase): one hit, js/games/headshigh.js line 87, the result line "Not heads with a 4 to 6. Not this time." It is set with textContent after a roll, so it is not measured yet. It becomes item 1409.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1409. Measure the Heads and High result line at 390 px after a roll: "Not heads with a 4 to 6. Not this time." Check: the phrase "4 to 6" is on one rendered line. If it splits, the fix is noBreakOdds from js/ui.js applied where the message is set (a one-line import and call in js/games/headshigh.js: a cross-lane change, logged in cross-lane.md).
+  1410. Vision: the Paytable dialogs of Cheapest Route and Gap Fill at 390 px. Check: no "N to M" phrase in either dialog splits across lines (the probe in set 1378 reads `[role="dialog"]` after the Paytable control is clicked).
+  1411. Vision: the odds sweep and the Paytable probe at 320 px for Pack Rip. Check: the dialog's odds phrases, if any, are whole on their lines at 320 × 568.
+- Start: queue item 1409.
