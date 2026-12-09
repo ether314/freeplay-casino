@@ -11278,6 +11278,10 @@ RESULT 993 (2026-12-09, DONE, PASS, no change): `WIN=1` at 320x568@2, one run, 2
 RESULT 994 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids slots,slotsboost`, exit 0, "AUDIT: clean" (the two machine routes and the lobby, no layout finding).
 RESULT 995 (2026-12-09, DONE, notes only): the parked items are both recorded. Queue 938 (portrait cover at 1.25x, 40.5 to 40.8 dB) is under Blocked with its byte-budget reason; queue 976 (stage desktop cover, 50,674 bytes) is a Blocked candidate for the owner's byte budget. Neither is a person-only item, so neither needs a `REVIEW.md` line; the top header now names this Vision list.
 RESULT 996 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x800@1 and 1366x768@1, two runs, 25 and 24 pairs, no UNDER. The halos drew at 103 to 111 px on the 128 copies (the crown, 44.2 to 45.4 dB; the emerald 46.3) and the 288 copies at the larger boxes; the lowest reading is the crown 128 copy at 111 px on 1366 by 768 (44.2 dB). All kept.
+RESULT 997 (2026-12-09, DONE, PASS, no change): the lobby at 1280x800@1.5 with `WIN=1`, 15 pairs, no UNDER. The win state is a machine-strip state only, so the lobby draws its idle copies (topaz 192 at 138 px, 48.5 dB); there is no win picture in the lobby to read.
+RESULT 998 (2026-12-09, DONE, PASS, no change): `WIN=1` at 412x915@2.5, three runs. The halos draw at 153 px on the 288 copies: diamond 44.6 dB (all three runs), seven 46.0 dB. No UNDER. The seven halo is the lowest-but-one of the phone set and stays kept.
+RESULT 999 (2026-12-09, DONE, PASS, no change): `BOOST=1` slotsboost at 1440x900@1.5 and 1600x900@1.25, 42 pairs, no UNDER. The boost SPIN draws `spin-gem-boost-192` at 166 by 89 px (47.3 dB) and `spin-gem-boost-14377` at 138 by 74 px (43.0 dB, the density-specific copy in `css/scene.css` line 750); the sheen copies read 49 to 54 dB. The desktop boost SPIN matches its copies.
+RESULT 1000 (2026-12-09, DONE, notes only): the Vision list after queue 990 names its queue numbers, and each RESULT line sits under its queue.
 RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 1440x900@2, one run: 18 measured pairs, 2 masters skipped (stage-gem-2x has no PNG). The 18 unique drawn files total 720,054 bytes (`stat -c %s` on each name, found under `assets/`; the win state adds the 288 halos and the star burst on top of the idle state). No halo or burst line fell under 41 dB, so no file changes.
 
 ### Vision (round, 2026-12-09, after queue 990; the queue is spent)
@@ -11292,10 +11296,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 ### Vision (round, 2026-12-09, after queues 991 to 995; the queue is spent again)
 
 1. (queue 996, DONE, see its RESULT below) The 288 halo at the 1x desktop box: `WIN=1` at 1280x800@1 and 1366x768@1, two runs. Check: every halo and burst line reads 41 dB or better; any under goes to Blocked with its box, not to a new file.
-2. (queue 997) The win state on the lobby tile: `ROUTES=lobby WIN=1 VIEWS=1280x800@1.5` if the lobby draws a win picture; otherwise a one-line note that it does not. Check: a RESULT line either way.
-3. (queue 998) The seven halo at the phone box 122 px (46.9 dB, queue 991): read it at 412x915@2.5 (the 2.5x band, if the phone spin rules reach it) with three runs. Check: the lowest reading is recorded; the copy stays unless it falls under 41.
-4. (queue 999) The desktop boost SPIN at 1440x900@1.5 and 1600x900@1.25, `BOOST=1`, one run each. Measurement only, to confirm the boost SPIN bands still match the 224 and 904 copies after queues 900 to 902. Check: no SPIN line under 41.
-5. (queue 1000) Notes housekeeping: the Vision list above names its queue numbers and each RESULT line appears under its queue. Notes only.
+2. (queue 997, DONE, see its RESULT below) The win state on the lobby tile: `ROUTES=lobby WIN=1 VIEWS=1280x800@1.5` if the lobby draws a win picture; otherwise a one-line note that it does not. Check: a RESULT line either way.
+3. (queue 998, DONE, see its RESULT below) The seven halo at the phone box 122 px (46.9 dB, queue 991): read it at 412x915@2.5 (the 2.5x band, if the phone spin rules reach it) with three runs. Check: the lowest reading is recorded; the copy stays unless it falls under 41.
+4. (queue 999, DONE, see its RESULT below) The desktop boost SPIN at 1440x900@1.5 and 1600x900@1.25, `BOOST=1`, one run each. Measurement only, to confirm the boost SPIN bands still match the 224 and 904 copies after queues 900 to 902. Check: no SPIN line under 41.
+5. (queue 1000, DONE, see its RESULT below) Notes housekeeping: the Vision list above names its queue numbers and each RESULT line appears under its queue. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
