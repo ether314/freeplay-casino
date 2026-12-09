@@ -3927,3 +3927,9 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Dice and coin family (560 to 630 px): twodice, twodiceboost, coinflip, diceduel, diceduelboost, chuckaluck, chuckaluckboost, baccarat, baccaratboost, suithunt, suithuntboost, rps, rpsboost, coinstreak, coinstreakboost, ladder, ladderboost, cherryscatter, cherryscatterboost, dragontiger, dragontigerboost, overunder, overunderboost, vaultkey, vaultkeyboost, threecard, threecardboost, pickbox, pickboxboost, triplepick, triplepickboost, sixsymbols, sixsymbolsboost.
 - Large-art family (875 px, a fixed screen height): envy, girls, gluttony, greed, lust, pride, sloth, wrath; then slots, slotsboost, gem3d, gemhd, vaultrush, vaultboost, lottery (791 to 936 px). These need a look at their tallest block first (a picture or grid), not a stake-panel rule. Check: a written block dump per route before any rule.
 - Usage figures: not visible (weekly and five-hour); recorded at the top of this log.
+
+## Set 1049 result (2026-12-09): face and pick family, partial
+- Item 1 DONE (block dump of Four Faces at 667 by 375): pick row 52 px, dice screen 170 px, pays 30 px, stake panel 110 px. Same stack as Triple Pick.
+- Item 2 DONE: rule `UI-O1047-1` on the 12 face and pick routes (Four, Five, Three, Two Faces, Face Pick, Double Pick, boosts): two-column stake panel, pick row 44 px, dice 64 px. Official `landscape-check.cjs --viewports 667x375`, Roll bottom before to after: 527 to 480 (Four, Five, Three Faces, Face Pick and boosts), 531 to 492 (Double Pick), 553 to 460 (Two Faces). None reaches the fold: the stack needs about 100 px more, which is a structural change (faces and dice side by side), not a rule.
+- Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0 (portrait unchanged).
+- Remaining after set 1049: 77 routes, 12 of them now at 460 to 492 px. Next, set 1050: the dice and coin family (560 to 630 px) by block dump first.

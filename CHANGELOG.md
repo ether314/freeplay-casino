@@ -13,6 +13,10 @@ On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sa
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: the face and pick games sit a little higher on a phone held sideways
+
+Four, Five, Three and Two Faces, Face Pick, Double Pick and their boosts put the chip row beside the bet line in landscape, with slightly smaller pick and dice squares. Their main button moves up by about 35 to 60 px. In portrait nothing changes.
+
 ## UI lane: Triple Pick sits a little higher on a phone held sideways
 
 On a phone held sideways, Triple Pick and Triple Pick Boost show the chip row beside the bet line and use slightly smaller dice and face buttons, so the Roll button is about 50 px higher. In portrait nothing changes.
