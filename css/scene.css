@@ -75,7 +75,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 .art.art-coinpusher { background: url('../assets/bg-pusher.svg') center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
 .art.art-crash { background: url('../assets/bg-crash.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
 .art.art-rl { background: url('../assets/bg-table.svg') center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
-.art.art-dice { background: url('../assets/bg-dice.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
+.art.art-dice { background: image-set(url('../assets/bg-dice-1280.webp') 1x, url('../assets/bg-dice-2560.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
 
 /* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
    gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
@@ -230,8 +230,8 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .tile[data-cat='bonus'] { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(34, 210, 131, 0.75), 0 0 34px 4px rgba(34, 210, 131, 0.5); }
 .tile[data-cat='bonus']:hover { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(80, 240, 160, 0.9), 0 0 46px 6px rgba(34, 210, 131, 0.65); }
 
-.game .ck-screen { --muted: #f1ecfc; --gold2: #fff0b4; padding: 20px 16px 18px; border-radius: 22px; background: linear-gradient(rgba(16, 4, 12, 0.38), rgba(16, 4, 12, 0.38)), url('../assets/bg-dice.svg') center / cover no-repeat, linear-gradient(180deg, #3a1030, #1e0818); border: 2px solid rgba(247, 201, 72, 0.4); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
-/* The picture's inner gold rim (bg-dice.svg) ends about 26 px above the frame's bottom edge, and the one-line message sat across it (the Dice Duel
+.game .ck-screen { --muted: #f1ecfc; --gold2: #fff0b4; padding: 20px 16px 18px; border-radius: 22px; background: linear-gradient(rgba(16, 4, 12, 0.38), rgba(16, 4, 12, 0.38)), image-set(url('../assets/bg-dice-1280.webp') 1x, url('../assets/bg-dice-2560.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #3a1030, #1e0818); border: 2px solid rgba(247, 201, 72, 0.4); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
+/* The picture's inner gold rim (bg-dice-1280.webp) ends about 26 px above the frame's bottom edge, and the one-line message sat across it (the Dice Duel
    caption, found at 2x on 2026-11-29). The message gets its own dark plate, so the rim stops behind it and the text reads on a solid colour. */
 .game .ck-screen > .dice-message { background: rgba(16, 4, 12, 0.8); border-radius: 10px; padding: 3px 12px; }
 
@@ -240,7 +240,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 
 .game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: url('../assets/bg-vault.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.cherryscatter .cs-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
-.game.longestrun .lr-coins { background: url('../assets/bg-dice.svg') center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
+.game.longestrun .lr-coins { background: image-set(url('../assets/bg-dice-1280.webp') 1x, url('../assets/bg-dice-2560.webp') 2x) center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 /* the blank pieces' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1. Any game's blank piece: Longest Run's coins, First Tail's and Coin Pattern's tiles, Walk's steps (2026-11-24) */
 .game [style*='color:#6a648e'] { color: #9d96c9 !important; }
 
