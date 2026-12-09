@@ -4993,3 +4993,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Full sweep of the changed routes at both sizes (clipall) after set 1181, to record a number against the set 1179 list.
 - Started: item 1 (Hi-Lo).
 
+## Set 1181 item 1 result (2026-12-09)
+
+Hi-Lo at 844 by 390: the chips sit beside the bet line (the Dice Race pattern), the card slots are 100 px, and the cards are zoomed to 0.75. Measured before: Deal at 434 px, chips stacked above. Added a 6 px gap above the message so it clears the card outlines (seen in a 2x shot). Checks: clipall clean at 844 by 390 and 667 by 375 for hilo and hiloboost; portrait audit clean at 320 and 390 (`--ids hilo,hiloboost`).
+- Next: item 2 (Mines at 844 by 390).
+

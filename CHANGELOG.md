@@ -1,3 +1,7 @@
+## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways
+
+On a phone held sideways, High-Low's chips sit beside the bet line, as on Dice Race, and the card slots are shorter, so Deal and the bet controls are on screen at 844 by 390 and 667 by 375. The portrait layout is unchanged.
+
 ## UI lane: Dice Race's Race button is on screen on a phone held sideways
 
 On a phone held sideways, Dice Race's chips sit beside the bet line, and the pick buttons, race lanes and die are closer together. The Race button moves up from 474 to 389 px at 667 by 375; the boost matches. The die and the race lanes stay whole. The portrait layout is unchanged.
