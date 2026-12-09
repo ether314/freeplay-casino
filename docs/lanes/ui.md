@@ -47467,3 +47467,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1398. Vision: the lobby tile count is still 313 games (no tile lost in the shared lobby files this session). Check: `node tools/ui/title-check.cjs` prints 313 game routes and 0 mismatches (to be re-run).
 - Start: queue item 1396.
 
+## Set 1234 (1396 and 1398 pass; 1397 restated and passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1396 (result-line height at 568 × 844 at most 54 px): keno 24, mines 24, sicbo 24, pickthree 30; crash and roulette have no result line on the screen. Passes.
+- Item 1397 (short-phone rules do not apply at 568 px), restated: the dice at 568 × 844 are sicbo 96 px and pickthree 72 px, the wider breakpoint sizes. The 84 and 60 px in the item were the 390 sizes, not 568. The short-phone rules are max-width 360 only, so they do not touch these sizes. Passes on the restated reading.
+- Item 1398 (lobby route count and mismatches): `node tools/ui/title-check.cjs` reports 313 game routes, 313 titles naming the game, 0 mismatches. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1399. Vision: sicbo's dice at 568 × 844 are not clipped (scrollWidth at most clientWidth on each `.craps-die`). Check: measured at 568 × 844 (to be measured).
+  1400. Vision: pickthree's dice at 568 × 844 are not clipped (scrollWidth at most clientWidth on each `.ck-die`). Check: measured at 568 × 844 (to be measured).
+  1401. Vision: the result line of keno, mines, sicbo and pickthree starts inside the viewport at scroll 0 at 568 × 844. Check: `.dice-message` top at least 0 and at most 844 on each (to be measured).
+- Start: queue item 1399.
+
