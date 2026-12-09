@@ -3679,4 +3679,15 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/arcade-hud.cjs --widths 320,390` (last swept at set 1017; skip if nothing under `js/minigames/` or `css/minigames.css` changed). Check: exit 0.
 3. `node tools/ui/return-text.cjs --paytable` (last swept at set 1018; skip if nothing under `js/games/` changed). Check: exit 0.
 
-- Next: item 1 of set 1026 (prefix test to blackjack).
+## Set 1026 result (2026-12-08)
+- Item 1 DONE (Blocked item, prefix test): `landscape-check.cjs --viewports 667x375` on the 5 routes up to `blackjackboost` in list order: sideways 0, Close out of reach 0, 3 main actions below (none blackjack). Not reproduced. Tests so far: isolated (2 trees), 3-route forward and reverse, and this prefix. Full runs: recurred at 1021 and 1024, not at 1023. Still under Blocked; the next full run decides it.
+- Item 2 PASS: `arcade-hud.cjs --widths 320,390` exit 0: no overflow or "null" on 9 arcade routes.
+- Item 3 PASS: `return-text.cjs --paytable` exit 0: 316 routes, 44 Paytable returns checked, 0 mismatches.
+
+## Queue for set 1027 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Blocked item (the decider): full `landscape-check.cjs --viewports 667x375` (foreground if it fits, else background with one wait). Check: if blackjack's rows are absent, close the item as a measurement flake and say so under Blocked; if present, leave it under Blocked and name the third recurrence.
+2. `node tools/ui/title-sizes.cjs` (last swept at set 1019; skip if nothing under `js/games/` or `css/` changed since). Check: exit 0.
+3. `node tools/ui/name-check.cjs` (last swept at set 1024; skip if nothing under `js/games/` or `index.html` changed since). Check: exit 0.
+
+- Next: item 1 of set 1027 (the decider full run).
