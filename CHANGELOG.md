@@ -1,3 +1,7 @@
+## Games lane: Gear Train, a gear-alignment game (NEW)
+
+- Three meshed gears, each with 4, 6, 8, 9, 10 or 12 teeth, are drawn at random. A mark sits at the top of every gear, and the first gear turns, turn by turn, until all three marks are home together. The more turns that takes, the more it pays: 1 to 2 turns pay 0.1×, 3 to 4 pay 0.3×, 5 to 6 pay 0.6×, 8 to 10 pay 1×, 12 to 15 pay 1.6×, 18 to 20 pay 2.5×, and 36 or more pay 7.77×. Return 96.0000%, exact over all 216 outcomes (`node tools/simulate-geartrain.mjs`, which also turns the gears tooth by tooth to check the rule). **Gear Train Boost** (player-favored) pays 9.39× for 36 or more turns and returns 102.0000%. With reduced motion the gears show the result at once.
+
 ## UI lane: Rock Paper Scissors' Play is closer to the edge on a phone held sideways
 
 On a phone held sideways, Rock Paper Scissors' pictures are 48 px and the spacing around them is tighter. Play moves up from 443 to 387 px at 667 by 375, and the boost from 460 to 404 px. Both pictures stay whole, and the portrait layout is unchanged. Play is still below the bottom edge.
