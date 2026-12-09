@@ -11317,6 +11317,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 1004, DONE, see its RESULT below) Idle byte baseline at 390x844@2 against queue 959, measurement only, one RESULT line with the file count and total.
 5. (queue 1005, DONE, see its RESULT below) Notes housekeeping: the header line names this Vision list, and every queue 1001 to 1005 has a RESULT line. Notes only.
 
+
+### Vision (round, 2026-12-09, after queues 1001 to 1005; the queue is spent)
+
+1. (queue 1006) The diamond halo at its tablet box: `WIN=1` at 768x1024@2.5 and 834x1112@2, two runs. The 250 px box reads 41.0 dB (queue 1003, NEAR). Check: the diamond line reads 41.0 or better at both; a line under 41 gets a Blocked bullet with its box and the 264 copy as the candidate fix.
+2. (queue 1007) The boost state at a 1.25x desktop with a narrow window: `BOOST=1` at 1100x700@1.25, one run. Check: every SPIN and sheen line reads 41 dB or better.
+3. (queue 1008) The idle machine at 2x desktop, `1280x800@2`, one run, byte total with the queue 1004 method. Measurement; the comparison is to queue 1004's phone figure only as a second data point.
+4. (queue 1009) The win state at a 5:4 box, `WIN=1` at 1280x1024@1, two runs. Check: every halo and burst line reads 41 dB or better.
+5. (queue 1010) Notes housekeeping: the header names this list, and every queue 1006 to 1009 has its RESULT line. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
