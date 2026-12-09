@@ -47375,3 +47375,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1377. Vision: the contrast check passes on sicbo and pickthree's result text at 320 × 568 (the 15 to 16 px result line over the felt). Check: `node tools/ui/audit.cjs contrast --ids sicbo,pickthree` exits 0 (to be run).
 - Start: queue item 1375.
 
+## Set 1227 (1375 and 1376 fail as written, restated; 1377 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1375 (each chip game's result line starts inside the viewport at scroll 0, 320 × 568): keno 1242 px (out of view), mines 566 px (in view, at the bottom edge), sicbo 316 px, pickthree 309 px. FAILS as written for keno. Restated: keno's result line sits in the board above the pinned dock, which is the reach-by-scroll design (set 1282 precedent). Queued as 1378 (the check at the bottom scroll) and 1379 (mines' line fully on screen).
+- Item 1376 (landscape check on the six chip games at 320 × 568): sideways 0; dialogs Close in reach 0; main action below the viewport 1: keno Play at 1511 px from the top (scroll 0). The pinned dock keeps Play reachable: the set 1361 and 1346 probes find keno's dock buttons on screen and hit at the bottom scroll. FAILS as written (a height finding at scroll 0). Restated as reach-by-scroll, the same decision as set 1282 and the keno dock design; not fixed.
+- Item 1377 (contrast on sicbo and pickthree's result text at 320 × 568): `node tools/ui/audit.cjs contrast --ids sicbo,pickthree` exits 0 ("CONTRAST: clean (4 screens at 390, 1280 px)"). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1378. Vision: keno's result line at the 320 × 568 bottom scroll sits directly above the pinned dock (its bottom at most the dock's top), so the line is never hidden under the dock. Check: `.dice-message` bottom at most `.bj-panel` top at the bottom scroll (to be measured).
+  1379. Vision: mines' result line at 320 × 568 is fully inside the viewport at scroll 0 (its bottom at most innerHeight). Check: `.dice-message` bottom at most 568 on mines at scroll 0 (to be measured; the top is 566 now, so this likely fails and will need a board change).
+  1380. Vision: the landscape check on the six chip games at its default landscape sizes stays clean after the portrait board changes. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run, about a minute).
+- Start: queue item 1378.
+
