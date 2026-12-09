@@ -47519,3 +47519,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1410. Vision: the short-phone rules leave the six chip games' dock buttons unchanged at 320 × 568 versus 390 × 844 (the same button count per route). Check: the visible `.bj-panel button` count on each route is equal at 320 × 568 and 390 × 844 (to be measured).
 - Start: queue item 1408.
 
+## Set 1238 (1408 to 1410 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1408 (dock buttons at least 44 px at 320 × 568): no visible dock button under 44 px on any of the six. Passes.
+- Item 1409 ("Your numbers" in view after scrolling 400 px at 320 × 568): in view on all six. Passes.
+- Item 1410 (dock button counts equal at 320 × 568 and 390 × 844): crash 13, keno 7, mines 8, sicbo 8, pickthree 8, roulette 8 at both sizes. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1411. Vision: no dock button on the six chip games is under 44 px tall at 360 × 640 (the width just above the short-phone rule). Check: each visible `.bj-panel button` at least 44 px tall at 360 × 640 (to be measured).
+  1412. Vision: sicbo's felt is not clipped vertically at 320 × 568 (its content fits: scrollHeight at most clientHeight plus 1). Check: `.sb-felt` scrollHeight at most clientHeight + 1 at 320 × 568 (to be measured).
+  1413. Vision: pickthree's chip board is not clipped vertically at 320 × 568 (its `.ck-screen` content fits). Check: `.ck-screen` scrollHeight at most clientHeight + 1 at 320 × 568 (to be measured).
+- Start: queue item 1411.
+
