@@ -1,4 +1,5 @@
-// Pack Rip: pick a pack, pay its stake, tear it open (drag across the top, or tap) and flip the five cards one at a time, rarest last.
+// Pack Rip: pick a pack, pay its stake, tear it open (drag across the top, or tap) and flip the five cards one at a time, rarest last. The
+// cards follow the trading-card genre's layout and foil finishes (the owner's decision of 2026-12-09, CLAUDE.md); pictures, names and text are our own.
 // Each card has a pay as a multiple of the stake; the pack pays the stake times the sum of its cards' multiples. Return 102.0000% on
 // every tier, exact (js/games/packrip-math.js, proved in tools/simulate-packrip.mjs). The cards are a collection for show: they have
 // no value outside the game and nothing leaves it. With reduced motion on, the tear drag and the foil shimmer are skipped and the
@@ -9,10 +10,10 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn, chanceTotalAtLeast, medianTotal, BANDS, bandChances } from './packrip-math.js';
-import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity } from './packrip-cards.js';
+import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity, cardInfo, artUrl, thumbUrl } from './packrip-cards.js';
+import { makeFx, enabled as fxOn, RARITY_LIGHT } from './packrip-fx.js';
 
 const BINDER_KEY = 'freeplay.packrip.binder.v1';
-const EMBLEM = { sprout: '❦', ember: '✹', prism: '◆' }; // a mark per tier, on the pack and on the card backs
 const TIER_KEY = 'freeplay.packrip.tier.v1';
 const BEST_KEY = 'freeplay.packrip.best.v1';
 const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; } };
@@ -36,21 +37,38 @@ const mult = (r) => String(RARITIES[r].x / 100);
 const pct = (w) => (w === 0 ? '·' : (w / 100).toFixed(2).replace(/\.?0+$/, '') + '%');
 const stakeText = (t) => fmt(t.stake);
 const oneInText = (p) => (p >= 0.5 ? `${Math.round(p * 100)}% of packs` : `1 in ${oneIn(p).toLocaleString('en-US')} packs`);
-const svgBox = (c) => {
+/** A creature's picture in a box: the Blender and GIMP art, or the small drawing if the file is not there. */
+const svgBox = (c, url = artUrl(c)) => {
   const el = h('span', { class: 'pr-art' });
-  el.innerHTML = creatureSvg(c); // static shapes built from this project's own creature table
+  const img = h('img', { src: url, alt: '', draggable: 'false', decoding: 'async' });
+  img.addEventListener('error', () => { el.innerHTML = creatureSvg(c); }, { once: true }); // static shapes built from this project's own creature table
+  el.append(img);
   return el;
 };
+const FRAME = (rid) => `assets/packrip/frame-${rid}.webp`;
+const nameSize = (n) => (n.length > 19 ? ' xl' : n.length > 14 ? ' long' : '');
 
-/** A face-up card element (also used small, in the pips and the binder). */
+/** A face-up card (also used small, in the row of revealed cards): name bar and attribute orb, level stars, picture, set code, type line, text
+ * and ATK / DEF, in a metal frame that gets richer with rarity, then the foil. The payout, the one thing a casino card must say, sits on the
+ * star row and the rarity under the picture. */
 function faceCard(card, extra = '') {
   const c = card.creature;
+  const rid = RARITY_IDS[c.rarity];
+  const info = cardInfo(c);
+  const mini = extra.includes('mini');
   return h(
     'div',
-    { class: `pr-face r-${RARITY_IDS[c.rarity]} ${extra}`, 'data-rarity': RARITY_IDS[c.rarity] },
-    h('span', { class: 'pr-name', text: c.name }),
-    svgBox(c),
-    h('span', { class: 'pr-ribbon' }, h('span', { text: RARITIES[c.rarity].name }), h('b', { text: `×${mult(c.rarity)}` })),
+    { class: `pr-face r-${rid} e-${info.element} ${extra}`, 'data-rarity': rid, 'data-element': info.element },
+    h('span', { class: 'pr-plate' }),
+    h('span', { class: 'pr-name' + nameSize(c.name), text: c.name }),
+    h('i', { class: 'pr-orb', 'aria-hidden': 'true' }),
+    h('span', { class: 'pr-pay', text: `Pays ×${mult(c.rarity)}` }),
+    h('span', { class: 'pr-lv', 'aria-hidden': 'true' }, Array.from({ length: info.level }, () => h('i'))),
+    svgBox(c, mini ? thumbUrl(c) : artUrl(c)),
+    h('span', { class: 'pr-rar', text: RARITIES[c.rarity].name }),
+    h('span', { class: 'pr-code', text: info.code }),
+    h('span', { class: 'pr-ttxt' }, h('b', { class: 'pr-type', text: info.typeLine }), h('span', { class: 'pr-lore', text: info.lore }), h('span', { class: 'pr-stats', text: `ATK ${info.atk} / DEF ${info.def}` })),
+    h('img', { class: 'pr-frame', src: FRAME(rid), alt: '', draggable: 'false', decoding: 'async' }),
     h('span', { class: 'pr-foil', 'aria-hidden': 'true' }),
   );
 }
@@ -92,6 +110,8 @@ export function mount(root, ctx) {
     tierBtns[k].focus();
   });
   const stage = h('div', { class: 'pr-stage', 'data-tier': tier.id });
+  const fx = makeFx(stage); // sparks, stars and rays over the stage (skipped with reduced motion)
+  stage.addEventListener('animationend', (e) => { if (e.target === stage) stage.classList.remove('flash', 'shake'); });
   const pips = h('div', { class: 'pr-pips', 'aria-label': 'Cards revealed' }, Array.from({ length: SLOTS }, () => h('div', { class: 'pr-pip' })));
   const totalEl = h('div', { class: 'pr-total muted small', text: '' });
   const mainBtn = h('button', { class: 'btn btn-primary big', text: 'Rip pack', onclick: () => primary() });
@@ -101,47 +121,56 @@ export function mount(root, ctx) {
   const binderLabel = () => { const b = readBinder(); binderBtn.textContent = `Binder ${CREATURES.filter((c) => b[c.id]).length}/${CREATURES.length}`; };
   binderLabel();
 
-  // ---- the sealed pack, with a tear strip ----
+  // ---- the sealed foil pack: a lid above the tear line and a body below it, cut along the same jagged edge ----
+  const TIER_LIGHT = { sprout: '#7dffc0', ember: '#ffa05a', prism: '#e0a8ff' };
   let pack = null;
   function buildPack() {
-    const top = h('div', { class: 'pr-top' }, h('span', { class: 'pr-tearline' }), h('span', { class: 'pr-swipe', text: reducedMotion() ? 'Tap to open' : 'Swipe across to tear →' }));
-    const body = h('div', { class: 'pr-bodypack' },
-      h('span', { class: 'pr-emblem', 'aria-hidden': 'true', text: EMBLEM[tier.id] }),
-      h('b', { class: 'pr-packname', text: tier.name }),
-      h('span', { class: 'pr-packsub', text: `5 cards · ${stakeText(tier)}` }));
-    pack = h('div', { class: 'pr-pack', role: 'button', tabindex: '0', 'aria-label': `Rip open the ${tier.name} for ${stakeText(tier)}`, 'data-tier': tier.id }, top, body);
+    const swipe = h('span', { class: 'pr-swipe', text: reducedMotion() ? 'Tap to open' : 'Swipe across to tear →' });
+    pack = h('div', { class: 'pr-pack', role: 'button', tabindex: '0', 'aria-label': `Rip open the ${tier.name} for ${stakeText(tier)}`, 'data-tier': tier.id },
+      h('div', { class: 'pr-float' },
+        h('span', { class: 'pr-glow', 'aria-hidden': 'true' }),
+        h('div', { class: 'pr-bodypack', 'aria-hidden': 'true' }, h('span', { class: 'pr-sheen' })),
+        h('div', { class: 'pr-lid', 'aria-hidden': 'true' }, h('span', { class: 'pr-sheen' })),
+        h('span', { class: 'pr-tearline', 'aria-hidden': 'true' }),
+        swipe));
     attachTear(pack);
     return pack;
   }
 
   function attachTear(el) {
     let start = null;
+    let buzzed = false;
+    const buzz = (n) => { try { navigator.vibrate && navigator.vibrate(n); } catch { /* no vibration: fine */ } };
     const setTear = (v) => el.style.setProperty('--tear', String(Math.max(0, Math.min(1, v))));
     el.addEventListener('pointerdown', (e) => {
       if (phase !== 'ready' || busy) return;
-      start = { x: e.clientX, y: e.clientY, moved: false };
+      start = { x: e.clientX, y: e.clientY, moved: false, p: 0 };
+      buzzed = false;
       try { el.setPointerCapture(e.pointerId); } catch { /* an unsupported pointer: the tap still works */ }
     });
     el.addEventListener('pointermove', (e) => {
       if (!start || reducedMotion()) return;
       const dx = e.clientX - start.x;
-      if (Math.abs(dx) > 8) start.moved = true;
+      if (Math.abs(dx) > 8) { start.moved = true; el.dataset.dir = dx < 0 ? 'r' : 'l'; } // the lid peels from the end you pull toward
       const p = Math.abs(dx) / (el.clientWidth * 0.8);
+      start.p = p;
       setTear(p);
+      if (p > 0.15 && !buzzed) { buzzed = true; sfx('scratch'); buzz(6); }
       if (p >= 1) { start = null; rip(); }
     });
     el.addEventListener('pointerup', () => {
       if (!start) return;
       const wasTap = !start.moved;
+      const far = start.p >= 0.55; // a pull past the middle commits; a short one springs back
       start = null;
-      if (wasTap || reducedMotion()) rip();
-      else { el.classList.add('spring'); setTear(0); setTimeout(() => el.classList.remove('spring'), 300); }
+      if (wasTap || far || reducedMotion()) rip();
+      else { el.classList.add('spring'); setTear(0); setTimeout(() => el.classList.remove('spring'), 340); }
     });
     el.addEventListener('pointercancel', () => { start = null; setTear(0); });
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); rip(); }
     });
-    // foil shimmer on the pack follows the pointer (skipped with reduced motion)
+    // the foil's highlight follows the pointer (skipped with reduced motion)
     el.addEventListener('pointermove', (e) => {
       if (reducedMotion()) return;
       const r = el.getBoundingClientRect();
@@ -150,10 +179,24 @@ export function mount(root, ctx) {
     });
   }
 
+  // where on the stage a thing sits, in the stage's own pixels (for the light show)
+  const centerOf = (el, fy = 0.5) => { const sr = stage.getBoundingClientRect(); const r = el.getBoundingClientRect(); return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height * fy }; };
+  function tearFx() {
+    if (!fxOn() || !pack) return;
+    const { x, y } = centerOf(pack, 0.14);
+    const col = TIER_LIGHT[tier.id];
+    fx.rays(x, y, { color: col, ms: 1100, strength: 0.45, count: 12 });
+    fx.burst(x, y, { color: col, count: 60, speed: 430, spread: 2.7, kinds: ['spark', 'star', 'conf'] });
+    fx.burst(x, y, { color: '#fff7d6', count: 22, speed: 280, spread: 3.4, kinds: ['spark'] });
+  }
+
   function showPack() {
     phase = 'ready';
-    stage.replaceChildren(buildPack());
+    fx.clear();
+    stage.replaceChildren(buildPack(), fx.canvas);
     stage.dataset.tier = tier.id;
+    delete stage.dataset.charge;
+    delete stage.dataset.pulled;
     pips.replaceChildren(...Array.from({ length: SLOTS }, () => h('div', { class: 'pr-pip' })));
     totalEl.textContent = '';
     mainBtn.textContent = 'Rip pack';
@@ -207,10 +250,11 @@ export function mount(root, ctx) {
     if (!reducedMotion()) [110, 230].forEach((ms) => timers.add(setTimeout(() => sfx('scratch'), ms)));
     pack.style.setProperty('--tear', '1');
     pack.classList.add('torn');
-    await wait(520);
+    tearFx();
+    await wait(640);
     if (dead) return;
     sfx('chip');
-    await wait(260);
+    await wait(300);
     if (dead) return;
     showDeck();
     busy = false;
@@ -226,7 +270,7 @@ export function mount(root, ctx) {
   let cardEl = null;
   function showDeck() {
     const t = pending.tier;
-    const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-emblem', text: EMBLEM[t.id] }));
+    const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-backshine' }));
     cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id }, h('div', { class: 'pr-flip' }, back));
     cardEl.addEventListener('click', () => primary());
     cardEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); primary(); } });
@@ -240,7 +284,10 @@ export function mount(root, ctx) {
       cardEl.style.setProperty('--ry', ((mx - 0.5) * 16).toFixed(1) + 'deg');
       cardEl.style.setProperty('--rx', ((0.5 - my) * 12).toFixed(1) + 'deg');
     });
-    stage.replaceChildren(cardEl);
+    cardEl.classList.add(pending.idx === 0 ? 'rise' : 'deal');
+    fx.clear();
+    stage.replaceChildren(cardEl, fx.canvas);
+    delete stage.dataset.charge;
     mainBtn.textContent = 'Flip';
     allBtn.hidden = false;
     binderBtn.hidden = true;
@@ -260,7 +307,9 @@ export function mount(root, ctx) {
     if (!fast && BEAT[r] && !reducedMotion()) {
       el.classList.add('charging');
       el.dataset.rarity = RARITY_IDS[r];
+      stage.dataset.charge = RARITY_IDS[r];
       sfx('tension', BEAT[r]);
+      if (fxOn()) { const { x, y } = centerOf(el); fx.rays(x, y, { color: r === 5 ? 'rainbow' : RARITY_LIGHT[r], ms: BEAT[r] + 500, strength: 0.3 + r * 0.07, count: 12 + r }); }
       await wait(BEAT[r]);
       if (dead) return;
     }
@@ -281,6 +330,7 @@ export function mount(root, ctx) {
     el.dataset.rarity = RARITY_IDS[r];
     el.setAttribute('aria-label', `${card.creature.name}, ${RARITIES[r].name}, pays ${mult(r)} times`);
     flipSound(r, fast);
+    revealFx(r, el, fast);
     if (completes) toast(`Binder: every ${RARITIES[r].name} card found!`);
     pending.idx = i + 1;
     const shown = pending.cards.slice(0, pending.idx);
@@ -311,6 +361,20 @@ export function mount(root, ctx) {
       phase = 'done';
       paint();
     }
+  }
+
+  // the light that goes with a card turning over: more of it, and brighter, the rarer the card
+  function revealFx(r, el, fast) {
+    const again = (cls) => { stage.classList.remove(cls); void stage.offsetWidth; stage.classList.add(cls); };
+    stage.dataset.pulled = RARITY_IDS[r];
+    if (r >= 3) again('flash');
+    if (r >= 4) again('shake');
+    if (!fxOn() || (fast && r < 3)) return;
+    const { x, y } = centerOf(el);
+    const col = r === 5 ? 'rainbow' : RARITY_LIGHT[r];
+    if (r >= 2) fx.rays(x, y, { color: col, ms: [0, 0, 900, 1300, 1900, 2800][r], strength: 0.22 + r * 0.08, count: 10 + r * 2 });
+    fx.burst(x, y, { color: col, count: [5, 16, 30, 52, 90, 150][r], speed: 260 + r * 60, spread: Math.PI * 2, gravity: 380, kinds: r >= 4 ? ['star', 'spark', 'conf'] : ['spark', 'star'] });
+    if (r === 5) fx.burst(x, y, { color: '#ffffff', count: 40, speed: 520, spread: Math.PI * 2, gravity: 200, kinds: ['star'], size: 1.4 });
   }
 
   function flipSound(r, fast) {
@@ -427,7 +491,7 @@ export function mount(root, ctx) {
     const most = CREATURES.filter((c) => binder[c.id]).sort((x, y) => binder[y.id] - binder[x.id] || x.id - y.id)[0];
     const cells = CREATURES.map((c) => {
       const n = binder[c.id] || 0;
-      const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet', ...(n ? {} : { role: 'img', 'aria-label': `Not found yet, ${RARITIES[c.rarity].name}` }) }, svgBox(c), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
+      const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet', ...(n ? {} : { role: 'img', 'aria-label': `Not found yet, ${RARITIES[c.rarity].name}` }) }, svgBox(c, thumbUrl(c)), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
       if (n) {
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
@@ -483,6 +547,7 @@ export function mount(root, ctx) {
       dead = true;
       offSpace();
       timers.forEach(clearTimeout);
+      fx.destroy();
       // leaving mid-reveal never loses a pack: it is paid as if every card had been turned
       if (pending && !pending.settled) settle();
     },

@@ -98,7 +98,18 @@ server.listen(0, '127.0.0.1', async () => {
     // a revealed card opens full size
     await page.locator('.pr-pip.on').last().click();
     await page.waitForSelector('[role="dialog"] .pr-face.big');
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(outDir, 'packrip-view-390.png') });
+    // the card follows the trading-card layout: name bar, orb, level stars, picture, set code, type line, text and ATK / DEF, in its rarity's frame
+    const face = await page.evaluate(() => {
+      const f = document.querySelector('[role="dialog"] .pr-face.big');
+      const q = (s) => f.querySelector(s);
+      const loaded = (img) => !!img && img.complete && img.naturalWidth > 0;
+      return { name: q('.pr-name').textContent, stars: f.querySelectorAll('.pr-lv i').length, code: q('.pr-code').textContent, type: q('.pr-type').textContent, stats: q('.pr-stats').textContent, lore: q('.pr-lore').textContent.length, pay: q('.pr-pay').textContent, frame: loaded(q('.pr-frame')), art: loaded(q('.pr-art img')), orb: !!q('.pr-orb'), el: f.dataset.element, ratio: Math.round((f.getBoundingClientRect().height / f.getBoundingClientRect().width) * 100) / 100 };
+    });
+    check(face.name.length > 2 && face.stars >= 1 && face.stars <= 12 && /^GLF-\d{3}$/.test(face.code) && /^\[\w+ \/ [\w ]+\]$/.test(face.type) && /^ATK \d+ \/ DEF \d+$/.test(face.stats) && face.lore > 20 && /^Pays ×[\d.]+$/.test(face.pay) && face.orb, 'the viewer card has a name bar, orb, ' + face.stars + ' level stars, set code ' + face.code + ', type line ' + face.type + ', text and ' + face.stats);
+    check(face.frame && face.art, 'the card\'s frame and picture files load');
+    check(face.ratio === 1.4, 'the card keeps the 5 by 7 shape (' + face.ratio + ')');
     await page.keyboard.press('Escape');
     check(await page.locator('[role="dialog"]').count() === 0, 'a tapped card opens in a viewer and Escape closes it');
 

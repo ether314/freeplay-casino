@@ -1,6 +1,6 @@
-// Pack Rip's cards: 81 original creatures of the Glowfen, each drawn as a small SVG from a few numbers (color, body, a feature).
-// Nothing here is taken from any other card game: the names and the drawings are this project's own. The art lane can replace
-// `creatureSvg` with better pictures later; the rest of the game only calls it.
+// Pack Rip's cards: 81 original creatures of the Glowfen. Each has a picture (a Blender render finished in GIMP, assets/packrip/glowfen/), and
+// `creatureSvg` is the small drawing used while a picture loads or if it cannot. The card layout follows the trading-card genre closely (the
+// owner's decision of 2026-12-09, see CLAUDE.md); the names, creatures, pictures and card text are this project's own.
 // Each entry: [name, hue, body, feature]. body 0 round, 1 tall, 2 wide, 3 teardrop, 4 spiky. feature 0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo.
 const LIST = {
   common: [
@@ -36,6 +36,52 @@ const LIST = {
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 export const CREATURES = [];
 RARITY_IDS.forEach((rid, rarity) => LIST[rid].forEach(([name, hue, body, feature]) => CREATURES.push({ id: CREATURES.length, name, rarity, hue, body, feature })));
+
+/** The six elements, in the order the art uses. A creature's element comes from its hue (its coat color), so the table above stays small. */
+export const ELEMENTS = ['ember', 'aurum', 'grove', 'gale', 'tide', 'umbra'];
+export const elementOf = (hue) => {
+  const h = ((hue % 360) + 360) % 360;
+  return h >= 345 || h < 45 ? 'ember' : h < 70 ? 'aurum' : h < 165 ? 'grove' : h < 200 ? 'gale' : h < 250 ? 'tide' : 'umbra';
+};
+
+export const ELEMENT_NAMES = { ember: 'Ember', aurum: 'Aurum', grove: 'Grove', gale: 'Gale', tide: 'Tide', umbra: 'Umbra' };
+const RACE = ['Pounce Beast', 'Horned Beast', 'Winged Beast', 'Stag Beast', 'Tail Beast', 'Crest Fowl', 'Fin Beast', 'Spirit'];
+const OPENER = {
+  ember: ['Warm as a hearth at midnight.', 'It leaves tiny sparks in its wake.', 'Its coat glows when it is pleased.'],
+  aurum: ['Light pools wherever it rests.', 'It hums when the sun is high.', 'Its shine can be seen from the next hill.'],
+  grove: ['Moss grows on whatever it sits on.', 'It smells of rain and clover.', 'Seeds drift from its coat as it walks.'],
+  gale: ['It rides every breeze in the fen.', 'Its steps barely bend the reeds.', 'A soft wind follows it everywhere.'],
+  tide: ['It leaves puddles that never dry.', 'It hums like water in a jar.', 'Dew gathers on it before dawn.'],
+  umbra: ['It naps in the shade of the tallest reeds.', 'Stars seem closer when it is near.', 'Its shadow arrives a moment late.'],
+};
+const CLOSER = [
+  ['Its ears catch every whisper.', 'It twitches an ear at a good joke.'],
+  ['Its horns chime in the cold.', 'It polishes its horns each dusk.'],
+  ['Its wings are quicker than they look.', 'It glides further than it flaps.'],
+  ['Moths nest in its antlers.', 'Its antlers keep count of the seasons.'],
+  ['Its tail writes loops in the mud.', 'It never lets anyone step on its tail.'],
+  ['Its crest flushes when it is proud.', 'Its crest sways to unheard songs.'],
+  ['Its fins fan out when it is shy.', 'It swims through fog as if it were water.'],
+  ['Its halo dims when it sleeps.', 'Few have seen its halo spin.'],
+];
+const GRAND = ['The fen goes quiet when it passes.', 'Few have ever seen it twice.', 'Its song carries over the whole marsh.'];
+const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
+export const SET_CODE = 'GLF';
+
+/** Everything a card shows besides its picture: level (1 to 12 stars), type line, lore, ATK and DEF (flavor only), set code. */
+export function cardInfo(c) {
+  const [lo, span] = LEVELS[c.rarity];
+  const level = lo + (c.id % span);
+  const el = elementOf(c.hue);
+  const lore = `${OPENER[el][c.id % 3]} ${c.rarity >= 4 ? GRAND[c.id % 3] : CLOSER[c.feature][(c.id >> 1) % 2]}`;
+  const atk = Math.round((level * 230 + ((c.id * 53) % 6) * 100) / 50) * 50;
+  const def = Math.round((level * 190 + ((c.id * 29) % 7) * 100) / 50) * 50;
+  return { level, element: el, elementName: ELEMENT_NAMES[el], race: RACE[c.feature], typeLine: `[${ELEMENT_NAMES[el]} / ${RACE[c.feature]}]`, lore, atk, def, code: `${SET_CODE}-${String(c.id + 1).padStart(3, '0')}` };
+}
+
+/** Where a creature's picture lives: the card art, and a small copy for the Binder and the row of revealed cards. */
+export const artUrl = (c) => `assets/packrip/glowfen/art/${String(c.id).padStart(2, '0')}.webp`;
+export const thumbUrl = (c) => `assets/packrip/glowfen/thumb/${String(c.id).padStart(2, '0')}.webp`;
 
 /** The creatures of one rarity index. */
 export const creaturesOf = (rarity) => CREATURES.filter((c) => c.rarity === rarity);
