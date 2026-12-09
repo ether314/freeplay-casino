@@ -1982,3 +1982,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.switchgrid, .switchgridboost) .bet-line { row-gap: 2px; }
 }
+
+/* UI-O1249-2: Lucky Five and boost at 568 by 320: the number grid has 18px margins above and below and 44px cells, so Roll ends about 54px below the edge. Trim the margins, draw the cells at 85%, and give the bet button 10px padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.lucky5, .lucky5boost) .lk-grid { margin: 4px 0 !important; }
+  body .game:is(.lucky5, .lucky5boost) .lk-cell { zoom: 0.85; }
+  body .game:is(.lucky5, .lucky5boost) .bet-line { row-gap: 2px; }
+  body .game:is(.lucky5, .lucky5boost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}

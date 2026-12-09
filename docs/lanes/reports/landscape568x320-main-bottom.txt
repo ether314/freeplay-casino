@@ -1,11 +1,11 @@
 bottom_px	route
-322	switchgrid
-322	switchgridboost
 336	compasspick
 336	dominochain
 336	orbitmatch
 336	ringecho
 336	ringechoboost
+346	switchgrid
+346	switchgridboost
 348	echo
 348	memory
 348	reaction
@@ -18,8 +18,6 @@ bottom_px	route
 372	stack
 372	strike
 372	whack
-374	lucky5
-374	lucky5boost
 383	pickbox
 383	pickboxboost
 384	clusterpop
