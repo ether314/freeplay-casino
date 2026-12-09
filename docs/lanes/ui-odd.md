@@ -5538,3 +5538,8 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Next target from the same list: the 340-px routes (twobag, twobagboost, newhigh, newhighboost, rollflip, rollflipboost, at 335 and 340 px). Same method: find the element that holds the main button, then one route-scoped rule.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1217 (2026-12-09): the 335 to 340 px group, measured, not changed
+- twobag, twobagboost (Draw at 340 px), newhigh, newhighboost, rollflip, rollflipboost (Roll at 335 px): the bet line (`div.bet-line`) sits at 286 to 340 px, with the main action on it. The bet tools above it sit at 293 to 333 px. The panel (`bj-panel`) starts at 246 to 251 px, so the board above it takes about 166 px.
+- Needed: 15 to 20 px from the board above the panel. A margin change on the bet line would not reach it (the bet line starts at 286, and only the board above it can move). Not changed this set. Next: measure the board element above `bj-panel` (its height and its own rule) and decide whether a route-scoped height cap keeps its content whole. Check: landscape-check at 568 by 320 drops those six routes; audit clean at 320 and 390.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
