@@ -5252,3 +5252,18 @@ Probe (lobbytap.cjs): the lobby at 390 by 844 has no control drawn under 44 px. 
 
 All five filter chips are 44 px tall at 320, 360, 390 and 844 px (tap size met). At 320 to 390 wide they take three rows (144 to 150 px of lobby height): the first chip, All games, spans the full row (the 481 to 899 px rule's pattern, in the phone's two-column grid), and the other four sit two to a row. Tried: 12 px side padding and a 6 px gap (UI-O1167-1); it only saved 8 px and kept three rows, so reverted. Decision: keep the two-column layout; the labels read in full, and five chips need three rows in two columns at any padding that keeps the labels whole. Not changed.
 - Set 1194 item 3 (keyboard focus outline on the lobby tiles' ENTER pill at 1280 by 720): next.
+
+## Set 1194 items 3 and 4 results (2026-12-09)
+
+- Item 3 (lobby tile focus outline at 1280 by 720): Tab reaches a tile; its focus outline is 3 px solid white (rgb 255, 255, 255). The tile has a transparent background, so the probe's 21:1 is measured against black; the lobby behind the tile is dark, so the real ratio is well above the 3:1 minimum. Pass.
+- Item 4 (lobby text under 11 px at 390): 0 text elements (tools/ui/small-text.cjs --below 11, lobby). Pass.
+- Set 1194 closed.
+
+## Set 1195 queue (2026-12-09), with checks
+
+1. Lobby tile title line count at 390 by 844 for every tile (the one-line rule from set 747 at the lobby's other widths): count recorded; a fix only for a tile that wraps to three lines.
+2. Lobby hero (the heading and paragraph) at 844 by 390: the hero's bottom edge and the first tile's top edge (no overlap); recorded.
+3. The arcade hub (`arcade` route) tile grid at 320 by 568: the drawn size of each tile's play button (44 px); a fix only for any button under 44 px.
+4. Game-screen headers at 390 by 844: the back link and the title on one line for every game (the title-check tool); count recorded.
+5. Ship notes with `node tools/lane/ship.cjs`; any CSS change ships with the route smoke test on the routes it touches plus two others.
+- Started: item 1 (lobby tile title line count at 390 by 844).
