@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Low Three',
     subtitle: 'Three dice · 96% return',
-    note: `Three dice. A total of ${LIMIT} or less (35 of 216 rolls) pays 4.93 to 1 on your stake, with the stake back. Anything higher loses. The return is 96.09% on average.`,
+    note: `Three dice. A total of ${LIMIT} or less (35 of 216 rolls) pays 4.93\u00a0to\u00a01 on your stake, with the stake back. Anything higher loses. The return is 96.09% on average.`,
   });
 }
 

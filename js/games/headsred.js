@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Heads and Red',
     subtitle: 'Coin and card · 96% return',
-    note: 'One coin and one card. Heads with a red card (hearts or diamonds, one in four combinations) pays 2.84 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
+    note: 'One coin and one card. Heads with a red card (hearts or diamonds, one in four combinations) pays 2.84\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

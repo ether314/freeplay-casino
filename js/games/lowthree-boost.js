@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Low Three Boost',
     subtitle: 'Three dice · 101.92% return',
-    note: 'Three dice. A total of 7 or less (35 of 216 rolls) pays 5.29 to 1 on your stake, with the stake back. Anything higher loses. The return is 101.92% on average.',
+    note: 'Three dice. A total of 7 or less (35 of 216 rolls) pays 5.29\u00a0to\u00a01 on your stake, with the stake back. Anything higher loses. The return is 101.92% on average.',
   });
 }

@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Low Dice Boost',
     subtitle: 'Two dice · 102% return',
-    note: 'Two dice. A total of 4 or less (6 of the 36 rolls) pays 5.12 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
+    note: 'Two dice. A total of 4 or less (6 of the 36 rolls) pays 5.12\u00a0to\u00a01 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }

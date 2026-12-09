@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Lucky Doubles',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. Matching faces (a double) win 4.76 to 1 on your stake, and the stake comes back. The return is 96% on average.',
+    note: 'Two dice. Matching faces (a double) win 4.76\u00a0to\u00a01 on your stake, and the stake comes back. The return is 96% on average.',
   });
 }
 

@@ -17,13 +17,13 @@ const SIZE = 'width:96px;height:140px;padding:8px 10px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:30px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:26px', text: SYMS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:96px;height:140px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
-/** The base game: a total of 15 or more pays 1.08 to 1, a 96% return. */
+/** The base game: a total of 15 or more pays 1.08\u00a0to\u00a01, a 96% return. */
 export function mount(root, ctx) {
   return mountOver14(root, ctx, {
     pay: PAY,
     title: 'Over Fourteen',
     subtitle: 'Two cards · 96% return',
-    note: 'Two cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. A total of 15 or more pays 1.08 to 1 on your stake, with the stake back. Under 15 loses. The return is 96.00% on average.',
+    note: 'Two cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. A total of 15 or more pays 1.08\u00a0to\u00a01 on your stake, with the stake back. Under 15 loses. The return is 96.00% on average.',
   });
 }
 

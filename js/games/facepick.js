@@ -125,6 +125,6 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Face Pick',
     subtitle: 'One die · 96% return',
-    note: 'Choose one face of a die, then roll. If your face comes up (1 in 6) it pays 4.76 to 1 on your stake, with the stake back. Any other face loses. The return is 96% on average.',
+    note: 'Choose one face of a die, then roll. If your face comes up (1 in 6) it pays 4.76\u00a0to\u00a01 on your stake, with the stake back. Any other face loses. The return is 96% on average.',
   });
 }

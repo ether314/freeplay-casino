@@ -1,4 +1,4 @@
-// Dice Climb: pick how many safe rolls you will make (1 to 5). A 1 or a 2 busts; 3 to 6 are safe. Win when the first k rolls
+// Dice Climb: pick how many safe rolls you will make (1 to 5). A 1 or a 2 busts; 3\u00a0to\u00a06 are safe. Win when the first k rolls
 // are all safe. Each pick pays the closest two-decimal multiple to 96%, and every pick returns exactly 96% (tools/simulate-diceclimb.mjs).
 import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
@@ -21,7 +21,7 @@ export function mount(root, ctx) {
     multiples: MULTIPLES,
     title: 'Dice Climb',
     subtitle: 'Safe rolls · a 1 or 2 busts · 96% return',
-    note: 'Pick how many safe rolls you will make, from 1 to 5. Roll a six-sided die: a 1 or a 2 busts the climb, and 3 to 6 are safe. If your number of safe rolls comes up before a bust, you win. The chance of k safe rolls is (2/3) to the power k, and each pick pays exactly 96% on average.',
+    note: 'Pick how many safe rolls you will make, from 1 to 5. Roll a six-sided die: a 1 or a 2 busts the climb, and 3\u00a0to\u00a06 are safe. If your number of safe rolls comes up before a bust, you win. The chance of k safe rolls is (2/3) to the power k, and each pick pays exactly 96% on average.',
   });
 }
 

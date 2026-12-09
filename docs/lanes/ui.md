@@ -49439,3 +49439,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1399. Vision: the sweep at 390 px over every game route. Check: `node tools/ui/odds-split.cjs --widths 390` lists each split by route, and any split is either fixed (CSS, or a non-breaking space in the game's note logged as a cross-lane change) or recorded as a known limit with its reason.
   1400. Vision: the sweep's report is written to a file with a DONE line, like the audit's. Check: `node tools/ui/odds-split.cjs --report FILE` ends with "DONE exit=0" or "DONE exit=1".
 - Start: queue item 1398.
+
+## Set 1375 (the odds-split tool; 1398 to 1400 pass; a cross-lane copy change across 30 game files; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- New tool, tools/ui/odds-split.cjs (item 1398): for every game route at 1280 and 390 px, it reads each game paragraph word by word with the Range rectangles and reports any "N to M" odds phrase whose words sit on different rendered lines. It writes a report with a DONE line (item 1400), and exits 1 on any split. Checked on the case set 1372 fixed (acefirst at 1280): clean; checked against the pre-fix Ace First file (restored after): it reports "3 to 1," split across lines and exits 1. Passes.
+- The first sweep at 390 px (item 1399) found 14 splits on 13 routes. At 1280 px a second sweep found 9 more on eight routes (Both Low, Heads and Red, Over Fourteen, Dice Climb, Repeat Roll, Two Reels). Each phrase is a plain "N to M" in one game's note, so the fix is the same copy change as set 1372: its spaces become   in the game's file. This is a cross-lane change (games lane's files), logged in docs/lanes/cross-lane.md. The shared lobby blurb in js/main.js has a few of the same phrases; it is not on a game screen, so it is left alone.
+- After the change: the sweep is clean at 390 px (315 screens) and at 1280 px (315 screens). return-text on the 29 routes and chuckaluck: 0 mismatches. The copy is not a figure, so no return changed.
+- Items 1398, 1399 and 1400 pass.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Changed: 30 js/games files (one copy line each, a few phrases per file), docs/lanes/cross-lane.md, tools/ui/odds-split.cjs (new), docs/lanes/ui.md.
+- Queue (open; three items):
+  1401. Vision: the odds-split sweep at 320 px. Check: `node tools/ui/odds-split.cjs --widths 320` is clean, or each split is named and fixed by the same copy change.
+  1402. Vision: the odds-split sweep joins the audit's `all` run, so the full run covers it. Check: `node tools/ui/audit.cjs all --ids dice,keno` runs and reports nothing extra, exit 0.
+  1403. Vision: the "N to M" splits in the lobby's blurbs (js/main.js, a shared file). Check: a split in a lobby tile's blurb at 320 px is named by a measurement on #/ and recorded as a cross-lane item before any change.
+- Start: queue item 1401.

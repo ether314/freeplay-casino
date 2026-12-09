@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Both Low',
     subtitle: 'Two cards · 96% return',
-    note: 'Two cards. Ace is 1, two to five are face value. Both at 5 or lower (380 of 2,652 ordered pairs) pays 5.7 to 1 on your stake, with the stake back. Otherwise it loses. The return is 96.00% on average.',
+    note: 'Two cards. Ace is 1, two to five are face value. Both at 5 or lower (380 of 2,652 ordered pairs) pays 5.7\u00a0to\u00a01 on your stake, with the stake back. Otherwise it loses. The return is 96.00% on average.',
   });
 }
 

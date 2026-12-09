@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Dice Thirteen',
     subtitle: 'Three dice · 96% return',
-    note: 'Three dice. A total of exactly 13 (21 of 216 rolls) pays 8.9 to 1 on your stake, with the stake back. Any other total loses. The return is 96.25% on average.',
+    note: 'Three dice. A total of exactly 13 (21 of 216 rolls) pays 8.9\u00a0to\u00a01 on your stake, with the stake back. Any other total loses. The return is 96.25% on average.',
   });
 }
 

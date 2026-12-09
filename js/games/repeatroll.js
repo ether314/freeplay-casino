@@ -1,4 +1,4 @@
-// Repeat Roll: roll a six-sided die until a face comes up for the second time, and pick how many rolls that takes (2 to 7).
+// Repeat Roll: roll a six-sided die until a face comes up for the second time, and pick how many rolls that takes (2\u00a0to\u00a07).
 // The count is exact: the chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324 (tools/simulate-repeatroll.mjs). Each pick pays
 // the closest two-decimal multiple to a 96% return, so the return is 95.93% to 96.11% depending on the pick.
 import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
@@ -16,13 +16,13 @@ const DIE = 'width:52px;height:52px;border-radius:10px;display:grid;place-items:
 const REPEAT = DIE + 'outline:3px solid #e0a92a;outline-offset:2px;background:#fff6c8;';
 const BLANK = 'width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-size:22px;font-weight:700;border:0;background:#2a2740;color:#6a648e;box-shadow:inset 0 0 0 2px #433e66;';
 
-/** The base game: pick a count from 2 to 7, each paying its closest two-decimal multiple to 96%. */
+/** The base game: pick a count from 2\u00a0to\u00a07, each paying its closest two-decimal multiple to 96%. */
 export function mount(root, ctx) {
   return mountRepeatRoll(root, ctx, {
     multiples: MULTIPLES,
     title: 'Repeat Roll',
     subtitle: 'Roll until a face repeats · 96% return',
-    note: 'Roll a six-sided die until a face comes up for the second time, then pick how many rolls that takes (2 to 7). The chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324. Each pick pays the closest two-decimal multiple to a 96% return, so every pick returns between 95.93% and 96.11%.',
+    note: 'Roll a six-sided die until a face comes up for the second time, then pick how many rolls that takes (2\u00a0to\u00a07). The chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324. Each pick pays the closest two-decimal multiple to a 96% return, so every pick returns between 95.93% and 96.11%.',
   });
 }
 
