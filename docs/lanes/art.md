@@ -13629,7 +13629,10 @@ Queue 822 (2026-12-09), results at 1440x900@2:
 1. RESULT: reel symbols, three runs: spin-gem-320 at 221 by 118 px (100% 100% stretch) 41.0 dB (NEAR, exactly at the line, kept), reel-velvet-1024 42.8. Nothing under 41.
 2. RESULT: paytable at 1440x900@2 (drawn 96 at 96 device px, `ptdrawn.py`): 99.00 dB, identical to the master.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 823 next: the spin-gem-320 NEAR box at 221 by 118 px (1440 by 900 at 2x): read three more times at 1440 by 900 at 2x and once at 1280 by 800 at 2x, to see whether 41.0 holds. Read only; a copy changes only if it reads under 41. Same rule as before.
+Queue 823 (2026-12-09), results:
+1. RESULT: spin-gem-320 at 221 by 118 px, 1440x900@2, three runs: 41.0 dB each time (NEAR, kept). At 1280x800@2 this box is not drawn (no reading).
+2. Standing audit: not run; no srcset or css change shipped.
+Queue 824 next: the spin-gem 320 box's stretch at 1440 by 900 at 2x is 100% 100% (221 by 118 device px from a 320 copy, so the stretch is about 1.4 times in one direction: the copy is a downscale in width but the box is a stretch in height). Read only: the spin at 1366 by 768 at 2x and 1920 by 1080 at 2x, three runs each, to see where the box lands. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
