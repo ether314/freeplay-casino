@@ -48411,3 +48411,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1595. Vision: blackjack's Deal keeps one line at 390 × 844 with no hand dealt. Check: blackjack's Deal button counts one rendered text line at 390 × 844.
   1596. Vision: dice's Roll is on screen after scrolling to the bottom at 320 × 568. Check: after `window.scrollTo(0, 1e6)` at 320 × 568, the exact "Roll" button's top and bottom are inside 0 to 568 px.
 - Start: queue item 1594.
+
+## Set 1303 (1594, 1595 and 1596 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1594 (blackjack's Hit one line at 320 × 568, hand dealt): one rendered line. Passes.
+- Item 1595 (blackjack's Deal one line at 390 × 844, no hand dealt): one rendered line. Passes.
+- Item 1596 (dice's Roll on screen after scrolling to the bottom at 320 × 568): top 259, bottom 311, inside 568. Passes. This is the reachability that the decision in set 1302 relies on.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1597. Vision: blackjack's Stand keeps one line at 390 × 844 once a hand is dealt. Check: after a bet and Deal at 390 × 844, blackjack's Stand counts one rendered text line.
+  1598. Vision: dice's Roll is on screen at scroll 0 at 390 × 844. Check: the exact "Roll" button's top and bottom are inside 0 to 844 px at scroll 0 at 390 × 844.
+  1599. Vision: blackjack's Hit is on screen at 390 × 844 once a hand is dealt. Check: after a bet and Deal at 390 × 844, the Hit button's top and bottom are inside 0 to 844 px at scroll 0.
+- Start: queue item 1597.
