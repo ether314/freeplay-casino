@@ -194,22 +194,43 @@ export function mount(root, ctx) {
   }
 
   const headSub = h('span', { class: 'muted small', text: `${set.name} set · 5 cards · 102% return` });
-  function switchSet(dir) {
-    if (busy || phase !== 'ready' || dead) return;
-    set = SETS[(SETS.indexOf(set) + dir + SETS.length) % SETS.length];
+  function switchSet(to) {
+    if (busy || phase !== 'ready' || dead || to === set) return;
+    set = to;
     try { localStorage.setItem(SET_KEY, set.id); } catch { /* blocked storage: the choice is just not remembered */ }
     sfx('chip');
     showPack();
-    const btn = stage.querySelector(dir < 0 ? '.pr-setbtn.prev' : '.pr-setbtn.next');
-    if (btn) btn.focus({ preventScroll: true });
+    const chip = stage.querySelector(`.pr-setchip[data-set="${set.id}"]`);
+    if (chip) chip.focus({ preventScroll: true });
+  }
+
+  // the set rack (queue 5, 2026-12-09): every set's pack beside the pack on the stage, the chosen one lifted; it follows the tier's pack art
+  function buildRack() {
+    const half = Math.ceil(SETS.length / 2);
+    const chip = (s) => h('button', { class: 'pr-setchip', role: 'radio', 'aria-checked': s === set ? 'true' : 'false', 'data-set': s.id, title: `${s.name}: ${s.creatures.length} cards`, 'aria-label': `${s.name} set, ${s.creatures.length} cards, ${s.code}`, onclick: () => switchSet(s) },
+      h('img', { class: 'pr-chipimg', src: `assets/packrip/${s.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }),
+      h('span', { class: 'pr-chipcode', text: s.code }));
+    const rack = h('div', { class: 'pr-rack', role: 'radiogroup', 'aria-label': 'Card set' },
+      h('div', { class: 'pr-rackcol' }, SETS.slice(0, half).map(chip)),
+      h('div', { class: 'pr-rackcol' }, SETS.slice(half).map(chip)));
+    // radio-group keys, as the tier row: arrows move to the neighbouring set and choose it, Home and End jump to the ends
+    rack.addEventListener('keydown', (e) => {
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      let k = SETS.indexOf(set);
+      if (e.key in keys) k = (k + keys[e.key] + SETS.length) % SETS.length;
+      else if (e.key === 'Home') k = 0;
+      else if (e.key === 'End') k = SETS.length - 1;
+      else return;
+      e.preventDefault();
+      switchSet(SETS[k]);
+    });
+    return rack;
   }
 
   function showPack() {
     phase = 'ready';
     fx.clear();
-    const at = SETS.indexOf(set);
-    const arrow = (cls, glyph, dir) => { const to = SETS[(at + dir + SETS.length) % SETS.length]; return h('button', { class: `pr-setbtn ${cls}`, 'aria-label': `Switch set to ${to.name} (now ${set.name})`, text: glyph, onclick: () => switchSet(dir) }); };
-    stage.replaceChildren(buildPack(), arrow('prev', '‹', -1), arrow('next', '›', 1), fx.canvas);
+    stage.replaceChildren(buildPack(), buildRack(), fx.canvas);
     headSub.textContent = `${set.name} set · 5 cards · 102% return`;
     stage.dataset.tier = tier.id;
     delete stage.dataset.charge;
@@ -540,7 +561,7 @@ export function mount(root, ctx) {
     modal({
       title: `Binder: ${owned} of ${set.creatures.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-setline muted small', text: `${set.name} set, cards ${set.code}-001 to ${set.code}-${String(set.creatures.length).padStart(3, '0')}. Switch sets with the arrows beside the pack.` }), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i, set.id).filter((c) => binder[c.id]).length}/${creaturesOf(i, set.id).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-setline muted small', text: `${set.name} set, cards ${set.code}-001 to ${set.code}-${String(set.creatures.length).padStart(3, '0')}. Switch sets with the packs beside the pack.` }), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i, set.id).filter((c) => binder[c.id]).length}/${creaturesOf(i, set.id).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
