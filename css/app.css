@@ -1838,3 +1838,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.starpair, .starpairboost) .sp-board { gap: 2px !important; margin: 4px 0 0 !important; }
   body .game:is(.starpair, .starpairboost) .ck-pays { row-gap: 0 !important; }
 }
+
+/* UI-O1235-1: Six Count at 568 by 320: the paytable row has no row gap between its two lines, so Roll ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.sixcount, .sixcountboost) .ck-pays { row-gap: 0 !important; }
+}
