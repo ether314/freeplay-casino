@@ -5349,3 +5349,10 @@ No change; all checks pass on the current main.
 3. Any route with one or two small controls at 320 (item 1): one rule and its check (the drawn probe, the fold probe at 390 by 844, and the portrait audit at 320 and 390). Routes with many small bet-tool controls: record as an owner decision, not a change.
 4. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (320 by 568 drawn sizes).
+
+### Set 1200 item 1 result (2026-12-09)
+- 320x568 drawn sizes, all 318 routes: 315 clean before this set. Mines and Mines Boost were 25 each (the 232px board cells drew under 44px). Fix: UI-O1200-1 `body .game.mines .mn-grid { width: 264px; }` in css/app.css; now 0 for both, audit clean at 320 and 390.
+- Dig stays at 25 under 44px at 320: its board cells are a scroll board. Decision: accepted, as the other scroll boards were (Bingo, Roulette, Whack, Strike, Keno, Pick Three). Recorded, not changed.
+- Report: docs/lanes/reports/portrait320-drawn44.txt.
+- Next: item 2 (360x740 drawn sizes).
+
