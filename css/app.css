@@ -1158,6 +1158,10 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
   /* UI-B1297-1: the other chip games' bet docks were static on a phone in portrait (only roulette was sticky), so Bet, Deal and Spin
      scrolled away with the board. They dock like roulette now, which the scroll-padding rule above already assumed. */
   .game.crash .bj-panel, .game.keno .bj-panel, .game.mines .bj-panel, .game.sicbo .bj-panel, .game.pickthree .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+  /* UI-B1340-1: on keno the pinned bet line (.bet-line, the sticky child of a display: contents .bj-panel) sat under the result line
+     (.dice-message, z-index 61, kept above the coin shower), so the ½ and 2× buttons were hidden when scrolled 400 px at 390 by 844.
+     The bet line paints above the result line. Only keno, so the other docks keep their stacking under the top bar. */
+  body .game.keno .bj-panel > .bet-line { z-index: 62; }
   /* UI-L165-1: Spin joins Clear and Repeat last on one row, so the pinned panel is about 58 px shorter and clears the wheel's rim at 390 by 844 */
   /* UI-S1031-1: on a phone up to 700 px tall the crash graph is shorter (300 by 108 instead of 300 by 160), so Bet clears the 640 px fold
      at 320 by 640 (measured: Bet 589 to 641 at 118, 632 at 108). At 390 by 844 the rule does not apply. 320 by 568 stays below the fold (a recorded limit). */
