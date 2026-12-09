@@ -4532,3 +4532,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Vault Key at 667 (on screen since set 1115): the message row and bet panel left margin; a regression guard only: its Deal bottom must stay on screen. Check: vaultkey and vaultkeyboost on screen at 667 by 375.
 - Started: item 2 (Two Dice's dice screen), measured first.
 
+## Set 1131 result (2026-12-09): Two Dice's dice 48 px and spacing, partial (item 2 of set 1130)
+- Measured first: Roll 410 px. Rule `UI-O1126-1` (new, landscape): dice 48, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, picks margin-bottom 4. Roll 410 to 394 px (boost the same). Sideways 0. Portrait audit exit 0.
+- Partial: 19 px below the fold. The remaining block is the picks row (44 px numbers) and the bet panel's 60 px.
+- Next: item 3 of set 1130 (Rock Paper Scissors, Play 387 px), measured first.
+
