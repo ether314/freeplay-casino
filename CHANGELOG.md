@@ -1,3 +1,7 @@
+## UI lane: Chuck-a-Luck's chips sit in one row on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's four chips stacked in a block, 102 px tall. They now sit in one row, so Roll moves up from 537 to 516 px at 667 by 375. The chips keep their tap size, and the portrait layout is unchanged.
+
 ## UI lane: Two Dice's dice and spacing are tighter on a phone held sideways
 
 On a phone held sideways, Two Dice's dice were 84 px and the dice screen had spare space around them. The dice are now 64 px and the screen is closer to them, so Roll moves up from 489 to 451 px at 667 by 375. The numbers, chips and pays line keep their sizes, and the portrait layout is unchanged.
