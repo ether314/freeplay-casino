@@ -4542,3 +4542,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Reading: the picture and hands sizes in the set 1124 rule are not what sets Play's height; a later rule (or the screen's fixed height) decides it. Not chased further in this set. Next step for the item: read the computed `height` of `.ck-screen` and `.ck-die` at 667 by 375 before any change.
 - Next: item 4 of set 1130 (the landscape route count guard) in a 10-minute foreground run.
 
+## Set 1133 result (2026-12-09): landscape route count at 667 by 375 (item 4 of set 1130)
+- Full run at 667 by 375 (319 screens): main action below the fold on 57 (set 1105 recorded 65; set 1087 recorded 71). Sideways 0; Close out of reach 0. Scratchpad: ls667.txt.
+- The fall from 65 to 57 is the sets 1115 to 1130 work (Vault Key, face family, Three Card, Chuck-a-Luck, Dragon Tiger, Pick a Box, Rock Paper Scissors partial, Two Dice partial).
+- Next: item 1 of set 1130 (Rock Paper Scissors Boost's head wrap), measured first from the DOM class of the game head.
+
