@@ -11,7 +11,7 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
 
-- Tried (2026-12-08, sets 1021 and 1024): the full `landscape-check.cjs --viewports 667x375` run reports `blackjack` and `blackjackboost` with Deal bottom 647 px (viewport 375) in the runs at sets 1021 and 1024, but not at 1023. Run alone (`--ids blackjack,blackjackboost`), on the current tree and on the commit before `64ec2d5c`, both show 0 rows below the viewport. So a fresh load fits; the full run reads it differently, probably from route order in the check. Evidence: the isolated runs and the full-run rows in the set 1021, 1023 and 1024 results. Unblocks: a sequence test (the set 1025 item 1). Decision: no change to blackjack's layout. The check's sequencing is shared tooling (`tools/ui/landscape-check.cjs`), which this lane may change, but it stays unchanged until the sequence test says what it is.
+- Tried (2026-12-08, sets 1021 and 1024): the full `landscape-check.cjs --viewports 667x375` run reports `blackjack` and `blackjackboost` with Deal bottom 647 px (viewport 375) in the runs at sets 1021 and 1024, but not at 1023. Run alone (`--ids blackjack,blackjackboost`), on the current tree and on the commit before `64ec2d5c`, both show 0 rows below the viewport. So a fresh load fits; the full run reads it differently, probably from route order in the check. Evidence: the isolated runs and the full-run rows in the set 1021, 1023 and 1024 results. CLOSED 2026-12-09 (set 1027): the decider full run had 0 blackjack rows. Recurred in the full runs of sets 1021 and 1024, absent in 1023 and 1027, and never reproduced in isolation, in the three-route order test or in the list prefix. Treated as a measurement flake under the flakes rule; a recurrence on a later full run reopens it. Decision: no change to blackjack's layout. The check's sequencing is shared tooling (`tools/ui/landscape-check.cjs`), which this lane may change, but it stays unchanged until the sequence test says what it is.
 
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
@@ -3690,4 +3690,15 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/title-sizes.cjs` (last swept at set 1019; skip if nothing under `js/games/` or `css/` changed since). Check: exit 0.
 3. `node tools/ui/name-check.cjs` (last swept at set 1024; skip if nothing under `js/games/` or `index.html` changed since). Check: exit 0.
 
-- Next: item 1 of set 1027 (the decider full run).
+## Set 1027 result (2026-12-09)
+- Item 1 DONE (the decider): full `landscape-check.cjs --viewports 667x375` exit 1 on "main action below the viewport" only (105 rows, the accepted height limit from set 1021), sideways 0, Close out of reach 0. 0 blackjack rows. The blackjack item is closed as a measurement flake (see Blocked).
+- Item 2 PASS: `title-sizes.cjs` exit 0: 2 title sizes per width at 320, 390 and 1280 px.
+- Item 3 PASS: `name-check.cjs` exit 0: 313 tiles, 304 exact and 9 by containment, 0 mismatches.
+
+## Queue for set 1028 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. `node tools/ui/fold-check.cjs` (last swept at set 1020; skip if nothing under `js/games/`, `css/` or `index.html` changed since). Check: exit 0.
+2. `node tools/ui/small-text.cjs --below 11` (last swept at set 1018; skip if nothing under `css/` or `js/ui.js` changed since). Check: exit 0.
+3. `node tools/ui/tap-size.cjs --width 390` (last swept at set 1016; skip if nothing under `css/` or `js/ui.js` changed since). Check: 0 targets under 44 px on a tap.
+
+- Next: item 1 of set 1028 (`fold-check.cjs`).
