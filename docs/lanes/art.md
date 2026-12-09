@@ -11209,6 +11209,14 @@ RESULT 966 (2026-12-09, DONE, notes only, from the queue 955 and 959 reads): the
 5. (queue 967) Write the lane's status in the top log (the weekly and five-hour figures: not visible to this session, as the notes already say) and the next section of the Vision list. Notes only.
 RESULT 967 (2026-12-09, DONE, notes only): the top log's usage figures remain not visible to this session (the notes' rule), so the lane keeps working and stops only at 98% once a figure is visible. The Vision list for the next round is in the section above queue 963's list (items 1 to 5 of queue 962's list are done or closed by queues 963 to 966).
 
+### Vision (round, 2026-12-09, after queues 963 to 967; the queue is spent)
+
+1. (queue 968) The reel backdrop at 1.25x desktop (`reel-velvet.webp` base copy, 642 px at 1280x800@1.25, 42.8 dB): three runs at 1280x800@1.25 and 1366x768@1.25 with the box recorded. Read only; a copy change only if the read is under 42.
+2. (queue 969) The gem rush tile's 3x srcset entry (`tile-gem-rush-462`, 142 KB, the largest tile copy): a 3x phone read at 390x844@3 (three runs). If the drawn copy is the 462 and reads above 50 dB, record that the file is oversized for its box and name the smaller copy that still reads above 46 (a srcset note only; no change this queue).
+3. (queue 970) The lobby's 1.5x Blackjack card (`blackjack-card-192`, 45.3 dB at 200 by 240 px, queue 934): three runs at 1366x1024@1.5 for the same box; the 192 copy is the 1.5 entry. Read only; if under 42 on any run, park under Blocked with the figure.
+4. (queue 971) The `REVIEW.md` person-only items from the art lane (the larger boost SPIN master, the `stage-gem-2x` PNG master): confirm they are still listed and unchanged, and write the status in one line each. Notes only.
+5. (queue 972) A final byte table for the whole lobby at 1920x1080@2 after queues 937, 943 and 951 (the 308 gem rush, the 232 crown and the 272 blackjack), against queue 932's 490,286 bytes. Measurement only; one RESULT line.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
