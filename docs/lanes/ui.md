@@ -49897,3 +49897,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1513. Vision: `odds-split.cjs --lobby --widths 1024`. Check: exit 0.
   1514. Vision: `text-widows.cjs --widths 1024 --ids lobby`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1512.
+
+## Set 1412 (items 1512 to 1514 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1512: `audit.cjs --ids lobby --widths 1024`: AUDIT clean, exit 0.
+- Item 1513: `odds-split.cjs --lobby --widths 1024`: 329 lobby tile descriptions, 7 phrases, no split, exit 0.
+- Item 1514: `text-widows.cjs --widths 1024 --ids lobby`: 1336 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1515. Vision: `text-widows.cjs --widths 1024` across every route (screen paragraphs at a tablet width). Check: 0 one-word last lines, exit 0.
+  1516. Vision: `dialog-widows.cjs --widths 533`. Check: exit 0.
+  1517. Vision: `fold-check.cjs --width 768 --height 1024` (a tablet portrait): the folds count recorded here. Check: the count is written here, and the stage gaps outside the band are 0.
+- Start: queue item 1516 (quick), then 1515, then 1517.
