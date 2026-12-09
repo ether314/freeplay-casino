@@ -1,9 +1,9 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
-; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (clean (or (equal? theme "night") (equal? theme "gold"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -13,18 +13,18 @@
     (gimp-context-set-gradient "FG to BG (RGB)")
     (gimp-edit-blend bg BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE cx cy cx (+ cy 430))
     ; a fine diamond lattice
-    (let ((lat (new-layer image "lattice" W H LAYER-MODE-SCREEN (if night 6 16))))
+    (let ((lat (new-layer image "lattice" W H LAYER-MODE-SCREEN (if clean 6 16))))
       (gimp-context-set-foreground light)
       (let loop ((k -900))
         (if (< k 900)
             (begin
               ; a line wholly off the canvas selects nothing, and filling "no selection" fills the whole layer: that flood is part of the shipped
               ; Glowfen backs' look, but it would wash a night sky out, so the night theme skips those lines
-              (if (or (not night) (and (> (+ k H) 0) (< k W)))
+              (if (or (not clean) (and (> (+ k H) 0) (< k W)))
                   (begin
                     (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8 (vector k 0 (+ k 2) 0 (+ k 2 H) H (+ k H) H))
                     (gimp-edit-fill lat FILL-FOREGROUND)))
-              (if (or (not night) (and (> k (- W)) (< k H)))
+              (if (or (not clean) (and (> k (- W)) (< k H)))
                   (begin
                     (gimp-image-select-polygon image CHANNEL-OP-REPLACE 8 (vector (- k) 0 (- 2 k) 0 (- (+ 2 H) k) H (- (+ H 0) k) H))
                     (gimp-edit-fill lat FILL-FOREGROUND)))
@@ -32,7 +32,7 @@
       (gimp-selection-none image))
     ; the glow behind the star
     (let ((g (new-layer image "glow" W H LAYER-MODE-SCREEN 90)))
-      (let ((k (if (equal? theme "night") 0.5 1.0)))   ; a night sky keeps its depth: the glow is half as strong
+      (let ((k (if clean 0.5 1.0)))   ; a night sky keeps its depth: the glow is half as strong
         (fill-ellipse image g cx cy 230 230 (scale-color glow (* 0.55 k)) 120)
         (fill-ellipse image g cx cy 120 120 (scale-color glow (* 0.9 k)) 60)))
     ; two gold rings and a ring of petals
@@ -106,7 +106,7 @@
       (for-each (lambda (p) (fill-poly image bd (list (car p) (- (cadr p) 15) (+ (car p) 15) (cadr p) (car p) (+ (cadr p) 15) (- (car p) 15) (cadr p)) '(255 226 150)))
                 (list (list 40 40) (list (- W 40) 40) (list 40 (- H 40)) (list (- W 40) (- H 40)))))
     ; foil sheen across the top left and grain
-    (let ((sh (new-layer image "sheen" W H LAYER-MODE-SCREEN (if night 18 30))))
+    (let ((sh (new-layer image "sheen" W H LAYER-MODE-SCREEN (if clean 18 30))))
       (fill-poly image sh (list 0 0 360 0 0 560) (scale-color light 0.8))
       (plug-in-gauss RUN-NONINTERACTIVE image sh 60 60 0))
     (let ((flat (car (gimp-image-flatten image))))

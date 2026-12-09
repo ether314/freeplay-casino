@@ -288,7 +288,7 @@ export function mount(root, ctx) {
   function showDeck() {
     const t = pending.tier;
     const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-backshine' }));
-    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id, 'data-set': pending.set.id }, h('div', { class: 'pr-flip' }, back));
+    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id, 'data-set': pending.set.id, 'data-last': String(pending.idx === SLOTS - 1) }, h('div', { class: 'pr-flip' }, back));
     cardEl.addEventListener('click', () => primary());
     cardEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); primary(); } });
     cardEl.addEventListener('pointermove', (e) => {

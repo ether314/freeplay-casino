@@ -1,6 +1,9 @@
 ## UI lane: the Mines board is wider on a 320-pixel phone, so its cells are full tap size
 
 The grid is 264 pixels wide instead of 232, so each cell draws at 44 pixels or more on a 320-pixel phone held upright.
+## Games lane: Hailstone, a 3n+1 game (NEW)
+
+- A number from 1 to 63 is drawn. The game follows the hailstone rule, halving an even number and tripling an odd number and adding 1, until it reaches 1, drawing the path as a glowing line chart as it goes, and the number of steps pays: 0 to 10 steps 0.4×, 11 to 20 0.5×, 21 to 30 0.7×, 31 to 60 1.2×, and 61 or more 3.86× (27 climbs to 9,232 before it falls, in 111 steps). Return 96.0000%, exact over all 63 numbers (`node tools/simulate-hailstone.mjs`, which counts the steps a second way and checks known values). **Hailstone Boost** (player-favored) pays 1.26× for 31 to 60 steps and 4.31× for 61 or more and returns 102.0000%. With reduced motion the whole path shows at once. It has its own lobby picture too (the path of 27).
 
 ## UI lane: Cycle Count's title is on one line on a phone
 
@@ -41,6 +44,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - The packs are Blender foil pouches (crimped seals, crinkles, a rainbow softbox in the foil) with a GIMP-painted label. Drag across the top to peel the lid along a jagged tear: light leaks out of the gap, the lid flies off, a burst of sparks and a spray of rays follow, and the first card rises out. Rarer cards charge (rays, a pulse, a shaking card) before they flip, then flash with a burst of stars; Legend and Mythic shake the stage. Each tier has its own card back. With reduced motion on, every effect is off and a tap opens the pack.
 - The Binder and the row of revealed cards use small pictures of the same art. The lobby's Pack Rip tile shows the three packs.
 - A second set, **Starfall**: 54 night-sky creatures on deep-indigo backdrops with stars and a crescent moon on the rarer cards, in its own Binder (STF-001 to STF-054), with its own foil packs and card backs. Switch sets with the arrows on each side of the pack; the choice is remembered. Same 102% return, same odds: only the pictures differ.
+- Epic and legend pictures now glitter: a fine field of specks and four-point sparkles that slides as the card tilts. The last card of every pack has a gold back, so you can see the rarest one coming.
 
 ## UI lane: odds such as "pays 3 to 1" stay on one line
 
