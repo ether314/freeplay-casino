@@ -4340,3 +4340,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Vault Key (423 px): the last 48 px are the two vault rows (72 and 84 px, set 1103); a 64 px row and 76 px door row with the same margins. Check: Deal bottom, and each symbol whole in a 2x screenshot.
   5. Dragon Tiger (448 px): the mode row (46 px) sits at the 44 px tap floor, so the lever is the felt's card row (104 px): a 92 px card. Check: Deal bottom, and the card boxes' scrollHeight against clientHeight.
 - Next: start item 4 (Vault Key, the nearest, 48 px), measured first.
+
+## Set 1107 result (2026-12-09): Vault Key, second partial (Vision 4 of set 1106)
+- Re-measured first (set 1105's figure 423): cards 72 px, doors 84 px, odds 30 px, message 24 px.
+- Rule `UI-O1103-1` (edited in place): cards 64 px, doors 76 px (from 72 and 84).
+- Official: Deal bottom 423 to 407 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. A 2x screenshot shows the card and door symbols whole.
+- Partial: 32 px below the fold. The rows are now 64 and 76 px; a further cut would take them under the size at which the symbols read clearly, so the vault route stops here as a partial unless the owner accepts smaller symbols.
+- Next: Vision 1 of set 1106 (Pick a Box, 436 px), measured first.

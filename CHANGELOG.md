@@ -1,3 +1,7 @@
+## UI lane: Vault Key's rows are shorter again on a phone held sideways
+
+On a phone held sideways, Vault Key's card and door rows are shorter again: cards 64 px and doors 76 px, from 72 and 84. Deal moves up from 423 to 407 px at 667 by 375. The symbols stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Dragon Tiger's table is shorter on a phone held sideways
 
 On a phone held sideways, Dragon Tiger's green table had 22 px of padding and a 14 px gap, and its cards were 126 px tall. The padding and gap are 6 px and the cards 104 px, so Deal moves up from 506 to 448 px at 667 by 375. The table keeps its labels and message, and the portrait layout is unchanged.
