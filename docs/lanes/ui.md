@@ -50320,3 +50320,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1621. Vision: `fold-check.cjs --width 1024 --height 768`. Check: action buttons measured; any below-fold result recorded with its route.
   1622. Vision: `text-widows.cjs --widths 1280`. Check: 0 one-word last lines.
 - Start: queue item 1620.
+
+## Set 1447 (items 1620 to 1622 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1620: `audit.cjs --ids dice,keno,packrip --widths 1024`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1621: `fold-check.cjs --width 1024 --height 768`: 332 routes, 326 action buttons measured, 0 below the fold, 101 stages measured, 0 gaps outside the 8 to 24 px band, exit 0.
+- Item 1622: `text-widows.cjs --widths 1280`: 1794 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1623. Vision: `dialog-widows.cjs`. Check: exit 0 on "Your numbers" and every Paytable at 390 px.
+  1624. Vision: `picture-gap.cjs --min 10 --widths 1024` (if the flag is unsupported, run it without `--widths` and record). Check: 0 pictures closer than 10 px.
+  1625. Vision: `focus-return.cjs --width 1024`. Check: exit 0 on every opener.
+- Start: queue item 1623.
