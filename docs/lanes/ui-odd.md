@@ -4347,3 +4347,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Deal bottom 423 to 407 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. A 2x screenshot shows the card and door symbols whole.
 - Partial: 32 px below the fold. The rows are now 64 and 76 px; a further cut would take them under the size at which the symbols read clearly, so the vault route stops here as a partial unless the owner accepts smaller symbols.
 - Next: Vision 1 of set 1106 (Pick a Box, 436 px), measured first.
+
+## Set 1108 result (2026-12-09): Pick a Box's Deal is on screen at 667 by 375 (Vision 1 of set 1106)
+- Block dump first: six boxes in one row (64 px, the set 1060 size); message 24 px; odds 67 px in two rows; chips a 2x2 block 102 px; Deal bottom 436 px.
+- Rule `UI-O1108-1` (pickbox and boost): chips one row (gap 4 px); the four odds pills in one row (set 1082 pattern, `:has` form); message margin 2 px, no padding.
+- Official: Deal bottom 436 px to on screen (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: every odds pill, every box and the message fit their boxes (scrollWidth and scrollHeight checks). Portrait audit clean. Screenshot at 667 by 375: boxes, odds, chips and Deal all visible.
+- Next: Vision 2 of set 1106 (Baccarat's road row, 438 px), measured first.

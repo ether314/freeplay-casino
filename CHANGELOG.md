@@ -1,3 +1,7 @@
+## UI lane: Pick a Box's Deal button is on screen on a phone held sideways
+
+On a phone held sideways, Pick a Box's Deal button sat below the bottom edge. Its chips and four odds now sit on one row each, and the message is tighter, so Deal is on screen at 667 by 375 (it was 436 px). The boxes, odds and chips keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: Vault Key's rows are shorter again on a phone held sideways
 
 On a phone held sideways, Vault Key's card and door rows are shorter again: cards 64 px and doors 76 px, from 72 and 84. Deal moves up from 423 to 407 px at 667 by 375. The symbols stay whole, and the portrait layout is unchanged.
