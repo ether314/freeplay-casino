@@ -49729,3 +49729,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1454. Vision: `dot-start.cjs --paytable` at 390 px on every route with a Paytable control (about 53 dialogs), in the background. Check: its DONE line reports the dialog count and 0 findings.
   1455. Vision: `dot-start.cjs --paytable` at 533 px on the same three routes (packrip, geartrain, slots), the top of the dot range. Check: exit 0.
 - Start: queue item 1455 (quick), then 1452.
+
+## Set 1398 (items 1452, 1454 and 1455 done; a Pack Rip fix)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1452: `text-widows.cjs --widths 390 --ids lobby`: 0 one-word last lines in 1,328 paragraphs and titles measured, exit 0.
+- Item 1454: `dot-start.cjs --paytable --widths 390` (328 screens, 61 Paytable dialogs). The first run had 2 findings, both on packrip's dialog: the chase line "Rare 1 in 11 packs · Legend ..." put its dot at a line start. Fixed in js/games/packrip.js (the games lane's file, logged in cross-lane.md): the tiers are joined with a non-breaking space before the dot. Re-run: 0 findings, exit 0. Decision: the dot is kept with the phrase before it, not moved after the tier name (which would change the copy's order).
+- Item 1455: `dot-start.cjs --paytable --ids packrip,geartrain,slots --widths 533`, 3 dialogs, 0 findings, exit 0.
+- Queue (open):
+  1456. Vision: `dot-start.cjs --paytable --widths 320` across every route, in the foreground if it fits in 280 seconds, else in the background. Check: 0 findings, and the DONE line reports the dialog count.
+  1457. Vision: `odds-split.cjs --paytable --widths 390 --ids packrip` is clean after the Pack Rip join change (the odds check reads the same dialog). Check: exit 0.
+  1458. Vision: other games' Paytable lines joined with " · " (`grep -l "join(' · ')" js/games/*.js`) are checked with `dot-start.cjs --paytable --widths 390` where one such line exists. Check: the same sweep reports 0 findings.
+- Start: queue item 1457 (quick), then 1456.
