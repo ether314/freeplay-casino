@@ -48618,3 +48618,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1634. Vision: pick three's Draw is on screen at scroll 0 at 412 × 915. Check: pick three's exact "Draw" button bottom is at most 915 px at scroll 0 at 412 × 915.
   1635. Vision: sicbo's Roll is on screen at scroll 0 at 412 × 915. Check: sicbo's visible "Roll" or "Shake" button bottom is at most 915 px at scroll 0 at 412 × 915.
 - Start: queue item 1633.
+
+## Set 1317 (1633, 1634 and 1635 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1633 (keno's Play on screen at scroll 0, 412 × 915): bottom 903 px, inside 915. Passes, with 12 px to spare.
+- Item 1634 (pick three's Draw on screen at scroll 0, 412 × 915): bottom 762 px. Passes.
+- Item 1635 (sicbo's Roll on screen at scroll 0, 412 × 915): bottom 780 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1636. Vision: roulette's Spin is on screen at scroll 0 at 412 × 915 after a chip and a spot. Check: roulette's exact "Spin" button bottom is at most 915 px at scroll 0 at 412 × 915.
+  1637. Vision: baccarat's Deal is reachable by scrolling at 412 × 915. Check: after `window.scrollTo(0, 1e6)` at 412 × 915, baccarat's exact "Deal" button's top and bottom are inside 0 to 915 px.
+  1638. Vision: mines' Start is on screen at scroll 0 at 412 × 915. Check: mines' exact "Start" button bottom is at most 915 px at scroll 0 at 412 × 915.
+- Start: queue item 1636.
