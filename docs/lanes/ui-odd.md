@@ -4626,3 +4626,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The 568 by 320 check: sideways 0; below the fold (the screen is short).
 - Next: the remaining below-fold routes: baccarat (438, dead end), twofaces (460), suithunt (480). Measure twofaces first.
 
+## Set 1145 result (2026-12-09): Two Faces' Roll on screen at 667 by 375
+- Measured first: Roll 460 px; chips two rows (102 px) above the bet line; die 64 px.
+- Rule `UI-O1132-1` (new, landscape, twofaces and boost): chips beside the bet line (grid), die 56 px, the face family's screen and chooser spacing. Roll on screen at 667 by 375 (both). Sideways 0. 568 by 320 sideways 0, below (short screen). Portrait audit exit 0. Screenshot at 2x: the whole stack and Roll visible.
+- Next: suithunt (480 px, Draw), then baccarat (dead end). Measure suithunt first.
+
