@@ -49285,3 +49285,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1367. Vision: Scratch Card Boost's title right edge stays inside the gutter at 390 × 844. Check: the h1's right edge is at most 374 px on scratchboost at 390 × 844.
   1368. Vision: Lucky Seven Cards Boost's header at 320 × 568. Check: the h1 sits beside its back link (its top within 20 px of the link's top) and its right edge is at most 304 px.
 - Start: queue item 1366.
+
+## Set 1364 (1366, 1367 and 1368 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1366 (fourdiceboost's title right edge at most 304 px at 320 × 568): 304 px, beside its link (title top 127 px, link top 129 px). Passes.
+- Item 1367 (scratchboost's title right edge at most 374 px at 390 × 844): 374 px, beside its link. Passes.
+- Item 1368 (luckysevenboost's header at 320 × 568): beside its link, right edge 304 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1369. Vision: European Roulette Boost's header beside its Lobby link at 390 × 844 (the review lap of block 1084 saw it wrap to two lines with the link on its own row). Check: the h1's top is within 20 px of the back link's top on that route, and the title's right edge is at most 374 px. Find its route id in js/main.js first.
+  1370. Vision: the header at 412 × 915 keeps the title beside its link on cherryscatterboost. Check: the h1's top is within 20 px of the back link's top and the right edge is at most 396 px.
+  1371. Vision: the header at 360 × 640 on the boost routes keeps the title beside its link. Check: on cherryscatterboost and fourdiceboost at 360 × 640 the h1's top is within 20 px of the back link's top.
+- Start: queue item 1369.
