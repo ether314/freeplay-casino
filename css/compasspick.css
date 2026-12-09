@@ -13,6 +13,10 @@
 .cp2-hub { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #c28a2a); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
 @media (max-width: 360px) { .cp2-compass { width: 236px; height: 236px; } .cp2-dir { width: 44px; height: 44px; margin: -22px 0 0 -22px; transform: rotate(var(--a)) translateY(-88px) rotate(calc(-1 * var(--a))); font-size: 13px; } .cp2-needle i { top: 48px; height: 66px; } }
 @media (prefers-reduced-motion: reduce) { .cp2-needle { transition: none !important; } }
+.cp2-risk { display: flex; gap: 8px; justify-content: center; }
+.cp2-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.cp2-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.cp2-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .compasspick { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .compasspick .game-head { grid-column: 1 / -1; }
@@ -21,5 +25,6 @@
   .compasspick .cp2-needle i { top: 38px; height: 62px; }
   .compasspick .dice-message, .compasspick .bj-panel, .compasspick .hint { grid-column: 2; width: 100%; margin: 0; }
   .compasspick .hint { display: none; }
+  .compasspick .cp2-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .compasspick .bj-panel { gap: 6px; }
 }

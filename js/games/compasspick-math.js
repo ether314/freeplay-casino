@@ -11,6 +11,11 @@ export const SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 export const PAYS = [4, 1.2, 0.64, 0, 0];
 /** The Boost: an exact hit pays 4.48, for a 102% return. */
 export const BOOST_PAYS = [4.48, 1.2, 0.64, 0, 0];
+/** The Wild table: the same 96% return, but two steps away pays nothing too and the money moves to the exact hit and one step away.
+ * (6.08 + 2 x 0.8) / 8 = 96%, exact (tools/simulate-compasspick.mjs). */
+export const WILD_PAYS = [6.08, 0.8, 0, 0, 0];
+/** The Boost's Wild table: the same +0.48 on an exact hit as the Calm Boost, so 6.56 for an exact 102%. */
+export const BOOST_WILD_PAYS = [6.56, 0.8, 0, 0, 0];
 
 /** Steps around the circle between two directions (0..4). */
 export const steps = (a, b) => {

@@ -5770,3 +5770,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 129 to 127. Newly below: none. Audit at 320 and 390 clean (2 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Pick Box and boost (383 px), then the 420 to 460 px band.
+
+## Set 1251 (2026-12-09): the 408 px board family at 568 by 320 (structural, nothing shipped)
+- Measured: Tile Flip, Tangle and the others at 408 px (Bracket, Dial Spread, Gap Fill, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking, Cheapest Route, Balance Beam, Tidepools and boosts). The bet line is 164 px tall and sits in a 244 px column: the game's grid puts the board and the bet panel side by side in two columns at this width.
+- Tried: the bet panel at 100% width and the bet-line gaps at 2 and 8 px. The panel stayed 244 px wide (the grid column sets it), and Deal moved from 408 to 388 px; still 68 px below the edge. Reverted.
+- Decision (recorded, not fixed here): these routes need the game's two-column grid changed at phone-landscape widths, or the board moved above the bet panel. That is a layout change to the shared game screen, so it is a design choice for the lane, not a margin trim. Next: pick the layout (board on top, bet panel full width below) as a single rule for this family, measured the same way.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
