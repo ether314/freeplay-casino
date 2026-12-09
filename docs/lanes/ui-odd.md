@@ -5423,3 +5423,8 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Set 1205 item 3 (ship notes) done with this note.
 - Next: set 1206, from the lane goal. Start from the landscape height limit: list the 290 routes by main-action bottom in docs/lanes/reports/landscape320-main-bottom.txt, so the next session can see which ones are closest to the viewport and whether one rule (a tighter header or stage) brings any of them in.
 
+## Set 1206 (2026-12-09)
+- Item 1 done: docs/lanes/reports/landscape320-main-bottom.txt lists the 290 below-viewport routes by main-action bottom (tab-separated, sorted). 46 routes end 10 to 72 px below the 568 px viewport (bottom 578 to 640); the rest sit lower, from about 650 px to 1558 px (the scroll boards: Keno, Kenoboost and others).
+- Next (item 2): for the 46 near routes, try one rule that trims the game header or stage height at 320 by 568 landscape only (`@media (orientation: landscape) and (max-height: 330px) and (max-width: 360px)`). Check: landscape-check at 320x568 lists fewer than 46 near routes, the fold-check at 390 by 844 stays at 0, and the audit at 320 and 390 stays clean for those routes. If a rule moves a route's button into view, keep it; if it does not, reject it and record why.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
