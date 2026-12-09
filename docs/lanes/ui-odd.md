@@ -4046,3 +4046,16 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3: notes only.
 - Lane state: the chip-panel and face/dice families are done or at their structural limit; the cabinet (set 1058) and arcade (set 1064 and this set) families are decisions. The remaining work needs the owner's choice (Vision a and b in set 1043's notes), not another rule.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1066 result (2026-12-09): Vision closed on measurement; five new Vision items
+- Vision (a), grid and stake panel in one row: CLOSED. Measured on Pick a Box (set 1060): the grid is 600 px wide (UI-O1042-2), leaving no room beside it at 667 px. Lucky 5 is already above the fold (set 1059).
+- Vision (b), shorter landscape header shared by every game: CLOSED. Measured (set 1047): the back link's zoom gives 8 px; the header is already near its 44 px tap minimum. Not worth a change to every game screen.
+- Vision (c) cabinet family and (d) arcade stages: decisions recorded (sets 1058, 1064, 1065). Not reopened.
+- New Vision items, each with its check:
+  1. Baccarat road row (26 px) and felt padding in landscape: `css/app.css` rule on `.game.baccarat .bac-road-row`. Check: Deal bottom below 483 px at 667 by 375, zone text fits (scroll equals client).
+  2. Dice Duel stat rows (two 44 px rows after set 1051): a single stat row for both players in landscape. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom below 534 px, and a read of the dealt screen.
+  3. Triple Pick and Triple Pick Boost header and face row: the face row (44 px) and the pays row. Check: Roll bottom below 480 px, with the dice read clean.
+  4. Chuck-a-Luck pays line (two rows, 67 px): one row with smaller type. Check: Roll bottom below 557 px; the pay text does not overflow (scroll equals client).
+  5. Portrait is the rule's other half: a portrait audit on every odd route after each landscape change (`audit.cjs --widths 320,390`, the full odd list, once). Check: AUDIT clean on all 158 odd screens.
+- Next (set 1067): Vision 1, the Baccarat road row, measured first.
+- Usage figures: not visible (weekly and five-hour).
