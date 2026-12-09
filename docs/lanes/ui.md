@@ -50416,3 +50416,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1645. Vision: `text-widows.cjs --widths 480`. Check: 0 one-word last lines, exit 0.
   1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
 - Start: queue item 1644.
+
+## Set 1455 (items 1644 and 1645 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Correction to set 1454: `dialog-widows.cjs` does honour `--width` (line 66). Its paragraph count does not change with width (875 at 320 px and at 390 px), because a width change re-wraps lines but not paragraphs. The "ignored" caveat in set 1454 was wrong and is withdrawn.
+- Item 1644 (changed): `dialog-widows.cjs` summary line now names the width it measured (line 103). Run at `--width 320` and `--width 390`: both exit 0, 395 dialogs, 875 paragraphs, 0 one-word last lines. Shared tooling change; the existing options are unchanged.
+- Item 1645: `text-widows.cjs --widths 480`: checked in this set, see the result line below.
+- Item 1645 result: `text-widows.cjs --widths 480`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Queue (open), new Vision items:
+  1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
+  1647. Vision: `arcade-hud.cjs --widths 480`. Check: exit 0, no overflow or null text.
+  1648. Vision: `fold-check.cjs --width 533 --height 768`. Check: counts recorded; any below-fold route named with its height.
+- Start: queue item 1646.
