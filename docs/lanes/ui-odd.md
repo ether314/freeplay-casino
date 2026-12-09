@@ -4088,3 +4088,15 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3: notes only.
 - Remaining Vision after this set: none of the families is left with a single block that a rule can remove; the lane's landscape levers are used up. Options for the owner (recorded in set 1043 and 1066): none is queued.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1071 result (2026-12-09): portrait checks on all 158 odd routes; Vision items closed or set
+- Vision 5 DONE: `audit.cjs --widths 320,390` on the full odd list (158 routes): clean, exit 0 (background run, waited once).
+- New check DONE: `audit.cjs --widths 360,412` on the full odd list (158): clean, exit 0. Covers the two phone widths the lane had not checked.
+- Landscape: the official check at 667 by 375 (set 1068 onward) leaves the routes in the notes below the fold; no rule-sized lever is left in the lane's own queue.
+- New Vision items for the owner's choice (no queued work; each has its check):
+  1. Vault and gem routes (`vaultrush`, `vaultboost`, `gemhd`, `gem3d`: 920 to 936 px): the slot-cabinet family, same decision as set 1058. Check if the owner wants a scroll screen accepted: `landscape-check.cjs --ids vaultrush` bottom.
+  2. Lottery (791 px): block dump first; if it is a fixed board, same play-area decision as the arcade stages (set 1065).
+  3. Sins and girls cabinets (875 px): accepted per set 1058; no further item.
+  4. A written landscape standard for the lane (Tap 44 px, Roll above the fold where the stack allows, no rule that clips text): a notes-only item for the owner to confirm.
+- Next: nothing rule-sized remains in the queue. The lane is waiting only on the owner's choice of items 1 and 4 (not a person-only item: a standard the owner can accept or change in these notes).
+- Usage figures: not visible (weekly and five-hour).
