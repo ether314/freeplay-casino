@@ -13632,7 +13632,10 @@ Queue 822 (2026-12-09), results at 1440x900@2:
 Queue 823 (2026-12-09), results:
 1. RESULT: spin-gem-320 at 221 by 118 px, 1440x900@2, three runs: 41.0 dB each time (NEAR, kept). At 1280x800@2 this box is not drawn (no reading).
 2. Standing audit: not run; no srcset or css change shipped.
-Queue 824 next: the spin-gem 320 box's stretch at 1440 by 900 at 2x is 100% 100% (221 by 118 device px from a 320 copy, so the stretch is about 1.4 times in one direction: the copy is a downscale in width but the box is a stretch in height). Read only: the spin at 1366 by 768 at 2x and 1920 by 1080 at 2x, three runs each, to see where the box lands. Same rule as before.
+Queue 824 (2026-12-09), results, three runs each:
+1. RESULT: the spin at 1366x768@2: spin-gem-288-q95 at 194 by 104 px 41.4 dB (NEAR, kept). At 1920x1080@2: spin-gem-384-q95 at 276 by 148 px 41.2 dB (NEAR, kept). Nothing under 41 in either view.
+2. Standing audit: not run; no srcset or css change shipped.
+Queue 825 next: the spin family's NEAR readings (41.0 to 41.4 dB at desktop 2x) are read; the next check is the spin's boost copy at the same desktop 2x views (`stage.machine-gem-rush.boost`, which the probe does not draw in idle; read it after a spin-start, one run per view if the harness can), and the reel's spin copies at 390 by 844 at 3x. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
