@@ -4299,3 +4299,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official at 667 by 375: Cherry Scatter Spin 526 to 467 px; Vault Key Deal 554 to 495 px; Dragon Tiger Deal 523 to 506 px. Sideways 0; Close reachable. Clipping checked: every odds pill's scrollWidth and scrollHeight fit; every message fits. Portrait audit clean for all six. Screenshot of Cherry Scatter at 667 by 375: reels whole, message clear.
 - Partial: all six still below the fold (92, 120, 131 px short). Left: the reel and door blocks (176 px reels; 104 px doors) are the tallest, which the 1073 standard sets to measure first before any shrink.
 - Next: the reel size on Cherry Scatter (176 px reels) is the next measured item (set 1101), or the vault doors (104 px).
+
+## Set 1101 result (2026-12-09): Cherry Scatter's reels, partial
+- Block dump and script read first: the cells are 84 px inline (`CELL` in js/games/cherryscatter.js), the reel frame has an 18 px inline margin; the reels were 176 px.
+- Rule `UI-O1101-1` (cherryscatter and boost; `!important` to beat the inline sizes): cells 64 by 64 px; the reel frame margin 8 px top and bottom.
+- Official: Spin bottom 467 to 411 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: all six hearts whole in their cells.
+- Watch point (recorded, not a failure): the reel frame is tight, with about 4 px above and below the cells. Accepted for the landscape phone; the next owner decision is whether the frame's padding should stay.
+- Partial: 36 px below the fold. Left: the odds row (30 px), the message (24 px), and the chips (44 px) plus the bet line; the next cut is the chips row's padding.
