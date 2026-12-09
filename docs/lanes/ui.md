@@ -50764,3 +50764,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1720. Vision: `audit.cjs --ids colorruns,colorrunsboost,cyclecount --widths 320`. Check: AUDIT clean, exit 0 (the two Calm or Wild stages, checked for layout even though the fold is the games lane's).
   1721. Vision: `odds-split.cjs --widths 320`. Check: ODDS clean, exit 0.
 - Start: queue item 1719.
+
+## Set 1484 (items 1719 to 1721 done; merge note)
+- weekly figure: not visible. five-hour figure: not visible
+- Merge: `origin/main` moved during the set 1483 ship; the one conflict was in `docs/lanes/cross-lane.md` (both sides were new lines). Both sides kept, the ui lane's line after main's art lane lines. Shipped as 436ff3be.
+- Item 1719: `text-widows.cjs --widths 768`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1720: `audit.cjs --ids colorruns,colorrunsboost,cyclecount --widths 320`: AUDIT clean (3 game screens and the lobby), exit 0. The two Calm or Wild stages are clean on layout; the fold is the games lane's cross-lane request (set 1483).
+- Item 1721: `odds-split.cjs --widths 320`: ODDS clean on 329 game screens at 320 px, exit 0. NO-ODDS 139 of 329 is a count.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1722. Vision: `dot-start.cjs --paytable --widths 320`. Check: 0 findings, exit 0.
+  1723. Vision: `fold-check.cjs --width 390 --height 844 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: the four Calm or Wild routes measured at phone height; any fold named.
+  1724. Vision: `arcade-hud.cjs --widths 1024`. Check: exit 0, no overflow or null text.
+- Start: queue item 1722.
