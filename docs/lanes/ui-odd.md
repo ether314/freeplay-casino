@@ -3939,3 +3939,9 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 2 DONE: rule `UI-O1050-1` on Coin Flip (chips and bet line side by side, coin 120 px, dice panel gap 8 px). Flip bottom 619 to 524 px at 667 by 375 (official check). Partial: the readout (82 px) and mode row are the next lever.
 - Item 3 DONE: screenshot read at 667 by 375: coin, prompt and Heads / Tails clean. `audit.cjs --widths 320,390 --ids coinflip`: clean, exit 0.
 - Next, set 1051: Dice Duel (603 px). Find why UI-O1032-1 (two-column screen) does not apply to its two dice stats, then measure that before any rule. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom, and the screen read.
+
+## Set 1051 result (2026-12-09): Dice Duel, partial
+- Item 1 DONE: the two dice-stat rows are the UI-O1032-1 pairs working as designed (the set 1050 note called this a failure; corrected above). The pays line wraps to two rows at this width whatever the wrap rule: not a lever.
+- Item 2 DONE: rule `UI-O1051-1` on Dice Duel and boost: side-by-side stake panel, dice 64 px, stats on one line (44 px). Roll bottom 603 to 534 px at 667 by 375 (official check). Partial: still 159 px below the fold.
+- Item 3 DONE: screenshot read at 667 by 375: labels, dice and message visible; `audit.cjs --widths 320,390`: clean, exit 0.
+- Next, set 1052: Dice Duel's remaining blocks are the two stat-and-dice rows (about 150 px for the screen) and the pays line (67 px). Those need a structural change, not a rule, so set 1052 is the Vision item: measure one two-dice game family at 390 by 844 portrait is out of scope; instead, pick the next family from the 560 to 630 px list (Two Dice, Chuck-a-Luck, Baccarat, Sum Ten) and use the set 1051 method: block dump, injected variants, shipped partial if it moves.
