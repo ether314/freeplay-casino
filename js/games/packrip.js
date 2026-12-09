@@ -210,7 +210,7 @@ export function mount(root, ctx) {
     const chip = (s) => h('button', { class: 'pr-setchip', role: 'radio', 'aria-checked': s === set ? 'true' : 'false', 'data-set': s.id, title: `${s.name}: ${s.creatures.length} cards`, 'aria-label': `${s.name} set, ${s.creatures.length} cards, ${s.code}`, onclick: () => switchSet(s) },
       h('img', { class: 'pr-chipimg', src: `assets/packrip/${s.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }),
       h('span', { class: 'pr-chipcode', text: s.code }));
-    const rack = h('div', { class: 'pr-rack', role: 'radiogroup', 'aria-label': 'Card set' },
+    const rack = h('div', { class: 'pr-rack', role: 'radiogroup', 'aria-label': 'Card set', 'data-n': String(SETS.length) },
       h('div', { class: 'pr-rackcol' }, SETS.slice(0, half).map(chip)),
       h('div', { class: 'pr-rackcol' }, SETS.slice(half).map(chip)));
     // radio-group keys, as the tier row: arrows move to the neighbouring set and choose it, Home and End jump to the ends

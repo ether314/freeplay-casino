@@ -1,7 +1,7 @@
 ; Pack Rip foil pack label (art lane), painted in GIMP 2.10 batch mode at 1024 by 1600: a tier-colored gradient, light rays, crimp-seal bands at the top and
 ; bottom, a gold frame, the mascot creature with a halo, the set title in a gold gradient and a ribbon with the tier's name. Blender (packs.py) wraps it on the foil.
 ; Run through tools/assets/packrip/pack_art.py, which fills in the job: (out mascot title tier-name sub dark mid light glow seed [theme])
-; Theme "night" (Starfall) adds a star field and a crescent moon, theme "frost" (Frostveil) snow and snowflakes; both confine the mascot's halo to the mascot's own glow.
+; Theme "night" (Starfall) adds a star field and a crescent moon, theme "frost" (Frostveil) snow and snowflakes, theme "cinder" (Cindervale) a volcano and embers; both confine the mascot's halo to the mascot's own glow.
 (define (pack-art-job job here)
   (load (string-append here "/compose.scm"))
   (let* ((out (list-ref job 0)) (mascot (list-ref job 1)) (title (list-ref job 2)) (tier (list-ref job 3)) (sub (list-ref job 4))
@@ -9,6 +9,7 @@
          (night (and (> (length job) 10) (equal? (list-ref job 10) "night")))
          (frost (and (> (length job) 10) (equal? (list-ref job 10) "frost")))
          (deep (and (> (length job) 10) (equal? (list-ref job 10) "deep")))
+         (cinder (and (> (length job) 10) (equal? (list-ref job 10) "cinder")))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -30,7 +31,7 @@
               (loop (+ k 1)))))
       (plug-in-gauss RUN-NONINTERACTIVE image sh 14 14 0))
     ; rays behind the mascot
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep) 20 34))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder) 20 34))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a 0.11)) (R 1400))
@@ -86,6 +87,26 @@
           (starfish image sf 790 620 92 '(255 150 112))
           (starfish image sf 190 1040 52 '(255 176 130))
           (plug-in-gauss RUN-NONINTERACTIVE image sf 1.0 1.0 0)))
+    ; Cindervale: a volcano with a glowing crater and lava runs where Starfall has its moon, a small cone at the left and a scatter of embers (every shape wholly inside the canvas)
+    (if cinder
+        (let ((vo (new-layer image "volcano" W H LAYER-MODE-NORMAL 96)) (cg (new-layer image "craterglow" W H LAYER-MODE-SCREEN 80)) (em (new-layer image "embers" W H LAYER-MODE-SCREEN 100)))
+          (fill-ellipse image cg 790 600 170 60 '(255 120 40) 50)
+          ; the cones: a lit rim under a dark body, so they read against the red field; the main one erupts in a plume of flame
+          (fill-poly image vo (list 520 806 690 590 890 590 1022 806) '(190 92 48))
+          (fill-poly image vo (list 540 800 700 606 880 606 1020 800) '(34 12 18))
+          (fill-poly image vo (list 30 1066 150 930 260 930 372 1066) '(190 92 48))
+          (fill-poly image vo (list 50 1060 160 944 250 944 360 1060) '(34 12 18))
+          (fill-ellipse image vo 790 608 92 17 '(255 176 70) 0)
+          (fill-ellipse image vo 205 946 52 10 '(255 150 56) 0)
+          (fill-poly image vo (list 730 606 770 470 800 540 826 440 850 606) '(255 120 38))
+          (fill-poly image vo (list 760 606 786 520 806 566 820 500 836 606) '(255 214 110))
+          (plug-in-gauss RUN-NONINTERACTIVE image vo 1.2 1.2 0)
+          (let loop ((k 0))
+            (if (< k 90)
+                (let* ((rad (between r 2.2 7)) (x (between r (+ rad 70) (- W rad 70))) (y (between r (+ rad 250) (- 1350 rad))))
+                  (fill-ellipse image em x y rad rad (list 255 (ri (between r 100 200)) (ri (between r 30 80))) 0)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image em 0.9 0.9 0)))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -94,7 +115,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost deep)
+        (if (or night frost deep cinder)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
@@ -144,7 +165,7 @@
       (gimp-selection-none image)
       (gimp-layer-set-opacity fr 85))
     ; title, in a gold gradient with a dark rim
-    (let* ((tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE (cond ((> (string-length title) 8) 132) ((> (string-length title) 7) 148) (else 168)) PIXELS "Cinzel Bold")))
+    (let* ((tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE (cond ((> (string-length title) 9) 116) ((> (string-length title) 8) 132) ((> (string-length title) 7) 148) (else 168)) PIXELS "Cinzel Bold")))
            (tw (car (gimp-drawable-width tx))))
       (gimp-layer-set-offsets tx (/ (- W tw) 2) 262)
       (let ((rim (new-layer image "rim" W H LAYER-MODE-NORMAL 100)))
