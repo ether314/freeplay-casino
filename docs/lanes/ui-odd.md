@@ -4520,3 +4520,15 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 35 px below the fold. The dice screen (56 px dice, 30 px message) is the rest. Portrait audit exit 0. Screenshot at 2x: totals whole and legible.
 - Next: item 3 of set 1128 (Triple Pick, measured first).
 
+## Set 1130: stale premises checked; Vision list refilled (2026-12-09)
+- Item 3 (Triple Pick, set 1128): already on screen at 667 by 375 (main action below 0; sideways 0). No change. Its stack is dice 56 px, message 24, pays 30, bet panel 60; the Chuck-style trim is not needed.
+- Item 4 (Dice Duel, set 1128): already on screen at 667 by 375 (main action below 0). No change.
+- Lesson: check the official figure before writing a Vision item from an old note; two items in set 1128 were written from figures measured before sets 1032 and 1097 had shipped.
+- Five new Vision items, each with its check and starting figure (measured at 667 by 375 now):
+  1. Rock Paper Scissors Boost (404 px): its game head wraps to two lines (51 px against 34). Find the head's real class in the DOM (the set 1127 selector did not match), then keep the title on one line in landscape. Check: boost Play bottom and head height.
+  2. Two Dice (410 px, set 1129): the dice screen (56 px dice) to 48 px as Chuck-a-Luck and RPS did, with the same message and pays spacing. Check: Roll bottom at 667 by 375. Starting figure: 410 px.
+  3. Rock Paper Scissors (387 px, set 1127): the choice row (44 px buttons, 46 px box) and its margin. Check: Play bottom at 667 by 375. Starting figure: 387 px.
+  4. Landscape route count (guard): the number of routes with the main action on screen at 667 by 375 (from the full run of set 1105: 65 below the fold). Re-run the full 667 check in the background-safe 10-minute window and record the new count. Check: the count, sideways 0.
+  5. Vault Key at 667 (on screen since set 1115): the message row and bet panel left margin; a regression guard only: its Deal bottom must stay on screen. Check: vaultkey and vaultkeyboost on screen at 667 by 375.
+- Started: item 2 (Two Dice's dice screen), measured first.
+
