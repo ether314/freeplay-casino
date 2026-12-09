@@ -4038,3 +4038,11 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Lane status for the record: the chip-panel family is done (above the fold or at its limit). Left below the fold by design: the cabinet family (set 1058), the arcade stages (Catch and kin: fixed play areas), and the larger chip-panel families with structural height (Baccarat road, Dice Duel stats, Triple Pick header; sets 1046 to 1057).
 - Next, set 1065: the owner's choice remains (Vision a and b). Until then, the lane's own queue is the arcade check: a block dump of the other arcade routes (Echo 501, Dig 524, Memory 496, Reaction 496) to confirm they share Catch's fixed field, which would close them with the same decision.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1065 result (2026-12-09): arcade stages share the play-area decision
+- Item 1 DONE (measure, 667 by 375): Start or action bottoms and fixed board heights: Echo 501 (board 370), Dig 524 (392), Memory 496 (360), Reaction 496 (360), Stack 520 (384), Whack 526 (396), Strike 530 (404), Catch 536 (412). Each has a fixed play board with its button below, so all of them share the set 1064 decision: no landscape rule, since the lever is the play area.
+- Lockpick: its action ("Try this c…") is at 365 px, already above the fold; no change.
+- Item 2 DECIDED: the arcade family (eight routes) is closed for landscape rules, recorded with Catch (set 1064).
+- Item 3: notes only.
+- Lane state: the chip-panel and face/dice families are done or at their structural limit; the cabinet (set 1058) and arcade (set 1064 and this set) families are decisions. The remaining work needs the owner's choice (Vision a and b in set 1043's notes), not another rule.
+- Usage figures: not visible (weekly and five-hour).
