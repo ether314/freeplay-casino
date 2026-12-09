@@ -5725,3 +5725,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 155 to 153. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot of Craps at 568 by 320 checked (Roll on screen, dice readable).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 353 px band (compass pick boost, domino chain boost, orbit match boost). Their two-row bet lines are the structural case recorded in set 1223; measure each with stack.cjs and decide per route, not with a shared rule.
+
+## Set 1246 (2026-12-09): the 347 to 348 px group at 568 by 320 (8 routes)
+- Rule UI-O1246-1 (landscape, max-height 330px), Faces and Exactly Two and boosts: card row at zoom 0.85 (Faces), die at zoom 0.8 and screen padding-top 6 px and margin-bottom 0 (Exactly Two), message margin 4 px (was 16), paytable margin-top 0, bet button padding 10 px. Faces was at 347 px and Exactly Two at 348 px; both now clear.
+- Rule UI-O1246-2, Quad Heads and boost: die zoom 0.8 and screen padding-top 6 px (was 20). Flip was at 348 px, then 343 px after the common rule; now clear. Red Dog and boost: card row at zoom 0.8. Deal was at 348 px; now at 321 px after the common rule, and clear after this one.
+- Count 153 to 145. Newly below: none. Audit at 320 and 390 clean (8 screens); screenshot of Face Cards at 568 by 320 checked.
+- Structural, recorded, not fixed by margin trims: compasspickboost, dominochainboost, orbitmatchboost (353 px). The header wraps to 51 px at this width (the title and the subtitle take three lines), and the bet line wraps onto three rows (116 px). A fix would change the header or the bet controls, so these are left for a decision about the header and bet line at 568 px, not for a margin rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 360 to 372 px group (switchgrid, fivecard, longestrun, stardouble, repeatroll, bellbonus, catch, dig, lockpick, stack, strike, triple, whack, wildtriple and boosts), measured by family.

@@ -4,17 +4,9 @@ bottom_px	route
 336	orbitmatch
 336	ringecho
 336	ringechoboost
-347	faces
-347	facesboost
 348	echo
-348	exactlytwo
-348	exactlytwoboost
 348	memory
-348	quadheads
-348	quadheadsboost
 348	reaction
-348	reddog
-348	reddogboost
 353	compasspickboost
 353	dominochainboost
 353	orbitmatchboost
