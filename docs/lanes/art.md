@@ -13648,7 +13648,11 @@ Queue 827 (2026-12-09), results:
 3. Standing audit: not run; no srcset or css change shipped.
 Queue 828 (2026-12-09), results at 1920x1080@1.5, three runs: stage-gem cover at 2065 to 2070 by 1291 px 41.3 dB (NEAR, the known desktop stage family, kept). Nothing under 41.
 Queue 829 (2026-12-09), results at 700x900@1.25, three runs: stage cover 41.3 dB (NEAR, the known family), seven-gem-144 at 142 px 42.1. Nothing under 41.
-Queue 830 next: the phone-band reel at 390 by 844 at 1.5x (the density between the 1.25 and 2x phone rules, which no queue has read), three runs, and the lobby symbols at 390 by 844 at DS=1.5 (`WINDOWS=390x844 DS=1.5 MIN=42`). Same rule as before.
+Queue 830 (2026-12-09), results at 390x844@1.5, three runs for the reel:
+1. RESULT: reel at 390x844@1.5: lowest stage-gem-portrait cover 41.8 dB (NEAR, the portrait stage family at a box above the parked 1.25 boxes), amethyst-96 at 85 px 42.3. Nothing under 41.
+2. RESULT: lobby symbols at 390x844 DS=1.5: 6 pairs at or above 42, lowest 44.84 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 831 next: the portrait stage cover at 390 by 844 at 1.25x and 1.5x is above 41 here (41.8), but the parked 1.25 boxes at 540 and 600 read 39.7 to 40.0 (queue 820). Read only: the portrait cover at 430 by 932 at 1.25x (the 1.25 phone rule's width, three runs), so the parked family's extent is recorded. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
