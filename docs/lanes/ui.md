@@ -50270,3 +50270,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1606. Vision: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: counts reported, any class under 11 px named in the notes.
   1607. Vision: `focus-return.cjs --width 390`. Check: exit 0 on every Paytable opened (games with a Paytable control only).
 - Start: queue item 1605.
+
+## Set 1443 (items 1605 to 1610 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1605: `name-check.cjs`: 329 tiles, 328 headings compared (319 exact, 9 by containment), 1 without a heading, 0 mismatches, exit 0.
+- Item 1606: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`: 0 text elements under 11 px at 390 px on 4 routes, exit 0.
+- Item 1607: `focus-return.cjs --width 390`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1608: `return-text.cjs --lobby`: 303 tiles state a return, 289 compared with the header, 4 with the note, 0 mismatches, exit 0. The 12 screens with no return at all are a recorded gap, not a mismatch.
+- Item 1610: `picture-gap.cjs --min 10`: 100 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1611. Vision: `landscape-check.cjs --viewports 844x390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: sideways scroll 0 on the four; any below-viewport count recorded as a height limit.
+  1612. Vision: `dot-start.cjs --paytable --widths 390`. Check: 0 findings on every Paytable dialog.
+  1613. Vision: `odds-split.cjs --widths 320`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1611.
