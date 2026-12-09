@@ -1,3 +1,7 @@
+## UI lane: Pick a Box no longer scrolls sideways on a 568 by 320 landscape screen
+
+On a 568 by 320 screen held sideways, Pick a Box's bet line ran 71 px past the right edge. Below 600 px wide the bet line now wraps and centres, so the page no longer scrolls sideways. The Deal button sits lower on that small screen (469 px, from 365). At 667 by 375 the layout is unchanged, and the portrait layout is too.
+
 ## UI lane: Rock Paper Scissors' pictures are a little smaller on a phone held sideways
 
 On a phone held sideways, Rock Paper Scissors' two pictures were 64 px. They are 56 px, so Play moves up from 451 to 443 px at 667 by 375, and the boost version from 468 to 460 px. Both pictures stay whole, and the portrait layout is unchanged.
