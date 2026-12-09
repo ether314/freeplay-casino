@@ -1,3 +1,7 @@
+## UI lane: Rock Paper Scissors' picture and odds are shorter on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' two pictures were 110 px tall and its odds took two rows, and its chips stacked. The pictures are 64 px, the odds sit on one row and the chips on one, so Play moves up from 556 to 451 px at 667 by 375 (the boost from 573 to 468 px). The pictures keep their full face, and the portrait layout is unchanged.
+
 ## UI lane: Triple Pick's Roll button is on screen on a phone held sideways
 
 On a phone held sideways, Triple Pick's Roll button sat below the bottom edge. Its chips are one row, its dice are a little smaller, and the message and odds lines are tighter, so Roll is on screen at 667 by 375. The six faces, the odds and the text keep their sizes, and the portrait layout is unchanged.

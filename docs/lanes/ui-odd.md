@@ -4285,3 +4285,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 418 to 395 (chips and message), 377 (dice and odds), then 0 below the fold after the message margin went to 0 (the main action below the viewport count is 0 on both routes). Sideways 0; Close reachable. Clipping: the message's scrollHeight equals its clientHeight, each odds pill is one line. Portrait audit clean. Screenshot at 667 by 375: faces, dice, odds, chips and Roll all on screen.
 - Two routes now have Roll on screen (Dice Duel, set 1097; Triple Pick, this set). Expected full-run count: 70 at the next measurement.
 - Next: Rock Paper Scissors (Play 556 and 573 px), measured first (set 1096 item 3).
+
+## Set 1099 result (2026-12-09): Rock Paper Scissors, partial (set 1096 item 3)
+- Block dump first: hands 46 px (one row, fine); the picture pair 110 px (the tallest block); odds 67 px in two rows; chips a 2x2 block 102 px beside the bet line; Play bottom 556 px.
+- Rule `UI-O1099-1` (rps and rpsboost): pictures 64 px; odds in one row (the set 1082 pattern); chips in one row (gap 4 px).
+- Official: Play bottom 556 to 451 px (rps) and 573 to 468 px (rpsboost) at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: both pictures whole, the odds on one row, hands clear.
+- Partial: 76 px below the fold (rps), 93 px (rpsboost). Left: the picture pair at 64 px is still the tallest block; a further cut needs the pictures at a size the lane has not measured (the 44 px tap floor applies to the hands, not the pictures).
+- Next: Vision item 4 of set 1096 (Cherry Scatter, Vault Key, Dragon Tiger), measured first.
