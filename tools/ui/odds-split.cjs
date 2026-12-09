@@ -22,6 +22,18 @@ const reportFile = opt('report');
 // --paytable: the Paytable dialog of each route that has one is read, instead of the screen's paragraphs
 const PAYTABLE = argv.includes('--paytable');
 
+// item 1425: the no-odds list in the report, one line per family ("boostnames" and "boost" variants join their base)
+const families = (list) => {
+  const groups = new Map();
+  for (const entry of list) {
+    const [id, w] = entry.split('@');
+    const key = id.replace(/boost$/, '');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(entry);
+  }
+  return [...groups.entries()].sort(([x], [y]) => x.localeCompare(y)).map(([k, v]) => `${k}: ${v.join(', ')}`);
+};
+
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
   if (p.endsWith('/')) p += 'index.html';
@@ -131,7 +143,7 @@ const SPLITS = (sel = '.game p, .game .hint') => {
     if (!PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${screens} game screens have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? `; listed in the report` : ''));
     sorted.forEach((l) => console.log(l));
     code = lines.length ? 1 : 0;
-    if (reportFile && reportFile !== true) fs.writeFileSync(reportFile, sorted.join('\n') + (noOdds.length ? '\nno odds phrase: ' + noOdds.join(', ') : '') + `\nDONE exit=${code}\n`);
+    if (reportFile && reportFile !== true) fs.writeFileSync(reportFile, sorted.join('\n') + (noOdds.length ? '\nno odds phrase, by game family (boost variants folded in):\n' + families(noOdds).map((x) => '  ' + x).join('\n') : '') + `\nDONE exit=${code}\n`);
   } catch (e) {
     console.error('ODDS failed to run: ' + e.message);
     code = 2;
