@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall) or "frost" (Frostveil); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil) or "deep" (Tidepool); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -107,6 +107,53 @@
   (let ((dr (new-layer image "drift" W H LAYER-MODE-NORMAL 88)))
     (fill-ellipse image dr (* W 0.5) (* H 0.99) (* W 0.78) (* H 0.2) '(244 250 255) (* W 0.03))))
 
+
+; Tidepool's water: the element's backdrop pulled toward sea green, from bright shallows to deep blue, shafts of light from the surface, bubble rings, kelp at the sides
+; and a sand floor. Every shape is wholly inside the canvas or merely crosses an edge (a shape wholly off the canvas fills the layer, see glitter.scm).
+(define (starfish image layer cx cy R color)
+  (let ((r2 (* R 0.42)))
+    (fill-poly image layer
+               (let loop ((k 0) (acc '()))
+                 (if (>= k 10) (reverse acc)
+                     (let* ((t (- (* k 0.62832) 1.5708)) (rad (if (even? k) R r2)))
+                       (loop (+ k 1) (cons (+ cy (* rad (sin t))) (cons (+ cx (* rad (cos t))) acc))))))
+               color)))
+
+(define (deep-sea image W H rarity r light glow)
+  (let ((wt (new-layer image "water" W H LAYER-MODE-NORMAL 72)))
+    (gimp-context-set-foreground '(126 226 232))
+    (gimp-context-set-background '(10 70 128))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend wt BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.9)))
+  (let ((sh (new-layer image "shafts" W H LAYER-MODE-SCREEN (+ 30 (* 6 rarity)))))
+    (let loop ((k 0))
+      (if (< k (+ 4 rarity))
+          (let* ((ax (between r (* W 0.15) (* W 0.85))) (dx (between r (* W -0.2) (* W 0.2))) (w (between r (* W 0.04) (* W 0.1))))
+            (fill-poly image sh (list ax 0 (+ ax w) 0 (+ ax w dx) (* H 0.85) (+ ax dx) (* H 0.85)) (scale-color '(200 255 245) (between r 0.4 0.8)))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sh (* W 0.02) (* W 0.02) 0))
+  (let ((kp (new-layer image "kelp" W H LAYER-MODE-NORMAL 100)) (u (/ W 768.0)))
+    (let loop ((k 0))
+      (if (< k 8)
+          (let* ((x (if (even? k) (between r (* W 0.02) (* W 0.26)) (between r (* W 0.74) (* W 0.98))))
+                 (top (between r (* H 0.5) (* H 0.78))) (w (* u (between r 9 16))) (sw (* u (between r -30 30))))
+            (fill-poly image kp (list (- x w) H (+ (- x (* w 0.6)) (* sw 0.5)) (+ top (* (- H top) 0.5)) (+ x sw) top (+ (+ x (* w 0.6)) (* sw 0.5)) (+ top (* (- H top) 0.5)) (+ x w) H)
+                       (list 18 (ri (between r 86 120)) (ri (between r 70 96))))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image kp 1.2 1.2 0))
+  (let ((bb (new-layer image "bubbles" W H LAYER-MODE-NORMAL 85)) (u (/ W 768.0)))
+    (let loop ((k 0))
+      (if (< k 55)
+          (let* ((rad (max 3.6 (* u (between r 3 16)))) (x (between r (+ rad 4) (- W rad 4))) (y (between r (+ rad 4) (* H 0.8))))
+            (fill-ellipse image bb x y rad rad (scale-color '(230 250 255) (between r 0.55 1.0)) 0)
+            (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- x rad) 1.8) (+ (- y rad) 1.8) (- (* 2 rad) 3.6) (- (* 2 rad) 3.6))
+            (gimp-edit-clear bb)
+            (gimp-selection-none image)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image bb 0.5 0.5 0))
+  (let ((sd (new-layer image "sand" W H LAYER-MODE-NORMAL 92)))
+    (fill-ellipse image sd (* W 0.5) (* H 1.0) (* W 0.8) (* H 0.21) '(222 200 150) (* W 0.03))))
+
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
@@ -170,6 +217,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image mo 0.8 0.8 0))
     (if (equal? theme "night") (night-sky image W H rarity r light glow))
     (if (equal? theme "frost") (frost-sky image W H rarity r light glow))
+    (if (equal? theme "deep") (deep-sea image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
     (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
@@ -199,7 +247,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (or (equal? theme "night") (equal? theme "frost"))
+        (if (member theme (list "night" "frost" "deep"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -210,7 +258,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (if (equal? theme "frost") 40 78))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

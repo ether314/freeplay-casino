@@ -51,6 +51,9 @@
 .pr-pack[data-set='frostveil'] { --pimg: url('../assets/packrip/frostveil/pack-sprout.webp'); }
 .pr-pack[data-set='frostveil'][data-tier='ember'] { --pimg: url('../assets/packrip/frostveil/pack-ember.webp'); }
 .pr-pack[data-set='frostveil'][data-tier='prism'] { --pimg: url('../assets/packrip/frostveil/pack-prism.webp'); }
+.pr-pack[data-set='tidepool'] { --pimg: url('../assets/packrip/tidepool/pack-sprout.webp'); }
+.pr-pack[data-set='tidepool'][data-tier='ember'] { --pimg: url('../assets/packrip/tidepool/pack-ember.webp'); }
+.pr-pack[data-set='tidepool'][data-tier='prism'] { --pimg: url('../assets/packrip/tidepool/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -87,10 +90,14 @@
 .pr-card[data-set='frostveil'] { --bimg: url('../assets/packrip/frostveil/back-sprout.webp'); }
 .pr-card[data-set='frostveil'][data-tier='ember'] { --bimg: url('../assets/packrip/frostveil/back-ember.webp'); }
 .pr-card[data-set='frostveil'][data-tier='prism'] { --bimg: url('../assets/packrip/frostveil/back-prism.webp'); }
+.pr-card[data-set='tidepool'] { --bimg: url('../assets/packrip/tidepool/back-sprout.webp'); }
+.pr-card[data-set='tidepool'][data-tier='ember'] { --bimg: url('../assets/packrip/tidepool/back-ember.webp'); }
+.pr-card[data-set='tidepool'][data-tier='prism'] { --bimg: url('../assets/packrip/tidepool/back-prism.webp'); }
 /* the last card of every pack, the rarest, has a gold back */
 .pr-card[data-last='true'] { --bimg: url('../assets/packrip/glowfen/back-gold.webp'); }
 .pr-card[data-set='starfall'][data-last='true'] { --bimg: url('../assets/packrip/starfall/back-gold.webp'); }
 .pr-card[data-set='frostveil'][data-last='true'] { --bimg: url('../assets/packrip/frostveil/back-gold.webp'); }
+.pr-card[data-set='tidepool'][data-last='true'] { --bimg: url('../assets/packrip/tidepool/back-gold.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }

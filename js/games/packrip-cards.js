@@ -73,6 +73,26 @@ const LIST_FROSTVEIL = {
   mythic: [['The Frostveil Queen', 205, 1, 7], ['The Evergleam Hart', 170, 3, 7]],
 };
 
+// The fourth set, Tidepool: 45 creatures of the reef and the deep, same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_TIDEPOOL = {
+  common: [
+    ['Bubblet', 190, 0, 6], ['Pearlpup', 200, 0, 0], ['Shellkit', 30, 2, 0], ['Tidepip', 195, 3, 6], ['Coralet', 10, 4, 5], ['Kelpling', 125, 3, 4],
+    ['Minnowee', 205, 3, 6], ['Sandpip', 45, 0, 5], ['Crabbit', 15, 2, 0], ['Limpetoad', 150, 2, 4], ['Foamling', 185, 0, 6], ['Driftmoth', 260, 1, 2],
+    ['Whelkin', 320, 2, 5], ['Urchipup', 280, 4, 0], ['Nudibit', 300, 3, 5],
+  ],
+  uncommon: [
+    ['Reef Otter', 25, 2, 0], ['Lagoon Frog', 160, 0, 6], ['Starfish Cub', 12, 4, 5], ['Anemonole', 330, 4, 5], ['Pufferpup', 50, 0, 6], ['Brinebat', 270, 1, 2],
+    ['Eelet', 135, 3, 4], ['Clamshell Pup', 205, 2, 0], ['Jellyfawn', 290, 3, 3], ['Tidehare', 195, 1, 0], ['Seahorse Colt', 40, 3, 5], ['Wavecat', 215, 2, 0],
+  ],
+  rare: [
+    ['Coralstag', 8, 1, 3], ['Moonjelly', 250, 3, 2], ['Pearl Lynx', 200, 2, 0], ['Kelpwolf', 140, 4, 0], ['Lanternfin', 55, 3, 6], ['Reef Ray', 185, 2, 2],
+    ['Abyss Fox', 275, 3, 4], ['Barnacle Ram', 20, 2, 1],
+  ],
+  epic: [['Tideforge Bull', 215, 2, 1], ['Storm Manta', 235, 2, 2], ['Coral Drake', 5, 3, 1], ['Kraken Cub', 300, 0, 4], ['Sunken Phoenix', 30, 1, 2]],
+  legend: [['Leviathan Lion', 195, 2, 5], ['Abyssal Whale', 225, 2, 6], ['Pearl Phoenix', 170, 1, 2]],
+  mythic: [['The Tideglass Queen', 190, 1, 7], ['The Deepcrown Hart', 245, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -85,6 +105,7 @@ export const SETS = [
   { id: 'glowfen', name: 'Glowfen', code: 'GLF', creatures: build(LIST_GLOWFEN, 'glowfen') },
   { id: 'starfall', name: 'Starfall', code: 'STF', creatures: build(LIST_STARFALL, 'starfall') },
   { id: 'frostveil', name: 'Frostveil', code: 'FRV', creatures: build(LIST_FROSTVEIL, 'frostveil') },
+  { id: 'tidepool', name: 'Tidepool', code: 'TDP', creatures: build(LIST_TIDEPOOL, 'tidepool') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -157,8 +178,28 @@ const CLOSER_FROST = [
   ['Its halo glows like a winter sunrise.', 'Few have seen its halo melt the snow.'],
 ];
 const GRAND_FROST = ['The snow stops falling when it passes.', 'The aurora bends to watch it.', 'Its song is heard once in a long winter.'];
+// Tidepool's own lines
+const OPENER_TIDEPOOL = {
+  ember: ['It glows like a lantern in the deep.', 'Its warm current melts the cold.', 'It keeps a tiny volcano vent as a hearth.'],
+  aurum: ['Its scales catch every sunbeam.', 'Gold sand follows it wherever it swims.', 'It shines like treasure under the waves.'],
+  grove: ['It tends the kelp forest at dawn.', 'Seaweed grows wherever it sleeps.', 'It smells of salt and sun-warmed moss.'],
+  gale: ['It rides the surface chop like a kite.', 'A sea breeze follows it everywhere.', 'It skims the waves without a splash.'],
+  tide: ['It hums along to the tide.', 'Ripples fan out wherever it rests.', 'It drinks the moon from still pools.'],
+  umbra: ['It drifts in the dark below the reef.', 'Its shadow glows faintly blue.', 'It counts bubbles until it dozes off.'],
+};
+const CLOSER_TIDEPOOL = [
+  ['Its ears flutter like little fins.', 'It hears whales singing from far away.'],
+  ['Its horns are polished by the current.', 'Shells cling to its horns like jewels.'],
+  ['Its wings are wide as manta fins.', 'It glides through the water as if flying.'],
+  ['Coral grows on its antlers.', 'Fish sleep among its antlers.'],
+  ['Its tail leaves a trail of bubbles.', 'Its tail fans out like a ribbon of kelp.'],
+  ['Its crest ripples with the current.', 'Its crest lights up when it sings.'],
+  ['Its fins paint rainbows in the foam.', 'It outswims every storm.'],
+  ['Its halo shines like the sun through the surface.', 'Few have seen its halo ripple.'],
+];
+const GRAND_TIDEPOOL = ['The sea goes still when it surfaces.', 'Every tide bows to it.', 'Its song is heard once in a thousand tides.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST] };
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL] };
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

@@ -685,12 +685,52 @@ def frost_props(c, rng, fit):
     return props
 
 
+def tide_props(c, rng, fit):
+    """Tidepool's props: glass bubbles, pearls, starfish, a haze of tiny bubbles and, from Epic, thin rings of bubbles."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:
+            r = 0.12 * s
+            m = principled("bubble", (0.85, 0.97, 1.0, 1), rough=0.02, coat=1.0, trans=0.9, ior=1.1, emit=hsl(190, 0.5, 0.8), estr=0.6)
+            props.append(ell("bubble", P, (r, r, r), m, seg=20, rings=14))
+        elif i % 3 == 1:
+            r = 0.08 * s
+            m = principled("pearl", hsl(rng.uniform(30, 50), 0.12, 0.94), rough=0.15, coat=1.0, sheen=1.0, emit=hsl(200, 0.4, 0.8), estr=0.5)
+            props.append(ell("pearl", P, (r, r, r), m, seg=20, rings=14))
+        else:
+            m = principled("starfish", hsl(rng.uniform(5, 30), 0.85, 0.58), rough=0.5, emit=hsl(15, 0.8, 0.5), estr=0.4)
+            props.append(star_mesh("sfish", P, 0.22 * s, 0.09 * s, 0.05, m, rot_euler(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(18 + c["rarity"] * 8):  # tiny bubbles
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.015, 0.045)
+        props.append(ell("fizz", P, (r, r, r), emissive("fz", (0.9, 1.0, 1.0, 1), 10.0), seg=8, rings=6))
+    if c["rarity"] >= 3:
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.6 + 0.45 * k, minor_radius=0.025, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(175 + 25 * k, 0.7, 0.8), 5.0))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
         return night_props(c, rng, fit)
     if c.get("set") == "frostveil":
         return frost_props(c, rng, fit)
+    if c.get("set") == "tidepool":
+        return tide_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

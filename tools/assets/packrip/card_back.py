@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card backs: one per pack tier, and a gold one for the last card of every pack, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
 
-    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil]
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool]
 
 OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
 """
@@ -25,6 +25,12 @@ FROSTVEIL = {
     "prism": ("FROSTVEIL", (20, 14, 60), (84, 70, 188), (230, 220, 255), (210, 230, 255)),
     "gold": ("FROSTVEIL", (40, 24, 6), (124, 86, 24), (255, 232, 170), (255, 222, 130)),
 }
+TIDEPOOL = {
+    "sprout": ("TIDEPOOL", (2, 28, 44), (14, 112, 128), (190, 245, 235), (160, 255, 225)),
+    "ember": ("TIDEPOOL", (36, 10, 24), (170, 62, 80), (255, 210, 200), (255, 180, 150)),
+    "prism": ("TIDEPOOL", (8, 18, 60), (40, 84, 190), (200, 230, 255), (190, 250, 255)),
+    "gold": ("TIDEPOOL", (30, 24, 8), (118, 96, 28), (255, 232, 160), (255, 222, 130)),
+}
 STARFALL = {
     "sprout": ("STARFALL", (2, 8, 34), (12, 38, 104), (170, 225, 255), (160, 245, 235)),
     "ember": ("STARFALL", (22, 5, 34), (84, 22, 92), (255, 192, 204), (255, 170, 130)),
@@ -37,8 +43,8 @@ def main():
     a = sys.argv[1:]
     out = a[0]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL}[setid]
-    theme = {"starfall": "night", "frostveil": "frost"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
     os.makedirs(out, exist_ok=True)
     jobs = []
