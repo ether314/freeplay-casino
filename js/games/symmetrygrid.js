@@ -8,7 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { CELLS, OUTCOMES, MOVES, BAND_LABELS, PAYS, symmetries, bandOf, returnFor } from './symmetrygrid-math.js';
+import { CELLS, OUTCOMES, MOVES, BAND_LABELS, PAYS, WILD_PAYS, symmetries, bandOf, returnFor } from './symmetrygrid-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -18,12 +18,16 @@ const MARK = { turn90: '↻ 90°', turn180: '↻ 180°', mirrorlr: '↔', mirror
 const SHOW = { turn90: 'rotate(90deg)', turn180: 'rotate(180deg)', mirrorlr: 'scaleX(-1)', mirrorud: 'scaleY(-1)', diag: 'rotate(90deg) scaleY(-1)', anti: 'rotate(90deg) scaleX(-1)' };
 
 export function mount(root, ctx) {
-  return mountSymmetry(root, ctx, { pays: PAYS, title: 'Symmetry Grid', pct: 96 });
+  return mountSymmetry(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Symmetry Grid', pct: 96 });
 }
 
 /** Shared by Symmetry Grid (96%) and its Boost (102%): the same grid and rule, a bigger pay for all eight symmetries. */
-export function mountSymmetry(root, ctx, { pays, title, pct }) {
+export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_symmetrygrid = 'freeplay.symmetrygrid.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_symmetrygrid) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -34,6 +38,8 @@ export function mountSymmetry(root, ctx, { pays, title, pct }) {
   const moveEls = MOVES.map((m) => h('div', { class: 'sg2-move', 'data-id': m.id, 'aria-hidden': 'true' }, h('b', { text: MARK[m.id] }), h('span', { text: m.label.replace('Mirror ', '').replace('on the ', '') })));
   const movesRow = h('div', { class: 'sg2-moves' }, moveEls);
   const noteEl = h('div', { class: 'sg2-note', 'aria-hidden': 'true', text: '' });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'sg2-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'sg2-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const board = h('div', { class: 'sg2-board', role: 'img', 'aria-label': 'A 3 by 3 grid, not dealt yet' }, gridEl, noteEl, movesRow);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal a pattern. The more it looks the same turned or flipped, the more it pays.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -43,6 +49,14 @@ export function mountSymmetry(root, ctx, { pays, title, pct }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -55,6 +69,7 @@ export function mountSymmetry(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   async function deal() {
@@ -102,7 +117,7 @@ export function mountSymmetry(root, ctx, { pays, title, pct }) {
         if (dead) return;
       }
     }
-    const ret = returnFor(stake, grid, pays);
+    const ret = returnFor(stake, grid, tables());
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const word = same.length === 0 ? 'No symmetry' : `${same.length} of 6 moves match`;
@@ -110,20 +125,20 @@ export function mountSymmetry(root, ctx, { pays, title, pct }) {
     board.classList.add('done');
     board.dataset.band = String(band);
     board.setAttribute('aria-label', `${board.getAttribute('aria-label')} ${word}: ${BAND_LABELS[band]}.`);
-    const pay = pays[band];
+    const pay = tables()[band];
     const line = `${BAND_LABELS[band]}`;
     if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(band >= 3 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `${line}! Pays ${fmtX(pay)}. You win ${fmt(ret - stake)}.`;
+      message.textContent = `${line}! ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. You win ${fmt(ret - stake)}.`;
       coinShower(band >= 3 ? 90 : 40);
       if (band >= 3) winBanner('SYMMETRY', ret - stake);
     }
@@ -133,26 +148,30 @@ export function mountSymmetry(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = pays.map((p, b) => h('tr', {}, h('td', { text: BAND_LABELS[b] }), h('td', { text: fmtX(p) }), h('td', { text: `${COUNTS[b]} of ${OUTCOMES}` })));
+    const rows = calmPays.map((p, b) => h('tr', {}, h('td', { text: BAND_LABELS[b] }), h('td', { text: fmtX(p) }), h('td', { text: wildPays[b] === 0 ? 'Nothing' : fmtX(wildPays[b]) }), h('td', { text: `${COUNTS[b]} of ${OUTCOMES}` })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'A 3 by 3 grid has nine cells, each light or dark and drawn on its own (all 512 patterns equally likely). The game tests the pattern against six moves: a quarter turn, a half turn, a left-right mirror, an up-down mirror and the two diagonal mirrors. A move matches when the grid looks exactly the same afterwards. The set of moves that match decides the pay.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Matching moves' }), h('th', { text: 'Pays' }), h('th', { text: 'Patterns' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Matching moves' }), h('th', { text: 'Calm' }), h('th', { text: 'Wild' }), h('th', { text: 'Patterns' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: 'You choose Calm or Wild before each deal. Both pay back exactly the same on average; Wild pays nothing for a pattern with no symmetry (more than half of the deals) and moves that money to the symmetric ones: one mirror line pays 0.5×, a half turn 5×, two diagonals or two straight mirrors 12× and all eight 20.44×.' }),
         h('p', { class: 'muted small', text: 'On a 3 by 3 grid a quarter-turn match forces every other move to match too. Those 8 patterns are the all-eight band: the centre cell, the four edge cells and the four corner cells are each one colour (2 × 2 × 2 = 8).' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all ${OUTCOMES} equally likely patterns. More than half of the deals have no symmetry. Any single deal swings far from the average, and each pattern is drawn on its own.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `A 3 by 3 pattern of light and dark cells. Turn it and flip it. ${risk === 'wild' ? 'Wild: no symmetry pays nothing, one mirror line pays ' + fmtX(tables()[1]) + ', all eight pays ' + fmtX(tables()[5]) + '.' : 'Calm: no symmetry pays ' + fmtX(tables()[0]) + ', one mirror line pays ' + fmtX(tables()[1]) + ', all eight pays ' + fmtX(tables()[5]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game symmetrygrid' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `A 3 by 3 pattern of light and dark cells. Turn it and flip it: no symmetry pays ${fmtX(pays[0])}, one mirror line pays ${fmtX(pays[1])}, all eight pays ${fmtX(pays[5])}. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };

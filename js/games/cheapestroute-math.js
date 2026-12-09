@@ -23,6 +23,10 @@ export const BAND_LABELS = ['5', '6', '7', '8', '9', '10', '11', '12', '13+'];
 export const PAYS = [12, 3, 0.9, 0.4, 0.2, 0.3, 0.8, 3.02, 6.32];
 /** The Boost: costs 12 and 13 or more pay 4.34x and 8.06x, for a 102% return. */
 export const BOOST_PAYS = [12, 3, 0.9, 0.4, 0.2, 0.3, 0.8, 4.34, 8.06];
+/** The Wild table (the player's choice, 2026-12-09): the same 96.0000% return with the money moved to the cheap and the costly routes. Costs 8, 9 and 10 (nearly two grids in three) pay nothing; 5 pays 10x, 6 pays 2x, 7 pays 0.2x, 11 pays 0.6x, 12 pays 6.02x and 13 or more 41.44x. */
+export const WILD_PAYS = [10, 2, 0.2, 0, 0, 0, 0.6, 6.02, 41.44];
+/** The Boost's Wild table: the same 102.0000% return, 12 pays 7.34x and 13 or more 43.18x. */
+export const BOOST_WILD_PAYS = [10, 2, 0.2, 0, 0, 0, 0.6, 7.34, 43.18];
 
 /** The cost of one route over a grid of nine tolls. */
 export const routeCost = (grid, route) => route.reduce((sum, i) => sum + grid[i], 0);

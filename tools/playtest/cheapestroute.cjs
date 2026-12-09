@@ -30,12 +30,16 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'cheapestroute', pays: math.PAYS, pct: 96 }, { route: 'cheapestrouteboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'cheapestroute', pays: math.PAYS, wild: math.WILD_PAYS, pct: 96 }, { route: 'cheapestrouteboost', pays: math.BOOST_PAYS, wild: math.BOOST_WILD_PAYS, pct: 102 }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.cr-board');
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(outDir, v.route + '-ready-390.png') });
+      for (const risk of ['calm', 'wild']) {
+        await page.locator(`.cr-riskbtn[data-risk="${risk}"]`).click();
+        check(await page.locator(`.cr-riskbtn[data-risk="${risk}"]`).getAttribute('aria-checked') === 'true', `${v.route}: ${risk} is selected`);
+        const table = risk === 'wild' ? v.wild : v.pays;
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.evaluate(() => document.querySelector('.cr-board').classList.remove('done'));
@@ -51,12 +55,13 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.path.reduce((a, i) => a + r.tolls[i], 0) !== cost) throw new Error(`tolls ${r.tolls}: the lit route does not cost ${cost}`);
         if (r.lit.length !== 1 || r.lit[0] !== math.bandOf(cost)) throw new Error(`tolls ${r.tolls}: lit band ${r.lit}, expected ${math.bandOf(cost)}`);
         const next = await balance(page);
-        const expect = math.returnFor(500, r.tolls, v.pays) - 500;
+        const expect = math.returnFor(500, r.tolls, table) - 500;
         if (next - wallet !== expect) throw new Error(`tolls ${r.tolls}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, v.route + '-390.png') });
       }
-      console.log(`ok: 8 deals on ${v.route}: the lit cells are a right-or-down route that costs the cheapest total, the lit band is right and each wallet change equals the math's pay`);
+      console.log(`ok: 8 deals on ${v.route} with the ${risk} table match the math`);
+      }
       const small = await page.$$eval('.cheapestroute button, .cheapestroute a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();
