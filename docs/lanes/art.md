@@ -13551,7 +13551,11 @@ Queue 804 (2026-12-09), results:
 2. Also at 540x960@2 (368 copy, 44.6 dB), 390x844@2 (368, 47.5) and 600x900@1.5 (363 rule, 48.1, not the 362 copy): unchanged or above 42.
 3. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
 4. Caveat for the next reader: the logo's box width is fluid (361 to 363 px at 600 by 900 at 2x), so a copy within 1 px of the box is the realistic target; 42.0 is the reading on the box measured.
-Queue 805 next: the logo at 601 by 900 at 2x (the first width above the new exact rule), three runs; then the boost logo at 600 by 900 at 2x, read only.
+Queue 805 (2026-12-09), results:
+1. RESULT: logo at 601x900@2, three runs: logo-gem-rush-452 at 363 by 91 px 48.0 dB. Above 42, the new 600 px rule does not reach it.
+2. RESULT: logo at 600x900@2 (the 362 rule): 42.0 dB, the same as queue 804. The boost logo is not drawn in the idle state, so the boost copy is not read here; it was read at 600 px in queue 749 (44.7 dB).
+3. Standing audit: not run; no srcset or css change shipped in this queue.
+Queue 806 next: the logo at 599 by 900 at 2x (the width just below the new rule), three runs, to confirm the 368 copy there stays at or above 42; then the same at 600 by 900 at 1.5x (the 363 rule), three runs.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.

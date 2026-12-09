@@ -49327,3 +49327,31 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1376. Vision: Heads and Red Boost's header at 390 × 844 (named in the review lap block 1195, not yet measured). Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 374 px. Find its id in js/main.js first.
   1377. Vision: Lucky Five Boost's header at 390 × 844 (named in block 1090). Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 374 px. Find its id in js/main.js first.
 - Start: queue item 1375.
+
+## Set 1367 (1375, 1376 and 1377 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1375 (overunderboost at 390 × 844): beside its link (title top 139 px, link top 146 px), right edge 374 px. Passes.
+- Item 1376 (headsredboost, Heads and Red Boost, at 390 × 844): beside its link (139 px and 146 px), right edge 374 px. Passes.
+- Item 1377 (lucky5boost, Lucky Five Boost, at 390 × 844): beside its link (the title's top 147 px, the link's 139 px), right edge 374 px. Passes; the title is one line lower than the link here, which is the centring the header uses for a one-line title.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1378. Vision: a non-boost title at 320 × 568 keeps its header beside the link. Check: overunder (Over or Under Seven) at 320 × 568 has the h1's top within 20 px of the back link's top and its right edge at most 304 px. Its id is in js/main.js.
+  1379. Vision: Lucky Five Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on lucky5boost.
+  1380. Vision: Heads and Red Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on headsredboost.
+- Start: queue item 1378.
+
+## Set 1368 (1378, 1379 and 1380 pass; queue refilled, with a regression guard first)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1378 (overunder, Over or Under Seven, at 320 × 568): beside its link (title top 127 px, link top 129 px), right edge 304 px. Passes.
+- Item 1379 (lucky5boost at 320 × 568): beside its link (title top 137 px, link top 127 px), right edge 304 px. Passes.
+- Item 1380 (headsredboost at 320 × 568): beside its link (127 px and 129 px), right edge 304 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1381. Guard (the regression check for UI-1361-1): add a header check to `tools/ui/audit.cjs`, so a game title that drops below its Lobby link at a phone width fails the audit. Check: `node tools/ui/audit.cjs --ids cherryscatterboost,fourdiceboost --widths 390` passes on the fixed tree, and it fails when the phone rule is removed in a page-injected test (`.game-head > h1:not(.sr) { flex: initial; min-width: auto; }` at 390 px makes the audit report the route).
+  1382. Vision: the audit's header check covers every phone-width game route at 390 px. Check: `node tools/ui/audit.cjs --widths 390` reports no header finding on the lobby's games.
+  1383. Vision: 1343 is not in this queue. Replace with: Lucky Seven Cards Boost's header at 412 × 915. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 396 px on luckysevenboost.
+- Start: queue item 1381.
