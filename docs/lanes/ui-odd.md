@@ -4429,3 +4429,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Crash (on screen at 568 by 320 after set 1117): recheck its bet line at 667 by 375 once more and confirm it stays on screen after the next lobby change (a regression guard, not a change).
 - Next: start Vision 1 of this queue (Three Card), measured first.
 
+## Set 1118 result (2026-12-09): Three Card (Vision 1 of the set 1117 queue), partial
+- Measured first: Deal bottom 503 px at 667 by 375 (boost 520). Blocks: game head 34 px, felt 264 px (the two hands, 120 px cards), bet panel 110 px (chips 44 px above the bet line 60 px), hint 59 px.
+- Rule `UI-O1118-1` (new, landscape): cards 64 by 92 px; the chips sit beside the bet line in two columns (the bet line's 422 px fits the 427 px column at 667).
+- Official: Deal 503 to 481 px (boost 520 to 498). Sideways 0. At 568 by 320 still below (546 px), sideways 0. Portrait audit exit 0. Screenshot at 667 by 375 not taken; the card faces are the same design at 64 by 92.
+- Partial: 106 px below the fold. The felt's header row and the two hands are the rest; a further step would shrink the card faces below what the lane has measured as readable. Recorded as partial; the owner may decide the card size.
+- Next: Vision 2 of the set 1117 queue (Baccarat), measured first.
+
