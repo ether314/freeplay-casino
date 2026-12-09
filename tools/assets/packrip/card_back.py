@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Pack Rip card backs: one per pack tier, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
+
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism]
+
+OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
+"""
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# tier: (title, dark, mid, light, glow)
+TIERS = {
+    "sprout": ("GLOWFEN", (4, 34, 30), (24, 130, 100), (170, 245, 210), (150, 255, 190)),
+    "ember": ("GLOWFEN", (50, 6, 6), (190, 56, 30), (255, 200, 140), (255, 160, 80)),
+    "prism": ("GLOWFEN", (22, 8, 60), (110, 60, 200), (255, 200, 250), (255, 215, 150)),
+}
+
+
+def main():
+    a = sys.argv[1:]
+    out = a[0]
+    tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(TIERS)
+    os.makedirs(out, exist_ok=True)
+    jobs = []
+    for i, t in enumerate(tiers):
+        title, d, m, l, g = TIERS[t]
+        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + i))
+    jobs_path = os.path.join(tempfile.mkdtemp(prefix="prback-"), "jobs.scm")
+    with open(jobs_path, "w") as f:
+        f.write("(define *back-jobs* '(\n" + "\n".join(jobs) + "\n))\n")
+    scm = os.path.join(HERE, "gimp", "card-back.scm")
+    # helpers are loaded at the top level (a load inside a function defines them only there); a second -b quits GIMP even when the first fails
+    cmd = 'gimp -i -n -b \'(begin (load "%s") (load "%s") (card-back-run "%s"))\' -b \'(gimp-quit 0)\'' % (os.path.join(HERE, "gimp", "compose.scm"), scm, jobs_path)
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    noise = lambda s: "\n".join(l for l in (s or "").splitlines() if "gegl copy" not in l)
+    sys.stdout.write(noise(r.stdout)[-1500:] + noise(r.stderr)[-1500:])
+    done = [t for t in tiers if os.path.exists(os.path.join(out, "back-%s.png" % t))]
+    print("backs", done)
+    sys.exit(0 if len(done) == len(tiers) else 1)
+
+
+main()

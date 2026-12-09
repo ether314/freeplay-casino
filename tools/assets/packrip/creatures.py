@@ -1,0 +1,802 @@
+# Pack Rip creature renderer (art lane). Builds each creature of the table in 3D (a glossy vinyl-toy body, big shiny eyes, one feature, extras for
+# the higher rarities, and props that belong to its element) and renders it on a transparent background with a soft contact shadow, as
+# OUT/<id>.png. tools/assets/packrip/gimp/compose.scm then paints the element backdrop, glow and grain behind it.
+#
+#   node tools/assets/packrip/export-creatures.mjs creatures.json
+#   blender -b --python tools/assets/packrip/creatures.py -- creatures.json OUTDIR [--ids 0,5,9] [--res 768] [--samples 48]
+#
+# Everything is original: the creatures are this project's own, built from spheres, tubes and cones from the numbers in
+# js/games/packrip-cards.js (hue, body 0-4, feature 0-7). The camera looks along +Y, so the creature faces -Y.
+import colorsys
+import json
+import math
+import os
+import random
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+TABLE = argv[0] if argv else "creatures.json"
+OUT = argv[1] if len(argv) > 1 else "out"
+OPT = {"--ids": "", "--res": "768", "--samples": "48", "--set": "glowfen"}
+for i, a in enumerate(argv):
+    if a in OPT and i + 1 < len(argv):
+        OPT[a] = argv[i + 1]
+RES = int(OPT["--res"])
+SAMPLES = int(OPT["--samples"])
+
+ELEMENT_HUE = {"ember": 14, "aurum": 46, "grove": 118, "gale": 182, "tide": 214, "umbra": 280}
+
+
+def lin(rgb):
+    return (rgb[0] ** 2.2, rgb[1] ** 2.2, rgb[2] ** 2.2, 1.0)
+
+
+def hsl(h, s, l):
+    r, g, b = colorsys.hls_to_rgb((h % 360) / 360.0, l, s)
+    return lin((r, g, b))
+
+
+# ---------------------------------------------------------------- materials
+def principled(name, base, rough=0.4, metal=0.0, sss=0.0, coat=0.0, emit=None, estr=0.0, trans=0.0, ior=1.45, sheen=0.0, spec=0.5):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = base
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["IOR"].default_value = ior
+    b.inputs["Specular IOR Level"].default_value = spec
+    if sss:
+        b.inputs["Subsurface Weight"].default_value = sss
+        b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+        b.inputs["Subsurface Scale"].default_value = 0.12
+    if coat:
+        b.inputs["Coat Weight"].default_value = coat
+        b.inputs["Coat Roughness"].default_value = 0.08
+    if sheen:
+        b.inputs["Sheen Weight"].default_value = sheen
+    if trans:
+        b.inputs["Transmission Weight"].default_value = trans
+    if emit is not None:
+        b.inputs["Emission Color"].default_value = emit
+        b.inputs["Emission Strength"].default_value = estr
+    return m
+
+
+def emissive(name, color, strength):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = color
+    em.inputs["Strength"].default_value = strength
+    nt.links.new(em.outputs[0], out.inputs[0])
+    return m
+
+
+def body_material(c, rx, ry, rz, zc):
+    """The coat: a base color, a lighter belly patch, a marking chosen by the creature's number, and a fine bump."""
+    h = c["hue"]
+    base = hsl(h, 0.64, 0.52)
+    dark = hsl(h, 0.6, 0.3)
+    belly = hsl(h + 18, 0.7, 0.8)
+    m = bpy.data.materials.new("body")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N = nt.nodes
+    L = nt.links
+    out = N.new("ShaderNodeOutputMaterial")
+    bsdf = N.new("ShaderNodeBsdfPrincipled")
+    L.new(bsdf.outputs[0], out.inputs[0])
+    tc = N.new("ShaderNodeTexCoord")
+    sep = N.new("ShaderNodeSeparateXYZ")
+    L.new(tc.outputs["Object"], sep.inputs[0])
+
+    def math_node(op, a=None, b=None, clamp=False):
+        n = N.new("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        if a is not None:
+            if isinstance(a, (int, float)):
+                n.inputs[0].default_value = a
+            else:
+                L.new(a, n.inputs[0])
+        if b is not None:
+            if isinstance(b, (int, float)):
+                n.inputs[1].default_value = b
+            else:
+                L.new(b, n.inputs[1])
+        return n.outputs[0]
+
+    def smooth(v, lo, hi):
+        n = N.new("ShaderNodeMapRange")
+        n.clamp = True
+        n.interpolation_type = "SMOOTHSTEP"
+        n.inputs["From Min"].default_value = lo
+        n.inputs["From Max"].default_value = hi
+        L.new(v, n.inputs["Value"])
+        return n.outputs[0]
+
+    # belly mask: an ellipse low on the front of the body
+    x = sep.outputs[0]
+    y = sep.outputs[1]
+    z = sep.outputs[2]
+    dx = math_node("DIVIDE", x, 0.6 * rx)
+    dz = math_node("DIVIDE", math_node("SUBTRACT", z, zc - 0.2 * rz), 0.52 * rz)
+    d = math_node("SQRT", math_node("ADD", math_node("POWER", dx, 2.0), math_node("POWER", dz, 2.0)))
+    ell = math_node("SUBTRACT", 1.0, smooth(d, 0.82, 1.0))
+    front = smooth(math_node("MULTIPLY", y, -1.0 / ry), 0.15, 0.55)
+    belly_mask = math_node("MULTIPLY", ell, front)
+
+    def mix(fac, a, b):
+        n = N.new("ShaderNodeMix")
+        n.data_type = "RGBA"
+        L.new(fac, n.inputs["Factor"])
+        if isinstance(a, tuple):
+            n.inputs["A"].default_value = a
+        else:
+            L.new(a, n.inputs["A"])
+        if isinstance(b, tuple):
+            n.inputs["B"].default_value = b
+        else:
+            L.new(b, n.inputs["B"])
+        return n.outputs["Result"]
+
+    color = base
+    mk = c["id"] % 4
+    if mk == 0:  # spots
+        vor = N.new("ShaderNodeTexVoronoi")
+        vor.inputs["Scale"].default_value = 3.2
+        vor.inputs["Randomness"].default_value = 1.0
+        L.new(tc.outputs["Object"], vor.inputs["Vector"])
+        spot = math_node("SUBTRACT", 1.0, smooth(vor.outputs["Distance"], 0.2, 0.26))
+        sepc = N.new("ShaderNodeSeparateColor")
+        L.new(vor.outputs["Color"], sepc.inputs[0])
+        keep = smooth(sepc.outputs[0], 0.5, 0.56)
+        color = mix(math_node("MULTIPLY", math_node("MULTIPLY", spot, keep), 0.55), base, dark)
+    elif mk == 1:  # stripes
+        wave = N.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "Z"
+        wave.inputs["Scale"].default_value = 3.0
+        wave.inputs["Distortion"].default_value = 3.0
+        wave.inputs["Detail"].default_value = 1.0
+        L.new(tc.outputs["Object"], wave.inputs["Vector"])
+        stripe = smooth(wave.outputs["Color"], 0.62, 0.7)
+        color = mix(math_node("MULTIPLY", stripe, 0.5), base, dark)
+    elif mk == 3:  # a darker back, fading to the base lower down
+        top = smooth(z, zc + 0.1 * rz, zc + 0.95 * rz)
+        color = mix(math_node("MULTIPLY", top, 0.55), base, dark)
+    color = mix(belly_mask, color, belly)
+    L.new(color, bsdf.inputs["Base Color"]) if not isinstance(color, tuple) else None
+
+    noise = N.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 55.0
+    noise.inputs["Detail"].default_value = 3.0
+    L.new(tc.outputs["Object"], noise.inputs["Vector"])
+    bump = N.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.08
+    bump.inputs["Distance"].default_value = 0.02
+    L.new(noise.outputs["Fac"], bump.inputs["Height"])
+    L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Roughness"].default_value = 0.34
+    bsdf.inputs["Subsurface Weight"].default_value = 0.22
+    bsdf.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+    bsdf.inputs["Subsurface Scale"].default_value = 0.1
+    bsdf.inputs["Coat Weight"].default_value = 0.35
+    bsdf.inputs["Coat Roughness"].default_value = 0.1
+    bsdf.inputs["Sheen Weight"].default_value = 0.3
+    return m
+
+
+# ---------------------------------------------------------------- mesh helpers
+def to_obj(name, bm, mat, smooth=True):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(ob)
+    if mat is not None:
+        ob.data.materials.append(mat)
+    if smooth:
+        for p in me.polygons:
+            p.use_smooth = True
+    return ob
+
+
+def xform(center, radii=(1, 1, 1), rot=None):
+    m = Matrix.Translation(center)
+    if rot is not None:
+        m = m @ rot.to_4x4()
+    return m @ Matrix.Diagonal((radii[0], radii[1], radii[2], 1.0))
+
+
+def ell(name, center, radii, mat, rot=None, seg=40, rings=24):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    bmesh.ops.transform(bm, matrix=xform(center, radii, rot), verts=bm.verts)
+    return to_obj(name, bm, mat)
+
+
+def rot_euler(x=0.0, y=0.0, z=0.0):
+    from mathutils import Euler
+    return Euler((x, y, z), "XYZ").to_matrix()
+
+
+def bez(p0, p1, p2, p3, n):
+    pts = []
+    for i in range(n):
+        t = i / (n - 1)
+        a = (1 - t) ** 3
+        b = 3 * (1 - t) ** 2 * t
+        cc = 3 * (1 - t) * t * t
+        d = t ** 3
+        pts.append(p0 * a + p1 * b + p2 * cc + p3 * d)
+    return pts
+
+
+def tube(name, pts, radii, mat, seg=14, round_ends=True):
+    pts = [Vector(p) for p in pts]
+    radii = list(radii)
+    if round_ends and len(pts) > 1:
+        t0 = (pts[1] - pts[0]).normalized()
+        t1 = (pts[-1] - pts[-2]).normalized()
+        pre = [(pts[0] - t0 * radii[0] * math.sin(a), radii[0] * math.cos(a)) for a in (1.3, 0.9, 0.5, 0.2)]
+        post = [(pts[-1] + t1 * radii[-1] * math.sin(a), radii[-1] * math.cos(a)) for a in (0.2, 0.5, 0.9, 1.3)]
+        pts = [p for p, _ in pre] + pts + [p for p, _ in post]
+        radii = [r for _, r in pre] + radii + [r for _, r in post]
+    bm = bmesh.new()
+    n = len(pts)
+    rings = []
+    prev = None
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized()
+        if prev is None:
+            ref = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+            nrm = t.cross(ref).normalized()
+        else:
+            nrm = (prev - t * prev.dot(t)).normalized()
+        bi = t.cross(nrm).normalized()
+        prev = nrm
+        ring = []
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            ring.append(bm.verts.new(p + (nrm * math.cos(a) + bi * math.sin(a)) * radii[i]))
+        rings.append(ring)
+    for i in range(n - 1):
+        for k in range(seg):
+            bm.faces.new((rings[i][k], rings[i][(k + 1) % seg], rings[i + 1][(k + 1) % seg], rings[i + 1][k]))
+    for ring, p in ((rings[0], pts[0]), (rings[-1], pts[-1])):
+        cv = bm.verts.new(p)
+        for k in range(seg):
+            bm.faces.new((ring[k], ring[(k + 1) % seg], cv))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return to_obj(name, bm, mat)
+
+
+def taper_ell(name, center, radii, mat, rot=None, pinch=0.85, stretch=1.7):
+    """A flame or petal shape: a sphere pulled to a point along +Z."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=1.0)
+    for v in bm.verts:
+        if v.co.z > 0:
+            k = 1.0 - pinch * (v.co.z ** 1.2)
+            v.co.x *= k
+            v.co.y *= k
+            v.co.z *= stretch
+    bmesh.ops.transform(bm, matrix=xform(center, radii, rot), verts=bm.verts)
+    return to_obj(name, bm, mat)
+
+
+def star_mesh(name, center, outer, inner, thick, mat, rot=None):
+    bm = bmesh.new()
+    pts = []
+    for i in range(10):
+        r = outer if i % 2 == 0 else inner
+        a = math.pi / 2 + i * math.pi / 5
+        pts.append((math.cos(a) * r, 0.0, math.sin(a) * r))
+    top = [bm.verts.new((x, -thick, z)) for x, _, z in pts]
+    bot = [bm.verts.new((x, thick, z)) for x, _, z in pts]
+    ctop = bm.verts.new((0, -thick * 1.6, 0))
+    cbot = bm.verts.new((0, thick * 1.6, 0))
+    for i in range(10):
+        j = (i + 1) % 10
+        bm.faces.new((top[i], top[j], ctop))
+        bm.faces.new((bot[j], bot[i], cbot))
+        bm.faces.new((top[j], top[i], bot[i], bot[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.transform(bm, matrix=xform(center, (1, 1, 1), rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
+def gem_mesh(name, center, radii, mat, rot=None):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+    bmesh.ops.transform(bm, matrix=xform(center, radii, rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
+# ---------------------------------------------------------------- the creature
+class Build:
+    def __init__(self, c):
+        self.c = c
+        self.rng = random.Random(1000 + c["id"] * 7)
+        self.parts = []  # objects that make the creature (scaled to fit the frame)
+        h = c["hue"]
+        self.base = hsl(h, 0.64, 0.52)
+        self.dark = hsl(h, 0.6, 0.3)
+        self.feat = hsl(h + 40, 0.75, 0.6)
+        self.bone = hsl(h + 12, 0.35, 0.84)
+        self.accent = hsl(h + 180, 0.85, 0.62)
+        self.elem_hue = ELEMENT_HUE[c["element"]]
+
+    def add(self, ob):
+        self.parts.append(ob)
+        return ob
+
+    def surface(self, x, z, y0=-6.0):
+        """Where a ray from the front at (x, z) meets the body: (point, normal) or None."""
+        ok, loc, nor, _ = self.body.ray_cast(Vector((x, y0, z)), Vector((0, 1, 0)))
+        return (loc, nor) if ok else None
+
+    def build(self):
+        c = self.c
+        b = c["body"]
+        # body half-sizes (rx, ry, rz); the body rests on z = 0
+        rx, ry, rz = [(1.05, 0.95, 0.98), (0.84, 0.8, 1.2), (1.3, 0.98, 0.8), (1.0, 0.92, 1.1), (1.0, 0.95, 0.98)][b]
+        zc = rz
+        self.rx, self.ry, self.rz, self.zc = rx, ry, rz, zc
+        bm = bmesh.new()
+        if b == 4:
+            bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1.0)
+        else:
+            bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=44, radius=1.0)
+        if b == 3:  # teardrop: the top is drawn up into a soft point
+            for v in bm.verts:
+                if v.co.z > -0.1:
+                    t = (v.co.z + 0.1) / 1.1
+                    k = 1.0 - 0.62 * t ** 1.6
+                    v.co.x *= k
+                    v.co.y *= k
+                    v.co.z = -0.1 + (v.co.z + 0.1) * 1.18
+        if b == 4:  # spiky: cones of displacement around the back, sides and top, never the face
+            rr = random.Random(self.c["id"])
+            centers = []
+            while len(centers) < 17:
+                v = Vector((rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-0.55, 1))).normalized()
+                if v.y < -0.45 and abs(v.x) < 0.8:
+                    continue
+                if all((v - o).length > 0.62 for o in centers):
+                    centers.append(v)
+            for v in bm.verts:
+                n = v.co.normalized()
+                push = 0.0
+                for ctr in centers:
+                    ang = math.acos(max(-1.0, min(1.0, n.dot(ctr))))
+                    push = max(push, max(0.0, 1.0 - ang / 0.34) ** 1.7)
+                v.co = n * (1.0 + 0.55 * push)
+            for v in bm.verts:
+                pass
+        bmesh.ops.scale(bm, vec=(rx, ry, rz), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(0, 0, zc), verts=bm.verts)
+        self.body = to_obj("body", bm, body_material(c, rx, ry, rz, zc))
+        self.add(self.body)
+        bpy.context.view_layer.update()
+        self.face()
+        FEATURES[c["feature"]](self)
+        if c["rarity"] >= 3:
+            self.forehead_gem()
+        if c["rarity"] == 5:
+            self.crown()
+        return self
+
+    # ---- face
+    def face(self):
+        c = self.c
+        b = c["body"]
+        rx, rz, zc = self.rx, self.rz, self.zc
+        ez = zc + rz * (0.2, 0.42, 0.1, 0.08, 0.18)[b]
+        ex = rx * (0.4, 0.4, 0.34, 0.32, 0.4)[b]
+        er = min(rx, rz) * (0.27, 0.3, 0.26, 0.27, 0.27)[b]
+        self.ez, self.eye_r = ez, er
+        look = c["id"] % 4
+        sclera = principled("sclera", (0.97, 0.97, 1.0, 1), rough=0.12, coat=0.5)
+        iris_m = principled("iris", hsl(self.elem_hue + 150, 0.85, 0.5), rough=0.2, coat=0.6, emit=hsl(self.elem_hue + 150, 0.9, 0.4), estr=0.25)
+        pupil_m = principled("pupil", (0.01, 0.005, 0.02, 1), rough=0.05, coat=1.0)
+        hi_m = emissive("hi", (1, 1, 1, 1), 14.0)
+        lid_m = body_material_flat(self.base)
+        dark_m = principled("brow", self.dark, rough=0.4, coat=0.2)
+        for sx in (-1, 1):
+            s = self.surface(sx * ex, ez)
+            if not s:
+                continue
+            loc, nor = s
+            ctr = Vector((loc.x, loc.y - er * 0.1, loc.z)) + nor * (er * 0.1)
+            if look == 3:  # star eyes: a dark glossy eye with a gold star in front of it
+                self.add(ell("eyeS", ctr, (er, er * 0.8, er), pupil_m, seg=32, rings=20))
+                self.add(star_mesh("star", ctr + Vector((0, -er * 0.72, 0)), er * 0.95, er * 0.42, er * 0.1, emissive("starE", hsl(48, 1.0, 0.7), 5.0), rot_euler(0, 0, 0)))
+                continue
+            self.add(ell("sclera", ctr, (er, er * 0.82, er * 1.06), sclera, seg=36, rings=22))
+            iris = ctr + Vector((0.0, -er * 0.4, -er * 0.04))
+            self.add(ell("iris", iris, (er * 0.74, er * 0.5, er * 0.82), iris_m, seg=32, rings=20))
+            pup = ctr + Vector((0.0, -er * 0.62, -er * 0.04))
+            self.add(ell("pupil", pup, (er * 0.5, er * 0.36, er * 0.58), pupil_m, seg=28, rings=18))
+            self.add(ell("hi1", ctr + Vector((-er * 0.26, -er * 0.99, er * 0.3)), (er * 0.15, er * 0.07, er * 0.15), hi_m, seg=16, rings=10))
+            self.add(ell("hi2", ctr + Vector((er * 0.22, -er * 0.97, -er * 0.3)), (er * 0.075, er * 0.04, er * 0.075), hi_m, seg=12, rings=8))
+            if look == 1:  # sleepy: a lid across the upper half
+                bm = bmesh.new()
+                bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=22, radius=1.0)
+                geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+                res = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, 0.05), plane_no=(0, 0, 1), clear_inner=True)
+                cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+                bmesh.ops.edgeloop_fill(bm, edges=cut)
+                bmesh.ops.transform(bm, matrix=xform(ctr + Vector((0, -er * 0.04, er * 0.02)), (er * 1.1, er * 0.9, er * 1.16)), verts=bm.verts)
+                self.add(to_obj("lid", bm, lid_m))
+            elif look == 2:  # fierce: a heavy brow slanting down toward the middle
+                pts = [ctr + Vector((sx * er * 1.15, -er * 0.55, er * 1.15)), ctr + Vector((sx * er * 0.2, -er * 0.8, er * 0.78)), ctr + Vector((-sx * er * 0.6, -er * 0.7, er * 0.55))]
+                pts = [pts[0], pts[1], pts[2]]
+                self.add(tube("brow", [pts[0], (pts[0] + pts[1]) / 2, pts[1], (pts[1] + pts[2]) / 2, pts[2]], [er * 0.17, er * 0.2, er * 0.2, er * 0.17, er * 0.1], dark_m, seg=10))
+        # cheeks
+        if c["id"] % 4 in (2, 3):
+            cheek = principled("cheek", hsl(350, 0.9, 0.72), rough=0.7, sss=0.3)
+            for sx in (-1, 1):
+                s = self.surface(sx * ex * 1.65, ez - er * 1.3)
+                if s:
+                    loc, nor = s
+                    q = nor.to_track_quat("Y", "Z")
+                    self.add(ell("cheek", loc - nor * 0.015, (er * 0.62, er * 0.12, er * 0.42), cheek, rot=q.to_matrix(), seg=24, rings=14))
+        # mouth
+        mouth = (c["id"] >> 2) % 3
+        my = ez - er * 1.85
+        mdark = principled("mouth", (0.2, 0.02, 0.05, 1), rough=0.3)
+        if mouth == 0:  # a small smile along the surface
+            pts = []
+            for i in range(9):
+                t = i / 8.0
+                x = (t - 0.5) * er * 1.9
+                z = my - math.sin(t * math.pi) * er * 0.38 + er * 0.2
+                s = self.surface(x, z)
+                if s:
+                    pts.append(s[0] + s[1] * 0.012)
+            if len(pts) > 3:
+                self.add(tube("smile", pts, [er * 0.07] * len(pts), principled("smile", self.dark, rough=0.4), seg=8))
+        elif mouth == 1:  # an open grin
+            s = self.surface(0, my)
+            if s:
+                loc, nor = s
+                bm = bmesh.new()
+                bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=16, radius=1.0)
+                for v in bm.verts:
+                    if v.co.z > 0:
+                        v.co.z *= 0.12
+                bmesh.ops.transform(bm, matrix=xform(loc + nor * 0.005 + Vector((0, -0.01, er * 0.12)), (er * 0.62, er * 0.28, er * 0.52)), verts=bm.verts)
+                self.add(to_obj("grin", bm, mdark))
+                self.add(ell("tongue", loc + Vector((0, -er * 0.12, -er * 0.12)), (er * 0.26, er * 0.1, er * 0.14), principled("tongue", hsl(350, 0.8, 0.62), rough=0.4)))
+        else:  # a small round "o"
+            s = self.surface(0, my + er * 0.1)
+            if s:
+                loc, nor = s
+                self.add(ell("o", loc + nor * 0.005, (er * 0.22, er * 0.12, er * 0.28), mdark, rot=nor.to_track_quat("Y", "Z").to_matrix(), seg=20, rings=12))
+
+    # ---- extras for the higher rarities
+    def top_point(self, x=0.0):
+        s = self.body.ray_cast(Vector((x, 0, self.zc + self.rz * 3)), Vector((0, 0, -1)))
+        return s[1] if s[0] else Vector((x, 0, self.zc + self.rz))
+
+    def forehead_gem(self):
+        s = self.surface(0, self.ez + self.eye_r * 2.7)
+        if s:
+            loc, nor = s
+            m = principled("fgem", hsl(self.elem_hue + 170, 0.9, 0.62), rough=0.05, metal=0.2, coat=1.0, emit=hsl(self.elem_hue + 170, 0.95, 0.55), estr=1.1)
+            self.add(gem_mesh("fgem", loc + nor * 0.05, (0.15, 0.09, 0.22), m, rot_euler(0, 0, 0.0)))
+
+    def crown(self):
+        top = self.top_point()
+        gold = principled("gold", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3)
+        zt = top.z - 0.3
+        n = 5
+        for i in range(n):
+            a = math.pi * (i / (n - 1) - 0.5)
+            x = math.sin(a) * 0.36
+            y = -math.cos(a) * 0.1 + 0.02
+            h_ = 0.34 + 0.18 * (1 - abs(i - 2) / 2.0)
+            pts = [Vector((x, y, zt)), Vector((x, y, zt + h_))]
+            self.add(tube("cp", pts, [0.1, 0.035], gold, seg=10))
+            self.add(ell("cb", Vector((x, y, zt + h_ + 0.01)), (0.06, 0.06, 0.06), principled("cj", hsl(self.elem_hue + 170, 0.9, 0.6), rough=0.05, emit=hsl(self.elem_hue + 170, 0.9, 0.6), estr=2.0)))
+        self.add(tube("cband", [Vector((-0.38, -0.02, zt)), Vector((-0.2, -0.11, zt - 0.02)), Vector((0, -0.14, zt - 0.03)), Vector((0.2, -0.11, zt - 0.02)), Vector((0.38, -0.02, zt))], [0.07] * 5, gold, seg=10))
+
+    # ---- features (0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo)
+    def f_ears(self):
+        pink = principled("inner", hsl(350, 0.7, 0.78), rough=0.5, sss=0.4)
+        fm = principled("ear", self.feat, rough=0.4, sss=0.2, coat=0.3)
+        for sx in (-1, 1):
+            p = self.top_point(sx * self.rx * 0.5)
+            lean = rot_euler(0, sx * 0.4, 0)
+            self.add(taper_ell("ear", p + Vector((sx * 0.05, 0.0, -0.1)), (0.34, 0.12, 0.3), fm, rot=lean, pinch=0.45, stretch=1.9))
+            self.add(taper_ell("einner", p + Vector((sx * 0.05, -0.1, -0.06)), (0.2, 0.05, 0.19), pink, rot=lean, pinch=0.4, stretch=1.8))
+
+    def f_horns(self):
+        hm = principled("horn", self.bone, rough=0.3, coat=0.4, sheen=0.4)
+        for sx in (-1, 1):
+            p = self.top_point(sx * self.rx * 0.42) + Vector((0, 0, -0.1))
+            pts = bez(p, p + Vector((sx * 0.1, 0, 0.45)), p + Vector((sx * 0.55, -0.05, 0.62)), p + Vector((sx * 0.72, -0.2, 1.05)), 14)
+            self.add(tube("horn", pts, [0.15 - 0.12 * (i / 13.0) ** 0.9 for i in range(14)], hm, seg=14))
+
+    def f_wings(self):
+        mem = principled("wing", hsl(self.c["hue"] + 30, 0.7, 0.68), rough=0.35, sss=0.3, coat=0.4, emit=hsl(self.c["hue"] + 30, 0.8, 0.5), estr=0.12)
+        bone = principled("wbone", self.dark, rough=0.4)
+        scale = 1.0 + 0.1 * self.c["rarity"]
+        for sx in (-1, 1):
+            S = Vector((sx * self.rx * 0.82, 0.3, self.zc + self.rz * 0.35))
+            tips = [(0.95, 1.9), (1.55, 1.5), (1.85, 0.8), (1.6, 0.1)]
+            pts = [S]
+            for i, (u, v) in enumerate(tips):
+                T = S + Vector((sx * u * scale, 0.55 + 0.18 * u, v * scale))
+                pts.append(T)
+                if i < len(tips) - 1:
+                    nu, nv = tips[i + 1]
+                    Tn = S + Vector((sx * nu * scale, 0.55 + 0.18 * nu, nv * scale))
+                    mid = (T + Tn) / 2
+                    pts.append(S + (mid - S) * 0.72)
+            bm = bmesh.new()
+            vs = [bm.verts.new(p) for p in pts]
+            for i in range(1, len(vs) - 1):
+                bm.faces.new((vs[0], vs[i], vs[i + 1]) if sx > 0 else (vs[0], vs[i + 1], vs[i]))
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            wing = to_obj("wing", bm, mem, smooth=False)
+            mod = wing.modifiers.new("solid", "SOLIDIFY")
+            mod.thickness = 0.05
+            sub = wing.modifiers.new("sub", "SUBSURF")
+            sub.levels = 2
+            sub.render_levels = 2
+            self.add(wing)
+            for i, (u, v) in enumerate(tips):
+                T = S + Vector((sx * u * scale, 0.55 + 0.18 * u, v * scale))
+                mid = S + (T - S) * 0.5 + Vector((0, 0, 0.18 if i < 2 else 0.0))
+                self.add(tube("wbone", [S, mid, T], [0.06, 0.045, 0.02], bone, seg=8))
+
+    def f_antlers(self):
+        am = principled("antler", self.bone, rough=0.32, coat=0.3)
+        for sx in (-1, 1):
+            p = self.top_point(sx * self.rx * 0.38) + Vector((0, 0, -0.12))
+            beam = bez(p, p + Vector((sx * 0.05, 0, 0.5)), p + Vector((sx * 0.5, -0.04, 0.78)), p + Vector((sx * 0.62, -0.1, 1.5)), 12)
+            self.add(tube("beam", beam, [0.1 - 0.06 * (i / 11.0) for i in range(12)], am, seg=10))
+            for k, t in enumerate((0.38, 0.62, 0.84)):
+                q = beam[int(t * 11)]
+                tine = [q, q + Vector((sx * 0.22, -0.02, 0.2)), q + Vector((sx * 0.46, -0.04, 0.34 + 0.08 * k))]
+                self.add(tube("tine", tine, [0.055, 0.04, 0.012], am, seg=8))
+
+    def f_tail(self):
+        tm = principled("tail", self.base, rough=0.34, sss=0.2, coat=0.3)
+        tip = principled("tailtip", self.feat, rough=0.3, coat=0.4, emit=self.feat, estr=0.15)
+        S = Vector((self.rx * 0.55, self.ry * 0.7, self.zc - self.rz * 0.35))
+        pts = bez(S, S + Vector((self.rx * 0.8, 0.3, -0.05)), S + Vector((self.rx * 1.45, 0.0, self.rz * 0.2)), S + Vector((self.rx * 1.3, -0.35, self.rz * 0.95)), 16)
+        self.add(tube("tail", pts, [0.26 - 0.2 * (i / 15.0) ** 0.8 for i in range(16)], tm, seg=14))
+        self.add(taper_ell("tailtip", pts[-1] + Vector((0.05, 0, 0.0)), (0.3, 0.18, 0.28), tip, rot=rot_euler(0, -0.4, 0), pinch=0.7, stretch=1.7))
+
+    def f_crest(self):
+        top = self.top_point()
+        n = 5
+        for i in range(n):
+            a = (i - (n - 1) / 2.0) * 0.36
+            t = 1 - abs(i - (n - 1) / 2.0) / 3.0
+            col = hsl(self.c["hue"] + 20 + i * 14, 0.78, 0.6)
+            m = principled("crest", col, rough=0.3, sss=0.25, coat=0.5, emit=col, estr=0.12)
+            self.add(taper_ell("crest", top + Vector((math.sin(a) * 0.18, 0.12, -0.2)), (0.12, 0.06, 0.5 * t + 0.28), m, rot=rot_euler(0, a, 0), pinch=0.55, stretch=1.0))
+
+    def f_fins(self):
+        fm = principled("fin", hsl(self.c["hue"] + 35, 0.7, 0.66), rough=0.3, sss=0.4, coat=0.5, emit=hsl(self.c["hue"] + 35, 0.8, 0.5), estr=0.1)
+        for sx in (-1, 1):
+            self.add(taper_ell("sfin", Vector((sx * self.rx * 1.02, 0.1, self.zc + self.rz * 0.05)), (0.62, 0.07, 0.3), fm, rot=rot_euler(0, sx * (math.pi / 2 - 0.25) * -1 + 0, sx * -0.2), pinch=0.2, stretch=0.6))
+        p = self.top_point()
+        self.add(taper_ell("dfin", p + Vector((0, 0.35, -0.3)), (0.08, 0.34, 0.65), fm, pinch=0.6, stretch=1.0))
+
+    def f_halo(self):
+        p = self.top_point()
+        em = emissive("halo", hsl(46, 1.0, 0.7), 7.0)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.62, minor_radius=0.055, major_segments=64, minor_segments=14, location=(0, 0.05, p.z + 0.45), rotation=(-0.22, 0, 0))
+        ob = bpy.context.object
+        ob.data.materials.append(em)
+        for q in ob.data.polygons:
+            q.use_smooth = True
+        self.add(ob)
+
+
+def body_material_flat(col):
+    return principled("lid", col, rough=0.34, sss=0.2, coat=0.3)
+
+
+FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
+
+
+# ---------------------------------------------------------------- props that belong to the element
+def spawn_props(c, rng, fit):
+    """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
+    e = c["element"]
+    n = 6 + c["rarity"] * 2
+    hw, z0, z1 = fit
+    props = []
+    for i in range(n):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.5)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        y = rng.uniform(-1.3, 0.8)
+        s = rng.uniform(0.6, 1.25)
+        P = Vector((x, y, max(0.25, z)))
+        if e == "ember":
+            col = hsl(rng.uniform(2, 28), 1.0, 0.5)
+            props.append(taper_ell("flame", P, (0.13 * s, 0.1 * s, 0.17 * s), emissive("fl", col, 3.2), rot=rot_euler(0, rng.uniform(-0.5, 0.5), 0), pinch=0.9, stretch=2.0))
+            props.append(taper_ell("flamecore", P + Vector((0, -0.05, -0.03)), (0.07 * s, 0.05 * s, 0.1 * s), emissive("fc", hsl(46, 1.0, 0.62), 4.0), rot=rot_euler(0, rng.uniform(-0.5, 0.5), 0), pinch=0.85, stretch=1.8))
+        elif e == "tide":
+            m = principled("bubble", (0.9, 0.97, 1.0, 1), rough=0.0, trans=1.0, ior=1.33, spec=1.0)
+            r = 0.1 * s
+            props.append(ell("bubble", P, (r, r, r), m, seg=24, rings=14))
+        elif e == "grove":
+            m = principled("leaf", hsl(rng.uniform(85, 135), 0.7, 0.45), rough=0.4, sss=0.3, coat=0.3)
+            props.append(ell("leaf", P, (0.3 * s, 0.03, 0.14 * s), m, rot=rot_euler(rng.uniform(-0.8, 0.8), rng.uniform(-0.6, 0.6), rng.uniform(-1.0, 1.0)), seg=20, rings=10))
+        elif e == "gale" and i < 4:
+            ang = rng.uniform(0, math.tau)
+            sgn = rng.choice((-1, 1))
+            pts = [P + Vector((math.cos(ang + sgn * k * 0.42) * (0.04 + 0.02 * k) * s * 1.4, 0.0, math.sin(ang + sgn * k * 0.42) * (0.04 + 0.02 * k) * s * 1.05)) for k in range(14)]
+            props.append(tube("wind", pts, [0.005 + 0.016 * max(0.0, math.sin(math.pi * k / 13.0)) ** 0.8 for k in range(14)], emissive("wd", (0.8, 0.95, 1.0, 1), 1.5), seg=8))
+        elif e == "gale":  # the rest of a gale creature's props: drifting feathers
+            m = principled("feather", (0.95, 0.98, 1.0, 1), rough=0.35, sss=0.2, coat=0.4)
+            props.append(taper_ell("feather", P, (0.07 * s, 0.015, 0.14 * s), m, rot=rot_euler(rng.uniform(-0.5, 0.5), rng.uniform(-0.9, 0.9), rng.uniform(-0.8, 0.8)), pinch=0.35, stretch=1.0))
+        elif e == "umbra":
+            m = principled("shard", hsl(rng.uniform(265, 300), 0.7, 0.35), rough=0.12, metal=0.6, coat=1.0, emit=hsl(285, 0.9, 0.45), estr=0.9)
+            props.append(gem_mesh("shard", P, (0.09 * s, 0.09 * s, 0.3 * s), m, rot_euler(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+        else:  # aurum: coins and stars
+            gold = principled("coin", (1.0, 0.64, 0.14, 1), rough=0.18, metal=1.0, coat=0.2)
+            if i % 2 == 0:
+                bm = bmesh.new()
+                bmesh.ops.create_cone(bm, cap_ends=True, segments=28, radius1=0.2 * s, radius2=0.2 * s, depth=0.05)
+                bmesh.ops.transform(bm, matrix=xform(P, (1, 1, 1), rot_euler(rng.uniform(0.6, 1.5), rng.uniform(-0.4, 0.4), rng.uniform(0, 3))), verts=bm.verts)
+                props.append(to_obj("coin", bm, gold))
+            else:
+                props.append(star_mesh("pstar", P, 0.2 * s, 0.09 * s, 0.03, emissive("ps", hsl(48, 1.0, 0.62), 5.0), rot_euler(0, rng.uniform(-0.5, 0.5), rng.uniform(-0.4, 0.4))))
+    # sparkles for everyone: tiny hot points, more of them on higher rarities
+    for i in range(10 + c["rarity"] * 6):
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.7)))
+        r = rng.uniform(0.018, 0.05)
+        props.append(ell("sp", P, (r, r, r), emissive("sp", hsl(ELEMENT_HUE[e], 0.5, 0.9), 12.0), seg=8, rings=6))
+    # high rarities: orbiting crystals and ground rings
+    if c["rarity"] >= 4:
+        cm = principled("crys", hsl(ELEMENT_HUE[e] + 170, 0.8, 0.6), rough=0.05, metal=0.3, coat=1.0, emit=hsl(ELEMENT_HUE[e] + 170, 0.9, 0.55), estr=1.4)
+        k = 5 if c["rarity"] == 4 else 8
+        for i in range(k):
+            a = i / k * math.tau + 0.4
+            P = Vector((math.cos(a) * 2.25, math.sin(a) * 0.9 - 0.2, (z0 + z1) / 2 + math.sin(a * 2) * 0.7 + 0.2))
+            props.append(gem_mesh("crys", P, (0.12, 0.12, 0.3), cm, rot_euler(0.3, 0.2 * i, a)))
+    if c["rarity"] >= 3:
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.6 + 0.45 * k, minor_radius=0.025, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(ELEMENT_HUE[e], 0.9, 0.6), 5.0))
+            props.append(ob)
+    return props
+
+
+# ---------------------------------------------------------------- scene, lights, render
+def setup_scene(c):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    cy = sc.cycles
+    cy.device = "CPU"
+    cy.samples = SAMPLES
+    cy.use_denoising = False  # the apt build has no OpenImageDenoise; GIMP downsizes the render, which averages the grain away
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.02
+    cy.max_bounces = 7
+    cy.diffuse_bounces = 3
+    cy.glossy_bounces = 4
+    cy.transmission_bounces = 8
+    cy.transparent_max_bounces = 8
+    cy.sample_clamp_indirect = 3.0
+    cy.sample_clamp_direct = 20.0
+    cy.film_exposure = 1.0
+    sc.render.film_transparent = True
+    sc.render.filter_size = 1.4
+    sc.render.resolution_x = sc.render.resolution_y = RES
+    sc.render.resolution_percentage = 100
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = -0.1
+    world = bpy.data.worlds.new("w")
+    world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]
+    eh = ELEMENT_HUE[c["element"]]
+    bg.inputs["Color"].default_value = hsl(eh, 0.35, 0.55)
+    bg.inputs["Strength"].default_value = 0.42
+    sc.world = world
+
+    def area(name, loc, energy, size, color, target=Vector((0, 0, 1.4))):
+        d = bpy.data.lights.new(name, "AREA")
+        d.energy = energy
+        d.size = size
+        d.color = color[:3]
+        ob = bpy.data.objects.new(name, d)
+        bpy.context.collection.objects.link(ob)
+        ob.location = loc
+        ob.rotation_euler = (target - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        return ob
+
+    rim = hsl(eh, 0.8, 0.72)
+    rim2 = hsl(eh + 40, 0.7, 0.75)
+    area("key", (-3.8, -5.0, 5.8), 880, 4.5, (1.0, 0.93, 0.84, 1))
+    area("fill", (4.5, -4.2, 2.2), 380, 5.0, (0.8, 0.88, 1.0, 1))
+    area("rim1", (-3.4, 4.6, 3.6), 1400, 3.5, rim)
+    area("rim2", (3.8, 4.2, 2.6), 1000, 3.5, rim2)
+    area("top", (0.2, 0.5, 7.5), 280, 5.0, (1, 1, 1, 1))
+    cam = bpy.data.cameras.new("cam")
+    cam.lens = 84
+    cam.sensor_width = 36
+    co = bpy.data.objects.new("cam", cam)
+    bpy.context.collection.objects.link(co)
+    co.location = (0, -12.2, 3.0)
+    co.rotation_euler = (Vector((0, 0, 1.65)) - Vector(co.location)).to_track_quat("-Z", "Y").to_euler()
+    sc.camera = co
+    return sc
+
+
+def fit_to_frame(b):
+    """Scale the creature to a common height and set it down on z = 0, centered. Returns (half_width, z0, z1) of what it covers."""
+    bpy.context.view_layer.update()
+    mn = Vector((1e9, 1e9, 1e9))
+    mx = Vector((-1e9, -1e9, -1e9))
+    for ob in b.parts:
+        for corner in ob.bound_box:
+            w = ob.matrix_world @ Vector(corner)
+            mn = Vector((min(mn.x, w.x), min(mn.y, w.y), min(mn.z, w.z)))
+            mx = Vector((max(mx.x, w.x), max(mx.y, w.y), max(mx.z, w.z)))
+    h = mx.z - mn.z
+    w = mx.x - mn.x
+    s = min(3.3 / h, 4.7 / w, 1.55)
+    root = bpy.data.objects.new("root", None)
+    bpy.context.collection.objects.link(root)
+    for ob in b.parts:
+        ob.parent = root
+    root.scale = (s, s, s)
+    root.location = (-(mn.x + mx.x) / 2 * s, -(mn.y + mx.y) / 2 * s, -mn.z * s)
+    return (w * s / 2, 0.0, h * s)
+
+
+def render_one(c, out_dir):
+    sc = setup_scene(c)
+    b = Build(c).build()
+    hw, z0, z1 = fit_to_frame(b)
+    spawn_props(c, random.Random(77 + c["id"]), (hw, z0, z1))
+    path = os.path.join(out_dir, "%02d.png" % c["id"])
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    return path
+
+
+def main():
+    table = json.load(open(TABLE))
+    ids = [int(x) for x in OPT["--ids"].split(",") if x != ""]
+    os.makedirs(OUT, exist_ok=True)
+    for c in table:
+        if ids and c["id"] not in ids:
+            continue
+        try:
+            render_one(c, OUT)
+            print("rendered", c["id"], c["name"], flush=True)
+        except Exception as ex:  # keep going; the list of failures is printed at the end
+            print("FAILED", c["id"], c["name"], repr(ex), flush=True)
+
+
+main()
