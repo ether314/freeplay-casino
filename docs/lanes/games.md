@@ -6,6 +6,14 @@ player-favored variants where they fit the existing pattern. For each new game: 
 `tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
 Done when each new game plays in the lobby and its simulator output matches the README claim.
 
+## State on 2026-12-09 (read this first)
+
+- On `main`: Pack Rip (102% on every tier, simulator-proved, no hidden pity timer; Binder, card viewer, Paytable spread) and 14 exact-return games from two sessions of this lane: Cluster Pop, Domino Chain, Ring Echo, Multiplier Duo, Tile Flip, Orbit Match, Color Runs, Compass Pick, Gap Fill, Zigzag, Tangle, Cycle Count, Balance Beam, Bracket, Dial Spread, Switch Grid, and since 2026-12-09 Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking, Map Colors. Each has a Boost (102%) except Pack Rip, which is 102% itself. Checks: `node tools/simulate-all.mjs` (151 simulators, 150 pass, 1 no exact figure), `bash tools/playtest/new-games.sh` (22 playtests), whole-lobby smoke (324 routes, 0 errors).
+- Owner decisions on record: 102% returns stay (Pack Rip by the owner's own request, the Boosts by design); real Pokemon or Magic cards declined (other companies' IP); the Add button is the only refill.
+- Open and not mine: real card and pack art (art lane, `cross-lane.md`), a sound pass (feel lane), person-only watch-and-listen checks (`REVIEW.md`), placeholder lobby tile art for the new games (`js/lobby.js`, UI or art lane).
+- Next for this lane: no new family I can defend against the README (rejected with reasons below: Fewest Coins, Pipe Path, Avalanche, domino tilings, bin packing, Skyline, Ripple, Triangle Test, Clock Hands, Birthday Months). Write five new ideas from mechanics outside counts, walks, bags, races, poker, stop rules, grid classes, paths and scheduling, or polish; the owner redirects by editing this file.
+- Shipping: `node tools/lane/ship.cjs --smoke <routes>` from `claude/games-packrip`. A foreground wait of 600000 ms can be killed before a six-minute run ends: re-arm one wait on the same pid. `.claude/STOP` in a checkout blocks `ship.cjs` (it refuses untracked files); the owner deletes it.
+
 ## Queue (top, owner request 2026-12-08): Pack Rip, a trading-card pack game
 
 Route `packrip`, name "Pack Rip", files `js/games/packrip.js`, `packrip-math.js`, `packrip-cards.js`, `css/packrip.css`, `tools/simulate-packrip.mjs`,
