@@ -4223,3 +4223,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Rule `UI-O1089-1` (in the UI-O1080-1 block): padding 0 top and bottom, margin 2 px. Official: Roll bottom 451 to 441 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. The text fits its 24 px line (no clipping).
 - Partial: 66 px below the fold. Vision 4 closed.
 - Next: Vision 1 (Baccarat zones, 56 px), measured first with a zone text check.
+
+## Set 1090 result (2026-12-09): Vision 1 closed; Vision 2 (Chuck-a-Luck dice 56 px), partial
+- Vision 1 (Baccarat zones at 52 px) closed on set 1056's evidence: 52 px clipped the two-line zone text, so it stays at 56 px.
+- Vision 2: Chuck-a-Luck's dice 64 to 56 px in landscape. Official: Roll bottom 479 to 471 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 2x: the three dice faces are intact.
+- Partial: 96 px below the fold.
+- Next: Vision 3 (Suit Hunt draw row) needs a markup decision; Vision 5 (lottery grid) is a measurement first. Both are in the Vision list with their checks.
