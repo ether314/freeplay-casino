@@ -49470,3 +49470,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1405. Vision: a regression guard for the shared helper. Check: `node -e` on js/ui.js's `noBreakOdds` shows "3 to 1" becomes "3 to 1", "pays 3.5 to 2" becomes "3.5 to 2", and "Pick a to b" is unchanged (no digits both sides).
   1406. Vision: the odds sweep after the games lane's next merge. Check: `node tools/ui/odds-split.cjs --widths 390` reports clean on the tree at origin/main (a split that a games-lane copy change brings back is named and fixed in the same run).
 - Start: queue item 1404.
+
+## Set 1377 (1404 and 1405 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1404 (the odds sweep's report ends with DONE): `odds-split.cjs --widths 320 --ids dice,keno,acefirst --report FILE` wrote a file whose last line is "DONE exit=0". Passes.
+- Item 1405 (the helper's replacements, checked on sample strings with the same expression as js/ui.js): "pays 3 to 1" and "pays 1,500 to 1" and "pays 3.5 to 2" each get two non-breaking spaces; "Dice 12 to 6 wins" gets two (a digit on both sides, so it is an odds-style phrase, which is the intent); "Pick a to b" gets none; the number 5 and null pass through unchanged. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1406. Vision: the odds sweep after each merge from the games lane. Check: `node tools/ui/odds-split.cjs --widths 390` reports clean on the tree at origin/main (a split a games-lane copy change brings back is named and fixed in the same run).
+  1407. Vision: the odds sweep reads the open Paytable dialog's paragraphs at 390 px. Check: a Paytable opened on dice at 390 × 844 has no "N to M" phrase split across lines (the sweep currently reads only `.game p` and `.game .hint`; a dialog outside `.game` is not read yet, so the first step is to extend the selector and measure).
+  1408. Vision: the text set by code (textContent, not h()) carrying an odds phrase. Check: `grep -n "textContent = " js/games/*.js` lists any odds phrase set that way; each one either goes through noBreakOdds or is named in the set with its reason.
+- Start: queue item 1406.
