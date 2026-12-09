@@ -4244,3 +4244,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Two Dice and Chuck-a-Luck pick row gaps (4 px between numbers): 2 px gaps at 44 px tap size. Check: the row's width fits (sideways 0) and each number's box is at least 44 px tall.
   5. Dice-stat pays line on Chuck-a-Luck (ck-pays, three rows, 67 px before set 1082's one row): confirm the one-row rule's gap (8 px) against a 2 px gap. Check: Roll bottom (471 px now) and each pill's scrollWidth against clientWidth.
 - Next: start Vision 4 (two-pixel pick gaps), the smallest, measured first.
+
+## Set 1093 result (2026-12-09): Suit Hunt's suit buttons in one row (Vision 1 of set 1092), partial
+- Measured first: the top panel (dice-modes) is a 2x2 grid of four 44 px suit buttons, 100 px tall.
+- Rule `UI-O1093-1` (after the UI-O1081-1 line): four columns, `minmax(0, 1fr)`, for suithunt and suithuntboost. Official: Draw bottom 534 to 480 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 2x: all four labels fit their buttons.
+- Partial: 105 px below the fold.
+- Vision 4 (pick gaps on Two Dice and Chuck-a-Luck) closed as no-gain: the pick gap is horizontal, so it cannot change the row's height.
+- Next: Vision 2 (Baccarat's hand head, bac-hand 118 px), measured first.
