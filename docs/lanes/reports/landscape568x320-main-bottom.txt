@@ -15,10 +15,6 @@ bottom_px	route
 348	reaction
 348	reddog
 348	reddogboost
-350	pickcard
-350	pickcardboost
-350	threecolor
-350	threecolorboost
 351	plus3
 351	plus3boost
 352	walk

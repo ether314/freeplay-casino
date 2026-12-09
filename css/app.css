@@ -1877,3 +1877,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.cardrun, .cardrunboost) .cr-table { margin: 0 !important; }
   body .game:is(.cardrun, .cardrunboost) .ck-pays { margin-top: 0 !important; }
 }
+
+/* UI-O1241-1: Pick Card and Three Colour at 568 by 320: the pick row (or the slot table) has 14 to 18px margins above and below, and the paytable a 4px top margin, so Pick and Deal end 25 to 30px below the edge. Trim those margins; the pick cards and slots are drawn at 90%. Plus Three and Walk are left for a later set (their paytable and step rows differ). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.pickcard, .pickcardboost) .ck-picks { margin: 4px 0 !important; }
+  body .game:is(.pickcard, .pickcardboost) .pk-card { zoom: 0.9; }
+  body .game:is(.pickcard, .pickcardboost, .threecolor, .threecolorboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.threecolor, .threecolorboost) .tc-table { margin: 4px 0 !important; }
+  body .game:is(.threecolor, .threecolorboost) .pr-slot { zoom: 0.85; }
+}

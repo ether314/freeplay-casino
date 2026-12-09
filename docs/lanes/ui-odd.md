@@ -5689,3 +5689,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 191 to 179. Newly below: none. Audit at 320 and 390 clean (12 screens); screenshot of coinmatch3 at 568 by 320 checked (Flip on screen, coins clear).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 352 px group (about 4 routes plus the 353 to 356 px routes), measured with stack.cjs from a fresh list.
+
+## Set 1241 (2026-12-09): Pick a Card and Three Colour at 568 by 320 (4 routes)
+- Rule UI-O1241-1 (landscape, max-height 330px): pickcard and boost: pick row margin 4 px (was 18), pick cards at zoom 0.9, paytable margin-top 0. Play was at 350 px; now clear.
+- threecolor and boost: slot table margin 4 px (was 14), slots at zoom 0.85, paytable margin-top 0. Deal was at 350 px; now clear (about 319 px).
+- Left for later (measured, different structure): plus3 and plus3boost (351 px: the paytable has five rows of pay lines and the step rows are not fixed), walk and walkboost (352 px: a steps row and a step line between picks and paytable). The first pick-row trial also applied to these and did not clear them.
+- Count 179 to 175. Newly below: none. Audit at 320 and 390 clean (4 screens); screenshot of pickcard at 568 by 320 checked (Play on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: plus3, plus3boost, walk, walkboost (351 to 352 px), then the 353 to 358 px band.
