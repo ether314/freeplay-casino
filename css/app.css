@@ -1990,3 +1990,16 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.lucky5, .lucky5boost) .bet-line { row-gap: 2px; }
   body .game:is(.lucky5, .lucky5boost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-O1249-3: Nudge and Pick Box at 568 by 320: their bet lines wrap onto two rows. Nudge's bet column is 262px and its controls need about 323px; Pick Box's line is 1px narrower than its controls. Give Nudge's bet column the space the chips do not need, and tighten the bet-line gaps on both. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.nudge, .nudgeboost) .bj-panel { grid-template-columns: auto minmax(0, 1fr) !important; }
+  body .game:is(.nudge, .nudgeboost, .pickbox, .pickboxboost) .bet-line { column-gap: 8px; row-gap: 2px; }
+}
+/* UI-O1249-4: Nudge at 568 by 320, continued: its reel row has 18px margins and tall reels, and its paytable a 4px top margin. Trim the margins and draw the reels a little smaller. Pick Box's grid layout was tried and made it worse (383 to 399 px), so it is not changed here (see docs/lanes/ui-odd.md, set 1250). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.nudge, .nudgeboost) .tr-reels { margin: 4px 0 !important; }
+  body .game:is(.nudge, .nudgeboost) .tr-reel { zoom: 0.65; }
+  body .game:is(.nudge, .nudgeboost) .ck-pays { margin-top: 0 !important; row-gap: 4px !important; }
+  body .game:is(.nudge, .nudgeboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}

@@ -5761,3 +5761,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Measured, not changed (each needs its own rule): Nudge and boost (391 px: reels with 18 px margins and an 88 px bet line; the reel trim alone is about 42 px of 71); Zigzag and boost (392 px: the risk row (`.zz-risk`, a games-lane addition like Switch Grid) sits below the board; structural); Pick Box and boost (383 px: a 100 px grid, a 60 px wrapped bet line).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Nudge and Pick Box families (their bet lines wrap like Switch Grid; measure the panel width first), then the 420 to 460 px band.
+
+## Set 1250 (2026-12-09): Nudge Reels at 568 by 320 (2 routes), and a Pick Box attempt
+- Rule UI-O1249-4 (Nudge and boost): reel row margin 4 px (was 18), reels at 65%, paytable margin-top 0, paytable row gap 4 px, bet button padding 10 px. Spin was at 383 px (the bet-line wrap was already cut by 8 px in the earlier step of this set); now clear (about 319 px).
+- Checked by screenshot: a 0 row gap made the paytable pills touch and overlap, so it was opened to 2 px and then 4 px (the pills read clearly at 4 px). The reels are small, the accepted scale of the reel family.
+- Also this set: the bet line column gap 8 px and row gap 2 px for nudge and pick box, and nudge's bet column (grid auto + 1fr). Both kept.
+- Pick Box and boost: a grid layout for the chips beside the bet line was tried and made Deal worse (383 to 399 px, the bet column too narrow for its controls). Reverted; Pick Box is still at 383 px, recorded for a later set (its grid is 100 px and its bet line wraps).
+- Count 129 to 127. Newly below: none. Audit at 320 and 390 clean (2 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Pick Box and boost (383 px), then the 420 to 460 px band.
