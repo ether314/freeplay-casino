@@ -3933,3 +3933,15 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 2 DONE: rule `UI-O1047-1` on the 12 face and pick routes (Four, Five, Three, Two Faces, Face Pick, Double Pick, boosts): two-column stake panel, pick row 44 px, dice 64 px. Official `landscape-check.cjs --viewports 667x375`, Roll bottom before to after: 527 to 480 (Four, Five, Three Faces, Face Pick and boosts), 531 to 492 (Double Pick), 553 to 460 (Two Faces). None reaches the fold: the stack needs about 100 px more, which is a structural change (faces and dice side by side), not a rule.
 - Item 3 DONE: `audit.cjs --widths 320,390` on the 12 routes: clean, exit 0 (portrait unchanged).
 - Remaining after set 1049: 77 routes, 12 of them now at 460 to 492 px. Next, set 1050: the dice and coin family (560 to 630 px) by block dump first.
+
+## Set 1050 result (2026-12-09): dice and coin family, Coin Flip partial
+- Item 1 DONE (block dumps): Coin Flip, coin 170 px, dice panel 142 px (mode row 46, readout 82), stake panel 110 px. Dice Duel, two dice stats 82 px each in two rows (276 px screen), pays 67 px, stake panel 110 px. Dice Duel's stats stack in two rows at 667 wide, so its two-column rule (UI-O1032-1) is not taking effect on this layout; checked in set 1051.
+- Item 2 DONE: rule `UI-O1050-1` on Coin Flip (chips and bet line side by side, coin 120 px, dice panel gap 8 px). Flip bottom 619 to 524 px at 667 by 375 (official check). Partial: the readout (82 px) and mode row are the next lever.
+- Item 3 DONE: screenshot read at 667 by 375: coin, prompt and Heads / Tails clean. `audit.cjs --widths 320,390 --ids coinflip`: clean, exit 0.
+- Next, set 1051: Dice Duel (603 px). Find why UI-O1032-1 (two-column screen) does not apply to its two dice stats, then measure that before any rule. Check: `landscape-check.cjs --ids diceduel,diceduelboost` bottom, and the screen read.
+
+## Set 1051 result (2026-12-09): Dice Duel, partial
+- Item 1 DONE: the two dice-stat rows are the UI-O1032-1 pairs working as designed (the set 1050 note called this a failure; corrected above). The pays line wraps to two rows at this width whatever the wrap rule: not a lever.
+- Item 2 DONE: rule `UI-O1051-1` on Dice Duel and boost: side-by-side stake panel, dice 64 px, stats on one line (44 px). Roll bottom 603 to 534 px at 667 by 375 (official check). Partial: still 159 px below the fold.
+- Item 3 DONE: screenshot read at 667 by 375: labels, dice and message visible; `audit.cjs --widths 320,390`: clean, exit 0.
+- Next, set 1052: Dice Duel's remaining blocks are the two stat-and-dice rows (about 150 px for the screen) and the pays line (67 px). Those need a structural change, not a rule, so set 1052 is the Vision item: measure one two-dice game family at 390 by 844 portrait is out of scope; instead, pick the next family from the 560 to 630 px list (Two Dice, Chuck-a-Luck, Baccarat, Sum Ten) and use the set 1051 method: block dump, injected variants, shipped partial if it moves.
