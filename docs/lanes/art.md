@@ -13200,7 +13200,13 @@ Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-
 
 1 RESULT (2026-12-09, DECIDED, no change): a 147 copy would not be chosen at density 1.54, because the reel asks for 156.9 device px there (101.89 CSS times 1.54), and the browser takes the smallest copy at or above the request, which is the 160 copy. The box is 147 px, so the 160 copy is resampled down 8 percent and reads 41.6 dB. The generator's own target is 41.5 dB (`tools/assets/reel-bands.py`), so the reading meets its standard. No copy added, no css or table change.
 
-Start: queue 747 item 2.
+2 RESULT (2026-12-09, PROBE ONLY; no draws measured): `reel-sizes-probe.cjs` at 1920 by 700 (class A). Diamond: density 1.0 takes the class A clause 119.437 px, density 2.0 takes 106.517 px (1.86 to 2.01 band), density 1.5 takes the generic 95 px clause. Gems: density 1.0 takes the generic 117 px clause, 1.5 and 2.0 the generic 95 px clause. So the class A rows are live for the diamond at 1.0 and 2.0 and not for the gems. Draws at those views are not measured yet (next: queue 748 item 1).
+
+Start: queue 748 item 1.
+
+Queue 748 (written 2026-12-09):
+1. Vision: measure the diamond at 1920 by 700 at density 1.0 and 2.0 (class A clauses 119.437 and 106.517 px), four runs each: the drawn copy, box and reading. Check: the readings in these notes; adopt nothing unless a reading is under 41.
+2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
 Queue 747 (written 2026-12-09):
 1. Vision: the crown's 1.54 density reading at 147 px (41.6 dB, NEAR): measure a lossless 147 crown copy under the class A band for 1.53563 to 1.54613 only, and adopt only if the 147 px box reads 42 or higher and the 1.33 and 1.347 views stay at their baselines (42.0 to 42.2). Check: the readings in these notes.
