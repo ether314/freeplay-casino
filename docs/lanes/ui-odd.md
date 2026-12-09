@@ -4201,3 +4201,19 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The larger block above every odd route is the global top bar (80 px). It is shared with every route, not owned by this lane. For the ui lane (docs/lanes/ui.md): a landscape-only top bar height (for example 64 px at max-height 430 px) would move every odd route's fold by about 16 px; not changed here, flagged for the owner of the top bar.
 - Remaining below-fold routes after set 1086 are structural to this lane (set 1073 standard): Two Dice (76 px), Suit Hunt (159 px), Chuck-a-Luck (104 px), Baccarat (77 px), and the cabinets and arcade stages already recorded as accepted.
 - Next, set 1087: the Vision list has no concrete rule-sized item left inside the standard; the lane's next step is a refreshed full landscape run (set 1075) to record the post-1086 count, and a note for the owner on which routes now sit within 80 px of the fold.
+
+## Set 1087 result (2026-12-09): full landscape run after sets 1076 to 1086
+- `landscape-check.cjs --viewports 667x375`: 317 screens; sideways 0; main action below the viewport 71 (set 1075: 71). Close out of reach 0.
+- The sets 1076 to 1084 each cut a route's main-action bottom (sixsymbols 713 to 577, suithunt 574 to 534, twodice 596 to 451, chuckaluck 537 to 479, baccarat 483 to 452), but none crossed the 375 px fold, so the count is unchanged. Partial gains are recorded per set; the count moves only when a route reaches the fold.
+- Closest to the fold now: twodice (451, 76 px short), baccarat (452, 77 px), chuckaluck (479, 104 px), lottery (673 is no longer the nearest). Structural limits are the same as set 1075 (cabinets, vault/gem, arcade stages) plus the top bar, which is the ui lane's item (set 1086).
+- Next: the lane's queue is empty of rule-sized items within the standard (set 1073). The next Vision item is the ui lane's top-bar proposal, which belongs to the ui lane and is not changed here.
+
+## Set 1088 result (2026-12-09): a rejected trial and five new Vision items
+- Trial (reverted, no change shipped): Two Dice's pick label inline with the numbers, numbers 46 px wide. The eleven numbers wrapped to two rows, Roll 451 to 476 px. Rejected: a single row needs the label on its own line, as set 1054 found.
+- New Vision items, each with its check (the check is the landscape run or the portrait audit, as named):
+  1. Baccarat zones (56 px, two-line text): test a 52 px zone with the pays text on one line at 667 px only, if the text is one line at natural width; check: `scrollHeight` equals `clientHeight` per zone and the landscape run.
+  2. Chuck-a-Luck pays text (three rows, 67 px): the pays are one row (set 1082); the next is the dice row (64 px) at 60 px; check: the landscape run, Roll bottom, and the dice's text unclipped.
+  3. Suit Hunt draw row (120 px slots, 159 px short): a 2-card layout is a markup change (two slots side by side is already the design); a rule-only option is the card zoom at 60%; check: the card's text at 2x screenshot and the landscape run.
+  4. Two Dice message (30 px, the line under the dice): a one-line message at 12 px margin; check: the dice screen height and Roll bottom at 667 by 375.
+  5. Lottery draw strip (40 px, 673 px): the strip is display-only, so the grid (set 1072) is the lever: a 9-column grid (five rows of 49 fit four rows at 44 px?) is a measurement first; check: the landscape run and the 44 px tap rule on each number.
+- Next: start Vision item 4 (the smallest) on Two Dice, measured first.
