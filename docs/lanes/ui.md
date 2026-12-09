@@ -49185,3 +49185,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1747. Vision: lobby's filter pills one line each at 320 × 568, the "Player-favored" pill the only exception. Check: each pill's label counts one rendered line at 320 × 568; any pill that wraps is named in the set, with its height.
   1748. Vision: pick three's "Draw" one line at 320 × 568. Check: "Draw" counts one rendered text line at 320 × 568 and its bottom is measured.
 - Start: queue item 1735.
+
+## Set 1357 (1747 and 1748 pass; 1735 recorded as a known limit; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1747 (lobby filter pills one line each at 320 × 568): four pills are one rendered line at 44 px. "Player-favored · 145" wraps to two lines at 50 px, the exception decided under item 1553 (keep the wrap; the pill grows). "Free play · 18" is one line but 50 px tall, matching the row. Passes with that named exception.
+- Item 1748 (pick three's "Draw" one line at 320 × 568): one rendered line, bottom at 556 px, on screen. Passes.
+- Item 1735 (slots' HUD order at 320 × 568): decided as a known limit. The HUD's first two cells (the win and credit cells, 59 to 67 px tall) sit at 605 px, SPIN is directly beneath them at 681 px, and the bet cell is flex order 3 on a row of its own at 757 px. Bringing SPIN to 568 px or less needs about 113 px removed from above it, which means shrinking the reel stage (683 px tall) and reordering the cells: a layout redesign of the games lane's slots markup, not a CSS trial. SPIN stays reachable by scrolling, recorded beside baccarat's Deal and keno's Play.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1749. Vision: mines' "Start" one line at 412 × 915. Check: "Start" counts one rendered text line at 412 × 915 and its bottom is measured.
+  1750. Vision: keno's "Quick pick" one line at 390 × 844. Check: "Quick pick" counts one rendered text line at 390 × 844 and its bottom is measured.
+  1751. Vision: baccarat's "Deal" one line at 360 × 640. Check: "Deal" counts one rendered text line at 360 × 640 and its bottom is measured; reach by scrolling stays a known limit if it is below the fold.
+- Start: queue item 1749.
