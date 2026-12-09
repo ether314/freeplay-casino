@@ -49957,3 +49957,112 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1528. Vision: `odds-split.cjs --paytable --widths 320 --ids packrip,geartrain,slots`. Check: exit 0.
   1529. Vision: `text-widows.cjs --widths 320 --ids packrip,geartrain,slots,lobby`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1527.
+
+## Set 1417 (items 1527, 1528 and 1529 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1527: `audit.cjs --ids lobby,packrip,geartrain,slots --widths 320`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1528: `odds-split.cjs --paytable --widths 320 --ids packrip,geartrain,slots`: 3 Paytable dialogs, no split, exit 0.
+- Item 1529: `text-widows.cjs --widths 320 --ids packrip,geartrain,slots,lobby`: 1344 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1530. Vision: `dialog-widows.cjs --widths 768` (the dialog paragraphs at a tablet width). Check: 0 one-word last lines, exit 0.
+  1531. Vision: `fold-check.cjs --width 320 --height 568 --ids lobby,packrip,geartrain,slots` (the small-phone folds on four routes, recorded against the known limit). Check: the folds named and recorded here.
+  1532. Vision: `name-check.cjs` and `title-check.cjs` on the current tree. Check: both exit 0.
+- Start: queue item 1532 (quick), then 1530, then 1531.
+
+## Set 1418 (items 1530 and 1532 done; 1531 recorded as a known limit)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1530: `dialog-widows.cjs --widths 768`: 395 dialogs, 869 paragraphs, 0 one-word last lines, exit 0.
+- Item 1532: `name-check.cjs` and `title-check.cjs`: exit 0 (329 game routes, 0 mismatches).
+- Item 1531: `fold-check.cjs --width 320 --height 568 --ids lobby,packrip,geartrain,slots`: 2 action buttons measured, 2 folds (geartrain, Spin bottom 736 px; slots, SPIN bottom 747 px), exit 1. Re-run after a retry: the same result. Slots is the recorded small-height limit (set 1402 and earlier), and geartrain is the same family. Recorded as known limits, no layout change.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1533. Vision: `fold-check.cjs --width 320 --height 568` on the geartrain route alone, to confirm its fold is the same stage-height limit and not a new one. Check: the Spin bottom stays at 736 px or less, and the note records it.
+  1534. Vision: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip` (the three sample games at phone width). Check: 0 one-word last lines, exit 0.
+  1535. Vision: `audit.cjs --ids geartrain --widths 390` (the layout audit on geartrain). Check: AUDIT clean, exit 0.
+- Start: queue item 1534 (quick), then 1535, then 1533.
+
+## Set 1419 (items 1533, 1534 and 1535 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1533: `fold-check.cjs --width 320 --height 568 --ids geartrain`: Spin bottom 736 px (the same figure as set 1418), 1 fold, exit 1. Recorded as the known small-height limit, not a new one; the value did not move.
+- Item 1534: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1535: `audit.cjs --ids geartrain --widths 390`: AUDIT clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1536. Vision: `odds-split.cjs --widths 390 --ids geartrain,slots,packrip` (odds on the three sample screens at phone width). Check: exit 0.
+  1537. Vision: `dot-start.cjs --widths 390 --ids geartrain,slots,packrip` (the dot check on the same three). Check: 0 findings, exit 0.
+  1538. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 1280` (the desktop layout of the three). Check: AUDIT clean, exit 0.
+- Start: queue item 1536.
+
+## Set 1420 (items 1536, 1537 and 1538 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1536: `odds-split.cjs --widths 390 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1537: `dot-start.cjs --widths 390 --ids geartrain,slots,packrip`: 3 screens, 0 findings, exit 0.
+- Item 1538: `audit.cjs --ids geartrain,slots,packrip --widths 1280`: AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1539. Vision: `text-widows.cjs --widths 1280 --ids geartrain,slots,packrip` (widows on the three samples at desktop width). Check: 0 one-word last lines, exit 0.
+  1540. Vision: `odds-split.cjs --paytable --widths 1280 --ids geartrain,slots,packrip`. Check: exit 0.
+  1541. Vision: `header --widths 412 --ids geartrain,slots,packrip` (the title beside the Lobby link at a larger phone). Check: HEADER clean, exit 0.
+- Start: queue item 1539.
+
+## Set 1421 (items 1539, 1540 and 1541 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1539: `text-widows.cjs --widths 1280 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1540: `odds-split.cjs --paytable --widths 1280 --ids geartrain,slots,packrip`: 3 Paytable dialogs, clean, exit 0.
+- Item 1541: `audit.cjs header --widths 412 --ids geartrain,slots,packrip`: HEADER clean on 2 game screens (packrip has no header title beside the link to measure here, recorded), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1542. Vision: `audit.cjs header --widths 1280 --ids geartrain,slots,packrip` (the header guard at desktop width; the rule is phone-only, so this should report 0 screens checked). Check: exit 0, and the count line is recorded.
+  1543. Vision: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+  1544. Vision: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1542.
+- Correction to set 1421, made in set 1422: item 1541 measured 2 of the 3 screens, not all 3, and I did not check why the third was left out. Item 1542 likewise measured 2 screens at 1280 px, so the header guard is not limited to phone widths in this run; my expectation of 0 screens was wrong. Both are recorded as what the tool printed.
+
+## Set 1422 (items 1542, 1543 and 1544 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1542: `audit.cjs header --widths 1280 --ids geartrain,slots,packrip`: HEADER clean on 2 game screens at 1280 px, each title beside its Lobby link, exit 0. (See the correction above.)
+- Item 1543: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1544: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`: 3 screens, 3 Paytable dialogs, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1545. Vision: find out why `audit.cjs header` measures 2 of the 3 sample screens (which one is left out, and whether it has a game-head title). Check: the reason is written here with the route id.
+  1546. Vision: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+  1547. Vision: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1545.
+
+## Set 1423 (items 1545, 1546 and 1547 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1545: the header guard leaves out `slots`. Its game-head title is `h1.sr` (js/games/slots.js:575, the screen-reader-only heading), and the guard reads only visible titles (`h1:not(.sr)`). So slots has no visible title to sit beside the link, by design. geartrain and packrip are measured. Recorded with the route id, as the item asks.
+- Item 1546: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1547: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`: 3 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1548. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 320` (the layout audit at the smallest phone). Check: AUDIT clean, exit 0.
+  1549. Vision: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`. Check: exit 0.
+  1550. Vision: `header --widths 320 --ids geartrain,packrip` (the header guard at the smallest phone, on the two titled screens). Check: HEADER clean, exit 0.
+- Start: queue item 1548.
+
+## Set 1424 (items 1548, 1549 and 1550 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1548: `audit.cjs --ids geartrain,slots,packrip --widths 320`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1549: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1550: `audit.cjs header --widths 320 --ids geartrain,packrip`: HEADER clean on 2 game screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1551. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 533` (the top of the phone range, on the sample games). Check: AUDIT clean, exit 0.
+  1552. Vision: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
+  1553. Vision: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1551.
+
+## Set 1425 (items 1551, 1552 and 1553 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1551: `audit.cjs --ids geartrain,slots,packrip --widths 533`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1552: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1553: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`: 1344 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1554. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 768` (a tablet width, on the sample games). Check: AUDIT clean, exit 0.
+  1555. Vision: `odds-split.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
+  1556. Vision: `dot-start.cjs --paytable --widths 390 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1554.

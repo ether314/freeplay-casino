@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil) or "deep" (Tidepool); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool) or "cinder" (Cindervale); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -154,6 +154,64 @@
   (let ((sd (new-layer image "sand" W H LAYER-MODE-NORMAL 92)))
     (fill-ellipse image sd (* W 0.5) (* H 1.0) (* W 0.8) (* H 0.21) '(222 200 150) (* W 0.03))))
 
+;
+; Cindervale's land: the element's backdrop pulled toward smoldering red-black, a volcano on the horizon with a glowing crater and lava runs (from Rare up), drifting
+; ash smoke, rising embers, and a floor of basalt with a river of lava in front. Every shape is wholly inside the canvas or merely crosses an edge.
+(define (cinder-land image W H rarity r light glow)
+  (define u (/ W 768.0))
+  (let ((cd (new-layer image "cinder" W H LAYER-MODE-NORMAL 70)))
+    (gimp-context-set-foreground '(20 6 16))
+    (gimp-context-set-background '(176 52 18))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend cd BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.08) (* W 0.5) (* H 0.88)))
+  ; the glow above the crater
+  (let ((cg (new-layer image "craterglow" W H LAYER-MODE-SCREEN (min 100 (+ 52 (* 6 rarity))))))
+    (fill-ellipse image cg (* W 0.5) (* H 0.4) (* W 0.3) (* H 0.12) '(255 120 40) (* W 0.08))
+    (fill-ellipse image cg (* W 0.5) (* H 0.42) (* W 0.14) (* H 0.05) '(255 200 90) (* W 0.04)))
+  ; the volcano and two small cones
+  (let ((vo (new-layer image "volcano" W H LAYER-MODE-NORMAL 94)))
+    (fill-poly image vo (list (* W 0.04) (* H 0.8) (* W 0.2) (* H 0.64) (* W 0.3) (* H 0.7) (* W 0.4) (* H 0.8)) '(34 16 22))
+    (fill-poly image vo (list (* W 0.62) (* H 0.8) (* W 0.72) (* H 0.66) (* W 0.82) (* H 0.62) (* W 0.96) (* H 0.8)) '(34 16 22))
+    (fill-poly image vo (list (* W 0.12) (* H 0.8) (* W 0.4) (* H 0.52) (* W 0.45) (* H 0.43) (* W 0.55) (* H 0.43) (* W 0.6) (* H 0.52) (* W 0.88) (* H 0.8)) '(28 12 18))
+    (fill-ellipse image vo (* W 0.5) (* H 0.43) (* W 0.055) (* H 0.014) '(255 168 64) 0)
+    ; lava runs down the cone from Rare up
+    (if (>= rarity 2)
+        (let loop ((k 0))
+          (if (< k (+ 2 rarity))
+              (let* ((x0 (between r (* W 0.46) (* W 0.54))) (dx (between r (* W -0.22) (* W 0.22))) (w (* u (between r 3 6))))
+                (fill-poly image vo (list (- x0 w) (* H 0.44) (+ x0 w) (* H 0.44) (+ x0 dx w (* w 2)) (* H 0.79) (+ x0 dx (* w -2) (- w)) (* H 0.79)) (list 255 (ri (between r 90 150)) (ri (between r 20 50))))
+                (loop (+ k 1))))))
+    (plug-in-gauss RUN-NONINTERACTIVE image vo 1.0 1.0 0))
+  ; smoke drifting off the crater
+  (let ((sm (new-layer image "smoke" W H LAYER-MODE-NORMAL 40)))
+    (let loop ((k 0))
+      (if (< k 9)
+          (let* ((x (between r (* W 0.3) (* W 0.7))) (y (between r (* H 0.08) (* H 0.38))) (rx (between r (* W 0.06) (* W 0.16))))
+            (fill-ellipse image sm x y rx (* rx 0.55) (list (ri (between r 40 70)) (ri (between r 30 50)) (ri (between r 36 58))) (* W 0.04))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sm (* W 0.03) (* W 0.03) 0))
+  ; embers rising
+  (let ((em (new-layer image "embers" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 60 (* 14 rarity)))
+          (let* ((rad (max 1.4 (* u (between r 1.2 4.2)))) (x (between r (+ rad 4) (- W rad 4))) (y (between r (+ rad 4) (* H 0.86))))
+            (fill-ellipse image em x y rad rad (list 255 (ri (between r 90 190)) (ri (between r 20 70))) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image em 0.7 0.7 0))
+  ; the floor: basalt, a river of lava in front, and glowing cracks from Rare up
+  (let ((fl (new-layer image "basalt" W H LAYER-MODE-NORMAL 96)))
+    (fill-ellipse image fl (* W 0.5) (* H 1.0) (* W 0.8) (* H 0.2) '(36 18 22) (* W 0.03)))
+  (let ((lv (new-layer image "lava" W H LAYER-MODE-SCREEN 90)))
+    (fill-ellipse image lv (* W 0.5) (* H 0.955) (* W 0.62) (* H 0.034) '(255 112 30) (* W 0.02))
+    (fill-ellipse image lv (* W 0.5) (* H 0.955) (* W 0.4) (* H 0.014) '(255 210 110) (* W 0.015))
+    (if (>= rarity 2)
+        (let loop ((k 0))
+          (if (< k (+ 3 rarity))
+              (let* ((x (between r (* W 0.14) (* W 0.86))) (y (between r (* H 0.86) (* H 0.94))) (len (between r (* W 0.04) (* W 0.12))))
+                (fill-ellipse image lv x y len (* u 1.8) '(255 120 30) 1.0)
+                (loop (+ k 1))))))
+    (plug-in-gauss RUN-NONINTERACTIVE image lv 1.0 1.0 0)))
+
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
@@ -218,6 +276,7 @@
     (if (equal? theme "night") (night-sky image W H rarity r light glow))
     (if (equal? theme "frost") (frost-sky image W H rarity r light glow))
     (if (equal? theme "deep") (deep-sea image W H rarity r light glow))
+    (if (equal? theme "cinder") (cinder-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
     (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
@@ -247,7 +306,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep"))
+        (if (member theme (list "night" "frost" "deep" "cinder"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -258,7 +317,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
