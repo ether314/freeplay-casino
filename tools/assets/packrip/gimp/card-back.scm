@@ -1,9 +1,9 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
-; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "deep" (Tidepool) bubble rings and a starfish; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "deep" (Tidepool) bubble rings and a starfish; theme "cinder" (Cindervale) a ring of flame tongues and embers; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -116,6 +116,24 @@
                   (for-each (lambda (d) (fill-ellipse image sf (+ cx (* d 176 c)) (+ cy (* d 176 sn)) 6 6 '(255 214 176) 0)) (list 0.5 0.68 0.84))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image sf 0.8 0.8 0)))
+    ; Cindervale: a ring of twelve flame tongues around the compass star and a scatter of embers (every shape wholly inside the canvas, clear of the title bands)
+    (if cinder
+        (let ((fl (new-layer image "flames" W H LAYER-MODE-NORMAL 96)) (em (new-layer image "embers" W H LAYER-MODE-SCREEN 100)))
+          (let loop ((k 0))
+            (if (< k 12)
+                (let* ((a (- (* k 0.5236) 1.5708)) (long (if (even? k) 74 48)) (r0 188) (hw 0.17)
+                       (tx (+ cx (* (+ r0 long) (cos a)))) (ty (+ cy (* (+ r0 long) (sin a)))))
+                  (fill-poly image fl (list (+ cx (* r0 (cos (- a hw)))) (+ cy (* r0 (sin (- a hw)))) tx ty (+ cx (* r0 (cos (+ a hw)))) (+ cy (* r0 (sin (+ a hw))))) '(255 112 34))
+                  (fill-poly image fl (list (+ cx (* r0 (cos (- a 0.08)))) (+ cy (* r0 (sin (- a 0.08)))) (+ cx (* (+ r0 (* long 0.62)) (cos a))) (+ cy (* (+ r0 (* long 0.62)) (sin a))) (+ cx (* r0 (cos (+ a 0.08)))) (+ cy (* r0 (sin (+ a 0.08))))) '(255 214 110))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image fl 0.9 0.9 0)
+          (let loop ((k 0))
+            (if (< k 90)
+                (let* ((rad (between r 1.6 4.4)) (x (between r (+ rad 14) (- W rad 14))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 72000)
+                      (fill-ellipse image em x y rad rad (list 255 (ri (between r 100 200)) (ri (between r 30 80))) 0))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image em 0.6 0.6 0)))
     ; the compass star: eight points, long on the axes
     (let ((st (new-layer image "star" W H LAYER-MODE-NORMAL 100)))
       (let loop ((k 0))

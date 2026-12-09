@@ -93,6 +93,26 @@ const LIST_TIDEPOOL = {
   mythic: [['The Tideglass Queen', 190, 1, 7], ['The Deepcrown Hart', 245, 3, 7]],
 };
 
+// The fifth set, Cindervale: 45 creatures of a volcanic valley (embers, lava glass, basalt and steam), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_CINDERVALE = {
+  common: [
+    ['Sparkit', 12, 0, 0], ['Cinderpup', 22, 0, 4], ['Magmite', 5, 2, 0], ['Ashling', 280, 3, 5], ['Cooltoad', 30, 2, 4], ['Slagpip', 40, 0, 5],
+    ['Pumice Pup', 50, 4, 0], ['Lavakit', 15, 2, 4], ['Cragmouse', 260, 3, 0], ['Smokepuff', 270, 0, 2], ['Flarelet', 48, 0, 5], ['Obsidipup', 285, 4, 0],
+    ['Geyserling', 185, 2, 6], ['Basaltkit', 20, 4, 1], ['Tinderfox', 35, 1, 0],
+  ],
+  uncommon: [
+    ['Ember Fox', 18, 1, 0], ['Magma Newt', 8, 2, 4], ['Ash Owl', 275, 0, 2], ['Cinder Hare', 28, 1, 0], ['Lava Lizard', 12, 3, 4], ['Soot Sparrow', 265, 0, 5],
+    ['Kiln Beetle', 38, 4, 1], ['Pyre Pup', 5, 0, 0], ['Obsidian Mole', 280, 2, 1], ['Steam Seal', 190, 3, 6], ['Sunbaked Cat', 52, 1, 0], ['Fumarole Frog', 165, 0, 6],
+  ],
+  rare: [
+    ['Magma Stag', 10, 1, 3], ['Blazewing Bat', 350, 1, 2], ['Obsidian Lynx', 275, 2, 0], ['Pyroclast Ram', 18, 2, 1], ['Geyser Drake', 188, 3, 6], ['Ashmane Wolf', 45, 2, 0],
+    ['Emberfin Ray', 25, 2, 6], ['Ironvein Boar', 32, 4, 1],
+  ],
+  epic: [['Caldera Bull', 12, 2, 1], ['Cinder Phoenix', 25, 1, 2], ['Obsidian Hart', 280, 3, 3], ['Vent Wyrm', 8, 0, 4], ['Solar Salamander', 48, 3, 4]],
+  legend: [['Pyre Lion', 18, 2, 5], ['Magmaheart Drake', 8, 3, 1], ['Ashen Phoenix', 275, 1, 2]],
+  mythic: [['The Cindervale Queen', 12, 1, 7], ['The Obsidian Crown Hart', 270, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -106,6 +126,7 @@ export const SETS = [
   { id: 'starfall', name: 'Starfall', code: 'STF', creatures: build(LIST_STARFALL, 'starfall') },
   { id: 'frostveil', name: 'Frostveil', code: 'FRV', creatures: build(LIST_FROSTVEIL, 'frostveil') },
   { id: 'tidepool', name: 'Tidepool', code: 'TDP', creatures: build(LIST_TIDEPOOL, 'tidepool') },
+  { id: 'cindervale', name: 'Cindervale', code: 'CDV', creatures: build(LIST_CINDERVALE, 'cindervale') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -198,8 +219,28 @@ const CLOSER_TIDEPOOL = [
   ['Its halo shines like the sun through the surface.', 'Few have seen its halo ripple.'],
 ];
 const GRAND_TIDEPOOL = ['The sea goes still when it surfaces.', 'Every tide bows to it.', 'Its song is heard once in a thousand tides.'];
+// Cindervale's own lines
+const OPENER_CINDER = {
+  ember: ['It naps on warm lava glass.', 'Its breath leaves a trail of sparks.', 'It keeps a tiny forge in its chest.'],
+  aurum: ['It shines like sun on a hot rock.', 'Golden cinders drift from its coat.', 'It glows brightest at noon.'],
+  grove: ['Moss grows on its back even here.', 'It tends the one green patch on the slope.', 'Ferns curl wherever it rests.'],
+  gale: ['It rides the steam from the vents.', 'A hot wind follows it up the slope.', 'It skips from geyser to geyser.'],
+  tide: ['It cools the lava where it sleeps.', 'It drinks from the hot springs.', 'Steam rises from its coat after a swim.'],
+  umbra: ['It hides in the shade of the black rocks.', 'Its shadow is always a little darker than it is.', 'It counts embers until it dozes off.'],
+};
+const CLOSER_CINDER = [
+  ['Its ears twitch at every rumble.', 'It hears the mountain stir from far away.'],
+  ['Its horns glow when the ground shakes.', 'It polishes its horns on cooled lava.'],
+  ['Its wings ride the heat above the vents.', 'It glides over the crater without a flap.'],
+  ['Embers glow among its antlers.', 'Its antlers are black as obsidian.'],
+  ['Its tail trails a thin thread of sparks.', 'Its tail is warm to the touch.'],
+  ['Its crest burns brighter when it is proud.', 'Its crest flickers like a candle.'],
+  ['Its fins steam when it dives into a spring.', 'It swims through hot springs for fun.'],
+  ['Its halo glows like sunrise over the crater.', 'Few have seen its halo flare.'],
+];
+const GRAND_CINDER = ['The mountain holds its breath when it passes.', 'Every volcano bows to it.', 'Its song is heard once in a thousand eruptions.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL] };
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER] };
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

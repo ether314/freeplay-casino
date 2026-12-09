@@ -299,8 +299,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(/^×2 owned$/.test(await rp.locator('.pr-card .pr-dupe').innerText()) && await rp.locator('.pr-card .pr-new:not(.pr-dupe)').count() === 0, 'a repeat card shows "×2 owned" and no NEW tag');
     await rc.close();
 
-    // ---- 6. the other sets: Starfall (54 cards, STF), Frostveil (45, FRV) and Tidepool (45, TDP), each with its own Binder and the same 102% math ----
-    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }, { id: 'tidepool', name: 'Tidepool', code: 'TDP', n: 45, c: 15, u: 12 }];
+    // ---- 6. the other sets: Starfall (54 cards, STF), Frostveil (45, FRV), Tidepool (45, TDP) and Cindervale (45, CDV), each with its own Binder and the same 102% math ----
+    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }, { id: 'tidepool', name: 'Tidepool', code: 'TDP', n: 45, c: 15, u: 12 }, { id: 'cindervale', name: 'Cindervale', code: 'CDV', n: 45, c: 15, u: 12 }];
     const sc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const sp = await sc.newPage();
     const serrors = [];
@@ -346,22 +346,28 @@ server.listen(0, '127.0.0.1', async () => {
       await sp.waitForSelector('.pr-pack');
       check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id, `${S.name} is remembered on the next visit`);
     }
-    // the rack: all four sets at once, one checked, each chip 44 px or larger and named, the keys walk the ring
+    // the rack: every set at once, one checked, each chip 44 px or larger and named, the keys walk the ring
     const chips = await sp.$$eval('.pr-setchip', (els) => els.map((e) => ({ id: e.dataset.set, on: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), img: e.querySelector('img').complete && e.querySelector('img').naturalWidth > 0, code: e.querySelector('.pr-chipcode').textContent })));
-    check(chips.length === 4 && chips.filter((c) => c.on === 'true').length === 1 && chips.find((c) => c.on === 'true').id === 'tidepool', 'the rack shows all four sets with exactly one checked: ' + chips.map((c) => c.code + (c.on === 'true' ? '*' : '')).join(' '));
-    check(chips.every((c) => c.img && /set, \d+ cards, [A-Z]{3}$/.test(c.label)) && new Set(chips.map((c) => c.label)).size === 4, 'every chip shows its own pack picture and names its set and card count');
+    check(chips.length === 5 && chips.filter((c) => c.on === 'true').length === 1 && chips.find((c) => c.on === 'true').id === 'cindervale', 'the rack shows all five sets with exactly one checked: ' + chips.map((c) => c.code + (c.on === 'true' ? '*' : '')).join(' '));
+    check(chips.every((c) => c.img && /set, \d+ cards, [A-Z]{3}$/.test(c.label)) && new Set(chips.map((c) => c.label)).size === 5, 'every chip shows its own pack picture and names its set and card count');
     check(chips.every((c) => c.w >= 44 && c.h >= 44), 'every rack chip is at least 44 px: ' + chips.map((c) => c.w + 'x' + c.h).join(' '));
     const overlap = await sp.evaluate(() => { const pk = document.querySelector('.pr-pack').getBoundingClientRect(); return [...document.querySelectorAll('.pr-setchip')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > pk.left + 2 && r.left < pk.right - 2; }).length; });
     check(overlap === 0, 'no rack chip covers the pack');
+    const inside = async () => sp.evaluate(() => { const st = document.querySelector('.pr-stage').getBoundingClientRect(); return [...document.querySelectorAll('.pr-setchip')].filter((e) => { const r = e.getBoundingClientRect(); return r.top < st.top - 1 || r.bottom > st.bottom + 1 || r.left < 0 || r.right > window.innerWidth; }).length; });
+    check((await inside()) === 0, 'at 390 px every rack chip sits inside the stage and the window');
+    await sp.setViewportSize({ width: 320, height: 568 });
+    await sp.waitForTimeout(200);
+    check((await inside()) === 0 && (await sp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)), 'at 320 px (the shortest stage) every rack chip still sits inside the stage and there is no sideways scroll');
+    await sp.setViewportSize({ width: 390, height: 844 });
     await sp.locator('.pr-setchip[aria-checked="true"]').focus();
     await sp.keyboard.press('ArrowRight');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && await sp.evaluate(() => document.activeElement.dataset.set) === 'glowfen', 'the right key wraps from the last set to Glowfen and keeps the focus on its chip');
     await sp.keyboard.press('ArrowLeft');
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'tidepool', 'the left key wraps back to the last set');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'cindervale', 'the left key wraps back to the last set');
     await sp.keyboard.press('Home');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen', 'Home chooses the first set');
     await sp.keyboard.press('End');
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'tidepool', 'End chooses the last set');
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'cindervale', 'End chooses the last set');
     await sp.locator('.pr-tier[data-tier="prism"]').click();
     check(await sp.$$eval('.pr-chipimg', (els) => els.every((e) => /pack-prism-200\.webp$/.test(e.getAttribute('src')))), 'the rack follows the chosen tier: every chip shows the Prism pack');
     await sp.locator('.pr-tier[data-tier="sprout"]').click();
