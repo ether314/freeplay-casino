@@ -49411,3 +49411,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1393. Vision: the header subtitle keeps its row at 320 × 568 on cherryscatterboost. Check: the subtitle's top is below the title's bottom and its text is one line at 320 × 568.
   1394. Vision: the header title on 1280 × 800 stays one line on dice. Check: the h1 is one rendered line at 1280 × 800 and its top is within 20 px of the back link's top.
 - Start: queue item 1392.
+
+## Set 1373 (1392, 1393 and 1394 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1392 (Ace First's odds at 390 × 844): each of "3 to 1" (twice) and "4.33 to 1" stays whole on its rendered line (the lines read "first pays 3 to 1, an ace after one card pays 3 to 1, an ace", then "after two cards pays 4.33 to 1, all on your stake, with the"). Passes.
+- Item 1393 (the subtitle's row at 320 × 568 on cherryscatterboost): the title's two lines end at 175 px, the subtitle starts at 177 px on its own row, one line. Passes.
+- Item 1394 (dice's title at 1280 × 800): one rendered line, top 83 px against the link's 85 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1395. Vision: Ace First's odds at 320 × 568 keep "N to 1" whole on every line. Check: the range-rect probe finds no "to" and "1" split across lines on acefirst at 320 × 568.
+  1396. Vision: Five Card Aces' note keeps "1,500 to 1" on one rendered line at 1280 × 800. Check: the probe finds the words "1,500", "to" and "1" on one line on aces5 (the note is the games lane's text; if it splits, the fix is a non-breaking space in that note, logged as a cross-lane change).
+  1397. Vision: dice's subtitle keeps its own row at 1280 × 800. Check: the subtitle's top is within 20 px of the title's top (beside, one line) on dice.
+- Start: queue item 1395.
