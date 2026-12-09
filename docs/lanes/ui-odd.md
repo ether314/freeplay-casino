@@ -5543,3 +5543,20 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Needed: 15 to 20 px from the board above the panel. A margin change on the bet line would not reach it (the bet line starts at 286, and only the board above it can move). Not changed this set. Next: measure the board element above `bj-panel` (its height and its own rule) and decide whether a route-scoped height cap keeps its content whole. Check: landscape-check at 568 by 320 drops those six routes; audit clean at 320 and 390.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1218 (2026-12-09): Roll Flip at 568 by 320 (shipped bd4ddd8e)
+- Rule UI-O1217-1 in css/app.css, landscape max-height 330px: pick row margin 0 (!important, the margin is an inline style in js/games/rollflip.js, the games lane's file, which this lane did not change); table margin 0 with a 2 px bottom; header bottom margin 0 on Roll Flip only.
+- Measured: Roll bottom 335 px to above 320; rollflip and rollflipboost are out of the below-viewport list; total 293 to 291. Audit clean at 320 and 390; smoke test on rollflip, rollflipboost, dice, slots passed.
+- Left for the next set: twobag and twobagboost (Draw at 340 px) and newhigh and newhighboost (Roll at 335 px). They sit on the same bet-line pattern, with a different pick row. Same method: list the children above the panel, find the gap that is not an inline style, and override it with a route-scoped rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1219 (2026-12-09): New High and Two Bag at 568 by 320 (shipped 66c31188)
+- Rule UI-O1219-1 (landscape, max-height 330px): the same three gap changes as Roll Flip, for nh-picks and nh-dice (New High) and tb-picks and tb-balls (Two Bag); their boost versions included; the game-head bottom margin is 0 on all four. Inline pick-row margins overridden with !important; no change to newhigh.js or twobag.js.
+- Measured: New High Roll 335 px and Two Bag Draw 340 px both clear 320; below-viewport count 291 to 287. Audit clean at 320 and 390 (4 screens); smoke test on newhigh, twobag, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1220 (2026-12-09): the 568 by 320 list refreshed on current main
+- Below-viewport count: 287 routes (was 295 at set 1208). Sideways 0; dialogs out of reach 0. Saved to docs/lanes/reports/landscape568x320-main-bottom.txt (refreshed).
+- The nearest remaining routes end at 347 to 355 px, so each needs 27 to 35 px: aces5, aces5boost, redfive, redfiveboost (347); compasspick, dominochain, echo, letitride, letitrideboost, memory, orbitmatch, reaction, ringecho, ringechoboost (348); edgewalk, edgewalkboost (350); pickcoin, pickcoinboost (354); tworeel, tworeelboost (355). These are bigger than the gaps the last sets trimmed: the next step is the element that holds the main button's stage (its height at this size), measured the same way, with a route-scoped cap only where its content can shrink without clipping.
+- Next set: 1221 starts with aces5 and redfive (the 347 px pair), measured as the earlier sets did.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

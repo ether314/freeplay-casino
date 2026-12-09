@@ -1,3 +1,11 @@
+## UI lane: New High and Two Bag's main buttons are on screen on a phone held sideways at 568 by 320
+
+The gaps above the pick row and the board are tighter in that size, as on Roll Flip. The routes below 320 px go from 291 to 287.
+
+## UI lane: Roll Flip's Roll button is on screen on a phone held sideways at 568 by 320
+
+The gaps above the table and the pick row are tighter in that size, so the Roll button ends above the bottom edge. The routes below 320 px go from 293 to 291 with Hi-Lo.
+
 ## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways at 568 by 320
 
 The call block above Deal has 6 px less top margin in that size, so Deal ends above the bottom edge. Hi-Lo is the first route that clears; the list of routes below 320 px goes from 295 to 293.
@@ -47,6 +55,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Six columns of 0 to 3 blocks are dealt. Rain then fills every dip between taller columns, a unit of water at a time, and the total water pays: a dry row pays nothing, 1 unit pays 0.2×, 4 units 1×, 7 units 4.12×, and 8 or more 11.84× (a row can hold up to 12). Return 96.0000%, exact over all 4,096 column sets (`node tools/simulate-tidepools.mjs`, which counts the water a second way, level by level, as a check). **Tide Pools Boost** (player-favored) pays 5.29× for 7 units and 13.22× for 8 or more and returns 102.0000%. With reduced motion the water shows at once.
 
 ## Games lane: Mirror Maze, a light-beam game (NEW)
+
+- Mirror Maze has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 1 or 2 bounces (about 2 deals in 3) and moving that money to the long beams: 6 to 7 bounces 5.56×, 8 or more 21.98× (6.41× and 24.62× on the Boost). The Paytable shows both. The maze is drawn smaller so Deal stays above the fold, and a zero pay reads "Pays nothing".
 
 - A 3×3 grid holds "/" and "\" mirrors in some cells. A beam of light enters the left edge of the middle row and bounces off every mirror in its way, drawn piece by piece, until it leaves the grid. The number of bounces pays: none (a straight shot) 5×, one to three 0.2× to 0.7×, four 1.5×, five 2.2×, six or seven 4.24×, eight or more 13.2×. Return 96.0000%, exact over all 19,683 layouts (`node tools/simulate-mirrormaze.mjs`, which also checks that every beam retraces itself from its exit). **Mirror Maze Boost** (player-favored) pays 5.09× for six or seven bounces and 15.84× for eight or more and returns 102.0000%. With reduced motion the beam shows at once.
 

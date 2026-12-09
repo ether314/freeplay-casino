@@ -2,7 +2,7 @@
 .mirrormaze { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .mirrormaze .game-head { width: 100%; }
 .mm-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
-.mm-svg { display: block; width: 100%; max-width: 205px; height: auto; margin: 0 auto; overflow: visible; }
+.mm-svg { display: block; width: 100%; max-width: 148px; height: auto; margin: 0 auto; overflow: visible; }
 .mm-tile { fill: rgba(255, 255, 255, 0.07); stroke: var(--line); stroke-width: 2; }
 .mm-cell.blank .mm-tile { fill: rgba(255, 255, 255, 0.04); stroke-dasharray: 6 5; }
 .mm-cell.hit .mm-tile { fill: rgba(227, 180, 94, 0.28); stroke: var(--gold); }
@@ -14,7 +14,11 @@
 .mm-bands { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-top: 6px; }
 .mm-band { padding: 6px 0; border-radius: 6px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-weight: 800; font-size: 12px; }
 .mm-band.on { background: var(--gold); color: #1b1230; border-color: #fff; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
-@media (max-width: 360px) { .mm-svg { max-width: 190px; } }
+.mm-risk { display: flex; gap: 8px; justify-content: center; }
+.mm-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.mm-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.mm-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 360px) { .mm-svg { max-width: 140px; } }
 @media (orientation: landscape) and (max-height: 430px) {
   .mirrormaze { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .mirrormaze .game-head { grid-column: 1 / -1; }
@@ -22,5 +26,6 @@
   .mirrormaze .mm-svg { max-width: 170px; }
   .mirrormaze .dice-message, .mirrormaze .bj-panel, .mirrormaze .hint { grid-column: 2; width: 100%; margin: 0; }
   .mirrormaze .hint { display: none; }
+  .mirrormaze .mm-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .mirrormaze .bj-panel { gap: 6px; }
 }

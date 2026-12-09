@@ -1747,3 +1747,20 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.hilo, .hiloboost) .hl-calls { margin-top: 6px; }
 }
+
+/* UI-O1217-1: Roll Flip at 568 by 320: the gaps between the pick row, the table and the message are 6 px smaller, so Roll ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.rollflip, .rollflipboost) .rf-picks { margin-top: 0 !important; margin-bottom: 0 !important; }
+  body .game:is(.rollflip, .rollflipboost) .rf-table { margin: 0 0 2px !important; }
+  body .game:is(.rollflip, .rollflipboost) .game-head { margin-bottom: 0; }
+  body .game:is(.rollflip, .rollflipboost) .dice-message { margin-top: 2px; }
+}
+
+/* UI-O1219-1: New High and Two Bag at 568 by 320: the same gaps as Roll Flip (UI-O1217-1), so Roll and Draw end above the bottom edge. Each pick row's margin is an inline style in its game file; !important here, no change to the games lane's files. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.newhigh, .newhighboost) .nh-picks,
+  body .game:is(.twobag, .twobagboost) .tb-picks { margin-top: 0 !important; margin-bottom: 0 !important; }
+  body .game:is(.newhigh, .newhighboost) .nh-dice,
+  body .game:is(.twobag, .twobagboost) .tb-balls { margin: 0 0 2px !important; }
+  body .game:is(.newhigh, .newhighboost, .twobag, .twobagboost) .game-head { margin-bottom: 0; }
+}
