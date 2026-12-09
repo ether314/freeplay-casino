@@ -50320,3 +50320,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1621. Vision: `fold-check.cjs --width 1024 --height 768`. Check: action buttons measured; any below-fold result recorded with its route.
   1622. Vision: `text-widows.cjs --widths 1280`. Check: 0 one-word last lines.
 - Start: queue item 1620.
+
+## Set 1447 (items 1620 to 1622 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1620: `audit.cjs --ids dice,keno,packrip --widths 1024`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1621: `fold-check.cjs --width 1024 --height 768`: 332 routes, 326 action buttons measured, 0 below the fold, 101 stages measured, 0 gaps outside the 8 to 24 px band, exit 0.
+- Item 1622: `text-widows.cjs --widths 1280`: 1794 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1623. Vision: `dialog-widows.cjs`. Check: exit 0 on "Your numbers" and every Paytable at 390 px.
+  1624. Vision: `picture-gap.cjs --min 10 --widths 1024` (if the flag is unsupported, run it without `--widths` and record). Check: 0 pictures closer than 10 px.
+  1625. Vision: `focus-return.cjs --width 1024`. Check: exit 0 on every opener.
+- Start: queue item 1623.
+
+## Set 1448 (items 1623 to 1625 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1623: `dialog-widows.cjs`: 395 dialogs measured across 332 routes, 875 paragraphs, 0 one-word last lines, exit 0. The tool reports at its own default width; the 390 px wording in the item was not checked separately and is recorded here.
+- Item 1624: `picture-gap.cjs --min 10 --widths 1024`: the flag is accepted; 101 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- Item 1625: `focus-return.cjs --width 1024`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1626. Vision: `odds-split.cjs --paytable --widths 1024`. Check: exit 0; any NO-ODDS count recorded.
+  1627. Vision: `arcade-hud.cjs --widths 1024 --control`. Check: exit 0, which proves the control check still catches one deliberately wide value.
+  1628. Vision: `landscape-check.cjs --viewports 667x375 --ids dice,keno,packrip`. Check: sideways 0 on the three; any below-viewport count recorded as a height limit.
+- Start: queue item 1626.
