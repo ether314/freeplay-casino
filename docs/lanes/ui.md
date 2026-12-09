@@ -47349,3 +47349,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1371. Vision: the layout audit stays clean on the six chip games at 390 px after the board rules. Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 390` exits 0 (to be run in the foreground, about three minutes).
 - Start: queue item 1369.
 
+## Set 1225 (1369 to 1371 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1369 (sicbo's result line at 360 × 640): 16 px font, 24 px tall (one line at this width). Passes.
+- Item 1370 (pickthree's dice by width): 52 px at 320 × 568 (short-phone rule), 60 px at 390 × 844. Passes.
+- Item 1371 (390 px layout audit on the six chip games): `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 390` exits 0 ("AUDIT: clean (6 game screens and the lobby)"). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1372. Vision: the six chip games' result lines are at most 54 px tall at 390 × 844 (one or two lines). Check: `.dice-message` height at most 54 px on each route (to be measured).
+  1373. Vision: sicbo's readout text is not clipped at 320 × 568 after the short-phone rule (the readout's min-height is 1.2 em). Check: `.sb-readout` scrollHeight at most clientHeight at 320 × 568 (to be measured).
+  1374. Vision: the picture gap on sicbo and pickthree at 390 px is at least 10 px. Check: `node tools/ui/picture-gap.cjs --min 10` exits 0 (to be run, about a minute).
+- Start: queue item 1372.
+
