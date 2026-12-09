@@ -5594,3 +5594,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Decision: the arcade overlays (echo, reaction, memory, catch, orbitmatch, ringecho and their boost versions) cannot reach the 320 px landscape edge without changing the arcade screens' own copy or stage height, which the features and games lanes own. Recorded as the height limit for arcade overlays at 568 by 320, not a fix for this lane. Person-only item only if the owner wants a shorter arcade copy at this size.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1227 (2026-12-09): Two Reel at 568 by 320 (shipped 5821ca6d)
+- Rule UI-O1227-1 (landscape, max-height 330px): reel row margin 2 px; message top 0; paytable row 4 px top and 0 bottom; panel top 0; header bottom 0. Two routes: tworeel, tworeelboost. Spin was at 356 px; now clear. Count 281 to 279.
+- Audit at 320 and 390 clean (2 screens); smoke test on tworeel, tworeelboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: edgewalk and edgewalkboost (Deal at 350 px; a pick row with 14 px margins, a 38 px track with 14 px margins, a muted line, a message at 10 px top, a panel at 4 px top). Same method.
+
