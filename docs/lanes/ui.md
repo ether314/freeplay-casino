@@ -49647,3 +49647,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1435. Vision: other button labels with a middle dot after a space ("X · Y", as the repeatroll pick button had) get the same non-breaking dot, where the audit's dot check shows one at a line start. Check: `audit.cjs --ids <the routes with such labels> --widths 320` is clean. Find the routes with `grep -l " · " js/games/*.js` first.
   1436. Vision: the dot check runs at 390 px in the lobby too (the lobby's tile titles and blurbs). Check: `audit.cjs --ids lobby --widths 390` is clean, and its finding count is written here.
 - Start: queue item 1434.
+
+## Set 1391 (item 1434 done, its time target missed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1434: `audit.cjs all --halves 1/2` after the dot fix: ALL clean (layout 164 screens, contrast 328, keyboard 164, arcade HUD 9 routes), exit 0. The first half now has no findings, so the 8 dot findings of set 1389 are gone.
+- Missed target: the run took 640 seconds, above the 600 I wrote. Decision: keep the halves as they are and run them in the background with the wait marker, because a part this size is over the ten-minute foreground limit. Recorded here, not hidden. Queue item 1437 splits the run into three parts so each part is shorter.
+- Queue (open):
+  1435. Vision: other button labels with a middle dot after a space get the same non-breaking dot where the audit's dot check shows one at a line start. Check: `audit.cjs --ids <the routes with such labels> --widths 320` is clean. Find the routes with `grep -l " · " js/games/*.js` first.
+  1436. Vision: the dot check runs on the lobby at 390 px too. Check: `audit.cjs --ids lobby --widths 390` is clean, and its finding count is written here.
+  1437. Vision: `audit.cjs all --halves k/3` (three parts) so each part finishes under 600 seconds. Check: `--halves 1/3`, `2/3` and `3/3` each finish under 600 seconds and their screen counts sum to the full count.
+- Start: queue item 1435.
