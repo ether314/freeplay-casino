@@ -3845,7 +3845,17 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If a grouped selector (as in sets 1037 and 1038) fits both, make one rule and measure with `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost,pickbox,pickboxboost`. Check: each row drops; else write it under Blocked.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if item 2 changes CSS). Check: exit 0.
 
-- Next: item 1 of set 1041 (trace Dragon Tiger and Pick Box).
+## Set 1041 result (2026-12-09)
+- Item 1 DONE (trace at 667 by 375, isolated): Dragon Tiger's tallest block is the felt's two slots (`.dt-slot`, 198 px tall, side by side in `.dt-row`), above the mode row (46 px) and the stake panel (112 px); Deal sits near 518 px. Pick Box's tallest block is its grid (`.pb-grid`, 262 px): six `.pb-box` cells at 108 px, three to a row, two rows.
+- Items 2 and 3: not run; the queue for set 1042 takes them.
+
+## Queue for set 1042 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger: the slot height at landscape. Measure a landscape rule that takes the slot cards to the phone size (as Baccarat's rule in set 1038): `.game.dragontiger .dt-slot` (or its card class; check `css/dragontiger.css` first). Check: Deal drops in `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost`, and a screenshot shows the slots whole.
+2. Pick Box: the six cells at 667 by 375, one rule (`.game.pickbox .pb-box` at a smaller height, or six in a row if it fits 667 px). Check: `landscape-check.cjs --ids pickbox,pickboxboost` drops, and a screenshot shows the symbols whole.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if items 1 or 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1042 (Dragon Tiger slot height).
 
 ## Queue for set 1040 (three items, each with its check; start item 1 next)
 Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
