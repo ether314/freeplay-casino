@@ -50694,3 +50694,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1704. Vision: `text-widows.cjs --widths 390` (repeat). Check: 0 one-word last lines, exit 0.
   1705. Vision: `name-check.cjs --ids dice,keno,packrip`. Check: exit 0.
 - Start: queue item 1703.
+
+## Set 1478 (items 1703 to 1705 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1703: `fold-check.cjs --width 1280 --height 800`: 332 routes, 326 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band, exit 0. The set 1464 stage changes do not fold at desktop width.
+- Item 1704: `text-widows.cjs --widths 390`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1705: `name-check.cjs --ids dice,keno,packrip`: 3 tiles, 3 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1706. Vision: `fold-check.cjs --width 390 --height 844` (full run, repeat). Check: counts recorded; 0 folds expected.
+  1707. Vision: `small-text.cjs --below 11 --width 390 --list` (repeat). Check: exit 0.
+  1708. Vision: `dot-start.cjs --widths 390` (repeat). Check: 0 findings, exit 0.
+- Start: queue item 1706.
