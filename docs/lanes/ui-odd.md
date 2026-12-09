@@ -5149,3 +5149,8 @@ Decision: this is a real regression for landscape tap targets. The fix is not a 
 3. Ship notes with `node tools/lane/ship.cjs`; the CSS change ships with the smoke test on the sample routes, then the whole-lobby smoke test (run in the background with one wait).
 - Started: item 1.
 - Set 1189 item 0: probe the 11 routes not covered above (the list in the note), then add their counts to docs/lanes/reports/drawn667.txt.
+
+## Set 1189 item 0 result (2026-12-09)
+
+The 11 routes the sweep missed were probed in a second run: arcade, catch, dig, echo, lockpick, memory, play-money, reaction, stack and strike have no small drawn controls at 667 by 375; progress has 4 (added to docs/lanes/reports/drawn667.txt). Total: 128 routes with none, 180 with at least one, of 318 (the count 180 is unchanged; 4 more routes have nothing small only if the progress page counts as clean, which it does not).
+- Next: set 1189 item 1 (measure the zoom's effect on the fold).

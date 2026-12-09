@@ -305,3 +305,14 @@ walk 12
 walkboost 12
 wheel 0
 whack 0
+arcade 0
+catch 0
+dig 0
+echo 0
+lockpick 0
+memory 0
+play-money 0
+progress 4
+reaction 0
+stack 0
+strike 0
