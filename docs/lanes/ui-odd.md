@@ -4580,3 +4580,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Crash and Pick a Box at 667 by 375 (on screen): screenshot at 2x each to confirm the stake panels are whole after the bet-line wrap rule (which is below 600 px only). Check: both screenshots whole.
 - Started: item 1 (Dragon Tiger's mode row), measured first.
 
+## Set 1139 result (2026-12-09): Dragon Tiger's Deal on screen at 667 by 375 (item 1 of set 1138, closed)
+- Found: the mode row is a sibling `div.dice-modes` above the bet panel. No markup change was needed: a landscape grid on the section puts the felt in column 1 and the two mode buttons in a 150 px column beside it, and the bet panel and hint span the width.
+- Rule `UI-O1128-1` (new, landscape, CSS only in `css/app.css`, the ui lane's file; no games-lane markup changed, so no cross-lane entry).
+- Official at 667 by 375: dragontiger and dragontigerboost on screen; sideways 0. At 568 by 320 still below (the screen is short), sideways 0. Portrait audit exit 0. Screenshot at 2x: the felt's labels and cards whole; the modes stacked beside it at 44 px-plus tap height.
+- Lesson: a section-level grid can reorder siblings without touching markup; check this before asking another lane for a change.
+- Next: item 2 of set 1138 (Pick a Box at 568 by 320, the wrap's extra height), measured first.
+

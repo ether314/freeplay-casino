@@ -1,3 +1,7 @@
+## UI lane: Dragon Tiger's Deal is on screen on a phone held sideways
+
+On a phone held sideways, Dragon Tiger's Dragon and Tiger buttons sit in a column beside the table, not in a row above the bet line. The bet line moves up, so Deal is on screen at 667 by 375 (it was 412 px). The table, cards and labels keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: Rock Paper Scissors' Play is on screen on a phone held sideways
 
 On a phone held sideways, Rock Paper Scissors' Play sat 12 px below the bottom edge. The gap between the pictures and their message is tighter, so Play is on screen at 667 by 375 for both the base game and the boost (they were 387 and 404 px). The pictures stay whole, and the portrait layout is unchanged.
