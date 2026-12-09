@@ -50656,3 +50656,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1697. Vision: `focus-return.cjs --width 533`. Check: exit 0.
   1698. Vision: `text-widows.cjs --widths 1280 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1696.
+
+## Set 1475 (item 1696 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1696: `landscape-check.cjs --viewports 844x390` (repeat of set 1474): 19 main actions below the 390 px viewport, the same count, exit 1 by design. The 19 routes and their button bottoms:
+  - baccarat 428, baccaratboost 428, cyclecount 414, cyclecountboost 414, lottery 663
+  - envy 874, girls 874, gluttony 874, greed 874, lust 874, pride 874, sloth 874, wrath 874
+  - gem3d 970, gemhd 957, slots 909, slotsboost 909, vaultboost 930, vaultrush 945
+  - Pattern: the card and table games (baccarat, cyclecount) sit 24 to 38 px below the viewport; the SPIN-button slot family sits 484 to 580 px below, which is a stage height limit on a 390 px landscape phone. Recorded; no fix in this set, because the stage sizes belong to the games lane. Decision for the owner to see: the slot family is the larger gap.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1697. Vision: `focus-return.cjs --width 533`. Check: exit 0.
+  1698. Vision: `text-widows.cjs --widths 1280 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+  1699. Vision: `small-text.cjs --below 11 --width 1024`. Check: exit 0; count recorded.
+- Start: queue item 1697.
