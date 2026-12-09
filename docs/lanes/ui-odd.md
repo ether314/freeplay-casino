@@ -5305,3 +5305,8 @@ The 14 routes with no measured title lines are the owner-accepted cabinets (envy
 4. Lobby filter chips at 844 by 390 (one row, 13 px label): the label's contrast against its chip (the audit's contrast tool). Check: the audit's contrast clean for the lobby at 844 by 390.
 5. Ship notes with `node tools/lane/ship.cjs`; any CSS change ships with the route smoke test on the routes it touches plus two others.
 - Started: item 1 (bet-control label sizes).
+
+## Set 1197 item 1 result (2026-12-09): bet-control label sizes at 390 by 844
+
+All 318 routes (docs/lanes/reports/bet-label-sizes-390.txt): no visible bet chip, bet tool, bet amount, mode button or .btn under 12 px. Pass; no change.
+- Next: set 1197 item 2 (keyboard focus outline on each game's primary action).
