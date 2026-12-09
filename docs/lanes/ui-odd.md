@@ -5645,3 +5645,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the remaining families at 340 to 364 px, measured from a fresh list (the reports file predates these sets).
 
+## Set 1235 (2026-12-09): Six Count at 568 by 320 (shipped 372dae78)
+- Rule UI-O1235-1 (landscape, max-height 330px): paytable row gap 0 on sixcount and sixcountboost. Roll was at 321 px (1 px over); now clear. Count 231 to 229.
+- The list was regenerated after set 1234. Nearest remaining after this: justonebig, samehalf (328 px), headshigh, tailseven (332 px), then compasspick, dominochain, orbitmatch and ringecho (336 px, the two-row bet line and arcade families recorded in sets 1223 and 1226), then acehunt, aceorking, topcard (345 px), and a large family at 349 px (36 routes).
+- Audit at 320 and 390 clean (2 screens); smoke test on sixcount, sixcountboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: justonebig and samehalf (328 px), measured the same way.
+
