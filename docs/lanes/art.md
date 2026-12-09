@@ -11326,6 +11326,9 @@ RESULT 1032 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x800@1 and 1440x
 RESULT 1033 (2026-12-09, DONE, PASS, no change): `BOOST=1` slotsboost at 1280x800@1.5, one run, no UNDER.
 RESULT 1034 (2026-12-09, DONE, PASS, no change): `ROUTES=lobby` at 390x844@2, one run, no UNDER. The lowest tile line is the crest gem at 169 px (42.3 dB, the lobby's own value, kept).
 RESULT 1035 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1026 to 1030, and the queue 1031 star fix is closed in the queue 1022 line. The parked Blocked bullets for queues 1012 and 1027 (the crown at 412 by 915) are the current parked items.
+RESULT 1036 (2026-12-09, DONE, PASS, no change): `WIN=1` at 375x812@3, two runs, no UNDER: the lowest halo reads 44.3 dB at 162 px (the seven and the emerald copies), the rest read up to 45.9 dB.
+RESULT 1037 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@3 and 360x780@2, two runs each, no UNDER. At 430 by 932 at 3x the lowest is 43.4 dB at 193 px and the rest read 45 to 54 dB; at 360 by 780 at 2x the lowest is 45.3 dB at 107 px.
+RESULT 1038 (2026-12-09, DONE, measurement, no change): idle slots at 390x844@3, one run: 17 measured files, 478,574 bytes (`stat -c %s` on each drawn name, the method of 1004). The 3x phone idle total is above the 2x phone total of 306,904 (1004) by the 3x copies, as expected.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11418,10 +11421,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1031 to 1035; the queue is spent)
 
-1. (queue 1036) The win state at a 3x phone, 375 by 812 at 3x (the 375-wide 3x class), `WIN=1`, two runs. Check: every halo and burst line reads 41 dB or better; a line under 41 goes to Blocked with its box.
-2. (queue 1037) The win state at a 3x large phone, 430 by 932 at 3x, `WIN=1`, two runs. Check: as queue 1036.
-3. (queue 1038) The win state at a 2x small phone, 360 by 780 at 2x, `WIN=1`, two runs. Check: as queue 1036.
-4. (queue 1039) The idle byte total at 390 by 844 at 3x (the queue 1004 method). Measurement, one RESULT line with the file count and total.
+1. (queue 1036, DONE, see its RESULT below) The win state at a 3x phone, 375 by 812 at 3x (the 375-wide 3x class), `WIN=1`, two runs. Check: every halo and burst line reads 41 dB or better; a line under 41 goes to Blocked with its box.
+2. (queue 1037, DONE, see its RESULT below) The win state at a 3x large phone, 430 by 932 at 3x, `WIN=1`, two runs. Check: as queue 1036.
+3. (queue 1038, DONE, see its RESULT below) The win state at a 2x small phone, 360 by 780 at 2x, `WIN=1`, two runs. Check: as queue 1036.
+4. (queue 1039, DONE, see its RESULT below) The idle byte total at 390 by 844 at 3x (the queue 1004 method). Measurement, one RESULT line with the file count and total.
 5. (queue 1040) Notes housekeeping: the header names this list; each queue 1036 to 1039 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
