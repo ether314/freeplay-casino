@@ -1,3 +1,7 @@
+## UI lane: Chuck-a-Luck's Roll is on screen on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's Roll sat 67 px below the bottom edge. The dice are 48 px, and the spacing around the dice screen and the number row is tighter, so Roll is on screen at 667 by 375 (it was 471 px; the boost matched). The dice, numbers and odds stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Three Card's Deal is on screen on a phone held sideways
 
 On a phone held sideways, Three Card's bet line wrapped to two rows, and Deal sat 79 px below the bottom edge. The bet line is one row again, the felt and hands are a little tighter, and the cards are 64 by 84 px. Deal is on screen at 667 by 375 (it was 454 px; the boost was 471). The cards stay legible, and the portrait layout is unchanged.

@@ -4490,3 +4490,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Dead end recorded (item 1 of set 1124, Dragon Tiger's card size): the cards at 92 px save 12 px; the mode row is the rest and needs a markup change in `js/games/dragontiger.js`. Not re-run.
 - Next: item 3 of set 1124 (Chuck-a-Luck's dice screen and pays row), measured first.
 
+## Set 1126 result (2026-12-09): Chuck-a-Luck's Roll on screen at 667 by 375 (item 3 of set 1124, closed)
+- Measured first: Roll bottom 443 px (after set 1119); the dice screen 142 (dice 56, message 30), picks 44, pays 30, bet panel 60.
+- Rule `UI-O1123-1` (new, landscape, chuck only): dice 48 px, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, screen margin-bottom 2, picks margin 0/4. Roll 443 to 387 px, then both routes on screen after the spacing trim.
+- Official at 667 by 375: chuckaluck and chuckaluckboost, main action on screen; sideways 0. At 568 by 320 still below (main action) and sideways 0. Portrait audit exit 0. Screenshot at 2x: dice, numbers, odds and Roll whole.
+- Next: item 4 of set 1124 (Rock Paper Scissors, Play 443 px), measured first.
+
