@@ -48815,3 +48815,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1676. Vision: the lobby's ENTER labels stay inside their tiles at 320 × 568. Check: every `.tile-play` box is inside its `a.tile` box at 320 × 568.
   1677. Vision: the lobby's filter pills do not overlap at 320 × 568. Check: no two visible `.filter` boxes overlap at 320 × 568.
 - Start: queue item 1675.
+
+## Set 1331 (1675, 1676 and 1677 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1675 (lobby tiles inside the screen width at 320 × 568): 0 of 315 tiles extend past 320 px. Passes.
+- Item 1676 (lobby ENTER labels inside their tiles at 320 × 568): 0 outside. Passes.
+- Item 1677 (lobby filters do not overlap at 320 × 568): 0 overlapping pairs. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1678. Vision: the lobby's tile descriptions stay at most three lines at 320 × 568. Check: every `.tile-info` second child counts at most 3 rendered text lines at 320 × 568.
+  1679. Vision: the lobby's ENTER labels are at least 44 px tall at 320 × 568. Check: every `.tile-play` measures at least 44 px tall at 320 × 568.
+  1680. Vision: the lobby's hero title keeps at most two lines at 320 × 568. Check: the lobby `h1` counts at most 2 rendered text lines at 320 × 568.
+- Start: queue item 1678.
