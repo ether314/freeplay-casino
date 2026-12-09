@@ -2,7 +2,7 @@
 // `creatureSvg` is the small drawing used while a picture loads or if it cannot. The card layout follows the trading-card genre closely (the
 // owner's decision of 2026-12-09, see CLAUDE.md); the names, creatures, pictures and card text are this project's own.
 // Each entry: [name, hue, body, feature]. body 0 round, 1 tall, 2 wide, 3 teardrop, 4 spiky. feature 0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo.
-const LIST = {
+const LIST_GLOWFEN = {
   common: [
     ['Mossling', 105, 0, 0], ['Puddlewick', 195, 3, 6], ['Thistlepup', 285, 4, 0], ['Burrowby', 28, 2, 0],
     ['Dewmoth', 170, 1, 2], ['Cinderwren', 12, 0, 2], ['Fernlet', 135, 3, 5], ['Gloamtoad', 250, 2, 4],
@@ -32,10 +32,41 @@ const LIST = {
   mythic: [['The Hollow King', 262, 1, 7], ['Genesis Wyrm', 48, 3, 7], ['The Skyreach Sovereign', 195, 1, 7]],
 };
 
-/** Every creature as { id, name, rarity (index into RARITIES), hue, body, feature }. */
+// The second set, Starfall: 54 creatures of the night sky, same fields as above. Rarity counts 18, 14, 10, 6, 4, 2.
+const LIST_STARFALL = {
+  common: [
+    ['Twinklet', 52, 0, 5], ['Dimmoth', 262, 1, 2], ['Pillowisp', 285, 0, 0], ['Moonpip', 215, 3, 6], ['Comet Cub', 14, 3, 4], ['Starling Pup', 232, 0, 0],
+    ['Napowl', 245, 1, 2], ['Glimmerkit', 190, 0, 0], ['Dusklet', 300, 4, 5], ['Lullabug', 270, 2, 1], ['Silverfin', 205, 3, 6], ['Nightcap', 275, 0, 5],
+    ['Sparkmole', 48, 2, 0], ['Hushfawn', 255, 3, 3], ['Dewlark', 178, 1, 2], ['Cloudlamb', 222, 2, 0], ['Gleamtoad', 60, 2, 4], ['Quietmoth', 290, 0, 2],
+  ],
+  uncommon: [
+    ['Moonhare', 240, 3, 0], ['Sparkfox', 38, 4, 0], ['Aurorail', 150, 3, 4], ['Nebulynx', 300, 2, 0], ['Cometrooster', 10, 1, 5], ['Lunarmole', 225, 2, 5],
+    ['Glowbadger', 195, 2, 0], ['Galaxy Pup', 265, 0, 0], ['Skysnail', 205, 0, 5], ['Duskcat', 280, 3, 0], ['Zodiac Ram', 48, 2, 1], ['Twilight Fawn', 310, 3, 3],
+    ['Meteorhog', 20, 2, 1], ['Starlit Eel', 210, 3, 6],
+  ],
+  rare: [
+    ['Crescent Stag', 235, 1, 3], ['Nova Fox', 25, 4, 0], ['Auroraven', 160, 1, 2], ['Moonwhale', 220, 2, 6], ['Starweaver', 55, 4, 5],
+    ['Orbit Owl', 255, 1, 2], ['Nebula Drake', 295, 3, 1], ['Halo Hare', 50, 3, 7], ['Lunar Lynx', 245, 2, 0], ['Pulsar Pup', 188, 0, 4],
+  ],
+  epic: [['Eclipse Bull', 270, 2, 1], ['Comet Wyrm', 12, 3, 4], ['Astral Stag', 215, 1, 3], ['Zenith Hawk', 195, 1, 2], ['Aurora Elk', 140, 1, 3], ['Void Lantern', 285, 4, 7]],
+  legend: [['Supernova Lion', 40, 2, 5], ['Lunar Leviathan', 225, 2, 6], ['Midnight Phoenix', 305, 1, 2], ['Starforged Ram', 52, 2, 1]],
+  mythic: [['The Moonlit Monarch', 250, 1, 7], ['The Star Regent', 48, 3, 7]],
+};
+
+/** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
-export const CREATURES = [];
-RARITY_IDS.forEach((rid, rarity) => LIST[rid].forEach(([name, hue, body, feature]) => CREATURES.push({ id: CREATURES.length, name, rarity, hue, body, feature })));
+const build = (list, set) => {
+  const out = [];
+  RARITY_IDS.forEach((rid, rarity) => list[rid].forEach(([name, hue, body, feature]) => out.push({ id: out.length, set, name, rarity, hue, body, feature })));
+  return out;
+};
+/** The sets. Every set has the same six rarities and the same odds; only the creatures, the pictures and the packs' look differ. */
+export const SETS = [
+  { id: 'glowfen', name: 'Glowfen', code: 'GLF', creatures: build(LIST_GLOWFEN, 'glowfen') },
+  { id: 'starfall', name: 'Starfall', code: 'STF', creatures: build(LIST_STARFALL, 'starfall') },
+];
+export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
+export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
 
 /** The six elements, in the order the art uses. A creature's element comes from its hue (its coat color), so the table above stays small. */
 export const ELEMENTS = ['ember', 'aurum', 'grove', 'gale', 'tide', 'umbra'];
@@ -65,26 +96,49 @@ const CLOSER = [
   ['Its halo dims when it sleeps.', 'Few have seen its halo spin.'],
 ];
 const GRAND = ['The fen goes quiet when it passes.', 'Few have ever seen it twice.', 'Its song carries over the whole marsh.'];
+// Starfall's own lines
+const OPENER_STAR = {
+  ember: ['It fell from the sky and kept the warmth.', 'Its tail trails a thin line of sparks.', 'It is the last light of a shooting star.'],
+  aurum: ['It collects starlight in its fur.', 'It shines brightest when no one is looking.', 'Its glow can be seen from the next valley.'],
+  grove: ['Aurora ribbons follow it through the pines.', 'It smells of rain on a clear night.', 'Green light drifts from its coat.'],
+  gale: ['It rides the night wind between the stars.', 'A cold breeze follows it, soft as a yawn.', 'Its steps barely stir the clouds.'],
+  tide: ['It hums the tune the tide sings to the moon.', 'Moonlight pools wherever it rests.', 'It drinks from puddles that hold the sky.'],
+  umbra: ['It sleeps through the day and glows at dusk.', 'Its shadow is always a little brighter than it is.', 'It counts stars until it dozes off.'],
+};
+const CLOSER_STAR = [
+  ['Its ears turn toward falling stars.', 'It twitches an ear at every wish.'],
+  ['Its horns catch moonlight like cups.', 'It polishes its horns on the night wind.'],
+  ['Its wings are stitched with starlight.', 'It glides further than any comet.'],
+  ['Fireflies roost in its antlers.', 'Its antlers map the constellations.'],
+  ['Its tail leaves a trail of glitter.', 'It never lets anyone step on its tail.'],
+  ['Its crest glows when it makes a wish.', 'Its crest sways to unheard lullabies.'],
+  ['Its fins ripple like the night sky.', 'It swims through clouds as if they were sea.'],
+  ['Its halo brightens with every sunset.', 'Few have seen its halo turn.'],
+];
+const GRAND_STAR = ['The sky holds its breath when it passes.', 'Stars lean closer to watch it.', 'Its song is heard once in a hundred nights.'];
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
-export const SET_CODE = 'GLF';
+export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
 /** Everything a card shows besides its picture: level (1 to 12 stars), type line, lore, ATK and DEF (flavor only), set code. */
 export function cardInfo(c) {
   const [lo, span] = LEVELS[c.rarity];
   const level = lo + (c.id % span);
   const el = elementOf(c.hue);
-  const lore = `${OPENER[el][c.id % 3]} ${c.rarity >= 4 ? GRAND[c.id % 3] : CLOSER[c.feature][(c.id >> 1) % 2]}`;
+  const star = c.set === 'starfall';
+  const lore = star
+    ? `${OPENER_STAR[el][c.id % 3]} ${c.rarity >= 4 ? GRAND_STAR[c.id % 3] : CLOSER_STAR[c.feature][(c.id >> 1) % 2]}`
+    : `${OPENER[el][c.id % 3]} ${c.rarity >= 4 ? GRAND[c.id % 3] : CLOSER[c.feature][(c.id >> 1) % 2]}`;
   const atk = Math.round((level * 230 + ((c.id * 53) % 6) * 100) / 50) * 50;
   const def = Math.round((level * 190 + ((c.id * 29) % 7) * 100) / 50) * 50;
-  return { level, element: el, elementName: ELEMENT_NAMES[el], race: RACE[c.feature], typeLine: `[${ELEMENT_NAMES[el]} / ${RACE[c.feature]}]`, lore, atk, def, code: `${SET_CODE}-${String(c.id + 1).padStart(3, '0')}` };
+  return { level, element: el, elementName: ELEMENT_NAMES[el], race: RACE[c.feature], typeLine: `[${ELEMENT_NAMES[el]} / ${RACE[c.feature]}]`, lore, atk, def, code: `${setById(c.set).code}-${String(c.id + 1).padStart(3, '0')}` };
 }
 
 /** Where a creature's picture lives: the card art, and a small copy for the Binder and the row of revealed cards. */
-export const artUrl = (c) => `assets/packrip/glowfen/art/${String(c.id).padStart(2, '0')}.webp`;
-export const thumbUrl = (c) => `assets/packrip/glowfen/thumb/${String(c.id).padStart(2, '0')}.webp`;
+export const artUrl = (c) => `assets/packrip/${c.set || 'glowfen'}/art/${String(c.id).padStart(2, '0')}.webp`;
+export const thumbUrl = (c) => `assets/packrip/${c.set || 'glowfen'}/thumb/${String(c.id).padStart(2, '0')}.webp`;
 
 /** The creatures of one rarity index. */
-export const creaturesOf = (rarity) => CREATURES.filter((c) => c.rarity === rarity);
+export const creaturesOf = (rarity, set = 'glowfen') => setById(set).creatures.filter((c) => c.rarity === rarity);
 
 // body outlines on a 100 by 100 canvas
 const BODY = [
@@ -150,5 +204,5 @@ export function creatureSvg(c) {
 /** True when pulling `creature` (not yet in `binder`, a map of creature id to count) completes its rarity. */
 export function completesRarity(binder, creature) {
   if (binder[creature.id]) return false;
-  return creaturesOf(creature.rarity).every((c) => c.id === creature.id || binder[c.id]);
+  return creaturesOf(creature.rarity, creature.set).every((c) => c.id === creature.id || binder[c.id]);
 }
