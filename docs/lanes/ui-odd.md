@@ -4263,3 +4263,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Trial (reverted, no change shipped): the label in a column beside the strip (`auto minmax(0, 1fr)`). Official: Draw bottom 673 to 671 px, a 2 px gain. Rejected: the gain is too small to justify a layout change to a display strip.
 - Vision 3 closed as a measured dead end (2 px).
 - Next: nothing rule-sized is left in the lottery; the remaining odd-route items are in the Vision list (set 1092). Write the next items at the next step.
+
+## Set 1096: five new Vision items (2026-12-09), each with its check
+  1. Dice Duel's pays line (the set 1067 note): measure the pays block under the stat row, then a one-line pays strip if the text fits at 667 px. Start: Roll bottom 440 px (set 1067). Check: the landscape run and each pill's scrollWidth against clientWidth.
+  2. Triple Pick's face row (Roll 418 px): the face buttons and the pays row; measure the children first. Start: Roll bottom 418 px. Check: the landscape run and the 44 px tap rule on each face.
+  3. Rock Paper Scissors and its boost (Play 556 and 573 px): the three choices in one row if they are in two now. Start: Play 556 px. Check: the landscape run; each choice at 44 px tall.
+  4. Cherry Scatter, Vault Key and Dragon Tiger (Spin 526, Deal 554, Deal 523 px): the stake panel's chips and bet line, measured like Chuck-a-Luck (set 1081) and Baccarat (set 1083). Check: the landscape run, sideways 0.
+  5. Overunder boost (Roll 532 px, its boost is 17 px taller than the base at 515 px): find the boost-only block with a child dump. Check: the landscape run; the base and boost bottoms match or the difference is recorded.
+- Next: start item 1 (Dice Duel's pays line), measured first.
