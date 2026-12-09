@@ -49522,3 +49522,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1414. Vision: Ring Echo's Paytable dialog at 390 × 844. Check: as 1413.
   1415. Vision: Domino Chain's Paytable dialog at 390 × 844. Check: as 1413.
 - Start: queue item 1413.
+
+## Set 1381 (1413, 1414 and 1415 pass; queue refilled with the sweep's Paytable mode)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Items 1413 (Multiplier Duo), 1414 (Ring Echo) and 1415 (Domino Chain) at 390 × 844: each Paytable dialog opens, and none has an "N to M" phrase, so nothing can split. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1416. Tool: `tools/ui/odds-split.cjs --paytable`, which opens each route's Paytable control (where it has one) at 390 px and checks the dialog's odds lines as the sweep checks the screen. Check: `node tools/ui/odds-split.cjs --paytable --ids multiplierduo,ringecho,dominochain,cheapestroute,gapfill,packrip` runs and prints "ODDS (Paytable) ... clean" with DONE exit=0 in its report.
+  1417. Vision: the Paytable mode at 320 px. Check: `node tools/ui/odds-split.cjs --paytable --widths 320 --ids multiplierduo,ringecho,dominochain` is clean.
+  1418. Vision: the Boost Paytables (Multiplier Duo Boost, Ring Echo Boost, Domino Chain Boost) at 390 px. Check: the Paytable mode reports clean for those three ids.
+- Start: queue item 1416.
