@@ -25,11 +25,14 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'switchgrid', pays: math.PAYS, pct: 96 }, { route: 'switchgridboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'switchgrid', pays: math.PAYS, pct: 96, risk: 'calm' }, { route: 'switchgrid', pays: math.WILD_PAYS, pct: 96, risk: 'wild' }, { route: 'switchgridboost', pays: math.BOOST_PAYS, pct: 102, risk: 'calm' }, { route: 'switchgridboost', pays: math.BOOST_WILD_PAYS, pct: 102, risk: 'wild' }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
+      await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.sg-board');
       await page.waitForTimeout(400);
+      await page.locator(`.sg-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.sg-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
       for (let i = 0; i < 6; i++) {
         await page.evaluate(() => document.querySelector('.sg-board').classList.remove('done'));
@@ -57,6 +60,8 @@ server.listen(0, '127.0.0.1', async () => {
     }
     // leaving mid-solution still pays the round
     await page.goto(base + '#/switchgrid', { waitUntil: 'load' });
+    await page.evaluate(() => localStorage.removeItem('freeplay.switchgrid.risk.v1')); // the loop above left Wild saved
+    await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.sg-board');
     const before = await balance(page);
     await page.getByRole('button', { name: 'Deal', exact: true }).click();
