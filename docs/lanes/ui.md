@@ -50404,3 +50404,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1642. Vision: `focus-return.cjs --width 320`. Check: exit 0 on every opener.
   1643. Vision: `dialog-widows.cjs` at 320 px if the tool accepts it (otherwise its default width, recorded). Check: 0 one-word last lines, exit 0.
 - Start: queue item 1641.
+
+## Set 1454 (items 1641 to 1643 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1641: `audit.cjs --ids dice,keno,packrip --widths 480`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1642: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1643: `dialog-widows.cjs --width 320`: 395 dialogs, 875 paragraphs, 0 one-word last lines, exit 0. Caveat: the figures match set 1448 exactly, so the tool appears to ignore `--width` and measure at its own default width. Recorded; the tool is unchanged. A width-aware run is a Vision item (1644).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1644. Vision: make `dialog-widows.cjs` honour `--width` (shared tooling, small change, commit names it). Check: `--width 320` and `--width 390` give different paragraph counts or the tool prints the width it used; exit 0.
+  1645. Vision: `text-widows.cjs --widths 480`. Check: 0 one-word last lines, exit 0.
+  1646. Vision: `odds-split.cjs --paytable --widths 320`. Check: exit 0; any NO-ODDS count recorded.
+- Start: queue item 1644.
