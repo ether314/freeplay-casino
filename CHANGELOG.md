@@ -1,3 +1,7 @@
+## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways at 568 by 320
+
+The call block above Deal has 6 px less top margin in that size, so Deal ends above the bottom edge. Hi-Lo is the first route that clears; the list of routes below 320 px goes from 295 to 293.
+
 ## UI lane: a game title keeps its last two words together, so a phone never shows one word alone on a line
 
 A three-word title such as Three Card Poker or Triple Heads Boost left its last word by itself on a second line at 320 pixels. The shared heading helper in js/ui.js now joins the last two words of every heading with a non-breaking space. The text-widows check reads zero one-word lines at 320, 390 and 1280 pixels.
@@ -20,6 +24,9 @@ On a phone, the Cycle Count and Cycle Count Boost titles took three lines, becau
 On a phone held sideways at 844 by 390 and similar heights, the header's Sound, menu, Your numbers and brand controls are 44 px tall (they were 34 to 40 px). The header height is unchanged. The portrait layout is unchanged.
 
 ## Games lane: Map Colors, a map-coloring game (NEW)
+
+- Map Colors has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 3 colors (more than two maps in three) and moving that money to the rare rows: 4 colors 4×, 5 colors 40×, the two extreme maps 930.64× (44× and 1,571.68× on the Boost). The Paytable shows both. The map is drawn smaller so Deal stays above the fold.
+- Hailstone, Room Booking and Map Colors say "Pays nothing" instead of "Pays ×0" when a Wild table pays nothing.
 
 - Six regions sit on a ring, and a line joins every pair that touches (each of the 15 pairs touches or not, on its own). The game then colors the map so no two touching regions share a color, trying 1 color, then 2, until one works, and the fewest colors it needs pays: 2 colors 1×, 3 colors 0.4×, 4 colors 2×, 5 colors 30×, and the two extreme maps, nothing touching (1 color) and everything touching (6 colors), share a 1,058.24× top pay. Return 96.0000%, exact over all 32,768 maps (`node tools/simulate-mapcolors.mjs`, which finds the colors a second way and checks every coloring). **Map Colors Boost** (player-favored) pays 1,699.28× for the extremes and 34× for 5 colors and returns 102.0000%. With reduced motion the colored map shows at once.
 

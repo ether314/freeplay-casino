@@ -125,15 +125,15 @@ export function mountBooking(root, ctx, { pays: calmPays, wild: wildPays, title,
     if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(need === 1 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `${line}! Pays ${fmtX(pay)}. You win ${fmt(ret - stake)}.`;
+      message.textContent = `${line}! ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. You win ${fmt(ret - stake)}.`;
       coinShower(need === 1 ? 90 : 40);
       if (need === 1) winBanner('ONE ROOM', ret - stake);
     }

@@ -1742,3 +1742,8 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 /* UI-O1168-1: Cycle Count Boost's game title wrapped to three lines at 390 by 844 (its title box was 181 px wide beside the back link and status). On this route (section class game cyclecount, shared by the plain and Boost screens) the status text wraps to its own row, so the title takes a full row. Check: the title is two lines or fewer at 390 by 844 and 320 by 568 (set 1196 item 1). */
 body section.game.cyclecount .game-head { flex-wrap: wrap; }
 body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
+
+/* UI-O1208-1: Hi-Lo at 568 by 320 (a phone held sideways, the shortest landscape screen): the call block above Deal takes 6 px less top margin, so Deal ends above the 320 px bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.hilo, .hiloboost) .hl-calls { margin-top: 6px; }
+}

@@ -5525,3 +5525,21 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Set 1214 closed. Next: write set 1215 from the lane goal.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1215 result (2026-12-09): visual review pass
+- Screenshots at 390 (shots of six routes, `audit.cjs shots --after tileflipboost --count 6`, in the scratchpad): read dominochain at 390 by 844. Title, stake chips, bet tools, Deal and the footer all sit in their boxes, with no overlap or clipping. Looks clean.
+- Read of the state: every guard and measurement in sets 1204 to 1214 passes on current main. What remains open is either an owner decision (REVIEW.md: the title widows at 390, the Ladder and Baccarat rows at 667, the 33 px chips on phones held sideways, the 320-tall height limit) or another lane's file (packrip's 11 px labels, in cross-lane.md). None is an unblocked item in this lane's files.
+- Honest status: the lane's queue has no open item that changes the game screens without a person's decision. The next real change would be one of those owner decisions, which the lane does not take on itself. Next runs should either take a new Vision item with a measurable target, or stop at the usage limit.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1216 (2026-12-09): one Vision item taken from the 568 by 320 list
+- Target: the routes whose main button ends closest to the 320 px bottom edge (hilo and hiloboost at 321 px, 1 px over).
+- Found: the Deal button (`div.hl-calls`, 275 to 321 px) sits under a 12 px top margin (scene.css line 1856). Rule UI-O1208-1: `body .game:is(.hilo, .hiloboost) .hl-calls { margin-top: 6px; }` at (landscape, max-height 330px). Shipped bba67459.
+- Check: landscape-check at 568 by 320: hilo and hiloboost are no longer in the below-viewport list; total 295 to 293. Audit at 320 and 390 on hilo, hiloboost: clean. Smoke: hilo, hiloboost, dice, slots passed.
+- Next target from the same list: the 340-px routes (twobag, twobagboost, newhigh, newhighboost, rollflip, rollflipboost, at 335 and 340 px). Same method: find the element that holds the main button, then one route-scoped rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1217 (2026-12-09): the 335 to 340 px group, measured, not changed
+- twobag, twobagboost (Draw at 340 px), newhigh, newhighboost, rollflip, rollflipboost (Roll at 335 px): the bet line (`div.bet-line`) sits at 286 to 340 px, with the main action on it. The bet tools above it sit at 293 to 333 px. The panel (`bj-panel`) starts at 246 to 251 px, so the board above it takes about 166 px.
+- Needed: 15 to 20 px from the board above the panel. A margin change on the bet line would not reach it (the bet line starts at 286, and only the board above it can move). Not changed this set. Next: measure the board element above `bj-panel` (its height and its own rule) and decide whether a route-scoped height cap keeps its content whole. Check: landscape-check at 568 by 320 drops those six routes; audit clean at 320 and 390.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+

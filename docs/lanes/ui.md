@@ -49829,3 +49829,44 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1490. Vision: `text-widows.cjs --widths 390`, every route, after the binding change. Check: 0 one-word last lines, exit 0.
   1491. Vision: `dialog-widows.cjs --widths 320` after the heading change (dialog headings share the helper). Check: exit 0.
 - Start: queue item 1490.
+
+## Set 1407 (items 1489 to 1495 and 1497 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1489: `audit.cjs header --widths 412,533`, every game route: HEADER clean on 609 screens, exit 0.
+- Item 1490: `text-widows.cjs --widths 390`, every route: 0 one-word last lines in 1793 measured, exit 0.
+- Item 1491: `dialog-widows.cjs --widths 320`: 395 dialogs, 865 paragraphs, 0 one-word last lines, exit 0.
+- Item 1492: `text-widows.cjs --widths 320 --ids cyclecount,cyclecountboost`: 674 measured, 0 one-word last lines. The accepted header routes do not wrap to a three-line title.
+- Item 1493: `name-check.cjs` and `title-check.cjs`: exit 0 (329 game routes, 0 mismatches).
+- Item 1494: `title-sizes.cjs`: exit 0. The same note as set 1404: 19 routes have no visible game-head title, recorded.
+- Item 1495: `odds-split.cjs --widths 320 --ids cyclecount,cyclecountboost`: no split phrase; both screens have no "N to M" phrase (a count). Exit 0.
+- Item 1497: `return-text.cjs --ids cyclecount,cyclecountboost`: 2 routes, 2 header returns, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1496. Vision: `return-text.cjs --paytable` across every route with a Paytable (each dialog's return against its note). Check: exit 0, or each mismatch named here with its file. (A long run: background with a wait marker if it passes 280 seconds.)
+  1498. Vision: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost` (the dot check on the accepted pair). Check: 0 findings, exit 0.
+  1499. Vision: `audit.cjs --ids cyclecount,cyclecountboost --widths 390` (the full layout check on the accepted pair). Check: AUDIT clean, exit 0.
+- Start: queue item 1498.
+
+## Set 1408 (items 1496, 1498 and 1499 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1496: `return-text.cjs --paytable`, every route (background, 44 seconds): 332 routes, 63 Paytables opened, 60 returns checked, 0 mismatches, exit 0. Gap recorded: 3 Paytables have no note return to compare (vaultrush shows 99%, and its note does not state a return). Queued as item 1500 (a games-lane file, so a cross-lane change).
+- Item 1498: `dot-start.cjs --widths 320,390 --ids cyclecount,cyclecountboost`: 4 screens, 0 findings, exit 0.
+- Item 1499: `audit.cjs --ids cyclecount,cyclecountboost --widths 390`: AUDIT clean, exit 0.
+- No game or shared file changed in this set.
+- Queue (open):
+  1500. Vision: vaultrush's note states its return (99%), so `return-text.cjs --paytable` can compare it. A games-lane copy change, logged in cross-lane.md. Check: "no figure to compare" drops by one, and mismatches stay at 0.
+  1501. Vision: `return-text.cjs` (the screen headers, every route) after set 1407. Check: exit 0.
+  1502. Vision: `fold-check.cjs --width 320 --height 568` if the tool takes those options (else add them first): the small-phone folds, recorded against the known limits. Check: each fold named here, or none.
+- Start: queue item 1501 (quick), then 1500.
+
+## Set 1409 (items 1500, 1501 and 1502 closed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1501: `return-text.cjs`, every route: 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches, exit 0.
+- Item 1500: closed as a decision, no change made. vaultrush's Paytable states "about 99%", but no note the checker reads states a return, so the three Paytables with no figure to compare stay as they are. The note is the games lane's to write; a request is in cross-lane.md (set 1409). Rejected: adding the figure to a games-lane note from the ui lane.
+- Item 1502: `fold-check.cjs --width 320 --height 568`: 304 folds of 326 action buttons, 0 stage gaps outside the band, exit 1. This is the recorded small-height limit (the README and set 1404's notes: the action button sits below the fold on the smallest phones), not a regression. Recorded as a known limit; no layout change here (it would be a stage-order redesign).
+- No game or shared file changed in this set. Notes and a cross-lane request only.
+- Queue (open):
+  1503. Vision: `fold-check.cjs --width 360 --height 740` (a common Android portrait size). Check: the folds count is recorded here, and the stage gaps outside the band are 0.
+  1504. Vision: `landscape-check.cjs --viewports 568x320` (the smallest phone held sideways). Check: sideways 0 and Close out of reach 0; the below-viewport count recorded as the height limit.
+  1505. Vision: `text-widows.cjs --widths 360` (a common Android width). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1505 (quick), then 1504, then 1503.
