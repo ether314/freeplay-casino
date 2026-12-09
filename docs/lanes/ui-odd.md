@@ -4100,3 +4100,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
   4. A written landscape standard for the lane (Tap 44 px, Roll above the fold where the stack allows, no rule that clips text): a notes-only item for the owner to confirm.
 - Next: nothing rule-sized remains in the queue. The lane is waiting only on the owner's choice of items 1 and 4 (not a person-only item: a standard the owner can accept or change in these notes).
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1072 result (2026-12-09): Lucky Numbers (lottery), grid in ten columns, partial
+- Item 1 DONE (dump): HUD 58, panel 380 (grid 346: 49 numbers in seven 44 px columns, seven rows), draw strip 84, actions at 731 to 791 (Draw bottom 791). The grid is the largest block.
+- Item 2 DONE (measure): ten columns of 44 px in a 540 px panel: five rows; Draw 791 to 689 px at 667 by 375. Screenshot read: grid clean and readable. Partial: 314 px still below the fold; the layout has no further single block that a rule can remove.
+- Rule `UI-O1072-1` on the lottery route. Official check: Draw 689 px (0 sideways, Close reachable). `audit.cjs --widths 320,390 --ids lottery`: clean, exit 0.
+- Vision item 2 (Lottery): DONE as a partial. Vision items 1 (vault and gem cabinets) and 4 (a written landscape standard) stay for the owner.
+- Usage figures: not visible (weekly and five-hour).
