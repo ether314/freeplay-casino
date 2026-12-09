@@ -48647,3 +48647,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1640. Vision: crash's Bet is on screen at scroll 0 at 390 × 844. Check: crash's exact "Bet" button bottom is at most 844 px at scroll 0 at 390 × 844.
   1641. Vision: roulette's Spin is on screen at scroll 0 at 390 × 844 after a chip and a spot. Check: roulette's exact "Spin" button bottom is at most 844 px at scroll 0 at 390 × 844.
 - Start: queue item 1639.
+
+## Set 1319 (1639, 1640 and 1641 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1639 (blackjack's Deal on screen at scroll 0, 390 × 844): bottom 673 px. Passes. The normal felt is unchanged at this size.
+- Item 1640 (crash's Bet on screen at scroll 0, 390 × 844): bottom 743 px. Passes.
+- Item 1641 (roulette's Spin on screen at scroll 0, 390 × 844, after a chip and a spot): bottom 832 px, inside 844. Passes, with 12 px to spare.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1642. Vision: keno's Play is on screen at scroll 0 at 390 × 844 (record it either way). Check: keno's exact "Play" button bottom is at most 844 px at scroll 0 at 390 × 844.
+  1643. Vision: pick three's Draw is on screen at scroll 0 at 390 × 844. Check: pick three's exact "Draw" button bottom is at most 844 px at scroll 0 at 390 × 844.
+  1644. Vision: sicbo's Roll is on screen at scroll 0 at 390 × 844. Check: sicbo's visible "Roll" or "Shake" button bottom is at most 844 px at scroll 0 at 390 × 844.
+- Start: queue item 1642.
