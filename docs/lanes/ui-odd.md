@@ -4951,4 +4951,6 @@ This is the standard the lane has applied since set 1043. It is written here so 
 
 ## Set 1178 item 1 (2026-12-09): Gem Echo's gems in one row (UI-O1155-1)
 - Measured: the 2 by 2 grid of 143 px squares ended at 405 px at 667 by 375. Rule: four gems in one row (about 70 px squares), landscape only; the bottom is now above the bottom edge (probe: no button past 375), the main action on screen, sideways 0, a 2x look after Start shows four whole gems. Portrait audit clean.
+## Set 1178 item 2 (2026-12-09): Quick Draw's pad (UI-O1156-1)
+- Measured: the 300 px circle ended at 528 px at 667 by 375. Rule: a 130 px circle, landscape only. No button past 375 px (probe, both sizes); the pad is whole and legible at 2x after Start (its label wraps to three lines). Sideways 0, portrait audit clean. Passed.
 

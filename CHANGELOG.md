@@ -1,3 +1,7 @@
+## UI lane: Quick Draw's pad is on screen on a phone held sideways
+
+On a phone held sideways, Quick Draw's round pad is a 130 px circle (it was 300 px), so the whole pad sits on screen at 667 by 375. Its label wraps onto three lines, and it stays legible. The portrait layout is unchanged.
+
 ## UI lane: Gem Echo's gems sit in one row on a phone held sideways
 
 On a phone held sideways, Gem Echo's four gems are one row of squares instead of two rows, so the whole board is on screen (its bottom row was 30 px below the bottom edge). The portrait layout is unchanged.
