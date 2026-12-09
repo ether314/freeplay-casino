@@ -1,3 +1,23 @@
+## UI lane: Six Again's Roll button is on screen on a phone held sideways at 568 by 320
+
+The pick row, the dice row and the message sit a few pixels closer in that size, so Roll ends above the bottom edge. The routes below 320 px go from 237 to 235.
+
+## UI lane: the dice games' Roll button is on screen on a phone held sideways at 568 by 320
+
+At that size the dice are drawn smaller (55 percent) and the rows around them sit closer, so Roll ends above the bottom edge on All Different and its family. Routes below 320 px go from 275 to 237; the dice are smaller on those screens.
+
+## UI lane: Pick Coin's Play button is on screen on a phone held sideways at 568 by 320
+
+The coin row and the paytable sit a few pixels closer in that size, so Play ends above the bottom edge. The routes below 320 px go from 277 to 275.
+
+## UI lane: Edge Walk's Deal button is on screen on a phone held sideways at 568 by 320
+
+The pick row, the track and the message sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 279 to 277.
+
+## UI lane: Two Reel's Spin button is on screen on a phone held sideways at 568 by 320
+
+The reel row, the message and the paytable sit a few pixels closer in that size, so Spin ends above the bottom edge. The routes below 320 px go from 281 to 279.
+
 ## UI lane: Let It Ride's Deal button is on screen on a phone held sideways at 568 by 320
 
 The table, the choice buttons and the header sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 283 to 281.

@@ -5594,3 +5594,42 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Decision: the arcade overlays (echo, reaction, memory, catch, orbitmatch, ringecho and their boost versions) cannot reach the 320 px landscape edge without changing the arcade screens' own copy or stage height, which the features and games lanes own. Recorded as the height limit for arcade overlays at 568 by 320, not a fix for this lane. Person-only item only if the owner wants a shorter arcade copy at this size.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1227 (2026-12-09): Two Reel at 568 by 320 (shipped 5821ca6d)
+- Rule UI-O1227-1 (landscape, max-height 330px): reel row margin 2 px; message top 0; paytable row 4 px top and 0 bottom; panel top 0; header bottom 0. Two routes: tworeel, tworeelboost. Spin was at 356 px; now clear. Count 281 to 279.
+- Audit at 320 and 390 clean (2 screens); smoke test on tworeel, tworeelboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: edgewalk and edgewalkboost (Deal at 350 px; a pick row with 14 px margins, a 38 px track with 14 px margins, a muted line, a message at 10 px top, a panel at 4 px top). Same method.
+
+## Set 1228 (2026-12-09): Edge Walk at 568 by 320 (shipped f78f8783)
+- Rule UI-O1228-1 (landscape, max-height 330px): pick row and track margins 4 px; message top 2 px; panel top 0; header bottom 0. Two routes: edgewalk, edgewalkboost. Deal was at 350 px; now clear. Count 279 to 277.
+- Audit at 320 and 390 clean (2 screens); smoke test on edgewalk, edgewalkboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: pickcoin and pickcoinboost (Play at 354 px; the 354 px group also has ringecho, ringechoboost, orbitmatch as arcade overlays, recorded in set 1226). Measure pickcoin's stack first.
+
+## Set 1229 (2026-12-09): Pick Coin at 568 by 320 (shipped fefbc485)
+- Rule UI-O1229-1 (landscape, max-height 330px): coin row margin 4 px; paytable 4 px top and 0 bottom; panel top 0; header bottom 0. Two routes: pickcoin, pickcoinboost. Play was at 353 px; now clear. Count 277 to 275.
+- Audit at 320 and 390 clean (2 screens); smoke test on pickcoin, pickcoinboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining routes in the 340 to 360 px range, from a fresh list (the reports file is from before these sets). Regenerate the 568 by 320 list, then take the nearest non-arcade route.
+
+## Set 1230 (2026-12-09): the dice family at 568 by 320 (shipped 7c8fe717)
+- The 364 px family (All Different, Big Die, Any Pair, Six Again, and about 35 more with boost versions) shares the `.ck-screen`, `.ck-pays` and `.ck-die` classes. Rule UI-O1230-1 (landscape, max-height 330px): dice screen bottom margin 2 px; paytable 4 px top and 0 bottom; panel top 0; header bottom 0; dice at zoom 0.55.
+- Measured: the below-viewport count 275 to 237. No route newly falls below (compared route by route). Screenshot of alldiff at 568 by 320 reads correctly: dice, stake chips and Roll all on screen.
+- Trade-off, recorded for the owner (REVIEW.md): the dice on these screens are drawn at about 55 percent of their size at this phone size, to bring Roll into view. A larger zoom keeps the dice bigger but leaves Roll below the edge on the family.
+- Audit at 320 and 390 clean on 5 routes; smoke test on alldiff, alldiffboost, bigdie, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 358 px group (sixagain, sixagainboost, then diceclimb at 360 px).
+
+## Set 1231 (2026-12-09): Six Again at 568 by 320 (shipped 3fdbdd64)
+- Rule UI-O1231-1 (landscape, max-height 330px): pick row and dice row margins 0; message top 2 px; panel top 0; header bottom 0. Two routes: sixagain, sixagainboost. Roll was at 355 px; now clear. Count 237 to 235.
+- Tried and removed in this set: a dice zoom of 0.85 and a dice-row height of 44 px; neither moved Roll (the dice row's height is set elsewhere). Recorded so the next session does not repeat them.
+- Audit at 320 and 390 clean (2 screens); smoke test on sixagain, sixagainboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Dice Climb (360 px, diceclimb and diceclimbboost), then Star Pair (363 px), measured the same way.
+
+## Set 1232 (2026-12-09): Dice Climb and Star Pair at 568 by 320, trial reverted
+- Measured: diceclimb and diceclimbboost, Roll at 358 px (the pick rows are two rows of 35 px with a 6 px gap, the dice row is 44 px with 14 px margins); starpair and starpairboost, Deal at 351 px (the tile board is 90 px in two rows of 42 px, with 18 px margins; the paytable row is 45 px).
+- Trial: pick-row and dice margins 4 px, the tile board margin 4 px, paytable margin 0, the dice at zoom 0.8, and a 2 px tile row gap. Result: diceclimb 326 px (still 6 px over); starpair 329 px (still 9 px over; the tile row gap did not apply, the board's rows are not a flex gap). No route came into view, so the trial is reverted by the keep rule.
+- Next: diceclimb needs 6 px more, which the dice zoom did not supply with the pick row as it is; starpair needs 9 px from the tile board's own layout (measure the board's grid, not its gap). Not started.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
