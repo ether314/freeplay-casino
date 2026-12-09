@@ -5439,3 +5439,9 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 3. Ship notes with `node tools/lane/ship.cjs`.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1207 item 1 result (2026-12-09)
+- Of the 46 near routes (docs/lanes/reports/landscape320-main-bottom.txt, bottom 578 to 640), only 3 are arcade routes with a `.mg-board` (catch 412 px board, content 380 px; strike 400, content 300 in 2 children; whack 392, content 360). Their board children are clipped by `overflow: hidden` on the parent. Table: docs/lanes/reports/arcade-board-heights320.txt.
+- The other 43 near routes have no `.mg-board`: they are the ordinary dice, coin and card screens, so the arcade board check does not cover them. Recorded as a finding; item 2 therefore applies to the 3 arcade routes only, and the 43 need their own measurement (a follow-up item, not a block).
+- Next: set 1207 item 2 on catch, strike and whack only (one route-scoped rule each, re-run the landscape check). Then set 1208: measure the 43 non-arcade near routes' button and content heights, the same way.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
