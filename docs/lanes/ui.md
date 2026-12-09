@@ -49257,3 +49257,45 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1363. Vision: the Lobby link and the title's second line keep a 4 px gap at 320 px on the two-line titles. Check: the gap between the link's bottom and the title's top is at least 0 and at most 12 px on cherryscatterboost at 320 × 568.
   1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill's height is 50 px or less.
 - Start: queue item 1362.
+
+## Set 1362 (item 1362 passes; the wrapped-boost-title item is closed for its 13 flagged routes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1362 (re-measure the flagged boost titles after UI-1361-1, at 390 and 320 px): rollflipboost, twobagboost, smalldoublesboost, headshighboost, pickcolorboost and plus3boost each sit beside their Lobby link at both widths, two lines each (the link's top at 146 px and 129 px, the title's top at 139 px and 127 px: 7 and 2 px apart). No sideways scroll. Passes.
+- The same header check on the flagged routes from the earlier lap also passes: over14boost, luckysevenboost, dicethirteenboost and scratchboost sit beside their links at 390 px.
+- So the Vision item "Boost titles that wrap under the Lobby link at 390 px" is closed for the 13 routes it names in the review laps (Cherry Scatter Boost, Four Dice Hands Boost, Scratch Card Boost, Small Doubles Boost, Heads and High Boost, Pick a Color Boost, Roll and Flip Boost, Two From the Bag Boost, 21 Plus Three Boost, Over Fourteen Boost, Lucky Seven Cards Boost, Dice Thirteen Boost, and Lucky Seven Cards Boost's header). Any new wrapped title is a new item.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1363. Vision: the two-line header title's gap at 320 × 568 on cherryscatterboost. Check: the back link's bottom and the title's top are at most 12 px apart and do not overlap.
+  1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill is 50 px tall or less.
+  1365. Vision: the header rule stays phone-only. Check: at 600 × 800, cherryscatterboost's title is one line beside its link or the desktop layout is unchanged from before UI-1361-1 (measure the h1 width and the back link's top: the rule does not apply above 560 px).
+- Start: queue item 1363.
+
+## Set 1363 (1363, 1364 and 1365 measured; 1363 re-scoped; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1363, re-scoped: the check as first written (the link's bottom and the title's top 0 to 12 px apart) was wrong for a title that sits beside its link. Beside means the two share a row, so their vertical extents overlap: the link spans 129 to 173 px and the title starts at 127 px, which is correct. The check is now the horizontal gap and the gutter: on cherryscatterboost the title starts 14 px right of the link's right edge at both 320 and 390 px, and its right edge is at 304 px (320 wide, gutter 16 px) and 374 px (390 wide). Passes.
+- Item 1364 (Player-favored pill at 320 × 568): the pill is 50 px tall and its two-line text sits inside its box. Passes.
+- Item 1365 (the header rule stays phone-only): the rule sits inside `@media (max-width: 560px)` in css/app.css, so at 600 × 800 the header is exactly what it was before UI-1361-1. Measured there: cherryscatterboost's title is one line 280 px wide beside the link. Passes by construction and by measurement; the wider desktop layout is not changed.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1366. Vision: Four Dice Hands Boost's title right edge stays inside the 16 px gutter at 320 × 568. Check: the h1's right edge is at most 304 px on fourdiceboost at 320 × 568.
+  1367. Vision: Scratch Card Boost's title right edge stays inside the gutter at 390 × 844. Check: the h1's right edge is at most 374 px on scratchboost at 390 × 844.
+  1368. Vision: Lucky Seven Cards Boost's header at 320 × 568. Check: the h1 sits beside its back link (its top within 20 px of the link's top) and its right edge is at most 304 px.
+- Start: queue item 1366.
+
+## Set 1364 (1366, 1367 and 1368 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1366 (fourdiceboost's title right edge at most 304 px at 320 × 568): 304 px, beside its link (title top 127 px, link top 129 px). Passes.
+- Item 1367 (scratchboost's title right edge at most 374 px at 390 × 844): 374 px, beside its link. Passes.
+- Item 1368 (luckysevenboost's header at 320 × 568): beside its link, right edge 304 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1369. Vision: European Roulette Boost's header beside its Lobby link at 390 × 844 (the review lap of block 1084 saw it wrap to two lines with the link on its own row). Check: the h1's top is within 20 px of the back link's top on that route, and the title's right edge is at most 374 px. Find its route id in js/main.js first.
+  1370. Vision: the header at 412 × 915 keeps the title beside its link on cherryscatterboost. Check: the h1's top is within 20 px of the back link's top and the right edge is at most 396 px.
+  1371. Vision: the header at 360 × 640 on the boost routes keeps the title beside its link. Check: on cherryscatterboost and fourdiceboost at 360 × 640 the h1's top is within 20 px of the back link's top.
+- Start: queue item 1369.

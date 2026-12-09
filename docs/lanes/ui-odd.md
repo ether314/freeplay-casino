@@ -4975,3 +4975,21 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Mines (and boost): 433 at 844, 667 clean. Check: clipall clean at 844 by 390.
 - Started: item 1 (Dice Race, by probe of its blocks).
 
+## Set 1180 item 1 (2026-12-09): Dice Race (UI-O1157-1)
+- Measured: Race 474 px (chips stacked above the bet line; the picks and race carry 14 px margins). Rule: chips beside the bet line, Race 48 px, the die 48 px, message spacing 0. The first pass left Race at 393; the remaining 18 px were the script's inline margins (14 px on the picks and race, 10 px on the die, an 8 px lane gap), so the rule needed `!important`. Result: no button past the viewport at 667 by 375 or 844 by 390 (clipall, both boost and base). The race is on screen at 389 px (the bottom of the button's box is 2 px above the edge).
+- Lesson: check inline `style` attributes in js/games/*.js before writing CSS for the same element.
+- Items 2 to 5 of set 1180 are next (Keno, Pick Three, Hi-Lo, Mines).
+
+## Set 1180 item 2 (2026-12-09): Keno is a scroll screen (decision, in REVIEW.md)
+- The overrun is the 80-number board: eight rows of 45 px cells (about 417 px tall), the same position as the Lottery board. Decision: scroll screen in landscape; the owner's line in REVIEW.md covers it with Pick Three's digit buttons (bottom at 406 px at 667 by 375).
+- Pick Three (item 3): the same kind of board (digit buttons 6 to 10 past the edge). Decision: scroll screen, covered by the same line; no CSS.
+- Items 4 and 5 (Hi-Lo and Mines) are next; they are not boards: Hi-Lo's chips (bottom 396 at 844 by 390) and Mines' mine-count buttons (433 at 844 by 390), so they can be fixed like Dice Race.
+
+## Set 1181 queue (2026-12-09)
+  1. Hi-Lo at 844 by 390: the chips beside the bet line (the Dice Race pattern), Deal 48 px; check: clipall clean at 844 by 390 for hilo and hiloboost; sideways 0.
+  2. Mines at 844 by 390: the mine-count buttons (3, 5, 10 mines) in a row beside their label or a shorter row; check: clipall clean at 844 by 390 for mines and minesboost.
+  3. Baccarat and Sic Bo at 844 by 390 (the sweep's list, 423 to 424 px): measure; no change without a fit (Baccarat's card size is an owner item).
+  4. Penalty and Bingo at 844 by 390 (413 and 416 px): measure the overrun's source; one rule if it is a spacer.
+  5. Full sweep of the changed routes at both sizes (clipall) after set 1181, to record a number against the set 1179 list.
+- Started: item 1 (Hi-Lo).
+
