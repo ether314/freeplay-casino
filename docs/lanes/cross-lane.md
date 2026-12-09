@@ -909,3 +909,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-09 art lane (queue 817): `css/scene.css` phone band 1.25 to 1.34 density: the reel light bar is lightbar.webp (was lightbar-448). At 540 by 960 at 1.25x the 448 copy was upscaled and read 38.6 dB UNDER; now 52.5. One value changed.
 
 - 2026-12-09, from the ui lane (ui-odd): owner decision, Coin Streak step labels. Change "Rung 1" to "Rung 5" to "Flip 1" to "Flip 5" in js/games/ladder.js (the games lane's file, shared with the ladder). The ui lane is not making the change.
+- ui lane, set 1388 (item 1430 audit): js/games/repeatroll.js, the pick button label "N rolls · X to 1" now joins the dot to "rolls" with a non-breaking space (`rolls ·`). The 320 px audit put the dot at a line start on repeatroll and repeatrollboost (8 "dot" findings in the first half). Copy only; the games lane may keep or move it.
