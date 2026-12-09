@@ -4164,3 +4164,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 489 to 451 px at 667 by 375 (from 527 at set 1078's end, so this set adds 38 px). Sideways 0; Close reachable. Portrait audit `--widths 320,390 --ids twodice,twodiceboost`: clean.
 - Partial: 76 px below the fold. The rest of the stack above Roll is the header (the back link's zoomed box, 66 to 128 px). Shrinking it was rejected in set 1047 (it drops the tap target under 44 px), so Two Dice stops here as a partial.
 - Next, set 1081: a Vision item (see the Vision list); the games left below the fold with a single stack are Suit Hunt (159 px more), Two Dice (76 px more) and the baccarat and chuck family, with a block dump first.
+
+## Set 1081 result (2026-12-09): Chuck-a-Luck's chips in one row, partial
+- Block dump first: dice 64 px already; the pays line was 67 px (three rows of 30 px, closed in set 1070 as two-line text needing ~30 px); the chips were a 2x2 block of 102 px beside the bet line.
+- Rule `UI-O1081-1`: chips in one row (gap 4 px). Official: Roll bottom 537 to 516 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean.
+- Partial: 141 px below the fold. The pays line (67 px) is the next lever, and set 1070 says its text needs ~30 px per row, so the honest gain is about one row (30 px), which would need a text change. Recorded as the next item to decide, measured first.
+- Next, set 1082: the Chuck-a-Luck pays line, or a different family. Measure the pays text first.
