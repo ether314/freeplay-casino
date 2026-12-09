@@ -1,3 +1,7 @@
+## UI lane: Three Card's Dealer and You labels sit beside the cards on a phone held sideways
+
+On a phone held sideways, Three Card's Dealer and You labels sit beside each hand's three cards, not above them. Deal moves up from 481 to 454 px at 667 by 375 (the boost from 498 to 471). The cards keep their size, and the portrait layout is unchanged.
+
 ## UI lane: Dragon Tiger's card labels sit beside the cards on a phone held sideways
 
 On a phone held sideways, Dragon Tiger's DRAGON and TIGER labels sat above their cards. Each label now sits beside its card, so Deal moves up from 448 to 416 px at 667 by 375. The cards and the VS keep their sizes, and the portrait layout is unchanged.

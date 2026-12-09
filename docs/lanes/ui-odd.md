@@ -4448,3 +4448,25 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 41 px below the fold. The felt padding (22 px top, 18 px bottom, set in dragontiger.css) and the mode row are the rest. Recorded as partial; the felt padding is the next candidate (the lane measured 6 px in set 1111 only for the landscape rule, so it is the next measured step).
 - Next: Vision 5 of the set 1117 queue (Crash, a guard only): recheck at 667 by 375 and at 568 by 320 that Crash stays on screen; then write a new Vision list (the queue is empty after it).
 
+## Set 1121: Crash guard passed; the queue refilled (2026-12-09)
+- Crash guard (set 1117 queue item 5): crash and crashboost on screen at 667 by 375 and at 568 by 320; sideways 0; Close reachable. Passed; no change.
+- Five new items, each with its check (start from the figures in the sets above):
+  1. Dragon Tiger (416 px, set 1120): the mode row (46 px, 44 px tap floor) and the bet panel. Test the mode row beside the chips at 667. Check: Deal bottom at 667 by 375, the three modes whole, sideways 0.
+  2. Baccarat (438 px, dead end set 1109): NOT re-run. Its zones are 56 px (set 1056); only a change of the zone text size would reopen it. Skip.
+  3. Three Card (481 px, set 1118): the felt's header row ("Dealer", "You" labels, 20 px) beside the hands; check: Deal bottom at 667 by 375, the labels whole at 2x.
+  4. Cherry Scatter (set 1102 partial): its reel frame is tight (owner decision); the Pay row (30 px) could sit beside the chips at 667. Check: Spin bottom at 667 by 375, sideways 0.
+  5. Triple Pick and Dice Duel boosts at 568 by 320: their bet line now wraps (set 1117); check the Deal row is whole and the screen is not clipped at 568 by 320, by screenshot at 2x.
+- Started: item 1 (Dragon Tiger mode row), measured first.
+
+## Set 1122 result (2026-12-09): Dragon Tiger's mode row, dead end without a markup change (item 1 of set 1121)
+- Measured first at 667 by 375: game head 34, felt 170 px, mode row (Dragon | Tiger, two 310 px buttons) 46 px at top 306, bet panel 60 px at top 356, Deal bottom 416 px.
+- The mode row is a sibling above the bet panel, outside it. Beside the bet panel it would need about 310 + 12 + 534 px, which the 627 px width cannot hold; in the felt it needs a markup change in `js/games/dragontiger.js` (the games lane's file). CSS alone cannot move it.
+- Decision: recorded as a dead end for the markup-free route. The games lane could move the mode row into the bet panel; the owner may ask for that. No code changed.
+- Next: item 3 of set 1121 (Three Card's felt header labels beside the hands), measured first.
+
+## Set 1121b result (2026-12-09): Three Card's hand labels beside the cards, partial (item 3 of set 1121)
+- Measured first: Deal bottom 481 px at 667 by 375 (boost 498).
+- Rule `UI-O1121-1` (new, landscape): each hand's grid puts its Dealer / You header beside its cards. Deal 481 to 454 px (boost 498 to 471). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both labels whole, the cards unchanged.
+- Partial: 79 px below the fold. The felt padding and the bet row (the ANTE row sits below the felt) are the rest.
+- Next: item 4 of set 1121 (Cherry Scatter's Pay row beside the chips), measured first.
+
