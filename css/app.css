@@ -1912,3 +1912,35 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.fourdice, .fourdiceboost) .bet-line { row-gap: 2px; }
   body .game:is(.fourdice, .fourdiceboost) .ck-screen { padding-top: 6px; }
 }
+
+/* UI-O1244-1: Pick Color, Pick Rank and Pick Suit and their boosts at 568 by 320: the rank buttons and the slot table have 12 to 14px margins, the paytable a 4px top margin and the bet button 14px padding, so Play ends 36px below the edge. Trim the margins, draw the slots at 90%, and close the paytable gap. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-ranks { margin: 4px 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-table { margin: 4px 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-slot { zoom: 0.85; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1245-1: Craps and Craps Boost at 568 by 320: the felt is 174px tall and its dice 71px, so Flip, Roll or Throw ends about 35px below the edge. Trim the felt's padding, draw the dice at 80% and close the bet button padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.craps, .crapsboost) .craps-felt { padding-top: 6px !important; padding-bottom: 6px !important; }
+  body .game:is(.craps, .crapsboost) .craps-dice { zoom: 0.8; }
+  body .game:is(.craps, .crapsboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1246-1: the 347 to 348 px group at 568 by 320 (Faces, Exactly Two, Quad Heads, Red Dog and their boosts): the card row or die is tall, the message has a 16px top margin, and the bet button ends 27 to 28px below the edge. Draw the dice or card row at 80 to 85%, trim the message and paytable margins, and give the bet button 10px padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost) .hl-row { zoom: 0.85; }
+  body .game:is(.exactlytwo, .exactlytwoboost) .ck-dice { zoom: 0.8; }
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost, .exactlytwo, .exactlytwoboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost, .exactlytwo, .exactlytwoboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.exactlytwo, .exactlytwoboost) .ck-screen { margin-bottom: 0 !important; padding-top: 6px; }
+  body .game:is(.faces, .facesboost, .quadheads, .quadheadsboost, .reddog, .reddogboost, .exactlytwo, .exactlytwoboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+/* UI-O1246-2: Quad Heads and Red Dog at 568 by 320: Quad Heads' die is 58px tall and its screen has 20px of top padding, so Flip ends 23px below the edge; Red Dog's card row is 1px too low. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.quadheads, .quadheadsboost) .ck-dice { zoom: 0.8; }
+  body .game:is(.quadheads, .quadheadsboost) .ck-screen { padding-top: 6px; }
+  body .game:is(.reddog, .reddogboost) .hl-row { zoom: 0.8; }
+}
