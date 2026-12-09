@@ -46,8 +46,6 @@ bottom_px	route
 384	zigzagboost
 396	sumtoten
 396	sumtotenboost
-407	firsttail
-407	firsttailboost
 412	coinpattern
 412	coinpatternboost
 415	topdie

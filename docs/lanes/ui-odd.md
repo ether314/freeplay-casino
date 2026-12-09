@@ -5808,3 +5808,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 119 to 117. Newly below: none. Audit at 320 and 390 clean (6 screens). Screenshot checked (cp568.png: Deal on screen, board and bet line readable).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 407 to 415 px routes (First Tail and boost, Coin Pattern and boost, Top Die and boost), measured with stack.cjs and cols.cjs first.
+
+## Set 1255 (2026-12-09): First Tail and Boost (2 routes cleared)
+- Rule UI-O1255-1 (First Tail and boost): the single column was 407 px tall (pick row, coin row, message, six pay pills, bet panel that wraps to 2 rows in half the width). Split the game into two columns, as in the 408 px family: the pick row and coins on the left (rows 2 to 4), the message, pay pills (80%) and bet panel on the right, with the 14 px inline row margins drawn at 4 px and the bet panel stacked to full column width. Deal now ends above 320 px.
+- Not needed: the 80% zoom on the pick row, which was measured and dropped (the left column already fits).
+- Count 117 to 115. Newly below: none. Audit at 320 and 390 clean (5 screens). Screenshot checked (ft568.png: Flip on screen, pick buttons and bet line readable).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Coin Pattern and boost (412 px), then Top Die and boost (415 px), then the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under).

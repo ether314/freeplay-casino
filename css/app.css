@@ -2036,3 +2036,14 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.clusterpop, .clusterpopboost) .bet-line > .btn.big { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
   body .game:is(.clusterpop, .clusterpopboost) .bet-line { zoom: 0.9; }
 }
+
+/* UI-O1255-1: First Tail and boost at 568 by 320: a single column of picks, coins, message, pay pills and a bet panel that wraps, 407 px tall, so Deal ends 87 px below the edge. Split the game into the same two columns as the 408 px family: the pick row and coin row on the left, the message, pay pills and bet panel on the right, with the inline 14 px row margins drawn at 4 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.firsttail, .firsttailboost) { display: grid !important; grid-template-columns: 220px minmax(0, 1fr) !important; column-gap: 14px; row-gap: 4px; align-items: start; }
+  body .game:is(.firsttail, .firsttailboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.firsttail, .firsttailboost) > .ft-picks { grid-column: 1; grid-row: 2 / span 2; margin: 4px 0 !important; }
+  body .game:is(.firsttail, .firsttailboost) > .ft-coins { grid-column: 1; grid-row: 4; margin: 4px 0 !important; }
+  body .game:is(.firsttail, .firsttailboost) > .dice-message { grid-column: 2; grid-row: 2; margin: 0 !important; }
+  body .game:is(.firsttail, .firsttailboost) > .ck-pays { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.firsttail, .firsttailboost) > .bj-panel { grid-column: 2; grid-row: 4; display: block; max-width: none; }
+}

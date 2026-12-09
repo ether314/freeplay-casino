@@ -1,3 +1,7 @@
+## UI lane: Flip on First Tail and its boost is on screen on a phone held sideways at 568 by 320
+
+The picks, the coins, the message, the pay pills and the bet panel sit in two columns in that size, so Flip and the bet line fit on the screen. The routes below 320 px go from 117 to 115.
+
 ## UI lane: Deal on Cluster Pop and its boost is on screen on a phone held sideways at 568 by 320
 
 The message, the colour row, the chips and the bet line are drawn a little smaller in that size, so Deal and the board both fit on the screen. The routes below 320 px go from 119 to 117.
