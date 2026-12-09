@@ -13204,7 +13204,27 @@ Draws (`ROUTES=slots`, four runs, 1920 by 700): density 1.33 box 127 px, `crown-
 
 1 RESULT (2026-12-09, DONE, four runs each at 1920 by 700): density 1.0 draws `diamond-143` at box 95 px, 48.6 dB (four of four runs). Density 2.0 draws `diamond-220` at box 191 px, 43.9 dB (two of four runs; the other two runs drew no diamond at this view). Both at or above 42. No change.
 
-Start: queue 748 item 2 (standing audit; no srcset change this cycle, so it is not run).
+2 RESULT (2026-12-09, DONE, whole-lobby smoke, standing): `GAMES=all SMOKE_JOBS=6 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` on the merged tree: exit 0, 314 routes, every route "errors": "none". Usage figures this run: weekly figure: not visible; five-hour figure: not visible.
+No srcset or css change this cycle, so the layout audit was not run.
+
+2 RESULT (2026-12-09, DONE, shipped with this commit; cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`): boost logo copy 404 at the 2x band: 48.3 / 48.0 / 46.7 / 45.1 / 44.7 dB at 510 / 528 / 550 / 590 / 600 px, against the 368 baseline 45.7 / 44.6 / 44.4 / 42.3 / 40.3. Adopted (every view above baseline and 42). Standing audit clean.
+
+1 RESULT (2026-12-09, DONE, re-check after the boost change): base logo 368 copy at 590 px (357 box) 41.9 dB and at 600 px (363 box) 41.1 dB, unchanged from the queue 742 readings (NEAR, kept).
+
+3 RESULT (2026-12-09, standing; no srcset or css change this cycle, so the audit was not run).
+
+Queue 750 (2026-12-09), item 1 RESULT (DONE): `VIEWS=devices ROUTES=lobby,slots,slotsboost REPORT=...` (21 real device views, 513 measured pairs): every copy at or above 39 dB. The one reading under 41 is the known crown 108 px case at 375 by 667 at 2x, `crown-128` at 40.6 dB (queue 740 parked it: the 108 entry would also move the 103 view). No new finding.
+
+Queue 750 (remaining):
+2. Vision: a copy for the 108 px crown box, by a swap test only where the request is 108 px and the 103 view is unchanged: measure `crown-108` (exact cut, 65.1 dB at 108) on the 375 by 667 at 2x view and the 360 by 640 at 2x view (103 px, 43.5), with a css-free srcset swap in `js/games/slots.js` restored by `cmp`. Adopt only if both stay at or above 42 and no view drops below its baseline. Check: both readings in these notes.
+3. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 750 item 2.
+
+Queue 749 (written 2026-12-09):
+1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
+2. Vision: the logo's boost copy at 600 px (40.3 dB) has no copy between 368 and 404 at that box: measure the 404 boost copy at 600 px wide (box 363) with a css swap restored by `cmp`. Adopt only at 42 or higher with no view below its baseline. Check: the readings in these notes.
+3. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
 Queue 748 (written 2026-12-09):
 1. Vision: measure the diamond at 1920 by 700 at density 1.0 and 2.0 (class A clauses 119.437 and 106.517 px), four runs each: the drawn copy, box and reading. Check: the readings in these notes; adopt nothing unless a reading is under 41.
