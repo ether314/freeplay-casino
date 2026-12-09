@@ -47180,3 +47180,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1334. Vision: the sticky dock does not hide the Your numbers top-bar button when a chip game is scrolled. Check: the top bar's Your numbers button intersects the viewport at scroll 400 px at 390 × 844 on each chip game (to be measured).
   1335. Vision: the pinned dock keeps the balance readable (no overlap with the top bar at scroll 0 on each chip game). Check: set 1324 already measured no overlap at scroll 0; re-measure at scroll 200 px (to be measured).
 - Start: queue item 1333.
+
+## Set 1212 (1333 to 1335 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1333 (chip-game dock buttons at least 44 px with the dock pinned at 390 × 844): the shortest visible dock button is 44 px on crash, keno, mines, sicbo and pickthree, 46 px on roulette. Passes, on the floor for five of the six.
+- Item 1334 (Your numbers in view with the dock pinned after scrolling 400 px at 390 × 844): in view on all six. Passes.
+- Item 1335 (no overlap between the top bar and the dock after scrolling 200 px at 390 × 844): clear on all six. Passes.
+- Queue (open; three items):
+  1336. Vision: the chip-game docks keep their Clear control at least 44 px tall at 390 × 844 with the dock pinned. Check: each `.bj-panel` button whose text is Clear is at least 44 px tall at 390 × 844 (to be measured).
+  1337. Vision: the chip-game docks keep their chips at least 44 px at 390 × 844 with the dock pinned. Check: each visible `.chip` in a pinned `.bj-panel` is at least 44 × 44 px at 390 × 844 (to be measured).
+  1338. Vision: the crash, keno and mines docks show their primary action label at 320 × 568 without clipping. Check: each primary button's scrollWidth is at most its clientWidth at 320 × 568 (to be measured).
+- Start: queue item 1336.
