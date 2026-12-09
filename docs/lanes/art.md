@@ -13209,7 +13209,9 @@ No srcset or css change this cycle, so the layout audit was not run.
 
 2 RESULT (2026-12-09, DONE, shipped with this commit; cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`): boost logo copy 404 at the 2x band: 48.3 / 48.0 / 46.7 / 45.1 / 44.7 dB at 510 / 528 / 550 / 590 / 600 px, against the 368 baseline 45.7 / 44.6 / 44.4 / 42.3 / 40.3. Adopted (every view above baseline and 42). Standing audit clean.
 
-Start: queue 749 item 1.
+1 RESULT (2026-12-09, DONE, re-check after the boost change): base logo 368 copy at 590 px (357 box) 41.9 dB and at 600 px (363 box) 41.1 dB, unchanged from the queue 742 readings (NEAR, kept).
+
+Start: queue 749 item 3 (standing audit; run after the next srcset or css change).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
