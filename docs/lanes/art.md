@@ -11519,6 +11519,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 1069, DONE, see its RESULT below) The boosted idle reel at 390x844@2 (`BOOST=1`, no WIN): three runs. Check: every boost SPIN and sheen line reads 41 dB or better.
 5. (queue 1070, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1066 to 1069 has its RESULT line. Notes only.
 
+
+### Vision (round, 2026-12-09, after queues 1066 to 1070; the NEAR SPIN at 41.4 is the first item)
+
+1. (queue 1071) The NEAR SPIN at 1024x768@2: `spin-gem-288-q95.webp` reads 41.4 dB at 194 by 104 px (queue 1068). Try a lossless `spin-gem-288.webp` cut from the SPIN master with the lane recipe (the same method as the other lossless cuts), and measure three runs at 1024x768@2. Check: the SPIN reads 42 dB or better; the file is written only if it is at most 10 KB larger than the q95 copy (the owner's byte rule), else the q95 stays and the reading is recorded as NEAR.
+2. (queue 1072) The NEAR SPIN's other windows: the same q95 copy at 1280x800@2 and 1440x900@2, three runs each. Check: every SPIN line reads 41 dB or better; a window under 41 is recorded in this file.
+3. (queue 1073) The idle reel at 1024x768@1 (the 1x tablet landscape): three runs. Check: every symbol line reads 41 dB or better.
+4. (queue 1074) The idle reel at 1366x1024@2 (the 4:3 tablet at 2x): three runs. Check: as queue 1073.
+5. (queue 1075) Notes housekeeping: the header names this list; each queue 1071 to 1074 has its RESULT line. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
