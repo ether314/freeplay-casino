@@ -4619,3 +4619,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Note: the screenshot at 2x cut above the bottom panel (Roll is below the fold), so the chips were checked by the measure only (the panel shrank by the same 21 px).
 - Next: the face-chooser row and the die screen (measured first).
 
+## Set 1144 result (2026-12-09): face family's Roll on screen at 667 by 375 (item 4 of set 1141, closed for the family)
+- Measured first: die screen 132 px (die 22 px below its top; about 20 px of space around the message); chooser 18 px under the head; Double Pick's chooser 56 px.
+- Rule `UI-O1131-1` (new, landscape, face family): screen padding 4/4, gap 2, message margin 0, chooser top margin 4, odds margin 2/2; Double Pick's chooser 44 px (`body .game.doublepick .dp-faces` in the same block).
+- Official at 667 by 375: facepick, fivefaces, fourfaces, threefaces, doublepick and facepickboost on screen (the family went from 452 to on screen). Sideways 0. Portrait audit exit 0. Screenshot at 2x: the whole stack visible, Roll on screen.
+- The 568 by 320 check: sideways 0; below the fold (the screen is short).
+- Next: the remaining below-fold routes: baccarat (438, dead end), twofaces (460), suithunt (480). Measure twofaces first.
+

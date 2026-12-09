@@ -1,3 +1,7 @@
+## UI lane: the face-family games' Roll is on screen on a phone held sideways
+
+On a phone held sideways, the face-family games (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) have their Roll button on screen at 667 by 375. The die screen, the chooser row and the odds row are a little tighter, and Double Pick's chooser is 44 px (from 56). The dice and chips keep their sizes, and the portrait layout is unchanged.
+
 ## UI lane: the face-family games' chips sit beside the bet line on a phone held sideways
 
 On a phone held sideways, the face-family games (Face Pick, Five Faces, Four Faces, Three Faces, Double Pick and their boosts) had their chips on two rows above the bet line. The chips are on one row beside it, so Roll moves up from 452 to 431 px at 667 by 375. The chips and the bet line keep their sizes, and the portrait layout is unchanged.
