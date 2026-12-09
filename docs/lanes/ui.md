@@ -49858,3 +49858,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1501. Vision: `return-text.cjs` (the screen headers, every route) after set 1407. Check: exit 0.
   1502. Vision: `fold-check.cjs --width 320 --height 568` if the tool takes those options (else add them first): the small-phone folds, recorded against the known limits. Check: each fold named here, or none.
 - Start: queue item 1501 (quick), then 1500.
+
+## Set 1409 (items 1500, 1501 and 1502 closed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1501: `return-text.cjs`, every route: 332 routes, 292 with a header return, 320 body returns checked, 0 mismatches, exit 0.
+- Item 1500: closed as a decision, no change made. vaultrush's Paytable states "about 99%", but no note the checker reads states a return, so the three Paytables with no figure to compare stay as they are. The note is the games lane's to write; a request is in cross-lane.md (set 1409). Rejected: adding the figure to a games-lane note from the ui lane.
+- Item 1502: `fold-check.cjs --width 320 --height 568`: 304 folds of 326 action buttons, 0 stage gaps outside the band, exit 1. This is the recorded small-height limit (the README and set 1404's notes: the action button sits below the fold on the smallest phones), not a regression. Recorded as a known limit; no layout change here (it would be a stage-order redesign).
+- No game or shared file changed in this set. Notes and a cross-lane request only.
+- Queue (open):
+  1503. Vision: `fold-check.cjs --width 360 --height 740` (a common Android portrait size). Check: the folds count is recorded here, and the stage gaps outside the band are 0.
+  1504. Vision: `landscape-check.cjs --viewports 568x320` (the smallest phone held sideways). Check: sideways 0 and Close out of reach 0; the below-viewport count recorded as the height limit.
+  1505. Vision: `text-widows.cjs --widths 360` (a common Android width). Check: 0 one-word last lines, exit 0.
+- Start: queue item 1505 (quick), then 1504, then 1503.
