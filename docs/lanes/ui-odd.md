@@ -5310,3 +5310,8 @@ The 14 routes with no measured title lines are the owner-accepted cabinets (envy
 
 All 318 routes (docs/lanes/reports/bet-label-sizes-390.txt): no visible bet chip, bet tool, bet amount, mode button or .btn under 12 px. Pass; no change.
 - Next: set 1197 item 2 (keyboard focus outline on each game's primary action).
+
+## Set 1197 item 2 result (2026-12-09): primary-action focus outline at 390 by 844
+
+All 318 routes (docs/lanes/reports/primary-focus-390.txt): 254 routes' first visible primary button takes focus with a visible outline (3 px, the shared focus ring). 63 routes have no visible .btn-primary (arcade, cabinet and page routes). 1 route (lockpick) reported no outline, but its primary button ("Try this code") did not take focus at all: it is inactive until a code is entered, so the probe read an inactive control. Not a defect; no change.
+- Next: set 1197 item 3 (cabinet visible titles at 390 by 844).
