@@ -31,12 +31,21 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'symmetrygrid', pays: math.PAYS, pct: 96 }, { route: 'symmetrygridboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'symmetrygrid', pays: math.PAYS, wild: math.WILD_PAYS, pct: 96 }, { route: 'symmetrygridboost', pays: math.BOOST_PAYS, wild: math.BOOST_WILD_PAYS, pct: 102 }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.sg2-board');
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(outDir, v.route + '-ready-390.png') });
+      for (const risk of ['calm', 'wild']) {
+        // a fresh ₿100 wallet for each table: sixteen ₿5 deals on a table that pays nothing most of the time could otherwise drain it and stop a deal from starting
+        await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForSelector('.sg2-board');
+        await page.waitForTimeout(400);
+        await page.locator(`.sg2-riskbtn[data-risk="${risk}"]`).click();
+        check(await page.locator(`.sg2-riskbtn[data-risk="${risk}"]`).getAttribute('aria-checked') === 'true', `${v.route}: ${risk} is selected`);
+        const table = risk === 'wild' ? v.wild : v.pays;
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.evaluate(() => document.querySelector('.sg2-board').classList.remove('done'));
@@ -52,12 +61,13 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.note !== word) throw new Error(`cells ${r.cells}: note "${r.note}", expected "${word}"`);
         if (Number(r.band) !== math.bandOf(r.cells)) throw new Error(`cells ${r.cells}: band ${r.band}, expected ${math.bandOf(r.cells)}`);
         const next = await balance(page);
-        const expect = math.returnFor(500, r.cells, v.pays) - 500;
+        const expect = math.returnFor(500, r.cells, table) - 500;
         if (next - wallet !== expect) throw new Error(`cells ${r.cells}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, v.route + '-390.png') });
       }
-      console.log(`ok: 8 deals on ${v.route}: the matching moves are the ones the math finds, the grid ends upright, the band is right and each wallet change equals the math's pay`);
+      console.log(`ok: 8 deals on ${v.route} with the ${risk} table match the math`);
+      }
       const small = await page.$$eval('.symmetrygrid button, .symmetrygrid a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();

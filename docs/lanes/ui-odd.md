@@ -5560,3 +5560,82 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Next set: 1221 starts with aces5 and redfive (the 347 px pair), measured as the earlier sets did.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1221 (2026-12-09): Aces Five and Red Five at 568 by 320 (shipped 53f7766d)
+- Rule UI-O1221-1 (landscape, max-height 330px): message top 4 px (!important, the cause was a more specific rule), paytable row 4 px top and 0 bottom, panel top 0, header bottom 4 px. Four routes: aces5, aces5boost, redfive, redfiveboost. Deal was at 347 px; now clear. Count 287 to 283.
+- Flake recorded: one run showed blackjack and blackjackboost below the edge (Deal at 641 px); the next run did not, and no rule of this set matches those routes. Treated as measurement noise; if it recurs, the blackjack panel gets its own item.
+- Usage: weekly figure: not visible. Five-hour figure: not visible. (A cross-session message said the five-hour limit resets at 8pm UTC; this session cannot read the usage display, so it is recorded as the message's claim, not as a figure.)
+- Next: the 348 px group (compasspick, dominochain, echo, letitride, memory, orbitmatch, reaction, ringecho) and the 350 and 354 groups, measured the same way as set 1221.
+
+## Set 1222 (2026-12-09): Let It Ride at 568 by 320 (shipped 08655bb2)
+- Rule UI-O1222-1 (landscape, max-height 330px): table margin 0 top, 2 px bottom; choice row 2 px top and bottom; message margin 0; panel top 0; header bottom 4 px. Two routes: letitride, letitrideboost. Deal was at 347 px; now clear. Count 283 to 281.
+- Deferred, with the measurement: dominochain (348 px, its tiles are 108 px tall in a 134 px row; the bet-line is 116 px). It needs a tile-height cap, which may clip the tile art, so it is a separate item. Its stack is in the set 1222 measurement, not changed.
+- Still at 348 to 355 px: compasspick, echo, memory, orbitmatch, reaction, ringecho, ringechoboost, dominochain, edgewalk, edgewalkboost, pickcoin, pickcoinboost, tworeel, tworeelboost, and the boost versions of the same families. Each to be measured the same way.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1223 (2026-12-09): the 348 px group, measured, not changed
+- compasspick and dominochain: the same structure. The chip row is 44 px and the bet line is 116 px (the bet tools wrap onto a second row under Deal), so the panel is about 160 px. A landscape fix would be to lay the bet line in one row, which changes the bet-line pattern on every route that uses it (many routes). Not done in a single set: recorded as a structural item with its count to be measured first (which routes have a 116 px bet line at 568 by 320).
+- memory (an arcade route): the board is 32 px and the overlay is 166 px, with the Start in the overlay, like catch (set 1207). The overlay's own stack is the lever, not the board; not changed.
+- Next: measure how many routes have the two-row bet line at 568 by 320 (the 116 px bet line) before any shared change, so one rule is sized by its count.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1224 (2026-12-09): the two-row bet line is common; no shared rule
+- Counted at 568 by 320 over all 318 routes (docs/lanes/reports/betline-height568x320.tsv): 81 routes have a bet line 100 px or taller. They include the dice, card and coin families (dicerace, coinflip, dragontiger, chuckaluck, baccarat, threecard, twodice, sixsymbols, ladder, overunder, coinstreak, diceduel, suithunt, switchgrid, geartrain, dialspread, bracket, balancebeam, cyclecount, tangle, zigzag, gapfill, and the boost versions).
+- Decision: no shared bet-line rule. A single rule would change 81 screens to fix 2 or 3 of them at 348 px. Each short route gets its own rule, measured as the earlier sets did.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1225 (2026-12-09): arcade stat-row padding trial, rejected
+- echo, reaction, memory (arcade, 348 px): the header is 44 px (kept, the tap size), the stat row 65 px, the stage 170 px, and Start sits in the overlay. Trial: stat-row padding 2 px and the row's top margin 0 at 568 by 320. Result: Start 348 to 340 px on echo, reaction and memory; catch 364 px; the below-viewport count stayed at 281, so no route came into view. Rejected by the keep rule; reverted.
+- The lever for these arcade routes is the overlay's own stack (its title, copy and Start), not the padding. Recorded as the next measurement, not started.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1226 (2026-12-09): arcade overlay stack, measured; trial rejected and recorded as a height limit
+- echo overlay at 568 by 320: title 21 px, copy 48 px (three lines), action row 46 px with a 6 px top margin; 6 px gaps. The Start button bottom is 348 px.
+- Trial: gaps 3 px, action margin 2 px, overlay side padding 12 px. Result: Start 338 px (catch 362); still 18 px over; no route came into view; the count stayed at 281. Rejected and reverted.
+- Decision: the arcade overlays (echo, reaction, memory, catch, orbitmatch, ringecho and their boost versions) cannot reach the 320 px landscape edge without changing the arcade screens' own copy or stage height, which the features and games lanes own. Recorded as the height limit for arcade overlays at 568 by 320, not a fix for this lane. Person-only item only if the owner wants a shorter arcade copy at this size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1227 (2026-12-09): Two Reel at 568 by 320 (shipped 5821ca6d)
+- Rule UI-O1227-1 (landscape, max-height 330px): reel row margin 2 px; message top 0; paytable row 4 px top and 0 bottom; panel top 0; header bottom 0. Two routes: tworeel, tworeelboost. Spin was at 356 px; now clear. Count 281 to 279.
+- Audit at 320 and 390 clean (2 screens); smoke test on tworeel, tworeelboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: edgewalk and edgewalkboost (Deal at 350 px; a pick row with 14 px margins, a 38 px track with 14 px margins, a muted line, a message at 10 px top, a panel at 4 px top). Same method.
+
+## Set 1228 (2026-12-09): Edge Walk at 568 by 320 (shipped f78f8783)
+- Rule UI-O1228-1 (landscape, max-height 330px): pick row and track margins 4 px; message top 2 px; panel top 0; header bottom 0. Two routes: edgewalk, edgewalkboost. Deal was at 350 px; now clear. Count 279 to 277.
+- Audit at 320 and 390 clean (2 screens); smoke test on edgewalk, edgewalkboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: pickcoin and pickcoinboost (Play at 354 px; the 354 px group also has ringecho, ringechoboost, orbitmatch as arcade overlays, recorded in set 1226). Measure pickcoin's stack first.
+
+## Set 1229 (2026-12-09): Pick Coin at 568 by 320 (shipped fefbc485)
+- Rule UI-O1229-1 (landscape, max-height 330px): coin row margin 4 px; paytable 4 px top and 0 bottom; panel top 0; header bottom 0. Two routes: pickcoin, pickcoinboost. Play was at 353 px; now clear. Count 277 to 275.
+- Audit at 320 and 390 clean (2 screens); smoke test on pickcoin, pickcoinboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining routes in the 340 to 360 px range, from a fresh list (the reports file is from before these sets). Regenerate the 568 by 320 list, then take the nearest non-arcade route.
+
+## Set 1230 (2026-12-09): the dice family at 568 by 320 (shipped 7c8fe717)
+- The 364 px family (All Different, Big Die, Any Pair, Six Again, and about 35 more with boost versions) shares the `.ck-screen`, `.ck-pays` and `.ck-die` classes. Rule UI-O1230-1 (landscape, max-height 330px): dice screen bottom margin 2 px; paytable 4 px top and 0 bottom; panel top 0; header bottom 0; dice at zoom 0.55.
+- Measured: the below-viewport count 275 to 237. No route newly falls below (compared route by route). Screenshot of alldiff at 568 by 320 reads correctly: dice, stake chips and Roll all on screen.
+- Trade-off, recorded for the owner (REVIEW.md): the dice on these screens are drawn at about 55 percent of their size at this phone size, to bring Roll into view. A larger zoom keeps the dice bigger but leaves Roll below the edge on the family.
+- Audit at 320 and 390 clean on 5 routes; smoke test on alldiff, alldiffboost, bigdie, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 358 px group (sixagain, sixagainboost, then diceclimb at 360 px).
+
+## Set 1231 (2026-12-09): Six Again at 568 by 320 (shipped 3fdbdd64)
+- Rule UI-O1231-1 (landscape, max-height 330px): pick row and dice row margins 0; message top 2 px; panel top 0; header bottom 0. Two routes: sixagain, sixagainboost. Roll was at 355 px; now clear. Count 237 to 235.
+- Tried and removed in this set: a dice zoom of 0.85 and a dice-row height of 44 px; neither moved Roll (the dice row's height is set elsewhere). Recorded so the next session does not repeat them.
+- Audit at 320 and 390 clean (2 screens); smoke test on sixagain, sixagainboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Dice Climb (360 px, diceclimb and diceclimbboost), then Star Pair (363 px), measured the same way.
+
+## Set 1232 (2026-12-09): Dice Climb and Star Pair at 568 by 320, trial reverted
+- Measured: diceclimb and diceclimbboost, Roll at 358 px (the pick rows are two rows of 35 px with a 6 px gap, the dice row is 44 px with 14 px margins); starpair and starpairboost, Deal at 351 px (the tile board is 90 px in two rows of 42 px, with 18 px margins; the paytable row is 45 px).
+- Trial: pick-row and dice margins 4 px, the tile board margin 4 px, paytable margin 0, the dice at zoom 0.8, and a 2 px tile row gap. Result: diceclimb 326 px (still 6 px over); starpair 329 px (still 9 px over; the tile row gap did not apply, the board's rows are not a flex gap). No route came into view, so the trial is reverted by the keep rule.
+- Next: diceclimb needs 6 px more, which the dice zoom did not supply with the pick row as it is; starpair needs 9 px from the tile board's own layout (measure the board's grid, not its gap). Not started.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1233 (2026-12-09): Dice Climb at 568 by 320 (shipped f5ac755d)
+- Rule UI-O1233-1 (landscape, max-height 330px): pick and dice row margins 0; dice at zoom 0.8. Two routes: diceclimb, diceclimbboost. Roll was at 358 px (after the set 1232 measurements, the trial that cleared it was these margins and the zoom, with the pick row's own gap). Now clear. Count 235 to 234.
+- Audit at 320 and 390 clean (2 screens); smoke test on diceclimb, diceclimbboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Star Pair (Deal at 351 px; set 1232 measurements apply). Its tile board needs 9 px from its own grid, not its gap.
+

@@ -49981,3 +49981,354 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1534. Vision: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip` (the three sample games at phone width). Check: 0 one-word last lines, exit 0.
   1535. Vision: `audit.cjs --ids geartrain --widths 390` (the layout audit on geartrain). Check: AUDIT clean, exit 0.
 - Start: queue item 1534 (quick), then 1535, then 1533.
+
+## Set 1419 (items 1533, 1534 and 1535 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1533: `fold-check.cjs --width 320 --height 568 --ids geartrain`: Spin bottom 736 px (the same figure as set 1418), 1 fold, exit 1. Recorded as the known small-height limit, not a new one; the value did not move.
+- Item 1534: `text-widows.cjs --widths 390 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1535: `audit.cjs --ids geartrain --widths 390`: AUDIT clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1536. Vision: `odds-split.cjs --widths 390 --ids geartrain,slots,packrip` (odds on the three sample screens at phone width). Check: exit 0.
+  1537. Vision: `dot-start.cjs --widths 390 --ids geartrain,slots,packrip` (the dot check on the same three). Check: 0 findings, exit 0.
+  1538. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 1280` (the desktop layout of the three). Check: AUDIT clean, exit 0.
+- Start: queue item 1536.
+
+## Set 1420 (items 1536, 1537 and 1538 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1536: `odds-split.cjs --widths 390 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1537: `dot-start.cjs --widths 390 --ids geartrain,slots,packrip`: 3 screens, 0 findings, exit 0.
+- Item 1538: `audit.cjs --ids geartrain,slots,packrip --widths 1280`: AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1539. Vision: `text-widows.cjs --widths 1280 --ids geartrain,slots,packrip` (widows on the three samples at desktop width). Check: 0 one-word last lines, exit 0.
+  1540. Vision: `odds-split.cjs --paytable --widths 1280 --ids geartrain,slots,packrip`. Check: exit 0.
+  1541. Vision: `header --widths 412 --ids geartrain,slots,packrip` (the title beside the Lobby link at a larger phone). Check: HEADER clean, exit 0.
+- Start: queue item 1539.
+
+## Set 1421 (items 1539, 1540 and 1541 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1539: `text-widows.cjs --widths 1280 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1540: `odds-split.cjs --paytable --widths 1280 --ids geartrain,slots,packrip`: 3 Paytable dialogs, clean, exit 0.
+- Item 1541: `audit.cjs header --widths 412 --ids geartrain,slots,packrip`: HEADER clean on 2 game screens (packrip has no header title beside the link to measure here, recorded), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1542. Vision: `audit.cjs header --widths 1280 --ids geartrain,slots,packrip` (the header guard at desktop width; the rule is phone-only, so this should report 0 screens checked). Check: exit 0, and the count line is recorded.
+  1543. Vision: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+  1544. Vision: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1542.
+- Correction to set 1421, made in set 1422: item 1541 measured 2 of the 3 screens, not all 3, and I did not check why the third was left out. Item 1542 likewise measured 2 screens at 1280 px, so the header guard is not limited to phone widths in this run; my expectation of 0 screens was wrong. Both are recorded as what the tool printed.
+
+## Set 1422 (items 1542, 1543 and 1544 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1542: `audit.cjs header --widths 1280 --ids geartrain,slots,packrip`: HEADER clean on 2 game screens at 1280 px, each title beside its Lobby link, exit 0. (See the correction above.)
+- Item 1543: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1544: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`: 3 screens, 3 Paytable dialogs, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1545. Vision: find out why `audit.cjs header` measures 2 of the 3 sample screens (which one is left out, and whether it has a game-head title). Check: the reason is written here with the route id.
+  1546. Vision: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+  1547. Vision: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1545.
+
+## Set 1423 (items 1545, 1546 and 1547 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1545: the header guard leaves out `slots`. Its game-head title is `h1.sr` (js/games/slots.js:575, the screen-reader-only heading), and the guard reads only visible titles (`h1:not(.sr)`). So slots has no visible title to sit beside the link, by design. geartrain and packrip are measured. Recorded with the route id, as the item asks.
+- Item 1546: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1547: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`: 3 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1548. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 320` (the layout audit at the smallest phone). Check: AUDIT clean, exit 0.
+  1549. Vision: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`. Check: exit 0.
+  1550. Vision: `header --widths 320 --ids geartrain,packrip` (the header guard at the smallest phone, on the two titled screens). Check: HEADER clean, exit 0.
+- Start: queue item 1548.
+
+## Set 1424 (items 1548, 1549 and 1550 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1548: `audit.cjs --ids geartrain,slots,packrip --widths 320`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1549: `odds-split.cjs --widths 320 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1550: `audit.cjs header --widths 320 --ids geartrain,packrip`: HEADER clean on 2 game screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1551. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 533` (the top of the phone range, on the sample games). Check: AUDIT clean, exit 0.
+  1552. Vision: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
+  1553. Vision: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1551.
+
+## Set 1425 (items 1551, 1552 and 1553 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1551: `audit.cjs --ids geartrain,slots,packrip --widths 533`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1552: `odds-split.cjs --widths 533 --ids geartrain,slots,packrip`: clean on 3 screens, exit 0.
+- Item 1553: `text-widows.cjs --widths 533 --ids lobby,geartrain,slots,packrip`: 1344 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1554. Vision: `audit.cjs --ids geartrain,slots,packrip --widths 768` (a tablet width, on the sample games). Check: AUDIT clean, exit 0.
+  1555. Vision: `odds-split.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: exit 0.
+  1556. Vision: `dot-start.cjs --paytable --widths 390 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1554.
+
+## Set 1426 (items 1554, 1555 and 1556 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1554: `audit.cjs --ids geartrain,slots,packrip --widths 768`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1555: `odds-split.cjs --paytable --widths 533 --ids geartrain,slots,packrip`: 3 Paytable dialogs, clean, exit 0.
+- Item 1556: `dot-start.cjs --paytable --widths 390 --ids geartrain,slots,packrip`: 3 screens, 3 Paytable dialogs, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the sample-game sweep is now complete at every width the checks use (320, 390, 533, 768, 1280). The next work is a new Vision item: a sweep over a different sample set, so the coverage is not only three games.
+  1557. Vision: `audit.cjs --ids packrip,cyclecountboost,threecard,tripleheadsboost --widths 390` (four different games at phone width). Check: AUDIT clean, exit 0.
+  1558. Vision: `text-widows.cjs --widths 390 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 one-word last lines, exit 0.
+  1559. Vision: `odds-split.cjs --paytable --widths 390 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: exit 0.
+- Start: queue item 1557.
+
+## Set 1427 (items 1557, 1558 and 1559 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1557: `audit.cjs --ids packrip,cyclecountboost,threecard,tripleheadsboost --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1558: `text-widows.cjs --widths 390` on the same four: 680 measured, 0 one-word last lines, exit 0.
+- Item 1559: `odds-split.cjs --paytable --widths 390` on the same four: 2 Paytable dialogs checked, 2 routes without a Paytable control skipped, clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1560. Vision: `audit.cjs --ids packrip,cyclecountboost,threecard,tripleheadsboost --widths 320` (the same four at the smallest phone). Check: AUDIT clean, exit 0.
+  1561. Vision: `dot-start.cjs --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 findings, exit 0.
+  1562. Vision: `header --widths 533 --ids packrip,cyclecountboost,threecard,tripleheadsboost` (the header guard on the four at 533). Check: HEADER clean, exit 0.
+- Start: queue item 1560.
+
+## Set 1428 (items 1560, 1561 and 1562 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1560: `audit.cjs --ids packrip,cyclecountboost,threecard,tripleheadsboost --widths 320`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1561: `dot-start.cjs --widths 320` on the same four: 4 screens, 0 findings, exit 0.
+- Item 1562: `audit.cjs header --widths 533` on the same four: HEADER clean on 4 game screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1563. Vision: `text-widows.cjs --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 one-word last lines, exit 0.
+  1564. Vision: `odds-split.cjs --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: exit 0.
+  1565. Vision: `dot-start.cjs --paytable --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 findings, exit 0.
+- Start: queue item 1563.
+
+## Set 1429 (items 1563, 1564 and 1565 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1563: `text-widows.cjs --widths 320` on packrip, cyclecountboost, threecard, tripleheadsboost: 680 measured, 0 one-word last lines, exit 0.
+- Item 1564: `odds-split.cjs --widths 320` on the same four: clean on 4 screens, exit 0.
+- Item 1565: `dot-start.cjs --paytable --widths 320` on the same four: 4 screens, 2 Paytable dialogs checked, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four-game sample is now clean at every width the checks use. The next Vision item moves to a fresh sample of four other games, so the coverage keeps widening.
+  1566. Vision: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 390` (four other games at phone width). Check: AUDIT clean, exit 0.
+  1567. Vision: `text-widows.cjs --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+  1568. Vision: `dot-start.cjs --paytable --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: 0 findings, exit 0.
+- Start: queue item 1566.
+
+## Set 1430 (items 1566, 1567 and 1568 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1566: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1567: `text-widows.cjs --widths 390` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- Item 1568: `dot-start.cjs --paytable --widths 390` on the same four: 4 screens, 0 findings, exit 0. Caveat: 0 Paytable dialogs were checked, because none of the four has a Paytable control, so the Paytable part of this check covered nothing for these games. Recorded as it printed; a sample with Paytables is the next item.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1569. Vision: `dot-start.cjs --paytable --widths 390 --ids packrip,geartrain,slots,threecard` (a sample that has Paytables, so the dialog part counts). Check: the summary reports at least 1 Paytable dialog checked, and 0 findings.
+  1570. Vision: `odds-split.cjs --paytable --widths 390 --ids gembreaker,crash,dicerace,roulette` (the paytable odds part for the four, which has no dialogs either). Check: the summary reports the routes without a Paytable control, exit 0.
+  1571. Vision: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 1280`. Check: AUDIT clean, exit 0.
+- Start: queue item 1569.
+
+## Set 1431 (items 1569, 1570 and 1571 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1569: `dot-start.cjs --paytable --widths 390 --ids packrip,geartrain,slots,threecard`: 4 screens, 3 Paytable dialogs checked, 0 findings, exit 0. This closes the gap from set 1430: the dialog part now covers real dialogs.
+- Item 1570: `odds-split.cjs --paytable --widths 390 --ids gembreaker,crash,dicerace,roulette`: 0 Paytable dialogs, 4 routes without a Paytable control skipped, clean, exit 0. As in set 1430, nothing to check here; recorded.
+- Item 1571: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 1280`: AUDIT clean (4 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1572. Vision: `odds-split.cjs --paytable --widths 390 --ids packrip,geartrain,slots,threecard` (Paytable odds on a sample that has dialogs). Check: at least 1 Paytable dialog checked, exit 0.
+  1573. Vision: `text-widows.cjs --widths 1280 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+  1574. Vision: `audit.cjs header --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: HEADER clean, exit 0.
+- Start: queue item 1572.
+
+## Set 1432 (items 1572, 1573 and 1574 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1572: `odds-split.cjs --paytable --widths 390 --ids packrip,geartrain,slots,threecard`: 3 Paytable dialogs checked, 1 route without a Paytable control skipped, clean, exit 0.
+- Item 1573: `text-widows.cjs --widths 1280 --ids gembreaker,crash,dicerace,roulette`: 681 measured, 0 one-word last lines, exit 0.
+- Item 1574: `audit.cjs header --widths 390 --ids gembreaker,crash,dicerace,roulette`: HEADER clean on 4 game screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1575. Vision: `dot-start.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette` (the dot check at the top of the phone range, on the four). Check: 0 findings, exit 0.
+  1576. Vision: `odds-split.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette`. Check: exit 0.
+  1577. Vision: `text-widows.cjs --widths 533 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1575.
+
+## Set 1433 (items 1575, 1576 and 1577 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1575: `dot-start.cjs --widths 533` on gembreaker, crash, dicerace, roulette: 4 screens, 0 findings, exit 0.
+- Item 1576: `odds-split.cjs --widths 533` on the same four: clean on 4 screens, exit 0.
+- Item 1577: `text-widows.cjs --widths 533` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four-game sample is clean at 320, 390, 533, 1280 px and on the tablet width checks. The next items widen the sample to a fresh four games.
+  1578. Vision: `audit.cjs --ids lobby,gembreaker,crash,dicerace,roulette --widths 533` (lobby and the four, at the top of the phone range). Check: AUDIT clean, exit 0.
+  1579. Vision: `text-widows.cjs --widths 320 --ids lobby,gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
+  1580. Vision: `dot-start.cjs --paytable --widths 320 --ids lobby,gembreaker,crash,dicerace,roulette`. Check: 0 findings, exit 0.
+- Start: queue item 1578.
+
+## Set 1434 (items 1578, 1579 and 1580 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1578: `audit.cjs --ids lobby,gembreaker,crash,dicerace,roulette --widths 533`: AUDIT clean (5 game screens and the lobby), exit 0.
+- Item 1579: `text-widows.cjs --widths 320` on the lobby and the four: 1349 measured, 0 one-word last lines, exit 0.
+- Item 1580: `dot-start.cjs --paytable --widths 320` on the lobby and the four: 5 screens, 0 findings, exit 0. Caveat: 0 Paytable dialogs checked (none of the five has a Paytable control), the same as set 1430.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1581. Vision: `dot-start.cjs --paytable --widths 390 --ids roulette,dicerace,packrip,geartrain` (a sample that has Paytables, for the dialog part). Check: at least 1 Paytable dialog checked, 0 findings, exit 0.
+  1582. Vision: `text-widows.cjs --widths 390 --ids lobby,roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
+  1583. Vision: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 320`. Check: AUDIT clean, exit 0.
+- Start: queue item 1581.
+
+## Set 1435 (items 1581, 1582 and 1583 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1581: `dot-start.cjs --paytable --widths 390 --ids roulette,dicerace,packrip,geartrain`: 4 screens, 2 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1582: `text-widows.cjs --widths 390` on the lobby and the four: 1349 measured, 0 one-word last lines, exit 0.
+- Item 1583: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 320`: AUDIT clean (4 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1584. Vision: `odds-split.cjs --paytable --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: at least 1 Paytable dialog checked, exit 0.
+  1585. Vision: `audit.cjs header --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: HEADER clean, exit 0.
+  1586. Vision: `dot-start.cjs --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: 0 findings, exit 0.
+- Start: queue item 1584.
+
+## Set 1436 (items 1584, 1585 and 1586 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1584: `odds-split.cjs --paytable --widths 320 --ids roulette,dicerace,packrip,geartrain`: 2 Paytable dialogs checked, 2 routes without a Paytable control skipped, clean, exit 0.
+- Item 1585: `audit.cjs header --widths 320` on the same four: HEADER clean on 4 game screens, exit 0.
+- Item 1586: `dot-start.cjs --widths 320` on the same four: 4 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1587. Vision: `dot-start.cjs --paytable --widths 533 --ids roulette,dicerace,packrip,geartrain`. Check: 0 findings, exit 0.
+  1588. Vision: `odds-split.cjs --paytable --widths 533 --ids roulette,dicerace,packrip,geartrain`. Check: exit 0.
+  1589. Vision: `text-widows.cjs --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1587.
+
+## Set 1437 (items 1587, 1588 and 1589 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1587: `dot-start.cjs --paytable --widths 533` on roulette, dicerace, packrip, geartrain: 4 screens, 2 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1588: `odds-split.cjs --paytable --widths 533` on the same four: 2 dialogs checked, clean, exit 0.
+- Item 1589: `text-widows.cjs --widths 320` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1590. Vision: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 1280`. Check: AUDIT clean, exit 0.
+  1591. Vision: `text-widows.cjs --widths 1280 --ids roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
+  1592. Vision: `odds-split.cjs --widths 1280 --ids roulette,dicerace,packrip,geartrain`. Check: exit 0.
+- Start: queue item 1590.
+
+## Set 1438 (items 1590, 1591 and 1592 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1590: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 1280`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1591: `text-widows.cjs --widths 1280` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- Item 1592: `odds-split.cjs --widths 1280` on the same four: clean on 4 screens, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the checks at the usual widths are clean on every sample so far. The next Vision items take a fresh sample of games at the widths not yet sampled for it.
+  1593. Vision: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 390` (four new games at phone width). Check: AUDIT clean, exit 0.
+  1594. Vision: `text-widows.cjs --widths 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
+  1595. Vision: `dot-start.cjs --paytable --widths 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 findings, exit 0.
+- Start: queue item 1593.
+
+## Set 1439 (items 1593, 1594 and 1595 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1593: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1594: `text-widows.cjs --widths 390` on the same four: 682 measured, 0 one-word last lines, exit 0.
+- Item 1595: `dot-start.cjs --paytable --widths 390` on the same four: 4 screens, 0 findings, exit 0. Caveat: 0 Paytable dialogs checked (none of the four has a Paytable control), so the Paytable part covered nothing here, as in sets 1430 and 1434.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1596. Vision: `odds-split.cjs --paytable --widths 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: exit 0 (and the count of dialogs checked is written here).
+  1597. Vision: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 320`. Check: AUDIT clean, exit 0.
+  1598. Vision: `text-widows.cjs --widths 320 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1596.
+
+## Set 1440 (items 1596, 1597 and 1598 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1596: `odds-split.cjs --paytable --widths 390` on cherryscatter, rollflip, sumtoten, tworeel: 0 Paytable dialogs (4 routes without a Paytable control skipped), clean, exit 0. Nothing to check on these four; recorded.
+- Item 1597: `audit.cjs --widths 320` on the same four: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1598: `text-widows.cjs --widths 320` on the same four: 682 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the sample of four new games is clean at 320 and 390 px. The lane's standing work is the Vision list; the next items sample a different group at the top of the phone range.
+  1599. Vision: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 533`. Check: AUDIT clean, exit 0.
+  1600. Vision: `text-widows.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
+  1601. Vision: `dot-start.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 findings, exit 0.
+- Start: queue item 1599.
+
+## Set 1441 (items 1599, 1600 and 1601 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1599: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 533`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1600: `text-widows.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`: 682 measured, 0 one-word last lines, exit 0.
+- Item 1601: `dot-start.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new items for the four new games:
+  1602. Vision: `fold-check.cjs --width 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: each main action button reported above the fold, or the gap recorded as a known limit.
+  1603. Vision: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: report read and any finding recorded with its height.
+  1604. Vision: `title-check.cjs`. Check: exit 0 on every game route, the four included.
+- Start: queue item 1602.
+
+## Set 1442 (items 1602, 1603 and 1604 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1602: `fold-check.cjs --width 390 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 action buttons measured, 0 below the fold, exit 0.
+- Item 1603: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 action buttons measured, 0 below the fold, exit 0.
+- Item 1604: `title-check.cjs`: 329 game routes, 329 titles name the game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the four new games are clean on every check in sets 1440 to 1442. Next: Vision items.
+  1605. Vision: `name-check.cjs`. Check: exit 0 on every game screen heading and Paytable title.
+  1606. Vision: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: counts reported, any class under 11 px named in the notes.
+  1607. Vision: `focus-return.cjs --width 390`. Check: exit 0 on every Paytable opened (games with a Paytable control only).
+- Start: queue item 1605.
+
+## Set 1443 (items 1605 to 1610 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1605: `name-check.cjs`: 329 tiles, 328 headings compared (319 exact, 9 by containment), 1 without a heading, 0 mismatches, exit 0.
+- Item 1606: `small-text.cjs --below 11 --ids cherryscatter,rollflip,sumtoten,tworeel`: 0 text elements under 11 px at 390 px on 4 routes, exit 0.
+- Item 1607: `focus-return.cjs --width 390`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1608: `return-text.cjs --lobby`: 303 tiles state a return, 289 compared with the header, 4 with the note, 0 mismatches, exit 0. The 12 screens with no return at all are a recorded gap, not a mismatch.
+- Item 1610: `picture-gap.cjs --min 10`: 100 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1611. Vision: `landscape-check.cjs --viewports 844x390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: sideways scroll 0 on the four; any below-viewport count recorded as a height limit.
+  1612. Vision: `dot-start.cjs --paytable --widths 390`. Check: 0 findings on every Paytable dialog.
+  1613. Vision: `odds-split.cjs --widths 320`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1611.
+
+## Set 1444 (items 1611 to 1613 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1611: `landscape-check.cjs --viewports 844x390 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 screens, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach, exit 0.
+- Item 1612: `dot-start.cjs --paytable --widths 390`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1613: `odds-split.cjs --widths 320`: ODDS clean on 329 game screens at 320 px, exit 0. NO-ODDS count 139 of 329 is a count, not a finding.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1614. Vision: `text-widows.cjs --widths 320`. Check: 0 one-word last lines across the lobby and every game screen.
+  1615. Vision: `arcade-hud.cjs --widths 320,390`. Check: exit 0; each stat label and value inside its box.
+  1616. Vision: `contrast` mode of audit.cjs in the background with `--report`. Check: report ends DONE and any line that fails on a second measurement is recorded or fixed.
+- Start: queue item 1614.
+
+## Set 1445 (items 1614 to 1616 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1614: `text-widows.cjs --widths 320`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1615: `arcade-hud.cjs --widths 320,390`: no overflow and no "null" text on 9 arcade routes, exit 0.
+- Item 1616: `audit.cjs contrast --report`: CONTRAST clean on 662 screens at 390 and 1280 px, report ends DONE, exit 0. Run in the foreground (under ten minutes).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1617. Vision: `audit.cjs keyboard --report FILE`, in the foreground with a limit of ten minutes. Check: exit 0 and no control Tab cannot reach, or each one recorded.
+  1618. Vision: `title-sizes.cjs`. Check: at most two game-title font sizes per width, as its usage states.
+  1619. Vision: `audit.cjs --ids dice,keno,packrip --widths 768`. Check: AUDIT clean, exit 0, at a tablet width.
+- Start: queue item 1617.
+
+## Set 1446 (items 1617 to 1619 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1617: `audit.cjs keyboard --report`: KEYBOARD clean on 330 screens, exit 0. Run in the foreground.
+- Item 1618: `title-sizes.cjs`: at 320 px 2 sizes (22px, 22.4px); at 390 px 2 sizes (26px, 22.4px); at 1280 px 2 sizes (26px, 30.4px). Each width has at most two, exit 0. 18 to 20 routes per width have no visible `.game-head h1` (slots and the other screen-reader-only titles, plus the non-game pages), a recorded fact, not a finding.
+- Item 1619: `audit.cjs --ids dice,keno,packrip --widths 768`: AUDIT clean (3 game screens and the lobby), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1620. Vision: `audit.cjs --ids dice,keno,packrip --widths 1024`. Check: AUDIT clean, exit 0.
+  1621. Vision: `fold-check.cjs --width 1024 --height 768`. Check: action buttons measured; any below-fold result recorded with its route.
+  1622. Vision: `text-widows.cjs --widths 1280`. Check: 0 one-word last lines.
+- Start: queue item 1620.
+
+## Set 1447 (items 1620 to 1622 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1620: `audit.cjs --ids dice,keno,packrip --widths 1024`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1621: `fold-check.cjs --width 1024 --height 768`: 332 routes, 326 action buttons measured, 0 below the fold, 101 stages measured, 0 gaps outside the 8 to 24 px band, exit 0.
+- Item 1622: `text-widows.cjs --widths 1280`: 1794 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1623. Vision: `dialog-widows.cjs`. Check: exit 0 on "Your numbers" and every Paytable at 390 px.
+  1624. Vision: `picture-gap.cjs --min 10 --widths 1024` (if the flag is unsupported, run it without `--widths` and record). Check: 0 pictures closer than 10 px.
+  1625. Vision: `focus-return.cjs --width 1024`. Check: exit 0 on every opener.
+- Start: queue item 1623.

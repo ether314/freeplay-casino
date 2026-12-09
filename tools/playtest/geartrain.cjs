@@ -30,12 +30,21 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'geartrain', pays: math.PAYS, pct: 96 }, { route: 'geartrainboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'geartrain', pays: math.PAYS, wild: math.WILD_PAYS, pct: 96 }, { route: 'geartrainboost', pays: math.BOOST_PAYS, wild: math.BOOST_WILD_PAYS, pct: 102 }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.gt-board');
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(outDir, v.route + '-ready-390.png') });
+      for (const risk of ['calm', 'wild']) {
+        // a fresh ₿100 wallet for each table: sixteen ₿5 deals on a table that pays nothing most of the time could otherwise drain it and stop a deal from starting
+        await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForSelector('.gt-board');
+        await page.waitForTimeout(400);
+        await page.locator(`.gt-riskbtn[data-risk="${risk}"]`).click();
+        check(await page.locator(`.gt-riskbtn[data-risk="${risk}"]`).getAttribute('aria-checked') === 'true', `${v.route}: ${risk} is selected`);
+        const table = risk === 'wild' ? v.wild : v.pays;
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.evaluate(() => document.querySelector('.gt-board').classList.remove('done'));
@@ -49,12 +58,13 @@ server.listen(0, '127.0.0.1', async () => {
         r.angles.forEach((a, g) => { if (!(Math.abs(Math.abs(a) / 360 - Math.round(Math.abs(a) / 360)) < 1e-6)) throw new Error(`teeth ${r.teeth}: gear ${g} ends at ${a} degrees, not a whole turn`); });
         if (r.lit.length !== 1 || r.lit[0] !== math.bandOf(turns)) throw new Error(`teeth ${r.teeth}: lit band ${r.lit}, expected ${math.bandOf(turns)}`);
         const next = await balance(page);
-        const expect = math.returnFor(500, r.teeth, v.pays) - 500;
+        const expect = math.returnFor(500, r.teeth, table) - 500;
         if (next - wallet !== expect) throw new Error(`teeth ${r.teeth}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, v.route + '-390.png') });
       }
-      console.log(`ok: 8 spins on ${v.route}: the turns equal lcm / first gear's teeth, every mark ends at the top, the lit band is right and each wallet change equals the math's pay`);
+      console.log(`ok: 8 spins on ${v.route} with the ${risk} table: the turns, every mark home, the band and each wallet change match the math`);
+      }
       const small = await page.$$eval('.geartrain button, .geartrain a.back', (els) => els.filter((e) => e.offsetParent !== null).map((e) => ({ t: e.textContent.trim().slice(0, 12), h: Math.round(e.getBoundingClientRect().height) })).filter((e) => e.h < 44));
       check(small.length === 0, 'every control is at least 44 px tall' + (small.length ? ' ' + JSON.stringify(small) : ''));
       await page.getByRole('button', { name: 'Paytable' }).click();

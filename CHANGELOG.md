@@ -1,3 +1,35 @@
+## UI lane: Dice Climb's Roll button is on screen on a phone held sideways at 568 by 320
+
+The pick and dice rows have no vertical margin in that size, and the dice are drawn a little smaller, so Roll ends above the bottom edge. The routes below 320 px go from 235 to 234.
+
+## UI lane: Six Again's Roll button is on screen on a phone held sideways at 568 by 320
+
+The pick row, the dice row and the message sit a few pixels closer in that size, so Roll ends above the bottom edge. The routes below 320 px go from 237 to 235.
+
+## UI lane: the dice games' Roll button is on screen on a phone held sideways at 568 by 320
+
+At that size the dice are drawn smaller (55 percent) and the rows around them sit closer, so Roll ends above the bottom edge on All Different and its family. Routes below 320 px go from 275 to 237; the dice are smaller on those screens.
+
+## UI lane: Pick Coin's Play button is on screen on a phone held sideways at 568 by 320
+
+The coin row and the paytable sit a few pixels closer in that size, so Play ends above the bottom edge. The routes below 320 px go from 277 to 275.
+
+## UI lane: Edge Walk's Deal button is on screen on a phone held sideways at 568 by 320
+
+The pick row, the track and the message sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 279 to 277.
+
+## UI lane: Two Reel's Spin button is on screen on a phone held sideways at 568 by 320
+
+The reel row, the message and the paytable sit a few pixels closer in that size, so Spin ends above the bottom edge. The routes below 320 px go from 281 to 279.
+
+## UI lane: Let It Ride's Deal button is on screen on a phone held sideways at 568 by 320
+
+The table, the choice buttons and the header sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 283 to 281.
+
+## UI lane: Aces Five and Red Five's Deal button is on screen on a phone held sideways at 568 by 320
+
+The message, paytable and bet panel sit a few pixels closer in that size, so Deal ends above the bottom edge. The routes below 320 px go from 287 to 283.
+
 ## UI lane: New High and Two Bag's main buttons are on screen on a phone held sideways at 568 by 320
 
 The gaps above the pick row and the board are tighter in that size, as on Roll Flip. The routes below 320 px go from 291 to 287.
@@ -62,6 +94,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 
 ## Games lane: Symmetry Grid, a pattern game (NEW)
 
+- Symmetry Grid has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for a pattern with no symmetry (more than half of the deals) and moving that money to the symmetric ones, up to 20.44× for all eight (24.28× on the Boost). The Paytable shows both. The grid is drawn smaller so Deal stays above the fold.
+
 - A 3×3 grid of light and dark cells is dealt, and the game turns and flips it, one move at a time, to see whether it looks the same: a quarter turn, a half turn, a left-right mirror, an up-down mirror and the two diagonal mirrors. The set of moves that match decides the pay: no symmetry 0.2×, one mirror line 1×, a half turn only 3×, two diagonal or two straight mirrors 6×, all eight 15.24×. Return 96.0000%, exact over all 512 patterns (`node tools/simulate-symmetrygrid.mjs`, with a Burnside's-lemma check of every move). **Symmetry Grid Boost** (player-favored) pays 19.08× for all eight and returns 102.0000%. With reduced motion the result shows at once.
 
 ## Art lane: Pack Rip is a trading-card game now (Glowfen, 81 cards)
@@ -84,6 +118,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 An odds phrase in a game's note or a lobby blurb no longer breaks between its numbers at the end of a line: "pays 3 to 1" and "1,500 to 1" move to the next line whole, not as "pays 3 to" then "1". This was on about 35 games at 320 px, and on about 9 more at 1280 px. The fix is one line in the shared text helper; the figures are unchanged (the return checks report no mismatch).
 
 ## Games lane: Cheapest Route, a toll-grid game (NEW)
+
+- Cheapest Route has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for costs 8, 9 and 10 (nearly two grids in three) and moving that money to the cheap and the costly routes: 5 pays 10×, 13 or more 41.44× (43.18× on the Boost). The Paytable shows both.
 
 - A 3×3 grid of tolls, each 1, 2 or 3, is dealt. A traveler goes from the top-left cell to the bottom-right cell, moving right or down, and pays every cell on the way; the game finds the cheapest of the six routes and walks it, adding the tolls up. The cheapest cost, 5 to 15, decides the pay: 5 pays 12×, 6 pays 3×, 7 pays 0.9×, 8 to 10 pay 0.4×, 0.2× and 0.3×, 11 pays 0.8×, 12 pays 3.02× and 13 or more pay 6.32×. Return 96.0000%, exact over all 19,683 grids (`node tools/simulate-cheapestroute.mjs`, with a dynamic-programming check of every cost). **Cheapest Route Boost** (player-favored) pays 4.34× for 12 and 8.06× for 13 or more and returns 102.0000%. With reduced motion the route shows at once.
 
@@ -251,6 +287,8 @@ On a phone held sideways, Two Dice's dice are 48 px (from 56), and the spacing a
 On a phone held sideways, Two Dice's Your total label sat on its own line above the eleven totals. It now sits beside them, and the totals are 40 px wide. Roll moves up from 433 to 410 px at 667 by 375. The totals stay whole, and the portrait layout is unchanged. Roll is still below the bottom edge.
 
 ## Games lane: Gear Train, a gear-alignment game (NEW)
+
+- Gear Train has a Calm or Wild choice before each spin (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 6 turns or fewer (more than three spins in five) and moving that money to the long trains, up to 11.77× for 36 or more (13.39× on the Boost). The Paytable shows both.
 
 - Three meshed gears, each with 4, 6, 8, 9, 10 or 12 teeth, are drawn at random. A mark sits at the top of every gear, and the first gear turns, turn by turn, until all three marks are home together. The more turns that takes, the more it pays: 1 to 2 turns pay 0.1×, 3 to 4 pay 0.3×, 5 to 6 pay 0.6×, 8 to 10 pay 1×, 12 to 15 pay 1.6×, 18 to 20 pay 2.5×, and 36 or more pay 7.77×. Return 96.0000%, exact over all 216 outcomes (`node tools/simulate-geartrain.mjs`, which also turns the gears tooth by tooth to check the rule). **Gear Train Boost** (player-favored) pays 9.39× for 36 or more turns and returns 102.0000%. With reduced motion the gears show the result at once.
 
