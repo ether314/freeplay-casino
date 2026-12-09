@@ -47325,3 +47325,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1365. Vision: the text-widows check shows no new one-word last line on sicbo and pickthree at 320 px after the result-line change. Check: `node tools/ui/text-widows.cjs` lists no new entry for either route (to be run).
 - Start: queue item 1363.
 
+## Set 1223 (1364 and 1365 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1364 (landscape check on sicbo and pickthree at 568 × 320): `node tools/ui/landscape-check.cjs --ids sicbo,pickthree --viewports 568x320` exits 0; 2 screens; sideways 0; main action below the viewport 0; dialogs opened 2, Close out of reach 0. Passes.
+- Item 1365 (text widows on sicbo and pickthree at 320 px): `node tools/ui/text-widows.cjs` exits 0; 5145 paragraphs and titles measured across 317 screens; 0 one-word last lines. Passes.
+- Queue (open; three items):
+  1366. Vision: the sicbo and pickthree result lines keep their text readable: each `.dice-message` has at least 14 px font at 320 × 568 (the short-phone rules set 15 px on sicbo and leave pickthree at its default). Check: computed font size of `.dice-message` on both at 320 × 568 is at least 14 px (to be measured).
+  1367. Vision: the short-phone board rules do not change the dock at all: the dock's height at 320 × 568 is the same as on the set 1200 baseline (about 204 px on sicbo). Check: `.bj-panel` height on sicbo at 320 × 568 is unchanged from the value recorded in set 1217 (to be measured).
+  1368. Vision: the full audit's keyboard check on sicbo and pickthree passes after the board changes (the focus order is the same). Check: `node tools/ui/audit.cjs keyboard --ids sicbo,pickthree` exits 0 (to be run).
+- Start: queue item 1366.
+
