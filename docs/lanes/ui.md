@@ -50078,3 +50078,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1558. Vision: `text-widows.cjs --widths 390 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 one-word last lines, exit 0.
   1559. Vision: `odds-split.cjs --paytable --widths 390 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: exit 0.
 - Start: queue item 1557.
+
+## Set 1427 (items 1557, 1558 and 1559 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1557: `audit.cjs --ids packrip,cyclecountboost,threecard,tripleheadsboost --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1558: `text-widows.cjs --widths 390` on the same four: 680 measured, 0 one-word last lines, exit 0.
+- Item 1559: `odds-split.cjs --paytable --widths 390` on the same four: 2 Paytable dialogs checked, 2 routes without a Paytable control skipped, clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1560. Vision: `audit.cjs --ids packrip,cyclecountboost,threecard,tripleheadsboost --widths 320` (the same four at the smallest phone). Check: AUDIT clean, exit 0.
+  1561. Vision: `dot-start.cjs --widths 320 --ids packrip,cyclecountboost,threecard,tripleheadsboost`. Check: 0 findings, exit 0.
+  1562. Vision: `header --widths 533 --ids packrip,cyclecountboost,threecard,tripleheadsboost` (the header guard on the four at 533). Check: HEADER clean, exit 0.
+- Start: queue item 1560.
