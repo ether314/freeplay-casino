@@ -47558,3 +47558,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1419. Vision: the picture gap on the routes with a picture stays at least 10 px after the board changes. Check: `node tools/ui/picture-gap.cjs --min 10` exits 0 (to be run, about a minute).
 - Start: queue item 1417.
 
+## Set 1241 (1417 to 1419 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1417 (contrast on the six chip games): `node tools/ui/audit.cjs contrast --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 ("CONTRAST: clean (12 screens at 390, 1280 px)"). Passes.
+- Item 1418 (keyboard on the six chip games): exits 0 ("KEYBOARD: clean (6 screens)"). Passes.
+- Item 1419 (picture gap): `node tools/ui/picture-gap.cjs --min 10` exits 0; 101 of 316 routes with a picture; 0 closer than 10 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1420. Vision: the dock background is the same on all six chip games at 390 × 844 (one dock look across the chip games). Check: the computed `background-color` of each visible `.bj-panel` (or its `.bet-line` on keno) matches rgba(20, 10, 40, 0.97) (to be measured).
+  1421. Vision: the dock has its top shadow on all six chip games at 390 × 844 (the lift that separates it from the board). Check: the computed `box-shadow` of each dock is not `none` (to be measured).
+  1422. Vision: the result line's text colour is the same on all six chip games where it appears (one style for the result line). Check: the computed `color` of `.dice-message` is one value across keno, mines, sicbo and pickthree at 390 × 844 (to be measured).
+- Start: queue item 1420.
+
