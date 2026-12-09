@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card backs: one per pack tier, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
 
-    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism]
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism] [--set starfall]
 
 OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
 """
@@ -17,17 +17,25 @@ TIERS = {
     "ember": ("GLOWFEN", (50, 6, 6), (190, 56, 30), (255, 200, 140), (255, 160, 80)),
     "prism": ("GLOWFEN", (22, 8, 60), (110, 60, 200), (255, 200, 250), (255, 215, 150)),
 }
+# Starfall: the same three tiers under a night sky (the job's theme "night" adds the stars and the crescent)
+STARFALL = {
+    "sprout": ("STARFALL", (2, 8, 34), (12, 38, 104), (170, 225, 255), (160, 245, 235)),
+    "ember": ("STARFALL", (22, 5, 34), (84, 22, 92), (255, 192, 204), (255, 170, 130)),
+    "prism": ("STARFALL", (8, 5, 42), (42, 34, 142), (228, 212, 255), (255, 236, 172)),
+}
 
 
 def main():
     a = sys.argv[1:]
     out = a[0]
-    tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(TIERS)
+    night = "--set" in a and a[a.index("--set") + 1] == "starfall"
+    table = STARFALL if night else TIERS
+    tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
     os.makedirs(out, exist_ok=True)
     jobs = []
     for i, t in enumerate(tiers):
-        title, d, m, l, g = TIERS[t]
-        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + i))
+        title, d, m, l, g = table[t]
+        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + i, ' "night"' if night else ""))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prback-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *back-jobs* '(\n" + "\n".join(jobs) + "\n))\n")

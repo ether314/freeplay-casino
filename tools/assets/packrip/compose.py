@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card art, step two: put each Blender render on its element's backdrop with GIMP (tools/assets/packrip/gimp/compose.scm).
 
-    python3 tools/assets/packrip/compose.py creatures.json RAWDIR OUTDIR [--ids 0,5] [--size 384]
+    python3 tools/assets/packrip/compose.py creatures.json RAWDIR OUTDIR [--ids 0,5] [--size 384] [--theme night]
 
 RAWDIR holds the Blender output (00.png ...); OUTDIR gets the composed PNGs. WebP conversion is `webp.sh`.
 """
@@ -31,6 +31,7 @@ def main():
         ids = [int(x) for x in a[a.index("--ids") + 1].split(",") if x]
     if "--size" in a:
         size = int(a[a.index("--size") + 1])
+    theme = a[a.index("--theme") + 1] if "--theme" in a else ""  # night: Starfall's sky
     os.makedirs(out, exist_ok=True)
     jobs = []
     for c in table:
@@ -41,9 +42,9 @@ def main():
             print("missing", src)
             continue
         h = ELEMENT_HUE[c["element"]]
-        jobs.append('(%d "%s" "%s" %d %d %d %s %s %s %s "%s")' % (
+        jobs.append('(%d "%s" "%s" %d %d %d %s %s %s %s "%s" "%s")' % (
             c["id"], src, os.path.join(out, "%02d.png" % c["id"]), size, c["rarity"], 9000 + c["id"] * 31,
-            rgb(h, 0.62, 0.075), rgb(h, 0.58, 0.27), rgb(h, 0.72, 0.58), rgb(h, 0.95, 0.64), c["element"]))
+            rgb(h, 0.62, 0.075), rgb(h, 0.58, 0.27), rgb(h, 0.72, 0.58), rgb(h, 0.95, 0.64), c["element"], theme))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prjobs-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *jobs* '(\n" + "\n".join(jobs) + "\n))\n")

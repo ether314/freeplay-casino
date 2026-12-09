@@ -10,24 +10,25 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn, chanceTotalAtLeast, medianTotal, BANDS, bandChances } from './packrip-math.js';
-import { CREATURES, RARITY_IDS, creaturesOf, creatureSvg, completesRarity, cardInfo, artUrl, thumbUrl } from './packrip-cards.js';
+import { SETS, setById, RARITY_IDS, creaturesOf, creatureSvg, completesRarity, cardInfo, artUrl, thumbUrl } from './packrip-cards.js';
 import { makeFx, enabled as fxOn, RARITY_LIGHT } from './packrip-fx.js';
 
-const BINDER_KEY = 'freeplay.packrip.binder.v1';
+const SET_KEY = 'freeplay.packrip.set.v1';
+const binderKey = (setId) => (setId === 'glowfen' ? 'freeplay.packrip.binder.v1' : `freeplay.packrip.binder.${setId}.v1`); // the first set keeps its original key, so no one loses a binder
 const TIER_KEY = 'freeplay.packrip.tier.v1';
 const BEST_KEY = 'freeplay.packrip.best.v1';
 const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; } };
-const readBinder = () => {
+const readBinder = (setId = 'glowfen') => {
   try {
-    const v = JSON.parse(localStorage.getItem(BINDER_KEY) || '{}');
+    const v = JSON.parse(localStorage.getItem(binderKey(setId)) || '{}');
     return v && typeof v === 'object' ? v : {};
   } catch {
     return {};
   }
 };
-const writeBinder = (b) => {
+const writeBinder = (b, setId = 'glowfen') => {
   try {
-    localStorage.setItem(BINDER_KEY, JSON.stringify(b));
+    localStorage.setItem(binderKey(setId), JSON.stringify(b));
   } catch {
     /* private window or blocked storage: the binder is for show, the game still plays */
   }
@@ -58,7 +59,7 @@ function faceCard(card, extra = '') {
   const mini = extra.includes('mini');
   return h(
     'div',
-    { class: `pr-face r-${rid} e-${info.element} ${extra}`, 'data-rarity': rid, 'data-element': info.element },
+    { class: `pr-face r-${rid} e-${info.element} ${extra}`, 'data-rarity': rid, 'data-element': info.element, 'data-set': c.set || 'glowfen' },
     h('span', { class: 'pr-plate' }),
     h('span', { class: 'pr-name' + nameSize(c.name), text: c.name }),
     h('i', { class: 'pr-orb', 'aria-hidden': 'true' }),
@@ -75,6 +76,8 @@ function faceCard(card, extra = '') {
 
 export function mount(root, ctx) {
   const { store } = ctx;
+  let set = SETS[0];
+  try { set = setById(localStorage.getItem(SET_KEY)); } catch { /* storage blocked: the first set */ }
   let tier = TIERS[0];
   try { tier = TIERS.find((t) => t.id === localStorage.getItem(TIER_KEY)) || TIERS[0]; } catch { /* storage blocked: Sprout */ }
   let phase = 'ready'; // ready | tearing | deck | done
@@ -118,7 +121,7 @@ export function mount(root, ctx) {
   const allBtn = h('button', { class: 'btn btn-ghost', text: 'Reveal all', onclick: () => revealAll() });
   allBtn.hidden = true;
   const binderBtn = h('button', { class: 'btn btn-ghost', text: 'Binder', onclick: () => showBinder() });
-  const binderLabel = () => { const b = readBinder(); binderBtn.textContent = `Binder ${CREATURES.filter((c) => b[c.id]).length}/${CREATURES.length}`; };
+  const binderLabel = () => { const b = readBinder(set.id); binderBtn.textContent = `Binder ${set.creatures.filter((c) => b[c.id]).length}/${set.creatures.length}`; };
   binderLabel();
 
   // ---- the sealed foil pack: a lid above the tear line and a body below it, cut along the same jagged edge ----
@@ -126,7 +129,7 @@ export function mount(root, ctx) {
   let pack = null;
   function buildPack() {
     const swipe = h('span', { class: 'pr-swipe', text: reducedMotion() ? 'Tap to open' : 'Swipe across to tear →' });
-    pack = h('div', { class: 'pr-pack', role: 'button', tabindex: '0', 'aria-label': `Rip open the ${tier.name} for ${stakeText(tier)}`, 'data-tier': tier.id },
+    pack = h('div', { class: 'pr-pack', role: 'button', tabindex: '0', 'aria-label': `Rip open the ${tier.name} for ${stakeText(tier)}`, 'data-tier': tier.id, 'data-set': set.id },
       h('div', { class: 'pr-float' },
         h('span', { class: 'pr-glow', 'aria-hidden': 'true' }),
         h('div', { class: 'pr-bodypack', 'aria-hidden': 'true' }, h('span', { class: 'pr-sheen' })),
@@ -190,10 +193,24 @@ export function mount(root, ctx) {
     fx.burst(x, y, { color: '#fff7d6', count: 22, speed: 280, spread: 3.4, kinds: ['spark'] });
   }
 
+  const headSub = h('span', { class: 'muted small', text: `${set.name} set · 5 cards · 102% return` });
+  function switchSet(dir) {
+    if (busy || phase !== 'ready' || dead) return;
+    set = SETS[(SETS.indexOf(set) + dir + SETS.length) % SETS.length];
+    try { localStorage.setItem(SET_KEY, set.id); } catch { /* blocked storage: the choice is just not remembered */ }
+    sfx('chip');
+    showPack();
+    const btn = stage.querySelector(dir < 0 ? '.pr-setbtn.prev' : '.pr-setbtn.next');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
   function showPack() {
     phase = 'ready';
     fx.clear();
-    stage.replaceChildren(buildPack(), fx.canvas);
+    const other = SETS[(SETS.indexOf(set) + 1) % SETS.length];
+    const arrow = (cls, glyph, dir) => h('button', { class: `pr-setbtn ${cls}`, 'aria-label': `Switch set to ${other.name} (now ${set.name})`, text: glyph, onclick: () => switchSet(dir) });
+    stage.replaceChildren(buildPack(), arrow('prev', '‹', -1), arrow('next', '›', 1), fx.canvas);
+    headSub.textContent = `${set.name} set · 5 cards · 102% return`;
     stage.dataset.tier = tier.id;
     delete stage.dataset.charge;
     delete stage.dataset.pulled;
@@ -239,10 +256,10 @@ export function mount(root, ctx) {
     paint();
     const rarities = drawPack(tier, randInt);
     const cards = rarities.map((r) => {
-      const pool = creaturesOf(r);
+      const pool = creaturesOf(r, set.id);
       return { rarity: r, creature: pool[randInt(pool.length)] };
     });
-    pending = { tier, stake: tier.stake, cards, idx: 0, settled: false };
+    pending = { tier, set, stake: tier.stake, cards, idx: 0, settled: false };
     message.className = 'dice-message';
     message.textContent = 'Ripping…';
     // a crinkling tear: three quick scratches
@@ -271,7 +288,7 @@ export function mount(root, ctx) {
   function showDeck() {
     const t = pending.tier;
     const back = h('div', { class: 'pr-back', 'aria-hidden': 'true' }, h('span', { class: 'pr-backshine' }));
-    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id }, h('div', { class: 'pr-flip' }, back));
+    cardEl = h('div', { class: 'pr-card', role: 'button', tabindex: '0', 'aria-label': `Flip card ${pending.idx + 1} of ${SLOTS}`, 'data-tier': t.id, 'data-set': pending.set.id }, h('div', { class: 'pr-flip' }, back));
     cardEl.addEventListener('click', () => primary());
     cardEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); primary(); } });
     cardEl.addEventListener('pointermove', (e) => {
@@ -314,11 +331,11 @@ export function mount(root, ctx) {
       if (dead) return;
     }
     // is this creature new to the binder?
-    const binder = readBinder();
+    const binder = readBinder(set.id);
     const fresh = !binder[card.creature.id];
     const completes = completesRarity(binder, card.creature);
     binder[card.creature.id] = (binder[card.creature.id] || 0) + 1;
-    writeBinder(binder);
+    writeBinder(binder, set.id);
     const face = faceCard(card, fresh ? 'is-new' : '');
     if (fresh) face.append(h('span', { class: 'pr-new', text: 'NEW' }));
     else face.append(h('span', { class: 'pr-new pr-dupe', text: `×${binder[card.creature.id]} owned` }));
@@ -429,12 +446,12 @@ export function mount(root, ctx) {
 
   // ---- dialogs ----
   function rarestLine(binder) {
-    const found = CREATURES.filter((c) => binder[c.id]);
+    const found = set.creatures.filter((c) => binder[c.id]);
     if (!found.length) return 'Rarest card found: none yet.';
     const top = found.reduce((a, c) => (c.rarity > a.rarity ? c : a));
     return `Rarest card found: ${top.name}, ${RARITIES[top.rarity].name}.`;
   }
-  function heldText(c) { const n = readBinder()[c.id] || 0; return n === 0 ? 'none yet' : n === 1 ? '1 copy' : `${n} copies`; }
+  function heldText(c) { const n = readBinder(set.id)[c.id] || 0; return n === 0 ? 'none yet' : n === 1 ? '1 copy' : `${n} copies`; }
   async function showCard(card, list = null, at = 0) {
     const c = card.creature;
     const big = faceCard(card, 'big');
@@ -454,7 +471,7 @@ export function mount(root, ctx) {
   }
 
   function showPaytable() {
-    const rarityRows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), h('td', { text: `×${mult(i)}` }), h('td', { text: String(creaturesOf(i).length) })));
+    const rarityRows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), h('td', { text: `×${mult(i)}` }), h('td', { text: String(creaturesOf(i, set.id).length) })));
     const tierBlocks = TIERS.map((t) => {
       const cols = [t.slots[0], t.slots[3], t.slots[4]];
       const rows = RARITIES.map((r, i) => h('tr', {}, h('td', { text: r.name }), ...cols.map((w) => h('td', { text: pct(w[i]) }))));
@@ -471,7 +488,7 @@ export function mount(root, ctx) {
       title: 'Pack Rip paytable',
       className: 'wide',
       body: h('div', { class: 'paytable pr-paytable' },
-        h('p', { class: 'muted', text: 'A pack holds five cards. A pack pays your stake times the sum of its five cards’ multiples, so a pack of five commons pays back about a quarter of the stake. Cards are shown rarest last.' }),
+        h('p', { class: 'muted', text: `Set: ${set.name} (${set.creatures.length} cards). Every set has the same rarities and the same odds. ` + 'A pack holds five cards. A pack pays your stake times the sum of its five cards’ multiples, so a pack of five commons pays back about a quarter of the stake. Cards are shown rarest last.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Rarity' }), h('th', { text: 'Pays' }), h('th', { text: 'Cards' }))), h('tbody', {}, rarityRows)),
         h('p', { class: 'muted small', text: 'Which creature of a rarity you get is random and changes nothing: every card of a rarity pays the same. Each slot below is drawn on its own from these odds. Slot 4 never holds a common; slot 5 never holds a common or an uncommon.' }),
         h('div', { class: 'pr-jump', role: 'group', 'aria-label': 'Jump to a tier' }, TIERS.map((t) => h('button', { class: 'pr-filter', text: t.name.replace(' Pack', ''), onclick: (e) => {
@@ -486,16 +503,16 @@ export function mount(root, ctx) {
   }
 
   function showBinder() {
-    const binder = readBinder();
-    const owned = CREATURES.filter((c) => binder[c.id]).length;
-    const most = CREATURES.filter((c) => binder[c.id]).sort((x, y) => binder[y.id] - binder[x.id] || x.id - y.id)[0];
-    const cells = CREATURES.map((c) => {
+    const binder = readBinder(set.id);
+    const owned = set.creatures.filter((c) => binder[c.id]).length;
+    const most = set.creatures.filter((c) => binder[c.id]).sort((x, y) => binder[y.id] - binder[x.id] || x.id - y.id)[0];
+    const cells = set.creatures.map((c) => {
       const n = binder[c.id] || 0;
       const cell = h('div', { class: `pr-bind r-${RARITY_IDS[c.rarity]}` + (n ? ' have' : ''), title: n ? c.name : 'Not found yet', ...(n ? {} : { role: 'img', 'aria-label': `Not found yet, ${RARITIES[c.rarity].name}` }) }, svgBox(c, thumbUrl(c)), h('span', { class: 'pr-bname', text: n ? c.name : '???' }), n > 1 ? h('i', { text: `×${n}` }) : null);
       if (n) {
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
-        const foundList = () => CREATURES.filter((x) => readBinder()[x.id]).map((x) => ({ rarity: x.rarity, creature: x }));
+        const foundList = () => set.creatures.filter((x) => readBinder(set.id)[x.id]).map((x) => ({ rarity: x.rarity, creature: x }));
         const openCell = () => { const l = foundList(); showCard({ rarity: c.rarity, creature: c }, l, l.findIndex((y) => y.creature.id === c.id)); };
         cell.onclick = openCell;
         cell.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCell(); } };
@@ -505,9 +522,9 @@ export function mount(root, ctx) {
     // a rarity filter: All, or one rarity
     const grid = h('div', { class: 'pr-binder' }, cells);
     let rarityPick = 0; let missingOnly = false;
-    const applyFilter = () => cells.forEach((cell, n) => { cell.hidden = (rarityPick !== 0 && CREATURES[n].rarity !== rarityPick - 1) || (missingOnly && !!binder[CREATURES[n].id]); });
+    const applyFilter = () => cells.forEach((cell, n) => { cell.hidden = (rarityPick !== 0 && set.creatures[n].rarity !== rarityPick - 1) || (missingOnly && !!binder[set.creatures[n].id]); });
     const filterBtns = ['All', ...RARITIES.map((r) => r.name)].map((label, k) =>
-      h('button', { class: 'pr-filter' + (k === 0 ? ' on' : '') + (k > 0 && creaturesOf(k - 1).every((c) => binder[c.id]) ? ' done' : ''), 'aria-pressed': k === 0 ? 'true' : 'false', ...(k > 0 && creaturesOf(k - 1).every((c) => binder[c.id]) ? { 'aria-label': `${label}, complete` } : {}), text: label, onclick: () => {
+      h('button', { class: 'pr-filter' + (k === 0 ? ' on' : '') + (k > 0 && creaturesOf(k - 1, set.id).every((c) => binder[c.id]) ? ' done' : ''), 'aria-pressed': k === 0 ? 'true' : 'false', ...(k > 0 && creaturesOf(k - 1, set.id).every((c) => binder[c.id]) ? { 'aria-label': `${label}, complete` } : {}), text: label, onclick: () => {
         filterBtns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
         rarityPick = k; applyFilter();
       } }));
@@ -517,13 +534,13 @@ export function mount(root, ctx) {
     let byPulls = false;
     const sortBtn = h('button', { class: 'pr-filter pr-sort', 'aria-pressed': 'false', text: 'Most pulled', onclick: () => {
       byPulls = !byPulls; sortBtn.classList.toggle('on', byPulls); sortBtn.setAttribute('aria-pressed', byPulls ? 'true' : 'false');
-      const order = CREATURES.map((c, n) => n).sort((x, y) => (binder[CREATURES[y].id] || 0) - (binder[CREATURES[x].id] || 0) || x - y);
+      const order = set.creatures.map((c, n) => n).sort((x, y) => (binder[set.creatures[y].id] || 0) - (binder[set.creatures[x].id] || 0) || x - y);
       cells.forEach((cell, n) => { cell.style.order = byPulls ? String(order.indexOf(n)) : ''; });
     } });
     modal({
-      title: `Binder: ${owned} of ${CREATURES.length} found`,
+      title: `Binder: ${owned} of ${set.creatures.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i).filter((c) => binder[c.id]).length}/${creaturesOf(i).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-setline muted small', text: `${set.name} set, cards ${set.code}-001 to ${set.code}-${String(set.creatures.length).padStart(3, '0')}. Switch sets with the arrows beside the pack.` }), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i, set.id).filter((c) => binder[c.id]).length}/${creaturesOf(i, set.id).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
@@ -531,7 +548,7 @@ export function mount(root, ctx) {
   showPack();
   root.append(
     h('section', { class: 'game packrip' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pack Rip' }), h('span', { class: 'muted small', text: '5 cards · 102% return' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pack Rip' }), headSub, h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       tierRow,
       stage,
       pips,

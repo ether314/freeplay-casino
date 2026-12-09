@@ -617,8 +617,46 @@ FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f
 
 
 # ---------------------------------------------------------------- props that belong to the element
+def night_props(c, rng, fit):
+    """Starfall's props: glowing stars, soft light orbs and thin rings of light instead of the element's own things."""
+    e = c["element"]
+    hw, z0, z1 = fit
+    props = []
+    for i in range(7 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:
+            props.append(star_mesh("nstar", P, 0.2 * s, 0.09 * s, 0.03, emissive("ns", hsl(rng.uniform(42, 56), 0.95, 0.72), 5.5), rot_euler(0, rng.uniform(-0.5, 0.5), rng.uniform(-0.4, 0.4))))
+        elif i % 3 == 1:
+            r = 0.07 * s
+            props.append(ell("orb", P, (r, r, r), emissive("no", hsl(ELEMENT_HUE[e] + rng.uniform(-20, 20), 0.7, 0.8), 7.0), seg=14, rings=10))
+        else:
+            m = principled("moonshard", hsl(rng.uniform(210, 250), 0.5, 0.8), rough=0.1, metal=0.4, coat=1.0, emit=hsl(225, 0.7, 0.7), estr=1.1)
+            props.append(gem_mesh("mshard", P, (0.07 * s, 0.07 * s, 0.22 * s), m, rot_euler(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(12 + c["rarity"] * 8):
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.016, 0.045)
+        props.append(ell("sp", P, (r, r, r), emissive("sp", (1.0, 0.97, 0.85, 1), 14.0), seg=8, rings=6))
+    if c["rarity"] >= 3:
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.6 + 0.45 * k, minor_radius=0.025, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(215 + 40 * k, 0.8, 0.75), 5.0))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
+    if c.get("set") == "starfall":
+        return night_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

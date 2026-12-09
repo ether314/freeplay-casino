@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip foil packs, step one: paint each tier's label with GIMP (tools/assets/packrip/gimp/pack-art.scm).
 
-    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78]
+    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall]
 
 RAWDIR holds the Blender creature renders (NN.png); OUTDIR gets label-<tier>.png (1024 by 1600). Step two is packs.py (Blender).
 """
@@ -17,20 +17,28 @@ TIERS = {
     "ember": ("GLOWFEN", "EMBER PACK", "5 CARDS", (60, 8, 8), (192, 52, 28), (255, 190, 120), (255, 170, 90)),
     "prism": ("GLOWFEN", "PRISM PACK", "5 CARDS", (28, 10, 70), (112, 60, 200), (255, 190, 245), (255, 220, 160)),
 }
+# Starfall: the same tiers under a night sky (the job's theme "night" adds stars and a crescent moon); its mascots are Moonpip, Supernova Lion and The Moonlit Monarch
+STARFALL = {
+    "sprout": ("STARFALL", "SPROUT PACK", "5 CARDS", (2, 10, 40), (14, 62, 138), (150, 215, 255), (150, 240, 230)),
+    "ember": ("STARFALL", "EMBER PACK", "5 CARDS", (30, 6, 42), (130, 34, 122), (255, 182, 204), (255, 160, 120)),
+    "prism": ("STARFALL", "PRISM PACK", "5 CARDS", (10, 6, 52), (64, 54, 178), (222, 206, 255), (255, 230, 160)),
+}
 
 
 def main():
     a = sys.argv[1:]
     raw, out = a[0], a[1]
-    tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(TIERS)
-    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else [0, 74, 78]
+    night = "--set" in a and a[a.index("--set") + 1] == "starfall"
+    table = STARFALL if night else TIERS
+    tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
+    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else ([3, 48, 52] if night else [0, 74, 78])
     os.makedirs(out, exist_ok=True)
     jobs = []
     for i, t in enumerate(tiers):
-        title, tier, sub, d, m, l, g = TIERS[t]
-        jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d)' % (
-            os.path.join(out, "label-%s.png" % t), os.path.join(raw, "%02d.png" % mascots[list(TIERS).index(t)]), title, tier, sub,
-            *d, *m, *l, *g, 777 + i * 13))
+        title, tier, sub, d, m, l, g = table[t]
+        jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (
+            os.path.join(out, "label-%s.png" % t), os.path.join(raw, "%02d.png" % mascots[list(table).index(t)]), title, tier, sub,
+            *d, *m, *l, *g, 777 + i * 13, ' "night"' if night else ""))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prpack-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *pack-jobs* '(\n" + "\n".join(jobs) + "\n))\n")
