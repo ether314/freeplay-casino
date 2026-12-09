@@ -13146,4 +13146,10 @@ Queue 742 (written 2026-12-08):
 1a RESULT (2026-12-09, measured; the 320 copy by box, one run each, `ROUTES=slots`, 2x): 308 px 41.0 (510 by 900), 320 px 61.8 (530 by 900, the exact box), 333 px 38.7 (550 by 900), 345 px 37.9 (570 by 900), 357 px 37.0 (590 by 900), 363 px 37.3 (600 by 1066). The 320 copy reads only at its own box. The copies already in `assets/machine` are 340, 368 and 404 (base and boost), so the cut is a choice among them, not a new file yet.
 1b NEXT (not run): a swap test of the 340 copy at the 333 px box and the 368 copy at the 345 to 363 px boxes, one css change per test, restored with `cmp` after each. Adopt a copy for a box only at 42 or higher and no box below its baseline (the 320 copy above). The css change is cross-lane (`css/scene.css`, ui lane), so it is logged in `docs/lanes/cross-lane.md`.
 
-Start: queue 742 item 1b.
+1b RESULT (2026-12-09, DONE; swap test, `css/scene.css:366` changed for each candidate and restored with `cmp`, which passed): boxes 308 / 320 / 333 / 345 / 357 / 363 px at 2x (510 to 600 px wide).
+  320 copy (baseline): 41.0 / 61.8 / 38.7 / 37.9 / 37.0 / 37.3
+  340 copy: 42.9 / 41.8 / 41.5 / 39.7 / 39.9 / 38.8 (UNDER from 345 px; rejected)
+  368 copy: 46.1 / 45.2 / 44.1 / 42.5 / 41.9 / 41.1 (every box above baseline except the 320 box, 61.8 to 45.2; 357 and 363 are NEAR, under 42)
+DECISION (2026-12-09, no change to css): no single copy clears the bar on 308 to 363 px, and the 368 copy drops the exact 320 box. The 340 copy is rejected. Next (queue 742 item 2, replaces 1b NEXT): a three-way split by viewport width at 2x, 368 for the boxes 308 to 316 and 323 to 363, and the 320 copy only at the 320 box (about 530 px), or an exact copy cut at 357 and 363 if the 368 copy stays NEAR. Each split is one css rule (cross-lane) and needs its own swap test before it is adopted.
+
+Start: queue 742 item 2.
