@@ -48030,3 +48030,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1524. Vision: roulette's bet spots are at least 44 px at 390 × 844. Check: the first enabled `.spot` measures at least 44 px in both width and height at 390 × 844.
   1525. Vision: keno's number cells are at least 44 px at 390 × 844. Check: the first `.kn-cell` measures at least 44 px in both width and height at 390 × 844.
 - Start: queue item 1523.
+
+## Set 1276 (1523 passes; 1522 closed by it; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1523 (mines' cells reach 40 px at 320 × 568 without moving the result line below 568 px): `css/app.css` UI-1523-1 sets the short-phone board to 232 px, 3 px padding and a 3 px stack gap. Measured on the live file: cells 40 × 40 px, the result line bottom 568 px (inside the viewport), the stat boxes fit their 80 px readout. At 360 × 600 the cells are 40 px and the result line ends at 558 px. Passes.
+  - Rejected on the way: a 72 px readout (the stat boxes are 80 px tall, so they overflowed it); a 2 px board padding with a 4 px gap (the result line went to 570 px).
+- Item 1522 is closed by 1523. Set 1275's known limit (38 px cells at 320 × 568) no longer applies.
+- Checks: `node tools/ui/audit.cjs --ids mines --widths 320,390` prints "AUDIT: clean (1 game screens and the lobby)" and exits 0. `node tools/ui/fold-check.cjs` reports 0 folds across 316 routes, 0 stage gaps outside the band.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Changelog: "UI lane: Mines' cells are 40 px on the smallest phones".
+- Queue (open; three items):
+  1524. Vision: roulette's bet spots are at least 44 px at 390 × 844. Check: the first enabled `.spot` measures at least 44 px in both width and height at 390 × 844.
+  1525. Vision: keno's number cells are at least 44 px at 390 × 844. Check: the first `.kn-cell` measures at least 44 px in both width and height at 390 × 844.
+  1526. Vision: mines' cells are at least 44 px at 390 × 844. Check: the first `.mn-cell` measures at least 44 px in both width and height at 390 × 844 (set 1275 measured 45 px; confirm it after this change).
+- Start: queue item 1524.
