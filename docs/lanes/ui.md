@@ -48941,3 +48941,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1703. Vision: mines' Start is on screen at scroll 0 at 360 × 640 (record it either way). Check: mines' exact "Start" button bottom is at most 640 px at scroll 0 at 360 × 640.
   1704. Vision: the lobby's first tile name is inside the screen width at 320 × 568 after a scroll to the tiles. Check: after `window.scrollTo(0, 1600)` at 320 × 568, the first visible `a.tile` has its right edge at most 320.5 px.
 - Start: queue item 1702.
+
+## Set 1340 (1702, 1703 and 1704 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1702 (crash's Bet one line at 412 × 915): one rendered line. Passes.
+- Item 1703 (mines' Start on screen at scroll 0, 360 × 640): bottom 628 px, inside 640. Passes.
+- Item 1704 (the first visible lobby tile inside the width at 320 × 568 after a scroll to 1600 px): right edge 304 px, inside 320. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1705. Vision: pick three's Draw keeps one line at 412 × 915. Check: pick three's exact "Draw" button counts one rendered text line at 412 × 915.
+  1706. Vision: sicbo's Roll keeps one line at 360 × 640. Check: sicbo's visible "Roll" or "Shake" button counts one rendered text line at 360 × 640.
+  1707. Vision: baccarat's Deal keeps one line at 412 × 915. Check: baccarat's exact "Deal" button counts one rendered text line at 412 × 915.
+- Start: queue item 1705.
