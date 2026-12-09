@@ -48271,3 +48271,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1573. Vision: roulette's `.rl-msg` is not covered by the dock at 390 × 844 after a spin. Check: `document.elementFromPoint` at the centre of `.rl-msg` returns `.rl-msg` or one of its descendants, at scroll 0.
   1574. Vision: sicbo's result line stays inside the viewport at 390 × 844 after a roll. Check: sicbo's `.dice-message` bottom ≤ 844 at scroll 0 after a roll.
 - Start: queue item 1572.
+
+## Set 1293 (1572, 1573 and 1574 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1572 (baccarat's dock labels one line at 320 × 568): all 8 visible buttons count one rendered line. Passes.
+- Item 1573 (roulette's `.rl-msg` not covered at 390 × 844, scroll 0): `elementFromPoint` at the message's centre returns the message itself (top 259). Passes.
+- Item 1574 (sicbo's result line inside the viewport at 390 × 844, scroll 0, after a roll): `.dice-message` 388 to 412 px, viewport 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1575. Vision: pick three's result line stays inside the viewport at 390 × 844 after a draw. Check: `.dice-message` bottom ≤ 844 at scroll 0 after a draw.
+  1576. Vision: mines' result line is not covered by the dock at 390 × 844. Check: `elementFromPoint` at the centre of mines' `.dice-message` returns the message or a descendant, at scroll 0.
+  1577. Vision: baccarat's result line stays inside the viewport at 390 × 844 after a deal. Check: baccarat's `.dice-message` bottom ≤ 844 at scroll 0 after a deal.
+- Start: queue item 1575.
