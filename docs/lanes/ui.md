@@ -49397,3 +49397,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1390. Vision: the desktop game header keeps the title and the Lobby link on one row at 1280 × 800 on dice, keno and cherryscatterboost. Check: each title's top is within 20 px of the back link's top and the title is one line.
   1391. Vision: the header title's subtitle (the `small` span beside the title) keeps its own row at 390 × 844 on cherryscatterboost. Check: the span's top is below the title's bottom, and the span's text is one line.
 - Start: queue item 1389.
+
+## Set 1372 (1389, 1390 and 1391 pass; one cross-lane change; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1389 (Ace First's note keeps "pays 3 to 1" on one line at 1280 px): the first measure showed "pays 3 to" at the end of a line and "1, an ace after two cards" at the start of the next (the Vision item "Keep N to 1 on one line"). The fix is a copy-only change in js/games/acefirst.js (games lane's file, so a cross-lane change): the three odds in the note, "3 to 1" twice and "4.33 to 1" once, now join their words with non-breaking spaces (the JavaScript escape  ; the first try wrote a raw Latin-1 byte and broke the file's UTF-8, which was caught and redone from git). Measured after: each rendered line holds "3 to 1" whole. return-text acefirst: 0 mismatches, 1 route, its header return and body returns unchanged. Logged in docs/lanes/cross-lane.md for the games lane.
+- Item 1390 (the desktop header row at 1280 × 800 on dice, keno and cherryscatterboost): title top 83 px, link top 85 px, one line each, the subtitle beside them at 88 px. Passes.
+- Item 1391 (the subtitle's own row at 390 × 844 on cherryscatterboost): the title's two lines end at 196 px, and the subtitle starts at 198 px on its own row, one line. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Changed: js/games/acefirst.js (one line, the note's text; cross-lane, logged), docs/lanes/cross-lane.md (one line).
+- Queue (open; three items):
+  1392. Vision: the Ace First note's other splits at 390 × 844 (the 390 phone width). Check: no "N to 1" pair is split across two rendered lines at 390 × 844 on acefirst (count the words on each line with the range-rect probe).
+  1393. Vision: the header subtitle keeps its row at 320 × 568 on cherryscatterboost. Check: the subtitle's top is below the title's bottom and its text is one line at 320 × 568.
+  1394. Vision: the header title on 1280 × 800 stays one line on dice. Check: the h1 is one rendered line at 1280 × 800 and its top is within 20 px of the back link's top.
+- Start: queue item 1392.
