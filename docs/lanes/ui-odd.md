@@ -4464,3 +4464,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Decision: recorded as a dead end for the markup-free route. The games lane could move the mode row into the bet panel; the owner may ask for that. No code changed.
 - Next: item 3 of set 1121 (Three Card's felt header labels beside the hands), measured first.
 
+## Set 1121b result (2026-12-09): Three Card's hand labels beside the cards, partial (item 3 of set 1121)
+- Measured first: Deal bottom 481 px at 667 by 375 (boost 498).
+- Rule `UI-O1121-1` (new, landscape): each hand's grid puts its Dealer / You header beside its cards. Deal 481 to 454 px (boost 498 to 471). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both labels whole, the cards unchanged.
+- Partial: 79 px below the fold. The felt padding and the bet row (the ANTE row sits below the felt) are the rest.
+- Next: item 4 of set 1121 (Cherry Scatter's Pay row beside the chips), measured first.
+
