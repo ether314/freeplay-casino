@@ -47218,3 +47218,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1342. Vision: keno's pinned bet row is clear of the result line at 390 × 844 at scroll 100, 200 and 400 px (the phone change, measured at more scroll points). Check: `elementFromPoint` at each visible keno bet button's centre returns that button (to be measured).
   1343. Vision: the pinned keno bet row in landscape (568 × 320 and 844 × 390) is not covered by the result line or the bet-amount label. Check: the same probe at scroll 400 px at both sizes returns the button for every on-screen keno bet button (to be fixed; parked under Blocked until a fix passes).
 - Start: queue item 1341.
+
+## Set 1215 (1341 and 1342 pass; 1345 measured, passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1341 (title and name guards after the keno change): `node tools/ui/title-check.cjs` exits 0 (314 route titles, 0 mismatches); `node tools/ui/name-check.cjs` exits 0 (313 tiles, 0 mismatches). Passes.
+- Item 1342 (keno's pinned bet row clear of the result line at more scroll points, 390 × 844): at scroll 100, 200 and 400 px, the 3 keno bet buttons on screen are each hit at their centre. The other 4 are off screen at those points and are not counted. Passes.
+- Item 1345 (keno's bet row at 320 × 568, scrolled to the bottom): 7 bet buttons on screen, 0 covered. Passes. (At scroll 400 px the row is off screen at this width, so that scroll does not test it; the bottom scroll does.)
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1344. Vision: keno's result line is not covered at scroll 0 at 390 × 844 (the hint and the bet row sit in the same band). Check: the `.dice-message` box does not intersect any visible `.bj-panel` button at scroll 0 (to be measured).
+  1346. Vision: the six chip games' pinned docks have no covered control at 320 × 568 scrolled to the bottom. Check: `elementFromPoint` at each on-screen `.bj-panel` button's centre returns that button on crash, keno, mines, sicbo, pickthree and roulette (to be measured).
+  1347. Vision: the same covered-control check at 390 × 844 scrolled to the bottom on the six chip games. Check: zero covered buttons on each (to be measured).
+- Start: queue item 1344.
+
