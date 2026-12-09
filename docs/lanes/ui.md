@@ -50246,3 +50246,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1600. Vision: `text-widows.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 one-word last lines, exit 0.
   1601. Vision: `dot-start.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: 0 findings, exit 0.
 - Start: queue item 1599.
+
+## Set 1441 (items 1599, 1600 and 1601 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1599: `audit.cjs --ids cherryscatter,rollflip,sumtoten,tworeel --widths 533`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1600: `text-widows.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`: 682 measured, 0 one-word last lines, exit 0.
+- Item 1601: `dot-start.cjs --widths 533 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new items for the four new games:
+  1602. Vision: `fold-check.cjs --width 390 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: each main action button reported above the fold, or the gap recorded as a known limit.
+  1603. Vision: `fold-check.cjs --width 533 --height 768 --ids cherryscatter,rollflip,sumtoten,tworeel`. Check: report read and any finding recorded with its height.
+  1604. Vision: `title-check.cjs`. Check: exit 0 on every game route, the four included.
+- Start: queue item 1602.
