@@ -50501,3 +50501,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1665. Vision: `text-widows.cjs --widths 390`. Check: 0 one-word last lines, exit 0.
   1666. Vision: `dot-start.cjs --paytable --widths 533`. Check: 0 findings, exit 0.
 - Start: queue item 1664.
+
+## Set 1462 (items 1664 to 1666 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1664: `fold-check.cjs --width 1280 --height 800`: 332 routes, 324 action buttons measured, 0 folds, 99 stages measured, 0 gaps outside the band, exit 0.
+- Item 1665: `text-widows.cjs --widths 390`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1666: `dot-start.cjs --paytable --widths 533`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1667. Vision: `audit.cjs --widths 1024` (full lobby and game sweep at one width). Check: AUDIT clean, exit 0; run in the foreground under ten minutes, or record the timeout.
+  1668. Vision: `fold-check.cjs --width 360 --height 740`. Check: counts recorded; any fold named with its height (the 360 by 740 folds were recorded in earlier sets).
+  1669. Vision: `small-text.cjs --below 11 --widths 1280`, if the tool accepts it (otherwise its default width, recorded). Check: exit 0.
+- Start: queue item 1667.
