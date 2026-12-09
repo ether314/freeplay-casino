@@ -47532,3 +47532,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1413. Vision: pickthree's chip board is not clipped vertically at 320 × 568 (its `.ck-screen` content fits). Check: `.ck-screen` scrollHeight at most clientHeight + 1 at 320 × 568 (to be measured).
 - Start: queue item 1411.
 
+## Set 1239 (1411 to 1413 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1411 (dock buttons at least 44 px at 360 × 640): 0 under 44 px on each of the six. Passes.
+- Item 1412 (sicbo's felt not clipped at 320 × 568): scrollHeight 155, clientHeight 155. Passes.
+- Item 1413 (pickthree's board not clipped at 320 × 568): scrollHeight 150, clientHeight 150. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1414. Vision: keno's pinned bet buttons are unobscured at 390 × 844 at scroll 400 px (the portrait fix from set 1214 holds). Check: `elementFromPoint` at each on-screen keno dock button's centre returns that button (to be re-run).
+  1415. Vision: the landscape check on the six chip games at 568 × 320 stays clean after the portrait board changes. Check: `node tools/ui/landscape-check.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --viewports 568x320` exits 0 (to be run).
+  1416. Vision: the default layout audit (all routes at the phone widths) stays clean after the sicbo, pickthree and mines changes. Check: `node tools/ui/audit.cjs` exits 0 (to be run in the foreground, about two minutes; a limit of three minutes or more).
+- Start: queue item 1414.
+
