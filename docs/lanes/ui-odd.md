@@ -4554,3 +4554,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Recorded side effect: the base Rock Paper Scissors title is 20 px in landscape too (it was 23 px). The owner may reverse it.
 - Next: Vision items 2 to 5 of set 1130, measured first; item 2 (Two Dice 394 px) is the next candidate.
 
+## Set 1135 result (2026-12-09): Two Dice's Roll on screen at 667 by 375 (item 2 of set 1130, closed)
+- Measured first: Roll 394 px. The dice screen is 98 px (content 80; a 14 px flex gap sat between the dice and the message); the stat strip is 44 px; the picks margin 4 px.
+- Rule `UI-O1126-1` (edited in place, landscape): screen gap 2 px, stat strip 40 px, picks margin 0. Roll on screen at 667 by 375 (both routes).
+- Regression found at 568 by 320: the 40 px totals row overflowed by 12 px. Fix (new, landscape, max-width 600): the picks wrap and the label takes its own line below 600 px. 568 by 320 sideways 0 again.
+- Official now: 667 by 375 main action on screen, sideways 0; 568 by 320 sideways 0, Roll below (the screen is short). Portrait audit exit 0.
+- Next: Vision items 4 and 5 of set 1130 are guards; then write five new Vision items (the Rock Paper Scissors picture stack and Dragon Tiger's mode row are the two open partials).
+
