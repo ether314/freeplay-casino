@@ -50186,3 +50186,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1585. Vision: `audit.cjs header --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: HEADER clean, exit 0.
   1586. Vision: `dot-start.cjs --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: 0 findings, exit 0.
 - Start: queue item 1584.
+
+## Set 1436 (items 1584, 1585 and 1586 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1584: `odds-split.cjs --paytable --widths 320 --ids roulette,dicerace,packrip,geartrain`: 2 Paytable dialogs checked, 2 routes without a Paytable control skipped, clean, exit 0.
+- Item 1585: `audit.cjs header --widths 320` on the same four: HEADER clean on 4 game screens, exit 0.
+- Item 1586: `dot-start.cjs --widths 320` on the same four: 4 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1587. Vision: `dot-start.cjs --paytable --widths 533 --ids roulette,dicerace,packrip,geartrain`. Check: 0 findings, exit 0.
+  1588. Vision: `odds-split.cjs --paytable --widths 533 --ids roulette,dicerace,packrip,geartrain`. Check: exit 0.
+  1589. Vision: `text-widows.cjs --widths 320 --ids roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1587.
+
+## Set 1437 (items 1587, 1588 and 1589 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1587: `dot-start.cjs --paytable --widths 533` on roulette, dicerace, packrip, geartrain: 4 screens, 2 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1588: `odds-split.cjs --paytable --widths 533` on the same four: 2 dialogs checked, clean, exit 0.
+- Item 1589: `text-widows.cjs --widths 320` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1590. Vision: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 1280`. Check: AUDIT clean, exit 0.
+  1591. Vision: `text-widows.cjs --widths 1280 --ids roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
+  1592. Vision: `odds-split.cjs --widths 1280 --ids roulette,dicerace,packrip,geartrain`. Check: exit 0.
+- Start: queue item 1590.
