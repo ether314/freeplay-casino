@@ -5464,3 +5464,9 @@ Written from the lane goal, after the Vision list ran out. Each item names its c
 - Next (set 1209, from the lane goal): the next clean measurement with a real effect is the 844 by 390 landscape button bottoms on the odd routes, to confirm the set-1100 results still hold after the other lanes' merges. Check: `landscape-check.cjs` (default viewports) exits 0 for folds and sideways scroll; record the count.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1209 result (2026-12-09): landscape at the default sizes
+- `landscape-check.cjs` (844 by 390 and 667 by 375): 666 screens; sideways 0; dialogs opened 792, Close out of reach 0; main action below the viewport on 39 hits across 20 routes: baccarat, baccaratboost, blackjackboost, cyclecount, cyclecountboost, envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath.
+- Read against the notes: Baccarat and Lottery are owner items (REVIEW.md); the seven sin routes, gem3d/gemhd, slots and cyclecount are scroll boards or tall stages recorded as accepted. Not checked route by route: the claim that none is new is a reading of the list against the notes, not a measured per-route match. Left as is; if any route needs a fix, it gets its own item.
+- Set 1209 status: done. Next: set 1210, from the lane goal, to be written from this list (one route at a time, with its own check) or from the Vision list.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
