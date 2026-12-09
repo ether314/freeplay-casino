@@ -5267,3 +5267,8 @@ All five filter chips are 44 px tall at 320, 360, 390 and 844 px (tap size met).
 4. Game-screen headers at 390 by 844: the back link and the title on one line for every game (the title-check tool); count recorded.
 5. Ship notes with `node tools/lane/ship.cjs`; any CSS change ships with the route smoke test on the routes it touches plus two others.
 - Started: item 1 (lobby tile title line count at 390 by 844).
+
+## Set 1195 item 1 result (2026-12-09): lobby tile titles at 390 by 844
+
+Probe (tiles.cjs, every visible .tile-title): no title reaches three lines. About 40 titles take two lines, almost all the Boost variants (for example Two From the Bag Boost, European Roulette Boost, Three Card Poker Boost, Over or Under Seven and its Boost, Cherry Scatter Boost). Decision (the rule: fix only three-line titles): no change. The two-line titles keep the full name and the tile height holds them.
+- Next: set 1195 item 2 (lobby hero against the first tile row at 844 by 390).
