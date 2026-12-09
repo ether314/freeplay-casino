@@ -47441,3 +47441,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1392. Vision: the text-widows check stays at 0 one-word last lines after the result-line changes. Check: `node tools/ui/text-widows.cjs` exits 0 (to be run).
 - Start: queue item 1390.
 
+## Set 1232 (1390 to 1392 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1390 (320 px audit on sicbo, pickthree and mines together): `node tools/ui/audit.cjs --ids sicbo,pickthree,mines --widths 320` exits 0 ("AUDIT: clean (3 game screens and the lobby)"). Passes.
+- Item 1391 (keyboard check on mines): `node tools/ui/audit.cjs keyboard --ids mines` exits 0 ("KEYBOARD: clean (1 screens)"). Passes.
+- Item 1392 (text widows): `node tools/ui/text-widows.cjs` exits 0; 5148 paragraphs and titles; 0 one-word last lines. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1393. Vision: the whole-lobby smoke test passes after the short-phone board changes (periodic run; the last one was set 1210). Check: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` exits 0 (about six minutes; foreground with a timeout of ten minutes, not shorter than the run).
+  1394. Vision: the layout audit on the six chip games at 568 px wide (a tablet-narrow width between the phone and the tablet band) is clean after the phone rules. Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0 (to be run).
+  1395. Vision: the title-check and name-check still pass after the whole-lobby smoke test (guard after 1393). Check: both exit 0 (to be run).
+- Start: queue item 1393.
+
