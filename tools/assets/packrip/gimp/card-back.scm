@@ -1,9 +1,9 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
-; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (clean (or (equal? theme "night") (equal? theme "gold"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (clean (or (equal? theme "night") (equal? theme "gold") (equal? theme "frost"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -70,6 +70,31 @@
           (gimp-edit-clear mn)
           (gimp-selection-none image)
           (plug-in-gauss RUN-NONINTERACTIVE image mn 1.2 1.2 0)))
+    ; Frostveil: drifting snow and a six-armed snowflake behind the compass star (every shape wholly inside the canvas)
+    (if frost
+        (let ((sky (new-layer image "snow" W H LAYER-MODE-NORMAL 100)) (fk (new-layer image "flake" W H LAYER-MODE-NORMAL 100)) (ice '(232 246 255)))
+          (let loop ((k 0))
+            (if (< k 130)
+                (let* ((rad (between r 1.2 3.4)) (x (between r (+ rad 12) (- W rad 12))) (y (between r (+ rad 12) (- H rad 12))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 52000)
+                      (fill-ellipse image sky x y rad rad (scale-color ice (between r 0.55 1.0)) 0))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image sky 0.7 0.7 0)
+          (let loop ((k 0))
+            (if (< k 6)
+                (let* ((t (- (* k 1.0472) 1.5708)) (c (cos t)) (sn (sin t)) (R 176))
+                  (fill-poly image fk (list (+ cx (* R c)) (+ cy (* R sn)) (+ cx (* 9 (- sn))) (+ cy (* 9 c)) (- cx (* 9 (- sn))) (- cy (* 9 c))) ice)
+                  (for-each
+                   (lambda (d)
+                     (let ((px (+ cx (* d R c))) (py (+ cy (* d R sn))) (len (* 58 (- 1.1 (* 0.45 d)))))
+                       (for-each
+                        (lambda (side)
+                          (let* ((bt (+ t (* side 1.0472))) (bc (cos bt)) (bs (sin bt)))
+                            (fill-poly image fk (list (+ px (* len bc)) (+ py (* len bs)) (+ px (* 5 (- bs))) (+ py (* 5 bc)) (- px (* 5 (- bs))) (- py (* 5 bc))) ice)))
+                        (list -1 1))))
+                   (list 0.5 0.76))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image fk 0.8 0.8 0)))
     ; the compass star: eight points, long on the axes
     (let ((st (new-layer image "star" W H LAYER-MODE-NORMAL 100)))
       (let loop ((k 0))

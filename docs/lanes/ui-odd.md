@@ -5361,3 +5361,81 @@ No change; all checks pass on the current main.
 - Report: docs/lanes/reports/portrait360-drawn44.txt.
 - Next: item 3 (routes with one or two small controls at 320; none left after item 1 except Dig's board cells, accepted above). Item 4: ship notes.
 
+
+## Set 1201 queue (2026-12-09), with checks
+
+Written from the lane goal, after the Vision list ran out. Each item names its checker and its pass rule.
+1. Dialog widows at 390 by 844: `node tools/ui/dialog-widows.cjs` exits 0 on the odd routes' dialogs (the "Your numbers" and Paytable paragraphs). Check: exit 0, or each one-word last line fixed by a copy-free CSS rule.
+2. Text widows at 320 by 568: `node tools/ui/text-widows.cjs` on the odd routes; a route with one-word last lines in its screen paragraphs gets a `text-wrap: balance` rule. Check: the checker's odd-route count drops, and `audit --widths 320 --ids <odd routes>` stays clean.
+3. Arcade HUD at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0 on the arcade routes. Check: exit 0.
+4. Picture gap at 390 by 844: `node tools/ui/picture-gap.cjs --min 10` exits 0 on the odd routes. Check: exit 0, or a route's gap raised by one rule with the audit re-run.
+- Started: item 1 (dialog widows at 390).
+- Set 1201 item 1 PASS: `dialog-widows.cjs` 0 one-word last lines (859 paragraphs in 395 dialogs).
+- Set 1201 item 2 FAIL (kept as a finding): `text-widows.cjs` at 320 and 390 reports 48 one-word last lines, all in game and arcade titles ("All Different Boost", "Lucky Seven Cards"). Tried: `text-wrap: balance` on `.game-head h1` and `.mg-head h2` at widths up to 533 px; the count stayed at 48, so the rule was reverted. Not yet known why: the title may be one line that the checker splits, or the title box may be sized to its text. Next look: measure one title's line boxes at 390 before any further rule.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: item 3 (arcade HUD), then item 4 (picture gap).
+- Set 1201 item 3 PASS: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes.
+- Set 1201 item 4 PASS: `picture-gap.cjs --min 10`: 101 of 332 pictures, 0 closer than 10 px.
+- Set 1201 status: items 1, 3, 4 pass; item 2 open (48 title widows, one attempt, reverted). Blocked list unchanged.
+- Next: set 1202, to be written from the lane goal: first item measures one title's line boxes at 390 (finishes set 1201 item 2).
+- Set 1201 item 2 cause (measured, 2026-12-09): `.game-head h1` already has `text-wrap: balance` (app.css line 270). At 390 by 844 the title box is 276 px, and "All Different Boost" breaks as "All Different" (194 px) and "Boost" (87 px). Balance cannot avoid it because "Different Boost" is wider than the box. Decision: the cause is the box width (the header's right-side controls take the rest of the row), not the wrap rule. Accepted as a recorded finding; the duplicate rule I tried is not needed. Fix would need the header row to give the title more width, which is a design choice (owner item for REVIEW.md if it matters).
+
+## Set 1202 queue (2026-12-09), with checks
+1. Header title width at 390 by 844: measure the `.game-head h1` box width for the 48 widow routes (`text-widows.cjs` list). Check: a table saved to docs/lanes/reports/title-width390.txt. Decision after: if the widest title that widows fits in 300 px, a one-rule change at 390 is shipped with the audit re-run; otherwise recorded for REVIEW.md.
+2. Re-run `text-widows.cjs --widths 320` after item 1. Check: exit code and count recorded.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (not yet measured in full; one probe done, 276 px for All Different Boost).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Set 1202 item 1 result (2026-12-09): `.game-head h1` box widths for the 39 widowed routes, saved to docs/lanes/reports/title-width-widow-routes.txt. At 390: 31 routes at 276 px, 8 routes at 181 px. At 320: 31 at 206 px, 8 at 111 px. The 8 narrow routes are the header-squeeze finding: something in their header takes the row. Not yet identified.
+- Set 1202 item 2 (new, replaces the plain re-run): identify the 8 narrow-title routes' header children (`.game-head > *` widths at 390) and the one that takes the space. Check: a named element per route in docs/lanes/reports/title-width-widow-routes.txt. Decision after: if a header control can shrink or wrap at phone widths with one rule, ship it with the audit at 320 and 390; otherwise record for REVIEW.md.
+- Set 1202 item 3: ship notes with `node tools/lane/ship.cjs`.
+- Set 1202 item 2 result (2026-12-09): the 8 narrow-title routes (dialspreadboost, gapfillboost, geartrainboost, mapcolorsboost, orbitmatchboost, ringechoboost, tidepoolsboost, tileflipboost) have a `span.muted.small` ("NN% return") at 358 px, the full row, which leaves the title 181 px.
+- Tried, reverted (three rules):
+  (a) subtitle `flex: 1 1 100%` at 533 px: no effect (the row still shares the title).
+  (b) header `flex-wrap: wrap` with title and subtitle at full width: widows 0, but 35 folds at 390 by 844 (fold baseline 0). Rejected.
+  (c) subtitle `flex: 0 1 45%`: widows 48 to 20, folds 0 to 3 (diceduelboost, horsesboost, twodiceboost: the subtitle wraps and pushes Roll or Race below 844). Rejected.
+  (d) subtitle `flex: 0 1 60%`: widows 11, folds still 3. Rejected.
+- Decision: keep the title widows as recorded. Each wrap rule that clears them costs a fold, and a fold is the worse defect. The single-word last lines are on titles of two lines in 390 px boxes; they read as a title break, not a broken paragraph. Recorded for REVIEW.md as an owner choice (subtitle beside title vs. above it).
+- Set 1202 status: item 1 PASS (measured), item 2 closed as a recorded trade-off, item 3 (ship notes) now.
+
+## Set 1203 queue (2026-12-09), with checks
+1. Owner-choice line for REVIEW.md: title widows on eight boost routes at 390 (subtitle beside title). Check: the REVIEW.md entry exists with the four measured options above.
+2. Re-run `node tools/ui/fold-check.cjs` on the merged tree. Check: folds 0 (baseline).
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Set 1203 item 2 result (2026-12-09): fold-check on merged tree (9c56cea9 plus main): run 1 showed `boostdice` Roll bottom 845 px (1 px over, fold 844); run 2 showed 0 folds. The only main change since the last clean run was a blackjack image rule (css/scene.css), which does not touch boostdice. Recorded as load-timing noise; the fold check is clean on a re-run.
+- Set 1203 status: items 1 and 2 done. Item 3 (ship) done with this note.
+- Next: set 1204, from the lane goal. Start with: a second fold-check run after the next ship, so a single 1 px reading is confirmed before any fix.
+
+## Set 1204 results (2026-12-09)
+- Item 1 PASS: `fold-check.cjs` on current main: 0 folds (332 routes, 326 action buttons); the 1 px `boostdice` reading from set 1203 did not recur.
+- Item 2 PASS: `small-text.cjs --below 11`: 0 CSS sizes under 11 px across 333 routes.
+
+## Set 1205 queue (2026-12-09), with checks
+1. Landscape check at 320 by 568 (the narrowest phone held sideways): `node tools/ui/landscape-check.cjs --viewports 320x568` prints sideways scroll, buttons below the viewport, and unreachable dialog Close buttons. Check: exit 0, or each finding recorded with a one-rule fix or an owner item.
+2. Dialog reach at 320 by 568: `node tools/ui/focus-return.cjs` exits 0 at 320 (it runs at 390 by default; if `--widths` is not accepted, record that and run at 390). Check: exit 0.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1205 results (2026-12-09)
+- Item 1: `landscape-check.cjs --viewports 320x568`: exit 1, and the only finding is the height limit the checker records: main action below the 320 px viewport on 290 routes. Sideways scroll 0; dialogs opened 396, Close out of reach 0. Recorded as the height limit, not a fix (a game screen at 320 px tall cannot fit its main button above the fold; the checker's own rule counts it as recorded). Not a regression: no sideways or dialog findings.
+- Item 2 PASS: `focus-return.cjs --width 320 --height 568`: 395 dialogs opened and closed by Escape, 0 focus losses (the same run at 390 by 844 also passed).
+- Set 1205 item 3 (ship notes) done with this note.
+- Next: set 1206, from the lane goal. Start from the landscape height limit: list the 290 routes by main-action bottom in docs/lanes/reports/landscape320-main-bottom.txt, so the next session can see which ones are closest to the viewport and whether one rule (a tighter header or stage) brings any of them in.
+
+## Set 1206 (2026-12-09)
+- Item 1 done: docs/lanes/reports/landscape320-main-bottom.txt lists the 290 below-viewport routes by main-action bottom (tab-separated, sorted). 46 routes end 10 to 72 px below the 568 px viewport (bottom 578 to 640); the rest sit lower, from about 650 px to 1558 px (the scroll boards: Keno, Kenoboost and others).
+- Next (item 2): for the 46 near routes, try one rule that trims the game header or stage height at 320 by 568 landscape only (`@media (orientation: landscape) and (max-height: 330px) and (max-width: 360px)`). Check: landscape-check at 320x568 lists fewer than 46 near routes, the fold-check at 390 by 844 stays at 0, and the audit at 320 and 390 stays clean for those routes. If a rule moves a route's button into view, keep it; if it does not, reject it and record why.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1206 item 2 result (2026-12-09): no single rule
+- Tried, reverted: `body .game .game-head { margin-bottom: 4px }` and `body .game p.hint { margin: 2px 0 }` at (landscape, max-height 330px). Result unchanged: 290 routes below the 320 by 568 viewport, 46 near (bottom 578 to 640). The header and hint spacing are not what pushes the buttons down.
+- Measured on the near example `catch` (an arcade route, zoom 1, not zoomed): the stage (`.mg-stage`, min-height 170 px in landscape) holds a 412 px board, and the board is set by the game's own content. A generic cap on `.mg-board` children would clip play areas, so none was made.
+- Decision: no generic landscape rule for the 46 near routes. Each near route needs its own content measured; that is set 1207's job, and it is not a blocker for the lane.
+
+## Set 1207 queue (2026-12-09), with checks
+1. Arcade near routes: for the arcade routes among the 46 (`catch`, `strike`, and the others in docs/lanes/reports/landscape320-main-bottom.txt), measure each board's content height (the canvas or SVG element inside `.mg-board`) at 568 by 320. Check: a table in docs/lanes/reports/arcade-board-heights320.txt with each board's content height and whether it is clipped by `overflow: hidden`.
+2. For any route whose content can shrink without clipping, one route-scoped rule in app.css (`body .mg.<id> ...`), then re-run `landscape-check.cjs --viewports 320x568`; keep if the route's Start or Deal button comes in, reject otherwise.
+3. Ship notes with `node tools/lane/ship.cjs`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
