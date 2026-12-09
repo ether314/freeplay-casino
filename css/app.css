@@ -896,6 +896,8 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 /* UI-B1381-1: at 320 by 568 mines' 264 px grid pushed its result line to 566 to 614 px, below the fold at scroll 0. On the smallest phones the grid is 224 px with 5 px gaps, and the board gap is 8 px, so the result line ends inside 568 px. */
 /* UI-1523-1: the short-phone board is 232 px with 3 px padding and a 3 px stack gap, so the cells reach 40 px and the result line ends at 567 px, inside 568 px (set 1276). The readout keeps its 80 px height, because its stat boxes are 80 px tall. */
 @media (max-width: 360px) and (max-height: 600px) { body .game.mines .mn-grid { width: 232px; gap: 5px; padding: 3px; } body .game.mines .mn-screen { gap: 3px; } }
+/* UI-1305-1: at 320 by 568 blackjack's felt was 252 px, so its Deal button ended at 598 px, 30 px below the screen at scroll 0. A 222 px felt puts Deal's bottom at 568 px and nothing spills out of the felt (measured in set 1309). */
+@media (max-width: 360px) and (max-height: 600px) { body .game.blackjack .felt { height: 222px; } }
 /* UI-V428-1: the probe at 390 by 844 found the bet panel's 16 px top margin (dice-modes bottom 660, panel top 676). At phone widths it is 6 px, which puts Start's bottom at 844, on the fold. The 10 px gap under the picture is unchanged. */
 @media (max-width: 560px) and (max-height: 900px) { body .game.mines .bj-panel { margin-top: 6px; } }
 /* UI-L462-1: at 390 by 844 Dice's Roll button ended at 843 px, one pixel inside the fold (the probe, set 462). The bet panel's 16 px top margin becomes 8 px at phone heights, so Roll ends at 835 px. The panel is in flow here (it is sticky only from 561 px), so nothing else moves. */

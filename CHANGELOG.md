@@ -1,3 +1,7 @@
+## UI lane: blackjack's Deal button is on screen at 320 by 568
+
+On the smallest phones (320 by 568), blackjack's felt was 252 px tall, so the Deal button ended 30 px below the screen. The felt is 222 px there now, and Deal sits at 568 px, the bottom of the screen, with nothing cut off in the felt. Larger phones keep their felt.
+
 ## UI lane: Suit Hunt's chips sit beside the bet line on a phone held sideways
 
 On a phone held sideways, Suit Hunt's chips were on two rows above the bet line. They sit beside it on one row, so Draw moves up from 480 to 459 px at 667 by 375 (the boost matches). The cards and the bet line keep their sizes, and the portrait layout is unchanged. Draw is still below the bottom edge.

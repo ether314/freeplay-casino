@@ -48495,3 +48495,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1613. Vision: baccarat's Deal is on screen at scroll 0 at 320 × 568 after a bet. Check: baccarat's exact "Deal" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 after a chip and a side bet.
   1614. Vision: blackjack's Deal is on screen at scroll 0 at 320 × 568 after a chip. Check: blackjack's exact "Deal" button top and bottom are inside 0 to 568 px at scroll 0 at 320 × 568 after a chip.
 - Start: queue item 1612.
+
+## Set 1309 (1612 passes; 1614 fixed in css/app.css; 1613 is a finding; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1612 (roulette's Spin on screen at scroll 0, 320 × 568, after a chip and a spot): top 504, bottom 560, inside 568. Passes.
+- Item 1614 (blackjack's Deal on screen at scroll 0, 320 × 568): failed. Deal sat at 545 to 598 px, 30 px below the screen. The bet panel starts at 471 px, below the 252 px felt. Not in a sticky dock.
+  - Fix (UI-1305-1, `css/app.css`, the short-phone block): `body .game.blackjack .felt { height: 222px; }` at `max-width: 360px` and `max-height: 600px`. Measured on the live file: the empty felt's Deal bottom is 568 px, the felt has no spill (scrollHeight 222, clientHeight 222). After a deal, Hit and Stand sit at 441 to 494 px, and the layout audit for blackjack at 320 and 390 is clean.
+  - Rejected: a sticky Deal dock (it would cover the cards at this height), and a shorter card area at every width (it would change the layout that other sets verified on larger phones).
+  - Changelog: "UI lane: blackjack's Deal button is on screen at 320 by 568".
+- Item 1613 (baccarat's Deal on screen at scroll 0, 320 × 568): fails. Deal sits at 724 to 780 px, and it is not in a sticky dock. The baccarat table is taller than the screen. Not fixed in this set; queued as 1615 to find the height that the Deal needs and to decide with the numbers.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1615. Vision: baccarat's Deal is on screen at scroll 0 at 320 × 568. Check: baccarat's exact "Deal" button bottom is at most 568 px at scroll 0 at 320 × 568, after a short-phone rule in `css/app.css` or a recorded decision with the numbers.
+  1616. Vision: blackjack's Deal is on screen at scroll 0 at 390 × 844 with the felt at its normal height. Check: blackjack's exact "Deal" button bottom is at most 844 px at scroll 0 at 390 × 844 (confirm the 222 px rule did not change larger phones).
+  1617. Vision: blackjack's dealt hand keeps its cards inside the felt at 320 × 568. Check: after a deal, no `.felt` descendant's bottom is below the felt's bottom at 320 × 568.
+- Start: queue item 1615.
