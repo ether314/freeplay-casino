@@ -50005,3 +50005,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1540. Vision: `odds-split.cjs --paytable --widths 1280 --ids geartrain,slots,packrip`. Check: exit 0.
   1541. Vision: `header --widths 412 --ids geartrain,slots,packrip` (the title beside the Lobby link at a larger phone). Check: HEADER clean, exit 0.
 - Start: queue item 1539.
+
+## Set 1421 (items 1539, 1540 and 1541 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1539: `text-widows.cjs --widths 1280 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1540: `odds-split.cjs --paytable --widths 1280 --ids geartrain,slots,packrip`: 3 Paytable dialogs, clean, exit 0.
+- Item 1541: `audit.cjs header --widths 412 --ids geartrain,slots,packrip`: HEADER clean on 2 game screens (packrip has no header title beside the link to measure here, recorded), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1542. Vision: `audit.cjs header --widths 1280 --ids geartrain,slots,packrip` (the header guard at desktop width; the rule is phone-only, so this should report 0 screens checked). Check: exit 0, and the count line is recorded.
+  1543. Vision: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+  1544. Vision: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1542.
