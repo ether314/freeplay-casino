@@ -11357,6 +11357,10 @@ RESULT 1057 (2026-12-09, DONE, PASS, no change): `WIN=1` at 360x780@1 and 320x56
 RESULT 1058 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@1, three runs, no UNDER. The clause of queue 1052 covers this width: the lowest reads 49.2 dB.
 RESULT 1059 (2026-12-09, DONE, PASS, no change): `WIN=1` at 768x1024@1, three runs, no UNDER. The lowest reads 45.6 dB.
 RESULT 1060 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1051 to 1055, and each queue 1056 to 1059 has its RESULT line. The 1x phone sweep is clean at 320 to 768 wide.
+RESULT 1061 (2026-12-09, DONE, PASS, no change): `WIN=1` at 360x780@2 and 375x812@2, three runs, no UNDER. The lowest halo or burst line reads 43.9 dB.
+RESULT 1062 (2026-12-09, DONE, PASS, no change): `WIN=1` at 320x568@3, three runs, no UNDER. The lowest reads 45.4 dB.
+RESULT 1063 (2026-12-09, DONE, PASS, no change): `WIN=1` at 430x932@3, three runs, no UNDER. The lowest reads 43.4 dB, so the 1x and 2x clauses do not leak into the 3x class with a copy under the bar.
+RESULT 1064 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1024x1366@2, three runs, no UNDER. The lowest reads 44.5 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
 | window | runs | crown box (device px) | reading |
 |---|---|---|---|
@@ -11494,10 +11498,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1056 to 1060; the 1x sweep is clean, the 2x and 3x classes are next)
 
-1. (queue 1061) The 2x phone classes: `WIN=1` at 360x780@2 and 375x812@2, three runs. Check: every halo and burst line reads 41 dB or better; a line under goes to Blocked with its box.
-2. (queue 1062) The 3x small phone: `WIN=1` at 320x568@3, three runs. Check: as queue 1061.
-3. (queue 1063) The 3x large phone: `WIN=1` at 430x932@3, three runs. Check: as queue 1061; the 430 class is the one the 1046 and 1052 clauses reach at 2x and 1x, so a 3x reading shows whether they leak.
-4. (queue 1064) The 2x tablet portrait: `WIN=1` at 1024x1366@2, three runs. Check: as queue 1061.
+1. (queue 1061, DONE, see its RESULT below) The 2x phone classes: `WIN=1` at 360x780@2 and 375x812@2, three runs. Check: every halo and burst line reads 41 dB or better; a line under goes to Blocked with its box.
+2. (queue 1062, DONE, see its RESULT below) The 3x small phone: `WIN=1` at 320x568@3, three runs. Check: as queue 1061.
+3. (queue 1063, DONE, see its RESULT below) The 3x large phone: `WIN=1` at 430x932@3, three runs. Check: as queue 1061; the 430 class is the one the 1046 and 1052 clauses reach at 2x and 1x, so a 3x reading shows whether they leak.
+4. (queue 1064, DONE, see its RESULT below) The 2x tablet portrait: `WIN=1` at 1024x1366@2, three runs. Check: as queue 1061.
 5. (queue 1065) Notes housekeeping: the header names this list; each queue 1061 to 1064 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
