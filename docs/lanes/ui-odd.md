@@ -4954,3 +4954,6 @@ This is the standard the lane has applied since set 1043. It is written here so 
 ## Set 1178 item 2 (2026-12-09): Quick Draw's pad (UI-O1156-1)
 - Measured: the 300 px circle ended at 528 px at 667 by 375. Rule: a 130 px circle, landscape only. No button past 375 px (probe, both sizes); the pad is whole and legible at 2x after Start (its label wraps to three lines). Sideways 0, portrait audit clean. Passed.
 
+## Set 1178 items 3 and 4 (2026-12-09): decision, Dig and Whack are scroll screens in landscape
+- Dig: five rows of cells, the grid starts near 270 px, so five rows need about 270 px at tap-sized cells (44 px); the screen has about 100 px for them. Whack: three rows of holes, the same problem. Decision: scroll screens in landscape (like the Lottery board, set 1162), not shrunk below the 44 px tap height. Written to REVIEW.md as a Person-only line (set 1179), so the owner can overrule it.
+
