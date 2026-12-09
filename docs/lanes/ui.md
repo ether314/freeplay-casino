@@ -49945,3 +49945,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1525. Vision: `dot-start.cjs --paytable --widths 320 --ids packrip,geartrain,slots` (the dot check with the Paytable open, at 320). Check: 0 findings, exit 0.
   1526. Vision: `audit.cjs --ids packrip,geartrain,slots --widths 768`. Check: AUDIT clean, exit 0.
 - Start: queue item 1524.
+
+## Set 1416 (items 1524, 1525 and 1526 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1524: `odds-split.cjs --paytable --widths 768 --ids packrip,geartrain,slots`: 3 Paytable dialogs, no split, 2 with no "N to M" phrase (a count), exit 0.
+- Item 1525: `dot-start.cjs --paytable --widths 320 --ids packrip,geartrain,slots`: 3 dialogs checked, 0 findings, exit 0.
+- Item 1526: `audit.cjs --ids packrip,geartrain,slots --widths 768`: AUDIT clean, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1527. Vision: `audit.cjs --ids lobby,packrip,geartrain,slots --widths 320` (the smallest phone, one lobby and three games). Check: AUDIT clean, exit 0.
+  1528. Vision: `odds-split.cjs --paytable --widths 320 --ids packrip,geartrain,slots`. Check: exit 0.
+  1529. Vision: `text-widows.cjs --widths 320 --ids packrip,geartrain,slots,lobby`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1527.
