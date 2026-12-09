@@ -5511,3 +5511,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Set 1213 closed. Next: write set 1214 from the lane goal.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1214 queue and results (2026-12-09)
+1. PASS: `audit.cjs --widths 360,412 --ids <odd>`: `AUDIT: clean (166 game screens and the lobby)`, exit 0.
+2. Read with care: `text-widows.cjs --widths 390` reports 0 one-word lines over 1796 paragraphs. This is not the same measure as the earlier 390 check: with `--widths`, the checker measures the routes' text only and skips titles (titles run at 320 only). So "0" here says the paragraphs are clean at 390; the title widows (set 1201) are still open, and are measured at 320 by the default run. Recorded so the two numbers are not compared.
+3. Vision: at 360 by 740 (the narrowest common Android), the drawn-size count was 318 of 318 clean (set 1200 item 2). Re-measure after main's next merge: `drawn360.cjs` with the route list, count unchanged or lower. Check: exit 0 and a count of routes with any control under 44 px.
+4. Vision: fold-check at 390 by 844 after each merge (baseline 0 folds, set 1204). Check: folds 0.
+5. Ship notes (this commit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
