@@ -3828,4 +3828,14 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey` at 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
 
-- Next: item 1 of set 1039 (deal one baccarat round in landscape).
+## Set 1039 result (2026-12-09)
+- Item 1 PASS: one Baccarat round dealt at 667 by 375 (Playwright: bet Player, Deal, wait 4 s). The four dealt cards are 60 by 84 px, and rank and suit read whole (Q, 8, J, A with suits). Screenshot: `scratchpad/probe/baccarat-dealt.png`. An achievement toast covers part of the felt for a moment; that toast belongs to the features lane and is transient, so it is not a layout issue here.
+- Items 2 and 3: not run in this set; set 1040 takes them.
+
+## Queue for set 1040 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey`, 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
+2. If item 1 names a card or die block shared by a grouped selector, make one rule as in sets 1037 and 1038, measured with `landscape-check.cjs --viewports 667x375 --ids threecard,threecardboost,dragontiger,dragontigerboost`. Check: each row drops; else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
+
+- Next: item 1 of set 1040 (trace Three Card).
