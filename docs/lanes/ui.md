@@ -49957,3 +49957,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1528. Vision: `odds-split.cjs --paytable --widths 320 --ids packrip,geartrain,slots`. Check: exit 0.
   1529. Vision: `text-widows.cjs --widths 320 --ids packrip,geartrain,slots,lobby`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1527.
+
+## Set 1417 (items 1527, 1528 and 1529 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1527: `audit.cjs --ids lobby,packrip,geartrain,slots --widths 320`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1528: `odds-split.cjs --paytable --widths 320 --ids packrip,geartrain,slots`: 3 Paytable dialogs, no split, exit 0.
+- Item 1529: `text-widows.cjs --widths 320 --ids packrip,geartrain,slots,lobby`: 1344 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1530. Vision: `dialog-widows.cjs --widths 768` (the dialog paragraphs at a tablet width). Check: 0 one-word last lines, exit 0.
+  1531. Vision: `fold-check.cjs --width 320 --height 568 --ids lobby,packrip,geartrain,slots` (the small-phone folds on four routes, recorded against the known limit). Check: the folds named and recorded here.
+  1532. Vision: `name-check.cjs` and `title-check.cjs` on the current tree. Check: both exit 0.
+- Start: queue item 1532 (quick), then 1530, then 1531.
