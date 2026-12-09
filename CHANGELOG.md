@@ -1,3 +1,11 @@
+## UI lane: Star Pair's Play button is on screen on a phone held sideways at 568 by 320
+
+The tile board and the paytable row sit a few pixels closer in that size, so Play ends above the bottom edge. The routes below 320 px go from 234 to 231 with Dice Climb and Star Pair together.
+
+## UI lane: Dice Climb's Roll button is on screen on a phone held sideways at 568 by 320
+
+The pick and dice rows have no vertical margin in that size, and the dice are drawn a little smaller, so Roll ends above the bottom edge. The routes below 320 px go from 235 to 234.
+
 ## UI lane: Six Again's Roll button is on screen on a phone held sideways at 568 by 320
 
 The pick row, the dice row and the message sit a few pixels closer in that size, so Roll ends above the bottom edge. The routes below 320 px go from 237 to 235.
@@ -105,6 +113,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A third set, **Frostveil**: 45 snow-and-aurora creatures on icy blue backdrops with drifting snow, snowflakes, aurora ribbons on the rarer cards and a snow drift underfoot, with its own Binder (FRV-001 to FRV-045), foil packs, snowflake card backs and gold last-card back. The set arrows now cycle through all three sets and each one names the set it goes to.
 - A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 - A fifth set, **Cindervale**: 45 creatures of a volcanic valley (CDV-001 to CDV-045) on smoldering red-black backdrops with a volcano, drifting ash smoke, rising embers and a lava river underfoot, with its own Binder, foil packs with a volcano and flame plume, flame-ring card backs and a gold last-card back. Same odds and 102% return as every set.
+- Every foil pack was re-rendered for all five sets: richer, more saturated labels so the foil no longer washes them out, the foil's reflected light now follows each set's colors (no more olive cast on Cindervale's red pack), iridescent rainbow strips along the crimped seals, and a dark gold plate behind the card count so it reads.
 - The set arrows are gone: a **set rack** of mini packs now stands beside the pack (GLF, STF, FRV, TDP, CDV), the chosen set lifted and ringed in gold. Tap one to switch; the left and right keys walk the ring, Home and End jump to the ends, and the mini packs follow the tier you picked (Sprout, Ember or Prism). Each chip is 44 px or larger and names its set and card count.
 - Mythic cards wear a **holo seal**: a round foil stamp (a gold rim of beads around a rainbow sunburst with a white eight-point star) in the lower left corner of the picture, its colors slowly turning. It stays still, without the turning, when you ask for reduced motion.
 

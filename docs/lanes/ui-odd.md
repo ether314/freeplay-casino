@@ -5633,3 +5633,15 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Next: diceclimb needs 6 px more, which the dice zoom did not supply with the pick row as it is; starpair needs 9 px from the tile board's own layout (measure the board's grid, not its gap). Not started.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1233 (2026-12-09): Dice Climb at 568 by 320 (shipped f5ac755d)
+- Rule UI-O1233-1 (landscape, max-height 330px): pick and dice row margins 0; dice at zoom 0.8. Two routes: diceclimb, diceclimbboost. Roll was at 358 px (after the set 1232 measurements, the trial that cleared it was these margins and the zoom, with the pick row's own gap). Now clear. Count 235 to 234.
+- Audit at 320 and 390 clean (2 screens); smoke test on diceclimb, diceclimbboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Star Pair (Deal at 351 px; set 1232 measurements apply). Its tile board needs 9 px from its own grid, not its gap.
+
+## Set 1234 (2026-12-09): Star Pair at 568 by 320 (shipped 635b5f37)
+- Rule UI-O1234-1 (landscape, max-height 330px): tile-board gap 2 px (full `gap`, !important; the earlier `row-gap` did not apply), board margin 4 px top and 0 bottom; paytable row gap 0. Two routes: starpair, starpairboost. Play was at 351 px; now clear. Count 234 to 231 (including the set 1233 drop).
+- Audit at 320 and 390 clean (2 screens); smoke test on starpair, starpairboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining families at 340 to 364 px, measured from a fresh list (the reports file predates these sets).
+

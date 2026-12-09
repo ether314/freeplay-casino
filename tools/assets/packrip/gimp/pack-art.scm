@@ -30,6 +30,15 @@
               (fill-poly image sh (list x 0 (+ x w) 0 (+ x w (* H 0.35)) H (+ x (* H 0.35)) H) (scale-color light (between r 0.5 1.0)))
               (loop (+ k 1)))))
       (plug-in-gauss RUN-NONINTERACTIVE image sh 14 14 0))
+    ; pack rounds, round 3 (kept as the seals only): a holographic rainbow along the two crimp seals. The same spectrum over the whole label (17% and 6%) drowned
+    ; the set's own colors (a red set went rainbow, then muddy green), so the iridescence stays on the foil's edges where it reads as a hologram strip.
+    (let ((ho (new-layer image "holo" W H LAYER-MODE-SCREEN 22)))
+      (gimp-context-set-gradient "Full saturation spectrum CCW")
+      (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 0 W 190)
+      (gimp-image-select-rectangle image CHANNEL-OP-ADD 0 1420 W 180)
+      (gimp-edit-blend ho BLEND-CUSTOM LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-SAWTOOTH FALSE FALSE 1 0 TRUE 0 0 W 190)
+      (gimp-selection-none image)
+      (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
     (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder) 20 34))))
       (let loop ((k 0))
@@ -132,6 +141,7 @@
               (gimp-layer-set-opacity halo 85)
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)))
         (gimp-image-lower-item image halo)))
+    ; pack rounds, round 5 (rejected): a soft drop shadow changed the picture by under 1%; a dark rim grown 16 px round the silhouette only outlined the floating props as dark specks.
     ; the crimp seals: darker bands with fine vertical ridges
     (let ((seal (new-layer image "seal" W H LAYER-MODE-NORMAL 100)))
       (gimp-context-set-foreground (scale-color dark 0.55))
@@ -195,11 +205,23 @@
            (w (car (gimp-drawable-width tt))))
       (gimp-layer-set-offsets tt (/ (- W w) 2) 1246)
       (gimp-text-layer-set-color tt '(255 244 205)))
+    ; pack rounds, round 4: a dark chamfered plate with a thin gold edge behind the count, so it no longer sinks into the crimp ridges
+    (let ((pl (new-layer image "plate" W H LAYER-MODE-NORMAL 100)))
+      (gimp-image-select-polygon image CHANNEL-OP-REPLACE 12 (vector 372 1440 652 1440 684 1476 652 1512 372 1512 340 1476))
+      (gimp-context-set-foreground '(255 205 110))
+      (gimp-edit-fill pl FILL-FOREGROUND)
+      (gimp-selection-shrink image 4)
+      (gimp-context-set-foreground (scale-color dark 0.4))
+      (gimp-edit-fill pl FILL-FOREGROUND)
+      (gimp-selection-none image))
     (let* ((st (car (gimp-text-fontname image -1 0 0 sub 0 TRUE 54 PIXELS "Cinzel Bold")))
            (w (car (gimp-drawable-width st))))
       (gimp-layer-set-offsets st (/ (- W w) 2) 1456)
       (gimp-text-layer-set-color st '(255 236 190)))
     (let ((flat (car (gimp-image-flatten image))))
+      ; pack rounds, round 1: the metal foil washes the label toward the grey it mirrors, so the painting is pushed first (more color, more contrast)
+      (gimp-drawable-hue-saturation flat HUE-RANGE-ALL 0 0 38 0)
+      (gimp-drawable-brightness-contrast flat 0.0 0.14)
       (plug-in-rgb-noise RUN-NONINTERACTIVE image flat TRUE FALSE 0.05 0.05 0.05 0)
       (file-png-save-defaults RUN-NONINTERACTIVE image flat out out))
     (gimp-image-delete image)))
