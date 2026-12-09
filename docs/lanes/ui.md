@@ -49054,3 +49054,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1727. Vision: crash's "Bet" one line at 320 × 568. Check: "Bet" counts one rendered text line at 320 × 568.
   1728. Vision: sicbo's "Roll" one line at 320 × 568. Check: "Roll" counts one rendered text line at 320 × 568.
 - Start: queue item 1726.
+
+## Set 1348 (1726, 1727 and 1728 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1726 (blackjack's "Deal" one line at 320 × 568): one rendered line, bottom at 568 px, the screen edge (the felt rule UI-1305-1 from set 1309). Passes.
+- Item 1727 (crash's "Bet" one line at 320 × 568): one rendered line, bottom at 556 px. Passes.
+- Item 1728 (sicbo's "Roll" one line at 320 × 568): one rendered line, bottom at 556 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1729. Vision: baccarat's "Deal" one line at 320 × 568. Check: "Deal" counts one rendered text line at 320 × 568. Its reach by scrolling stays the recorded known limit.
+  1730. Vision: mines' "Start" one line at 320 × 568. Check: "Start" counts one rendered text line at 320 × 568.
+  1731. Vision: slots' "Spin" one line at 320 × 568. Check: a button whose exact text is "Spin" counts one rendered text line at 320 × 568; if the slots route names it differently, record the label used.
+- Start: queue item 1729.
