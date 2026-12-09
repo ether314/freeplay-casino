@@ -1,3 +1,6 @@
+## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
+
+On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
 ## Art lane: the gem logo at 2x from 501 to 600 px is sharper
 
 The logo at double density on phones and small windows now draws a 368 copy, with the 320 copy kept for the one width where its box is exact. The logo reads 41 to 46 dB there, up from 37 to 39.
