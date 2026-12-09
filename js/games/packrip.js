@@ -207,8 +207,8 @@ export function mount(root, ctx) {
   function showPack() {
     phase = 'ready';
     fx.clear();
-    const other = SETS[(SETS.indexOf(set) + 1) % SETS.length];
-    const arrow = (cls, glyph, dir) => h('button', { class: `pr-setbtn ${cls}`, 'aria-label': `Switch set to ${other.name} (now ${set.name})`, text: glyph, onclick: () => switchSet(dir) });
+    const at = SETS.indexOf(set);
+    const arrow = (cls, glyph, dir) => { const to = SETS[(at + dir + SETS.length) % SETS.length]; return h('button', { class: `pr-setbtn ${cls}`, 'aria-label': `Switch set to ${to.name} (now ${set.name})`, text: glyph, onclick: () => switchSet(dir) }); };
     stage.replaceChildren(buildPack(), arrow('prev', '‹', -1), arrow('next', '›', 1), fx.canvas);
     headSub.textContent = `${set.name} set · 5 cards · 102% return`;
     stage.dataset.tier = tier.id;

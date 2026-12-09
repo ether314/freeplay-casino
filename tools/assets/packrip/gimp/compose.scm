@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall) or "frost" (Frostveil); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -64,6 +64,48 @@
         (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (+ (- cx rr) (* rr 0.55)) (- (- cy rr) (* rr 0.18)) (* rr 2) (* rr 2))
         (gimp-edit-clear mn)
         (gimp-selection-none image))))
+
+
+; Frostveil's sky: the element's backdrop pulled toward winter blue, drifting snow and six-armed snowflakes, from Rare up ribbons of aurora, and a snow drift where the creature stands.
+; Every shape is kept wholly inside the canvas (see the note in glitter.scm: a shape that selects nothing fills the whole layer).
+(define (flake image layer x y a color)
+  (let loop ((k 0))
+    (if (< k 3)
+        (let* ((t (* k 1.0472)) (c (cos t)) (s (sin t)) (w (* a 0.13)))
+          (fill-poly image layer (list (+ x (* a c)) (+ y (* a s)) (+ x (* w (- s))) (+ y (* w c)) (- x (* a c)) (- y (* a s)) (- x (* w (- s))) (- y (* w c))) color)
+          (loop (+ k 1))))))
+
+(define (ribbon image layer W y0 amp phase thick color)
+  (let* ((n 10)
+         (top (let loop ((k 0) (acc '())) (if (> k n) (reverse acc) (loop (+ k 1) (cons (+ y0 (* amp (sin (+ (* k 0.8) phase)))) (cons (* k (/ W n 1.0)) acc))))))
+         (bot (let loop ((k n) (acc '())) (if (< k 0) (reverse acc) (loop (- k 1) (cons (+ y0 thick (* amp (sin (+ (* k 0.8) phase 0.5)))) (cons (* k (/ W n 1.0)) acc)))))))
+    (fill-poly image layer (append top bot) color)))
+
+(define (frost-sky image W H rarity r light glow)
+  (let ((fr (new-layer image "frost" W H LAYER-MODE-NORMAL 74)))
+    (gimp-context-set-foreground '(212 238 254))
+    (gimp-context-set-background '(88 158 220))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend fr BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.85)))
+  (if (>= rarity 2)
+      (let ((au (new-layer image "aurora" W H LAYER-MODE-SCREEN (min 90 (+ 36 (* 8 rarity))))))
+        (ribbon image au W (* H 0.2) (* H 0.045) (between r 0 6) (* H 0.13) '(110 255 190))
+        (if (>= rarity 4) (ribbon image au W (* H 0.3) (* H 0.05) (between r 0 6) (* H 0.1) '(190 140 255)))
+        (plug-in-gauss RUN-NONINTERACTIVE image au (* W 0.035) (* W 0.035) 0)))
+  (let ((sn (new-layer image "snow" W H LAYER-MODE-NORMAL 92)) (u (/ W 768.0)))
+    (let loop ((k 0))
+      (if (< k 120)
+          (let* ((rad (* u (between r 1.0 3.2))) (x (between r (+ rad 3) (- W rad 3))) (y (between r (+ rad 3) (* H 0.82))))
+            (fill-ellipse image sn x y rad rad (scale-color '(240 248 255) (between r 0.6 1.0)) 0)
+            (loop (+ k 1)))))
+    (let loop ((k 0))
+      (if (< k (+ 4 rarity))
+          (let* ((a (* u (between r 9 20))) (x (between r (+ a 6) (- W a 6))) (y (between r (+ a 6) (* H 0.7))))
+            (flake image sn x y a '(248 252 255))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sn 0.6 0.6 0))
+  (let ((dr (new-layer image "drift" W H LAYER-MODE-NORMAL 88)))
+    (fill-ellipse image dr (* W 0.5) (* H 0.99) (* W 0.78) (* H 0.2) '(244 250 255) (* W 0.03))))
 
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -127,6 +169,7 @@
           (loop (+ k 1)))))))
       (plug-in-gauss RUN-NONINTERACTIVE image mo 0.8 0.8 0))
     (if (equal? theme "night") (night-sky image W H rarity r light glow))
+    (if (equal? theme "frost") (frost-sky image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
     (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
@@ -156,7 +199,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (equal? theme "night")
+        (if (or (equal? theme "night") (equal? theme "frost"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -167,7 +210,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL 78)))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (if (equal? theme "frost") 40 78))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
