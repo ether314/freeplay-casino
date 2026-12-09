@@ -52,6 +52,7 @@ def build_pouch(mat):
             seal_w = smoothstep(0.70, 0.88, b)
             ridge = 0.012 * (0.5 + 0.5 * math.cos(2 * math.pi * x / 0.026)) * seal_w
             # crinkles: wide soft creases in the body, tighter ones in the seals
+            # pack rounds, round 17 (rejected): 0.034 instead of 0.018 on the wide crinkle mottled the mascot's face like smudges
             wr = noise.turbulence(Vector((x * 3.0, z * 3.0, 0.5)), 3, False) * 0.018 * body + noise.turbulence(Vector((x * 7.0, z * 7.0, 2.5)), 2, False) * 0.004
             y = -(depth + ridge + wr)
             # pack rounds, round 16: a serrated (pinked) edge on both seals, like a sealed foil pack: the last ZROWS rows are pulled in by a triangle wave, tapering to nothing so the grid cannot fold
