@@ -11370,6 +11370,10 @@ RESULT 1071 (2026-12-09, DONE, no change; the trials reverted): the NEAR SPIN at
 RESULT 1072 (2026-12-09, DONE, PASS, NEAR kept, no change): the SPIN at 1280x800@2 (three runs, lowest 41.4 dB, the q95 copy) and 1440x900@2 (three runs, lowest 41.0 dB, `spin-gem-320.webp` at 221 by 118 px, NEAR on the bar), no UNDER.
 RESULT 1073 (2026-12-09, DONE, PASS, no change): the idle reel at 1024x768@1, three runs, no UNDER. The lowest reads 42.3 dB.
 RESULT 1074 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 1366x1024@2, three runs, no UNDER. The lowest is `spin-gem-384-q95` at 276 by 148 px, 41.2 dB (NEAR, kept).
+RESULT 1076 (2026-12-09, DONE, read only, NEAR pinned): the SPIN `spin-gem-320` at 221 by 118 px on 1440x900@2, five runs, all 41.0 dB, no UNDER. The reading is stable at 41.0, on the NEAR bar; kept under the rule.
+RESULT 1077 (2026-12-09, DONE, PASS, NEAR kept, no change): the idle reel at 390x844@3, three runs, no UNDER. The lowest copy reads 41.4 dB (NEAR, kept).
+RESULT 1078 (2026-12-09, DONE, PASS, no change): the lobby at 1024x768@2, one run, no UNDER. The lowest tile line reads 42.8 dB.
+RESULT 1079 (2026-12-09, DONE, PASS, no change): the lobby at 1440x900@1, one run, no UNDER. The lowest tile line reads 42.6 dB.
 RESULT 1075 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1066 to 1070, and queues 1071 to 1074 have their RESULT lines. The SPIN family stays NEAR (41.0 to 41.4 dB at 1x and 2x desktops); the q95 and 320 and 384 copies are kept under the rule.
 RESULT 1065 (2026-12-09, DONE, notes only): the header names the Vision list after queues 1056 to 1060, and each queue 1061 to 1064 has its RESULT line. The 2x and 3x phone classes and the 2x tablet portrait read clean, lowest 43.4 dB.
 RESULT 1027 (2026-12-09, DONE, UNDER, parked under the queue 1012 Blocked bullet; the second trial reverted, nothing shipped): `WIN=1` at 412x915@2, five runs: the crown box was 127 px in two runs (38.7 dB) and 129 px in three runs (38.3 dB), so the 128 copy is under in every run of this window. Trial 2 (exact 127 and 129 copies in the ladder, the harness matching, five runs): the 127 box took the 127 copy (64.6 dB), but the 128 box then took the 129 copy (38.1 dB, three runs) because the request sits on the integer boundary, so one device pixel of layout flips the choice. Reverted. The per-window fix needs the request to match each box, which means a measured sizes value at this window, not another copy.
@@ -11536,10 +11540,10 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 1071 to 1075; the SPIN family is NEAR and kept, the rest is read-only)
 
-1. (queue 1076) The SPIN's 1440 by 900 at 2x reading (`spin-gem-320` at 221 by 118, 41.0 dB, queue 1072): five runs, read only, to pin the value. Check: a RESULT line with the five readings; any run under 41 is recorded as UNDER.
-2. (queue 1077) The idle reel at 390x844@3, three runs. Check: every symbol line reads 41 dB or better.
-3. (queue 1078) The lobby at 1024x768@2, one run (no WIN). Check: no lobby line under 41 dB.
-4. (queue 1079) The lobby at 1440x900@1, one run. Check: as queue 1078.
+1. (queue 1076, DONE, see its RESULT below) The SPIN's 1440 by 900 at 2x reading (`spin-gem-320` at 221 by 118, 41.0 dB, queue 1072): five runs, read only, to pin the value. Check: a RESULT line with the five readings; any run under 41 is recorded as UNDER.
+2. (queue 1077, DONE, see its RESULT below) The idle reel at 390x844@3, three runs. Check: every symbol line reads 41 dB or better.
+3. (queue 1078, DONE, see its RESULT below) The lobby at 1024x768@2, one run (no WIN). Check: no lobby line under 41 dB.
+4. (queue 1079, DONE, see its RESULT below) The lobby at 1440x900@1, one run. Check: as queue 1078.
 5. (queue 1080) Notes housekeeping: the header names this list; each queue 1076 to 1079 has its RESULT line. Notes only.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
