@@ -3903,3 +3903,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
 
 - Next: item 1 of set 1040 (trace Three Card).
+
+## Set 1046 result (2026-12-09)
+- Item 1 DONE: block dump of `#/triplepick` at 667 by 375 (header ≈80 px, face row 56 px, dice screen 170 px, pays 30 px, stake panel 110 px with chips 44 and bet line 60). Roll bottom 531 px.
+- Item 2 DONE: rule `UI-O1046-1` (Triple Pick and Triple Pick Boost): two-column stake panel, face buttons 44 px, dice 64 px, screen gap 4 px. Official `landscape-check.cjs --viewports 667x375`: Roll bottom 480 px (was 531). Still 105 px below the fold, so this is a partial gain (51 px); the injected probe read 460 px, the official check is the figure recorded here.
+- Item 3 DONE: screenshot checked, all controls visible; portrait audit on both routes clean, exit 0.
+- Blocked (kind 2 decision, recorded): the header block (`.game-head` plus `.back`, about 80 to 128 px) is shared by every game; cutting it in landscape is a change to every route, not to this family. Vision item for set 1047 with the full landscape check as its check.
+- Next, set 1047: the Vision item above (header compaction in landscape for all game screens), measured on Triple Pick first, then the full run.
