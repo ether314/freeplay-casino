@@ -49816,3 +49816,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1488. Vision: `text-widows.cjs --widths 390 --ids lobby` after the heading change, for the lobby's tile titles (the lobby's three-word titles are a recorded limit, section 104). Check: the count it prints is the recorded count, or lower.
 - Start: queue item 1487 (quick), then 1488, then 1486.
 - Items 1487 and 1488 done (set 1405): `audit.cjs --ids lobby --widths 390` clean, exit 0; `text-widows.cjs --widths 390 --ids lobby`: 0 one-word last lines in 1336 measured, exit 0. Queue now: 1486.
+
+## Set 1406 (item 1486 done; a regression from set 1404 found and fixed)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1486: `audit.cjs header --widths 320,390`, every game route (background run, 48 seconds): the first run flagged 4 titles below their Lobby link: cyclecount and cyclecountboost at both widths.
+- Cause, two parts. (a) My set 1404 change bound the last two words of every heading, so the two-word title "Cycle Count" became one unbreakable unit that no longer fit beside the link. Fixed in js/ui.js: the binding applies only to headings of three or more words, so two-word titles still break and can sit beside the link. (b) The rest is the older rule UI-O1168-1 (css/app.css, the Cycle Count route only): flex-basis 100% gives the title its own row, so it sits below the link by design (it was made that way so the status and the Paytable link do not squeeze it into three lines). The header guard did not know that rule.
+- Decision for (b): the two Cycle Count routes are listed in HEADER_ACCEPTED in tools/ui/audit.cjs with the reason, the lane's existing exception mechanism, and the CSS is unchanged. Rejected: removing the rule (the three-line title comes back).
+- Re-run: `audit.cjs header --widths 320,390`, every game route: HEADER clean on 609 screens, exit 0. Widows at 320 px after the change: 0 one-word last lines (1793 measured), exit 0.
+- Shipped with the changelog entry of set 1404 (unchanged).
+- Queue (open):
+  1489. Vision: `audit.cjs header --widths 412,533`, every game route. Check: HEADER clean, exit 0.
+  1490. Vision: `text-widows.cjs --widths 390`, every route, after the binding change. Check: 0 one-word last lines, exit 0.
+  1491. Vision: `dialog-widows.cjs --widths 320` after the heading change (dialog headings share the helper). Check: exit 0.
+- Start: queue item 1490.
