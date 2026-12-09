@@ -929,3 +929,5 @@ Format: `date | lane | files | item unblocked | commit`
 - ui lane, set 1398 (item 1454 sweep): js/games/packrip.js, the Paytable's chase line joins its tiers with a non-breaking space before the dot (`join('\u00a0· ')`). At 390 px the sweep found the dot starting a line in packrip's dialog (2 findings). Copy only; re-checked: 61 Paytable dialogs, 0 findings.
 
 - 2026-12-09, queue 937 (art lane): `js/lobby.js` line 107, the gem rush tile's 2x srcset entry now `assets/machine/tile-gem-rush-308.webp` (new, lossless, 63.7 KB) instead of the 384 copy (99.4 KB). Reads 64.8 dB at 308 px on 390x844@2 and 1440x900@2 (was 48.3). The 384 file stays in the repo.
+
+- 2026-12-09, queue 943 (art lane): `js/lobby.js` line 54, the sharp symbol srcset's crown entry: new `assets/symbols-3d/webp/crown-232.webp` (lossless, 35.4 KB) before the 256 entry. The 232 box reads 68.5 dB (was 43.9 with the 256 copy); the 184 box reads 47.4 dB (was 49.8).
