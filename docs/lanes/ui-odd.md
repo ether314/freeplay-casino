@@ -5639,3 +5639,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Star Pair (Deal at 351 px; set 1232 measurements apply). Its tile board needs 9 px from its own grid, not its gap.
 
+## Set 1234 (2026-12-09): Star Pair at 568 by 320 (shipped 635b5f37)
+- Rule UI-O1234-1 (landscape, max-height 330px): tile-board gap 2 px (full `gap`, !important; the earlier `row-gap` did not apply), board margin 4 px top and 0 bottom; paytable row gap 0. Two routes: starpair, starpairboost. Play was at 351 px; now clear. Count 234 to 231 (including the set 1233 drop).
+- Audit at 320 and 390 clean (2 screens); smoke test on starpair, starpairboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining families at 340 to 364 px, measured from a fresh list (the reports file predates these sets).
+

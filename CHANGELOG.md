@@ -1,3 +1,7 @@
+## UI lane: Star Pair's Play button is on screen on a phone held sideways at 568 by 320
+
+The tile board and the paytable row sit a few pixels closer in that size, so Play ends above the bottom edge. The routes below 320 px go from 234 to 231 with Dice Climb and Star Pair together.
+
 ## UI lane: Dice Climb's Roll button is on screen on a phone held sideways at 568 by 320
 
 The pick and dice rows have no vertical margin in that size, and the dice are drawn a little smaller, so Roll ends above the bottom edge. The routes below 320 px go from 235 to 234.
