@@ -1,6 +1,26 @@
+## UI lane: keno's pinned bet row takes taps over the result line on a phone
+
+On a phone held upright, the keno result line ("Pick 10 numbers, then play.") sat over the ½ and 2× buttons of the bet row once the page was scrolled down, so a tap could land on the hint instead of the button. The bet row now paints above the result line on keno at phone widths. The result line still shows at the top of the page.
+
 ## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
 
 On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+## UI lane: Pick Box's six boxes sit in one row on a phone held sideways
+
+On a phone turned sideways, Pick Box's six boxes are one row of six, not two rows of three, so Deal is 488 px down instead of 629 px (Pick Box and Pick Box Boost). In portrait nothing changes.
+
+## UI lane: Dragon Tiger's cards are the phone size on a phone held sideways
+
+On a phone turned sideways, Dragon Tiger's cards are 88 by 126 px, the size they already are on a narrow phone in portrait, instead of 116 by 166 px. Deal is 558 px down instead of 598 px (Dragon Tiger and Dragon Tiger Boost). In portrait nothing changes.
+
+## UI lane: Three Card's dealer and player hands sit side by side on a phone held sideways
+
+On a phone turned sideways, Three Card stacked the Dealer's and your hand one above the other, so Deal was about 660 px down. The two hands now sit side by side, with their cards a little closer, and Deal is 509 px down (Three Card Boost: 526 px). In portrait nothing changes.
+
+## UI lane: Baccarat's cards are the phone size on a phone held sideways
+
+On a phone turned sideways, Baccarat's cards are 60 by 84 px, the size they already are on a narrow phone in portrait, instead of 92 by 132 px. The Deal button is 608 px down instead of 686 px (Baccarat and Baccarat Boost). In portrait nothing changes.
+
 ## UI lane: the face and pick games' dice are a little smaller on a phone held sideways
 
 On a phone turned sideways, the single or paired dice in Three Faces, Four Faces, Five Faces, Facepick, Double Pick and Triple Pick are 84 px instead of 110 px. Roll sits 529 px down (or 533 px for Double and Triple Pick) instead of 555 px (or 559 px), boost versions included. In portrait nothing changes.

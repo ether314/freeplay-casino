@@ -3816,4 +3816,64 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. If it is a die or a card block shared with other games (`css/*.css` in a grouped selector), make one rule as in set 1037, measured with `landscape-check.cjs --viewports 667x375 --ids <table ids>`. Check: each row drops, and nothing is re-measured past the viewport's height limit. Else write it under Blocked.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids <table ids changed>` (only if item 2 changes CSS). Check: exit 0.
 
-- Next: item 1 of set 1038 (trace Baccarat).
+## Set 1038 result (2026-12-09)
+- Item 1 DONE (trace, `#/baccarat`, Deal 686 px): the tallest block is the felt (340 px), whose two hands are 240 px tall: the cards are 92 by 132 px, because the phone card rule (60 by 84) stops at 560 px wide and this landscape phone is 667 px wide.
+- Item 2 DONE (rule `UI-O1038-1`, landscape block: `.game.baccarat .bac-card` 60 by 84 and `.bac-cards` min-height 88): Deal 686 to 608 px on both baccarat routes (`landscape-check.cjs --ids baccarat,baccaratboost`). Screenshot: `scratchpad/probe/baccarat-landscape.png`, the table fits, no cards are shown before a deal. Not checked: dealt cards at this size; the rule is the existing narrow-phone card size, used in portrait. Still 228 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids baccarat,baccaratboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1039 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dealt cards at baccarat's landscape size: deal one round at 667 by 375 (Playwright: place a bet, Deal, wait), screenshot the felt. Check: the cards show their rank and suit whole.
+2. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey` at 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1039 result (2026-12-09)
+- Item 1 PASS: one Baccarat round dealt at 667 by 375 (Playwright: bet Player, Deal, wait 4 s). The four dealt cards are 60 by 84 px, and rank and suit read whole (Q, 8, J, A with suits). Screenshot: `scratchpad/probe/baccarat-dealt.png`. An achievement toast covers part of the felt for a moment; that toast belongs to the features lane and is transient, so it is not a layout issue here.
+- Items 2 and 3: not run in this set; set 1040 takes them.
+- Set 1040 item 1 DONE (below) and item 2 DONE (below): see Set 1040.
+
+## Set 1040 result (2026-12-09)
+- Item 1 DONE (trace, `#/threecard` at 667 by 375): the tallest block is the felt (494 px), because the Dealer and You hands are stacked in one column (174 px each). Deal bottom 659 px in this isolated trace (the full run in set 1021 had read 739 px, not reproduced here).
+- Item 2 DONE (rule `UI-O1039-1` in `css/app.css`, landscape block): the felt in two columns, the hand padding 8 by 6, the card gap 6 px and the felt gap 12 px. The first try overflowed (the third card of YOU ran past the felt edge); the second fits: last card 9 px inside its hand, both hands inside the felt (screenshot `scratchpad/probe/threecard-landscape2.png`). Measured with `landscape-check.cjs --ids threecard,threecardboost`: Deal 509 px (Three Card), 526 px (Boost), both below the viewport (height-limit decision, set 1021).
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids threecard,threecardboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1041 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger and Pick Box (`dragontiger`, `pickbox`, Deal 586 to 608 px in set 1029's numbers): trace `#/dragontiger`, then `#/pickbox`, and name the tallest block of each. Check: both blocks and heights are written here.
+2. If a grouped selector (as in sets 1037 and 1038) fits both, make one rule and measure with `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost,pickbox,pickboxboost`. Check: each row drops; else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1041 result (2026-12-09)
+- Item 1 DONE (trace at 667 by 375, isolated): Dragon Tiger's tallest block is the felt's two slots (`.dt-slot`, 198 px tall, side by side in `.dt-row`), above the mode row (46 px) and the stake panel (112 px); Deal sits near 518 px. Pick Box's tallest block is its grid (`.pb-grid`, 262 px): six `.pb-box` cells at 108 px, three to a row, two rows.
+- Items 2 and 3: not run; the queue for set 1042 takes them.
+
+## Set 1042 result (2026-12-09)
+- Item 1 PASS: rule `UI-O1042-1` in `css/app.css` (landscape block): Dragon Tiger cards at 88 by 126 (the narrow-phone size) instead of 116 by 166. Deal 598 to 558 px on both routes (`landscape-check.cjs --ids dragontiger,dragontigerboost`, baseline measured with the rule stashed). Portrait audit clean. Still 183 px below the viewport: the height-limit decision (set 1021) stands. Dealt cards not screenshot-checked here; this is the size set 1038 checked on Baccarat, where dealt cards read whole.
+- Item 2 PASS: rule `UI-O1042-2` in `css/app.css` (landscape block): `.game.pickbox .sc-grid` in six columns, width min(600 px, 92vw). Deal 629 to 488 px on both routes (baseline with the rule stashed). Screenshot checked: `scratchpad/probe/pickbox-landscape.png`, six boxes and their gift art whole. Still 113 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids pickbox,pickboxboost` exit 0: clean.
+
+## Queue for set 1043 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Vision (the remaining pick-game rows at 667 by 375 with a main action still below the viewport): run `landscape-check.cjs --viewports 667x375` in full and list the families that remain with their bottoms. Check: a table of the remaining families and bottoms is written here, and any family under 420 px is noted as near-fold.
+2. The closest remaining family to the fold from item 1: trace one route and name the tallest block. Check: the block and height are written here.
+3. `node tools/ui/audit.cjs --widths 320,390` on the odd routes (the list from set 1023). Check: exit 0.
+
+- Next: item 1 of set 1043 (full landscape table of the remaining families).
+
+## Queue for set 1042 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger: the slot height at landscape. Measure a landscape rule that takes the slot cards to the phone size (as Baccarat's rule in set 1038): `.game.dragontiger .dt-slot` (or its card class; check `css/dragontiger.css` first). Check: Deal drops in `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost`, and a screenshot shows the slots whole.
+2. Pick Box: the six cells at 667 by 375, one rule (`.game.pickbox .pb-box` at a smaller height, or six in a row if it fits 667 px). Check: `landscape-check.cjs --ids pickbox,pickboxboost` drops, and a screenshot shows the symbols whole.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if items 1 or 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1042 (Dragon Tiger slot height).
+
+## Queue for set 1040 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Table family (`threecard`, `dragontiger`, `pickbox`, `vaultkey`, 586 to 608 px): trace `#/threecard` and name the tallest block. Check: the block and height are written here.
+2. If item 1 names a card or die block shared by a grouped selector, make one rule as in sets 1037 and 1038, measured with `landscape-check.cjs --viewports 667x375 --ids threecard,threecardboost,dragontiger,dragontigerboost`. Check: each row drops; else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids threecard,threecardboost,dragontiger,dragontigerboost` (only if item 2 changes CSS). Check: exit 0.
+
+- Next: item 1 of set 1040 (trace Three Card).

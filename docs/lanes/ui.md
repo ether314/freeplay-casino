@@ -1020,6 +1020,7 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
    RECURRED 2026-11-29 (run `all771`, five lines, the same five). The diagnostic gives the sample point of each line: Deal at 745,644 (the canvas box 240,124, 800 by 600, on top), ₿5 at 603,571, Place your bet at 640,326, ₿10 at 677,571, and For adults (18+). at 640,783 on `div.chips` (box 499,740, 282 by 60). The Deal line is the strong one: the pixels under the Deal text are rgb(17,10,14), dark felt, where the gold button is at rest, so in that screenshot the canvas was painted over the button. The reason is CSS stacking: `.bj3d` is absolute with z-index 0 and `.btn` is static, so the canvas paints over any static control it overlaps. Two readings are open. (a) The canvas does overlap the button at that moment. (b) The button sits 200 px higher than my probe finds it (745,644 against 745,844 at 900 px), so the layout differed when the audit read it. Not yet told apart: the probes at 800 and 900 px and the isolated contrast runs never show the overlap. Next step when it recurs: read the Deal's own rect and the `.felt` class at the failing screenshot, then either give the controls above the canvas a stacking rule in `css/bj3d.css` (games lane file: a cross-lane change, logged in `docs/lanes/cross-lane.md`) or fix the layout that moved them. Never exempt the line.
 
 ## Blocked
+- Keno landscape bet row (queue 1343, set 1214): at 568 × 320 the result line covers the ½ and 2× buttons, and at 844 × 390 the `bet-amount` label and another dock button cover the ₿1 to ₿50 row (scroll 400 px). Tried: (1) raising the `.bj-panel` z-index (no effect: keno's `.bj-panel` is `display: contents`); (2) `body .game.keno .bj-panel > .bet-line { z-index: 62 }` (fixed portrait 390 × 844 only; landscape still covered). Evidence: `elementFromPoint` probe, set 1214. Unblock: find which landscape rule gives the result line and the amount label their stacking, and give keno's bet row one stacking order for landscape.
 
 - RESOLVED UI-W429-13 (was UI-W429-7): the arcade stat row `.gs-hud` may wrap (`css/app.css`, one rule). Under WCAG 1.4.12 spacing the lottery and marbles stat blocks pushed the row past the screen; the row now wraps instead. Full list at 390 by 844 under spacing: clean (284 routes). The two earlier attempts stay as evidence: wrapping the labels alone broke normal text, and a wider column also broke 361 px.
 
@@ -47204,3 +47205,47 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1340. Vision: the pinned dock's controls are not covered by another element at scroll 400 px at 390 × 844. Check: `elementFromPoint` at the centre of each visible `.bj-panel` button returns that button or one of its children on each chip game (to be measured).
   1341. Vision: the title and name guards still pass after the dock change. Check: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` both exit 0 (to be run).
 - Start: queue item 1339.
+
+## Set 1214 (1339 passes; 1340 fails in landscape, fixed in portrait; 1341 queued)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1339 (dock button labels not clipped on sicbo, pickthree and roulette at 390 × 844): 0 clipped on each. Passes.
+- Item 1340 (no other element covers a pinned dock control at scroll 400 px): FAILS as written. Found: on keno, the result line `.dice-message` (z-index 61, kept above the coin shower, UI-W48-1) covered the ½ and 2× buttons at 390 × 844. Cause: keno's `.bj-panel` is `display: contents`, so the sticky element is its child `.bet-line` (z-index 6). Attempt 1 raised the `.bj-panel` z-index to 62: no effect (the wrapper has no box). Attempt 2 (the fix, UI-B1340-1 in `css/app.css`): `body .game.keno .bj-panel > .bet-line { z-index: 62; }`. Result at 390 × 844: keno clear; the other five games clear at 390 × 844 and at 568 × 320 and 844 × 390 (scroll 0, 200 and 400 px). Keno still fails in landscape: at 568 × 320 the result line covers ½ and 2× (top 256 px); at 844 × 390 the `bet-amount` label and another dock button cover the ₿1 to ₿50 row. Parked under Blocked (kind 1: it needs the landscape stacking of keno's bet row worked out; two attempts failed).
+- Rejected: moving the result line below the dock (it is the win and lose line and must stay above the coin shower), and raising every chip dock above z-index 61 (that put the crash, mines and sicbo docks over the top bar at 568 × 320; reverted).
+- Regression check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 ("AUDIT: clean"). The mines overlap with the top bar at 568 × 320 scroll 400 px was measured before this change too (baseline), so it is not from this set.
+- Queue (open; three items):
+  1341. Vision: the title and name guards still pass after the keno stacking change. Check: `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` both exit 0 (to be run).
+  1342. Vision: keno's pinned bet row is clear of the result line at 390 × 844 at scroll 100, 200 and 400 px (the phone change, measured at more scroll points). Check: `elementFromPoint` at each visible keno bet button's centre returns that button (to be measured).
+  1343. Vision: the pinned keno bet row in landscape (568 × 320 and 844 × 390) is not covered by the result line or the bet-amount label. Check: the same probe at scroll 400 px at both sizes returns the button for every on-screen keno bet button (to be fixed; parked under Blocked until a fix passes).
+- Start: queue item 1341.
+
+## Set 1215 (1341 and 1342 pass; 1345 measured, passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1341 (title and name guards after the keno change): `node tools/ui/title-check.cjs` exits 0 (314 route titles, 0 mismatches); `node tools/ui/name-check.cjs` exits 0 (313 tiles, 0 mismatches). Passes.
+- Item 1342 (keno's pinned bet row clear of the result line at more scroll points, 390 × 844): at scroll 100, 200 and 400 px, the 3 keno bet buttons on screen are each hit at their centre. The other 4 are off screen at those points and are not counted. Passes.
+- Item 1345 (keno's bet row at 320 × 568, scrolled to the bottom): 7 bet buttons on screen, 0 covered. Passes. (At scroll 400 px the row is off screen at this width, so that scroll does not test it; the bottom scroll does.)
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1344. Vision: keno's result line is not covered at scroll 0 at 390 × 844 (the hint and the bet row sit in the same band). Check: the `.dice-message` box does not intersect any visible `.bj-panel` button at scroll 0 (to be measured).
+  1346. Vision: the six chip games' pinned docks have no covered control at 320 × 568 scrolled to the bottom. Check: `elementFromPoint` at each on-screen `.bj-panel` button's centre returns that button on crash, keno, mines, sicbo, pickthree and roulette (to be measured).
+  1347. Vision: the same covered-control check at 390 × 844 scrolled to the bottom on the six chip games. Check: zero covered buttons on each (to be measured).
+- Start: queue item 1344.
+
+## Set 1216 (1344 fails at 320 × 568 on sicbo; 1346 measured; 1347 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1346 (covered dock controls at 320 × 568, scroll 0 and the bottom, six chip games): 
+  - crash, bottom: Off, 1.5×, 2×, 5× and 10× read as covered. Not a dock problem: at the bottom scroll those multipliers sit at top 13 px, under the top bar (`.bal-num`), which paints over scrolled content. The check counted them because it only skipped the viewport edges. Restated: count only buttons whose centre is below the top bar's bottom edge.
+  - sicbo, top: ₿1, ₿5, ₿10 and ₿50 read as covered. Cause: `.dice-message` (48 px tall at 320 px, z-index 61) wraps to two lines and sits over the first chip row (message 360 to 408 px; chips 374 to 434 px). This is a real overlap. Queued as 1348.
+  - pickthree, top: the ₿1 box overlaps the message box, but the ₿1 centre is hit. Not a covered control; noted.
+  - All other route and scroll pairs: 0 covered controls at 320 × 568 bottom; 0 covered at 390 × 844 bottom and top.
+- Item 1347 (covered-control check at 390 × 844, bottom scroll, six chip games): 0 covered on each. Passes.
+- Item 1344 (keno result line not covering a bet button at scroll 0, 390 × 844): passes (the message box touches no visible keno bet button at the top). It is the same check as 1346 at 390 × 844 top, which had no msgOverlapsButton.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1346 (restated). Vision: the covered-control check counts only buttons below the top bar's bottom edge, on the six chip games at 320 × 568 and 390 × 844, top and bottom. Check: 0 covered on each (to be re-run with the restated count).
+  1347. Vision: the covered-control check at 390 × 844 bottom scroll on the six chip games (passed here; keep as a guard). Check: 0 covered on each (passed in set 1216).
+  1348. Vision: sicbo's result line at 320 × 568 (top of page) does not overlap its first chip row. Check: the `.dice-message` box does not intersect any visible sicbo chip box at scroll 0 at 320 × 568 (to be fixed: the message wraps to two lines and overlaps the chips; a fix in `css/app.css` or `css/dice.css`, then re-measure).
+- Start: queue item 1348.
+

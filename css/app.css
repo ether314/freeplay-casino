@@ -1158,6 +1158,10 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
   /* UI-B1297-1: the other chip games' bet docks were static on a phone in portrait (only roulette was sticky), so Bet, Deal and Spin
      scrolled away with the board. They dock like roulette now, which the scroll-padding rule above already assumed. */
   .game.crash .bj-panel, .game.keno .bj-panel, .game.mines .bj-panel, .game.sicbo .bj-panel, .game.pickthree .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+  /* UI-B1340-1: on keno the pinned bet line (.bet-line, the sticky child of a display: contents .bj-panel) sat under the result line
+     (.dice-message, z-index 61, kept above the coin shower), so the ½ and 2× buttons were hidden when scrolled 400 px at 390 by 844.
+     The bet line paints above the result line. Only keno, so the other docks keep their stacking under the top bar. */
+  body .game.keno .bj-panel > .bet-line { z-index: 62; }
   /* UI-L165-1: Spin joins Clear and Repeat last on one row, so the pinned panel is about 58 px shorter and clears the wheel's rim at 390 by 844 */
   /* UI-S1031-1: on a phone up to 700 px tall the crash graph is shorter (300 by 108 instead of 300 by 160), so Bet clears the 640 px fold
      at 320 by 640 (measured: Bet 589 to 641 at 118, 632 at 108). At 390 by 844 the rule does not apply. 320 by 568 stays below the fold (a recorded limit). */
@@ -1274,6 +1278,14 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 @media (orientation: landscape) and (max-height: 430px) { .game.overunder .ck-die { width: 84px; height: 84px; } }
 /* UI-O1037-1: the face, pair and triple pick games' dice at 84 px instead of 110 on a phone held sideways (the dice were the tallest block, as on Over or Under). Measured in set 1037. */
 @media (orientation: landscape) and (max-height: 430px) { .game:is(.fourfaces, .threefaces, .fivefaces, .doublepick, .triplepick, .facepick, .fourfacesboost, .threefacesboost, .fivefacesboost, .doublepickboost, .triplepickboost, .facepickboost) .ck-die { width: 84px; height: 84px; } }
+/* UI-O1038-1: Baccarat's cards at the phone size (60 by 84, with a 88 px card row) on a phone held sideways. The phone rule for the cards stops at 560 px wide, so a 667 px landscape phone kept the 132 px cards and the two hands were 240 px tall. */
+@media (orientation: landscape) and (max-height: 430px) { .game.baccarat .bac-card { width: 60px; height: 84px; } .game.baccarat .bac-cards { min-height: 88px; gap: 6px; } }
+/* UI-O1039-1: Three Card's two hands side by side on a phone held sideways (they were stacked in one column, the felt 494 px tall, Deal 686 px down). */
+@media (orientation: landscape) and (max-height: 430px) { .game.threecard .tcp-felt { grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; } .game.threecard .tcp-hand { max-width: none; padding: 8px 6px 10px; } .game.threecard .tcp-cards { gap: 6px; } }
+/* UI-O1042-1: Dragon Tiger's cards at the phone size (88 by 126, as on a narrow phone) on a phone held sideways (the cards were 116 by 166 and the slots 198 px tall). */
+@media (orientation: landscape) and (max-height: 430px) { .game.dragontiger .dt-card { width: 88px; height: 126px; } }
+/* UI-O1042-2: Pick Box's six boxes in one row of six on a phone held sideways (three rows of 108 px was 262 px tall; one row of six squares is about 120 px). */
+@media (orientation: landscape) and (max-height: 430px) { .game.pickbox .sc-grid { grid-template-columns: repeat(6, 1fr); width: min(600px, 92vw); } }
 /* P1 (ui block 1019 queue): on a desktop window 800 px tall, Pachinko's Drop a ball ended at 808 px, 8 px under the fold: the 380 px board is 565 px
    tall, and the game head and the HUD sit above it. Above 560 px wide the board's width follows the window height, (100vh - 255px) × 0.67, which is
    365 px at 800 px tall and puts Drop at about 786 px; a window 822 px or taller keeps the full 380 px. Phones are not changed (the 560 px rule above). */
