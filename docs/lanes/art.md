@@ -11233,6 +11233,7 @@ Note for the next session: the lane's copy reads are now above 42 at every width
 3. (queue 975) The machine's sheen (`spin-sheen-56` at 99 dB at 1366x768@1.375): is the 56 copy the smallest the sheen needs at that box? Measure the 1.6 KB file against a 40 px copy at the same box; adopt only if the smaller copy reads above 45. Check: both reads and both sizes.
 4. (queue 976) The `stage-gem` desktop cover (50,674 bytes, 41.3 dB at 1280x800@1.5): a q95 cut at the same box, the bytes and the read. Adopt only if the read stays at or above 41.3 and the file is at least 10 KB smaller (the owner's byte budget applies to the stage, so this is a candidate for the Blocked note, not a change).
 5. (queue 977) A closing check: `node tools/ui/audit.cjs --ids lobby,slots` (the layout audit the lane notes name) run in the foreground, to confirm the copy changes since queue 937 did not move any layout. Read the exit code; record it.
+RESULT 977 (2026-12-09, DONE, PASS, no change): `node tools/ui/audit.cjs --ids lobby,slots`, foreground, exit 0, report "AUDIT: clean (2 game screens and the lobby)". The copy changes since queue 937 did not move any layout finding.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
