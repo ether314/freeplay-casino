@@ -166,7 +166,19 @@
               (gimp-layer-set-mode halo LAYER-MODE-SCREEN)
               (gimp-layer-set-opacity halo 85)
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)))
-        (gimp-image-lower-item image halo)))
+        (gimp-image-lower-item image halo)
+        ; pack rounds, round 22: a rim light. The mascot's own edge, an inner band 16 px wide softened by 6, is screened in the halo's color at 90%,
+        ; so the creature looks lit from behind by its own glow and separates from a busy field (1.5 to 1.9% RMSE on Glowfen and Starfall, visible at
+        ; the fins and leaves; the 7 px band at 62% was about a pixel at game size and read as nothing). Not on the sky theme: a yellow rim on pale sky has no contrast.
+        (if (not sky) (let ((rim (new-layer image "rim" W H LAYER-MODE-SCREEN 90)))
+          (gimp-image-select-item image CHANNEL-OP-REPLACE m)
+          (gimp-selection-border image 16)
+          (gimp-image-select-item image CHANNEL-OP-INTERSECT m)
+          (gimp-selection-feather image 6)
+          (gimp-context-set-foreground glow)
+          (gimp-edit-fill rim FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (gimp-image-set-active-layer image m)))))
     ; pack rounds, round 21 (rejected): a second, tight aura (blur 14, the set's light color, 60%) changed the pack by 2.1% RMSE, render noise included, and nothing a player would see.
     ; pack rounds, round 5 (rejected): a soft drop shadow changed the picture by under 1%; a dark rim grown 16 px round the silhouette only outlined the floating props as dark specks.
     ; the crimp seals: darker bands with fine vertical ridges
