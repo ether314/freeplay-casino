@@ -13668,7 +13668,8 @@ Queue 838 (2026-12-09), refresh of the Blocked boxes, read only:
 3. Stage cover at 1600x900@1.25: 41.3 dB (NEAR, kept).
 Queue 839 (2026-12-09), results at 1366x768@1.5, three runs for the reel: stage cover at 1503 by 940 px 41.3 dB (NEAR, known family); amethyst-160 at 154 by 154 px 41.4 dB (NEAR, kept). Nothing under 41. Lobby symbols at 1366x768 DS=1.5: 9 pairs at or above 42, lowest 44.84 dB.
 Queue 840 (2026-12-09), results: amethyst-160 at 154 by 154 px reads 41.4 dB on all three runs at 1366x768@1.5 and once at 1280x800@1.5 (NEAR, kept, stable). No copy changed.
-Queue 841 next: the amethyst at 1.5x is stable at 41.4. Next, the topaz and emerald at the same 154 px box (the 160 family at 1.5x, not yet read on this box): read three runs each at 1366 by 768 at 1.5x. A copy changes only if a read is under 41. Same rule as before.
+Queue 841 (2026-12-09), results at 1366x768@1.5, three runs: emerald-160 at 154 px 41.7 dB (NEAR-above, kept), topaz-160 at 154 px 42.3 dB. Nothing under 41.
+Queue 842 next, from the Vision list: the 160 family at 1.5x is now read for emerald, amethyst, topaz (41.4 to 42.3). Next, the crown and seven-gem at the same 154 px box at 1366 by 768 at 1.5x (three runs each), read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
