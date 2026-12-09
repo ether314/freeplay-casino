@@ -4671,3 +4671,9 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Cherry Scatter (on screen at 667): the reel frame (set 1102 owner decision) stays; check sideways 0 at 568 by 320 once more; no change.
 - Started: item 1 (Suit Hunt's highlight row and choice row), measured first in the next turn.
 
+## Set 1151 result (2026-12-09): Suit Hunt's block gaps trimmed, partial (item 1 of set 1150)
+- Measured first: Draw 439 px. Gaps between the blocks ~53 px (14 above the highlight row, 16 around the message, 10 above the odds, 13 above the bet panel).
+- Rule `UI-O1134-1` (new, landscape, suithunt and boost): highlight row margin 2 px, message margin 0, odds margin 2/2, bet panel margin 0. Draw 439 to 407 px.
+- Partial: 32 px below the fold. The rest is the card row (100 px) and the odds (30 px); a card row of 84 px would save 16 and is not measured as readable yet. Sideways 0. Portrait audit exit 0.
+- Next: item 2 is a dead end (baccarat, not re-run); item 3 is a guard (Pick a Box on screen); a fresh refill follows.
+
