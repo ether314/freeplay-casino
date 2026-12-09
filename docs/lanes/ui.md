@@ -48399,3 +48399,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1594. Vision: blackjack's Hit keeps one line at 320 × 568 once a hand is dealt. Check: after a bet and Deal, blackjack's Hit button counts one rendered text line at 320 × 568.
   1595. Vision: blackjack's Deal keeps one line at 390 × 844 with a hand not yet dealt. Check: blackjack's Deal button counts one rendered text line at 390 × 844.
 - Start: queue item 1592.
+
+## Set 1302 (1592 decided; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1592 (should dice's Roll be pinned at 320 × 568?): decided no, with the numbers. A trial pin of `.bj-panel` (`position: sticky; bottom: 0`, measured in the page, not in a file) does not bring Roll on screen at scroll 0. The dock sits at 462 to 568 px and covers the lower part of the odds slider (532 to 576 px), which is the dice control that most needs to be seen. The Roll is still reached by scrolling, and it stays reachable from the dock once the page scrolls (the dock is sticky then). Rejected: a pin that hides the odds slider at this size. Known limit for dice at 320 × 568 (see 1589 in set 1300). Not changed in CSS.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a decision.
+- Queue (open; three items):
+  1594. Vision: blackjack's Hit keeps one line at 320 × 568 once a hand is dealt. Check: after a bet and Deal, blackjack's Hit button counts one rendered text line at 320 × 568.
+  1595. Vision: blackjack's Deal keeps one line at 390 × 844 with no hand dealt. Check: blackjack's Deal button counts one rendered text line at 390 × 844.
+  1596. Vision: dice's Roll is on screen after scrolling to the bottom at 320 × 568. Check: after `window.scrollTo(0, 1e6)` at 320 × 568, the exact "Roll" button's top and bottom are inside 0 to 568 px.
+- Start: queue item 1594.
