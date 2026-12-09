@@ -5327,3 +5327,8 @@ All 318 routes (docs/lanes/reports/primary-focus-390.txt): 254 routes' first vis
 1. The full contrast audit on the lobby alone (`node tools/ui/audit.cjs contrast --ids lobby` or the lobby route list): clean. Check: a clean report saved to a scratch file and the result noted.
 2. Ship notes with `node tools/lane/ship.cjs`.
 - Started: item 1 (lobby contrast).
+
+## Set 1198 item 1 result (2026-12-09): lobby contrast
+
+`audit.cjs contrast --ids lobby`: clean (2 screens at 390 and 1280 px; the lobby covers both measurements). Pass; no change.
+- Set 1198 item 2 (ship notes) done with this commit. Next: set 1199 (to write from the Vision list).
