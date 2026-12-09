@@ -50356,3 +50356,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1630. Vision: `audit.cjs --ids dice,keno,packrip --widths 533`. Check: AUDIT clean, exit 0.
   1631. Vision: `fold-check.cjs --width 320 --height 568 --ids dice,keno,packrip`. Check: counts recorded; any below-fold route is a known small-height limit, not a regression.
 - Start: queue item 1629.
+
+## Set 1450 (items 1629 to 1631 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1629: `arcade-hud.cjs --widths 320,390`: no overflow or null text on 9 arcade routes, exit 0.
+- Item 1630: `audit.cjs --ids dice,keno,packrip --widths 533`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1631: `fold-check.cjs --width 320 --height 568 --ids dice,keno,packrip`: 2 action buttons measured, 2 folds: dice Roll bottom 785 px, keno Play bottom 1511 px, exit 1. Recorded as the known small-height limit (the same family as sets 1418 and 1533: a stage taller than 568 px), not a new regression. The keno figure is a tall stage at 320 by 568 and is not changed here. Decision: no fix in this set; a fold fix would move stage heights for a limit already recorded.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1632. Vision: `fold-check.cjs --width 390 --height 664 --ids dice,keno,packrip`. Check: counts recorded; each fold named with its height.
+  1633. Vision: `text-widows.cjs --widths 390 --ids dice,keno,packrip`. Check: 0 one-word last lines.
+  1634. Vision: `dot-start.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1632.
