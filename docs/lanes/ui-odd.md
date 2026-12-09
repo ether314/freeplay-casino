@@ -4366,3 +4366,17 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Official: Roll bottom 441 to 433 px at 667 by 375; sideways 0; Close reachable. Portrait audit clean. Screenshot at 667 by 375: both dice faces whole (the pips are small but readable).
 - Partial: 58 px below the fold. Two Dice stays a partial; the header and the number row are the remaining blocks (the header is the 80 px top bar, a ui-lane item, set 1086).
 - Next: Vision 4 of set 1106 (Vault Key) closed in set 1107; Vision 5 (Dragon Tiger's card row at 92 px) is the next measured item.
+
+## Set 1111 result (2026-12-09): Dragon Tiger measured; Vision 5 of set 1106 closed as a dead end
+- Block dump at 667 by 375: felt 202 px; card row 136 px (cards 104 px plus the DRAGON and TIGER labels and gaps); message 24 px; mode row 46 px (the 44 px tap floor); chips one row (44 px); bet line 60 px; Deal bottom 448 px.
+- The gap is 73 px. The cards to 92 px saves 12 px and the mode row to 44 px saves 2 px: at most about 14 px, well short. The rest is the card row's labels and the felt's padding, already at 6 px. Recorded as a dead end; Dragon Tiger stays below the fold at 448 px.
+- No code changed.
+- Next: five new Vision items (set 1112).
+
+## Set 1112: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Pick a Box (now on screen, set 1108): its pickbox boost and base both at the fold; check that the four odds pills keep their text at 320 by 568 portrait-by-landscape (a 568 px wide phone held sideways is 568 by 320, so check 568x320 with `landscape-check.cjs --viewports 568x320`). Start: fold margin 0 px at 667 by 375.
+  2. Vault Key (407 px, set 1107): the two vault rows are the blocks; test a single-row layout (cards and doors in one row of 10 at 56 px) if the widths fit in 627 px. Start: Deal bottom 407 px. Check: Deal bottom and each symbol whole at 2x.
+  3. Rock Paper Scissors (451 px, set 1099): the picture pair is 64 px; a 56 px pair with the same centring. Start: Play bottom 451 px. Check: Play bottom and the two pictures whole at 2x.
+  4. Facepick, fivefaces and fourfaces (460 px, the face family): their die row is 64 px (set 1069); a 56 px die on the face family with the same chip and odds rules as set 1098. Start: Roll bottom 460 px. Check: Roll bottom and the die pips at 2x.
+  5. A landscape standard check across every route at 568x320 (a 568 px phone held sideways, the smallest common size): `landscape-check.cjs --viewports 568x320`, then the sideways and Close-reach figures only. Start: no figure yet at 568x320. Check: sideways 0 and Close out of reach 0 on every route; the below-fold count recorded for the owner.
+- Next: start item 3 (Rock Paper Scissors, the die-size step), measured first.
