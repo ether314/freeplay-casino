@@ -47837,3 +47837,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1483. Vision: the lobby tile press state at 390 × 844 (a real press changes the tile's `transform` or `box-shadow`). Check: a real press on the first `a.tile` on the lobby changes its computed `transform` or `box-shadow` (to be measured; add a rule if none).
 - Start: queue item 1481.
 
+## Set 1262 (1481 to 1483 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1481 ("Your numbers" real press at 320 × 568): the transform changes while held. Passes.
+- Item 1482 (lobby filter real press at 390 × 844): `none` to `matrix(1, 0, 0, 1, 0, 2)` while held. Passes.
+- Item 1483 (lobby tile real press at 390 × 844): transform `none` to `matrix(0.985, 0, 0, 0.985, 0, -1)` while held, and the shadow changes. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1484. Vision: the lobby's game tiles keep their press state at 320 × 568 (a real press changes the tile's transform). Check: a real press on the first `a.tile` at 320 × 568 changes its computed transform (to be measured).
+  1485. Vision: the chip games' bet-line buttons (Bet, Deal, Spin) keep the press state after the dock changes at 390 × 844 (a real press changes the primary's transform). Check: a real press on a dock `.btn-primary` on sicbo at 390 × 844 changes its transform (to be measured).
+  1486. Vision: the keno cell press state (a real press on a `.kn-cell`) changes its transform at 390 × 844. Check: real press on a `.kn-cell` at 390 × 844 changes the transform (to be measured).
+- Start: queue item 1484.
+
