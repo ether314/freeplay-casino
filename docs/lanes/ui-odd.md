@@ -4081,3 +4081,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Lesson recorded: a rule that does not move the measure is first checked by its computed size (this set's dump), not by re-running the layout.
 - Next, set 1070: Chuck-a-Luck's pay line (two rows, 67 px) or the faces family's stake panel, measured first. Vision 4 (Chuck-a-Luck pays) is the natural next item.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1070 result (2026-12-09): Chuck-a-Luck pay line closed on measurement
+- Item 1 DONE (measure, `body .game.chuck`): pay rows at 22 px: Roll 537 to 516 px, but three entries overflow their boxes. At 24 px: 520, overflow. At 26 px: 524, overflow. The entries' text wraps onto two lines, so each row needs about 30 px: the gain is about 7 px, not worth a rule that can clip text. CLOSED; no change.
+- Item 2: nothing shipped (the measure was the item).
+- Item 3: notes only.
+- Remaining Vision after this set: none of the families is left with a single block that a rule can remove; the lane's landscape levers are used up. Options for the owner (recorded in set 1043 and 1066): none is queued.
+- Usage figures: not visible (weekly and five-hour).
