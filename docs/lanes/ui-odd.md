@@ -3831,6 +3831,31 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 ## Set 1039 result (2026-12-09)
 - Item 1 PASS: one Baccarat round dealt at 667 by 375 (Playwright: bet Player, Deal, wait 4 s). The four dealt cards are 60 by 84 px, and rank and suit read whole (Q, 8, J, A with suits). Screenshot: `scratchpad/probe/baccarat-dealt.png`. An achievement toast covers part of the felt for a moment; that toast belongs to the features lane and is transient, so it is not a layout issue here.
 - Items 2 and 3: not run in this set; set 1040 takes them.
+- Set 1040 item 1 DONE (below) and item 2 DONE (below): see Set 1040.
+
+## Set 1040 result (2026-12-09)
+- Item 1 DONE (trace, `#/threecard` at 667 by 375): the tallest block is the felt (494 px), because the Dealer and You hands are stacked in one column (174 px each). Deal bottom 659 px in this isolated trace (the full run in set 1021 had read 739 px, not reproduced here).
+- Item 2 DONE (rule `UI-O1039-1` in `css/app.css`, landscape block): the felt in two columns, the hand padding 8 by 6, the card gap 6 px and the felt gap 12 px. The first try overflowed (the third card of YOU ran past the felt edge); the second fits: last card 9 px inside its hand, both hands inside the felt (screenshot `scratchpad/probe/threecard-landscape2.png`). Measured with `landscape-check.cjs --ids threecard,threecardboost`: Deal 509 px (Three Card), 526 px (Boost), both below the viewport (height-limit decision, set 1021).
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids threecard,threecardboost` exit 0: clean.
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1041 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger and Pick Box (`dragontiger`, `pickbox`, Deal 586 to 608 px in set 1029's numbers): trace `#/dragontiger`, then `#/pickbox`, and name the tallest block of each. Check: both blocks and heights are written here.
+2. If a grouped selector (as in sets 1037 and 1038) fits both, make one rule and measure with `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost,pickbox,pickboxboost`. Check: each row drops; else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if item 2 changes CSS). Check: exit 0.
+
+## Set 1041 result (2026-12-09)
+- Item 1 DONE (trace at 667 by 375, isolated): Dragon Tiger's tallest block is the felt's two slots (`.dt-slot`, 198 px tall, side by side in `.dt-row`), above the mode row (46 px) and the stake panel (112 px); Deal sits near 518 px. Pick Box's tallest block is its grid (`.pb-grid`, 262 px): six `.pb-box` cells at 108 px, three to a row, two rows.
+- Items 2 and 3: not run; the queue for set 1042 takes them.
+
+## Queue for set 1042 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Dragon Tiger: the slot height at landscape. Measure a landscape rule that takes the slot cards to the phone size (as Baccarat's rule in set 1038): `.game.dragontiger .dt-slot` (or its card class; check `css/dragontiger.css` first). Check: Deal drops in `landscape-check.cjs --viewports 667x375 --ids dragontiger,dragontigerboost`, and a screenshot shows the slots whole.
+2. Pick Box: the six cells at 667 by 375, one rule (`.game.pickbox .pb-box` at a smaller height, or six in a row if it fits 667 px). Check: `landscape-check.cjs --ids pickbox,pickboxboost` drops, and a screenshot shows the symbols whole.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids dragontiger,dragontigerboost,pickbox,pickboxboost` (only if items 1 or 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1042 (Dragon Tiger slot height).
 
 ## Queue for set 1040 (three items, each with its check; start item 1 next)
 Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
