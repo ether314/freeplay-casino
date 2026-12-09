@@ -49574,3 +49574,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1422. Vision: the screen sweep's summary says how many game screens had no paragraph with an odds phrase, so a clean report is read against a count. Check: `node tools/ui/odds-split.cjs --widths 390 --report FILE` shows that count on its summary line.
   1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
 - Start: queue item 1422.
+
+## Set 1385 (item 1422 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1422: `tools/ui/odds-split.cjs` now prints a NO-ODDS count: how many game screens have no "N to M" phrase at all, against the screen total. The count is information, not a finding, so it does not change the exit code. Full run at 390 px: ODDS clean on 323 screens; NO-ODDS 135 of 323 (listed in the report file, which ends "DONE exit=0"). Checked on three routes first: acefirst has a phrase, dice and keno do not.
+- Decision: the count lives in the report file's tail list, not in stdout, so the console stays short. Rejected: one console line per screen (about 135 lines of noise).
+- The tool change is not user-visible, so no CHANGELOG entry.
+- Queue (open):
+  1423. Vision: `--ids` split for the full background run, so each half finishes within 290 seconds. Check: both halves finish within 290 seconds.
+  1424. Vision: the same NO-ODDS count for `--paytable` mode, so the Paytable sweep is read against a count too. Check: `node tools/ui/odds-split.cjs --paytable --widths 390` prints the NO-ODDS line.
+  1425. Vision: group the no-odds list in the report file by game family, one line per family. Check: the report has one line per family and the same route total as the NO-ODDS count.
+- Start: queue item 1424.
