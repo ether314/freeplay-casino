@@ -11199,6 +11199,7 @@ RESULT 962 (2026-12-09, DECIDED, no change): the reel backdrop `css/scene.css` l
 ### Vision (round, 2026-12-09, after queue 962)
 
 1. (queue 963) The reel backdrop at 1440x900@1.5 with a 1.5 to 2.49 density `reel-velvet-1024` at 2x and above: the copy is only drawn at 2.5x in `css/scene.css` line 1843 for the art tile. Measure the art tile's reel backdrop at 1280x800@2 (three runs) and record the copy and dB. Read only.
+RESULT 963 (2026-12-09, DONE, PASS, no change): 1280x800@2, three runs: the reel backdrop `reel-velvet-1024` at 1028 by 1028 px, 42.8 dB (cover, tiled; kept, above 42 and the same as the 879 px box's family); the reel glass `reel-glass` at 1028 by 616 px, 99.0 dB. The 1024 copy is drawn at 2x here, not only at 2.5x.
 2. (queue 964) The 1024 reel backdrop at the 879 px box is the lane's largest drawn copy. Check whether any width draws it at a box under 600 px, which would make it a downscale of 1024 to a small box (a byte waste the lane can name). Read `css/scene.css` line 437 and the lobby's reel rules, then write the range in one RESULT line. Notes only.
 3. (queue 965) The crown at the 147 px box (queue 787, NEAR at 41.6): record a final decision in the Blocked item (keep as NEAR, no srcset change), since two tries failed. Notes only.
 4. (queue 966) The stage's `stage-gem` cover (50,674 bytes at 1440x900@1.5 with BOOST, queue 959): check whether the 1.5x cover is the same file at every 1.5 width, and list the widths in one RESULT line. Read only.
