@@ -5332,3 +5332,12 @@ All 318 routes (docs/lanes/reports/primary-focus-390.txt): 254 routes' first vis
 
 `audit.cjs contrast --ids lobby`: clean (2 screens at 390 and 1280 px; the lobby covers both measurements). Pass; no change.
 - Set 1198 item 2 (ship notes) done with this commit. Next: set 1199 (to write from the Vision list).
+
+## Set 1199 results (2026-12-09): the existing checkers, run as checks
+
+- title-check: lobby title "Freeplay"; 327 game routes; 327 titles name their game; 0 mismatches. Pass.
+- name-check: every game heading and page heading names its route (the page headings Arcade and Your numbers included). Pass.
+- focus-return: 391 dialogs opened and closed by Escape; 0 not opened; 0 without focus returned to the opener. Pass.
+- keyboard (lobby and dice): clean, 2 screens. Pass.
+No change; all checks pass on the current main.
+- Next: set 1200 (write from the Vision list in this lane's notes).
