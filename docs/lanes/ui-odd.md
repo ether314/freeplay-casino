@@ -5128,3 +5128,10 @@ Rule UI-O1164-1 (landscape, max-height 330 px): the header's icon buttons are 44
 
 Decision (set 1188): 568 by 320 is a tap-size target (every visible control at least 44 px drawn), not a fold target. Hi-Lo's chips and bet tools were drawn at 33 px. Cause: the existing rule at app.css line 1631 zooms the game screen to 0.75 wherever the viewport is 561 px or wider and 420 px or shorter. Rule UI-O1165-1 sets the chips and bet tools to 59 px at max-height 330 px, which draws at 44 px. Check: the sub-44 probe (visible controls, on or off screen) is clean for hilo and hiloboost; clipall clean at 667 by 375 and 844 by 390; portrait audit clean at 320 and 390.
 - Systemic finding (queued as set 1188 item 2): the same zoom applies to every landscape route at 561 to 420 px tall, so their controls are drawn 25 percent smaller than their CSS size, including at 667 by 375. A tap-size probe with drawn sizes (getBoundingClientRect) on every route at 667 by 375 would list them.
+
+## Owner decisions relayed 2026-12-09 (recorded here; this lane writes this file)
+
+The relayed message names docs/lanes/ui.md; this lane's notes are ui-odd.md, so the decisions are recorded here.
+
+- Baccarat card size: keep the 84 px card row. Rejected: 60 px cards, which are hard to read on a phone held sideways and still would not bring Deal fully on screen at 667 by 375 (the REVIEW.md measurement: 63 px below the fold, now also measured at 403 px at 844 by 390). Accepted trade-off: Baccarat's Deal stays below the fold at 667 by 375. The REVIEW.md line stays as the record.
+- Coin Streak step labels: "Flip 1" to "Flip 5" instead of "Rung 1" to "Rung 5". Rejected: keep "Rung", because the code is shared with the ladder and the word is wrong for a coin game. The copy lives in js/games/ladder.js (games lane); the request is in cross-lane.md, not a change in this lane.
