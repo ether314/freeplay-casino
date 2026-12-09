@@ -1,3 +1,7 @@
+## UI lane: Pick Three's result line clears the bet dock on a short phone
+
+On a phone 320 px wide and 568 px tall, Pick Three's result line sat over the top of the pinned bet dock. The board is a little shorter on phones this small (the dice are 52 px and the gap above the result line is smaller), so the line sits above the dock. The dice keep their faces.
+
 ## UI lane: sicbo's result line clears the bet dock on a short phone
 
 On a phone 320 px wide and 568 px tall, Sicbo's result line ("Pick a bet, set your stake, then roll.") sat over the first row of chips at the top of the page. The board is now a little shorter on phones this small (the dice are 60 px, not 84 px), so the line sits above the bet dock. The dice keep their faces and every bet button is where it was.
