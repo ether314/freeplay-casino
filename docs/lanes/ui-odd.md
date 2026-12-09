@@ -5667,3 +5667,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 225 to 221. Diff against the last run: only the four target routes changed. Audit at 320 and 390 clean (4 screens); screenshot at 568 by 320 checked (Play on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 345 px group (acehunt, aceorking, topcard and boosts), measured with stack.cjs first.
+
+## Set 1238 (2026-12-09): Ace Hunt, Ace or King and Top Card at 568 by 320
+- Rule UI-O1238-1 (landscape, max-height 330px), six routes (acehunt, aceorking, topcard and boosts): dice-message margin-top 4 px (was 16), and the card row (hl-row) drawn at zoom 0.85. Draw ended at 346 px; now clear (about 317 px).
+- Count 221 to 215. Diff against the last run: only the six target routes changed. Audit at 320 and 390 clean (6 screens); screenshot of acehunt at 568 by 320 checked (card still clear, Draw on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 349 px family (36 routes), measured with stack.cjs from a fresh list (the reports file is regenerated from this run).

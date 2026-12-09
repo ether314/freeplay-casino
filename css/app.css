@@ -1855,3 +1855,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.headshigh, .headshighboost, .tailseven, .tailsevenboost) .ck-dice { zoom: 0.8; }
 }
+
+/* UI-O1238-1: Ace Hunt, Ace or King, and Top Card at 568 by 320: the card row is 112px tall and the message has a 16px top margin, so Draw ends about 26px below the edge. Trim the message gap and draw the card row at 85%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.acehunt, .acehuntboost, .aceorking, .aceorkingboost, .topcard, .topcardboost) .dice-message { margin-top: 4px !important; }
+  body .game:is(.acehunt, .acehuntboost, .aceorking, .aceorkingboost, .topcard, .topcardboost) .hl-row { zoom: 0.85; }
+}
