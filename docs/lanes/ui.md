@@ -50706,3 +50706,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1707. Vision: `small-text.cjs --below 11 --width 390 --list` (repeat). Check: exit 0.
   1708. Vision: `dot-start.cjs --widths 390` (repeat). Check: 0 findings, exit 0.
 - Start: queue item 1706.
+
+## Set 1479 (items 1706 to 1708 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1706: `fold-check.cjs --width 390 --height 844`: 332 routes, 325 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band, exit 0.
+- Item 1707: `small-text.cjs --below 11 --width 390 --list`: 0 text elements under 11 px across 333 routes, exit 0.
+- Item 1708: `dot-start.cjs --widths 390`: 330 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1709. Vision: `odds-split.cjs --widths 390`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1710. Vision: `arcade-hud.cjs --widths 320,390,480`. Check: exit 0, no overflow or null text.
+  1711. Vision: `picture-gap.cjs --min 10 --widths 390`. Check: 0 pictures closer than 10 px, exit 0.
+- Start: queue item 1709.
