@@ -1284,6 +1284,8 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 @media (orientation: landscape) and (max-height: 430px) { .game.threecard .tcp-felt { grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; } .game.threecard .tcp-hand { max-width: none; padding: 8px 6px 10px; } .game.threecard .tcp-cards { gap: 6px; } }
 /* UI-O1042-1: Dragon Tiger's cards at the phone size (88 by 126, as on a narrow phone) on a phone held sideways (the cards were 116 by 166 and the slots 198 px tall). */
 @media (orientation: landscape) and (max-height: 430px) { .game.dragontiger .dt-card { width: 88px; height: 126px; } }
+/* UI-O1042-2: Pick Box's six boxes in one row of six on a phone held sideways (three rows of 108 px was 262 px tall; one row of six squares is about 120 px). */
+@media (orientation: landscape) and (max-height: 430px) { .game.pickbox .sc-grid { grid-template-columns: repeat(6, 1fr); width: min(600px, 92vw); } }
 /* P1 (ui block 1019 queue): on a desktop window 800 px tall, Pachinko's Drop a ball ended at 808 px, 8 px under the fold: the 380 px board is 565 px
    tall, and the game head and the HUD sit above it. Above 560 px wide the board's width follows the window height, (100vh - 255px) × 0.67, which is
    365 px at 800 px tall and puts Drop at about 786 px; a window 822 px or taller keeps the full 380 px. Phones are not changed (the 560 px rule above). */
