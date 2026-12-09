@@ -1,3 +1,7 @@
+## UI lane: Six Symbols' six picks sit in one row on a phone held sideways
+
+On a phone held sideways, Six Symbols' six picks took two rows of tall buttons. They now sit in one row of six, 64 px tall, so the Roll button moves up from 713 to 577 px at 667 by 375. Each pick is still a full-size tap target, and the portrait layout is unchanged.
+
 ## UI lane: mines' result line is on screen at 320 by 568
 
 On the smallest phones, mines' result line sat below the fold. The board is a little shorter there (a 224 px grid and tighter gaps), so the result line ends inside the screen and the bet dock still clears it. The cells keep their numbers and gems.

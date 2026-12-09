@@ -47467,3 +47467,42 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1398. Vision: the lobby tile count is still 313 games (no tile lost in the shared lobby files this session). Check: `node tools/ui/title-check.cjs` prints 313 game routes and 0 mismatches (to be re-run).
 - Start: queue item 1396.
 
+## Set 1234 (1396 and 1398 pass; 1397 restated and passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1396 (result-line height at 568 × 844 at most 54 px): keno 24, mines 24, sicbo 24, pickthree 30; crash and roulette have no result line on the screen. Passes.
+- Item 1397 (short-phone rules do not apply at 568 px), restated: the dice at 568 × 844 are sicbo 96 px and pickthree 72 px, the wider breakpoint sizes. The 84 and 60 px in the item were the 390 sizes, not 568. The short-phone rules are max-width 360 only, so they do not touch these sizes. Passes on the restated reading.
+- Item 1398 (lobby route count and mismatches): `node tools/ui/title-check.cjs` reports 313 game routes, 313 titles naming the game, 0 mismatches. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1399. Vision: sicbo's dice at 568 × 844 are not clipped (scrollWidth at most clientWidth on each `.craps-die`). Check: measured at 568 × 844 (to be measured).
+  1400. Vision: pickthree's dice at 568 × 844 are not clipped (scrollWidth at most clientWidth on each `.ck-die`). Check: measured at 568 × 844 (to be measured).
+  1401. Vision: the result line of keno, mines, sicbo and pickthree starts inside the viewport at scroll 0 at 568 × 844. Check: `.dice-message` top at least 0 and at most 844 on each (to be measured).
+- Start: queue item 1399.
+
+## Set 1235 (1399 to 1401 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1399 (sicbo's dice not clipped at 568 × 844): 3 dice, 0 clipped. Passes.
+- Item 1400 (pickthree's dice not clipped at 568 × 844): 3 dice, 0 clipped. Passes.
+- Item 1401 (result lines start inside the viewport at scroll 0, 568 × 844): keno 704 px, mines 649 px, sicbo 345 px, pickthree 272 px; all within 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1402. Vision: every visible dock button on the six chip games has its label unclipped at 568 × 844 (scrollWidth at most clientWidth). Check: measured at 568 × 844 on each route (to be measured).
+  1403. Vision: the focus-return check passes on the six chip games' Paytable and "Your numbers" dialogs at 390 px. Check: `node tools/ui/focus-return.cjs` exits 0 (to be run).
+  1404. Vision: the small-text count under 11 px on the six chip games at 390 px is recorded, so the next session can see any rise. Check: `node tools/ui/small-text.cjs --below 11` output for the six routes is copied into the notes (a measurement; exits 0).
+- Start: queue item 1402.
+
+## Set 1236 (1402 to 1404 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1402 (dock labels not clipped at 568 × 844): crash 13, keno 7, mines 8, sicbo 8, pickthree 8, roulette 8 visible dock buttons; 0 clipped on each. Passes.
+- Item 1403 (focus return on the Paytable and "Your numbers" dialogs at 390 px): `node tools/ui/focus-return.cjs` exits 0; 363 dialogs opened and closed by Escape; 0 not opened; 0 focus not returned. Passes.
+- Item 1404 (small text under 11 px on the chip games at 390 px): `node tools/ui/small-text.cjs --below 11` exits 0 (a measurement); none of the six chip routes is named in its list. Recorded as none on the chip games. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1405. Vision: the dock buttons on the six chip games keep their tap height at least 44 px at 568 × 844 (the tap-target floor at this width). Check: each visible `.bj-panel button` at least 44 px tall at 568 × 844 (to be measured).
+  1406. Vision: the top bar's "Your numbers" button is in view on the six chip games at 568 × 844 after scrolling 400 px. Check: the button's box intersects the viewport at scroll 400 (to be measured).
+  1407. Vision: the layout audit (`--widths 568`) on the six chip games still clean after set 1236's measurements (guard). Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0 (to be re-run).
+- Start: queue item 1405.
+

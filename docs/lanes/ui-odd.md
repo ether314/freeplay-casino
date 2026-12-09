@@ -4125,3 +4125,15 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Injected: draw strip 56 to 40 px gave Draw 689 to 671 px, no text overflow. Official check: Draw 673 px (the official figure is recorded in the rule comment). Partial: 298 px still below the fold.
 - The draw strip is a display strip, not a control, so the 44 px tap rule does not apply (standard item 2).
 - `audit.cjs --widths 320,390 --ids lottery`: clean, exit 0.
+
+## Set 1075 result (2026-12-09): full landscape run at 667 by 375, refreshed below-fold count
+- `node tools/ui/landscape-check.cjs --viewports 667x375`: 317 screens; sideways scroll 0; Close out of reach 0; main action below the viewport 71 (set 1048 recorded 77; the drop comes from sets 1049–1073). Lobby first tile PLAY bottom 628 px (above the fold of its own list, recorded as is).
+- Biggest remaining: girl, sin and pride/greed/gluttony/wrath/lust/envy/sloth cabinets and slots (875–887 px) and vault/gem screens (921–936 px): the accepted scroll screens (Vision decision, set 1073 standard). Next largest: sixsymbols (713 px), lottery (673), suithunt (574), twodice (596), coinstreak/ladder (566), vaultkey (554), rps (556/573).
+- Odd-route measurement feeds Vision item 4 (the standard), which still waits on the owner's accept or change. No code changed in this set, so no smoke run.
+- Next: set 1076 is the first item of the Vision list that measures a route not yet touched: sixsymbols (713 px), block dump first.
+
+## Set 1076 result (2026-12-09): Six Symbols' picks in one row, partial
+- Block dump first: picks were two rows of 96 px (322 to 549 px), the pays line at 559, the bet line 653 to 713 px.
+- Rule `UI-O1076-1` (after UI-O1030-1, body-prefixed to win the tie): six picks in one row at 64 px tall, 44 px minimum. Official: Roll bottom 713 to 577 px at 667 by 375 (partial: 202 px still below the fold; the girl-style picture grid is the remaining lever, a decision for later).
+- Portrait audit `--widths 320,390 --ids sixsymbols,sixsymbolsboost`: clean.
+- Next, set 1077: suithunt (574 px), block dump first.
