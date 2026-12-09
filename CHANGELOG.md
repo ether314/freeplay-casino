@@ -1,3 +1,7 @@
+## Games lane: Hailstone, a 3n+1 game (NEW)
+
+- A number from 1 to 63 is drawn. The game follows the hailstone rule, halving an even number and tripling an odd number and adding 1, until it reaches 1, drawing the path as a glowing line chart as it goes, and the number of steps pays: 0 to 10 steps 0.4×, 11 to 20 0.5×, 21 to 30 0.7×, 31 to 60 1.2×, and 61 or more 3.86× (27 climbs to 9,232 before it falls, in 111 steps). Return 96.0000%, exact over all 63 numbers (`node tools/simulate-hailstone.mjs`, which counts the steps a second way and checks known values). **Hailstone Boost** (player-favored) pays 1.26× for 31 to 60 steps and 4.31× for 61 or more and returns 102.0000%. With reduced motion the whole path shows at once. It has its own lobby picture too (the path of 27).
+
 ## UI lane: Cycle Count's title is on one line on a phone
 
 On a phone, the Cycle Count and Cycle Count Boost titles took three lines, because the status text ("102% return") pushed the title into a narrow column. The title now takes its own row, so it stays on one line. The other games are unchanged.

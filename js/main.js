@@ -163,6 +163,8 @@ const GAMES = [
   { id: 'roombookingboost', name: 'Room Booking Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five bookings and rooms · one room pays 63.83× · 102% return', mod: lazy('./games/roombooking-boost.js'), art: gameArt.artRoomBooking },
   { id: 'mapcolors', name: 'Map Colors', cat: 'table', badge: 'NEW', blurb: 'Six regions · fewest colors that keep neighbors apart pays · 96% return', mod: lazy('./games/mapcolors.js'), art: gameArt.artMapColors },
   { id: 'mapcolorsboost', name: 'Map Colors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six regions and colors · a rare map pays 1,699.28× · 102% return', mod: lazy('./games/mapcolors-boost.js'), art: gameArt.artMapColors },
+  { id: 'hailstone', name: 'Hailstone', cat: 'table', badge: 'NEW', blurb: 'Halve or triple plus one down to 1 · long falls pay more · 96% return', mod: lazy('./games/hailstone.js'), art: gameArt.artHailstone },
+  { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },
@@ -522,6 +524,8 @@ TRACK_FOR.roombooking = 'lounge';
 TRACK_FOR.roombookingboost = 'lounge';
 TRACK_FOR.mapcolors = 'lounge';
 TRACK_FOR.mapcolorsboost = 'lounge';
+TRACK_FOR.hailstone = 'lounge';
+TRACK_FOR.hailstoneboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
