@@ -13786,7 +13786,8 @@ Queue 927 (2026-12-09, DONE, PASS, no change): lobby at 1024x1366@2, three runs:
 Queue 928 (2026-12-09, DONE, PASS, no change): lobby at 1366x1024@1.5, three runs: lowest `reel-velvet` at 473 px (tiled cover), 43.3 dB; the rest 44.8 to 65.7 dB range (the reads above 49 dB are not listed). All kept.
 Queue 929 (2026-12-09, DONE, PASS, no change): lobby at 844x390@2 (sideways phone), three runs: lowest `blackjack-card-256` at 271 by 323 px, 42.7 dB; `reel-velvet` 43.0 dB; the rest 45.2 to 52.6 dB. All kept.
 Queue 930 (2026-12-09, DONE, PASS, no change): lobby at 667x375@2, three runs: lowest `blackjack-card-256` at 271 by 323 px, 42.7 dB; `reel-velvet` 42.8 dB; `crest-gem-240` 43.4 dB; the rest 44.0 to 51.8 dB. All kept.
-Queue 931 next, from the Vision list: the lobby at 412x915@1.5 (a common Android phone at 1.5, the lobby's 1.5 phone case, the portrait stage's sibling), three runs, read only. Same rule as before.
+Queue 931 (2026-12-09, DONE, PASS, no change): lobby at 412x915@1.5, three runs: lowest `reel-velvet` at 561 px (tiled cover), 42.8 dB; `crest-gem-144` 44.0 dB; the rest 44.8 to 65.7 dB. All kept.
+Queue 932 next, from the Vision list: the lobby at 1920x1080@2 (a 2x 1080p desktop-class window, the lobby's largest 2x case), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
