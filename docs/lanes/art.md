@@ -13448,7 +13448,18 @@ Queue 784 (2026-12-09), results:
 Queue 784 is done.
 
 Queue 785 item 1 RESULT (2026-12-09, REJECTED, no commit): an exact lossless 147 crown copy in the crown's srcset (after the 146 entry in `js/games/slots.js`). It drew at 128 device px on 1280 by 800 at 1.25x and read 42.9 dB, where the unchanged srcset drew `crown-154` at 128 px and read 44.3 dB: a regression on the 128 box, while the 147 box it was meant for stayed NEAR (the 1440 by 900 box drew 146 at 42.3 dB on the same run, against 41.6 at 147 earlier). Reverted; the copy file was deleted (not committed). The 147 box needs a density-specific clause, not a global srcset entry. Parked under Blocked for that.
-Queue 785, items 2 to 5: next.
+Queue 785 item 2 RESULT (DONE, no change): the reel at 1920 by 1080 at 1.25x, three runs: the stage cover 41.3 (NEAR, the stage family); `diamond-206` at 183 px 43.0; `reel-velvet-1024` 43.6; `crown-220` 45.6. Nothing under 41.
+Queue 785 item 3 RESULT (DONE, no change): the paytable at 1920 by 1080 at 1.25x: lowest 48.7 dB (diamond).
+Queue 785 item 4 RESULT (DONE, no change): the lobby symbols at 1920 by 1080 at 1.25x: 10 pairs, lowest 44.6 dB.
+Queue 785 item 5, standing: no srcset change shipped in queue 785 (the 147 change was reverted); audit not due.
+Queue 785 is done.
+
+Queue 786 (2026-12-09), next to start: item 1.
+1. Vision: the reel symbols at 1024 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
+2. Vision: the paytable icons at 1024 by 768 at 1.25x (`pt60.py`). Check: the lowest reading in these notes.
+3. Vision: the lobby symbols at 1024 by 768 at 1.25x (`WINDOWS=1024x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
+4. Vision: the lobby dice at 1024 by 768 at 1x, scrolled (the lobby reader `VIEWS=1024x768@1` then `score_tiles.py`). Check: the lowest reading in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 1. Vision: the crown-160 at 147 device px (41.6 dB, NEAR) at 1440 by 900 at 1.25x: the same family as the 146 and 147 crown boxes of queues 542 and 692. Cut an exact 147 lossless crown copy (`assets/symbols-3d/webp/crown-147.webp`, from `assets/symbols-3d/crown.png`), add it to the sharp srcset for the crown only in `js/games/slots.js` (the 146 and 160 entries are at the same place), and measure at 1440 by 900 at 1.25x, 1280 by 800 at 1.25x and 1920 by 1080 at 1.25x. Adopt only if the 147 box reads 42 or higher and the neighbouring boxes stay at their readings. Check: the readings in these notes.
 2. Vision: the reel symbols at 1920 by 1080 at 1.25x, three runs after item 1. Check: no copy under 41.
 3. Vision: the paytable icons at 1920 by 1080 at 1.25x after item 1 (`pt60.py`). Check: the lowest reading in these notes.
