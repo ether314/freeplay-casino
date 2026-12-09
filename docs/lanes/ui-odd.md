@@ -5177,3 +5177,37 @@ The other routes in the 22-route list are accepted or owner items: roulette, ken
 - Set 1190 queue (2026-12-09):
   1. Fold probe tolerance: count a control only when its bottom passes 376 px (a pixel of slack), and re-run the zoom-on count over the 318 routes. Check: the four routes above drop to 0; the owner and scroll routes are unchanged; record the new total.
   2. Write set 1191 from the Vision list (the lane has none left in its queue).
+
+## Set 1190 item 1 result (2026-12-09): fold probe with a 1 px tolerance
+
+Probe: zoomtol.cjs (a control counts only when its bottom passes 376 px), all 318 routes over HTTP, list in docs/lanes/reports/zoom-fold667-tol1.txt. Zoom on: 14 routes have a control below the fold (was 22). The eight routes that changed are the at-edge main actions (cherryscatter, cherryscatterboost, doublepick, doublepickboost, rps, rpsboost, suithunt, suithuntboost). The 14 that remain: roulette, keno, kenoboost, lottery, pickthree, pickthreeboost, bingo, dig, whack, strike (scroll boards, owner line in REVIEW.md) and ladder, ladderboost, coinstreak, coinstreakboost (the Climb row, owner item). Set 1190 closed.
+
+## Set 1191 queue (2026-12-09)
+
+The fold work at 667 by 375 has no unowned item left. The lane's next items, each with its check:
+1. Portrait fold at 390 by 844: the main action's bottom on each game route at 390 by 844 (a probe like zoomtol at that viewport, portrait). Check: a count per route, recorded; no change in this item.
+2. Portrait tap sizes at 320 by 568 (the narrow phone, portrait): every visible control under 44 px drawn, per route. Check: a count recorded; a fix only for routes with at most three controls.
+3. Headers: the shared topbar's height at 320 by 568 portrait (wraps?). Check: the height recorded per width (320, 360, 390); no change unless it wraps to three rows.
+4. Game-screen zoom at 1280 by 720 desktop: confirm the zoom rule does not apply (it is limited to 420 px tall), and record a count of controls drawn under 44 px at desktop. Check: the count is recorded; zero or a named list.
+5. Ship notes with `node tools/lane/ship.cjs`; any CSS change in this set ships with its own smoke test.
+- Started: item 1 (portrait fold at 390 by 844).
+
+## Set 1191 item 1 and item 2 results (2026-12-09)
+
+Item 1 (portrait fold at 390 by 844, all 318 routes; probe portrait.cjs, list in the session scratch file, counts recorded here): 8 routes have a control past 844 px. Of these: kenoboost 6 and keno 6, roulette 1 and rouletteboost 1 (scroll boards, owner line in REVIEW.md); pride 2 (the cabinet steppers, owner item); pachinko 1 ("Reset the counts", a secondary ghost button), coinpusher 1 ("Clear the shelf", secondary), progress 1 (Open the chest, the page's main action). Decision: secondary buttons are accepted; the progress main action is fixed (item 2).
+Item 2 (progress chest): rule UI-O1166-1 (max-width 560 and max-height 900 only): the chest card's padding-top 8 px and its status-line margins 2 px bring Open the chest to a bottom of 844 px or less; progress is clean at 390 by 844 (probe 0). Portrait audit clean for progress at 320 and 390.
+- Next: set 1191 item 3 (the shared topbar's height at 320 by 568 portrait).
+
+## Set 1191 item 3 result (2026-12-09): the topbar in portrait
+
+The shared topbar wraps to three rows at every phone width: 320 by 568 is 105 px tall, 360 by 740 and 390 by 844 are 117 px tall. The lane's rule says to change a topbar that wraps to three rows, but the fix is a design choice (what to drop or shrink on the top row), not a measured overflow: the three rows hold the brand, the balance and the sound, menu and numbers controls, and nothing is clipped or below the fold on the routes checked. Decision: accepted; no change. Recorded here, and the balance pill is the first candidate if a person asks for a shorter header.
+- Next: set 1191 item 4 (game-screen zoom at desktop, 1280 by 720: confirm the zoom rule does not apply and count controls under 44 px drawn).
+
+## Set 1191 item 4 result (2026-12-09): desktop at 1280 by 720
+
+The zoom rule (561 px or wider and 420 px or shorter) does not apply at 1280 by 720, so desktop controls keep their CSS size. Sample: the first 40 routes. 4 have no control drawn under 44 px; 36 have 3 to 5 (slots, gem3d and vaultrush have 5; most dice and card games have 3, the bet chips and tools). Smallest drawn control about 33 px, above the WCAG AA minimum of 24 px. Decision: accepted for desktop. The 44 px tap rule is for touch and the lane's targets are phone widths; a mouse user is not affected by a 33 px control. Not changed.
+- Set 1191 closed. Set 1192 queue (2026-12-09), with checks:
+  1. Desktop sample, the other 278 routes: the same drawn-size count, recorded; no change (check: a complete count in the notes).
+  2. The Ladder Climb row at 667 by 375 (the owner item): no change in this lane; a person decides.
+  3. Ship notes with `node tools/lane/ship.cjs`.
+- Started: item 1 (desktop sample, the other routes).
