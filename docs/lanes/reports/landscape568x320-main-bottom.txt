@@ -18,8 +18,6 @@ bottom_px	route
 353	compasspickboost
 353	dominochainboost
 353	orbitmatchboost
-355	craps
-355	crapsboost
 360	switchgrid
 360	switchgridboost
 361	fivecard

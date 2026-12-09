@@ -5719,3 +5719,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 161 to 155. Newly below: none. Audit at 320 and 390 clean (6 screens); screenshot of Pick a Color at 568 by 320 checked.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Craps and Craps Boost (355 px: the felt is 174 px and the die 71 px), then the 353 px band (compass pick, domino chain and orbit match boosts: two-row bet lines, see the earlier structural note).
+
+## Set 1245 (2026-12-09): Craps and Craps Boost at 568 by 320 (2 routes)
+- Rule UI-O1245-1 (landscape, max-height 330px): felt padding 6 px top and bottom (was larger), dice at zoom 0.8, bet button padding 10 px. Roll was at 355 px; now clear (about 320 px, on the edge: the bet line measures 37 px).
+- Count 155 to 153. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot of Craps at 568 by 320 checked (Roll on screen, dice readable).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 353 px band (compass pick boost, domino chain boost, orbit match boost). Their two-row bet lines are the structural case recorded in set 1223; measure each with stack.cjs and decide per route, not with a shared rule.

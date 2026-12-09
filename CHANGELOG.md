@@ -1,3 +1,7 @@
+## UI lane: Roll on Craps and Craps Boost is on screen on a phone held sideways at 568 by 320
+
+The felt is a little shorter, the dice are drawn smaller and the bet button is a little shorter in that size, so Roll ends on the screen. The routes below 320 px go from 155 to 153.
+
 ## UI lane: Deal on Pick a Color, Pick a Rank and Pick a Suit is on screen on a phone held sideways at 568 by 320
 
 The rank buttons and the slots sit closer to the paytable, and the slots are drawn a little smaller, so Deal ends on the screen for the three pick games and their boosts. The routes below 320 px go from 161 to 155.

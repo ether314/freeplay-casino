@@ -1921,3 +1921,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-O1245-1: Craps and Craps Boost at 568 by 320: the felt is 174px tall and its dice 71px, so Flip, Roll or Throw ends about 35px below the edge. Trim the felt's padding, draw the dice at 80% and close the bet button padding. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.craps, .crapsboost) .craps-felt { padding-top: 6px !important; padding-bottom: 6px !important; }
+  body .game:is(.craps, .crapsboost) .craps-dice { zoom: 0.8; }
+  body .game:is(.craps, .crapsboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
