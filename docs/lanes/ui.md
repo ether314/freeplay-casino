@@ -47717,3 +47717,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1456. Vision: the chip row sits fully inside the viewport at scroll 0 at 390 × 844 on the five games with a chip row (the stakes are visible without scrolling). Check: the `.chips` box lies within 0 to 844 on crash, mines, sicbo, pickthree and roulette (to be measured).
 - Start: queue item 1454.
 
+## Set 1253 (1454 and 1455 measured and pass by mechanism; 1456 passes on the five games with a chip row; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Measurement note: the first read of `.bet-amount` returned a transparent `color`. The readout is gradient-filled text (`background-clip: text`, `color` transparent), which is the same mechanism the contrast check already exempts (gradient-filled text). The chip's fill is a radial gradient in `background-image`, not `background-color`.
+- Item 1454 (one readout style on the six chip games at 390 × 844): the same gradient-text mechanism on all six (`background-clip: text` with a transparent colour). Passes by mechanism; the full gradient strings are compared in 1457.
+- Item 1455 (one chip palette): the 100 chip's radial gradient begins `rgb(37, 99, 235)` on crash, mines, sicbo, pickthree and roulette. Passes on the first stop; the full string is compared in 1458.
+- Item 1456 (the chip row fully in view at scroll 0, 390 × 844): crash, mines, sicbo, pickthree and roulette in view. Keno has no chip row in its dock, so it is not applicable (restated). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1457. Vision: the readout's full gradient string is the same on the six chip games at 390 × 844 (background-image of `.bet-amount`). Check: one distinct value across the routes that have a `.bet-amount` (to be measured).
+  1458. Vision: the 100 chip's full gradient string is the same on the five chip games with a chip row at 390 × 844. Check: one distinct `background-image` value for `.chip.c100` across crash, mines, sicbo, pickthree and roulette (to be measured).
+  1459. Vision: the result line's font weight is the same on keno, mines, sicbo and pickthree at 390 × 844. Check: computed `font-weight` of `.dice-message` is one value across them (to be measured).
+- Start: queue item 1457.
+
