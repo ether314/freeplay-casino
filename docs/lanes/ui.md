@@ -47624,3 +47624,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1434. Vision: the chip row is centred in the dock at 320 × 568 (within 2 px). Check: measured on crash, mines, sicbo, pickthree and roulette (to be measured).
 - Start: queue item 1432.
 
+## Set 1246 (1432 to 1434 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1432 (dock primary button at least 48 px at 320 × 568): crash 52, keno 50, mines 48, sicbo 52, pickthree 52, roulette 56. Passes.
+- Item 1433 (dock primary label not clipped at 390 × 844 and 320 × 568): 0 clipped on each route at both sizes. Passes.
+- Item 1434 (chip row centred in its dock at 320 × 568): crash 0, mines 0, sicbo 0, pickthree 0, roulette 0. Keno's `.chips` row is not inside its dock (the reading of 160 px is the board's chip row), so keno is not applicable (restated). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1435. Vision: the chip games' dock primary button keeps its label on one line at 320 × 568 (no two-line wrap that would grow the dock). Check: each dock `.btn-primary` is one line (height at most 1.6 times its font size plus padding) at 320 × 568 (to be measured).
+  1436. Vision: the dock's total height at 390 × 844 is at most 240 px on each chip game (the pinned area should not swallow the board). Check: the sticky dock's height at most 240 px on crash, mines, sicbo, pickthree and roulette, and the keno bet line at most 240 px (to be measured).
+  1437. Vision: the dock's total height at 320 × 568 is at most 240 px on each chip game (the same limit on the smallest phone). Check: measured on the six (to be measured).
+- Start: queue item 1435.
+
