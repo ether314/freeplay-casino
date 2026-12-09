@@ -7,19 +7,23 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { CELLS, OUTCOMES, ROUTES, BAND_LABELS, PAYS, cheapestRoute, cheapestCost, bandOf, returnFor } from './cheapestroute-math.js';
+import { CELLS, OUTCOMES, ROUTES, BAND_LABELS, PAYS, WILD_PAYS, cheapestRoute, cheapestCost, bandOf, returnFor } from './cheapestroute-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const COUNTS = [331, 1321, 2997, 4386, 4575, 3409, 1825, 664, 175]; // grids by band, counted in tools/simulate-cheapestroute.mjs
 
 export function mount(root, ctx) {
-  return mountRoute(root, ctx, { pays: PAYS, title: 'Cheapest Route', pct: 96 });
+  return mountRoute(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Cheapest Route', pct: 96 });
 }
 
 /** Shared by Cheapest Route (96%) and its Boost (102%): the same grid and rule, bigger pays for costs 12 and 13 or more. */
-export function mountRoute(root, ctx, { pays, title, pct }) {
+export function mountRoute(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_cheapestroute = 'freeplay.cheapestroute.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_cheapestroute) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -29,6 +33,8 @@ export function mountRoute(root, ctx, { pays, title, pct }) {
     i === 0 ? h('i', { class: 'cr-tag', text: 'START' }) : i === 8 ? h('i', { class: 'cr-tag', text: 'END' }) : null));
   const totalEl = h('div', { class: 'cr-total', 'aria-hidden': 'true', text: '' });
   const bandsRow = h('div', { class: 'cr-bands', 'aria-hidden': 'true' }, BAND_LABELS.map((t, i) => h('span', { class: 'cr-band', 'data-b': String(i), text: t })));
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'cr-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'cr-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const board = h('div', { class: 'cr-board', role: 'img', 'aria-label': 'A grid of nine tolls, not dealt yet' }, h('div', { class: 'cr-grid' }, cells), totalEl, bandsRow);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal the tolls. A cheap route and a costly one both pay.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -38,6 +44,14 @@ export function mountRoute(root, ctx, { pays, title, pct }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -50,6 +64,7 @@ export function mountRoute(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   async function deal() {
@@ -85,7 +100,7 @@ export function mountRoute(root, ctx, { pays, title, pct }) {
       totalEl.textContent = `Route cost so far: ${running}`;
       if (!reducedMotion()) { sfx('click'); await sleep(store.turboOn() ? 90 : 260); if (dead) return; }
     }
-    const ret = returnFor(stake, grid, pays);
+    const ret = returnFor(stake, grid, tables());
     if (ret > 0) store.payout(ret);
     store.finishRound();
     totalEl.textContent = `Cheapest route: ${cost}`;
@@ -93,20 +108,20 @@ export function mountRoute(root, ctx, { pays, title, pct }) {
     board.classList.add('done');
     board.dataset.cost = String(cost);
     board.setAttribute('aria-label', `Tolls, row by row: ${grid.slice(0, 3).join(' ')}, ${grid.slice(3, 6).join(' ')}, ${grid.slice(6).join(' ')}. The cheapest route costs ${cost}.`);
-    const pay = pays[band];
+    const pay = tables()[band];
     const line = `Cheapest route ${cost}`;
     if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(cost === 5 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `${line}! Pays ${fmtX(pay)}. You win ${fmt(ret - stake)}.`;
+      message.textContent = `${line}! ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. You win ${fmt(ret - stake)}.`;
       coinShower(cost === 5 ? 90 : 50);
       if (cost === 5) winBanner('BARGAIN ROUTE', ret - stake);
     }
@@ -116,26 +131,30 @@ export function mountRoute(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = pays.map((p, b) => h('tr', {}, h('td', { text: b === 8 ? '13 or more' : BAND_LABELS[b] }), h('td', { text: fmtX(p) }), h('td', { text: `${COUNTS[b].toLocaleString('en-US')} of ${OUTCOMES.toLocaleString('en-US')}` })));
+    const rows = calmPays.map((p, b) => h('tr', {}, h('td', { text: b === 8 ? '13 or more' : BAND_LABELS[b] }), h('td', { text: fmtX(p) }), h('td', { text: wildPays[b] === 0 ? 'Nothing' : fmtX(wildPays[b]) }), h('td', { text: `${COUNTS[b].toLocaleString('en-US')} of ${OUTCOMES.toLocaleString('en-US')}` })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'A 3 by 3 grid shows a toll of 1, 2 or 3 in every cell, each drawn on its own (all 19,683 grids equally likely). A traveler goes from the top-left cell to the bottom-right cell, moving only right or down, and pays the toll of every cell on the way, both ends included. There are six routes, and the game takes the cheapest. Its cost is 5 to 15 and decides the pay.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Cheapest cost' }), h('th', { text: 'Pays' }), h('th', { text: 'Grids' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Cheapest cost' }), h('th', { text: 'Calm' }), h('th', { text: 'Wild' }), h('th', { text: 'Grids' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: 'You choose Calm or Wild before each deal. Both pay back exactly the same on average; Wild pays nothing for costs 8, 9 and 10 (nearly two grids in three) and moves that money to the cheap and the costly routes: a cost of 5 pays 10×, 12 pays 6.02× and 13 or more 41.44×.' }),
         h('p', { class: 'muted small', text: 'A cost of 5 means every toll on the best route is 1, 1 in about 59 grids. The common costs, 8 to 10, pay least.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all ${OUTCOMES.toLocaleString('en-US')} equally likely grids. Any single deal swings far from that, and there is no pattern to follow: each grid is drawn on its own.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `A grid of tolls, 1 to 3. The cheapest right-or-down route from corner to corner decides the pay. ${risk === 'wild' ? 'Wild: costs 8 to 10 pay nothing, 5 pays ' + fmtX(tables()[0]) + ', 13 or more pays ' + fmtX(tables()[8]) + '.' : 'Calm: a cost of 5 pays ' + fmtX(tables()[0]) + ', 8 to 10 pay least.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game cheapestroute' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `A grid of tolls, 1 to 3. The cheapest right-or-down route from corner to corner decides the pay: a cost of 5 pays ${fmtX(pays[0])}, 8 to 10 pay least. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };
