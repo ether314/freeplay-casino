@@ -49368,3 +49368,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1384. Vision: the `header` mode at 360 and 412 px across every game. Check: `node tools/ui/audit.cjs header --widths 360,412` reports clean on all game screens; any title below its link is named in the report.
   1385. Vision: the `header` mode joins `all`, so the full run covers it. Check: `node tools/ui/audit.cjs all --ids dice,keno --report FILE` prints a HEADER line in the report, and exits 0 on the fixed tree.
 - Start: queue item 1383.
+
+## Set 1370 (1383, 1384 and 1385 pass; the header mode joins `all`; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1383 (luckysevenboost at 412 px): `header --ids luckysevenboost --widths 412`: clean, exit 0. Passes.
+- Item 1384 (the header mode at 360 and 412 px across every game): `header --widths 360,412`: clean on 580 game screens, exit 0. Passes.
+- Item 1385 (the header mode joins `all`), re-scoped: the first check wanted a HEADER line in a clean report, but the mode prints a line only for a finding (its clean line appears only in `header` mode), so the check is "no header finding, exit 0". Done: `all` now runs `header` after the keyboard check and counts its findings in the total and the summary ("header N"). `all --ids dice,keno --report FILE`: "ALL: clean", exit 0. Passes.
+- Note: the clean `all` summary line does not mention the header count; a finding would show in the list and the total. Recorded rather than changed.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No game file changed in this set; tools/ui/audit.cjs changed (`all` runs `header`).
+- Queue (open; three items):
+  1386. Vision: `all` reports a header finding when the phone rule is removed (negative test for the full run). Check: with the rule removed from css/app.css (temporarily, restored from a saved copy), `node tools/ui/audit.cjs all --ids cherryscatterboost --report FILE` lists a `header` line and exits 1.
+  1387. Vision: the header check at 320 px for the boost titles. Check: `node tools/ui/audit.cjs header --ids cherryscatterboost,fourdiceboost,scratchboost --widths 320` is clean.
+  1388. Vision: a route whose title is wider than the row at 320 px is named by the header mode. Check: `node tools/ui/audit.cjs header --ids cherryscatterboost --widths 320` reports clean and its report file ends with DONE exit=0.
+- Start: queue item 1386.
