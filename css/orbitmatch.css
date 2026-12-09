@@ -15,6 +15,10 @@
 .ob-hub { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #c28a2a); }
 @media (max-width: 360px) { .ob-stage { width: 220px; height: 220px; } .ob-slot { width: 40px; height: 40px; margin: -20px 0 0 -20px; transform: rotate(var(--a)) translateY(-86px) rotate(calc(-1 * var(--a))); } .ob-slot.inner { width: 34px; height: 34px; margin: -17px 0 0 -17px; transform: rotate(var(--a)) translateY(-48px) rotate(calc(-1 * var(--a))); } }
 @media (prefers-reduced-motion: reduce) { .ob-inner { transition: none !important; } }
+.ob-risk { display: flex; gap: 8px; justify-content: center; }
+.ob-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.ob-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.ob-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .orbitmatch { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .orbitmatch .game-head { grid-column: 1 / -1; }
@@ -23,5 +27,6 @@
   .orbitmatch .ob-slot.inner { width: 30px; height: 30px; margin: -15px 0 0 -15px; transform: rotate(var(--a)) translateY(-44px) rotate(calc(-1 * var(--a))); }
   .orbitmatch .dice-message, .orbitmatch .bj-panel, .orbitmatch .hint { grid-column: 2; width: 100%; margin: 0; }
   .orbitmatch .hint { display: none; }
+  .orbitmatch .ob-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .orbitmatch .bj-panel { gap: 6px; }
 }

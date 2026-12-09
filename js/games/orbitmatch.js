@@ -8,7 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { SYMBOLS, SLOTS, PAYS, best, returnFor } from './orbitmatch-math.js';
+import { SYMBOLS, SLOTS, PAYS, WILD_PAYS, best, returnFor } from './orbitmatch-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const GLYPH = ['★', '♛', '◆', '●'];
@@ -16,12 +16,16 @@ const WORD = ['star', 'crown', 'gem', 'coin'];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export function mount(root, ctx) {
-  return mountOrbit(root, ctx, { pays: PAYS, title: 'Orbit Match', pct: 96 });
+  return mountOrbit(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Orbit Match', pct: 96 });
 }
 
 /** Shared by Orbit Match (96%) and its Boost (102%): the same rings and rule, a bigger top pay. */
-export function mountOrbit(root, ctx, { pays, title, pct }) {
+export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.orbitmatch.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -39,8 +43,18 @@ export function mountOrbit(root, ctx, { pays, title, pct }) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'ob-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'ob-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -53,6 +67,7 @@ export function mountOrbit(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
   const fill = (slots, ring) => slots.forEach((s, i) => { s.dataset.s = String(ring[i]); s.className = s.className.replace(/ s\d| hit/g, '') + ' s' + ring[i]; s.querySelector('.ob-sym').textContent = GLYPH[ring[i]]; });
 
@@ -96,6 +111,7 @@ export function mountOrbit(root, ctx, { pays, title, pct }) {
     if (!reducedMotion()) sfx('spin');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 1050 : 2050);
     if (dead) return;
+    const pays = tables();
     const ret = returnFor(stake, outer, inner, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -114,11 +130,11 @@ export function mountOrbit(root, ctx, { pays, title, pct }) {
     } else if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(top.score >= 5 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
@@ -132,26 +148,29 @@ export function mountOrbit(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = pays.map((p, k) => h('tr', {}, h('td', { text: String(k) }), h('td', { text: p ? fmtX(p) : 'loses' }), h('td', { text: CHANCE[k] })));
+    const rows = calmPays.map((p, k) => h('tr', {}, h('td', { text: String(k) }), h('td', { text: p ? fmtX(p) : 'loses' }), h('td', { text: wildPays[k] ? fmtX(wildPays[k]) : 'loses' }), h('td', { text: CHANCE[k] })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'Two rings of six slots, each slot one of four symbols (star, crown, gem, coin), every slot drawn on its own. The inner ring turns to the position where the most slots match the outer ring, and that count is your score. The pay is a multiple of your stake with the stake back inside it.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Best matches' }), h('th', { text: 'Pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Best matches' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: 'The chances are exact, counted over all 16,777,216 pairs of rings. Six matches is 1 pair in 690.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 16,777,216 equally likely pairs. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `Two rings, four symbols. The inner ring turns to its best match with the outer ring. ${risk === 'wild' ? 'Wild: 2 matches or fewer pay nothing, six matches pay ' + fmtX(tables()[6]) + '.' : 'Calm: 2 matches pay ' + fmtX(tables()[2]) + ', six matches ' + fmtX(tables()[6]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game orbitmatch' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       stage,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `Two rings, four symbols. The inner ring turns to its best match with the outer ring; six matches pay ${fmtX(pays[6])}. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };
