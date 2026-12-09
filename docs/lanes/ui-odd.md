@@ -4959,3 +4959,19 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Strike (item 5): the gauge is a vertical 96 by 300 px pill (bottom at 579 px). To fit at 375 px it would need to be under 90 px, too short for its sweet spot, or the gauge would have to turn horizontal (a change to the game's logic, not CSS). Decision: a scroll screen in landscape, covered by the same REVIEW.md line as Dig and Whack.
 - Set 1178 queue is done (items 1 to 5). Next: set 1179 (write it before the next run).
 
+## Set 1179 result (2026-12-09): a clipping sweep of every route (every visible button, both sizes)
+- Method: each route at 667 by 375 and 844 by 390, every visible button whose bottom passes the viewport (the probe clipall.cjs, in scratchpad). 318 routes in six batches.
+- Routes with a button past the bottom edge, by the largest overrun (the bottom px):
+  - 667 by 375: roulette 479, sicbo and sicboboost 437, bingo 430, penalty 427, dicerace and diceraceboost 408, pickthree and pickthreeboost 406, lottery 418 (owner item), coinstreak, coinstreakboost, ladder and ladderboost 400 (Climb, the recorded trade-off), keno and kenoboost 391, dig 388 (decision), whack 464 and strike 596 (decision).
+  - 844 by 390: roulette and rouletteboost 522, mines and minesboost 433, keno and kenoboost 427, sicbo and sicboboost 423, baccarat and baccaratboost 424, bingo 416, gemswap 415, penalty 413, lottery 404 (owner item), hilo and hiloboost 396, dicerace and diceraceboost 394, pickthree and pickthreeboost 392, dig 436 (decision), whack 447 (decision), strike 579 (decision).
+- Decisions already made or open: Lottery, Dig, Whack, Strike, the cabinets (scroll screens, REVIEW.md); Ladder's Climb (REVIEW.md); Baccarat's card size (REVIEW.md). Everything else in this list is open work, not a decision.
+- The earlier landscape checks only tested the main action, which is why these were not seen. The check to run from now on: clipall on the changed routes (any button past the viewport), not only the main action.
+
+## Set 1180 queue: the clipping backlog, nearest the edge first (2026-12-09)
+  1. Dice Race (and boost): 408 at 667, 394 at 844. Measure the blocks, then one rule (a chip row beside the bet line, or a shorter die) until no button passes 375 at 667 by 375 (clipall). Check: clipall clean at 667 and 844 for both routes; Roll on screen; sideways 0.
+  2. Keno (and boost): 391 at 667, 427 at 844. Check: as item 1.
+  3. Pick Three (and boost): 406 at 667, 392 at 844. Check: as item 1.
+  4. Hi-Lo (and boost): 396 at 844 (667 not listed, so already clean). Check: clipall clean at 844 by 390.
+  5. Mines (and boost): 433 at 844, 667 clean. Check: clipall clean at 844 by 390.
+- Started: item 1 (Dice Race, by probe of its blocks).
+
