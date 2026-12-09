@@ -13691,7 +13691,8 @@ Queue 860 (2026-12-09), results at 412x915@2.625: lobby dice lowest 42.22 dB, al
 Queue 861 (2026-12-09), results: lobby dice at 412x915@2.625, three runs: 42.22 dB each time. Stable above 42 (kept).
 Queue 862 (2026-12-09), results at 412x915@1: lobby dice lowest 42.46 dB; paytable (36 device px, drawn 64 copies, `ptdrawn.py`) lowest topaz-64 48.41 dB. All above 42.
 Queue 863 (2026-12-09), results at 412x915@1: lobby symbols 6 pairs, lowest 42.65 dB. Above 42.
-Queue 864 next: the 412-wide set is complete (reel, paytable, lobby symbols and dice at 1x and 2.625x). Next, from the Vision list: the reel at 412 by 915 at 1.5x (the density between the 1x and 2x phone rules at this width), three runs, read only. Same rule as before.
+Queue 864 (2026-12-09), results at 412x915@1.5, three runs: stage-gem-portrait cover at 743 by 1143 px 41.6 dB (NEAR, the portrait family above the 1.25 boxes, kept); reel-velvet 43.6. Nothing under 41.
+Queue 865 next: the portrait cover at 1.5x now reads 41.6 to 41.8 on phone boxes (queue 830 at 390 by 844) and 41.6 at 412 by 915; the 1.25 density is parked. Next, from the Vision list: the portrait cover at 412 by 915 at 1.25x (three runs), read only, to place the 1.25 reading on the Android width. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
