@@ -49657,3 +49657,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1436. Vision: the dot check runs on the lobby at 390 px too. Check: `audit.cjs --ids lobby --widths 390` is clean, and its finding count is written here.
   1437. Vision: `audit.cjs all --halves k/3` (three parts) so each part finishes under 600 seconds. Check: `--halves 1/3`, `2/3` and `3/3` each finish under 600 seconds and their screen counts sum to the full count.
 - Start: queue item 1435.
+
+## Set 1392 (items 1435, 1436 and 1437 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1435: no change needed. 260 game files contain " · " somewhere, but that is copy and comments, not line breaks. The audit's own dot check is the test: both halves of the `all` run (sets 1390 and 1391) cover every game screen at 320 px and found no dot at a line start after the repeatroll fix. Rejected: applying the non-breaking dot to 260 files, which would change copy nobody sees break.
+- Item 1436: `audit.cjs --ids lobby --widths 390` is clean, exit 0, 0 findings.
+- Item 1437: `audit.cjs all --halves k/3`, run in the background with timing per part: part 1/3 finished in 459 seconds, 2/3 in 367, 3/3 in 335. Each part is clean (ALL line, exit 0). Each reports 109 layout screens, 327 in total. That matches the current route count (327): other lanes added four games since set 1390, which is why the earlier halves summed to 326. The item's check is met, and the target of under 600 seconds per part is met.
+- No game or shared file changed in this set. Tooling reads only; no CHANGELOG entry.
+- Queue (open):
+  1438. Vision: the NO-ODDS report of `--paytable` also lists its dialogs by family, as the screen report does. Check: `odds-split.cjs --paytable --widths 390 --report FILE` writes a "no odds phrase, by game family" section.
+  1439. Vision: `audit.cjs all` prints each part's route count in its ALL line when `--halves` is set (for example "part 1/3: 109 of 327 routes"), so a split run says which part it ran. Check: the ALL line of `--halves 1/3` names the part and the route total.
+  1440. Vision: the header comment of `tools/ui/odds-split.cjs` lists `--lobby` and `--halves`, which the tool gained in set 1388. Check: `grep -c -- "--lobby\|--halves" tools/ui/odds-split.cjs` header lines (first 15 lines) is at least 2.
+- Start: queue item 1440 (a header comment, quick), then 1438.
