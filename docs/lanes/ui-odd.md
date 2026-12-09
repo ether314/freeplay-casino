@@ -5016,3 +5016,17 @@ Mines at 844 by 390: the mine-count row (3, 5, 10 mines) sits at 387 to 433 px; 
 - Penalty at 844 by 390: the shot zones (the goal's 3 by 3 buttons) ended at 413 px. Rule UI-O1161-1 sets the stage to 216 px wide in landscape. Clipall clean at 844 by 390 and 667 by 375; tap-size check clean; portrait audit clean at 320 and 390.
 - Bingo at 844 by 390: the card (bg-grid, 351 to 701 px) and its action row (820 to 880 px) are a scroll screen, like Keno. Decision: accepted scroll screen, not changed. Add to the scroll-screen owner line in REVIEW.md on the next owner pass.
 - Next: item 5 (full sweep of the changed routes at both sizes, to record a count against the set 1179 list).
+
+## Set 1181 item 5 result (2026-12-09): sweep of the changed routes
+
+Routes: blackjackboost, dicerace, diceraceboost, coinflip, hilo, hiloboost, penalty, sixsymbols, ladder, overunder, overunderboost, coinstreak, suithunt, suithuntboost, whack, stack, reaction, catch, echo, strike, lockpick, dig, at 667 by 375 and 844 by 390. Buttons past the bottom edge:
+- ladder, coinstreak at 667: Climb and Cash out (352 to 400 px). Owner item (Ladder Climb row, REVIEW.md).
+- whack at 667 and 844, strike at 667 and 844, dig at 667 and 844: scroll boards (owner line, REVIEW.md).
+- Nothing else. Set 1181 is closed.
+
+## Set 1182 queue (2026-12-09)
+
+1. Roulette at 844 by 390 (522 px) and 667 by 375 (479 px): measure the overrun's source; one rule if it is a spacer or a bet-row wrap. Check: clipall clean at both sizes for roulette; portrait audit clean at 320 and 390.
+2. Gemswap at 844 by 390 (415 px): measure; the same method. Check: clipall clean at 844 by 390; portrait audit clean.
+3. Bingo at 844 by 390: the card and action row are a scroll screen (set 1181 item 4). Measure whether the card can be made shorter in landscape without shrinking the tap cells below 44 px. Check: tapsz clean; if no fit, record as accepted.
+- Started: item 1 (Roulette).
