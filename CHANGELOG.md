@@ -1,3 +1,7 @@
+## UI lane: Pick a Box's Deal is higher on a short phone held sideways
+
+On a 568 by 320 screen held sideways, Pick a Box's chips now sit above the bet line, not beside it, so the bet line fits on one row. Deal moves up from 469 to 415 px. The screen is still short, and the layout at 667 by 375 and in portrait is unchanged.
+
 ## UI lane: Dragon Tiger's Deal is on screen on a phone held sideways
 
 On a phone held sideways, Dragon Tiger's Dragon and Tiger buttons sit in a column beside the table, not in a row above the bet line. The bet line moves up, so Deal is on screen at 667 by 375 (it was 412 px). The table, cards and labels keep their sizes, and the portrait layout is unchanged.

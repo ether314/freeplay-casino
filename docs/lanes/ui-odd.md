@@ -4587,3 +4587,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Lesson: a section-level grid can reorder siblings without touching markup; check this before asking another lane for a change.
 - Next: item 2 of set 1138 (Pick a Box at 568 by 320, the wrap's extra height), measured first.
 
+## Set 1140 result (2026-12-09): Pick a Box's chips above the bet line below 600 px, partial (item 2 of set 1138)
+- Measured first: Deal 469 px at 568 by 320 (the wrapped bet line, set 1114).
+- Rule `UI-O1129-1` (new, landscape, max-width 600): the bet panel is a column (chips, then the bet line on one row; 422 px fits 528 px). Deal 469 to 415 px at 568 by 320 (boost the same).
+- Official: 568 by 320 Deal 415 px (still below that short screen); sideways 0. 667 by 375 unchanged (on screen, sideways 0). Portrait audit exit 0. Screenshot at 568 by 320 checked: the odds, chips and bet line are whole; the bet line sits below the fold on this height.
+- Partial: 95 px below the fold at 568 by 320, a height the lane does not fix (a 568 by 320 phone is below every game's standard).
+- Next: item 3 of set 1138 (Triple Pick guard, 667 by 375), then item 4 (route count after this set).
+
