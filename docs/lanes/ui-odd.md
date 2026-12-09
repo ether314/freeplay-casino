@@ -4059,3 +4059,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
   5. Portrait is the rule's other half: a portrait audit on every odd route after each landscape change (`audit.cjs --widths 320,390`, the full odd list, once). Check: AUDIT clean on all 158 odd screens.
 - Next (set 1067): Vision 1, the Baccarat road row, measured first.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1067 result (2026-12-09): Vision 1 closed; Vision 2 shipped (Dice Duel one row)
+- Vision 1 (Baccarat road row): CLOSED. The road label and the road share one 26 px row; the road is the content. No lever.
+- Vision 2 (Dice Duel stat rows): DONE. Injected: YOU with two dice and HOUSE with two dice in one row gives Roll 440 px (from 534). First official check ignored the rule: UI-O1032-1 (`.game.diceduel .ck-screen`, later in the file) won at equal specificity; fixed by prefixing `body` to the selectors (as other fixes do). Rule `UI-O1067-1`. Official: Roll 534 to 440 px at 667 by 375 (partial: 65 px still below the fold; the pays line is the next lever).
+- Item checks: `audit.cjs --widths 320,390 --ids diceduel,diceduelboost` clean; sideways 0; Close reachable 0. Screenshot read: YOU and HOUSE pairs with the message below, clean.
+- Next, set 1068: Vision 3 (Triple Pick face row and pays), measured first; the Dice Duel pays line (Vision 2's note) can follow.
+- Usage figures: not visible (weekly and five-hour).
