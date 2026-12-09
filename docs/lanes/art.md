@@ -13244,7 +13244,9 @@ Queue 752 (2026-12-09):
 4. Vision: the diamond's large-screen srcset (`js/games/slots.js`, 176, 195, 206 copies): one sweep at 1280 by 800 at 1x, 1.5x and 2x, for any reading under 41. Check: the readings, or none under 41.
 5. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 752 item 2.
+2 RESULT (2026-12-09, DONE): `VIEWS=phones4x ROUTES=lobby,slots,slotsboost`: 75 pairs, every copy at or above 39 dB, none under 41. The crown at density 4 draws `crown-288` (50.1 at 205 px, 360 by 800; 47.8 at 228 px, 390 by 844). No change.
+
+Start: queue 752 item 3.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
