@@ -931,3 +931,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-09, queue 937 (art lane): `js/lobby.js` line 107, the gem rush tile's 2x srcset entry now `assets/machine/tile-gem-rush-308.webp` (new, lossless, 63.7 KB) instead of the 384 copy (99.4 KB). Reads 64.8 dB at 308 px on 390x844@2 and 1440x900@2 (was 48.3). The 384 file stays in the repo.
 
 - 2026-12-09, queue 943 (art lane): `js/lobby.js` line 54, the sharp symbol srcset's crown entry: new `assets/symbols-3d/webp/crown-232.webp` (lossless, 35.4 KB) before the 256 entry. The 232 box reads 68.5 dB (was 43.9 with the 256 copy); the 184 box reads 47.4 dB (was 49.8).
+
+- 2026-12-09, queue 951 (art lane): `css/scene.css` line 1859, the blackjack card's 2x entry now `assets/machine/blackjack-card-272-q95.webp` (new, 23.9 KB, +3.5 KB) instead of the 256 copy (20.4 KB). Reads 47.7 dB at 1920x1080@2 (was 42.7 and 45.2). The 256 file stays.
