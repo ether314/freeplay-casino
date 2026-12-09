@@ -1,3 +1,7 @@
+## UI lane: Three Card's Deal is on screen on a phone held sideways
+
+On a phone held sideways, Three Card's bet line wrapped to two rows, and Deal sat 79 px below the bottom edge. The bet line is one row again, the felt and hands are a little tighter, and the cards are 64 by 84 px. Deal is on screen at 667 by 375 (it was 454 px; the boost was 471). The cards stay legible, and the portrait layout is unchanged.
+
 ## UI lane: Three Card's Dealer and You labels sit beside the cards on a phone held sideways
 
 On a phone held sideways, Three Card's Dealer and You labels sit beside each hand's three cards, not above them. Deal moves up from 481 to 454 px at 667 by 375 (the boost from 498 to 471). The cards keep their size, and the portrait layout is unchanged.
