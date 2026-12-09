@@ -3980,3 +3980,10 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 - Item 3 DONE: zone text fit checked (scroll/client 52/52 after the padding change); `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
 - Next, set 1057: Baccarat card row (162 px). Block dump the row's children, then test the hand label and card height in landscape. Check: Deal bottom and a screenshot of the cards.
 - Usage figures: not visible (weekly and five-hour).
+
+## Set 1057 result (2026-12-09): Baccarat hands, partial
+- Item 1 DONE (block dump): each hand is a header (34 px: label and total) over cards (88 px). Hands are 279 px wide and the cards use 251 px.
+- Item 2 DONE: rule `UI-O1057-1`: header beside the cards in landscape, cards 84 px min. Official check: Deal bottom 527 to 483 px at 667 by 375 (partial: 108 px still below the fold).
+- Item 3 DONE: a dealt hand (3 cards and 2 cards) checked by measurement: cards inside each hand, no overflow, sideways 0. The screenshot was taken after the page scrolled to the stake panel, so the measurement is the check here, not the picture. `audit.cjs --widths 320,390 --ids baccarat,baccaratboost`: clean, exit 0.
+- Next, set 1058: Baccarat's road row (26 px) and the stake panel are the remaining blocks above the zones; a block dump of the felt padding and the hint (59 px, below Deal so not a lever) first. Or move on: the family's remaining height is 108 px and has no single block left to remove.
+- Usage figures: not visible (weekly and five-hour).
