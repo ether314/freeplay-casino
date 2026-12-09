@@ -48313,3 +48313,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1582. Vision: dice's settled result line stays inside the viewport at 390 × 844 after a roll with odds picked. Check: `.dice-message` bottom ≤ 844 at scroll 0 after a roll whose text is a result.
   1583. Vision: crash's cash-out result line stays inside the viewport at 320 × 568. Check: `.crash-message` bottom ≤ 568 at scroll 0 after a crash round at 320 × 568.
 - Start: queue item 1581.
+
+## Set 1296 (1581 passes; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1581 (blackjack's settled result line inside the viewport at 390 × 844, scroll 0): after a hand played to a settled result, `.bj-message` reads "Blackjack! Pays 3 to 2.  +₿12.00" at 480 to 514 px, inside 844. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1582. Vision: dice's settled result line stays inside the viewport at 390 × 844 after a roll with odds picked. Check: `.dice-message` bottom ≤ 844 at scroll 0 after a roll whose text is a result.
+  1583. Vision: crash's cash-out result line stays inside the viewport at 320 × 568. Check: `.crash-message` bottom ≤ 568 at scroll 0 after a crash round at 320 × 568.
+  1584. Vision: blackjack's settled result line stays inside the viewport at 320 × 568. Check: `.bj-message` bottom ≤ 568 at scroll 0 after a settled hand at 320 × 568.
+- Start: queue item 1582.

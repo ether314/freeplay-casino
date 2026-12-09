@@ -4567,3 +4567,16 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - The set 1132 trim (hands margin, 44 px pictures) had no effect; the gap was the real block. Recorded as the lesson: read the computed gap of the flex screen before trimming margins.
 - Open partials now: Dragon Tiger (mode row, markup change) only. Next: five new Vision items.
 
+## Set 1137 result (2026-12-09): Dragon Tiger's felt gap 2 px, 4 px gained; still a dead end without a markup change
+- Measured first: Deal 416 px. The felt's gap (rule UI-O1104-1, edited in place: gap 6 to 2 px) gives 412 px (boost the same). Still 37 px below the fold. Sideways 0. Portrait audit exit 0.
+- Lesson: a new rule placed before an older rule in the same block loses on source order; the first try (set 1137, a new rule) had no effect until the older rule itself was edited.
+- Remaining blocks: the mode row (46 px, sibling above the bet panel) needs a markup change in `js/games/dragontiger.js`. That is a games-lane change; recorded, not made.
+
+## Set 1138: Vision list refilled (2026-12-09), each with its check
+  1. Dragon Tiger (412 px, set 1137): move the mode row (Dragon | Tiger, 46 px) into the bet panel beside the chips. This is a markup change in `js/games/dragontiger.js` (the games lane's file), allowed as a cross-lane change for the item: commit message `cross-lane change for the games lane:`, one line in `docs/lanes/cross-lane.md`. Check: Deal bottom at 667 by 375 and the mode buttons at 44 px tap height. Starting figure: 412 px.
+  2. Pick a Box at 568 by 320 (Deal 469 px, set 1114): the wrap adds about 100 px there; try the stake line in the bet panel's first column above the chips only below 600 px. Check: Deal bottom at 568 by 320 and sideways 0. Starting figure: 469 px.
+  3. Triple Pick (on screen at 667; set 1130): a regression guard that Roll stays on screen after the next lobby change (set the expected bottom at 375 or less). Check: triplepick and triplepickboost on screen at 667 by 375.
+  4. Route count guard: re-run the full 667 by 375 check after sets 1135 to 1137 and record the count against 57 (set 1133). Check: count and sideways 0.
+  5. Crash and Pick a Box at 667 by 375 (on screen): screenshot at 2x each to confirm the stake panels are whole after the bet-line wrap rule (which is below 600 px only). Check: both screenshots whole.
+- Started: item 1 (Dragon Tiger's mode row), measured first.
+
