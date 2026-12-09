@@ -49637,3 +49637,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1432. The second half: `audit.cjs all --halves 2/2 --report FILE` in the background (about 10 minutes; a wait marker). Check: the ALL line is printed and the findings, if any, are recorded here with their routes.
   1433. Vision: `audit.cjs --ids repeatroll,repeatrollboost --widths 390` runs the layout check at 390 px as well as 320, so the dot fix is checked at the next width too. Check: the command exits 0.
 - Start: queue item 1433 (it is quick), then 1432.
+
+## Set 1390 (items 1432 and 1433 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1433: `audit.cjs --ids repeatroll,repeatrollboost --widths 390` is clean, exit 0 (the dot fix from set 1389 holds at 390 px too).
+- Item 1432: `audit.cjs all --halves 2/2` finished in 464 seconds: ALL clean (layout 162 screens, contrast 324, keyboard 162, arcade HUD 9 routes), exit 0. The first half (1/2, set 1389) finished in 622 seconds, after its 8 dot findings were fixed the two routes are clean at 320 px; its full re-run is queue item 1434.
+- Queue (open):
+  1434. The first half again, so its result is on record after the dot fix: `audit.cjs all --halves 1/2 --report FILE` in the background. Check: ALL is clean, or any finding is written here with its route. Time it: the run should finish under 600 seconds.
+  1435. Vision: other button labels with a middle dot after a space ("X · Y", as the repeatroll pick button had) get the same non-breaking dot, where the audit's dot check shows one at a line start. Check: `audit.cjs --ids <the routes with such labels> --widths 320` is clean. Find the routes with `grep -l " · " js/games/*.js` first.
+  1436. Vision: the dot check runs at 390 px in the lobby too (the lobby's tile titles and blurbs). Check: `audit.cjs --ids lobby --widths 390` is clean, and its finding count is written here.
+- Start: queue item 1434.
