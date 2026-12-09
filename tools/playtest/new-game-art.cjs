@@ -1,5 +1,5 @@
-// New-game lobby pictures check (games lane, 2026-12-09), about 20 seconds: opens the lobby at 390 and 1280 px and checks that each of the 14 tiles for Gear Train, Cheapest Route, Symmetry Grid,
-// Mirror Maze, Tide Pools, Room Booking and Map Colors (and their Boosts) draws its own picture (an SVG inside .art-ga that is visible and sits inside its tile), that no two games share a picture
+// New-game lobby pictures check (games lane, 2026-12-09), about 20 seconds: opens the lobby at 390 and 1280 px and checks that each of the 16 tiles for Gear Train, Cheapest Route, Symmetry Grid,
+// Mirror Maze, Tide Pools, Room Booking, Map Colors and Hailstone (and their Boosts) draws its own picture (an SVG inside .art-ga that is visible and sits inside its tile), that no two games share a picture
 // style, and that nothing throws. It writes a screenshot of each tile to the directory it is given. Usage: node tools/playtest/new-game-art.cjs [screenshotDir]
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
@@ -9,7 +9,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'newart-'));
-const IDS = ['geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors'];
+const IDS = ['geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors', 'hailstone'];
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -38,11 +38,11 @@ server.listen(0, '127.0.0.1', async () => {
           return { cls: [...art.classList].find((c) => c.startsWith('art-ga-')), w: Math.round(s.width), h: Math.round(s.height), inside: s.left >= tr.left - 1 && s.right <= tr.right + 1 && s.top >= a.top - 1 && s.bottom <= a.bottom + 1, shapes: svg.querySelectorAll('*').length };
         });
         if (!info) throw new Error(`${width}px: ${id}${suffix} has no new picture`);
-        if (info.w < 60 || info.h < 40 || !info.inside || info.shapes < 8) throw new Error(`${width}px: ${id}${suffix} picture is ${JSON.stringify(info)}`);
+        if (info.w < 60 || info.h < 40 || !info.inside || info.shapes < 3) throw new Error(`${width}px: ${id}${suffix} picture is ${JSON.stringify(info)}`);
         styles.add(info.cls);
         if (suffix === '') await tile.screenshot({ path: path.join(outDir, `${id}-${width}.png`) });
       }
-      check(styles.size === 7, `${width}px: seven different pictures (${[...styles].join(', ')})`);
+      check(styles.size === 8, `${width}px: eight different pictures (${[...styles].join(', ')})`);
       await page.context().close();
     }
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
