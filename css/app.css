@@ -1772,3 +1772,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.aces5, .aces5boost, .redfive, .redfiveboost) .bj-panel { margin-top: 0; }
   body .game:is(.aces5, .aces5boost, .redfive, .redfiveboost) .game-head { margin-bottom: 4px; }
 }
+
+/* UI-O1222-1: Let It Ride at 568 by 320: the gaps around the table, the choice buttons and the message are smaller, so Deal ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.letitride, .letitrideboost) .lr-table { margin: 0 0 2px !important; }
+  body .game:is(.letitride, .letitrideboost) .lr-choices { margin: 2px 0 !important; }
+  body .game:is(.letitride, .letitrideboost) .dice-message { margin: 0 !important; }
+  body .game:is(.letitride, .letitrideboost) .bj-panel { margin-top: 0 !important; }
+  body .game:is(.letitride, .letitrideboost) .game-head { margin-bottom: 4px; }
+}
