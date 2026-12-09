@@ -50162,3 +50162,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1579. Vision: `text-widows.cjs --widths 320 --ids lobby,gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
   1580. Vision: `dot-start.cjs --paytable --widths 320 --ids lobby,gembreaker,crash,dicerace,roulette`. Check: 0 findings, exit 0.
 - Start: queue item 1578.
+
+## Set 1434 (items 1578, 1579 and 1580 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1578: `audit.cjs --ids lobby,gembreaker,crash,dicerace,roulette --widths 533`: AUDIT clean (5 game screens and the lobby), exit 0.
+- Item 1579: `text-widows.cjs --widths 320` on the lobby and the four: 1349 measured, 0 one-word last lines, exit 0.
+- Item 1580: `dot-start.cjs --paytable --widths 320` on the lobby and the four: 5 screens, 0 findings, exit 0. Caveat: 0 Paytable dialogs checked (none of the five has a Paytable control), the same as set 1430.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1581. Vision: `dot-start.cjs --paytable --widths 390 --ids roulette,dicerace,packrip,geartrain` (a sample that has Paytables, for the dialog part). Check: at least 1 Paytable dialog checked, 0 findings, exit 0.
+  1582. Vision: `text-widows.cjs --widths 390 --ids lobby,roulette,dicerace,packrip,geartrain`. Check: 0 one-word last lines, exit 0.
+  1583. Vision: `audit.cjs --ids roulette,dicerace,packrip,geartrain --widths 320`. Check: AUDIT clean, exit 0.
+- Start: queue item 1581.
