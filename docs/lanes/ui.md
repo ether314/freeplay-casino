@@ -47704,3 +47704,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1453. Vision: crash's auto cash-out label is visible at 390 × 844 (the `.crash-autos > .label` has a box at least 60 px wide and is not hidden). Check: measured at 390 × 844 (to be measured).
 - Start: queue item 1451.
 
+## Set 1252 (1451 to 1453 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1451 (bet-amount readouts not clipped at 320 × 568, bottom scroll): one `.bet-amount` on each of the six; 0 clipped. Passes.
+- Item 1452 (chip labels not clipped at 320 × 568, bottom scroll): four `.chip` on each of the six; 0 clipped. Passes.
+- Item 1453 (crash's auto label visible at 390 × 844): a block of 338 px wide. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1454. Vision: the bet-amount readout has one text colour on the six chip games at 390 × 844 (one style for the stake). Check: the computed `color` of `.bet-amount` is the same on each route (to be measured).
+  1455. Vision: the chip colour for the 100 chip is the same on the six chip games at 390 × 844 (one chip palette). Check: the computed `background-color` of `.chip.c100` matches across the routes that have one (to be measured).
+  1456. Vision: the chip row sits fully inside the viewport at scroll 0 at 390 × 844 on the five games with a chip row (the stakes are visible without scrolling). Check: the `.chips` box lies within 0 to 844 on crash, mines, sicbo, pickthree and roulette (to be measured).
+- Start: queue item 1454.
+
