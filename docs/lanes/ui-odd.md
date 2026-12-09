@@ -5296,3 +5296,12 @@ Rule UI-O1168-1 (section class game cyclecount, shared by the plain and Boost sc
 
 The 14 routes with no measured title lines are the owner-accepted cabinets (envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath). Their game-head h1 box is 1 px tall at 390 by 844 (32 px font): the cabinet screens draw their own title, so the header h1 is not the visible title. Nothing wraps; no change.
 - Set 1196 closed. Next: set 1197 (to write from the Vision list in this lane's notes).
+
+## Set 1197 queue (2026-12-09), with checks
+
+1. Bet-control label sizes at 390 by 844: the computed font size of every bet chip value and bet-tool label (half, double, clear) on the 318 routes, counting those under 12 px. Check: a count recorded; a fix only for a route where a label is under 11 px.
+2. Keyboard focus on the primary action of each game at 390 by 844 (Tab to the main button, read its outline width and colour): count of routes with no visible outline. Check: a count recorded; a fix only if the outline is absent on the shared button class.
+3. The cabinet screens' visible titles at 390 by 844 (the 14 routes whose header h1 is 1 px): find the visible title element and its size. Check: a visible title present on each cabinet route, recorded.
+4. Lobby filter chips at 844 by 390 (one row, 13 px label): the label's contrast against its chip (the audit's contrast tool). Check: the audit's contrast clean for the lobby at 844 by 390.
+5. Ship notes with `node tools/lane/ship.cjs`; any CSS change ships with the route smoke test on the routes it touches plus two others.
+- Started: item 1 (bet-control label sizes).
