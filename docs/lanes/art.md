@@ -13604,10 +13604,14 @@ Queue 816 (2026-12-09), results:
 2. RESULT: lobby dice at 390x844@2: lowest 45.60 dB.
 3. Standing audit: not run; no srcset or css change shipped.
 Queue 817 (2026-12-09), results:
-1. FIXED: the phone light bar at 540x960@1.25 read lightbar-448 at 532 by 11 px, 38.6 dB (UNDER): the 448 copy was upscaled, the same fault as the 2x fix in queue 802. The phone band's 1.25 to 1.34 rule (`css/scene.css`, max-width 600 px) now serves `lightbar.webp` (1024 px, 10.4 KB, smaller than the 448 copy's 6.2 KB only in the sense that it is larger: +4 KB for phone users at 1.25 to 1.34 density). Readings after: 52.5 dB at 540x960@1.25, 53.0 at 390x844@1.25, 52.8 at 430x932@1.25, 53.1 at 360x800@1.3. The 600 px width (the 640 rule, 44.4 dB) is unchanged.
+1. FIXED: the phone light bar at 540x960@1.25 read lightbar-448 at 532 by 11 px, 38.6 dB (UNDER): the 448 copy was upscaled, the same fault as the 2x fix in queue 802. The phone band's 1.25 to 1.34 rule (`css/scene.css`, max-width 600 px) now serves `lightbar.webp` (1024 px, 10.4 KB against the 448 copy's 6.2 KB: +4 KB for phone users at 1.25 to 1.34 density). Readings after: 52.5 dB at 540x960@1.25, 53.0 at 390x844@1.25, 52.8 at 430x932@1.25, 53.1 at 360x800@1.3. The 600 px width (the 640 rule, 44.4 dB) is unchanged.
 2. RESULT: the phone logo at 390x844@1.25: logo-gem-rush-224 at 182 by 45 px 44.5 dB. At 540x960@1.25: logo-gem-rush-384 51.0 dB. Both above 42 (three runs each).
 3. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
-Queue 818 next: the light bar at 1.25 density at 600 by 900 (the 640 rule, 44.4 dB, which is above 42 but the lowest of the set; three runs), then the desktop light bar at 1280 by 800 at 1.25x (the 1.25 desktop rules), read only.
+Queue 818 (2026-12-09), results:
+1. RESULT: light bar at 600x900@1.25, three runs: lightbar-640 at 598 by 11 px 44.4 dB (the 599 to 600 rule). Above 42.
+2. RESULT: light bar at desktop 1280x800@1.25: lightbar.webp at 643 by 8 px 52.6 dB.
+3. Standing audit: not run; no srcset or css change shipped in this queue.
+Queue 819 next: the lobby symbols at 540 by 960 at 1.25x (`WINDOWS=540x960 DS=1.25 MIN=42`), then the reel symbols at 540 by 960 at 1.25x, three runs. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
