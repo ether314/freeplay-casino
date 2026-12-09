@@ -1,3 +1,7 @@
+## UI lane: Hi-Lo's Deal button is on screen on a phone held sideways at 568 by 320
+
+The call block above Deal has 6 px less top margin in that size, so Deal ends above the bottom edge. Hi-Lo is the first route that clears; the list of routes below 320 px goes from 295 to 293.
+
 ## UI lane: a game title keeps its last two words together, so a phone never shows one word alone on a line
 
 A three-word title such as Three Card Poker or Triple Heads Boost left its last word by itself on a second line at 320 pixels. The shared heading helper in js/ui.js now joins the last two words of every heading with a non-breaking space. The text-widows check reads zero one-word lines at 320, 390 and 1280 pixels.
