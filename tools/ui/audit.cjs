@@ -1036,6 +1036,14 @@ server.listen(0, '127.0.0.1', async () => {
     } else if (mode === 'shots') {
       await shots(browser, base);
     } else if (mode === 'all') {
+      // item 1430: --halves k/n runs only the k-th of n parts of the game routes (in order), in every check; the lobby and the non-game pages are not in a part, so the whole run covers them
+      if (opt.halves) {
+        const [k, n] = String(opt.halves).split('/').map(Number);
+        if (!(n >= 1 && k >= 1 && k <= n)) { console.error(`--halves wants k/n with 1 <= k <= n, got ${opt.halves}`); process.exit(2); }
+        const games = await gameIds(await browser.newPage(), base);
+        const size = Math.ceil(games.length / n);
+        opt.ids = games.slice((k - 1) * size, k * size).join(',');
+      }
       // the three checks in turn, on one browser, then the arcade stat boxes (tools/ui/arcade-hud.cjs, its own browser).
       // About eight minutes: run it in the background with --report.
       const layout = await check(browser, base);
