@@ -11277,6 +11277,7 @@ RESULT 991 (2026-12-09, DONE, PASS, no change): `WIN=1` at 390x844@1.5 (85 px) a
 RESULT 993 (2026-12-09, DONE, PASS, no change): `WIN=1` at 320x568@2, one run, 20 pairs, no UNDER. No 64 copy was drawn: the halo boxes there are 88 to 91 px, so the 128 copies were chosen (49.2 to 50.5 dB), and the diamond halo at 88 px took the 288 copy (47.5 dB). The star burst at 60 px took its 288 copy (52.5 dB), since the burst has no 64 ladder. The check's "each 64 copy line" had no lines to read, so the 64 path is not exercised at 320 by 568 at 2x; the ladder's 64 copy would only draw at a box of 64 px or less, which no phone width here reaches. Nothing to fix.
 RESULT 994 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids slots,slotsboost`, exit 0, "AUDIT: clean" (the two machine routes and the lobby, no layout finding).
 RESULT 995 (2026-12-09, DONE, notes only): the parked items are both recorded. Queue 938 (portrait cover at 1.25x, 40.5 to 40.8 dB) is under Blocked with its byte-budget reason; queue 976 (stage desktop cover, 50,674 bytes) is a Blocked candidate for the owner's byte budget. Neither is a person-only item, so neither needs a `REVIEW.md` line; the top header now names this Vision list.
+RESULT 996 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x800@1 and 1366x768@1, two runs, 25 and 24 pairs, no UNDER. The halos drew at 103 to 111 px on the 128 copies (the crown, 44.2 to 45.4 dB; the emerald 46.3) and the 288 copies at the larger boxes; the lowest reading is the crown 128 copy at 111 px on 1366 by 768 (44.2 dB). All kept.
 RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 1440x900@2, one run: 18 measured pairs, 2 masters skipped (stage-gem-2x has no PNG). The 18 unique drawn files total 720,054 bytes (`stat -c %s` on each name, found under `assets/`; the win state adds the 288 halos and the star burst on top of the idle state). No halo or burst line fell under 41 dB, so no file changes.
 
 ### Vision (round, 2026-12-09, after queue 990; the queue is spent)
@@ -11290,7 +11291,7 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 
 ### Vision (round, 2026-12-09, after queues 991 to 995; the queue is spent again)
 
-1. (queue 996) The 288 halo at the 1x desktop box: `WIN=1` at 1280x800@1 and 1366x768@1, two runs. Check: every halo and burst line reads 41 dB or better; any under goes to Blocked with its box, not to a new file.
+1. (queue 996, DONE, see its RESULT below) The 288 halo at the 1x desktop box: `WIN=1` at 1280x800@1 and 1366x768@1, two runs. Check: every halo and burst line reads 41 dB or better; any under goes to Blocked with its box, not to a new file.
 2. (queue 997) The win state on the lobby tile: `ROUTES=lobby WIN=1 VIEWS=1280x800@1.5` if the lobby draws a win picture; otherwise a one-line note that it does not. Check: a RESULT line either way.
 3. (queue 998) The seven halo at the phone box 122 px (46.9 dB, queue 991): read it at 412x915@2.5 (the 2.5x band, if the phone spin rules reach it) with three runs. Check: the lowest reading is recorded; the copy stays unless it falls under 41.
 4. (queue 999) The desktop boost SPIN at 1440x900@1.5 and 1600x900@1.25, `BOOST=1`, one run each. Measurement only, to confirm the boost SPIN bands still match the 224 and 904 copies after queues 900 to 902. Check: no SPIN line under 41.
