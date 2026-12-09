@@ -11561,6 +11561,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 1084, DONE, see its RESULT below) The boosted win state at 1280x800@1.5 (`BOOST=1 WIN=1`), two runs. Check: as queue 1081.
 5. (queue 1085, DONE, see its RESULT below) Notes housekeeping: the header names this list; each queue 1081 to 1084 has its RESULT line. Notes only.
 
+
+### Vision (round, 2026-12-09, after queues 1081 to 1085; the whole lobby check is due after the games-file changes)
+
+1. (queue 1086) The whole-lobby smoke test, as its own item (the lane's rule: at most once every few hours): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the foreground with a time limit of ten minutes, since the win-size changes of queues 1031, 1046 and 1052 touched `js/games/slots.js`. Check: exit 0, or each failing route recorded here with its cause.
+2. (queue 1087) The machine audit after the win-size changes: `node tools/ui/audit.cjs --ids slots,slotsboost` in the foreground with a time limit of three minutes. Check: exit 0 and "AUDIT: clean".
+3. (queue 1088) The win-size constants' byte check: the lossless copies added in this lane (`star-burst-304`, the 288 crown, the 234 strip copies) are each listed in this file with their byte size. Measurement and notes.
+4. (queue 1089) The return-text check for the machine screens: `node tools/ui/return-text.cjs` (the lane's rule, read only). Check: exit 0, or each mismatch recorded (a copy change is the games lane's file, so a mismatch goes to the cross-lane log, not to a fix here).
+5. (queue 1090) Notes housekeeping: the header names this list; each queue 1086 to 1089 has its RESULT line. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
