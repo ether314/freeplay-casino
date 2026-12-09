@@ -4637,3 +4637,13 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 84 px below the fold. The card row (120 px) is the largest block; 100 px cards would save 20 more and still leave the screen short. Recorded as partial.
 - Next: baccarat (dead end, not re-run). Then refill the Vision list from the current below-fold set.
 
+## Set 1147: Vision list refilled after the restart (2026-12-09)
+- Shipped set 1146 (Suit Hunt, UI-O1133-1) to main at 7f27de81 after the worker restart (the first ship was killed at exit 137; the commit was local, so it was re-run; nothing was lost).
+- Five items, each with its check (measure first, at 667 by 375):
+  1. Suit Hunt (459 px, set 1146): the card row (120 px) to 100 px; check: Draw bottom at 667 by 375 and the cards whole at 2x.
+  2. Baccarat (438 px, dead end set 1109): NOT re-run.
+  3. Twofaces and the face family: on screen since sets 1131 and 1145; a guard after the next bet-line change: check the nine routes on screen at 667 by 375.
+  4. Route count guard at 667 by 375 after sets 1144 to 1146 (last full run 51, set 1141): re-run the full check, record the count, sideways 0.
+  5. Suit Hunt's Deal row at 568 by 320: the chips-beside-bet-line grid (set 1146) at the short height; check sideways 0 and a 2x screenshot.
+- Started: item 4 (route count), in the next turn.
+
