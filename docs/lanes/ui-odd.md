@@ -5163,3 +5163,17 @@ Probe over HTTP (all 318 routes; the file:// run was invalid because module scri
 - Removing the zoom never reduces a crossing (0 routes), and it adds 76 routes that have one.
 Decision: keep the zoom. It holds the fold for 76 routes. The drawn 33 px chips (route list in the set 1189 sweep) are the cost; a fix that enlarges them (59 px CSS) adds about 11 px per chip row and could move the 22 routes that are already over the fold further down, so it needs a per-route fit test rather than one rule. Rejected: removing the zoom (98 routes below the fold).
 - Next: set 1189 item 2, reworded as a fit test: enlarge the chips and bet tools to 59 px at max-height 380 on a route only if its fold count stays at or below the zoom-on count above, and record the route's new count. Start with the 22 routes in the list, and do not change any route that gets worse.
+
+## Set 1189 item 2 result (2026-12-09): chip-size fit test rejected
+
+Trial rule (chips and bet tools 59 px wherever the zoom applies, at 667 by 375): drawn sizes become 44 px (checked on dicerace, hilo, sicbo, coinflip: 0 drawn under 44). The fold test over all 318 routes (docs/lanes/reports/trial-chip59-fold667.txt, columns: route, zoom-on count, zoom-off count, trial zoom-on, trial zoom-off) makes 106 routes worse and improves none (for example twin 0 to 4, tripleheads 0 to 4, topcard 0 to 4). Rejected; app.css reverted to the shipped version.
+Decision: the 33 px drawn chips stay a recorded tap-size trade-off at 667 by 375 for now. The fix needs a per-route layout change (the chip row's height is shared with the main action), not one rule. Queued for a later set; no change in this set.
+- Next: set 1190 (to write). Candidates from this set's results: the 22 fold routes (roulette, keno, lottery, bingo, pick three, dig, whack, strike, ladder, coinstreak, suithunt, cherryscatter, doublepick, rps): one route at a time, a rule that brings its main action on screen, recorded with the before and after counts.
+
+## Set 1190 item 1 result (2026-12-09): the four single-control routes
+
+rps (Play), suithunt (Draw), cherryscatter (Spin) and doublepick (Roll) have one main action each whose bottom is 375 px, the viewport edge (within a pixel). The probe counts them because it tests strictly against 375. Not an overrun; no change. The probe's tolerance should be 1 px.
+The other routes in the 22-route list are accepted or owner items: roulette, keno, kenoboost, lottery, pickthree, bingo, dig, whack, strike (scroll boards, owner line in REVIEW.md); ladder, ladderboost, coinstreak, coinstreakboost (the Climb row, owner item).
+- Set 1190 queue (2026-12-09):
+  1. Fold probe tolerance: count a control only when its bottom passes 376 px (a pixel of slack), and re-run the zoom-on count over the 318 routes. Check: the four routes above drop to 0; the owner and scroll routes are unchanged; record the new total.
+  2. Write set 1191 from the Vision list (the lane has none left in its queue).
