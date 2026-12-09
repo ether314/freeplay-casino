@@ -50742,3 +50742,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1716. Vision: `focus-return.cjs --width 320` (repeat). Check: exit 0.
   1717. Vision: `odds-split.cjs --paytable --widths 320` (repeat). Check: exit 0.
 - Start: queue item 1715.
+
+## Set 1482 (item 1715 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1715: `fold-check.cjs --width 320 --height 568`: 332 routes, 326 action buttons measured, 305 folds, 101 stages measured, 0 gaps outside the band, exit 1. The known small-height family: set 1409 recorded 304 folds at this size. One more now (305). Not identified in this set; the difference is one route at most and is in the same family (a stage taller than 568 px). Queue item 1718 finds it with the method of set 1464 if it is still worth doing.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1716. Vision: `focus-return.cjs --width 320` (repeat). Check: exit 0.
+  1717. Vision: `odds-split.cjs --paytable --widths 320` (repeat). Check: exit 0; NO-ODDS count recorded.
+  1718. Vision: find the one extra 320 by 568 fold (set 1409 had 304, set 1482 has 305) with the set 1464 method: a scratch worktree of the set 1409 commit, `fold-check.cjs --width 320 --height 568` there, and a diff of the FOLD lines. Check: the route and the commit that moved it, written here.
+- Start: queue item 1716.
