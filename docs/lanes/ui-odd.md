@@ -4513,3 +4513,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
   5. Dragon Tiger: recorded dead end (set 1122). Not re-run; skip.
 - Started: item 2 (Two Dice's Pick label), measured first.
 
+## Set 1129 result (2026-12-09): Two Dice's Pick label beside the totals, partial (item 2 of set 1128)
+- Measured first: Roll 433 px (set 1110). The label sat on its own line above the eleven totals (50 px each).
+- Rule `UI-O1125-1` (new, landscape): the label on the totals' row, totals 40 px wide. Roll 433 to 410 px (boost the same). Sideways 0.
+- Lesson recorded: the first insert landed above the older UI-O1078-1 rule (line 1344) and lost on source order, so it looked like a sideways scroll of 17 px from a 50 px total button. Moved below the 1078 block; the scroll cleared.
+- Partial: 35 px below the fold. The dice screen (56 px dice, 30 px message) is the rest. Portrait audit exit 0. Screenshot at 2x: totals whole and legible.
+- Next: item 3 of set 1128 (Triple Pick, measured first).
+

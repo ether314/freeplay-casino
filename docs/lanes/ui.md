@@ -48215,3 +48215,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1561. Vision: roulette has no sideways scroll at 320 × 568. Check: roulette's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
   1562. Vision: crash has no sideways scroll at 320 × 568. Check: crash's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
 - Start: queue item 1560.
+
+## Set 1289 (1560, 1561 and 1562 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1560 (keno without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1561 (roulette without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1562 (crash without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1563. Vision: mines has no sideways scroll at 320 × 568. Check: mines' `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1564. Vision: sicbo has no sideways scroll at 320 × 568. Check: sicbo's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1565. Vision: pick three has no sideways scroll at 320 × 568. Check: pick three's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+- Start: queue item 1563.
