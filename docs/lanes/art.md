@@ -13555,7 +13555,12 @@ Queue 805 (2026-12-09), results:
 1. RESULT: logo at 601x900@2, three runs: logo-gem-rush-452 at 363 by 91 px 48.0 dB. Above 42, the new 600 px rule does not reach it.
 2. RESULT: logo at 600x900@2 (the 362 rule): 42.0 dB, the same as queue 804. The boost logo is not drawn in the idle state, so the boost copy is not read here; it was read at 600 px in queue 749 (44.7 dB).
 3. Standing audit: not run; no srcset or css change shipped in this queue.
-Queue 806 next: the logo at 599 by 900 at 2x (the width just below the new rule), three runs, to confirm the 368 copy there stays at or above 42; then the same at 600 by 900 at 1.5x (the 363 rule), three runs.
+Queue 806 (2026-12-09), results:
+1. FIXED: the logo at 599x900@2 read the 368 copy UNDER at 40.7 dB (three runs, drawn at 362 by 91 px). The exact 362 rule began at 600 px, so 599 missed it. Fix: the rule (`css/scene.css`, after the 368 rule) now starts at 599 px, not 600. Readings after: 42.4 dB at 599x900@2 (three runs, drawn at 360 by 91 px).
+2. Unchanged: 600x900@2 at 42.0 (362 copy), 601x900@2 at 48.0 (452 copy), 600x900@1.5 at 48.2 (362 copy, outside the 2x-only range? no: the rule is 1.5 to 2.49, so this view is served by it and reads 48.2).
+3. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
+4. Usage figures: not visible to this session (the notes' rule: stop only at 98% once visible).
+Queue 807 next: the logo at 598 by 900 at 2x (the width just below the new rule, three runs), then the logo at 600 by 900 at 3x (the 3x copy set, three runs). Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
