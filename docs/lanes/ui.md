@@ -47336,3 +47336,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1368. Vision: the full audit's keyboard check on sicbo and pickthree passes after the board changes (the focus order is the same). Check: `node tools/ui/audit.cjs keyboard --ids sicbo,pickthree` exits 0 (to be run).
 - Start: queue item 1366.
 
+## Set 1224 (1366 to 1368 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1366 (result-line font at 320 × 568 is at least 14 px): sicbo 15 px, pickthree 16 px. Passes.
+- Item 1367 (sicbo's dock height unchanged by the board rules at 320 × 568): 204 px, the same as the set 1217 baseline. Passes.
+- Item 1368 (keyboard check on sicbo and pickthree): `node tools/ui/audit.cjs keyboard --ids sicbo,pickthree` exits 0 ("KEYBOARD: clean (2 screens)"). Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1369. Vision: sicbo's result line at 360 × 640 is at least 15 px and at most two lines tall. Check: computed font size at least 15 px and `.dice-message` height at most 54 px at 360 × 640 (to be measured).
+  1370. Vision: pickthree's dice keep their sizes by width: 52 px at 320 × 568 (short-phone rule) and 60 px at 390 × 844. Check: `.ck-die` width on pickthree at both sizes (to be measured).
+  1371. Vision: the layout audit stays clean on the six chip games at 390 px after the board rules. Check: `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 390` exits 0 (to be run in the foreground, about three minutes).
+- Start: queue item 1369.
+
