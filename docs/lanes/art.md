@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1131 to 1135, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1136 to 1140, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80 and 88 are open (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -11630,13 +11630,19 @@ RESULT 1133 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=1440x900@1` (15 pairs)
 RESULT 1134 (2026-12-09, DONE, PASS): `BOOST=1 ROUTES=slots VIEWS=1440x900@2` (16 pairs, 2 masters with no PNG skipped): the lowest is reel-velvet-1024 at 1172 px, 42.8 dB.
 RESULT 1135 (2026-12-09, DONE, PASS): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost --widths 768`, exit 0, "AUDIT: clean (3 game screens and the lobby)".
 
-### Vision (round, 2026-12-09, after queues 1131 to 1135)
+RESULT 1136 (2026-12-09, DONE, notes only): the header names the list after queues 1131 to 1135; each RESULT for 1131 to 1135 is present.
+RESULT 1137 (2026-12-09, DONE, PASS): `ROUTES=lobby VIEWS=390x844@2` (11 pairs): the lowest is crest-gem-240 at 169 px, 42.3 dB.
+RESULT 1138 (2026-12-09, DONE, PASS): `PAYTABLE=1 ROUTES=slotsboost VIEWS=1440x900@2` (24 pairs, 2 masters with no PNG skipped): the lowest is reel-velvet-1024 at 1172 px, 42.8 dB.
+RESULT 1139 (2026-12-09, DONE, PASS): `audit.cjs contrast --ids lobby,slots,slotsboost`, exit 0, "CONTRAST: clean (6 screens at 390, 1280 px)".
+RESULT 1140 (2026-12-09, DONE, PASS, one count to watch): `node tools/ui/return-text.cjs`, exit 0: 332 routes; 291 with a header return (292 at queue 1089); 319 body returns checked (320 before); 0 mismatches. The count moved by one with no mismatch; the next run will say whether a route lost its header return, and if so the cause goes in the cross-lane log.
 
-1. (queue 1136) Notes housekeeping: the header names this list; each RESULT line for 1131 to 1135 is present. Notes only. Check: the header and the RESULT lines agree.
-2. (queue 1137) The lobby at the phone 2x class, 390 by 844 at 2x: `ROUTES=lobby VIEWS=390x844@2 node tools/playtest/machine-draws.cjs`. Check: every copy at or above 41 dB, or each NEAR or UNDER line named here.
-3. (queue 1138) The Paytable at 1440 by 900 at 2x, the boosted variant: `PAYTABLE=1 ROUTES=slotsboost VIEWS=1440x900@2 node tools/playtest/machine-draws.cjs`. Check: as queue 1137.
-4. (queue 1139) The contrast check on the lobby and the slots routes at the desktop width: `node tools/ui/audit.cjs contrast --ids lobby,slots,slotsboost --report <scratchpad>/q1139.txt`, in the background with one wait for its exit (about four minutes). Check: exit 0 and "CONTRAST: clean", or each failing line named here.
-5. (queue 1140) The return-text check after the next games-lane changes: `node tools/ui/return-text.cjs`. Check: exit 0, or each mismatch named in the cross-lane log, not fixed here.
+### Vision (round, 2026-12-09, after queues 1136 to 1140)
+
+1. (queue 1141) Notes housekeeping: the header names this list; each RESULT line for 1136 to 1140 is present. Notes only. Check: the header and the RESULT lines agree.
+2. (queue 1142) The return-text count (queue 1140, 291 against 292): `node tools/ui/return-text.cjs` again, and diff the route list against queue 1089's by saving the output lines. Check: the one route whose header return is missing is named here with its cause (a removed header, or a route change), and if it is a games-lane change the cross-lane log names it.
+3. (queue 1143) The phone 1.5x lobby: `ROUTES=lobby VIEWS=390x844@1.5 node tools/playtest/machine-draws.cjs`. Check: every copy at or above 41 dB, or each NEAR or UNDER line named here.
+4. (queue 1144) The small-text check at 390 px for the lobby only: `node tools/ui/small-text.cjs --below 11`, and the count recorded. Measurement only. Check: the count and the classes named here.
+5. (queue 1145) The title check: `node tools/ui/title-check.cjs`. Check: exit 0.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
