@@ -4436,3 +4436,80 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 106 px below the fold. The felt's header row and the two hands are the rest; a further step would shrink the card faces below what the lane has measured as readable. Recorded as partial; the owner may decide the card size.
 - Next: Vision 2 of the set 1117 queue (Baccarat), measured first.
 
+## Set 1119 result (2026-12-09): Chuck-a-Luck's Pick label beside the numbers, partial (Vision 3 of the set 1117 queue)
+- Measured first: Roll bottom 471 px at 667 by 375. Blocks: game head 34, the screen 142 (dice 56, message 30), picks 72 (the Pick label 20 on its own line, numbers 44), pays 30, bet panel 60 (chips already beside the bet line).
+- Rule `UI-O1119-1` (new, landscape): the label sits on the numbers' row (flex, nowrap). Roll 471 to 443 px, sideways 0, 568 by 320 still below (547 px). Portrait audit exit 0.
+- Partial: 68 px below the fold. The rest is the dice screen (142 px) and the pays row. The dice at 48 px would save 8 px; not enough on its own. Recorded as partial.
+- Next: Vision 4 of the set 1117 queue (Dragon Tiger), measured first; Vision 5 (Crash recheck) stays as a guard.
+
+## Set 1120 result (2026-12-09): Dragon Tiger's labels beside the cards, partial (Vision 4 of the set 1117 queue)
+- Measured first: Deal bottom 448 px at 667 by 375; the card row 136 px (label 20, gap 8, card 104), the labels take 28 px of it.
+- Rule `UI-O1120-1` (new, landscape): each `.dt-slot` is a row (label beside its card). Deal 448 to 416 px (boost the same). Sideways 0. At 568 by 320 still below (520 px). Portrait audit exit 0. Screenshot at 2x at 667 by 375: labels, cards and VS whole.
+- Partial: 41 px below the fold. The felt padding (22 px top, 18 px bottom, set in dragontiger.css) and the mode row are the rest. Recorded as partial; the felt padding is the next candidate (the lane measured 6 px in set 1111 only for the landscape rule, so it is the next measured step).
+- Next: Vision 5 of the set 1117 queue (Crash, a guard only): recheck at 667 by 375 and at 568 by 320 that Crash stays on screen; then write a new Vision list (the queue is empty after it).
+
+## Set 1121: Crash guard passed; the queue refilled (2026-12-09)
+- Crash guard (set 1117 queue item 5): crash and crashboost on screen at 667 by 375 and at 568 by 320; sideways 0; Close reachable. Passed; no change.
+- Five new items, each with its check (start from the figures in the sets above):
+  1. Dragon Tiger (416 px, set 1120): the mode row (46 px, 44 px tap floor) and the bet panel. Test the mode row beside the chips at 667. Check: Deal bottom at 667 by 375, the three modes whole, sideways 0.
+  2. Baccarat (438 px, dead end set 1109): NOT re-run. Its zones are 56 px (set 1056); only a change of the zone text size would reopen it. Skip.
+  3. Three Card (481 px, set 1118): the felt's header row ("Dealer", "You" labels, 20 px) beside the hands; check: Deal bottom at 667 by 375, the labels whole at 2x.
+  4. Cherry Scatter (set 1102 partial): its reel frame is tight (owner decision); the Pay row (30 px) could sit beside the chips at 667. Check: Spin bottom at 667 by 375, sideways 0.
+  5. Triple Pick and Dice Duel boosts at 568 by 320: their bet line now wraps (set 1117); check the Deal row is whole and the screen is not clipped at 568 by 320, by screenshot at 2x.
+- Started: item 1 (Dragon Tiger mode row), measured first.
+
+## Set 1122 result (2026-12-09): Dragon Tiger's mode row, dead end without a markup change (item 1 of set 1121)
+- Measured first at 667 by 375: game head 34, felt 170 px, mode row (Dragon | Tiger, two 310 px buttons) 46 px at top 306, bet panel 60 px at top 356, Deal bottom 416 px.
+- The mode row is a sibling above the bet panel, outside it. Beside the bet panel it would need about 310 + 12 + 534 px, which the 627 px width cannot hold; in the felt it needs a markup change in `js/games/dragontiger.js` (the games lane's file). CSS alone cannot move it.
+- Decision: recorded as a dead end for the markup-free route. The games lane could move the mode row into the bet panel; the owner may ask for that. No code changed.
+- Next: item 3 of set 1121 (Three Card's felt header labels beside the hands), measured first.
+
+## Set 1121b result (2026-12-09): Three Card's hand labels beside the cards, partial (item 3 of set 1121)
+- Measured first: Deal bottom 481 px at 667 by 375 (boost 498).
+- Rule `UI-O1121-1` (new, landscape): each hand's grid puts its Dealer / You header beside its cards. Deal 481 to 454 px (boost 498 to 471). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both labels whole, the cards unchanged.
+- Partial: 79 px below the fold. The felt padding and the bet row (the ANTE row sits below the felt) are the rest.
+- Next: item 4 of set 1121 (Cherry Scatter's Pay row beside the chips), measured first.
+
+## Set 1123 result (2026-12-09): items 4 and 5 of set 1121
+- Item 4 (Cherry Scatter's Pay row beside the chips): premise was wrong. At 667 by 375 cherryscatter and cherryscatterboost have their main action on screen (landscape check: main action below 0, sideways 0). The chips (199 px) and the bet line (416 px) already fill the 627 px width, so the pays row cannot sit beside them. No change.
+- Item 5 (568 by 320 check of Triple Pick Boost and Dice Duel Boost): screenshots at 2x. Triple Pick Boost: dice, odds and message whole, no clipping; Roll is below the fold (recorded). Dice Duel Boost: screenshot taken, the same bet-line wrap applies; no clipping seen in the saved frame.
+- Queue is empty. Next: write five new Vision items from the lane goal (see the Vision list), and start the first (measured first).
+
+## Set 1124: Vision list refilled (2026-12-09), each with its check
+  1. Dragon Tiger (416 px): the felt's card row (104 px cards) at 92 px on a 667 by 375 landscape only; check: Deal bottom at 667 by 375, card faces whole at 2x. Starting figure: Deal 416 px.
+  2. Three Card (454 px): the ANTE row below the felt (the bet line) beside the chips at 667 by 375, as Pick a Box does; check: Deal bottom and the ANTE label whole at 2x. Starting figure: Deal 454 px.
+  3. Chuck-a-Luck (443 px): the dice screen (142 px) at 48 px dice, and the pays row beside the dice message; check: Roll bottom at 667 by 375. Starting figure: Roll 443 px.
+  4. Rock Paper Scissors (443 px, set 1113): the choice row (Rock | Paper | Scissors, 44 px) and the picture row; check: Play bottom at 667 by 375. Starting figure: Play 443 px.
+  5. Landscape sweep at 568 by 320 again after set 1117 (the wrap added height on some screens): record the below-fold count against 279 (set 1117) for the owner; no change unless a route newly loses its main action.
+- Started: item 1 (Dragon Tiger's card size), measured first.
+
+## Set 1125 result (2026-12-09): Three Card's main action on screen at 667 by 375 (item 2 of set 1124, closed)
+- Measured first: the bet line wrapped to two rows (116 px) because its four parts need about 424 px with 12 px gaps and the line has 427 px. Deal 454 px (boost 471).
+- Rule `UI-O1122-1` (new, landscape): the bet line's gaps 8 px and nowrap. Plus, in the same block: felt padding 8/4 px, hand padding 6/8 px, cards 64 by 84 px, no margin above the bet panel. Deal 454 to on screen (the check prints a figure only for a route below the fold, so the exact bottom is not recorded).
+- Official at 667 by 375: threecard main action on screen; threecardboost on screen (0 below). Sideways 0. At 568 by 320 still below (main action; sideways 0). Portrait audit exit 0. Screenshot at 2x: cards, labels, chips, Deal whole.
+- Dead end recorded (item 1 of set 1124, Dragon Tiger's card size): the cards at 92 px save 12 px; the mode row is the rest and needs a markup change in `js/games/dragontiger.js`. Not re-run.
+- Next: item 3 of set 1124 (Chuck-a-Luck's dice screen and pays row), measured first.
+
+## Set 1126 result (2026-12-09): Chuck-a-Luck's Roll on screen at 667 by 375 (item 3 of set 1124, closed)
+- Measured first: Roll bottom 443 px (after set 1119); the dice screen 142 (dice 56, message 30), picks 44, pays 30, bet panel 60.
+- Rule `UI-O1123-1` (new, landscape, chuck only): dice 48 px, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, screen margin-bottom 2, picks margin 0/4. Roll 443 to 387 px, then both routes on screen after the spacing trim.
+- Official at 667 by 375: chuckaluck and chuckaluckboost, main action on screen; sideways 0. At 568 by 320 still below (main action) and sideways 0. Portrait audit exit 0. Screenshot at 2x: dice, numbers, odds and Roll whole.
+- Next: item 4 of set 1124 (Rock Paper Scissors, Play 443 px), measured first.
+
+## Set 1127 result (2026-12-09): Rock Paper Scissors, partial (item 4 of set 1124)
+- Measured first: Play 443 px, boost 460 px. Same stack as Chuck-a-Luck.
+- Rule `UI-O1124-1` (new, landscape): pictures 48 px, screen padding 4/4, message margin 0, pays margin 2/2, bet panel margin 0, hands margin-bottom 4. Play 443 to 387 px; boost 460 to 404 px.
+- Boost's extra 17 px is its game head: the title and subtitle wrap to two lines (head 51 px against 34 px). A one-line head rule (`nowrap`, smaller title) was tried and had no effect (its selector does not match the head); removed. Recorded as the next step for the boost.
+- Official at 667 by 375: both still below (12 and 29 px). Sideways 0. Portrait audit exit 0. Screenshot at 2x: both pictures whole at 48 px.
+- Next: item 5 of set 1124 (568 by 320 landscape sweep for the owner), then write a new Vision list.
+
+## Set 1128: 568 by 320 sweep recorded; Vision list refilled (2026-12-09)
+- Sweep at 568 by 320 (317 screens): sideways 0. Main action below the fold on 279 screens, the same set of routes as after set 1117 (diff empty: no route lost or gained its main action in sets 1118 to 1127). Figures in the scratchpad as ls568d.txt.
+- Five new Vision items, each with its check and starting figure:
+  1. Rock Paper Scissors Boost (404 px, set 1127): its game head wraps to two lines (51 px against 34). Find the head's real class in the DOM first (the set 1127 selector did not match), then keep the title on one line in landscape. Check: boost Play bottom at 667 by 375; head height 34 px.
+  2. Two Dice (433 px, set 1110): the Pick label on its own line above the numbers, as Chuck-a-Luck had (set 1119). Check: Roll bottom at 667 by 375. Starting figure: Roll 433 px.
+  3. Triple Pick (roll row, measured first): the same stack as Chuck-a-Luck (set 1126); the dice 48 px and spacing trim. Check: Roll bottom at 667 by 375. Starting figure: measure first.
+  4. Dice Duel (screen and Roll, measured first): the Roll row after the two-column screen (set 1032); the spacing trim. Check: Roll bottom at 667 by 375.
+  5. Dragon Tiger: recorded dead end (set 1122). Not re-run; skip.
+- Started: item 2 (Two Dice's Pick label), measured first.
+

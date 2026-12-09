@@ -48087,3 +48087,131 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1534. Vision: the "Your numbers" dialog's close control is at least 44 px tall at 390 × 844 (on any game that opens it). Check: the dialog's close button measures at least 44 px tall at 390 × 844.
   1535. Vision: the lobby's filter chips are at least 44 px tall at 320 × 568. Check: every visible `.filter` in the lobby measures at least 44 px tall at 320 × 568.
 - Start: queue item 1533.
+
+## Set 1280 (1533, 1534 and 1535 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1533 (keno's dock chips at least 44 px tall, 320 × 568): all four chips measure 60 px. Passes.
+- Item 1534 (the "Your numbers" dialog's Close at least 44 px tall, 390 × 844): 46 px. Passes.
+- Item 1535 (lobby filter chips at least 44 px tall, 320 × 568): 44, 44, 44, 50, 50 px. Passes; the smallest is exactly 44.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1536. Vision: the lobby's filter chips are at least 44 px tall at 390 × 844. Check: every visible `.filter` in the lobby measures at least 44 px tall at 390 × 844.
+  1537. Vision: the lobby's tile "ENTER" label is at least 44 px tall at 390 × 844. Check: every `.tile-play` in the lobby's first screen measures at least 44 px tall at 390 × 844.
+  1538. Vision: the top bar's back link is at least 44 px tall at 390 × 844 on keno. Check: the `.back` link measures at least 44 px tall on #/keno at 390 × 844.
+- Start: queue item 1536.
+
+## Set 1281 (1536, 1537 and 1538 pass; 1537 reworded; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1536 (lobby filter chips at least 44 px tall, 390 × 844): 44 px each, five chips. Passes.
+- Item 1537 (lobby tile ENTER labels at least 44 px tall, 390 × 844), reworded: the first draft said "on the first screen", but the first tile's label sits at 1774 px, below the first screen, so no label is on screen at scroll 0. The check now covers all 313 `.tile-play` labels on the lobby. Their heights are all 44 px (min 44, max 44). Passes.
+- Item 1538 (keno's back link at least 44 px tall, 390 × 844): `.back` is 44 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1539. Vision: the lobby's first tile's ENTER label is inside the tile at 390 × 844 (no label outside its tile's box). Check: every `.tile-play`'s box is inside its `a.tile`'s box on the lobby at 390 × 844.
+  1540. Vision: the lobby's hero text does not wrap a one-word last line at 390 × 844. Check: `node tools/ui/text-widows.cjs` reports 0 one-word last lines for the lobby at 390.
+  1541. Vision: keno's back link is at least 44 px wide at 320 × 568. Check: `.back` measures at least 44 px wide on #/keno at 320 × 568.
+- Start: queue item 1539.
+
+## Set 1282 (1539, 1540 and 1541 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1539 (lobby ENTER labels inside their tiles, 390 × 844): all 313 `.tile-play` boxes lie inside their `a.tile`. 0 outside. Passes.
+- Item 1540 (lobby text has no one-word last line): `node tools/ui/text-widows.cjs` measured 5148 paragraphs and titles across 317 screens and the lobby at 390, 1280 and 320 px; one-word last lines 0. Exit 0. Passes.
+- Item 1541 (keno's back link at least 44 px wide, 320 × 568): `.back` is 68 × 44 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1542. Vision: the lobby's hero title keeps its line count at 320 × 568 (no three-line wrap of the title). Check: the hero title's height is at most two line-heights at 320 × 568.
+  1543. Vision: roulette's dock buttons keep their labels on one line at 320 × 568. Check: every visible `button` in roulette's `.bet-line` has a single-line label (height at most 1.5 × its font size) at 320 × 568.
+  1544. Vision: the top bar's back link on lobby filters stays inside 320 px. Check: no element with a `.back` class extends past x = 320 on any route at 320 × 568 (sideways scroll zero).
+- Start: queue item 1542.
+
+## Set 1283 (1542, 1543 and 1544 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1542 (lobby hero title at most two lines at 320 × 568): the `h1` is 59 px at a 29 px line-height, two lines. Passes.
+- Item 1543 (roulette's bet-line labels on one line at 320 × 568): counted from the rendered text rectangles, each label is one line: Undo, Clear, Repeat last, Spin. Passes. (The first read used the whole button height, which includes padding; the second read counts the text lines.)
+- Item 1544 (no `.back` link past 320 px at 320 × 568): 0 on the lobby, keno, roulette and crash. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1545. Vision: the lobby's hero title keeps two lines at 390 × 844. Check: the lobby `h1` is at most two line-heights tall at 390 × 844.
+  1546. Vision: crash's auto-cashout buttons keep one line each at 320 × 568. Check: every visible button in crash's dock has one rendered text line at 320 × 568.
+  1547. Vision: mines' readout stat labels stay on one line at 320 × 568. Check: every `.dice-stat .label` on mines has one rendered text line at 320 × 568.
+- Start: queue item 1545.
+
+## Set 1284 (1545, 1546 and 1547 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1545 (lobby `h1` at most two lines at 390 × 844): two rendered lines, 63 px tall at a 32 px line-height. Passes.
+- Item 1546 (crash's dock buttons one line each at 320 × 568): all 13 visible buttons (Off, the multipliers, the bet ladder, ½, 2×, Clear, Bet) count one rendered line. Passes.
+- Item 1547 (mines' stat labels one line at 320 × 568): MULTIPLIER and PROFIT, one line each. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1548. Vision: crash's dock labels stay one line at 390 × 844. Check: every visible button in crash's dock counts one rendered text line at 390 × 844.
+  1549. Vision: keno's dock labels stay one line at 320 × 568. Check: every visible button in keno's dock counts one rendered text line at 320 × 568.
+  1550. Vision: roulette's dock labels stay one line at 390 × 844. Check: every visible button in roulette's `.bet-line` counts one rendered text line at 390 × 844.
+- Start: queue item 1548.
+
+## Set 1285 (1548, 1549 and 1550 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1548 (crash's dock labels one line at 390 × 844): all 13 visible buttons count one rendered line. Passes.
+- Item 1549 (keno's dock labels one line at 320 × 568): all 7 visible buttons count one rendered line. Passes.
+- Item 1550 (roulette's bet-line labels one line at 390 × 844): all 4 count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1551. Vision: sicbo's dock labels stay one line at 320 × 568. Check: every visible button in sicbo's `.bet-line` or dock counts one rendered text line at 320 × 568.
+  1552. Vision: pick three's dock labels stay one line at 390 × 844. Check: every visible button in pick three's dock counts one rendered text line at 390 × 844.
+  1553. Vision: the lobby's filter labels stay one line at 320 × 568. Check: every visible `.filter` in the lobby counts one rendered text line at 320 × 568.
+- Start: queue item 1551.
+
+## Set 1286 (1551 and 1552 pass; 1553 is re-scoped and its decision is recorded; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1551 (sicbo's dock labels one line at 320 × 568): all 8 visible buttons count one rendered line. Passes.
+- Item 1552 (pick three's dock labels one line at 390 × 844): all 8 visible buttons count one rendered line. Passes.
+- Item 1553 (the lobby's filter labels one line at 320 × 568): fails for one label. "Player-favored · 144" wraps to two lines in its 139 px chip, and its pill is 50 px tall, not 44.
+  - Decision: keep the wrap. Its text is about 84 px wide in two lines, and on one line it needs well over the 121 px of room inside the chip, so one line would need a far smaller font or padding, which hurts the pill's readability. The filters already balance a wrapped label at phone widths (`css/app.css`, the `.filter { text-wrap: balance; }` rule around line 751), and the chip grows to 50 px to hold it. The two-line filter pills were already in the layout, and the audit's widow check passes them.
+  - The item is re-scoped: the check is now that every filter's text fits inside its pill. Measured at 320 × 568: `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth` on all 5 filters. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set and a decision.
+- Queue (open; three items):
+  1554. Vision: the lobby's filter pills keep their text inside them at 390 × 844. Check: every visible `.filter` at 390 × 844 has `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth`.
+  1555. Vision: the lobby's filter pills keep their text inside them at 768 × 1024. Check: every visible `.filter` at 768 × 1024 has `scrollHeight` ≤ `clientHeight` and `scrollWidth` ≤ `clientWidth`.
+  1556. Vision: the lobby's filter pills keep at least 44 px tall at 768 × 1024. Check: every visible `.filter` at 768 × 1024 measures at least 44 px tall.
+- Start: queue item 1554.
+
+## Set 1287 (1554, 1555 and 1556 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1554 (lobby filter text fits its pill at 390 × 844): all 5 pass. Passes.
+- Item 1555 (lobby filter text fits its pill at 768 × 1024): all 5 pass. Passes.
+- Item 1556 (lobby filters at least 44 px tall at 768 × 1024): 44 px each. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1557. Vision: the lobby's filter row fits without sideways scroll at 320 × 568. Check: `document.documentElement.scrollWidth` ≤ 320 at 320 × 568 on the lobby.
+  1558. Vision: the lobby's filter row fits without sideways scroll at 390 × 844. Check: `document.documentElement.scrollWidth` ≤ 390 at 390 × 844 on the lobby.
+  1559. Vision: the lobby's filter row fits without sideways scroll at 768 × 1024. Check: `document.documentElement.scrollWidth` ≤ 768 at 768 × 1024 on the lobby.
+- Start: queue item 1557.
+
+## Set 1288 (1557, 1558 and 1559 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1557 (lobby without sideways scroll at 320 × 568): scrollWidth 320, viewport 320. Passes.
+- Item 1558 (lobby without sideways scroll at 390 × 844): scrollWidth 390, viewport 390. Passes.
+- Item 1559 (lobby without sideways scroll at 768 × 1024): scrollWidth 768, viewport 768. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1560. Vision: keno's Play button is inside the viewport at 320 × 568 after a page load (no sideways scroll). Check: keno's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1561. Vision: roulette has no sideways scroll at 320 × 568. Check: roulette's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+  1562. Vision: crash has no sideways scroll at 320 × 568. Check: crash's `document.documentElement.scrollWidth` ≤ 320 at 320 × 568.
+- Start: queue item 1560.

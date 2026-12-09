@@ -1,3 +1,31 @@
+## Games lane: Gear Train, a gear-alignment game (NEW)
+
+- Three meshed gears, each with 4, 6, 8, 9, 10 or 12 teeth, are drawn at random. A mark sits at the top of every gear, and the first gear turns, turn by turn, until all three marks are home together. The more turns that takes, the more it pays: 1 to 2 turns pay 0.1×, 3 to 4 pay 0.3×, 5 to 6 pay 0.6×, 8 to 10 pay 1×, 12 to 15 pay 1.6×, 18 to 20 pay 2.5×, and 36 or more pay 7.77×. Return 96.0000%, exact over all 216 outcomes (`node tools/simulate-geartrain.mjs`, which also turns the gears tooth by tooth to check the rule). **Gear Train Boost** (player-favored) pays 9.39× for 36 or more turns and returns 102.0000%. With reduced motion the gears show the result at once.
+
+## UI lane: Rock Paper Scissors' Play is closer to the edge on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' pictures are 48 px and the spacing around them is tighter. Play moves up from 443 to 387 px at 667 by 375, and the boost from 460 to 404 px. Both pictures stay whole, and the portrait layout is unchanged. Play is still below the bottom edge.
+
+## UI lane: Chuck-a-Luck's Roll is on screen on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's Roll sat 67 px below the bottom edge. The dice are 48 px, and the spacing around the dice screen and the number row is tighter, so Roll is on screen at 667 by 375 (it was 471 px; the boost matched). The dice, numbers and odds stay whole, and the portrait layout is unchanged.
+
+## UI lane: Three Card's Deal is on screen on a phone held sideways
+
+On a phone held sideways, Three Card's bet line wrapped to two rows, and Deal sat 79 px below the bottom edge. The bet line is one row again, the felt and hands are a little tighter, and the cards are 64 by 84 px. Deal is on screen at 667 by 375 (it was 454 px; the boost was 471). The cards stay legible, and the portrait layout is unchanged.
+
+## UI lane: Three Card's Dealer and You labels sit beside the cards on a phone held sideways
+
+On a phone held sideways, Three Card's Dealer and You labels sit beside each hand's three cards, not above them. Deal moves up from 481 to 454 px at 667 by 375 (the boost from 498 to 471). The cards keep their size, and the portrait layout is unchanged.
+
+## UI lane: Dragon Tiger's card labels sit beside the cards on a phone held sideways
+
+On a phone held sideways, Dragon Tiger's DRAGON and TIGER labels sat above their cards. Each label now sits beside its card, so Deal moves up from 448 to 416 px at 667 by 375. The cards and the VS keep their sizes, and the portrait layout is unchanged.
+
+## UI lane: Chuck-a-Luck's Pick label sits beside its numbers on a phone held sideways
+
+On a phone held sideways, Chuck-a-Luck's Pick label had a line of its own above the six numbers. The label now sits beside them, so Roll moves up from 471 to 443 px at 667 by 375. The numbers keep their size, and the portrait layout is unchanged.
+
 ## UI lane: Three Card's chips sit beside the bet line on a phone held sideways
 
 On a phone held sideways, Three Card's chip row sat above its bet line, and the cards were 84 by 120 px. The chips now sit beside the bet line, and the cards are 64 by 92 px. Deal moves up from 503 to 481 px at 667 by 375 (the boost from 520 to 498). The cards stay readable, and the portrait layout is unchanged.
