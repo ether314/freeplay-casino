@@ -10,6 +10,11 @@ export const ARRANGEMENTS = 120;
 export const PAYS = [0, 0.2, 0.4, 1, 3, 25.4];
 /** The Boost: five cycles (every tile in its own slot) pays 32.6, for a 102% return. */
 export const BOOST_PAYS = [0, 0.2, 0.4, 1, 3, 32.6];
+/** The Wild table: the same 96% return, but one and two cycles (74 arrangements in 120) pay nothing and the money moves to three, four and five cycles.
+ * 35 x 0.5 + 10 x 6 + 1 x 37.7 = 115.2 = 0.96 x 120, exact (tools/simulate-cyclecount.mjs). */
+export const WILD_PAYS = [0, 0, 0, 0.5, 6, 37.7];
+/** The Boost's Wild table: the same +7.2 on five cycles as the Calm Boost, so 44.9 for an exact 102.0000%. */
+export const BOOST_WILD_PAYS = [0, 0, 0, 0.5, 6, 44.9];
 
 /** The cycles of an arrangement `tiles` (tiles[i] is the tile in slot i + 1): each as a list of slot numbers in the order they are visited. */
 export function cycleLists(tiles) {
