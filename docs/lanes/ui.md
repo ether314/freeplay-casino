@@ -50632,3 +50632,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1691. Vision: `focus-return.cjs --width 390` (repeat after the Pack Rip CSS change in set 1468). Check: exit 0.
   1692. Vision: `arcade-hud.cjs --widths 390 --control`. Check: POSITIVE CONTROL reported, exit 0.
 - Start: queue item 1690.
+
+## Set 1473 (items 1690 to 1692 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1690: `dot-start.cjs --paytable --widths 390`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1691: `focus-return.cjs --width 390`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1692: `arcade-hud.cjs --widths 390 --control`: POSITIVE CONTROL reported (the deliberately long value is caught at phone width), exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1693. Vision: `picture-gap.cjs --min 10 --widths 320`. Check: 0 pictures closer than 10 px, exit 0.
+  1694. Vision: `landscape-check.cjs --viewports 844x390`, full run. Check: sideways 0 on every route; any below-viewport count recorded as the height limit.
+  1695. Vision: `dialog-widows.cjs --width 533`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1693.
