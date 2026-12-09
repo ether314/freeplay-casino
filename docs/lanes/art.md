@@ -13516,7 +13516,33 @@ Queue 796 (2026-12-09), results:
 2. Checked at 1366x768@1 (star-144 52.4 dB), 1024x768@1.25 (star-144 48.0), 1280x800@1.25 (star-144 48.0) and 390x844@2 (star-144 51.1): unchanged, all above 42.
 3. Stage cover at 1x: 42.5 dB at 1366 by 768 and 1280 by 720, read only (no copy changed).
 4. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` exit 0.
-Queue 797 next: the reel symbols at 1024 by 768 at 1x and 1366 by 768 at 1x, three runs each, to check the 1x density after the 117 and 95 copies; then the lobby symbols at 1366 by 768 at DS=1. Any copy under 41 goes to the same fix (an exact copy at that box, then the sharp or default srcset, one line) and to Blocked after two failures.
+Queue 797 (2026-12-09), results at 1x, three runs each:
+1. RESULT: reel symbols at 1024x768@1: lowest crown-117 at 103 px 42.3 dB, stage-gem cover 42.5. Nothing under 41.
+2. RESULT: reel symbols at 1366x768@1: the same two lowest, crown-117 42.3, stage cover 42.5. Nothing under 41.
+3. RESULT: lobby symbols at 1366x768 DS=1: all 9 pairs at or above 42, lowest 42.65 dB.
+4. Standing audit: not run; no srcset or css change shipped in this queue.
+Queue 798 (2026-12-09), results at 1920x1080@1, three runs:
+1. RESULT: reel symbols: lowest stage-gem cover 41.3 dB (NEAR, known family), lightbar-640 at 732 by 9 px 42.1. Nothing under 41.
+2. RESULT: lobby symbols at 1920x1080 DS=1: all 9 pairs at or above 42, lowest 42.65 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 799 (2026-12-09), results at 1280x800@1, three runs:
+1. RESULT: reel symbols: crown-117 at 103 px 42.3 dB, stage-gem cover 42.5. Nothing under 41.
+2. RESULT: paytable icons at 1280x800@1 (48 device px, `pt48.py`): lowest diamond 49.88 dB.
+3. Lobby dice at 1280 by 800 at 1x: not re-read in this queue (the reading is 42.46 dB at every size checked since queue 786).
+Queue 800 (2026-12-09), results:
+1. RESULT: lobby dice at 1600x900@1: lowest 42.46 dB.
+2. RESULT: reel symbols at 1600x900@1.25, three runs: stage-gem cover 41.3 dB (NEAR, known family), crown-160 at 147 px 41.6 (NEAR, the parked crown-147 family from queue 787, kept). Nothing under 41.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 801 (2026-12-09), results at 1600x900@1.25, read only:
+1. RESULT: paytable icons (60 device px, `pt60c.py`): lowest diamond 48.73 dB.
+2. RESULT: lobby symbols at 1600x900 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
+3. Standing audit: not run; no srcset or css change shipped.
+Queue 802 (2026-12-09), results:
+1. RESULT: reel symbols at 390x844@2, three runs: stage-gem-portrait cover 41.4 dB (NEAR, known family), spin-gem-560 at 601 by 132 px 42.4.
+2. FIXED: the light bar at 540x960@2 read lightbar-640 at 851 by 18 device px at 38.8 dB (UNDER). The phone band's 2x image-set used the 640 copy, which the bar upscales at that width. Fix: the 2x entry of the phone band (`css/scene.css`, the `max-width: 600px` rule) is now `lightbar.webp` (1024 px, 10.4 KB, smaller than the 640 copy). Readings after: 51.5 dB at 540x960@2, 51.8 at 390x844@2, 51.8 at 375x667@2, 50.9 at 430x932@3, 45.3 at 390x844@1 (the 1x copy, unchanged).
+3. RESULT: lobby dice at 540x960@2: lowest 45.60 dB.
+4. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` (run after the css change).
+Queue 803 next: the lobby symbols at 540 by 960 at 2x, read only, then the reel at 600 by 900 at 2x (a boundary width between the phone band and the desktop rules), three runs. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.

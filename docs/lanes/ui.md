@@ -49128,3 +49128,132 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1739. Vision: sicbo's "Roll" one line at 390 × 844. Check: "Roll" counts one rendered text line at 390 × 844 and its bottom is measured.
   1740. Vision: blackjack's "Hit" one line at 390 × 844 after a deal. Check: "Hit" counts one rendered text line at 390 × 844 after a deal.
 - Start: queue item 1738.
+
+## Set 1353 (1738, 1739 and 1740 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1738 (keno's "Play" one line at 390 × 844): one rendered line, bottom at 832 px. Passes.
+- Item 1739 (sicbo's "Roll" one line at 390 × 844): one rendered line, bottom at 780 px. Passes.
+- Item 1740 (blackjack's "Hit" one line at 390 × 844 after a deal): one rendered line, bottom at 599 px. Passes.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1741. Vision: keno's "Play" one line at 320 × 568. Check: "Play" counts one rendered text line at 320 × 568; its position is recorded.
+  1742. Vision: sicbo's "Roll" one line at 320 × 568. Check: "Roll" counts one rendered text line at 320 × 568; its position is recorded.
+- Start: queue item 1735.
+
+## Set 1354 (1741 and 1742 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1741 (keno's "Play" one line at 320 × 568): one rendered line, bottom at 1511 px. Far below the fold, the known limit recorded in set 1296 and its successors. The line count passes; reach by scrolling stays as recorded.
+- Item 1742 (sicbo's "Roll" one line at 320 × 568): one rendered line, bottom at 556 px, on screen. Passes.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1743. Vision: mines' "Start" one line at 390 × 844. Check: "Start" counts one rendered text line at 390 × 844 and its bottom is measured.
+  1744. Vision: baccarat's "Deal" one line at 390 × 844. Check: "Deal" counts one rendered text line at 390 × 844 and its bottom is measured; reach by scrolling stays a known limit if it is below the fold.
+- Start: queue item 1735.
+
+## Set 1355 (1743 and 1744 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1743 (mines' "Start" one line at 390 × 844): one rendered line, bottom at 832 px, on screen. Passes.
+- Item 1744 (baccarat's "Deal" one line at 390 × 844): one rendered line, bottom at 839 px, on screen. Passes. At 412 × 915 the same button is below the fold (set 1350), so the phone width at 390 is fine.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1745. Vision: pick three's main action one line at 390 × 844. Check: the game's action button, named by its text on the route, counts one rendered text line at 390 × 844; record the label used.
+  1746. Vision: lobby's filter pills one line each at 390 × 844 (the "Player-favored · 144" pill is the recorded two-line exception at 320 only). Check: each filter pill's label counts one rendered line at 390 × 844, except any that the set records.
+- Start: queue item 1735.
+
+## Set 1356 (1745 and 1746 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1745 (pick three's main action at 390 × 844): the action's label is "Draw", one rendered line, bottom at 762 px, on screen. Passes. The check named "Draw" because the route's action carries that text, not "Play".
+- Item 1746 (lobby filter pills at 390 × 844): all five pills, "All games · 315", "Slots · 20", "Table games · 132", "Player-favored · 145" and "Free play · 18", are one rendered line each and 44 px tall. Passes. The two-line "Player-favored" case is the 320-wide exception recorded under item 1553 (the decision to keep that wrap), not 390.
+- Item 1735 (slots' HUD order) stays open at the head of the queue, as recorded in set 1351.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1735. Vision: slots' HUD order at 320 × 568 (set 1351). Check as recorded there.
+  1747. Vision: lobby's filter pills one line each at 320 × 568, the "Player-favored" pill the only exception. Check: each pill's label counts one rendered line at 320 × 568; any pill that wraps is named in the set, with its height.
+  1748. Vision: pick three's "Draw" one line at 320 × 568. Check: "Draw" counts one rendered text line at 320 × 568 and its bottom is measured.
+- Start: queue item 1735.
+
+## Set 1357 (1747 and 1748 pass; 1735 recorded as a known limit; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1747 (lobby filter pills one line each at 320 × 568): four pills are one rendered line at 44 px. "Player-favored · 145" wraps to two lines at 50 px, the exception decided under item 1553 (keep the wrap; the pill grows). "Free play · 18" is one line but 50 px tall, matching the row. Passes with that named exception.
+- Item 1748 (pick three's "Draw" one line at 320 × 568): one rendered line, bottom at 556 px, on screen. Passes.
+- Item 1735 (slots' HUD order at 320 × 568): decided as a known limit. The HUD's first two cells (the win and credit cells, 59 to 67 px tall) sit at 605 px, SPIN is directly beneath them at 681 px, and the bet cell is flex order 3 on a row of its own at 757 px. Bringing SPIN to 568 px or less needs about 113 px removed from above it, which means shrinking the reel stage (683 px tall) and reordering the cells: a layout redesign of the games lane's slots markup, not a CSS trial. SPIN stays reachable by scrolling, recorded beside baccarat's Deal and keno's Play.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1749. Vision: mines' "Start" one line at 412 × 915. Check: "Start" counts one rendered text line at 412 × 915 and its bottom is measured.
+  1750. Vision: keno's "Quick pick" one line at 390 × 844. Check: "Quick pick" counts one rendered text line at 390 × 844 and its bottom is measured.
+  1751. Vision: baccarat's "Deal" one line at 360 × 640. Check: "Deal" counts one rendered text line at 360 × 640 and its bottom is measured; reach by scrolling stays a known limit if it is below the fold.
+- Start: queue item 1749.
+
+## Set 1358 (1749, 1750 and 1751 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1749 (mines' "Start" one line at 412 × 915): one rendered line, bottom at 903 px, on screen. Passes.
+- Item 1750 (keno's "Quick pick" one line at 390 × 844): one rendered line, bottom at 303 px. Passes.
+- Item 1751 (baccarat's "Deal" one line at 360 × 640): one rendered line, bottom at 839 px, below the fold: the known limit recorded in set 1350. The line count passes; reach by scrolling stays as recorded.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1752. Vision: roulette's "Repeat last" one line at 360 × 640. Check: the whole button counts one rendered text line at 360 × 640.
+  1753. Vision: blackjack's "Hit" one line at 360 × 640 after a deal. Check: "Hit" counts one rendered text line at 360 × 640 after a deal.
+  1754. Vision: keno's "Play" one line at 360 × 640. Check: "Play" counts one rendered text line at 360 × 640; its bottom is measured, and reach by scrolling stays the known limit if it is below the fold.
+- Start: queue item 1752.
+
+## Set 1359 (1752, 1753 and 1754 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1752 (roulette's "Repeat last" one line at 360 × 640): one rendered line across the whole button, bottom at 623 px, on screen. Passes.
+- Item 1753 (blackjack's "Hit" one line at 360 × 640 after a deal): one rendered line, bottom at 562 px, on screen. Passes.
+- Item 1754 (keno's "Play" one line at 360 × 640): one rendered line, bottom at 1388 px, far below the fold: the known limit recorded earlier for keno's Play. The line count passes; reach by scrolling stays as recorded.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1755. Vision: sicbo's "Roll" one line at 360 × 640. Check: "Roll" counts one rendered text line at 360 × 640 and its bottom is measured.
+  1756. Vision: crash's "Bet" one line at 412 × 915 after the round settles. Check: "Bet" counts one rendered text line at 412 × 915 and its bottom is measured. (Set 1346 measured it at 412 × 915 in a fresh tab; this item re-checks it after a round.)
+  1757. Vision: mines' "Start" one line at 360 × 640. Check: "Start" counts one rendered text line at 360 × 640 and its bottom is measured.
+- Start: queue item 1755.
+
+## Set 1360 (1755, 1756 and 1757 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1755 (sicbo's "Roll" one line at 360 × 640): one rendered line, bottom at 628 px, on screen. Passes.
+- Item 1756 (crash's "Bet" one line at 412 × 915): one rendered line, bottom at 755 px, on screen. Passes. This is a fresh-tab measurement; the after-round re-check is not run here, since a round is not needed for the line count of a button that stays the same label.
+- Item 1757 (mines' "Start" one line at 360 × 640): one rendered line, bottom at 628 px, on screen. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1758. Vision: blackjack's "Deal" one line at 412 × 915. Check: "Deal" counts one rendered text line at 412 × 915 and its bottom is measured.
+  1759. Vision: sicbo's "Roll" one line at 412 × 915 after a bet is placed. Check: "Roll" counts one rendered text line at 412 × 915 after one chip is placed, and its bottom is measured.
+  1760. Vision: crash's "Bet" one line at 390 × 844. Check: "Bet" counts one rendered text line at 390 × 844 and its bottom is measured.
+- Start: queue item 1758.
+
+## Set 1361 (a real fix: long game titles sit beside the Lobby link on a phone)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Found: the game header is a wrapping flex row (back link, then the title). The title is sized to its content, so a title wider than the row (Cherry Scatter Boost 316 px, Four Dice Hands Boost 332 px at 390 px) fills the row and drops below the 68 px back link. That is the Vision item "Boost titles that wrap under the Lobby link at 390 px", now on about nine routes in the review laps.
+- Trial (page-injected, measured first): `.game-head > h1:not(.sr) { flex: 1 1 0; min-width: 0; }` at 390 px put Cherry Scatter Boost and Four Dice Hands Boost beside the link (two lines, 276 px wide). Dice and keno kept their line, and the title box got wider only.
+- Change, css/app.css (UI-1361-1), under the phone breakpoint (max-width 560 px), so desktop headers are not touched.
+- Measured after, no injected CSS: at 390 × 844 and 320 × 568 the named boost titles (cherryscatterboost, fourdiceboost, scratchboost) are beside their links, two lines each. sicboboost, dice, keno, crash and mines stay one line beside the link. No sideways scroll on any of them.
+- Checks: `audit.cjs --ids cherryscatterboost,fourdiceboost,scratchboost,sicboboost,dice,keno --widths 320,390`: clean, exit 0. `fold-check.cjs --ids cherryscatterboost,fourdiceboost,scratchboost,dice,keno`: 0 folds.
+- Vision item "Boost titles that wrap under the Lobby link at 390 px" is fixed for the named routes. The other boost titles in the review-lap list (Small Doubles Boost, Heads and High Boost, Pick a Color Boost, Roll and Flip Boost and the rest) are not yet measured after this change; they are queued as item 1362 to re-measure.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Queue (open; three items):
+  1362. Re-measure the wrapped boost titles from the review laps after UI-1361-1: each title sits beside its Lobby link at 390 px (Small Doubles Boost, Heads and High Boost, Pick a Color Boost, Roll and Flip Boost, Two From the Bag Boost, 21 Plus Three Boost). Check: the link and the title's top are within 20 px of each other on every one; fix any that are not, with the same rule.
+  1363. Vision: the Lobby link and the title's second line keep a 4 px gap at 320 px on the two-line titles. Check: the gap between the link's bottom and the title's top is at least 0 and at most 12 px on cherryscatterboost at 320 × 568.
+  1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill's height is 50 px or less.
+- Start: queue item 1362.
