@@ -1266,6 +1266,8 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 @media (orientation: landscape) and (max-height: 430px) { .game.symbols .ck-picks > .ck-num { flex: 0 0 calc((100% - 16px) / 3); height: 96px; } }
 /* UI-O1032-1: Dice Duel's two dice rows sat one above the other on a phone held sideways (the screen was 459 px tall, Roll 788 px down). Each stat now sits beside its dice, two columns: the screen is 276 px and Roll is 605 px down at 667 by 375. */
 @media (orientation: landscape) and (max-height: 430px) { .game.diceduel .ck-screen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-items: center; } }
+/* UI-O1034-1: Two Dice on a phone held sideways: dice 84 px instead of 110, and the eleven numbers in two rows of six at 44 px (still a full tap target). Roll 681 to 639 px at 667 by 375. The stat panel stays below the picks: it sits outside the dice screen, so moving it is a markup change, not a rule. */
+@media (orientation: landscape) and (max-height: 430px) { .game.twodice .ck-die { width: 84px; height: 84px; } .game.twodice .ck-picks > .ck-num { flex: 0 0 calc((100% - 40px) / 6); min-width: 0; height: 44px; min-height: 44px; } }
 /* P1 (ui block 1019 queue): on a desktop window 800 px tall, Pachinko's Drop a ball ended at 808 px, 8 px under the fold: the 380 px board is 565 px
    tall, and the game head and the HUD sit above it. Above 560 px wide the board's width follows the window height, (100vh - 255px) × 0.67, which is
    365 px at 800 px tall and puts Drop at about 786 px; a window 822 px or taller keeps the full 380 px. Phones are not changed (the 560 px rule above). */

@@ -3768,4 +3768,16 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. Apply the combination that measures best, as one landscape rule in `css/app.css` (UI-owned) with its `UI-O1034-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids twodice,twodiceboost` shows the lower Roll bottom, and a screenshot (scratchpad) shows the dice and stats whole and not overlapping.
 3. `node tools/ui/audit.cjs --widths 320,390 --ids twodice,twodiceboost` (portrait unchanged). Check: exit 0.
 
-- Next: item 1 of set 1034 (measure the Two Dice options).
+## Set 1034 result (2026-12-09)
+- Item 1 DONE (Playwright at 667 by 375, `#/twodice`; Roll bottom in px): base 681; dice 84 px 655; picks as two rows of six at 44 px 665; combined 639. The stat-panel option is not CSS-only (`.dice-panel` sits outside the dice screen), so it is not measured here.
+- Item 2 DONE (rule `UI-O1034-1` in `css/app.css`, landscape block): the combined option. `landscape-check.cjs --ids twodice,twodiceboost`: Roll 681 to 639 px on both routes. Screenshot checked: `scratchpad/probe/twodice-landscape.png`, totals legible, 44 px targets. Still 264 px below the viewport: the height-limit decision (set 1021) stands.
+- Item 3 PASS: `audit.cjs --widths 320,390 --ids twodice,twodiceboost` exit 0: clean (portrait unchanged).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1035 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games: the next Roll bottom at 667 by 375 is Chuck-a-Luck (`chuckaluck`, `chuckaluckboost`, 622 px, set 1029). Trace it as in set 1033 and name the tallest block. Check: the block and height are written here.
+2. If one rule in `css/app.css` (UI-owned) gives a measured drop, make it as in sets 1031, 1032 and 1034, with its `UI-O1035-1` note. Check: `landscape-check.cjs --viewports 667x375 --ids chuckaluck,chuckaluckboost` shows the lower bottom, and a screenshot (scratchpad) is checked. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids chuckaluck,chuckaluckboost` (only if item 2 changed CSS). Check: exit 0.
+
+- Next: item 1 of set 1035 (trace Chuck-a-Luck).
