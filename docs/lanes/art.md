@@ -13766,7 +13766,8 @@ Queue 913 (2026-12-09, DONE, PASS, no change): boost stage cover at 430x932@2, t
 Queue 914 (2026-12-09, DONE, PASS, no change): portrait stage cover at 412x915@2, three runs: 991 by 1524 and 994 by 1529 px, 41.4 dB (NEAR, kept).
 Queue 915 (2026-12-09, DONE, PASS, no change): desktop stage cover at 1366x768@1.375, three runs: 1378 by 861 and 1382 by 864 px, 41.3 dB (NEAR, kept; the same desktop family as queue 893).
 Queue 916 (2026-12-09, DONE, PASS, no change): logo at 1366x768@1.375, three runs: `logo-gem-rush-288` at 237 by 59 px, 45.6 dB (kept).
-Queue 917 next, from the Vision list: the boost logo at the same window on slotsboost (`logo-gem-rush-boost-320`, read at 1280x800@1.5 in queue 894 at 45.8 dB), three runs, read only. Same rule as before.
+Queue 917 (2026-12-09, DONE, PASS, no change): boost logo at 1366x768@1.375 on slotsboost, three runs: `logo-gem-rush-boost-288` at 237 by 59 px, 45.9 dB (kept).
+Queue 918 next, from the Vision list: the normal SPIN at 1366x768@1.375 (the pill at this window, the 1.375 density falls in the 1.37 to 1.45 band of `css/scene.css`), three runs, read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
