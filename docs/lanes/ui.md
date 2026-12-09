@@ -49608,3 +49608,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1427. Vision: `odds-split.cjs --lobby` reads the lobby tiles' descriptions for "N to M" splits at 390 px. Check: `--lobby --widths 390` exits 0 and prints its own summary line.
   1428. Vision: `odds-split.cjs --halves 1/2` runs one half of the route list, so the two-half run is one command each. Check: `--halves 1/2` and `--halves 2/2` each finish under 290 seconds, and their screen counts sum to 323.
 - Start: queue item 1426.
+
+## Set 1388 (items 1426, 1427 and 1428 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1426: `audit.cjs all` prints two information lines before the ALL line: the odds NO-ODDS counts for game screens and Paytable dialogs. They are counts, not findings, so the ALL total and the exit code are unchanged. Checked on dice, keno and packrip (3 of 3 screens, 1 of 1 dialog). Shipped as 601e3ada.
+- Item 1427: `odds-split.cjs --lobby` reads the lobby tiles' .tile-blurb text at 390 px. Result: clean, 323 tile descriptions, 7 "N to M" phrases, exit 0. The first version counted phrases as tiles, which was wrong; fixed to count the visible tiles and the phrases separately.
+- Item 1428: `odds-split.cjs --halves k/n` runs the k-th of n runs of the route list in order. Both halves at 390 px: 1/2 finished in 140 seconds (162 screens, 115 no-odds, exit 0), 2/2 in 114 seconds (161 screens, 20 no-odds, exit 0). 162 + 161 = 323, the full count.
+- Decision: `--halves` slices the route list after `--ids` filtering, so the two options combine. Rejected: a separate half-size flag, which would need its own argument rules.
+- A bad argument (`--halves 3/2`) exits 1 with a message. Checked.
+- Two stray report files were written outside the repo during testing and removed: `/home/user/scratchpad_probe.txt` and `/home/user/x`. Recorded so the next session checks its test paths.
+- The item 1423 run before this one failed silently: `/usr/bin/time` is not installed. Shell `date` is used for timing now.
+- No game or shared file changed. Tooling only, so no CHANGELOG entry.
+- Queue (open):
+  1429. Vision: `odds-split.cjs --lobby` also runs at 1280 px, with the same summary line, so a desktop-width lobby check exists. Check: `--lobby --widths 1280` exits 0 and prints its own summary line.
+  1430. Vision: `audit.cjs all` accepts `--halves k/n` the way odds-split does, so a whole-lobby audit can be timed in halves. Check: `audit.cjs all --halves 1/2` runs and exits 0 or 1 with its ALL line.
+  1431. Vision: the NO-ODDS report file's family list names the game screens with no odds phrase by their lobby name, not their route id. Check: the report line for a known family (dicerace) shows its lobby name.
+- Start: queue item 1429.
