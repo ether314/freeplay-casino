@@ -48539,3 +48539,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1622. Vision: dice's odds slider stays on screen at scroll 0 at 390 × 844 (the 1601 check at 390 was measured once; repeat after the sets 1299 to 1310 changes). Check: the visible `input[type=range]` on #/dice has its top and bottom inside 0 to 844 px at 390 × 844.
   1623. Vision: blackjack's Deal is on screen at scroll 0 at 360 × 640 (a short phone at a larger width). Check: blackjack's exact "Deal" button bottom is at most 640 px at scroll 0 at 360 × 640.
 - Start: queue item 1621.
+
+## Set 1312 (1621 and 1622 pass; 1623 fixed in css/app.css; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1621 (baccarat's Deal reachable by scrolling at 320 × 568): after scrolling, Deal sits at 255 to 311 px. Passes.
+- Item 1622 (dice's odds slider on screen at scroll 0, 390 × 844): top 572, bottom 616. Passes.
+- Item 1623 (blackjack's Deal on screen at scroll 0, 360 × 640): failed at 647 px (7 px below the screen). The 222 px short-phone rule stops at 600 px tall, so it did not cover this size.
+  - Fix (UI-1623-1, `css/app.css`, after the UI-1305-1 rule): `@media (max-width: 360px) and (min-height: 601px) and (max-height: 660px) { body .game.blackjack .felt { height: 276px; } }`. Trial values: 240 px gave 600, 230 px gave 590, and 276 px was chosen to leave a little room (bottom 636 px). Measured on the live file: 360 × 640 Deal bottom 636, felt 276. 320 × 568 still gives Deal 568 and felt 222. 360 × 800 still gives Deal 647 and felt 287, so taller phones keep their felt. The layout audit for blackjack at 320 and 360 is clean.
+  - Changelog: "UI lane: blackjack's Deal button is on screen at 360 by 640".
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1624. Vision: blackjack's Deal is on screen at scroll 0 at 375 × 667. Check: blackjack's exact "Deal" button bottom is at most 667 px at scroll 0 at 375 × 667.
+  1625. Vision: dice's Roll is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, dice's exact "Roll" button top and bottom are inside 0 to 640 px.
+  1626. Vision: baccarat's Deal is on screen at scroll 0 at 360 × 640 (record it either way). Check: baccarat's exact "Deal" button bottom is at most 640 px at scroll 0 at 360 × 640.
+- Start: queue item 1624.
