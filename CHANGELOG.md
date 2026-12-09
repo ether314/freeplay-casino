@@ -1,3 +1,7 @@
+## UI lane: Dice Duel puts each score beside its dice on a phone held sideways
+
+On a phone turned sideways, Dice Duel stacked the YOU dice above the HOUSE dice, so the Roll button sat about 788 px down. Each score now sits beside its dice, and Roll is 605 px down (Dice Duel and Dice Duel Boost). In portrait nothing changes.
+
 ## UI lane: Six Symbols shows its six picks in three columns on a phone held sideways
 
 On a phone turned sideways (about 375 to 430 px tall), Six Symbols stacked its six picks in two columns, so the Roll button sat about 618 px below the screen and you had to scroll past the whole board to reach it. The picks are now three columns of 96 px, and the Roll button is 715 px down instead of 993 px. In portrait nothing changes.
