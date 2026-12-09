@@ -50284,3 +50284,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1612. Vision: `dot-start.cjs --paytable --widths 390`. Check: 0 findings on every Paytable dialog.
   1613. Vision: `odds-split.cjs --widths 320`. Check: exit 0; NO-ODDS count recorded.
 - Start: queue item 1611.
+
+## Set 1444 (items 1611 to 1613 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1611: `landscape-check.cjs --viewports 844x390 --ids cherryscatter,rollflip,sumtoten,tworeel`: 4 screens, 0 sideways scroll, 0 main action below the viewport, 0 dialogs with Close out of reach, exit 0.
+- Item 1612: `dot-start.cjs --paytable --widths 390`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1613: `odds-split.cjs --widths 320`: ODDS clean on 329 game screens at 320 px, exit 0. NO-ODDS count 139 of 329 is a count, not a finding.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1614. Vision: `text-widows.cjs --widths 320`. Check: 0 one-word last lines across the lobby and every game screen.
+  1615. Vision: `arcade-hud.cjs --widths 320,390`. Check: exit 0; each stat label and value inside its box.
+  1616. Vision: `contrast` mode of audit.cjs in the background with `--report`. Check: report ends DONE and any line that fails on a second measurement is recorded or fixed.
+- Start: queue item 1614.
