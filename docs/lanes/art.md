@@ -13694,7 +13694,8 @@ Queue 863 (2026-12-09), results at 412x915@1: lobby symbols 6 pairs, lowest 42.6
 Queue 864 (2026-12-09), results at 412x915@1.5, three runs: stage-gem-portrait cover at 743 by 1143 px 41.6 dB (NEAR, the portrait family above the 1.25 boxes, kept); reel-velvet 43.6. Nothing under 41.
 Queue 865 (2026-12-09), results at 412x915@1.25, three runs: portrait cover at 621 by 956 px 40.5 dB (UNDER, the parked 1.25 family; added to its Blocked entry). spin-gem-384 42.0 (kept). No copy changed.
 Queue 866 (2026-12-09), results at 412x915@1.25, three runs: light bar lightbar.webp at 382 by 11 px 52.8 dB (kept).
-Queue 867 next: the light bars are read at every phone density in the list; the parked portrait family is recorded. Next, from the Vision list: the lobby symbols and dice at 360 by 800 at 1.25x (`WINDOWS=360x800 DS=1.25 MIN=42`, then `lobbytiles.cjs` at `VIEWS=360x800@1.25` with `score_tiles.py`), read only. Same rule as before.
+Queue 867 (2026-12-09), results at 360x800@1.25: lobby symbols 6 pairs, lowest 45.66 dB; lobby dice lowest 43.59 dB. Both above 42.
+Queue 868 next: the phone 1.25x set is complete (reel family parked, light bar, lobby symbols and dice). Next, from the Vision list: the paytable icons at 360 by 800 at 1.25x (drawn copy, `ptdrawn.py` at the 45 device px box), read only. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
