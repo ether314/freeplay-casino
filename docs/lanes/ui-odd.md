@@ -5177,3 +5177,17 @@ The other routes in the 22-route list are accepted or owner items: roulette, ken
 - Set 1190 queue (2026-12-09):
   1. Fold probe tolerance: count a control only when its bottom passes 376 px (a pixel of slack), and re-run the zoom-on count over the 318 routes. Check: the four routes above drop to 0; the owner and scroll routes are unchanged; record the new total.
   2. Write set 1191 from the Vision list (the lane has none left in its queue).
+
+## Set 1190 item 1 result (2026-12-09): fold probe with a 1 px tolerance
+
+Probe: zoomtol.cjs (a control counts only when its bottom passes 376 px), all 318 routes over HTTP, list in docs/lanes/reports/zoom-fold667-tol1.txt. Zoom on: 14 routes have a control below the fold (was 22). The eight routes that changed are the at-edge main actions (cherryscatter, cherryscatterboost, doublepick, doublepickboost, rps, rpsboost, suithunt, suithuntboost). The 14 that remain: roulette, keno, kenoboost, lottery, pickthree, pickthreeboost, bingo, dig, whack, strike (scroll boards, owner line in REVIEW.md) and ladder, ladderboost, coinstreak, coinstreakboost (the Climb row, owner item). Set 1190 closed.
+
+## Set 1191 queue (2026-12-09)
+
+The fold work at 667 by 375 has no unowned item left. The lane's next items, each with its check:
+1. Portrait fold at 390 by 844: the main action's bottom on each game route at 390 by 844 (a probe like zoomtol at that viewport, portrait). Check: a count per route, recorded; no change in this item.
+2. Portrait tap sizes at 320 by 568 (the narrow phone, portrait): every visible control under 44 px drawn, per route. Check: a count recorded; a fix only for routes with at most three controls.
+3. Headers: the shared topbar's height at 320 by 568 portrait (wraps?). Check: the height recorded per width (320, 360, 390); no change unless it wraps to three rows.
+4. Game-screen zoom at 1280 by 720 desktop: confirm the zoom rule does not apply (it is limited to 420 px tall), and record a count of controls drawn under 44 px at desktop. Check: the count is recorded; zero or a named list.
+5. Ship notes with `node tools/lane/ship.cjs`; any CSS change in this set ships with its own smoke test.
+- Started: item 1 (portrait fold at 390 by 844).
