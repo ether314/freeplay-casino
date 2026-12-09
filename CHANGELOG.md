@@ -1,3 +1,7 @@
+## UI lane: Cherry Scatter's reels are shorter on a phone held sideways
+
+On a phone held sideways, Cherry Scatter's six cells were 84 px tall inside a frame with 18 px of space above and below. The cells are 64 px and the space is 8 px, so Spin moves up from 467 to 411 px at 667 by 375 (and the boost to the same). The hearts stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Cherry Scatter, Vault Key and Dragon Tiger are shorter on a phone held sideways
 
 On a phone held sideways, these three screens stacked their chips in a block, and Cherry Scatter and Vault Key put their odds in two rows. The chips and odds now sit on one row each, and the messages are tighter, so Spin moves up from 526 to 467 px, Deal on Vault Key from 554 to 495 px, and Deal on Dragon Tiger from 523 to 506 px at 667 by 375. Each pill and message keeps its text, and the portrait layout is unchanged.
