@@ -11224,6 +11224,16 @@ RESULT 971 (2026-12-09, DONE, notes only): `REVIEW.md` still lists the art lane'
 5. (queue 972) A final byte table for the whole lobby at 1920x1080@2 after queues 937, 943 and 951 (the 308 gem rush, the 232 crown and the 272 blackjack), against queue 932's 490,286 bytes. Measurement only; one RESULT line.
 RESULT 972 (2026-12-09, DONE, PASS, measurement): the lobby at 1920x1080@2, 13 files, 451,328 bytes now, against 490,286 at queue 932: down 38,958. The three changes predict -38,970 (308 gem rush -35,640, crown 232 -6,852, blackjack 272 +3,522); the 12-byte difference is rounding in the file list.
 
+### Vision (round, 2026-12-09, after queues 968 to 972; the queue is spent, and the remaining items are measurement-led)
+
+Note for the next session: the lane's copy reads are now above 42 at every width swept except the parked families in Blocked (the portrait cover at 1.25x, the diamond at 129 device px, the crown at 147). The useful work left is bytes and coverage, not new bars.
+
+1. (queue 973) Byte survey: the largest 20 files the machine route draws across the 1.5x and 2x views in one BOOST=1 run (union of names, `ls -l`), ranked, in one RESULT line. Measurement only.
+2. (queue 974) The lobby's sharp symbols at 1.5x (`emerald-192`, `topaz-192`, `crown-220` drawn at 138 to 174 px): three runs at 1366x1024@1.5 to check the lowest read in that row, recorded. Read only.
+3. (queue 975) The machine's sheen (`spin-sheen-56` at 99 dB at 1366x768@1.375): is the 56 copy the smallest the sheen needs at that box? Measure the 1.6 KB file against a 40 px copy at the same box; adopt only if the smaller copy reads above 45. Check: both reads and both sizes.
+4. (queue 976) The `stage-gem` desktop cover (50,674 bytes, 41.3 dB at 1280x800@1.5): a q95 cut at the same box, the bytes and the read. Adopt only if the read stays at or above 41.3 and the file is at least 10 KB smaller (the owner's byte budget applies to the stage, so this is a candidate for the Blocked note, not a change).
+5. (queue 977) A closing check: `node tools/ui/audit.cjs --ids lobby,slots` (the layout audit the lane notes name) run in the foreground, to confirm the copy changes since queue 937 did not move any layout. Read the exit code; record it.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
