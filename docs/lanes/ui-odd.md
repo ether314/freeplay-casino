@@ -5081,3 +5081,8 @@ At 667 by 375 the second row (3 to 6) still ends at 399 px, 24 px over. Recorded
 4. Vision (to write): the Dice Race and Over or Under bet rows at 320 by 568 (phone held sideways, shortest width) for tap-size only. Check: tapsz clean at 568 by 320.
 5. Ship notes with `node tools/lane/ship.cjs`; a CSS change ships with `--smoke sicbo,sicboboost,dice,slots`.
 - Started: item 1 (Sic Bo at 667 by 375).
+
+## Set 1185 item 1 result (2026-12-09): Sic Bo at 667 by 375
+
+Rule UI-O1163-1 (667 by 375 only, max-width 700 with landscape): dice 52 px, tiles at the 44 px minimum, gaps 4 px. Clipall clean at 667 by 375 and 844 by 390 for sicbo and sicboboost; tap-size check clean; portrait audit clean at 320 and 390.
+- Next: item 2 (Penalty pitch bottom at 667 by 375).
