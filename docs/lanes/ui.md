@@ -50380,3 +50380,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1636. Vision: `title-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
   1637. Vision: `picture-gap.cjs --min 10 --widths 390`. Check: 0 pictures closer than 10 px, exit 0.
 - Start: queue item 1635.
+
+## Set 1452 (items 1635 to 1637 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1635: `odds-split.cjs --widths 390 --ids dice,keno,packrip`: ODDS clean on 3 game screens at 390 px, exit 0. NO-ODDS 3 of 3 is a count (these screens have no "N to M" phrase), not a finding.
+- Item 1636: `title-check.cjs --ids dice,keno,packrip`: the flag is accepted; 3 game routes, 3 titles name the game, 0 mismatches, exit 0.
+- Item 1637: `picture-gap.cjs --min 10 --widths 390`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. The width option is accepted and the run covers every route.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1638. Vision: `audit.cjs --ids dice,keno,packrip --widths 360`. Check: AUDIT clean, exit 0.
+  1639. Vision: `small-text.cjs --below 11`. Check: the count of visible text under 11 px at 390 px is recorded with its named classes; exit 0.
+  1640. Vision: `name-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+- Start: queue item 1638.
