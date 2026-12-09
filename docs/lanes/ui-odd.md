@@ -5247,3 +5247,8 @@ Probe (lobbytap.cjs): the lobby at 390 by 844 has no control drawn under 44 px. 
 - Started: item 2 (lobby filter chips).
 
 - Shipped 90e18ac1: whole-lobby smoke test (GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1) exit 0, errors none; route smoke on dice,slots,hilo passed. The first background run was killed at the turn end and produced no output; the foreground rerun is the record.
+
+## Set 1194 item 2 result (2026-12-09): lobby filter chips
+
+All five filter chips are 44 px tall at 320, 360, 390 and 844 px (tap size met). At 320 to 390 wide they take three rows (144 to 150 px of lobby height): the first chip, All games, spans the full row (the 481 to 899 px rule's pattern, in the phone's two-column grid), and the other four sit two to a row. Tried: 12 px side padding and a 6 px gap (UI-O1167-1); it only saved 8 px and kept three rows, so reverted. Decision: keep the two-column layout; the labels read in full, and five chips need three rows in two columns at any padding that keeps the labels whole. Not changed.
+- Set 1194 item 3 (keyboard focus outline on the lobby tiles' ENTER pill at 1280 by 720): next.
