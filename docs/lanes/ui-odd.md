@@ -4380,3 +4380,11 @@ This is the standard the lane has applied since set 1043. It is written here so 
   4. Facepick, fivefaces and fourfaces (460 px, the face family): their die row is 64 px (set 1069); a 56 px die on the face family with the same chip and odds rules as set 1098. Start: Roll bottom 460 px. Check: Roll bottom and the die pips at 2x.
   5. A landscape standard check across every route at 568x320 (a 568 px phone held sideways, the smallest common size): `landscape-check.cjs --viewports 568x320`, then the sideways and Close-reach figures only. Start: no figure yet at 568x320. Check: sideways 0 and Close out of reach 0 on every route; the below-fold count recorded for the owner.
 - Next: start item 3 (Rock Paper Scissors, the die-size step), measured first.
+
+## Set 1113 result (2026-12-09): Rock Paper Scissors' pictures at 56 px, partial (Vision 3 of set 1112)
+- Measured first: the pictures at 64 px (set 1099); Play bottom 451 px, boost 468 px.
+- Rule `UI-O1099-1` (edited in place, rps and boost): picture `.ck-die` 56 px.
+- Official: Play bottom 451 to 443 px and boost 468 to 460 px at 667 by 375; sideways 0; Close reachable. Portrait audit (`--widths 320,390 --ids rps,rpsboost`) exit 0. Screenshot at 667 by 375: both pictures whole.
+- Partial: Play is 68 px below the fold and boost 85 px. The header (the 80 px top bar, a ui-lane item, set 1086) and the choice row are the remaining blocks.
+- Next: Vision 1 of set 1112 (Pick a Box odds text at 568 by 320), measured first.
+

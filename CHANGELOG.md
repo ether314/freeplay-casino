@@ -1,3 +1,7 @@
+## UI lane: Rock Paper Scissors' pictures are a little smaller on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors' two pictures were 64 px. They are 56 px, so Play moves up from 451 to 443 px at 667 by 375, and the boost version from 468 to 460 px. Both pictures stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Two Dice's dice are a little smaller on a phone held sideways
 
 On a phone held sideways, Two Dice's two dice were 64 px. They are 56 px, so Roll moves up from 441 to 433 px at 667 by 375. The dice faces stay whole, and the portrait layout is unchanged.
