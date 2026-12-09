@@ -1,10 +1,4 @@
 bottom_px	route
-321	sixcount
-321	sixcountboost
-328	justonebig
-328	justonebigboost
-328	samehalf
-328	samehalfboost
 332	headshigh
 332	headshighboost
 332	tailseven

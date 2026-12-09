@@ -5652,3 +5652,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: justonebig and samehalf (328 px), measured the same way.
 
+
+## Set 1236 (2026-12-09): Just One Big and Same Half at 568 by 320
+- Rule UI-O1236-1 (landscape, max-height 330px), four routes (justonebig, justonebigboost, samehalf, samehalfboost): ck-screen margin-bottom 0, ck-pays margin-top 0, and the Roll button's padding 10 px top and bottom (was 14). The first two trims moved Roll from 328 to 325 px (not enough); the button padding brought it to about 317 px. The grid row is set by the bet-line, so the button trim shortens the row too.
+- Rejected: no other trims were needed; the bet-line is a flex row and the chips column is shorter than the button column, so the chips were not touched.
+- Count 229 to 225. Only the four target routes changed between the two runs (diffed route by route). Report file refreshed (226 lines incl. header).
+- Audit at 320 and 390 clean (4 screens); smoke test on the four routes, dice, slots.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: headshigh, headshighboost, tailseven, tailsevenboost (332 px), measured the same way.
