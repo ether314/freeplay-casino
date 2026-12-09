@@ -5356,3 +5356,8 @@ No change; all checks pass on the current main.
 - Report: docs/lanes/reports/portrait320-drawn44.txt.
 - Next: item 2 (360x740 drawn sizes).
 
+### Set 1200 item 2 result (2026-12-09)
+- 360x740 drawn sizes, all 318 routes: 318 with no visible control drawn under 44px. No CSS change needed.
+- Report: docs/lanes/reports/portrait360-drawn44.txt.
+- Next: item 3 (routes with one or two small controls at 320; none left after item 1 except Dig's board cells, accepted above). Item 4: ship notes.
+
