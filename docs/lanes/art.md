@@ -13303,7 +13303,9 @@ Queue 758 (2026-12-09):
 1. Vision: the bulb ring's stretch at the widest frame (1280 by 800, 1920 by 1080): read the frame's drawn box and confirm the ring is not stretched past its viewBox aspect (810 to 517, 1.57) by more than 10 percent. Check: the two aspect ratios in these notes.
 2. Vision: the standing audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
 
-Start: queue 758 item 1.
+1 RESULT (2026-12-09, DONE, measured in the browser): the frame's drawn box is 546 by 340 px at 1280 by 800 (aspect 1.604) and 780 by 487 px at 1920 by 1080 (aspect 1.601). The ring sits 39 px outside each side, so its box is 624 by 418 (aspect 1.49) at 1280 and 858 by 565 (aspect 1.52) at 1920, against the viewBox's 1.567. The stretch is about 5% at 1280 by 800 and about 3% at 1920 by 1080, under the 10% bar. The ring draws `bulb-ring-wide.svg` at both sizes (computed style checked).
+
+Start: queue 758 item 2 (standing audit; run after the next srcset or css change).
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
