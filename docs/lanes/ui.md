@@ -47454,3 +47454,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1395. Vision: the title-check and name-check still pass after the whole-lobby smoke test (guard after 1393). Check: both exit 0 (to be run).
 - Start: queue item 1393.
 
+## Set 1233 (1393 to 1395 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1393 (whole-lobby smoke test): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` run in the background (pid in `.git/lane-waiting`, released after exit). 314 route entries in the progress file; all 314 report `"errors":"none"`. The first foreground attempt was killed at the 590 s wrapper (exit 124), as in set 1210; the background run was the one read. Passes.
+- Item 1394 (layout audit on the six chip games at 568 px): `node tools/ui/audit.cjs --ids crash,keno,mines,sicbo,pickthree,roulette --widths 568` exits 0 ("AUDIT: clean (6 game screens and the lobby)"). Passes.
+- Item 1395 (title and name guards after the smoke run): `node tools/ui/title-check.cjs` exits 0; `node tools/ui/name-check.cjs` exits 0. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1396. Vision: the chip games' result lines are at most two lines at 568 px (the layout width checked in 1394 also has the result text). Check: `.dice-message` height at most 54 px on each of the six at 568 × 844 (to be measured).
+  1397. Vision: the sicbo and pickthree short-phone rules do not apply at 568 px (the rule is max-width 360). Check: `.sb-dice .craps-die` and `.ck-dice .ck-die` widths at 568 × 844 match their 560-breakpoint sizes (84 px and 60 px) (to be measured).
+  1398. Vision: the lobby tile count is still 313 games (no tile lost in the shared lobby files this session). Check: `node tools/ui/title-check.cjs` prints 313 game routes and 0 mismatches (to be re-run).
+- Start: queue item 1396.
+
