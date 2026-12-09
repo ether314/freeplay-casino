@@ -50644,3 +50644,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1694. Vision: `landscape-check.cjs --viewports 844x390`, full run. Check: sideways 0 on every route; any below-viewport count recorded as the height limit.
   1695. Vision: `dialog-widows.cjs --width 533`. Check: 0 one-word last lines, exit 0.
 - Start: queue item 1693.
+
+## Set 1474 (items 1693 to 1695 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1693: `picture-gap.cjs --min 10 --widths 320`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0. The width option is accepted.
+- Item 1694: `landscape-check.cjs --viewports 844x390` (full run): 333 screens, 0 sideways scroll, 0 dialogs with Close out of reach, 396 dialogs opened, 19 main actions below the 390 px viewport, exit 1. The 19 are the recorded landscape height limit, which the tool counts and exits 1 on by design (set 1402 recorded the family). For comparison, the default landscape run recorded 40 in an earlier set; 19 now is fewer, and no route is newly reported as sideways or unreachable. Recorded; no fix in this set, because the buttons sit inside stages the games lane sizes.
+- Item 1695: `dialog-widows.cjs --width 533`: 395 dialogs at 533 px, 875 paragraphs, 0 one-word last lines, exit 0. The tool now names the width in its summary (set 1455).
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1696. Vision: list the 19 landscape below-viewport routes from set 1474 (`landscape-check.cjs --viewports 844x390` with its per-route output saved to the scratchpad) and write their ids here. Check: 19 ids named, each with its button bottom px.
+  1697. Vision: `focus-return.cjs --width 533`. Check: exit 0.
+  1698. Vision: `text-widows.cjs --widths 1280 --ids dice,keno,packrip`. Check: 0 one-word last lines, exit 0.
+- Start: queue item 1696.
