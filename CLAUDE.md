@@ -5,6 +5,17 @@ agents work on it in parallel, each in its own lane. No accounts, no purchases, 
 no prizes: `README.md` lists what is left out on purpose (streak bonuses, fake winner tickers,
 buying tokens), and that list stays left out. The one refill is the Add button under ₿100.00, by the owner's choice on 2026-11-29.
 
+## Reference games: clone the style closely, not the content
+
+Owner's decision, 2026-12-09: a game here may follow a real game's **look, layout, mechanics and presentation as closely as it likes**: for card
+games that means the frame layout (name bar, attribute mark, level stars, art box, type line, text box, stat strip), the frame colors, the foil and
+rarity finishes, and the pack, tear and reveal ceremony. Earlier notes that bar even a similar "card layout" (`docs/lanes/games.md`, "Original IP only")
+are superseded by this.
+
+What stays out, because it is another company's copyrighted or trademarked work and cannot be shipped here whatever the repo says: that game's
+actual card names, monsters and characters, its artwork and card text, and its logos and trademarks. The creatures, names, pictures and wording are
+this project's own. The no-purchase, no-cash-out and no-prize rules above apply to every game.
+
 The lanes, the files each one owns and the rules for working unattended are in
 `docs/lanes/README.md`, imported here so every session starts with them:
 

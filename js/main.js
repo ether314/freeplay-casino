@@ -2,6 +2,7 @@
 import * as store from './store.js';
 import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from './ui.js';
 import * as lobby from './lobby.js';
+import * as gameArt from './games/new-game-art.js'; // lobby pictures for the 2026-12-09 games (games lane)
 import { startAmbient } from './fx.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as audio from './audio.js';
@@ -148,20 +149,20 @@ const GAMES = [
   { id: 'risingboost', name: 'Rising Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · each higher than the last pays 6.39× · 102% return', mod: lazy('./games/rising-boost.js'), art: lobby.artRising },
   { id: 'switchgrid', name: 'Switch Grid', cat: 'table', badge: 'NEW', blurb: 'A scrambled grid of lights · fewest presses to clear it · 96% return', mod: lazy('./games/switchgrid.js'), art: lobby.artPickBox },
   { id: 'switchgridboost', name: 'Switch Grid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · scrambled lights · a dark grid pays 421.82× · 102% return', mod: lazy('./games/switchgrid-boost.js'), art: lobby.artPickBox },
-  { id: 'geartrain', name: 'Gear Train', cat: 'table', badge: 'NEW', blurb: 'Three meshed gears · more turns to line up pays more · 96% return', mod: lazy('./games/geartrain.js'), art: lobby.artThreeDice },
-  { id: 'geartrainboost', name: 'Gear Train Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three meshed gears · long trains pay 9.39× · 102% return', mod: lazy('./games/geartrain-boost.js'), art: lobby.artThreeDice },
-  { id: 'cheapestroute', name: 'Cheapest Route', cat: 'table', badge: 'NEW', blurb: 'A grid of tolls · the cheapest route pays · 96% return', mod: lazy('./games/cheapestroute.js'), art: lobby.artPickBox },
-  { id: 'cheapestrouteboost', name: 'Cheapest Route Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a grid of tolls · costs 12 and 13+ pay more · 102% return', mod: lazy('./games/cheapestroute-boost.js'), art: lobby.artPickBox },
-  { id: 'symmetrygrid', name: 'Symmetry Grid', cat: 'table', badge: 'NEW', blurb: 'A light and dark grid · turned and flipped · symmetry pays · 96% return', mod: lazy('./games/symmetrygrid.js'), art: lobby.artPickBox },
-  { id: 'symmetrygridboost', name: 'Symmetry Grid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a light and dark grid · all eight symmetries pay 19.08× · 102% return', mod: lazy('./games/symmetrygrid-boost.js'), art: lobby.artPickBox },
-  { id: 'mirrormaze', name: 'Mirror Maze', cat: 'table', badge: 'NEW', blurb: 'A beam bounces off mirrors · more bounces pay more · 96% return', mod: lazy('./games/mirrormaze.js'), art: lobby.artPickBox },
-  { id: 'mirrormazeboost', name: 'Mirror Maze Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a beam and mirrors · a long path pays 15.84× · 102% return', mod: lazy('./games/mirrormaze-boost.js'), art: lobby.artPickBox },
-  { id: 'tidepools', name: 'Tide Pools', cat: 'table', badge: 'NEW', blurb: 'Six columns · rain fills the dips · more water pays more · 96% return', mod: lazy('./games/tidepools.js'), art: lobby.artPickBox },
-  { id: 'tidepoolsboost', name: 'Tide Pools Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six columns and rain · a flood pays 13.22× · 102% return', mod: lazy('./games/tidepools-boost.js'), art: lobby.artPickBox },
-  { id: 'roombooking', name: 'Room Booking', cat: 'table', badge: 'NEW', blurb: 'Five bookings sorted into rooms · fewer rooms pays big · 96% return', mod: lazy('./games/roombooking.js'), art: lobby.artPickBox },
-  { id: 'roombookingboost', name: 'Room Booking Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five bookings and rooms · one room pays 63.83× · 102% return', mod: lazy('./games/roombooking-boost.js'), art: lobby.artPickBox },
-  { id: 'mapcolors', name: 'Map Colors', cat: 'table', badge: 'NEW', blurb: 'Six regions · fewest colors that keep neighbors apart pays · 96% return', mod: lazy('./games/mapcolors.js'), art: lobby.artPickBox },
-  { id: 'mapcolorsboost', name: 'Map Colors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six regions and colors · a rare map pays 1,699.28× · 102% return', mod: lazy('./games/mapcolors-boost.js'), art: lobby.artPickBox },
+  { id: 'geartrain', name: 'Gear Train', cat: 'table', badge: 'NEW', blurb: 'Three meshed gears · more turns to line up pays more · 96% return', mod: lazy('./games/geartrain.js'), art: gameArt.artGearTrain },
+  { id: 'geartrainboost', name: 'Gear Train Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three meshed gears · long trains pay 9.39× · 102% return', mod: lazy('./games/geartrain-boost.js'), art: gameArt.artGearTrain },
+  { id: 'cheapestroute', name: 'Cheapest Route', cat: 'table', badge: 'NEW', blurb: 'A grid of tolls · the cheapest route pays · 96% return', mod: lazy('./games/cheapestroute.js'), art: gameArt.artCheapestRoute },
+  { id: 'cheapestrouteboost', name: 'Cheapest Route Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a grid of tolls · costs 12 and 13+ pay more · 102% return', mod: lazy('./games/cheapestroute-boost.js'), art: gameArt.artCheapestRoute },
+  { id: 'symmetrygrid', name: 'Symmetry Grid', cat: 'table', badge: 'NEW', blurb: 'A light and dark grid · turned and flipped · symmetry pays · 96% return', mod: lazy('./games/symmetrygrid.js'), art: gameArt.artSymmetryGrid },
+  { id: 'symmetrygridboost', name: 'Symmetry Grid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a light and dark grid · all eight symmetries pay 19.08× · 102% return', mod: lazy('./games/symmetrygrid-boost.js'), art: gameArt.artSymmetryGrid },
+  { id: 'mirrormaze', name: 'Mirror Maze', cat: 'table', badge: 'NEW', blurb: 'A beam bounces off mirrors · more bounces pay more · 96% return', mod: lazy('./games/mirrormaze.js'), art: gameArt.artMirrorMaze },
+  { id: 'mirrormazeboost', name: 'Mirror Maze Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a beam and mirrors · a long path pays 15.84× · 102% return', mod: lazy('./games/mirrormaze-boost.js'), art: gameArt.artMirrorMaze },
+  { id: 'tidepools', name: 'Tide Pools', cat: 'table', badge: 'NEW', blurb: 'Six columns · rain fills the dips · more water pays more · 96% return', mod: lazy('./games/tidepools.js'), art: gameArt.artTidePools },
+  { id: 'tidepoolsboost', name: 'Tide Pools Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six columns and rain · a flood pays 13.22× · 102% return', mod: lazy('./games/tidepools-boost.js'), art: gameArt.artTidePools },
+  { id: 'roombooking', name: 'Room Booking', cat: 'table', badge: 'NEW', blurb: 'Five bookings sorted into rooms · fewer rooms pays big · 96% return', mod: lazy('./games/roombooking.js'), art: gameArt.artRoomBooking },
+  { id: 'roombookingboost', name: 'Room Booking Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five bookings and rooms · one room pays 63.83× · 102% return', mod: lazy('./games/roombooking-boost.js'), art: gameArt.artRoomBooking },
+  { id: 'mapcolors', name: 'Map Colors', cat: 'table', badge: 'NEW', blurb: 'Six regions · fewest colors that keep neighbors apart pays · 96% return', mod: lazy('./games/mapcolors.js'), art: gameArt.artMapColors },
+  { id: 'mapcolorsboost', name: 'Map Colors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six regions and colors · a rare map pays 1,699.28× · 102% return', mod: lazy('./games/mapcolors-boost.js'), art: gameArt.artMapColors },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
   { id: 'bracket', name: 'Bracket', cat: 'table', badge: 'NEW', blurb: 'Eight teams drawn · when do seeds 1 and 2 meet · 96% return', mod: lazy('./games/bracket.js'), art: lobby.artPickThree },

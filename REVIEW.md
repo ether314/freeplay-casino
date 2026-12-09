@@ -362,3 +362,4 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 
 
 - [ ] Person-only (ui lane, 2026-12-09, set 1193 item 3): at 844 by 390 (landscape), 180 of 318 routes draw their bet chips and half, double and clear buttons at 33 px, under the 44 px tap minimum, because the 0.75 zoom shrinks them. Enlarging them to 44 px pushes 106 routes' controls below the fold (measured, set 1189). Decide: keep 33 px chips on phones held sideways, or accept a lower fold. Lane evidence: docs/lanes/reports/landscape844-drawn44.txt and trial-chip59-fold667.txt.
+- [ ] Person-only (art lane, 2026-12-09, Pack Rip trading-card pass): on a real phone, tear a pack by dragging and watch the lid peel, the light and the flip of a Rare and a Legend: does the charge feel too long or too short (`BEAT` in `js/games/packrip.js`), is the foil readable in sunlight, and do the cards look like the genre you wanted? Also listen to the reveal sounds with the new flashes.
