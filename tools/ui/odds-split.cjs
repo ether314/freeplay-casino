@@ -21,6 +21,8 @@ const widths = opt('widths') ? list(opt('widths')).map(Number) : [1280, 390];
 const reportFile = opt('report');
 // --paytable: the Paytable dialog of each route that has one is read, instead of the screen's paragraphs
 const PAYTABLE = argv.includes('--paytable');
+// --lobby (item 1427): the lobby tiles' descriptions (.tile-blurb) instead of a game screen; one page, not one per route
+const LOBBY = argv.includes('--lobby');
 
 // item 1425: the no-odds list in the report, one line per family ("boostnames" and "boost" variants join their base)
 const families = (list) => {
@@ -93,6 +95,15 @@ const SPLITS = (sel = '.game p, .game .hint') => {
   }
   return { splits: out, odds };
 };
+// --halves k/n (item 1428): only the k-th of n runs of the route list, in order (323 routes: 1/2 is 162, 2/2 is 161)
+if (opt('halves')) {
+  const [k, n] = String(opt('halves')).split('/').map(Number);
+  if (!(n >= 1 && k >= 1 && k <= n)) { console.error(`--halves wants k/n with 1 <= k <= n, got ${opt('halves')}`); process.exit(1); }
+  const size = Math.ceil(ids.length / n);
+  ids = ids.slice((k - 1) * size, k * size);
+}
+// --lobby reads one page, so the route list is the lobby alone
+if (LOBBY) ids = ['lobby'];
 
 (async () => {
   let code = 0;
@@ -105,11 +116,13 @@ const SPLITS = (sel = '.game p, .game .hint') => {
     let screens = 0;
     let paytables = 0;
     let noPaytable = 0;
+    let lobbyTiles = 0;
+    let lobbyOdds = 0;
     const noOdds = []; // game screens with no "N to M" phrase at all (item 1422): a count, not a finding
     for (const w of widths) {
       for (const id of ids) {
         const page = await browser.newPage({ viewport: { width: w, height: Math.round(w * 2.16) } });
-        await page.goto(base + '#/' + id, { waitUntil: 'load' });
+        await page.goto(base + (LOBBY ? '#/' : '#/' + id), { waitUntil: 'load' });
         await page.waitForTimeout(500);
         if (PAYTABLE) {
           // --paytable: open the route's Paytable control (where it has one) and read the dialog; a route without one is skipped, and counted
@@ -128,19 +141,20 @@ const SPLITS = (sel = '.game p, .game .hint') => {
           await page.close();
           continue;
         }
-        const res = await page.evaluate(SPLITS);
+        const res = await page.evaluate(SPLITS, LOBBY ? '.tile-blurb' : undefined);
         const found = res.splits;
         screens++;
+        if (LOBBY) { lobbyTiles = await page.evaluate(() => [...document.querySelectorAll('.tile-blurb')].filter((e) => e.offsetParent).length); lobbyOdds = res.odds; }
         if (!res.odds) noOdds.push(id + '@' + w);
         for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} ${f} (an odds phrase breaks across two lines)`);
         await page.close();
       }
     }
     const sorted = [...lines].sort();
-    const where = PAYTABLE ? `${paytables} Paytable dialogs (${noPaytable} routes without a Paytable control, skipped) at ${widths.join(', ')} px` : `${screens} game screens at ${widths.join(', ')} px`;
+    const where = LOBBY ? `${lobbyTiles} lobby tile descriptions (${lobbyOdds} "N to M" phrase(s)) at ${widths.join(', ')} px` : PAYTABLE ? `${paytables} Paytable dialogs (${noPaytable} routes without a Paytable control, skipped) at ${widths.join(', ')} px` : `${screens} game screens at ${widths.join(', ')} px`;
     sorted.push(lines.length ? `ODDS: ${lines.length} odds phrase(s) split across lines on ${where}` : `ODDS: clean (${where}; no "N to M" phrase breaks across a line)`);
     if (PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${paytables} Paytable dialogs have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? '; listed in the report' : ''));
-    if (!PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${screens} game screens have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? `; listed in the report` : ''));
+    if (!PAYTABLE && !LOBBY) sorted.push(`NO-ODDS: ${noOdds.length} of ${screens} game screens have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? `; listed in the report` : ''));
     sorted.forEach((l) => console.log(l));
     code = lines.length ? 1 : 0;
     if (reportFile && reportFile !== true) fs.writeFileSync(reportFile, sorted.join('\n') + (noOdds.length ? '\nno odds phrase, by game family (boost variants folded in):\n' + families(noOdds).map((x) => '  ' + x).join('\n') : '') + `\nDONE exit=${code}\n`);
