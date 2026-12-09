@@ -11269,6 +11269,8 @@ RESULT 986 (2026-12-09, DONE, PASS, no change): the art lane's person-only maste
 RESULT 987 (2026-12-09, DONE, measurement): BOOST=1 slots at 1440x900@1.5, three runs: 18 files, 421,008 bytes, the same as queue 959. The 234 strip copies of queue 978 are drawn only at 2x, so the 1.5x machine state is unchanged.
 5. (queue 988) Notes housekeeping: the top log of `docs/lanes/art.md` states the usage figures are not visible; confirm that line is at the top and dated 2026-12-09. Notes only.
 RESULT 988 (2026-12-09, DONE, notes only): the header line at the top of this file now names the current Vision list, replacing the 2026-12-04 pointer. The usage-figure line stays in the top log as before.
+6. (queue 990) Read the halo win pictures and the star burst at two more windows with `WIN=1`: 1280 by 800 at 1.5x and 1440 by 900 at 2x, two runs each. Read only; the check is that no halo or burst line falls under 39 dB.
+RESULT 990 (2026-12-09, DONE, PASS, no change): `WIN=1` at 1280x800@1.5 (154 px halos, 127 to 128 px burst) and 1440x900@2 (234 px halos, 194 and 219 px burst), two runs. At 1280 by 800 the 288 halos read 44.6 to 54.5 dB (diamond 44.6, seven 46.1, crown 51.7, bars 54.5) and the star burst 50.3 to 50.5 dB. At 1440 by 900 the halos read 44.4 to 51.5 dB (seven 44.4, crown 46.7, amethyst 47.7, emerald 47.7, ruby 48.4, topaz 48.5, bars 51.5) and the burst 45.0 and 46.3 dB. No UNDER line in either run, so every line is kept.
 
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
