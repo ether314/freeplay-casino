@@ -108,8 +108,10 @@ const SPLITS = (sel = '.game p, .game .hint') => {
           });
           if (!clicked) { noPaytable++; await page.close(); continue; }
           await page.waitForTimeout(600);
-          const found = (await page.evaluate(SPLITS, '[role="dialog"] p, [role="dialog"] li, [role="dialog"] td, [role="dialog"] .hint, [role="dialog"] .muted')).splits;
+          const res = await page.evaluate(SPLITS, '[role="dialog"] p, [role="dialog"] li, [role="dialog"] td, [role="dialog"] .hint, [role="dialog"] .muted');
+          const found = res.splits;
           paytables++;
+          if (!res.odds) noOdds.push(id + '@' + w);
           for (const f of found) lines.push(`split    ${(id + '@' + w).padEnd(24)} Paytable: ${f} (an odds phrase breaks across two lines)`);
           await page.close();
           continue;
@@ -125,6 +127,7 @@ const SPLITS = (sel = '.game p, .game .hint') => {
     const sorted = [...lines].sort();
     const where = PAYTABLE ? `${paytables} Paytable dialogs (${noPaytable} routes without a Paytable control, skipped) at ${widths.join(', ')} px` : `${screens} game screens at ${widths.join(', ')} px`;
     sorted.push(lines.length ? `ODDS: ${lines.length} odds phrase(s) split across lines on ${where}` : `ODDS: clean (${where}; no "N to M" phrase breaks across a line)`);
+    if (PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${paytables} Paytable dialogs have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? '; listed in the report' : ''));
     if (!PAYTABLE) sorted.push(`NO-ODDS: ${noOdds.length} of ${screens} game screens have no "N to M" phrase (a count, not a finding)` + (noOdds.length ? `; listed in the report` : ''));
     sorted.forEach((l) => console.log(l));
     code = lines.length ? 1 : 0;
