@@ -1,3 +1,7 @@
+## UI lane: Rock Paper Scissors' title stays on one line on a phone held sideways
+
+On a phone held sideways, Rock Paper Scissors Boost's title wrapped to two lines, which pushed Play down. The title is 20 px and stays on one line in landscape. Play on the boost moves up from 404 to 387 px at 667 by 375, the same as the base game. The title is a little smaller in landscape on both routes, and the portrait layout is unchanged.
+
 ## UI lane: Two Dice's dice are a little smaller and the spacing is tighter on a phone held sideways
 
 On a phone held sideways, Two Dice's dice are 48 px (from 56), and the spacing around the dice screen, the message and the odds row is tighter. Roll moves up from 410 to 394 px at 667 by 375. The dice stay whole, and the portrait layout is unchanged. Roll is still below the bottom edge.
