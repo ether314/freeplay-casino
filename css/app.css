@@ -1807,3 +1807,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickcoin, .pickcoinboost) .bj-panel { margin-top: 0 !important; }
   body .game:is(.pickcoin, .pickcoinboost) .game-head { margin-bottom: 0; }
 }
+
+/* UI-O1230-1: the dice family (All Different and its kin) at 568 by 320: the dice screen, the paytable row and the header take smaller margins, so Deal ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game .ck-screen { margin-bottom: 2px !important; }
+  body .game .ck-pays { margin: 4px 0 0 !important; }
+  body .game .bj-panel { margin-top: 0 !important; }
+  body .game .game-head { margin-bottom: 0; }
+  body .game .ck-die { zoom: 0.55; }
+}
