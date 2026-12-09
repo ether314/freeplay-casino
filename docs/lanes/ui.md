@@ -48661,3 +48661,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1643. Vision: pick three's Draw is on screen at scroll 0 at 390 × 844. Check: pick three's exact "Draw" button bottom is at most 844 px at scroll 0 at 390 × 844.
   1644. Vision: sicbo's Roll is on screen at scroll 0 at 390 × 844. Check: sicbo's visible "Roll" or "Shake" button bottom is at most 844 px at scroll 0 at 390 × 844.
 - Start: queue item 1642.
+
+## Set 1320 (1642, 1643 and 1644 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1642 (keno's Play on screen at scroll 0, 390 × 844): bottom 832 px, inside 844. Passes, with 12 px to spare.
+- Item 1643 (pick three's Draw on screen at scroll 0, 390 × 844): bottom 762 px. Passes.
+- Item 1644 (sicbo's Roll on screen at scroll 0, 390 × 844): bottom 780 px. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1645. Vision: mines' Start is on screen at scroll 0 at 390 × 844. Check: mines' exact "Start" button bottom is at most 844 px at scroll 0 at 390 × 844.
+  1646. Vision: baccarat's Deal is reachable by scrolling at 390 × 844. Check: after `window.scrollTo(0, 1e6)` at 390 × 844, baccarat's exact "Deal" button's top and bottom are inside 0 to 844 px.
+  1647. Vision: dice's Roll is on screen at scroll 0 at 360 × 640 (record it either way). Check: dice's exact "Roll" button bottom is at most 640 px at scroll 0 at 360 × 640.
+- Start: queue item 1645.
