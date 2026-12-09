@@ -13211,7 +13211,15 @@ No srcset or css change this cycle, so the layout audit was not run.
 
 1 RESULT (2026-12-09, DONE, re-check after the boost change): base logo 368 copy at 590 px (357 box) 41.9 dB and at 600 px (363 box) 41.1 dB, unchanged from the queue 742 readings (NEAR, kept).
 
-Start: queue 749 item 3 (standing audit; run after the next srcset or css change).
+3 RESULT (2026-12-09, standing; no srcset or css change this cycle, so the audit was not run).
+
+Queue 750 (2026-12-09), item 1 RESULT (DONE): `VIEWS=devices ROUTES=lobby,slots,slotsboost REPORT=...` (21 real device views, 513 measured pairs): every copy at or above 39 dB. The one reading under 41 is the known crown 108 px case at 375 by 667 at 2x, `crown-128` at 40.6 dB (queue 740 parked it: the 108 entry would also move the 103 view). No new finding.
+
+Queue 750 (remaining):
+2. Vision: a copy for the 108 px crown box, by a swap test only where the request is 108 px and the 103 view is unchanged: measure `crown-108` (exact cut, 65.1 dB at 108) on the 375 by 667 at 2x view and the 360 by 640 at 2x view (103 px, 43.5), with a css-free srcset swap in `js/games/slots.js` restored by `cmp`. Adopt only if both stay at or above 42 and no view drops below its baseline. Check: both readings in these notes.
+3. Vision: the standing layout audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
+Start: queue 750 item 2.
 
 Queue 749 (written 2026-12-09):
 1. Vision: re-check the NEAR readings from this session (logo 600 px at 2x, 41.1 base and 40.3 boost; crown 1.54 at 147 px, 41.6) after the next change to any shared file, by the same `machine-draws.cjs` views. Check: each reading in these notes.
