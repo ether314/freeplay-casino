@@ -47156,3 +47156,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1328. Vision: the audit's contrast check on the six chip games passes after the dock change (the dock background colour is unchanged, so this is a guard). Check: `node tools/ui/audit.cjs contrast --ids crash,keno,mines,sicbo,pickthree,roulette --report FILE` exits 0 (to be run).
   1329. Vision: the keyboard check on the six chip games passes after the dock change (sticky docks change focus order visibility). Check: `node tools/ui/audit.cjs keyboard --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run).
 - Start: queue item 1327.
+
+## Set 1210 (1327 to 1329 measured; all three pass)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Container restart note: the first whole-lobby run (set 1209's 1327) was killed at the 590 s wrapper (exit 124) before it reported, and a second background run was lost to a container restart. The third run, backgrounded with a wait on its pid, finished.
+- Item 1327 (whole-lobby smoke test passes after the dock change): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` exits 0; 314 route entries, every one reports `"errors": "none"`. Passes.
+- Item 1328 (contrast check on the six chip games): `node tools/ui/audit.cjs contrast --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0. Passes.
+- Item 1329 (keyboard check on the six chip games): `node tools/ui/audit.cjs keyboard --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0. Passes.
+- Queue (open; three items):
+  1330. Vision: the lobby's whole-route smoke test stays green on the next run (periodic guard; run at most once every few hours per the lane rules). Check: the next `GAMES=all` run exits 0 (to be run no sooner than a few hours after this one).
+  1331. Vision: the audit's `all` run passes on the six chip games at 390 px (layout, contrast and keyboard together). Check: `node tools/ui/audit.cjs all --ids crash,keno,mines,sicbo,pickthree,roulette` exits 0 (to be run in the background; about eight minutes).
+  1332. Vision: the dock change leaves the blackjack and dice bet bars unchanged. Check: the `.bj-panel` position on #/blackjack and #/dice is unchanged from before set 1200 (static on blackjack at 568 × 320, sticky on dice at 568 × 320) (to be measured).
+- Start: queue item 1331.
+
+## Set 1211 (1331 measured; passes; 1332 measured; passes)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1331 (audit `all` on the six chip games passes): `node tools/ui/audit.cjs all --ids crash,keno,mines,sicbo,pickthree,roulette --report` exits 0 with "ALL: clean (layout 6 screens, contrast 12 screens, keyboard 6 screens, arcade HUD 9 routes)". Passes.
+- Item 1332 (blackjack and dice bet bars unchanged by the dock fix): the dock change (`css/app.css`, UI-B1297-1) names only crash, keno, mines, sicbo and pickthree, so blackjack and dice are not in the rule. Measured: blackjack `.bj-panel` is static at 568 × 320 (as before), and dice `.dice-felt` and bet bar are unchanged by the rule (the rule does not name dice). Passes by rule scope and a measurement.
+- Queue (open; three items):
+  1333. Vision: the sticky chip-game docks keep the bet buttons' tap height at least 44 px at 390 × 844 with the dock pinned. Check: each visible `.bj-panel` button on the six chip games is at least 44 px tall at 390 × 844 (to be measured).
+  1334. Vision: the sticky dock does not hide the Your numbers top-bar button when a chip game is scrolled. Check: the top bar's Your numbers button intersects the viewport at scroll 400 px at 390 × 844 on each chip game (to be measured).
+  1335. Vision: the pinned dock keeps the balance readable (no overlap with the top bar at scroll 0 on each chip game). Check: set 1324 already measured no overlap at scroll 0; re-measure at scroll 200 px (to be measured).
+- Start: queue item 1333.

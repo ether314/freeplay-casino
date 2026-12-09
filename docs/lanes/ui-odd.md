@@ -3701,4 +3701,50 @@ Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main
 2. `node tools/ui/small-text.cjs --below 11` (last swept at set 1018; skip if nothing under `css/` or `js/ui.js` changed since). Check: exit 0.
 3. `node tools/ui/tap-size.cjs --width 390` (last swept at set 1016; skip if nothing under `css/` or `js/ui.js` changed since). Check: 0 targets under 44 px on a tap.
 
-- Next: item 1 of set 1028 (`fold-check.cjs`).
+## Set 1028 result (2026-12-09)
+- Item 1 PASS: `fold-check.cjs` exit 0: 316 routes, 310 action buttons measured, 0 folds; 101 stages, 0 gaps outside the 8 to 24 px band.
+- Item 2 PASS: `small-text.cjs --below 11` exit 0: 0 text elements under 11 px at 390 px across 317 routes.
+- Item 3 PASS: `tap-size.cjs --width 390` exit 0: 3858 pointer targets, 0 under 44 px on a tap.
+
+## Note for the next session (2026-12-09)
+- Sets 1018 to 1028 were mostly verification. Only the UI-O924-1 fix and the notes shipped in that span; no product change. The lane rule asks for a real improvement in each run, so the next set should change something a player sees.
+- The one open product finding is the landscape main action below the fold on 105 routes at 667 by 375 (and 71 at 844 by 390): pick games (Roll) 24, reel games (SPIN) 14, arcade (Start) 13, table games (Deal) 10. The height limit is accepted (set 1021), but a player who turns a phone sideways does have to scroll to reach the main action. A per-family fix touches game files other lanes own, so it is a cross-lane change: pick one family (pick games, 24 routes, `css/app.css` and the pick-game stage CSS only) and measure it before and after with `landscape-check.cjs --viewports 667x375 --ids <that family>`.
+
+## Queue for set 1029 (three items, each with its check; start item 1 next)
+1. Vision (landscape, pick games): measure the 24 pick-game routes at 667 by 375 with `landscape-check.cjs --viewports 667x375 --ids <pick-game ids>` and record the Roll bottom px for each. Check: a table of the 24 bottoms is written here, with the cause of the largest one.
+2. Then the fix for that family, only if item 1 shows one clear cause in `css/app.css` (UI-owned). Check: the same `landscape-check` on the family exits with no Roll row below the viewport, and `audit.cjs --widths 320,390` on the family exits 0.
+3. `node tools/ui/focus-return.cjs` (last swept at set 1025; skip if nothing under `js/ui.js`, `css/` or game dialogs changed since). Check: exit 0.
+
+## Set 1029 result (2026-12-09)
+- Item 1 DONE: `landscape-check.cjs --viewports 667x375 --ids <24 pick-game routes>` exit 1 on "main action below the viewport" only: 24 of 24 Roll rows below (sideways 0, Close out of reach 0). Roll bottoms, largest first: sixsymbols and sixsymbolsboost 993 px; diceduel and diceduelboost 788; twodice and twodiceboost 681; chuckaluck and chuckaluckboost 622; overunder and overunderboost 543 to 560; triplepick, doublepick, the four faces games and facepick 555 to 559 (viewport 375 in every row).
+- Item 2 NOT RUN (decision): the fix waits on the cause of the largest one (Six Symbols, 993 px, 618 px below the viewport). Its screen is `js/games/symbols.js`, a games-lane file, and I have not yet traced which element sits above the Roll button. Not guessing a CSS change. Trace it first (Set 1030 item 1).
+- Item 3 PASS: `focus-return.cjs` exit 0: 363 dialogs opened and closed by Escape, 0 without focus back on the opener.
+
+## Queue for set 1030 (three items, each with its check; start item 1 next)
+1. Trace the Six Symbols landscape height: with Playwright (the pre-installed chromium at `/opt/pw-browsers/chromium`, `--no-sandbox`), load `#/sixsymbols` at 667 by 375, list the stage's children with their bottoms, and name the element above the Roll button that takes the height. Check: the element and its height are written here.
+2. If item 1 names one element in a file the UI lane owns (`css/app.css`, `css/play.css`), make the smallest change and measure it with the same `landscape-check` (`--ids sixsymbols,sixsymbolsboost`). Check: both rows drop from 993 px to at most 375 px, or the change is reverted and the result is written here. If the element is in `js/games/symbols.js`, write it under Blocked as a games-lane item and go to item 3.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` (the audit of the routes that item 2 could reach). Check: exit 0.
+
+## Set 1030 result (2026-12-09)
+- Item 1 DONE (trace, Playwright at 667 by 375, `#/sixsymbols`): the Roll button (993 px bottom) sits in a static `.bj-panel` at the end of `section.game.symbols` (968 px tall). The tall part is `.ck-picks` (506 px): six `.ck-num` buttons in two columns, three rows of 154 px each, with a 140 px image in each. The landscape rule at `css/app.css:1044` (`min-width: 1024px`) does not apply at this width.
+- Measured options (injected CSS, same page; Roll bottom in px): as shipped, 993; three columns at 96 px tall, 715; three columns at 80 px, 683. The three-column grid saves about 280 px, but no option brings the Roll button above the 375 px viewport, so the height-limit decision (set 1021) still stands.
+- Not shipped: the image inside each button is fixed at 140 px and would clip at 80 to 96 px. Needs an image size change in the same rule, then a look at the result before it ships.
+
+## Queue for set 1031 (three items, each with its check; start item 1 next)
+1. Add a landscape rule in `css/app.css` (UI-owned), inside the existing `(orientation: landscape) and (max-height: 430px)` block: `.game.symbols .ck-picks > .ck-num` at three columns and 96 px tall, with its `img` sized to fit (about 84 px). Check: `landscape-check.cjs --viewports 667x375 --ids sixsymbols,sixsymbolsboost` shows Roll bottom at or under 715 px, and a screenshot of the picks at 667 by 375 (scratchpad) shows the images whole, not clipped.
+2. `node tools/ui/audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` (portrait widths must not change). Check: exit 0.
+3. `node tools/ui/audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` at the landscape-sized check in `KNOWN_LIMITS` terms (the audit's own widths). Check: exit 0; if a landscape row fails, revert item 1 and write the result here.
+
+## Set 1031 result (2026-12-09)
+- Item 1 PASS: rule `UI-O1030-1` in `css/app.css` (landscape block after `.tile-play`): Six Symbols picks in three columns, 96 px tall. Roll bottom at 667 by 375 went from 993 px to 715 px (`landscape-check.cjs --ids sixsymbols,sixsymbolsboost`). The six pictures are inside their buttons (not clipped, 133 by 64 px in a 204 by 96 button). Screenshot checked: `scratchpad/probe/symbols-landscape.png`. Still 340 px below the viewport: the height-limit decision (set 1021) stands for this route.
+- Item 2 PASS: `audit.cjs --widths 320,390 --ids sixsymbols,sixsymbolsboost` exit 0: clean (portrait unchanged).
+- Item 3 PASS: `audit.cjs --ids sixsymbols,sixsymbolsboost,diceduel,diceduelboost` exit 0: clean (4 screens, default widths).
+- CHANGELOG entry added under the UI lane.
+
+## Queue for set 1032 (three items, each with its check; start item 1 next)
+Rule for each: before a sweep, `git diff --stat <last swept commit>..origin/main` over the files it covers. If nothing it covers changed, skip it and write the skip here.
+1. Pick games (Roll, 24 routes at 667 by 375, from set 1029): the next-largest is Dice Duel at 788 px (`diceduel`, `diceduelboost`). Trace it the way set 1030 did (Playwright, `#/diceduel`, list the stage's tallest children), then write the element and its height here. Check: the element is named.
+2. If the cause is one rule in `css/app.css` (UI-owned), the same three-column or shorter-height change as set 1031, measured with `landscape-check.cjs --ids diceduel,diceduelboost`. Check: Roll bottom drops, and the portrait audit is unchanged. Else write it under Blocked.
+3. `node tools/ui/audit.cjs --widths 320,390 --ids diceduel,diceduelboost`. Check: exit 0 (only if item 2 changed CSS).
+
+- Next: item 1 of set 1032 (trace Dice Duel).
