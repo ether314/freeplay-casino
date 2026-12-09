@@ -4594,3 +4594,16 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 95 px below the fold at 568 by 320, a height the lane does not fix (a 568 by 320 phone is below every game's standard).
 - Next: item 3 of set 1138 (Triple Pick guard, 667 by 375), then item 4 (route count after this set).
 
+## Set 1141 result (2026-12-09): route count at 667 by 375 is 51 (items 3 and 4 of set 1138)
+- Full run at 667 by 375 (319 screens): main action below the fold on 51 (57 at set 1133). Sideways 0; Close out of reach 0. Triple Pick and Triple Pick Boost on screen (guard passed). The six routes that moved on screen since set 1133: Dragon Tiger, Rock Paper Scissors and Two Dice, base and boost each.
+- Scratchpad: ls667b.txt (this run) and ls667.txt (set 1133).
+- Item 5 (Crash and Pick a Box screenshots at 667 by 375): the guard runs at the next refill; Crash and Pick a Box are on screen in this run (not listed).
+
+## Set 1141 queue: five new Vision items (2026-12-09), each with its check and starting figure
+  1. Baccarat (438 px, dead end set 1109): NOT re-run.
+  2. Triple Pick (on screen): skip.
+  3. Two Dice (394 px, set 1135): on screen now at 667 by 375; skip.
+  4. The remaining below-fold routes at 667 by 375 (51): sort them by Deal/Roll bottom and take the closest one that has a gap or spacing block (a flex gap or a margin, the lesson of sets 1135 and 1136). Check: the chosen route's main action on screen; sideways 0.
+  5. Vault Key (on screen at 667 since set 1115): the Deal row's bottom at 667 by 375 should stay at or under 375; a guard after the next bet-line change. Check: vaultkey and vaultkeyboost on screen.
+- Started: item 4 (sort the below-fold routes by bottom), measured first.
+
