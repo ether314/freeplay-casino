@@ -1,3 +1,7 @@
+## UI lane: Deal, Flip and Roll on 8 more games are on screen on a phone held sideways at 568 by 320
+
+The cards and dice are drawn a little smaller and the message sits closer to the paytable in that size, so the main button ends on the screen for Face Cards, Exactly Two, Quad Heads, Red Dog and their boosts. The routes below 320 px go from 153 to 145.
+
 ## UI lane: Roll on Craps and Craps Boost is on screen on a phone held sideways at 568 by 320
 
 The felt is a little shorter, the dice are drawn smaller and the bet button is a little shorter in that size, so Roll ends on the screen. The routes below 320 px go from 155 to 153.
