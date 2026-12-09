@@ -49241,3 +49241,19 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1759. Vision: sicbo's "Roll" one line at 412 × 915 after a bet is placed. Check: "Roll" counts one rendered text line at 412 × 915 after one chip is placed, and its bottom is measured.
   1760. Vision: crash's "Bet" one line at 390 × 844. Check: "Bet" counts one rendered text line at 390 × 844 and its bottom is measured.
 - Start: queue item 1758.
+
+## Set 1361 (a real fix: long game titles sit beside the Lobby link on a phone)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Found: the game header is a wrapping flex row (back link, then the title). The title is sized to its content, so a title wider than the row (Cherry Scatter Boost 316 px, Four Dice Hands Boost 332 px at 390 px) fills the row and drops below the 68 px back link. That is the Vision item "Boost titles that wrap under the Lobby link at 390 px", now on about nine routes in the review laps.
+- Trial (page-injected, measured first): `.game-head > h1:not(.sr) { flex: 1 1 0; min-width: 0; }` at 390 px put Cherry Scatter Boost and Four Dice Hands Boost beside the link (two lines, 276 px wide). Dice and keno kept their line, and the title box got wider only.
+- Change, css/app.css (UI-1361-1), under the phone breakpoint (max-width 560 px), so desktop headers are not touched.
+- Measured after, no injected CSS: at 390 × 844 and 320 × 568 the named boost titles (cherryscatterboost, fourdiceboost, scratchboost) are beside their links, two lines each. sicboboost, dice, keno, crash and mines stay one line beside the link. No sideways scroll on any of them.
+- Checks: `audit.cjs --ids cherryscatterboost,fourdiceboost,scratchboost,sicboboost,dice,keno --widths 320,390`: clean, exit 0. `fold-check.cjs --ids cherryscatterboost,fourdiceboost,scratchboost,dice,keno`: 0 folds.
+- Vision item "Boost titles that wrap under the Lobby link at 390 px" is fixed for the named routes. The other boost titles in the review-lap list (Small Doubles Boost, Heads and High Boost, Pick a Color Boost, Roll and Flip Boost and the rest) are not yet measured after this change; they are queued as item 1362 to re-measure.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- Queue (open; three items):
+  1362. Re-measure the wrapped boost titles from the review laps after UI-1361-1: each title sits beside its Lobby link at 390 px (Small Doubles Boost, Heads and High Boost, Pick a Color Boost, Roll and Flip Boost, Two From the Bag Boost, 21 Plus Three Boost). Check: the link and the title's top are within 20 px of each other on every one; fix any that are not, with the same rule.
+  1363. Vision: the Lobby link and the title's second line keep a 4 px gap at 320 px on the two-line titles. Check: the gap between the link's bottom and the title's top is at least 0 and at most 12 px on cherryscatterboost at 320 × 568.
+  1364. Vision: "Player-favored · 145" pill at 320 × 568 (its two-line wrap, item 1553). Check: the pill's text stays inside its box and the pill's height is 50 px or less.
+- Start: queue item 1362.
