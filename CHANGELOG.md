@@ -1,3 +1,7 @@
+## UI lane: Deal on Tile Flip, Dial Spread and their boosts is on screen on a phone held sideways at 568 by 320
+
+The board sits on a narrower column and the bet controls get the room they need in that size, so the bet line is shorter and Deal ends on the screen. The routes below 320 px go from 127 to 123.
+
 ## UI lane: Spin on Nudge Reels and Nudge Reels Boost is on screen on a phone held sideways at 568 by 320
 
 The reels are drawn smaller and the paytable rows and bet controls sit closer together in that size, so Spin ends on the screen. The routes below 320 px go from 129 to 127.
