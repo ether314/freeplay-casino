@@ -49708,3 +49708,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1451. Vision: the dot check on the game Paytable dialogs at 320 px (the dialog is the other place a label can wrap). Check: `audit.cjs --ids <three paytable routes> --widths 320` clean, with a Paytable open (a check mode, or `--paytable` added to the header check).
   1452. Vision: the lobby's tile blurbs at 390 px: a count of blurbs whose last line holds one word (the text-widows check, read for the lobby). Check: `text-widows.cjs` names the lobby count and exits 0 or lists the blurbs.
 - Start: queue item 1450.
+
+## Set 1396 (item 1450 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1450: `odds-split.cjs --lobby --widths 390` prints "NO-ODDS: 320 of 327 lobby tile descriptions have no "N to M" phrase (a count, not a finding)", exit 0. The 7 with a phrase are the 7 counted as "N to M" phrases. Decision: the count is per tile (one tile, one phrase test), not per phrase, so the two counts add up to the tile total.
+- Tooling only: `tools/ui/odds-split.cjs`. No game or shared file changed, no CHANGELOG entry.
+- Queue (open):
+  1451. Vision: the dot check on game Paytable dialogs at 320 px (the dialog is the other place a label can wrap). Check: `audit.cjs --ids <three Paytable routes> --widths 320` clean, with the Paytable open (a check mode, or `--paytable` added to the header check).
+  1452. Vision: the lobby's tile blurbs at 390 px: a count of blurbs whose last line holds one word (the text-widows check, read for the lobby). Check: `text-widows.cjs` names the lobby count and exits 0 or lists the blurbs.
+  1453. Vision: the lobby NO-ODDS count at 1280 px equals the 390 px count (320 of 327). Check: `odds-split.cjs --lobby --widths 1280` prints the same NO-ODDS number and exits 0.
+- Start: queue item 1453 (quick), then 1451.
