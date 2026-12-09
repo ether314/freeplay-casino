@@ -263,6 +263,8 @@ On a phone held sideways, Two Dice's Your total label sat on its own line above 
 
 ## Games lane: Gear Train, a gear-alignment game (NEW)
 
+- Gear Train has a Calm or Wild choice before each spin (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 6 turns or fewer (more than three spins in five) and moving that money to the long trains, up to 11.77× for 36 or more (13.39× on the Boost). The Paytable shows both.
+
 - Three meshed gears, each with 4, 6, 8, 9, 10 or 12 teeth, are drawn at random. A mark sits at the top of every gear, and the first gear turns, turn by turn, until all three marks are home together. The more turns that takes, the more it pays: 1 to 2 turns pay 0.1×, 3 to 4 pay 0.3×, 5 to 6 pay 0.6×, 8 to 10 pay 1×, 12 to 15 pay 1.6×, 18 to 20 pay 2.5×, and 36 or more pay 7.77×. Return 96.0000%, exact over all 216 outcomes (`node tools/simulate-geartrain.mjs`, which also turns the gears tooth by tooth to check the rule). **Gear Train Boost** (player-favored) pays 9.39× for 36 or more turns and returns 102.0000%. With reduced motion the gears show the result at once.
 
 ## UI lane: Rock Paper Scissors' Play is closer to the edge on a phone held sideways
