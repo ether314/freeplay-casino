@@ -50368,3 +50368,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1633. Vision: `text-widows.cjs --widths 390 --ids dice,keno,packrip`. Check: 0 one-word last lines.
   1634. Vision: `dot-start.cjs --widths 320 --ids dice,keno,packrip`. Check: 0 findings, exit 0.
 - Start: queue item 1632.
+
+## Set 1451 (items 1632 to 1634 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1632: `fold-check.cjs --width 390 --height 664 --ids dice,keno,packrip`: 2 action buttons measured, 2 folds: dice Roll bottom 799 px, keno Play bottom 1458 px, exit 1. Recorded as the known small-height limit (the same stage-height family as set 1450 and the 360 by 740 folds in earlier sets), not a new regression. Decision: no fix in this set, as in set 1450.
+- Item 1633: `text-widows.cjs --widths 390 --ids dice,keno,packrip`: 677 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1634: `dot-start.cjs --widths 320 --ids dice,keno,packrip`: 3 screens at 320 px, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1635. Vision: `odds-split.cjs --widths 390 --ids dice,keno,packrip`. Check: ODDS clean, exit 0; NO-ODDS count recorded.
+  1636. Vision: `title-check.cjs --ids dice,keno,packrip` (if the flag is unsupported, run it whole and record). Check: exit 0.
+  1637. Vision: `picture-gap.cjs --min 10 --widths 390`. Check: 0 pictures closer than 10 px, exit 0.
+- Start: queue item 1635.
