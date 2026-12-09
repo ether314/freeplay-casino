@@ -49313,3 +49313,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1373. Vision: European Roulette Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on rouletteboost.
   1374. Vision: Pick a Color Boost's header at 320 × 568. Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 304 px on pickcolorboost.
 - Start: queue item 1372.
+
+## Set 1366 (1372, 1373 and 1374 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1372 (cherryscatterboost at 561 × 800, just above the phone rule's edge): the title is two lines beside its link (title top 127 px, link top 130 px), right edge 372 px, inside the 545 px bound. The rule does not apply at 561 px, so this is the layout the desktop path already had. Passes.
+- Item 1373 (rouletteboost at 320 × 568): beside its link (title top 127 px, link top 129 px), two lines, right edge 304 px. Passes.
+- Item 1374 (pickcolorboost at 320 × 568): beside its link, two lines, right edge 304 px. Passes.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No file changed in this set.
+- Queue (open; three items):
+  1375. Vision: Over or Under Seven Boost's header at 390 × 844 (review lap block 1090 saw its title drop below the link). Check: the h1's top is within 20 px of the back link's top on that route and its right edge is at most 374 px. Its route id is in js/main.js.
+  1376. Vision: Heads and Red Boost's header at 390 × 844 (named in the review lap block 1195, not yet measured). Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 374 px. Find its id in js/main.js first.
+  1377. Vision: Lucky Five Boost's header at 390 × 844 (named in block 1090). Check: the h1 sits beside its back link (top within 20 px) and its right edge is at most 374 px. Find its id in js/main.js first.
+- Start: queue item 1375.
