@@ -11285,6 +11285,15 @@ RESULT 992 (2026-12-09, DONE, measurement, no change): `WIN=1 BOOST=1` slots at 
 4. (queue 994, DONE, see its RESULT below) Closing audit of the two machine routes: `node tools/ui/audit.cjs --ids slots,slotsboost` in the foreground with a time limit of three minutes. Check: exit 0, or each finding written in this file with its cause.
 5. (queue 995, DONE, see its RESULT below) Notes housekeeping: the Blocked list of this file still names queue 938 (portrait 1.25x) and queue 976 (stage cover, owner byte budget) as parked. Confirm each is in `REVIEW.md` or marked parked, and that the top log line names this Vision list. Notes only.
 
+
+### Vision (round, 2026-12-09, after queues 991 to 995; the queue is spent again)
+
+1. (queue 996) The 288 halo at the 1x desktop box: `WIN=1` at 1280x800@1 and 1366x768@1, two runs. Check: every halo and burst line reads 41 dB or better; any under goes to Blocked with its box, not to a new file.
+2. (queue 997) The win state on the lobby tile: `ROUTES=lobby WIN=1 VIEWS=1280x800@1.5` if the lobby draws a win picture; otherwise a one-line note that it does not. Check: a RESULT line either way.
+3. (queue 998) The seven halo at the phone box 122 px (46.9 dB, queue 991): read it at 412x915@2.5 (the 2.5x band, if the phone spin rules reach it) with three runs. Check: the lowest reading is recorded; the copy stays unless it falls under 41.
+4. (queue 999) The desktop boost SPIN at 1440x900@1.5 and 1600x900@1.25, `BOOST=1`, one run each. Measurement only, to confirm the boost SPIN bands still match the 224 and 904 copies after queues 900 to 902. Check: no SPIN line under 41.
+5. (queue 1000) Notes housekeeping: the Vision list above names its queue numbers and each RESULT line appears under its queue. Notes only.
+
 ### Queue, queue 570 (2026-12-05; open, the current queue)
 
 1. (queue 570) The crown at 135 device px on 700 by 390 at 1.19x, item 34k's last 0.4 dB (the crown's 143 copy reads 40.6 dB there, the 128 copy read 37.0 at HEAD). Measure first: `ROUTES=slots,slotsboost VIEWS=700x390@1.19,680x380@1.15 node tools/playtest/machine-draws.cjs`. Then make `assets/symbols-3d/webp/crown-135.webp`, an exact 135 copy from `crown.png` with the method of `tools/assets/crown-110-lossless.py` (new script, `tools/assets/crown-135-lossless.py`, written only if it does not exist), and add it to the crown's sharp srcset ahead of the 143 copy for the 641 to 700 px clause only (`js/games/slots.js`, cross-lane for the games lane). Check: the crown reads 41 dB or better at 135 px on 700 by 390 at 1.19x, and the 680 by 380 at 1.15x reading does not fall under its HEAD value.
