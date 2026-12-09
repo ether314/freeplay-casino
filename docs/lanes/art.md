@@ -13364,6 +13364,13 @@ Queue 773 item 1 RESULT (2026-12-09, DONE, no change): `ROUTES=slots VIEWS=1536x
 Queue 773 item 2 RESULT (2026-12-09, DONE, no change): the paytable icons at 1536 by 864 at 1.25x draw at 60 device px from the 96 copies (48 CSS px). Scored at 60 device px: crown 49.2, diamond 48.7, seven-gem 51.3 (source `webp/seven-gem.webp`), bars 52.8, emerald 50.5, amethyst 49.6, topaz 50.4, ruby 50.6 dB. All above 42.
 Queue 773 item 3, standing: no srcset or css change this queue; audit not due.
 
+Queue 774 (2026-12-09), next to start: item 1.
+1. Vision: the reel symbols at 2560 by 1440 at 1x (a large desktop), three runs (`ROUTES=slots VIEWS=2560x1440@1 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing unless a reading is under 41.
+2. Vision: the paytable icons at 1920 by 1080 at 1.25x (`VIEWS=1920x1080@1.25 tools/playtest/paytable-icons-probe.cjs`), each drawn copy scored at its device box against its source (`pt60.py` with the size changed). Check: the lowest reading in these notes; adopt nothing under 41.
+3. Vision: the lobby dice at 390 by 844 at 1x, scrolled (the lobby reader `lobbytiles.cjs` with `VIEWS=390x844@1`, then `score_tiles.py`). Check: the lowest reading in these notes.
+4. Vision: the lobby card and wheel at 390 by 844 at 1x (the blackjack card pseudo-element as in queue 771 item 1, and `roulette-wheel-*`). Check: the readings in these notes.
+5. Standing: the audit after any srcset or css change: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540`. Check: exit 0, or each finding named here.
+
 Queue 773 (2026-12-09):
 1. Vision: the reel symbols at 1536 by 864 at 1.25x, three runs (`ROUTES=slots VIEWS=1536x864@1.25 tools/playtest/machine-draws.cjs`). Check: the lowest reading per copy in these notes; adopt nothing unless a reading is under 41.
 2. Vision: the paytable icons at 1536 by 864 at 1.25x: `VIEWS=1536x864@1.25 tools/playtest/paytable-icons-probe.cjs`, then score each drawn copy at its device box against its source (the scratchpad `pt48.py` with the size changed). Check: the lowest reading in these notes; adopt nothing under 41.
