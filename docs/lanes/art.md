@@ -13537,7 +13537,12 @@ Queue 801 (2026-12-09), results at 1600x900@1.25, read only:
 1. RESULT: paytable icons (60 device px, `pt60c.py`): lowest diamond 48.73 dB.
 2. RESULT: lobby symbols at 1600x900 DS=1.25: all 10 pairs at or above 42, lowest 44.61 dB.
 3. Standing audit: not run; no srcset or css change shipped.
-Queue 802 next, from the Vision list: the reel symbols at 390 by 844 at 2x one more time (three runs, the phone reel's fluid box), then the same lobby dice and symbols at 540 by 960 at 2x (a large phone in landscape-free portrait), read only. Same rule as before.
+Queue 802 (2026-12-09), results:
+1. RESULT: reel symbols at 390x844@2, three runs: stage-gem-portrait cover 41.4 dB (NEAR, known family), spin-gem-560 at 601 by 132 px 42.4.
+2. FIXED: the light bar at 540x960@2 read lightbar-640 at 851 by 18 device px at 38.8 dB (UNDER). The phone band's 2x image-set used the 640 copy, which the bar upscales at that width. Fix: the 2x entry of the phone band (`css/scene.css`, the `max-width: 600px` rule) is now `lightbar.webp` (1024 px, 10.4 KB, smaller than the 640 copy). Readings after: 51.5 dB at 540x960@2, 51.8 at 390x844@2, 51.8 at 375x667@2, 50.9 at 430x932@3, 45.3 at 390x844@1 (the 1x copy, unchanged).
+3. RESULT: lobby dice at 540x960@2: lowest 45.60 dB.
+4. Standing audit: `node tools/ui/audit.cjs --ids slots,slotsboost --widths 390,540` (run after the css change).
+Queue 803 next: the lobby symbols at 540 by 960 at 2x, read only, then the reel at 600 by 900 at 2x (a boundary width between the phone band and the desktop rules), three runs. Same rule as before.
 1. Vision: the reel symbols at 1366 by 768 at 1.25x, three runs. Check: no copy under 41; any under 41 goes to Blocked with its family.
 2. Vision: the paytable icons at 1366 by 768 at 1.25x (`pt60c.py` after `VIEWS=1366x768@1.25 tools/playtest/paytable-icons-probe.cjs`). Check: the lowest reading in these notes.
 3. Vision: the lobby symbols at 1366 by 768 at 1.25x (`WINDOWS=1366x768 DS=1.25 MIN=42`). Check: the lowest reading in these notes.
