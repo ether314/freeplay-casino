@@ -27,6 +27,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 
 ## Games lane: Tide Pools, a rainfall game (NEW)
 
+- Tide Pools has a Calm or Wild choice before each deal (your pick is remembered): the same 96% return (102% on the Boost), proved exact for both tables, with Wild paying nothing for 0, 1 or 2 units of water (more than half of the deals) and moving that money to the big rows, up to 15× (17.36× on the Boost). The Paytable shows both.
+
 - Six columns of 0 to 3 blocks are dealt. Rain then fills every dip between taller columns, a unit of water at a time, and the total water pays: a dry row pays nothing, 1 unit pays 0.2×, 4 units 1×, 7 units 4.12×, and 8 or more 11.84× (a row can hold up to 12). Return 96.0000%, exact over all 4,096 column sets (`node tools/simulate-tidepools.mjs`, which counts the water a second way, level by level, as a check). **Tide Pools Boost** (player-favored) pays 5.29× for 7 units and 13.22× for 8 or more and returns 102.0000%. With reduced motion the water shows at once.
 
 ## Games lane: Mirror Maze, a light-beam game (NEW)
