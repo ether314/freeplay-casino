@@ -4537,3 +4537,8 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Partial: 19 px below the fold. The remaining block is the picks row (44 px numbers) and the bet panel's 60 px.
 - Next: item 3 of set 1130 (Rock Paper Scissors, Play 387 px), measured first.
 
+## Set 1132 result (2026-12-09): Rock Paper Scissors hands margin and pictures 44 px, no effect (item 3 of set 1130)
+- Tried: the choice row's margin 0 and pictures 44 px. Play stayed at 387 px (boost 404), so the change had no effect; reverted (git checkout of css/app.css; the working tree is clean).
+- Reading: the picture and hands sizes in the set 1124 rule are not what sets Play's height; a later rule (or the screen's fixed height) decides it. Not chased further in this set. Next step for the item: read the computed `height` of `.ck-screen` and `.ck-die` at 667 by 375 before any change.
+- Next: item 4 of set 1130 (the landscape route count guard) in a 10-minute foreground run.
+
