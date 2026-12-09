@@ -50114,3 +50114,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1567. Vision: `text-widows.cjs --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: 0 one-word last lines, exit 0.
   1568. Vision: `dot-start.cjs --paytable --widths 390 --ids gembreaker,crash,dicerace,roulette`. Check: 0 findings, exit 0.
 - Start: queue item 1566.
+
+## Set 1430 (items 1566, 1567 and 1568 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1566: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1567: `text-widows.cjs --widths 390` on the same four: 681 measured, 0 one-word last lines, exit 0.
+- Item 1568: `dot-start.cjs --paytable --widths 390` on the same four: 4 screens, 0 findings, exit 0. Caveat: 0 Paytable dialogs were checked, because none of the four has a Paytable control, so the Paytable part of this check covered nothing for these games. Recorded as it printed; a sample with Paytables is the next item.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1569. Vision: `dot-start.cjs --paytable --widths 390 --ids packrip,geartrain,slots,threecard` (a sample that has Paytables, so the dialog part counts). Check: the summary reports at least 1 Paytable dialog checked, and 0 findings.
+  1570. Vision: `odds-split.cjs --paytable --widths 390 --ids gembreaker,crash,dicerace,roulette` (the paytable odds part for the four, which has no dialogs either). Check: the summary reports the routes without a Paytable control, exit 0.
+  1571. Vision: `audit.cjs --ids gembreaker,crash,dicerace,roulette --widths 1280`. Check: AUDIT clean, exit 0.
+- Start: queue item 1569.
