@@ -4770,3 +4770,10 @@ This is the standard the lane has applied since set 1043. It is written here so 
 - Found: Ladder has a second control row (Climb, then Cash out) at 473 to 521 px. The check reads only the first main action, so Climb is also below the fold. Decide with the next step: whether Climb and Cash out share the bet row when a climb is live, or the rungs go to two columns.
 - Coin Streak: the probe routed to Ladder, so it is not measured on its own yet. Re-check its route id before a change.
 
+## Set 1165 result (2026-12-09): Ladder, Start on screen at 667 by 375 (finishes set 1164)
+
+- Rules UI-O1148-1 (extended): rung text 13 px, the inline 8 px rung gap overridden to 4 px with `!important`, and the 10 px rung margin removed (an older rule in app.css). Start 459, 414, then 348 (on screen).
+- Climb and Cash out (the second row, 362 to 410 px) are still 35 px below the fold. Decision: keep one column of rungs, because two columns break the ladder's vertical look; do not shrink the buttons below the 44 px tap height. Climb stays below the fold as a recorded trade-off for the owner.
+- Sideways 0, portrait audit clean.
+- Next section: Coin Streak (its route id is separate from Ladder; re-check the route with the section class before a change), then the Climb row only if the owner accepts a trade.
+
