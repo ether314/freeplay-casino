@@ -2021,3 +2021,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) .bet-line { row-gap: 2px; column-gap: 8px; }
   body .game:is(.clusterpop, .clusterpopboost, .colorruns, .colorrunsboost, .multiplierduo, .multiplierduoboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-O1252-1: Multiplier Duo and boost at 568 by 320: the controls column is 298px, so the bet line wraps onto two rows and stacks under a 48px message and a 44px chip row; Deal ends 15px below the edge. Draw the message and the chips a little smaller in that size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.multiplierduo, .multiplierduoboost) .dice-message { zoom: 0.85; }
+  body .game:is(.multiplierduo, .multiplierduoboost) .bj-panel > .chips { zoom: 0.8; }
+}

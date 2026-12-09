@@ -5794,3 +5794,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 123 to 120. Newly below: none. Audit at 320 and 390 clean (6 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Cluster Pop (above), then Multiplier Duo boost (335 px), then the 407 to 415 px routes (first tail, coin pattern, top die), measured.
+
+## Set 1253 (2026-12-09): Multiplier Duo Boost (1 route cleared)
+- Rule UI-O1252-1 (Multiplier Duo and boost): the message at 85% and the chip row at 80%. The boost's controls column is 298 px and the bet line (411 px of controls) wraps to two rows under them, so Deal ended at 335 px; the message and chips take 15 px. Now clear.
+- Tried first: the card row at 85% (no effect: the card row is in the board column; the limit is the controls column).
+- Count 120 to 119. Newly below: none. Audit at 320 and 390 clean (2 screens); screenshot checked (Deal on screen; the header's return wraps to two lines, which is accepted).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Cluster Pop and boost (366 px, the stacked colour row, chip row and bet line); then the 407 to 415 px routes (First Tail, Coin Pattern, Top Die), measured.

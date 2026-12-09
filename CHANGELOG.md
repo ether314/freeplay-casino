@@ -1,3 +1,7 @@
+## UI lane: Deal on Multiplier Duo Boost is on screen on a phone held sideways at 568 by 320
+
+The message and chips are drawn a little smaller in that size, so the bet line and Deal end on the screen. The routes below 320 px go from 120 to 119.
+
 ## UI lane: Deal on Colour Runs and Multiplier Duo is on screen on a phone held sideways at 568 by 320
 
 The board sits on a narrower column and the bet controls get the room they need in that size, so Deal ends on the screen for Colour Runs, its boost and Multiplier Duo. The routes below 320 px go from 123 to 120.
