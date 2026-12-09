@@ -48717,3 +48717,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1655. Vision: baccarat's Deal is reachable by scrolling at 360 × 640. Check: after `window.scrollTo(0, 1e6)` at 360 × 640, baccarat's exact "Deal" button's top and bottom are inside 0 to 640 px.
   1656. Vision: dice's Roll is reachable by scrolling at 412 × 915 and 360 × 640 together (a regression pass after the 1630 and 1647 checks). Check: after `window.scrollTo(0, 1e6)`, dice's exact "Roll" button's top and bottom are inside 0 to the viewport height at both sizes.
 - Start: queue item 1654.
+
+## Set 1324 (1654, 1655 and 1656 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1654 (mines' Start reachable by scrolling, 360 × 640): after scrolling, Start sits at 358 to 410 px. Passes.
+- Item 1655 (baccarat's Deal reachable by scrolling, 360 × 640): after scrolling, Deal sits at 327 to 383 px. Passes. (Set 1321 covered 390 × 844; this is the smaller phone.)
+- Item 1656 (dice's Roll reachable by scrolling at 412 × 915 and 360 × 640): after scrolling, Roll sits at 618 to 678 px at 412 × 915 and at 331 to 383 px at 360 × 640. Both inside their viewports. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1657. Vision: roulette's bet line labels stay one line at 412 × 915. Check: every visible button in roulette's `.bet-line` counts one rendered text line at 412 × 915.
+  1658. Vision: keno's dock labels stay one line at 412 × 915. Check: every visible button in keno's dock counts one rendered text line at 412 × 915.
+  1659. Vision: blackjack's dock labels stay one line at 412 × 915 once a hand is dealt. Check: after a bet and Deal at 412 × 915, every visible button in blackjack's dock counts one rendered text line.
+- Start: queue item 1657.
