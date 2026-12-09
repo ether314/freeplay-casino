@@ -48339,3 +48339,18 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1585. Vision: dice's odds slider stays inside the viewport at 320 × 568. Check: the `input[type=range]` on #/dice has a bounding box inside 0 to 320 px wide and 0 to 568 px tall at 320 × 568.
   1586. Vision: crash's auto buttons (1.5×, 2×, 5×, 10×) keep one line each at 390 × 844. Check: each visible crash auto button counts one rendered text line at 390 × 844.
 - Start: queue item 1582.
+
+## Set 1298 (1582 and 1586 pass; 1585 re-scoped; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1582 (dice's settled result line inside the viewport at 390 × 844): one chip enables Roll (`disabled` false). Clicking the exact "Roll" button gives "Rolled 28. You win ₿5.52!" at a bottom of 434 px, inside 844. Passes.
+  - Correction: the earlier probes in set 1297 clicked the first button starting "Roll", which is the "Roll under" mode button, so they never rolled. The exact-text match is the right selector.
+- Item 1585 (dice's odds slider inside the viewport at 320 × 568): not measured as written. The first `input[type=range]` on #/dice is hidden at load and has a zero-size box, so the check measured nothing. Re-scoped: measure the slider after the odds control is shown, or use the dice game's own slider element. It is queued again as 1585.
+- Item 1586 (crash's auto buttons one line each at 390 × 844): 1.5×, 2×, 5×, 10× and the second 2× each count one rendered line. Passes.
+- Item 1343 stays parked under Blocked (landscape keno).
+- No code changed in this set. It is a measurement set.
+- Queue (open; three items):
+  1585. Vision: dice's odds slider sits inside the viewport at 320 × 568 once visible. Check: the dice slider's bounding box is inside 0 to 320 px wide and 0 to 568 px tall, measured on the element the odds control shows (not a hidden input).
+  1587. Vision: crash's Bet button keeps one line at 320 × 568. Check: crash's Bet button counts one rendered text line at 320 × 568.
+  1588. Vision: blackjack's Deal button keeps one line at 320 × 568. Check: blackjack's Deal button counts one rendered text line at 320 × 568.
+- Start: queue item 1585.
