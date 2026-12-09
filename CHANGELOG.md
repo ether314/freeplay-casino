@@ -1,3 +1,7 @@
+## Art lane: the gem logo at 2x from 501 to 600 px is sharper
+
+The logo at double density on phones and small windows now draws a 368 copy, with the 320 copy kept for the one width where its box is exact. The logo reads 41 to 46 dB there, up from 37 to 39.
+
 ## UI lane: the bet dock stays on screen on a phone for every chip game
 
 On a phone in portrait, only roulette's bet dock stuck to the foot of the screen. Crash, keno, mines, sicbo and pickthree scrolled their Bet, Deal, Play or Spin button away with the board. All six docks now stick like roulette's, so the main action stays in reach while the board scrolls.
