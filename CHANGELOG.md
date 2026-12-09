@@ -1,3 +1,7 @@
+## UI lane: Vault Key's cards and doors are shorter on a phone held sideways
+
+On a phone held sideways, Vault Key's cards were 92 px tall and its doors 104 px, with generous space around both rows. The cards are 72 px and the doors 84 px, with tighter spacing, so Deal moves up from 495 to 423 px at 667 by 375. The card and door symbols stay whole, and the portrait layout is unchanged.
+
 ## UI lane: Cherry Scatter's Spin button is on screen on a phone held sideways
 
 On a phone held sideways, Cherry Scatter's Spin button sat just below the bottom edge. Its reels, odds and message are a few pixels tighter, so Spin is on screen at 667 by 375. The reels keep their hearts whole, and the portrait layout is unchanged.
