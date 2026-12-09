@@ -50682,3 +50682,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1701. Vision: `odds-split.cjs --paytable --widths 1280`. Check: exit 0; NO-ODDS count recorded.
   1702. Vision: `title-check.cjs --ids dice,keno,packrip` (repeat). Check: exit 0.
 - Start: queue item 1700.
+
+## Set 1477 (items 1700 to 1702 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1700: `audit.cjs --ids packrip,dice,keno --widths 1280`: AUDIT clean (3 game screens and the lobby), exit 0.
+- Item 1701: `odds-split.cjs --paytable --widths 1280`: ODDS clean on 63 Paytable dialogs at 1280 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1702: `title-check.cjs --ids dice,keno,packrip`: 3 game routes, 3 titles name the game, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1703. Vision: `fold-check.cjs --width 1280 --height 800` (repeat after the set 1464 stage changes). Check: counts recorded; any fold named.
+  1704. Vision: `text-widows.cjs --widths 390` (repeat). Check: 0 one-word last lines, exit 0.
+  1705. Vision: `name-check.cjs --ids dice,keno,packrip`. Check: exit 0.
+- Start: queue item 1703.
