@@ -1781,3 +1781,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.letitride, .letitrideboost) .bj-panel { margin-top: 0 !important; }
   body .game:is(.letitride, .letitrideboost) .game-head { margin-bottom: 4px; }
 }
+
+/* UI-O1227-1: Two Reel at 568 by 320: the reel row, the message and the paytable row take smaller margins, so Deal ends above the bottom edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.tworeel, .tworeelboost) .tw-reels { margin: 2px 0 !important; }
+  body .game:is(.tworeel, .tworeelboost) .dice-message { margin-top: 0 !important; }
+  body .game:is(.tworeel, .tworeelboost) .ck-pays { margin: 4px 0 0 !important; }
+  body .game:is(.tworeel, .tworeelboost) .bj-panel { margin-top: 0 !important; }
+  body .game:is(.tworeel, .tworeelboost) .game-head { margin-bottom: 0; }
+}
