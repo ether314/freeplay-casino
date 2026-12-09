@@ -50017,3 +50017,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1543. Vision: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
   1544. Vision: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
 - Start: queue item 1542.
+- Correction to set 1421, made in set 1422: item 1541 measured 2 of the 3 screens, not all 3, and I did not check why the third was left out. Item 1542 likewise measured 2 screens at 1280 px, so the header guard is not limited to phone widths in this run; my expectation of 0 screens was wrong. Both are recorded as what the tool printed.
+
+## Set 1422 (items 1542, 1543 and 1544 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1542: `audit.cjs header --widths 1280 --ids geartrain,slots,packrip`: HEADER clean on 2 game screens at 1280 px, each title beside its Lobby link, exit 0. (See the correction above.)
+- Item 1543: `text-widows.cjs --widths 533 --ids geartrain,slots,packrip`: 676 measured, 0 one-word last lines, exit 0.
+- Item 1544: `dot-start.cjs --paytable --widths 533 --ids geartrain,slots,packrip`: 3 screens, 3 Paytable dialogs, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1545. Vision: find out why `audit.cjs header` measures 2 of the 3 sample screens (which one is left out, and whether it has a game-head title). Check: the reason is written here with the route id.
+  1546. Vision: `text-widows.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 one-word last lines, exit 0.
+  1547. Vision: `dot-start.cjs --widths 320 --ids geartrain,slots,packrip`. Check: 0 findings, exit 0.
+- Start: queue item 1545.
