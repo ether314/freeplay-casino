@@ -49199,3 +49199,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1750. Vision: keno's "Quick pick" one line at 390 × 844. Check: "Quick pick" counts one rendered text line at 390 × 844 and its bottom is measured.
   1751. Vision: baccarat's "Deal" one line at 360 × 640. Check: "Deal" counts one rendered text line at 360 × 640 and its bottom is measured; reach by scrolling stays a known limit if it is below the fold.
 - Start: queue item 1749.
+
+## Set 1358 (1749, 1750 and 1751 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1749 (mines' "Start" one line at 412 × 915): one rendered line, bottom at 903 px, on screen. Passes.
+- Item 1750 (keno's "Quick pick" one line at 390 × 844): one rendered line, bottom at 303 px. Passes.
+- Item 1751 (baccarat's "Deal" one line at 360 × 640): one rendered line, bottom at 839 px, below the fold: the known limit recorded in set 1350. The line count passes; reach by scrolling stays as recorded.
+- Item 1343 (landscape keno) stays parked under Blocked.
+- No code changed in this set.
+- Queue (open; three items):
+  1752. Vision: roulette's "Repeat last" one line at 360 × 640. Check: the whole button counts one rendered text line at 360 × 640.
+  1753. Vision: blackjack's "Hit" one line at 360 × 640 after a deal. Check: "Hit" counts one rendered text line at 360 × 640 after a deal.
+  1754. Vision: keno's "Play" one line at 360 × 640. Check: "Play" counts one rendered text line at 360 × 640; its bottom is measured, and reach by scrolling stays the known limit if it is below the fold.
+- Start: queue item 1752.
