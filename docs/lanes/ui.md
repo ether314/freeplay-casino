@@ -49802,3 +49802,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1483. Vision: `audit.cjs header --widths 412,533 --ids threecard,tripleheadsboost`: each title beside its Lobby link at those widths. Check: HEADER clean, exit 0.
   1484. Vision: `name-check.cjs` and `title-check.cjs` after any heading change, as the standing check for 1480's helper. Check: both exit 0 (run now as part of this set; they passed).
 - Start: queue item 1482.
+
+## Set 1405 (items 1482, 1483 and 1485 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1482: `text-widows.cjs --widths 533`: 1793 paragraphs and titles, 0 one-word last lines, exit 0.
+- Item 1483: `audit.cjs header --widths 412,533 --ids threecard,tripleheadsboost`: HEADER clean on 4 game screens, exit 0.
+- Item 1484: `name-check.cjs` and `title-check.cjs` after the heading change (set 1404): both exit 0 (329 game routes, 0 mismatches).
+- Item 1485: `audit.cjs --ids lobby --widths 320`: AUDIT clean, exit 0.
+- No further change in this set. The heading fix (set 1404) is the only shared-file change, and its checks pass.
+- Queue (open):
+  1486. Vision: `audit.cjs header --widths 320,390` across every game route, in the background (a long run, with a wait marker). Check: HEADER clean, or each title beside-link finding named here with its route.
+  1487. Vision: `audit.cjs --ids lobby --widths 390` as the standing lobby layout check after the heading change. Check: AUDIT clean, exit 0.
+  1488. Vision: `text-widows.cjs --widths 390 --ids lobby` after the heading change, for the lobby's tile titles (the lobby's three-word titles are a recorded limit, section 104). Check: the count it prints is the recorded count, or lower.
+- Start: queue item 1487 (quick), then 1488, then 1486.
+- Items 1487 and 1488 done (set 1405): `audit.cjs --ids lobby --widths 390` clean, exit 0; `text-widows.cjs --widths 390 --ids lobby`: 0 one-word last lines in 1336 measured, exit 0. Queue now: 1486.
