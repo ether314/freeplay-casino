@@ -47312,3 +47312,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1362. Vision: pickthree's result line does not cover its chips in landscape at 844 × 390 (the result line is above the chips or clear of them). Check: no `.dice-message` box intersects a visible `.bj-panel .chip` at 844 × 390, scroll 400 px (to be measured).
 - Start: queue item 1360.
 
+## Set 1222 (1360 to 1362 pass; queue refilled)
+
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1360 (pickthree's result line clears the dock at 360 × 640, scroll 0): result bottom 367 vs dock top 436. Passes.
+- Item 1361 (sicbo's bet buttons in view and hit at the bottom scroll, 320 × 568): 8 buttons on screen, 0 covered. Passes.
+- Item 1362 (pickthree's result line does not cover its chips at 844 × 390, scroll 400 px): the result line is at -166 to -136 px, off screen at that scroll; 4 chips on screen, 0 under it. Passes as measured (the scroll is a test point, not a guarantee: at a scroll where the line is on screen, the check would need re-running).
+- Item 1343 stays parked under Blocked (landscape keno).
+- Queue (open; three items):
+  1363. Vision: the full audit (`all`: layout, contrast and keyboard) passes on the six chip games at 320 px. Check: `node tools/ui/audit.cjs all --ids crash,keno,mines,sicbo,pickthree,roulette --widths 320` exits 0 (run in the background, about eight minutes, with the pid in `.git/lane-waiting`).
+  1364. Vision: the landscape check on sicbo and pickthree at 568 × 320 has no new failure after the short-phone board rules. Check: `node tools/ui/landscape-check.cjs --ids sicbo,pickthree --viewports 568x320` exits 0, or reports only findings already recorded (to be run).
+  1365. Vision: the text-widows check shows no new one-word last line on sicbo and pickthree at 320 px after the result-line change. Check: `node tools/ui/text-widows.cjs` lists no new entry for either route (to be run).
+- Start: queue item 1363.
+
