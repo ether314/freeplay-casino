@@ -5606,3 +5606,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: pickcoin and pickcoinboost (Play at 354 px; the 354 px group also has ringecho, ringechoboost, orbitmatch as arcade overlays, recorded in set 1226). Measure pickcoin's stack first.
 
+## Set 1229 (2026-12-09): Pick Coin at 568 by 320 (shipped fefbc485)
+- Rule UI-O1229-1 (landscape, max-height 330px): coin row margin 4 px; paytable 4 px top and 0 bottom; panel top 0; header bottom 0. Two routes: pickcoin, pickcoinboost. Play was at 353 px; now clear. Count 277 to 275.
+- Audit at 320 and 390 clean (2 screens); smoke test on pickcoin, pickcoinboost, dice, slots passed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining routes in the 340 to 360 px range, from a fresh list (the reports file is from before these sets). Regenerate the 568 by 320 list, then take the nearest non-arcade route.
+
