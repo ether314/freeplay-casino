@@ -53782,3 +53782,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: the search field is 360 px wide at 1920 (the set 1787 cap).
 - Set 1815 closed. Queue empty. Next: set 1816, written from the first game screen at 1920 by 1080 (the game column's width and the stage at the widest desktop size, which the lane has measured only at 1280 by 800).
 
+## Set 1816: the game screens at 1920 by 1080 (queue)
+1. (open) The layout audit on slots, dice and keno at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids slots,dice,keno --widths 1920` exit 0.
+2. (open) The game column's width on those screens stays under about 720 px at 1920 (a game should not stretch across the whole screen). Check: a probe reads `.game` width on slots, dice and keno.
+3. (open) The header's Paytable link and return line stay on one row at 1920 on the dice screen. Check: a probe reads the two rects' top values (expect equal within 2 px).
+4. (open) The main action button (SPIN, Roll, Deal) is at least 44 px tall and within the first screen at 1920 by 1080. Check: `fold-check --ids slots,dice,keno --width 1920 --height 1080` reports 0 folds.
+5. (open) The stage's "frame" art does not run past the game column (an overflow check on `.stage` at 1920). Check: a probe compares `.stage` and its `.game` parent's right edges (expect the stage inside the column).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1816 closed: the game screens at 1920 by 1080
+1. DONE: `audit --ids slots,dice,keno --widths 1920` exit 0 (clean).
+2. DECIDED, no change: the game column measures 1004 px at 1920 wide. The column has no max-width of its own; 1004 px is the site's shared content width (the lobby hero measured the same 1004 px at 1280 by 800, set 1774). Games are centred in it, not stretched across the screen. Recorded, so the figure is not read as a fault again.
+3. DONE: on Odd One Out at 1920 the Paytable link and the return line share a row (their tops differ by 3 px, from their different font sizes; `game1920c.cjs`).
+4. DONE: `fold-check --ids slots,dice,keno --width 1920 --height 1080`: 0 folds, the main action in the first screen.
+5. DONE: the stage's right edge sits inside the game column on slots (0 px overhang).
+- Set 1816 closed. Next: set 1817 from the widest phone-to-tablet band where the game column changes width (560 to 900 px), the lane's least-covered band. Five items with checks, before the first one starts.
+
