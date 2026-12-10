@@ -8886,7 +8886,7 @@ The queue has no unblocked item. Five new items, each with its check:
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Queue for set 1516 (start item 1 next)
-1. The 561 by 844 fold census, two halves (the secondary portrait bar, after sets 1503 to 1515). Check: the list recorded; no new route; the expected list is Lottery (if it folds) and the decided slot machines only.
+1. (DONE in set 1516: 29 folds, 27 on the set 1502 commit. Keno and Keno Boost: the other UI lane's recorded trade-off (UI-1822-1, static bet line at 561 to 700 px), left as decided. Slots Boost: new since set 1502, cause not isolated, named in cross-lane.md for the ui lane.) The 561 by 844 fold census, two halves (the secondary portrait bar, after sets 1503 to 1515). Check: the list recorded; no new route; the expected list is Lottery (if it folds) and the decided slot machines only.
 2. The tap census at 390 by 844, two halves (the committed bar, after the same sets). Check: the count under 44 px by kind recorded; a fix only where a control's own rule causes it (the keno cells stay decided).
 3. The clip census at 390 by 844, two halves. Check: 0 clipped routes.
 
