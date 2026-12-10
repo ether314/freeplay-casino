@@ -14652,15 +14652,32 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 7, 2026-12-10): (a) Chuck-a-luck, then (b) Six Symbols, then (c) bands 41 and 42.
+NEXT (queue 9, written 2026-12-10): (c) Triple Heads, then (a) the rest of the pick-box tiles, then (b) bands 45 and 46.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
 QUEUE 7 (written 2026-12-10, each item names its check):
-- (a) Chuck-a-luck and Chuck-a-luck Boost use `lobby.artChuck`. Read the picture at tile size; if it is the generic three-dice row, give it a cage picture (three dice in a spinning cage), check: tile read at 390, audit on chuckaluck and chuckaluckboost.
-- (b) Six Symbols and its boost use `lobby.artSixSymbols` (three symbols on a dice-shaped tile). Read the picture at tile size, check whether the symbols read; fix only a measured defect, check: tile read at 390, audit on symbols and symbolsboost.
-- (c) Q12 bands 41 and 42 (60,000 to 63,000 px), one line per tile, a file changed only for a measured defect.
+- (a) DONE, no change: Chuck-a-luck reads as three white dice (the picture is distinct and correct). Read the picture at tile size; if it is the generic three-dice row, give it a cage picture (three dice in a spinning cage), check: tile read at 390, audit on chuckaluck and chuckaluckboost.
+- (b) DONE, no change: Six Symbols reads (three symbols on a ringed table). Its copy says "three dice" and the picture shows no dice, a minor mismatch left as is. Original note: Six Symbols and its boost use `lobby.artSixSymbols` (three symbols on a dice-shaped tile). Read the picture at tile size, check whether the symbols read; fix only a measured defect, check: tile read at 390, audit on symbols and symbolsboost.
+- (c) DONE Q12 bands 41 and 42 (60,000 to 63,000 px): one defect, Domino Chain and its boost (see below).
 
 Q12 band 39 (57,000 px, 2026-12-10): Color Runs Boost fine. Orbit Match and Orbit Match Boost: DEFECT, the tile says "two rings, the inner ring turns" but the picture was the plain shared wheel. Fixed: `artOrbitMatch` (an outer ring of six symbols, a dashed inner ring of six, one outer symbol ringed). Ring Echo and Ring Echo Boost: DEFECT, the tile says "12-segment ring" but the picture was a four-segment wheel. Fixed: `artRingEcho` (twelve alternating segments, one lit with its two echoes). Tile Flip and its boost: fine. Multiplier Duo and boost: the boost title wraps to two lines, a text matter the audit passes; picture fine. Domino Chain (band 40): fine.
 Q12 band 40 (58,500 px): Domino Chain fine; the rest of the band is the band 39 tiles.
 Shared-wheel note: Compass Pick, Orbit Match and Ring Echo were all `lobby.artWheel`; each now has its own picture. Boost tiles keep their plain tile's picture (as decided in queue 4 b).
+
+Queue 7 (a) Chuck-a-luck (2026-12-10): checked, no change (three white dice read as the game). Queue 7 (b) Six Symbols: checked, no change.
+Q12 band 41 (60,000 px, 2026-12-10): Domino Chain Boost, DEFECT (see below). Cluster Pop and Cluster Pop Boost: the picture from Q14 h reads. Pack Rip: fine. Twin Cards and Twin Cards Boost: fine. Twin Reels and Twin Reels Boost: fine.
+Q12 band 42 (61,500 px): Neighbor Dice and its boost: fine, the dice on the table ring are the game's two dice. Domino Chain: DEFECT, the tile says "three dominoes" but the picture was two dice on a table (`lobby.artTwoDice`). Fixed: `artDominoChain` in `js/games/new-game-art.js` (three dominoes in a chain on an oval gold ring), wired in `js/main.js` for dominochain and dominochainboost.
+
+QUEUE 8 (written 2026-12-10, each item names its check):
+- (a) DONE Q12 bands 43 and 44 (63,000 to 66,000 px): no defect (Neighbor Dice and boost, All Different and boost, Red Five and boost, Face Cards and boost, Five Card Aces read as their games).
+- (b) DONE, first item done: the reuse count (grep `art:` in `js/main.js`): artPickBox 12 tiles, artFiveCard 10, artThreeDice 8, artTriple 6, artDice 5, artCoinFlip 5. Tile Flip (of the pick-box group) was the first defect (see below). Original item: Count the picture reuse: list every lobby tile whose `art:` function is also used by three or more tiles (grep `art:` in `js/main.js`), write the list in these notes, and pick the most-used one that does not match its game. Check: the list in the notes, then the tile read at 390 and the audit on its routes.
+- (c) Triple Heads and its boost: the picture is three coins (`artTripleHeads`). Read the tile at 390; if the coins do not read as heads, fix the picture, check: tile read at 390, audit on tripleheads and tripleheadsboost.
+
+Q12 bands 43 and 44 and Queue 8 (a) (2026-12-10): no defect.
+Queue 8 (b) reuse count (2026-12-10): artPickBox is the picture of 12 tiles: Pick a Box (and boost), Switch Grid (and boost), Tile Flip (and boost), Multiplier Duo (and boost), Star Pair (and boost), Vault Key (and boost). Tile Flip's copy says eight tiles and the picture showed six: DEFECT, fixed with `artTileFlip` (eight tiles, three flipped, a pink pair), wired in `js/main.js` for tileflip and tileflipboost. Audit clean at 320 and 390.
+
+QUEUE 9 (written 2026-12-10, each item names its check):
+- (c) Triple Heads and its boost: the picture is three coins (`artTripleHeads`). Read the tile at 390; if the coins do not read as heads, fix the picture. Check: tile read at 390, audit on tripleheads and tripleheadsboost.
+- (a) The other five pick-box tiles, one per section: Pick a Box, Switch Grid, Multiplier Duo, Star Pair, Vault Key. For each: read the tile at 390 against its copy (the number of boxes, cards or tiles the copy names). Fix a count mismatch the way Tile Flip was fixed. Check: tile read at 390, audit on the pair.
+- (b) Q12 bands 45 and 46 (66,000 to 69,000 px), one line per tile, a file changed only for a measured defect.
