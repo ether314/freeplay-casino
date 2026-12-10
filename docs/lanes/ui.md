@@ -53358,3 +53358,43 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Tile PLAY labels at 320 by 568: the PLAY label is one word and fits its button. Check: `.tile-play` text width ≤ button width at 320 by 568 (recorded).
 5. Contrast of the phone Paytable Close (new position, over the gold title row background): ≥ 4.5:1. Check: `node tools/ui/audit.cjs contrast --dialogs --widths 390 --ids slots` exit 0.
 - Queue status: item 1 starts now.
+
+### Set 1769 results (2026-12-10)
+- Item 1 (Paytable Close on a second game): cointowers Paytable at 390 by 844, Close 120 to 166 px, inside the dialog (42 to 802) and in view. Pass for one more game; other games' Paytable openers are not found by the selector used (plinko, roulette, baccarat, blackjack, craps show none), so the Paytable set is recorded as two games measured.
+- Item 2 (Your numbers footer at 390 by 844): FINDING, then FIXED. Close was at 1,304 to 1,350 px (a long scroll). The same phone title-row rule now covers any dialog whose footer holds only one button (css/app.css, UI-1768-1): Close moves to 99 to 145 px, in view. Screenshot read after a 1.5 s wait: title, Close at the right on its own line, body below. (A first screenshot at 0.5 s caught the dialog mid-transition; not a fault.)
+- Item 3 (claim at 1024 by 768): display flex, 301 px tall. Pass.
+- Item 4 (tile PLAY labels at 320 by 568): 200 labels checked, none overflowing or taller than 60 px. Pass.
+- Item 5 (contrast of the dialogs at 390, lobby and slots): clean. Pass.
+- Checks after the widened rule: focus-return 390 by 844 exit 0 (523 dialogs); audit 390 on slots, dice, lobby clean; dialog-widows 390 exit 0 (523 dialogs, 0 one-word last lines).
+- Set 1769 closed.
+
+## Set 1770 (queued 2026-12-10; each item names its check)
+1. Your numbers title-row Close at 320 by 568 (set 1769 follow-up): Close 75 to 121 px, inside the 288 px dialog and in view. Check: recorded. Done in this set: pass.
+2. Paytable openers on plinko, roulette, baccarat, blackjack and craps: find the real opener label (the selector found none) and measure the Close. Check: each route's Close top inside its dialog box at 390 by 844, recorded.
+3. A two-button footer dialog at 390 by 844 (a confirm dialog) keeps both buttons in view: the title-row rule does not apply to it (it has two buttons). Check: find one such dialog (e.g. the Your numbers' Save, or a game's confirm) and measure its footer top/bottom against 844, recorded.
+4. Lobby top bar at 390 by 844: the "Your numbers" button is at least 44 px tall. Check: `.numbers-btn` height recorded.
+5. The phone title-row Close's contrast on the gold-free dialog title row: `node tools/ui/audit.cjs contrast --dialogs --widths 320 --ids lobby` exit 0.
+- Queue status: item 1 closed; item 2 starts next.
+
+### Set 1770 results (2026-12-10)
+- Item 1 (Your numbers Close at 320 by 568): 75 to 121 px, inside the 288 px dialog, in view. Pass.
+- Item 2 (Paytable Close on other routes): plinko, roulette, baccarat, blackjack and craps have no Paytable button (plinko shows a note), so the scan found the Paytable routes: slots, gem3d, vaultrush, slotsboost, vaultboost, pride, all at 390 by 844. Close inside each dialog and in view (93 to 167 px). Pass on six routes; the scan covered 31 routes.
+- Item 3 (two-button footers): the rule's scope was checked on a constructed dialog: a one-button footer gets display flex (the title-row layout), a two-button footer stays display block (unchanged). The reality-check dialog (three actions) is not reachable without a long session; the scope check stands in for it. Pass on scope.
+- Item 4 (Your numbers button at 390 by 844): 44 px. Pass.
+- Item 5 (contrast of the lobby dialog at 320): clean. Pass.
+- Set 1770 closed.
+
+## Set 1771 (queued 2026-12-10; each item names its check)
+1. Dialog title row at 320 by 568 for the longest Paytable title (the cointowers or pride title): the title wraps without pushing Close out of the box. Check: a measured Close right ≤ dialog right at 320 by 568 on pride, recorded.
+2. Dialog body text at 320 by 568: no horizontal overflow inside the dialog. Check: `.modal` scrollWidth ≤ clientWidth on Your numbers and pride at 320 by 568, recorded.
+3. The Close button keyboard focus ring after the title-row move: visible (outline) and ≥ 3:1. Check: `node tools/ui/focus-contrast.cjs --width 390 --height 844` exit 0 (it covers every route; the dialog Close is on the focus path).
+4. Lobby at 844 by 390 (landscape): the dialog title-row rule does not apply (it is under 560 px width only), so the landscape dialogs are unchanged. Check: the Your numbers footer top at 844 by 390 recorded (expected: unchanged).
+5. Paytable Close on a phone held sideways at 667 by 375 (the rule is width-scoped, so Close stays in the footer): Close reachable. Check: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids slots` reports Close out of reach 0.
+- Queue status: item 1 starts now.
+
+### Set 1771 results (2026-12-10, item 3 pending its background run)
+- Item 1 (pride Paytable title row at 320 by 568): the title wraps to two lines (46 to 104 px); Close 199 to 294 px, inside the dialog (16 to 304 px); no overflow. Pass.
+- Item 2 (Your numbers and pride at 320 by 568): scrollWidth 284 equals clientWidth 284 (no sideways overflow). Pass.
+- Item 3 (focus ring on Close, focus-contrast at 390 by 844): running in the background at the time of writing.
+- Item 4 (Your numbers footer at 844 by 390): unchanged, as expected (the rule is under 560 px width). Close is at the end of the dialog's scroll (bottom 1,020 px against a 347 px box), reached by scrolling, as the landscape check's "Close out of reach 0" already records. Pass for "unchanged".
+- Item 5 (landscape Paytable at 667 by 375, slots): landscape-check exit 0; 2 dialogs opened; Close out of reach 0. Pass.

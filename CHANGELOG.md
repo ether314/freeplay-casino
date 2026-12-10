@@ -1,3 +1,6 @@
+## Art lane: the Gem Pairs game stage loads smaller pictures
+
+The Gem Pairs game stage now has seven density copies (640 to 2400 px, 15 to 44 KB). On a 2x screen it loads the 1280 px copy (23 KB) instead of the 2400 px copy (83 KB). The lobby tile is unchanged.
 ## UI lane: Lottery's numbers are easier to tap on tablets
 
 On tablets (900 to 1100px wide and 700px tall or more), the Lottery's 49 numbers are laid out in nine columns instead of seven, so each button can be 44px, the size the phone layout already uses. The grid is shorter in rows, so the Draw button stays on screen.
