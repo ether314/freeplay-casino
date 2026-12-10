@@ -29,25 +29,25 @@ export function mountPark(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let dead = false;
   const offSpace = onSpace(() => deal());
 
-  const slots = Array.from({ length: SPOTS }, (_, i) => h('div', { class: 'pk-slot', 'data-spot': String(i + 1), 'aria-hidden': 'true' }, h('small', { text: String(i + 1) }), h('b', { text: '' })));
-  const cars = Array.from({ length: CARS }, (_, i) => h('div', { class: 'pk-car', 'data-i': String(i), 'aria-hidden': 'true', text: `Car ${i + 1}` }));
-  const status = h('div', { class: 'pk-status', 'aria-hidden': 'true', text: 'Cars: –' });
-  const counter = h('div', { class: 'pk-count', 'aria-hidden': 'true', text: 'Turned away: –' });
-  const board = h('div', { class: 'pk-board', role: 'img', 'aria-label': 'A street with six empty spots and six cars on their way' },
-    h('div', { class: 'pk-street' }, slots), h('div', { class: 'pk-cars' }, cars), status, counter);
+  const slots = Array.from({ length: SPOTS }, (_, i) => h('div', { class: 'pkl-slot', 'data-spot': String(i + 1), 'aria-hidden': 'true' }, h('small', { text: String(i + 1) }), h('b', { text: '' })));
+  const cars = Array.from({ length: CARS }, (_, i) => h('div', { class: 'pkl-car', 'data-i': String(i), 'aria-hidden': 'true', text: `Car ${i + 1}` }));
+  const status = h('div', { class: 'pkl-status', 'aria-hidden': 'true', text: 'Cars: –' });
+  const counter = h('div', { class: 'pkl-count', 'aria-hidden': 'true', text: 'Turned away: –' });
+  const board = h('div', { class: 'pkl-board', role: 'img', 'aria-label': 'A street with six empty spots and six cars on their way' },
+    h('div', { class: 'pkl-street' }, slots), h('div', { class: 'pkl-cars' }, cars), status, counter);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then send in six cars. The cars turned away pay.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'pk-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
-  const riskRow = h('div', { class: 'pk-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'pkl-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'pkl-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   const clearBoard = () => {
-    slots.forEach((sl) => { sl.className = 'pk-slot'; sl.querySelector('b').textContent = ''; delete sl.dataset.car; });
-    cars.forEach((c, i) => { c.className = 'pk-car'; c.textContent = `Car ${i + 1}`; delete c.dataset.wish; delete c.dataset.spot; });
+    slots.forEach((sl) => { sl.className = 'pkl-slot'; sl.querySelector('b').textContent = ''; delete sl.dataset.car; });
+    cars.forEach((c, i) => { c.className = 'pkl-car'; c.textContent = `Car ${i + 1}`; delete c.dataset.wish; delete c.dataset.spot; });
     status.textContent = 'Cars: –';
     counter.textContent = 'Turned away: –';
   };

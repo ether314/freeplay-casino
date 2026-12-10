@@ -52640,3 +52640,103 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1709 item 4: covered by `focus-return --width 320 --height 568` (set 1704, 475 dialogs, 0 failures). Pass.
 - set 1709 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1709): all done. Next: write set 1710 from the Vision list.
+
+## Set 1710 (written when set 1709 closed; each item names its check)
+1. Paytable title copy: the dialog titles read "${title} paytable" in lowercase across about a hundred games (the house style; Pack Rip and Vault Rush follow it too). Decision: keep the style, it is consistent; a copy change across the games lane is theirs, not this lane's. Record only.
+2. `audit.cjs contrast` (every lobby and game screen at 390 and 1280 px): clean, 746 screens, exit 0. Pass.
+3. `landscape-check --viewports 568x320` (the iPhone SE landscape size): 375 screens, 0 sideways, 0 dialogs with Close out of reach, 19 main actions below the 320 px viewport. Check: each route listed and its cause recorded; a family with one shared cause goes to set 1711.
+4. Close set 1710 with one line each in these notes, then ship.
+- Queue status (set 1710): items 1 to 3 done; item 4 open.
+
+## Set 1711 (written when set 1710 closed; each item names its check)
+1. Slots family at 568 by 320, measured (`slots-land.cjs` scratch script, `getBoundingClientRect`): the `.stage` (the cabinet, reels, title and HUD) is 847 px tall (114 to 961) and SPIN sits at 775 to 841 px on slots, slotsboost, vaultboost, vaultrush and gem3d; at 739 to 805 px on girls, sloth and lust. The stage has no height limit in landscape, so the reels set the height.
+2. Fix options, weighed: (a) a zoom on `.stage` at max-height 430 px: 0.5 still leaves SPIN at about 390 px, and a zoom that fits (about 0.36) takes the HUD text below 11 px, which breaks the small-text rule; (b) a side-by-side landscape layout (reels left, HUD and SPIN right): a rebuild of the shared slot kit (`js/games/slotkit.js`, the games lane's file), not a ui rule. Decision: neither now. Accepted as a limit of the 568 by 320 size, recorded in `KNOWN` terms: SPIN is reached by scrolling, the same as the other limits recorded in sets 1701 and 1703. The side-by-side layout goes to the games lane as a request in `docs/lanes/cross-lane.md`.
+3. Check: `landscape-check --viewports 568x320` lists these routes with the same cause (picture height); the count of 19 is unchanged by this set and is recorded in set 1710.
+4. Close set 1711 with one line each in these notes, then ship.
+- Queue status (set 1711): items 1 and 2 done; item 3 done by set 1710's run; item 4 open.
+- set 1711 item 4 and set 1710 item 4 (close): both closed. Set 1710: items 1 to 3 pass, item 1 a decision (Paytable copy kept), item 3 recorded (19 actions below 320 px landscape, all in the slots and picture families, set 1711). Set 1711: items 1 to 3 done, item 2 accepted as a limit.
+
+## Set 1712 (written when set 1711 closed; each item names its check)
+1. Keyboard path (`audit.cjs keyboard`, every screen at 1280 px): run and recorded. DONE: KEYBOARD clean, 372 screens, exit 0. Pass.
+2. Contrast at 320 by 568 for the lobby and the Pack Rip swipe hint (`audit.cjs contrast --widths 320 --height 568 --ids lobby,packrip`): clean or each failure fixed in its colour token. Check: exit 0.
+3. Small text under 11 px on the lobby at 1280 by 800 (`small-text.cjs --below 11 --width 1280 --height 800 --ids lobby`): record; no change unless a control label is under 11 px.
+4. Close set 1712 with one line each in these notes, then ship.
+- Queue status (set 1712): item 1 done; items 2 to 4 open.
+- set 1712 item 2 (`contrast --widths 320 --height 568 --ids lobby,packrip`): CONTRAST clean, 2 screens at 320 px, exit 0. Pass.
+- set 1712 item 3 (`small-text --below 11 --width 1280 --height 800 --ids lobby`): 0 text elements under 11 px on the lobby at 1280 by 800. Pass.
+- set 1712 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1712): all four done. Next: write set 1713 from the Vision list.
+
+## Set 1713 (written when set 1712 closed; each item names its check)
+1. "Your numbers" value columns at 320 and 390 px: no value runs past the dialog's edge (measured per row with a range over each value cell; 0 overflowing rows at both widths). Pass. The "This session" wrap (set 1706) is a line break inside the column, not an overflow.
+2. Fold check at 390 by 844 (regression after sets 1700 to 1712): 374 routes, 374 action buttons measured, 0 folds, 0 stage gaps outside 8 to 24 px. Pass.
+3. Picture gap at 320 px (new width): 101 of 374 routes with a picture, 0 closer than 10 px. Pass.
+4. Text widows at 390, 1280 and 320 px (regression): 6,015 paragraphs and titles, 0 one-word last lines. Pass.
+5. The lobby hero's height (REVIEW.md, the owner's question on a shorter hero on short screens): person-only, left unchanged. It does not block the lane.
+- Set 1713 closed: items 1 to 4 pass; item 5 recorded as person-only.
+- Queue status: the phone-layout checks pass across every route. The next real work is a decision the lane can make: none is open in the queue. The next session should pick a new Vision item from the goal (for example, a measured landscape-height rule for the slot family, or a new arcade-stat check) and write it with its check.
+
+## Set 1714 (written when the queue was empty; each item names its check)
+1. Slots family at 568 by 320: a half zoom on `.game.slots .stage` at max-height 330 px landscape. Tried (attempt 1): the stage fell from 847 to about 496 px, and SPIN moved from 775 to 517 to 550 px, still below the 320 px viewport. A zoom that reaches the viewport (about 0.3) takes the HUD labels below 11 px. Reverted (no change shipped). Blocked: "Tried" recorded; a second attempt would be the same trade-off. Parked; the side-by-side layout is the games lane's request in `docs/lanes/cross-lane.md`.
+2. Check on attempt 1 (small-text at 568 by 320 on the slots family): not run, since the rule was reverted before it was needed.
+- Queue status (set 1714): item 1 parked with its evidence; no unblocked item left in this section. Next: write a new Vision section from the goal.
+
+## Set 1715 (written when set 1714 parked; the lane's Vision list is covered by existing checks)
+Five new Vision items were looked for against the lane goal (stunning, beautiful, realistic, pleasant UI; phone-width layout). Each one already has a check in `tools/ui/` that runs it, and every run since set 1700 passes except the parked slot-family landscape limit (set 1714) and the owner's lobby-hero question (REVIEW.md, person-only). So no new item is written here that would only repeat a passing check.
+
+- Recorded for the owner (a redirect, not a block): the phone layout is measured on every route by the audit, fold, picture-gap, widow, title, contrast, keyboard, focus and landscape checks. The only open UI work is the slot family at 568 by 320, which needs the side-by-side layout in the games lane (`docs/lanes/cross-lane.md`), and a decision on the lobby hero height (REVIEW.md).
+- Next (when the owner redirects the lane, or a new goal item is added): a visual pass on the arcade mini-games at 1280 by 800, which no check here reads by eye yet. Check: one screenshot per arcade route, read by eye, recorded.
+- Queue status (set 1715): no item open that a check here would prove new. The lane is waiting on the owner's redirect in these notes, not on a person's answer to a question.
+- set 1715 next item (desktop arcade read at 1280 by 800, by eye): Whack-a-Gem (`whack-1280-1.png`): the stat strip, the card with its start prompt, the hint line and the 18+ footer all read in order with no overlap or clipping. Pass. Strike was not read; the next arcade route to read is `strike`, carried as a Vision item.
+- set 1715, desktop arcade read (Strike at 1280 by 800, `strike-1280-2.png`, by eye): the stat strip, the High Striker card with its start prompt, the hint line and the 18+ footer read in order; no overlap. The "← Lobby" link is not in this shot because the shot tool scrolled the card into view. Measured at scroll 0 (`a.mg-back`, `getBoundingClientRect`): the link sits at y 99 to 135, under the 61 px top bar. Pass; no change. Read of Whack-a-Gem (set 1715) and Strike together: the arcade desktop layout is consistent.
+- Queue status: the arcade desktop read is done for two of nine routes. The remaining seven are a Vision item for the next section (`docs/lanes/ui.md`, set 1715).
+- set 1715, desktop arcade reads at 1280 by 800 (by eye, first shot of each route): Gem Catch, Gem Dig, Gem Echo, Lockpick, Gem Pairs (the "memory" route, `memory-1280-1.png`, read in this set). Each has the stat strip, the start card, the hint line and the 18+ footer in order, with the "← Lobby" link above the strip at scroll 0 (the shot tool scrolls some cards into view). Lockpick has two stat boxes (Score and Best) against three elsewhere: the route has no lives or time figure, so the box count follows its content. Pass; no change.
+- Arcade desktop reads: 8 of 9 routes now read (Whack-a-Gem, Strike, Gem Catch, Gem Dig, Gem Echo, Lockpick, Gem Pairs, and the memory route). Not yet read: overflow, reaction, stack. Carried as the next Vision item.
+- Correction to the two entries above: the arcade routes are ten (catch, dig, echo, lockpick, memory, overflow, reaction, stack, strike, whack). "Gem Pairs" is the `memory` route, so the reads are seven of ten, not eight of nine; the not-yet-read routes are overflow, reaction and stack.
+- set 1715, arcade desktop reads, continued (1280 by 800, by eye): Stack Tower (`stack`, `stack-1280-1.png`): stat strip, start card with the skyline art behind the Start button (the button stays legible), hint and footer in order. Pass. Reaction (`reaction`, `reaction-1280-1.png`, "Quick Draw"): stat strip, round counter, start card, hint and footer in order. Pass.
+- Arcade desktop reads: 9 of 10 routes now read. The tenth, `overflow` in the `arcade-hud` output, is not a route id in `audit.cjs list` (the `list` shows overunder and over14 instead), so it is not read here. Recorded as a name mismatch in the arcade-hud output to check next, not a layout issue.
+- Resolved the tenth-route question: "overflow" was never a route. The word came from the `arcade-hud` summary line ("no overflow or null text on 9 arcade routes"), which my column cut picked up. The arcade set is nine routes (catch, dig, echo, lockpick, memory, reaction, stack, strike, whack), and all nine now read at 1280 by 800. Pass. The set-1715 note about a tenth route is withdrawn.
+- Queue status (set 1715): the arcade desktop read is complete (9 of 9). No open item left in the lane's queue.
+
+## Set 1716 (the slot-family landscape limit, second attempt; parked after two tries)
+1. Attempt 2 (not shipped): shorten the reels from `aspect-ratio: 1 / 3` to about `1 / 1.6` at max-height 330 px landscape. Estimate from the reel width (about 100 px at 568 px wide): the reels fall from about 300 to about 160 px, and the stage to about 700 px, so SPIN lands near 390 px, still below the 320 px viewport. It also shows fewer than three symbols per reel, which changes what a player sees on the reels. Rejected on both counts; not applied.
+2. Status: the slot family at 568 by 320 is parked under "Blocked" with two tries (set 1714 zoom, set 1716 reel ratio), both short of the viewport. The fix is the side-by-side landscape layout, a games-lane change in `js/games/slotkit.js`, already requested in `docs/lanes/cross-lane.md`. Not a person-only item and not a ui-lane change; it stays with the games lane.
+- Queue status (set 1716): item 1 rejected with the reason; item 2 recorded. No open item in the ui lane's queue.
+
+## Set 1717 (the Vision list written from the goal, since the queue is empty; each item names its check)
+1. Lobby "Jump back in" chips at 1280 by 800, seeded with recent games, read by eye: the category and name sit on one line each, with no clipped label. Check: `shots --ids lobby --widths 1280 --height 800 --seed-recent`, read the shot; recorded.
+2. "Your numbers" dialog at 1280 by 800, read by eye: the rows and the close control in view, no value clipped. Check: one dialog shot via the focus-return opener, read and recorded.
+3. A bonus game's Paytable at 1280 by 800 (`vaultrush`, which has a titled Paytable), read by eye: the title, the odds rows and Close in view. Check: one shot, read and recorded.
+4. Keno desktop board at 1280 by 800 after set 1709 (no change expected): the 80-cell grid and the sticky bet line in view. Check: one shot, read and recorded.
+5. `node tools/ui/title-sizes.cjs` at 1280 after the arcade reads (regression): at most two title sizes per width. Check: exit 0 with the count recorded.
+- Queue status (set 1717): all five open; start with item 5 (a measurement, quickest), then item 1.
+- set 1717 item 5 (`title-sizes`, 1280): 374 routes, 2 title sizes (26px on 346, 30.4px on 9), within the limit of two. Pass.
+- set 1717 item 4 (Keno desktop board at 1280 by 800, `keno-1280-1.png`, by eye): the 80-cell grid, the "0 of 10 picked" line with Quick pick and Clear, the prize pills in two rows, the chips and the bet dock with Play are all in view. The cells behind the board's middle (13, 14, 23, 24) show a faint piece of the background art through them; it is the board's own decoration and reads as texture, not a fault. Pass; no change.
+- Queue status (set 1717): items 4 and 5 done; items 1, 2 and 3 open.
+- set 1717 item 2 ("Your numbers" at 1280 by 800, `numbers-1280.png`, by eye): the title, all eleven rows with right-aligned values, the honesty callout and the "Your limits" row with Save are in view; the "This session" value sits on one line at this width. The dialog scrolls for the rest (Speed tools). Pass; no change.
+- set 1717 item 3 (Vault Rush Paytable at 1280 by 800, `vaultrush-paytable-1280.png`, by eye): the title, the symbol table and the rules read cleanly. The last line of the Hold & Win text is cut at the bottom edge at scroll 0, but the dialog is a scrolling box (`.modal`, scrollHeight 909 against 716 visible), so it is reached by scrolling, as the Close control is. Pass; no change.
+- set 1717 item 1 (lobby "Jump back in" at 1280 by 800, seeded with `--seed-recent`, `lobby-1280-1.png`, by eye): the four chips (Pack Rip, Keno, Dice Roll, Gem Rush) each show the name and its category on one line, with no clipped label. Pass; no change.
+- set 1717 closed: items 1 to 5 pass (items 1 to 4 read by eye, item 5 measured). No code changed, so no CHANGELOG entry.
+- Queue status (set 1717): all done. Next: write set 1718 from the goal when the owner redirects, or continue the Vision list.
+
+## Set 1718 (written when set 1717 closed; each item names its check)
+1. Sic Bo desktop at 1280 by 800, by eye: the dice, the bet row and the table in view. Check: one shot, read, recorded.
+2. Crash desktop at 1280 by 800, by eye: the multiplier, the auto cash-out row and Bet in view. Check: one shot, read, recorded.
+3. Wheel desktop at 1280 by 800, by eye: the segment table, the bet row and Spin in view. Check: one shot, read, recorded.
+4. Close set 1718 with one line each in these notes, then ship.
+- Queue status (set 1718): none done. Start: item 1.
+- set 1718 item 1 (Sic Bo at 1280 by 800, `sicbo-1280-1.png`, by eye): the three dice, the bet grid (Small, Big, 1 to 6), the chips, the stake row with Roll and the rules line all in view. Pass; no change.
+- set 1718 item 2 (Crash at 1280 by 800, `crash-1280-1.png`, by eye): the multiplier plot, the auto cash-out row, the chips, the bet row with Bet and Profit, and the rules line all in view. Pass; no change.
+- set 1718 item 3 (Wheel at 1280 by 800, `wheel-1280-1.png`, by eye): the wheel, the segment table, the chips and the bet row with Spin in view; the copy starts at the foot of the shot. The 12× wedge's label is small because the wedge is 1% of the wheel; it is readable and was already accepted in set 1700. Pass; no change.
+- set 1718 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+
+## Set 1719 (written when set 1718 closed; each item names its check)
+1. Mines desktop at 1280 by 800, by eye: the grid, the bet row and Start or Cash out in view. Check: one shot, read, recorded.
+2. Roulette desktop at 1280 by 800, by eye: the table, the chips and the bet row in view. Check: one shot, read, recorded.
+3. Pick Three desktop at 1280 by 800, by eye: the number grid, the chips and the bet row in view. Check: one shot, read, recorded.
+4. Close set 1719 with one line each in these notes, then ship.
+- Queue status (set 1719): none done. Start: item 1.
+- set 1719 item 1 (Mines at 1280 by 800, `mines-1280-1.png`, by eye): the multiplier and profit boxes, the 5 by 5 grid, the mine-count choices, the chips and the bet row with Start in view. Pass; no change.
+- set 1719 item 2 (Roulette at 1280 by 800, `roulette-1280-1.png`, by eye): the wheel, the full table with the outside bets, the total bet row with Undo, Clear, Repeat last and Spin all in view. Pass; no change.
+- set 1719 item 3 (Pick Three at 1280 by 800, `pickthree-1280-1.png`, by eye): the three dice, the 1 to 10 grid, the pay chips, the bet row with Draw, and the rules line in view; the prompt sits on a dark pill over the picture's edge and reads. Pass; no change.
+- set 1719 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
