@@ -1,3 +1,7 @@
+## UI lane: the header's sound button and its more button sit 8px apart
+
+On a desktop-sized screen, the sound button and the more button (the music, effects and volume menu) in the header were 6px apart, so a mouse click could land on the wrong one. They now sit 8px apart, the same spacing as the phone layouts.
+
 ## Games lane: new game Bead String and Bead String Boost
 
 Twelve two-color beads are threaded onto a necklace one at a time. The game finds how symmetric it is: its period (the smallest turn that leaves the pattern unchanged) and whether it can also be flipped onto itself, and draws the mirror axes in gold. The pair pays; a plain necklace is the commonest result and all one color is the 1-in-2,048 jackpot. 96.0000% exact over all 4,096 strings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a plain necklace). The simulator checks the counts three other ways: Möbius inversion, dihedral orbits and per-reflection fixed counts.
