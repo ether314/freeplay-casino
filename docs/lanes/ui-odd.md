@@ -6718,3 +6718,8 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Measured: Baccarat and its boost at 412 by 915: 0 folds (from 1010 px). At 390 by 844: 0 folds (unchanged). Audit at 390 and 412: clean.
 - Full 412 by 915 fold: 360 routes, 359 action buttons measured, 1 fold: Lottery (924 px), the decided scroll (set 1329).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1364 (2026-12-10): the full phone audit at 412 px after the Dice, Dice Duel and Baccarat changes: clean
+- `audit.cjs --widths 412` on the merged tree: clean across 357 game screens and the lobby (layout, gutter, tap targets, clipped dialogs, page errors).
+- No change. This confirms the 381 to 420 px Baccarat zoom (UI-O1363-1) and the dice and diceduel height-band changes (set 1361 and 1362) do not break any route at that width.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
