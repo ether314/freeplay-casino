@@ -8383,3 +8383,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: clip scan at 900 by 600 on the card family (clip-scan.cjs --width 900 --height 600 --ids ...). Check: exit 0.
 - Next: item 6 (overlap census at 900 by 600 on lottery and the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1472 (2026-12-10): Vision 6 to 10 of set 1471 (clean), and the 320 by 568 Rope Knots probe (decided, no change)
+- Vision 6, overlap census at 900 by 600 on lottery and the 16 card-family routes: 0 overlapping pairs.
+- Vision 7, contrast at 900 by 600 on lottery: clean (1 screen).
+- Vision 8, focus return at 900 by 600 on the Lottery Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 9, element probe at 320 by 568 on Rope Knots: head 127 to 197 (70 px: the title and stat wrap on a 320 px width), board 215 to 467 (252 px, stacked), status 475 to 523, risk row 531 to 575, bet panel 599 to 781, hint 805 to 883. The Deal is in the panel's lower part, below 568 px. Decision: a portrait small phone (320 by 568) is outside the committed bars, and the card family's portrait layout would need its own rule for every game; recorded in set 1444 as the 355-route count. Not changed here; the head wrap (70 px) and the stacked board are the two limiters, for the games lane if the owner wants a portrait bar.
+- Vision 10, clip scan at 900 by 600 on the card family: 0 clipped text across 16 routes.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1472, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the game head's wrap at 320 by 568 on the card family and lottery (a count of game heads taller than 40 px, from a probe). Check: the count recorded; a head that wraps is named, not changed in this set.
+7. NEW: tap size at 320 by 568 on the card family (tap-size.cjs --width 320 --height 568 --ids ...). Check: count recorded; any target under 24 px named.
+8. NEW: contrast at 320 by 568 on the lobby (audit.cjs contrast --ids lobby --widths 320 --report FILE). Check: exit 0.
+9. NEW: dialog widows at 390 on the card family's Paytables (dialog-widows.cjs --ids ...). Check: exit 0.
+10. NEW: focus return at 320 by 568 on Rope Knots' Paytable (focus-return.cjs --width 320 --height 568 --ids ropeknots). Check: exit 0.
+- Next: item 6 (the game head's wrap count at 320 by 568) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
