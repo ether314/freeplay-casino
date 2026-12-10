@@ -53484,3 +53484,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Dragon Tiger's base body says 96% where its exact return is 96.1538%, and its boost says 102.15% (set lap 1576d). Precision consistency, games lane's copy. Check: `return-text --ids dragontiger,dragontigerboost` and the simulator `simulate-dragon.mjs` figure.
 5. Lobby hero coin placement at 390 (Person-only, set 1779 item 3). Check: a person on a real phone; REVIEW.md item when recorded. No build work.
 - Queue status: item 1 decided (no change). Items 2 to 4 are copy in the games lane's files: logged for that lane, not a ui change. Item 5 Person-only. Next: a ui-owned visible item from the lobby or the ui CSS, written with its check before it is started.
+
+## Set 1781: copy items from set 1780 (cross-lane, games files)
+1. Five Card Aces pills (set 1780 item 3): DONE. `js/games/aces5.js` line 116 formats the four-aces pill with a thousands separator, so the pill reads "1,500:1" and the boost "1,590.91:1", as the note does. Check: pill text on aces5 and aces5boost at 390 (read); `audit --ids aces5,aces5boost --widths 320,390` exit 0, clean. Logged in cross-lane.md.
+2. Roll and Flip "returns 5.85×" (set 1780 item 2): decided, no change. The multiple is the total return on a stake (stake × 5.85 back, the 4.85 profit is not the figure), so "returns 5.85×" is accurate. The games' "N to 1" pills state profit; changing this copy to "to 1" would change the figure's meaning. Recorded so it is not re-opened.
+3. Dragon Tiger precision (set 1780 item 4): open for the next set. Check: `return-text --ids dragontiger,dragontigerboost`, then decide on the base body's 96% versus the boost's 102.15%.
+- Queue status: item 1 done, item 2 decided, item 3 next.

@@ -1193,3 +1193,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: the `.art.art-dice` rule in css/scene.css now names sixteen `bg-dice-wide-*` copies, and the new line after it names `bg-dice-phone-*` (queue 147 d). The dice game screens are unchanged. The `bg-dice-{800,960}` copies are removed. Picture-only.
 
 - Art lane, 2026-12-10: `css/scene.css` line for `.penalty .pen-pitch` names the new pitch copies (`bg-pitch-400`, `bg-pitch-720`); picture only, no layout change. Commit: cross-lane change for the ui lane (picture-only, unblocks queue 149 item 1).
+- 2026-12-10 cross-lane change for the games lane, by the ui lane (js/games/aces5.js line 116): the Four aces pill prints 1,500:1 and the boost 1,590.91:1, to match the note's thousands separator (was 1500:1). No other line changed. Checks: pill text on both routes at 390, audit at 320 and 390 clean.
