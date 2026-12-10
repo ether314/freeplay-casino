@@ -27,7 +27,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
 
-On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px.
+On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px, and the HUD labels are set larger so they still read at 11 px or more.
 
 ## UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800
 
