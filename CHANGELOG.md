@@ -1,3 +1,7 @@
+## Art lane: the six plain Sins stages load one of six copies that fits the screen density
+
+Gluttony, Greed, Wrath, Envy, Sloth and Lust now have six density copies (1247, 1440, 1680, 1950, 2260 and 2400 px), each about 4 to 21 KB. At every density from 1x to 2x the copy drawn is at most 1.5 times the box it fills, on the narrowest window. The previous four copies drew up to 2.5 times the box between a 1x and a 1.25x screen.
+
 ## Art lane: the Pride stage backdrop has a 1x copy with sharp colour, and the Sins stages load smaller pictures
 
 All seven Sins stages now have four density copies (1247 or 1400, 1760, 2100 and 2400 px). The 2x and 3x phones load about 44 to 59 KB for Pride and Greed-sized pictures instead of 42 to 88 KB. A 1x desktop loads the 1400 copy (5 to 11 KB) for the six plain Sins, and 98 KB for Pride, which had to be encoded with sharp colour to pass the quality bar (it was 38 KB before).

@@ -16187,3 +16187,17 @@ QUEUE 141 (written 2026-12-10, each item names its check):
 - (c) Standing: keep the `webp` apt package in mind for any session that regenerates the Sins or Pride copies (the Pride family needs `cwebp`); note in the generator header if it is ever removed from the image.
 
 NEXT (queue 141, written 2026-12-10): (a) build the band-free ladder for the six plain Sins families.
+
+## Queue 141 results (2026-12-10)
+
+- (a) DONE: the six plain Sins families use the band-free ladder (rungs 1 → 1247, 1.16 → 1440, 1.35 → 1680, 1.57 → 1950, 1.82 → 2260, 2 → 2400). Plans read 44 to 49 dB at quality 75 (3.7 to 21 KB per copy). Written; the 1400, 1760 and 2100 copies removed (git rm, 18 files; none referenced). `backdrop-ladders.py --check` exit 0.
+- Probe (`machine-bg-draws.cjs`, `MINB=0`, all copies counted, 1024x667 at 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.7 and 1.9, plus 390x844@3, 1366x768@1.5 and 1920x1080@1, on the six plain routes): 0 pictures over 1.5 times their box. (Its output lists 440 pictures in total; the three over 1.5 are Pride's, below.)
+- (c) DONE: `audit.cjs --ids gluttony,greed,wrath,envy,sloth,lust --widths 320,390` clean.
+- Pride, same probe: three draws over 1.5 at 1024x667 with DPR 1.0, 1.1 and 1.2 (its 1760 copy at the 1.25 rung: 1.82, 1.65, 1.52 times). It keeps the four-rung ladder of queue 140 (b), so the band above 1x is open for Pride only. Known limit, recorded; queue 142 (a) is the band-free ladder for Pride.
+
+QUEUE 142 (written 2026-12-10, each item names its check):
+- (a) Pride band-free ladder, with the same six rungs as queue 141 (a), but every copy encoded with `'sharp': True` (cwebp -sharp_yuv) because Pride's colour needs it. Check: `backdrop-ladders.py sin-pride` plan reads 42.0 dB or more at each rung; the total bytes of its six copies are recorded here; `machine-bg-draws.cjs` with the same probe as queue 141 (MINB=0) lists no Pride draw over 1.5; `--check` exit 0. If the 1.16 rung (about 110 KB at sharp quality 100) is too heavy, record the bytes and the alternative (drop the 1.16 rung and accept a 1.8 overdraw at 1.0x to 1.16x only).
+- (b) Standing: `machine-bg-draws.cjs` default views and routes after the change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+- (c) Standing: the `webp` apt package is required to regenerate Pride (`cwebp`); keep the generator's `sharp` option as the only route to its copies.
+
+NEXT (queue 142, written 2026-12-10): (a) Pride band-free ladder, sharp-encoded.
