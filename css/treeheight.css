@@ -1,0 +1,29 @@
+/* Tree Height (games lane): seven keys dealt into a binary search tree; a key's place left to right is its number, its depth is how far down it landed. */
+.treeheight { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.treeheight .game-head { width: 100%; }
+.th-board { width: 100%; max-width: 372px; padding: 10px 10px 6px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.th-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.th-key { height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font-family: var(--display); font-size: 20px; font-weight: 800; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+.th-key.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.th-svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+.th-edge { stroke: rgba(255, 255, 255, 0.45); stroke-width: 2.5; }
+.th-edge.on { stroke: #f2c75c; stroke-width: 4; }
+.th-node circle { fill: #fffdf6; stroke: #1b1230; stroke-width: 2; }
+.th-node text { fill: #1b1230; font-family: var(--display); font-size: 15px; font-weight: 800; }
+.th-node.new circle { fill: #ffe9a8; stroke: #fff; stroke-width: 3; }
+.th-node.on circle { fill: #f2c75c; }
+.th-board.done[data-height='3'] .th-node circle, .th-board.done[data-height='7'] .th-node circle { fill: #f2c75c; }
+.th-risk { display: flex; gap: 8px; justify-content: center; }
+.th-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.th-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.th-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .treeheight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .treeheight .game-head { grid-column: 1 / -1; }
+  .treeheight .th-board { grid-column: 1; grid-row: 2 / span 3; }
+  .treeheight .th-key { height: 26px; font-size: 16px; }
+  .treeheight .dice-message, .treeheight .bj-panel, .treeheight .hint { grid-column: 2; width: 100%; margin: 0; }
+  .treeheight .hint { display: none; }
+  .treeheight .th-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .treeheight .bj-panel { gap: 6px; }
+}
