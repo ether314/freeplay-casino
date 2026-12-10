@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reels load half the picture bytes on a phone held sideways
+
+On a phone held sideways (an iPhone at 844 by 390, 740 by 360 and the like, 480 to 900 px wide and 430 px high or less) the reel pictures now load copies sized to the reel as it is drawn, not the largest ones. A sideways 3x phone loads 155 to 274 KB less (six to eight symbols: 319 to 165 KB at 844 by 390, 448 to 174 KB at 740 by 360). They stay as sharp (44 dB or better of a 41 dB target); size and layout are unchanged.
+
 ## Art lane: the Lucky Five picture shows three lines
 
 The Lucky Five tile drew one payline under five reels; the game pays on three lines. Each reel now shows three symbols with three gold paylines.

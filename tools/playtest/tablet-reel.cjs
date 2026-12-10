@@ -3,6 +3,7 @@
 // the width it is drawn at in device px (layout width times density, rounded), and scores each pair against the symbol's master with tools/assets/tablet-reel-bands.py --pairs
 // (the method of tools/assets/reel-bands.py). A pair under 41 dB is a failure.
 // Usage: node tools/playtest/tablet-reel.cjs        (about two minutes: four contexts at a time)
+//        SIDE=T node tools/playtest/tablet-reel.cjs   (queue 573 item 121: a window held sideways, 480 to 900 px wide and 380 px high, 1x to 4x; SIDE=S is 300 px high; BASELINE=side serves the page without those clauses)
 //        PHONE=1 node tools/playtest/tablet-reel.cjs  (queue 573 item 83: a phone window, 320 to 600 px wide, 1x to 4x; the clause is PHONE_BOX and the box is the smaller of two lines)
 // Env: H (window height, default 1000; 390 reads a phone held sideways: the clause and the box are the same at every height from 320 up), WSTEP (width step in px, default 13; 601 and 900 are always read), DS (comma list of densities, default 1,1.1,1.25,1.5,1.75,2,2.25,2.5,3), IDS (routes, default slots,slotsboost), MIN (dB, default 41),
 //      BASELINE (1 serves js/games/slots.js without the tablet clause, what the game drew before queue 573 item 61), JOBS (default 4).
@@ -12,9 +13,14 @@ const { execFileSync, spawnSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
-const BASELINE = process.env.BASELINE === '1';
+const BASELINE = process.env.BASELINE === '1', BASELINE_SIDE = process.env.BASELINE === 'side';   // BASELINE=side serves the page without the sideways clauses only (queue 573 item 121)
 const srv = http.createServer((q, s) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (BASELINE_SIDE && p === path.join(ROOT, 'js', 'games', 'slots.js')) {
+    const src = fs.readFileSync(p, 'utf8');
+    s.writeHead(200, { 'Content-Type': 'text/javascript' });
+    return s.end(src.replace(/const SIDE_T_BOX = `[^\n]*`;/, "const SIDE_T_BOX = '(max-width: 0px) 1px';").replace(/const SIDE_S_BOX = `[^\n]*`;/, "const SIDE_S_BOX = '(max-width: 0px) 1px';"));
+  }
   if (BASELINE && p === path.join(ROOT, 'js', 'games', 'slots.js')) {
     const src = fs.readFileSync(p, 'utf8');
     s.writeHead(200, { 'Content-Type': 'text/javascript' });
@@ -25,9 +31,12 @@ const srv = http.createServer((q, s) => {
   fs.createReadStream(p).pipe(s);
 });
 const PHONE = process.env.PHONE === '1';
-const H = +(process.env.H || (PHONE ? 800 : 1000)), WSTEP = +(process.env.WSTEP || (PHONE ? 11 : 13)), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
-const DS = (process.env.DS || (PHONE ? '1,1.25,1.5,2,2.25,2.625,3,3.5,4' : '1,1.1,1.25,1.5,1.75,2,2.25,2.5,3')).split(',').map(Number);
-const [W_LO, W_HI] = PHONE ? [320, 600] : [601, 900];
+// SIDE=T (a window held sideways, 331 to 430 px high) or SIDE=S (240 to 330 px high): queue 573 item 121; widths 480 to 900, 1x to 4x, the clause is SIDE_T_BOX or SIDE_S_BOX and the drawn box is the smaller of two lines (tools/assets/tablet-reel-bands.py SIDE_T_LINES, SIDE_S_LINES)
+const SIDE = process.env.SIDE || '';
+const SIDE_LINES = { T: [[0.09089, 11.2357], [0.08545, 8.3339]], S: [[0.10001, 10.4134], [0.09400, 7.2047]] };
+const H = +(process.env.H || (SIDE === 'T' ? 380 : SIDE === 'S' ? 300 : PHONE ? 800 : 1000)), WSTEP = +(process.env.WSTEP || (SIDE || PHONE ? 11 : 13)), JOBS = +(process.env.JOBS || 4), MIN = +(process.env.MIN || 41), IDS = (process.env.IDS || 'slots,slotsboost').split(',');
+const DS = (process.env.DS || (SIDE || PHONE ? '1,1.25,1.5,2,2.25,2.625,3,3.5,4' : '1,1.1,1.25,1.5,1.75,2,2.25,2.5,3')).split(',').map(Number);
+const [W_LO, W_HI] = SIDE ? [480, 900] : PHONE ? [320, 600] : [601, 900];
 const widths = []; for (let w = W_LO; w < W_HI; w += WSTEP) widths.push(w); widths.push(W_HI);
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
@@ -64,7 +73,7 @@ srv.listen(0, '127.0.0.1', async () => {
   if (out.status) { console.log(out.stderr); process.exit(1); }
   const readings = JSON.parse(out.stdout);
   // the layout box against the formula the `sizes` clause uses (0.17599 * width - 9.992, capped at 146.39; on a phone the smaller of 0.188 * width - 16.3975 and the tablet line)
-  const formula = (W) => PHONE ? Math.min(0.188 * W - 16.3975, 0.17599 * W - 9.992) : Math.min(0.17599 * W - 9.992, 146.39);
+  const formula = (W) => SIDE ? Math.min(...SIDE_LINES[SIDE].map(([a, c]) => a * W - c)) : PHONE ? Math.min(0.188 * W - 16.3975, 0.17599 * W - 9.992) : Math.min(0.17599 * W - 9.992, 146.39);
   let dev = 0; for (const x of idx) dev = Math.max(dev, Math.abs(x.css - formula(x.W)));
   console.log(`layout box against the formula: at most ${dev.toFixed(3)} px off`);
   let bad = 0, lowest = 99;

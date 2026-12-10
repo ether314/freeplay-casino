@@ -7453,3 +7453,8 @@ The queue has no unblocked item. Five new items, each with its check:
 7. Keyboard and contrast on the newest routes. Check: both clean.
 - Next: wait for the next merge for items 1 to 4; items 5 to 7 run on any new route or tile.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1422 (2026-12-10): focus-ring contrast on the Bridge Hands routes (clean, no code change)
+- focus-contrast.cjs at 390 by 844 and 568 by 320 on bridgehands and bridgehandsboost: 0 of 36 focused controls under 3:1 at each size (exit 0).
+- Vision 7 (keyboard and contrast on the newest routes) now also covers focus-ring contrast for them.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
