@@ -5,7 +5,7 @@
 # Usage: bash tools/playtest/new-games.sh          (run from the repo root; needs Playwright with Chromium; about three minutes; exits 1 if any playtest fails)
 set -u
 cd "$(dirname "$0")/../.."
-GAMES="packrip clusterpop dominochain ringecho multiplierduo tileflip orbitmatch colorruns compasspick gapfill zigzag tangle cyclecount balancebeam bracket dialspread switchgrid geartrain cheapestroute symmetrygrid mirrormaze tidepools roombooking mapcolors hailstone treeheight stacksort heapswaps linkup"
+GAMES="packrip clusterpop dominochain ringecho multiplierduo tileflip orbitmatch colorruns compasspick gapfill zigzag tangle cyclecount balancebeam bracket dialspread switchgrid geartrain cheapestroute symmetrygrid mirrormaze tidepools roombooking mapcolors hailstone treeheight stacksort heapswaps linkup towermoves"
 OUT="$(mktemp -d)"
 run() {
   g="$1"; out="$2"
