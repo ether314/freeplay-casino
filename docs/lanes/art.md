@@ -15274,6 +15274,13 @@ QUEUE 78 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 78, written 2026-12-10): (a) the 2x reads of Tide Pools' boost, Dial Spread and Bracket.
+- (a) DONE (2026-12-10), three tiles read at 2x:
+  - Tide Pools Boost ("six columns and rain"): DEFECT, the BOOSTED pill covered the top-left cell. Fixed: `artTidePools` in `js/games/new-game-art.js`, the grid starts at y 30 with rows 29 apart (was y 14, rows 34 apart); the plain tile shares the picture. Re-read at 2x: the badge clears the grid. Audit `--ids tidepools,tidepoolsboost --widths 320,390` exit 0; picture-gap exit 0 (101 of 384). Changelog line added.
+  - Dial Spread ("Three digit dials"): three dials. The faces touch (kept, queue 66 decision). No change.
+  - Bracket ("Eight teams drawn"): eight leaves. No change.
+- (b) Next: queue 78 (b), the 2x reads of Cycle Count and Round Robin.
+
+NEXT (queue 78 b, written 2026-12-10): the 2x reads of Cycle Count and Round Robin.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
