@@ -349,7 +349,10 @@ export function mount(root, ctx) {
       stage.dataset.charge = RARITY_IDS[r];
       sfx('tension', BEAT[r]);
       if (fxOn()) { const { x, y } = centerOf(el); fx.rays(x, y, { color: r === 5 ? 'rainbow' : RARITY_LIGHT[r], ms: BEAT[r] + 500, strength: 0.3 + r * 0.07, count: 12 + r }); }
+      // the set's own shapes hang round the shaking card while it waits (a few every 280 ms, more for a rarer card)
+      const weather = fxOn() ? setInterval(() => { if (dead) return; const { x, y } = centerOf(el); fx.flavor(x + (Math.random() - 0.5) * 150, y + (Math.random() - 0.5) * 190, set.id, 3 + r, { speed: 110, life: 1.6 }); }, 280) : 0;
       await wait(BEAT[r]);
+      clearInterval(weather);
       if (dead) return;
     }
     // is this creature new to the binder?
