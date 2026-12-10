@@ -2198,3 +2198,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.compasspick, .dominochain, .orbitmatch, .ringecho) .bj-panel > .chips { zoom: 0.8; }
 }
+
+/* UI-O1264-1: the 342 px family at 568 by 320 (Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours, Hailstone; boosts share the base class): the games' risk row (a 44 px "*-risk" block) sits under the bet panel and pushes Deal to 342 px. The board's column has room under the board, so place the risk row there, under the board (a 14 px nudge clears the board's frame, which is drawn larger than its grid row), and let the bet panel take both rows of the controls column. Nothing is removed or restyled. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.balancebeam, .bracket, .cheapestroute, .gapfill, .geartrain, .tidepools, .tangle, .mirrormaze, .roombooking, .mapcolors, .hailstone) > [class*="-risk"] { grid-column: 1; grid-row: 3; margin: 0 !important; position: relative; top: 14px; }
+  body .game:is(.balancebeam, .bracket, .cheapestroute, .gapfill, .geartrain, .tidepools, .tangle, .mirrormaze, .roombooking, .mapcolors, .hailstone) > .bj-panel { grid-column: 2; grid-row: 2 / span 2; }
+}

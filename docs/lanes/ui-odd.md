@@ -5874,3 +5874,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 80 to 72. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshot checked (cpb568.png: Spin on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 342 px group (Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Hailstone, Map Colours, Mirror Maze, Room Booking, Tangle, Tide Pools and boosts), which holds the games lane's risk rows (see the notes for set 1248 and cross-lane.md); measure each with stack.cjs, then Two Dice (327), Heads Red Boost (330) and Two Dice Boost (344).
+
+## Set 1264 (2026-12-10): the 342 px family (22 routes cleared with boosts; 11 base games)
+- Rule UI-O1264-1: the games' risk rows (`[class*="-risk"]`, a 44 px row of Calm and Wild buttons in the controls column) sat under the bet panel and pushed Deal to 342 px. The board's column has room under the board, so the risk row now sits in the board's column under the board (grid placement, row 3), and the bet panel takes both rows of the controls column. Nothing in the games files changed; the risk rows keep their DOM place and their classes.
+- The risk row needed a 14 px nudge (position relative) to clear the board's frame. The board is drawn larger than its grid row, so a margin on the row did not move it (measured: margins 12, 26 and 42 px all put the row at 222 px; align-self start did not help).
+- Count 72 to 50 (the 342 px family, all with boosts). Newly below: none. Audit at 320 and 390 clean (5 screens). Screenshot checked (br568e.png: Calm and Wild under the board, Deal on screen).
+- Recorded for the games lane: the risk row's placement is now the lobby's CSS, not the game's. If the games lane changes its class names, the rule `[class*="-risk"]` still matches any "-risk" class, but a new risk row that is not a direct child of the section would not move.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 36 remaining routes are in docs/lanes/reports/landscape568x320-main-bottom.txt. Start with Two Dice (327), Heads Red Boost (330), Two Dice Boost (344), then the 383 to 396 px routes (Pick Box, Zigzag, Sum to Ten), measured with stack.cjs first.
