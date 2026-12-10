@@ -1,3 +1,7 @@
+## UI lane: Latin Check and its boost fit a phone held sideways at 568 by 320
+
+The bet panel moves to the top of the right column with the message under it, so Deal is on the screen at 568 by 320 and 667 by 375. The board and the Calm or Wild row stay on the left.
+
 ## UI lane: Slide Puzzle and its boost fit a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
