@@ -1,0 +1,27 @@
+/* Water Jugs (games lane): a 3-unit and a 5-unit jug drawn to scale, six move pills under them, the total water left below. */
+.waterjugs { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.waterjugs .game-head { width: 100%; }
+.wj-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.wj-svg { display: block; width: 100%; height: auto; }
+.wj-jug { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.75); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.wj-tick { stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; }
+.wj-cap { fill: var(--text); font-family: var(--display); font-size: 13px; font-weight: 800; }
+.wj-moves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.wj-pill { min-height: 24px; padding: 3px 4px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--muted, #b9b2c9); }
+.wj-pill.on { color: var(--text); background: rgba(134, 189, 255, 0.18); border-color: rgba(134, 189, 255, 0.5); }
+.wj-pill.now { background: rgba(242, 199, 92, 0.3); border-color: #f2c75c; }
+.wj-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.wj-risk { display: flex; gap: 8px; justify-content: center; }
+.wj-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.wj-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.wj-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .waterjugs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .waterjugs .game-head { grid-column: 1 / -1; }
+  .waterjugs .wj-board { grid-column: 1; grid-row: 2 / span 3; }
+  .waterjugs .wj-svg { max-height: 120px; }
+  .waterjugs .dice-message, .waterjugs .bj-panel, .waterjugs .hint { grid-column: 2; width: 100%; margin: 0; }
+  .waterjugs .hint { display: none; }
+  .waterjugs .wj-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .waterjugs .bj-panel { gap: 6px; }
+}
