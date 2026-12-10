@@ -1,3 +1,7 @@
+## Games lane: new game Mailbox Mix and Mailbox Mix Boost
+
+- Six letters mixed into six mailboxes; the number of loops (cycles) pays and the longest loop is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Ladder Rungs and Ladder Rungs Boost
 
 - Five dice in a row; the longest climb of rising faces pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
