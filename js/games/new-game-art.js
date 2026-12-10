@@ -1003,3 +1003,27 @@ export const artParkingLot = () => {
   out.push(el('path', { d: 'M20 40 H176 l-8 -8 m8 8 l-8 8', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return frame('park', ...out);
 };
+
+export const artLongestClimb = () => {
+  // nine numbered tiles, a rising run lit gold
+  const out = [];
+  const row = [3, 1, 4, 2, 6, 5, 8, 7, 9];
+  const lit = new Set([1, 3, 4, 6, 8]);
+  row.forEach((v, i) => {
+    const x = 6 + i * 21;
+    out.push(el('rect', { x, y: lit.has(i) ? 58 - v * 2 : 64, width: 18, height: 30, rx: 5, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3 : 2 }));
+    const t = el('text', { x: x + 9, y: (lit.has(i) ? 58 - v * 2 : 64) + 21, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  return frame('climb', ...out);
+};
+
+export const artCoinTowers = () => {
+  // a staircase of coin stacks 3-2-1 beside a taller pile
+  const out = [];
+  const stack = (x, n, hl) => { for (let k = 0; k < n; k++) out.push(el('ellipse', { cx: x, cy: 118 - k * 14, rx: 17, ry: 7, fill: hl ? GOLD : '#c99a45', stroke: INK, 'stroke-width': 2 })); };
+  stack(40, 3, true); stack(80, 2, true); stack(120, 1, true); stack(160, 4, false);
+  out.push(el('path', { d: 'M24 128 H176', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }));
+  return frame('coins', ...out);
+};

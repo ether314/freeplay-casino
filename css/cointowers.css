@@ -1,0 +1,25 @@
+/* Coin Towers (games lane): six columns of stacked coins; the pile made each round is outlined; the towers so far are listed under them. */
+.cointowers { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cointowers .game-head { width: 100%; }
+.cot-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.cot-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; height: 118px; padding: 6px 6px 8px; border-bottom: 4px solid rgba(255, 255, 255, 0.5); }
+.cot-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; min-height: 100%; padding: 2px 0; border-radius: 8px; }
+.cot-col.fresh { outline: 2px solid #f2c75c; background: rgba(242, 199, 92, 0.18); }
+.cot-coin { display: block; width: 78%; max-width: 40px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2b8, #e3b45e 60%, #a8741f); border: 1.5px solid #1b1230; }
+.cot-trail { text-align: center; font-size: 14px; font-weight: 800; color: var(--text); margin-top: 8px; min-height: 20px; }
+.cot-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 4px; }
+.cot-risk { display: flex; gap: 8px; justify-content: center; }
+.cot-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.cot-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.cot-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .cointowers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .cointowers .game-head { grid-column: 1 / -1; }
+  .cointowers .cot-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .cointowers .cot-cols { height: 90px; }
+  .cointowers .cot-coin { height: 11px; }
+  .cointowers .dice-message, .cointowers .bj-panel, .cointowers .hint { grid-column: 2; width: 100%; margin: 0; }
+  .cointowers .hint { display: none; }
+  .cointowers .cot-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .cointowers .bj-panel { gap: 6px; }
+}

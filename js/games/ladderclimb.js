@@ -39,33 +39,33 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let dead = false;
   const offSpace = onSpace(() => deal());
 
-  const svg = svgEl('svg', { class: 'lc-svg', viewBox: '0 0 336 206', 'aria-hidden': 'true' });
-  const counter = h('div', { class: 'lc-count', 'aria-hidden': 'true', text: 'Ends on rail: –' });
-  const board = h('div', { class: 'lc-board', role: 'img', 'aria-label': 'Five rails, no rungs yet' }, svg, counter);
+  const svg = svgEl('svg', { class: 'ldc-svg', viewBox: '0 0 336 206', 'aria-hidden': 'true' });
+  const counter = h('div', { class: 'ldc-count', 'aria-hidden': 'true', text: 'Ends on rail: –' });
+  const board = h('div', { class: 'ldc-board', role: 'img', 'aria-label': 'Five rails, no rungs yet' }, svg, counter);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then draw the ladder. The marker starts on rail 1 and the rail it ends on pays.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'lc-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
-  const riskRow = h('div', { class: 'lc-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'ldc-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'ldc-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   /** Draw the rails with their pays, the rungs of the first `levels` levels, the path walked so far (`walk`, a list of [x, y] points) and the marker at its end (`at`, a rail 0..4 or -1). */
   function draw(ladder, levels, walk, endRailIdx) {
     svg.replaceChildren();
     for (let i = 0; i < RAILS; i++) {
-      svg.append(svgEl('line', { class: 'lc-rail', x1: RX(i), y1: TOP, x2: RX(i), y2: BOTTOM }));
+      svg.append(svgEl('line', { class: 'ldc-rail', x1: RX(i), y1: TOP, x2: RX(i), y2: BOTTOM }));
       const pay = tables()[i];
-      svg.append(svgEl('text', { class: 'lc-pay' + (endRailIdx === i ? ' win' : ''), x: RX(i), y: BOTTOM + 21, 'text-anchor': 'middle' }, pay === 0 ? '0' : fmtX(pay)));
-      svg.append(svgEl('text', { class: 'lc-rn', x: RX(i), y: TOP - 8, 'text-anchor': 'middle' }, String(i + 1)));
+      svg.append(svgEl('text', { class: 'ldc-pay' + (endRailIdx === i ? ' win' : ''), x: RX(i), y: BOTTOM + 21, 'text-anchor': 'middle' }, pay === 0 ? '0' : fmtX(pay)));
+      svg.append(svgEl('text', { class: 'ldc-rn', x: RX(i), y: TOP - 8, 'text-anchor': 'middle' }, String(i + 1)));
     }
-    for (let l = 0; l < levels; l++) for (const g of SETS[ladder[l]]) svg.append(svgEl('line', { class: 'lc-rung', 'data-level': String(l), 'data-gap': String(g), x1: RX(g), y1: LY(l), x2: RX(g + 1), y2: LY(l) }));
+    for (let l = 0; l < levels; l++) for (const g of SETS[ladder[l]]) svg.append(svgEl('line', { class: 'ldc-rung', 'data-level': String(l), 'data-gap': String(g), x1: RX(g), y1: LY(l), x2: RX(g + 1), y2: LY(l) }));
     if (walk.length) {
-      svg.append(svgEl('polyline', { class: 'lc-walk', points: walk.map(([x, y]) => `${x},${y}`).join(' ') }));
+      svg.append(svgEl('polyline', { class: 'ldc-walk', points: walk.map(([x, y]) => `${x},${y}`).join(' ') }));
       const [x, y] = walk[walk.length - 1];
-      svg.append(svgEl('circle', { class: 'lc-marker', cx: x, cy: y, r: 9, fill: '#f2c75c' }));
+      svg.append(svgEl('circle', { class: 'ldc-marker', cx: x, cy: y, r: 9, fill: '#f2c75c' }));
     }
   }
 

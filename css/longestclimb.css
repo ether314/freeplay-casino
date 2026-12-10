@@ -1,0 +1,32 @@
+/* Longest Climb (games lane): a row of nine numbered tiles; the longest climb is lit gold. */
+.longestclimb { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.longestclimb .game-head { width: 100%; }
+.lgc-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.lgc-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; }
+.lgc-tile { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #1b1230; font-family: var(--display); font-size: 17px; font-weight: 800; color: #1b1230; transition: transform 0.15s; }
+.lgc-tile.empty { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.lgc-tile.v1 { background: #ffb3c0; }
+.lgc-tile.v2 { background: #ffc9a6; }
+.lgc-tile.v3 { background: #ffe08a; }
+.lgc-tile.v4 { background: #d9eb9b; }
+.lgc-tile.v5 { background: #b8e6a0; }
+.lgc-tile.v6 { background: #9fe0c9; }
+.lgc-tile.v7 { background: #8fd9e6; }
+.lgc-tile.v8 { background: #a9c4ff; }
+.lgc-tile.v9 { background: #d1b3f5; }
+.lgc-tile.lit { background: #f2c75c; border-color: #fff; transform: translateY(-4px); box-shadow: 0 0 12px rgba(242, 199, 92, 0.7); }
+.lgc-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 10px; }
+.lgc-risk { display: flex; gap: 8px; justify-content: center; }
+.lgc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.lgc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.lgc-riskbtn:disabled { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .lgc-tile { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .longestclimb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .longestclimb .game-head { grid-column: 1 / -1; }
+  .longestclimb .lgc-board { grid-column: 1; grid-row: 2 / span 3; }
+  .longestclimb .dice-message, .longestclimb .bj-panel, .longestclimb .hint { grid-column: 2; width: 100%; margin: 0; }
+  .longestclimb .hint { display: none; }
+  .longestclimb .lgc-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .longestclimb .bj-panel { gap: 6px; }
+}
