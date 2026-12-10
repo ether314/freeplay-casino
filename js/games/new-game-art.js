@@ -307,6 +307,25 @@ export const artZigzag = () => {
   return frame('zigzag', ...out);
 };
 
+export const artGapFill = () => {
+  // a number line of nine slots: three numbers are placed, the empty slots between them are the gaps
+  const placed = { 1: GOLD, 4: TEAL, 8: PINK };
+  const out = [];
+  for (let i = 0; i < 9; i++) {
+    const x = 22 + i * 19.5, y = 60;
+    if (placed[i] !== undefined) {
+      out.push(el('rect', { x, y, width: 16, height: 26, rx: 4, fill: placed[i], stroke: INK, 'stroke-width': 2 }));
+      const t = el('text', { x: x + 8, y: y + 19, 'text-anchor': 'middle', fill: INK, 'font-size': 15, 'font-weight': 800 });
+      t.textContent = String(i + 2);
+      out.push(t);
+    } else {
+      out.push(el('rect', { x, y, width: 16, height: 26, rx: 4, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '3 3' }));
+    }
+  }
+  out.push(el('line', { x1: 22, y1: 98, x2: 178, y2: 98, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('gapfill', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
