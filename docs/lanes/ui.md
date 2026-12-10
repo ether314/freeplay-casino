@@ -51522,3 +51522,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1908. Vision: 1024 px group 3 (newhighboost, rollflip, rollflipboost, twobag, twobagboost, sixagain), same three checks. Check: all three clean.
   1909. Vision: 1024 px group 4 (sixagainboost, letitride, letitrideboost, edgewalk, edgewalkboost, roulette), same three checks. Check: all three clean.
 - Start: queue item 1907.
+
+## Set 1547 (items 1907 done: 1024 px group 2)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1907 (diceclimbboost, sumtoten, sumtotenboost, dicerace, diceraceboost, newhigh, all at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 686 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): 1024 px groups 3 and 4 remain, as written in set 1546 (items 1908 and 1909), then the rest of the list.
+  1908. Vision: 1024 px group 3 (newhighboost, rollflip, rollflipboost, twobag, twobagboost, sixagain), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1909. Vision: 1024 px group 4 (sixagainboost, letitride, letitrideboost, edgewalk, edgewalkboost, roulette), same three checks. Check: all three clean.
+- Start: queue item 1908.
