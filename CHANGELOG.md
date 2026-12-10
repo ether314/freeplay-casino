@@ -1,3 +1,7 @@
+## UI lane: Deal and the Calm or Wild buttons on Tree Height and its boost are on screen at 568 by 320
+
+The tree is drawn a little smaller in that size, and the bet panel sits beside it, so Deal and the Calm or Wild row fit on the screen before and after a deal.
+
 ## UI lane: Deal on Stack Sort and its boost is on screen on a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel at the top of the right column, with the Calm or Wild row under it, so Deal and the row fit on the screen. The layout holds after a deal.
