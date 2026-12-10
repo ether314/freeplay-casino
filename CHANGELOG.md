@@ -2,6 +2,23 @@
 
 On a large phone held sideways at three times screen scaling (an iPhone Pro Max at 932 by 430), the Gem Rush diamond and crown on the reels were a little soft (about 40 dB of a 41 dB target). They are now drawn from the sharpest picture at every scaling up to 3x, and the win glow pictures too. Nothing about size or layout changed.
 
+## Art lane: Coin Pattern shows an ordered pattern
+
+The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 568 px tall
+
+On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
+
+## Art lane: Plinko shows its board
+
+The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 664 px tall
+
+On a phone up to 700 px tall, the Plinko board is narrower, with tighter gaps and smaller chips, so Drop is in view at 390 by 664. Before, it was 799 px down.
+
+## Games lane: new game Chain Reaction and Chain Reaction Boost
+
+Eight colored cells are drawn in a row. Every run of three or more equal cells pops, the cells either side close up, and the game repeats until no run is left, so one pop can set off the next. The number of cells popped pays, and a clean sweep of all eight is the rarest result. 96.0000% exact over all 6,561 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when nothing or just 3 cells pop). The simulator pops every row a second way with a regular expression.
 ## Art lane: lobby gems stay sharp on a few more sideways phones
 
 On a phone held sideways at a window 673 to 691 pixels wide (some Android phones and a few split-screen sizes), the Gem Rush diamond, the star and the Vault crown in the lobby could look soft: in a check of 438 window and scaling combinations 57 were a little soft (the lowest 34 dB of a 41 dB target). They are all sharp now (540 combinations, the lowest 41.7). Nothing about size or layout changed.
@@ -665,6 +682,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: each set's Legend cards now carry a plume of that set's shapes behind the head: a ring of stars (Starfall), ice shards (Frostveil), a coral fan (Tidepool), flames (Cindervale), cloud puffs (Cloudreach), a cog ring (Gearwick), sun rays (Sandmere), leaves (Gloomwood) and petals (Dawnpetal). It is on the Ember packs and the Binder banners too. Glowfen's Legends are unchanged.
 - Pack Rip: each set's Epic cards now wear a small trim of that set's shapes at each side of the head: yellow flames (Cindervale), ice shards (Frostveil), coral fans (Tidepool), leaf tufts (Gloomwood), petals (Dawnpetal), gold rays (Sandmere), small cogs (Gearwick), puffs (Cloudreach) and stars (Starfall). With the Legend plume and the Mythic crown, a card's rarity now shows on the creature itself. Glowfen's Epics are unchanged.
 - Pack Rip: each set's Rare cards now wear one of that set's shapes at each side of the head: a yellow flame (Cindervale), an ice shard (Frostveil), a coral fan (Tidepool), a leaf (Gloomwood), a petal (Dawnpetal), a gold ray (Sandmere), a small cog (Gearwick), a puff (Cloudreach) and a star (Starfall). A Rare has one, an Epic three, a Legend a plume and a Mythic a crown. Glowfen's Rares are unchanged.
+- Pack Rip: each set's Uncommon cards now wear one of that set's shapes on the right side of the head: a yellow flame (Cindervale), an ice shard (Frostveil), a coral fan (Tidepool), a leaf (Gloomwood), a petal (Dawnpetal), a gold ray (Sandmere), a small cog (Gearwick), a puff (Cloudreach) and a star (Starfall). With the Rare's pair, the Epic's fans, the Legend's plume and the Mythic's crown, every rarity above Common now shows on the creature itself; Commons stay bare. Glowfen's Uncommons are unchanged.
 - A ninth set, **Gloomwood**: 45 creatures of a twilight forest (GLM-001 to GLM-045) on backdrops of a deep teal night between three depths of tree trunks, mist, a pale moon, hanging lanterns, ferns, glowing mushrooms and fireflies, tinted by each creature's element, with glowing mushrooms, small lanterns, fireflies and (from Epic) rings of firefly light round the creatures. Its card backs wear a wreath of leaves with lantern beads; its three foil packs are deep teal, lantern amber and moon violet. The set rack takes up to ten sets, five chips a column (a smaller picture, and the code alone on the narrowest phones).
 - An eighth set, **Sandmere**: 45 creatures of a desert at golden hour (SMD-001 to SMD-045) on backdrops of a violet-to-amber dusk sky, a low sun, far mesas, three dunes with sunlit crests, small cacti and blown sand (the first stars from Epic), tinted by each creature's element, with rose-quartz crystals, sandstone pebbles, gold sparks and (from Epic) rings of low sunlight round the creatures. Its card backs wear a sunburst of rays and beads; its three foil packs are sunlit sand, sunset rose and dusk violet. The set rack fills its eight places.
 - A seventh set, **Gearwick**: 45 creatures of a brass clockwork workshop (GWK-001 to GWK-045) on backdrops of big turning cogs, a clock face, riveted pipes with steam and a brass rail, tinted by each creature's element, with cogs, steam puffs, gold sparks and (from Epic) a great ring of teeth round the creatures. Its card backs wear a ring of toothed brass; its three foil packs are brass, copper and verdigris. The set rack now holds up to eight sets, four chips a column.

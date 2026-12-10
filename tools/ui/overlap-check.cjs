@@ -6,6 +6,8 @@
 // Usage: node tools/ui/overlap-check.cjs [--ids a,b] [--width 844] [--height 390]
 //   --ids     limits the run to those routes ('lobby' is the empty route); without it, every route
 //   --width   and --height set the viewport (default 390 by 844, a phone held upright)
+//   --seed-recent  stores four game ids in localStorage freeplay.recent before the run, so the lobby's
+//             Recently played chips render (a fresh page has none). Added in set 1681.
 // Prints one OVERLAP row per pair and a summary line. Exits 1 when any pair overlaps, 0 otherwise.
 // Added in set 1569 of the ui lane: the landscape check measures sideways scroll and reach, not overlap,
 // so it could not see the keno bet row described in the Blocked item (queue 1343).
@@ -102,6 +104,11 @@ const MEASURE = () => {
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
   let overlaps = 0, controls = 0, covered = 0, knownCount = 0;
   const rows = [];
+  if (process.argv.includes('--seed-recent')) {
+    await pg.goto(`http://localhost:${port}/#/`, { waitUntil: 'load' });
+    await pg.evaluate((k) => localStorage.setItem('freeplay.recent', JSON.stringify(k)), ['packrip', 'keno', 'dice', 'slots']);
+    await pg.reload({ waitUntil: 'load' });
+  }
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
