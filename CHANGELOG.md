@@ -1,3 +1,7 @@
+## Art lane: the Breaker lobby tile is sharper at 125 percent
+
+The Breaker tile uses a larger copy of its picture at 125 percent screens on desktop and on phones. The 263 and 282 px boxes now read 38 dB or better against the full picture in Chromium (they read 37 dB). The 1x, 1.5x and band copies are unchanged.
+
 ## Art lane: the Mines lobby tile is sharper on desktop and at 125 percent
 
 The Mines tile picks a larger copy of its picture at 1x and at 125 and 150 percent screens. Every desktop width now reads 38 dB or better against the full picture in Chromium, where some were 35 to 37 dB. The phone bands and the 2x copy are unchanged.
