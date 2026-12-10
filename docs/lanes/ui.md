@@ -52812,3 +52812,15 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1726 item 3 (focus contrast at 667 by 375): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
 - set 1726 item 4 (clip scan at 1280 by 800): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
 - Queue status (set 1726): all four done; item 5 (the close line) is this line. Next: write set 1727 from the Vision list.
+
+## Set 1727 (written when set 1726 closed; each item names its check)
+1. Tap size at 390 by 844 (regression after sets 1725 and 1726): `node tools/ui/tap-size.cjs --width 390 --height 844`, exit 0; the count of targets under 44 px recorded; any class over five named with its rule.
+2. Focus contrast at 844 by 390 (landscape phone): `node tools/ui/focus-contrast.cjs --width 844 --height 390 --list`, exit 0, or each control named with its fix.
+3. Tap gap at 844 by 390 (landscape phone, small targets): `node tools/ui/tap-gap.cjs --width 844 --height 390 --list`, exit 0, or each pair named with its fix.
+4. Clip scan at 320 by 568 (regression after set 1726): `node tools/ui/clip-scan.cjs --width 320 --height 568 --list`, exit 0.
+5. Close set 1727 with one line each in these notes, then ship.
+- set 1727 item 1 (tap size at 390 by 844, regression): 4,781 pointer targets, 0 under 44 px, exit 0. Pass; no change.
+- set 1727 item 2 (focus contrast at 844 by 390): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
+- set 1727 item 3 (tap gap at 844 by 390, landscape): 503 pairs across 190 routes, closer than 8 px. The pairs are the landscape bet rows (`½`, `2×`, `Clear`, the chips and the back link), which sit 4.5 px apart at 33 px tall. Tap size at the same size: 1,697 targets under 44 px, the same rows (the chips 33 to 35 px, the buttons 33 px, the back link 33 px). Decision, recorded: landscape keeps these heights. The phone is 390 px tall, the stage's Spin must stay in view (`landscape-check`), and 33 px is above WCAG 2.5.8's 24 px floor; the 44 px goal is for a portrait phone, where tap-size is clean. Rejected: 44 px in landscape, which pushes the action rows below the fold on the slot and card screens (set 1722 measured what a 10 px change costs). Open for a person to ask for: a landscape tap-size goal of 44 px, with its fold cost measured first.
+- set 1727 item 4 (clip scan at 320 by 568, regression): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- Queue status (set 1727): items 1 to 4 done. Item 3 is a recorded decision, not a fix. Next: write set 1728 from the Vision list.
