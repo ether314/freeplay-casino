@@ -8795,7 +8795,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (Pack Rip stage at 568 by 320 and 667 by 375): not run in this set; it moves to set 1503 item 2.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Queue for set 1503 (start item 1 next)
+## Set 1503 (2026-12-10): the card family at 568 by 320 (item 1 done)
+- Rule UI-O1503-1 (css/app.css): at 480 to 700 px wide and 330 px tall or shorter, a game with a bet panel (.bj-panel) puts the panel in the right column (the tablet band's pattern, UI-O1495-1); the panel's row gap is 4 px and its Deal is 44 px tall; the game head gap is 8 px and the title 20 px. Crash games are excluded (their Bet folded at 434 px in two columns).
+- Result at 568 by 320: the 18 card games' Deal at or above the fold (base 408 to 425 px); overlaps 0; tap targets under 44 px 0; clipped text 0. Crash and Crash Boost: no fold (base also none).
+- Pre-existing folds at 568 by 320, confirmed alone on the committed stylesheet (not caused by this set): Bingo (Call 882 px), Coin Pusher (822), Gem Breaker (822), Gem Stack (870), Gem Swap (536), Marble Race (924), Scratch Boost (659 base, 328 now), Pack Rip (645 base, 628 now), Play money (565), Lottery (661, decided). Vault Boost folded only in a batch run; alone it is clean (a batch flip, as in set 1499).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1504 (start item 1 next)
+1. Scratch Boost at 568 by 320 (Buy card at 328 px, 8 px over): a band rule for its buy-card button (44 px) or the panel's gap. Check: fold-check on scratch and scratchboost at 568 by 320 shows no fold.
+2. The gem and coin games at 568 by 320 (Gem Breaker, Coin Pusher, Gem Stack, Marble Race, Bingo, Gem Swap): each main action is 536 to 924 px, so they need the stack compressed. Trial first: the same two-column pattern (the 900 band's gs-screen rules, UI-O1494-3 and UI-O1496-1 as the model) at 568 by 320. Check: the Launch, Drop, Start race and Call buttons at or above 320 px for each, or the list of what remains recorded. If two attempts fail, park with the figures.
+3. Pack Rip and Play money at 568 by 320 (Rip pack 628, first control 565). Check: fold 0 or the figures recorded; Pack Rip's stage at least 240 px tall.
+4. The overlap census at 568 by 320 (two halves). Check: 0 overlapping pairs.
+
+## Queue for set 1503 (done, kept for the record)
 1. The card family at 568 by 320 (19 routes in set 1502): a compact landscape band for games at 320 px tall or shorter in css/app.css (the name bar and table compact, the bet panel's Deal at or above 320 px). Check: fold-check at 568 by 320 on bridgehands, lanternrow, ropeknots, seatingchart, weighingscale and beadstring (each with its boost) shows Deal bottom at or under 320 px, or the list of what remains is recorded. If two attempts fail, park it under Blocked with the figures.
 2. Pack Rip stage height at 568 by 320 and 667 by 375 (picture-gap.cjs on the pack-rip routes). Check: no new fold; the stage at least 240 px tall.
 3. Overlap census at 568 by 320 (two halves). Check: 0 overlapping pairs, and any pair named and fixed.
