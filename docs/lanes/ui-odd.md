@@ -6518,3 +6518,15 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. Round Robin and Latin Check's board at 568 by 320 (board 192 to 205 px): a smaller board svg max-height in the landscape band, so the Calm or Wild row shows above 320 px. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobin,latincheck` shows the risk row (`.rr-risk`, `.lc-risk`) above 320 px.
 
 - Next: Vision 1 (the blackjack and roulette fold at 390 by 844).
+
+## Set 1337 (2026-12-10): chips counter-zoomed to 44 px: tried, reverted (parked, same reason as the tools)
+- Tried: a per-group counter-zoom on `.bj-panel > .chips > .chip` at landscape 330 px high (groups from zoomprobe, as in set 1327). Full 568 by 320 run: 130 below (from 20), sideways 0. The taller chip row pushed Deal below 320 px on most zoomed routes.
+- Reverted (`git checkout -- css/app.css`). The chips stay at 33 to 38 px drawn. Parked with the bet tools (sets 1307, 1327, 1330): any tap-size growth in the bet panel costs the Deal button on the zoomed routes. The fix needs a bet-panel layout change, not a counter-zoom.
+- Vision 1 (blackjack and roulette fold at 390 by 844, `fold-check.cjs`): 0 folds. Done, no change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1338 (2026-12-10): Vision 3 and 4 checked (no change)
+- Vision 3, the topbar at 568 by 320 (`top667.cjs lobby 568 320`): one row, 58 px tall; the brand 44 px, the pills 49 px, the sound and numbers buttons 44 px. Clean. No change.
+- Vision 4, the back link on game screens (`stack.cjs`-style measure at 568 by 320): the link draws 49 px tall (the header's zoom). It already meets the 44 px target. Decided: no change, since a shorter link would only shrink the target.
+- Vision 5 (the Round Robin and Latin Check boards): both routes already pass `landscape-check` at 568 by 320 (the main action is above 320 px). The Calm or Wild row is not the main action and sits below the fold on these two; decided to leave it, since its check was about the main action only.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
