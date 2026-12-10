@@ -2,7 +2,7 @@
 .beadstring { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .beadstring .game-head { width: 100%; }
 .bds-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
-.bds-svg { display: block; width: 100%; max-width: 250px; height: auto; margin: 0 auto; }
+.bds-svg { display: block; width: 100%; max-width: 205px; height: auto; margin: 0 auto; }
 .bds-ring { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 3; }
 .bds-axis { stroke: #f2c75c; stroke-width: 1.6; opacity: 0.75; stroke-linecap: round; }
 .bds-bead { stroke: #1b1230; stroke-width: 2.5; }

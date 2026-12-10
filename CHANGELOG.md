@@ -1,3 +1,7 @@
+## Games lane: new game Bead String and Bead String Boost
+
+Twelve two-color beads are threaded onto a necklace one at a time. The game finds how symmetric it is: its period (the smallest turn that leaves the pattern unchanged) and whether it can also be flipped onto itself, and draws the mirror axes in gold. The pair pays; a plain necklace is the commonest result and all one color is the 1-in-2,048 jackpot. 96.0000% exact over all 4,096 strings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a plain necklace). The simulator checks the counts three other ways: Möbius inversion, dihedral orbits and per-reflection fixed counts.
+
 ## Games lane: new game Weighing Scale and Weighing Scale Boost
 
 Ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each on its own side at random. The weights add up to 55, so the pans can never balance; the beam tips and the size of the tip pays in eight bands, with a big tip the rare result. 96.0000% exact over all 1,024 placements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a tip of 1 to 11). The simulator checks every tip count against a generating function.
