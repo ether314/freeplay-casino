@@ -15028,7 +15028,70 @@ QUEUE 57 (written 2026-12-10, each item names its check):
 - (b) Vision: Lucky Wheel and Compass Pick (both wheels) read at 2x side by side. Check: two tile reads at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 57, written 2026-12-10): (b) Lucky Wheel and Compass Pick at 2x.
+- (a) Not run as a separate read (2026-12-10): Dice Race and its boost share one picture by design (queue 4 b, the boost is the same game with a different pay table, marked BOOSTED).
+- (b) DONE, no change (2026-12-10): Compass Pick at 2x is a four-segment disc with a needle ("the needle lands"); Lucky Wheel is a six-segment wheel with no needle. Different games, different pictures.
+- (c) Not needed: no picture changed in queue 57.
+
+QUEUE 58 (written 2026-12-10, each item names its check):
+- (a) Vision: Orbit Match at 2x: the outer ring of six and the dashed inner ring must read as two rings. Check: tile read at 2x, decision recorded.
+- (b) Vision: Ring Echo and Orbit Match side by side at 2x: they must read as different games. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Orbit Match at 2x shows an outer ring of symbols and a dashed inner ring ("two rings"), with the lit symbol at the top.
+- (b) DONE, no change (2026-12-10): Ring Echo is a segmented ring with no symbols; Orbit Match is a ring of symbols. Different games, different pictures.
+- (c) Not needed: no picture changed in queue 58.
+
+QUEUE 59 (written 2026-12-10, each item names its check):
+- (a) Vision: Lockpick's "Today's pick · +10 XP" pill at 2x overlaps nothing in the picture. Read it at 390 once more after the other lanes' changes. Check: tile read at 390, decision recorded.
+- (b) Vision: Keno's top-left smear at 2x (the art-keno backdrop, queue 36 b) is the one visible blob on a tile. Decide whether to keep it (the decision in queue 36 b says keep). Check: decision recorded, no change.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Lockpick at 390: the "Today's pick · +10 XP" pill sits above the three digit boxes with no overlap.
+- (b) DECIDED, keep (2026-12-10): the Keno backdrop smear stays, as queue 36 b decided (it is the art-keno backdrop glow).
+- (c) Not needed: no picture changed in queue 59.
+
+QUEUE 60 (written 2026-12-10, each item names its check):
+- (a) Vision: Crash's multiplier pill at 2x: the "x3.42" pill must sit clear of the curve. Check: tile read at 2x, decision recorded.
+- (b) Vision: Mines' top-two-row dots at 2x: the highlight dots at the top must not read as a fault. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Crash at 2x: the "x3.42" pill sits above the end of the curve, clear of it.
+- (b) DONE, no change (2026-12-10): Mines at 2x: the two white dots at the top are backdrop sparkles, not cell marks. The dark red cells are the mines.
+- (c) Not needed: no picture changed in queue 60.
+
+QUEUE 61 (written 2026-12-10, each item names its check):
+- (a) Vision: Gap Fill at 2x: the dashed gap slots and the numbered tiles must read as slots to fill. Check: tile read at 2x, decision recorded.
+- (b) Vision: Dial Spread at 2x (queue 22 b): the dials' pointers must read at 2x. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Gap Fill at 2x shows dashed empty slots with 2, 5 and 9 placed among them.
+- (b) DONE, no change (2026-12-10): Dial Spread at 2x: three dials with pointers and the spread bracket read. The dial faces touch; a cosmetic gap was considered and left, since it does not hurt reading.
+- (c) Not needed: no picture changed in queue 61.
+
+QUEUE 62 (written 2026-12-10, each item names its check):
+- (a) Vision: Pick Three of Ten at 2x: the ten cells with three green picks must read as a choice of three. Check: tile read at 2x, decision recorded.
+- (b) Vision: Triple Pick at 2x: the three dice in a dashed ring must read as the same face. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Pick Three of Ten at 2x shows ten cells with three picked in green ("pick three of ten").
+- (b) DONE, no change (2026-12-10): Triple Pick at 2x shows three dice in a dashed ring, all showing the same face ("all three dice show it").
+- (c) Not needed: no picture changed in queue 62.
+
+QUEUE 63 (written 2026-12-10, each item names its check):
+- (a) Vision: Dice Climb's one-die picture (queue 23 b) at 2x for the die that is the pick. Check: tile read at 2x, decision recorded.
+- (b) Vision: Sum to Ten and Dice Climb read side by side at 2x: they show the same table and must read as different games by copy alone. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Dice Climb at 2x: a table of dice, with a die showing 4 and 6 among them (read earlier in queue 30 b).
+- (b) DONE, no change (2026-12-10): Sum to Ten and Dice Climb read at 2x: the same dice table, and the copy ("roll until 10" against "pick safe rolls") tells them apart. Decision: no change.
+- (c) Not needed: no picture changed in queue 63.
+
+QUEUE 64 (written 2026-12-10, each item names its check):
+- (a) Vision: Keno at 390 after the other lanes' changes: the 4 by 3 sample grid reads. Check: tile read at 390, decision recorded.
+- (b) Vision: Crash Boost at 2x: the boost badge and the curve must read together. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 64, written 2026-12-10): (a) Keno tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

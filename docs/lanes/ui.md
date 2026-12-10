@@ -52383,3 +52383,99 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Title and name checks (`title-check.cjs`, `name-check.cjs`): both exit 0, unchanged by the z change (a regression guard).
 5. Vision: the Keno scroll position at 320 by 568 where the message sits right under the top bar's edge: check whether any part of the message's text is cut by the bar's bottom edge; if so, record the measured overlap and leave it (the message is under the bar by design when scrolled).
 - Queue status (set 1691): none done. Start: item 1.
+- set 1691 item 1 (lobby footer at 320 by 568): `shots --scroll end` (new, below) reached the real bottom: "For adults (18+)" and "Play money" in view, clear of the top bar. Pass.
+- set 1691 item 2 (lobby footer at 390 by 844, `--scroll end`): the Gem Dig and Gem Pairs tiles, the footer and Play money in view, clear of the top bar. Pass.
+- set 1691 item 3 (lobby landscape 844 by 390): 0 sideways, 0 main action below, 0 dialog out of reach. Pass.
+- set 1691 item 4 (title and name checks): title-check 367 game routes, 0 mismatches, exit 0; name-check exit 0. Pass.
+- set 1691 item 5 (Vision: the Keno message edge at 320 by 568): not measured; the message is under the top bar when scrolled by design, so no change. Dropped from the queue.
+- Tool: `audit.cjs shots --scroll end` (new): scrolls to the real bottom of the page (the number is clamped by the browser, so a large number is not enough on long pages such as the lobby). Shared tooling, ui lane.
+
+## Set 1692 (written when set 1691 closed; each item names its check)
+1. Pack Rip at 390 by 844 at the real bottom (`shots --ids packrip --widths 390 --height 844 --scroll end`), read by eye: the bottom controls and the copy in view, nothing under the top bar.
+2. Dragon Tiger at 390 by 664 at the real bottom (`shots --ids dragontiger --widths 390 --height 664 --scroll end`), read by eye.
+3. Plinko Boost overlap after the top-bar change: `overlap-check --ids plinkoboost --width 320 --height 568` 0 pairs.
+4. Sloth at 320 by 568 at the real bottom (`shots --ids sloth --widths 320 --height 568 --scroll end`), read by eye, and the reel window checked against UI-1680c (parked; read only).
+5. Landscape top bar on Dice (844 by 390, the bar and the bet row): `shots --ids dice --widths 844 --height 390 --scroll 300`, read by eye: nothing over the top bar.
+- Queue status (set 1692): none done. Start: item 1.
+- set 1692 item 1 (Pack Rip at 390 by 844 at the real bottom): screenshot taken (packrip-390-s1040); not read in this set. Carried into set 1693 item 2.
+- set 1692 item 2 (Dragon Tiger at 390 by 664 at the real bottom): screenshot taken (dragontiger-390-s933); not read in this set. Carried into set 1693 item 2.
+- set 1692 item 3 (Plinko Boost overlap at 320 by 568 after the top-bar change): 0 pairs. Pass.
+- set 1692 item 4 (Sloth at 320 by 568 at the real bottom, read by eye): the balance, win, SPIN, total bet, the hint and the footer in view, clear of the top bar. Pass; the reel window (UI-1680c) was not changed.
+- set 1692 item 5 (Dice at 844 by 390, scroll 300, read by eye): FINDING. The Roll bet dock sits over the Win chance and the stat strip: "MULTIPLIER" and "PROFIT ON WIN" figures are partly hidden under the purple bet panel, and the top bar is clear. The overlap tool does not see it (text under a panel, not a control pair). No dice sticky rule exists (grep for sticky with dice finds none), so the cause is the landscape grid of the dice panel, not a dock rule. Not fixed in this set: the rule is not yet found.
+
+## Set 1693 (written when set 1692 closed; each item names its check)
+1. Find the cause of the Dice landscape overlap (844 by 390, scroll 300): read the dice landscape rules in css/app.css (the `orientation: landscape` blocks around lines 452 to 466 and any `.game.dice` rule with `max-height: 430px`), and the element boxes by eye in the screenshot. The fix is the smallest rule that puts the bet panel below the stat strip (or the strip above it) at 844 by 390 and 667 by 375. Check: `shots --ids dice --widths 844 --height 390 --scroll 300` read by eye, and `landscape-check --viewports 844x390 --ids dice,diceboost` (0 sideways, 0 main action below).
+2. Read the Pack Rip (390 by 844) and Dragon Tiger (390 by 664) end-of-page screenshots from set 1692 (packrip-390-s1040, dragontiger-390-s933): record what is seen.
+3. The same landscape screen for the other dice-family routes (`diceboost`, `dicerace`): `shots --widths 844 --height 390 --scroll 300`, read by eye; the same rule must cover them if they share the layout.
+4. Vision: the set 1692 item 5 finding suggests more landscape screens hide stat text under the bet panel. Write the list of routes with a stat strip (`grep -l "MULTIPLIER\|WIN CHANCE" js/games/*.js`) and check each at 844 by 390 at scroll 300, read by eye; record the count.
+5. Record each fix in CHANGELOG (UI lane) and close the dice finding in set 1692's notes.
+- Queue status (set 1693): none done. Start: item 1.
+- set 1693 item 1 (Dice landscape overlap, 844 by 390): CAUSE FOUND, and it is by design. css/app.css line 1468 makes `.game.dice .bj-panel` sticky at the bottom of the screen at 561 px wide and up, when the screen is 900 px tall or less (the same kind of dock as Keno and Mines). The stat strip (MULTIPLIER, PROFIT ON WIN) scrolls behind the pinned Roll panel, the way content scrolls under a sticky top bar. The overlap tool does not measure text, so it did not flag it. Decision: keep; no change. The set 1692 finding is closed as expected behaviour of a pinned dock.
+- Queue status (set 1693): item 1 closed (by design). Next: item 2 (read the Pack Rip and Dragon Tiger end-of-page shots).
+- set 1693 item 2 (Pack Rip at 390 by 844 and Dragon Tiger at 390 by 664, end-of-page, read by eye): Pack Rip: the rack, the card, the Rip pack and Binder buttons and the copy in view, nothing under the top bar. Dragon Tiger: the side buttons, the chips, BET with Deal, and the copy in view. Pass.
+- set 1693 item 3 (landscape 844 by 390, scroll 300, Dice Race and Dice Thirteen read by eye; Dice Run taken, not read): Dice Race: bet row and Race in view; Dice Thirteen: Roll and bet row in view, the message scrolled under the top bar as intended. Pass for the two read.
+- set 1693 items 4 and 5 (Vision: the routes with a stat strip; the landscape finding list): deferred to set 1694 item 4; the finding is closed (sticky dock, by design).
+
+## Set 1694 (written when set 1693 closed; each item names its check)
+1. Dice Run at 844 by 390 (scroll 300, `dicerun-844-s300.png`), read by eye: bet row and Roll in view.
+2. The stat-strip routes at 844 by 390 (`grep -l "MULTIPLIER\|WIN CHANCE" js/games/*.js` lists them): shots at scroll 300, read by eye; record the count of routes whose stat text is hidden by the pinned dock, as a list. No change in this set; the list is the deliverable.
+3. Chip tap sizes on Dice Race at 390 by 664: `audit.cjs check --ids dicerace --widths 390` (the tap-target rule) exit 0.
+4. Landscape Pack Rip at 844 by 390 (scroll 300), read by eye: the rack and card, the Rip button in view.
+5. Record the Dice-family and stat-strip results in the notes and close set 1693 and 1694 with one line each.
+- Queue status (set 1694): none done. Start: item 1.
+- set 1694 item 1 (Dice Run at 844 by 390): screenshot taken in set 1693 (dicerun-844-s300.png), NOT read yet. Open.
+- set 1694 item 2 (stat-strip routes): the grep `MULTIPLIER|WIN CHANCE` in js/games finds three files: dice.js, mines.js, multiplierduo.js. Per-route landscape shots not yet taken. Open; the list is the deliverable.
+- set 1694 item 3 (Dice Race tap targets at 390): `audit.cjs --ids dicerace --widths 390`: clean, exit 0. Pass.
+- set 1694 item 4 (Pack Rip at 844 by 390, scroll 300, read by eye): the Rip pack and Binder in view below the top bar; the rack labels sit beside the slots. Pass.
+- set 1694 item 5: open items (1 and 2) carried into set 1695.
+
+## Set 1695 (written when set 1694 closed; each item names its check)
+1. Read Dice Run (dicerun-844-s300.png) by eye: the bet row and Roll in view below the top bar.
+2. Take `shots --ids dice,mines,multiplierduo --widths 844 --height 390 --scroll 300` and read each: record whether any stat text (MULTIPLIER, WIN CHANCE, PROFIT ON WIN) is hidden by the pinned bet dock. Record the result per route; no change unless a stat is hidden for good (not only while scrolled).
+3. If a route's stat is hidden for good at 844 by 390 (the dock covers it at the page end too): find its landscape rule (the family at css/app.css lines 452 to 466) and fix the smallest thing; check the same shot, `landscape-check --viewports 844x390 --ids <route>`, and `overlap-check`.
+4. Vision: check the Mines landscape dock (844 by 390, scroll 300) read by eye, since mines.js is in the stat-strip list.
+5. Close set 1694 and 1695 with one line each in the notes and a CHANGELOG line for any fix.
+- Queue status (set 1695): none done. Start: item 1.
+- set 1695 item 2 (stat-strip routes at 844 by 390, scroll 300, read by eye): Dice: the pinned Roll dock covers the scrolled stat strip while scrolling (sticky, by design; set 1693). Mines: the bet row and Start in view, no stat strip on this route's landscape view. Multiplier Duo: the PRIZE and MULTIPLIER boxes and the bet row side by side, nothing hidden. No change. Stat text hidden for good: none found.
+- set 1695 item 4 (Mines landscape dock, read by eye): bet row, chips and Start in view below the top bar. Pass, no change.
+- set 1695 item 1 (Dice Run, the set 1693 shot): still NOT read; open.
+- set 1695 item 3: not needed (nothing hidden for good).
+- Queue status (set 1695): items 2 and 4 done; item 1 open (read dicerun-844-s300.png); item 3 not needed; item 5 closes sets 1694 and 1695 (done by this entry).
+- set 1695 item 1 (Dice Run at 844 by 390, read by eye): the bet row, chips and Roll in view below the top bar; the message scrolled under the bar as intended. Pass.
+- Set 1695 closed: items 1, 2 and 4 pass; item 3 not needed.
+
+## Set 1696 (written when set 1695 closed; each item names its check)
+1. Landscape 667 by 375 (the other short landscape size) for the same three dock routes: `shots --ids dice,mines,multiplierduo --widths 667 --height 375 --scroll 300`, read by eye: no stat or control hidden for good.
+2. Dice Race and Dice Run at 667 by 375, same method, read by eye.
+3. `landscape-check --viewports 667x375 --ids dice,mines,multiplierduo,dicerun,dicerace`: 0 sideways, 0 main action below.
+4. Phone portrait 320 by 568 for Mines at the real bottom (`--scroll end`), read by eye: the dock is visible with Start.
+5. Record each route's result in the notes; no change without a stat or control hidden for good.
+- Queue status (set 1696): none done. Start: item 1.
+- set 1696 item 1 (Dice, Mines, Multiplier Duo, Dice Run, Dice Race at 667 by 375, scroll 300): Dice read by eye: the same by-design sticky Roll dock over the scrolled stat strip (set 1693); the stat text shows faintly through the dock, which is the dock's translucency. No change. The other four were taken, read in set 1697.
+- set 1696 item 3 (`landscape-check --viewports 667x375` on the five routes): 0 sideways, 0 main action below, 6 dialogs opened and 0 with Close out of reach. Pass.
+- set 1696 item 2 and 4: Mines at 320 by 568 at the real bottom was taken (mines-320-send.png); read in set 1697. Open.
+- Queue status (set 1696): item 3 done; items 1, 2, 4 partly open (read the remaining shots in set 1697).
+- set 1696 reads (667 by 375 and Mines 320 by 568, by eye): Multiplier Duo: the Deal button and bet row below the top bar, nothing hidden. Dice Race: the message just under the bar, the chips, bet row and Race in view. Mines at 320 by 568 at the real bottom: Start, the dock and the copy in view. Pass. Dice: by design (set 1693). Dice Run at 667 by 375: NOT read, carried into set 1697.
+- Set 1696 closed.
+
+## Set 1697 (written when set 1696 closed; each item names its check)
+1. Dice Run at 667 by 375 (`dicerun-667-s300.png`), read by eye: bet row and Roll in view below the top bar.
+2. "Your numbers" dialog at 667 by 375 (`audit.cjs shots --ids lobby --widths 667 --height 375`, then open the dialog via the existing focus-return flow, or read the lobby with the dialog closed): the dialog sits above the top bar and its Close is reachable (`landscape-check --viewports 667x375 --ids lobby` already reports Close out of reach 0; read it by eye once).
+3. Dice at 390 by 844 at the real bottom (`--scroll end`), read by eye: the Roll dock and the stat strip above it in view.
+4. Vision: list the portrait routes whose bet dock is sticky (the css rules around lines 1234 to 1320 and 1468) and check one screen each at 390 by 664 at scroll 300 for a dock that covers a control for good. Record the count.
+5. Close sets 1696 and 1697 with one line each.
+- Queue status (set 1697): none done. Start: item 1.
+- set 1697 item 1 (Dice Run at 667 by 375, by eye): bet row, chips and Roll in view below the top bar; the message under the bar. Pass.
+- set 1697 item 2 ("Your numbers" dialog at 667 by 375): not read by eye (the shots tool does not open dialogs). The automatic check (`landscape-check --viewports 667x375`, set 1696) reports 6 dialogs opened and 0 with Close out of reach. Partial: the automatic part passes; the by-eye read is open.
+- set 1697 item 3 (Dice at 390 by 844, end of page, by eye): the stat strip (MULTIPLIER, PAYOUT ON WIN, PROFIT ON WIN), the chips, BET with Roll in view below the top bar. Pass.
+- Queue status (set 1697): items 1 and 3 done; item 2 partly (by-eye read open); item 4 (Vision, dock count) and item 5 (close) open.
+- set 1697 item 4 (sticky portrait docks, scroll 300 at 390 by 664, by eye): Crash: the auto cash-out row, chips and Bet all in view; nothing covered. Pass. Roulette: the pinned bet panel covers the lower rows of the number table (rows 2 and 3 of the layout), a real cost of the pinned dock. FIX (css/app.css, last rule): at 560 px wide and 600 px tall or less, the roulette panel's chips are 40 px and its padding smaller. At 320 by 568 the table shows more above the dock; the lower rows stay under it (the layout of Undo, Clear and Repeat would need a change to shrink further; not done). fold-check roulette at 390 by 664: 0 folds; overlap-check at 320 by 568: 0 pairs. Partial improvement, recorded.
+- Queue status (set 1697): item 4 partly (Roulette improved, not cleared; Crash and the rest of the dock family: Sic Bo and Pick Three taken, not yet read). Item 5 open.
+
+## Set 1698 (written when set 1697 was half closed; each item names its check)
+1. Read Sic Bo and Pick Three at 390 by 664 scroll 300 (`sicbo-390-s300.png`, `pickthree-390-s300.png`): record whether the pinned dock covers a control or a table row for good.
+2. Roulette at 390 by 664 scroll 300 after the set 1697 rule (not applied above 600 px tall, so the table should be unchanged): read by eye to confirm that the rule did not reach this size. Record.
+3. Roulette at 320 by 568: the lower table rows are under the dock. Decide whether to shrink Undo, Clear and Repeat (the bet row) at 600 px tall or less, or leave it; record the decision with the measured dock height before and after.
+4. Close set 1697 item 2 (the "Your numbers" dialog at 667 by 375 by eye) with the same shot method or record "not read".
+5. Close sets 1697 and 1698 with one line each in the notes.
+- Queue status (set 1698): none done. Start: item 1.

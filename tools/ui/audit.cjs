@@ -484,7 +484,7 @@ async function shots(browser, base) {
       await page.waitForTimeout(1500);
       const tall = await page.evaluate(() => document.documentElement.scrollHeight);
       // set 1688: --scroll Y takes one screenshot at scroll position Y (a sticky dock shows only once the page is scrolled); the file name gets -sY
-      const at = opt.scroll ? [Number(opt.scroll)] : null;
+      const at = opt.scroll ? [opt.scroll === 'end' ? await page.evaluate(() => document.documentElement.scrollHeight) : Number(opt.scroll)] : null; // set 1691: --scroll end goes to the real bottom
       for (let f = 0; f < (at ? 1 : folds) && (at ? true : f * h < tall); f++) {
         const y = at ? at[0] : f * h;
         await page.evaluate((yy) => window.scrollTo(0, yy), y);
