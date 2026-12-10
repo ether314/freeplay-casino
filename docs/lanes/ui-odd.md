@@ -8901,6 +8901,15 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Tap census at 568 by 320 after sets 1537 to 1542, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts per route recorded against the set 1532 numbers (1021 and 1463).
 3. Standing check of the committed bars after sets 1533 to 1542: `fold-check --width 390 --height 844` and `tap-size --width 390 --height 844` on the touched families (the chip and pick-row routes above). Check: 0 folds and 0 under 44 px.
 
+## Set 1544 (2026-12-10)
+- Item 1 PASS (Two Dice family, 568 by 320: headsred, headsredboost, rps, rpsboost, threecard, threecardboost, twodice, twodiceboost): `.bet-line` zoom 0.88 (line 2193) and 0.8 (line 2212) set to 1, then `.rps-hands` zoom 0.85 to 1 (line 2186, the Rock, Paper and Scissors hand buttons at 39 px tall). Checks: fold-check `folds 0`, `gaps ... outside the band 0`; overlap-check `overlapping pairs 0`; landscape-check exit 0 with no BELOW or SIDEWAYS (scratchpad `ls1544.txt`); tap-size `under 44 px: 0` (was 6: rps and rpsboost, 3 buttons each at 39 px). Standing check at 390 by 844 on the same eight routes: fold-check `folds 0`, tap-size `under 44 px: 0`. The zoom rules sit in the 330 px landscape band only.
+- Items 2 and 3: carried, not started in this set.
+
+## Queue for set 1545 (start item 1 next)
+1. Tap census at 568 by 320 after sets 1537 to 1544, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against the set 1532 numbers (1021 and 1463).
+2. Six Symbols and the Two Dice family at 412 by 915: `fold-check --width 412 --height 915` and `tap-size --width 412 --height 915` on the sixsymbols, sixsymbolsboost and eight-route set. Check: 0 folds; any under-44 px target recorded with its cause.
+3. Standing check of the committed bars: `overlap-check --width 390 --height 844` on the touched families. Check: 0 overlapping pairs.
+
 ## Set 1543 (2026-12-10)
 - Item 1 PASS (Six Symbols and boost, 568 by 320): line 2173 `.bj-panel > .chips` zoom 0.8 to 1 (chips 44 px), and line 2178 `.bet-line` zoom 0.85 to 1 (the bottom buttons were 37 to 40 px tall). Checks: fold-check `folds 0`, `gaps ... outside the band 0`; overlap-check `overlapping pairs 0`; landscape-check no BELOW or SIDEWAYS; tap-size `under 44 px: 0` (was 8 after the chip change). Both zoom values are in the 330 px landscape band only, so the committed portrait bars are unchanged.
 - Item 1 still open for the Two Dice family's remaining bottom buttons (rps and boost 6 each, Two Dice, Heads Red and Three Card 4 each): not started in this set, carried to set 1544 item 1.

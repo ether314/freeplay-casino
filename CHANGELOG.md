@@ -81,7 +81,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Two Dice, Heads Red, Rock Paper Scissors and Three Card have full-size chips on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips on these games and their boosts are 44 px across, not 31 to 35 px. The Roll or Deal button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these games and their boosts are 44 px across, not 31 to 35 px. The bet buttons, and Rock, Paper and Scissors' hand buttons, are full size too. The Roll or Deal button stays above the bottom edge.
 
 ## UI lane: Two Dice and Six Symbols have full-height pick numbers on a short landscape phone
 
