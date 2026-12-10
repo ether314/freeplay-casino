@@ -52729,3 +52729,14 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1718 item 2 (Crash at 1280 by 800, `crash-1280-1.png`, by eye): the multiplier plot, the auto cash-out row, the chips, the bet row with Bet and Profit, and the rules line all in view. Pass; no change.
 - set 1718 item 3 (Wheel at 1280 by 800, `wheel-1280-1.png`, by eye): the wheel, the segment table, the chips and the bet row with Spin in view; the copy starts at the foot of the shot. The 12× wedge's label is small because the wedge is 1% of the wheel; it is readable and was already accepted in set 1700. Pass; no change.
 - set 1718 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+
+## Set 1719 (written when set 1718 closed; each item names its check)
+1. Mines desktop at 1280 by 800, by eye: the grid, the bet row and Start or Cash out in view. Check: one shot, read, recorded.
+2. Roulette desktop at 1280 by 800, by eye: the table, the chips and the bet row in view. Check: one shot, read, recorded.
+3. Pick Three desktop at 1280 by 800, by eye: the number grid, the chips and the bet row in view. Check: one shot, read, recorded.
+4. Close set 1719 with one line each in these notes, then ship.
+- Queue status (set 1719): none done. Start: item 1.
+- set 1719 item 1 (Mines at 1280 by 800, `mines-1280-1.png`, by eye): the multiplier and profit boxes, the 5 by 5 grid, the mine-count choices, the chips and the bet row with Start in view. Pass; no change.
+- set 1719 item 2 (Roulette at 1280 by 800, `roulette-1280-1.png`, by eye): the wheel, the full table with the outside bets, the total bet row with Undo, Clear, Repeat last and Spin all in view. Pass; no change.
+- set 1719 item 3 (Pick Three at 1280 by 800, `pickthree-1280-1.png`, by eye): the three dice, the 1 to 10 grid, the pay chips, the bet row with Draw, and the rules line in view; the prompt sits on a dark pill over the picture's edge and reads. Pass; no change.
+- set 1719 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
