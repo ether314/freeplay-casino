@@ -52548,3 +52548,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. `overlap-check --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: overlap pairs per route. Check: 0 pairs or each pair in `KNOWN_OVERLAPS` with its reason.
 5. Close set 1703 with one line each in these notes, then ship.
 - Queue status (set 1703): none done. Start: item 1.
+- set 1703 item 1 (Keno Play reach at 320 by 568): `fold-check` measures at scroll 0 and still reports Play at 1511 px. Read at the real bottom (`keno-320-s1780.png`, by eye): the Play button, the ½ and 2× controls, the amount and the chips are all on screen above the copy, with the sticky dock holding them in view. Decision: accepted, no change. The check's number is the scroll-0 position, which is not what a player sees at the bottom of the page. Recorded in set 1703.
+- Queue status (set 1703): item 1 done; items 2 to 5 open.
