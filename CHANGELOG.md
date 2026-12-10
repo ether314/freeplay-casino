@@ -16,6 +16,10 @@ On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game sc
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Catch, Quick Draw, Stack, Whack and Gem Dig stage backdrops load copies cut to their boxes
+
+- Each of these five game stages gets its backdrop cut to its own box (528 by its height at 1x, and 800 wide with the phone's proportions at 2x) from the same centre crop the stage already shows, instead of copies up to 2400 pixels wide. Overdraw falls from 1.52 to 2.15 down to 1.0 on desktop at 1x and 1.23 on a phone at 2x. The pictures are unchanged. The Gem Dig stage, which was parked, is unblocked by the same method.
+
 ## Art lane: the Mines grid loads a copy cut to its square
 
 - The Mines grid's backdrop is cut to its square box (330 by 330 at 1x, 660 by 660 at 2x) from the same master, instead of copies up to 1600 pixels wide. Overdraw falls from 2.18 and 1.82 to 1.01 on desktop and 1.25 on a phone. The picture is unchanged. The parked Mines lobby tile is unchanged.
