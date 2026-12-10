@@ -6813,3 +6813,20 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Full 568 by 320 run after the next games-lane merge (the floor is 15 now). Check: 15 or lower, with a new route in its own section.
 - Next: item 1 (overlap across all routes at 568 by 320).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1372 (2026-12-10): overlap census at 568 by 320 over every route (Vision 1 of set 1371, first pass; a finding, no fix yet)
+- `overlap-check --width 568 --height 320` (all 363 routes): 6763 controls measured, 134 behind an open modal (skipped), 142 overlapping pairs on about 40 routes; 0 known pairs (the tool's KNOWN_OVERLAPS list names none at this size).
+- By family (pairs): mines and boost 23 each; keno and boost 10 each; pickthree and boost 7 each; sicbo and boost 6 each (these four are the sticky bet or chip docks of set 1578 in the ui lane's notes, an accepted trade-off there: the dock keeps the action on screen. They stay accepted, in this lane too).
+- Other families, 1 to 4 pairs each: packrip 4 (pack card labels touching each other), starpair and boost 2 each, baccarat and boost 2 each, vaultkey and boost 2 each, coinpattern and boost 2 each, firsttail and boost 2 each, and one each for twobag, topdie, sumtoten, suithunt, sixagain, rollflip, repeatroll, pickrank, newhigh, edgewalk, dragontiger (and their boosts).
+- Most of the small ones are the "← Lobby" back link against a control in the first row of the game (the odds or pays row, 3 to 10 px), not a control against a control. A few are the packrip card labels against each other. The shape is clear; the single cause is not yet measured for each family.
+- Decision: the four sticky-dock families stay as recorded in the ui lane's notes (set 1578). The rest is a finding for this lane. The next step is one family at a time, starting with baccarat (its own rules), then the "← Lobby" shape as a single rule if it is the same cause in each family. Each family's fix is checked with the same overlap check, the landscape check and the 390 by 844 fold check.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1372, 2026-12-10)
+1. Overlap at 568 by 320, baccarat and its boost (2 pairs each, back link against the first control row): measure the two elements' boxes with a probe, name the rule, fix it in app.css. Check: `overlap-check --width 568 --height 320 --ids baccarat,baccaratboost` 0 pairs; landscape-check and fold-check unchanged at 568 by 320.
+2. Overlap at 568 by 320, the packrip pack card labels (4 pairs): the pack list's labels in the landscape band. Check: overlap-check on packrip 0 pairs; audit at 320 and 390 clean.
+3. Overlap at 568 by 320, the "← Lobby" shape across the families above (one rule if the cause is shared). Check: overlap-check 0 pairs on each family listed in set 1372, with the total written here.
+4. The mines, keno, pickthree and sicbo sticky docks: accepted (set 1578 in the ui lane's notes). Check: the four families' pair counts stay at 23, 10, 7 and 6 (no new pair), recorded as known in the lane notes if the tool is taught the list.
+5. Full 568 by 320 landscape run after the next games-lane merge (the floor is 15 now). Check: 15 or lower.
+- Next: item 1 (baccarat).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
