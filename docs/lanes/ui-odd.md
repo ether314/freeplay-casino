@@ -7200,3 +7200,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The phone-width picture gap (`picture-gap.cjs --min 10`) on the newest routes that have a picture. Check: exit 0, written here.
 - Next: item 5 (picture gap on the newest routes).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1402 (2026-12-10): Vision 5, the picture gap at 390 px: 101 routes with a picture, 0 closer than 10 px
+- `picture-gap.cjs --min 10`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1402, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The landscape check at 844 by 390 (the other landscape height) on the merged tree. Check: the below list written here; new folds named.
+- Next: item 5 (844 by 390 sweep).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
