@@ -30,6 +30,54 @@
   "path": "assets/symbols-3d/webp/amethyst.webp",
   "reading": 43.9
  },
+ "bars-224.webp": {
+  "boxes": [
+   165,
+   171,
+   172,
+   176,
+   180,
+   187,
+   190,
+   191,
+   193,
+   194,
+   202,
+   205,
+   209,
+   217,
+   220,
+   224
+  ],
+  "bytes": 9976,
+  "level": 40,
+  "master": "assets/symbols-3d/bars.png",
+  "path": "assets/symbols-3d/webp/bars-224.webp",
+  "reading": 44.2
+ },
+ "bars-288.webp": {
+  "boxes": [
+   205,
+   215,
+   219,
+   226,
+   227,
+   228,
+   236,
+   246,
+   252,
+   257,
+   258,
+   267,
+   278,
+   288
+  ],
+  "bytes": 13546,
+  "level": 20,
+  "master": "assets/symbols-3d/bars.png",
+  "path": "assets/symbols-3d/webp/bars-288.webp",
+  "reading": 44.5
+ },
  "bars.webp": {
   "boxes": [
    275,
@@ -60,6 +108,51 @@
   "master": "assets/symbols-3d/bars.png",
   "path": "assets/symbols-3d/webp/bars.webp",
   "reading": 47.7
+ },
+ "coin-192.webp": {
+  "boxes": [
+   129,
+   133,
+   137,
+   138,
+   145,
+   153,
+   160,
+   168,
+   176,
+   184,
+   192
+  ],
+  "bytes": 15746,
+  "level": 80,
+  "master": "assets/symbols-3d/coin.png",
+  "path": "assets/symbols-3d/webp/coin-192.webp",
+  "reading": 43.1
+ },
+ "coin-288.webp": {
+  "boxes": [
+   173,
+   184,
+   187,
+   198,
+   201,
+   202,
+   204,
+   212,
+   213,
+   216,
+   230,
+   242,
+   245,
+   259,
+   274,
+   288
+  ],
+  "bytes": 20256,
+  "level": 40,
+  "master": "assets/symbols-3d/coin.png",
+  "path": "assets/symbols-3d/webp/coin-288.webp",
+  "reading": 44.6
  },
  "coin.webp": {
   "boxes": [
@@ -779,6 +872,29 @@
   "path": "assets/machine/roulette-wheel.webp",
   "reading": 43.5
  },
+ "ruby-288.webp": {
+  "boxes": [
+   205,
+   215,
+   219,
+   226,
+   227,
+   228,
+   236,
+   246,
+   252,
+   257,
+   258,
+   267,
+   278,
+   288
+  ],
+  "bytes": 28196,
+  "level": 60,
+  "master": "assets/symbols-3d/ruby.png",
+  "path": "assets/symbols-3d/webp/ruby-288.webp",
+  "reading": 43.7
+ },
  "ruby.webp": {
   "boxes": [
    275,
@@ -809,6 +925,68 @@
   "path": "assets/symbols-3d/webp/ruby.webp",
   "reading": 44.4
  },
+ "seven-192.webp": {
+  "boxes": [
+   129,
+   133,
+   137,
+   138,
+   145,
+   153,
+   160,
+   168,
+   176,
+   184,
+   192
+  ],
+  "bytes": 7162,
+  "level": 40,
+  "master": "assets/symbols-3d/seven.png",
+  "path": "assets/symbols-3d/webp/seven-192.webp",
+  "reading": 43.9
+ },
+ "seven-256.webp": {
+  "boxes": [
+   173,
+   183,
+   184,
+   194,
+   198,
+   201,
+   204,
+   212,
+   214,
+   225,
+   235,
+   246,
+   256
+  ],
+  "bytes": 10846,
+  "level": 20,
+  "master": "assets/symbols-3d/seven.png",
+  "path": "assets/symbols-3d/webp/seven-256.webp",
+  "reading": 44.1
+ },
+ "seven-288.webp": {
+  "boxes": [
+   213,
+   222,
+   230,
+   232,
+   241,
+   242,
+   250,
+   260,
+   269,
+   279,
+   288
+  ],
+  "bytes": 13244,
+  "level": 20,
+  "master": "assets/symbols-3d/seven.png",
+  "path": "assets/symbols-3d/webp/seven-288.webp",
+  "reading": 44.9
+ },
  "seven.webp": {
   "boxes": [
    276,
@@ -828,6 +1006,66 @@
   "master": "assets/symbols-3d/seven.png",
   "path": "assets/symbols-3d/webp/seven.webp",
   "reading": 44.2
+ },
+ "star-192.webp": {
+  "boxes": [
+   146,
+   153,
+   155,
+   160,
+   161,
+   165,
+   167,
+   171,
+   174,
+   176,
+   180,
+   181,
+   186,
+   188,
+   190,
+   191,
+   192,
+   195,
+   202
+  ],
+  "bytes": 8124,
+  "level": 40,
+  "master": "assets/symbols-3d/star.png",
+  "path": "assets/symbols-3d/webp/star-192.webp",
+  "reading": 43.3
+ },
+ "star-288.webp": {
+  "boxes": [
+   193,
+   205,
+   215,
+   217,
+   219,
+   220,
+   227,
+   228,
+   229,
+   239,
+   240,
+   248,
+   249,
+   250,
+   252,
+   258,
+   264,
+   267,
+   272,
+   275,
+   276,
+   278,
+   288
+  ],
+  "bytes": 12184,
+  "level": 0,
+  "master": "assets/symbols-3d/star.png",
+  "path": "assets/symbols-3d/webp/star-288.webp",
+  "reading": 43.2
  },
  "star.webp": {
   "boxes": [
@@ -902,6 +1140,38 @@
   "path": "assets/machine/tile-gem-rush.webp",
   "reading": 46.3
  },
+ "topaz-288.webp": {
+  "boxes": [
+   173,
+   184,
+   187,
+   198,
+   201,
+   202,
+   204,
+   205,
+   212,
+   213,
+   215,
+   216,
+   219,
+   227,
+   228,
+   230,
+   245,
+   252,
+   258,
+   259,
+   274,
+   278,
+   288
+  ],
+  "bytes": 31888,
+  "level": 60,
+  "master": "assets/symbols-3d/topaz.png",
+  "path": "assets/symbols-3d/webp/topaz-288.webp",
+  "reading": 43.3
+ },
  "topaz.webp": {
   "boxes": [
    275,
@@ -932,5 +1202,152 @@
   "master": "assets/symbols-3d/topaz.png",
   "path": "assets/symbols-3d/webp/topaz.webp",
   "reading": 44.1
+ },
+ "window-bezel-200.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     1.69,
+     2.19
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 200
+  },
+  "boxes": [
+   140,
+   150,
+   151,
+   160,
+   162,
+   170,
+   173,
+   184,
+   185,
+   197,
+   210
+  ],
+  "bytes": 8260,
+  "level": 60,
+  "path": "assets/machine/window-bezel-200.webp",
+  "reading": 41.8
+ },
+ "window-bezel-256.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     2.19,
+     2.94
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 256
+  },
+  "boxes": [
+   181,
+   191,
+   194,
+   201,
+   205,
+   211,
+   216,
+   221,
+   222,
+   227,
+   231,
+   235,
+   238,
+   247,
+   248,
+   259,
+   272,
+   284
+  ],
+  "bytes": 11996,
+  "level": 60,
+  "path": "assets/machine/window-bezel-256.webp",
+  "reading": 41.8
+ },
+ "window-bezel-312.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.69,
+     2.94
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 312
+  },
+  "boxes": [
+   216,
+   231,
+   247,
+   262,
+   278,
+   293,
+   309,
+   324,
+   339,
+   355
+  ],
+  "bytes": 21026,
+  "level": 60,
+  "path": "assets/machine/window-bezel-312.webp",
+  "reading": 42.0
+ },
+ "window-bezel-336.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     2.94,
+     4.0
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 336
+  },
+  "boxes": [
+   241,
+   251,
+   259,
+   261,
+   270,
+   271,
+   281,
+   291,
+   292,
+   296,
+   301,
+   302,
+   309,
+   311,
+   313,
+   321,
+   324,
+   333,
+   335,
+   346,
+   358,
+   370,
+   383,
+   395
+  ],
+  "bytes": 24972,
+  "level": 80,
+  "path": "assets/machine/window-bezel-336.webp",
+  "reading": 41.2
  }
 }

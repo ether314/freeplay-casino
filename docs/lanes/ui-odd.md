@@ -8753,6 +8753,53 @@ The queue has no unblocked item. Five new items, each with its check:
 4. The clip census at 1024 by 600 (two halves) after the generic rule. Check: 0 clipped routes.
 5. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button at least 44 px wide.
 
+## Set 1498 (2026-12-10): the phone bar, the tablet band edges and the landscape sweeps (all as recorded)
+- 390 by 844 fold census, two halves: 0 folds (198 + 198).
+- 900 by 700 fold census, two halves: 0 folds. 1100 by 600 fold census, two halves: 0 folds.
+- Landscape 844 by 390 and 667 by 375 on the card family, Lottery and the four slot machines (21 screens): only Lottery's Draw below the viewport (663 and 673 px), the decided set. The tablet rules do not reach these widths (below 900).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1499 (five items from the Vision list; start item 1 next)
+1. Tap sizes on the tablet band (900 by 600, tap-size.cjs, two halves, after the generic rule). Check: the count under 44 px recorded; a fix only where a control's own rule causes it.
+2. 412 by 915 fold census on the current tree (two halves). Check: Lottery the only fold (set 1487).
+3. Overlap census at 1100 by 600 (two halves). Check: 0 pairs.
+4. Clip census at 1024 by 600 (two halves). Check: 0 clipped routes.
+5. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under (arctrial.cjs in the scratchpad). Check: 0 overlapping sort pairs and every sort button 44 px or wider.
+
+## Set 1499 (2026-12-10): the tablet tap sizes and the slot tools (partly measured)
+- Item 1 (tap sizes on the tablet band, 900 by 600): before the fix, the first two halves measured 216 and 13 targets under 44 px. The offenders named: 160 keno cells at 35 px (decided, board density: a larger cell folds the board), 28 `button.step` at 27 px, 28 `button.pm-btn` at 35 px high (caused by this lane's own tablet tool-row `zoom: 0.8`).
+- Fix (css/app.css, UI-O1492-1 band rule): the tool row goes to zoom 1 (pm-btn 44 px), the HUD goes to zoom 1 and its `.step` buttons to 44 px (trials on gem3d at 900 by 600: zoom 1 with 44 px steps gives SPIN 463 px; zoom 0.9 with 40 px steps gives 438 px). Chosen: zoom 1 with 44 px steps, because SPIN stays on screen (fold 600) and the touch target is the rule the lane checks.
+- Rejected: zoom 0.9 with 40 px steps (a target under 44 px for no layout gain that matters at this height).
+- Result on the six slot routes (gem3d, gemhd, vaultboost, vaultrush, slots, slotsboost): folds 0 at 900 by 600 and 1100 by 700; tap-size under 44 px 0 (was 12 after the tool-row fix); overlap 0 pairs at 900 by 600.
+- Item 1 done (full 396-route recount at 900 by 600, after the fix above): under 44 px were 160 keno cells (35 px, decided: board density) and 13 arcade links. The 13 are fixed: the Back link's breakpoint started at 901 px, not 900 (fixed to 900, 11 routes), and the hub's two text links at 20 px (Whack-a-Gem and the achievements count) are 44 px in a band-only rule in css/app.css (UI-O1499-1, set 1499). Their CSS is in css/minigames.css (features lane); the override stays in this lane's file, so no cross-lane change. Result: the eleven arcade routes at 900 by 600: 0 folds, 0 overlaps, 0 under-44 px targets. Remaining under 44 px: the keno board's 160 cells (decided).
+- Item 2 done (412 by 915 fold census, two halves): 1 fold, Lottery Draw at 924 px (fold 915), as set 1487 decided. Half B: 0 folds.
+- Item 3 done (overlap census at 1100 by 600, two halves): 0 overlapping pairs (198 + 198 routes).
+- Item 4 done (clip census at 1024 by 600, two halves): 0 clipped routes (198 + 198).
+- Item 5 done (arcade header at 360 by 800): the three parked trials (wrap, pad, min-width 0) are recorded, and a new one is kept: the four sort buttons as full-width blocks at least 44 px tall (UI-O1499-2, phone 400 px and narrower). Trial at 360 by 800: 0 overlapping pairs, 0 buttons under 44 px (the parked item is closed). Checks: overlap 0 at 320 by 568, 360 by 800 and 390 by 844; tap-size under 44 px 0 at each; layout audit at 360 and 390 on the arcade route clean. The look (a screenshot at 360): the header reads Game, Best, Plays, This week and Last five; nothing else moves.
+- Found while checking item 5 (pre-existing, not caused by the change: the same break is in the base screenshot): the arcade table's "Last five" cell breaks mid-word at 360 px ("No / — score / s yet"). Filed as set 1500 item 1.
+- Next: set 1500 (queue below). Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1500 (2026-12-10): the arcade table's last column (as recorded)
+- Item 1 done: the last cell of a page table at 560 px and under uses `overflow-wrap: break-word` (it was `anywhere`, which split "No scores yet" into "score / s", UI-O1500-1). Checks: a screenshot at 360 shows "No / scores / yet"; the layout audit on arcade and progress at 360 and 390 is clean. The base screenshot showed the same break before the change, so the change is the fix.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1501 (2026-12-10): the progress table and the arcade rows (all three items done)
+- Item 1 done: the progress table at 360 by 800 (screenshot): no header or cell breaks a word; the audit on progress at 360 and 390 is clean (set 1500).
+- Item 2 done, decided: the arcade rows are 104 px tall at 360 (90 for the header-adjacent first row) and 105 at 390, because "First play: +15 XP" wraps to three lines. Rejected: shortening the copy, because the text is in js/features/arcade.js (features lane) and a CSS-only cut would make it harder to read. Kept: no fold, no overlap, no clip, all rows readable.
+- Item 3 done: the sort buttons at 412 by 915 and 561 by 844 (arcade): 0 overlapping pairs and 0 targets under 44 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1502 (start item 1 next; the three are standing checks from the Vision list, run after each merge that touches css)
+1. The lobby tile clip at 360 and 412 px (clip-scan.cjs on the lobby route). Check: clipped text 0 at each width.
+2. The landscape sweeps at 568 by 320, 667 by 375 and 844 by 390 on the card family, Lottery and the slot machines (landscape-check.cjs with the three viewports). Check: only the decided scrolls are listed (Lottery Draw at 667 by 375 and 844 by 390).
+3. The Pack Rip stage height at 568 by 320 and 667 by 375 (picture-gap.cjs, or fold-check, on pack-rip routes). Check: no new fold, and the stage is at least 240 px tall.
+
+## Queue for set 1501 (done, kept for the record)
+1. The progress page's table at 360 and 390 px: screenshot the table and check that no header or cell breaks a word (the "This week (0)" header wraps at word ends). Check: a screenshot at 360 with no mid-word break, and the audit on progress clean at 360 and 390.
+2. The arcade table's "First play: +15 XP" cell at 360 px wraps to three lines in each row. Measure the row height at 360 and 390 px. Check: a short table in the notes; if a row is over 90 px tall, shorten the cell's copy in css/app.css only (no change to js/features/arcade.js).
+3. The sort buttons' phone rule (UI-O1499-2) at 412 and 561 px: confirm the buttons are the same block width as at 360 and do not overlap. Check: overlap 0 and tap-size 0 at 412×915 and 561×844 on the arcade route.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (refreshed after set 1493, superseded by the list above)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.

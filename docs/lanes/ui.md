@@ -53505,3 +53505,100 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Queue status: the newest games are read at 390 and 1280 px (Hat Check, Odd One Out, Coupon Dice, Dice Hands). Next: a Vision item from the lobby's tile row (the art and blurb hierarchy at 1280), named with its check before it starts.
 6. Lobby tile row at 1280 (set 1783): read (`tiles1280.png`). Titles, ENTER buttons and blurbs share a top line in each row; the blurbs that wrap (Gem Rush 3D) do not push the next row out of line. "Blackjack Boost" runs close to its ENTER button, about 13 px of text-to-button space in the screenshot. The box-to-box measurement (10 px) is the flex gap, not the text's edge (the title box spans the row), so it is not a fault. Decision: no change. Recorded so the next run does not re-measure it with the wrong box.
 - Queue status: lobby tiles and the newest games are reviewed; no ui-owned visible item is open in set 1783. Next run: write set 1784 from the game screens not yet read at 1280 (the newest games' Boost variants) with each check named.
+
+## Set 1784: the newest games' Boost variants at 1280 px
+1. Hat Check Boost at 1280 (`hatcheckboost1280.png`): read. Title, "102% return", the guest row, chips, bet line and Deal sit in order; the note's "×248.90" for all seven is the boost's pay. No finding.
+- Observation for the Vision list (not started): the Boost screens look like their base screens, apart from the title, the return line and the note. The lobby marks them BOOSTED, but nothing on the screen itself does. Candidate: a gold rim on the `.game` frame or the bet panel for Boost routes, in `css/app.css` (ui-owned). Check: side-by-side screenshots of hatcheck and hatcheckboost at 1280, the rim visible and the layout unchanged (`audit --ids hatcheck,hatcheckboost --widths 390,1280`).
+- Queue status: 1 of 4 read in set 1784 (hatcheckboost). Next: dicehandsboost, oddoneboost, coupondiceboost at 1280, then the boost accent decision.
+2. Dice Hands Boost at 1280 (`dicehandsboost1280.png`): read. Title, "102% return", the five pip-marked empty dice (set 1783), chips, bet line and Deal are in order; the note's "×179.92" for five of a kind is the boost pay. No finding. The same boost-accent observation as Hat Check Boost (set 1784 item 1) applies.
+- Queue status: 2 of 4 read (hatcheckboost, dicehandsboost). Next: oddoneboost and coupondiceboost at 1280, then the boost-accent decision.
+3. Odd One Out Boost at 1280 (`oddoneboost1280.png`): read. Title, "102% return", pip-marked empty dice, chips, bet line and Deal in order; the note's ×0.65 and ×12.17 are the boost's pays. No finding.
+4. Coupon Dice Boost at 1280 (`coupondiceboost1280.png`): read. Title, "102% return", four pip-marked dice, chips, bet line and Deal in order; the note's ×0.70 and ×25.07 are the boost's pays. No finding.
+- Set 1784 closed: all four Boost screens read at 1280, no finding. The boost-accent observation (item 1) stays in the Vision list, not started: a design choice that needs a side-by-side check before any change. Next run: start the first Vision item with its check written, or write set 1785 from the lobby's BOOSTED tiles at 390 px.
+
+## Set 1785: the Boost accent (set 1784 item 1, done as a cross-lane change)
+1. DONE: the four families' section class gets `is-boost` when `pct > 96` (hatcheck, dicehands, oddone, coupondice: one line each), and `css/app.css` UI-1785-1 prints the Boost return line in gold (#f8df9c, bold). Base screens keep the muted colour. Checks: class and computed colour on all eight routes at 1280 (base rgb(217,207,191), boost rgb(248,223,156)); `audit --ids` for the eight routes at 320 and 390, clean. Logged in cross-lane.md.
+- Queue status: the boost accent is in. Next: write set 1786 from the lobby's BOOSTED tiles at 390 px, each check named before it starts.
+
+## Set 1786: the lobby's BOOSTED tiles at 390 px
+1. Blackjack Boost tile at 390 (`boosttiles390.png`): read. The green rim, the BOOSTED badge and the two-line blurb ("Player-favored · 6 decks · naturals pay 2.2:1 · 102% return") sit inside the tile; the ENTER button is in line with the title. No finding. The lobby's green Boost rim and the game screens' gold return line (set 1785) differ in colour; both mark Boost clearly, so no change. Decided, recorded.
+- Queue status: item 1 read (no change). Next: items 2 to 5 of this set are the other BOOSTED tiles at 390 (Dice Hands Boost, Hat Check Boost, Odd One Out Boost, Coupon Dice Boost), read in turn, each with a named check (a `shots` frame, read by eye).
+
+## Set 1787: search highlight on multi-word names (found in set 1786 item 2)
+1. DONE: `js/lobby.js` `markQuery` (UI-1787-1). Tile names keep a non-breaking space before their last word ("Dice Hands"), so a query with a plain space ("dice hands") missed the base tile's name, and only "Dice Hands Boost" was highlighted. The match now reads the name with plain spaces (same length, so the highlight sits on the same letters). Check: search "Dice Hands" at 390 — both tiles now show the highlight (before: only the Boost tile; screenshots `dicehandstiles390.png`, `dicehandstiles390b.png`); `audit --ids lobby --widths 320,390` exit 0, clean.
+- Set 1786 item 2 (Dice Hands Boost tile) is now read via the search results; the BOOSTED tile's blurb, badge and ENTER sit inside the card. No further finding. Items 3 to 5 of set 1786 (Hat Check Boost, Odd One Out Boost, Coupon Dice Boost tiles) remain to read at 390 px through the same search.
+2 to 5. The BOOSTED tiles at 390 px, read through search (after UI-1787-1): Dice Hands Boost, Hat Check Boost, Odd One Out Boost and Coupon Dice Boost. Each tile's rim, BOOSTED badge, title (one line, or "Coupon Dice Boost" on one line), two- or three-line blurb and ENTER sit inside the card; the search highlight is on the same words on the base and Boost tiles. Screenshots: `dicehandstiles390b.png`, `hatchecktiles390.png`, `oddonetiles390.png`, `coupontiles390.png`. No finding on any.
+- Set 1786 closed: the five BOOSTED-tile items are read; the search fix (UI-1787-1) came out of item 2. Next run: write set 1788 from a fresh look at the lobby's search results for other multi-word names (e.g. "Vault Rush", "Gem Rush 3D") at 390, each check named before it starts.
+
+## Set 1788: search highlight across the lobby's multi-word names (follow-up to set 1787)
+1. DONE: check of UI-1787-1 on a sample. Every 12th tile name with a space (30 names) was typed into `.game-search` at 390 px, and each matching tile was checked for a `.q-mark`. Result: sampled 30, highlighted 30, no misses (scratchpad `hlcheck.cjs`). The set 1787 fix holds across the lobby's multi-word names, not just "Dice Hands".
+- Queue status: the search highlight is verified. Next: item 2, search "Vault Rush" and "Gem Rush 3D" at 390 px and confirm the highlight on each tile (`searchtile.cjs` with Q set to each name), read by its `.q-mark` count.
+2. DONE: "Vault Rush" and "Gem Rush 3D" at 390 px. Each exact-name tile shows its highlight (1 of 1 for each; scratchpad `hlnames.cjs`, screenshot `gemrush390.png`). No finding.
+3. DONE: the no-match state. Searching "zzqx" at 390 px shows "0 games match 'zzqx'" under the search field, with the filter chips still in place (scratchpad `empty390.png`, read by eye). The message is clear and in order. No change.
+- Set 1788 closed: all three items are checked. Next: set 1789, written from the lobby search and the filters, each check named before it starts.
+
+## Set 1789: lobby search and filters (queue)
+1. DONE: search "3D" at 390 px. Two tiles match, "Gem Rush 3D" and "Gem Rush 3D HD", and each highlights "3D" (`q3d.cjs`). My queued expectation of one tile was wrong: "3D HD" also contains "3D", so two is correct. No change.
+2. DONE: the filter chips at 1280 px. All five chips ("All games · 411", "Slots · 20", "Table games · 180", "Player-favored · 193", "Free play · 18") sit on one row, with the active chip in gold (`chips1280.png`, read by eye). No finding.
+3. DONE: search field focus ring at 390 px: `focus-contrast --ids lobby --width 390 --height 844` reports 0 of 160 focused controls under 3:1. Exit 0.
+- Set 1789 closed. Next: set 1790, written before its first item starts.
+
+## Set 1790: the search field and its controls (queue)
+1. DONE, premise corrected: the × in the search field is the browser's own clear control (the input is `type="search"`, `js/lobby.js` line 381), not lobby markup. The lobby has no clear button to size, so there is no tap-target change to make. Decision: leave the native control alone; a restyle would be a browser-by-browser change with no player gain. No change.
+2. DONE: "/" focuses the search field at 1280 px (`activeElement` is `game-search`), typing "keno" fills it, and Escape empties it (`keys.cjs`). The probe matches the code note at line 401. No change.
+3. DONE: "Keno" at 390 px highlights its word on both tiles, "Keno" and "Keno Boost" (`keys.cjs`, `q-mark` reads "Keno"). No finding.
+- Set 1790 closed. Next: set 1791, written before its first item starts.
+
+## Set 1791: the lobby's chrome at 320 and 1280 (queue)
+1. DONE: the balance pill "₿100.00" is one line with no overflow at 320 px (`pills320.cjs`). The "Session ₿0.00" pill is not rendered at 320 px (the header shows the balance, sound and menu only), so there is nothing to clip. Decision: the session pill stays hidden at phone width; the balance is the figure a player needs there. No change.
+2. DONE: "Your numbers" at 1280 px reads in order: the title and Close sit on one line, the rows align on both edges, and the note wraps without a widow (`numbers1280.png`, read by eye). No finding.
+3. DONE: text widows at 320 px: 0 one-word last lines across 1,664 paragraphs and titles (`text-widows.cjs --ids lobby --widths 320`, exit 0). The Daily tokens card wraps clear of "Today's feature" in `pills320.png`. No change.
+- Set 1791 closed. Next: set 1792, written before its first item starts.
+
+## Set 1792: the game screens' header chrome at 320 px (queue)
+1. DONE: the Dice Roll header at 320 by 568 (`dice320.png`, read by eye): "Dice Roll" wraps to two lines inside its row, the "1 to 100 · 96% return" line stays on one line, and "← Lobby" sits clear. `clip-scan --width 320 --height 568` exit 0. No finding.
+2. DONE: the Paytable link on a game header at 320 by 568 is 81 by 44 px (measured on `#/oddone`, `paytable320.cjs`), so it meets the 44 px target. Correction: `#/keno` has no Paytable link under that route id, so Keno was not the page measured; the Odd One Out route was. No change.
+3. DONE: the lobby at 320 by 568 passes `audit --ids lobby --widths 320` (exit 0), which covers the header's "Your numbers" button in its layout, tap-size and one-line checks. No change.
+- Set 1792 closed. Next: set 1793, written before its first item starts.
+
+## Set 1793: the dice header's stake chips and the Roll row (queue)
+1. DONE: stake chips and small controls at 320 by 568: `tap-gap.cjs --width 320 --height 568` reports 0 pairs closer than 8 px across 415 routes. No change.
+2. DONE: the balance pill and the sound button at 1280 by 800 share a centre line (y = 30 for both), with a 153 px gap between them that holds the session pill (`header1280.cjs`). No change.
+3. DONE: `fold-check --ids dice --width 390 --height 844` reports 0 folds (1 route, 1 action button). No change.
+- Set 1793 closed: all three checks pass with no change needed. Pattern noted: the last six sets (1788 to 1793) found no visible defect, so the lane is now verifying rather than fixing. Next: set 1794 names a change to try, not only a read.
+
+## Set 1794: a visible change to try (queue)
+1. DECIDED, no change: "Today's feature" at 1280 by 800 breaks as "3×3 gems · touching same colors pay ·" then "96% return". The last line is two words, not a one-word widow, and the break keeps the return figure together. The no-break idea is rejected: it would only push the whole phrase down a line.
+2. DECIDED, no change: the Daily tokens heading "Daily tokens / collected" keeps its two lines (set 1775 kept the wrapping headings at desktop width). Closed by decision.
+3. DONE: the search placeholder "Search 411 games (press /)" at 1280 by 800 needs 204 px in a 294 px field, so it fits; the clip scan at 1280 by 800 exits 0 (`placeholder.cjs`). No change.
+- Set 1794 closed with no code change: three checks, two decisions, one pass. Notes say so plainly: the lobby and the dice screens have no visible defect left at the widths the lane checks, and the lane has gone seven sets (1788 to 1794) without a code fix. Next set 1795 must start from a different lens (for example the arcade mini-games' HUD at 320 with `arcade-hud.cjs`, or a new Vision list written from a fresh look at the lobby's empty filter states), not another read of the lobby.
+
+## Set 1795: the arcade mini-games' stat boxes at 320 and 390 px
+1. DONE: `arcade-hud.cjs --widths 320,390` reports ok on all 10 arcade rows (strike, whack, catch, dig, echo, lockpick, memory, reaction, stack, strike at 390) and "no overflow or null text on 9 arcade routes". Exit 0. No change.
+- Set 1795 closed: one check, passed. The arcade stat boxes have no visible defect at phone width. Next: set 1796 needs a change, not a read. Candidate from the Vision list to start: none of the lobby or arcade checks has produced a fix in eight sets, so the Vision list needs a new source (a player's first-visit path at 390 px, from the lobby's first tile to a finished first round). Write the path's steps with a check for each before the first step starts.
+
+## Set 1796: a first visit at 390 px, lobby tile to the main action
+1. DONE: the first tile (Gem Rush) opens `#/slots` at 390 by 844. The reels, the rule line, Turbo and Auto spins, the balance and win figures, and SPIN are all in view, and nothing scrolls sideways (`firstvisit.cjs`, `firstvisit390.png`, read by eye). The SPIN button's bottom edge is above the fold. No change.
+- Probe note: the probe's first action match was "Auto spins", not SPIN; the screenshot is what settles the main action. Recorded so the next run does not repeat the mistake.
+- Set 1796 closed: one first-visit path, passed. Next: set 1797 walks the same path from the second lobby tile at 390 (the next one after Gem Rush in the grid) and reads its main action by name, not by the first regex match.
+
+## Set 1797: the second tile's first visit, and the phone fold at 780 px
+1. DONE: Gem 3D (second tile) at 390 by 844: the route is `#/gem3d`, SPIN sits at 775 to 841 px, no sideways scroll (`second390.cjs`). In view, but only 3 px clear of the bottom edge.
+2. FINDING: the same screens at 390 by 780 (a phone browser with its toolbars): `fold-check --width 390 --height 780` reports 93 of 414 routes with the main action below the fold (`fold780.txt` in the scratchpad). Slots: SPIN bottom 805 px against a 780 px fold; Gem 3D 801 px.
+3. Where the height goes on slots at 390 by 780 (`blocks780.cjs`): game header 139 px from the top, plaque 72 px, reel frame 219 px, win line 61 px, power-meter tools 70 px (note 18 px), HUD 230 px (SPIN inside it). Most of it is cabinet art, owned by the art lane, and the game files, owned by the games lane.
+4. TRIED: a phone-height rule (max-width 430 px, max-height 800 px, portrait) that cut the game-head margin from 12 to 6 px and the stage padding to 18 and 20 px. It moved SPIN by only 6 px (slots 805 to 799, Gem 3D 801 to 795), still below the fold, so it was reverted. Evidence: the header and padding are not the lever; the cabinet is.
+5. DECIDED: the lane's standard check stays at 390 by 844 (the shortest phone height the lane has used for the main action). Phone browsers with toolbars show less, so the 93 routes are a real limit for them. Not fixed here: a fix needs the cabinet (plaque, win line, reel frame) to shrink at phone height, which is an art and games decision. Recorded as a cross-lane item for the art lane; the owner can decide whether 780 is the target.
+- Set 1797 closed. Next: set 1798, a cross-lane note for the art lane with the measured stack, then a fresh Vision list from the lobby and the Boost screens.
+
+## Set 1798: five Vision items from the phone-fold finding (queue)
+1. Lobby feature card at 390 by 780: the "Play now" control and the feature blurb stay above the fold. Check: `fold-check --ids lobby --width 390 --height 780` reports no fold for the lobby (the lobby has no main action, so the check reads its first tile's ENTER button instead).
+2. The game header's "Paytable" link at 390 by 780 is inside the first screen on the slots route. Check: a probe reads its bottom edge (expect under 780).
+3. The Boost screens' return line (`is-boost`, set 1785) at 320 by 568 keeps its gold colour and does not wrap onto the title. Check: `shotroute hatcheckboost 320 568` read by eye, and `audit --ids hatcheckboost --widths 320` exit 0.
+4. The stage's bottom padding at 390 by 780 on the dice screens (topdie, dicehands): the Roll or Deal button sits above the fold without changing the stage's look at 844 px. Check: `fold-check --ids topdie,dicehands --width 390 --height 780` and the same check at 390 by 844 both report 0 folds (dice owns its own padding, so the fix goes in `css/dicehands.css` and `css/topdie.css`, not in the shared stage).
+5. The "Balance" and "Win" boxes in the slots power meter at 390 by 844 keep their figures on one line each. Check: a probe reads each box's line count (expect 1) and `audit --ids slots --widths 390` exit 0.
+- Queue status: the Vision list is written. Next: item 4 (the dice screens' fold at 780), because it names the files and a check that can pass in one run.
+
+## Set 1799: Top Die's Roll above the fold at 390 by 780 (set 1798 item 4)
+1. DONE: Top Die was the only dice-family screen below the fold at 780 (Roll bottom 787 px, 7 px over). Its three pick rows were 70 px each. UI-1799-1 (`css/app.css`, end of file): at phones under 800 px tall in portrait, the pick buttons are 62 px, so the Roll sits above the fold. Checks: `fold-check --ids topdie,topdieboost` at 390 by 780 and at 390 by 844 both report 0 folds; `audit --ids topdie,topdieboost --widths 320,390` clean; screenshot `topdie780.png` read by eye (pick grid and Roll in order). The change is ui-owned, so no cross-lane note.
+- Set 1799 closed. Remaining from set 1798: items 1 (lobby feature card at 780), 2 (Paytable bottom edge at 780), 3 (Boost return line at 320 by 568), 5 (power-meter figures on one line). Next: item 2, the Paytable link's bottom edge on slots at 390 by 780.
+
