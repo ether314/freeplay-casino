@@ -51765,3 +51765,4 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Add `overlap-check` to the audit's `all` mode as a gate that lists its known pairs in `KNOWN_LIMITS`. Check: `audit.cjs all` runs it and exits 0 on the current tree.
   5. Run `overlap-check` at 1280 by 800 on every route (desktop widths). Check: the report is saved to docs/lanes/ui.md, each pair named.
 - Start: queue item 1 (keno decision).
+- set 1574 (queue 5, overlap-check at 1280 by 800 on all 338 routes, split into four chunks, each under ten minutes): 0 overlapping pairs in every chunk (97 routes, 1,998 controls; 76, 1,364; 88, 1,397; 77, 1,196 with 134 controls skipped behind an open modal). Desktop is clean; the phone findings are the sticky docks already recorded (sets 1570 to 1572). Report saved only in the scratchpad (not in the repo). Next: queue 4 (add overlap-check to `audit.cjs all`).
