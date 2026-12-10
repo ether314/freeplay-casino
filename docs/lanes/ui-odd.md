@@ -6363,3 +6363,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Parked item (Blocked, kind 2 with a person's call for the order): the lobby's order at phone portrait. Unblocks: the features lane's progress-card height at phone size, then a lobby order decision (featured panel under the tiles, or a collapsed progress card).
 - Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1318 (2026-12-10): decision on the phone-portrait lobby order (parked item from set 1317): keep the order; no change
+- Checked the lobby's block tree at 390 by 844 (`lobbytop.cjs`): the lobby's children are the hero (with the featured `.claim` panel inside it), the jump button, the progress card (`.pg-card`), the section head (title and filters), the result count, the search row and one `.tiles` container that holds all 340 games.
+- Option 1, moved the featured panel and the progress card below the tiles with CSS order: rejected. The tiles are one container, so the panel would sit after all 340 games, where nobody reaches it. The featured panel is a promotion; that would hide it.
+- Option 2, collapse the progress card's detail rows at phone portrait with CSS: rejected for this lane. Its rows are the features lane's markup and copy (`pg-recap`, `pg-next`, `pg-chest-card`, `pg-open`), and hiding them by CSS would drop content the features lane ships.
+- Decision (this lane): no change to the phone-portrait lobby order. The first game is at 1569 px at 390 by 844; the tiles themselves are fine, and the distance above them is the features lane's content. If the owner wants the card shorter, that is a features-lane change to its markup, recorded in the cross-lane log as a request, not made here.
+- Parked item closed as a decision (kind 2, this lane's call). Nothing else depends on it.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.
