@@ -15411,6 +15411,14 @@ NEXT (queue 88, written 2026-12-10): (b) the picture-gap and lobby audit on the 
 - (a) Next: queue 88 (a), the 320 px reads of Dice Race Boost and Keno Boost.
 
 NEXT (queue 88 a, written 2026-12-10): the 320 px reads of Dice Race Boost and Keno Boost.
+- (a) DONE (2026-12-10), at 320 px: Dice Race Boost (the two dice and tracks clear the pill; the finish line stays inside the tile). Keno Boost: the faint, blurred ball bubbles at the top-left touch the pill's lower edge by a few px. Decision: no change, because the bubbles are blurred decoration with no label under them; a fix would move the Keno picture's glow, which the earlier Keno decision keeps. Recorded so a later read does not reopen it without new evidence.
+
+QUEUE 89 (written 2026-12-10, each item names its check):
+- (a) Re-read the Keno Boost bubbles at 2x with the pill, and measure the gap in px at 320 px with the badge screen's box. Check: the gap is recorded here; if the bubbles overlap the pill (not just touch), move them with a check.
+- (b) Vision: one plain tile per round at 390 px not read in the last 40 queue items, from the plain tile list (`art: gameArt.` in `js/main.js`). Check: each read recorded here; a count mismatch fixed with its check.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after any fix. Check: exit 0 at both.
+
+NEXT (queue 89, written 2026-12-10): (a) the Keno Boost bubble gap, measured.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
