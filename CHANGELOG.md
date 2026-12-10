@@ -1,3 +1,7 @@
+## Art lane: the Crown Wild Triple Boost picture shows cherries
+
+The Boost's right reel showed a red faceted symbol that reads as a heart. It now shows a pair of cherries with stems and a leaf, drawn for this tile (`assets/symbols/cherry-fruit.svg`). The game's own reels keep their symbol, and the plain Crown Wild Triple is unchanged.
+
 ## Games lane: new game Weighing Scale and Weighing Scale Boost
 
 Ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each on its own side at random. The weights add up to 55, so the pans can never balance; the beam tips and the size of the tip pays in eight bands, with a big tip the rare result. 96.0000% exact over all 1,024 placements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a tip of 1 to 11). The simulator checks every tip count against a generating function.

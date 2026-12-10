@@ -15732,7 +15732,14 @@ QUEUE 115 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 115, written 2026-12-10): (a) draw the cherry symbol for the Crown Wild Triple Boost tile.
+- (a) DONE (2026-12-10): `assets/symbols/cherry-fruit.svg` drawn (two red cherries, stems, leaf; XML parses). `artWildTripleBoost` in `js/lobby.js` uses it on the right reel; the Boost entry in `js/main.js` points at it (cross-lane line logged). The plain Crown Wild Triple and the game's reels keep `cherry.svg`. Re-read at 2x: reads as cherries. Audit `--ids wildtriple,wildtripleboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0. Changelog added.
+
+QUEUE 116 (written 2026-12-10, each item names its check):
+- (a) Read the Crown Wild Triple Boost tile at 320 px with the new cherry (`tile320.cjs`, `TILE="Wild crowns"`). Check: recorded; any clipped cherry fixed with its audit at 320.
+- (b) Vision item: a Wild Triple symbol review: are the 7, crown and cherry the same visual weight? Read the three shapes side by side at 2x and record the decision. Check: recorded; a measured imbalance fixed with the audit.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+
+NEXT (queue 116, written 2026-12-10): (a) read the Crown Wild Triple Boost tile at 320 px with the new cherry.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
