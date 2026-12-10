@@ -981,3 +981,5 @@ Format: `date | lane | files | item unblocked | commit`
 - Set 1282 (ui-odd, 2026-12-10): the Dragon Tiger caption "Pick a side and a stake, then deal." is drawn inside the table, so at 568x320 it falls below the fold while the side buttons, table and Deal stay on screen. A caption placed above the table would be a dragontiger.js change (games lane).
 
 - Set 1283 (ui-odd, 2026-12-10): Switch Grid now has Deal on screen at 568x320 (CSS only, css/app.css UI-O1283-1). Its Calm/Wild row (sg-risk) sits under the bet panel and is partly below the fold, and the message is under the board, below the fold. The games lane may move these if the row must be fully visible.
+
+- Set 1284 (ui-odd, 2026-12-10): Zigzag now has Deal on screen at 568x320 (CSS only, UI-O1284-1), with the Calm/Wild row (zz-risk) under the bet panel, partly below the fold, and the message under the board. The same trade-off as Switch Grid (set 1283).

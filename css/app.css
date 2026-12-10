@@ -2365,3 +2365,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.switchgrid) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.switchgrid) .bet-line > .dice-bet-tools, body .game:is(.switchgrid) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1284-1: Zigzag and its boost at 568 by 320 (the boost shares the base class .zigzag). The board (190 px from 118) and the message (48 px) stack before the bet panel, which starts at 170 px, so Deal ends at 384 px. Put the board on the left and the bet panel at the top of the right column, with the Calm/Wild row (games lane's risk row) under the bet panel, the message under the board, and the bet line's gaps and Deal margin zero. Deal then sits near 302 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.zigzag) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.zigzag) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.zigzag) > .zz-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.zigzag) > .bj-panel { grid-column: 2; grid-row: 2; }
+  body .game:is(.zigzag) > .zz-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.zigzag) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.zigzag) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.zigzag) .chips { zoom: 0.86; }
+  body .game:is(.zigzag) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.zigzag) .bet-line > .dice-bet-tools, body .game:is(.zigzag) .bet-line > .btn.big { margin-top: 0 !important; }
+}
