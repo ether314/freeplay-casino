@@ -45,7 +45,8 @@ const MEASURE = `(() => {
   // Added 2026-12-03 (ui lane, block 1016 item 1): Plinko's button reads "Drop", which no entry matched, so Plinko and Plinko Boost had no measured action button.
   // Added 2026-12-04 (ui lane, block 1179 item 1): "Buy card" (Scratch Card and Scratch Card Boost) matched no entry, so both routes were skipped and
   // "0 folds" hid Scratch Card Boost's button at 850 px, 6 px below the fold at 390 by 844.
-  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'race', 'start race', 'call', 'launch', 'drop', 'drop a ball', 'drop a coin', 'buy card'];
+  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'race', 'start race', 'call', 'launch', 'drop', 'drop a ball', 'drop a coin', 'buy card', 'rip pack'];  // set 1615: Pack Rip's main button reads "Rip pack"
+  //
   const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && ACTIONS.includes(e.textContent.trim().toLowerCase()));
   // set 1587: the lobby has no action button, so its first game tile's Play link is measured (the lobby's first action)
   const tile = !btn ? [...document.querySelectorAll('.tile-play')].find(vis) : null;

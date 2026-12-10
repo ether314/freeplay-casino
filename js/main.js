@@ -180,6 +180,8 @@ const GAMES = [
   { id: 'nimheapsboost', name: 'Nim Heaps Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three heaps of Nim · a seven-stick move pays 14.82× · 102% return', mod: lazy('./games/nimheaps-boost.js'), art: gameArt.artNimHeaps },
   { id: 'slidepuzzle', name: 'Slide Puzzle', cat: 'table', badge: 'NEW', blurb: 'A 2 by 3 sliding puzzle solved in the fewest moves · easy or hardest pays most · 96% return', mod: lazy('./games/slidepuzzle.js'), art: gameArt.artSlidePuzzle },
   { id: 'slidepuzzleboost', name: 'Slide Puzzle Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 2 by 3 sliding puzzle · the hardest pays 19.05× · 102% return', mod: lazy('./games/slidepuzzle-boost.js'), art: gameArt.artSlidePuzzle },
+  { id: 'latincheck', name: 'Latin Check', cat: 'table', badge: 'NEW', blurb: 'A 3 by 3 grid of three symbols · count the complete rows and columns · 96% return', mod: lazy('./games/latincheck.js'), art: gameArt.artLatinCheck },
+  { id: 'latincheckboost', name: 'Latin Check Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3 by 3 grid of three symbols · a Latin square pays 163.56× · 102% return', mod: lazy('./games/latincheck-boost.js'), art: gameArt.artLatinCheck },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -558,6 +560,8 @@ TRACK_FOR.nimheaps = 'lounge';
 TRACK_FOR.nimheapsboost = 'lounge';
 TRACK_FOR.slidepuzzle = 'lounge';
 TRACK_FOR.slidepuzzleboost = 'lounge';
+TRACK_FOR.latincheck = 'lounge';
+TRACK_FOR.latincheckboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

@@ -1,6 +1,9 @@
 ## UI lane: Slide Puzzle and its boost fit a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
+## Games lane: new game Latin Check and Latin Check Boost
+
+A three by three grid of three symbols (the digits 1, 2 and 3, each also a shape and a colour), every cell drawn on its own. A row or a column is complete when it holds all three symbols once each; every complete line is outlined in gold, and the number of complete lines (0 to 6) pays. Six complete lines is a Latin square, 12 grids in 19,683; exactly five cannot happen. 96.0000% exact over all 19,683 grids (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for none or one complete line). The simulator counts the lines a second way and checks the 12 Latin squares, that no grid has exactly five complete lines, and the total number of complete lines (26,244).
 
 ## UI lane: Nim Heaps and Pancake Sort, with their boosts, fit a phone held sideways at 568 by 320
 
