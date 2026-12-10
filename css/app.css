@@ -2621,3 +2621,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.coinflip, .coinflipboost) > :not(.game-head):not(.bj-panel):not(.hint) { grid-column: 1; }
   body .game:is(.coinflip, .coinflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
 }
+
+/* UI-O1373-1: the header's back link at 568 by 320 and the other short landscape phones (561 px and up, 380 px high or less). The link is zoomed 1.4 (UI-O1344 block) and its 44 px minimum height is drawn at 62 px, so its box reached 128 px and ran 10 px into the first row of the game (the zone buttons of Baccarat and the odds rows of about 40 routes; set 1372 census). The minimum is 32 px before the 1.4 zoom, which is 44.8 px on screen: the tap target is unchanged, the box is not taller than the 44 px target. */
+@media (min-width: 561px) and (max-height: 380px) {
+  body .game-head a.back { min-height: 32px; margin-block: -4px; }
+}
