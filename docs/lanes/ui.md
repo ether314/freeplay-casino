@@ -53798,3 +53798,74 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: the stage's right edge sits inside the game column on slots (0 px overhang).
 - Set 1816 closed. Next: set 1817 from the widest phone-to-tablet band where the game column changes width (560 to 900 px), the lane's least-covered band. Five items with checks, before the first one starts.
 
+## Set 1817: the phone-to-tablet band, 600 to 880 px wide (queue)
+1. (open) Fold at 600 by 900 over all routes: no main action below the fold. Check: `fold-check --width 600 --height 900` reports 0 folds.
+2. (open) Header overlap at 600 and 880 px over all routes: no overlapping title text. Check: `overlap.cjs --widths 600,880` exit 0.
+3. (open) Stage overlap at 600 and 880 px. Check: `overlap.cjs --root .stage --widths 600,880` exit 0.
+4. (open) Layout audit at 600 and 880 px for the lobby and the game screens. Check: `audit --widths 600,880 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The game column's width changes smoothly across the band (no jump that leaves a gap beside the stage). Check: a probe reads `.game` width at 600, 700, 800 and 880 wide (expect each step to grow with the viewport, no step smaller than 0).
+- Queue status: five items written with checks. Next: item 1, the fold at 600 by 900.
+
+## Set 1817: the phone-to-tablet band (600 to 880 px) (results so far)
+1. FOUND (not fixed yet): `fold-check --width 600 --height 900` over 420 routes: 5 folds, in 419 measured. Baccarat and Baccarat Boost (Deal bottom 964 px, 64 px over), Marbles (Start race 931 px, 31 px over), Six Symbols and Six Symbols Boost (Roll 1011 px, 111 px over). 600 by 900 is a real portrait size in this band (between the phone rules that stop at 560 and the tablet rules from 768), so the five are recorded as findings.
+2. DONE: header overlap at 600 and 880 px: 0 overlaps across 840 screens (816 with a header).
+3. DONE: stage overlap at 600 and 880 px: 0 overlaps across the 28 screens with a stage.
+4. DONE: `audit --widths 600,880 --ids lobby,slots,dice,keno`: clean.
+5. OPEN: the game column's width across 600 to 880 (not yet probed).
+- Set 1817 open. Next: set 1818 fixes the five folds, one route family at a time, each with its check.
+
+## Set 1818: the five folds at 600 by 900 (queue)
+1. (open) Baccarat and Baccarat Boost: Deal above the fold at 600 by 900 (64 px to find). Check: `fold-check --ids baccarat,baccaratboost --width 600 --height 900` reports 0 folds, and the same at 390 by 844 stays at 0.
+2. (open) Marbles: Start race above the fold at 600 by 900 (31 px to find). Check: `fold-check --ids marbles --width 600 --height 900` reports 0 folds.
+3. (open) Six Symbols and Six Symbols Boost: Roll above the fold at 600 by 900 (111 px to find; the largest, so the decision on what to shrink is written first). Check: `fold-check --ids sixsymbols,sixsymbolsboost --width 600 --height 900` reports 0 folds.
+4. (open) The 600 by 900 fold check over all routes reports 0 folds, or each remaining fold is recorded with its measurement. Check: `fold-check --width 600 --height 900`.
+5. (open) The 390 by 844 and 768 by 1024 fold checks stay at 0 after the band fixes. Check: `fold-check --width 390 --height 844` and `--width 768 --height 1024` both report 0 folds.
+- Queue status: five items written. Next: item 2 (Marbles, the smallest fold).
+
+## Set 1818 progress
+- Item 2 DONE: Marbles at 600 by 900. UI-1818-1 (`css/app.css`, end of file): in the 561 to 700 px band in portrait, the track (`.gs-canvas`) is capped at 528 px (was 561), so Start race sits in view (fold 0 at 600 by 900 and 390 by 844; `audit --ids marbles --widths 390,600` clean; `marbles600.png` read by eye: the track, the lanes and the finish line read clearly).
+- Next: item 1 (Baccarat, 64 px over), then item 3 (Six Symbols, 111 px over).
+- Item 1 DONE: Baccarat and Baccarat Boost at 600 by 900. UI-1818-2 (`css/app.css`, end of file): in the same 561 to 700 px portrait band, the card areas (`.bac-cards`) are 124 px (were 166), so Deal is in view. Checks: `fold-check --ids baccarat,baccaratboost` at 600 by 900 and 390 by 844 both 0 folds; `audit --ids baccarat,baccaratboost --widths 390,600` clean; `bac600.png` read by eye (felt, both hands and Deal in order).
+- Next: item 3 (Six Symbols, 111 px over), the largest fold left in this band.
+- Item 3 DONE: Six Symbols and Six Symbols Boost at 600 by 900. UI-1818-3 (`css/app.css`, end of file, in the 561 to 700 px portrait band): the pick tiles (`.game.symbols .ck-picks > .ck-num`) are 116 px with their pictures fitted inside (100 px). The first try used the wrong class (`.sixsymbols`); the game's class is `symbols`, and that was caught by reading the computed height (154 px, unchanged). Checks: `fold-check --ids sixsymbols,sixsymbolsboost` at 600 by 900 0 folds; at 390 by 844 0 folds; `audit --ids sixsymbols,sixsymbolsboost --widths 390,600` clean; `six600.png` read by eye (six tiles, the symbol row, Roll on screen).
+- Item 4 DONE: `fold-check --width 600 --height 900` over all 422 routes: 0 folds (was 5).
+- Item 5 DONE: `fold-check --width 390 --height 844` over all 422 routes: 0 folds. The 768 by 1024 check was clean in set 1809, and the new rules stop at 700 px wide, so that width is unaffected (not re-run).
+- Set 1818 closed. Item 5 of set 1817 (the game column's width across 600 to 880) is still open; next run probes it.
+- Set 1817 item 5 DONE: the game column at 600, 700, 800 and 880 px wide measures 564, 658, 752 and 827 px (`colband.cjs`): it grows with the viewport at each step, with no jump or gap.
+- Set 1817 closed: all five items answered, and the five folds it found are cleared in set 1818.
+- Queue status: sets 1817 and 1818 are closed. Next: set 1819, a Vision list from the 561 to 700 band's remaining screens (the dice and card games at 600 by 900 that are not folds but may leave a large empty area), written before its first item starts.
+
+## Set 1819: the two edges of the 561 to 700 px band (queue)
+1. (open) Fold at 561 by 900 over all routes (the band's lower edge, where the phone rules stop). Check: `fold-check --width 561 --height 900` reports 0 folds.
+2. (open) Fold at 700 by 900 over all routes (the band's upper edge, where the tablet rules start). Check: `fold-check --width 700 --height 900` reports 0 folds.
+3. (open) Header and stage overlap at 561 and 700 px. Check: `overlap.cjs --widths 561,700` and `overlap.cjs --root .stage --widths 561,700` both exit 0.
+4. (open) Layout audit at 561 and 700 px for the lobby and the slots, dice and keno screens. Check: `audit --widths 561,700 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The band's portrait rules do not apply in landscape: fold at 844 by 390 over all routes is unchanged from its last run. Check: `fold-check --width 844 --height 390` reports the same count as before set 1818 (record the count first).
+- Queue status: five items written with checks. Next: item 1.
+1. FOUND (not fixed yet): `fold-check --width 561 --height 900` over 424 routes: 9 folds. Gem 3D 901 px (1 over), Gem HD 902 (2), Vault Boost 904 (4), Vault Rush 905 (5), Gem Stack 921 (21), Baccarat and Baccarat Boost 924 (24 each), Bingo 933 (33), Marbles 942 (42). The band rules of set 1818 begin at 561 px, but these folds remain at that edge because a narrower column wraps more text, so the 600 by 900 fixes do not carry down to 561 by 900.
+
+## Set 1820: the nine folds at 561 by 900 (queue)
+1. (open) Gem 3D, Gem HD, Vault Boost and Vault Rush (1 to 5 px over): their SPIN button is a few px low. Check: `fold-check --ids gem3d,gemhd,vaultboost,vaultrush --width 561 --height 900` reports 0 folds (the fix is one band rule on their SPIN block, or the stage padding in the band, decided when the first one is measured).
+2. (open) Gem Stack (21 px): Drop above the fold at 561 by 900. Check: `fold-check --ids gemstack --width 561 --height 900` reports 0 folds.
+3. (open) Baccarat and Baccarat Boost (24 px): Deal above the fold at 561 by 900. The 600-band card rule (UI-1818-2) is widened to start at 540 px if that alone clears it; otherwise a second rule. Check: `fold-check --ids baccarat,baccaratboost --width 561 --height 900` reports 0 folds.
+4. (open) Bingo (33 px): Call above the fold at 561 by 900. Check: `fold-check --ids bingo --width 561 --height 900` reports 0 folds.
+5. (open) Marbles (42 px): Start race above the fold at 561 by 900. The UI-1818-1 track cap (528 px) is tightened to 500 px in the same band if needed. Check: `fold-check --ids marbles --width 561 --height 900` reports 0 folds, and `audit --ids marbles --widths 561` is clean.
+- Queue status: item 1 is found; set 1820 holds the five fixes, smallest first (item 1, the four 1 to 5 px routes, then Gem Stack, Baccarat, Bingo, Marbles).
+- Set 1820 item 1 (partly): a band-wide stage bottom padding (UI-1820-1, 30 to 18 px) was tried and reverted. It cleared Gem HD and Vault Boost, but Gem 3D and Vault Rush stayed 1 and 5 px over, and their SPIN does not move with the stage padding: the HUD's bet cell (66 px) sits below SPIN inside the cabinet (`blocks561.cjs`, gem3d: SPIN 835 to 901, bet cell 911 to 977). The SPIN position is the cabinet's internal layout, which is the art lane's (the cabinet is `machine-gem-rush`, `css/scene.css` territory). Decision: Gem 3D and Vault Rush are recorded as cabinet-layout folds for the art lane at 561 by 900; the 1 and 5 px margins are small enough that a 915 px tall phone is not affected.
+- Set 1820 items 2 to 5 are open. Note for item 3: Baccarat's band rule (UI-1818-2) already starts at 561 px, so widening it cannot help; at 561 px the bet row wraps more, so the lever is the bet line, measured with `blocks561.cjs baccarat` before any change.
+- Set 1820 item 2 DONE: Gem Stack at 561 by 900. UI-1820-2 (`css/app.css`, end of file): in the 561 to 700 px portrait band the play area (`.game.gemstack .gs-canvas`) is capped at 536 px (was 561), so Drop is in view. Checks: `fold-check --ids gemstack` at 561 by 900 and 390 by 844 both 0; `audit --ids gemstack --widths 390,561` clean.
+- Set 1820 item 5 DONE: Marbles at 561 by 900. UI-1818-1's cap is tightened from 528 px to 480 px in the same band (the 528 cap left Start race 42 px over at 561, and passed at 600). Checks: `fold-check --ids marbles` at 561 by 900 and 600 by 900 both 0; `audit --ids marbles --widths 390,561,600` clean.
+- Still open in set 1820: item 3 (Baccarat, 24 px at 561) and item 4 (Bingo, 33 px at 561).
+- Set 1820 item 4 DONE: Bingo at 561 by 900. UI-1820-3 (`css/app.css`, end of file, same band): the card cells (`.game.bingo .bg-cell`) are 58 px (were 65; still above the 44 px target), so Call is in view. Checks: `fold-check --ids bingo` at 561 by 900 and 390 by 844 both 0; `audit --ids bingo --widths 390,561` clean.
+- Set 1820 item 3 DONE: Baccarat at 561 by 900. UI-1818-2 is tightened from 124 px to 108 px card areas in the same band (it also applies at 600, where it still clears Deal). Checks: `fold-check --ids baccarat,baccaratboost` at 561 and 600 by 900 both 0; `audit --ids baccarat,baccaratboost --widths 390,561,600` clean.
+- Full run, `fold-check --width 561 --height 900` over 426 routes: 3 folds, down from 9. The three left are Gem 3D, Vault Boost and Vault Rush (SPIN 901 to 905 px, 1 to 5 px over), the cabinet-layout folds recorded for the art lane above. Gem HD now clears.
+- Set 1820 closed with that state. Next: set 1821, the same 561 by 900 measurement after this set, and the 390 by 844 and 600 by 900 runs, to confirm no regression before the band is closed.
+
+## Set 1821: the regression pass after the band fixes (queue)
+1. (open) `fold-check --width 600 --height 900` over all routes: expect 0 folds (the Baccarat tightening of set 1820 touched this width).
+2. (open) `fold-check --width 390 --height 844` over all routes: expect 0 folds.
+3. (open) `fold-check --width 768 --height 1024` over all routes: expect 0 folds (the band rules stop at 700 px, so this width should be unchanged from set 1809).
+4. (open) `overlap.cjs --widths 561,600,700` exit 0 (the band rules touch the same screens).
+5. (open) The 561 by 900 full run is not repeated; its last result (3 folds, set 1820) stands unless item 1 to 4 show a change.
+- Queue status: five items written. Next: item 1.
+

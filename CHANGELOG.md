@@ -1,3 +1,35 @@
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop no longer has a mis-framed picture
+
+On a desktop screen set to 125 percent, the Gem Breaker tile used a copy whose framing was wrong at one tile width (it read 22.9 dB there). It now uses a 540 pixel copy of the whole picture, which reads 39.8 dB or better at every desktop tile width. The copy is 9.2 KB on disk. Phones and other screens keep their copies.
+
+## UI lane: Sic Bo, Keno and Keno Boost's bet controls no longer cover the board on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Sic Bo and Sic Bo Boost put the felt and bets beside the bet panel, and Keno and Keno Boost put the board beside the bet bar. At 844 by 390, Sic Bo had 16 overlapping pairs per route and Keno 10; both are now 0. At 667 by 375, Keno still has 8 pairs, recorded in the lane notes.
+
+## UI lane: Pick Three's bet panel no longer covers the picks on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Pick Three and Pick Three Boost put the bet panel beside the number picks, not over them. The overlaps were 20 pairs per route at 844 by 390; there are now none.
+
+## UI lane: Roulette's bet panel no longer covers the table on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Roulette and Roulette Boost put the bet panel beside the table, not over it, so the chips and tools no longer overlap the number tiles. The overlaps were 16 pairs per route at 844 by 390; there are now none, and Spin is on screen.
+## Games lane: new game Gap Dice and Gap Dice Boost
+
+- Four dice put in order; the biggest gap between neighbors pays and the dice beside it are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Sum Edge and Sum Edge Boost
+
+- Three dice; the sum pays by how far it is from the middle. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## UI lane: Bingo's Call and Marble Race's Start race move up on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Bingo's card sits beside the caller and Call, and Marble Race's track sits beside its stats and Start race. Call moves from 884 to 438px (844 by 390) and Start race from 926 to 497px; both are still just below the bar and are recorded in the lane notes.
+
+## UI lane: Pack Rip's Rip pack fits on a wide landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Pack Rip puts the pack on the left and the tiers, pips and Rip pack button on the right. At 844 by 390 the Rip pack button now sits above the fold (it was at 630px); at 667 by 375 it is at 412px, down from 640px.
+## Art lane: the Mines lobby tile on a 125 percent screen is a whole picture that reads sharper
+
+On a screen set to 125 percent, the Mines lobby tile now uses a 600 pixel copy of the whole picture. The old 800 copy read 38.7 to 43.1 dB at the tile sizes and was up to 2.4 times its box; the new copy reads 43.6 to 45.6 dB and is at most 1.8 times its box. It is 17 KB on disk (it was 11.5 KB). Other screens keep their copies.
 ## Art lane: 26 leftover Keno, Mines, Gem Swap, Whack, Stack, Stadium, Breaker and Table backdrop files removed
 
 Twenty-six backdrop pictures (396 KB) from before each game's pictures were cut to its own sizes were still in the site folder and no page used them; they are gone. Every one of the 420 routes was visited afterwards and nothing failed to load. The backdrop size table (`tools/assets/backdrop-boxes.json`) lost 7 rules that no longer matched anything.

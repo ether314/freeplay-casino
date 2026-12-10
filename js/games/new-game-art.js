@@ -1342,3 +1342,30 @@ export const artMirrorDice = () => {
   out.push(el('path', { d: 'M80 44 L80 98', stroke: GOLD, 'stroke-width': 2, 'stroke-dasharray': '4 3', fill: 'none' }));
   return frame('mirrordice', ...out);
 };
+
+export const artSumEdge = () => {
+  // three dice 6 6 5 (sum 17, an edge sum), all outlined gold
+  const out = [];
+  const faces = [6, 6, 5];
+  const dots = { 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 50;
+    out.push(el('rect', { x, y: 50, width: 42, height: 42, rx: 8, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 4 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 42, cy: 50 + dy * 42, r: 4.2, fill: INK })));
+  });
+  return frame('sumedge', ...out);
+};
+
+export const artGapDice = () => {
+  // four dice in order 1 2 2 6: the biggest gap sits between the 2 and the 6, both outlined gold
+  const out = [];
+  const faces = [1, 2, 2, 6];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 46 + (i === 3 ? 10 : 0);
+    const gold = i >= 1;
+    out.push(el('rect', { x, y: 54, width: 36, height: 36, rx: 8, fill: '#fffdf6', stroke: gold ? GOLD : '#7a6a90', 'stroke-width': gold ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 36, cy: 54 + dy * 36, r: 3.8, fill: INK })));
+  });
+  return frame('gapdice', ...out);
+};

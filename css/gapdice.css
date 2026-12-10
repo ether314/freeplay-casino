@@ -1,0 +1,28 @@
+/* Gap Dice (games lane): four dice in a row (a pip face as well as the number); the dice that make the hand are outlined gold; the hand is named underneath. */
+.gapdice { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gapdice .game-head { width: 100%; }
+.gap-board { width: 100%; max-width: 300px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.gap-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.gap-die { aspect-ratio: 1 / 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.gap-die.empty { background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 4px, transparent 4.5px) center / 26px 26px no-repeat, rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.gap-die b { font-size: 44px; line-height: 1; font-weight: 400; }
+.gap-die small { font-size: 13px; }
+.gap-die.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.gap-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.gap-risk { display: flex; gap: 8px; justify-content: center; }
+.gap-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.gap-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.gap-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .gap-die b { font-size: 36px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .gapdice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .gapdice .game-head { grid-column: 1 / -1; }
+  .gapdice .gap-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .gapdice .gap-die { aspect-ratio: 1 / 1; }
+  .gapdice .gap-die b { font-size: 30px; }
+  .gapdice .gap-hand { margin-top: 6px; }
+  .gapdice .dice-message, .gapdice .bj-panel, .gapdice .hint { grid-column: 2; width: 100%; margin: 0; }
+  .gapdice .hint { display: none; }
+  .gapdice .gap-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .gapdice .bj-panel { gap: 6px; }
+}
