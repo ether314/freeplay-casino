@@ -6712,3 +6712,9 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Measured: `fold-check` at 412 by 915, 390 by 844 and 360 by 800 on diceduel and diceduelboost: 0 folds (from 923 px at 412). Audit at 320, 360 and 390: clean.
 - Full 412 by 915 fold after this: Baccarat and its boost (1010 px) and Lottery (924 px) are the remaining folds at that size.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1363 (2026-12-10): Baccarat and its boost at 412 by 915: fixed (UI-O1363-1); the 412 by 915 fold is now Lottery only
+- Change: a 0.9 zoom on Baccarat and its boost in the band portrait, 381 to 420 px wide, 880 to 940 px high (app.css, end of file). The 390 by 844 layout is outside that band.
+- Measured: Baccarat and its boost at 412 by 915: 0 folds (from 1010 px). At 390 by 844: 0 folds (unchanged). Audit at 390 and 412: clean.
+- Full 412 by 915 fold: 360 routes, 359 action buttons measured, 1 fold: Lottery (924 px), the decided scroll (set 1329).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
