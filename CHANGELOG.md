@@ -1,3 +1,7 @@
+## UI lane: Roll on the faces and pick games (Four, Five, Three and Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts) is on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size and the picture and pick rows are drawn a little smaller, so the bet line and Roll fit on the screen. The routes below 320 px go from 103 to 87.
+
 ## UI lane: Roll, Start and Deal on Dice Duel, Coin Streak, Ladder, Over Under and their boosts are on screen on a phone held sideways at 568 by 320
 
 The bet panel takes the full width in that size, so the chips sit over one bet line, and the pictures and pay pills are drawn a little smaller. The routes below 320 px go from 111 to 103.
