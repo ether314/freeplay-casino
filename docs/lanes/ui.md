@@ -53988,9 +53988,9 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 - Set 1831 closed. Set 1832 next.
 
 ## Set 1832: the return checks' reliability and the Gem HD measurement (queue)
-1. (open) `return-text.cjs`: wait for the header to render (one retry after a short wait) before reporting "NO RETURN ON SCREEN", so a page that has not drawn its header is not a finding (the Triple miss of set 1831). Check: `return-text --lobby` run twice gives the same NO RETURN list, and that list is gemhd only.
+1. DONE: `return-text.cjs` (shared tooling, lobby mode): a missing header is re-read once after 1.2 s before the screen is reported as having no return. Two runs give the same list: Gem HD only (`NO RETURN ON SCREEN gemhd`, the decided limit). Original item: `return-text.cjs`: wait for the header to render (one retry after a short wait) before reporting "NO RETURN ON SCREEN", so a page that has not drawn its header is not a finding (the Triple miss of set 1831). Check: `return-text --lobby` run twice gives the same NO RETURN list, and that list is gemhd only.
 2. (open) Gem HD's cabinet at 390 by 844: write the block heights (header, stage, cabinet, plaque, reels, win-lines, play-mode row, HUD, SPIN) in these notes, so the next attempt starts from numbers. Check: the table is in the notes and the SPIN bottom matches `fold-check --ids gemhd --width 390 --height 844`.
 3. (open) `audit --ids triple,wildtriple --widths 390` exit 0 (two slot-family routes no recent check has covered at phone width).
 4. (open) `focus-return.cjs --width 561 --height 900` exit 0 after the set 1830 header lines.
 5. (open) `overlap.cjs --root .game-head --ids envy,girls,slotsboost,vaultboost --widths 561` exit 0.
-- Queue status: set 1832 written; item 1 next.
+- Queue status: item 1 done (tool change in `tools/ui/return-text.cjs`, lobby mode only); items 2 to 5 next.
