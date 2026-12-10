@@ -1,3 +1,7 @@
+## Art lane: Longest Run shows a run of heads
+
+The lobby picture of Longest Run and Longest Run Boost is now a tail followed by a ringed run of three heads, not four heads like Quad Heads. Nothing changes in the game itself.
+
 ## Art lane: First Tail shows six coins
 
 The lobby picture of First Tail and First Tail Boost is now a row of six coins with the first tail ringed, not one coin. Nothing changes in the game itself.
