@@ -205,7 +205,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
 .mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-1600.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
-.kn-screen .kn-board { background: linear-gradient(rgba(8, 14, 20, 0.7), rgba(8, 14, 20, 0.7)), image-set(url('../assets/bg-keno-1000.webp') 1x, url('../assets/bg-keno-2000.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.kn-screen .kn-board { background: radial-gradient(ellipse at 50% 50%, rgba(8, 14, 20, 0.72) 0%, rgba(8, 14, 20, 0.7) 50%, rgba(8, 14, 20, 0.5) 100%), image-set(url('../assets/bg-keno-1000.webp') 1x, url('../assets/bg-keno-2000.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: linear-gradient(rgba(8, 10, 24, 0.5), rgba(8, 10, 24, 0.5)), image-set(url('../assets/bg-lucky-720.webp') 1x, url('../assets/bg-lucky-1440.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
 .art.art-catch { background: image-set(url('../assets/bg-catch-1200.webp') 1x, url('../assets/bg-catch-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
