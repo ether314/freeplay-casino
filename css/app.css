@@ -2490,7 +2490,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1313-1: the lobby at 568 by 320 (a phone held sideways) showed no game tile on the first screen: the hero (80 to 176 px), the filters (200 to 244), the result count (246 to 267) and the search field (271 to 315) left the first tile at 323 px, under the 320 px edge. In this size the result count is kept for screen readers and taken out of the flow, and the search row's top gap closes, so the first tile row starts above the fold. Check: the first `.tile` top at 568 by 320 is under 300 px (set 1314, lobby probe `lobbyl.cjs`). */
-@media (orientation: landscape) and (max-height: 330px) {
+@media (orientation: landscape) and (max-height: 420px) {
   .lobby .search-count, .view .search-count, .search-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .search-row { margin-top: 0 !important; }
   .hero { margin-bottom: 6px; }

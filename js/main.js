@@ -176,6 +176,8 @@ const GAMES = [
   { id: 'towermovesboost', name: 'Tower Moves Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four disks on three pegs · a built tower pays 30.02× · 102% return', mod: lazy('./games/towermoves-boost.js'), art: gameArt.artTowerMoves },
   { id: 'pancakesort', name: 'Pancake Sort', cat: 'table', badge: 'NEW', blurb: 'Six pancakes sorted by flips · sorted or seven flips pays most · 96% return', mod: lazy('./games/pancakesort.js'), art: gameArt.artPancakeSort },
   { id: 'pancakesortboost', name: 'Pancake Sort Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six pancakes sorted by flips · seven flips pays 111.6× · 102% return', mod: lazy('./games/pancakesort-boost.js'), art: gameArt.artPancakeSort },
+  { id: 'nimheaps', name: 'Nim Heaps', cat: 'table', badge: 'NEW', blurb: 'Three heaps of Nim · the winning move pays by its size · 96% return', mod: lazy('./games/nimheaps.js'), art: gameArt.artNimHeaps },
+  { id: 'nimheapsboost', name: 'Nim Heaps Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three heaps of Nim · a seven-stick move pays 14.82× · 102% return', mod: lazy('./games/nimheaps-boost.js'), art: gameArt.artNimHeaps },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -550,6 +552,8 @@ TRACK_FOR.towermoves = 'lounge';
 TRACK_FOR.towermovesboost = 'lounge';
 TRACK_FOR.pancakesort = 'lounge';
 TRACK_FOR.pancakesortboost = 'lounge';
+TRACK_FOR.nimheaps = 'lounge';
+TRACK_FOR.nimheapsboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
