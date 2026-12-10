@@ -1,3 +1,7 @@
+## Art lane: Gem Dig shows three gems
+
+The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
+
 ## UI lane: the header's back link no longer runs into the first row at short landscape heights
 
 On a phone held sideways (up to 380 px high), the "← Lobby" link was drawn 62 px tall, so its box ran about 10 px into the first row of the game: the zone buttons of Baccarat, the odds row of Dragon Tiger and about 30 other games. The link's tap target is unchanged (about 45 px). At 568 by 320, the overlap check now finds 107 pairs, down from 142; the rest are the sticky bet docks of Mines, Keno, Pick Three and Sic Bo, and the Pack Rip labels.
