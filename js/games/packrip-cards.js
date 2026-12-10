@@ -411,12 +411,12 @@ const CLOSER_BLOOM = [
 ];
 const GRAND_BLOOM = ['Every tree in the grove blooms at once when it wakes.', 'The sun waits for it to rise.', 'It is seen once in a hundred springs.'];
 const OPENER_SWEET = {
-  ember: ['Its coat is the red of a strawberry drop.', 'It smells of warm caramel.', 'Chocolate drips wherever it rests.'],
-  aurum: ['Its coat shines like spun honey.', 'Bees and butterflies follow it home.', 'It is the color of a lemon drop.'],
-  grove: ['It smells of fresh mint and clover.', 'Its coat is the green of a lime drop.', 'It naps on the minty grass.'],
+  ember: ['It smells of warm strawberry jam.', 'It smells of warm caramel.', 'Chocolate drips wherever it rests.'],
+  aurum: ['Its coat shines like spun honey.', 'Bees and butterflies follow it home.', 'It tastes of lemon drops, or so the bakers say.'],
+  grove: ['It smells of fresh mint and clover.', 'It rolls in the lime-sugar grass.', 'It naps on the minty grass.'],
   gale: ['It rides the sugar breeze over the hills.', 'Its steps barely dent the frosting.', 'It floats like a puff of cotton candy.'],
-  tide: ['It drinks from the syrup stream.', 'Its coat wobbles like blueberry jelly.', 'It leaves little puddles of blue syrup.'],
-  umbra: ['It naps in the shade of the tall lollipops.', 'Its coat is the purple of a grape drop.', 'It hums when the licorice rain falls.'],
+  tide: ['It drinks from the syrup stream.', 'Its coat wobbles like blueberry jelly.', 'It leaves little puddles of syrup.'],
+  umbra: ['It naps in the shade of the tall lollipops.', 'Its shadow smells of grape drops.', 'It hums when the licorice rain falls.'],
 };
 const CLOSER_SWEET = [
   ['Its ears are soft as marshmallow.', 'Its ears twitch at the crinkle of a wrapper.'],
