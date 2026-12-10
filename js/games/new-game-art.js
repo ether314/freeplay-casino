@@ -245,6 +245,30 @@ export const artBalanceBeam = () => {
     chip(146, 40, TEAL), chip(158, 40, SKY));
 };
 
+export const artBracket = () => {
+  // eight seeds drawn at the bottom and knocked out pair by pair up to a champion at the top of a knockout tree
+  const seeds = [GOLD, TEAL, SKY, PINK, PEACH, TEAL, SKY, GOLD];
+  const lines = [];
+  const all = [];
+  let nodes = seeds.map((fill, i) => ({ x: 26 + i * 22, y: 124, fill }));
+  all.push(...nodes);
+  while (nodes.length > 1) {
+    const next = [];
+    for (let k = 0; k < nodes.length; k += 2) {
+      const a = nodes[k], b = nodes[k + 1];
+      const ny = a.y - 26;
+      lines.push(el('polyline', { points: `${a.x},${a.y - 7} ${a.x},${ny} ${b.x},${ny} ${b.x},${b.y - 7}`, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      const parent = { x: (a.x + b.x) / 2, y: ny, fill: '#d9c7ff' };
+      next.push(parent);
+      all.push(parent);
+    }
+    nodes = next;
+  }
+  all[all.length - 1].fill = GOLD;
+  const dots = all.map((n) => el('circle', { cx: n.x, cy: n.y, r: n.y === 20 ? 10 : 6, fill: n.fill, stroke: INK, 'stroke-width': 2 }));
+  return frame('bracket', ...lines, ...dots);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];

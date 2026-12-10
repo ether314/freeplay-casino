@@ -1015,3 +1015,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/games/new-game-art.js, artLatinCheck only: the grid rows are 36 units high on a 40-unit pitch and start at y = 32 (was 14 on a 46 pitch), and the gold outlines move with them, so the BOOSTED badge no longer covers the top-left cell (art lane Q12 band 34). Users: latincheck and latincheckboost; layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (balancebeam and balancebeamboost): art: gameArt.artBalanceBeam in place of lobby.artPickThree; js/games/new-game-art.js: a new artBalanceBeam (a seesaw with six chips), inserted before artRoundRobin (art lane Q12 band 36, a generic grid picture did not depict the game; queue Q14). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (bracket and bracketboost): art: gameArt.artBracket in place of lobby.artPickThree; js/games/new-game-art.js: a new artBracket (eight seeds in a knockout tree with a gold champion), inserted before artRoundRobin (art lane Q14 b). Layout audit clean on both at 320 and 390.
