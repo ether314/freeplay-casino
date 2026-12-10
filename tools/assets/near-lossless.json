@@ -276,6 +276,64 @@
   "path": "assets/machine/gemrush-plaque-boost-band-208-lossless.webp",
   "reading": 45.7
  },
+ "gemrush-plaque-boost-band-480-lossless.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     2.0625,
+     null
+    ],
+    [
+     "zs",
+     3.1875,
+     null
+    ]
+   ],
+   "family": "boost",
+   "kind": "plaque",
+   "mode": "lossless",
+   "width": 480
+  },
+  "boxes": [
+   320,
+   322,
+   333,
+   341,
+   345,
+   357,
+   358,
+   360,
+   369,
+   371,
+   379,
+   382,
+   385,
+   394,
+   398,
+   409,
+   411,
+   417,
+   424,
+   436,
+   440,
+   455,
+   470,
+   474,
+   485,
+   493,
+   512,
+   531,
+   549,
+   568,
+   587,
+   606
+  ],
+  "bytes": 69726,
+  "level": 40,
+  "path": "assets/machine/gemrush-plaque-boost-band-480-lossless.webp",
+  "reading": 47.8
+ },
  "roulette-wheel.webp": {
   "boxes": [
    540,
