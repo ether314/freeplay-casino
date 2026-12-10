@@ -52383,3 +52383,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Title and name checks (`title-check.cjs`, `name-check.cjs`): both exit 0, unchanged by the z change (a regression guard).
 5. Vision: the Keno scroll position at 320 by 568 where the message sits right under the top bar's edge: check whether any part of the message's text is cut by the bar's bottom edge; if so, record the measured overlap and leave it (the message is under the bar by design when scrolled).
 - Queue status (set 1691): none done. Start: item 1.
+- set 1691 item 1 (lobby footer at 320 by 568): `shots --scroll end` (new, below) reached the real bottom: "For adults (18+)" and "Play money" in view, clear of the top bar. Pass.
+- set 1691 item 2 (lobby footer at 390 by 844, `--scroll end`): the Gem Dig and Gem Pairs tiles, the footer and Play money in view, clear of the top bar. Pass.
+- set 1691 item 3 (lobby landscape 844 by 390): 0 sideways, 0 main action below, 0 dialog out of reach. Pass.
+- set 1691 item 4 (title and name checks): title-check 367 game routes, 0 mismatches, exit 0; name-check exit 0. Pass.
+- set 1691 item 5 (Vision: the Keno message edge at 320 by 568): not measured; the message is under the top bar when scrolled by design, so no change. Dropped from the queue.
+- Tool: `audit.cjs shots --scroll end` (new): scrolls to the real bottom of the page (the number is clamped by the browser, so a large number is not enough on long pages such as the lobby). Shared tooling, ui lane.
+
+## Set 1692 (written when set 1691 closed; each item names its check)
+1. Pack Rip at 390 by 844 at the real bottom (`shots --ids packrip --widths 390 --height 844 --scroll end`), read by eye: the bottom controls and the copy in view, nothing under the top bar.
+2. Dragon Tiger at 390 by 664 at the real bottom (`shots --ids dragontiger --widths 390 --height 664 --scroll end`), read by eye.
+3. Plinko Boost overlap after the top-bar change: `overlap-check --ids plinkoboost --width 320 --height 568` 0 pairs.
+4. Sloth at 320 by 568 at the real bottom (`shots --ids sloth --widths 320 --height 568 --scroll end`), read by eye, and the reel window checked against UI-1680c (parked; read only).
+5. Landscape top bar on Dice (844 by 390, the bar and the bet row): `shots --ids dice --widths 844 --height 390 --scroll 300`, read by eye: nothing over the top bar.
+- Queue status (set 1692): none done. Start: item 1.
