@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo loads 20 to 40 KB less on a phone
+
+On a phone at 1.5x to 4x screen scaling the Gem Rush logo (and the Boost logo) was drawn from a picture up to 2.2 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 2x phone, 26 KB less at 2.6x, 22 KB less at 3x. It reads 42.5 dB or better of a 41 dB target at every scaling checked; size and layout are unchanged.
+
 ## Art lane: the Gem Rush diamond loads 14 KB less on an 820-pixel tablet
 
 On a tablet window about 820 pixels wide at 2x scaling (an iPad Air in portrait), the Gem Rush reel diamond now loads the mid-size picture instead of the largest one: 14 KB less. It stays sharp (45.3 dB of a 41 dB target); nothing about size or layout changed.
