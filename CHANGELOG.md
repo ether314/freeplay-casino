@@ -1,3 +1,7 @@
+## Games lane: new game Magic Square and Magic Square Boost
+
+The numbers 1 to 9 are dealt at random onto a three by three board, one cell at a time. The board has eight lines (three rows, three columns, two diagonals); every line whose numbers add to 15 is magic and outlined in gold, and the number of magic lines (0 to 8) pays. Eight is a true magic square, 8 arrangements in 362,880. 96.0000% exact over all 362,880 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when no line is magic). The simulator counts the lines a second way, by the eight triples of numbers that add to 15, and checks the 8 magic squares (all with 5 in the middle) and the total of magic lines, 276,480.
+
 ## Games lane: new game Code Breaker and Code Breaker Boost
 
 A secret code and a guess, each of three pegs in four colours (every peg also has a shape and a number), are drawn at random and shown peg by peg. The guess is scored with black marks (right colour, right place) and white marks (right colour, wrong place), and the outcome pays: cracking the code (three black) is the rarest and pays most. 96.0000% exact over all 4,096 pairs (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for no marks, one white or one black). The simulator scores every pair a second way with the classic formula, and checks that scoring is symmetric and that two black with one white never happens.
@@ -16,6 +20,14 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: New High shows a fourth die
+
+The New High and New High Boost tiles show three dice and a dashed fourth die waiting to be drawn, as their text says. The tiles' text and layout are unchanged.
+
+## Art lane: Multiplier Duo, Vault Key and Star Pair show their own pictures
+
+The Multiplier Duo, Vault Key and Star Pair tiles (and their boosts) show a prize card and a multiplier card, a vault door with a key, and ten tiles with two stars, as their text says, instead of the shared six-box grid. The tiles' text and layout are unchanged.
 
 ## Art lane: Tile Flip shows eight tiles
 
