@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -790,8 +790,9 @@
     (if (equal? theme "storm") (storm-land image W H rarity r light glow))
     (if (equal? theme "moon") (moon-land image W H rarity r light glow))
     (if (equal? theme "neon") (neon-land image W H rarity r light glow))
+    (if (equal? theme "paper") (paper-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 55)))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 55))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1334,6 +1335,124 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image gw 0.5 0.5 0)))
 
+;; Papermere (round 50): a washi paper landscape, cut and layered like a diorama. A cream-to-peach sky with a vermilion paper sun, scalloped cream clouds, origami cranes, three ridges of indigo paper (each casting a soft shadow on the one behind),
+; paper pines at the edges (the trunks of this set), a cream paper ground with creases, and confetti squares. The optional last argument shifts the near layers down by that fraction of the height (the pack label).
+; a soft dark copy of a layer's shape moved by (dx, dy) and blurred, placed just under the layer: the shadow a paper cut-out casts on the sheet behind it
+(define (paper-drop image layer dx dy blur opacity)
+  (let* ((pos (car (gimp-image-get-item-position image layer))) (cp (car (gimp-layer-copy layer FALSE))))
+    (gimp-image-insert-layer image cp 0 pos)
+    (gimp-layer-set-lock-alpha cp TRUE)
+    (gimp-context-set-foreground '(28 22 64))
+    (gimp-edit-fill cp FILL-FOREGROUND)
+    (gimp-layer-set-lock-alpha cp FALSE)
+    (gimp-layer-translate cp dx dy)
+    (plug-in-gauss RUN-NONINTERACTIVE image cp blur blur 0)
+    (gimp-layer-set-opacity cp opacity)
+    (gimp-image-lower-item image cp)
+    (gimp-image-set-active-layer image layer))) ; the next new layer goes above this one, not under it
+
+(define (rot-pt x y cx cy a)
+  (list (+ x (- (* cx (cos a)) (* cy (sin a)))) (+ y (+ (* cx (sin a)) (* cy (cos a))))))
+
+; a scalloped cloud of overlapping ellipses on a flat base, `s` the half-width of the middle lobe
+(define (paper-cloud image layer x y s)
+  (let ((c '(255 250 238)))
+    (fill-ellipse image layer (- x (* s 1.0)) (+ y (* s 0.15)) (* s 0.7) (* s 0.45) c 0)
+    (fill-ellipse image layer (- x (* s 0.4)) (- y (* s 0.1)) (* s 0.8) (* s 0.6) c 0)
+    (fill-ellipse image layer (+ x (* s 0.35)) (- y (* s 0.05)) (* s 0.85) (* s 0.6) c 0)
+    (fill-ellipse image layer (+ x (* s 1.0)) (+ y (* s 0.15)) (* s 0.7) (* s 0.45) c 0)
+    (fill-ellipse image layer x (+ y (* s 0.3)) (* s 1.6) (* s 0.35) c 0)))
+
+; a folded paper crane flying to the right: two wings, a diamond body, a tail and a long neck with a head; `s` is its half-length
+(define (paper-crane image layer x y s c1 c2)
+  (define (pt px py) (list (+ x (* s px)) (+ y (* s py))))
+  (define (poly . ps) (apply append (map (lambda (q) (pt (car q) (cadr q))) ps)))
+  (safe-poly image layer (poly '(-0.3 -0.1) '(-0.65 -0.72) '(0.05 -0.15)) c2)
+  (safe-poly image layer (poly '(-1.0 -0.25) '(-0.35 0.1) '(-0.2 -0.05)) c2)
+  (safe-poly image layer (poly '(0.5 0.0) '(0.95 -0.45) '(1.05 -0.4) '(0.6 0.1)) c1)
+  (safe-poly image layer (poly '(-0.5 0.0) '(0.1 -0.2) '(0.55 0.05) '(0.0 0.3)) c1)
+  (safe-poly image layer (poly '(-0.1 -0.1) '(0.15 -0.88) '(0.45 -0.05)) c1))
+
+; a paper pine from (x, yb) up `h`: three stacked triangles, the left half lit and the right half in shade, on a short trunk
+(define (paper-pine image layer x yb w h c1 c2 trunk)
+  (safe-poly image layer (list (- x (* w 0.05)) (- yb (* h 0.14)) (+ x (* w 0.05)) (- yb (* h 0.14)) (+ x (* w 0.05)) yb (- x (* w 0.05)) yb) trunk)
+  (let loop ((k 0))
+    (if (< k 3)
+        (let* ((ap (+ (- yb h) (* k h 0.27))) (bs (+ ap (* h 0.46))) (wk (* w (+ 0.34 (* 0.16 k)))))
+          (safe-poly image layer (list x ap (- x wk) bs x bs) c1)
+          (safe-poly image layer (list x ap (+ x wk) bs x bs) c2)
+          (loop (+ k 1))))))
+
+(define (paper-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  ; on the pack label (the optional argument given) the window shows only the top 0.16 to 0.74 of the picture, so the ridges and the ground move up into it (fy) and the sky things move down below the title (sy)
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  ; the sky: cream overhead, peach toward the horizon
+  (let ((sk (new-layer image "paper-sky" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(255 244 216))
+    (gimp-context-set-background '(255 212 168))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.78)))
+  ; a vermilion paper sun, high and to the right, so the creature's own colors never sit on it
+  (let ((sn (new-layer image "paper-sun" W H LAYER-MODE-NORMAL 100)))
+    (fill-ellipse image sn (* W 0.76) (* H (+ 0.26 sy)) (* W 0.105) (* W 0.105) '(216 69 44) 0)
+    (paper-drop image sn (* u 4) (* u 5) (* u 5) 40))
+  ; scalloped clouds
+  (let ((cl (new-layer image "paper-clouds" W H LAYER-MODE-NORMAL 100)))
+    (paper-cloud image cl (* W 0.2) (* H (+ 0.2 sy)) (* W 0.075))
+    (paper-cloud image cl (* W 0.88) (* H (+ 0.5 (* sy 0.5))) (* W 0.055))
+    (paper-drop image cl (* u 3) (* u 5) (* u 5) 34))
+  ; the far ridge, pale blue paper
+  (let ((fr (new-layer image "paper-far" W H LAYER-MODE-NORMAL 100)))
+    (dune-ridge image fr W H (+ 0.62 (* fy 0.5)) 0.04 1.3 (between r 0 6) '(168 186 228) '(140 160 212) 0.2)
+    (paper-drop image fr 0 (- (* u 5)) (* u 5) 40))
+  ; a band of cream mist between the far and the middle ridge
+  (let ((ms (new-layer image "paper-mist" W H LAYER-MODE-NORMAL 55)))
+    (fill-ellipse image ms (* W 0.5) (* H (+ 0.68 fy)) (* W 0.6) (* H 0.035) '(255 246 226) (* W 0.08)))
+  ; the middle ridge, a stronger indigo
+  (let ((mr (new-layer image "paper-mid" W H LAYER-MODE-NORMAL 100)))
+    (dune-ridge image mr W H (+ 0.7 fy) 0.05 1.0 (between r 0 6) '(98 122 188) '(74 96 164) 0.2)
+    (paper-drop image mr 0 (- (* u 6)) (* u 6) 45))
+  ; origami cranes in the sky, one in vermilion
+  (let ((cr (new-layer image "paper-cranes" W H LAYER-MODE-NORMAL 100)))
+    (paper-crane image cr (* W 0.3) (* H (+ 0.14 sy)) (* W 0.078) '(255 250 236) '(228 210 182))
+    (paper-crane image cr (* W 0.47) (* H (+ 0.24 sy)) (* W 0.055) '(255 250 236) '(228 210 182))
+    (if (>= rarity 2) (paper-crane image cr (* W 0.12) (* H (+ 0.38 sy)) (* W 0.05) '(232 92 62) '(176 58 40)))
+    (if (>= rarity 4) (paper-crane image cr (* W 0.6) (* H (+ 0.09 sy)) (* W 0.04) '(255 250 236) '(228 210 182)))
+    (paper-drop image cr (* u 3) (* u 5) (* u 4) 46))
+  ; paper pines at the edges
+  (let ((tr (new-layer image "paper-pines" W H LAYER-MODE-NORMAL 100)) (yb (* H (+ 0.84 fy))))
+    (paper-pine image tr (* W 0.05) yb (* W 0.13) (* H 0.4) '(64 138 124) '(38 100 92) '(70 44 40))
+    (paper-pine image tr (* W 0.16) (+ yb (* H 0.01)) (* W 0.1) (* H 0.27) '(78 150 132) '(46 110 98) '(70 44 40))
+    (paper-pine image tr (* W 0.94) yb (* W 0.12) (* H 0.34) '(64 138 124) '(38 100 92) '(70 44 40))
+    (if (>= rarity 1) (paper-pine image tr (* W 0.84) (+ yb (* H 0.01)) (* W 0.09) (* H 0.22) '(78 150 132) '(46 110 98) '(70 44 40)))
+    (paper-drop image tr (* u 3) (* u 3) (* u 4) 38))
+  ; the near ridge, deep indigo with a thin cream edge
+  (let ((nr (new-layer image "paper-near" W H LAYER-MODE-NORMAL 100)) (ec (new-layer image "paper-edge" W H LAYER-MODE-NORMAL 80)) (ph (between r 0 6)))
+    (dune-ridge image nr W H (+ 0.78 fy) 0.03 1.6 ph '(62 82 148) '(40 56 110) 0.2)
+    (dune-crest image ec W H (+ 0.78 fy) 0.03 1.6 ph 0.004 '(255 240 214))
+    (paper-drop image nr 0 (- (* u 6)) (* u 6) 50))
+  ; the cream paper ground with creases
+  (let ((gr (new-layer image "paper-ground" W H LAYER-MODE-NORMAL 100)) (cz (new-layer image "paper-creases" W H LAYER-MODE-NORMAL 70)))
+    (dune-ridge image gr W H (+ 0.84 fy) 0.012 1.4 (between r 0 6) '(252 238 208) '(228 204 164) 0.16)
+    (paper-drop image gr 0 (- (* u 5)) (* u 5) 40)
+    (let loop ((k 0))
+      (if (< k 5)
+          (let ((bx (* W (+ 0.04 (* 0.23 k)))))
+            (safe-poly image cz (list (- (* W 0.5) (* u 1.5)) (* H 0.86) (+ (* W 0.5) (* u 1.5)) (* H 0.86) (+ bx (* u 3)) (* H 1.02) (- bx (* u 3)) (* H 1.02)) '(190 158 116))
+            (loop (+ k 1))))))
+  ; confetti: little rotated squares of colored paper, more on the rarer cards, none behind the creature
+  (let ((cf (new-layer image "paper-confetti" W H LAYER-MODE-NORMAL 100)))
+    (let loop ((k 0))
+      (if (< k (+ 10 (* 4 rarity)))
+          (let* ((x (between r (* W 0.05) (* W 0.95))) (y (* H (between r 0.08 0.78))) (q (* u (between r 3 6))) (a (between r 0 6.28))
+                 (c (list-ref (list '(216 69 44) '(242 184 75) '(126 196 230) '(74 94 160)) (modulo k 4))))
+            (if (> (+ (expt (- x (* W 0.5)) 2) (expt (- y (* H 0.5)) 2)) (expt (* W 0.2) 2))
+                (safe-poly image cf (append (rot-pt x y (- q) (* q -0.7) a) (rot-pt x y q (* q -0.7) a) (rot-pt x y q (* q 0.7) a) (rot-pt x y (- q) (* q 0.7) a)) c))
+            (loop (+ k 1)))))
+    (paper-drop image cf (* u 2) (* u 3) (* u 2) 36)))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1359,7 +1478,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1370,7 +1489,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
