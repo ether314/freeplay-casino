@@ -2704,3 +2704,5 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.cointowers, .cointowersboost) > .dice-message { zoom: 0.75; }
   body .game:is(.cointowers, .cointowersboost) > .cot-board { zoom: 0.85; }
 }
+/* UI-1724-2: Gem Rush Boost's stage is orange (rgb 205, 105, 55, scene.css). The gold focus ring measured 2.83:1 against it (WCAG 1.4.11 needs 3:1), on Turbo, Auto spins, the bet steppers and SPIN. White measures 3.7:1. Checked by tools/ui/focus-contrast.cjs. */
+.stage.machine-gem-rush.boost :focus-visible { outline-color: #fff; }
