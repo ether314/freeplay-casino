@@ -9,6 +9,7 @@ export function mount(root, ctx) {
   return slots.mount(root, {
     ...ctx,
     theme: 'girls',
+    returnPct: 99,
     title: 'PRETTY GIRLS',
     heading: 'Pretty Girls',
     tagline: 'Seven heroines and a queen. Match 3 or more on any of 10 lines.',

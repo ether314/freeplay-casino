@@ -1384,3 +1384,33 @@ export const artSpreadDice = () => {
   out.push(el('path', { d: 'M30 98 L30 104 L148 104 L148 98', stroke: GOLD, 'stroke-width': 3, fill: 'none' }));
   return frame('spreaddice', ...out);
 };
+
+export const artEvenOddSplit = () => {
+  // six dice 2 4 6 1 3 5: the even dice outlined gold
+  const out = [];
+  const faces = [2, 4, 6, 1, 3, 5];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 7 + (i % 3) * 39;
+    const y = 36 + Math.floor(i / 3) * 40;
+    const even = f % 2 === 0;
+    out.push(el('rect', { x, y, width: 34, height: 34, rx: 7, fill: '#fffdf6', stroke: even ? GOLD : '#7a6a90', 'stroke-width': even ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 34, cy: y + dy * 34, r: 3.8, fill: INK })));
+  });
+  return frame('evenodd', ...out);
+};
+
+export const artSecondHigh = () => {
+  // four dice 6 5 3 2 in falling order: the top two outlined gold
+  const out = [];
+  const faces = [6, 5, 3, 2];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 46;
+    const y = 44 + i * 6;
+    const top = i < 2;
+    out.push(el('rect', { x, y, width: 36, height: 36, rx: 8, fill: '#fffdf6', stroke: top ? GOLD : '#7a6a90', 'stroke-width': top ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 36, cy: y + dy * 36, r: 3.8, fill: INK })));
+  });
+  return frame('secondhigh', ...out);
+};

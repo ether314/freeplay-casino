@@ -22,6 +22,7 @@ const VIEWS = [
   [263, 188, 1.5], [315, 188, 1.5], [442, 188, 1.5],
   [352, 188, 1.25], [282, 188, 1.25], [352, 188, 1.5], [282, 188, 1.5],
   [352, 188, 2], [282, 188, 2],
+  [263, 188, 2], [315, 188, 2], [442, 188, 2],
 ];
 
 // The master each family's copies are cut from, and the lobby rule's selector.
@@ -33,12 +34,12 @@ const FAMILIES = {
 function args() {
   const a = process.argv.slice(2);
   const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base' };
+  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base', strict: a.includes('--strict'), floor: Number(get('--floor') || 38) };
 }
 
 // The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
 function viewsFor(rule) {
-  if (rule === 'phone') return VIEWS.filter(([w]) => w === 282 || w === 352);
+  if (rule === 'phone') return [[352, 188, 1], [282, 188, 1], ...VIEWS.filter(([w]) => w === 282 || w === 352)];
   if (rule === 'band') return [[360, 188, 1], [360, 188, 1.25], [360, 188, 1.5]];
   return VIEWS;
 }
@@ -87,11 +88,12 @@ function measure(copyFile, masterFile, w, h, dpr, pos) {
 }
 
 function main() {
-  const { family, only, rule } = args();
+  const { family, only, rule, strict, floor } = args();
   if (!MEDIA[rule] && rule !== 'base') throw new Error(`--rule must be base, phone or band`);
   const fams = family ? [family] : Object.keys(FAMILIES);
   const onlyKey = only ? only.split(',').map(Number) : null;
   let rows = 0;
+  let under = 0;
   for (const fam of fams) {
     const { master, selector } = FAMILIES[fam];
     const list = liveList(selector, rule);
@@ -101,10 +103,13 @@ function main() {
       const pick = list.find((e) => e.d >= dpr) || list[list.length - 1];
       const db = measure(pick.file, master, w, h, dpr, pos);
       rows++;
+      if (db < floor) under++;
       console.log(`${rule}\t${fam}\t${w}x${h}\t${dpr}x\t${pos}\t${pick.file}\t${db.toFixed(2)} dB${db < 38 ? '\tUNDER 38' : ''}`);
     }
   }
-  console.log(`rows: ${rows}`);
+  console.log(`rows: ${rows}, under ${floor} dB: ${under}`);
+  // --strict: a gate, exits 1 when any printed row reads under the floor (38 dB by default, the floor the queue 175 to 187 readings use; --floor 40 is the control that must fail)
+  if (strict && under) process.exitCode = 1;
 }
 
 main();

@@ -168,7 +168,7 @@ export function mount(root, ctx) {
 }
 
 // Vault Rush Boost 3D: the same drum reels on the boosted paytable and coin scale (about 102% return).
-export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', machineClass: 'machine-vault-rush-boost', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: BOOST_SCALE };
+export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', machineClass: 'machine-vault-rush-boost', returnPct: 102, pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: BOOST_SCALE };
 export function mountBoost(root, ctx) {
   return gem.mount(root, ctx, boostCfg);
 }

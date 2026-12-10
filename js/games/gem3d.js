@@ -648,7 +648,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     h(
       'section',
       { class: 'game slots' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: cfg.paytableName ?? 'Gem Rush 3D' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: cfg.paytableName ?? 'Gem Rush 3D' }), cfg.returnPct ? h('span', { class: 'muted small', text: `${cfg.returnPct}% return` }) : null, h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
       h('p', { class: 'hint', text: 'Move your pointer over the machine to look around · Space to spin · Turbo and Auto spins are optional and come with limits' }),
     ),
