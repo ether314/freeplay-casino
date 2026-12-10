@@ -50789,3 +50789,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1726. Vision: `dot-start.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: 0 findings, exit 0.
   1727. Vision: `small-text.cjs --below 11 --width 320 --list`. Check: exit 0; any element named.
 - Start: queue item 1725.
+
+## Set 1486 (items 1725 to 1727 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1725: `text-widows.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 680 measured, 0 one-word last lines, exit 0.
+- Item 1726: `dot-start.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 screens, 0 findings, exit 0.
+- Item 1727: `small-text.cjs --below 11 --width 320 --list`: 0 text elements under 11 px across 333 routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1728. Vision: `audit.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost --widths 390`. Check: AUDIT clean, exit 0.
+  1729. Vision: `focus-return.cjs --width 390 --ids cyclecount,colorruns` (if the tool takes `--ids`; otherwise a full run, recorded). Check: exit 0.
+  1730. Vision: `name-check.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: exit 0.
+- Start: queue item 1728.
