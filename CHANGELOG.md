@@ -2,6 +2,9 @@
 
 On a screen set to 125 percent, the Mines lobby tile now uses a 600 pixel copy of the whole picture. The old 800 copy read 38.7 to 43.1 dB at the tile sizes and was up to 2.4 times its box; the new copy reads 43.6 to 45.6 dB and is at most 1.8 times its box. It is 17 KB on disk (it was 11.5 KB). Other screens keep their copies.
 
+## Games lane: new game Mirror Dice and Mirror Dice Boost
+
+- Six dice folded in the middle; each facing pair that matches pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the Gem Breaker lobby tile on a phone at 125 percent is a whole, smaller picture
 
 On a phone screen set to 125 percent, the Gem Breaker tile now uses a 500 pixel copy of the whole picture, instead of an 800 copy that was up to 2.3 times its box. The phone tile reads 43.5 to 44.3 dB (it was 42.9 to 45.6), with density at most 1.42 (it was 2.27), and the copy is 8 KB on disk (it was 11.5 KB). The desktop and other screens keep their copies.

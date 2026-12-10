@@ -252,6 +252,8 @@ const GAMES = [
   { id: 'lowdropboost', name: 'Low Card Drop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five dice, the lowest face pays · a lowest 6 pays 578.72× · 102% return', mod: lazy('./games/lowdrop-boost.js'), art: gameArt.artLowDrop },
   { id: 'rundice', name: 'Run Dice', cat: 'table', badge: 'NEW', blurb: 'Five dice in a row, and the longest run of one face pays · five alike pays 274.16× · 96% return', mod: lazy('./games/rundice.js'), art: gameArt.artRunDice },
   { id: 'rundiceboost', name: 'Run Dice Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five dice, runs of one face pay · five alike pays 314.92× · 102% return', mod: lazy('./games/rundice-boost.js'), art: gameArt.artRunDice },
+  { id: 'mirrordice', name: 'Mirror Dice', cat: 'table', badge: 'NEW', blurb: 'Six dice folded in the middle, and the mirror matches pay · three matches pays 22.36× · 96% return', mod: lazy('./games/mirrordice.js'), art: gameArt.artMirrorDice },
+  { id: 'mirrordiceboost', name: 'Mirror Dice Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six dice, mirror matches pay · three matches pays 23.32× · 102% return', mod: lazy('./games/mirrordice-boost.js'), art: gameArt.artMirrorDice },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -702,6 +704,8 @@ TRACK_FOR.lowdrop = 'lounge';
 TRACK_FOR.lowdropboost = 'lounge';
 TRACK_FOR.rundice = 'lounge';
 TRACK_FOR.rundiceboost = 'lounge';
+TRACK_FOR.mirrordice = 'lounge';
+TRACK_FOR.mirrordiceboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
