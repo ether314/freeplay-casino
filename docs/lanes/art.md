@@ -15363,6 +15363,15 @@ NEXT (queue 84, written 2026-12-10): (a) the 2x reads of Dice Climb Boost and Su
 - (b) Next: queue 84 (b), Latin Check Boost and Cheapest Route Boost.
 
 NEXT (queue 84 b, written 2026-12-10): the 2x reads of Latin Check Boost and Cheapest Route Boost.
+- (b) DONE, no change (2026-12-10), two tiles read at 2x: Latin Check Boost ("a 3 by 3 grid of three symbols"; the badge clears the top row), Cheapest Route ("A grid of tolls": a 3 by 3 grid of tolls with the cheapest route outlined; the boost shares its picture pattern). Both match.
+- (c) Not needed.
+
+QUEUE 85 (written 2026-12-10, each item names its check):
+- (a) Re-read the three art tiles changed this session at 2x (Ladder Climb, Tide Pools Boost, Magic Square Boost) in one pass, to confirm no later merge reverted a fix. Check: each read matches its changelog line; a reverted fix is re-applied with its check.
+- (b) Run `node tools/assets/badge-overlap.cjs` at 390 and 320 px and record the result. Check: exit 0 at both.
+- (c) Standing: `node tools/ui/audit.cjs --ids tidepoolsboost,magicsquareboost,ladderclimbboost,subsetsumboost,lucky5boost --widths 320,390` (the five boosts changed this session). Check: exit 0, recorded here.
+
+NEXT (queue 85, written 2026-12-10): (a) the 2x re-read of the three changed tiles.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
