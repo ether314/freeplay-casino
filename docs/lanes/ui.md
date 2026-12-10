@@ -53750,3 +53750,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: no button or link inside the Progress card is under 44 px tall at 412 by 915 (`progress412.cjs`, empty list).
 - Set 1813 closed. Next: set 1814, a Vision list from the Daily tokens card at 412 by 915 (its "Today's feature" and "Mines" line), written before its first item starts.
 
+## Set 1814: the Daily tokens and Today's feature cards at 412 by 915 (queue)
+1. (open) The "Daily tokens collected" heading and its italic line have no one-word last line at 412 px. Check: `text-widows.cjs --ids lobby --widths 412`, exit 0 (the tool's widths are 320, 390, 1280 by default, so 412 is passed explicitly).
+2. (open) The "Today's feature" game name ("Mines") is at least 44 px tall if it is a control, and reads as text if not. Check: a probe lists the feature's buttons and links at 412 by 915 and reports any under 44 px.
+3. (open) The feature blurb "Reveal safe cells · cash out any time · 96% return" wraps inside its card, with no leaf running past the card edge. Check: `overlap.cjs --root .game-head` does not cover the lobby, so a probe compares the blurb's text range right edge with its card's right edge (expect at most 1 px past).
+4. (open) The card's heading line count is stable between 390 by 844 and 412 by 915 (same number of lines for "Daily tokens collected"). Check: a probe reads the heading's rect height at both sizes and compares the line counts.
+5. (open) The Daily tokens card is above the Jump button and both are visible without horizontal scroll at 412 by 915. Check: `audit --ids lobby --widths 412` exit 0.
+- Queue status: five items written with checks. Next: item 1, the text-widow scan.
+
+## Set 1814 closed: the Daily tokens and Today's feature cards at 412 by 915
+1. DONE: `text-widows --ids lobby --widths 412`: 0 one-word last lines across 1,688 paragraphs and titles.
+2. DONE: the feature card has no button or link under 44 px tall at 412 by 915 (`feature1814.cjs`; the card's own controls list is empty). The feature name is plain text, so no tap target is needed.
+3. DONE: the feature blurb ends 72 px inside its card at 412 by 915 (50 px at 390 by 844).
+4. DONE: "Daily tokens collected" is one line at both 412 by 915 and 390 by 844.
+5. DONE: `audit --ids lobby --widths 412` exit 0.
+- Set 1814 closed. Next: set 1815, a Vision list from the lobby at the widest desktop width (1920 by 1080), which the lane has not measured since set 1774.
+
