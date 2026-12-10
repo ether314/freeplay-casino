@@ -2058,3 +2058,13 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.coinpattern, .coinpatternboost) > .ck-pays { grid-column: 2; grid-row: 3; margin: 0 !important; }
   body .game:is(.coinpattern, .coinpatternboost) > .bj-panel { grid-column: 2; grid-row: 4; display: block; max-width: none; }
 }
+
+/* UI-O1257-1: Top Die and boost at 568 by 320: a single column of pick rows, a die row, a message and a bet panel, 415 px tall, so Deal ends 95 px below the edge. Split the game into two columns: the picks and dice on the left, the message and the bet panel on the right, with the picks drawn at 80% and the 14 px inline row margins at 4 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.topdie, .topdieboost) { display: grid !important; grid-template-columns: 220px minmax(0, 1fr) !important; column-gap: 14px; row-gap: 4px; align-items: start; }
+  body .game:is(.topdie, .topdieboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.topdie, .topdieboost) > .td-picks { grid-column: 1; grid-row: 2 / span 2; margin: 4px 0 !important; zoom: 0.8; }
+  body .game:is(.topdie, .topdieboost) > .td-dice { grid-column: 1; grid-row: 4; margin: 4px 0 !important; }
+  body .game:is(.topdie, .topdieboost) > .dice-message { grid-column: 2; grid-row: 2; margin: 0 !important; }
+  body .game:is(.topdie, .topdieboost) > .bj-panel { grid-column: 2; grid-row: 3; display: block; max-width: none; }
+}

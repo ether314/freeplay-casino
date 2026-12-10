@@ -5823,3 +5823,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 115 to 113. Newly below: none. Audit at 320 and 390 clean (5 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Top Die and boost (415 px), then the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under).
+
+## Set 1257 (2026-12-10): Top Die and Boost (2 routes cleared)
+- Rule UI-O1257-1 (Top Die and boost): the same two-column split. Pick rows (80%, four rows in the 220 px column) and the die row on the left; the message and the bet panel on the right. Single column was 415 px; Roll is now on screen (td568.png).
+- Count 113 to 111. Newly below: none. Audit at 320 and 390 clean (5 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 421 to 426 px band (Dice Duel and boost, Coin Streak and boost, Ladder and boost, Over Under and boost), measured with stack.cjs first.
