@@ -53562,6 +53562,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1792 closed. Next: set 1793, written before its first item starts.
 
 ## Set 1793: the dice header's stake chips and the Roll row (queue)
-1. (open) The stake chips (₿1, ₿5, ₿10, ₿50) at 320 by 568 are at least 44 px square each, or are spaced at least 8 px apart. Check: `tap-gap.cjs --width 320 --height 568 --route dice` reports no pair under 8 px, or `shotroute` plus a probe of each chip's box.
-2. (open) The "Balance" pill and the sound button at 1280 by 800 are 8 px or more apart and aligned on one centre line. Check: a probe reads both boxes' centre y and the gap, then a `shotroute lobby 1280 800` read by eye.
-3. (open) The "Roll" button on the dice screen at 390 by 844 sits fully above the fold. Check: `fold-check --ids dice --width 390 --height 844` reports no button below the fold.
+1. DONE: stake chips and small controls at 320 by 568: `tap-gap.cjs --width 320 --height 568` reports 0 pairs closer than 8 px across 415 routes. No change.
+2. DONE: the balance pill and the sound button at 1280 by 800 share a centre line (y = 30 for both), with a 153 px gap between them that holds the session pill (`header1280.cjs`). No change.
+3. DONE: `fold-check --ids dice --width 390 --height 844` reports 0 folds (1 route, 1 action button). No change.
+- Set 1793 closed: all three checks pass with no change needed. Pattern noted: the last six sets (1788 to 1793) found no visible defect, so the lane is now verifying rather than fixing. Next: set 1794 names a change to try, not only a read.
+
+## Set 1794: a visible change to try (queue)
+1. (open) The lobby's "Today's feature" card at 1280 by 800 reads "3×3 gems · touching same colors pay · 96% return" over two lines with the "96% return" wrapping alone. Candidate: keep "96% return" on the first line by making the feature's blurb a no-break span around "96% return". Check: `shots --ids lobby --widths 1280` read by eye, then `text-widows.cjs --widths 1280` reports no new one-word last line, and `audit --ids lobby --widths 320,390,1280` exit 0.
+2. (open) The Daily tokens heading "Daily tokens / collected" wraps at 1280 by 800 with "collected" on its own line. Decision to record: keep it (set 1775 kept the wrapping headings). Check: none; closed by decision if item 1 is done.
+3. (open) Search field placeholder at 1280 by 800 reads "Search 411 games (press /)" in full. Check: a probe reads the placeholder's text and whether its box clips it (`clip-scan --width 1280 --height 800` exit 0).
