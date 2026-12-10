@@ -5,6 +5,8 @@
 // any third size, is listed with its routes.
 // Usage: node tools/ui/title-sizes.cjs
 // Exits 1 when any width shows more than two sizes.
+// set 1652: the wait after each route loads; 400 ms gave different untitled lists on two runs, so it is an option (--wait MS, default 1000)
+const TITLE_WAIT_MS = Number(process.argv[process.argv.indexOf('--wait') + 1]) || 1000;
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
@@ -39,7 +41,7 @@ const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), '
       while (next < ids.length) {
         const id = ids[next++];
         await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
-        await pg.waitForTimeout(400);
+        await pg.waitForTimeout(TITLE_WAIT_MS);
         const size = await pg.evaluate(() => {
           // the classic game header's title, or an arcade mini-game's title (its own frame's h2)
           const h = [...document.querySelectorAll('.game-head h1:not(.sr), .mg-head h2')].find((e) => e.offsetParent !== null && e.getBoundingClientRect().height > 0);
