@@ -7,7 +7,7 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 ## Blocked
 
-- Tried (2026-12-10, set 1459; parked): Lottery's Draw at 900 by 700 (the decided scroll, 737 px at set 1457). Attempt 1 (panel padding 14 to 8 px, grid gap 6 to 4 px, draw area 58 px minimum, 900 to 1100 px wide and 700 px tall or less): Draw 713 px, tap 0 under 44 px, overlap 0, still 13 px below. Attempt 2 (the same, plus the draw area minimum 50 px and balls 46 px): Draw still 713 px, so the draw area's height is not the limit here. Unblock: find the element that sets the Draw's bottom at 900 by 700 (probably the lt-odds or the pick row above it), in css/lottery.css (games lane), or accept the scroll. Reverted both times.
+- Tried (2026-12-10, set 1459; parked): Lottery's Draw at 900 by 700 (the decided scroll, 737 px at set 1457). Attempt 1 (panel padding 14 to 8 px, grid gap 6 to 4 px, draw area 58 px minimum, 900 to 1100 px wide and 700 px tall or less): Draw 713 px, tap 0 under 44 px, overlap 0, still 13 px below. Attempt 2 (the same, plus the draw area minimum 50 px and balls 46 px): Draw still 713 px, so the draw area's height is not the limit here. RESOLVED in set 1460 (UI-O1460-1, app.css): the probe found the cause (the game head's 12 px margin and the section's 12 px row gap, not the draw area), and the same gaps lottery.css uses in its small band fit the Draw at or above 700 px at 900 by 700 and 1100 by 700. Entry kept for the record.
 - Parked (2026-12-10, set 1423): the games lane's two-column card template (Bridge Hands, Lantern Row, Rope Knots; Deal bottom 408 to 425 px at 568 by 320, the same `.bj-panel` and chips). The two attempts in the Bridge Hands entry apply to the whole family, so it is parked as one item: decided scroll at 568 by 320. Unblock: a bet-line restack in the games lane's card CSS (logged in `docs/lanes/cross-lane.md`).
 - Tried (2026-12-10, sets 1415, 1417 to 1420; parked): Bridge Hands and Bridge Hands Boost at 568 by 320, Deal 88 to 105 px below the fold. Attempt 1 (zoom the bet panel 0.75 and the board 0.85, app.css): fits (0 below, 0 overlap), but 7 chips and buttons per route drop to 33 to 36 px (baseline 0 under 44 px). Attempt 2 (board only, zoom 0.7): Deal does not move (408 px), because the bet panel is the height driver. Evidence: tap-size, landscape-check and overlap-check, set 1415. Set 1420 analysed the games lane's own landscape grid: a wider column still leaves the panel's bottom near 364 px. Parked by the two-attempt rule. Unblock: a bet-line restack in `css/bridgehands.css` (games lane, logged in `docs/lanes/cross-lane.md`). Re-checked on 2026-12-10 after the cross-session request to make the change: the same two attempts are the record, so the item stays parked.
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
@@ -8107,4 +8107,26 @@ The queue has no unblocked item. Five new items, each with its check:
 9. NEW: text widows at 1100 by 800 on the lobby (text-widows.cjs --widths 1100 --height 800 --ids lobby). Check: 0 one-word last lines.
 10. NEW: clip scan at 900 by 700 on the lobby (clip-scan.cjs --width 900 --height 700 --ids lobby). Check: exit 0.
 - Next: item 6 (the Draw's bottom-edge probe at 900 by 700) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1460 (2026-12-10): the Lottery's Draw at 900 by 700 fits (UI-O1460-1, shipped with a smoke test)
+- Probe (set 1459, the scratchpad `lotsec.cjs`): the game section's children at 900 by 700: game head 83 to 112 with a 12 px margin, stat strip 136 to 193, panel 205 to 533, ball row 545 to 629, the status line 641 to 665 (`.dice-message`), the Draw row 677 to 737. The space above the Draw is the 12 px row gap six times over and the head's 12 px margin.
+- UI-O1460-1 (css/app.css, 900 to 1100 px wide and 700 px tall or less): `.game.lottery` gap 6 px, `.game-head` margin-bottom 4 px (the same values lottery.css uses in its small band). Draw bottom 737 px to at or above 700 px at 900 by 700 (fold 0). At 1100 by 700 fold 0. Tap size 0 under 44 px and overlap 0 at both sizes.
+- Not affected: 1024 by 768 (height above 700), phone and landscape bars (widths outside 900 to 1100).
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Blocked entry from set 1459 marked RESOLVED.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1460, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the Lottery at 900 by 700 landscape sweep (landscape-check.cjs --viewports 900x700 --ids lottery). Check: the Draw is on screen (no BELOW line), sideways 0.
+7. NEW: the Lottery's 1100 by 700 check (fold, tap, overlap). Check: fold 0, tap 0 under 44 px, overlap 0.
+8. NEW: the card family at 900 by 700 (fold-check.cjs --width 900 --height 700 --ids ...). Check: count recorded; a card route that folds is named.
+9. NEW: focus return at 900 by 700 on the Lottery Paytable after the spacing change (focus-return.cjs --width 900 --height 700 --ids lottery). Check: exit 0.
+10. NEW: the Lottery's stat strip and head at 320 by 568 after the 1460 change is not in the band (check it is unchanged: fold-check at 320 by 568 on lottery). Check: the figure matches set 1444's Lottery count.
+- Next: item 6 (the Lottery's 900 by 700 landscape sweep) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
