@@ -15342,6 +15342,10 @@ QUEUE 83 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after each fix. Check: exit 0 at both.
 
 NEXT (queue 83, written 2026-12-10): (a) the 2x read of the plain Lucky Five tile (the picture changed for both).
+- (a) DONE, no change (2026-12-10), two tiles read at 2x: Lucky Five ("Five reels · three lines": the new picture, five reels and three rows with three paylines; it matches). Twin Reels ("Two reels · one line · matching pair wins": two reels and one payline; the matching symbols are plain bars, so the copy's "matching pair" is not counted in the picture, and the picture shows no count). Keno's count is the recorded decision (queue 79 a), not reread.
+- (b) Next: queue 83 (b), Pick Three of Ten Boost and Gap Fill Boost.
+
+NEXT (queue 83 b, written 2026-12-10): the 2x reads of Pick Three of Ten Boost and Gap Fill Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
