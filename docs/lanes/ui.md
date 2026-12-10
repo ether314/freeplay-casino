@@ -53742,3 +53742,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. (open) The card's links or buttons (achievements, chip history, settings) keep 44 px tap height at 412 by 915. Check: a probe lists visible buttons and links inside the Progress card and reports any shorter than 44 px.
 - Queue status: five items written with checks. Next: item 4 (the heading line count), the shortest to run.
 
+## Set 1813 closed: the lobby's Progress card at 412 by 915
+1. DONE (set 1812 screenshot and set 1811 clip scan): the stat lines do not clip.
+2. DONE: the XP track (`.pg-bar`) is 10 px tall at 412 by 915 (at least 8).
+3. DONE: the "Ready:" paragraph breaks as "0 of 35 achievements · Ready:" then "claim your daily XP bonus" (screenshot `lobby412.png`), so "Ready:" is not alone on a line.
+4. DONE by the 412 by 915 screenshot: "Level 1 · Newcomer" sits on one line. The heading probe found no element (its text is split), so the read is by eye, recorded as such.
+5. DONE: no button or link inside the Progress card is under 44 px tall at 412 by 915 (`progress412.cjs`, empty list).
+- Set 1813 closed. Next: set 1814, a Vision list from the Daily tokens card at 412 by 915 (its "Today's feature" and "Mines" line), written before its first item starts.
+

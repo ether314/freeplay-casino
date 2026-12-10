@@ -2,6 +2,9 @@
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Scratch and Scratch Boost put the card on the left and the Buy card panel on the right, as on a tablet. Buy card now sits above the fold at both sizes (it was at 648 and 658px), with no overlaps and no touch target under 44px.
 
+## Art lane: the Gem Breaker lobby tile on a 150 percent screen is a whole, smaller picture
+
+On a screen set to 150 percent, the Gem Breaker tile now uses a 550 pixel copy of the whole picture, instead of a 960 pixel copy that was up to 2.4 times its box. The smallest tile reads 42.9 dB (it was 39.4), the widest 43.4 (it was 45.6), and the copy is 9.6 KB on disk (it was 21.6 KB). Other screens keep their copies.
 ## Games lane: new game Run Dice and Run Dice Boost
 
 - Five dice in a row; the longest run of one face pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
