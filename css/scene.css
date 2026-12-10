@@ -69,7 +69,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
    original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the
    selectors are a little more specific. */
 .art.art-penalty { background: image-set(url('../assets/bg-stadium-1100.webp') 1x, url('../assets/bg-stadium-2200.webp') 2x) center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
-.art.art-marbles { background: url('../assets/bg-marbles.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-marbles { background: image-set(url('../assets/bg-marbles-720.webp') 1x, url('../assets/bg-marbles-1440.webp') 2x) center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-pachinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-plinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
 .art.art-coinpusher { background: image-set(url('../assets/bg-pusher-720.webp') 1x, url('../assets/bg-pusher-1440.webp') 2x) center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
