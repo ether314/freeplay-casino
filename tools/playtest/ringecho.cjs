@@ -6,6 +6,7 @@ const http = require('http'), fs = require('fs'), os = require('os'), path = req
 const { chromium } = require('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; } // a bare page for resetting the wallet
   const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
@@ -24,11 +25,17 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'ringecho', values: math.VALUES, pct: 96 }, { route: 'ringechoboost', values: math.BOOST_VALUES, pct: 102 }]) {
+    for (const v of [{ route: 'ringecho', values: math.VALUES, pct: 96, risk: 'calm' }, { route: 'ringecho', values: math.WILD_VALUES, pct: 96, risk: 'wild' }, { route: 'ringechoboost', values: math.BOOST_VALUES, pct: 102, risk: 'calm' }, { route: 'ringechoboost', values: math.BOOST_WILD_VALUES, pct: 102, risk: 'wild' }]) {
+      // reset the wallet from a bare same-origin page: reloading the game page itself lets its unload save overwrite the reset
+      await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
+      await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
-      await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.rg-ring');
       await page.waitForTimeout(400);
+      await page.locator(`.rg-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.rg-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' ring selected');
+      const shown = await page.$$eval('.rg-seg span', (els) => els.map((e) => e.textContent));
+      check(shown.every((t, k) => t === (v.values[k] ? '×' + v.values[k].toLocaleString('en-US', { minimumFractionDigits: v.values[k] % 1 ? 2 : 0, maximumFractionDigits: 2 }) : '·')), v.route + ' (' + v.risk + '): the ring shows the table\'s values');
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.getByRole('button', { name: 'Spin', exact: true }).click();
