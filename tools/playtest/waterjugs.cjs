@@ -13,10 +13,10 @@ const server = http.createServer((req, res) => {
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'waterjugs-'));
 const balance = (page) => page.evaluate(() => { const r = localStorage.getItem('freeplay.v1'); return r ? JSON.parse(r).balance : 10000; });
 const stateOf = (page) => page.evaluate(() => {
-  const b = document.querySelector('.wj-board');
-  return { moves: b.dataset.moves, jugs: b.dataset.jugs, total: Number(b.dataset.total), pills: [...document.querySelectorAll('.wj-pill')].map((e) => e.dataset.move || ''), water: [...document.querySelectorAll('.wj-water')].map((e) => `${e.dataset.jug}:${Math.round(Number(e.getAttribute('height')) / 20)}`), counter: document.querySelector('.wj-count').textContent };
+  const b = document.querySelector('.wjg-board');
+  return { moves: b.dataset.moves, jugs: b.dataset.jugs, total: Number(b.dataset.total), pills: [...document.querySelectorAll('.wjg-pill')].map((e) => e.dataset.move || ''), water: [...document.querySelectorAll('.wjg-water')].map((e) => `${e.dataset.jug}:${Math.round(Number(e.getAttribute('height')) / 20)}`), counter: document.querySelector('.wjg-count').textContent };
 });
-const done = (page) => page.waitForFunction(() => document.querySelector('.wj-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
+const done = (page) => page.waitForFunction(() => document.querySelector('.wjg-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -34,15 +34,15 @@ server.listen(0, '127.0.0.1', async () => {
       await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
       await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
-      await page.waitForSelector('.wj-board');
+      await page.waitForSelector('.wjg-board');
       await page.waitForTimeout(400);
-      await page.locator(`.wj-riskbtn[data-risk="${v.risk}"]`).click();
-      check((await page.locator(`.wj-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
+      await page.locator(`.wjg-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.wjg-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
-        await page.evaluate(() => document.querySelector('.wj-board').classList.remove('done'));
+        await page.evaluate(() => document.querySelector('.wjg-board').classList.remove('done'));
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
-        await page.waitForFunction(() => document.querySelector('.wj-board.done') && document.querySelector('.wj-board').dataset.total !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
+        await page.waitForFunction(() => document.querySelector('.wjg-board.done') && document.querySelector('.wjg-board').dataset.total !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
         const r = await stateOf(page);
         const mv = [...r.moves].map(Number);
         if (mv.length !== 6 || mv.some((k) => !(k >= 0 && k <= 5))) throw new Error('bad moves ' + r.moves);
@@ -71,7 +71,7 @@ server.listen(0, '127.0.0.1', async () => {
     const rp = await rc.newPage();
     rp.on('pageerror', (e) => errors.push(String(e.message)));
     await rp.goto(base + '#/waterjugs', { waitUntil: 'load' });
-    await rp.waitForSelector('.wj-board');
+    await rp.waitForSelector('.wjg-board');
     await rp.waitForTimeout(400);
     const w0 = await balance(rp);
     await rp.keyboard.press('Space');

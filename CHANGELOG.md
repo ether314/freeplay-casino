@@ -1,3 +1,6 @@
+## Games lane: new game Longest Climb and Longest Climb Boost
+
+The tiles 1 to 9 are shuffled into a row and the game lights the longest climb: the most tiles that can be picked left to right with each bigger than the last. Its length pays; a row that climbs all the way, or falls all the way, is a 1-in-362,880 jackpot. 96.0000% exact over all 362,880 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest climb is 3 or 4). The simulator checks every count against the Robinson-Schensted correspondence.
 ## Art lane: the Gem Rush diamond loads 14 KB less on an 820-pixel tablet
 
 On a tablet window about 820 pixels wide at 2x scaling (an iPad Air in portrait), the Gem Rush reel diamond now loads the mid-size picture instead of the largest one: 14 KB less. It stays sharp (45.3 dB of a 41 dB target); nothing about size or layout changed.

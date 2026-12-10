@@ -30,24 +30,24 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let dead = false;
   const offSpace = onSpace(() => deal());
 
-  const rowEl = h('div', { class: 'cr-row' });
-  const counter = h('div', { class: 'cr-count', 'aria-hidden': 'true', text: 'Popped: –' });
-  const board = h('div', { class: 'cr-board', role: 'img', 'aria-label': 'Eight cells, not drawn yet' }, rowEl, counter);
+  const rowEl = h('div', { class: 'crx-row' });
+  const counter = h('div', { class: 'crx-count', 'aria-hidden': 'true', text: 'Popped: –' });
+  const board = h('div', { class: 'crx-board', role: 'img', 'aria-label': 'Eight cells, not drawn yet' }, rowEl, counter);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then draw eight cells. Every run of three or more equal cells pops, and the gap closes.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'cr-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
-  const riskRow = h('div', { class: 'cr-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'crx-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'crx-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   /** Draw a row of cells (a list of colors 0 to 2); `lit` is a set of positions shown popping. An empty row keeps eight blank slots. */
   function drawRow(cells, lit = new Set()) {
     rowEl.replaceChildren();
-    if (!cells.length) { for (let i = 0; i < CELLS; i++) rowEl.append(h('div', { class: 'cr-tile empty', 'aria-hidden': 'true' })); return; }
-    cells.forEach((c, i) => rowEl.append(h('div', { class: 'cr-tile s' + c + (lit.has(i) ? ' lit' : ''), 'data-sym': NAMES[c], 'aria-hidden': 'true', text: `${NAMES[c]}${SHAPES[c]}` })));
+    if (!cells.length) { for (let i = 0; i < CELLS; i++) rowEl.append(h('div', { class: 'crx-tile empty', 'aria-hidden': 'true' })); return; }
+    cells.forEach((c, i) => rowEl.append(h('div', { class: 'crx-tile s' + c + (lit.has(i) ? ' lit' : ''), 'data-sym': NAMES[c], 'aria-hidden': 'true', text: `${NAMES[c]}${SHAPES[c]}` })));
   }
 
   function pickRisk(id) {

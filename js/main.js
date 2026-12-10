@@ -206,6 +206,8 @@ const GAMES = [
   { id: 'stablematchboost', name: 'Stable Marriage Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three men, three women · a rare match pays 33.18× · 102% return', mod: lazy('./games/stablematch-boost.js'), art: gameArt.artStableMatch },
   { id: 'parkinglot', name: 'Parking Lot', cat: 'table', badge: 'NEW', blurb: 'Six cars, six spots on a one-way street · the cars turned away pay · 96% return', mod: lazy('./games/parkinglot.js'), art: gameArt.artParkingLot },
   { id: 'parkinglotboost', name: 'Parking Lot Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six cars, six spots · a gridlock pays 363.92× · 102% return', mod: lazy('./games/parkinglot-boost.js'), art: gameArt.artParkingLot },
+  { id: 'longestclimb', name: 'Longest Climb', cat: 'table', badge: 'NEW', blurb: 'Nine shuffled tiles · the longest climb, each bigger than the last, pays · 96% return', mod: lazy('./games/longestclimb.js'), art: gameArt.artLongestClimb },
+  { id: 'longestclimbboost', name: 'Longest Climb Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · nine shuffled tiles · a full climb pays 19,142.85× · 102% return', mod: lazy('./games/longestclimb-boost.js'), art: gameArt.artLongestClimb },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -610,6 +612,8 @@ TRACK_FOR.stablematch = 'lounge';
 TRACK_FOR.stablematchboost = 'lounge';
 TRACK_FOR.parkinglot = 'lounge';
 TRACK_FOR.parkinglotboost = 'lounge';
+TRACK_FOR.longestclimb = 'lounge';
+TRACK_FOR.longestclimbboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

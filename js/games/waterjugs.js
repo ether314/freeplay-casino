@@ -38,18 +38,18 @@ export function mountJugs(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let dead = false;
   const offSpace = onSpace(() => deal());
 
-  const svg = svgEl('svg', { class: 'wj-svg', viewBox: '0 0 336 140', 'aria-hidden': 'true' });
-  const pills = Array.from({ length: MOVES }, (_, i) => h('div', { class: 'wj-pill', 'data-i': String(i), 'aria-hidden': 'true', text: `${i + 1}` }));
-  const counter = h('div', { class: 'wj-count', 'aria-hidden': 'true', text: 'Water left: –' });
-  const board = h('div', { class: 'wj-board', role: 'img', 'aria-label': 'A 3-unit jug and a 5-unit jug, both empty' }, svg, h('div', { class: 'wj-moves' }, pills), counter);
+  const svg = svgEl('svg', { class: 'wjg-svg', viewBox: '0 0 336 140', 'aria-hidden': 'true' });
+  const pills = Array.from({ length: MOVES }, (_, i) => h('div', { class: 'wjg-pill', 'data-i': String(i), 'aria-hidden': 'true', text: `${i + 1}` }));
+  const counter = h('div', { class: 'wjg-count', 'aria-hidden': 'true', text: 'Water left: –' });
+  const board = h('div', { class: 'wjg-board', role: 'img', 'aria-label': 'A 3-unit jug and a 5-unit jug, both empty' }, svg, h('div', { class: 'wjg-moves' }, pills), counter);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then draw six moves. The total water left in the two jugs pays.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'wj-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
-  const riskRow = h('div', { class: 'wj-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'wjg-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'wjg-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   /** Draw the two jugs holding `levels` ([a, b]). */
@@ -58,10 +58,10 @@ export function mountJugs(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     JUGS.forEach((j, i) => {
       const top = BASE - j.cap * UNIT;
       const lvl = levels[i];
-      if (lvl > 0) svg.append(svgEl('rect', { class: 'wj-water', 'data-jug': String(j.cap), x: j.x + 2, y: BASE - lvl * UNIT, width: j.w - 4, height: lvl * UNIT, fill: j.color }));
-      for (let u = 1; u < j.cap; u++) svg.append(svgEl('line', { class: 'wj-tick', x1: j.x, y1: BASE - u * UNIT, x2: j.x + 10, y2: BASE - u * UNIT }));
-      svg.append(svgEl('path', { class: 'wj-jug', d: `M${j.x} ${top} V${BASE} H${j.x + j.w} V${top}` }));
-      svg.append(svgEl('text', { class: 'wj-cap', x: j.x + j.w / 2, y: BASE + 20, 'text-anchor': 'middle' }, `${j.cap}-unit jug: ${lvl}`));
+      if (lvl > 0) svg.append(svgEl('rect', { class: 'wjg-water', 'data-jug': String(j.cap), x: j.x + 2, y: BASE - lvl * UNIT, width: j.w - 4, height: lvl * UNIT, fill: j.color }));
+      for (let u = 1; u < j.cap; u++) svg.append(svgEl('line', { class: 'wjg-tick', x1: j.x, y1: BASE - u * UNIT, x2: j.x + 10, y2: BASE - u * UNIT }));
+      svg.append(svgEl('path', { class: 'wjg-jug', d: `M${j.x} ${top} V${BASE} H${j.x + j.w} V${top}` }));
+      svg.append(svgEl('text', { class: 'wjg-cap', x: j.x + j.w / 2, y: BASE + 20, 'text-anchor': 'middle' }, `${j.cap}-unit jug: ${lvl}`));
     });
   }
 
@@ -101,7 +101,7 @@ export function mountJugs(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     board.classList.remove('done');
     ['moves', 'jugs', 'total'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Water left: –';
-    pills.forEach((p, i) => { p.className = 'wj-pill'; p.textContent = String(i + 1); delete p.dataset.move; });
+    pills.forEach((p, i) => { p.className = 'wjg-pill'; p.textContent = String(i + 1); delete p.dataset.move; });
     const moves = Array.from({ length: MOVES }, () => randInt(6));
     const { states, a, b, total } = run(moves);
     draw([0, 0]);
