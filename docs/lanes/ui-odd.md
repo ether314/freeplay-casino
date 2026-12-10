@@ -8360,3 +8360,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: lobby tap size at 900 by 600 (tap-size.cjs --width 900 --height 600 --ids lobby). Check: 0 under 44 px.
 - Next: item 6 (the card family's landscape check at 900 by 600) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1471 (2026-12-10): Vision 6 to 10 of set 1470 (all clean)
+- Vision 6, landscape check at 900 by 600 on lottery and the 16 card-family routes: 17 screens, main action below the viewport 0, sideways 0, Close out of reach 0.
+- Vision 7, picture gap at 1024 by 600 on the eight card-family routes: 0 pictures closer than 10 px.
+- Vision 8, text widows at 900 by 600 on the card family: 848 paragraphs and titles, 0 one-word last lines.
+- Vision 9, keyboard reach at 1024 by 600 on Rope Knots and Tile Spiral: clean (2 screens).
+- Vision 10, tap size on the lobby at 900 by 600: 31 pointer targets and 1 search clear button, 0 under 44 px.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1471, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 900 by 600 on lottery and the card family (overlap-check.cjs --width 900 --height 600 --ids ...). Check: 0 new pairs.
+7. NEW: contrast at 900 by 600 on lottery (audit.cjs contrast --ids lottery --widths 900 --report FILE). Check: exit 0.
+8. NEW: focus return at 900 by 600 on the Lottery Paytable (focus-return.cjs --width 900 --height 600 --ids lottery). Check: exit 0.
+9. NEW: element probe on Rope Knots at 320 by 568 (the portrait small phone, a decided scroll in set 1444), to see whether the board or the panel is the limiter there. Check: the element list recorded; no fix this set (the portrait small phone is outside the committed bars), only the decision.
+10. NEW: clip scan at 900 by 600 on the card family (clip-scan.cjs --width 900 --height 600 --ids ...). Check: exit 0.
+- Next: item 6 (overlap census at 900 by 600 on lottery and the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
