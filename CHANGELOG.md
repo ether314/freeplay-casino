@@ -1,3 +1,7 @@
+## UI lane: the bet tool buttons on the reworked 568 by 320 routes are 44 px tall
+
+The ½, 2× and Clear buttons on those routes are at least 44 px in both directions in that size, the tap size the lobby uses. The chips and the Cycle Count controls keep their smaller size so their rows stay on screen.
+
 ## UI lane: the Calm or Wild row on Cycle Count and its boost is on screen at 568 by 320
 
 The bet panel is drawn a little smaller in that size, so the row under it fits on the screen. Deal stays a full tap target. The routes below 320 px are unchanged.

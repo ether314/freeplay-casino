@@ -2390,3 +2390,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.cyclecount) > .bj-panel { zoom: 0.9; }
 }
+
+/* UI-O1291-1: the bet tools (½, 2×, Clear) on the reworked 568 by 320 routes measured 38 to 40 px tall, under the 44 px tap size. Give them a 44 px minimum height and width in this size only; the main action and the risk rows stay on screen (checked after the change). Base classes named; boosts share them. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat, .cyclecount, .switchgrid, .zigzag, .pickbox) .dice-bet-tools > .btn { min-height: 44px; height: 44px; min-width: 44px; }
+}
