@@ -51611,3 +51611,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), same three checks. Check: all three clean.
   1918. Vision: 1024 px group 13 (colorruns, colorrunsboost, ... the next six in `audit.cjs list` after bingo), same three checks. Check: all three clean.
 - Start: queue item 1916.
+
+## Set 1556 (items 1916 done: 1024 px group 11)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1916 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1918. Vision: 1024 px group 13 (the next six in `audit.cjs list` after bingo), same three checks. Check: all three clean.
+  1919. Vision: 1024 px group 14 (the six after that), same three checks. Check: all three clean.
+- Start: queue item 1917.
