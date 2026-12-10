@@ -50801,3 +50801,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1729. Vision: `focus-return.cjs --width 390 --ids cyclecount,colorruns` (if the tool takes `--ids`; otherwise a full run, recorded). Check: exit 0.
   1730. Vision: `name-check.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: exit 0.
 - Start: queue item 1728.
+
+## Set 1487 (items 1728 to 1730 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1728: `audit.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1729: `focus-return.cjs --width 390`: the tool takes no `--ids`, so the full run was used: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1730: `name-check.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 tiles, 4 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1731. Vision: `title-sizes.cjs` (repeat, full run). Check: at most two title sizes per width, exit 0.
+  1732. Vision: `landscape-check.cjs --viewports 667x375 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: sideways 0; any below-viewport count recorded.
+  1733. Vision: `picture-gap.cjs --min 10 --widths 533`. Check: 0 pictures closer than 10 px, exit 0.
+- Start: queue item 1731.
