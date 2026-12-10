@@ -52868,4 +52868,5 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. Person-only item for the owner: the landscape trade (on-screen text 8 to 10 px on the card screens and Mines; tap targets 33 to 36 px; set 1727 to 1732). Write one unchecked line in `REVIEW.md` that names the trade, the fold count of the 0.9 trial (152 screens) and the two choices (keep the fold, or spend it on larger text). Check: `grep -n "landscape trade" REVIEW.md` finds the line, and it is unchecked.
 2. Lottery (the games lane's request in `docs/lanes/cross-lane.md`): read the games lane's notes for a reply (`grep -n "Lottery\|cross-lane" docs/lanes/games.md`). If there is a reply, act on it in the same turn; if not, record "no reply as of set 1733" and leave the request open. Check: the note line exists.
 3. Close set 1733 with one line each in these notes, then ship.
-- Queue status (set 1733): none done. Start: item 1.
+- set 1733 item 1 (done): the person-only line is in `REVIEW.md` (unchecked, names the trade, the 152-screen fold cost and the two choices). Check: `grep -n "landscape trade" REVIEW.md` finds it.
+- Queue status (set 1733): item 1 done. Item 2 (the Lottery reply): the games lane's notes have no reply to the request in `docs/lanes/cross-lane.md` as of this set; the request stays open. Next: set 1734 from the Vision list.
