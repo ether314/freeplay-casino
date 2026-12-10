@@ -8805,6 +8805,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - Done: Scratch and Scratch Boost (header return line 12 px, UI-O1503-1; 0 folds, 0 overlaps, 0 clip). Gem Breaker, Gem Stack and Coin Pusher fit at 568 by 320 (Launch and Drop at or above the fold; UI-O1504-1; overlap 0, clip 0, tap under 44 px 0).
 - Marble Race: Start race 924 px (base) to 402 px (UI-O1504-2); still a fold. Next attempt (set 1505): a compact stat strip (the gs-hud) at short landscape, and the hint (78 px) under the track, so Start race sits at or above 320 px.
 - Bingo: the tablet two-column rule put the card in a narrower column; its cells fell to 42 px (under 44), so the rule was dropped (tap-size 15 under 44 px, recorded). Call stays at 882 px (base). Next attempt (set 1505): a shorter card (zoom on bg-card) that keeps cells at 44 px, plus the caller strip (92 px) compressed.
+- Set 1504 later results: Pack Rip (tablet two-column pattern at 568 by 320) was tried and reverted: Rip pack 416 px (still a fold) and 7 overlapping pairs. Attempt 1 of 2 (parked after a second try, set 1505). Play money (first control at 565 px) is a reading page with no game action: decided scroll.
+- Overlap census at 568 by 320 (two halves): the short-landscape rule first produced 36 overlapping pairs in Dice Race, Suit Hunt and Stack Sort (their bet tools in the narrower column; base 0 at the set 1502 commit). Fixed by leaving those three games out of the generic rule (UI-O1503-1). Now 0 pairs in both halves (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Queue for set 1504 (start item 1 next)

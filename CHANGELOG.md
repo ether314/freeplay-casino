@@ -7,7 +7,7 @@ On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 56
 
 ## UI lane: the card games' Deal fits on a short landscape phone
 
-On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), the card games' bet panel sits beside the board, as it does on a tablet, and their titles stay on one line. Deal now sits above the fold on all 18 card games (Bridge Hands, Domino Links, Elevator Stops, Lantern Row, Rope Knots, Seating Chart, Tile Spiral, Weighing Scale and the Boost versions, plus Bead String, Scratch and Scratch Boost). Crash keeps its layout.
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), the card games' bet panel sits beside the board, as it does on a tablet, and their titles stay on one line. Deal now sits above the fold on all 18 card games (Bridge Hands, Domino Links, Elevator Stops, Lantern Row, Rope Knots, Seating Chart, Tile Spiral, Weighing Scale and the Boost versions, plus Bead String, Scratch and Scratch Boost). Crash, Dice Race, Suit Hunt and Stack Sort keep their layout.
 
 ## Games lane: new game Pairing Dice and Pairing Dice Boost
 
