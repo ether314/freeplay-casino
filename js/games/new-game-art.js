@@ -134,3 +134,19 @@ export const artStackSort = () => {
   });
   return frame('stack', ...out);
 };
+
+export const artHeapSwaps = () => {
+  // a min-heap of seven keys with the last swap lit: the small keys sit near the top, a gold arrow shows a key rising past its parent
+  const pos = [[100, 22], [58, 62], [142, 62], [36, 104], [80, 104], [120, 104], [164, 104]];
+  const vals = [1, 3, 2, 5, 4, 6, 7];
+  const out = [];
+  [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]].forEach(([a, b]) => out.push(el('line', { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], stroke: a === 1 && b === 3 ? GOLD : 'rgba(255,255,255,0.55)', 'stroke-width': a === 1 && b === 3 ? 5 : 3, 'stroke-linecap': 'round' })));
+  vals.forEach((v, i) => {
+    out.push(el('circle', { cx: pos[i][0], cy: pos[i][1], r: 12, fill: i === 1 || i === 3 ? GOLD : '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: pos[i][0], y: pos[i][1] + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  out.push(el('path', { d: 'M190 100 L190 66 M180 76 L190 64 L200 76', fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('heap', ...out);
+};
