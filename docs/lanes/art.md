@@ -14983,7 +14983,15 @@ QUEUE 53 (written 2026-12-10, each item names its check):
 
 - (a) DONE (2026-12-10): Pancake Sort at 2x showed five pancakes against "six pancakes". Fixed in `artPancakeSort` (`js/games/new-game-art.js`): six pancakes (sizes 2, 4, 3, 6, 5, 1) with a sixth colour; the spatula is still under the top two. Read at 2x; audit clean at 320 and 390 on pancakesort and pancakesortboost.
 
-NEXT (queue 53, written 2026-12-10): (b) the copy-to-picture count sweep: list every new-game picture whose copy names a count (pancakes, tiles, disks, dice, reels, coins, gears), compare it with the picture, and fix or decide each mismatch.
+- (b) DONE (2026-12-10): count sweep over the new-game pictures (the `gameArt.*` tiles whose copy names a count). Already matching before this sweep: New High, Sic Bo, Top Die, Gear Train, Pick Three, Switch Grid, Tide Pools, Cheapest Route, Mirror Maze, Ladder, Subset Sum, Hailstone, Magic Square, Edge Walk, Plinko. Fixed earlier this run: Stack Sort, Tower Moves, Pancake Sort. Checked at 390 this sweep, all fit: Room Booking (five bookings), Map Colors (six regions), Tree Height (seven keys), Link Up (eight points), Nim Heaps (three heaps), Slide Puzzle (2 by 3), Latin Check (3 by 3), Round Robin (five players). Not counted in detail: Link Up's "seven links" (the lines are hard to count at 390; left as is).
+- (c) Not needed: no picture changed in this sweep.
+
+QUEUE 54 (written 2026-12-10, each item names its check):
+- (a) Vision: Link Up's seven links at 2x: count the lines in the picture and match the copy. Check: tile read at 2x, count recorded, decision recorded.
+- (b) Vision: the shared gold-and-dark frame of the new-game pictures reads the same across games. Pick two games with the same dark backdrop and read at 2x side by side. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 54, written 2026-12-10): (a) Link Up's seven links at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
