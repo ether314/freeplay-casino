@@ -15073,7 +15073,25 @@ QUEUE 62 (written 2026-12-10, each item names its check):
 - (b) Vision: Triple Pick at 2x: the three dice in a dashed ring must read as the same face. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 62, written 2026-12-10): (a) Pick Three of Ten tile at 2x.
+- (a) DONE, no change (2026-12-10): Pick Three of Ten at 2x shows ten cells with three picked in green ("pick three of ten").
+- (b) DONE, no change (2026-12-10): Triple Pick at 2x shows three dice in a dashed ring, all showing the same face ("all three dice show it").
+- (c) Not needed: no picture changed in queue 62.
+
+QUEUE 63 (written 2026-12-10, each item names its check):
+- (a) Vision: Dice Climb's one-die picture (queue 23 b) at 2x for the die that is the pick. Check: tile read at 2x, decision recorded.
+- (b) Vision: Sum to Ten and Dice Climb read side by side at 2x: they show the same table and must read as different games by copy alone. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Dice Climb at 2x: a table of dice, with a die showing 4 and 6 among them (read earlier in queue 30 b).
+- (b) DONE, no change (2026-12-10): Sum to Ten and Dice Climb read at 2x: the same dice table, and the copy ("roll until 10" against "pick safe rolls") tells them apart. Decision: no change.
+- (c) Not needed: no picture changed in queue 63.
+
+QUEUE 64 (written 2026-12-10, each item names its check):
+- (a) Vision: Keno at 390 after the other lanes' changes: the 4 by 3 sample grid reads. Check: tile read at 390, decision recorded.
+- (b) Vision: Crash Boost at 2x: the boost badge and the curve must read together. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 64, written 2026-12-10): (a) Keno tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
