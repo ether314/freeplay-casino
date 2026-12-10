@@ -1,3 +1,7 @@
+## Art lane: Scratch Card shows its gold foil before you buy a card
+
+Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
 ## Art lane: the Gem Breaker lobby tile on a 125 percent desktop no longer has a mis-framed picture
 
 On a desktop screen set to 125 percent, the Gem Breaker tile used a copy whose framing was wrong at one tile width (it read 22.9 dB there). It now uses a 540 pixel copy of the whole picture, which reads 39.8 dB or better at every desktop tile width. The copy is 9.2 KB on disk. Phones and other screens keep their copies.
