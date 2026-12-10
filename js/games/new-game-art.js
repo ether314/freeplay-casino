@@ -621,6 +621,102 @@ export const artEdgeWalk = () => {
   return frame('edgewalk', ...out);
 };
 
+export const artTwinReels = () => {
+  // two reel windows showing the same symbol, a gold bar in each: one line, a matching pair
+  const bar = (cx, cy) => [
+    el('rect', { x: cx - 18, y: cy - 9, width: 36, height: 18, rx: 3, fill: GOLD, stroke: '#8a5a00', 'stroke-width': 2 }),
+    el('rect', { x: cx - 14, y: cy - 5, width: 28, height: 4, rx: 2, fill: '#fff3c4' }),
+  ];
+  const out = [];
+  [70, 130].forEach((cx) => {
+    out.push(el('rect', { x: cx - 26, y: 46, width: 52, height: 60, rx: 8, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: cx - 20, y: 52, width: 40, height: 48, rx: 5, fill: '#2a1648' }));
+    out.push(...bar(cx, 76));
+  });
+  out.push(el('line', { x1: 40, y1: 118, x2: 160, y2: 118, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('tworeel', ...out);
+};
+
+export const artSwitchGrid = () => {
+  // a 3 by 3 grid of lights in a scrambled pattern: gold lights are on, dark ones are off
+  const lit = new Set(['0,0', '1,1', '2,0', '0,2', '2,1']);
+  const out = [];
+  [0, 1, 2].forEach((r) => [0, 1, 2].forEach((c) => {
+    const x = 58 + c * 42, y = 40 + r * 36;
+    const on = lit.has(r + ',' + c);
+    out.push(el('rect', { x, y, width: 34, height: 28, rx: 6, fill: on ? GOLD : '#2a1648', stroke: on ? '#8a5a00' : '#5a3c86', 'stroke-width': 2 }));
+    if (on) out.push(el('rect', { x: x + 6, y: y + 5, width: 22, height: 4, rx: 2, fill: '#fff3c4' }));
+  }));
+  out.push(el('line', { x1: 50, y1: 146, x2: 150, y2: 146, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('switchgrid', ...out);
+};
+
+export const artDialSpread = () => {
+  // three digit dials side by side, each with a pointer on a digit; a gold bracket spans the spread
+  const out = [];
+  [54, 100, 146].forEach((cx, i) => {
+    const cy = 66;
+    out.push(el('circle', { cx, cy, r: 26, fill: '#2a1648', stroke: GOLD, 'stroke-width': 4 }));
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * Math.PI * 2 - Math.PI / 2;
+      out.push(el('line', { x1: cx + Math.cos(a) * 20, y1: cy + Math.sin(a) * 20, x2: cx + Math.cos(a) * 24, y2: cy + Math.sin(a) * 24, stroke: '#d9b25a', 'stroke-width': 2 }));
+    }
+    const pa = [-1.2, 0.4, -0.5][i];
+    out.push(el('line', { x1: cx, y1: cy, x2: cx + Math.cos(pa) * 17, y2: cy + Math.sin(pa) * 17, stroke: '#fff3c4', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    out.push(el('circle', { cx, cy, r: 3.5, fill: GOLD }));
+  });
+  out.push(el('path', { d: 'M 40 110 L 40 118 L 160 118 L 160 110', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('dialspread', ...out);
+};
+
+export const artFirstTail = () => {
+  // six coins in a row: heads (gold, with a bitcoin-style bar) until the first tail (pale, "T"), which is ringed
+  const out = [];
+  const faces = ['H', 'H', 'T', 'H', 'T', 'H'];
+  faces.forEach((f, i) => {
+    const cx = 32 + i * 27, cy = 74;
+    if (f === 'T' && i === 2) out.push(el('circle', { cx, cy, r: 17, fill: 'none', stroke: TEAL, 'stroke-width': 3, 'stroke-dasharray': '4 3' }));
+    const tail = f === 'T';
+    out.push(el('circle', { cx, cy, r: 12, fill: tail ? '#fbf6e9' : GOLD, stroke: tail ? INK : '#8a5a00', 'stroke-width': 2 }));
+    const t = el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
+    t.textContent = tail ? 'T' : '\u20BF';
+    out.push(t);
+  });
+  out.push(el('line', { x1: 40, y1: 120, x2: 160, y2: 120, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('firsttail', ...out);
+};
+
+export const artLongestRun = () => {
+  // four coins with a tail first, then a run of three heads, the run ringed: the longest run of heads
+  const out = [];
+  const faces = ['T', 'H', 'H', 'H'];
+  const cx0 = 52, step = 32;
+  out.push(el('circle', { cx: cx0 + 1 * step + step, cy: 74, r: 28, fill: 'none', stroke: TEAL, 'stroke-width': 3, 'stroke-dasharray': '4 3' }));
+  faces.forEach((f, i) => {
+    const cx = cx0 + i * step, cy = 74;
+    const tail = f === 'T';
+    out.push(el('circle', { cx, cy, r: 13, fill: tail ? '#fbf6e9' : GOLD, stroke: tail ? INK : '#8a5a00', 'stroke-width': 2 }));
+    const t = el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = tail ? 'T' : '\u20BF';
+    out.push(t);
+  });
+  return frame('longestrun', ...out);
+};
+
+export const artLuckyFive = () => {
+  // five reels in a row, each showing one symbol, a gold payline under them: five reels, one line of three
+  const out = [];
+  const colours = [GOLD, TEAL, PINK, GOLD, SKY];
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const cx = 36 + i * 32;
+    out.push(el('rect', { x: cx - 13, y: 40, width: 26, height: 60, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: cx - 9, y: 45, width: 18, height: 50, rx: 3, fill: '#2a1648' }));
+    out.push(el('circle', { cx, cy: 70, r: 7, fill: colours[i], stroke: '#8a5a00', 'stroke-width': 1.5 }));
+  });
+  out.push(el('line', { x1: 20, y1: 116, x2: 180, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('lucky5', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

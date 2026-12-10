@@ -1,6 +1,59 @@
 ## Games lane: new game Ladder Climb and Ladder Climb Boost
 
 Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
+## Art lane: Lucky Five shows five reels
+
+The lobby picture of Lucky Five and Lucky Five Boost is now five reels in a row with a payline, not three symbols. Nothing changes in the game itself.
+## Art lane: sharper Gem Rush reel symbols on laptop and desktop screens
+
+The Gem Rush reel symbols (the diamond, the crown and the gems) are now drawn from the sharpest picture at every screen scaling on laptops and desktops. In a check of 999 window and scaling combinations 23 were a little soft (the diamond at 175 and 185 percent, the gems at 120 percent); 1 is now. Nothing about size or layout changed.
+
+## Art lane: Longest Run shows a run of heads
+
+The lobby picture of Longest Run and Longest Run Boost is now a tail followed by a ringed run of three heads, not four heads like Quad Heads. Nothing changes in the game itself.
+
+## Art lane: First Tail shows six coins
+
+The lobby picture of First Tail and First Tail Boost is now a row of six coins with the first tail ringed, not one coin. Nothing changes in the game itself.
+
+## Art lane: Dial Spread shows three dials
+
+The lobby picture of Dial Spread and Dial Spread Boost is now three digit dials under a gold bracket, not three dice. Nothing changes in the game itself.
+## Art lane: sharper Gem Rush reels on a large phone held sideways
+
+On a phone held sideways that is 901 pixels wide or more (such as a 915 by 412 Android at 2x), the Gem Rush reel's diamond was drawn from a picture that was a touch too small. The reels now take the same sharp picture as a laptop window of that width. Nothing about size or layout changed.
+
+## Art lane: Switch Grid shows a grid of lights
+
+The lobby picture of Switch Grid and Switch Grid Boost is now a 3 by 3 grid of lights in a scrambled pattern, not the six-box picture of Pick a Box. Nothing changes in the game itself.
+## UI lane: Three Card Poker, Rock Paper Scissors, Heads Red and Two Dice put their bet bar under the title on short phones
+
+On phones up to 560 px wide and 800 px tall, the bet bar (chips, bet, the Deal, Play or Roll button) sits under the title and above the table, as in Dice Roll and Six Symbols. Before, the button was 713 to 794 px down at 390 by 664 and 320 by 568, below the fold. Taller phones are unchanged.
+
+## Art lane: Twin Reels shows its reels
+
+The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
+## UI lane: Six Symbols and its boost put Roll above the fold on short phones
+
+The same reorder as Dice Roll: on phones up to 560 px wide and 800 px tall, the bet bar (chips, bet, Roll) sits under the title and above the dice stage. Roll was 1076 px down at 533 by 768 and is in view now. Both Six Symbols routes; audit clean at 320, 390, 481, 533 and 560 px.
+
+## UI lane: Mirror Run, Pairing Up, Symmetry Grid, Pick a Box and Coin Flip fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Coin Flip and its boost move to the same arrangement, with the Flip button above the fold at 568 by 320. Nothing changes on other screen sizes or in the games themselves.
+
+## UI lane: Dice Roll puts its Roll button above the fold on short phones
+
+On a phone or small tablet up to 560 px wide and 800 px tall, the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768, and 722 px down at 390 by 664. The rest of the game is unchanged, and the other games in this band are not changed yet.
+
+## UI lane: Mirror Run, Pairing Up, Symmetry Grid and Pick a Box fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Nothing changes on other screen sizes or in the games themselves.
+On a phone held upright at 481 to 560 px wide (a large phone or a small tablet), the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768. The rest of the game is unchanged, and the other games in this band are not changed yet.
+
+## Art lane: lobby gems stay sharp on a phone held sideways
+
+On a phone held sideways (a screen from about 660 to 840 pixels wide), the lobby's Gem Rush 3D, Gem Rush 3D HD and Vault Rush tiles drew their centre gem and side gems from a copy one size too small, a little soft at most screen densities. They now take the right copy at every density from 1x to 3x. Upright phones, tablets and desktops are unchanged.
+
 
 ## Games lane: new game Mirror Run and Mirror Run Boost
 
@@ -39,6 +92,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Chuck-a-luck dice have a gold trim
+
+The three dice on the Chuck-a-luck and Chuck-a-luck Boost tiles have a gold edge, matching the table dice. The tiles' text and layout are unchanged.
 
 ## Art lane: Edge Walk shows its walk
 
@@ -590,6 +647,9 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: each set's Epic and Legend cards now sparkle with their own shapes, not one shared tile of stars. Starfall throws five-point stars, Frostveil snow flakes, Tidepool bubbles, Cindervale embers, Cloudreach clouds, Gearwick cogs, Sandmere grains of sand, Gloomwood leaves and Dawnpetal petals; Glowfen keeps its stars. Only the picture changed: the size, the tilt and the twinkle are the same.
 - Pack Rip: an Epic, Legend or Mythic card turning over now throws its set's own shapes out of the card: stars over Starfall, snow flakes over Frostveil, rising bubbles over Tidepool, rising embers over Cindervale, clouds over Cloudreach, falling cogs over Gearwick, grains of sand over Sandmere, leaves over Gloomwood and petals over Dawnpetal. A Mythic throws the most. Tearing a pack throws a smaller fountain of the same shapes, and a few drift round the card while it shakes before it turns. Glowfen throws rising fireflies, a card that finishes a rarity in the Binder throws a bigger shower, and nothing moves with reduced motion on.
 - Pack Rip: each set's Mythic cards now wear a crown of that set's own shapes in place of the shared small gold one: gold prongs with stars (Starfall), ice spikes (Frostveil), coral and pearls (Tidepool), flames (Cindervale), cloud puffs (Cloudreach), brass cogs (Gearwick), a sun with rays (Sandmere), leaves and a lantern (Gloomwood), blossoms (Dawnpetal). The crown is bigger, so it shows at card size, and it is on the Prism pack and the Binder banner too. Glowfen keeps its gold crown.
+- Pack Rip: each set's Legend cards now carry a plume of that set's shapes behind the head: a ring of stars (Starfall), ice shards (Frostveil), a coral fan (Tidepool), flames (Cindervale), cloud puffs (Cloudreach), a cog ring (Gearwick), sun rays (Sandmere), leaves (Gloomwood) and petals (Dawnpetal). It is on the Ember packs and the Binder banners too. Glowfen's Legends are unchanged.
+- Pack Rip: each set's Epic cards now wear a small trim of that set's shapes at each side of the head: yellow flames (Cindervale), ice shards (Frostveil), coral fans (Tidepool), leaf tufts (Gloomwood), petals (Dawnpetal), gold rays (Sandmere), small cogs (Gearwick), puffs (Cloudreach) and stars (Starfall). With the Legend plume and the Mythic crown, a card's rarity now shows on the creature itself. Glowfen's Epics are unchanged.
+- Pack Rip: each set's Rare cards now wear one of that set's shapes at each side of the head: a yellow flame (Cindervale), an ice shard (Frostveil), a coral fan (Tidepool), a leaf (Gloomwood), a petal (Dawnpetal), a gold ray (Sandmere), a small cog (Gearwick), a puff (Cloudreach) and a star (Starfall). A Rare has one, an Epic three, a Legend a plume and a Mythic a crown. Glowfen's Rares are unchanged.
 - A ninth set, **Gloomwood**: 45 creatures of a twilight forest (GLM-001 to GLM-045) on backdrops of a deep teal night between three depths of tree trunks, mist, a pale moon, hanging lanterns, ferns, glowing mushrooms and fireflies, tinted by each creature's element, with glowing mushrooms, small lanterns, fireflies and (from Epic) rings of firefly light round the creatures. Its card backs wear a wreath of leaves with lantern beads; its three foil packs are deep teal, lantern amber and moon violet. The set rack takes up to ten sets, five chips a column (a smaller picture, and the code alone on the narrowest phones).
 - An eighth set, **Sandmere**: 45 creatures of a desert at golden hour (SMD-001 to SMD-045) on backdrops of a violet-to-amber dusk sky, a low sun, far mesas, three dunes with sunlit crests, small cacti and blown sand (the first stars from Epic), tinted by each creature's element, with rose-quartz crystals, sandstone pebbles, gold sparks and (from Epic) rings of low sunlight round the creatures. Its card backs wear a sunburst of rays and beads; its three foil packs are sunlit sand, sunset rose and dusk violet. The set rack fills its eight places.
 - A seventh set, **Gearwick**: 45 creatures of a brass clockwork workshop (GWK-001 to GWK-045) on backdrops of big turning cogs, a clock face, riveted pipes with steam and a brass rail, tinted by each creature's element, with cogs, steam puffs, gold sparks and (from Epic) a great ring of teeth round the creatures. Its card backs wear a ring of toothed brass; its three foil packs are brass, copper and verdigris. The set rack now holds up to eight sets, four chips a column.

@@ -21,6 +21,7 @@
 //   node tools/ui/audit.cjs header --report FILE   each game title beside its "← Lobby" link at 390 px (UI-1361-1; --widths 320,390 for both phone widths)
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
+//   node tools/ui/audit.cjs shots --ids threecard --widths 390 --height 664 --out DIR   (a phone 664 px tall)
 //
 // What the check measures:
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
@@ -475,7 +476,7 @@ async function shots(browser, base) {
   for (const id of ids) {
     for (const w of widths) {
       const phone = w < 700;
-      const h = phone ? 844 : 800;
+      const h = opt.height ? Number(opt.height) : phone ? 844 : 800; // --height H sets the viewport height (set 1671); the default is unchanged
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: phone ? 2 : 1 });
       await page.goto(base + '#/' + (id === 'lobby' ? '' : id), { waitUntil: 'load' });
       await page.waitForTimeout(1500);
@@ -523,6 +524,8 @@ const readTextLines = () => {
     if (!el || el.closest('script,style,svg,canvas,noscript,[aria-hidden="true"]')) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    // visually hidden text (a 1 px box with a clip, the sr-only pattern, set 1676): no pixels to judge
+    { const br = el.getBoundingClientRect(); if (br.width <= 1 && br.height <= 1) continue; }
     let op = 1;
     for (let p = el; p; p = p.parentElement) op *= parseFloat(getComputedStyle(p).opacity);
     if (op < 0.99) continue;
