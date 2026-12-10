@@ -15255,6 +15255,15 @@ NEXT (queue 76, written 2026-12-10): (a) the 2x reads of Balance Beam, Zigzag an
 - (b) Next: queue 76 (b), the 2x reads of Subset Sum, Latin Check and Nim Heaps.
 
 NEXT (queue 76 b, written 2026-12-10): the 2x reads of Subset Sum, Latin Check and Nim Heaps.
+- (b) DONE, no change (2026-12-10), three tiles read at 2x: Subset Sum ("Six numbers, target 10": six tiles, the 2+3+5 sample), Latin Check ("A 3 by 3 grid of three symbols": a 3 by 3 grid of three symbols, one complete row and column outlined), Nim Heaps ("Three heaps": three heaps). All match.
+- (c) Not needed: no picture changed.
+
+QUEUE 77 (written 2026-12-10, each item names its check):
+- (a) 2x reads of Pairing Up ("Four people, four jobs"), Stable Marriage ("Three men, three women") and Parking Lot ("Six cars, six spots"). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Mirror Run's boost and Chain Reaction's boost, if either has an art tile. Check: as (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 77, written 2026-12-10): (a) the 2x reads of Pairing Up, Stable Marriage and Parking Lot.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
