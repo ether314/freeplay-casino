@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""The puzzle-board texture's class list (art lane, queue 573 item 165).
+
+About seventy game stylesheets (css/<game>.css) each paint their board as the same flat panel: `.xx-board { ... background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); ... }`.
+css/scene.css ends with one rule, `body :is(.bb-board, .bds-board, ...) { background-image: ... }`, that adds a violet light from above and a faint woven slate to every one of them. The
+list has to name each board class, because a wider selector would also hit boards that carry their own picture. This tool finds the classes and keeps that list in step.
+
+  python3 tools/assets/board-panels.py --check   exit 0 when the list in css/scene.css is exactly the set of boards found (a new game's board, or a removed one, is a finding)
+  python3 tools/assets/board-panels.py --write   rewrites the list in css/scene.css
+"""
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SCENE = os.path.join(ROOT, "css", "scene.css")
+BOARD = re.compile(r"(?m)^(\.[a-z0-9-]+-board)\s*\{([^}]*)\}")
+LIST = re.compile(r"(body :is\()([^)]*)(\) \{\n  background-image: radial-gradient\(ellipse 90% 65% at 50% 0%)")
+
+
+def found():
+    names = set()
+    for f in sorted(glob.glob(os.path.join(ROOT, "css", "*.css"))):
+        if os.path.basename(f) == "scene.css":
+            continue
+        for m in BOARD.finditer(open(f, encoding="utf-8").read()):
+            sel, body = m.groups()
+            if "background: rgba(8, 6, 10, 0.55)" in body and "border: 1px solid var(--line)" in body:
+                names.add(sel)
+    return sorted(names)
+
+
+def listed(css):
+    m = LIST.search(css)
+    return [c.strip() for c in m.group(2).split(",")] if m else None
+
+
+def main():
+    css = open(SCENE, encoding="utf-8").read()
+    want = found()
+    have = listed(css)
+    if "--write" in sys.argv:
+        if have is None:
+            print("RESULT board-panels: no list in css/scene.css to rewrite")
+            return 1
+        css = LIST.sub(lambda m: m.group(1) + ", ".join(want) + m.group(3), css, count=1)
+        css = re.sub(r"the \d+ boards that each game stylesheet", f"the {len(want)} boards that each game stylesheet", css, count=1)
+        open(SCENE, "w", encoding="utf-8").write(css)
+        print(f"board-panels: wrote {len(want)} boards to css/scene.css")
+        return 0
+    if have is None:
+        print("RESULT board-panels: 1 finding (no list in css/scene.css)")
+        return 1
+    missing = [c for c in want if c not in have]
+    extra = [c for c in have if c not in want]
+    for c in missing:
+        print(f"{c}: a board in css/ with the flat panel, not in the list")
+    for c in extra:
+        print(f"{c}: in the list, but no stylesheet paints it as the flat panel any more")
+    n = len(missing) + len(extra)
+    print(f"RESULT board-panels: {len(want)} boards, {'0 findings' if not n else str(n) + ' finding(s) (python3 tools/assets/board-panels.py --write)'}")
+    return 1 if n else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
