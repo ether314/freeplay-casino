@@ -52899,4 +52899,5 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1737 (written when set 1736 closed; each item names its check)
 1. Mines in landscape: the mode row (`.dice-modes`) sits below the fold at 844 by 390 (top 417 to 443 px after set 1730). Check: a Tab walk at 844 by 390 reaches the mode buttons, and each is reachable with a scroll (`scrollIntoView` gives a rectangle inside the viewport after scrolling). Recorded as the result; a fix is a layout change only if a mode cannot be reached.
 2. Set 1737 close: one line each in these notes, then ship.
-- Queue status (set 1737): none done. Start: item 1.
+- set 1737 item 1 (Mines mode row at 844 by 390): the three mode buttons (3 mines, 5 mines, 10 mines) are below the fold at scroll 0 and reach the viewport after a scroll (each at 140 to 186 px after `scrollIntoView`, inside the 390 px view). Reachable by scroll; no layout change. Pass as recorded.
+- Queue status (set 1737): item 1 done; item 2 is this line. Next: write set 1738 from the Vision list.
