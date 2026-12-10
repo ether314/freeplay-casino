@@ -52666,3 +52666,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1712 item 3 (`small-text --below 11 --width 1280 --height 800 --ids lobby`): 0 text elements under 11 px on the lobby at 1280 by 800. Pass.
 - set 1712 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1712): all four done. Next: write set 1713 from the Vision list.
+
+## Set 1713 (written when set 1712 closed; each item names its check)
+1. "Your numbers" value columns at 320 and 390 px: no value runs past the dialog's edge (measured per row with a range over each value cell; 0 overflowing rows at both widths). Pass. The "This session" wrap (set 1706) is a line break inside the column, not an overflow.
+2. Fold check at 390 by 844 (regression after sets 1700 to 1712): 374 routes, 374 action buttons measured, 0 folds, 0 stage gaps outside 8 to 24 px. Pass.
+3. Picture gap at 320 px (new width): 101 of 374 routes with a picture, 0 closer than 10 px. Pass.
+4. Text widows at 390, 1280 and 320 px (regression): 6,015 paragraphs and titles, 0 one-word last lines. Pass.
+5. The lobby hero's height (REVIEW.md, the owner's question on a shorter hero on short screens): person-only, left unchanged. It does not block the lane.
+- Set 1713 closed: items 1 to 4 pass; item 5 recorded as person-only.
+- Queue status: the phone-layout checks pass across every route. The next real work is a decision the lane can make: none is open in the queue. The next session should pick a new Vision item from the goal (for example, a measured landscape-height rule for the slot family, or a new arcade-stat check) and write it with its check.
