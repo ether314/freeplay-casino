@@ -1170,3 +1170,16 @@ export const artBeadString = () => {
   }
   return frame('beads', ...out);
 };
+
+export const artTightrope = () => {
+  // a rope of seven cells with a gold marker near one end and arrows for the steps taken
+  const out = [];
+  for (let i = 0; i < 7; i++) {
+    const x = 10 + i * 26;
+    const edge = i === 0 || i === 6;
+    out.push(el('rect', { x, y: 62, width: 22, height: 34, rx: 6, fill: edge ? 'rgba(255,139,149,0.35)' : 'rgba(255,255,255,0.12)', stroke: edge ? '#ff8b95' : 'rgba(255,255,255,0.4)', 'stroke-width': 2.5 }));
+  }
+  out.push(el('circle', { cx: 10 + 5 * 26 + 11, cy: 79, r: 9, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('path', { d: 'M24 44 H140 M132 36 L142 44 L132 52', fill: 'none', stroke: SKY, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('tightrope', ...out);
+};

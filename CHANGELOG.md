@@ -1,3 +1,9 @@
+## Games lane: new game Tightrope and Tightrope Boost
+
+A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.
+## Art lane: the Gem Pairs lobby tile loads the picture for its own size
+
+The Gem Pairs lobby tile used to load a 1200 px picture at 1x and a 2400 px picture at 1.25x and 2x, drawn at 2.7 to 6.8 times their box. It now has sixteen density copies (420 to 1470 px, 10 to 25 KB) that stay within 1.5 times the narrowest box at every screen density. The game stage uses its own seven copies (queue 143).
 ## UI lane: the Lottery's Draw button is on screen at 900 by 700
 
 On a short tablet screen (900 to 1100px wide and 700px tall or less), the Lottery's Draw button sat below the bottom edge. The gaps above it are tighter now, so the button is visible without scrolling.
