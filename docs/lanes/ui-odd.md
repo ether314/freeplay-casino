@@ -6686,3 +6686,8 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Change (UI-O1357-1, app.css, end of file): the two-column arrangement of Latin Check (UI-O1326-1), for the three base classes (boosts share them): the head across both columns, the bet panel at the top of the right column at 88 percent zoom, the message under it, the rest on the left.
 - Checks: landscape-check 568 by 320 and 667 by 375 on the six routes: 0 below, sideways 0. Audit at 320 and 390 on the six routes: clean. Full 568 by 320 run after the change: 20 below, the baseline (359 screens, sideways 0). The report is refreshed.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1358 (2026-12-10): the two other landscape heights on the merged tree: 15 below each, the known set
+- 667 by 375: 361 screens, 15 below, sideways 0, Close out of reach 0. 844 by 390: 361 screens, 15 below, sideways 0, Close out of reach 0.
+- Both lists are the known set (stage art, the sins group, gem and vault, Lottery). The three games added in set 1357 do not fold at either height.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
