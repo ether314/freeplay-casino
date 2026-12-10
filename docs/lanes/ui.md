@@ -51089,3 +51089,40 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1801. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1802. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1800.
+
+## Set 1511 (items 1800 to 1802 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1800: `audit.cjs --ids symmetrygridboost,mirrormaze,mirrormazeboost,tidepools,tidepoolsboost,roombooking --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1801: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1802: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after roombooking in `audit.cjs list`:
+  1803. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1804. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1805. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1803.
+
+## Set 1512 (items 1803 to 1805 done; set 1511 shipped on retry)
+- weekly figure: not visible. five-hour figure: not visible
+- Set 1511 ship: the worker restarted during the ship (exit 137) after the notes commit f6637b57 was made locally. Retried on the user's "Try again": shipped 17c324e8 to main, smoke test passed.
+- Item 1803: `audit.cjs --ids roombookingboost,mapcolors,mapcolorsboost,hailstone,hailstoneboost,dialspread --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1804: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1805: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after dialspread in `audit.cjs list`:
+  1806. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1807. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1808. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1806.
+
+## Set 1513 (items 1806 to 1808 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1806: `audit.cjs --ids dialspreadboost,bracket,bracketboost,balancebeam,balancebeamboost,cyclecount --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1807: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1808: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after cyclecount in `audit.cjs list`:
+  1809. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1810. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1811. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1809.
