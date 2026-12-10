@@ -18,6 +18,19 @@
     (fill-poly image layer (poly (pt 0 (* w -0.5)) (pt 0 0) (pt (* len 0.64) 0) (pt len 0) (pt (* len 0.64) (* w -0.43))) c1)
     (fill-poly image layer (poly (pt 0 0) (pt 0 (* w 0.5)) (pt (* len 0.64) (* w 0.43)) (pt len 0) (pt (* len 0.64) 0)) c2)))
 
+; round 48 (Hollowmoon): a crescent moon of outer radius `r` whose tips point along angle `a`, its middle (the outer arc's far side) on (x, y): c1 for the whole, c2 for a thin inner rim
+(define (back-crescent image layer x y a r c1 c2)
+  (let* ((ca (cos a)) (sa (sin a)))
+    (define (pt u v) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca))))
+    (define (arc cx rr from to n)
+      (let loop ((i 0) (acc '()))
+        (if (> i n)
+            (reverse acc)
+            (let ((ang (+ from (* (- to from) (/ i n 1.0)))))
+              (loop (+ i 1) (append (reverse (pt (+ cx (* rr (cos ang))) (* rr (sin ang)))) acc))))))
+    (let* ((outer (arc 0 r 0.810 5.473 12)) (inner (arc (* r 0.35) (* r 0.8) 5.150 1.133 12)))
+      (fill-poly image layer (append outer (list-tail inner 2)) c1))))
+
 ; round 47 (Stormcrest): a lightning bolt of length `len` and width `w` along angle `a`, centered on (x, y): the whole bolt in c1 and a smaller one inside it in c2
 (define (back-bolt image layer x y a len w c1 c2)
   (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
@@ -41,7 +54,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (clean (or (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (clean (or (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -384,6 +397,31 @@
                       (begin
                         (fill-ellipse image gl x y (* len 1.2) (* len 1.2) '(50 70 110) (* len 0.9))
                         (fill-poly image bl (list x (- y len) (+ x 2.4) (- y len) (- (+ x 2.4) (* len 0.34)) (+ y len) (- x (* len 0.34)) (+ y len)) '(190 214 242))))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Hollowmoon: a ring of ten harvest moons round the compass star (crescents, orange and cream in turn, with a small pumpkin between each pair) and drifting wisps (wholly inside the canvas, clear of the title bands)
+    (if moon
+        (let ((mn (new-layer image "moons" W H LAYER-MODE-NORMAL 96)) (gl (new-layer image "moon-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(250 222 190))
+          (gimp-edit-fill mn FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (xc (+ cx (* 222 (cos a)))) (yc (+ cy (* 222 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl xc yc 36 36 (if (even? k) '(150 80 20) '(130 110 50)) 24)
+                  (back-crescent image mn (+ xc (* 26 (cos a))) (+ yc (* 26 (sin a))) (+ a 3.1416) 50 (if (even? k) '(255 164 54) '(255 232 170)) '(0 0 0))
+                  (moon-pumpkin image mn xb yb 14 '(240 120 24))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image mn 0.5 0.5 0)
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2.2 4.6)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) (if (even? k) '(130 70 24) '(40 110 80)) (* rad 1.6))
+                        (fill-ellipse image gl x y rad rad (if (even? k) '(255 214 150) '(190 255 220)) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; the compass star: eight points, long on the axes

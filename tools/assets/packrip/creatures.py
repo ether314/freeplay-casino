@@ -351,6 +351,66 @@ def bolt_mesh(name, center, h, thick, mat, rot=None):
     return to_obj(name, bm, mat, smooth=False)
 
 
+def flat_poly_mesh(name, pts, thick, center, mat, rot=None):
+    """A flat extruded polygon (x, z points, concave allowed), `thick` each side, centered on `center`; flat-shaded."""
+    bm = bmesh.new()
+    top = [bm.verts.new((x, -thick, z)) for x, z in pts]
+    bot = [bm.verts.new((x, thick, z)) for x, z in pts]
+    bm.faces.new(top)
+    bm.faces.new(bot[::-1])
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((top[i], top[j], bot[j], bot[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method="BEAUTY", ngon_method="EAR_CLIP")
+    bmesh.ops.transform(bm, matrix=xform(center, (1, 1, 1), rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
+def crescent_pts(r, n=14):
+    """Round 48 (Hollowmoon): the outline of a crescent of outer radius `r`, its two tips pointing up (+z), as (x, z) points."""
+    t0 = math.radians(46.4)
+    pts = []
+    for i in range(n + 1):  # the outer arc through the far side (the bulge, at -z)
+        a = t0 + (2 * math.pi - 2 * t0) * i / n
+        pts.append((math.sin(a) * r, math.cos(a) * r))
+    for i in range(1, n):  # the inner arc back, a smaller circle moved toward the tips (without its two end points, which the outer arc already has)
+        a = math.radians(295.1) - math.radians(295.1 - 64.9) * i / n
+        pts.append((math.sin(a) * r * 0.8, (0.35 + 0.8 * math.cos(a)) * r))
+    return pts
+
+
+def crescent_mesh(name, center, r, thick, mat, rot=None):
+    """A crescent moon cupped upward, `r` across at the widest; it is centered on `center`."""
+    return flat_poly_mesh(name, crescent_pts(r), thick, center, mat, rot)
+
+
+def bat_mesh(name, center, w, thick, mat, rot=None):
+    """A flat bat with scalloped wings, `w` wide; centered on `center`."""
+    right = [(0.08, 0.5), (0.14, 0.28), (0.5, 0.52), (1.0, 0.3), (0.82, 0.04), (0.78, -0.24), (0.56, -0.04), (0.42, -0.3), (0.22, -0.06), (0.1, -0.24)]
+    pts = [(0.0, 0.3)] + right + [(0.0, -0.14)] + [(-x, z) for x, z in reversed(right)]
+    return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in pts], thick, center, mat, rot)
+
+
+def pumpkin_objs(name, center, r, mat, stem_mat, rot=None):
+    """A ribbed pumpkin with a short stem, as two objects (body, stem): a sphere squashed in z with eight ribs."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0)
+    for v in bm.verts:
+        k = 1.0 + 0.1 * math.cos(8.0 * math.atan2(v.co.y, v.co.x))
+        v.co.x *= k
+        v.co.y *= k
+        v.co.z *= 0.8
+        if v.co.z > 0.62:  # a dimple round the stem
+            v.co.z -= 0.14 * (v.co.z - 0.62) / 0.18
+    bmesh.ops.transform(bm, matrix=xform(center, (r, r, r), rot), verts=bm.verts)
+    body = to_obj(name, bm, mat)
+    sb = bmesh.new()
+    bmesh.ops.create_cone(sb, cap_ends=True, cap_tris=False, segments=8, radius1=0.17, radius2=0.11, depth=0.34, matrix=Matrix.Translation((0.03, 0, 0.74)))
+    bmesh.ops.transform(sb, matrix=xform(center, (r, r, r), rot), verts=sb.verts)
+    return [body, to_obj(name + "s", sb, stem_mat, smooth=False)]
+
+
 # ---------------------------------------------------------------- the creature
 class Build:
     def __init__(self, c):
@@ -612,6 +672,13 @@ class Build:
             cols = [wh, cy, ye, cy, wh]
             for i, x, y, h_, mid in tips:
                 self.add(bolt_mesh("cb", Vector((x, y - 0.03, zt + 0.05 + h_ * 0.55)), 0.36 + 0.22 * mid + 0.1, 0.03, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
+        elif kind == "moon":  # a dark iron band and five crescent moons cupped upward: plum and harvest orange outside, moon cream in the middle
+            vi, og, cr, ir = self.trim_mats("moon")
+            band(ir)
+            cols = [vi, og, cr, og, vi]
+            for i, x, y, h_, mid in tips:
+                rr = 0.23 + 0.09 * mid
+                self.add(crescent_mesh("cm", Vector((x, y - 0.03, zt + 0.02 + rr * 0.85)), rr, 0.03, cols[i], rot=rot_euler(0, (i - 2) * 0.22, 0)))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -687,6 +754,8 @@ class Build:
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
             # round 45 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
             "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
+            # round 48 (Hollowmoon): plum-violet, harvest-orange and moon-cream glow, and a dark iron band
+            "moon": (emissive("mvi", hsl(282, 0.8, 0.6), 2.6), emissive("mog", hsl(28, 1.0, 0.52), 3.0), emissive("mcr", hsl(46, 0.9, 0.7), 2.4), principled("mir", hsl(285, 0.2, 0.3), rough=0.35, metal=1.0, coat=0.3)),
             # round 47 (Stormcrest): electric yellow, cyan-white and white-hot lightning, and a slate-steel band
             "bolt": (emissive("bye", hsl(50, 1.0, 0.5), 3.4), emissive("bcy", hsl(192, 0.95, 0.62), 3.2), emissive("bwh", (1.0, 0.96, 0.7, 1), 4.2), principled("bst", hsl(215, 0.22, 0.42), rough=0.3, metal=1.0, coat=0.3)),
             # round 43 (Sweetmoor): strawberry, mint and lemon gumdrop glass, and a cream sugar white
@@ -715,6 +784,8 @@ class Build:
             self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
         elif kind == "crystal":  # a six-sided crystal standing on the base, in one of three colors
             self.add(crystal_mesh("mx", base, 0.062 * w + 0.02, L * 1.05, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+        elif kind == "moon":  # a crescent moon in plum, orange or cream, its tips along d
+            self.add(crescent_mesh("mm", base + d * L * 0.45, L * (0.42 + 0.16 * mid) + 0.03, 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bolt":  # a lightning bolt in yellow, cyan-white or white-hot
             self.add(bolt_mesh("mb", base + d * L * 0.5, L * (1.1 + 0.3 * mid), 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "candy":  # a gumdrop in one of three colors with a sugar-white tip
@@ -871,7 +942,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1371,6 +1442,44 @@ def storm_props(c, rng, fit):
     return props
 
 
+def moon_props(c, rng, fit):
+    """Hollowmoon's props: pumpkins, bats, little crescent moons, green wisps, cream stars and, from Epic, thin rings of harvest light."""
+    hw, z0, z1 = fit
+    props = []
+    stem = principled("stem", hsl(95, 0.5, 0.28), rough=0.6)
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.85, 1.5)
+        if i % 3 == 0:  # a pumpkin, glowing a little from inside
+            m = principled("pump", hsl(rng.uniform(22, 32), 0.95, 0.5), rough=0.4, sss=0.4, emit=hsl(28, 1.0, 0.5), estr=0.9)
+            props += pumpkin_objs("pk", P, 0.1 * s, m, stem, rot=rot_euler(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3)))
+        elif i % 3 == 1:  # a bat, plum with a faint glow so it does not vanish into the night
+            props.append(bat_mesh("bat", P, 0.3 * s, 0.02, principled("batm", hsl(285, 0.55, 0.42), rough=0.7, emit=hsl(285, 0.6, 0.4), estr=0.8), rot=rot_euler(0, rng.uniform(-0.5, 0.5), 0)))
+        else:  # a little crescent moon
+            props.append(crescent_mesh("cres", P, 0.12 * s, 0.02, emissive("pcr", hsl(rng.choice((28, 46, 282)), 0.9, 0.7), 3.6), rot=rot_euler(0, rng.uniform(-0.8, 0.8), 0)))
+    for i in range(10 + c["rarity"] * 3):  # green wisps
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        props.append(ell("wisp", P, (0.026, 0.026, 0.026), emissive("wispm", hsl(rng.choice((150, 165, 28)), 0.8, 0.7), 6.0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # cream sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(40, 52), 0.8, 0.85), 7.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a ring of harvest light: orange, and a second cream one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(28 if k == 0 else 48, 0.95, 0.62), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1397,6 +1506,8 @@ def spawn_props(c, rng, fit):
         return cave_props(c, rng, fit)
     if c.get("set") == "stormcrest":
         return storm_props(c, rng, fit)
+    if c.get("set") == "hollowmoon":
+        return moon_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
