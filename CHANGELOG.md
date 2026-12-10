@@ -1,3 +1,7 @@
+## Games lane: new game Mailbox Mix and Mailbox Mix Boost
+
+- Six letters mixed into six mailboxes; the number of loops (cycles) pays and the longest loop is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Ladder Rungs and Ladder Rungs Boost
 
 - Five dice in a row; the longest climb of rising faces pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
@@ -12,6 +16,14 @@ On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game sc
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Mines grid loads a copy cut to its square
+
+- The Mines grid's backdrop is cut to its square box (330 by 330 at 1x, 660 by 660 at 2x) from the same master, instead of copies up to 1600 pixels wide. Overdraw falls from 2.18 and 1.82 to 1.01 on desktop and 1.25 on a phone. The picture is unchanged. The parked Mines lobby tile is unchanged.
+
+## Art lane: the Gem Swap board loads a copy cut to its square
+
+- The Gem Swap board's backdrop is cut to its square box (380 by 380 at 1x, 760 by 760 at 2x) from the same centre crop the board already shows, instead of copies up to 2400 pixels wide. Overdraw falls from 2.11 and 1.79 to 1.0 on desktop and 1.06 on a phone at 2x. The picture is unchanged.
+
 ## Art lane: the Pegs board backdrop loads a copy cut to its board
 
 - The Pachinko board's backdrop is cut to the board's own 360 by 540 box (360 by 540 at 1x, 720 by 1080 at 2x) from the same centre crop the board already shows, instead of a 1200 or 2400 pixel copy cropped down on every paint. Overdraw falls from 3.33 to 1.0 at both widths. The picture is unchanged.
