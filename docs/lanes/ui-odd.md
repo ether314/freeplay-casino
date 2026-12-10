@@ -8671,7 +8671,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - Measured after the change: 900 by 600 full list (two halves): folds 103 against 116 before (98 + 18); 15 routes fixed (envy, gem3d, gemhd, girls, gluttony, greed, lust, plinko, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath); no route newly folds (the two dragontigerboost and plinkoboost lines that differed were a flaky NO-BUTTON in the long run; the pre-change tree gives the same 626 and 743 px). Overlap 0 and clip 0 on the 15 at 900 by 600; audit at 900 clean (gem3d, slots, plinko); fold 0 for the 15 at 1100 by 700; fold 0 on the four slot routes at 900 by 700, 1024 by 600 and 1100 by 700.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Vision list (refreshed after set 1483, 2026-12-10)
+## Queue for set 1493 (three items; start item 1 next)
+1. Full 1024 by 600 fold census against the pre-change tree (two halves; base worktree at c226c363e, removed afterwards). Check: no route newly folds at 1024 by 600 that fitted before; the fixed list named.
+2. Full 1100 by 700 fold census against the pre-change tree, the same method. Check: the same.
+3. Vision refresh after set 1493 (five new items with checks).
+
+## Vision list (refreshed after set 1493)
+1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
+2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
+3. Tablet landscape 900 by 600 card family and Lottery: confirm the Deal and Draw (the two-column rules of sets 1467 and 1468) still sit on screen after the set 1492 change. Check: fold list 0.
+4. The Lottery at 900 by 600 and 1100 by 700 (Draw on screen per sets 1460 and 1467). Check: fold 0.
+5. Phone 390 by 844 full census after sets 1480 to 1492 (the committed bar; the band rules should not reach it). Check: folds only the recorded ones (none expected).
+
+## Vision list (refreshed after set 1483, 2026-12-10, superseded by the list above)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
 3. The Pack Rip stage height after each merge that touches css/packrip.css.
