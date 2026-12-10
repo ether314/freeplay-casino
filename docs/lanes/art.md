@@ -14866,7 +14866,15 @@ QUEUE 41 (written 2026-12-10, each item names its check):
 - (b) Vision: Plinko's peg rows are cramped under the ball at 2x. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 41, written 2026-12-10): (b) Plinko peg spacing at 2x.
+- (a) DECIDED, no change (2026-12-10): Scratch Card shows the revealed symbols, not a scratch cover. The copy ("scratch three of a kind") does not promise a cover, and the picture reads as a scratch card. Rejected alternative: add a silver cover.
+- (b) DONE, no change (2026-12-10): Plinko's pegs read as a board at 2x with the ball above the bins.
+
+QUEUE 42 (written 2026-12-10, each item names its check):
+- (a) Vision: Wheel-style tiles still on the lobby's shared art (lobby.artWheel). Count the tiles that use it now (grep) and read one at 390. Check: count recorded, tile read at 390, decision recorded.
+- (b) Vision: Dice Race's dice above the lanes (queue 39 a): no change. Nothing to do.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 42, written 2026-12-10): (a) count and read the lobby.artWheel tiles.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
