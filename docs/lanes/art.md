@@ -15968,3 +15968,21 @@ QUEUE 20 (written 2026-12-10, each item names its check):
 - (c) Twin Reels and Twin Reels Boost: the gold bars are small at 390; read them at 2x and enlarge only if the bars do not read. Check: tile read at 2x, audit on twinreels and twinreelsboost.
 
 Queue 20 (b) Chuck-a-luck dice gold trim (2026-12-10): done, read at 2x, audit clean at 320 and 390 on chuckaluck and chuckaluckboost.
+
+## Rules for the row check (standing, 2026-12-10)
+
+- Row rule: items in one picture row sit within 15% of the mean of that row's own members, in drawn area. Exception, recorded: one deliberate focal centre may be larger (Bell Bonus, and the three-coin rows: Triple Heads, Majority Coins, Pick a Coin, Coin Match Three, with their Boosts). The sides must match each other. Any other row over 15% is fixed.
+- A rotated element's box is its bounding box: `tile-boxes.cjs` reads getBoundingClientRect, so a card rotated 9° or 10° reads about 90×116 instead of 74×106. Compare cards by their unrotated size (74×106 for `.mini-card`), not by a rotated box. Queue 127 (b) found all cards equal in true size; the card differences are rotation only.
+
+## Queue 127 results (2026-12-10)
+
+- (a) DONE: rule and exception written above.
+- (b) DONE: card-only rows at 390 px, `tile-boxes.cjs SEL=".mini-card"`. Rows measured: Pick a Suit, Same Color Pair, Twin Cards, Pair Parity, Lucky Seven Cards, Double Ace, Flush Three, Both Low, Red Dog, Rising Three, Let It Ride. Every card is 74×106 unrotated (`.mini-card` in `css/app.css:253`); the bounding boxes differ only by the nth-of-type rotations (`app.css:256-258`). No size fix needed. Recorded so the next session reads the rotation, not the size.
+- (c) Standing: badge check unchanged.
+
+QUEUE 128 (written 2026-12-10, each item names its check):
+- (a) `tools/assets/tile-boxes.cjs`: print each element's layout size (`offsetWidth`, `offsetHeight`, which ignore transforms) beside its bounding box. Check: `TILE="Red Dog" SEL=".mini-card"` prints 74×106 for both cards; the old bounding-box numbers still print.
+- (b) Re-run the card check through the new layout sizes for the eleven rows in queue 127 (b). Check: a table in these notes, every card 74×106.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after any picture change; the list stays the same or shorter.
+
+NEXT (queue 128, written 2026-12-10): (a) add layout sizes to `tools/assets/tile-boxes.cjs`.
