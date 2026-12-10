@@ -68,7 +68,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 /* Lobby tiles: the same illustrated backdrops the games use, behind each tile's drawn shapes, so a tile looks like the game it opens. The
    original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the
    selectors are a little more specific. */
-.art.art-penalty { background: url('../assets/bg-stadium.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
+.art.art-penalty { background: image-set(url('../assets/bg-stadium-1100.webp') 1x, url('../assets/bg-stadium-2200.webp') 2x) center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
 .art.art-marbles { background: url('../assets/bg-marbles.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-pachinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-plinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
@@ -99,7 +99,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 /* Penalty Shootout: a stadium behind the goal (floodlights, crowd and ad boards, seen through the net) and a perspective pitch with its
    box lines. penalty.css loads after this file, so the selectors are a little more specific. The ball, the keeper, the zones and the
    penalty spot are the game's own. */
-.penalty .pen-stage { background: url('../assets/bg-stadium.svg') center / cover no-repeat; border-radius: 18px; }
+.penalty .pen-stage { background: image-set(url('../assets/bg-stadium-1100.webp') 1x, url('../assets/bg-stadium-2200.webp') 2x) center / cover no-repeat; border-radius: 18px; }
 .penalty .pen-pitch { background: url('../assets/bg-pitch.svg') 0 0 / 100% 100% no-repeat, #1b7d4c; }
 /* penalty.css bleeds the pitch 2% past each side of the stage; at 390 px that ran 9 to 381px, outside the 16px gutter and wider than the goal above it. Phone widths stop it at the stage edge. */
 @media (max-width: 533px) { .penalty .pen-pitch { left: 0; right: 0; } }
