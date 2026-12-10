@@ -1,3 +1,23 @@
+## Art lane: the diamond and bars win glows load 18 to 39 KB less
+
+When the diamond or the bars win on a laptop or a tablet, its glow now loads the original 19 KB or 42 KB picture instead of a re-cut 58 KB or 60 KB copy; the four gems save 5 to 7 KB each. The glow looks the same.
+
+## Art lane: the Gem Rush reels load half the picture bytes on a phone held sideways
+
+On a phone held sideways (an iPhone at 844 by 390, 740 by 360 and the like, 480 to 900 px wide and 430 px high or less) the reel pictures now load copies sized to the reel as it is drawn, not the largest ones. A sideways 3x phone loads 155 to 274 KB less (six to eight symbols: 319 to 165 KB at 844 by 390, 448 to 174 KB at 740 by 360). They stay as sharp (44 dB or better of a 41 dB target); size and layout are unchanged.
+
+## Art lane: the Lucky Five picture shows three lines
+
+The Lucky Five tile drew one payline under five reels; the game pays on three lines. Each reel now shows three symbols with three gold paylines.
+
+## Art lane: the Magic Square Boost picture clears its BOOSTED badge
+
+The BOOSTED badge covered the top-left corner of the magic square picture. The grid moves right so its corner clears the badge (the plain tile shares the picture).
+
+## Art lane: the Subset Sum Boost picture clears its BOOSTED badge
+
+The sum above the tiles touched the BOOSTED badge. The picture moves down 8 units; the plain tile shares it.
+
 ## Art lane: the Tide Pools Boost picture clears its BOOSTED badge
 
 The BOOSTED badge covered the top-left cell of the Tide Pools picture. The grid now starts below the badge (the plain tile shares the picture).
@@ -27,9 +47,9 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
-## UI lane: Mines on a phone held sideways has a larger grid and its bet dock beside it
+## UI lane: Mines on a phone held sideways has a larger grid, and its bet dock sits beside it
 
-On 667 by 375 and 844 by 390 the Mines grid was 28 px wide, so its cells were 14 px and the bet dock sat over it. The grid is 20 to 23 px cells now, the message and bet dock sit in the right-hand column, and Start stays in view. At 568 by 320 the screen keeps its previous layout. The rules are at the end of `css/app.css`.
+On 667 by 375 and 844 by 390 the Mines grid was 28 px wide, so its cells were 14 px and the bet dock sat over it. The grid is 18 to 21 px cells now, its labels stay at 11 px or more, the message and bet dock sit in the right-hand column, and Start stays in view. At 568 by 320 the screen keeps its previous layout. The rules are at the end of `css/app.css`.
 
 ## UI lane: roulette's bet chips are 44 px with wider gaps, and Gem Dig's grid has wider gaps, on a 320 px phone
 

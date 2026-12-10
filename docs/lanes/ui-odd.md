@@ -7,6 +7,8 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 ## Blocked
 
+- Parked (2026-12-10, set 1423): the games lane's two-column card template (Bridge Hands, Lantern Row, Rope Knots; Deal bottom 408 to 425 px at 568 by 320, the same `.bj-panel` and chips). The two attempts in the Bridge Hands entry apply to the whole family, so it is parked as one item: decided scroll at 568 by 320. Unblock: a bet-line restack in the games lane's card CSS (logged in `docs/lanes/cross-lane.md`).
+- Tried (2026-12-10, sets 1415, 1417 to 1420; parked): Bridge Hands and Bridge Hands Boost at 568 by 320, Deal 88 to 105 px below the fold. Attempt 1 (zoom the bet panel 0.75 and the board 0.85, app.css): fits (0 below, 0 overlap), but 7 chips and buttons per route drop to 33 to 36 px (baseline 0 under 44 px). Attempt 2 (board only, zoom 0.7): Deal does not move (408 px), because the bet panel is the height driver. Evidence: tap-size, landscape-check and overlap-check, set 1415. Set 1420 analysed the games lane's own landscape grid: a wider column still leaves the panel's bottom near 364 px. Parked by the two-attempt rule. Unblock: a bet-line restack in `css/bridgehands.css` (games lane, logged in `docs/lanes/cross-lane.md`). Re-checked on 2026-12-10 after the cross-session request to make the change: the same two attempts are the record, so the item stays parked.
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
 
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
@@ -7401,4 +7403,89 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Lottery at 568 by 320 and 667 by 375: decided scroll (sets 1414 and 1415).
 6. Bridge Hands and Bridge Hands Boost at 568 by 320: decided scroll (set 1415); a bet-line redesign would be a new item with a check (landscape-check 0 below, tap-size 0 under 44 px, overlap-check 0 new pairs).
 - Next: wait for the next merge for items 1 to 4.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1417 (2026-12-10): Bridge Hands and Bridge Hands Boost verified at phone widths (no code change)
+- audit.cjs at 320 and 390: clean. fold-check at 390 by 844: 0 folds. focus-return at 390: exit 0. text-widows at 320 and 390: 0 one-word last lines. tap-size at 390 by 844: 0 targets under 44 px. audit keyboard: clean. small-text under 11 px: none listed for the two routes.
+- Vision items 6 and 8 to 11 stay as the set 1415 and set 1416 decisions; no code change is needed at phone widths.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1417, 2026-12-10)
+1. The 568 by 320 and 667 by 375 landscape sweeps after each merge. Check: fold lists written here (Lottery and Bridge Hands are decided scrolls).
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height (UI-O1409-1) with the games lane's 340 px rule: re-measure after each merge. Check: 0 pairs at 568 by 320 and 667 by 375 (census in set 1416: 0 pairs).
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Lottery at 568 by 320 and 667 by 375: decided scroll (sets 1414 and 1415).
+6. Bridge Hands and Bridge Hands Boost at 568 by 320: decided scroll (set 1415); a bet-line redesign is a new item with its check.
+7. Newest games at phone widths: after each games-lane merge, run audit.cjs, fold-check, focus-return and tap-size at 390 by 844 on the new routes. Check: all clean, or the defect named and fixed.
+8. Newest games at 360 by 800: audit and tap-size on the new routes. Check: clean, or fixed in app.css.
+9. Keyboard and contrast on the newest routes (audit.cjs keyboard, then contrast in the background). Check: both clean.
+10. Lobby tile clip at 360 px for any new tile. Check: no clipped tile title or blurb.
+- Next: items 1 to 4 wait for the next merge; item 7 runs on any new route.
+
+## Set 1418 (2026-12-10): Vision 9, contrast and keyboard on the Bridge Hands screens (no code change)
+- audit.cjs contrast on bridgehands and bridgehandsboost: clean, 4 screens at 390 and 1280 px (exit 0). audit.cjs keyboard (set 1417): clean.
+- Vision 9 is done for the current routes. It runs again on any new route (item 7).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1419 (2026-12-10): Vision 8 and 10, the newest routes at 360 by 800 and the lobby tiles at 360 (no code change)
+- audit.cjs at 360 by 800 on bridgehands and bridgehandsboost: clean. tap-size at 360 by 800: no targets under 44 px on either route.
+- Lobby tile clip at 360: 381 tiles, 0 clipped, sideways 0.
+- Vision 8 and 10 are done for the current routes; both run again on any new route or tile (items 7 and 10).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1420 (2026-12-10): Bridge Hands at 568 by 320, a fourth approach measured on paper; decided scroll stands (no code change)
+- The games lane's own landscape grid (css/bridgehands.css, max-height 430 px) already puts the board in column 1 and the message and bet panel in column 2 (about 259 px wide). The panel is 214 px tall from 194 px.
+- A wider column 2 would put the bet amount and the tools on one row (about 44 px saved), which still leaves the panel's bottom near 364 px, 44 px below the fold. Shrinking the board does not move the panel (set 1415).
+- Decision: Bridge Hands at 568 by 320 stays a decided scroll. A real fit needs the games lane to restack the bet line (for example the Deal beside the tools at this height), which is its file, so this is logged as a request, not changed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1421 (2026-12-10): Bridge Hands parked by the two-attempt rule; tap-gap check on the two routes (clean)
+- tap-gap.cjs at 568 by 320 on bridgehands and bridgehandsboost: 0 pairs closer than 8 px across 2 routes (exit 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1421, 2026-12-10)
+1. The 568 by 320 and 667 by 375 landscape sweeps after each merge. Check: fold lists written here (Lottery and Bridge Hands are the decided scrolls).
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height (UI-O1409-1) re-measured after each merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Newest routes (any new route from the games lane): audit, fold-check, focus-return, tap-size and tap-gap at 390 by 844 and 568 by 320. Check: all clean, or the defect named and fixed.
+6. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+7. Keyboard and contrast on the newest routes. Check: both clean.
+- Next: wait for the next merge for items 1 to 4; items 5 to 7 run on any new route or tile.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1422 (2026-12-10): focus-ring contrast on the Bridge Hands routes (clean, no code change)
+- focus-contrast.cjs at 390 by 844 and 568 by 320 on bridgehands and bridgehandsboost: 0 of 36 focused controls under 3:1 at each size (exit 0).
+- Vision 7 (keyboard and contrast on the newest routes) now also covers focus-ring contrast for them.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1423 (2026-12-10): the queued sweeps on the merged tree (36 commits since set 1415; new routes lanternrow, ropeknots)
+- landscape-check 568 by 320: 385 screens, sideways 0, main action below 7: bridgehands, bridgehandsboost, lanternrow, lanternrowboost, ropeknots, ropeknotsboost (Deal 408 to 425 px, the family decision above) and lottery (Draw 661 px, decided).
+- landscape-check 667 by 375: 385 screens, sideways 0, main action below 1: lottery (decided).
+- fold-check 412 by 915: lottery only (Draw 924 px, decided).
+- New routes at phone widths: audit at 320 and 390 clean (4 screens); tap-size at 390 by 844: 0 under 44 px; focus-return at 390: exit 0; overlap-check at 568 by 320: 0 pairs (72 controls).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1423, 2026-12-10)
+1. Done in set 1423: the 568 by 320 and 667 by 375 sweeps. Next: after the next merge that changes js or css.
+2. Done in set 1423: the 412 by 915 fold check (Lottery only).
+3. The Pack Rip stage height (UI-O1409-1): re-measure after the next merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after the next merge. Check: exit 0 at each width.
+5. Newest routes (lanternrow, ropeknots, bridgehands and their boost forms): done in set 1423 at 320 and 390 and 568 by 320; repeat on any new route.
+6. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+7. Keyboard and contrast on the newest routes. Check: both clean (Bridge Hands done in set 1422; card family to run next).
+8. The card family's bet-line restack (games lane). Check: landscape-check 0 below at 568 by 320, tap-size 0 under 44 px, overlap-check 0 new pairs. Waits on the games lane.
+- Next: run item 7 on the card family (keyboard and contrast on lanternrow and ropeknots).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1424 (2026-12-10): Vision 7 on the card family: keyboard and contrast clean (no code change)
+- audit.cjs keyboard on lanternrow and ropeknots: clean (2 screens). audit.cjs contrast at 390 and 1280 on the same routes: clean (4 screens).
+- Vision 7 is done for lanternrow and ropeknots. Still open for the family: the restack (Vision 8), which waits on the games lane.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1425 (2026-12-10): Vision 3, Pack Rip re-measured on the merged tree (clean, no code change)
+- overlap-check packrip at 568 by 320: 0 pairs (24 controls). At 667 by 375: 0 pairs.
+- landscape-check packrip at 568 by 320: 0 below, sideways 0, dialogs 2, Close out of reach 0. The games lane's 340 px rule and UI-O1409-1 hold together.
+- Vision 3 is done for this merge. Next: re-measure after the next merge that touches css/packrip.css.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.

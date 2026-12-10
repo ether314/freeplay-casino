@@ -2716,8 +2716,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game.mines { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; align-items: start; }
   body .game.mines > .game-head { grid-column: 1 / -1; }
   body .game.mines > .mn-screen { display: contents; }
-  body .game.mines .mn-readout { grid-column: 1; grid-row: 2; zoom: 0.7; justify-self: center; }
-  body .game.mines .mn-grid { grid-column: 1; grid-row: 3; justify-self: center; width: min(380px, 92vw, calc(100vh - 214px)); }
+  body .game.mines .mn-readout { grid-column: 1; grid-row: 2; zoom: 0.85; justify-self: center; }
+  body .game.mines .mn-grid { grid-column: 1; grid-row: 3; justify-self: center; width: min(380px, 92vw, calc(100vh - 225px)); }
+  body .game.mines > .bj-panel .chip { font-size: 13px; } /* the dock's 0.9 zoom would print 12 px chip labels at 10.8 px */
   body .game.mines .dice-message { grid-column: 2; grid-row: 2; }
   body .game.mines > .bj-panel { grid-column: 2; grid-row: 3; position: static; max-width: none; margin-top: 0; zoom: 0.9; }
   body .game.mines > .dice-modes { grid-column: 2; grid-row: 4; }
