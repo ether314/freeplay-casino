@@ -561,6 +561,17 @@ class Build:
                     sx = x + (0.1 if i == 3 else -0.1)
                     self.add(tube("cps", [Vector((x, y, zt + h_ * 0.4)), Vector((sx, y, zt + h_ * 0.4 + 0.2))], [0.05, 0.025], coral, seg=8))
                     self.add(ell("cpl2", Vector((sx, y, zt + h_ * 0.4 + 0.22)), (0.055, 0.055, 0.055), pearl))
+        elif kind == "candy":  # lollipops: cream sticks and peppermint-target discs in strawberry, mint and lemon
+            sm, mt, ln, cr = self.trim_mats("candy")
+            band(cr)
+            cols = [sm, mt, ln, mt, sm]
+            for i, x, y, h_, mid in tips:
+                prong(x, y, h_ * 0.5, cr, 0.06, 0.04)
+                cc = Vector((x, y - 0.03, zt + h_ * 0.5 + 0.14))
+                r_ = 0.16 + 0.07 * mid
+                self.add(ell("cd", cc, (r_, 0.04, r_), cols[i]))
+                self.add(ell("cd2", cc + Vector((0, -0.02, 0)), (r_ * 0.66, 0.035, r_ * 0.66), cr))
+                self.add(ell("cd3", cc + Vector((0, -0.04, 0)), (r_ * 0.36, 0.03, r_ * 0.36), cols[i]))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -634,6 +645,8 @@ class Build:
             "sun": (principled("msun", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3),),
             "star": (emissive("mst", hsl(48, 1.0, 0.72), 4.0),),
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
+            # round 43 (Sweetmoor): strawberry, mint and lemon gumdrop glass, and a cream sugar white
+            "candy": tuple(principled(n, hsl(h_, sa, li), rough=0.16, coat=0.9, sss=0.18, emit=hsl(h_, 0.8, 0.52), estr=0.22) for n, h_, sa, li in (("gst", 350, 0.85, 0.62), ("gmt", 150, 0.6, 0.62), ("glm", 52, 0.95, 0.66))) + (principled("gcr", hsl(40, 0.5, 0.93), rough=0.3, sss=0.3, emit=hsl(40, 0.4, 0.8), estr=0.25),),
         }[kind]
 
     def trim_shape(self, kind, mats, base, d, th, L, mid, w=1.0):
@@ -656,6 +669,9 @@ class Build:
             self.add(tube("mr", [base, base + d * (L + 0.2 * (mid > 0.5))], [0.065 * w, 0.022 * w], mats[0], seg=8))
         elif kind == "star":
             self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
+        elif kind == "candy":  # a gumdrop in one of three colors with a sugar-white tip
+            self.add(taper_ell("mg", base + d * L * 0.4, (0.1, 0.085, L * 0.5), mats[int(abs(th) * 7 + L * 9) % 3], rot=rot, pinch=0.45, stretch=1.1))
+            self.add(ell("mgs", base + d * L * 0.82, (0.04, 0.032, 0.04), mats[3], seg=10, rings=6))
 
     def mane(self, kind):
         """A Legend's plume of the set's own shapes, fanned behind its head (round 36; the Legend counterpart of the Mythic's set crown). Same kinds as CROWNS."""
@@ -807,7 +823,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1180,6 +1196,55 @@ def bloom_props(c, rng, fit):
     return props
 
 
+def sweet_props(c, rng, fit):
+    """Sweetmoor's props: gumdrops, lollipops, wrapped candies, sprinkles and sugar sparks and, from Epic, thin rings of candy light."""
+    hw, z0, z1 = fit
+    props = []
+    cols = [(350, 0.85, 0.62), (150, 0.6, 0.62), (52, 0.95, 0.66), (285, 0.6, 0.68), (200, 0.7, 0.68)]
+    cream = principled("pcream", hsl(40, 0.5, 0.93), rough=0.3, sss=0.3, emit=hsl(40, 0.4, 0.8), estr=0.25)
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.95, 1.8)
+        hh, sa, li = cols[int(rng.uniform(0, 5)) % 5]
+        m = principled("candy", hsl(hh, sa, li), rough=0.16, coat=0.9, sss=0.15, emit=hsl(hh, 0.8, 0.5), estr=0.3)
+        if i % 3 == 0:  # a gumdrop: a dome with a sugar-white crust on top
+            props.append(taper_ell("gum", P, (0.07 * s, 0.06 * s, 0.075 * s), m, pinch=0.4, stretch=1.0))
+            props.append(ell("gumc", P + Vector((0, -0.012 * s, 0.062 * s)), (0.022 * s, 0.018 * s, 0.018 * s), cream, seg=10, rings=6))
+        elif i % 3 == 1:  # a lollipop: a disc on a short stick, striped
+            props.append(tube("stick", [P + Vector((0, 0, -0.17 * s)), P], [0.008 * s, 0.008 * s], cream, seg=8))
+            props.append(ell("ldisc", P + Vector((0, 0, 0.02 * s)), (0.07 * s, 0.02 * s, 0.07 * s), m, seg=20, rings=10))
+            props.append(ell("ldisc2", P + Vector((0, -0.012 * s, 0.02 * s)), (0.046 * s, 0.018 * s, 0.046 * s), cream, seg=16, rings=8))
+            props.append(ell("ldisc3", P + Vector((0, -0.022 * s, 0.02 * s)), (0.022 * s, 0.016 * s, 0.022 * s), m, seg=12, rings=6))
+        else:  # a wrapped candy: an oval with a twist at each end
+            ang = rng.uniform(-0.6, 0.6)
+            rot = rot_euler(0, ang, 0)
+            props.append(ell("wrap", P, (0.065 * s, 0.045 * s, 0.045 * s), m, rot=rot, seg=16, rings=10))
+            for sx in (-1, 1):
+                E = P + Vector((math.cos(ang) * sx * 0.08 * s, 0, -math.sin(ang) * sx * 0.08 * s))
+                props.append(taper_ell("twist", E, (0.04 * s, 0.012 * s, 0.03 * s), cream, rot=rot_euler(0, ang + (math.pi / 2 if sx > 0 else -math.pi / 2), 0), pinch=0.2, stretch=1.0))
+    for i in range(10 + c["rarity"] * 3):  # sprinkles, each its own color
+        hh, sa, li = cols[int(rng.uniform(0, 5)) % 5]
+        props.append(ell("spr", Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8))), (0.045, 0.011, 0.011), emissive("sprm", hsl(hh, 0.9, 0.7), 5.0), rot=rot_euler(0, rng.uniform(0, 3.14), 0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # sugar sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(300, 360), 0.7, 0.86), 7.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a ring of candy light: strawberry pink, and a second mint one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(350 if k == 0 else 150, 0.8 if k == 0 else 0.6, 0.78 if k == 0 else 0.74), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1200,6 +1265,8 @@ def spawn_props(c, rng, fit):
         return wood_props(c, rng, fit)
     if c.get("set") == "dawnpetal":
         return bloom_props(c, rng, fit)
+    if c.get("set") == "sweetmoor":
+        return sweet_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
