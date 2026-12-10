@@ -1,3 +1,7 @@
+## Games lane: new game Pancake Sort and Pancake Sort Boost
+
+Six numbered pancakes are stacked in a random order, then the game sorts them the shortest way, flip by flip: a gold spatula slides under the top k pancakes and turns them over, with a running flip count. The fewest flips (0 to 7) pay: an already sorted stack and the two hardest stacks (7 flips) are the rarest and pay most. 96.0000% exact over all 720 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 3 or 4 flips). The simulator checks the flip counts a second way by iterative deepening, and that every solution played sorts the stack in exactly that many flips.
+
 ## Games lane: new game Tower Moves and Tower Moves Boost
 
 Four numbered disks are dropped on three pegs at random, then the game solves the puzzle the shortest way, one move at a time, until the tower stands on the goal peg, with a running move count. The fewest moves (0 to 15) pay by band: an already built tower is the rarest and pays most. 96.0000% exact over all 81 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 to 7 moves). The simulator checks the move counts a second way by breadth-first search over the puzzle, that every solution played is legal and shortest, and that the arrangements at distance d number 2 to the power of the 1 bits of d.
