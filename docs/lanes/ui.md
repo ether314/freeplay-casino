@@ -53519,3 +53519,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1785: the Boost accent (set 1784 item 1, done as a cross-lane change)
 1. DONE: the four families' section class gets `is-boost` when `pct > 96` (hatcheck, dicehands, oddone, coupondice: one line each), and `css/app.css` UI-1785-1 prints the Boost return line in gold (#f8df9c, bold). Base screens keep the muted colour. Checks: class and computed colour on all eight routes at 1280 (base rgb(217,207,191), boost rgb(248,223,156)); `audit --ids` for the eight routes at 320 and 390, clean. Logged in cross-lane.md.
 - Queue status: the boost accent is in. Next: write set 1786 from the lobby's BOOSTED tiles at 390 px, each check named before it starts.
+
+## Set 1786: the lobby's BOOSTED tiles at 390 px
+1. Blackjack Boost tile at 390 (`boosttiles390.png`): read. The green rim, the BOOSTED badge and the two-line blurb ("Player-favored · 6 decks · naturals pay 2.2:1 · 102% return") sit inside the tile; the ENTER button is in line with the title. No finding. The lobby's green Boost rim and the game screens' gold return line (set 1785) differ in colour; both mark Boost clearly, so no change. Decided, recorded.
+- Queue status: item 1 read (no change). Next: items 2 to 5 of this set are the other BOOSTED tiles at 390 (Dice Hands Boost, Hat Check Boost, Odd One Out Boost, Coupon Dice Boost), read in turn, each with a named check (a `shots` frame, read by eye).
