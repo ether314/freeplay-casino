@@ -28,9 +28,9 @@ from PIL.PngImagePlugin import PngInfo
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MASTERS = [os.path.join(ROOT, "assets", "pegs", "bg-pegs-1200.png"), os.path.join(ROOT, "assets", "pegs", "bg-pegs-2400.png")]
 THRESHOLD = 0.30
-K = 0.55    # how much of the disc's difference from the wall stays
+K = 0.30    # how much of the disc's difference from the wall stays (0.55 until queue 573 item 162: at 1280 the discs still read as bubbles over the pegs)
 SAT = 1.9   # saturation of the disc colour (the Filmic render left it pastel)
-RIM = 0.6   # how much brighter the disc is at its edge than at its centre
+RIM = 0.25  # how much brighter the disc is at its edge than at its centre (0.6 until item 162)
 MARK = "pegs-bokeh-soften"
 
 

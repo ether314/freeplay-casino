@@ -1,3 +1,7 @@
+## Art lane: the Plinko and Pachinko backdrop lights sit further back
+
+The soft, out-of-focus lights behind the Plinko and Pachinko boards were still bright enough to read as bubbles over the pegs. They are now dimmer, so the pegs, the ball and the prize slots stand out.
+
 ## Art lane: the Penalty Shootout pitch is lit grass, not a dark slab
 
 The grass under the goal was almost black-green. It is now a brighter turf with soft mown bands; the goal line and the penalty box markings, the keeper and the ball are unchanged.
