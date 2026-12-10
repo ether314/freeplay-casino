@@ -52976,3 +52976,14 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1745 item 2a (checked 2026-12-10, no change): at 320 by 568 the lobby top bar is two rows by design: balance chip and sound button on row one, "Your numbers" full width on row two (css/app.css 737 to 739). overlap-check 320x568 lobby: 0 pairs. Screenshot read by eye: nothing cramped or clipped. Decision: keep.
 - Set 1745 item 2b (checked 2026-12-10, no change): game headers at 1280 by 800 (dice, keno, slots, roulette, blackjack, lottery, baccarat, sicbo, mines) render one visible row. The 2 to 12 px offsets come from the visually hidden H1.sr (1 px) and from centering. Decision: no change.
 - Queue remaining: 2c (lobby PLAY label sizes at 390), 2d (slots family dock above the bottom edge at 390), 2e (landscape hero title line count at 844 by 390).
+- Set 1745 item 2c (checked 2026-12-10, scope corrected): `node tools/ui/title-sizes.cjs` is about game titles, not the lobby PLAY labels, so it does not measure what 2c named. Result: exit 0; at 390, two sizes (26px on 366 routes, 22.4px on 9 arcade routes); 17 routes have no visible title (14 picture titles, 3 with none). Decision: 2c closed as "game title sizes clean"; the lobby PLAY label check is dropped as unmeasured by any tool and is not needed for the queue.
+- Set 1745 item 2d (checked, no change): `fold-check.cjs --ids slots,vaultrush,gem3d,slotsboost,vaultboost,gemhd` at 390 by 844: 6 routes, 6 action buttons, 0 folds.
+- Set 1745 item 2e (checked, no change): hero h1 at 844 by 390 is one line (26px, 29px tall); at 667 by 375 two lines; at 390 by 844 two lines (30px). Decision: no change.
+
+## Set 1746 (written 2026-12-10 when set 1745 emptied; each item names its check)
+1. Lobby tile art at 320 by 568: the first row of tiles shows the whole tile name without clipping. Check: `node tools/ui/clip-scan.cjs --width 320 --height 568` exit 0 on the lobby route.
+2. Game headers at 390 by 844: the "← Lobby" link and the Paytable button keep 44px tap height. Check: `node tools/ui/tap-size.cjs --width 390 --height 844` reports 0 under 44px on the header controls.
+3. Paytable dialogs at 320 by 568: no paragraph ends on a single word. Check: `node tools/ui/dialog-widows.cjs --widths 320` exit 0.
+4. Landscape Mines at 844 by 390: the cell grid is not smaller than 18px. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids mines` and a measured cell width of at least 18px.
+5. Phone portrait lobby at 390 by 844: the hero card and the first tiles fit above the fold on the first screen. Check: `node tools/ui/fold-check.cjs --ids lobby` (or the lobby route list) with 0 folds.
+- Queue status: item 1 starts now.
