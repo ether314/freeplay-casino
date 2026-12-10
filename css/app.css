@@ -1946,6 +1946,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-slot { zoom: 0.85; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.pickrank, .pickrankboost) { zoom: 1; }
+  body .game:is(.pickcolor, .pickcolorboost, .picksuit, .picksuitboost) { zoom: 1; }
+  body .game:is(.repeatroll, .repeatrollboost, .diceclimb, .diceclimbboost, .twobag, .twobagboost, .newhigh, .newhighboost, .rollflip, .rollflipboost, .sixagain, .sixagainboost, .edgewalk, .edgewalkboost, .craps, .crapsboost, .reddog, .reddogboost, .sixcount, .sixcountboost, .doubles, .doublesboost, .acehunt, .acehuntboost, .wildtripleboost) { zoom: 1; }
+  body .game:is(.edgewalk, .rollflip, .twobag, .fivecard, .triple, .wildtriple) { zoom: 0.9; }
 }
 
 /* UI-O1245-1: Craps and Craps Boost at 568 by 320: the felt is 174px tall and its dice 71px, so Flip, Roll or Throw ends about 35px below the edge. Trim the felt's padding, draw the dice at 80% and close the bet button padding. */
@@ -2170,12 +2174,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.symbols) .bj-panel { display: block; max-width: none; }
   body .game:is(.symbols) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.symbols) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.symbols) .bj-panel > .chips { zoom: 1; }
   body .game:is(.symbols) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.symbols) .ck-screen { zoom: 0.8; margin-bottom: 0 !important; }
   body .game:is(.symbols) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.symbols) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
-  body .game:is(.symbols) .bet-line { zoom: 0.85; }
+  body .game:is(.symbols) .bet-line { zoom: 1; }
   body .game:is(.headsred, .headsredboost) .hl-row { zoom: 0.8; }
 }
 
@@ -2183,14 +2187,14 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.headsred, .headsredboost) .ck-screen { zoom: 0.8; }
   body .game:is(.headsred, .headsredboost) .ck-pays { zoom: 0.8; }
-  body .game:is(.rps, .rpsboost) .rps-hands { margin: 4px 0 !important; zoom: 0.85; }
+  body .game:is(.rps, .rpsboost) .rps-hands { margin: 4px 0 !important; zoom: 1; }
   body .game:is(.rps, .rpsboost) .ck-screen { zoom: 0.8; }
   body .game:is(.rps, .rpsboost) .ck-pays { zoom: 0.8; }
   body .game:is(.threecard, .threecardboost) .tcp-felt { zoom: 0.75; }
   body .game:is(.twodice, .twodiceboost) .ck-picks { margin-top: 4px !important; }
   body .game:is(.twodice, .twodiceboost) .ck-screen { zoom: 0.8; }
   body .game:is(.twodice, .twodiceboost) .dice-stat { zoom: 0.8; }
-  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 0.88; }
+  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 1; }
 }
 
 /* UI-O1261-2: the same four routes, a second trim: the pay rows lose their top margin, the picture rows their bottom margin and the chip rows are drawn at 70%. */
@@ -2209,7 +2213,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1261-4: the rest of the four, a last trim: the bet line of Three Card and Two Dice at 80%, and the Heads Red boost's symbol row at 80%. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 0.8; }
+  body .game:is(.threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 1; }
   body .game:is(.headsredboost) .hl-row { zoom: 0.8; }
   body .game:is(.twodice, .twodiceboost) .dice-stat { zoom: 0.7; }
 }
@@ -2922,3 +2926,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1531-1: the bet steppers (.step) were 34 px at 761 to 800 px portrait, just past the 561 to 760 band of UI-O1311-1, so the slot-style machines (Slots, Gem 3D, Vault Rush, the seven sins, Girls and their boosts) had 28 targets under 44 px on the 768 by 1024 tablet bar (set 1531). */
 @media (orientation: portrait) and (min-width: 761px) and (max-width: 800px) { .step { width: 44px; height: 44px; } }
+
+/* UI-1836-1: at the tablet width the Your numbers button wraps under Sound on; the row gap is 8 px (was 6 px), so the two tap targets are 8 px apart. Portrait 701 to 900 px only: the 561 to 700 band keeps its 900 px fold budget. */
+@media (min-width: 701px) and (max-width: 900px) and (orientation: portrait) { .topbar { row-gap: 8px; } }

@@ -1,3 +1,7 @@
+## Art lane: one-die lobby tiles sit in the middle of the ring
+
+The nine tiles that show a single die (Three Faces, Four Faces, Odd Die, Big Die, Face Pick, Dice Climb and the others) drew it on the ring's top edge. The die now sits in the ring's centre.
+
 ## Art lane: eight more lobby tiles stop sharing a picture
 
 Repeat Roll, Seven or Eleven, Same Half, Low Dice, Three Faces, Odd Die, Four Faces, Face Pick, Ace or King, Majority Coins, Pick a Coin and Coin Match Three each showed the same dice, card or coins as another game. They now differ (other faces, an ace and a king, dim and overlapping coins), and a new check fails if two different games ever draw the same lobby picture.
@@ -79,13 +83,21 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: the card and dice games have fuller chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and pick buttons on Repeat Roll, Dice Climb, Two Bag, New High, Roll Flip, Six Again, Edge Walk, Craps, Five Card, Triple, Red Dog, Six Count, Doubles, Ace Hunt and Wild Triple are closer to full size. Most are now 36 to 44 px, not 31 to 35 px, and the Deal, Roll or Walk button stays above the bottom edge. Edge Walk, Roll Flip, Two Bag, Five Card, Triple and Wild Triple are at 90 percent, so some of their buttons are still a few pixels short of 44 px.
+
+## UI lane: Pick Rank, Pick Color, Pick Suit and their boosts have full-size chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, the pick buttons and the bet tools on Pick Rank, Pick Color, Pick Suit and their boosts are 44 px, not 31 px. The Deal button stays above the bottom edge.
+
 ## UI lane: Two Dice, Heads Red, Rock Paper Scissors and Three Card have full-size chips on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips on these games and their boosts are 44 px across, not 31 to 35 px. The Roll or Deal button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these games and their boosts are 44 px across, not 31 to 35 px. The bet buttons, and Rock, Paper and Scissors' hand buttons, are full size too. The Roll or Deal button stays above the bottom edge.
 
 ## UI lane: Two Dice and Six Symbols have full-height pick numbers on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the pick numbers of Two Dice, Two Dice Boost, Six Symbols and its boost are 44 px tall and wide, not 31 px tall and 40 px wide. The row wraps onto a second line when it needs the room. The Roll button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the pick numbers of Two Dice, Two Dice Boost, Six Symbols and its boost are 44 px tall and wide, not 31 px tall and 40 px wide. The row wraps onto a second line when it needs the room. The bet chips and the bet buttons under them are full size too, and the Roll button stays above the bottom edge.
 
 ## UI lane: the face-pick games have full-size chips and pick numbers on a short landscape phone
 
