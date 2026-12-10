@@ -14822,7 +14822,16 @@ QUEUE 36 (written 2026-12-10, each item names its check):
 - (b) Vision: the Pick a Box backdrop smear (queue 35 a): confirm in the picture code that it is the backdrop glow and not a stray shape. Check: the source line named in the notes, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 36, written 2026-12-10): (a) Gem Pairs tile at 2x.
+- (a) DONE, no change (2026-12-10): Gem Pairs at 2x shows a face-up gem card between two face-down cards.
+- (b) DONE, decision (2026-12-10): the Pick a Box smear is the `art-keno` backdrop glow (artPickBox in js/lobby.js uses the keno tile's class), not a stray shape. Left as is.
+- (c) Not needed: no picture changed in queue 36.
+
+QUEUE 37 (written 2026-12-10, each item names its check):
+- (a) Keno at 2x: the ball and grid must read as keno. Check: tile read at 2x, decision recorded.
+- (b) Crash at 2x: the rising line must read as a crash curve. Check: tile read at 2x, decision recorded.
+- (c) Mines at 2x: the mine and the safe cells must read. Check: tile read at 2x, decision recorded.
+
+NEXT (queue 37, written 2026-12-10): (a) Keno tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
