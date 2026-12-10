@@ -52451,3 +52451,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Phone portrait 320 by 568 for Mines at the real bottom (`--scroll end`), read by eye: the dock is visible with Start.
 5. Record each route's result in the notes; no change without a stat or control hidden for good.
 - Queue status (set 1696): none done. Start: item 1.
+- set 1696 item 1 (Dice, Mines, Multiplier Duo, Dice Run, Dice Race at 667 by 375, scroll 300): Dice read by eye: the same by-design sticky Roll dock over the scrolled stat strip (set 1693); the stat text shows faintly through the dock, which is the dock's translucency. No change. The other four were taken, read in set 1697.
+- set 1696 item 3 (`landscape-check --viewports 667x375` on the five routes): 0 sideways, 0 main action below, 6 dialogs opened and 0 with Close out of reach. Pass.
+- set 1696 item 2 and 4: Mines at 320 by 568 at the real bottom was taken (mines-320-send.png); read in set 1697. Open.
+- Queue status (set 1696): item 3 done; items 1, 2, 4 partly open (read the remaining shots in set 1697).
