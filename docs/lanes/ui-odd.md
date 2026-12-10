@@ -8773,7 +8773,14 @@ The queue has no unblocked item. Five new items, each with its check:
 - Result on the six slot routes (gem3d, gemhd, vaultboost, vaultrush, slots, slotsboost): folds 0 at 900 by 600 and 1100 by 700; tap-size under 44 px 0 (was 12 after the tool-row fix); overlap 0 pairs at 900 by 600.
 - Item 1 done (full 396-route recount at 900 by 600, after the fix above): under 44 px were 160 keno cells (35 px, decided: board density) and 13 arcade links. The 13 are fixed: the Back link's breakpoint started at 901 px, not 900 (fixed to 900, 11 routes), and the hub's two text links at 20 px (Whack-a-Gem and the achievements count) are 44 px in a band-only rule in css/app.css (UI-O1499-1, set 1499). Their CSS is in css/minigames.css (features lane); the override stays in this lane's file, so no cross-lane change. Result: the eleven arcade routes at 900 by 600: 0 folds, 0 overlaps, 0 under-44 px targets. Remaining under 44 px: the keno board's 160 cells (decided).
 - Item 2 done (412 by 915 fold census, two halves): 1 fold, Lottery Draw at 924 px (fold 915), as set 1487 decided. Half B: 0 folds.
-- Next: item 3 (overlap census at 1100 by 600, two halves), then items 4 and 5.
+- Item 3 done (overlap census at 1100 by 600, two halves): 0 overlapping pairs (198 + 198 routes).
+- Item 4 done (clip census at 1024 by 600, two halves): 0 clipped routes (198 + 198).
+- Item 5 done (arcade header at 360 by 800): the three parked trials (wrap, pad, min-width 0) are recorded, and a new one is kept: the four sort buttons as full-width blocks at least 44 px tall (UI-O1499-2, phone 400 px and narrower). Trial at 360 by 800: 0 overlapping pairs, 0 buttons under 44 px (the parked item is closed). Checks: overlap 0 at 320 by 568, 360 by 800 and 390 by 844; tap-size under 44 px 0 at each; layout audit at 360 and 390 on the arcade route clean. The look (a screenshot at 360): the header reads Game, Best, Plays, This week and Last five; nothing else moves.
+- Found while checking item 5 (pre-existing, not caused by the change: the same break is in the base screenshot): the arcade table's "Last five" cell breaks mid-word at 360 px ("No / — score / s yet"). Filed as set 1500 item 1.
+- Next: set 1500 (queue below). Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1500 (start item 1 next)
+1. The arcade table's "Last five" cell at 360 and 390 px: "No scores yet" breaks mid-word. Fix in css/app.css (phone widths, the table's last column: keep the words whole, no mid-word break). Check: a screenshot at 360 shows no mid-word break, and the audit on arcade at 360 and 390 stays clean.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Vision list (refreshed after set 1493, superseded by the list above)

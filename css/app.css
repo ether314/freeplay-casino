@@ -2824,3 +2824,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1499-1: on a tablet held sideways (900 to 1100 px wide, 700 px tall or shorter) the arcade hub's two text links, "Whack-a-Gem" on the next-game line and "N of 35 achievements", are 44 px tall, so they are a full touch target (set 1499). Before, each was 20 px tall. The rule is in this file only; the arcade's own sheet (css/minigames.css, features lane) is unchanged. */
 @media (min-width: 900px) and (max-width: 1100px) and (max-height: 700px) { body .arcade-next a, body .arcade-achs a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* UI-O1499-2: on a phone 400 px wide or narrower, the arcade hub's four sort buttons (in the table header) are full-width blocks of at least 44 px, so they do not overlap at 360 px (one pair did, set 1491). The Mines and arcade header trials are recorded in the lane notes (set 1499). */
+@media (max-width: 400px) { body .pg-page .arcade-sort { display: block !important; width: 100% !important; min-height: 44px !important; box-sizing: border-box !important; white-space: normal !important; } }
