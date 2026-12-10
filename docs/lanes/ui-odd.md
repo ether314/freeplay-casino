@@ -8892,6 +8892,30 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1537 (2026-12-10)
+- Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
+- Items 1 and 2: carried, not started in this set.
+
+## Queue for set 1537 (start item 1 next)
+1. Over-Under's mode buttons at 568 by 320 (`button.dice-mode` 130 by 35 px, four per route pair) and the 40 px bottom buttons (Dice Duel, Coin Streak, Ladder, Over-Under; 44 px after the set 1536 chip change: 12 small targets left in the eight routes). The zoom of their panel or button rules in the 330 band near css/app.css line 2106 onward. Check: `tap-size --width 568 --height 320 --ids diceduel,diceduelboost,coinstreak,coinstreakboost,ladder,ladderboost,overunder,overunderboost` counts 0 under 44 px, with `fold-check` showing the main action above 320 px and `overlap-check` at 0.
+2. The face-pick families' 0.8 chip zoom (css/app.css lines 2126 and 2134, Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick, Chuck-a-luck's family neighbours): the same check, one family at a time (chip zoom 1 probe first with `chipzoom.cjs` and `R=<route>`).
+3. Standing check after the set 1536 changes: `fold-check --width 390 --height 844` on the chip-zoom routes (dice duel, overunder, chuckaluck) at the committed bar, since the zoom rules sit in the 330 px band only. Check: 0 folds and 0 under 44 px at 390 by 844.
+
+## Set 1536 (2026-12-10)
+- Item 2 (568 by 320 census after sets 1533 to 1535, two halves): half a `under 44 px: 1021` (from 1053), half b `under 44 px: 1463` (unchanged, Chuck-a-luck is on half a). Half b's largest group is still the face-pick and pick-rank families (queued in set 1537 item 2).
+- Item 3 (Chuck-a-luck at 667 by 375, from the set 1533 to 1535 zooms): fold-check `folds 0`; tap-size `under 44 px: 0`; the header gap 26 px is the recorded dice-family figure of set 1528 (unchanged).
+- Item 1 (the chip zooms of the 330 band, one family): Dice Duel, Coin Streak, Ladder and Over-Under (css/app.css line 2106, `.bj-panel > .chips` zoom 0.8 to 1). Probe (`chipzoom.cjs`): Dice Duel Roll bottom 285 at 0.8, 294 at 1; Over-Under 238 at 0.8, 247 at 1. Change applied; checks at 568 by 320 for the eight routes: fold-check `folds 0`; overlap-check `overlapping pairs 0`; landscape-check `sideways 0; main action below the viewport 0`; tap-size under 44 px down from 44 to 12 (what is left: Over-Under's `dice-mode` 130 by 35 px, four per route pair, and 40 px bottom buttons; queued as set 1537 item 1).
+
+## Queue for set 1536 (start item 1 next)
+1. The other 0.8 and 0.7 pick-row and chip zooms in the 330 px landscape band, one family at a time (set 1534 item 2 carried): Dice Duel and boost, Coin Streak, Ladder, Over-Under (css/app.css line 2106, zoom 0.8 chips), the face-pick families (line 2126 and 2134), Six Symbols, Heads Red, Two Dice (lines 2165, 2200, 2205 pick row at 0.7), Symbols (2173, 2176) and Compass Pick (2225). Check per family: `tap-size --width 568 --height 320 --ids <family>` counts fewer under 44 px, `overlap-check` 0 pairs, `fold-check` shows the main action above 320 px.
+2. Tap census at 568 by 320 after sets 1533 to 1535, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: the Chuck-a-luck pair is at 0 (set 1535), and the counts per route are recorded.
+3. Check that the Chuck-a-luck zoom changes of sets 1533 to 1535 (lines 2147, 2151 and 2152, all in the max-height 330 px band) leave the 667 by 375 bar alone: `tap-size --width 667 --height 375 --ids chuckaluck,chuckaluckboost` and `fold-check --width 667 --height 375 --ids chuckaluck,chuckaluckboost`. Check: no new FOLD line; the tap count recorded against the set 1534 numbers.
+
+## Set 1535 (2026-12-10)
+- Item 1 (Chuck-a-luck bottom buttons at 568 by 320): traced with `btnchain.cjs`. The bet line (`.bj-panel > .bet-line`) has zoom 0.88 from css/app.css line 2152 (the 330 px band), so its 44 px buttons show at 39 px. Probe (`betzoom.cjs`): zoom 0.88 gives 39 px buttons and Roll's bottom 245 px; 0.94 gives 41 px and 286 px; zoom 1 gives 44 px and 294 px.
+- Change: line 2152 `zoom: 1` for Chuck-a-luck's bet line. Checks at 568 by 320, chuckaluck and chuckaluckboost: fold-check `folds 0`; tap-size `under 44 px: 0` (from 8); overlap-check `overlapping pairs 0`; landscape-check `sideways 0; main action below the viewport 0`.
+- Items 2 and 3: carried to set 1536.
+
 ## Queue for set 1535 (start item 1 next)
 1. Chuck-a-luck's bottom buttons at 568 by 320 (four `button.btn` per route at 39 to 42 px tall, the 102 px wide one included): the zoom of the bet line or its buttons in the 330 px band (the `.bj-panel` and `.bet-line` rules near css/app.css line 2147 to 2153). Check: `tap-size --width 568 --height 320 --ids chuckaluck,chuckaluckboost` counts 0 under 44 px, `overlap-check` 0 pairs, `fold-check` shows Roll above 320 px.
 2. The other 0.8 pick-row and chip zooms in the 330 band (the `.ck-picks` rules at css/app.css lines 2151, 2176 (symbols, 0.8) and 2205 (twodice and boost, 0.7)): one family at a time, as in set 1534 item 2. Check: each family's pick numbers reach 44 px, no overlap, its main action above 320 px.
