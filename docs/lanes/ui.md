@@ -54029,4 +54029,24 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `overlap.cjs --root .game-head --widths 768`: exit 0 (the header's controls and title do not overlap at 768). Check: 0 of the routes checked with an overlap.
 4. (open) `audit.cjs contrast --dialogs --widths 768 --height 1024`: CONTRAST clean on the dialogs (a clean run prints how many it measured). Check: exit 0, or each failing line named with its fix.
 5. (open) `tap-gap.cjs --width 768 --height 1024`: a measurement; record the count of pairs under 8 px apart. Check: the count is recorded, and any pair on a lobby or cabinet control is named with its fix or its reason.
-- Queue status: set 1836 written; item 1 next.
+- Set 1836 results: (1) `focus-contrast --width 768 --height 1024`: 0 of 7,828 focused controls under 3:1 (exit 0). (2) `clip-scan --width 768 --height 1024`: 0 clipped labels (exit 0). (3) `overlap --root .game-head --widths 768`: 0 of 438 screens (426 with the header checked). (4) `audit contrast --dialogs --widths 768 --height 1024`: 606 dialogs and 437 screens clean. (5) `tap-gap --width 768 --height 1024`: 439 pairs before, one per route: the header's "Your numbers" button wraps under "Sound on" at 701 to 900 px, 6 px apart (row gap). Fixed by UI-1836-1 (`css/app.css`, appended: `.topbar { row-gap: 8px }` at 701 to 900 px, portrait only; the 561 to 700 band keeps its 900 px fold budget). After the fix: tap-gap 0 pairs; fold-check 768 by 1024 0 folds across 438 routes; audit at 768 and 900 on lobby, keno, gem3d clean.
+- Set 1836 closed. Set 1837 queued from the Vision list next, at the start of the next run.
+
+## Set 1837: the iPad portrait checks at 1024 by 1366 (queue)
+Written at the close of set 1836. The width is a tablet's full portrait screen; the lane has measured 768 by 1024 and 1280 but not this size.
+1. (open) `tap-gap.cjs --width 1024 --height 1366`: a measurement. Check: the count recorded; any pair on a lobby or cabinet control named with its fix (as set 1836 item 5 did at 768).
+2. (open) `small-text.cjs --below 11 --width 1024 --height 1366`: 0 under 11 px, or the classes named and raised in the tablet band only.
+3. (open) `fold-check.cjs --width 1024 --height 1366`: 0 folds, or each named with its reason.
+4. (open) `focus-return.cjs --width 1024 --height 1366`: exit 0 (focus back on the opener after Escape at this size).
+5. (open) `picture-gap.cjs --min 10 --width 1024 --height 1366`: 0 closer than 10 px, or each named.
+- Set 1837 results, all clean: (1) `tap-gap --width 1024 --height 1366`: 0 pairs under 8 px on 439 routes. (2) `small-text --below 11 --width 1024 --height 1366`: 0 under 11 px. (3) `fold-check --width 1024 --height 1366`: 0 folds across 438 routes. (4) `focus-return --width 1024 --height 1366`: 607 dialogs, 0 focus failures. (5) `picture-gap --min 10 --width 1024 --height 1366`: 0 of 101 closer than 10 px.
+- Set 1837 closed.
+
+## Set 1838: the iPad checks at 1024 by 1366, the layout and text (queue)
+1. (open) `text-widows.cjs --ids lobby --widths 1024`: exit 0 (one-word last lines in the lobby's text at 1024 px). Check: 0, or each named.
+2. (open) `title-sizes.cjs --widths 1024`: at most two title sizes. Check: the count printed, at most two.
+3. (open) `audit.cjs --ids lobby,keno,gem3d --widths 1024`: exit 0 (layout at 1024 for one lobby and two game screens). Check: exit 0.
+4. (open) `overlap.cjs --root .game-head --widths 1024`: 0 screens with an overlap. Check: 0 of the screens with the header.
+5. (open) `audit.cjs contrast --dialogs --widths 1024 --height 1366`: CONTRAST clean on the dialogs. Check: exit 0, or each failing line named with its fix.
+- Queue status: set 1838 written; item 1 next.
+
