@@ -132,6 +132,14 @@ const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-ha
 const WIN_256 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
 // queue 573 item 125 (art lane, cross-lane change for the games lane): the halos whose lossless 288 copy is heavier than the 384 master drop the 288 rung (diamond 58,012 against 19,406 bytes, bars 60,406 against 42,280, seven 23,698 against 14,814, and the four gems 70 to 80 KB against 65 to 73 KB); the master is the reference, so what the 288 served the master serves, in fewer bytes. The crown (80,488 against 80,650) and the star burst (30,196 against 42,644) keep it
 const WIN_NO_288 = new Set(['diamond-halo', 'bars-halo', 'seven-halo', 'emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo']);
+// queue 573 items 121 and 122 (art lane, cross-lane change for the games lane): the drawn box of a reel on a window held sideways, 480 to 900 px wide, as the smaller of two lines of the width in each height class (T: 331 to 430 px high, S: 240 to 330 px high;
+// the stage frame is zoomed 0.62 and 0.5 there, css/app.css UI-set-1720 and 1722), times a margin: the lines are the model's (tools/assets/tablet-reel-bands.py SIDE_T_LINES and SIDE_S_LINES, a fit to 0.008 px) in `vw` and `px`
+const SIDE_MEDIA = { T: '(orientation: landscape) and (min-width: 480px) and (max-width: 900px) and (min-height: 331px) and (max-height: 430px)', S: '(orientation: landscape) and (min-width: 480px) and (max-width: 900px) and (min-height: 240px) and (max-height: 330px)' };
+const SIDE_LINES = { T: [[9.089, 11.2357], [8.545, 8.3339]], S: [[10.001, 10.4134], [9.4, 7.2047]] };
+const sideBox = (cls, k) => `${SIDE_MEDIA[cls]} min(${SIDE_LINES[cls].map(([a, c]) => `calc(${(a * k).toFixed(3)}vw - ${(c * k).toFixed(3)}px)`).join(', ')})`;
+// the margin each win picture takes on such a window (the smallest on a grid of 0.01 that leaves no width from 480 to 900 and no density from 1.0x to 4.0x under 41 dB, with 0.03 added to the two that pass at 1.00 so a box one pixel off still reads;
+// tools/assets/tablet-reel-bands.py --winside, --check): they come first in a win cell's `sizes`, ahead of WIN_PHONE_SIZES, which asked a fixed 90, 57 or 72 px there and drew the halos at 2 to 3 times their box
+const WIN_SIDE_K = { 'crown-halo': 1.08, 'amethyst-halo': 1.1, 'emerald-halo': 1.1, 'topaz-halo': 1.1, 'ruby-halo': 1.1, 'bars-halo': 1.03, 'diamond-halo': 1.14, 'seven-halo': 1.03, 'star-burst': 1.03 };
 // the crown's halo has no 64 rung (queue 397 item 2, art lane, cross-lane change for the games lane): at 390 by 844, 1x its 64 copy reads 38.1 dB at 63 px, under the bar,
 // and its 128 copy reads 51.0. At 2x (114 px) the 128 copy reads 43.9, the range the four gem halos above already accept, and it replaces the 80 KB 288 there.
 const NO_64 = new Set(['crown-halo']);
@@ -277,8 +285,8 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // high or less (css/app.css, UI-set-1720 and 1722), so 844 by 390 draws the reel at 63.8 CSS px (191 device px at 3x), not the 138.5 TABLET_BOX asks for (the layout box the formulas describe; the browser's request is in CSS px of the page, so a zoom has to be put into it by hand): the 384 master was
   // drawn at 2.0 to 2.8 times its box on every sideways phone (844 by 390 at 3x: 319 KB for six symbols). The drawn box is the smaller of two lines in each height class (a least-squares fit to every width from 480 to 900, largest miss 0.008 px; tools/assets/tablet-reel-bands.py SIDE_T_LINES and
   // SIDE_S_LINES), and the request is that box times PHONE_K: the smallest margins that leave no width from 480 to 900 and no density from 1.0x to 4.0x under 41 dB are the phone's (gems 1.10, crown 1.22, diamond 1.18, star 1.03, seven gem 1.05; bars 1.03, which PHONE_K rounds up to the gems' 1.10).
-  const SIDE_T_BOX = `(orientation: landscape) and (min-width: 480px) and (max-width: 900px) and (min-height: 331px) and (max-height: 430px) min(calc(${(9.089 * PHONE_K).toFixed(3)}vw - ${(11.2357 * PHONE_K).toFixed(3)}px), calc(${(8.545 * PHONE_K).toFixed(3)}vw - ${(8.3339 * PHONE_K).toFixed(3)}px))`;
-  const SIDE_S_BOX = `(orientation: landscape) and (min-width: 480px) and (max-width: 900px) and (min-height: 240px) and (max-height: 330px) min(calc(${(10.001 * PHONE_K).toFixed(3)}vw - ${(10.4134 * PHONE_K).toFixed(3)}px), calc(${(9.4 * PHONE_K).toFixed(3)}vw - ${(7.2047 * PHONE_K).toFixed(3)}px))`;
+  const SIDE_T_BOX = sideBox('T', PHONE_K);
+  const SIDE_S_BOX = sideBox('S', PHONE_K);
   const baseSizes = SHARP_AT_1X.has(file)
     ? `${SIDE_T_BOX}, ${SIDE_S_BOX}, ${TABLET_BOX}, ${PHONE_BOX}, (min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
     : `${SIDE_T_BOX}, ${SIDE_S_BOX}, ${TABLET_BOX}, ${PHONE_BOX}, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
@@ -491,7 +499,9 @@ export function mount(root, ctx) {
               // queue 573 item 64 (art lane): the win picture's own density bands (WIN_BANDS) come ahead of the reel symbol's `sizes`, kept in `data-reel-sizes` so a cell that
               // two wins pay through is not prefixed twice (the next spin builds new cells)
               // queue 573 item 83 (art lane): on a phone the win picture keeps the request the reel made before PHONE_BOX (WIN_PHONE_SIZES), ahead of the desktop bands and the reel's own `sizes`
-              const winBands = gemRush ? [cell.dataset.sym === 'crown' ? WIN_CROWN_PHONE_SIZES : '', WIN_PHONE_1X_SIZES, WIN_PHONE_SIZES, cell.dataset.sym === 'star' ? WIN_STAR_TABLET_SIZES : '', WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
+              // queue 573 item 122: on a window held sideways the win picture asks its own box, ahead of every other clause
+              const sideWin = WIN_SIDE_K[name] ? `${sideBox('T', WIN_SIDE_K[name])}, ${sideBox('S', WIN_SIDE_K[name])}` : '';
+              const winBands = gemRush ? [sideWin, cell.dataset.sym === 'crown' ? WIN_CROWN_PHONE_SIZES : '', WIN_PHONE_1X_SIZES, WIN_PHONE_SIZES, cell.dataset.sym === 'star' ? WIN_STAR_TABLET_SIZES : '', WIN_BAND_SIZES[WIN_GROUP[cell.dataset.sym]]].filter(Boolean).join(', ') : '';
               if (winBands) {
                 cell.dataset.reelSizes ??= cell.getAttribute('sizes') ?? '';
                 cell.setAttribute('sizes', cell.dataset.reelSizes ? `${winBands}, ${cell.dataset.reelSizes}` : winBands);

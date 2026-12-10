@@ -16,6 +16,7 @@ Usage (from the repo root; needs Pillow and numpy; about two minutes):
     python3 tools/assets/tablet-reel-bands.py --ks 1.05,1.06   # margins to try (every group at each)
     python3 tools/assets/tablet-reel-bands.py --phone --ks 1.0,1.07   # the same for a phone window, 320 to 600 px wide, 1.0x to 4.0x (queue 573 item 83; PHONE_K in js/games/slots.js)
     python3 tools/assets/tablet-reel-bands.py --side --ks 1.0,1.1   # the same for a window held sideways, 480 to 900 px wide, 1.0x to 4.0x, both height classes (queue 573 item 121; the margins are PHONE_K in js/games/slots.js); TRB_WSTEP and TRB_DSTEP coarsen the grid for a quick look
+    python3 tools/assets/tablet-reel-bands.py --winside --ks 1.0,1.1   # the win pictures (halos) on a window held sideways (queue 573 item 122; WIN_SIDE_K in js/games/slots.js)
     echo '[["crown","crown-117.webp",110]]' | python3 tools/assets/tablet-reel-bands.py --pairs   # reads [symbol, file, drawn px] triples from stdin, prints the readings (for tools/playtest/tablet-reel.cjs)
 """
 import importlib.util
@@ -33,6 +34,8 @@ spec.loader.exec_module(rb)
 TARGET = 41.0
 # the symbol groups: the srcset ladder, and the margin js/games/slots.js uses for them
 LADDERS = {'amethyst': rb.GEM, 'emerald': rb.GEM, 'topaz': rb.GEM, 'ruby': rb.GEM, 'bars': rb.GEM, 'crown': rb.CROWN, 'diamond': rb.DIAMOND, 'star': rb.PT_COPIES, 'seven-gem': rb.PT_COPIES}
+# queue 573 item 122: the win pictures' ladders (the page's own, kept in tools/assets/reel-bands.py GROUPS), for the sideways win modes below
+WIN_LADDERS = {sym: GROUP_LADDER for g in ('wincrown', 'windiamond', 'winbars', 'wingems', 'winstar', 'winseven') for GROUP_LADDER in [rb.GROUPS[g][1]] for sym in rb.GROUPS[g][0]}
 W_LO, W_HI = 601, 900
 D_LO, D_HI = 100, 300   # hundredths
 
@@ -74,6 +77,9 @@ MODES = {
     'phone': dict(w=(PHONE_W_LO, PHONE_W_HI), d=(PHONE_D_LO, PHONE_D_HI), box=phone_box_css, const='PHONE_K'),
     'sidet': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_t_box_css, const='PHONE_K'),
     'sides': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_s_box_css, const='PHONE_K'),
+    # queue 573 item 122: the win pictures on a window held sideways, one margin per halo (WIN_SIDE_K in js/games/slots.js), the same boxes
+    'winsidet': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_t_box_css, const='WIN_SIDE_K', ladders=WIN_LADDERS),
+    'winsides': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_s_box_css, const='WIN_SIDE_K', ladders=WIN_LADDERS),
 }
 # the exploration grid (not --check): every TRB_WSTEP px of width and TRB_DSTEP hundredths of density; --check always reads every pair
 WSTEP, DSTEP = int(os.environ.get('TRB_WSTEP', '1')), int(os.environ.get('TRB_DSTEP', '1'))
@@ -82,6 +88,11 @@ WSTEP, DSTEP = int(os.environ.get('TRB_WSTEP', '1')), int(os.environ.get('TRB_DS
 def k_in_slots(mode='tablet'):
     src = open(os.path.join(ROOT, 'js', 'games', 'slots.js')).read()
     const = MODES[mode]['const']
+    if const == 'WIN_SIDE_K':
+        m = re.search(r"const WIN_SIDE_K = \{([^}]*)\};", src)
+        if not m:
+            raise SystemExit('WIN_SIDE_K not found in js/games/slots.js')
+        return {k.strip().strip("'\""): float(v) for k, v in re.findall(r"('?[\w-]+'?)\s*:\s*([\d.]+)", m.group(1))}
     m = re.search(r"const " + const + r" = file === 'crown' \|\| file === 'diamond' \? ([\d.]+) : file === 'star' \|\| file === 'seven-gem' \? ([\d.]+) : ([\d.]+);", src)
     if m:
         cd, ss, gm = map(float, m.groups())
@@ -97,7 +108,7 @@ def k_in_slots(mode='tablet'):
 def sim(args):
     mode, sym, k = args
     m = MODES[mode]
-    cands = LADDERS[sym]
+    cands = m.get('ladders', LADDERS)[sym]
     bad, tot, low, worst_at, over = 0, 0, 99.0, None, 0.0
     ws, ds = (1, 1) if '--check' in sys.argv else (WSTEP, DSTEP)
     for w in range(m['w'][0], m['w'][1] + 1, ws):
@@ -143,11 +154,11 @@ def main():
         jobs = []
         for mode in MODES:
             ks = k_in_slots(mode)
-            jobs += [(mode, s, ks[s]) for s in LADDERS]
+            jobs += [(mode, s, ks[s]) for s in MODES[mode].get('ladders', LADDERS)]
     else:
-        modes = ['phone'] if '--phone' in sys.argv else ['sidet', 'sides'] if '--side' in sys.argv else ['tablet']
+        modes = ['phone'] if '--phone' in sys.argv else ['sidet', 'sides'] if '--side' in sys.argv else ['winsidet', 'winsides'] if '--winside' in sys.argv else ['tablet']
         tried = [float(x) for x in (sys.argv[sys.argv.index('--ks') + 1] if '--ks' in sys.argv else '1.0,1.04,1.06,1.07,1.1,1.14,1.15').split(',')]
-        jobs = [(mode, s, k) for mode in modes for k in tried for s in LADDERS]
+        jobs = [(mode, s, k) for mode in modes for k in tried for s in MODES[mode].get('ladders', LADDERS)]
     with Pool(4) as p:
         res = p.map(sim, jobs)
     failed = False
