@@ -7285,3 +7285,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 561 by 844 census with the known list (the keno sticky line, set 1582). Check: exit 0 written here.
 - Next: item 5 (the 561 by 844 census with the known list).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1408 (2026-12-10): Vision 5, the 561 by 844 census with the known list: exit 0, known 8, new 0
+- No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1408, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): the only overlap finding left at 667 by 375. Wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each, except the Pack Rip pairs at 667; written here.
+5. Lane cadence: between games-lane merges the lane has no unblocked code item. Check: at each merge, items 1, 2 and 4 run; if all pass, the notes say so and the lane waits for the next merge.
+- Next: wait for the next games-lane merge, then items 1, 2 and 4.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
