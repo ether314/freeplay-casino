@@ -33,7 +33,7 @@ const ids = process.argv.includes('--ids')
   .split('\n').map((s) => s.trim()).filter(Boolean));
 
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
-const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start','bet']`;
+const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start','bet','race','start race','call','launch','drop','drop a ball','drop a coin','buy card','rip pack']`;  // set 1507: the same labels as fold-check.cjs (Call, Drop, Launch, Rip pack, Buy card, Start race were missing)
 
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
