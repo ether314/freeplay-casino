@@ -559,3 +559,20 @@ export const artCodeBreaker = () => {
   out.push(el('circle', { cx: 190, cy: 114, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
   return frame('code', ...out);
 };
+
+export const artMagicSquare = () => {
+  // the 3 by 3 magic square 2 7 6 / 9 5 1 / 4 3 8, the middle row and the diagonal outlined in gold
+  const grid = [2, 7, 6, 9, 5, 1, 4, 3, 8];
+  const tones = [GOLD, PEACH, TEAL, SKY, PINK, PEACH, GOLD, TEAL, SKY];
+  const out = [];
+  grid.forEach((v, i) => {
+    const x = 28 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: tones[v - 1] || GOLD, stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  out.push(el('rect', { x: 24, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
+  out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
+  return frame('magic', ...out);
+};

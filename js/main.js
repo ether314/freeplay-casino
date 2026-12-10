@@ -186,6 +186,8 @@ const GAMES = [
   { id: 'roundrobinboost', name: 'Round Robin Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five players, ten matches · everyone level pays 10.67× · 102% return', mod: lazy('./games/roundrobin-boost.js'), art: gameArt.artRoundRobin },
   { id: 'codebreaker', name: 'Code Breaker', cat: 'table', badge: 'NEW', blurb: 'A secret code and a guess · black and white marks · cracking it pays most · 96% return', mod: lazy('./games/codebreaker.js'), art: gameArt.artCodeBreaker },
   { id: 'codebreakerboost', name: 'Code Breaker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a secret code and a guess · a cracked code pays 25.44× · 102% return', mod: lazy('./games/codebreaker-boost.js'), art: gameArt.artCodeBreaker },
+  { id: 'magicsquare', name: 'Magic Square', cat: 'table', badge: 'NEW', blurb: 'The numbers 1 to 9 on a board · count the lines that add to 15 · a magic square pays 4,348× · 96% return', mod: lazy('./games/magicsquare.js'), art: gameArt.artMagicSquare },
+  { id: 'magicsquareboost', name: 'Magic Square Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the numbers 1 to 9 on a board · a magic square pays 7,070× · 102% return', mod: lazy('./games/magicsquare-boost.js'), art: gameArt.artMagicSquare },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -570,6 +572,8 @@ TRACK_FOR.roundrobin = 'lounge';
 TRACK_FOR.roundrobinboost = 'lounge';
 TRACK_FOR.codebreaker = 'lounge';
 TRACK_FOR.codebreakerboost = 'lounge';
+TRACK_FOR.magicsquare = 'lounge';
+TRACK_FOR.magicsquareboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
