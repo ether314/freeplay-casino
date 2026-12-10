@@ -1,6 +1,13 @@
 ## UI lane: the tablet slot machines have full-size tools and 44px bet steps
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the slot machines' tool row and balance panel are shown at full size instead of scaled down, so their buttons are 44px tall, and the bet steps are 44px wide and high. The SPIN button stays on screen at 900 by 600 (455 to 463px, Gem Rush). No slot machine folds at 900 by 600 or 1100 by 700, and no touch target on those screens is under 44px.
+## Art lane: the Gem Rush window frame loads 6 to 14 KB less on 2x and 3x screens
+
+The thin bezel around the reel window comes in sizes for each screen density, and four of those sizes (the ones a 2x phone or tablet, a 2x laptop and a short 2.5x or 3x desktop window pick) are 40 KB smaller in total. The picture is the same to the eye: a before-and-after screenshot of the Slots page differs by 70 dB or better, and only on the frame's edge. A 3x phone loads the same file as before.
+
+## Art lane: the lobby loads 40 KB less on a laptop and a big phone
+
+Eleven of the 3D symbol pictures (the bars, coin, ruby, seven, star and topaz at their 192 to 288 px sizes) are stored with a near-lossless encoder now: 93 KB smaller files that read 44.5 dB or better against the master where the pages draw them. The lobby's centre art loads 44 KB less at 1280 by 800 on a 2x screen and 35 KB less on a 412 by 915 phone; the Gem Rush slots page loads 11 KB less on a 3x phone. The pictures look the same.
 
 ## Games lane: new game Mailbox Mix and Mailbox Mix Boost
 
