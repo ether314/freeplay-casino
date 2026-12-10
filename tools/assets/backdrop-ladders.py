@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
-"""Density ladders for the stage backdrops (art lane, queue 573 items 132 and 133): one `image-set` list per CSS rule, one copy per density, each copy at the lowest quality that reads.
+"""Density ladders for the stage backdrops (art lane, queue 573 items 132, 133 and 134): one `image-set` list per CSS rule, one copy per density, each copy at the lowest quality that reads.
 
 Each backdrop was a `1x, 2x` pair, so every density above 1x took the big 2x file for a box that was often a third of it (a 390 by 844 phone at 3x drew the dice backdrop at 1074 px from a
-2560 px, 75.7 KB file). A rule's list is now (descriptor, copy) rungs: the browser takes the first descriptor at or above the page's density. A rung's copy is read at the widest box its
-density can draw (the rule's widest drawn width in CSS px, times the rung's descriptor, capped at the master's width): PSNR against the master, both Lanczos-resized to that box and compared as RGB,
-the method of the art lane's other generators. A copy is saved at the lowest quality from QMIN up (steps of 5) that reads FLOOR dB or better there. QMIN is 75 on purpose: PSNR does not see banding
-in smooth gradients, and an earlier plan without a floor read 42.0 dB at quality 50.
+2560 px, 75.7 KB file). A rule's list is now (descriptor, copy) rungs: the browser takes the first descriptor at or above the page's density. For each STEPS density the generator takes the rule's
+widest drawn width in CSS px, times the descriptor, capped at the master's width (the box in device px), and tries the copy widths in AVAIL from MARGIN times that box up to the master (the first
+three that reach the floor): a copy is read at the box (PSNR against the master, both Lanczos-resized to the box and compared as RGB, the method of the art lane's other generators) and is saved at the
+lowest quality from QMIN up (steps of 5) that reads FLOOR dB or better there. Of those copies the smallest file wins, so a detail-heavy picture takes a wider copy at a lower quality rather than a
+narrow one at quality 100 (sin-pride's 1400 px copy needed 99 KB; its 1920 px copy reads better at 44 KB). A higher density never gets a narrower copy than a lower one, and a copy used by several rungs
+is saved for the widest box among them. QMIN is 75 on purpose: PSNR does not see banding in smooth gradients, and an earlier plan without a floor read 42.0 dB at quality 50.
 
-A family (FAMILIES): its master PNG, the file name pattern `assets/bg-<family>-<width>.webp`, and its rules. A rule is the start of its line in css/scene.css, its widest drawn width in CSS px (a `cover`
-background draws as wide as max(box width, box height times the picture's aspect), measured over every route that uses it and window widths 320 to 1920: `$SC/cover-boxes.cjs` of the session notes) and either
-explicit rungs or None, which builds them: for each density step the smallest copy in AVAIL that is MARGIN times the widest drawn width at that density or more (a copy never goes above the master).
+A family (FAMILIES, read from tools/assets/backdrop-boxes.json and the PNG masters): its master PNG (the widest `bg-<family>-<width>.png`), the file name pattern `assets/bg-<family>-<width>.webp`, its
+aspect, and for each rule (the selector text before ` {` on its line in css/scene.css) the widest width its `cover` background is drawn at, measured by tools/playtest/backdrop-boxes.cjs over every
+route and nine window widths (and by hand at the widths between 481 and 598 px for the lobby tile): a `cover` background draws as wide as max(box width, box height over the picture's aspect), so a
+tall box draws it much wider than the box. A rule whose background is not `cover` (bg-pitch's pitch, bg-track's lane) is left out and keeps its pair. Re-run the probe (`MERGE=1 ...`, see its header)
+when a layout changes.
 
 Usage (from the repo root; needs Pillow with WebP support and numpy):
-    python3 tools/assets/backdrop-ladders.py dice            # prints the plan: each copy's quality, bytes and reading, and each rule's list
+    python3 tools/assets/backdrop-ladders.py dice            # prints the plan: each copy's quality, bytes and reading, and each rule's list (nothing is written)
     python3 tools/assets/backdrop-ladders.py table --write   # writes assets/bg-table-<width>.webp and rewrites the rules' lists in css/scene.css
-    python3 tools/assets/backdrop-ladders.py --check         # every family: exits 1 when a file on disk reads under FLOOR at its widest box, or css/scene.css differs from the lists
+    JOBS=4 python3 tools/assets/backdrop-ladders.py --all --write --prune   # every family (four at once; about 40 s); --prune removes the copies no rung uses (check that nothing else names them first)
+    python3 tools/assets/backdrop-ladders.py --check         # every family (about 25 s): exits 1 when a list in css/scene.css names a missing copy or one that reads under FLOOR at the widest box of its rungs
+The old per-family scripts (tools/assets/<name>-backdrop-webp.py) are wrappers that run this one for their family.
 """
 import io
+import json
 import math
 import os
 import re
@@ -27,31 +34,38 @@ from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 CSS = os.path.join(ROOT, 'css', 'scene.css')
+BOXES = os.path.join(ROOT, 'tools', 'assets', 'backdrop-boxes.json')
 FLOOR = 42.0   # the lane's bar is 41.5; a half dB over it for a real browser's own resize
 QMIN = 75
 MARGIN = 1.12
 STEPS = [1, 1.25, 1.5, 2, 2.5, 3, 4]
-AVAIL = [320, 480, 640, 800, 960, 1200, 1280, 1600, 1920, 2400, 2560]
+# the widths a copy may have: a spread from 320 up, plus the widths the old 1x and 2x files had (so an existing file is reused where it fits)
+AVAIL = [320, 480, 640, 720, 800, 960, 1000, 1100, 1200, 1280, 1400, 1440, 1500, 1600, 1920, 2000, 2200, 2400, 2560, 2800, 3000]
 
-# the dice screens and tiles: widest box 561 (the lobby tile at a 599 px window; `.game .ck-screen` is 288 to 520); the coin tray is 564 to 1004 wide and 76 high
-DICE_SCREEN = (561, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2560)])
-DICE_TRAY = (1004, [(1, 1280), (1.5, 1600), (2, 2560)])
-FAMILIES = {
-    'dice': {
-        'master': 'assets/dice/bg-dice-2560.png', 'aspect': 0.625,
-        'rules': {'.art.art-dice {': DICE_SCREEN, '.game .ck-screen {': DICE_SCREEN, '.game.longestrun .lr-coins {': DICE_TRAY},
-    },
-    # the table: `.felt` is 326 to 891 wide (baccarat at 599 px), `.rt-grid` (roulette, a tall box) 559 to 1086 and shares the `.felt` rule, `.hl-slot` 138 to 264, the lobby's card tile 263 to 561
-    'table': {
-        'master': 'assets/table/bg-table-2400.png', 'aspect': 2 / 3,
-        'rules': {
-            '.felt, .rt-grid {': (1086, None),
-            '.art.art-rl {': (561, None),
-            '.game.suithunt .hl-slot,': (264, None),
-            '.game .hl-slot:not(.felt .hl-slot) {': (264, None),
-        },
-    },
-}
+
+def load_families():
+    """family -> {master, aspect, rules: {selector: (widest drawn width, None)}}, from tools/assets/backdrop-boxes.json (tools/playtest/backdrop-boxes.cjs) and the PNG masters.
+    A rule whose background is not `cover` (bg-pitch's pitch, bg-track's lane) is left out: its drawn width is not a box width, and its list stays as it is."""
+    boxes = json.load(open(BOXES))
+    out = {}
+    for fam, v in boxes.items():
+        name = fam[3:]
+        pngs = []
+        for dp, _dn, fns in os.walk(os.path.join(ROOT, 'assets')):
+            for fn in fns:
+                m = re.match(r'^%s-(\d+)\.png$' % re.escape(fam), fn)
+                if m:
+                    pngs.append((int(m.group(1)), os.path.join(dp, fn)))
+        if not pngs:
+            continue
+        w, path = max(pngs)
+        rules = {sel: (g['max'], None) for sel, g in v['rules'].items() if g['cover']}
+        if rules:
+            out[name] = {'master': os.path.relpath(path, ROOT), 'aspect': v['aspect'], 'rules': rules}
+    return out
+
+
+FAMILIES = load_families()
 
 
 def set_re(fam):
@@ -70,33 +84,11 @@ def master_width(fam):
     return Image.open(os.path.join(ROOT, FAMILIES[fam]['master'])).size[0]
 
 
-def rungs_of(fam, spec):
-    box, rungs = spec
-    if rungs is not None:
-        return rungs
-    top = master_width(fam)
-    out = []
-    for d in STEPS:
-        need = box * d * MARGIN
-        w = next((x for x in AVAIL if x >= need and x <= top), top)
-        if out and out[-1][1] == w:
-            out[-1] = (d, w)   # the higher descriptor absorbs the lower: one copy serves both
-        else:
-            out.append((d, w))
-    return out
+def master_top(fam):
+    return master_width(fam)
 
 
-def hardest(fam):
-    """copy width -> the widest box (device px) any rung of any rule of the family draws it at, never above the master's width"""
-    top = master_width(fam)
-    out = {}
-    for spec in FAMILIES[fam]['rules'].values():
-        for d, w in rungs_of(fam, spec):
-            out[w] = max(out.get(w, 0), min(int(round(spec[0] * d)), top))
-    return out
-
-
-_masters, _refs = {}, {}
+_masters, _refs, _enc, _read = {}, {}, {}, {}
 
 
 def master(fam):
@@ -127,77 +119,191 @@ def encode(im, q):
     return buf.getvalue()
 
 
-def plan(fam):
-    out = {}
-    for w, b in sorted(hardest(fam).items()):
-        base = cut(fam, w)
-        for q in range(QMIN, 101, 5):
-            data = encode(base, q)
-            r = reading(fam, Image.open(io.BytesIO(data)).convert('RGB'), b)
-            if r >= FLOOR or q == 100:
-                out[w] = (q, data, b, r)
+def encoded(fam, w, q):
+    if (fam, w, q) not in _enc:
+        _enc[(fam, w, q)] = encode(cut(fam, w), q)
+    return _enc[(fam, w, q)]
+
+
+def reads(fam, w, q, b):
+    if (fam, w, q, b) not in _read:
+        _read[(fam, w, q, b)] = reading(fam, Image.open(io.BytesIO(encoded(fam, w, q))).convert('RGB'), b)
+    return _read[(fam, w, q, b)]
+
+
+def fit(fam, w, b):
+    """the lowest quality from QMIN (steps of 5) at which a copy of width w reads FLOOR dB or better at a box of b device px, or None"""
+    for q in range(QMIN, 101, 5):
+        if reads(fam, w, q, b) >= FLOOR:
+            return q
+    return None
+
+
+def candidates(fam, b):
+    top = master_top(fam)
+    need = b * MARGIN
+    return sorted({w for w in AVAIL if need <= w < top} | {top})
+
+
+def best(fam, b):
+    """the copy width for a box of b device px: of the first FEASIBLE (3) widths from b times MARGIN up, the one with the fewest bytes at the lowest quality that reads"""
+    found = []
+    for w in candidates(fam, b):
+        q = fit(fam, w, b)
+        if q is not None:
+            found.append((len(encoded(fam, w, q)), w))
+            if len(found) >= 3:
                 break
-    return out
+    return min(found)[1] if found else master_top(fam)
 
 
-def wanted_css(fam, lines):
+def plan(fam):
+    """-> ({selector: [(descriptor, copy width)]}, {copy width: (quality, bytes, widest box in device px, reading there)})"""
+    top = master_top(fam)
+    rules, hard = {}, {}
+    for sel, (box, _x) in FAMILIES[fam]['rules'].items():
+        rungs = []
+        for d in STEPS:
+            b = min(int(round(box * d)), top)
+            w = best(fam, b)
+            if rungs and w < rungs[-1][1]:
+                w = rungs[-1][1]   # a higher density never gets a smaller file than a lower one
+            if rungs and rungs[-1][1] == w:
+                rungs[-1] = (d, w)   # the higher descriptor absorbs the lower: one copy serves both
+            else:
+                rungs.append((d, w))
+            hard[w] = max(hard.get(w, 0), b)
+        rules[sel] = rungs
+    copies = {}
+    for w, b in sorted(hard.items()):
+        q = fit(fam, w, b)
+        if q is None:
+            q = 100
+        copies[w] = (q, encoded(fam, w, q), b, reads(fam, w, q, b))
+    return rules, copies
+
+
+def css_rungs(fam, lines):
+    """-> ({selector: [(descriptor, copy width)]}, {copy width: widest box in device px}) as css/scene.css has them now"""
+    top = master_top(fam)
+    rule_re = re.compile(r"url\('\.\./assets/bg-%s-(\d+)\.webp'\) ([\d.]+)x" % re.escape(fam))
+    rules, hard = {}, {}
+    for l in lines:
+        if not set_re(fam).search(l):
+            continue
+        key = re.sub(r'\s+', ' ', l.split(' {')[0].strip())
+        spec = FAMILIES[fam]['rules'].get(key)
+        if spec is None:
+            continue
+        sm = set_re(fam).search(l)
+        rungs = [(float(d), int(w)) for w, d in rule_re.findall(sm.group(0))]
+        rules[key] = rungs
+        for d, w in rungs:
+            hard[w] = max(hard.get(w, 0), min(int(round(spec[0] * d)), top))
+    return rules, hard
+
+
+def wanted_css(fam, lines, rules):
     want = list(lines)
     sre = set_re(fam)
     for i, l in enumerate(lines):
-        for start, spec in FAMILIES[fam]['rules'].items():
-            if l.startswith(start) and sre.search(l):
-                want[i] = sre.sub(set_of(fam, rungs_of(fam, spec)), want[i], count=1)
+        key = re.sub(r'\s+', ' ', l.split(' {')[0].strip())
+        if key in rules and sre.search(l):
+            want[i] = sre.sub(set_of(fam, rules[key]), want[i], count=1)
     return want
 
 
-def run(fam, write, check):
-    css = open(CSS).read()
-    lines = css.split('\n')
-    want = wanted_css(fam, lines)
-    for start, spec in FAMILIES[fam]['rules'].items():
-        print(f'{start} {set_of(fam, rungs_of(fam, spec))}', file=sys.stderr)
-    if check:
-        bad, low = 0, 99.0
-        for w, b in sorted(hardest(fam).items()):
-            if not os.path.exists(path_of(fam, w)):
-                print(f'missing {path_of(fam, w)}', file=sys.stderr)
-                bad += 1
-                continue
-            r = reading(fam, Image.open(path_of(fam, w)).convert('RGB'), b)
-            low = min(low, r)
-            if r < FLOOR:
-                print(f'bg-{fam}-{w}.webp reads {r:.1f} dB at {b} px, under {FLOOR:g}', file=sys.stderr)
-                bad += 1
-        if want != lines:
-            print(f'css/scene.css differs from the {fam} lists', file=sys.stderr)
+def unmatched(fam, lines):
+    keys = {re.sub(r'\s+', ' ', l.split(' {')[0].strip()) for l in lines if set_re(fam).search(l)}
+    return [k for k in FAMILIES[fam]['rules'] if k not in keys]
+
+
+def orphans(fam, mine):
+    """copies of the family on disk that no rule of the ladder uses"""
+    found = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, 'assets'))):
+        m = re.match(r'^bg-%s-(\d+)\.webp$' % re.escape(fam), fn)
+        if m and int(m.group(1)) not in mine:
+            found.append(fn)
+    return found
+
+
+def check(fam):
+    """every list in css/scene.css names copies that exist and read FLOOR dB or better at the widest box any of its rungs draws them at"""
+    lines = open(CSS).read().split('\n')
+    rules, hard = css_rungs(fam, lines)
+    bad, low = 0, 99.0
+    for k in unmatched(fam, lines):
+        print(f'{fam}: no image-set list for {k}', file=sys.stderr)
+        bad += 1
+    for sel, rungs in rules.items():
+        if [d for d, _w in rungs] != sorted(d for d, _w in rungs) or [w for _d, w in rungs] != sorted(w for _d, w in rungs):
+            print(f'{fam}: {sel} rungs are not ascending: {rungs}', file=sys.stderr)
             bad += 1
-        print(f'RESULT {fam}: {len(hardest(fam))} copies, lowest {low:.1f} dB at the widest box of their rung, css {"matches" if want == lines else "DIFFERS"}')
-        return bad
-    p = plan(fam)
-    total = 0
-    for w, (q, data, b, r) in p.items():
-        old = os.path.getsize(path_of(fam, w)) if os.path.exists(path_of(fam, w)) else 0
-        total += len(data)
-        print(f'bg-{fam}-{w}.webp: q{q}, {len(data)} bytes (on disk {old}), {r:.1f} dB at {b} px', file=sys.stderr)
-    if write:
-        for w, (q, data, b, r) in p.items():
-            open(path_of(fam, w), 'wb').write(data)
-        open(CSS, 'w').write('\n'.join(want))
-        print(f'{fam}: wrote {len(p)} copies ({total} bytes) and the css/scene.css lists')
-    return 0
+    for w, b in sorted(hard.items()):
+        if not os.path.exists(path_of(fam, w)):
+            print(f'missing {path_of(fam, w)}', file=sys.stderr)
+            bad += 1
+            continue
+        r = reading(fam, Image.open(path_of(fam, w)).convert('RGB'), b)
+        low = min(low, r)
+        if r < FLOOR:
+            print(f'bg-{fam}-{w}.webp reads {r:.1f} dB at {b} px, under {FLOOR:g}', file=sys.stderr)
+            bad += 1
+    print(f'RESULT {fam}: {len(hard)} copies, lowest {low:.1f} dB at the widest box of their rung, {len(rules)} lists' + ('' if not bad else f', {bad} FINDINGS'))
+    return bad
+
+
+def solve(fam):
+    rules, copies = plan(fam)
+    return fam, rules, copies
 
 
 def main():
     names = [a for a in sys.argv[1:] if not a.startswith('--')]
-    check = '--check' in sys.argv
-    fams = names or (list(FAMILIES) if check else [])
+    do_check = '--check' in sys.argv
+    write = '--write' in sys.argv
+    fams = names or (list(FAMILIES) if do_check or '--all' in sys.argv else [])
     if not fams:
         print(__doc__)
         return 2
-    bad = 0
-    for fam in fams:
-        bad += run(fam, '--write' in sys.argv, check)
-    return 1 if bad else 0
+    if do_check:
+        return 1 if sum(check(f) for f in fams) else 0
+    jobs = int(os.environ.get('JOBS', '4'))
+    css = open(CSS).read()
+    lines = css.split('\n')
+    want = list(lines)
+    if jobs > 1 and len(fams) > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(jobs) as ex:
+            results = list(ex.map(solve, fams))
+    else:
+        results = [solve(f) for f in fams]
+    for fam, rules, copies in results:
+        for sel, rungs in rules.items():
+            print(f'{fam}: {sel} {set_of(fam, rungs)}', file=sys.stderr)
+        total = 0
+        for w, (q, data, b, r) in copies.items():
+            old = os.path.getsize(path_of(fam, w)) if os.path.exists(path_of(fam, w)) else 0
+            total += len(data)
+            flag = '' if r >= FLOOR else '  <-- UNDER FLOOR'
+            print(f'bg-{fam}-{w}.webp: q{q}, {len(data)} bytes (on disk {old}), {r:.1f} dB at {b} px{flag}', file=sys.stderr)
+        if write:
+            for w, (q, data, b, r) in copies.items():
+                open(path_of(fam, w), 'wb').write(data)
+            want = wanted_css(fam, want, rules)
+            print(f'{fam}: wrote {len(copies)} copies ({total} bytes) and the css/scene.css lists')
+        stale = orphans(fam, set(copies))
+        if stale:
+            if '--prune' in sys.argv and write:
+                for fn in stale:
+                    os.remove(os.path.join(ROOT, 'assets', fn))
+                print(f'{fam}: removed {len(stale)} copies no rule uses: {" ".join(stale)}')
+            else:
+                print(f'{fam}: {len(stale)} copies on disk that no rung uses ({" ".join(stale)}); --write --prune removes them (check that nothing else names them first)', file=sys.stderr)
+    if write:
+        open(CSS, 'w').write('\n'.join(want))
+    return 0
 
 
 if __name__ == '__main__':
