@@ -7943,3 +7943,12 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: the bet-tool pairs (32 at 1280) as a list in the games lane's own notes: a finding to hand over (a note in docs/lanes/cross-lane.md, one line), with the count per route. Check: the line exists and names the 32.
 - Next: item 6 (header fix at 320 by 568 and 360 by 800) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1452 (2026-12-10): Vision 6 to 10 (all clean); the bet-tool finding handed to the games lane in the shared log
+- Vision 6, tap gap at 320 by 568 and 360 by 800 on the lobby: 0 header pairs at each size (the header fix holds).
+- Vision 7, the open sound panel at 320 by 568 and 390 by 844: on screen (no sideways overflow), no overlap with the Sound or more buttons.
+- Vision 8, keyboard reach on the lobby: clean (1 screen).
+- Vision 9, contrast on the lobby at 1280: clean (1 screen).
+- Vision 10, the bet-tool finding (32 pairs at 1280 by 900 on the card family) is one line in docs/lanes/cross-lane.md for the games lane. No file in the games lane changed.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
