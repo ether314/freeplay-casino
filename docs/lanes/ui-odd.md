@@ -8222,3 +8222,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: fold check at 1024 by 600 on lottery (fold-check.cjs --width 1024 --height 600 --ids lottery). Check: the Draw figure recorded.
 - Next: item 6 (landscape check at 1024 by 600 on lottery and the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1465 (2026-12-10): Vision 6 (five routes below the viewport at 1024 by 600, decided) and Vision 7 to 9 (clean)
+- Vision 6, landscape check at 1024 by 600 on lottery and the 16 card-family routes: 17 screens, sideways 0, Close out of reach 0, main action below the viewport 5: lottery (Draw bottom 695 px), ropeknots and ropeknotsboost (Deal 626 px), tilespiral and tilespiralboost (Deal 622 px). Decision: a decided scroll. 1024 by 600 is a short tablet-landscape window, not one of the committed bars (568 by 320, 667 by 375, 844 by 390); each route is within 95 px of the viewport, and the page scrolls, with nothing sideways and nothing overlapping.
+- Vision 7, overlap census at 1024 by 600 on lottery and the card family: 0 overlapping pairs.
+- Vision 8, contrast at 1024 by 600 on the lobby: clean (1 screen).
+- Vision 9, tap size at 1024 by 600 on the card family: 208 pointer targets, 0 under 44 px.
+- Vision 10 (fold figure for lottery at 1024 by 600): the Draw bottom 695 px, recorded above.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1465, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the Lottery's Draw at 1024 by 600 (695 px, a decided scroll): the element-bottom probe from set 1459 at 1024 by 600, to see whether one element is the clear cause. Check: the list recorded; a fix only if one element is the clear cause and the fold, tap and overlap checks pass at 1024 by 600 and 1024 by 768.
+7. NEW: clip scan at 1024 by 600 on lottery (clip-scan.cjs --width 1024 --height 600 --ids lottery). Check: exit 0.
+8. NEW: text widows at 1024 by 600 on the card family (text-widows.cjs --widths 1024 --height 600 --ids ...). Check: 0 one-word last lines.
+9. NEW: focus return at 1024 by 600 on lottery's Paytable (focus-return.cjs --width 1024 --height 600 --ids lottery). Check: exit 0.
+10. NEW: lobby tap size at 1024 by 600 (tap-size.cjs --width 1024 --height 600 --ids lobby). Check: 0 under 44 px.
+- Next: item 7 (clip scan at 1024 by 600 on lottery) is the next run; item 6 is parked until the element probe is run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
