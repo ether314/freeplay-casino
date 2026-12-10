@@ -6922,3 +6922,18 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The mines, keno, pick three and sic bo docks: the accepted trade-off is recorded in the ui lane's notes; this lane will re-measure their counts after each merge (floors: 46, 20, 14, 12 at 568 by 320).
 - Next: item 3 (561 by 844 census).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1381 (2026-12-10): Vision 3 and 4, the 561 by 844 and 412 by 915 overlap censuses
+- 561 by 844 (all 367 routes): 0 new pairs, 8 known (the keno sticky bet line, set 1582, already in KNOWN_OVERLAPS). Clean.
+- 412 by 915 (all 367 routes): 38 pairs, 0 known. All 38 are the sticky bet docks: roulette and boost 8 each, keno and boost 7 each, mines and boost 4 each. Roulette's dock is the one set 1572 accepted at 390 by 844 (where the tool lists it as known); at 412 by 915 the same dock reaches these pairs and is not yet in the known list. Recorded as the same accepted family, not a new finding. No fix: the dock is the ui lane's trade-off (set 1578).
+- The tool does not list the 412 by 915 pairs as known. Decision: leave KNOWN_OVERLAPS unchanged in this set (adding the 38 would hide any future move of the same pairs; a size-keyed list entry is a decision for the tool's owner, recorded here for the next run).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1381, 2026-12-10)
+1. Full landscape runs (568 by 320, 667 by 375) and the overlap censuses (568 by 320, 667 by 375, 390 by 844, 561 by 844, 412 by 915) after the next games-lane merge. Check: the counts in sets 1375 to 1381 hold (floors 15 and 15; 107, 130, 0, 0 new, 38).
+2. The 412 by 915 dock pairs (38): a size-keyed KNOWN_OVERLAPS entry for 412x915, to be decided and logged by the tool's owner (the ui lane's tools). Check: the tool prints the 38 as known and any new pair is a finding.
+3. Pack Rip's rack (Blocked): wait for the games lane's reply in cross-lane.md; no third CSS attempt without a measured new cause.
+4. Lobby overlap census at 412 by 915 and 561 by 844 (the lobby is not in the census's game list; the tool lists it as the 'lobby' route). Check: the lobby's count written here.
+5. The phone tap-size check across the 561 and 412 bands (the back-link change of set 1373 reaches every short landscape route, so its tap target should be re-measured there). Check: tap-size on the back link at 568 by 320 and 667 by 375 at or above 44 px.
+- Next: item 5 (back-link tap size).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
