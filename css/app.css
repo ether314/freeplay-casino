@@ -2286,3 +2286,18 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.cherryscatter) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.cherryscatter) .bet-line > .dice-bet-tools, body .game:is(.cherryscatter) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1272-1: Vault Key and its boost at 568 by 320 (the boost shares the base class .vaultkey). The key cards (68 px), the doors (80 px), the message and the pays stack above the bet panel, which starts at 363 px, so Spin sits at 467 px. Put the cards, doors, message and pays in a left column and the bet panel at the top of a right column, scaled as Cherry Scatter (UI-O1271-1), so Deal is at about 286 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.vaultkey) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.vaultkey) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.vaultkey) > .vk-cards { grid-column: 1; grid-row: 2; margin: 0 !important; zoom: 0.84; }
+  body .game:is(.vaultkey) > .vk-doors { grid-column: 1; grid-row: 3; margin: 0 !important; zoom: 0.84; }
+  body .game:is(.vaultkey) > .dice-message { grid-column: 1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.vaultkey) > .ck-pays { grid-column: 1; grid-row: 5; margin: 0 !important; }
+  body .game:is(.vaultkey) > .bj-panel { grid-column: 2; grid-row: 2 / span 4; }
+  body .game:is(.vaultkey) > p.hint { grid-column: 1 / -1; grid-row: 6; margin: 0 !important; }
+  body .game:is(.vaultkey) .chips { zoom: 0.86; }
+  body .game:is(.vaultkey) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.vaultkey) .bet-line > .dice-bet-tools, body .game:is(.vaultkey) .bet-line > .btn.big { margin-top: 0 !important; }
+}

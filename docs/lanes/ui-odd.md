@@ -5936,3 +5936,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Report file not refreshed (next full run).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vault Key (527) and its boost, then Dragon Tiger (584), Baccarat (644), the Lottery (661) and the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs before any change.
+
+## Set 1272 (2026-12-10): Vault Key and boost (2 routes cleared)
+- Rule UI-O1272-1 (vaultkey, base class shared by the boost): the same two-column split as Cherry Scatter (UI-O1271-1): the key cards and doors (both at 84%) and the message and pays in a 232 px left column; the bet panel at the top of the right column; chips at 86%; the bet-line gap and Deal margin zero.
+- Measured: Deal bottom 467 to 320 or less on both routes; sideways 0. Screenshot checked (vk1272.png): Deal and the bet tools on screen; the cards and doors whole.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Dragon Tiger (584) and its boost (601), Baccarat (644), the Lottery (661) and the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
