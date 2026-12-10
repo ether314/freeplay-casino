@@ -6862,3 +6862,19 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The "← Lobby" link offset (UI-O1373-1 and UI-O1374-1): a shared rule for the short band would be cleaner than the list of eleven routes. Check: overlap-check at 568 by 320 stays at 0 on the eleven, and the count of routes with the offset is not larger than the eleven.
 - Next: item 2 (the 667 by 375 overlap census).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1375 (2026-12-10): the 667 by 375 overlap census over every route (Vision 2): only the docks and Pack Rip
+- `overlap-check --width 667 --height 375` (all 365 routes): 6801 controls, 134 behind an open modal (skipped), 130 overlapping pairs, 0 known.
+- By family: mines and boost 22 each; sic bo and boost 16 each; pick three and boost 15 each; keno and boost 10 each (the four sticky docks, accepted in the ui lane's set 1578); pack rip 4 (the rack overlap of set 1374, Vision 1).
+- No other route overlaps at 667 by 375. The back-link offsets of sets 1373 and 1374 do not reappear at this height.
+- Decision: the census is complete. The docks stay accepted; the Pack Rip rack stays the one open finding (Vision 1 of set 1374).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1375, 2026-12-10)
+1. The Pack Rip rack overlap (4 pairs at 568 and 667 by 375): see set 1374. Check: overlap-check on packrip 0 pairs at both sizes; a cross-lane request if the rule is in packrip.css.
+2. The sticky docks: accepted (set 1578). Check: the counts at 568 by 320 (mines 46, keno 20, pick three 14, sic bo 12) and at 667 by 375 (mines 44, sic bo 32, pick three 30, keno 20) do not grow.
+3. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15). Check: each 15 or lower.
+4. The 390 by 844 portrait overlap census (not yet run; the phone bar). Check: overlap-check --width 390 --height 844 over all routes; the count written here, with fixes only on the lane's own rules.
+5. The "← Lobby" offset as one shared rule (set 1374's Vision 5). Check: the same count, fewer selectors.
+- Next: item 4 (the 390 by 844 overlap census, the portrait bar).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
