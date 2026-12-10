@@ -209,7 +209,7 @@ export const artSlidePuzzle = () => {
   const cells = [2, 3, 1, 4, 0, 5];
   const out = [];
   cells.forEach((v, i) => {
-    const x = 28 + (i % 3) * 52, y = 24 + Math.floor(i / 3) * 52;
+    const x = 28 + (i % 3) * 52, y = 32 + Math.floor(i / 3) * 52;
     if (!v) { out.push(el('rect', { x, y, width: 46, height: 46, rx: 9, fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2, 'stroke-dasharray': '5 4' })); return; }
     out.push(el('rect', { x, y, width: 46, height: 46, rx: 9, fill: [GOLD, TEAL, PINK, SKY, PEACH][v - 1], stroke: v === 4 ? '#fff' : INK, 'stroke-width': v === 4 ? 4 : 2 }));
     const t = el('text', { x: x + 23, y: y + 32, 'text-anchor': 'middle', fill: INK, 'font-size': 24, 'font-weight': 800 });
@@ -1039,10 +1039,10 @@ export const artLongestClimb = () => {
 };
 
 export const artCoinTowers = () => {
-  // a staircase of coin stacks 3-2-1 beside a taller pile
+  // the goal of Bulgarian solitaire on six coins: a staircase of stacks 3-2-1 (six coins, three piles), no more
   const out = [];
   const stack = (x, n, hl) => { for (let k = 0; k < n; k++) out.push(el('ellipse', { cx: x, cy: 118 - k * 14, rx: 17, ry: 7, fill: hl ? GOLD : '#c99a45', stroke: INK, 'stroke-width': 2 })); };
-  stack(40, 3, true); stack(80, 2, true); stack(120, 1, true); stack(160, 4, false);
+  stack(60, 3, true); stack(100, 2, true); stack(140, 1, true);
   out.push(el('path', { d: 'M24 128 H176', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }));
   return frame('coins', ...out);
 };
@@ -1062,23 +1062,60 @@ export const artBridgeHands = () => {
 };
 
 export const artRopeKnots = () => {
-  // a closed loop of rope with a knot, and a small loop beside it
+  // seven ropes, each tied between two of fourteen ends set around a ring
   const out = [];
-  out.push(el('ellipse', { cx: 72, cy: 70, rx: 46, ry: 32, fill: 'none', stroke: GOLD, 'stroke-width': 8 }));
-  out.push(el('ellipse', { cx: 150, cy: 78, rx: 20, ry: 16, fill: 'none', stroke: TEAL, 'stroke-width': 7 }));
-  out.push(el('circle', { cx: 118, cy: 70, r: 9, fill: PINK, stroke: INK, 'stroke-width': 3 }));
-  out.push(el('circle', { cx: 72, cy: 38, r: 7, fill: SKY, stroke: INK, 'stroke-width': 3 }));
+  const ends = [];
+  for (let k = 0; k < 14; k++) {
+    const a = (k / 14) * Math.PI * 2 - Math.PI / 2;
+    ends.push([100 + Math.cos(a) * 72, 75 + Math.sin(a) * 56]);
+  }
+  const cols = [GOLD, TEAL, PINK, PEACH, SKY, GOLD, TEAL];
+  for (let i = 0; i < 7; i++) {
+    const [ax, ay] = ends[2 * i], [bx, by] = ends[(2 * i + 5) % 14];
+    out.push(el('path', { d: `M${ax.toFixed(1)} ${ay.toFixed(1)} Q100 75 ${bx.toFixed(1)} ${by.toFixed(1)}`, fill: 'none', stroke: cols[i], 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  }
+  ends.forEach(([x, y]) => out.push(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, fill: '#fff', stroke: INK, 'stroke-width': 2 })));
   return frame('rope', ...out);
 };
 
 export const artLanternRow = () => {
-  // a string of lanterns, lit gold at the ends, a run of dark ones outlined in the middle
+  // twelve lanterns on a string, lit gold at the two ends, a dark run in the middle
   const out = [];
   out.push(el('path', { d: 'M8 40 Q100 20 192 40', fill: 'none', stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 3, 'stroke-linecap': 'round' }));
-  const on = [1, 1, 0, 0, 0, 0, 1, 1];
+  const on = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1];
   on.forEach((v, i) => {
-    const x = 16 + i * 24, y = 52 + Math.sin(i / 7 * Math.PI) * -6;
-    out.push(el('rect', { x, y, width: 18, height: 30, rx: 8, fill: v ? GOLD : 'rgba(255,255,255,0.1)', stroke: v ? '#fff' : SKY, 'stroke-width': v ? 3 : 3, 'stroke-dasharray': v ? '' : '4 3' }));
+    const x = 16 + i * 14, y = 52 + Math.sin(i / 11 * Math.PI) * -6;
+    out.push(el('rect', { x, y, width: 11, height: 30, rx: 5, fill: v ? GOLD : 'rgba(255,255,255,0.1)', stroke: v ? '#fff' : SKY, 'stroke-width': 3, 'stroke-dasharray': v ? '' : '4 3' }));
   });
   return frame('lantern', ...out);
+};
+
+export const artElevatorStops = () => {
+  // eight floors as a row of doors, three of them lit gold where the lift stops, small rider dots on the others
+  const out = [];
+  const stops = new Set([1, 4, 6]);
+  for (let i = 0; i < 8; i++) {
+    const x = 10 + i * 23;
+    out.push(el('rect', { x, y: 40, width: 19, height: 62, rx: 5, fill: stops.has(i) ? GOLD : 'rgba(255,255,255,0.1)', stroke: stops.has(i) ? '#fff' : 'rgba(255,255,255,0.4)', 'stroke-width': stops.has(i) ? 3 : 2 }));
+    const t = el('text', { x: x + 9.5, y: 58, 'text-anchor': 'middle', fill: stops.has(i) ? INK : '#fff', 'font-size': 13, 'font-weight': 800 });
+    t.textContent = String(i + 1);
+    out.push(t);
+  }
+  out.push(el('path', { d: 'M20 28 L100 28 M92 20 L102 28 L92 36', fill: 'none', stroke: SKY, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('lift', ...out);
+};
+
+export const artTileSpiral = () => {
+  // a 3x3 board of tiles with a gold spiral path through them
+  const out = [];
+  const cols = [PINK, SKY, TEAL, PEACH, '#fffdf6', PINK, SKY, TEAL, GOLD];
+  for (let i = 0; i < 9; i++) {
+    const x = 56 + (i % 3) * 30, y = 24 + Math.floor(i / 3) * 30;
+    out.push(el('rect', { x, y, width: 26, height: 26, rx: 6, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+  }
+  const c = (i) => [69 + (i % 3) * 30, 37 + Math.floor(i / 3) * 30];
+  const pts = [0, 1, 2, 5, 8, 7, 6, 3, 4].map((i) => c(i).join(',')).join(' ');
+  out.push(el('polyline', { points: pts, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: c(4)[0], cy: c(4)[1], r: 6, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('spiral', ...out);
 };

@@ -216,6 +216,10 @@ const GAMES = [
   { id: 'ropeknotsboost', name: 'Rope Knots Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven ropes, random knots · seven loops pay 7,288.9× · 102% return', mod: lazy('./games/ropeknots-boost.js'), art: gameArt.artRopeKnots },
   { id: 'lanternrow', name: 'Lantern Row', cat: 'table', badge: 'NEW', blurb: 'Twelve lanterns, lit or dark · the longest dark gap pays · 96% return', mod: lazy('./games/lanternrow.js'), art: gameArt.artLanternRow },
   { id: 'lanternrowboost', name: 'Lantern Row Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · twelve lanterns · a long dark gap pays 44.44× · 102% return', mod: lazy('./games/lanternrow-boost.js'), art: gameArt.artLanternRow },
+  { id: 'elevatorstops', name: 'Elevator Stops', cat: 'table', badge: 'NEW', blurb: 'Six riders press one of eight floors · the different floors the lift stops at pay · 96% return', mod: lazy('./games/elevatorstops.js'), art: gameArt.artElevatorStops },
+  { id: 'elevatorstopsboost', name: 'Elevator Stops Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six riders, eight floors · one stop pays 1,041.36× · 102% return', mod: lazy('./games/elevatorstops-boost.js'), art: gameArt.artElevatorStops },
+  { id: 'tilespiral', name: 'Tile Spiral', cat: 'table', badge: 'NEW', blurb: 'Nine tiles on a 3×3 board, read in a spiral · the steps up pay · 96% return', mod: lazy('./games/tilespiral.js'), art: gameArt.artTileSpiral },
+  { id: 'tilespiralboost', name: 'Tile Spiral Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · nine tiles, spiral reading · a straight line pays 10,313.5× · 102% return', mod: lazy('./games/tilespiral-boost.js'), art: gameArt.artTileSpiral },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -630,6 +634,10 @@ TRACK_FOR.ropeknots = 'lounge';
 TRACK_FOR.ropeknotsboost = 'lounge';
 TRACK_FOR.lanternrow = 'lounge';
 TRACK_FOR.lanternrowboost = 'lounge';
+TRACK_FOR.elevatorstops = 'lounge';
+TRACK_FOR.elevatorstopsboost = 'lounge';
+TRACK_FOR.tilespiral = 'lounge';
+TRACK_FOR.tilespiralboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

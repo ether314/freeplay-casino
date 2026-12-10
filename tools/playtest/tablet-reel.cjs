@@ -19,7 +19,7 @@ const srv = http.createServer((q, s) => {
   if (BASELINE_SIDE && p === path.join(ROOT, 'js', 'games', 'slots.js')) {
     const src = fs.readFileSync(p, 'utf8');
     s.writeHead(200, { 'Content-Type': 'text/javascript' });
-    return s.end(src.replace(/const SIDE_T_BOX = `[^\n]*`;/, "const SIDE_T_BOX = '(max-width: 0px) 1px';").replace(/const SIDE_S_BOX = `[^\n]*`;/, "const SIDE_S_BOX = '(max-width: 0px) 1px';"));
+    return s.end(src.replace(/const SIDE_T_BOX = [^\n]*;/, "const SIDE_T_BOX = '(max-width: 0px) 1px';").replace(/const SIDE_S_BOX = [^\n]*;/, "const SIDE_S_BOX = '(max-width: 0px) 1px';"));
   }
   if (BASELINE && p === path.join(ROOT, 'js', 'games', 'slots.js')) {
     const src = fs.readFileSync(p, 'utf8');

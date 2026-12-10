@@ -1,0 +1,32 @@
+/* Tile Spiral (games lane): a 3x3 board of numbered tiles with the spiral reading order in each corner, then the row of numbers with an arrow for each step up or down. */
+.tilespiral { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tilespiral .game-head { width: 100%; }
+.spl-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.spl-grid { display: grid; grid-template-columns: repeat(3, 52px); gap: 5px; justify-content: center; }
+.spl-cell { position: relative; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #1b1230; background: #ffe08a; }
+.spl-cell.empty { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.spl-cell.read { background: #9fe0c9; }
+.spl-cell small { position: absolute; top: 2px; left: 5px; font-size: 10px; font-weight: 800; color: rgba(27, 18, 48, 0.7); }
+.spl-cell b { font-family: var(--display); font-size: 24px; font-weight: 800; color: #1b1230; }
+.spl-seq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; margin-top: 8px; min-height: 26px; font-weight: 800; font-size: 16px; }
+.spl-num { color: var(--text); }
+.spl-step.up { color: #f2c75c; }
+.spl-step.down { color: #9aa0b8; }
+.spl-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.spl-risk { display: flex; gap: 8px; justify-content: center; }
+.spl-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.spl-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.spl-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .tilespiral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .tilespiral .game-head { grid-column: 1 / -1; }
+  .tilespiral .spl-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .tilespiral .spl-grid { grid-template-columns: repeat(3, 34px); gap: 3px; }
+  .tilespiral .spl-cell { width: 34px; height: 34px; }
+  .tilespiral .spl-cell b { font-size: 17px; }
+  .tilespiral .spl-seq { margin-top: 4px; font-size: 14px; }
+  .tilespiral .dice-message, .tilespiral .bj-panel, .tilespiral .hint { grid-column: 2; width: 100%; margin: 0; }
+  .tilespiral .hint { display: none; }
+  .tilespiral .spl-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .tilespiral .bj-panel { gap: 6px; }
+}
