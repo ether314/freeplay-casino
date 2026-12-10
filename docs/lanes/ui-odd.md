@@ -7920,3 +7920,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: focus return at 390 by 844 on the lobby's sound menu (the more button opens the panel; focus-return.cjs needs a Paytable, so check the panel's Escape by hand in a probe). Check: focus back on the more button.
 - Next: item 6 (the card family's header and bet-tool pairs after UI-O1450-1) is the next run; item 7 follows at once.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1451 (2026-12-10): the header fix measured (UI-O1450-1 shipped in b54d75a4e), Vision 6 to 10 clean apart from the bet tools
+- Vision 6, tap gap at 1280 by 900 on the card family after the header fix: 48 pairs before, 32 after. The header's Sound and ⋯ pairs are gone (0 left). The 32 are the bet tools (the ½, 2× and Clear buttons 6 px apart) on the card games, in each game's own file (games lane). Decision: a finding for the games lane, not a cross-lane edit.
+- Vision 7, tap gap at 390 by 844 on the lobby: 0 pairs under 8 px.
+- Vision 8, audit at 1280 by 900 on the 16 card-family routes: clean (16 game screens and the lobby).
+- Vision 9, keyboard reach at 1280 by 900 on lottery: clean (1 screen).
+- Vision 10, focus return on the header's more button at 390 (scratchpad probe: click, Escape): aria-expanded true then false; focus back on the sound-more button. Clean.
+- Decision: no further code change in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1451, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the header fix (UI-O1450-1) on the Sound and more buttons at 320 by 568 and 360 by 800 (tap-gap.cjs). Check: 0 header pairs at each size.
+7. NEW: the sound menu's panel at 320 by 568 (overlap-check on the lobby). Check: 0 new pairs.
+8. NEW: keyboard reach at 390 by 844 on the lobby after UI-O1450-1 (audit.cjs keyboard --ids lobby). Check: clean.
+9. NEW: contrast at 1280 by 900 on the lobby's header (audit.cjs contrast --ids lobby --widths 1280). Check: exit 0.
+10. NEW: the bet-tool pairs (32 at 1280) as a list in the games lane's own notes: a finding to hand over (a note in docs/lanes/cross-lane.md, one line), with the count per route. Check: the line exists and names the 32.
+- Next: item 6 (header fix at 320 by 568 and 360 by 800) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
