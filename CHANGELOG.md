@@ -1,6 +1,9 @@
 ## UI lane: Arcade's "Try next" line has more space below it on tablets and phones
 
 The link in "Try next" (its tap area reached into the achievements line below at 768 px wide) now has 26 px below it instead of 14 px, so the two tap areas no longer overlap.
+## Games lane: new game Slide Puzzle and Slide Puzzle Boost
+
+A two by three sliding puzzle: five numbered tiles and a blank. The game deals one of the 360 solvable arrangements at random and solves it the shortest way, sliding one tile into the blank at a time, with a running move count. The fewest moves (0 to 21) pay by band: an almost solved board and a very hard one (20 or 21 moves) are rarest and pay most. 96.0000% exact over all 360 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 8 to 15 moves). The simulator checks the move counts a second way by IDA* with the Manhattan-distance heuristic, that the solvable arrangements are exactly those with an even number of inversions, and that every solution played is legal and shortest.
 
 ## Games lane: new game Nim Heaps and Nim Heaps Boost
 
