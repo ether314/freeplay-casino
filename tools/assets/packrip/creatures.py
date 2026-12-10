@@ -875,6 +875,42 @@ def cloud_props(c, rng, fit):
     return props
 
 
+def sand_props(c, rng, fit):
+    """Sandmere's props: rose-quartz crystals, sandstone pebbles, gold sparks, blown sand and, from Epic, thin rings of low sunlight."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:  # a rose-quartz crystal
+            m = principled("rosequartz", hsl(rng.uniform(335, 352), 0.6, 0.76), rough=0.1, coat=1.0, trans=0.45, ior=1.45, emit=hsl(345, 0.7, 0.7), estr=0.55)
+            props.append(gem_mesh("quartz", P, (0.07 * s, 0.07 * s, 0.26 * s), m, rot_euler(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+        elif i % 3 == 1:  # a sandstone pebble
+            r = 0.1 * s
+            m = principled("pebble", hsl(rng.uniform(18, 40), 0.55, 0.56), rough=0.85, emit=hsl(28, 0.6, 0.45), estr=0.25)
+            props.append(ell("pebble", P, (r * 1.2, r, r * 0.85), m, seg=14, rings=10))
+        else:  # a gold spark
+            props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(38, 52), 1.0, 0.7), 8.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(22 + c["rarity"] * 8):  # blown sand
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.014, 0.04)
+        props.append(ell("grain", P, (r, r, r), emissive("grain", hsl(rng.uniform(34, 50), 0.8, 0.74), 11.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # the sun's low light: one gold ring, two from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.028, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(42 - 52 * k, 0.95, 0.66), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -889,6 +925,8 @@ def spawn_props(c, rng, fit):
         return cloud_props(c, rng, fit)
     if c.get("set") == "gearwick":
         return gear_props(c, rng, fit)
+    if c.get("set") == "sandmere":
+        return sand_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
