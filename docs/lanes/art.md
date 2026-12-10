@@ -15820,7 +15820,16 @@ QUEUE 125 (written 2026-12-10, each item names its check):
 - (b) Three-dice rows: all dice faces share one raster per face (`die-N-192.webp`). Measure `die-1` against `die-6` with symbol-area.cjs and record whether any face differs from the others by more than 15%. Check: the table is in these notes; a face over 15% is fixed with a style hook on the die and re-measured.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 
-NEXT (queue 125, written 2026-12-10): (a) open the Scratch Card game at 390 px and compare its six reel symbols' rendered boxes with the lobby picture.
+- (a) DONE (2026-12-10). Scratch Card game screen at 390 px (probe: Buy card, then `.sc-grid img.sym`): nine symbols, all 71×71 px, from the same six files the lobby picture uses (star, bell, seven, diamond, crown, coin). Lobby cells are equal too. Lobby and game agree; the spread is shape (queue 124 decision stands, no change).
+- (b) DONE (2026-12-10). Die faces, `symbol-area.cjs dice/die-1..6-192.webp`: all six read 15,207 px² (±0.0%; die-3 15,206). Every die face has the same silhouette, so a row of dice never needs a balance; no change. Recorded so the next session does not re-measure.
+- (c) Standing, unchanged: `badge-overlap.cjs --width 390 --gap 0` lists the same three recorded boxes.
+
+QUEUE 126 (written 2026-12-10, each item names its check):
+- (a) Coin-only rows: Four Coins (`artQuadHeads`, four coins), Triple Heads (`artTripleHeads`), Majority Coins, Coin Match Three, Exactly Two, Pick Coin (three coins each), Double Heads and Mixed Coins (two coins). Coins share one SVG, so a row's coins differ only by a scale style. Measure each row's coin boxes with `tile-boxes.cjs` (`SEL="img.sym"`), and check each row's own coins are equal. Check: a table in these notes; a row with unequal coins is fixed with the style hook and re-measured.
+- (b) Find the route ids for the four-coin row (`grep -n "artQuadHeads" js/main.js`) and run `node tools/ui/audit.cjs --ids <ids> --widths 320,390` (exit 0) after any change to (a).
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 126, written 2026-12-10): (a) measure the coin boxes in each coin-only row with tile-boxes.cjs.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
