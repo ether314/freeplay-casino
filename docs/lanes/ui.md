@@ -51930,3 +51930,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The text-widows check on packrip at 320 (its dock rule changed the layout). Check: `text-widows --ids packrip --widths 320` 0 one-word last lines.
   5. The phone audit (`audit --ids packrip,arcade --widths 320,390`) after sets 1615 and 1628. Check: exit 0.
 - Start: queue item 1 (overlap at 1024 for arcade and packrip).
+- set 1630 (queue of set 1629, items 1 to 5, all run): (1) overlap at 1024 by 768 on arcade and packrip: 0 pairs. (2) fold-check at 390 by 844 on progress and arcade: 0 folds. (3) `audit contrast --ids packrip --widths 390`: clean (1 screen). (4) `text-widows --ids packrip --widths 320`: 711 paragraphs and titles measured, 0 one-word last lines. (5) `audit --ids packrip,arcade --widths 320,390`: clean (2 game screens and the lobby), exit 0.
+- Queue status (set 1630): all five items of set 1629 are done. The queue is empty again. Next: five new items.
