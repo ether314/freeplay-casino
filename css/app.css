@@ -2485,5 +2485,5 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   .topbar { padding-left: 16px; padding-right: 16px; }
   .topbar .brand-name { font-size: 16px; }
   .topbar .crown-ico { display: none; }
-  .topbar .pill { font-size: 14px; }
+  .topbar .pill { font-size: 14px; }  .step { width: 44px; height: 44px; } /* UI-O1311-1: the bet steppers were 34 px from 561 to 760 px portrait (the 44 px size applied at 560 px and under only); Slots' - and + measured 34 px at 667 by 844 */
 }

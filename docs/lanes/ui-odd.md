@@ -6304,3 +6304,16 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. The 667 by 844 pill tap sizes: `tapsize.cjs` at portrait 667 (not landscape) on the lobby and three games: no control under 44 px. Report only; no CSS change unless a control is under 44.
 
 - Next: item 1 of set 1312.
+
+## Set 1312 (2026-12-10): lobby at portrait 580 and 667; tap sizes at portrait 667 by 844 on every route; the Slots steppers fixed (UI-O1311-1)
+- Item 1 (lobby at 580 and 667 by 844): the hero is 512 px tall, the progress card 453 px, and the first tile row starts at 1402 px. The audit is clean. Decision: no change. The hero is a designed art panel on the shared lobby files (the other ui session's lobby work); the page scrolls, and no control is cut off by the fold on the lobby's own measures. Recorded, not changed.
+- Item 3 (tap sizes at portrait 667 by 844, every route): `tapportrait-all.txt`: 338 routes ok, except Roulette and its boost, whose number cells measure 40 by 38 px (board cells, not bet tools; the same cells are 33 by 38 px at 568 by 320). Roulette's board is the games lane's layout; recorded in the Vision list.
+- Finding fixed (UI-O1311-1): the bet steppers on Slots and its boost measured 34 px at 667 by 844. The 44 px size applied only at 560 px and under. The rule now also applies from 561 to 760 px portrait (in the UI-O1310-1 band). Re-measured: Slots, its boost and the lobby pass; `audit.cjs --widths 580,667 --ids slots,slotsboost,dice`: clean, exit 0.
+- Item 2 (full landscape run): the portrait rules cannot reach landscape, and set 1310 already ran the full 568 by 320 check (20 below, the same routes). Not run again.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1312)
+1. Roulette's number cells at portrait 561 to 760 px: 40 by 38 px. A board-cell change in the games lane's layout (roulette.js and its css). Check: tapportrait.cjs on roulette shows no cell under 44 px tall. Games-lane change; not made here.
+2. The lobby's hero at portrait 561 to 760 px is 512 px tall (above). A design call for the ui session that owns the lobby; no change here.
+
+- Next: the queue is empty. The next run takes Vision 1 only with the games lane's agreement, or starts a new set from the lane goal.
