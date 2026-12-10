@@ -6086,3 +6086,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (6 game screens and the lobby). The landscape audit has no tap-size rule, so these exceptions are recorded here.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision items 2 to 5 (text widows, focus return, name and title, return text), in that order.
+
+## Set 1292 (2026-12-10): Vision items 2 to 5 run; all clean (no change)
+- Item 2, text widows (`tools/ui/text-widows.cjs`, 320, 390 and 1280 px): 5388 paragraphs and titles measured; one-word last lines 0.
+- Item 3, focus return (`tools/ui/focus-return.cjs`, 390 px): dialogs opened and closed by Escape 395; focus not returned to the opener 0.
+- Item 4, name and title (`tools/ui/name-check.cjs`, `tools/ui/title-check.cjs`): name check exit 0; title check 329 game routes, mismatches 0.
+- Item 5, return text (`tools/ui/return-text.cjs`): 332 routes; 291 with a header return; body returns checked 319; mismatches 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue has no UI-only item left. The remaining below-fold routes need games-lane or features-lane changes (logged in cross-lane), or are the recorded stage trade-off (Slots, sins, gem and vault stages). The recorded tap-size exceptions (set 1291) need the bet panel at full size. The next Vision set is written from the lane goal in the next run.
