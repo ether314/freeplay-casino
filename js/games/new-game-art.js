@@ -299,6 +299,14 @@ export const artTangle = () => {
   return frame('tangle', ...out);
 };
 
+export const artZigzag = () => {
+  // six bars joined into one path that zigs and zags: each turn is a dot, so the picture shows the count of turns
+  const pts = [0, 1, 2, 3, 4, 5].map((i) => [30 + i * 26, i % 2 ? 110 : 40]);
+  const out = [el('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })];
+  pts.forEach(([x, y], i) => out.push(el('circle', { cx: x, cy: y, r: 6, fill: [PINK, TEAL, SKY][i % 3], stroke: INK, 'stroke-width': 2 })));
+  return frame('zigzag', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
