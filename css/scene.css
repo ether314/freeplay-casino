@@ -4,7 +4,7 @@
 .stage.gem { background: image-set(url('../assets/bg-gem-1200.webp') 1x, url('../assets/bg-gem-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
 .stage.vault { background: linear-gradient(rgba(10, 6, 4, 0.35), rgba(10, 6, 4, 0.35)), image-set(url('../assets/bg-vault-1200.webp') 1x, url('../assets/bg-vault-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
 
-.felt, .rt-grid { background: var(--noise), image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
+.felt, .rt-grid { background: var(--noise), image-set(url('../assets/bg-table-1280.webp') 1x, url('../assets/bg-table-1600.webp') 1.25x, url('../assets/bg-table-1920.webp') 1.5x, url('../assets/bg-table-2400.webp') 4x) center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
 
 .felt { --muted: #f1ecfc; --gold2: #fff0b4; }
 /* Gold buttons: app.css sets their text to #3a2000, which measured 4.17:1 against the darker end of the gradient on a tall button (Hi-Lo's Deal), under the 4.5:1 text needs.
@@ -74,7 +74,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 .art.art-plinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
 .art.art-coinpusher { background: image-set(url('../assets/bg-pusher-720.webp') 1x, url('../assets/bg-pusher-1440.webp') 2x) center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
 .art.art-crash { background: image-set(url('../assets/bg-crash-1200.webp') 1x, url('../assets/bg-crash-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
-.art.art-rl { background: image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
+.art.art-rl { background: image-set(url('../assets/bg-table-640.webp') 1x, url('../assets/bg-table-800.webp') 1.25x, url('../assets/bg-table-960.webp') 1.5x, url('../assets/bg-table-1280.webp') 2x, url('../assets/bg-table-1600.webp') 2.5x, url('../assets/bg-table-1920.webp') 3x, url('../assets/bg-table-2400.webp') 4x) center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
 .art.art-dice { background: image-set(url('../assets/bg-dice-640.webp') 1x, url('../assets/bg-dice-800.webp') 1.25x, url('../assets/bg-dice-960.webp') 1.5x, url('../assets/bg-dice-1280.webp') 2x, url('../assets/bg-dice-1600.webp') 2.5x, url('../assets/bg-dice-1920.webp') 3x, url('../assets/bg-dice-2560.webp') 4x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
 
 /* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>-1200.webp and -2400.webp, from tools/assets/sin-backdrop.py) over the machine's own
@@ -244,7 +244,7 @@ html .gw-board { background: image-set(url('../assets/bg-swap-1200.webp') 1x, ur
 /* the blank pieces' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1. Any game's blank piece: Longest Run's coins, First Tail's and Coin Pattern's tiles, Walk's steps (2026-11-24) */
 .game [style*='color:#6a648e'] { color: #9d96c9 !important; }
 
-.game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot { background: image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
+.game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot { background: image-set(url('../assets/bg-table-320.webp') 1x, url('../assets/bg-table-480.webp') 1.5x, url('../assets/bg-table-640.webp') 2x, url('../assets/bg-table-800.webp') 2.5x, url('../assets/bg-table-960.webp') 3x, url('../assets/bg-table-1200.webp') 4x) center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 /* the empty card spot is a 2 px dashed outline at 13% white, which is nearly invisible on the felt: a gold dash at 55% and a faint dark fill keep the spot readable */
 .game.suithunt .hl-card.ghost, .game.aceorking .hl-card.ghost, .game.topcard .hl-card.ghost, .game.bothlow .hl-card.ghost, .game.bothhigh .hl-card.ghost, .game.acehunt .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
 
@@ -1863,7 +1863,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 /* queue 424 item 1 (art lane, cross-lane change for the ui lane, 2026-12-04): the portrait stage in the same phone band draws 445 by 684 device px at 1.25x, and the 780 copy the image-set gave it drew at 1.75 times. The 512 copy reads 44.1 dB there (1.15 times) and 43.3 at 530 by 815 (0.97 times, the 1.49 end). */
 @media (max-width: 600px) and (min-resolution: 1.25dppx) and (max-resolution: 1.34dppx) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait-600.webp') center / cover no-repeat, #120a38; } .stage.machine-gem-rush::before { background: url('../assets/machine/stage-gem-portrait-600.webp') center / cover no-repeat; } }
 
-.game .hl-slot:not(.felt .hl-slot) { background: image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
+.game .hl-slot:not(.felt .hl-slot) { background: image-set(url('../assets/bg-table-320.webp') 1x, url('../assets/bg-table-480.webp') 1.5x, url('../assets/bg-table-640.webp') 2x, url('../assets/bg-table-800.webp') 2.5x, url('../assets/bg-table-960.webp') 3x, url('../assets/bg-table-1200.webp') 4x) center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 .game .hl-slot:not(.felt .hl-slot) .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
 
 .mg:has(.ge-grid) .mg-stage { background: image-set(url('../assets/bg-gem-1200.webp') 1x, url('../assets/bg-gem-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
