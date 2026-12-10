@@ -1018,3 +1018,14 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (balancebeam and balancebeamboost): art: gameArt.artBalanceBeam in place of lobby.artPickThree; js/games/new-game-art.js: a new artBalanceBeam (a seesaw with six chips), inserted before artRoundRobin (art lane Q12 band 36, a generic grid picture did not depict the game; queue Q14). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/games/packrip-fx.js (SET_FLAVOR, FLAVOR_SHAPES, `fx.flavor`, and `drag` and `life` options on `burst`; a particle without `drag` keeps its old physics) and one line in `revealFx` in js/games/packrip.js: Epic, Legend and Mythic reveals throw the set's own shapes (petals, embers, bubbles ...). Reduced motion draws nothing. `tools/playtest/packrip-flavor.cjs` (new) and `packrip.cjs` pass; layout audit on packrip clean.
+- 2026-12-10 art lane: js/main.js, two entries only (bracket and bracketboost): art: gameArt.artBracket in place of lobby.artPickThree; js/games/new-game-art.js: a new artBracket (eight seeds in a knockout tree with a gold champion), inserted before artRoundRobin (art lane Q14 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (cyclecount and cyclecountboost): art: gameArt.artCycleCount in place of lobby.artPickThree; js/games/new-game-art.js: a new artCycleCount (five numbered tiles on a dashed loop), inserted before artRoundRobin (art lane Q14 c). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (tangle and tangleboost): art: gameArt.artTangle in place of lobby.artPickThree; js/games/new-game-art.js: a new artTangle (five tiles shuffled with crossing strings), inserted before artRoundRobin (art lane Q14 d). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (zigzag and zigzagboost): art: gameArt.artZigzag in place of lobby.artPickThree; js/games/new-game-art.js: a new artZigzag (six points on a zigzag path), inserted before artRoundRobin (art lane Q14 e). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (gapfill and gapfillboost): art: gameArt.artGapFill in place of lobby.artPickThree; js/games/new-game-art.js: a new artGapFill (nine slots, dashed gaps), inserted before artRoundRobin (art lane Q14 f). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (colorruns and colorrunsboost): art: gameArt.artColorRuns in place of lobby.artPickThree; js/games/new-game-art.js: a new artColorRuns (seven gems in colour runs), inserted before artRoundRobin (art lane Q14 g). Layout audit clean on both at 320 and 390.
