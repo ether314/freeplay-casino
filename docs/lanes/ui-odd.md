@@ -7123,3 +7123,15 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1395 (2026-12-10): the full 568 by 320 sweep after UI-O1394-1: 375 screens, 15 below (the known stage set), sideways 0
 - The four new folds are gone. The 15 remaining are the decided set (stage art and the sins group, gem and vault, Slots, Lottery).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1396 (2026-12-10): Vision 2 checked on the merged tree: 390 by 844 overlap 0 new pairs (375 routes); 667 by 375 sweep 375 screens, 15 below (the known set), sideways 0
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1396, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. A phone-width text-widows run over the whole list at 390 px (the widows bar in the lane's tools). Check: 0 one-word last lines written here.
+- Next: item 5 (text widows at 390 across the list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
