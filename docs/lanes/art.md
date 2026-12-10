@@ -14793,7 +14793,9 @@ QUEUE 33 (written 2026-12-10, each item names its check):
 - (b) Lockpick at 2x: the three code digits (4, 7, 2) must read in their boxes. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 33, written 2026-12-10): (a) Gem Dig tile at 2x.
+- (a) DONE (2026-12-10): Gem Dig at 2x showed one gem among nine cells, but the copy says "dig for three gems". The picture is in `js/minigames/dig.js` (the features lane's file, so this is a cross-lane change of one line and one comment): the lobby `art` now uncovers cells 0, 4 and 8 (a diagonal). Read at 2x: three gems read as separate finds. Audit clean at 320 and 390 on dig. Shipped with this run.
+
+NEXT (queue 33, written 2026-12-10): (b) Lockpick tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

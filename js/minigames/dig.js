@@ -116,6 +116,6 @@ export function mount(root, ctx) {
   };
 }
 
-/** Tile art for the lobby: a field of cells with one gem uncovered. */
+/** Tile art for the lobby: a field of cells with the three gems uncovered (the copy says three). */
 export const art = () =>
-  h('div', { class: 'art art-dig' }, h('div', { class: 'art-rays' }), h('div', { class: 'gd-tile' }, Array.from({ length: 9 }, (_, i) => h('span', { class: i === 4 ? 'gd-tile-gem' : '' }))));
+  h('div', { class: 'art art-dig' }, h('div', { class: 'art-rays' }), h('div', { class: 'gd-tile' }, Array.from({ length: 9 }, (_, i) => h('span', { class: [0, 4, 8].includes(i) ? 'gd-tile-gem' : '' }))));

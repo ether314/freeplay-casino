@@ -1,3 +1,7 @@
+## Art lane: Gem Dig shows three gems
+
+The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
+
 ## Games lane: new game Ladder Climb and Ladder Climb Boost
 
 Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
