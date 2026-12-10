@@ -2738,3 +2738,11 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1450-1: the header's sound toggle and its more button sit 6 px apart at 1280 by 900 (tools/ui/tap-gap.cjs: one pair on the lobby, both lobby and card routes). A gap of 8 px puts them on the same 8 px bar as the phone layouts. Set 1450. */
 .topbar .sound { gap: 8px; }
+
+/* UI-1768-1: on phones the paytable's Close sits in the dialog's title row, so it is in the first view (set 1767: the footer sat at 838 to 884 px at 390 by 844, below the fold). The body follows the title row. Other dialogs are unchanged. */
+@media (max-width: 560px) {
+  .modal:has(.paytable) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+  .modal:has(.paytable) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+  .modal:has(.paytable) .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
+  .modal:has(.paytable) > .modal-body { flex: 0 0 100%; margin-top: 14px; order: 1; }
+}
