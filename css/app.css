@@ -2607,6 +2607,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.pickbox, .pickboxboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   body .game:is(.pickbox, .pickboxboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.pickbox, .pickboxboost) > .pb-grid { width: 100%; max-width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body .game:is(.coinflip, .coinflipboost) > .bj-panel { column-gap: 20px; }
   body .game:is(.pickbox, .pickboxboost) > :not(.game-head):not(.bj-panel):not(.dice-message):not(.hint) { grid-column: 1; }
   body .game:is(.pickbox, .pickboxboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
   body .game:is(.pickbox, .pickboxboost) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; width: 100%; zoom: 0.8; }

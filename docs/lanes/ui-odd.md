@@ -6791,3 +6791,25 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The lobby at 568 by 320 after the new games (their tiles): the first tile's PLAY stays in view (the lobby figure is 282 to 567 px, set 1357's probe). Check: `lobbytap` or the lobby probe reports the first tile's PLAY bottom at or under 320 px on the new tile count, or the figure is recorded as a finding.
 - Next: item 2 (390 by 844 regression for the twelve routes).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1371 (2026-12-10): the Vision list worked through; an overlap found by the new check and fixed (UI-O1365-2, UI-O1365-3 corrected)
+- Vision 2 (390 by 844 regression for the new two-column routes): `fold-check --width 390 --height 844` on mirrorrun, pairingup, symmetrygrid, pickbox and coinflip (boosts included): 0 folds. The landscape rules do not reach portrait.
+- Vision 3 (overlap at 568 by 320 on the new routes): `overlap-check --width 568 --height 320` found 19 overlapping pairs on the new layouts, none before the change (the stack kept them apart). Causes: (a) Pick a Box's pick grid, 6 columns about 434 px wide, ran into the 276 px right column (boxes overlapped each other and the bet tools); (b) Coin Flip's chips row overlapped the Halve bet tool by 3 px.
+  - Fix (app.css, UI-O1365-2): the pick grid takes 3 columns at full width of its left column (the boxes fit in 276 px; the left column is taller, but Deal is in the right column, so the fold is unchanged).
+  - Fix (UI-O1365-3): Coin Flip's bet panel keeps 0.88 zoom and its column gap is 20 px. Tried and rejected: 0.84 zoom (the bet line shrank to 124 px), a bet-line gap of 0 and a chips zoom of 0.9 (both left the 3 px overlap).
+  - Result: overlap-check on pickbox, pickboxboost and coinflip at 568 by 320: 0 pairs. Pick a Box at 6 columns is no longer used in landscape; the 3 by 2 grid is.
+- Vision 4 (text widows on the new routes at 568 by 320): text-widows on the nine routes: 755 paragraphs and titles, 0 one-word last lines.
+- Vision 5 (lobby at 568 by 320): the lobby's first tile top 282 px and its PLAY bottom 567 px (the earlier probe, set 1357). The lobby is a list, not a game: the PLAY sits below the first screen, as on every list page. Recorded as a finding; no change.
+- Checks after the fix: landscape-check 568 by 320, 667 by 375, 844 by 390 on the three routes: 0 below. Audit at 320 and 390 on pickbox and coinflip: clean. focus-return at 568 by 320: clean. Full 568 by 320 run: 363 screens, 15 below, sideways 0 (the known stage set, the same as the 667 by 375 list minus Lottery).
+- Blackjack Boost did not appear in this run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1371, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. Overlap check at 568 by 320 on every route (the new check, not yet run on the whole list): count the pairs, and fix the ones on the lane's own rules. Check: `overlap-check --width 568 --height 320` on all routes, the count written here, with a fix for each route the lane owns.
+2. Overlap check at 667 by 375 on the twelve two-column routes. Check: 0 pairs.
+3. The new two-column rule applies to any new landscape game with a stacked bet panel (set 1365, 1368, 1369 pattern). Check: each new game's route gets the overlap and fold checks at 568 by 320 in its own section.
+4. Lobby at 667 by 375: the tile PLAY visibility and the tile count (a record). Check: the figure written here.
+5. Full 568 by 320 run after the next games-lane merge (the floor is 15 now). Check: 15 or lower, with a new route in its own section.
+- Next: item 1 (overlap across all routes at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
