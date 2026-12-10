@@ -1,3 +1,5 @@
+// SUPERSEDED (art lane, 2026-12-10, queue 573 item 156): matching by base name misses the copies a template builds, and it exits 1 listing 348 files, 59 of which a crawl of every route proves the pages request (e.g. `topaz-224.webp`).
+// For what no page loads, crawl and list: `VIEWS=... ACT=1 LOG=/tmp/seen.json node tools/playtest/route-requests.cjs`, then `python3 tools/assets/unrequested-assets.py /tmp/seen.json`. This script is kept for its KEEP list.
 // Asset files that no code or tool mentions (art lane, 2026-11-24). Run from the repo root: node tools/assets/unused-assets.cjs
 //
 // Many files are named at run time, so an asset is matched by its base name: the name without its extension, and without the variant suffixes the art uses

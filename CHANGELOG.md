@@ -1,3 +1,7 @@
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop no longer has a mis-framed picture
+
+On a desktop screen set to 125 percent, the Gem Breaker tile used a copy whose framing was wrong at one tile width (it read 22.9 dB there). It now uses a 540 pixel copy of the whole picture, which reads 39.8 dB or better at every desktop tile width. The copy is 9.2 KB on disk. Phones and other screens keep their copies.
+
 ## UI lane: Sic Bo, Keno and Keno Boost's bet controls no longer cover the board on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter, Sic Bo and Sic Bo Boost put the felt and bets beside the bet panel, and Keno and Keno Boost put the board beside the bet bar. At 844 by 390, Sic Bo had 16 overlapping pairs per route and Keno 10; both are now 0. At 667 by 375, Keno still has 8 pairs, recorded in the lane notes.
