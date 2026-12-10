@@ -53294,3 +53294,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Keno at 390 by 844: the Play button is in the first view (set 1763 item 1 measured 779 to 832 px). Re-check after the next merge. Check: `keno390.cjs` Play bottom ≤ 844.
 5. Lobby tap size at 320 by 568: 0 lobby targets under 44 px. Check: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`.
 - Queue status: item 1 starts now.
+
+### Set 1765 results (2026-12-10)
+- Item 1 (search input at 320 by 568): input 288 px, placeholder about 142 px. Pass.
+- Item 2 (slot headers at 844 by 390): gem3d and vaultrush, back link 84 px and Paytable 83 px (one row). Pass.
+- Item 3 (hero heading at 390 by 844): 63 px, two lines. Pass.
+- Item 4 (Keno Play in the first view at 390 by 844): Play 779 to 832 px, inside 844 px. Pass.
+- Item 5 (lobby tap size at 320 by 568): 17 targets, 0 under 44 px. Pass.
+- Set 1765 closed.
+
+## Set 1766 (queued 2026-12-10; each item names its check)
+1. Lobby at 1280 by 800: the search row's input is at least 280 px wide. Check: `.search-row input` width recorded at 1280 by 800.
+2. Game headers at 1024 by 768 on the slot family (gem3d, vaultrush): one row for the back link and the Paytable. Check: the slothead measurement at 1024 by 768, tops within 3 px.
+3. Lobby tile PLAY buttons at 1280 by 800: each PLAY is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 1280 --height 800 --ids lobby` reports 0 under 44 px.
+4. Lobby hero at 568 by 320: the hero's heading stays on one or two lines and above the first tile. Check: `.hero h1` lines and the hero bottom ≤ the first tile top at 568 by 320, recorded.
+5. Keno Paytable at 390 by 844: the dialog's Close reaches the top edge of the dialog without scrolling. Check: `node tools/ui/focus-return.cjs --width 390 --height 844` exit 0 (the tool already opens the Paytable), plus the Close's top ≥ the dialog's top, recorded.
+- Queue status: item 1 starts now.
