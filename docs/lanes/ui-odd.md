@@ -8600,6 +8600,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Queue items 2 and 3 of set 1488 (focus contrast at 375 by 667; tap gap at 360 by 800) are next.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1488 items 2 and 3 (2026-12-10): focus contrast and tap gap clean
+- Item 2, focus-contrast at 375 by 667 on 17 routes: 0 of 345 focused controls under 3:1.
+- Item 3, tap-gap at 360 by 800 on the four slot routes: 0 pairs under 8 px.
+- Set 1488 complete. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1489 (three items; start item 1 next; park after two tries, with evidence, in Blocked)
+1. Play-money page's first control at 360 by 800 (folds at 817 px, set 1477). Probe the stack with injected CSS, then fix in css/app.css only if one element is the clear cause. Check: fold-check at 360 by 800 on play-money; clip 0; overlap 0 on it.
+2. Full 360 by 800 fold list on every route, two halves (ids-a.txt and ids-b.txt in the scratchpad, from audit.cjs list). Check: the folds named; any new fold since set 1477 is found and recorded (the band rules of sets 1480 and 1488 may have changed the slot machines' neighbours).
+3. Vision refresh after set 1489: write five new Vision items from the lane goal, each with its check.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
