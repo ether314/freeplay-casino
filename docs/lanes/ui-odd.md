@@ -6060,3 +6060,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Also measured for the record: Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours and Hailstone: their risk rows end at 280 px, fully on screen.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the other routes in the full run's list are the recorded trade-offs; the next Vision list is written into the notes for set 1289.
+
+## Set 1289 (2026-12-10): Calm/Wild rows checked on every reworked route (a finished check, no change)
+- Probe: the bottom of the first `-risk` row on each reworked route at 568 by 320. Routes with no such row (Suit Hunt, Sum to Ten, Two Dice, Heads Red, Symbols, Chuck-a-Luck, First Tail, Coin Pattern, Top Die, Cluster Pop) print nothing, so they have none.
+- Fully visible (bottom at or above 320 px): the 342 family (Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours, Hailstone; bottom 280), Switch Grid (320), Zigzag (318), Cycle Count (304).
+- Partly below the fold (logged for the games lane in set 1288): Symmetry Grid (bottom 493), Domino Chain (342, boost 359), Compass Pick (378, boost 395), Orbit Match (373, boost 384), Ring Echo (380).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: no UI-only item is left in the queue for these rows; the remaining below-fold routes need games-lane changes (logged) or are the recorded stage trade-off.
