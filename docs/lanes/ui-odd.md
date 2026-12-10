@@ -6723,3 +6723,11 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - `audit.cjs --widths 412` on the merged tree: clean across 357 game screens and the lobby (layout, gutter, tap targets, clipped dialogs, page errors).
 - No change. This confirms the 381 to 420 px Baccarat zoom (UI-O1363-1) and the dice and diceduel height-band changes (set 1361 and 1362) do not break any route at that width.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1365 (2026-12-10): decisions on the open owner-decision items that touch this lane's files
+- Cross-session request (session_013AwwL9KPXrxjdV225NLmXW): decide the open items, record each decision and the rejected option, and do not wait on the owner. Items named: Lottery at 412 by 915, the six-symbol pair at 533 by 768, the 533 by 768 dice bar, and the bet tools.
+- Lottery at 412 by 915 (924 px, the one fold left at that size): decided, keep the scroll. Rejected: a Lottery-only zoom at 412 by 915, because it would shrink the ball grid below the tap-target bar for one screen's gain of about 40 px. Lottery is a stage screen; its action stays behind a scroll, as in sets 1329 and 1360.
+- Bet tools (33 px on the zoomed games): accepted, as set 1346 recorded. Rejected: the counter-zoom and the 330 to 760 px grid (sets 1327, 1330, 1337), each of which pushed 72 to 198 routes below the fold.
+- Six-symbol pair at 533 by 768 (Roll at 1076 px) and the 533 by 768 dice bar: these are recorded in `docs/lanes/ui.md` (the ui lane's notes, Blocked, UI-1656), which this lane does not write. This lane does not change the six-symbol or 533 rules in this set. The next step is in that file: the bet panel is the last child of its game, so a sticky bar has failed twice (sets 1653, 1657). Decision for that lane, recorded here so it is not lost: leave the pair as a parked item at 533 by 768. It does not fold at 390 by 844 or 412 by 915.
+- Lane status: the Vision list has no unblocked item left. Items 1, 2 and 4 are done (sets 1361 to 1363, 1357), item 3 is decided (above), and item 5 is the 568 by 320 floor (20, set 1357). The next real change needs a fresh full run to confirm the floor after the latest games-lane merges; that run is not repeated in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
