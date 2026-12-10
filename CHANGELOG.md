@@ -2,6 +2,16 @@
 
 Seven guests hand in their hats and the hats come back in a random order, one guest at a time. The game counts the guests who get their own hat and lights each one gold; the number right pays, and all seven right is a 1-in-5,040 result (exactly six right cannot happen). 96.0000% exact over all 5,040 returns (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 or 1 right). The simulator checks the counts against the derangement numbers by two methods.
 
+## Art lane: the Catch lobby tile and game stage load pictures for their size
+
+The Catch lobby tile drew a 720 px picture up to 2.6 times its box, and the game stage drew 800 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 624 px stage. Old copies are removed.
+## UI lane: the slot machine's SPIN sits higher on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machine's HUD, bet tools and plaque have a little less space, so SPIN sits about 15 to 25px higher. Gem Rush HD now fits the 360 by 800 phone screen, and Vault Rush Boost is 1px short of it. Phones 390px wide and wider are unchanged.
+
+## UI lane: long game titles fit the 360 by 800 phone screen
+
+On phones 380px wide and narrower, game titles are now 20px instead of 22px, so the longest name ("Bit Flip Lights Boost") fits on one line with its buttons. Its main button now sits on screen at 360 by 800 instead of 2px below the fold. Titles on wider phones are unchanged.
 ## Games lane: new game Tug of War and Tug of War Boost
 
 Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's. After four rounds, how far the flag ends from the middle pays, in eleven bands; a flag dragged 14 or more steps away is the rare result. 96.0000% exact over all 1,679,616 sets of rolls (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a dead-centre flag). The simulator checks every final place against an exact convolution.

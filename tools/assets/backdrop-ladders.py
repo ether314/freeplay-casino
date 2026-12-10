@@ -13,7 +13,7 @@ A family (FAMILIES, read from tools/assets/backdrop-boxes.json and the PNG maste
 aspect, and for each rule (the selector text before ` {` on its line in css/scene.css) the widest width its `cover` background is drawn at, measured by tools/playtest/backdrop-boxes.cjs over every
 route and nine window widths (and by hand at the widths between 481 and 598 px for the lobby tile): a `cover` background draws as wide as max(box width, box height over the picture's aspect), so a
 tall box draws it much wider than the box. A rule whose background is not `cover` (bg-pitch's pitch, bg-track's lane) is left out and keeps its pair. Re-run the probe (`MERGE=1 ...`, see its header)
-when a layout changes.
+when a layout changes; `VERIFY=1 node tools/playtest/backdrop-boxes.cjs` (35 seconds, part of tools/lane/art-checks.sh) says when it has to be.
 
 Usage (from the repo root; needs Pillow with WebP support and numpy):
     python3 tools/assets/backdrop-ladders.py dice            # prints the plan: each copy's quality, bytes and reading, and each rule's list (nothing is written)
@@ -61,8 +61,12 @@ OVERRIDES['pairs-tile'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect':
 # the wide rung is sized for the narrowest wide draw (263 px at 1x: copies at most 1.5 times it) and the phone rung for the narrowest phone draw (352 px at 390 wide: 528 at 1x, 1.34 times the wide ladder); each rung steps about 1.1 to 1.15, so a density just above a rung still draws within the cap
 OVERRIDES['keno-wide'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'.art.art-keno': (320, [(1.1, 394), (1.2, 433), (1.3, 473), (1.4, 512), (1.5, 552), (1.6, 591), (1.7, 630), (1.8, 670), (1.9, 709), (2, 749), (2.25, 788), (2.5, 886), (2.75, 985), (3, 1084), (3.5, 1182), (4, 1379)])}}
 OVERRIDES['keno-phone'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'@media (max-width: 600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
+# the Catch lobby tile (queue 146 b): the tile draws 282 px on a desktop window (900 by 1080 at 1x), 315 (1280 by 800) and 352 to 502 on phones, so it takes the same width split as Keno: `catch-wide` (windows wider than 600 px, base 1.5 times 282 = 423) and `catch-phone` (up to 600 px, base 1.5 times 352 = 528; its css key is written without the space after the colon, `@media (max-width:600px)`, because the Keno phone rule has the same media text and the two keys must differ). The Catch game stage `.mg:has(.gc-field) .mg-stage` draws at 624 px at every window (json min and max), so it is planned automatically (`catch-stage`, like `pairs-stage`). Masters: `assets/catch/bg-catch-2400.png`.
+OVERRIDES['catch-wide'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-catch': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
+OVERRIDES['catch-phone'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
+OVERRIDES['catch-stage'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gc-field) .mg-stage': (624, None)}}
 # rules the probe finds under one family name that a later pass moved to a family of their own (both Gem Pairs rules now: `pairs-stage` and `pairs-tile`)
-DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno']}
+DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno'], 'catch': ['.art.art-catch', '.mg:has(.gc-field) .mg-stage']}
 # the canvas games that draw a backdrop copy by name from js/ (paintBackdrop in js/backdrop.js: a `cover` picture over a W by H canvas at the page's density, so drawn max(W * d, H * d / aspect) device px wide):
 # family -> (W, H, [(highest density, copy width)]): the game's own file picks the copy by a density threshold. These copies are written, read at every STEPS density they serve and never pruned (item 136)
 CANVAS = {
@@ -108,7 +112,7 @@ def load_families():
             out[name] = {'master': os.path.relpath(path, ROOT), 'aspect': v['aspect'], 'rules': rules}
     for name, sels in DROP.items():
         for sel in sels:
-            out[name]['rules'].pop(sel, None)
+            out.get(name, {'rules': {}})['rules'].pop(sel, None)
     for name in [n for n, f in out.items() if not f['rules'] and n not in OVERRIDES]:
         del out[name]
     for name, o in OVERRIDES.items():
