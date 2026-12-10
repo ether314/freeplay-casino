@@ -6675,3 +6675,7 @@ These are the lane's calls, made so the next session does not repeat the failed 
 5. The landscape 568 by 320 full run after the next games-lane merge (the floor is 20). Check: the count is 20 or lower, and any new route gets a layout pattern from UI-O1326-1 or UI-O1335-1.
 
 - Next: item 1 (measure whether the games lane has changed the dice height limit first).
+
+## Set 1355 (2026-12-10): Vision 1 checked: the Dice height limit is unchanged on main
+- `css/dice.css` line 67 still reads `(max-width: 560px) and (max-height: 900px)`. The games lane's recent dice.css commits (dc0cf497, 2dd61d95) touched the label rule, not the height limit. Vision 1 stays parked, and the 412 by 915 Dice fold remains open for the games lane.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
