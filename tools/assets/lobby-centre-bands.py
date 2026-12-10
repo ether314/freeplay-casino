@@ -120,10 +120,12 @@ def stem(sym, w):
 # Queue 573 item 91 (art lane): the lobby on a phone held sideways. The tile boxes follow the window's width only (BOXES=1 of tools/playtest/lobby-symbol-sweep.cjs, 560 to 900 px wide at 375 px high, and 320 to 500 high alike):
 # class H, a window 692 to 840 px wide and up to 500 px high, draws the same boxes as an upright phone (the Gem Rush centre 124 CSS px, the Vault crown 116, the sides 92) while the sideways `sizes` clauses
 # (CENTRE_SIZES, TILE_SIZES and the diamond's `max-height: 500px` sources) were made for 86 to 101 px, so the centre read 32.7 to 40.8 dB at most densities (800 by 360 at 1x: `diamond-128` at 124 px, 38.1 dB);
-# class M, a window 660 to 672 px wide, draws them at 100.0 to 101.9 px (667 by 375, the iPhone SE and 6/7/8). 673 to 691 px (117.7 to 123.4 px) and 568 to 659 px read 41 dB or better under the old clauses and are not banded.
+# class M, a window 660 to 672 px wide, draws them at 100.0 to 101.9 px (667 by 375, the iPhone SE and 6/7/8). 568 to 659 px read 41 dB or better under the old clauses and are not banded; 673 to 691 px (116.3 to 124.0 px) read 41 dB or better only until item 98 swept it, and is class N.
 # The pick of those clauses is not modelled: each class gets a complete table (`existing` is None), the smallest copy that reads GOOD at every box of the class's range, for every density from 1.00 up to where the 384 master stops reading GOOD.
 LAND = {'H': [('diamond/c', 'diamond', 124.0, 124.5), ('star/c', 'star', 124.0, 124.5), ('crown/c', 'crown', 116.0, 116.0), ('crown/l', 'crown', 92.0, 92.0)],
-        'M': [('diamond/c', 'diamond', 100.0, 101.9), ('star/c', 'star', 100.0, 101.9), ('crown/c', 'crown', 100.0, 101.9)]}
+        'M': [('diamond/c', 'diamond', 100.0, 101.9), ('star/c', 'star', 100.0, 101.9), ('crown/c', 'crown', 100.0, 101.9)],
+        # queue 573 item 98: 673 to 691 px wide (the sweep of item 98 read 57 of 438 pairs under 41 dB, lowest 34.06): the Gem Rush centre is 116.3 px at 673 and 124.0 at 691, the Vault crown 116.0; the side crown reads clean there and is not banded
+        'N': [('diamond/c', 'diamond', 116.0, 124.5), ('star/c', 'star', 116.0, 124.5), ('crown/c', 'crown', 116.0, 116.0)]}
 BOX_RANGE = {}
 FULL_SLACK = 1.15   # a complete table's copy is at most this times the width of the smallest copy that serves the run's first density
 
@@ -232,7 +234,7 @@ def parse_block(src):
     body = src[a:b + len(END)]
     out = {}
     for m in re.finditer(r"'([a-z]+/[a-z0-9]+)': \[((?:\[[^\]]*\](?:, )?)*)\]", body):
-        out[m.group(1)] = [[float(x), float(y), f, (t or None)] for x, y, f, t in re.findall(r"\[([\d.]+), ([\d.]+), '([^']+)'(?:, '([LSHM])')?\]", m.group(2))]
+        out[m.group(1)] = [[float(x), float(y), f, (t or None)] for x, y, f, t in re.findall(r"\[([\d.]+), ([\d.]+), '([^']+)'(?:, '([LSHMN])')?\]", m.group(2))]
     return body, out
 
 

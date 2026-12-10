@@ -1,3 +1,7 @@
+## Art lane: lobby gems stay sharp on a few more sideways phones
+
+On a phone held sideways at a window 673 to 691 pixels wide (some Android phones and a few split-screen sizes), the Gem Rush diamond, the star and the Vault crown in the lobby could look soft: in a check of 438 window and scaling combinations 57 were a little soft (the lowest 34 dB of a 41 dB target). They are all sharp now (540 combinations, the lowest 41.7). Nothing about size or layout changed.
+
 ## Art lane: Gem Dig shows three gems
 
 The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
