@@ -5928,3 +5928,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Report file not refreshed (next full run).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Cherry Scatter (487) and its boost (504), then Vault Key (527), Dragon Tiger (584) and Baccarat (644); each measured with stack.cjs first.
+
+## Set 1271 (2026-12-10): Cherry Scatter and boost (2 routes cleared)
+- Rule UI-O1271-1 (cherryscatter, base class shared by the boost): the reels, message and pays form a 232 px left column; the bet panel takes the right column from the top. The reels are drawn at 84% (zoom) so they fit the column, the chips at 86% so the ₿50 chip clears the half-bet button, and the bet-line gap and Spin margin are zero. The first try (270 px column) scrolled sideways by 9 px and clipped Clear; this size fixed both.
+- Measured: Spin bottom 487 to 320 or less on both routes; sideways 0. Screenshot checked (cs1271c.png): Spin and the bet tools on screen, the reel art and the message visible; the pays row is below the fold (secondary, recorded).
+- Audit at 320 and 390 clean (4 screens).
+- Report file not refreshed (next full run).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vault Key (527) and its boost, then Dragon Tiger (584), Baccarat (644), the Lottery (661) and the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs before any change.

@@ -2272,3 +2272,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.cyclecount) .bet-line > .dice-bet-tools, body .game:is(.cyclecount) .bet-line > .btn.big { margin-top: 0 !important; }
   body .game:is(.cyclecount) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
 }
+
+/* UI-O1271-1: Cherry Scatter and its boost at 568 by 320 (the boost shares the base class .cherryscatter). The reels (124 px) sit above the message and a two-row pays strip (49 px), so the bet panel starts at 323 px and Deal sits at 427 px. Put the reels, message and pays in a left column and the bet panel at the top of a right column, beside the reels, with no bet-line gap or Deal margin, so Deal bottom is at the panel's bottom (about 282 px). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.cherryscatter) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.cherryscatter) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.cherryscatter) > .cs-reels { grid-column: 1; grid-row: 2; margin: 0 !important; zoom: 0.84; }
+  body .game:is(.cherryscatter) > .bj-panel { grid-column: 2; grid-row: 2 / span 3; }
+  body .game:is(.cherryscatter) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.cherryscatter) > .ck-pays { grid-column: 1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.cherryscatter) > p.hint { grid-column: 1 / -1; grid-row: 5; margin: 0 !important; }
+  body .game:is(.cherryscatter) .chips { zoom: 0.86; }
+  body .game:is(.cherryscatter) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.cherryscatter) .bet-line > .dice-bet-tools, body .game:is(.cherryscatter) .bet-line > .btn.big { margin-top: 0 !important; }
+}
