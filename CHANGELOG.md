@@ -1,3 +1,7 @@
+## Games lane: new game Odd One Out and Odd One Out Boost
+
+- Five dice; the faces that show on only one die (odd ones) pay by their number, and are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Art lane: the Table (Roulette) lobby tile loads a picture for its width
 
 The Table lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The table game is unchanged.
