@@ -1,3 +1,37 @@
+## UI lane: the bet tool buttons on the reworked 568 by 320 routes are 44 px tall
+
+The ½, 2× and Clear buttons on those routes are at least 44 px in both directions in that size, the tap size the lobby uses. The chips and the Cycle Count controls keep their smaller size so their rows stay on screen.
+
+## UI lane: the Calm or Wild row on Cycle Count and its boost is on screen at 568 by 320
+
+The bet panel is drawn a little smaller in that size, so the row under it fits on the screen. Deal stays a full tap target. The routes below 320 px are unchanged.
+
+## UI lane: the Calm or Wild row on Switch Grid and Zigzag is wholly on screen at 568 by 320
+
+The board is drawn a little smaller in that size, so the row under the bet panel fits on the screen beside Deal. The routes below 320 px are unchanged.
+
+## UI lane: Deal on Zigzag and its boost is on screen on a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 22 to 20.
+## Games lane: the README names each game's Wild table
+
+The README rows of the fifteen older games that gained a Calm or Wild choice (Cycle Count, Zigzag, Gap Fill, Dial Spread, Balance Beam, Tangle, Bracket, Switch Grid, Orbit Match, Compass Pick, Color Runs, Tile Flip, Multiplier Duo, Ring Echo, Domino Chain, and each Boost) now state the Wild table and that its return equals the Calm one.
+
+## UI lane: Deal on Switch Grid and its boost is on screen on a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 24 to 22.
+
+## Games lane: Domino Chain and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0043%, or 101.9979% on the Boost, exact over all 3,276 hands; the Wild table sums to the Calm one to the hundredth). Wild pays nothing for a link and moves the money to the chain and the ring (2.5× and 35.86×; 41.47× for a ring on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+## UI lane: Start on the nine arcade mini-games is on screen on a phone held sideways at 568 by 320
+
+The start card is tightened in that size (smaller rules text, a slimmer Start button, no gaps above it), so Start fits on the screen. Nothing is removed. The routes below 320 px go from 33 to 24.
+
+## UI lane: the bet buttons on the reworked 568 by 320 routes stay inside the side gutter
+
+The ½, 2× and Clear buttons on Suit Hunt, Cherry Scatter, Vault Key, Dragon Tiger and Baccarat, and their boosts, sit inside the 16 px side gutter in that size, instead of at the screen edge. Their main buttons are unchanged.
+
 ## Games lane: Ring Echo and its Boost get a Calm or Wild ring
 
 Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over the 12 stops): the values on the ring add to the same total. Wild has two big segments (1.76× and 4× — 4.36× on the Boost) and half the stops pay nothing; Calm has five small segments and one big one. The ring redraws when you switch, the Paytable lists both rings, and the choice is remembered in this browser. The column gap is 2 px tighter so Spin stays above the fold.

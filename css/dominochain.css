@@ -13,6 +13,10 @@
 .dm-row.done.k-none .dm-tile { opacity: 0.6; }
 .dm-row.done.k-ring .dm-tile { box-shadow: 0 0 18px rgba(255, 220, 120, 0.9), 0 8px 16px rgba(0, 0, 0, 0.45); }
 @media (max-width: 360px) { .dm-tile { width: 64px; height: 128px; } .dm-half i { width: 9px; height: 9px; } .dm-row { gap: 10px; } }
+.dm-risk { display: flex; gap: 8px; justify-content: center; }
+.dm-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.dm-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.dm-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .dominochain { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .dominochain .game-head { grid-column: 1 / -1; }
@@ -20,5 +24,6 @@
   .dominochain .dm-tile { width: 54px; height: 108px; }
   .dominochain .dice-message, .dominochain .bj-panel, .dominochain .hint { grid-column: 2; width: 100%; margin: 0; }
   .dominochain .hint { display: none; }
+  .dominochain .dm-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .dominochain .bj-panel { gap: 6px; }
 }

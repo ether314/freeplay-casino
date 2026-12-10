@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { TILES, HANDS, PAYS, classify, returnFor } from './dominochain-math.js';
+import { TILES, HANDS, PAYS, WILD_PAYS, classify, returnFor } from './dominochain-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 // pip positions in a 3 by 3 grid, cells 0..8 row by row
@@ -20,12 +20,16 @@ const dominoEl = (t, joinTop, joinBottom) => h('div', { class: 'dm-tile', role: 
 const ghostEl = () => h('div', { class: 'dm-tile ghost', 'aria-hidden': 'true' });
 
 export function mount(root, ctx) {
-  return mountDomino(root, ctx, { pays: PAYS, title: 'Domino Chain', pct: 96 });
+  return mountDomino(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Domino Chain', pct: 96 });
 }
 
 /** Shared by Domino Chain (96%) and its Boost (102%): the same dominoes and rules, a different ring pay. */
-export function mountDomino(root, ctx, { pays, title, pct }) {
+export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.dominochain.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
   let dead = false;
@@ -40,8 +44,18 @@ export function mountDomino(root, ctx, { pays, title, pct }) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'dm-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'dm-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -54,6 +68,7 @@ export function mountDomino(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   async function deal() {
@@ -82,6 +97,7 @@ export function mountDomino(root, ctx, { pays, title, pct }) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 220);
       if (dead) return;
     }
+    const pays = tables();
     const ret = returnFor(stake, hand, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -94,15 +110,15 @@ export function mountDomino(root, ctx, { pays, title, pct }) {
     } else if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `${KIND_TEXT[result.kind]}. Pays ×${fmtPay(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${KIND_TEXT[result.kind]}. ${pay === 0 ? 'Pays nothing' : 'Pays ×' + fmtPay(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${KIND_TEXT[result.kind]}. Pays ×${fmtPay(pay)}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${KIND_TEXT[result.kind]}. ${pay === 0 ? 'Pays nothing' : 'Pays ×' + fmtPay(pay)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(result.kind === 'ring' ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `${KIND_TEXT[result.kind]}! Pays ×${fmtPay(pay)}. You win ${fmt(ret - stake)}.`;
+      message.textContent = `${KIND_TEXT[result.kind]}! ${pay === 0 ? 'Pays nothing' : 'Pays ×' + fmtPay(pay)}. You win ${fmt(ret - stake)}.`;
       coinShower(result.kind === 'ring' ? 90 : 50);
       if (result.kind === 'ring') winBanner('RING', ret - stake);
     }
@@ -112,25 +128,28 @@ export function mountDomino(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = ['ring', 'chain', 'link', 'none'].map((k) => h('tr', {}, h('td', { text: { ring: 'Ring (loop of three)', chain: 'Chain (line of three)', link: 'Link (two connect)', none: 'No connection' }[k] }), h('td', { text: pays[k] ? `×${fmtPay(pays[k])}` : 'loses' }), h('td', { text: { ring: '35', chain: '756', link: '1,820', none: '665' }[k] })));
+    const rows = ['ring', 'chain', 'link', 'none'].map((k) => h('tr', {}, h('td', { text: { ring: 'Ring (loop of three)', chain: 'Chain (line of three)', link: 'Link (two connect)', none: 'No connection' }[k] }), h('td', { text: calmPays[k] ? `×${fmtPay(calmPays[k])}` : 'loses' }), h('td', { text: wildPays[k] ? `×${fmtPay(wildPays[k])}` : 'loses' }), h('td', { text: { ring: '35', chain: '756', link: '1,820', none: '665' }[k] })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'Three dominoes are dealt from the 28 tiles of a double-six set. Two tiles connect when they share a number of pips. A ring joins all three end to end in a loop, a chain joins all three in a line, and a link is just two tiles that connect. The pays are multiples of your stake, stake back included.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Hand' }), h('th', { text: 'Pays' }), h('th', { text: `of ${HANDS.toLocaleString('en-US')}` }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Hand' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: `of ${HANDS.toLocaleString('en-US')}` }))), h('tbody', {}, rows)),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all ${HANDS.toLocaleString('en-US')} possible hands. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => { const t = tables(); return `Three dominoes: a ring pays ×${fmtPay(t.ring)}, a chain ×${fmtPay(t.chain)}, ${risk === 'wild' ? 'a link pays nothing' : 'a link ×' + fmtPay(t.link)}. A ${pct}% return either way; Space deals.`; };
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game dominochain' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       row,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: `Three dominoes: a ring pays ×${fmtPay(pays.ring)}, a chain ×${fmtPay(pays.chain)}, a link ×${fmtPay(pays.link)}. A ${pct}% return on average; Space deals.` }),
+      hintEl,
     ),
   );
   return { unmount() { dead = true; offSpace(); } };

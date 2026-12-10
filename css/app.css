@@ -2335,3 +2335,63 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.baccarat) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.baccarat) .bet-line > .dice-bet-tools, body .game:is(.baccarat) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1279-1: the bet tools (½, 2×, Clear) on the 568 by 320 routes reworked in sets 1269 to 1274 run to the screen edge (567 px, past the 16 px gutter at 552 px). Tighten the tools' gap and button padding in this size only, so the row ends inside the gutter. The rule names the base classes (boosts share them). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat) .dice-bet-tools { gap: 4px; }
+  body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat) .dice-bet-tools > .btn { padding-left: 8px; padding-right: 8px; min-width: 0; }
+}
+
+/* UI-O1280-1: the arcade start overlay at 568 by 320 (the nine arcade routes: Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack). The overlay's Start button sits at 302 to 348 px, below the viewport. Tighten the overlay in this size only: no top padding, the rules line at 12 px with 1.3 line height, a slimmer action row (6 px above, the button 40 px tall). Nothing is removed; the rules text stays. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .mg .mg-overlay { padding-top: 0; }
+  body .mg .mg-overlay p { font-size: 12px; line-height: 1.3; }
+  body .mg .mg-overlay { gap: 2px; }
+  body .mg .mg-overlay h3 { margin: 0; line-height: 1.1; }
+  body .mg .mg-overlay .mg-actions { margin-top: 0; }
+  body .mg .mg-overlay .mg-actions .btn { min-height: 36px; height: 36px; padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* UI-O1283-1: Switch Grid and its boost at 568 by 320 (the boost shares the base class .switchgrid). The board (193 px from 118) and the message (72 px, above the bet panel) stack before the bet panel, which starts at 198 px; Deal ends at 346 px. Put the board on the left and the bet panel at the top of the right column, with the Calm/Wild row (games lane's risk row) under the bet panel, so the bet panel and its Deal sit high. The message moves under the board, below the fold: it is feedback text, and the board and Deal stay on screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.switchgrid) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.switchgrid) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.switchgrid) > .sg-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.switchgrid) > .bj-panel { grid-column: 2; grid-row: 2; }
+  body .game:is(.switchgrid) > .sg-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.switchgrid) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.switchgrid) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.switchgrid) .chips { zoom: 0.86; }
+  body .game:is(.switchgrid) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.switchgrid) .bet-line > .dice-bet-tools, body .game:is(.switchgrid) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1284-1: Zigzag and its boost at 568 by 320 (the boost shares the base class .zigzag). The board (190 px from 118) and the message (48 px) stack before the bet panel, which starts at 170 px, so Deal ends at 384 px. Put the board on the left and the bet panel at the top of the right column, with the Calm/Wild row (games lane's risk row) under the bet panel, the message under the board, and the bet line's gaps and Deal margin zero. Deal then sits near 302 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.zigzag) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.zigzag) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.zigzag) > .zz-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.zigzag) > .bj-panel { grid-column: 2; grid-row: 2; }
+  body .game:is(.zigzag) > .zz-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.zigzag) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.zigzag) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.zigzag) .chips { zoom: 0.86; }
+  body .game:is(.zigzag) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.zigzag) .bet-line > .dice-bet-tools, body .game:is(.zigzag) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1286-1: the Calm/Wild row (the games lane's risk row) under the bet panel on Switch Grid and Zigzag at 568 by 320. The board sets the height of the row above, so the row started at 315 px and was partly below the fold. Draw the board at 80% in this size (its tiles or bars keep their proportions), so the row sits at about 274 px and is wholly visible. The base classes are named; boosts share them. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.switchgrid) > .sg-board { zoom: 0.8; }
+  body .game:is(.zigzag) > .zz-board { zoom: 0.8; }
+}
+
+/* UI-O1287-1: Cycle Count and its boost at 568 by 320: the Calm/Wild row (cc-risk) sat at 312 px, under the 190 px bet panel that sets the row height, so it was 8 px below the fold. Draw the bet panel at 90% in this size: Deal stays about 54 px tall (a tap target), and the row starts near 293 px and is wholly visible. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.cyclecount) > .bj-panel { zoom: 0.9; }
+}
+
+/* UI-O1291-1: the bet tools (½, 2×, Clear) on the reworked 568 by 320 routes measured 38 to 40 px tall, under the 44 px tap size. Give them a 44 px minimum height and width in this size only; the main action and the risk rows stay on screen (checked after the change). Base classes named; boosts share them. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat, .cyclecount, .switchgrid, .zigzag, .pickbox) .dice-bet-tools > .btn { min-height: 44px; height: 44px; min-width: 44px; }
+}

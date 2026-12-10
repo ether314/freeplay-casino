@@ -5984,3 +5984,105 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Vision items (new, from the lane goal, each with its check): (1) a stage rule for the stage routes that keeps the buttons at 44 px and moves the stage's hint text into the cabinet's free space; check: the landscape check and the audit both clean. (2) Widen the bet panel's right column on the fixed-height routes so Clear is never at the screen edge; check: the 16 px gutter in the audit at 568 px. (3) A Dragon Tiger caption that sits above the table, so the table's caption is on screen; check: landscape check and screenshot. (4) A full landscape run to refresh docs/lanes/reports/landscape568x320-main-bottom.txt, which still lists routes cleared since set 1267; check: the report's count matches the run. (5) Measure the 342 to 396 px structural set again after the games lane's latest commits; check: stack.cjs before and after.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision item (4), a full landscape run in the background with a lane-wait, to refresh the report.
+
+## Set 1278 (2026-12-10): full landscape run refreshed the report (Vision item 4)
+- Full run at 568 by 320: 33 routes below the viewport (45 at set 1267). Cleared since: Baccarat and boost, Cherry Scatter and boost, Cycle Count and boost, Dragon Tiger and boost, Heads Red Boost, Suit Hunt and boost, Vault Key and boost. Newly below: none. Sideways 0; Close out of reach 0.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run (33 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1), (2), (3) and (5) in set 1277; the stage routes stay the recorded trade-off.
+
+## Set 1279 (2026-12-10): bet tools back inside the 16 px gutter (Vision item 2)
+- Rule UI-O1279-1 (base classes suithunt, cherryscatter, vaultkey, dragontiger, baccarat; boosts share them): the bet tools' gap 4 px and button side padding 8 px, in this size only. Before: the rightmost bet control reached 567 px on five routes (the screen edge, past the 552 px gutter). After: 551 px on all five.
+- Measured: gutter check (rightmost element) 551 px on all five; landscape check at 568 by 320 for the ten routes (both variants): main action below the viewport 0; sideways 0. Audit at 320 and 390 clean (7 game screens and the lobby).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1) stage routes, (3) Dragon Tiger caption placement, and (5) re-measure the 342 to 396 px group after the games lane's latest commits.
+
+## Set 1280 (2026-12-10): the arcade start overlay at 568 by 320 (9 routes cleared: Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack)
+- Rule UI-O1280-1 (`body .mg .mg-overlay`, landscape, max-height 330 px; all nine arcade routes share it): overlay top padding 0, gap 2 px, title margin 0 and line height 1.1, the rules line at 12 px with 1.3 line height, the action row with no gap above, and the Start button 36 px tall. Nothing is removed; the rules text stays.
+- Measured: the Start button was at 302 to 348 px (Echo) and 293 to 333 px (Stack); it now ends at or above 320 px on all nine. Landscape check at 568 by 320: main action below the viewport 0; sideways 0.
+- Audit at 320 and 390 clean (5 game screens and the lobby). Arcade stat check (`tools/ui/arcade-hud.cjs`) at 320 and 390 clean on the nine routes.
+- Note for the features lane (the arcade files are theirs): these rules are in css/app.css (the ui lane's file) and apply to every arcade overlay at this size; no arcade file changed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1), (3) and the 372 px group (Catch, Dig, Lockpick, Stack, Strike, Whack) are now in the same arcade rule family; re-run the full landscape report next.
+
+## Set 1281 (2026-12-10): full landscape run confirms the count
+- Full run at 568 by 320: 24 routes below the viewport (33 at set 1278). Cleared since: the nine arcade routes (Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack). Newly below: none. Sideways 0; Close out of reach 0.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (24 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Still below (24): Switch Grid (346, games lane's risk row), Pick Box (383, structural), Zigzag (384, structural), Symmetry Grid (432 and 449, games lane's controls), the Lottery (661, structural), Slots and the sins and gem/vault stage routes (structural, set 1277).
+- Next: Vision items (1) the stage rule and (3) the Dragon Tiger caption; both are decisions the lane has recorded as trade-offs unless a cheaper rule appears.
+
+## Set 1282 (2026-12-10): Dragon Tiger caption (Vision item 3): tried, reverted, recorded
+- Tried: moving the message row above the table. The message row is empty on this screen; the caption "Pick a side and a stake, then deal." is drawn inside the table (felt), so moving the row changed nothing visible. Reverted; css/app.css unchanged.
+- Recorded trade-off: the caption sits below the fold in this size. The side buttons, the table, the bet controls and Deal are on screen; the caption is secondary text. A fix would be a change to dragontiger.js (the caption's place in the felt), which is the games lane's file, so it is logged for that lane rather than changed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item (1), the stage rule, unless a cheaper rule appears; otherwise a fresh Vision list (the lane's notes hold the five items from set 1277).
+
+## Set 1283 (2026-12-10): Switch Grid and boost (2 routes cleared)
+- Rule UI-O1283-1 (switchgrid, base class shared by the boost): the board in a 232 px left column; the bet panel at the top of the right column (chips 86%, bet-line gap and Deal margin zero); the Calm/Wild row (the games lane's risk row, `sg-risk`) under the bet panel; the message under the board. Before: the bet panel began at 198 px and Deal ended at 346 px.
+- Measured: Deal on screen on both routes (main action below the viewport 0); sideways 0. Screenshot checked (sg1283.png): board and Deal on screen; the Calm/Wild row is at the bottom edge (partly visible); the message is below the fold (feedback text).
+- Trade-off recorded: the message and, partly, the Calm/Wild row sit at or below the fold in this size. The row is a control: the player can scroll to it. Logged for the games lane in cross-lane notes.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining 22 below-fold routes; Pick Box and Zigzag (structural), the Symmetry Grid (games lane), the stage routes (Vision item 1).
+
+## Set 1284 (2026-12-10): Zigzag and boost (2 routes cleared; was recorded as structural in set 1265)
+- Rule UI-O1284-1 (zigzag, base class shared by the boost): the same two-column layout as Switch Grid (UI-O1283-1): the board on the left, the bet panel at the top of the right column, the Calm/Wild row under the bet panel, the message under the board, the bet-line gap and Deal margin zero, chips at 86%. Set 1265 had found the risk row overlapping the board when the row sat under the board; this layout puts the row under the bet panel instead, so there is no overlap.
+- Measured: Deal on screen (main action below the viewport 0), sideways 0. Before: Deal bottom 384 px; the bet panel now starts at 118 px. Screenshot checked (zz1284.png): board and Deal on screen.
+- Trade-off recorded: the message and, partly, the Calm/Wild row sit at or below the fold in this size, as on Switch Grid.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Pick Box (383): measure with the same layout (set 1265 found its boxes need the full width; test the bet panel on the right with the boxes on the left at their own width before giving up).
+
+## Set 1285 (2026-12-10): Pick Box (383): the 3 by 2 box grid tried and reverted (structural stays)
+- Measured (stack.cjs): the six boxes sit in one row across the full width (pb-grid, top 114, 100 px), then the message (24 px) and the pays (30 px), so the bet panel starts at 273 px and Deal ends at 383 px.
+- Tried: the boxes in a 3 by 2 grid in a 232 px left column, the bet panel at the top of the right column. The purple frame (the pick grid's own panel) stayed full width, so the boxes overlapped the bet panel and its chips (screenshot pb1285.png). Reverted; css/app.css unchanged.
+- Structural: the pick grid draws its own full-width frame, so a column split needs a change to the frame in pickbox.js or its CSS, which is the games lane's. Logged for the games lane in cross-lane notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item 1 (the stage rule) or a fresh set of Vision items, written into this file from the lane goal.
+
+## Set 1286 (2026-12-10): the Calm/Wild row on Switch Grid and Zigzag is wholly on screen
+- Rule UI-O1286-1: the board drawn at 80% in this size on both routes (base classes; boosts share them). The board set the height of the row above the Calm/Wild row, so the row sat at 315 px (Switch Grid) and 312 px (Zigzag), partly below the fold. Now it is at 276 to 320 and 274 to 318 px: wholly visible. Deal stays on screen.
+- Measured: landscape check at 568 by 320 for the four routes (both variants): main action below the viewport 0; sideways 0. Audit at 320 and 390 clean.
+- The two trade-offs recorded in sets 1283 and 1284 are closed for the Calm/Wild row; the message under the board stays below the fold (feedback text).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: fresh Vision items (set 1287).
+
+## Set 1287 (2026-12-10): Cycle Count's Calm/Wild row wholly on screen
+- Rule UI-O1287-1 (cyclecount, base class shared by the boost): the bet panel at 90% in this size. Its height (190 px) set the row height, so the Calm/Wild row (cc-risk) sat at 312 to 356 px, 8 px below the fold. Now 260 to 304 px. Deal is about 54 px tall (still a tap target).
+- Measured: landscape check at 568 by 320 (both variants): main action below the viewport 0; sideways 0. Screenshot checked (cc1287.png): Deal, the bet tools and Calm/Wild all on screen. Audit at 320 and 390 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list for set 1288 (the stage routes stay the recorded trade-off; the message under the board on Switch Grid and Zigzag is feedback text and stays below the fold).
+
+## Set 1288 (2026-12-10): the Calm/Wild rows on Domino Chain, Compass Pick, Orbit Match and Ring Echo: tried, reverted, logged
+- Measured: the risk row bottoms at 568 by 320 are 342 (Domino Chain, boost 359), 378 (Compass Pick, boost 395), 373 (Orbit Match, boost 384) and 380 (Ring Echo, both). The bet panel at 90% moved them by 1 to 17 px only, so the row is held down by the layout of the game's own section, not by the bet panel. Reverted; css/app.css unchanged.
+- Recorded for the games lane (cross-lane): the risk row of these four families needs its place in the section changed in their own files (js/games/dominochain.js, compasspick.js, orbitmatch.js, ringecho.js and their css).
+- Also measured for the record: Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours and Hailstone: their risk rows end at 280 px, fully on screen.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the other routes in the full run's list are the recorded trade-offs; the next Vision list is written into the notes for set 1289.
+
+## Set 1289 (2026-12-10): Calm/Wild rows checked on every reworked route (a finished check, no change)
+- Probe: the bottom of the first `-risk` row on each reworked route at 568 by 320. Routes with no such row (Suit Hunt, Sum to Ten, Two Dice, Heads Red, Symbols, Chuck-a-Luck, First Tail, Coin Pattern, Top Die, Cluster Pop) print nothing, so they have none.
+- Fully visible (bottom at or above 320 px): the 342 family (Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours, Hailstone; bottom 280), Switch Grid (320), Zigzag (318), Cycle Count (304).
+- Partly below the fold (logged for the games lane in set 1288): Symmetry Grid (bottom 493), Domino Chain (342, boost 359), Compass Pick (378, boost 395), Orbit Match (373, boost 384), Ring Echo (380).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: no UI-only item is left in the queue for these rows; the remaining below-fold routes need games-lane changes (logged) or are the recorded stage trade-off.
+
+## Set 1290 (2026-12-10): Slots confirmed structural; new Vision items written
+- Measured (kids.cjs, slots, .cabinet): the cabinet is a fixed machine drawing 788 px tall (plaque 79, frame 318 with reels 270). Spin sits below the reels, near 841 px. Bringing it to 320 would need the whole cabinet at about 0.38 scale, which puts its buttons below the 44 px tap size. Structural, as set 1277 recorded.
+- Vision items (new, each with its check, all in this lane's files):
+  1. Tap sizes at 568 by 320 on the reworked routes: the Cycle Count and Baccarat Deal and bet buttons are now 54 px or less tall; check that each stays at 44 px or more (measure with the audit's tap-size rule at 568 by 320, or a probe).
+  2. Text widows at 568 by 320 on the reworked routes: `node tools/ui/text-widows.cjs` at 320 px; fix any new one-word last line from the reworked layouts (their copy in this file).
+  3. Paytable and "Your numbers" focus return at 390 px for the reworked routes: `node tools/ui/focus-return.cjs`; exits 0 needed.
+  4. Name and title check for every game route: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`; exits 0 needed.
+  5. Return text at 568 by 320 on the reworked routes: `node tools/ui/return-text.cjs`; exits 0 needed (copy only, in the game's file, named in the commit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item 1 (tap sizes at 568 by 320 on the reworked routes), then 2 to 5 in order.
+
+## Set 1291 (2026-12-10): tap sizes at 568 by 320 (Vision item 1): bet tools raised to 44 px; two recorded exceptions
+- Probe (tapsize, visible buttons in the game area under 44 px): the bet tools (½, 2×, Clear) were 38 to 44 px, and the chips 32 to 40 px wide and tall, on the reworked routes.
+- Rule UI-O1291-1: the bet tools at 44 px minimum height and width in this size (Suit Hunt, Cherry Scatter, Vault Key, Dragon Tiger, Baccarat, Cycle Count, Switch Grid, Zigzag, Pick Box). The main actions and the risk rows stay on screen (landscape check: main action below the viewport 0; sideways 0 on eight screens).
+- Recorded exceptions (not changed, with the reason): (a) the chips on Cherry Scatter, Vault Key, Dragon Tiger and Baccarat are 32 to 38 px, because their 86% scale keeps the chip row beside the tools; (b) Cycle Count's tools and chips are 40 px, because its bet panel is at 90% so its Calm/Wild row fits the fold (set 1287). Bringing either to 44 px moves the row or the chips back over the bet tools. A fix needs the bet panel laid out at full size, which is the layout change set 1287 avoided.
+- Audit at 320 and 390 clean (6 game screens and the lobby). The landscape audit has no tap-size rule, so these exceptions are recorded here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items 2 to 5 (text widows, focus return, name and title, return text), in that order.

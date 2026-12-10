@@ -13,6 +13,11 @@ export const HANDS = 3276; // C(28, 3)
 
 export const PAYS = { none: 0, link: 0.25, chain: 2, ring: 33.66 };
 export const BOOST_PAYS = { none: 0, link: 0.25, chain: 2, ring: 39.27 };
+/** The Wild table: a link pays nothing and the money moves to the chain and the ring. The sum over all 3,276 hands equals the Calm table's to the hundredth
+ * (1,890 + 35 x 35.86 = 3,145.10 = 1,820 x 0.25 + 1,512 + 35 x 33.66), so the return is the same 96.0043% (tools/simulate-dominochain.mjs checks it equals exactly). */
+export const WILD_PAYS = { none: 0, link: 0, chain: 2.5, ring: 35.86 };
+/** The Boost's Wild table: a ring pays 41.47 (the sum equals the Calm Boost's, 3,341.45), so the same 101.9979%. */
+export const BOOST_WILD_PAYS = { none: 0, link: 0, chain: 2.5, ring: 41.47 };
 
 const share = (t, u) => t.some((x) => u.includes(x));
 const flip = (t) => [t[1], t[0]];
