@@ -8268,3 +8268,25 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: landscape check at 1280 by 600 on lottery and the card family, as a count (landscape-check.cjs --viewports 1280x600 --ids ...). Check: count recorded; any route newly below the viewport is named.
 - Next: item 7 (overlap census at 1024 by 600 on the lobby) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1467 (2026-12-10): the two-column Lottery at 600 px tall (UI-O1467-1, kept after two attempts)
+- Attempt 1 (two columns only: the number panel on the left, the stat strip, draw, status and Draw button on the right, the odds across both): the Draw is on screen (fold 0) and the overlap is 0, but 49 of 52 targets are 39 px (under 44 px).
+- Attempt 2 (the same, and the number grid at nine columns with 4 px gaps and 44 px buttons inside the same band): fold 0, tap 0 under 44 px, overlap 0 at 1024 by 600. Edges: 900 by 600 and 1100 by 600 both fold 0, tap 0 under 44 px, overlap 0. Audit at 1024 on lottery: clean.
+- The band: 900 to 1100 px wide and 600 px tall or less. Not affected: 1024 by 768 and every other size, and the phone and landscape bars (667 by 375, 844 by 390 are taller than 600 px... 375 and 390 px are under 600 px, so 667 by 375 and 844 by 390 ARE in the band only if the width is 900 to 1100: 844 and 667 are below 900, so they are not affected).
+- Lottery is the only route with `.lt-grid` (js/games/lottery.js, one route in the list).
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1467, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the card family at 1024 by 600 (five routes below the viewport in set 1465: Rope Knots, Tile Spiral and their boosts at 622 to 626 px). Check: the element probe (lotsec-style) for one route to find the limiter; a fix only if one element is the clear cause and the fold, tap and overlap checks pass; otherwise park.
+7. NEW: the Lottery's two-column band at 1100 by 600 landscape sweep (landscape-check.cjs --viewports 1100x600 --ids lottery). Check: the Draw on screen, sideways 0.
+8. NEW: keyboard reach at 1024 by 600 on lottery (audit.cjs keyboard --ids lottery --report FILE). Check: clean.
+9. NEW: focus return at 1024 by 600 on the Lottery Paytable after the two-column layout (focus-return.cjs --width 1024 --height 600 --ids lottery). Check: exit 0.
+10. NEW: text widows at 1024 by 600 on lottery after the two-column layout (text-widows.cjs --widths 1024 --height 600 --ids lottery). Check: 0 one-word last lines.
+- Next: item 7 (the 1100 by 600 landscape sweep on lottery) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

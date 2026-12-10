@@ -1,3 +1,7 @@
+## UI lane: Lottery's Draw is on screen on short tablets
+
+On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the Lottery's numbers sit on the left and the draw, the status line and the Draw button on the right, so the Draw button no longer sits below the bottom edge. The number buttons are 44px there too.
+
 ## Games lane: new game Tightrope and Tightrope Boost
 
 A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.
