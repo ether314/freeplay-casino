@@ -6896,3 +6896,29 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1377 (2026-12-10): Pack Rip's rack overlap measured in a screenshot; parked in Blocked, not a column rule
 - Screenshot at 568 by 320: the set chips overlap the tier cards and the hint, a visible collision, not only a box overlap. Recorded in Blocked with the cause and the next step. No change shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1378 (2026-12-10): Pack Rip's rack, attempt 1 (a single row of chips in the flow): tried, rejected, reverted
+- Measured: the stage is 143 px tall (223 to 366); the rack is 232 px tall, centred on it (178 to 410).
+- Attempt: in the short landscape band, the rack becomes a single centred row in the flow (chips wrap to two rows of five and six). Overlap-check at 568 by 320: 0 pairs. But the pack picture moved to the left edge and the "Swipe across to tear" hint is cut off in the screenshot: the pack is absolutely placed inside the stage, so the change moved it. A visible regression, rejected. Reverted (no CSS from this set ships).
+- Status: Blocked item stays open (kind 1, games-lane file). Attempt 2 is the next step (set 1379): keep the rack absolutely placed, and shorten its height in the band by putting the five chips of each side in two columns of three, which fits the 143 px stage. Check: overlap-check 0 pairs at 568 by 320 and 667 by 375; screenshot with the pack centred; audit at 320 and 390 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1379 (2026-12-10): Pack Rip's rack, attempt 2 (two columns of three per side): rejected, reverted; the item is parked
+- Attempt: the five set chips per side in a 2 by 3 grid (about 140 px tall, to fit the 143 px stage). Overlap-check at 568 by 320: 5 pairs (the rack's chips against the "Rip open the Sprout Pack" control and the hint). The screenshot shows the rack still centred on the pack and over the hint line, and the lower row past the fold. Rejected, reverted.
+- Two attempts failed (sets 1378 and 1379), so per the two-attempt rule the item is parked under Blocked with the evidence. The next step needs a layout decision from the games lane's own design (where the set chips live at short heights: the hint line moved, or the rack moved to a second screen). It is recorded for the games lane through `docs/lanes/cross-lane.md` (a line only: the rack overlaps the hint at 568 by 320, 4 pairs, the cause measured in sets 1377 to 1379).
+- The rest of the lane's queue is unaffected: Pack Rip is one route.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1380 (2026-12-10): Vision 4 read-through of the known overlap pairs at 390 by 844: all 24 still overlap, no stale entry
+- The tool printed 24 "known" pairs at 390 by 844 (keno and boost 6 each, mines and boost 4 each, roulette and boost 2 each), so every entry in KNOWN_OVERLAPS still matches a real overlap. None is stale. The tool reports a known pair that moves as a finding, so a changed pair would also show.
+- Vision 5 (one shared rule for the back link) is decided against: the eleven-route selector list (set 1374) is explicit, and a broader selector would reach routes that do not need the 4 px lift (the census shows them at 0 pairs). Kept as is.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1380, 2026-12-10)
+1. Full 568 by 320 and 667 by 375 landscape runs and both overlap censuses after the next games-lane merge. Check: landscape floors 15 and 15; overlap at 568 by 320 stays at 107 (the accepted docks and the Pack Rip rack), at 667 by 375 stays at 130, and at 390 by 844 stays at 0 new pairs.
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; if no answer, a third attempt is not allowed by the two-attempt rule until a new cause is measured. Check: a measured cause written here before any CSS.
+3. The 561 by 844 overlap census (the keno sticky bet line from 561 px): run the census once at 561 by 844 and record the count. Check: the count written here, with the known entries for 561 by 844 re-measured.
+4. The 412 by 915 overlap census (the tall phone band): run once. Check: the count written here; fixes only on the lane's own rules.
+5. The mines, keno, pick three and sic bo docks: the accepted trade-off is recorded in the ui lane's notes; this lane will re-measure their counts after each merge (floors: 46, 20, 14, 12 at 568 by 320).
+- Next: item 3 (561 by 844 census).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
