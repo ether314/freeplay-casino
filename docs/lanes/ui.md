@@ -53590,3 +53590,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DECIDED: the lane's standard check stays at 390 by 844 (the shortest phone height the lane has used for the main action). Phone browsers with toolbars show less, so the 93 routes are a real limit for them. Not fixed here: a fix needs the cabinet (plaque, win line, reel frame) to shrink at phone height, which is an art and games decision. Recorded as a cross-lane item for the art lane; the owner can decide whether 780 is the target.
 - Set 1797 closed. Next: set 1798, a cross-lane note for the art lane with the measured stack, then a fresh Vision list from the lobby and the Boost screens.
 
+## Set 1798: five Vision items from the phone-fold finding (queue)
+1. Lobby feature card at 390 by 780: the "Play now" control and the feature blurb stay above the fold. Check: `fold-check --ids lobby --width 390 --height 780` reports no fold for the lobby (the lobby has no main action, so the check reads its first tile's ENTER button instead).
+2. The game header's "Paytable" link at 390 by 780 is inside the first screen on the slots route. Check: a probe reads its bottom edge (expect under 780).
+3. The Boost screens' return line (`is-boost`, set 1785) at 320 by 568 keeps its gold colour and does not wrap onto the title. Check: `shotroute hatcheckboost 320 568` read by eye, and `audit --ids hatcheckboost --widths 320` exit 0.
+4. The stage's bottom padding at 390 by 780 on the dice screens (topdie, dicehands): the Roll or Deal button sits above the fold without changing the stage's look at 844 px. Check: `fold-check --ids topdie,dicehands --width 390 --height 780` and the same check at 390 by 844 both report 0 folds (dice owns its own padding, so the fix goes in `css/dicehands.css` and `css/topdie.css`, not in the shared stage).
+5. The "Balance" and "Win" boxes in the slots power meter at 390 by 844 keep their figures on one line each. Check: a probe reads each box's line count (expect 1) and `audit --ids slots --widths 390` exit 0.
+- Queue status: the Vision list is written. Next: item 4 (the dice screens' fold at 780), because it names the files and a check that can pass in one run.
+
