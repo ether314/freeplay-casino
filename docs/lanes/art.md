@@ -15583,7 +15583,20 @@ QUEUE 102 (written 2026-12-10, each item names its check):
 - (b) Make the gap rule the standing corner check: run `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change and record any new tile it lists. Check: the list is the three bounding-box-only tiles (Rope Knots Boost, Elevator Stops Boost, Hailstone Boost) or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 102, written 2026-12-10): (a) read the next four BOOSTED tiles after Heap Swaps Boost.
+- (a) DONE (2026-12-10), BOOSTED tiles after Heap Swaps Boost in `js/main.js` order, read at 390 px:
+  - Link Up Boost ("seven links among eight points"): eight numbered points and seven links. Matches. Badge clear. No change.
+  - Tower Moves Boost ("four disks on three pegs"): three pegs and four disks. Matches. Badge clear. No change.
+  - Pancake Sort Boost ("six pancakes sorted by flips"): six pancakes. Matches. Badge clear. No change.
+  - Nim Heaps Boost and Slide Puzzle Boost came up in this run and were already read and fixed in queues 101 and 94.
+  - Latin Check Boost came up in the same list and was read in an earlier session. No change.
+- (b) Carry-over: the gap rule is the standing corner check (queue 102 b): `--gap 0` lists Rope Knots Boost, Elevator Stops Boost and Hailstone Boost, the three bounding-box-only cases.
+
+QUEUE 103 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Latin Check Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change; record any tile it adds to the three bounding-box-only cases. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 103, written 2026-12-10): (a) read the next four BOOSTED tiles after Latin Check Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
