@@ -14981,7 +14981,9 @@ QUEUE 53 (written 2026-12-10, each item names its check):
 - (b) Vision: count every new-game picture against its copy's number (the Stack Sort and Tower Moves kind of mismatch): grep the copy numbers and the disk, tile or dice counts. Check: list of mismatches recorded, each fixed or decided.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 53, written 2026-12-10): (a) Pancake Sort tile at 2x.
+- (a) DONE (2026-12-10): Pancake Sort at 2x showed five pancakes against "six pancakes". Fixed in `artPancakeSort` (`js/games/new-game-art.js`): six pancakes (sizes 2, 4, 3, 6, 5, 1) with a sixth colour; the spatula is still under the top two. Read at 2x; audit clean at 320 and 390 on pancakesort and pancakesortboost.
+
+NEXT (queue 53, written 2026-12-10): (b) the copy-to-picture count sweep: list every new-game picture whose copy names a count (pancakes, tiles, disks, dice, reels, coins, gears), compare it with the picture, and fix or decide each mismatch.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

@@ -178,12 +178,12 @@ export const artTowerMoves = () => {
 };
 
 export const artPancakeSort = () => {
-  // a stack of five pancakes, smallest on top, with the spatula under the top two
-  const sizes = [2, 4, 3, 5, 1];
+  // a stack of six pancakes (the copy says six), out of order, with the spatula under the top two
+  const sizes = [2, 4, 3, 6, 5, 1];
   const out = [];
   sizes.forEach((s, i) => {
     const w = 36 + s * 16, y = 22 + i * 20;
-    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30'][s - 1], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30', '#8a4a2a'][s - 1], stroke: INK, 'stroke-width': 2 }));
     const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: INK, 'font-size': 12, 'font-weight': 800 });
     t.textContent = String(s);
     out.push(t);
