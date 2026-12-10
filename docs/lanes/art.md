@@ -15740,7 +15740,14 @@ QUEUE 116 (written 2026-12-10, each item names its check):
 - (b) Vision item: a Wild Triple symbol review: are the 7, crown and cherry the same visual weight? Read the three shapes side by side at 2x and record the decision. Check: recorded; a measured imbalance fixed with the audit.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 
-NEXT (queue 116, written 2026-12-10): (a) read the Crown Wild Triple Boost tile at 320 px with the new cherry.
+- (a) DONE (2026-12-10): Crown Wild Triple Boost read at 320 px with the new cherry pair: inside the picture, clear of the pill, leaf not clipped. No change.
+
+QUEUE 117 (written 2026-12-10, each item names its check):
+- (a) Side-by-side weight read of the Wild Triple symbols (the 7, the crown and the cherry pair) at 2x on the Boost tile: do the three look the same size and weight? Record the decision. Check: recorded; a measured imbalance (one symbol more than 15% larger or smaller in drawn area) fixed in `js/lobby.js` with the audit at 320 and 390.
+- (b) Read the Bell Bonus Boost tile (three gold bells) at 320 px for clipping. Check: recorded; a clipped bell fixed with audit at 320.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+
+NEXT (queue 117, written 2026-12-10): (a) the side-by-side weight read of the Wild Triple symbols on the Boost tile.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
