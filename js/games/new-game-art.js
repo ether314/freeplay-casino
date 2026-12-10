@@ -1231,3 +1231,16 @@ export const artDiceHands = () => {
   });
   return frame('dicehand', ...out);
 };
+
+export const artOddOne = () => {
+  // five dice, 3 3 5 5 and one lone 1: the odd one is outlined gold
+  const out = [];
+  const faces = [3, 5, 1, 3, 5];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: i === 2 ? GOLD : '#7a6a90', 'stroke-width': i === 2 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('oddone', ...out);
+};
