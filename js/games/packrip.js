@@ -191,6 +191,7 @@ export function mount(root, ctx) {
     fx.rays(x, y, { color: col, ms: 1100, strength: 0.45, count: 12 });
     fx.burst(x, y, { color: col, count: 60, speed: 430, spread: 2.7, kinds: ['spark', 'star', 'conf'] });
     fx.burst(x, y, { color: '#fff7d6', count: 22, speed: 280, spread: 3.4, kinds: ['spark'] });
+    fx.flavor(x, y, set.id, 26, { spread: 2.9, speed: 380, fountain: true }); // the set's own shapes fountain up out of the tear
   }
 
   const headSub = h('span', { class: 'muted small', text: `${set.name} set · 5 cards · 102% return` });
