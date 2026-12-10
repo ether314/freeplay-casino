@@ -60,9 +60,8 @@ def encode_sharp(img, out, quality=90):
 
 def two_x_copy(im, failed):
     """The Mines 2x copy: 784 wide at the 1.4 crop. Its density is 1.11 at the 704 by 376 device box (352 css) and 1.39 at 564 by 376 (282 css)."""
-    base = centre_crop(im, ASPECT)
-    copy = base.resize((784, round(784 / ASPECT)), Image.LANCZOS)  # 760 read 38.5 dB at 564 and 800 read 38.1 at 704; 784 reads 44.3 and 45.9
-    out = os.path.join("assets", "bg-mines-tile-784.webp")
+    copy = im.resize((960, 960), Image.LANCZOS)  # the full square master, not a crop: a crop matches only its own aspect (a 784 1.4 crop read 20.8 dB at 240 css)
+    out = os.path.join("assets", "bg-mines-tile-960.webp")
     encode_sharp(copy, out, quality=95)  # q90 is under the floor here; the stage 2x copies also use q95
     dec = Image.open(out).convert("RGB")
     worst = 99.0
