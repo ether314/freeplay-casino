@@ -52970,3 +52970,6 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
    d. Phone portrait 390 by 844: the bet dock's chips and Spin stay above the bottom edge on the slots family: check: `node tools/ui/fold-check.cjs --ids slots,vaultrush,gem3d` folds 0.
    e. The landscape hero card at 844 by 390: the hero title is one line: check: `node tools/ui/small-text.cjs --width 844 --height 390 --ids lobby`, and a read of the hero's line count.
 - Queue status (set 1745): item 1 parked with evidence; item 2 is queued (a to e). Start: 2a.
+
+- Set 1744 item 1 (done 2026-12-10): `node tools/ui/audit.cjs all --widths 390` exit 0: layout 387 screens, contrast 389, keyboard 388, arcade HUD 9 routes. Clean; no change needed.
+- Set 1745 item 2a: started (lobby top bar at 320 by 568).
