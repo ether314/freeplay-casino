@@ -14744,7 +14744,16 @@ QUEUE 28 (written 2026-12-10, each item names its check):
 - (b) Quad Heads ("all four heads pays") is the picture that Longest Run used before queue 25 (c). Read Quad Heads at 390 and confirm it shows four matching heads. Check: tile read at 390, audit on quadheads at 320 and 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 28, written 2026-12-10): (a) Dice Roll and Repeat Roll tiles at 390.
+- (a) DONE, no change (2026-12-10): Dice Roll ("pick your odds") and Repeat Roll ("roll until a face repeats") both show dice on a table at 390.
+- (b) DONE, no change (2026-12-10): Quad Heads shows four matching heads at 390, which fits "all four heads pays".
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 29 (written 2026-12-10, each item names its check):
+- (a) Triple Seven and Nudge Reels share lobby.artTriple (three reels). Read both at 390; Nudge's copy names a near miss, so the picture must not show a finished win that contradicts it. Check: two tile reads at 390.
+- (b) Six Count and Four Dice Hands share lobby.artFourDice (four dice). Read both at 390; the picture must show four dice. Check: two tile reads at 390.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
+
+NEXT (queue 29, written 2026-12-10): (a) Triple Seven and Nudge Reels tiles at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
