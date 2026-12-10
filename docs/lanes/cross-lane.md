@@ -1083,3 +1083,4 @@ Format: `date | lane | files | item unblocked | commit`
 
 - 2026-12-10 art lane: css/chuckaluck.css, the .art-chuck .ck-mini rule only: the three dice get a 2 px gold border (art lane queue 20 b). Layout audit clean on chuckaluck and chuckaluckboost at 320 and 390.
 2026-12-10 art lane: js/main.js, two entries only (tworeel and tworeelboost): art: gameArt.artTwinReels in place of lobby.artTwoReel; js/games/new-game-art.js, a new artTwinReels (two reels with gold bars and a payline), inserted before artOrbitMatch (art lane queue 20 c). Layout audit clean on both at 320 and 390.
+2026-12-10 art lane: noted for the games lane, no file changed: Six Symbols and Six Symbols Boost copy says "three dice" but the lobby picture shows none (art lane queue 21 c). The games lane may fix the copy or ask the art lane for a dice picture.
