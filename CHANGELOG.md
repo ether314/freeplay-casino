@@ -1,3 +1,7 @@
+## UI lane: Nim Heaps and Pancake Sort, with their boosts, fit a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
+
 ## Games lane: new game Nim Heaps and Nim Heaps Boost
 
 Three heaps of 1 to 7 sticks are drawn at random, then the game plays the winning move of the game of Nim for you if there is one (a move that leaves the other player a position they cannot win from), taking the fewest sticks it can, and shows it. The number of sticks that move takes (1 to 7) pays, and a lost position (the heap sizes XOR to 0) pays a little. 96.0000% exact over all 343 positions (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lost position or a move of 1 to 3 sticks). The simulator checks the winning moves a second way by a brute-force search of the whole game.

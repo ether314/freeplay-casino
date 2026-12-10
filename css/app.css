@@ -2498,3 +2498,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1313-2: the lobby at 568 by 320 (a phone held sideways) showed a coin and a dotted frame with no name: the brand is hidden below 640 px wide, and the hero text was hidden in this size. Keep the hero's heading in the 96 px hero (26 px, one line); the eyebrow and the paragraph stay hidden to save the height. Check: the screenshot at 568 by 320 shows the title (set 1314). */
+
+/* UI-O1320-1: Nim Heaps and Pancake Sort (new in the games lane; their boosts share the base classes) at 568 by 320. Both stack a tall board and a message above the bet panel, and the bet line wraps, so Deal ends 400 px or more down (Nim Heaps: board 168 px, message 96, bet line 164; Pancake Sort: board 174, message 72). Use the Tower Moves layout (UI-O1309-1): the board on the left with the Calm/Wild row under it, the bet panel at the top of the right column at 90% with chips at 86%, bet-line gap zero, the message under the bet panel, and the board's picture capped at 100 px tall. Check: landscape-check at 568 by 320 for both routes and their boosts (set 1321). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.nimheaps, .pancakesort) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.nimheaps, .pancakesort) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.nimheaps) > .nh-board, body .game:is(.pancakesort) > .pk-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.nimheaps) > .nh-board svg, body .game:is(.pancakesort) > .pk-board svg { max-height: 100px !important; height: 100px !important; width: auto !important; }
+  body .game:is(.nimheaps, .pancakesort) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.nimheaps, .pancakesort) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.nimheaps) > .nh-risk, body .game:is(.pancakesort) > .pk-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.nimheaps, .pancakesort) .chips { zoom: 0.86; }
+  body .game:is(.nimheaps, .pancakesort) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.nimheaps, .pancakesort) .bet-line > .dice-bet-tools, body .game:is(.nimheaps, .pancakesort) .bet-line > .btn.big { margin-top: 0 !important; }
+}
