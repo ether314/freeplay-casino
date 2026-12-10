@@ -50813,3 +50813,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1732. Vision: `landscape-check.cjs --viewports 667x375 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: sideways 0; any below-viewport count recorded.
   1733. Vision: `picture-gap.cjs --min 10 --widths 533`. Check: 0 pictures closer than 10 px, exit 0.
 - Start: queue item 1731.
+
+## Set 1488 (items 1731 to 1733 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1731: `title-sizes.cjs` (full run): at 320 px 2 sizes (22px, 22.4px); at 390 px 2 sizes (26px, 22.4px); at 1280 px 2 sizes (26px, 30.4px). At most two per width, exit 0. Routes without a visible title: 19, 17, 20.
+- Item 1732: `landscape-check.cjs --viewports 667x375 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 screens, 0 sideways scroll, 0 dialogs with Close out of reach, 2 main actions below the 375 px viewport (cyclecount and cyclecountboost, Deal bottom 425 px), exit 1. The Cycle Count pair is the same Calm or Wild row issue (set 1467, cross-lane request queue 1674). Recorded as the landscape height limit; not fixed by the ui lane.
+- Item 1733: `picture-gap.cjs --min 10 --widths 533`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1734. Vision: `text-widows.cjs --widths 390` (repeat). Check: 0 one-word last lines, exit 0.
+  1735. Vision: `fold-check.cjs --width 533 --height 768 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: counts recorded; any fold named with its height.
+  1736. Vision: `odds-split.cjs --paytable --widths 390`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1734.
