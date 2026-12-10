@@ -93,7 +93,7 @@ On a phone held sideways about 320 px tall (568 by 320), the six roll-count butt
 
 ## UI lane: the card and dice games have fuller chips and buttons on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips and pick buttons on Repeat Roll, Dice Climb, Two Bag, New High, Roll Flip, Six Again, Edge Walk, Craps, Five Card, Triple, Red Dog, Six Count, Doubles, Ace Hunt and Wild Triple are closer to full size. Most are now 36 to 44 px, not 31 to 35 px, and the Deal, Roll or Walk button stays above the bottom edge. Five Card, Triple and Wild Triple are at 90 percent, so some of their buttons are still a few pixels short of 44 px.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and pick buttons on Repeat Roll, Dice Climb, Two Bag, New High, Roll Flip, Six Again, Edge Walk, Craps, Five Card, Triple, Red Dog, Six Count, Doubles, Ace Hunt and Wild Triple are closer to full size. Every button is 44 px or more, not 31 to 35 px, and the Deal, Roll or Walk button stays above the bottom edge.
 
 ## UI lane: Pick Rank, Pick Color, Pick Suit and their boosts have full-size chips and buttons on a short landscape phone
 

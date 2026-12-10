@@ -8942,6 +8942,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (Five Card card row, 6 px too wide at zoom 1): not started; carried to set 1552.
 - Item 3: carried to set 1552.
 
+## Set 1552 (2026-12-10)
+- Item 1 PASS (Five Card, Triple, Wild Triple and boosts at zoom 1): the 6 px sideways scroll at zoom 1 came from `.dice-bet-tools` (the half, double and clear row, 172 px wide), which overflowed the bet line on the right (scrollWidth 574 at 568). Probe: scratch `over.cjs`. Change: `body .game:is(.fivecard, .triple, .wildtriple) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }`, and the family's zoom 0.9 rule became zoom 1. The 0.9 record in set 1550 is superseded.
+- Group (30 routes, 568 by 320, all of the card and dice group): folds 0, overlaps 0, tap-size `under 44 px: 0` (was 56 after set 1549, 286 before set 1548), landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1552g.txt`).
+- Item 2 (the census): carried to set 1553.
+
+## Queue for set 1553 (start item 1 next)
+1. Tap census at 568 by 320 after sets 1537 to 1552, two halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+2. From the census's by-route list, the next family with the most misses (after the group above). Probe its zoom chain with `prchain.cjs`, one landscape-band rule, then fold, overlap, landscape and tap checks. Check: that family's tap-size under 44 px drops, with 0 folds and 0 overlaps.
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
 ## Queue for set 1552 (start item 1 next)
 1. Five Card family card row (Five Card, Triple, Wild Triple and boosts; 568 by 320): find the 6 px overflow at zoom 1 with a probe of the card row's scrollWidth and its children's widths; a row gap or a card width change in the 330 px band. Check: landscape-check no SIDEWAYS at zoom 1, fold-check 0, tap-size under 44 px 0 on the six routes.
 2. Tap census at 568 by 320 after set 1552 item 1, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
