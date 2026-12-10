@@ -8821,6 +8821,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (Gem Swap): the board is 380 px tall from 171 px, so the board alone cannot fit above 320 px in one column, and a board small enough would have cells well under 44 px. Decided scroll at 568 by 320 (the Swap button sits at 589 px).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1506 (2026-12-10): the short-landscape checks (done)
+- Item 1 (title sizes at 568): 2 sizes at 568 px wide, 23 px (390 routes) and 22.72 px (9 routes), within the budget of two. The 20 px short-landscape title (UI-O1503-1) applies at 330 px tall, which this tool's default height does not measure; recorded.
+- Item 2 (small text at 568 by 320, lobby and seven short-landscape routes): 0 text elements under 11 px.
+- Item 3 (lobby at 568 by 320): overlap 0, clip 0, tap targets under 44 px 0 (18 checked).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1507 (start item 1 next)
+1. The full landscape sweep at 568 by 320 (landscape-check.cjs, both halves), to record the final decided list after sets 1503 to 1506. Check: the list is the decided set only (Lottery, Pack Rip, Gem Swap, Gem Breaker-free; Bingo, Marble Race and the coin and gem games as recorded), with no new route.
+2. Bingo's third try at 568 by 320 (the caller strip and stat strip compacted to one row each, the card at 44 px cells). Check: Call at or above 320 px, tap-size 0 under 44 px, overlap 0 pairs. Two tries have failed to bring Call above the fold, so this is the last try before a decided scroll.
+3. The 390 by 844 committed bar after sets 1503 to 1506 (fold-check, both halves). Check: folds only Lottery (or none), since the short-landscape rules do not reach portrait.
+
 ## Queue for set 1506 (start item 1 next)
 1. Title sizes at 568 by 320 and at 568 by 390 (title-sizes.cjs, one width). Check: at most two title sizes at 568 px wide (the 23 px phone rule and the 20 px short-landscape rule UI-O1503-1); if a third appears, name it.
 2. Small text at 568 by 320 (small-text.cjs --below 11). Check: 0 visible text under 11 px (the 12 px return line in UI-O1503-1 is above that).

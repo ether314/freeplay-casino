@@ -213,12 +213,19 @@ export function mount(root, ctx) {
     const many = SETS.length > RACK_SLOTS;
     const shown = many ? SETS.slice(0, RACK_SLOTS - 1) : SETS;
     const half = Math.ceil((many ? RACK_SLOTS : SETS.length) / 2);
+    // Item 150 (art lane, 2026-12-10): a rack of nine or ten draws its chips 18 CSS px wide (css/packrip.css), so they take a copy per density (24, 48 and 72 px, tools/assets/packrip-thumbs.py),
+    // each reading 42 dB or better at the boxes it draws, and the 200 px copy above 3x. A rack of fewer chips draws them larger and keeps the 200 px copy alone.
+    const tiny = (many ? RACK_SLOTS : SETS.length) >= 9;
+    const chipImg = (id) => {
+      const base = `assets/packrip/${id}/pack-${tier.id}`;
+      return h('img', { class: 'pr-chipimg', src: `${base}-200.webp`, srcset: tiny ? `${base}-24.webp 1x, ${base}-48.webp 2x, ${base}-72.webp 3x, ${base}-200.webp 4x` : null, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' });
+    };
     const chip = (s) => h('button', { class: 'pr-setchip', role: 'radio', 'aria-checked': s === set ? 'true' : 'false', 'data-set': s.id, title: `${s.name}: ${s.creatures.length} cards`, 'aria-label': `${s.name} set, ${s.creatures.length} cards, ${s.code}`, onclick: () => switchSet(s) },
-      h('img', { class: 'pr-chipimg', src: `assets/packrip/${s.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }),
+      chipImg(s.id),
       h('span', { class: 'pr-chipcode', text: s.code }));
     const hidden = many && !shown.includes(set);
     const moreChip = () => h('button', { class: 'pr-setchip pr-more' + (hidden ? ' on' : ''), 'aria-haspopup': 'dialog', title: `All ${SETS.length} sets`, 'aria-label': hidden ? `${set.name} set, ${set.code}. Choose from all ${SETS.length} sets` : `Choose from all ${SETS.length} sets`, onclick: openPicker },
-      hidden ? h('img', { class: 'pr-chipimg', src: `assets/packrip/${set.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }) : h('span', { class: 'pr-chipimg pr-glyph', 'aria-hidden': 'true' }),
+      hidden ? chipImg(set.id) : h('span', { class: 'pr-chipimg pr-glyph', 'aria-hidden': 'true' }),
       h('span', { class: 'pr-chipcode', text: hidden ? set.code : 'ALL' }));
     const left = shown.slice(0, half).map(chip);
     const right = shown.slice(half).map(chip);

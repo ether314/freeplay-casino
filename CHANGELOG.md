@@ -1,3 +1,7 @@
+## Art lane: the Pack Rip set rack loads a copy of each pack picture that fits its chip
+
+The nine small pack pictures beside the pack on Pack Rip were 200 px files (9 to 13 KB each, 95 KB together, more than half of the page) drawn 18 px wide, and they read soft on a 2x or 3x screen. Each set's pack now has 24, 48 and 72 px copies, and a phone or laptop takes the one for its screen density (the 200 px copy stays for the densest screens). The chips look sharper, and the page loads 89 KB on a 1x screen (was 171), 116 KB at 2x and 152 KB at 3x. A new check, `python3 tools/assets/packrip-thumbs.py --check`, keeps every copy at 42 dB or better against the full picture, and is part of `tools/lane/art-checks.sh`.
+
 ## UI lane: Bingo's card keeps 44px cells on a short landscape phone
 
 On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Bingo puts its card on the left and the caller and Call button on the right, as the tablet band does, and its cells stay 44px square. Call moves up from 882px to 493px. It is still below the fold at this size; the rest of the stack is recorded in the lane notes.
