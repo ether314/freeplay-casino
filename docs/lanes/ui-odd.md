@@ -8860,6 +8860,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Overlap census at 844 by 390, two halves: half B 0 pairs. Half A 124 pairs on the set 1502 commit too (the same 124): pick three and boost (20 each), sic bo and boost (16 each), roulette and boost (16 each), keno and boost (10 each). These are controls over each other (chips over bet tiles, Undo over Clear), not only a sticky bar over content. Pre-existing, now in the queue.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1512 (2026-12-10): the landscape-band overlaps (as recorded)
+- Roulette and Roulette Boost (UI-O1512-1): the bet panel beside the table; 16 pairs per route at 844 by 390 now 0; 667 by 375 also 0; folds 0; tap 0; clip 0.
+- Pick Three and Pick Three Boost (UI-O1512-2): 20 pairs now 0 at both bars; folds 0; the stage gap held in the 8 to 24 px band (the header's bottom margin 0 in this band, UI-O1512-2).
+- Sic Bo and Sic Bo Boost (UI-O1512-3): 16 pairs now 0 at 844 by 390 and 667 by 375; folds 0; tap 0.
+- Keno and Keno Boost (UI-O1512-4): 10 pairs now 0 at 844 by 390 (cells 32 px, the decided density); at 667 by 375, 8 pairs remain (parked in Blocked).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1513 (start item 1 next)
+1. Overlap census at 844 by 390, two halves, after sets 1511 and 1512. Check: 0 pairs in half B (done before) and 0 in half A; any pair named and fixed or recorded with its figures.
+2. Overlap census at 667 by 375, two halves (new measurement: the bars' second size has had no census). Check: the list of pairs recorded by route; Keno's 8 are known; any other route named and fixed with the band rule, or parked.
+3. Tap sizes at 844 by 390 on the routes changed in set 1512 (roulette, pickthree, sicbo, keno, plus their boosts). Check: 0 targets under 44 px except Keno's board cells (decided density).
+
 ## Queue for set 1512 (start item 1 next; the four board games' overlaps at 844 by 390, all pre-existing)
 1. (DONE in set 1512, UI-O1512-1: 0 pairs at 844 by 390 and 667 by 375, 0 folds, tap 0, clip 0) Roulette and Roulette Boost at 844 by 390 (16 pairs each: chips over the number tiles, Undo over Clear): measure the bet area's stack, then a landscape-band layout that keeps each chip and tool button off its neighbours. Check: overlap-check 0 pairs at 844 by 390 on roulette and roulette boost; tap-size 0 under 44 px.
 2. (DONE in set 1512, UI-O1512-2: 0 pairs at 844 by 390, 0 folds, tap 0) Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
