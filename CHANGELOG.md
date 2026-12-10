@@ -1,3 +1,7 @@
+## Art lane: the Sins stage backdrops load smaller pictures on every screen density
+
+Each of the six Sins stages (Gluttony, Greed, Wrath, Envy, Sloth, Lust) now has four copies, 1400, 1760, 2100 and 2400 px, in place of the old 1200 and 2400 pair. A 2x or 3x phone loads the 2400 copy at about 10 to 21 KB instead of 42 to 88 KB; a 1x desktop loads 1400 (5 to 11 KB). Pride keeps its committed files: its 1x copy cannot read as clear as the others under the same size limit (see the notes).
+
 ## UI lane: the header's sound button and its more button sit 8px apart
 
 On a desktop-sized screen, the sound button and the more button (the music, effects and volume menu) in the header were 6px apart, so a mouse click could land on the wrong one. They now sit 8px apart, the same spacing as the phone layouts.

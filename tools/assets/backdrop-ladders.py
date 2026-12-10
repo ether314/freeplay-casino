@@ -51,6 +51,31 @@ FAMILIES = {
             '.game .hl-slot:not(.felt .hl-slot) {': (264, None),
         },
     },
+    # the Sins stages (queue 137): a cover background, widest draw 1247 px (900x667), narrowest 968 (1024x667). The 1x copy 1400 reads 48 to 50 dB at 1247 px (queue 136); Pride cannot (41.7 at best, blocked)
+    'sin-gluttony': {
+        'master': 'assets/sin-backdrops/bg-sin-gluttony-2400.png', 'aspect': 2 / 3,
+        'rules': {'html .stage.sin-gluttony {': (1247, [(1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
+    'sin-greed': {
+        'master': 'assets/sin-backdrops/bg-sin-greed-2400.png', 'aspect': 2 / 3,
+        'rules': {'html .stage.sin-greed {': (1247, [(1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
+    'sin-wrath': {
+        'master': 'assets/sin-backdrops/bg-sin-wrath-2400.png', 'aspect': 2 / 3,
+        'rules': {'html .stage.sin-wrath {': (1247, [(1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
+    'sin-envy': {
+        'master': 'assets/sin-backdrops/bg-sin-envy-2400.png', 'aspect': 2 / 3,
+        'rules': {'html .stage.sin-envy {': (1247, [(1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
+    'sin-sloth': {
+        'master': 'assets/sin-backdrops/bg-sin-sloth-2400.png', 'aspect': 2 / 3,
+        'rules': {'html .stage.sin-sloth {': (1247, [(1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
+    'sin-lust': {
+        'master': 'assets/sin-backdrops/bg-sin-lust-2400.png', 'aspect': 2 / 3,
+        'rules': {'html .stage.sin-lust {': (1247, [(1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
 }
 
 

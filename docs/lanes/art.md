@@ -16132,3 +16132,18 @@ QUEUE 137 (written 2026-12-10, each item names its check):
 - (c) Audit the six routes at 320 and 390 px, exit 0; then ship with smoke on the six routes.
 
 NEXT (queue 137, written 2026-12-10): (a) add the six families to the generator and plan them.
+
+## Queue 137 results (2026-12-10)
+
+- (a) DONE: six families added to `tools/assets/backdrop-ladders.py` (rungs 1400, 1760, 2100, 2400; widest draw 1247 px). Plans read 48 to 49 dB (Greed, Envy, Lust), 47 to 48 (Sloth), 45 to 46 (Gluttony, Wrath) at quality 75, all over the 42.0 floor. Written: 24 new files, the six 2400 copies re-encoded; the six 1200 copies removed (unreferenced after the change). Sizes: 1400 4.6 to 10.8 KB; 1760 6.5 to 14.2 KB; 2100 8.8 to 18.0 KB; 2400 10.9 to 21.2 KB (the old 2400 files were 41.5 to 87 KB). `backdrop-ladders.py --check` exit 0.
+- (b) DONE: `machine-bg-draws.cjs` at 390x844@3, 1366x768@1.5, 1920x1080@1 on the six routes: exit 0, no background of 8000 bytes or more over 1.5 times its box.
+- (c) DONE: `audit.cjs --ids gluttony,greed,wrath,envy,sloth,lust --widths 320,390` clean.
+- Known limit (recorded): the ladder's overdraw is the density band, not the sampled views. A density just above a rung (1.01 to 1.25x) takes the 1760 copy, drawn at 968 times 1.01 device px on the narrowest window, 1.8 times. The old pair took 2400 at the same density, 2.5 times. Improved, not clean. The sampled probe views do not reach this band; queue 138 (a) measures it.
+- Pride (queue 135) stays blocked; its committed files are unchanged.
+
+QUEUE 138 (written 2026-12-10, each item names its check):
+- (a) Measure the density band the probe does not sample: at 1024x667 (narrowest draw 968) with DPR 1.1, for `greed`: the copy the browser requests (the request log, `sin-requests.cjs` with the view changed) and the overdraw of that copy. Check: the number in these notes; if above 1.5, the band is named in the generator header as a known limit (it is already a limit of the rung scheme, so no rung change without a new decision).
+- (b) Pride (blocked): record the decision that its 1x copy stays at the committed 1200 (40.2 dB, 38 KB) unless a lossless or smaller encoding reads 42 dB at 1247 px within 1452 px; check: one measured line in its Blocked bullet with the encoding tried (WebP lossless at 1452 px: bytes and dB).
+- (c) Standing: `machine-bg-draws.cjs` default views on the default routes (`node tools/playtest/machine-bg-draws.cjs`), exit recorded; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 138, written 2026-12-10): (a) measure the 1.1x request and overdraw for greed.
