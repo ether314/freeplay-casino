@@ -987,3 +987,5 @@ Format: `date | lane | files | item unblocked | commit`
 
 - Set 1285 (ui-odd, 2026-12-10): Pick Box stays below the fold at 568x320. Its pick grid draws one full-width frame, so the bet panel cannot sit beside the boxes without a change to pickbox.js or its CSS (games lane). No CSS change shipped.
 2026-12-10 | art | `js/games/gemstack.js` line 272 (games lane, one line): the Gem Stack canvas backdrop now passes `assets/bg-gemstack-720.webp` (or `assets/bg-gemstack-1440.webp` above devicePixelRatio 1.5) to `paintBackdrop` instead of `assets/bg-gemstack.svg`. `css/scene.css` line 216 (the Gem Stack tile) uses `image-set` of the same WebP files. The SVG is unreferenced now; `tools/assets/backdrops.py` still writes it.
+
+- Set 1288 (ui-odd, 2026-12-10): the Calm/Wild rows of Domino Chain, Compass Pick, Orbit Match and Ring Echo sit 40 to 60 px below the fold at 568x320 (bottoms 342 to 380). A bet panel scale moves them only a few pixels, so the change is in the games files (section layout). No CSS change shipped.

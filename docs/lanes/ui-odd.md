@@ -6053,3 +6053,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Measured: landscape check at 568 by 320 (both variants): main action below the viewport 0; sideways 0. Screenshot checked (cc1287.png): Deal, the bet tools and Calm/Wild all on screen. Audit at 320 and 390 clean.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision list for set 1288 (the stage routes stay the recorded trade-off; the message under the board on Switch Grid and Zigzag is feedback text and stays below the fold).
+
+## Set 1288 (2026-12-10): the Calm/Wild rows on Domino Chain, Compass Pick, Orbit Match and Ring Echo: tried, reverted, logged
+- Measured: the risk row bottoms at 568 by 320 are 342 (Domino Chain, boost 359), 378 (Compass Pick, boost 395), 373 (Orbit Match, boost 384) and 380 (Ring Echo, both). The bet panel at 90% moved them by 1 to 17 px only, so the row is held down by the layout of the game's own section, not by the bet panel. Reverted; css/app.css unchanged.
+- Recorded for the games lane (cross-lane): the risk row of these four families needs its place in the section changed in their own files (js/games/dominochain.js, compasspick.js, orbitmatch.js, ringecho.js and their css).
+- Also measured for the record: Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours and Hailstone: their risk rows end at 280 px, fully on screen.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the other routes in the full run's list are the recorded trade-offs; the next Vision list is written into the notes for set 1289.
