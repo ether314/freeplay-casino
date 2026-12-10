@@ -53094,3 +53094,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Keno at 568 by 320: the bet row is inside the viewport. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids keno` exit 0 with its main action button recorded.
 5. Phone portrait contrast on the arcade routes at 390 by 844: the stat labels meet 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack --widths 390` exit 0.
 - Queue status: item 1 starts now.
+
+### Set 1753 results (2026-12-10)
+- Item 1 (title-sizes untitled list stable): two consecutive runs at 390 (394 routes) list the same untitled set: progress, arcade, play-money (3, plus the 14 picture titles). The earlier drift (plinko, hilo) is gone in these runs. Shipped `729991ed`. Pass.
+- Item 2 (Mines readout inside 390 by 844): readout 217 to 296, multiplier 247 to 289, grid 306 to 570, first cell 316 to 361, all in view. Pass.
+- Item 3 (lobby balance chip one line at 1280 by 800): balance chip 40 px, Session chip 30 px tall (a two-line chip would be well over 40 px with its padding). Pass on height; the text-rect count was not a line count and is not used.
+- Item 4 (Keno landscape at 568 by 320): landscape-check exit 0; 0 sideways, main action in view, Close reachable. Pass.
+- Item 5 (arcade contrast at 390, nine routes): clean. Pass.
+- Set 1753 closed.
+
+## Set 1754 (queued 2026-12-10; each item names its check)
+1. Lobby at 568 by 320: the top bar's "Your numbers" row keeps its full-width button and no sideways scroll. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids lobby` exit 0 (already passing; re-check after the next merge).
+2. Game headers at 667 by 375: the back link and the title share one row. Check: the header row measurement at 667 by 375 on dice, keno, roulette (tops within 3 px, the subtitle to the right or on its own line).
+3. Dice Paytable at 390 by 844: the table's last row is reachable by scrolling inside the dialog. Check: `node tools/ui/focus-return.cjs` exit 0 at 390 plus a scroll-to-bottom measurement recorded.
+4. Lobby tile PLAY buttons at 844 by 390: every PLAY button is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 844 --height 390 --ids lobby` lists 0 under 44 px.
+5. Small text at 1280 by 800 on the lobby: no visible text under 11 px. Check: `node tools/ui/small-text.cjs --width 1280 --height 800 --below 11 --ids lobby` reports 0.
+- Queue status: item 1 starts now.
