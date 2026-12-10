@@ -1,3 +1,7 @@
+## UI lane: long game titles fit the 360 by 800 phone screen
+
+On phones 380px wide and narrower, game titles are now 20px instead of 22px, so the longest name ("Bit Flip Lights Boost") fits on one line with its buttons. Its main button now sits on screen at 360 by 800 instead of 2px below the fold. Titles on wider phones are unchanged.
+
 ## UI lane: game screens on the smallest phones keep their title row on one line
 
 On phones 380px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so the main button sits about 20px higher on those screens (Rope Knots Boost now fits the 360 by 800 phone screen).

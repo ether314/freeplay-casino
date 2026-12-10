@@ -2774,3 +2774,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1474-1: at 380 px and under the game head wraps its return line ("96% return", "Free play ...") onto a second row, 20 to 24 px taller on every game screen (set 1473: 17 of 17 heads at 66 to 70 px). The return line takes only its own width, so the head fits one row where the title and the back and Paytable buttons leave room. Set 1474. */
 @media (max-width: 380px) { .game-head > .muted.small { flex: 0 1 auto; width: auto; min-width: 0; } }
+
+/* UI-O1478-1: at 380 px and under the title of the longest game names (Bit Flip Lights Boost) takes three lines, the head 73 px, and the Deal sits at 802 px on the 360 by 800 bar (set 1477). A 20 px title in that band keeps the head to 66 px, so Bit Flip Lights Boost fits the 360 by 800 bar. Set 1478; the title budget at 360 px stays at two sizes (20 px and 22.4 px). */
+@media (max-width: 380px) { .game-head h1:not(.sr) { font-size: 20px; } }
