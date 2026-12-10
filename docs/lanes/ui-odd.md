@@ -6291,3 +6291,16 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. The top-bar probe on the lobby at 667 by 844 (not a game): one row.
 
 - Next: item 1 of set 1311.
+
+## Set 1311 (2026-12-10): checks on the portrait top bar (UI-O1310-1); all clean
+- Item 1 (561 and 600 px, dice and lobby): `audit.cjs --widths 561,600 --ids dice,lobby`: clean, exit 0.
+- Item 2 (full phone audit, all routes): `audit.cjs --widths 580`: `AUDIT: clean (339 game screens and the lobby)`, exit 0; `audit.cjs --widths 667`: same result, exit 0. Each ran in the background with a wait for its exit.
+- Item 3 (lobby top bar at 667 by 844): one row, 61 px tall.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1312 (three items, each with its check; start item 1 next)
+1. Lobby at 561 to 760 px portrait (the hero and the progress card): `audit.cjs --widths 580,667 --ids lobby` exits 0 and `top667.cjs lobby` shows the first tile row above 600 px. If the hero is over 260 px at 667 by 844, shrink its art box (css/app.css).
+2. Landscape 568 by 320 full run with the topbar rule in place (done in set 1310, 20 below). Record the list again at the next full run only.
+3. The 667 by 844 pill tap sizes: `tapsize.cjs` at portrait 667 (not landscape) on the lobby and three games: no control under 44 px. Report only; no CSS change unless a control is under 44.
+
+- Next: item 1 of set 1312.
