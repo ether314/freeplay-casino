@@ -1,3 +1,18 @@
+## UI lane: Sic Bo, Keno and Keno Boost's bet controls no longer cover the board on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Sic Bo and Sic Bo Boost put the felt and bets beside the bet panel, and Keno and Keno Boost put the board beside the bet bar. At 844 by 390, Sic Bo had 16 overlapping pairs per route and Keno 10; both are now 0. At 667 by 375, Keno still has 8 pairs, recorded in the lane notes.
+
+## UI lane: Pick Three's bet panel no longer covers the picks on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Pick Three and Pick Three Boost put the bet panel beside the number picks, not over them. The overlaps were 20 pairs per route at 844 by 390; there are now none.
+
+## UI lane: Roulette's bet panel no longer covers the table on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Roulette and Roulette Boost put the bet panel beside the table, not over it, so the chips and tools no longer overlap the number tiles. The overlaps were 16 pairs per route at 844 by 390; there are now none, and Spin is on screen.
+## Games lane: new game Gap Dice and Gap Dice Boost
+
+- Four dice put in order; the biggest gap between neighbors pays and the dice beside it are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Sum Edge and Sum Edge Boost
 
 - Three dice; the sum pays by how far it is from the middle. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

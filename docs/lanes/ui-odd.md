@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Keno and Keno Boost at 667 by 375 (set 1512): 8 overlapping pairs (the bet bar over the board's bottom numbers). Tried: the board column at 1.5 to 1 (UI-O1512-4): 4 pairs at both bars, but the keno cells fall to 40 px at 844 and 30 px at 667 (base and the even split: 32 px at 844). Kept the even split (0 pairs at 844 by 390, the committed bar; 32 px cells, 35 px recorded as the density decision). At 667 by 375 the board's height (564 px) is the limit: parked after two tries; a decided overlap at that size unless the board gets a height cap in a later set.
+
 - Bingo at 844 by 390 and 667 by 375 (set 1511): Call 438 and 443 px (884 and 894 base). UI-O1511-3 keeps the card in the left column with 44 px cells; overlap 0, tap 0. Still 48 to 68 px below the bar: the right column (stat strip 120 px, caller 92 px, toggle 44 px, Call area 116 px) needs about 50 px cut. Next try: the stat strip in one row and the caller ball at 60 px in this band. Parked after this try (three tries at the two bars and 568 by 320).
 - Marble Race at 844 by 390 and 667 by 375 (set 1511): Start race 497 and 447 px (926 and 936 base). UI-O1511-4 puts the track left and the controls right; overlap 0, tap 0. Still below the bar: the track is 391 px tall, so a track height cap at this band is the next try, parked after two tries (568 by 320 and the bars).
 
@@ -8851,6 +8853,29 @@ The queue has no unblocked item. Five new items, each with its check:
 - Set 1510 (Gem Breaker, Gem Stack, Coin Pusher): the same landscape-phone rule (UI-O1510-1): Launch and Drop above the fold at both bars; overlaps 0, tap under 44 px 0, clip 0.
 - Still below the fold at both landscape bars (same on the set 1502 commit): Bingo (Call 884 and 894 px), Marble Race (Start race 926 and 936 px), Pack Rip (Rip pack 630 and 640 px). Lottery (Draw 663 and 673 px) is decided.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1511 (2026-12-10): the landscape bars, and the overlap census at 844 by 390 (as recorded)
+- Pack Rip at 844 by 390: Rip pack above the fold (UI-O1511-1 with compaction). At 667 by 375: 412 px, parked (see Blocked).
+- Bingo at 844 by 390 and 667 by 375: Call 438 and 443 px (was 884 and 894), parked (see Blocked). Marble Race: Start race 497 and 447 px (was 926 and 936), parked.
+- Overlap census at 844 by 390, two halves: half B 0 pairs. Half A 124 pairs on the set 1502 commit too (the same 124): pick three and boost (20 each), sic bo and boost (16 each), roulette and boost (16 each), keno and boost (10 each). These are controls over each other (chips over bet tiles, Undo over Clear), not only a sticky bar over content. Pre-existing, now in the queue.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1512 (2026-12-10): the landscape-band overlaps (as recorded)
+- Roulette and Roulette Boost (UI-O1512-1): the bet panel beside the table; 16 pairs per route at 844 by 390 now 0; 667 by 375 also 0; folds 0; tap 0; clip 0.
+- Pick Three and Pick Three Boost (UI-O1512-2): 20 pairs now 0 at both bars; folds 0; the stage gap held in the 8 to 24 px band (the header's bottom margin 0 in this band, UI-O1512-2).
+- Sic Bo and Sic Bo Boost (UI-O1512-3): 16 pairs now 0 at 844 by 390 and 667 by 375; folds 0; tap 0.
+- Keno and Keno Boost (UI-O1512-4): 10 pairs now 0 at 844 by 390 (cells 32 px, the decided density); at 667 by 375, 8 pairs remain (parked in Blocked).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1513 (start item 1 next)
+1. Overlap census at 844 by 390, two halves, after sets 1511 and 1512. Check: 0 pairs in half B (done before) and 0 in half A; any pair named and fixed or recorded with its figures.
+2. Overlap census at 667 by 375, two halves (new measurement: the bars' second size has had no census). Check: the list of pairs recorded by route; Keno's 8 are known; any other route named and fixed with the band rule, or parked.
+3. Tap sizes at 844 by 390 on the routes changed in set 1512 (roulette, pickthree, sicbo, keno, plus their boosts). Check: 0 targets under 44 px except Keno's board cells (decided density).
+
+## Queue for set 1512 (start item 1 next; the four board games' overlaps at 844 by 390, all pre-existing)
+1. (DONE in set 1512, UI-O1512-1: 0 pairs at 844 by 390 and 667 by 375, 0 folds, tap 0, clip 0) Roulette and Roulette Boost at 844 by 390 (16 pairs each: chips over the number tiles, Undo over Clear): measure the bet area's stack, then a landscape-band layout that keeps each chip and tool button off its neighbours. Check: overlap-check 0 pairs at 844 by 390 on roulette and roulette boost; tap-size 0 under 44 px.
+2. (DONE in set 1512, UI-O1512-2: 0 pairs at 844 by 390, 0 folds, tap 0) Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
+3. (DONE in set 1512 at 844 by 390: Sic Bo 0 pairs, UI-O1512-3; Keno 0 pairs, UI-O1512-4; Keno at 667 by 375 parked with 8 pairs, see Blocked) Sic Bo, Sic Bo Boost, Keno and Keno Boost at 844 by 390 (16, 16, 10, 10 pairs). Check: as item 1, then the overlap census on half A at 844 by 390 with 0 pairs.
 
 ## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)
 1. (844 by 390 DONE, UI-O1511-1 with compaction; 667 by 375 PARKED at 412 px, see Blocked) Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.
