@@ -53659,3 +53659,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: the "← Lobby" link is 68 by 44 px on Odd One Out and Dice Hands at 320 by 568.
 - Set 1805 closed. Next: set 1806 is not yet written; the queue is empty again, so the next run writes five items from a new lens (the keyboard-only path through a game: Tab order from the bet chips to the main action on the slots and dice screens) before starting the first.
 
+## Set 1806: a keyboard-only path through a game (queue)
+1. (open) Tab order on the slots screen at 1280 by 800: from the header's "← Lobby" to the SPIN button, every control is reached in visual order (no jump past the reels or back to the header). Check: a probe presses Tab and records each focused element's text, then compares its y order with the previous one (expect no backward jump except the header to the stage). `keyboard` audit on `slots` is the existing check; this item adds the order check.
+2. (open) Enter and Space both press SPIN when it has focus, on slots at 1280. Check: a probe focuses SPIN, presses Enter, reads the bet or spin count change, then Space.
+3. (open) The stake chips on dice (₿1, ₿5, ₿10, ₿50) are reached by Tab and change the selected stake, with a visible focus ring on the selected one. Check: `focus-contrast --ids dice --width 1280 --height 800` exit 0, and a probe reads the focused chip's `aria-pressed` or selected state after Enter.
+4. (open) Escape closes "Your numbers" and returns focus to its opener at 1280 (`focus-return.cjs` covers this at 390 and 320; this item adds 1280). Check: `focus-return.cjs --width 1280 --height 800` exit 0.
+5. (open) The lobby's first tile ENTER is reached first by Tab after the filter chips, so the keyboard user does not have to cross the whole search field. Check: a probe presses Tab from the last filter chip and reads the focused element (expect the search field, then the first tile's ENTER).
+- Queue status: five items written with checks. Next: item 4, the shortest to run (an existing tool at a new width).
+
