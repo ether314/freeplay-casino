@@ -1,3 +1,10 @@
+## UI lane: Bingo and Pack Rip keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Bingo puts its card on the left and its caller and Call button on the right, and Pack Rip puts its pack on the left and its Rip pack button on the right. Call and Rip pack were below the fold and are on screen now. Phones and larger screens are unchanged.
+
+## UI lane: about ninety games keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game screen with a bet panel now puts the panel on the right and the game on the left, so its Deal, Roll, Flip or Spin button is on screen. At 900 by 600, about ninety games had that button below the fold; now two do (Bingo and Pack Rip). Phones and larger screens are unchanged.
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
