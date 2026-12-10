@@ -6196,3 +6196,38 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 1. Stage art at 568 by 320 (Slots, the sins group, the gem and vault stages): a fixed-height machine drawing keeps its main action under the fold. Recorded trade-off in set 1281; reopen only if a stage can shrink its drawing without dropping a button under 44 px.
 2. Pick Box at 568 by 320: the full-width pick frame keeps the bet panel below the fold. Needs a structural change to pickbox.js (games lane); logged in cross-lane.md.
 3. Keyboard and focus on the remaining odd routes after the Stack Sort, Tree Height and Heap Swaps additions: already run in set 1302/1303, nothing new.
+
+## Set 1304 (2026-12-10): landscape 667 by 375, gutter, tap sizes and Calm/Wild rows on the new games; all clean
+- Item 1, 667 by 375 (`landscape-check.cjs --viewports 667x375 --ids <six>`): 6 screens, sideways 0, main action below the viewport 0, dialogs opened 12, Close out of reach 0. Exit 0.
+- Item 2, gutter and tap sizes at 568 by 320 (`gutter.cjs` and `tapsize.cjs` on the six): rightmost overshoot 0 on each; no visible button under 44 px on each. Exit 0.
+- Item 3, Calm/Wild rows (`ssdeal.cjs`, `thdeal.cjs`, `hpdeal.cjs`, served from the repo root): Stack Sort Deal 205 to 265, rows 269 to 313; Tree Height and Heap Swaps Deal 197 to 251, rows 272 to 316. Unchanged after a deal. Main action and rows all above the 320 px line.
+- Probe note: `riskall.cjs` prints nothing for these games (they use no `-risk` class). The deal probes measure the rows directly. The http server must be started in the repo root; started in the scratchpad it served the wrong folder and timed out.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1305 (three items, each with its check; start item 1 next)
+1. Picture gap at 390 px on the six new routes: `node tools/ui/picture-gap.cjs --min 10` run on the six (or the full run if `--ids` is not accepted) exits 0.
+2. Portrait fold at 390 by 844 on the six: `node tools/ui/fold-check.cjs` prints no fold for the six; a fold on one of them means its main action sits below the first screen.
+3. Contrast on the six: `node tools/ui/audit.cjs contrast --report <file>` on the six, in the background with a wait for its exit. Exit 0.
+
+- Next: item 1 of set 1305 (picture gap on the six new routes).
+
+## Set 1305 (2026-12-10): picture gap, portrait fold and contrast on the new games; all pass
+- Item 1, picture gap (`picture-gap.cjs --min 10 --ids <six>`): exit 0, but it measured 0 pictures: none of the six routes has a picture block. The pass means "nothing to measure", not a measured gap.
+- Item 2, portrait fold at 390 by 844 (`fold-check.cjs --ids <six>`): 6 routes, 6 action buttons, folds 0. Exit 0.
+- Item 3, contrast (`audit.cjs contrast --ids <six> --report`): `CONTRAST: clean (12 screens at 390, 1280 px)`, exit 0; report `DONE exit=0`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the UI-only queue is empty again. Set 1306 takes the Vision list below.
+
+## Vision list (for set 1306; each has a check before it enters the queue)
+1. Keyboard reach and focus outline on the three new games' Paytable and "Your numbers" dialogs at 568 by 320 (landscape). Check: `focus-return.cjs` at a landscape viewport, if it takes one; otherwise record that it does not.
+2. Calm/Wild row on the four games-lane boosts still below the fold (Domino Chain, Compass Pick, Orbit Match, Ring Echo). Games-lane change (cross-lane.md); not made here.
+3. Stage art at 568 by 320 (Slots, sins, gem and vault stages): trade-off recorded in set 1281; reopen only if a stage can shrink without dropping a button under 44 px.
+4. Pick Box at 568 by 320: structural (full-width pick frame); needs a games-lane change.
+5. Tap sizes on the chips at 568 by 320 (32 to 40 px after zoom): recorded exception on Cycle Count and four routes (set 1291). Check the exception list still matches `tapsize.cjs`.
+
+## Set 1306 (2026-12-10): focus return at 568 by 320 on the new games; pass; Vision items 2 to 5 are not this lane's to change
+- Item 1 (Vision 1): `focus-return.cjs --width 568 --height 320 --ids <six>`: 12 dialogs opened and closed by Escape; not opened 0; focus not returned 0. Exit 0.
+- Vision 2 to 4 are games-lane or structural (Calm/Wild rows of the four boosts, stage art, Pick Box). They stay as recorded in set 1295 (decision: no further cross-lane layout edits from this lane) and cross-lane.md. Not started.
+- Vision 5 (chip tap sizes): the exception list from set 1291 still holds on the routes that have chips; no change made, since a fix would move the rows back below the fold.
+- Lane state: the UI-only queue has no unblocked item. Every check run in sets 1302 to 1306 is clean on the three new games and on the 20-route list. Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the lane's Vision list has no further UI-only item in its own files. The next session starts from this list, and it can reopen Vision 2 to 4 only after the owning lane changes the game's layout or art.
