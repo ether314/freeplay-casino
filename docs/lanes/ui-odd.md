@@ -7213,3 +7213,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The landscape check at 844 by 390 (the other landscape height) on the merged tree. Check: the below list written here; new folds named.
 - Next: item 5 (844 by 390 sweep).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1403 (2026-12-10): the 844 by 390 landscape sweep on the merged tree: 375 screens, 15 below (the known stage set), sideways 0
+- The same 15 as the 568 by 320 and 667 by 375 sweeps (envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots and boost, vaultboost, vaultrush, wrath). No new fold.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1403, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The lobby at 844 by 390 and 667 by 375 (the first tile and PLAY lines, the lobby probe) after the new tiles. Check: figures written here.
+- Next: item 5 (the lobby at the two landscape heights).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
