@@ -51922,3 +51922,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1627): items 1 and 5 done; items 2, 3 and 4 remain (3 done in set 1626). Item 4 next (first control bottom on the list pages at 1280 by 800). Start: item 4.
 - set 1628 (queue 4 of set 1625): `fold-check` measures a list page's first visible control when the page has no action (`.pg-page` or `.arcade-page`, printed as "page: first control"). At 1280 by 800: arcade and progress measured, 0 folds (their first control is in the first view); play-money has no such control (NO-BUTTON, a lobby-style page with no game action, set 1587). Recorded.
 - Queue status (set 1628): item 4 done. All five items of set 1625 are done (1 decided in set 1627, 2 not yet, 3 in set 1626, 4 here, 5 in set 1627). Item 2 (the lobby's Recently-played rule read from CSS) is the last open item. Start: item 2.
+- set 1629 (queue 2 of set 1625): the lobby's "Recently played" rule, read from source, not a probe: `js/lobby.js` 605 builds `.jump-list` with `.jump-chip` links only when games were played; `css/app.css` 1023 (flex, wrap), 1025 (`.jump-chip` min-height 44 px), 1035 (two-column grid at phone width). Item closed by reading.
+- Queue (set 1629, new; each names its check):
+  1. Overlap sweep at 1024 by 768 (set 1598) after sets 1607 and 1615 changed the arcade and Pack Rip: re-run the arcade and packrip routes. Check: `overlap-check --width 1024 --height 768 --ids arcade,packrip` 0 pairs.
+  2. Fold-check at 390 by 844 for progress and arcade (their first control, set 1628). Check: 0 folds for both.
+  3. Contrast on the Pack Rip dock at 390 by 664 (the `.pr-actions` background change, set 1615). Check: `audit contrast --ids packrip --widths 390` exit 0.
+  4. The text-widows check on packrip at 320 (its dock rule changed the layout). Check: `text-widows --ids packrip --widths 320` 0 one-word last lines.
+  5. The phone audit (`audit --ids packrip,arcade --widths 320,390`) after sets 1615 and 1628. Check: exit 0.
+- Start: queue item 1 (overlap at 1024 for arcade and packrip).
