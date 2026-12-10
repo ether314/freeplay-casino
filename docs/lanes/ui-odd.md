@@ -5976,3 +5976,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count stays at 33. Nothing shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the slots routes (841), Vault Boost (846), Gem HD (847), Vault Rush (856) and Gem 3D (857); measure Slots first with stack.cjs.
+
+## Set 1277 (2026-12-10): the stage routes (Slots 841, the gem and vault stages, and the sins group): measured, one decision recorded
+- Measured (stack.cjs, slots): the same stage structure as the sins group (`.stage.gem`, 848 px, cabinet 788 px, action inside). Vault Boost, Gem HD, Vault Rush and Gem 3D use the stage art too (their rows are in the report at 846 to 857 px).
+- Decision (recorded, the lane's call): these routes stay below 320 px at 568 by 320. Scaling the stage to bring the action up would shrink the buttons below the 44 px tap size, so the page scrolls to the action instead. This is not a regression, and it is the same trade-off as the sins group (set 1276).
+- Count stays at 33. Nothing shipped in this set.
+- Vision items (new, from the lane goal, each with its check): (1) a stage rule for the stage routes that keeps the buttons at 44 px and moves the stage's hint text into the cabinet's free space; check: the landscape check and the audit both clean. (2) Widen the bet panel's right column on the fixed-height routes so Clear is never at the screen edge; check: the 16 px gutter in the audit at 568 px. (3) A Dragon Tiger caption that sits above the table, so the table's caption is on screen; check: landscape check and screenshot. (4) A full landscape run to refresh docs/lanes/reports/landscape568x320-main-bottom.txt, which still lists routes cleared since set 1267; check: the report's count matches the run. (5) Measure the 342 to 396 px structural set again after the games lane's latest commits; check: stack.cjs before and after.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision item (4), a full landscape run in the background with a lane-wait, to refresh the report.
