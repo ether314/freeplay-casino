@@ -6631,3 +6631,9 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - `focus-return.cjs` at 390 by 844: 439 dialogs opened and closed by Escape, focus returned to the opener each time.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - The standing sweeps are now all run on current main and clean. The lane's open work is the decided floor (sets 1346) and any new route the games lane adds below the fold.
+
+## Set 1349 (2026-12-10): landscape 844 by 390 full run: 19 below, four new to the lane's list; fixed by widening two bands to 420 px
+- Full run at 844 by 390 (the lobby's phone band): 19 below. Fifteen are the known set (stage art, the sins group, gem and vault, Lottery). Four were not: Baccarat and its boost, and Cycle Count and its boost. Both have landscape layouts that stopped at 380 px high (UI-O1270-1 and UI-O1274-1), so 390 px fell outside them. Their Deal sat at 428 px (Baccarat) and below the fold (Cycle Count).
+- Change (app.css, the two blocks only): the Cycle Count block and the Baccarat block now run to 420 px high, the same band as the lobby and the hero heading. Nothing else changes.
+- Measured after: 844 by 390: Baccarat and Cycle Count pass (0 below). The full run: 15 below, the known set, sideways 0, Close out of reach 0. 568 by 320 and 667 by 375 for the four routes: 0 below, sideways 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
