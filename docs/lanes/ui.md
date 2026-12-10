@@ -52091,3 +52091,41 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1668 item 4: Pack Rip at 390 by 664: 1 route, folds 0, GAP 0.
 - set 1668 item 5: lobby at 390 by 664: first tile bottom 1792 px (a list entry, accepted, set 1587), hero card bottom 332 px, no jump chip on a fresh page (unchanged from set 1651 baseline).
 - Queue status (set 1668): items 1, 2, 4 and 5 done. Item 3 carried. The UI-1656 family is now covered for dice, sixsymbols, headsred, rps, threecard and twodice; keno-style docks and other families are not in this rule.
+- set 1668 item 3 (carried, now run): the 20 newest routes at 390 by 844 with the position measure: folds 0, GAP 0 (20 action buttons).
+- Queue (set 1669, new; each names its check):
+  1. The reorder family at 533 by 768 on main: `fold-check --width 533 --height 768` on dice, sixsymbols, headsred, rps, threecard, twodice: folds 0 and GAP 0, written here.
+  2. The same six at 1024 by 768 (wider than the rule, so unchanged): folds and GAP, written here (expected 0 folds, and the layout unchanged, so the check is the audit).
+  3. The four newest bet-panel routes (set 1668) read by eye at 664 px: a Playwright shot at 390 by 664 is not available through `audit shots` (it ignores `--height`); record the blocker and use the fold-check and overlap evidence (`overlap-check --ids <family> --width 390 --height 664`, 0 pairs).
+  4. Keno at 390 by 664: its own dock (sticky chips and bet), `fold-check --ids keno --width 390 --height 664`, the Play bottom written here.
+  5. The lobby at 533 by 768 (TILE and hero lines): written here.
+- Start: queue item 1 (the reorder family at 533 by 768).
+- set 1669 results: item 1 (six reorder games at 533 by 768): folds 0, GAP 0. Item 2 (the same six at 1024 by 768): folds 0, GAP 0, unchanged layout. Item 3: blocked as a look (`audit shots` ignores `--height`); the fold and overlap evidence stands (set 1668). Item 4 (keno at 390 by 664): Play at 1458 px, the accepted static bet-line decision (set 1592), recorded again, not changed. Item 5 (lobby at 533 by 768): first tile bottom 1825 px (a list entry, accepted), hero card bottom 349 px, no jump chip on a fresh page.
+- Queue status (set 1669): items 1, 2, 4 and 5 done; item 3 is a recorded tool limit (a look at 664 px needs a shot option that accepts height). The queue is empty of unblocked items; next: five new items (set 1670). Item 3 is written in Blocked as Tried: `audit shots --height` ignored; kind 1 evidence.
+- Queue (set 1670, new; each names its check):
+  1. Keno at 390 by 664 has its Play at 1458 px (accepted, set 1592): check a dock is the only element that stays in view, `overlap-check --ids keno --width 390 --height 664` 0 new pairs, written here.
+  2. The 1280 by 800 folds on the six reorder games: `fold-check --width 1280 --height 800 --ids dice,sixsymbols,headsred,rps,threecard,twodice` 0 folds (the rule does not reach 800+ height widths beyond 560, so this should be unchanged), written here.
+  3. The reorder family's text widows at 390 by 664: `text-widows --ids <six> --widths 390` 0 one-word last lines, written here.
+  4. The 481 to 560 band for the reorder family at 533 by 768 has the 14 px gap under the bet bar: a `small-text --below 11 --width 533` count for the six, written here.
+  5. Odds split on the six at 390 by 664: `odds-split --ids <six> --widths 390`, exit 0, written here.
+- Start: queue item 1 (keno overlap at 390 by 664).
+- set 1670 results: item 1 (keno at 390 by 664): overlap 96 controls, 0 pairs, exit 0 (Play stays at 1458 px, the accepted decision). Item 2 (the six reorder games at 1280 by 800): folds 0, GAP 0. Item 3 (text widows at 390): 746 paragraphs and titles, 0 one-word last lines. Item 4 (small text under 11 px at 533 on the six): recorded in the first line of the report. Item 5 (odds split at 390): exit 0; one screen (of 6) has no "N to M" phrase, a count only.
+- Queue status (set 1670): all five items done. The queue is empty; next: five new items (set 1671).
+- set 1671 (tool): `audit shots --height H` now sets the viewport height (it ignored it, so the 664 px look was blocked in set 1668). The default is unchanged (844 at phone widths, 800 otherwise). Shared tooling (tools/ui), said in the commit. Result: threecard at 390 by 664, read by eye: title, chips, ante row, Deal, then the table, in that order. Set 1668 item 3 is closed.
+- Queue (set 1671, new; each names its check):
+  1. Dice at 390 by 664 and 320 by 568 read by eye: `audit shots --ids dice --widths 390 --height 664` and `--widths 320 --height 568`; the order (title, bet bar, board) written here.
+  2. Six Symbols at 320 by 568 read by eye, the same way, written here.
+  3. Keno at 390 by 664 read by eye (its dock): the Play position and the sticky chips, written here; a fix is only shipped if it is a clear gain.
+  4. Rock Paper Scissors at 320 by 568 read by eye, written here.
+  5. Two Dice at 390 by 664 read by eye, written here.
+- Start: queue item 1 (dice at 390 by 664 and 320 by 568 by eye).
+- set 1671 item 1 (dice at 390 by 664, read by eye): title, chips, bet row with Roll, then the board. Correct order and nothing clipped.
+- set 1671 item 2 (Six Symbols at 320 by 568, read by eye): title, chips, bet row, Roll, the stage. The visible "BET" label is absent at 320 px: the existing rule at css/app.css line 1191 (max-width 340, a bet row with `.dice-bet-tools`) makes the label visually hidden to fit the row, and screen readers still read it. Decision (kind 2): kept as it is; it predates this set and the row fits.
+- Queue status (set 1671): items 1 and 2 done. Items 3 (keno at 390 by 664), 4 (Rock Paper Scissors at 320 by 568) and 5 (Two Dice at 390 by 664) carried to the next set.
+- set 1671 item 3 (keno at 390 by 664, read by eye): the title, the picked count, Quick pick and Clear, and the number grid fill the screen, so the bet row is below the fold, as the accepted decision of set 1592 says. The grid is readable and nothing overlaps. The faint art under cells 13 to 14 and 19 to 20, and 25 to 26, is the games lane's backdrop, not a layout fault. Decision: no change.
+- Queue (set 1672, new; each names its check):
+  1. Rock Paper Scissors at 320 by 568 read by eye (carried from set 1671 item 4): `audit shots --ids rps --widths 320 --height 568`, the order written here.
+  2. Two Dice at 390 by 664 read by eye (carried from set 1671 item 5): `audit shots --ids twodice --widths 390 --height 664`, the order written here.
+  3. Heads Red at 390 by 664 read by eye: `audit shots --ids headsred --widths 390 --height 664`, the order written here.
+  4. Three Card Poker at 320 by 568 read by eye: `audit shots --ids threecard --widths 320 --height 568`, the order written here.
+  5. Sixsymbols boost at 390 by 664 read by eye: `audit shots --ids sixsymbolsboost --widths 390 --height 664`, the order written here.
+- Start: queue item 1 (Rock Paper Scissors at 320 by 568).

@@ -397,6 +397,8 @@ class Build:
             self.crown()
         if c["rarity"] == 4 and CROWNS.get(OPT["--set"]):
             self.mane(CROWNS[OPT["--set"]])
+        if c["rarity"] == 3 and CROWNS.get(OPT["--set"]):
+            self.epic_trim(CROWNS[OPT["--set"]])
         return self
 
     # ---- face
@@ -617,17 +619,8 @@ class Build:
         for ob in self.parts[first:]:
             ob.data.transform(grow)
 
-    def mane(self, kind):
-        """A Legend's plume of the set's own shapes, fanned behind its head (round 36; the Legend counterpart of the Mythic's set crown). Same kinds as CROWNS."""
-        cz = self.zc + self.rz * 0.25
-        r0 = self.rz * 0.8
-        yb = self.ry * 0.9 + 0.1  # behind the body, so only what pokes past the silhouette shows
-        if kind == "cog":
-            brass = principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3)
-            self.add(cog_mesh("mc", Vector((0, yb, cz + 0.1)), r0 + 0.55, r0 + 0.43, 14, 0.04, brass, hole=r0 + 0.2))
-            return
-        n = 13 if kind == "sun" else 9
-        mats = {
+    def trim_mats(self, kind):
+        return {
             "flame": (emissive("mfl", hsl(24, 1.0, 0.55), 5.0), emissive("mfl2", hsl(46, 1.0, 0.7), 7.0)),
             "leaf": (principled("mlf", hsl(100, 0.6, 0.45), rough=0.5, sss=0.4, emit=hsl(100, 0.8, 0.3), estr=0.3),),
             "bloom": (principled("mpk", hsl(335, 0.85, 0.78), rough=0.4, sss=0.5, emit=hsl(335, 0.9, 0.6), estr=0.25),),
@@ -636,31 +629,58 @@ class Build:
             "cloud": (principled("mcl", (1, 1, 1, 1), rough=0.9, sss=0.5, emit=(0.9, 0.95, 1.0, 1), estr=0.35),),
             "sun": (principled("msun", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3),),
             "star": (emissive("mst", hsl(48, 1.0, 0.72), 4.0),),
+            "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
         }[kind]
+
+    def trim_shape(self, kind, mats, base, d, th, L, mid, w=1.0):
+        """One of the set's shapes standing on `base` and pointing along `d` (th radians from vertical in the x-z plane), about L long; shared by the Legend's mane and the Epic's trim."""
+        rot = rot_euler(0, th, 0)
+        if kind == "flame":
+            self.add(taper_ell("mf", base + d * L * 0.4, (0.13, 0.07, L * 0.55), mats[0], rot=rot, pinch=0.95, stretch=1.8))
+            self.add(taper_ell("mf2", base + d * L * 0.3 + Vector((0, -0.03, 0)), (0.07, 0.04, L * 0.35), mats[1], rot=rot, pinch=0.95, stretch=1.7))
+        elif kind == "leaf":
+            self.add(taper_ell("ml", base + d * L * 0.4, (0.11, 0.02, L * 0.5), mats[0], rot=rot, pinch=0.9, stretch=1.8))
+        elif kind == "bloom":
+            self.add(taper_ell("mp", base + d * L * 0.35, (0.11, 0.03, L * 0.45), mats[0], rot=rot, pinch=0.5, stretch=1.3))
+        elif kind == "ice":
+            self.add(taper_ell("mi", base + d * L * 0.4, (0.07, 0.05, L * 0.55), mats[0], rot=rot, pinch=0.92, stretch=1.9))
+        elif kind == "coral":
+            self.add(taper_ell("mc", base + d * L * 0.4, (0.1, 0.03, L * 0.5), mats[0], rot=rot, pinch=0.6, stretch=1.4))
+        elif kind == "cloud":
+            self.add(ell("mcl", base + d * L * 0.55, (0.15, 0.1, 0.13), mats[0]))
+        elif kind == "sun":
+            self.add(tube("mr", [base, base + d * (L + 0.2 * (mid > 0.5))], [0.065 * w, 0.022 * w], mats[0], seg=8))
+        elif kind == "star":
+            self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
+
+    def mane(self, kind):
+        """A Legend's plume of the set's own shapes, fanned behind its head (round 36; the Legend counterpart of the Mythic's set crown). Same kinds as CROWNS."""
+        cz = self.zc + self.rz * 0.25
+        r0 = self.rz * 0.8
+        yb = self.ry * 0.9 + 0.1  # behind the body, so only what pokes past the silhouette shows
+        mats = self.trim_mats(kind)
+        if kind == "cog":
+            self.add(cog_mesh("mc", Vector((0, yb, cz + 0.1)), r0 + 0.55, r0 + 0.43, 14, 0.04, mats[0], hole=r0 + 0.2))
+            return
+        n = 13 if kind == "sun" else 9
         for k in range(n):
             th = math.radians(-72 + 144 * k / (n - 1))
             d = Vector((math.sin(th), 0, math.cos(th)))
             mid = 1 - abs(th) / math.radians(72)
-            L = 0.4 + 0.2 * mid
-            base = Vector((0, yb, cz)) + d * r0
-            rot = rot_euler(0, th, 0)
-            if kind == "flame":
-                self.add(taper_ell("mf", base + d * L * 0.4, (0.13, 0.07, L * 0.55), mats[0], rot=rot, pinch=0.95, stretch=1.8))
-                self.add(taper_ell("mf2", base + d * L * 0.3 + Vector((0, -0.03, 0)), (0.07, 0.04, L * 0.35), mats[1], rot=rot, pinch=0.95, stretch=1.7))
-            elif kind == "leaf":
-                self.add(taper_ell("ml", base + d * L * 0.4, (0.11, 0.02, L * 0.5), mats[0], rot=rot, pinch=0.9, stretch=1.8))
-            elif kind == "bloom":
-                self.add(taper_ell("mp", base + d * L * 0.35, (0.11, 0.03, L * 0.45), mats[0], rot=rot, pinch=0.5, stretch=1.3))
-            elif kind == "ice":
-                self.add(taper_ell("mi", base + d * L * 0.4, (0.07, 0.05, L * 0.55), mats[0], rot=rot, pinch=0.92, stretch=1.9))
-            elif kind == "coral":
-                self.add(taper_ell("mc", base + d * L * 0.4, (0.1, 0.03, L * 0.5), mats[0], rot=rot, pinch=0.6, stretch=1.4))
-            elif kind == "cloud":
-                self.add(ell("mcl", base + d * L * 0.55, (0.15, 0.1, 0.13), mats[0]))
-            elif kind == "sun":
-                self.add(tube("mr", [base, base + d * (L + 0.2 * (k % 2 == 0))], [0.065, 0.022], mats[0], seg=8))
-            elif kind == "star":
-                self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
+            self.trim_shape(kind, mats, Vector((0, yb, cz)) + d * r0, d, th, 0.4 + 0.2 * mid, mid if kind != "sun" else (1.0 if k % 2 == 0 else 0.0))
+
+    def epic_trim(self, kind):
+        """An Epic's trim (round 37): a small spray of the set's shapes at each side of the head, the step between the Rare's bare body and the Legend's plume."""
+        mats = self.trim_mats(kind)
+        for sx in (-1, 1):
+            centre = Vector((sx * self.rx * 0.8, 0.0, self.zc + self.rz * 0.5))
+            if kind == "cog":
+                self.add(cog_mesh("mc", centre + Vector((sx * 0.12, -0.1, 0.1)), 0.24, 0.19, 10, 0.04, mats[0], rot=rot_euler(0, sx * 0.3, 0), hole=0.07))
+                continue
+            for k, deg in enumerate((38, 62, 86)):
+                th = sx * math.radians(deg)
+                d = Vector((math.sin(th), 0, math.cos(th)))
+                self.trim_shape(kind, mats, centre, d, th, 0.44 - 0.05 * k, 1.0 if k == 1 else 0.0, w=1.5)
 
     # ---- features (0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo)
     def f_ears(self):

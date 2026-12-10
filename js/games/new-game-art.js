@@ -637,6 +637,38 @@ export const artTwinReels = () => {
   return frame('tworeel', ...out);
 };
 
+export const artSwitchGrid = () => {
+  // a 3 by 3 grid of lights in a scrambled pattern: gold lights are on, dark ones are off
+  const lit = new Set(['0,0', '1,1', '2,0', '0,2', '2,1']);
+  const out = [];
+  [0, 1, 2].forEach((r) => [0, 1, 2].forEach((c) => {
+    const x = 58 + c * 42, y = 40 + r * 36;
+    const on = lit.has(r + ',' + c);
+    out.push(el('rect', { x, y, width: 34, height: 28, rx: 6, fill: on ? GOLD : '#2a1648', stroke: on ? '#8a5a00' : '#5a3c86', 'stroke-width': 2 }));
+    if (on) out.push(el('rect', { x: x + 6, y: y + 5, width: 22, height: 4, rx: 2, fill: '#fff3c4' }));
+  }));
+  out.push(el('line', { x1: 50, y1: 146, x2: 150, y2: 146, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('switchgrid', ...out);
+};
+
+export const artDialSpread = () => {
+  // three digit dials side by side, each with a pointer on a digit; a gold bracket spans the spread
+  const out = [];
+  [54, 100, 146].forEach((cx, i) => {
+    const cy = 66;
+    out.push(el('circle', { cx, cy, r: 26, fill: '#2a1648', stroke: GOLD, 'stroke-width': 4 }));
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * Math.PI * 2 - Math.PI / 2;
+      out.push(el('line', { x1: cx + Math.cos(a) * 20, y1: cy + Math.sin(a) * 20, x2: cx + Math.cos(a) * 24, y2: cy + Math.sin(a) * 24, stroke: '#d9b25a', 'stroke-width': 2 }));
+    }
+    const pa = [-1.2, 0.4, -0.5][i];
+    out.push(el('line', { x1: cx, y1: cy, x2: cx + Math.cos(pa) * 17, y2: cy + Math.sin(pa) * 17, stroke: '#fff3c4', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    out.push(el('circle', { cx, cy, r: 3.5, fill: GOLD }));
+  });
+  out.push(el('path', { d: 'M 40 110 L 40 118 L 160 118 L 160 110', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('dialspread', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
