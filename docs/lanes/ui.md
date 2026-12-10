@@ -53544,6 +53544,18 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1789 closed. Next: set 1790, written before its first item starts.
 
 ## Set 1790: the search field and its controls (queue)
-1. (open) The clear (×) button in the search field at 390 px: its tap target must be at least 44 px square. Check: `tap-gap.cjs --width 390 --height 844` plus a measure of `.game-search` clear button size; exit 0 for the control.
-2. (open) The "/" shortcut focuses the search field at 1280 px, and Escape clears the query. Check: a Playwright probe presses "/", reads `document.activeElement`, types "keno", presses Escape, reads the field value (expect "").
-3. (open) Search for "Keno" at 390 px: the Keno tile highlights its word. Check: `hlnames.cjs` style probe with Q "Keno", the matching tile has a `.q-mark` reading "Keno".
+1. DONE, premise corrected: the × in the search field is the browser's own clear control (the input is `type="search"`, `js/lobby.js` line 381), not lobby markup. The lobby has no clear button to size, so there is no tap-target change to make. Decision: leave the native control alone; a restyle would be a browser-by-browser change with no player gain. No change.
+2. DONE: "/" focuses the search field at 1280 px (`activeElement` is `game-search`), typing "keno" fills it, and Escape empties it (`keys.cjs`). The probe matches the code note at line 401. No change.
+3. DONE: "Keno" at 390 px highlights its word on both tiles, "Keno" and "Keno Boost" (`keys.cjs`, `q-mark` reads "Keno"). No finding.
+- Set 1790 closed. Next: set 1791, written before its first item starts.
+
+## Set 1791: the lobby's chrome at 320 and 1280 (queue)
+1. DONE: the balance pill "₿100.00" is one line with no overflow at 320 px (`pills320.cjs`). The "Session ₿0.00" pill is not rendered at 320 px (the header shows the balance, sound and menu only), so there is nothing to clip. Decision: the session pill stays hidden at phone width; the balance is the figure a player needs there. No change.
+2. DONE: "Your numbers" at 1280 px reads in order: the title and Close sit on one line, the rows align on both edges, and the note wraps without a widow (`numbers1280.png`, read by eye). No finding.
+3. DONE: text widows at 320 px: 0 one-word last lines across 1,664 paragraphs and titles (`text-widows.cjs --ids lobby --widths 320`, exit 0). The Daily tokens card wraps clear of "Today's feature" in `pills320.png`. No change.
+- Set 1791 closed. Next: set 1792, written before its first item starts.
+
+## Set 1792: the game screens' header chrome at 320 px (queue)
+1. (open) The game header's "← Lobby" link and its title at 320 px on the dice screen: the title wraps inside its row, no overlap with the return line. Check: `shotroute dice 320 568` read by eye, plus `clip-scan.cjs --width 320 --height 568 --control` exit 0.
+2. (open) The Paytable button's tap target on a game header at 320 px: at least 44 px high. Check: a probe reads the `Paytable` button's bounding box on `keno` at 320 by 568, expects height at least 44.
+3. (open) The "Your numbers" button in the lobby header at 320 px keeps its label on one line. Check: a probe reads its line count, then `audit --ids lobby --widths 320` exit 0.
