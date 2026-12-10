@@ -6591,3 +6591,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. The Paytable dialog at 320 by 568 landscape on the new games: Close reachable with the dialog scrolled to its end. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobinboost,latincheckboost` shows Close out of reach 0.
 
 - Next: Vision 1 (the new games at 1280 by 800).
+
+## Set 1344 (2026-12-10): Vision 1 to 5 done; no change
+- Vision 1, the audit at 1280 on the four newest games: clean.
+- Vision 2 and 5, the landscape checks at 667 by 375 (latincheck, roundrobin) and 568 by 320 (the boosts' Close): 0 below, sideways 0, Close out of reach 0.
+- Vision 3, the full 667 by 375 run after merging main: 15 below, the known set (353 screens, sideways 0). No new route.
+- Vision 4, the phone fold check over all games (`fold-check.cjs`): 352 routes, 348 action buttons measured, folds 0.
+- The Vision list is checked. The open work is the parked set (bet tools and chips, Lottery, the stage screens), which needs a bet-panel layout project and is in the Blocked notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the lane needs a decision from the parked set. The next unblocked candidate is a bet-panel layout for the zoomed games (set 1330's grid worked on sumtoten; the next step is one more route group at a time, each checked with its own landscape run).
