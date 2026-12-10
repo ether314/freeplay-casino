@@ -14658,7 +14658,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 16, written 2026-12-10): bands 93,000 and 94,500 px; then the rest of the page to 113,607 px.
+NEXT (queue 16, written 2026-12-10): bands 105,000 to 113,607 px, in pairs (105,000 and 106,500; 108,000 and 109,500; 111,000 and 112,500).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14737,3 +14737,5 @@ Queue 15 (a) bands 84,000 and 85,500 (2026-12-10): no defect.
 Queue 15 (b) bands 87,000 and 88,500 (2026-12-10): DEFECT Exactly Two (copy "exactly two heads", the picture showed three heads): fixed with `artExactlyTwo` (heads, tails, heads), wired for exactlytwo and exactlytwoboost. Tile read at 390, audit clean at 320 and 390.
 
 Queue 15 (c) bands 90,000 and 91,500 (2026-12-10): DEFECT Cherry Scatter (copy "two-row window · cherries pay anywhere", picture was the Triple Seven art with no cherries): fixed with `artCherryScatter` (a 3 by 2 window with red cherries), wired for cherryscatter and cherryscatterboost. Audit clean at 320 and 390.
+
+Queue 16 (2026-12-10), bands 93,000 to 103,500, the pairs read in order: 93,000 and 94,500 no defect (Longest Run and boost, Exactly Two Boost, Coin Match Three Boost, Double Heads Boost, Triple Heads Boost, Majority Coins Boost); 96,000 and 97,500 no defect (the boosted dice tiles on the table, whose copy names no face); 99,000 and 100,500 no defect (Mixed Coins Boost now shows heads and tails); 102,000 and 103,500: DEFECT Double Pick (copy "choose a face · both dice show it", two dice on different faces, the shared `artDice`): fixed with `artDoublePick` (two dice on one face, a dashed gold ring), wired for doublepick and doublepickboost; the rest (Any Pair Boost, Top Card Boost, Five Faces Boost, Both Low Boost, Both High Boost, Ace Hunt Boost, High Total Boost, No Six Boost, Either Big Boost) read as their copy.

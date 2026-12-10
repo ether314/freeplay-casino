@@ -32,6 +32,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Double Pick shows two matching dice
+
+The Double Pick and Double Pick Boost tiles show two dice on the same face, as their text says (they showed two different faces). The tiles' text and layout are unchanged.
+
 ## Art lane: Cherry Scatter shows cherries
 
 The Cherry Scatter and Cherry Scatter Boost tiles show a two-row window with cherries in it, as their text says, not the Triple Seven picture. The tiles' text and layout are unchanged.

@@ -554,6 +554,19 @@ export const artCherryScatter = () => {
   return frame('cherryscatter', ...out);
 };
 
+export const artDoublePick = () => {
+  // two dice on the same chosen face, a three: both show it, marked with a dashed gold ring
+  const PIPS = [[-5, -5], [0, 0], [5, 5]];
+  const die = (cx, cy) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 })];
+    PIPS.forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [el('circle', { cx: 100, cy: 80, r: 50, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '4 5' })];
+  out.push(...die(84, 78), ...die(116, 78));
+  return frame('doublepick', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
