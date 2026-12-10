@@ -6275,3 +6275,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. Full 568 by 320 and 667 by 375 landscape checks after item 1: 20 and 15 below, sideways 0.
 
 - Next: item 1 of set 1310.
+
+## Set 1310 (2026-12-10): the top bar stays on one row at portrait 561 to 760 px (UI-O1310-1)
+- Finding (set 1309, audit at 667 by 844): the top bar wrapped to 107 px tall and the sound button dropped to a second row (on dice, slots and towermoves too, so pre-existing for that width).
+- Measured first (topbar probe, `top667.cjs`): brand 134, balance pills 294, sound 116, "Your numbers" 120, gaps 24 and side padding 40, against 667 px. About 60 px short.
+- Rule UI-O1310-1 (portrait, 561 to 760 px only): the sound text label hidden (its aria-label stays; the icon stays); the crown hidden (decorative); brand 16 px; balance pills 14 px with the number's minimum width at 4.5 rem; gap 8 px; the "Your numbers" button at 6% letter spacing and 8 px side padding; side padding 16 px. Tried first and kept out: hiding the balance's session-net figure (information) and the sound "more" button (the volume controls).
+- Measured after: one row (bar 61 px tall) at 580, 640, 667, 700 and 760 px.
+- Checks: `audit.cjs --widths 580,640,667,700,760 --ids dice,slots,towermoves`: `AUDIT: clean (3 game screens and the lobby)`, exit 0. `audit.cjs --widths 1024 --ids dice,slots,towermoves`: clean, exit 0 (the rule stops at 760 px). Full 568 by 320 landscape check: 20 below, the same 20, sideways 0 (the rule is portrait-only, so this run is a confirmation).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Note: the sound label is hidden at these widths, so a visible "Sound" caption is gone there; the icon and aria-label stay. A person may prefer the caption back at 700 px and up (Person-only: REVIEW.md item not added; this is a judgement the lane recorded here).
+
+## Queue for set 1311 (three items, each with its check; start item 1 next)
+1. The 561 px edge: `node tools/ui/audit.cjs --widths 561,600 --ids dice,lobby` exits 0 (the band starts at 561).
+2. The full phone audit at 580 and 667, all routes, in the background with a wait for its exit: `node tools/ui/audit.cjs --widths 580,667` exits 0 (about 2 minutes per width at this size; record the output file).
+3. The top-bar probe on the lobby at 667 by 844 (not a game): one row.
+
+- Next: item 1 of set 1311.
