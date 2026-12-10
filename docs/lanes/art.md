@@ -15168,6 +15168,16 @@ QUEUE 69 (written 2026-12-10, each item names its check):
 - (c) Vision: re-read one lobby tile per round at 390 px against its copy, starting with the tiles not yet read at 2x in this lane's notes (the tile list from `node tools/ui/name-check.cjs --list` if it exists, else the `GAMES` table in `js/main.js`). Check: each tile's read recorded here; a measured mismatch fixed with its check.
 
 NEXT (queue 69, written 2026-12-10): (a) the landscape check for the four tallest art screens.
+- (a) DONE (2026-12-10): `landscape-check --ids lobby,slots,girls,envy` at 667 by 375 and 844 by 390, run alone: sideways 0, main action below 0, Close out of reach 0. The full sweep had reported all four below (slots 887 and 909 px, girls 874 and 875, envy 874 and 874). So the 30 in the queue 66 (a) sweep is load-sensitive, not a fixed layout fault. Decision: record it as a measurement issue. Queue 70 (a) re-runs those 30 routes alone to settle it.
+- (b) DONE (2026-12-10): `picture-gap.cjs --min 10`: exit 0, 101 of 378 routes with a picture, 0 closer than 10 px. No picture changed.
+- (c) Not needed in this queue; the Vision read is queue 70 (c).
+
+QUEUE 70 (written 2026-12-10, each item names its check):
+- (a) Settle the queue 66 (a) count: run `node tools/ui/landscape-check.cjs --ids <the 30 routes listed in queue 66 (a)>` alone at both sizes. Check: the count is 0 (load) or the named routes are listed with a bottom edge; record which.
+- (b) If (a) finds real routes below the viewport, measure the picture box above the button on those routes with `lc/pic-height.cjs` (scratchpad) and fix only an art picture that sets the height. Check: the route's button top is at or above the viewport bottom, and the picture-gap check exits 0.
+- (c) Vision: read one lobby tile per round at 390 px against its copy (the 2x read is the default for a tile whose copy names a count). Check: each read recorded here; a measured mismatch is fixed with its check.
+
+NEXT (queue 70, written 2026-12-10): (a) re-run the 30 routes alone.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
