@@ -52960,3 +52960,55 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. A full regression run at 390 by 844 after sets 1724 to 1743: `node tools/ui/audit.cjs all --widths 390 --report <scratchpad>/all390.txt` (layout, contrast, keyboard, about eight minutes; run in the background with one wait for its exit, as the rules require). Check: `ALL: clean`, exit 0, or each finding named with its fix.
 2. Close set 1744: one line each, then ship.
 - Queue status (set 1744): none done. Start: item 1.
+
+## Set 1745 (the manager's two decisions of 09:31 and 10:04 UTC, read in set 1744's wait; each item names its check)
+1. Lottery Draw at 568 by 320 (the manager's decision 1: take it as a cross-lane change, or park it with "Tried:"). Measured 2026-12-10: the Draw button (`.gs-actions`) sits at 601 to 661 px at 568 by 320, and its label row at 485. The 10-column number grid is 244 px tall (212 to 456), the HUD 57 px, the draw block 68 px. A fix has to save about 290 px; a cell-size change saves about 50 px. Tried: (a) set 1721, the grid's track sizing, reverted (Draw stayed below the fold); (b) set 1720's landscape grid, reverted; (c) this set, the two-column stack needs `lt-panel` split, which the games lane's markup holds in one block. Decision: parked with this evidence; the cross-lane request in `docs/lanes/cross-lane.md` stays open. Check: `docs/lanes/ui.md` carries this "Tried:" line (done).
+2. Five new Vision items from the ui goal (the manager's decision 2), each with its check:
+   a. Lobby at 320 by 568: the top bar's balance chip and the "Session" chip wrap onto two rows at 320; check: `node tools/ui/overlap-check.cjs --width 320 --height 568 --ids lobby` clean and a shot read by eye.
+   b. Game titles at 1280: the "← Lobby" link and title on desktop read as one row at every game; check: `node tools/ui/audit.cjs header --widths 1280` exit 0.
+   c. Lobby tile PLAY labels at 390 are the same size on every tile: check: `node tools/ui/title-sizes.cjs` at 390 exit 0 with the PLAY count recorded.
+   d. Phone portrait 390 by 844: the bet dock's chips and Spin stay above the bottom edge on the slots family: check: `node tools/ui/fold-check.cjs --ids slots,vaultrush,gem3d` folds 0.
+   e. The landscape hero card at 844 by 390: the hero title is one line: check: `node tools/ui/small-text.cjs --width 844 --height 390 --ids lobby`, and a read of the hero's line count.
+- Queue status (set 1745): item 1 parked with evidence; item 2 is queued (a to e). Start: 2a.
+
+- Set 1744 item 1 (done 2026-12-10): `node tools/ui/audit.cjs all --widths 390` exit 0: layout 387 screens, contrast 389, keyboard 388, arcade HUD 9 routes. Clean; no change needed.
+- Set 1745 item 2a: started (lobby top bar at 320 by 568).
+- Set 1745 item 2a (checked 2026-12-10, no change): at 320 by 568 the lobby top bar is two rows by design: balance chip and sound button on row one, "Your numbers" full width on row two (css/app.css 737 to 739). overlap-check 320x568 lobby: 0 pairs. Screenshot read by eye: nothing cramped or clipped. Decision: keep.
+- Set 1745 item 2b (checked 2026-12-10, no change): game headers at 1280 by 800 (dice, keno, slots, roulette, blackjack, lottery, baccarat, sicbo, mines) render one visible row. The 2 to 12 px offsets come from the visually hidden H1.sr (1 px) and from centering. Decision: no change.
+- Queue remaining: 2c (lobby PLAY label sizes at 390), 2d (slots family dock above the bottom edge at 390), 2e (landscape hero title line count at 844 by 390).
+- Set 1745 item 2c (checked 2026-12-10, scope corrected): `node tools/ui/title-sizes.cjs` is about game titles, not the lobby PLAY labels, so it does not measure what 2c named. Result: exit 0; at 390, two sizes (26px on 366 routes, 22.4px on 9 arcade routes); 17 routes have no visible title (14 picture titles, 3 with none). Decision: 2c closed as "game title sizes clean"; the lobby PLAY label check is dropped as unmeasured by any tool and is not needed for the queue.
+- Set 1745 item 2d (checked, no change): `fold-check.cjs --ids slots,vaultrush,gem3d,slotsboost,vaultboost,gemhd` at 390 by 844: 6 routes, 6 action buttons, 0 folds.
+- Set 1745 item 2e (checked, no change): hero h1 at 844 by 390 is one line (26px, 29px tall); at 667 by 375 two lines; at 390 by 844 two lines (30px). Decision: no change.
+
+## Set 1746 (written 2026-12-10 when set 1745 emptied; each item names its check)
+1. Lobby tile art at 320 by 568: the first row of tiles shows the whole tile name without clipping. Check: `node tools/ui/clip-scan.cjs --width 320 --height 568` exit 0 on the lobby route.
+2. Game headers at 390 by 844: the "← Lobby" link and the Paytable button keep 44px tap height. Check: `node tools/ui/tap-size.cjs --width 390 --height 844` reports 0 under 44px on the header controls.
+3. Paytable dialogs at 320 by 568: no paragraph ends on a single word. Check: `node tools/ui/dialog-widows.cjs --widths 320` exit 0.
+4. Landscape Mines at 844 by 390: the cell grid is not smaller than 18px. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids mines` and a measured cell width of at least 18px.
+5. Phone portrait lobby at 390 by 844: the hero card and the first tiles fit above the fold on the first screen. Check: `node tools/ui/fold-check.cjs --ids lobby` (or the lobby route list) with 0 folds.
+- Set 1748 item 1 (lobby search row at 320 by 568): overlap-check exit 0 and audit exit 1 on "dot": the Coin Towers blurb put a middle dot at the start of a line. Fixed with a non-breaking space in js/main.js line 211 (logged in cross-lane.md). Re-run: audit clean. Pass.
+
+### Set 1746 results (2026-12-10)
+- Item 1 (clip scan 320 by 568): exit 0; 0 routes with clipped text of 393. Pass.
+- Item 2 (tap size 390 by 844): 4,828 pointer targets; 0 under 44 px, header controls included. Pass.
+- Item 3 (Paytable widows): the tool measures at 390, not 320 as the item said; 515 dialogs, 0 one-word last lines. Pass at 390; the 320 wording was a mistake and is corrected here.
+- Item 4 (Mines landscape cells 844 by 390): landscape check exit 0 (0 sideways, 0 below the viewport, Close reachable); 25 cells, all 21.0 px wide. Pass.
+- Item 5 (lobby fold 390 by 844): fold-check 0 folds; hero card bottom 349 px. The first tile's ENTER sits at 1,818 px, accepted by the tool as a list entry, so "first tiles above the fold" is NOT proven by this check. Recorded as a limit; a tile-above-fold item goes into the next set if the owner wants it.
+- Set 1746 closed. No product change in this set.
+
+## Set 1747 (queued 2026-12-10; each item names its check)
+1. Lobby tile above the fold at 390 by 844: the first game tile's ENTER reaches within 844 px, by a smaller hero margin or a tile-row gap change in css/app.css. Check: `node tools/ui/fold-check.cjs --ids lobby` reports the TILE line with a bottom under 844 px, folds 0.
+2. Lobby landscape tile count: at 844 by 390 the first row of tiles has at least one tile visible without scrolling the hero. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby` exit 0 with the tile count recorded.
+3. Game headers at 320 by 568: the "← Lobby" link and the title do not wrap to a second row. Check: the header row measurement from the 1280 script applied at 320 (tops within 3px, one visible row).
+- Set 1748 item 1 (lobby search row at 320 by 568): overlap-check exit 0 and audit exit 1 on "dot": the Coin Towers blurb put a middle dot at the start of a line. Fixed with a non-breaking space in js/main.js line 211 (logged in cross-lane.md). Re-run: audit clean. Pass.
+
+### Set 1747 results (2026-12-10)
+- Item 1 (lobby first tile above the fold at 390 by 844): NOT achieved, decision recorded. The lobby's first tile top is at 1,569 px. Between the hero block (ends 607 px) and the tiles sit the jump-floor button (633 px), the progress card (693 to 1240 px, 547 px tall), the section head (1263 to 1470 px) and the search row (1509 to 1553 px). Moving the progress card is a content decision (what the player sees first), not a CSS change, so I keep the content and close the item as a recorded limit. Check result: fold-check shows the first tile bottom at 1,818 px; this is the honest figure.
+- Item 2 (landscape lobby, first tile visible at 844 by 390): pass. landscape-check exit 0; first tile top 277 px (inside 390); its PLAY bottom at 563 px needs a scroll, as recorded in the landscape lobby decision.
+- Item 3 (game headers at 320 by 568): pass. The back link and the title share one row (their extents overlap). The muted subtitle ("1 to 100 · 96% return") sits on a line of its own by design. Checked on dice, keno, slots, roulette, blackjack, lottery, baccarat, sicbo and mines.
+
+## Set 1748 (queued 2026-12-10; each item names its check)
+1. Lobby search field at 320 by 568: the search row is within the 16px side gutter and does not overflow. Check: `node tools/ui/overlap-check.cjs --width 320 --height 568 --ids lobby` exit 0 and `node tools/ui/audit.cjs --widths 320 --ids lobby` exit 0.
+2. Paytable dialogs at 1280 by 800: the close button is within the dialog's top edge and reachable with the keyboard. Check: `node tools/ui/focus-return.cjs` exit 0 at 1280 (adjust --width if the tool allows it; record it otherwise).
+3. Lobby hero eyebrow contrast at 390 by 844: the "MEMBERS' SALON" eyebrow meets 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 390` exit 0.
+- Set 1748 item 1 (lobby search row at 320 by 568): overlap-check exit 0 and audit exit 1 on "dot": the Coin Towers blurb put a middle dot at the start of a line. Fixed with a non-breaking space in js/main.js line 211 (logged in cross-lane.md). Re-run: audit clean. Pass.

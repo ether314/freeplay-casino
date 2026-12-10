@@ -7515,3 +7515,11 @@ The queue has no unblocked item. Five new items, each with its check:
 8. Lobby at 568 by 320: the PLAY line sits below the first screen (a recorded finding, no change). Decision: keep it; a list scrolls. Check: re-record only if the lobby layout changes.
 - Next: items 1 to 5 wait for the next merge that touches js or css; items 6 and 8 are decided or blocked; item 7 runs on any new route.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1429 (2026-12-10): the queued checks on the merged tree (36 commits; new games: Domino Links, Elevator Stops, Seating Chart, Tile Spiral)
+- landscape-check 568 by 320: 393 screens, sideways 0, main action below 15. The new four games (and their boosts) share the card template and the 408 to 425 px Deal bottom: added to the card-family decision (set 1423). Lottery (decided) is the same as before.
+- landscape-check 667 by 375: Lottery only (decided). fold-check 412 by 915: Lottery only (decided).
+- overlap-check 568 by 320 on packrip and the four new games: 0 pairs (96 controls). Pack Rip unchanged (set 1425).
+- New games at phone widths: audit at 320 and 390 clean; tap-size at 390 by 844: 0 under 44 px. Lobby tile clip at 360: 389 tiles, 0 clipped.
+- Vision 6 (the card family's restack, Blocked) now covers eight routes with the same template (Bridge Hands, Lantern Row, Rope Knots, Domino Links, Elevator Stops, Seating Chart, Tile Spiral, and each boost form). Decided scroll at 568 by 320 stands.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
