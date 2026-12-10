@@ -1,6 +1,9 @@
 ## Games lane: new game Card Pair Draw and Card Pair Draw Boost
 
 - Five cards drawn from twelve (numbers 1 to 6 in red and black); pairs and a single color pay, and the pairs are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the puzzle boards are lit from above instead of flat dark boxes
+
+About seventy puzzle games (and their Boost versions) opened on a plain dark rectangle. Each board now has a soft violet light from above and a faint woven texture; the slots, labels and numbers are unchanged and as readable as before.
 
 ## Games lane: new game Heads Row and Heads Row Boost
 
@@ -55,6 +58,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: the bet steppers on the slot-style machines are 44 px on a tablet held upright at 761 to 800 px wide
+
+The + and − bet steppers on Slots, Gem 3D, Vault Rush, the seven sins, Girls and their boosts were 34 px across on a tablet about 768 px wide, one step past the phone band. They are now 44 px, so they are easier to tap. The page layout and the Deal do not move at that width.
 
 ## UI lane: Dice, Dragon Tiger and their boosts sit closer to their header on a landscape phone
 
