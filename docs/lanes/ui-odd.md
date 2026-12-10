@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Tried: Pack Rip's rack at 568 by 320 (set 1377, screenshot in the scratchpad): the set chips (GLF, CLR and the rest, a column of five per side) sit on the tier cards and the "Swipe across to tear" hint runs over two chips, so 4 overlap pairs at 568 and 667 by 375. The chips' column starts at 175 px and the tiers end at 215 px, so a column rule alone cannot clear it: the set chips need a row (one line of chips under the tiers), which changes the games lane's layout and the pack's size. Not attempted (the first option needs a pack resize; a row needs a decision on the pack's height). Kind 1 (a games-lane file) with a layout decision: the next step is a decision recorded here, then a cross-lane change in `css/packrip.css` with the three checks (overlap-check, landscape-check, audit at 320 and 390).
 
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
 
@@ -6877,4 +6878,21 @@ The queue has no unblocked item. Five new items, each with its check:
 4. The 390 by 844 portrait overlap census (not yet run; the phone bar). Check: overlap-check --width 390 --height 844 over all routes; the count written here, with fixes only on the lane's own rules.
 5. The "← Lobby" offset as one shared rule (set 1374's Vision 5). Check: the same count, fewer selectors.
 - Next: item 4 (the 390 by 844 overlap census, the portrait bar).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1376 (2026-12-10): the 390 by 844 portrait overlap census over every route: 0 pairs (Vision 4)
+- `overlap-check --width 390 --height 844` (all 367 routes): 6841 controls, 134 behind an open modal (skipped), 24 known (the tool's KNOWN_OVERLAPS list, recorded by the ui lane), 0 new pairs. The phone bar is clean for overlap.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1376, 2026-12-10)
+1. The Pack Rip rack overlap (4 pairs at 568 and 667 by 375; set 1374). The rule is in `css/packrip.css`, the games lane's file, so this is a cross-lane change: a one-line rule for the rack column in the landscape band, logged in `docs/lanes/cross-lane.md` with the commit message starting `cross-lane change for the games lane:`. Check: overlap-check on packrip 0 pairs at 568 by 320 and 667 by 375; audit at 320 and 390 clean.
+2. The sticky docks: accepted (set 1578). Check: the counts do not grow (set 1375).
+3. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15).
+4. The 24 known overlap pairs at 390 by 844 (the tool's KNOWN_OVERLAPS list): a read-through to see whether any are still true (a known pair that no longer overlaps would be a stale entry). Check: each known entry re-measured; stale entries recorded.
+5. The 390 by 844 and 568 by 320 overlap checks run after each lane merge to main (the cheapest regression net). Check: the count written in the lane log.
+- Next: item 1 (the Pack Rip rack, cross-lane). 
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1377 (2026-12-10): Pack Rip's rack overlap measured in a screenshot; parked in Blocked, not a column rule
+- Screenshot at 568 by 320: the set chips overlap the tier cards and the hint, a visible collision, not only a box overlap. Recorded in Blocked with the cause and the next step. No change shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
