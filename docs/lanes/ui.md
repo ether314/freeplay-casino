@@ -53984,4 +53984,22 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `picture-gap.cjs --min 10` at 561 px: the count of pictures closer than 10 px. Check: 0, or the worst named.
 4. (open) `title-sizes.cjs` at 561: at most two sizes. Check: exit 0.
 5. (open) `small-text.cjs --below 11` at 561 by 900 (set 1824 gave 0): rerun after the set 1830 header lines. Check: exit 0.
-- Queue status: set 1831 written; item 1 next.
+- Set 1831 results: (1) DONE, no real gap: the Triple Seven tile, subtitle and note all state 96.11%, and Triple's header draws it. One lobby run flagged Triple with no return (a page that had not rendered its header yet); the rerun did not, so the finding was a load miss in `return-text`, recorded for set 1832 item 1. (2) PARKED: Gem HD's header return needs 10 px back in its cabinet, and the cabinet's plaque moves SPIN the wrong way (set 1825). (3) DONE: `picture-gap --min 10 --width 561 --height 900`: 0 of 101 closer than 10 px. (4) DONE: `title-sizes --widths 561`: 2 sizes. (5) DONE: `small-text --below 11` at 561 by 900: 0 across 433 routes.
+- Set 1831 closed. Set 1832 next.
+
+## Set 1832: the return checks' reliability and the Gem HD measurement (queue)
+1. DONE: `return-text.cjs` (shared tooling, lobby mode): a missing header is re-read once after 1.2 s before the screen is reported as having no return. Two runs give the same list: Gem HD only (`NO RETURN ON SCREEN gemhd`, the decided limit). Original item: `return-text.cjs`: wait for the header to render (one retry after a short wait) before reporting "NO RETURN ON SCREEN", so a page that has not drawn its header is not a finding (the Triple miss of set 1831). Check: `return-text --lobby` run twice gives the same NO RETURN list, and that list is gemhd only.
+2. (open) Gem HD's cabinet at 390 by 844: write the block heights (header, stage, cabinet, plaque, reels, win-lines, play-mode row, HUD, SPIN) in these notes, so the next attempt starts from numbers. Check: the table is in the notes and the SPIN bottom matches `fold-check --ids gemhd --width 390 --height 844`.
+3. (open) `audit --ids triple,wildtriple --widths 390` exit 0 (two slot-family routes no recent check has covered at phone width).
+4. (open) `focus-return.cjs --width 561 --height 900` exit 0 after the set 1830 header lines.
+5. (open) `overlap.cjs --root .game-head --ids envy,girls,slotsboost,vaultboost --widths 561` exit 0.
+- Set 1832 results: (2) DONE, Gem HD block heights at 390 by 844 (no return line on its header): game-head top 139 h 44; stage top 195 h 756; cabinet top 224 h 696; plaque 224 h 63; reels-wrap 321 h 195; win-lines 548 h 74; play-mode row 628 h 44; HUD 678 h 242; SPIN top 766 h 66, bottom 832 (12 px spare). The header return adds a 22 px row, which puts SPIN at 854: 10 px short. (3) DONE: `audit --ids triple,wildtriple --widths 390` exit 0. (4) DONE: `focus-return --width 561 --height 900`: 599 dialogs, 0 failures. (5) DONE: `overlap --root .game-head` at 561: 0 of 4.
+- Set 1832 closed.
+
+## Set 1833: the Gem HD header, and the 561 band's last checks (queue)
+1. (open) Gem HD's header return with a 10 px saving: the header's Paytable button and the return text share one row at 390 (the return text moves to the title's line, the title is hidden at this width already), only for `.machine-gem-rush-hd`. Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds with the line, `overlap --root .game-head --ids gemhd --widths 390` exit 0, and `return-text --lobby` lists no NO RETURN line.
+2. (open) `text-widows.cjs --ids lobby --widths 561` exit 0.
+3. (open) `landscape-check.cjs` rerun after set 1830: the main-action count stays at 7 or fewer, with sideways scroll 0.
+4. (open) `audit.cjs contrast --dialogs --widths 390 --height 844` exit 0 (the dialogs at phone height).
+5. (open) `tap-gap.cjs --width 561 --height 900` after set 1830: the count is recorded; it should be the roulette 286 again, with no new pairs.
+- Queue status: set 1833 written; item 1 next.

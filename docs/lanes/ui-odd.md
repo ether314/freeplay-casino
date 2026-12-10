@@ -8892,6 +8892,27 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1530 (start item 1 next)
+1. Dragon Tiger's board at 844 by 390 and 667 by 375: the header rule (UI-O1529-1) is in; the next check is the Dragon Tiger Deal's distance above the fold on both bars (`landscape-check --viewports 844x390,667x375 --ids dragontiger,dragontigerboost` with no BELOW line). Check: no BELOW line.
+2. Dice family at 568 by 320: 0 gap misses are the target. The 568 bar had 0 gap misses before set 1529; keep the 600-px-and-up limit of UI-O1529-1 and verify once more after the next merge: `fold-check --width 568 --height 320 --ids dice,sixsymbols,dragontiger` prints no GAP line.
+3. Vision: the 768 by 1024 portrait tablet census (two halves, carried from set 1529 item 3): `fold-check --width 768 --height 1024` and `overlap-check --width 768 --height 1024` per half. Check: 0 folds and 0 overlapping pairs, or each named with a base comparison.
+
+## Set 1529 (2026-12-10)
+- Item 1 (dice family gap 26 px at 667 by 375): measured. The game head's bottom margin is 12 px and the board starts 14 px later (the cause is not isolated in the time box). The rule UI-O1529-1 sets the margin to 10 px for the dice family and its boosts (Dice, Dice Duel, Two Dice, Over-Under, Six Symbols (class symbols), Heads Red, and the boosts), in the landscape band up to 430 px tall and 600 px wide or more. Checks: fold-check 667 by 375 and 844 by 390: `folds 0`, `gaps above the stage outside the band 0` (14 routes each); overlap-check 667 by 375, 568 by 320 and 844 by 390: `overlapping pairs 0`.
+- Item 2 (Dragon Tiger gap 30 px): the same rule, margin 6 px for Dragon Tiger and its boost. Same checks: 0 folds, 0 gap misses at 667 by 375 and 844 by 390.
+- A first attempt used no width limit; at 568 by 320 the rule raised the dice family's gap to 32 px (12 routes), because an existing rule there sets a smaller head margin. Fixed by the 600 px limit (`fold-check` at 568 by 320: `gaps ... outside the band 0`, `folds 0`). Also a sed mistake (it added the symbols class to four existing rules) was reverted by restoring css/app.css from HEAD and re-applying the three-line rule.
+- Item 3 (768 by 1024 tablet portrait): carried to set 1530 item 3.
+
+## Queue for set 1529 (start item 1 next)
+1. The dice family's header-to-stage gap at 667 by 375: 26 px on dice, dice duel and boosts, two dice and boost, over-under and boost, six symbols and boost, heads red and boost (band 8 to 24; base 22ff7bfb9 identical). One landscape-band rule for these routes that takes the gap to 24 px or less, with checks: `node tools/ui/fold-check.cjs --width 667 --height 375 --ids dice,diceduel,twodice,overunder,sixsymbols,headsred` prints no GAP line, and the same ids at 844 by 390 show no new FOLD line. If the rule moves a main action under a fold, revert and park it.
+2. Dragon Tiger and Dragon Tiger Boost at 667 by 375: a 30 px gap (base the same). A landscape-band rule that brings it to 24 px or less, checked the same way (GAP line gone; Deal still above the fold at 667 by 375 and 844 by 390).
+3. Standing tablet portrait census at 768 by 1024, two halves: `node tools/ui/fold-check.cjs --width 768 --height 1024` and `overlap-check --width 768 --height 1024` per half. Check: 0 folds and 0 overlapping pairs, or each named with a base comparison.
+
+## Set 1528 (2026-12-10)
+- Item 1 (Gem Swap at 844 by 390): measured. The board (`.gw-board`) is 380 px tall with a 6 by 6 grid of 53 px cells, starting 173 px down with a 58 px HUD above it. It cannot fit in 390 px at any zoom that keeps its cells 44 px on screen (the grid alone is about 290 px at 44 px cells, and the header and HUD take the rest). Decided: a scroll, not a fold of an action. The board is the play area; the Gem Swap action is the board itself. Recorded in the decided list.
+- Item 2 (Play Money at 844 by 390; first control at 538 px, base the same): a reading page, not an action. Decided: no change.
+- Item 3 (667 by 375 census, two halves): fold-check half a `folds 4` (Bingo, Gem Swap (board, decided), Lottery, Marble Race), half b `folds 2` (Pack Rip, Play Money (reading page, decided)). All on the recorded list. Stage gaps: 16 routes at 26 px (dice family: Dice, Dice Duel and boost, Two Dice and boost, Over-Under and boost, Six Symbols and boost, Heads Red and boost) and Dragon Tiger and boost at 30 px (band 8 to 24). A base comparison at 22ff7bfb9 gave the same values (26 and 30 px), so the gaps are old. Queued as set 1529 items 1 and 2.
+
 ## Queue for set 1528 (start item 1 next)
 1. Gem Swap and Gem Swap Boost at 844 by 390: the board's last cell is at 538 px against the 390 px fold (the base commit is the same). A landscape-band zoom of 0.8 on the board, limited to 600 to 900 px wide and 430 px tall or less, with checks: `node tools/ui/fold-check.cjs --width 844 --height 390 --ids gemswap,gemswapboost` shows no board FOLD line, and `node tools/ui/overlap-check.cjs --width 844 --height 390 --ids gemswap,gemswapboost` reports 0 pairs. If it fails twice, park it under Blocked with the figures.
 2. Play Money at 844 by 390: the first control sits at 538 px (the base is the same). Check whether a landscape-only rule for its reading page can bring that control under 390 px. Check: the `play-money` FOLD line at 844 by 390 goes, and `overlap-check` stays at 0. Park it if no rule fits without changing the portrait page.

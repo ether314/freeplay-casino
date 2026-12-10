@@ -213,7 +213,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.st-board) .mg-overlay,
 .mg:has(.wg-grid) .mg-overlay,
 .mg:has(.gp-grid) .mg-overlay,
-.mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
+.mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.9) 58%, rgba(14, 6, 28, 0.5) 100%); }
 
 .mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-grid-495.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: radial-gradient(ellipse at 50% 50%, rgba(8, 14, 20, 0.72) 0%, rgba(8, 14, 20, 0.7) 50%, rgba(8, 14, 20, 0.5) 100%), image-set(url('../assets/bg-keno-1280.webp') 1x, url('../assets/bg-keno-1600.webp') 1.25x, url('../assets/bg-keno-1920.webp') 1.5x, url('../assets/bg-keno-2000.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
@@ -1889,11 +1889,11 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .mg:has(.ge-grid) .mg-stage { background: image-set(url('../assets/bg-gem-800.webp') 1x, url('../assets/bg-gem-960.webp') 1.5x, url('../assets/bg-gem-1280.webp') 2x, url('../assets/bg-gem-1600.webp') 2.5x, url('../assets/bg-gem-1920.webp') 3x, url('../assets/bg-gem-2400.webp') 4x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.hs-wrap) .mg-stage { background: image-set(url('../assets/bg-whack-strike-800.webp') 1x, url('../assets/bg-whack-strike-960.webp') 1.25x, url('../assets/bg-whack-strike-1100.webp') 1.5x, url('../assets/bg-whack-strike-1440.webp') 2x, url('../assets/bg-whack-strike-1920.webp') 2.5x, url('../assets/bg-whack-strike-2200.webp') 3x, url('../assets/bg-whack-strike-2400.webp') 4x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), image-set(url('../assets/bg-vault-800.webp') 1x, url('../assets/bg-vault-960.webp') 1.5x, url('../assets/bg-vault-1280.webp') 2x, url('../assets/bg-vault-1600.webp') 2.5x, url('../assets/bg-vault-1920.webp') 3x, url('../assets/bg-vault-2400.webp') 4x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
+.mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.9) 58%, rgba(14, 6, 28, 0.5) 100%); }
 .mg-stage:has(.mg-overlay:not([hidden])) .lp-try { visibility: hidden; }
 /* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
 .mg:has(.gd-grid) .mg-stage { background: image-set(url('../assets/bg-dig-box-660.webp') 1x, url('../assets/bg-dig-box-760.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
+.mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.9) 58%, rgba(14, 6, 28, 0.5) 100%); }
 
 /* Marble Race's picker numbers sit on pastel marbles (the audit measured 4.49:1 on the palest one, just under 4.5:1 after the new display face). A darker ink clears it. button.mb-pick outranks marbles.css. */
 button.mb-pick { color: #0b0614; }
