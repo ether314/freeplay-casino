@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Bingo at 568 by 320 (set 1505): Call 882 px base, 493 px now (UI-O1505-2, kept: cells 44 px, 0 overlaps, 0 small targets). Still a fold: the right column stacks the stat strip (120 px), the caller (92 px), the toggle (44 px) and the Call area (116 px). Next try: compact the stat strip and the caller to one row each, keep the card at 44 px cells. Parked after two tries: the first (the tablet rule without the cell size) put cells at 42 px.
+
 - Pack Rip at 568 by 320 (Rip pack 628 px now, 645 base): Tried twice, parked. (1) the tablet two-column pattern: Rip pack 416 px and 7 overlapping pairs (set 1504), reverted. (2) the same columns with the tier row, pip row and Rip pack button compacted: 390 px and the same 7 pairs (set 1505), reverted. The stage's 240 px minimum (UI-O1409-1) and the tier and pip rows leave no room for the button above 320 px in two columns; the single-column stack is 226 px of controls before the stage. Recorded as a decided scroll at 568 by 320 unless a person-free layout is found in a later set.
 
 - Marble Race at 568 by 320 (set 1504): Start race at 402 px (base 924). Tried: (1) the tablet two-column pattern (UI-O1504-2): 402 px, kept. (2) a compact stat strip and a 12 px hint in the same rule: 442 px (worse), reverted. Needs a shorter track (the play area is 391 px tall at this size) or a different stat layout; a person-free design choice, parked after two tries (set 1505 Vision).
@@ -8815,7 +8817,7 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Queue for set 1505 (start item 1 next)
 1. (PARKED in set 1505, see Blocked: two tries failed) Pack Rip at 568 by 320 (Rip pack 645 px base): second attempt, a different one from the tablet pattern that gave 416 px and 7 overlaps (set 1504). Try: the pack stage at a fixed 200 px tall, with the tiers and the Rip pack button under it in a single column. Check: fold-check 0 folds and overlap-check 0 pairs at 568 by 320. Two tries used after this one: park under Blocked if it fails.
-2. Bingo at 568 by 320 (Call 882 px base): the card in the narrower column gave 42 px cells, so a card zoom that keeps cells at 44 px is the next try (the bg-card cells, zoom 1.0 to 0.9, measured with tap-size). Check: tap-size 0 under 44 px and Call at or above 320 px; if Call still folds, record the figure as a decided scroll.
+2. (Set 1505: kept at 493 px, see Blocked) Bingo at 568 by 320 (Call 882 px base): the card in the narrower column gave 42 px cells, so a card zoom that keeps cells at 44 px is the next try (the bg-card cells, zoom 1.0 to 0.9, measured with tap-size). Check: tap-size 0 under 44 px and Call at or above 320 px; if Call still folds, record the figure as a decided scroll.
 3. Gem Swap at 568 by 320 (board last cell 536 px): measure the stack first (stack568 pattern), then decide between a compact board and a recorded decided scroll. Check: fold-check, with the figure recorded.
 
 ## Queue for set 1504 (start item 1 next)

@@ -1,3 +1,7 @@
+## UI lane: Bingo's card keeps 44px cells on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Bingo puts its card on the left and the caller and Call button on the right, as the tablet band does, and its cells stay 44px square. Call moves up from 882px to 493px. It is still below the fold at this size; the rest of the stack is recorded in the lane notes.
+
 ## Art lane: the Mines lobby tile is cut to its own box
 
 The Mines lobby tile was a 720 pixel picture squeezed into a short box, so the browser drew about 2.7 times more picture than it showed. At a desktop tile width the tile now uses a copy cut to the tile's shape (395 pixels wide at 1x, 784 at 2x, with the same picture). The picture is the same as before, and the browser now shows it at its own size instead of throwing most of it away.
