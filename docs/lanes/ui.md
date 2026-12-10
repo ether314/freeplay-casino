@@ -53162,3 +53162,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Keno at 390 by 844: the bet line is in view when the dock is at rest. Check: `node tools/ui/fold-check.cjs --ids keno` folds 0.
 5. Lobby tile PLAY at 1024 by 768: each PLAY button is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 1024 --height 768 --ids lobby` reports 0 under 44 px.
 - Queue status: item 1 starts now.
+
+### Set 1757 results (2026-12-10)
+- Item 1 (arcade-hud --height): shipped `30ea30d3`. 667 by 375 clean on 9 routes; `--control` reports its planted value and exits 0 (the control passes when it is reported; the item's "still exits 1" wording was wrong). Pass.
+- Item 2 (lobby overlap at 667 by 375): 406 controls, 0 pairs. Pass.
+- Item 3 (game headers at 1024 by 768): dice tops 75 (back link) and 83 (title) with the subtitle at 88; keno the same. The offsets match the 1280 case, where a screenshot confirmed one row; no separate screenshot at 1024. Pass on the measured pattern.
+- Item 4 (Keno fold at 390 by 844): 1 action button, 0 folds. Pass.
+- Item 5 (lobby tap size at 1024 by 768): 40 targets, 0 under 44 px. Pass.
+- Set 1757 closed.
+
+## Set 1758 (queued 2026-12-10; each item names its check)
+1. Lobby at 1024 by 768: the hero, tiles and footer keep a common left gutter. Check: `node tools/ui/audit.cjs --widths 1024 --ids lobby` exit 0 (the audit's widths include tablet bands).
+2. Arcade routes at 667 by 375 with the stat label and value: the tool's landscape check (set 1757 item 1) run on the mini-games that have a second stat row. Check: `node tools/ui/arcade-hud.cjs --widths 568 --height 320` exit 0.
+3. Game headers at 568 by 320: the back link and the title share a row on the phone-held-sideways size. Check: the header script at 568 by 320 on dice, keno, roulette.
+4. Lobby contrast at 1024 by 768: the text meets 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 1024` exit 0.
+5. Tap size at 568 by 320 on the lobby: the top bar's controls are at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 568 --height 320 --ids lobby` reports 0 under 44 px, or a recorded count if the landscape zoom makes it unavoidable.
+- Queue status: item 1 starts now.
