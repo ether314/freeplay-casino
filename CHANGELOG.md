@@ -2,6 +2,12 @@
 
 The Catch lobby tile drew a 720 px picture up to 2.6 times its box, and the game stage drew 800 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 624 px stage. Old copies are removed.
 
+## UI lane: long game titles fit the 360 by 800 phone screen
+
+On phones 380px wide and narrower, game titles are now 20px instead of 22px, so the longest name ("Bit Flip Lights Boost") fits on one line with its buttons. Its main button now sits on screen at 360 by 800 instead of 2px below the fold. Titles on wider phones are unchanged.
+## Games lane: new game Tug of War and Tug of War Boost
+
+Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's. After four rounds, how far the flag ends from the middle pays, in eleven bands; a flag dragged 14 or more steps away is the rare result. 96.0000% exact over all 1,679,616 sets of rolls (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a dead-centre flag). The simulator checks every final place against an exact convolution.
 ## Art lane: the Keno lobby tile loads a picture for its width
 
 The Keno lobby tile drew a 640 to 1200 px picture up to 2.7 times its box on some windows. Phones (up to 600px wide) and wider windows now each have their own ladder of sixteen copies, so the picture follows the tile's width.

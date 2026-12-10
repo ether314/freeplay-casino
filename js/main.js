@@ -232,6 +232,8 @@ const GAMES = [
   { id: 'tightropeboost', name: 'Tightrope Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a marker on a rope · a long walk pays 2.6× · 102% return', mod: lazy('./games/tightrope-boost.js'), art: gameArt.artTightrope },
   { id: 'rollingdie', name: 'Rolling Die', cat: 'table', badge: 'NEW', blurb: 'A die rolled six times in random directions · the total of the top faces, and its distance from 21, pays · 96% return', mod: lazy('./games/rollingdie.js'), art: gameArt.artRollingDie },
   { id: 'rollingdieboost', name: 'Rolling Die Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a die rolled six times · a far-off total pays 12.17× · 102% return', mod: lazy('./games/rollingdie-boost.js'), art: gameArt.artRollingDie },
+  { id: 'tugofwar', name: 'Tug of War', cat: 'table', badge: 'NEW', blurb: 'Red and Blue roll a die each round · the flag moves by the difference · how far it ends from the middle pays · 96% return', mod: lazy('./games/tugofwar.js'), art: gameArt.artTugOfWar },
+  { id: 'tugofwarboost', name: 'Tug of War Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · Red against Blue, four rounds · a runaway flag pays 42.52× · 102% return', mod: lazy('./games/tugofwar-boost.js'), art: gameArt.artTugOfWar },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -662,6 +664,8 @@ TRACK_FOR.tightrope = 'lounge';
 TRACK_FOR.tightropeboost = 'lounge';
 TRACK_FOR.rollingdie = 'lounge';
 TRACK_FOR.rollingdieboost = 'lounge';
+TRACK_FOR.tugofwar = 'lounge';
+TRACK_FOR.tugofwarboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

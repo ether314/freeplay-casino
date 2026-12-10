@@ -2739,13 +2739,14 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 /* UI-O1450-1: the header's sound toggle and its more button sit 6 px apart at 1280 by 900 (tools/ui/tap-gap.cjs: one pair on the lobby, both lobby and card routes). A gap of 8 px puts them on the same 8 px bar as the phone layouts. Set 1450. */
 .topbar .sound { gap: 8px; }
 
-/* UI-1768-1: on phones the dialog's Close sits in its title row, so it is in the first view (set 1767: the Paytable's footer sat at 838 to 884 px at 390 by 844, below the fold; set 1769: Your numbers at 1304 to 1350 px). The body follows the title row. Scope: a dialog with a paytable, or whose footer holds one button (its Close). Other dialogs are unchanged. */
-@media (max-width: 560px) {
-  .modal:has(.paytable), .modal:has(> .modal-actions > .btn:only-child) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
-  .modal:has(.paytable) > h2, .modal:has(> .modal-actions > .btn:only-child) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
-  .modal:has(.paytable) .modal-actions, .modal:has(> .modal-actions > .btn:only-child) > .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
-  .modal:has(.paytable) > .modal-body, .modal:has(> .modal-actions > .btn:only-child) > .modal-body { flex: 0 0 100%; margin-top: 14px; order: 1; }
-}
+/* UI-1768-1 (set 1773 widened it to every width): a dialog whose footer holds one button (its Close) shows the Close in the title row, and the body follows. js/ui.js puts that footer first in the DOM, so the focus order matches the screen (set 1772: Tab reached Close last). Dialogs with more buttons are unchanged. */
+.modal:has(> .modal-actions > .btn:only-child) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.modal:has(> .modal-actions > .btn:only-child) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.modal:has(> .modal-actions > .btn:only-child) > .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
+.modal:has(> .modal-actions > .btn:only-child) > .modal-body { flex: 0 0 100%; margin-top: 14px; }
+.modal:has(.paytable) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.modal:has(.paytable) .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
+.modal:has(.paytable) > .modal-body { flex: 0 0 100%; margin-top: 14px; }
 
 /* UI-O1456-1: at tablet widths (900 to 1100 px, 700 px tall or more) Lottery's 49 numbers sit in nine columns, six rows, so 44 px buttons fit without the taller seven-row grid pushing the Draw below 768 px (set 1455 measured Draw at 787 px with 7 rows of 44 px). Set 1456. */
 @media (min-width: 900px) and (max-width: 1100px) and (min-height: 700px) { body .lt-grid { grid-template-columns: repeat(9, 1fr); } body .lt-num { min-width: 44px; min-height: 44px; } }
@@ -2774,3 +2775,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1474-1: at 380 px and under the game head wraps its return line ("96% return", "Free play ...") onto a second row, 20 to 24 px taller on every game screen (set 1473: 17 of 17 heads at 66 to 70 px). The return line takes only its own width, so the head fits one row where the title and the back and Paytable buttons leave room. Set 1474. */
 @media (max-width: 380px) { .game-head > .muted.small { flex: 0 1 auto; width: auto; min-width: 0; } }
+
+/* UI-O1478-1: at 380 px and under the title of the longest game names (Bit Flip Lights Boost) takes three lines, the head 73 px, and the Deal sits at 802 px on the 360 by 800 bar (set 1477). A 20 px title in that band keeps the head to 66 px, so Bit Flip Lights Boost fits the 360 by 800 bar. Set 1478; the title budget at 360 px stays at two sizes (20 px and 22.4 px). */
+@media (max-width: 380px) { .game-head h1:not(.sr) { font-size: 20px; } }

@@ -8510,6 +8510,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - FINDING, pre-existing (measured on the committed CSS too): at 360 by 800 Lottery's 49 number buttons measure 41 px on screen (44 px CSS, the game section's zoom 0.94 from UI-O1352-1), and the back link 41 px. The zoom was a deliberate earlier decision to bring the Draw closer to the fold; Lottery still folds at this size. Decision: keep the zoom and record the 41 px numbers as a known trade-off. Vision 11 holds the choice.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1478 (2026-12-10): the 360 by 800 title fold (UI-O1478-1, shipped)
+- Attempt 1, `.game-head { gap: 8px }` at 380 px and under: head stayed 73 px (title 62 to 80 px wide, still three lines). Reverted. Tried: one attempt, no fix.
+- Attempt 2, `.game-head h1:not(.sr) { font-size: 20px }` at 380 px and under: head 73 to 66 px; Bit Flip Lights Boost Deal on screen at 360 by 800 (was 802 px, 2 px folded); Lottery Draw 883 to 879 px (decided scroll). Clip 0 of 18 routes at 360 by 800 (card family, Lottery, bitflipboost); overlap 0 pairs; audit at 360 on bitflipboost and ropeknotsboost clean.
+- Budget: title-sizes at 360 px, 400 routes: two sizes, 20px (374 routes) and 22.4px (9 routes). Within the two-size budget. The 20px rule applies to every title from 361 to 380 px, so this is a visible change on those phones; decided as acceptable because the title stays one line on every game.
+- Still folding at 360 by 800 (not changed; each is a separate item): gem3d SPIN 822, gemhd SPIN 821, vaultboost SPIN 837, vaultrush SPIN 866, play-money first control 817. Lottery Draw 879 is the decided scroll.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (after set 1477, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
