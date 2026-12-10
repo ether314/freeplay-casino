@@ -1,6 +1,9 @@
 ## Games lane: new game Mirror Dice and Mirror Dice Boost
 
 - Six dice folded in the middle; each facing pair that matches pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## UI lane: Horses' Race button fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Horses and Horses Boost put the track and the picks on the left and the bet panel with Race on the right. Race now sits above the fold at both sizes (it was at 614 and 624px), with no overlaps.
 
 ## UI lane: Plinko's Drop fits on a landscape phone
 
