@@ -8,13 +8,15 @@ phone grid at 2x with 1.25 overdraw). The parked Mines lobby tile is not touched
 python3 tools/assets/mines-grid-copies.py
 """
 import os
+import subprocess
 import sys
 
 from PIL import Image
 
 MASTER = os.path.join("assets", "mines", "bg-mines-1600.png")
 JOBS = [
-    (330, os.path.join("assets", "bg-mines-grid-330.webp")),
+    # 495 is 1.5 times the 330 box (the cap): at the box it read 39.4 dB and at 1.25 times 41.7; resized back it reads 43.6
+    (495, os.path.join("assets", "bg-mines-grid-495.webp")),
     (660, os.path.join("assets", "bg-mines-grid-660.webp")),
 ]
 
@@ -23,7 +25,9 @@ def main():
     im = Image.open(MASTER).convert("RGB")
     for side, out in JOBS:
         grid = im.resize((side, side), Image.LANCZOS)
-        grid.save(out, "WEBP", quality=90, method=6)
+        grid.save(out + ".tmp.png", "PNG")
+        subprocess.run(["cwebp", "-quiet", "-q", "90", "-m", "6", "-sharp_yuv", out + ".tmp.png", "-o", out], check=True)
+        os.remove(out + ".tmp.png")
         print(f"{os.path.basename(out)}: {os.path.getsize(out)} bytes ({side} by {side}) from {MASTER}")
     return 0
 
