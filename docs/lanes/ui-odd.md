@@ -7494,3 +7494,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - overlap-check exit 0 with 0 overlapping pairs at 568 by 320 (385 routes, 92 known), 667 by 375 (84 known), 390 by 844 (24 known), 412 by 915 (38 known) and 561 by 844 (8 known).
 - Vision 4 is done for this merge. Next: after the next merge that touches js or css.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1427 (2026-12-10): Vision 6, the lobby tile clip at 360 px on the merged tree: clean (no code change)
+- 385 tiles, 0 clipped, sideways 0 (the earlier figure was 381 tiles; the lobby now lists the new card games).
+- The static server on port 8808 had stopped and was restarted for this check; the check itself is unchanged.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
