@@ -1899,6 +1899,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 button.mb-pick { color: #0b0614; }
 
 .art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }
+/* a lone die (Three Faces, Odd Die, Big Die, Dice Climb and the other one-die tiles) sits in the middle of the ring, not on its top edge: the -14px lift is for the middle die of three (art lane, queue 573 item 171) */
+.art-dice .die.c:only-of-type { transform: translateY(16px) rotate(2deg); }
 .art.art-echo .ge-tile { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; }
 .art-rl .rps-row { position: relative; z-index: 2; display: flex; gap: 12px; }
 .art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
