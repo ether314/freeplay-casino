@@ -1,3 +1,7 @@
+## Games lane: Domino Chain and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0043%, or 101.9979% on the Boost, exact over all 3,276 hands; the Wild table sums to the Calm one to the hundredth). Wild pays nothing for a link and moves the money to the chain and the ring (2.5× and 35.86×; 41.47× for a ring on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
 ## UI lane: the bet buttons on the reworked 568 by 320 routes stay inside the side gutter
 
 The ½, 2× and Clear buttons on Suit Hunt, Cherry Scatter, Vault Key, Dragon Tiger and Baccarat, and their boosts, sit inside the 16 px side gutter in that size, instead of at the screen edge. Their main buttons are unchanged.
