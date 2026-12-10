@@ -6025,3 +6025,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the remaining 22 below-fold routes; Pick Box and Zigzag (structural), the Symmetry Grid (games lane), the stage routes (Vision item 1).
+
+## Set 1284 (2026-12-10): Zigzag and boost (2 routes cleared; was recorded as structural in set 1265)
+- Rule UI-O1284-1 (zigzag, base class shared by the boost): the same two-column layout as Switch Grid (UI-O1283-1): the board on the left, the bet panel at the top of the right column, the Calm/Wild row under the bet panel, the message under the board, the bet-line gap and Deal margin zero, chips at 86%. Set 1265 had found the risk row overlapping the board when the row sat under the board; this layout puts the row under the bet panel instead, so there is no overlap.
+- Measured: Deal on screen (main action below the viewport 0), sideways 0. Before: Deal bottom 384 px; the bet panel now starts at 118 px. Screenshot checked (zz1284.png): board and Deal on screen.
+- Trade-off recorded: the message and, partly, the Calm/Wild row sit at or below the fold in this size, as on Switch Grid.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Pick Box (383): measure with the same layout (set 1265 found its boxes need the full width; test the bet panel on the right with the boxes on the left at their own width before giving up).

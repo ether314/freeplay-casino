@@ -1,3 +1,7 @@
+## UI lane: Deal on Zigzag and its boost is on screen on a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 22 to 20.
+
 ## UI lane: Deal on Switch Grid and its boost is on screen on a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 24 to 22.
