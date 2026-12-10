@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two lossless copies the art lane ships (art lane, queue 573 item 102):
+"""Lossless reel symbol copies the art lane ships (art lane, queue 573 items 102 and 115). Item 102:
   assets/symbols-3d/webp/crown-304.webp    from assets/symbols-3d/crown.png (384 px), 304 by 304
   assets/symbols-3d/webp/diamond-304.webp  from assets/symbols-3d/diamond.png (384 px), 304 by 304
 They sit between the 288 copy and the 384 master for a reel box of 286 to 300 device px (a 3x phone held sideways), where the 384 master was the
@@ -13,7 +13,10 @@ import sys
 
 from PIL import Image
 
-COPIES = [(os.path.join("assets", "symbols-3d", f"{n}.png"), 304, os.path.join("assets", "symbols-3d", "webp", f"{n}-304.webp")) for n in ("crown", "diamond")]
+# queue 573 item 102: the 304 copies of the crown and the diamond; item 115: the rungs between the 288 copy and the 384 master for the other reel symbols (the crown 336, the diamond 320,
+# the four gems and the bars 320; the 352 rung was cut and dropped: it saved 4 to 9 KB, under the 10 KB bar), where a tablet or a 2x laptop draws the master at 1.3 to 1.5 times its box
+SIZES = {"crown": (304, 336), "diamond": (304, 320), "amethyst": (320,), "emerald": (320,), "topaz": (320,), "ruby": (320,), "bars": (320,)}
+COPIES = [(os.path.join("assets", "symbols-3d", f"{n}.png"), w, os.path.join("assets", "symbols-3d", "webp", f"{n}-{w}.webp")) for n, ws in SIZES.items() for w in ws]
 
 
 def copy_bytes(master, size):

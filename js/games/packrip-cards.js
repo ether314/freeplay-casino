@@ -202,6 +202,16 @@ const LIST_STORMCREST = {
   mythic: [['The Stormcrest Queen', 292, 1, 7], ['The Lighthouse Hart', 205, 3, 7]],
 };
 
+// The fourteenth set, Hollowmoon: 45 creatures of a moonlit pumpkin patch (a harvest moon, bats, lanterns, wisps and crooked trees), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_HOLLOWMOON = {
+  common: [['Boolet', 275, 2, 0], ['Pumpkit', 24, 0, 4], ['Batlet', 285, 1, 2], ['Wispkin', 185, 2, 6], ['Moonmote', 55, 0, 2], ['Hootlet', 30, 1, 5], ['Cobwebit', 255, 3, 0], ['Murklet', 300, 0, 0], ['Candlit', 48, 1, 4], ['Spindlet', 322, 3, 6], ['Mistlet', 195, 4, 1], ['Impkin', 6, 3, 1], ['Thistlit', 118, 3, 5], ['Toadlet', 108, 0, 6], ['Cindlet', 14, 4, 4]],
+  uncommon: [['Moon Cat', 190, 0, 0], ['Pumpkin Pup', 28, 2, 4], ['Bat Fox', 292, 4, 2], ['Witch Wren', 268, 2, 5], ['Lantern Moth', 50, 2, 2], ['Cider Hare', 20, 4, 0], ['Bog Frog', 125, 2, 6], ['Crow Lamb', 175, 0, 1], ['Hex Newt', 150, 4, 6], ['Mist Owl', 205, 3, 5], ['Candle Cat', 52, 3, 0], ['Boo Seal', 235, 0, 6]],
+  rare: [['Moon Stag', 215, 1, 3], ['Jack Lynx', 25, 2, 0], ['Hex Ram', 232, 2, 1], ['Gloom Bat', 295, 3, 2], ['Bramble Drake', 140, 4, 4], ['Wisp Wolf', 182, 4, 0], ['Phantom Ray', 250, 1, 6], ['Gourd Boar', 18, 1, 1]],
+  epic: [['Jack Roc', 48, 3, 5], ['Cauldron Wyrm', 135, 0, 4], ['Midnight Hart', 262, 2, 3], ['Specter Salamander', 8, 4, 6], ['Hollow Hound', 280, 1, 0]],
+  legend: [['Gourdmane Lion', 28, 2, 5], ['Moonwing Drake', 205, 2, 2], ['Ghostfire Phoenix', 14, 0, 2]],
+  mythic: [['The Hollowmoon Queen', 300, 0, 7], ['The Moonlit Hart', 52, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -224,6 +234,7 @@ export const SETS = [
   { id: 'sweetmoor', name: 'Sweetmoor', code: 'SWT', creatures: build(LIST_SWEETMOOR, 'sweetmoor') },
   { id: 'gemhollow', name: 'Gemhollow', code: 'GMH', creatures: build(LIST_GEMHOLLOW, 'gemhollow') },
   { id: 'stormcrest', name: 'Stormcrest', code: 'STC', creatures: build(LIST_STORMCREST, 'stormcrest') },
+  { id: 'hollowmoon', name: 'Hollowmoon', code: 'HLM', creatures: build(LIST_HOLLOWMOON, 'hollowmoon') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -490,7 +501,26 @@ const CLOSER_STORM = [
 ];
 const GRAND_STORM = ['Every wave on the coast bows when it wakes.', 'The sea goes quiet and the lamp burns brighter.', 'It is seen once in a hundred storms.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM]};
+const OPENER_MOON = {
+  ember: ['It glows like a lantern in the corn.', 'It keeps its paws warm on a pumpkin.', 'It flickers whenever the wind blows.'],
+  aurum: ['It follows the harvest moon along the hedge.', 'It gleams like a candle in a window.', 'It dozes in the last of the warm light.'],
+  grove: ['It hides among the pumpkin vines.', 'It hops from leaf to leaf in the dew.', 'Moss grows on the fence where it sleeps.'],
+  gale: ['It drifts over the patch like a bit of mist.', 'It rides the cool wind between the rows.', 'It whistles along the old stone wall.'],
+  tide: ['It naps by the pond at the edge of the field.', 'It hums with the crickets after dark.', 'Dew gathers on it by midnight.'],
+  umbra: ['It plays hide and seek with the moon.', 'It waits where the lantern light ends.', 'Its shadow always arrives a moment late.'],
+};
+const CLOSER_MOON = [
+  ['Its ears turn toward every rustle.', 'Its ears flatten when the owls call.'],
+  ['Its horns hold a little candle each.', 'Its horns are curled like vines.'],
+  ['Its wings flutter against the lantern glass.', 'Its wings cast quick shadows on the moon.'],
+  ['Its antlers are hung with tiny lanterns.', 'Its antlers look like bare branches in the dusk.'],
+  ['Its tail curls like a pumpkin stem.', 'Its tail leaves a trail of faint sparks.'],
+  ['Its crest glows a little in the dark.', 'Its crest stands up when the moon rises.'],
+  ['Its fins ripple like cloth in the wind.', 'It swims through the fog as if it were water.'],
+  ['Its halo is the shape of the harvest moon.', 'Few have seen its halo rise over the patch.'],
+];
+const GRAND_MOON = ['Every lantern in the patch burns brighter when it wakes.', 'The moon leans down to look at it.', 'It is seen once in a hundred harvests.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

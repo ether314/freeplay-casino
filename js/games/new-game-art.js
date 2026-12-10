@@ -1027,3 +1027,27 @@ export const artCoinTowers = () => {
   out.push(el('path', { d: 'M24 128 H176', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }));
   return frame('coins', ...out);
 };
+
+export const artBridgeHands = () => {
+  // a fan of five cards with suit marks, three of one suit
+  const out = [];
+  const marks = ['♠', '♥', '♠', '♦', '♠'];
+  marks.forEach((m, i) => {
+    const x = 18 + i * 32;
+    out.push(el('rect', { x, y: 46 + Math.abs(i - 2) * 4, width: 28, height: 44, rx: 6, fill: '#fffdf6', stroke: i % 2 === 0 ? GOLD : INK, 'stroke-width': i % 2 === 0 ? 3.5 : 2 }));
+    const t = el('text', { x: x + 14, y: 76 + Math.abs(i - 2) * 4, 'text-anchor': 'middle', fill: m === '♥' || m === '♦' ? '#c4283c' : INK, 'font-size': 24, 'font-weight': 800 });
+    t.textContent = m;
+    out.push(t);
+  });
+  return frame('hand', ...out);
+};
+
+export const artRopeKnots = () => {
+  // a closed loop of rope with a knot, and a small loop beside it
+  const out = [];
+  out.push(el('ellipse', { cx: 72, cy: 70, rx: 46, ry: 32, fill: 'none', stroke: GOLD, 'stroke-width': 8 }));
+  out.push(el('ellipse', { cx: 150, cy: 78, rx: 20, ry: 16, fill: 'none', stroke: TEAL, 'stroke-width': 7 }));
+  out.push(el('circle', { cx: 118, cy: 70, r: 9, fill: PINK, stroke: INK, 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 72, cy: 38, r: 7, fill: SKY, stroke: INK, 'stroke-width': 3 }));
+  return frame('rope', ...out);
+};

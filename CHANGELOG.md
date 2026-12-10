@@ -1,6 +1,32 @@
+## Games lane: new game Rope Knots and Rope Knots Boost
+
+Seven ropes lie in a bag with 14 ends. The ends are tied together in random pairs, one knot at a time, and the ropes close into loops that the game names. The number of loops pays; one loop is the commonest result and seven loops, every rope tied to itself, happens once in 135,135. 96.0000% exact over all 135,135 pairings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 or 2 loops). The simulator checks the counts against a recurrence and the polynomial x(x+2)...(x+12).
+## Art lane: the Gem Rush reels load 60 to 100 KB less on tablets and 2x laptops
+
+On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem Rush reel gems, bars, crown and diamond now load a mid-size picture instead of the largest one: about 86 KB less on an 834 by 1194 tablet and 98 KB less on a 1024 by 1366 one (with the earlier diamond and crown changes). They stay sharp (42.5 dB or better of a 41 dB target); size and layout are unchanged.
+
+## Games lane: new game Bridge Hands and Bridge Hands Boost
+
+Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: roulette's bet chips and Gem Dig's grid have wider gaps on a 320 px phone
+
+On a 320 by 568 phone the roulette bet chips sat 6 px apart and the Gem Dig cells 6 px apart; both are 8 px now. Rules are at the end of `css/app.css`.
+
+## UI lane: Coin Towers and its boost fit a 568 by 320 phone
+
+Coin Towers and its boost (new in the games lane) keep their Deal in view on a phone held sideways, with the same arrangement as Stable Match.
+
+## UI lane: Pack Rip's set row no longer lands on the tier cards or the hint on a phone held sideways
+
+On a short landscape phone the pack stage now has room for its set row, so the row sits between the tier cards and the pack. The Rip button moves further down the page; it was already behind a scroll there.
+
 ## Art lane: the Gem Rush logo loads 12 to 35 KB less on laptops and desktops at 1.5x to 2.5x
 
 On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
+
+## UI lane: the keyboard focus ring on Gem Rush Boost is white, so it reads on the orange stage
+
+On Gem Rush Boost the gold focus ring sat on an orange stage at 2.83:1; it is white now (3.7:1). The rule is in `css/app.css`, and a new check, `tools/ui/focus-contrast.cjs`, measures every route's focus ring.
 
 ## UI lane: the slot machines fit a phone held sideways at 667 by 375 and 844 by 390
 
@@ -791,6 +817,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - An eleventh set, **Sweetmoor**: 45 creatures of a candy land (SWT-001 to SWT-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a mint sky with cotton-candy clouds, a peppermint sun, giant lollipops at both edges, strawberry and mint frosting hills, an icing-edged ground scattered with sprinkles and gumdrops. Each rarity wears the set's own candy shapes: gumdrops on the Uncommon, Rare, Epic and Legend heads, a lollipop crown on the Mythic. Three foil packs in mint and strawberry (Sprout a Common, Ember a Legend, Prism the Sweetmoor Queen), four card backs with a ring of candies and sprinkles (and the tier rank marks), a sprinkle glitter for the Epic and Legend holo, and a sprinkle shower when a rare card turns over. With eleven sets the rack shows nine and an All chip. Play money only; the return is still 102%.
 - A twelfth set, **Gemhollow**: 45 creatures of a crystal cave (GMH-001 to GMH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a deep indigo wall, a shaft of white-gold light from an opening in the roof, stalactites, far groups of crystals, two giant crystal clusters at the edges, a glassy floor strewn with loose gems and lit by glow-worms. Each rarity wears the set's own faceted crystals: on the Uncommon to Epic heads, in a plume behind the Legend, and as a white-gold band of five crystals on the Mythic. Three foil packs in indigo (Sprout a cyan Common, Ember the gold Glowstone Phoenix, Prism the Gemhollow Queen), four card backs with a ring of ten crystals, a shard glitter for the Epic and Legend holo, and a shower of violet shards when a rare card turns over. Play money only; the return is still 102%.
 - A thirteenth set, **Stormcrest**: 45 creatures of a storm coast (STC-001 to STC-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a slate sky of thunderheads, a forked bolt of lightning above a dark sea, a headland with a red-and-white lighthouse whose beam sweeps the clouds, columns of basalt at both edges, a wet shore and slanting rain. Each rarity wears the set's own lightning bolts: on the Uncommon to Epic heads, in a plume behind the Legend, and as a steel band of five bolts on the Mythic. Three foil packs in storm blue (Sprout a yellow Common, Ember the cyan Lightning Drake, Prism the Stormcrest Queen), four card backs with a ring of ten bolts in the rain, a bolt glitter for the Epic and Legend holo, and a fall of little yellow bolts when a rare card turns over. Play money only; the return is still 102%.
+- A fourteenth set, **Hollowmoon**: 45 creatures of a moonlit pumpkin patch (HLM-001 to HLM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a plum night sky with a huge orange harvest moon, bats, crooked trees (one with a glowing lantern), a soil ground with orange pumpkins in front, ground fog and green wisps. Each rarity wears the set's own crescent moons: on the Uncommon to Epic heads, in a plume behind the Legend, and as a dark iron band of five crescents on the Mythic. Three foil packs in plum (Sprout an orange Common, Ember the blue Moonwing Drake, Prism the Hollowmoon Queen), four card backs with a ring of ten crescent moons and little pumpkins, a crescent glitter for the Epic and Legend holo, and a fall of little orange moons when a rare card turns over. Play money only; the return is still 102%.
 - Pack Rip: on a short, narrow phone (320 px wide, up to 720 px tall) the All chip, which opens the sheet of every set, now sits at the top of the right-hand column of the set rack, where the pinned Rip panel no longer covers it.
 - Pack Rip: the card backs of the nine newer sets now show the pack's tier by shape as well as by color: one gem above and below the medallion on a Sprout pack's cards, three on an Ember pack's and a five-gem crown on a Prism pack's. Glowfen's backs and the gold back of a pack's last card are unchanged.
 - Pack Rip: a Mythic card's picture now has a slow glint of light that sweeps across its upper part, where the crown stands, every few seconds. It is on the full card only (not the small Binder tiles) and is off with reduced motion.
