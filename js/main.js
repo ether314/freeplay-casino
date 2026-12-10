@@ -228,6 +228,8 @@ const GAMES = [
   { id: 'weighingscaleboost', name: 'Weighing Scale Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · ten weights, two pans · a big tip pays 16.02× · 102% return', mod: lazy('./games/weighingscale-boost.js'), art: gameArt.artWeighingScale },
   { id: 'beadstring', name: 'Bead String', cat: 'table', badge: 'NEW', blurb: 'Twelve two-color beads on a necklace · repeat and mirror symmetry pay · 96% return', mod: lazy('./games/beadstring.js'), art: gameArt.artBeadString },
   { id: 'beadstringboost', name: 'Bead String Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · twelve beads, necklace symmetry · all one color pays 223.06× · 102% return', mod: lazy('./games/beadstring-boost.js'), art: gameArt.artBeadString },
+  { id: 'tightrope', name: 'Tightrope', cat: 'table', badge: 'NEW', blurb: 'A marker on a rope, one coin flip per step · the step it falls on pays · 96% return', mod: lazy('./games/tightrope.js'), art: gameArt.artTightrope },
+  { id: 'tightropeboost', name: 'Tightrope Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a marker on a rope · a long walk pays 2.6× · 102% return', mod: lazy('./games/tightrope-boost.js'), art: gameArt.artTightrope },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -654,6 +656,8 @@ TRACK_FOR.weighingscale = 'lounge';
 TRACK_FOR.weighingscaleboost = 'lounge';
 TRACK_FOR.beadstring = 'lounge';
 TRACK_FOR.beadstringboost = 'lounge';
+TRACK_FOR.tightrope = 'lounge';
+TRACK_FOR.tightropeboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
