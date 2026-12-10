@@ -52662,3 +52662,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 3. Small text under 11 px on the lobby at 1280 by 800 (`small-text.cjs --below 11 --width 1280 --height 800 --ids lobby`): record; no change unless a control label is under 11 px.
 4. Close set 1712 with one line each in these notes, then ship.
 - Queue status (set 1712): item 1 done; items 2 to 4 open.
+- set 1712 item 2 (`contrast --widths 320 --height 568 --ids lobby,packrip`): CONTRAST clean, 2 screens at 320 px, exit 0. Pass.
+- set 1712 item 3 (`small-text --below 11 --width 1280 --height 800 --ids lobby`): 0 text elements under 11 px on the lobby at 1280 by 800. Pass.
+- set 1712 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1712): all four done. Next: write set 1713 from the Vision list.
