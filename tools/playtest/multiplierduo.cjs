@@ -6,6 +6,7 @@ const http = require('http'), fs = require('fs'), os = require('os'), path = req
 const { chromium } = require('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; } // a bare page for resetting the wallet
   const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
@@ -26,20 +27,25 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'multiplierduo', prizes: math.PRIZES, pct: 96 }, { route: 'multiplierduoboost', prizes: math.BOOST_PRIZES, pct: 102 }]) {
+    for (const v of [{ route: 'multiplierduo', prizes: math.PRIZES, mults: math.MULTS, pct: 96, risk: 'calm' }, { route: 'multiplierduo', prizes: math.WILD.prizes, mults: math.WILD.mults, pct: 96, risk: 'wild' }, { route: 'multiplierduoboost', prizes: math.BOOST_PRIZES, mults: math.MULTS, pct: 102, risk: 'calm' }, { route: 'multiplierduoboost', prizes: math.BOOST_WILD.prizes, mults: math.BOOST_WILD.mults, pct: 102, risk: 'wild' }]) {
+      // reset the wallet from a bare same-origin page (an empty page with no app on it): reloading the game page itself lets its unload save overwrite the reset
+      await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
+      await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
-      await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.md-card');
       await page.waitForTimeout(400);
+      { const b0 = await balance(page); if (b0 < 9000) throw new Error(`${v.route} (${v.risk}): the wallet reset did not stick, balance ${b0}`); }
+      await page.locator(`.md-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.md-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' strips selected');
       let wallet = await balance(page);
       for (let i = 0; i < 10; i++) {
         await page.evaluate(() => document.querySelectorAll('.md-card').forEach((c) => delete c.dataset.i));
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
         await dealt(page);
         const c = await cardsOf(page);
-        if (c.pt !== fx(v.prizes[c.p]) || c.mt !== fx(math.MULTS[c.m])) throw new Error(`cards show ${c.pt} and ${c.mt}, the strips say ${fx(v.prizes[c.p])} and ${fx(math.MULTS[c.m])}`);
+        if (c.pt !== fx(v.prizes[c.p]) || c.mt !== fx(v.mults[c.m])) throw new Error(`cards show ${c.pt} and ${c.mt}, the strips say ${fx(v.prizes[c.p])} and ${fx(v.mults[c.m])}`);
         const next = await balance(page);
-        const expect = math.returnFor(500, c.p, c.m, v.prizes) - 500;
+        const expect = math.returnFor(500, c.p, c.m, v.prizes, v.mults) - 500;
         if (next - wallet !== expect) throw new Error(`cards ${c.p},${c.m}: wallet moved ${next - wallet}, the math says ${expect}`);
         wallet = next;
         if (i === 0) await page.screenshot({ path: path.join(outDir, v.route + '-390.png') });

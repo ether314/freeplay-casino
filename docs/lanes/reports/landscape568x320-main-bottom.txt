@@ -1,11 +1,6 @@
 bottom_px	route
 327	twodice
 330	headsredboost
-336	compasspick
-336	dominochain
-336	orbitmatch
-336	ringecho
-336	ringechoboost
 342	balancebeam
 342	bracket
 342	bracketboost
@@ -30,9 +25,6 @@ bottom_px	route
 348	echo
 348	memory
 348	reaction
-353	compasspickboost
-353	dominochainboost
-353	orbitmatchboost
 359	balancebeamboost
 359	cheapestrouteboost
 359	mirrormazeboost

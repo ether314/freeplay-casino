@@ -5866,3 +5866,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 85 to 80. Newly below: none. Audit at 320 and 390 clean (7 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the three routes above, then the 430 to 470 px routes listed in docs/lanes/reports/landscape568x320-main-bottom.txt.
+
+## Set 1263 (2026-12-10): Compass Pick, Domino Chain, Orbit Match, Ring Echo and boosts (8 routes cleared)
+- Rule UI-O1263-1: the bet line of these eight routes wrapped to three rows (116 px in the controls column). Drawn at 85% with Deal padding 10 px. Cleared the base routes (336 px) and the boosts (353 px to 329 px after this rule).
+- Rule UI-O1263-2: the chip row at 80% on the four games. Cleared the boosts (329 px to under 320).
+- Finding (affects earlier sets): a boost route shares its base game's section class. The section of `dominochainboost` is `game dominochain`; the same is true for compasspick, orbitmatch and ringecho (checked at runtime with cls.cjs). A selector that names only the `...boost` class never matches. Set 1262 (Two Dice Boost, Heads Red Boost) had such rules and measured no change, and was reverted. Name the base class, and name the boost only in a test that needs the difference, not in the layout rules.
+- Count 80 to 72. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshot checked (cpb568.png: Spin on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 342 px group (Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Hailstone, Map Colours, Mirror Maze, Room Booking, Tangle, Tide Pools and boosts), which holds the games lane's risk rows (see the notes for set 1248 and cross-lane.md); measure each with stack.cjs, then Two Dice (327), Heads Red Boost (330) and Two Dice Boost (344).
