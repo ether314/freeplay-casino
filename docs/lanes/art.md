@@ -14775,7 +14775,16 @@ QUEUE 31 (written 2026-12-10, each item names its check):
 - (b) Vision: the Cherry Scatter tile (queue 15) reads at 390; check it at 2x for the red cherries against the cream frame. Check: tile read at 2x.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) or (b) if either changed anything. Check: exit 0, result recorded here.
 
-NEXT (queue 31, written 2026-12-10): (b) Cherry Scatter tile at 2x.
+- (a) DONE, no change (2026-12-10): Ace First's picture (A, K, Q cards) fits its copy at 390; the turn-order arrow in the item was not in the copy, so it was not added.
+- (b) DONE, no change (2026-12-10): Cherry Scatter at 2x reads as a 3 by 2 window with cherries, fitting "two-row window · cherries pay anywhere".
+- (c) Not needed: no picture changed in queue 31, so the picture-gap result above stands.
+
+QUEUE 32 (written 2026-12-10, each item names its check):
+- (a) Quick Draw at 2x: the green disc must read against the sunset (its copy is "tap on green"). Check: tile read at 2x, decision recorded.
+- (b) Stack Tower at 2x: the three slabs must read as a stack, not three separate bars. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 32, written 2026-12-10): (a) Quick Draw tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
