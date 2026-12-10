@@ -1,3 +1,7 @@
+## Art lane: Switch Grid shows a grid of lights
+
+The lobby picture of Switch Grid and Switch Grid Boost is now a 3 by 3 grid of lights in a scrambled pattern, not the six-box picture of Pick a Box. Nothing changes in the game itself.
+
 ## Art lane: Twin Reels shows its reels
 
 The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
