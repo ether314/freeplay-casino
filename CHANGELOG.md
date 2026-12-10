@@ -49,6 +49,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Dice, Dragon Tiger and their boosts sit closer to their header on a landscape phone
+
+On a landscape phone 600 px wide or more, the gap between the header and the board is now 24 px or less for the dice family and Dragon Tiger (it was 26 to 30 px). The board and the Deal do not move.
+
 ## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
 
 On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px, and the HUD labels are set larger so they still read at 11 px or more.
