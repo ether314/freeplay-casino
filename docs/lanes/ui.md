@@ -52118,3 +52118,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Rock Paper Scissors at 320 by 568 read by eye, written here.
   5. Two Dice at 390 by 664 read by eye, written here.
 - Start: queue item 1 (dice at 390 by 664 and 320 by 568 by eye).
+- set 1671 item 1 (dice at 390 by 664, read by eye): title, chips, bet row with Roll, then the board. Correct order and nothing clipped.
+- set 1671 item 2 (Six Symbols at 320 by 568, read by eye): title, chips, bet row, Roll, the stage. The visible "BET" label is absent at 320 px: the existing rule at css/app.css line 1191 (max-width 340, a bet row with `.dice-bet-tools`) makes the label visually hidden to fit the row, and screen readers still read it. Decision (kind 2): kept as it is; it predates this set and the row fits.
+- Queue status (set 1671): items 1 and 2 done. Items 3 (keno at 390 by 664), 4 (Rock Paper Scissors at 320 by 568) and 5 (Two Dice at 390 by 664) carried to the next set.
+- set 1671 item 3 (keno at 390 by 664, read by eye): the title, the picked count, Quick pick and Clear, and the number grid fill the screen, so the bet row is below the fold, as the accepted decision of set 1592 says. The grid is readable and nothing overlaps. The faint art under cells 13 to 14 and 19 to 20, and 25 to 26, is the games lane's backdrop, not a layout fault. Decision: no change.
+- Queue (set 1672, new; each names its check):
+  1. Rock Paper Scissors at 320 by 568 read by eye (carried from set 1671 item 4): `audit shots --ids rps --widths 320 --height 568`, the order written here.
+  2. Two Dice at 390 by 664 read by eye (carried from set 1671 item 5): `audit shots --ids twodice --widths 390 --height 664`, the order written here.
+  3. Heads Red at 390 by 664 read by eye: `audit shots --ids headsred --widths 390 --height 664`, the order written here.
+  4. Three Card Poker at 320 by 568 read by eye: `audit shots --ids threecard --widths 320 --height 568`, the order written here.
+  5. Sixsymbols boost at 390 by 664 read by eye: `audit shots --ids sixsymbolsboost --widths 390 --height 664`, the order written here.
+- Start: queue item 1 (Rock Paper Scissors at 320 by 568).
