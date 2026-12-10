@@ -52955,3 +52955,8 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1743 item 1 (dialog contrast at 844 by 390): 510 dialogs measured on 389 screens, clean, exit 0. Pass.
 - set 1743 item 2: the `contrast --dialogs` line is in `docs/lanes/README.md` under the layout-audit list, after `clip-scan`. Check: the grep finds it (done).
 - Queue status (set 1743): both done. Next: write set 1744 from the Vision list.
+
+## Set 1744 (written when set 1743 closed; each item names its check)
+1. A full regression run at 390 by 844 after sets 1724 to 1743: `node tools/ui/audit.cjs all --widths 390 --report <scratchpad>/all390.txt` (layout, contrast, keyboard, about eight minutes; run in the background with one wait for its exit, as the rules require). Check: `ALL: clean`, exit 0, or each finding named with its fix.
+2. Close set 1744: one line each, then ship.
+- Queue status (set 1744): none done. Start: item 1.
