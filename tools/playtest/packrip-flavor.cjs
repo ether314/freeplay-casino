@@ -1,6 +1,6 @@
-// Pack Rip's set-flavored reveal particles (js/games/packrip-fx.js, `fx.flavor`): every set except Glowfen throws its own shapes, and with reduced
+// Pack Rip's set-flavored reveal particles (js/games/packrip-fx.js, `fx.flavor`): every set throws its own shapes, and with reduced
 // motion on nothing is drawn. Usage: node tools/playtest/packrip-flavor.cjs        (run from the repo root; needs Playwright with Chromium)
-// Checks: SET_FLAVOR names exactly the sets in packrip-cards.js bar Glowfen; each flavor draws pixels on a blank canvas; Glowfen and an unknown id draw none;
+// Checks: SET_FLAVOR names exactly the sets in packrip-cards.js; each flavor draws pixels on a blank canvas; an unknown id draws none;
 // reduced motion draws none; no page errors. It exits 1 on any failure.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -34,15 +34,14 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
   }, setId);
   const names = await page.evaluate(async () => {
     const fx = await import('/js/games/packrip-fx.js'), cards = await import('/js/games/packrip-cards.js');
-    return { flavor: Object.keys(fx.SET_FLAVOR).sort(), sets: cards.SETS.map((s) => s.id).filter((id) => id !== 'glowfen').sort() };
+    return { flavor: Object.keys(fx.SET_FLAVOR).sort(), sets: cards.SETS.map((s) => s.id).sort() };
   });
-  check(JSON.stringify(names.flavor) === JSON.stringify(names.sets), `SET_FLAVOR names the ${names.sets.length} sets bar Glowfen (${names.flavor.join(', ')})`);
+  check(JSON.stringify(names.flavor) === JSON.stringify(names.sets), `SET_FLAVOR names the ${names.sets.length} sets (${names.flavor.join(', ')})`);
   for (const id of names.flavor) { const n = await paint(id); check(n > 300, `${id}: its particles paint pixels (${n})`); }
-  check((await paint('glowfen')) === 0, 'Glowfen has no flavor and paints nothing');
   check((await paint('nosuchset')) === 0, 'an unknown set id paints nothing and throws nothing');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   check((await paint('dawnpetal')) === 0, 'with reduced motion on, nothing is drawn');
-  // end to end: tearing a Dawnpetal pack paints petals (the only shape drawn with ellipse), tearing a Glowfen pack paints none
+  // end to end: tearing a Dawnpetal pack paints petals (the only shape drawn with ellipse), tearing a Glowfen pack (fireflies) paints none
   const tear = async (setId) => {
     const pg = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
     pg.on('pageerror', (e) => errs.push(e.message));
@@ -58,7 +57,7 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
     return n;
   };
   check((await tear('dawnpetal')) > 0, 'tearing a Dawnpetal pack throws petals');
-  check((await tear('glowfen')) === 0, 'tearing a Glowfen pack throws no set shapes');
+  check((await tear('glowfen')) === 0, 'tearing a Glowfen pack throws fireflies, not petals');
   check(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await browser.close(); srv.close();
   process.exit(failed ? 1 : 0);
