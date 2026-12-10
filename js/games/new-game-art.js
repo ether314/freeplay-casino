@@ -316,7 +316,7 @@ export const artGapFill = () => {
     if (placed[i] !== undefined) {
       out.push(el('rect', { x, y, width: 16, height: 26, rx: 4, fill: placed[i], stroke: INK, 'stroke-width': 2 }));
       const t = el('text', { x: x + 8, y: y + 19, 'text-anchor': 'middle', fill: INK, 'font-size': 15, 'font-weight': 800 });
-      t.textContent = String(i + 2);
+      t.textContent = String(i + 1);
       out.push(t);
     } else {
       out.push(el('rect', { x, y, width: 16, height: 26, rx: 4, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '3 3' }));
