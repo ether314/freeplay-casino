@@ -53178,3 +53178,42 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby contrast at 1024 by 768: the text meets 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 1024` exit 0.
 5. Tap size at 568 by 320 on the lobby: the top bar's controls are at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 568 --height 320 --ids lobby` reports 0 under 44 px, or a recorded count if the landscape zoom makes it unavoidable.
 - Queue status: item 1 starts now.
+
+### Set 1758 results (2026-12-10)
+- Item 1 (lobby audit at 1024): clean. Pass.
+- Item 2 (arcade stat boxes at 568 by 320): no overflow or null text on 9 routes. Pass.
+- Item 3 (game headers at 568 by 320): dice tops 52, 70, 73; keno 55, 73, 76 (back link and title on one row, subtitle beside); slots' back link and Paytable on one row at 52 and 61 (title is a picture, the 82 px entry is the 1 px hidden heading). Pass.
+- Item 4 (lobby contrast at 1024): clean. Pass.
+- Item 5 (lobby tap size at 568 by 320): 18 targets, 0 under 44 px. Pass.
+- Set 1758 closed.
+
+## Set 1759 (queued 2026-12-10; each item names its check)
+1. Lobby sound and "..." buttons at 320 by 568: their accessible names are present (aria-label or text), so a screen reader can name them. Check: a one-off measurement of `aria-label` on `.sound-btn` and `.sound-more` at 320 recorded, both non-empty.
+2. Lobby at 1280 by 800: the "Your numbers" button is not wider than 160 px. Check: a measured width of `.numbers-btn` at 1280, recorded; over 160 px is a finding.
+3. Game screens at 390 by 844: no element is wider than the viewport (scroll width equal to the width). Check: `node tools/ui/audit.cjs --widths 390 --ids dice,keno,slots,roulette` exit 0 (the layout audit already checks sideways scroll, so this is the recorded proof).
+4. Paytable dialogs at 1024 by 768: the dialog is centred horizontally within 8 px. Check: a measured centre on `[role="dialog"]` at 1024 by 768 for dice and slots, recorded.
+5. Lobby hero at 844 by 390: the eyebrow sits above the heading, not beside it. Check: `.hero-eyebrow` bottom is at or above the `.hero h1` top at 844 by 390, recorded.
+- Queue status: item 1 starts now.
+
+### Set 1759 results (2026-12-10)
+- Item 1 (sound and more buttons at 320 by 568): both named ("Sound" and "Music, effects and volume"; the sound button's title carries its state). Pass.
+- Item 2 (Your numbers width at 1280 by 800): 120 px, under the 160 px limit. Pass.
+- Item 3 (game audit at 390 for dice, keno, slots, roulette): clean. Pass.
+- Item 4 (dialog centring at 1024 by 768): dice and slots, offset 0 px (left and right 192 px). Pass.
+- Item 5 (hero eyebrow above the heading at 844 by 390): NOT APPLICABLE as written. The eyebrow and the hero paragraph are `display: none` below 420 px of height (css/app.css line 1647, the landscape hero rule), by design, to fit the hero. The item's premise was wrong; recorded as a decided hide, no change.
+- Set 1759 closed.
+
+## Set 1760 (queued 2026-12-10; each item names its check)
+1. Lobby hero at 667 by 375: the heading is visible and not hidden (the 1647 landscape rule shows h1 at this height). Check: `.hero-card .hero-text h1` display and height at 667 by 375 recorded (non-zero height).
+2. Game screen title on the arcade routes at 1280 by 800: the title is one line. Check: `node tools/ui/title-sizes.cjs --widths 1280` exit 0 with the arcade routes' size recorded.
+3. Keno Paytable at 667 by 375: the dialog's Close is reachable. Check: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids keno` (already clean in set 1755; re-check after the next merge).
+4. Lobby tile art at 844 by 390: the art boxes keep their aspect ratio (no stretch). Check: a measured width/height ratio of `.tile .art` at 844 by 390 within 5 % of the value at 390 by 844.
+5. Lobby hero at 390 by 844: the claim line is visible. Check: `.hero .claim` display at 390 by 844 is not none (the claim is hidden only in landscape per the 1647 rule).
+- Queue status: item 1 starts now.
+
+### Set 1760 results (2026-12-10, partly)
+- Item 1 (hero heading at 667 by 375): display block, 57 px tall. Pass.
+- Item 2 (title-sizes at 1280): running in the background when this was written; result to be recorded in the next run.
+- Item 3 (Keno Close at 667 by 375): landscape-check exit 0, Close reachable. Pass.
+- Item 4 (tile art ratio at 844 by 390 against 390 by 844): NOT MEASURED AS WRITTEN. The tile frames are 2.33 wide-to-tall in landscape (245 by 105) and 1.87 in portrait (352 by 188): the landscape lobby lays the tiles out side by side, so the ratios are not comparable. The stretch question (does the art box match its picture's own ratio) is not measured here; recorded as a follow-up for a later set.
+- Item 5 (hero claim at 390 by 844): visible (display flex, 220 px). Pass.

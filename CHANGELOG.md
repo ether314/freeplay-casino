@@ -1,3 +1,7 @@
+## Art lane: the dice games load 16 to 64 KB less backdrop
+
+Every dice game's screen and the lobby's dice tiles took the 75.7 KB 2560 picture on any display above 1x, for a box of 576 to 1194 device pixels (a 390 by 844 phone at 3x drew 1074 px, 2.4 times; a 1366 by 768 laptop at 1.5x 780 px, 3.3 times). Each density now has its own copy, from 11.4 KB at 1x to 33.8 KB at 4x: a 3x phone loads 22.6 KB, a 2x screen 13.7 KB, a 1.5x laptop 11.6 KB, a 1x desktop 11.4 KB (was 27.4). Each copy reads 42 dB or better at the widest box it draws, and the page looks the same (45.6 to 48.7 dB between new and old screenshots). 96 routes use the backdrop. The generated Gem Rush SPIN, logo and coin rules in `css/scene.css` were regenerated too: they had gone stale (the stylesheet is 9.4 KB smaller).
+
 ## Art lane: the coin and die pictures balance their sizes
 
 The Tails and Even and Roll and Flip pictures drew the coin much larger than the die (or the reverse). Measured by drawn area, the coin is now a little smaller and the die a little larger in both, so the two share each picture about evenly. The Boost tiles share the pictures and change with them.
