@@ -15028,7 +15028,25 @@ QUEUE 57 (written 2026-12-10, each item names its check):
 - (b) Vision: Lucky Wheel and Compass Pick (both wheels) read at 2x side by side. Check: two tile reads at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 57, written 2026-12-10): (b) Lucky Wheel and Compass Pick at 2x.
+- (a) Not run as a separate read (2026-12-10): Dice Race and its boost share one picture by design (queue 4 b, the boost is the same game with a different pay table, marked BOOSTED).
+- (b) DONE, no change (2026-12-10): Compass Pick at 2x is a four-segment disc with a needle ("the needle lands"); Lucky Wheel is a six-segment wheel with no needle. Different games, different pictures.
+- (c) Not needed: no picture changed in queue 57.
+
+QUEUE 58 (written 2026-12-10, each item names its check):
+- (a) Vision: Orbit Match at 2x: the outer ring of six and the dashed inner ring must read as two rings. Check: tile read at 2x, decision recorded.
+- (b) Vision: Ring Echo and Orbit Match side by side at 2x: they must read as different games. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Orbit Match at 2x shows an outer ring of symbols and a dashed inner ring ("two rings"), with the lit symbol at the top.
+- (b) DONE, no change (2026-12-10): Ring Echo is a segmented ring with no symbols; Orbit Match is a ring of symbols. Different games, different pictures.
+- (c) Not needed: no picture changed in queue 58.
+
+QUEUE 59 (written 2026-12-10, each item names its check):
+- (a) Vision: Lockpick's "Today's pick · +10 XP" pill at 2x overlaps nothing in the picture. Read it at 390 once more after the other lanes' changes. Check: tile read at 390, decision recorded.
+- (b) Vision: Keno's top-left smear at 2x (the art-keno backdrop, queue 36 b) is the one visible blob on a tile. Decide whether to keep it (the decision in queue 36 b says keep). Check: decision recorded, no change.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 59, written 2026-12-10): (a) Lockpick tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
