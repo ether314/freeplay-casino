@@ -1,3 +1,7 @@
+## UI lane: the tablet slot machines have full-size tools and 44px bet steps
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the slot machines' tool row and balance panel are shown at full size instead of scaled down, so their buttons are 44px tall, and the bet steps are 44px wide and high. The SPIN button stays on screen at 900 by 600 (455 to 463px, Gem Rush). No slot machine folds at 900 by 600 or 1100 by 700, and no touch target on those screens is under 44px.
+
 ## Games lane: new game Mailbox Mix and Mailbox Mix Boost
 
 - Six letters mixed into six mailboxes; the number of loops (cycles) pays and the longest loop is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
