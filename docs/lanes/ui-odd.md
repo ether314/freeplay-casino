@@ -6666,3 +6666,12 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Next (for a person or the games lane): make the Dice block's height limit depend on the viewport's height in dice.css (a 940 px ceiling, or no height limit for the chip and Roll sizes), then re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. Baccarat (1010 px) and Dice Duel (923 px) need the same look at their own rules.
 - Decision: 412 by 915 is recorded as a finding for the owner. It is not part of the 390 by 844 bar. The lane's changes stay reverted; nothing shipped for this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1354, 2026-12-10)
+1. Dice and its boost at 412 by 915 (parked, set 1353): the next session should first measure whether the games lane has already raised the 900 px height limit in `css/dice.css`. If it has, re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. If not, the item stays with the games lane, recorded in cross-lane.md. Check: the fold count at 412 by 915 for dice and boostdice is 0.
+2. Baccarat and Dice Duel at 412 by 915 (1010 px and 923 px): the same idea as item 1, on their own rules. Check: `fold-check --width 412 --height 915 --ids baccarat,baccaratboost,diceduel,diceduelboost` reports 0 folds.
+3. Lottery at 360 by 800 and 412 by 915 (924 px and 899 px, parked in set 1329): keep the scroll, as decided. Check: the decision is recorded and the 390 by 844 fold stays at 0.
+4. A lobby check at 412 by 915: the first tile and the filters stay inside the first screen's worth of scroll (a figure recorded, not a fix). Check: `lobbyl.cjs` or the phone lobby probe records the first tile's top at 412 by 915, with the figure written into the notes.
+5. The landscape 568 by 320 full run after the next games-lane merge (the floor is 20). Check: the count is 20 or lower, and any new route gets a layout pattern from UI-O1326-1 or UI-O1335-1.
+
+- Next: item 1 (measure whether the games lane has changed the dice height limit first).
