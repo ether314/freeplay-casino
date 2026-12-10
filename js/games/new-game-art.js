@@ -152,9 +152,9 @@ export const artHeapSwaps = () => {
 };
 
 export const artLinkUp = () => {
-  // eight points on a ring, seven links: a group of five lit gold, a pair and a lone point apart
+  // eight points on a ring, seven links: a group of four lit gold with a chord across it, a pair and a lone point apart
   const P = (p) => [100 + 46 * Math.sin((p * Math.PI) / 4), 66 - 46 * Math.cos((p * Math.PI) / 4)];
-  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [4, 4], [3, 6]].filter(([a, b]) => a !== b);
+  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [0, 5], [3, 6]].filter(([a, b]) => a !== b);
   const gold = new Set([0, 2, 5, 7]);
   const out = links.map(([a, b]) => el('line', { x1: P(a)[0], y1: P(a)[1], x2: P(b)[0], y2: P(b)[1], stroke: gold.has(a) && gold.has(b) ? GOLD : 'rgba(255,255,255,0.55)', 'stroke-width': gold.has(a) && gold.has(b) ? 5 : 3, 'stroke-linecap': 'round' }));
   for (let p = 0; p < 8; p++) {
@@ -960,4 +960,16 @@ export const artWaterJugs = () => {
   out.push(el('path', { d: 'M92 46 q10 -16 22 0', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
   out.push(el('path', { d: 'M110 40 l6 8 l-10 2 z', fill: GOLD }));
   return frame('jugs', ...out);
+};
+
+export const artBitFlip = () => {
+  // a 3x3 grid of lights, a plus-shaped group lit gold around the middle
+  const out = [];
+  const on = new Set([1, 3, 4, 5, 7]);
+  for (let i = 0; i < 9; i++) {
+    const x = 50 + (i % 3) * 32, y = 24 + Math.floor(i / 3) * 32;
+    out.push(el('rect', { x, y, width: 28, height: 28, rx: 7, fill: on.has(i) ? GOLD : 'rgba(255,255,255,0.12)', stroke: on.has(i) ? '#fff' : 'rgba(255,255,255,0.4)', 'stroke-width': on.has(i) ? 3 : 2 }));
+  }
+  out.push(el('circle', { cx: 100, cy: 70, r: 6, fill: INK }));
+  return frame('flip', ...out);
 };

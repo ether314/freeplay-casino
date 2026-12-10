@@ -1,0 +1,30 @@
+/* Bit Flip Lights (games lane): a 3x3 grid of lights (filled dot = on, ring = off), the pressed cell outlined, four press pills and the count underneath. */
+.bitflip { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bitflip .game-head { width: 100%; }
+.bf-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.bf-grid { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; justify-content: center; }
+.bf-cell { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.55); font-size: 22px; font-weight: 800; }
+.bf-cell.on { background: #f2c75c; border-color: #fff3c4; color: #1b1230; box-shadow: 0 0 14px rgba(242, 199, 92, 0.55); }
+.bf-cell.hit { outline: 3px solid #86bdff; outline-offset: 2px; }
+.bf-moves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.bf-pill { min-height: 24px; padding: 3px 2px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--muted, #b9b2c9); }
+.bf-pill.on { color: var(--text); background: rgba(134, 189, 255, 0.18); border-color: rgba(134, 189, 255, 0.5); }
+.bf-pill.now { background: rgba(242, 199, 92, 0.3); border-color: #f2c75c; }
+.bf-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.bf-risk { display: flex; gap: 8px; justify-content: center; }
+.bf-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.bf-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.bf-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .bitflip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .bitflip .game-head { grid-column: 1 / -1; }
+  .bitflip .bf-board { grid-column: 1; grid-row: 2 / span 3; }
+  .bitflip .bf-grid { grid-template-columns: repeat(3, 32px); gap: 3px; }
+  .bitflip .bf-cell { width: 32px; height: 32px; font-size: 15px; border-radius: 9px; }
+  .bitflip .dice-message, .bitflip .bj-panel, .bitflip .hint { grid-column: 2; width: 100%; margin: 0; }
+  .bitflip .hint { display: none; }
+  .bitflip .bf-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .bitflip .bj-panel { gap: 6px; }
+  .bitflip .bf-board { padding: 6px 8px 6px; }
+  .bitflip .bf-moves { margin-top: 4px; }
+}

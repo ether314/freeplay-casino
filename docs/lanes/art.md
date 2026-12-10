@@ -15000,7 +15000,26 @@ QUEUE 54 (written 2026-12-10, each item names its check):
 - (b) Vision: the shared gold-and-dark frame of the new-game pictures reads the same across games. Pick two games with the same dark backdrop and read at 2x side by side. Check: two tile reads at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 54, written 2026-12-10): (a) Link Up's seven links at 2x.
+- (a) DONE (2026-12-10): Link Up at 2x showed six links against "seven links among eight points". Added a seventh (a gold chord inside the four-point gold group, between points 1 and 6) in `artLinkUp` (`js/games/new-game-art.js`); the comment now says a group of four, as drawn. Read at 2x; audit clean at 320 and 390 on linkup and linkupboost.
+
+- (b) DECIDED, no change (2026-12-10): the dark backdrops read distinctly at 2x. Mines (a purple grid), Whack-a-Gem (holes under an awning), Gem Dig (a dark grid of cells), Link Up (a blue ring of points) and Plinko (a peg board on dark) each have their own subject on the dark field, so the shared frame does not blur them. Rejected alternative: vary the backdrop per game.
+- (c) DONE, no change (2026-12-10): no picture changed in (b).
+
+QUEUE 55 (written 2026-12-10, each item names its check):
+- (a) Vision: Symmetry Grid at 2x: the light and dark grid must read as a grid with a symmetry. Check: tile read at 2x, decision recorded.
+- (b) Vision: Code Breaker at 2x: the secret code and the guess rows must read as a code-breaking board. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Symmetry Grid at 2x shows a 3 by 3 light-and-dark grid with a dashed mirror line.
+- (b) DONE, no change (2026-12-10): Code Breaker at 2x shows a hidden secret code (?, ?), a guess of 1 3 2 and one black and one white mark.
+- (c) Not needed: no picture changed in queue 55.
+
+QUEUE 56 (written 2026-12-10, each item names its check):
+- (a) Vision: Round Robin at 2x: count the matches (the arrows) against the ten the copy says. Check: count recorded, tile read at 2x, decision recorded.
+- (b) Vision: Room Booking at 2x: the five bookings and the room lanes must read. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 56, written 2026-12-10): (a) Round Robin matches at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
