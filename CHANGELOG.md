@@ -1,3 +1,24 @@
+## Art lane: the Mines lobby tile on a 125 percent screen is a whole picture that reads sharper
+
+On a screen set to 125 percent, the Mines lobby tile now uses a 600 pixel copy of the whole picture. The old 800 copy read 38.7 to 43.1 dB at the tile sizes and was up to 2.4 times its box; the new copy reads 43.6 to 45.6 dB and is at most 1.8 times its box. It is 17 KB on disk (it was 11.5 KB). Other screens keep their copies.
+## Art lane: 26 leftover Keno, Mines, Gem Swap, Whack, Stack, Stadium, Breaker and Table backdrop files removed
+
+Twenty-six backdrop pictures (396 KB) from before each game's pictures were cut to its own sizes were still in the site folder and no page used them; they are gone. Every one of the 420 routes was visited afterwards and nothing failed to load. The backdrop size table (`tools/assets/backdrop-boxes.json`) lost 7 rules that no longer matched anything.
+
+## UI lane: the gem and coin games' Launch and Drop fit on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right. Launch and Drop now sit above the fold at both sizes (they were at 824 to 882px), with no overlaps and no touch target under 44px.
+
+## Games lane: new game Mirror Dice and Mirror Dice Boost
+
+- Six dice folded in the middle; each facing pair that matches pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Gem Breaker lobby tile on a phone at 125 percent is a whole, smaller picture
+
+On a phone screen set to 125 percent, the Gem Breaker tile now uses a 500 pixel copy of the whole picture, instead of an 800 copy that was up to 2.3 times its box. The phone tile reads 43.5 to 44.3 dB (it was 42.9 to 45.6), with density at most 1.42 (it was 2.27), and the copy is 8 KB on disk (it was 11.5 KB). The desktop and other screens keep their copies.
+## UI lane: Horses' Race button fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Horses and Horses Boost put the track and the picks on the left and the bet panel with Race on the right. Race now sits above the fold at both sizes (it was at 614 and 624px), with no overlaps.
+
 ## UI lane: Plinko's Drop fits on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Plinko and Plinko Boost put the board on the left and the bet panel with Drop on the right. Drop now sits above the fold at both sizes (it was at 699 and 709px), with no overlaps.

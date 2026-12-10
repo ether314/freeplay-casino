@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- (Set 1510, the landscape bars) none parked yet.
+
 - Dice Race and Dice Race Boost at 568 by 320 (Race 437 px, both; base 437 and 454 on the set 1502 commit): Tried twice, parked as a decided scroll. (1) the two-column rule with the panel in the right column: Race 0 folds but 36-pair overlap in the set 1504 run (the bet tools in a narrow column), then 2 pairs at a 0.9/1.1 split, then 0 pairs at 0.75/1.25 with 8 chips at 37 px; (2) with the chips at 44 px minimum width: 0 small targets but 4 overlapping pairs. Reverted both (set 1508). A third layout would need the bet tools redrawn, not a CSS rule.
 
 - Bingo at 568 by 320 (set 1505): Call 882 px base, 493 px now (UI-O1505-2, kept: cells 44 px, 0 overlaps, 0 small targets). Still a fold: the right column stacks the stat strip (120 px), the caller (92 px), the toggle (44 px) and the Call area (116 px). Next try: compact the stat strip and the caller to one row each, keep the card at 44 px cells. Parked after two tries: the first (the tablet rule without the cell size) put cells at 42 px.
@@ -8839,10 +8841,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Correction: set 1498 recorded "landscape 844 by 390 and 667 by 375: only Lottery's Draw below the viewport". That was true only because the sweep's label list missed these games' main buttons (fixed in tools/ui/landscape-check.cjs, set 1507). With the full label list, the committed landscape bars have 24 main actions below the viewport at 844 by 390 and 667 by 375, across six games: Bingo (Call 884 px at 844 by 390; 894 at 667 by 375), Coin Pusher (Drop a coin 824; 834), Gem Breaker (Launch 824; 834), Gem Stack (Drop 872; 882), Horses and Horses Boost (Race 614; 624), Marble Race (Start race 926; 936), Pack Rip (Rip pack 630; 640), Plinko and Plinko Boost (Drop 699; 709), Scratch and Scratch Boost (Buy card 648; 658). Lottery (Draw 663; 673) is the decided one. The same list is on the set 1502 commit, so these are pre-existing folds, not from this lane's short-landscape rules (those start at 330 px tall).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1509 and 1510 (2026-12-10): the committed landscape bars (done, except three)
+- Set 1509 (Scratch, Scratch Boost, Plinko, Plinko Boost, Horses, Horses Boost): each one's main button moved above the fold at 844 by 390 and 667 by 375, using a landscape-phone two-column rule at 600 to 900 px wide and 430 px tall or shorter (UI-O1509-1, -2, -3). Overlaps 0, tap targets under 44 px 0, clipping 0 at both bars.
+- Set 1510 (Gem Breaker, Gem Stack, Coin Pusher): the same landscape-phone rule (UI-O1510-1): Launch and Drop above the fold at both bars; overlaps 0, tap under 44 px 0, clip 0.
+- Still below the fold at both landscape bars (same on the set 1502 commit): Bingo (Call 884 and 894 px), Marble Race (Start race 926 and 936 px), Pack Rip (Rip pack 630 and 640 px). Lottery (Draw 663 and 673 px) is decided.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)
+1. Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.
+2. Bingo at 844 by 390 and 667 by 375 (Call 884 and 894 px): the 480 to 700 rule (UI-O1505-2, card in the left column, cells 44 px) extended to the landscape band. Check: Call at or above the bar; tap-size 0 under 44 px; overlap 0.
+3. Marble Race at 844 by 390 and 667 by 375 (Start race 926 and 936 px): the landscape-band marbles two-column rule (UI-O1504-2 pattern). Check: Start race above the bar, overlap 0, tap 0 under 44 px.
+
 ## Queue for set 1509 (start item 1 next; the landscape bars are the committed bars, so these come first)
 1. (DONE in set 1509, UI-O1509-1: 0 below at both bars, overlap 0, tap under 44 px 0, clip 0) Scratch and Scratch Boost at 844 by 390 and 667 by 375 (Buy card 648 and 658 px): the tablet band's two-column rule for scratch (UI-O1494-3, a 900 by 600 pattern) extended to landscape phones 600 to 900 px wide and 430 px tall or shorter. Check: landscape-check at 844 by 390 and 667 by 375 for scratch and scratchboost: 0 below; overlap-check 0 pairs at both sizes.
 2. (DONE in set 1509, UI-O1509-2: 0 below at both bars, overlap 0) Plinko and Plinko Boost at 844 by 390 and 667 by 375 (Drop 699 and 709 px): measure the stack first (kids568 pattern at each size), then the same landscape-phone rule as item 1 if the drop board and the Drop control separate into two columns. Check: 0 below at both sizes; overlap 0.
-3. Horses and Horses Boost at 844 by 390 and 667 by 375 (Race 614 and 624 px): the same measure-then-rule step. Check: 0 below at both sizes; overlap 0.
+3. (DONE in set 1509, UI-O1509-3: 0 below at both bars, overlap 0, tap under 44 px 0) Horses and Horses Boost at 844 by 390 and 667 by 375 (Race 614 and 624 px): the same measure-then-rule step. Check: 0 below at both sizes; overlap 0.
 
 ## Queue for set 1508 (start item 1 next)
 1. (PARKED in set 1508, see Blocked: two tries failed; a decided scroll at 568 by 320) Dice Race at 568 by 320 (Race 437 px, existing; the boost 437): a compact single column with the bet tools in one row, since the two-column rule overlapped its bet tools (36 pairs, set 1504). Check: fold-check 0 folds and overlap-check 0 pairs on dicerace and diceraceboost at 568 by 320. Two tries at most, then a decided scroll.
