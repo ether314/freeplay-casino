@@ -52131,3 +52131,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 1 (Rock Paper Scissors at 320 by 568).
 - set 1672 item 1 (Rock Paper Scissors at 320 by 568, read by eye): title (wrapping to two lines, which is fine), chips, bet row with Play, then the three pick buttons. Order correct, nothing clipped.
 - Queue status (set 1672): item 1 done. Items 2 to 5 remain. Start: item 2 (Two Dice at 390 by 664).
+- set 1672 item 2 (Two Dice at 390 by 664, read by eye): title, chips, bet row with Roll, the stage, then the total picks ("Your total", 2 to 7 showing). Order correct and nothing clipped.
+- Queue status (set 1672): items 1 and 2 done. Items 3 (Heads Red at 390 by 664), 4 (Three Card Poker at 320 by 568) and 5 (Six Symbols Boost at 390 by 664) remain. Start: item 3.
