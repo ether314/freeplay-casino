@@ -7314,3 +7314,7 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The Rip button's reach at 568 by 320 (585 px): a sticky Rip control was decided against for stage screens (set 1333); re-check the decision with the Pack Rip numbers. Check: the decision recorded again, with the figure.
 - Next: wait for the next games-lane merge, then items 1, 2 and 4.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1410 (2026-12-10): the stale Pack Rip known entry removed from the overlap tool (568 by 320)
+- The set 1683 entry (Pack Rip's set row, known at 568 by 320) described pairs that UI-O1409-1 removed. The tool does not report a known pair that stops overlapping, so the entry would have stayed silently. Removed. Pack Rip at 568 by 320: 0 pairs, exit 0 with no known entry.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
