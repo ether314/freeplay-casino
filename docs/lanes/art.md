@@ -15091,7 +15091,16 @@ QUEUE 64 (written 2026-12-10, each item names its check):
 - (b) Vision: Crash Boost at 2x: the boost badge and the curve must read together. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 64, written 2026-12-10): (a) Keno tile at 390.
+- (a) DONE, no change (2026-12-10): Keno at 390: the 4 by 3 grid with picks in green reads (the sample grid decision of queue 39 b).
+- (b) DONE, no change (2026-12-10): Crash Boost at 2x: the BOOSTED badge is clear of the curve, and the multiplier pill reads.
+- (c) Not needed: no picture changed in queue 64.
+
+QUEUE 65 (written 2026-12-10, each item names its check):
+- (a) Standing check: `node tools/ui/arcade-hud.cjs --widths 320,390` (the nine arcade mini-games' stat boxes). Check: exit 0, result recorded here.
+- (b) Standing check: `node tools/ui/small-text.cjs --below 11` (the visible text under 11 px at 390). Check: the count recorded here; no change unless an art label is the cause.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 65, written 2026-12-10): (a) the arcade stat-box check.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
