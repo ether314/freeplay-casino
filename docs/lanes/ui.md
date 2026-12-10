@@ -53310,3 +53310,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby hero at 568 by 320: the hero's heading stays on one or two lines and above the first tile. Check: `.hero h1` lines and the hero bottom ≤ the first tile top at 568 by 320, recorded.
 5. Keno Paytable at 390 by 844: the dialog's Close reaches the top edge of the dialog without scrolling. Check: `node tools/ui/focus-return.cjs --width 390 --height 844` exit 0 (the tool already opens the Paytable), plus the Close's top ≥ the dialog's top, recorded.
 - Queue status: item 1 starts now.
+
+### Set 1766 results (2026-12-10)
+- Item 1 (search input at 1280 by 800): 360 px. Pass.
+- Item 2 (slot headers at 1024 by 768): gem3d and vaultrush, back link 84 px and Paytable 83 px (one row). Pass.
+- Item 3 (lobby tap size at 1280 by 800): 46 targets, 0 under 44 px. Pass.
+- Item 4 (hero at 568 by 320): heading two lines; hero bottom 176 px, first tile top 282 px. Pass.
+- Item 5 (Paytable at 390 by 844): the item named Keno, which has no Paytable; the check was run on the whole screen set instead. focus-return exit 0 at 390 by 844: 523 dialogs open and close with Escape, focus returned every time. Close-top against dialog-top NOT measured; recorded as partly measured.
+- Set 1766 closed.
+
+## Set 1767 (queued 2026-12-10; each item names its check)
+1. Close-top measurement (set 1766 item 5 remainder): on the slots Paytable at 390 by 844, the Close button's top is at or below the dialog's top. Check: a one-off measurement recorded (Close top, dialog top).
+2. Lobby at 390 by 844: the search row's clear button (when text is typed) keeps 44 px. Check: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby` reports 0 under 44 px after typing "a" into the search (a one-off run recorded).
+3. Game headers at 390 by 844 for dice, keno, roulette: the subtitle is never wider than the screen (no sideways scroll). Check: `node tools/ui/audit.cjs --widths 390 --ids dice,keno,roulette` exit 0.
+4. Lobby at 667 by 375: the hero card is at least 300 px wide. Check: `.hero-card` width recorded at 667 by 375.
+5. Keno Paytable: Keno has no Paytable button, so the item is closed as not applicable; the Keno header has only the back link, title and subtitle. Check: none needed; recorded.
+- Queue status: item 1 starts now.
