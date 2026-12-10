@@ -53210,3 +53210,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby tile art at 844 by 390: the art boxes keep their aspect ratio (no stretch). Check: a measured width/height ratio of `.tile .art` at 844 by 390 within 5 % of the value at 390 by 844.
 5. Lobby hero at 390 by 844: the claim line is visible. Check: `.hero .claim` display at 390 by 844 is not none (the claim is hidden only in landscape per the 1647 rule).
 - Queue status: item 1 starts now.
+
+### Set 1760 results (2026-12-10, partly)
+- Item 1 (hero heading at 667 by 375): display block, 57 px tall. Pass.
+- Item 2 (title-sizes at 1280): running in the background when this was written; result to be recorded in the next run.
+- Item 3 (Keno Close at 667 by 375): landscape-check exit 0, Close reachable. Pass.
+- Item 4 (tile art ratio at 844 by 390 against 390 by 844): NOT MEASURED AS WRITTEN. The tile frames are 2.33 wide-to-tall in landscape (245 by 105) and 1.87 in portrait (352 by 188): the landscape lobby lays the tiles out side by side, so the ratios are not comparable. The stretch question (does the art box match its picture's own ratio) is not measured here; recorded as a follow-up for a later set.
+- Item 5 (hero claim at 390 by 844): visible (display flex, 220 px). Pass.
