@@ -15773,7 +15773,14 @@ QUEUE 120 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 120, written 2026-12-10): (a) read the coin-with-die and coin-with-card rows at 2x.
+- (a) DONE (2026-12-10): mixed coin rows read at 2x. Heads and High ("Coin and die · heads with a 4 to 6"): the coin and the die are close in size and read as a pair. No change. Heads and Red ("Coin and card · heads with a red card"): the card is taller than the coin. A card is drawn in CSS, not an SVG, so symbol-area cannot measure it; by estimate (card about 100 by 140 units, coin about 135 units across) the two drawn areas are close, and the pair reads balanced. DECISION: no change, the estimate is recorded as an estimate. artLadder (coin plus a bubble label) is a single symbol, not a mixed row; no change.
+
+QUEUE 121 (written 2026-12-10, each item names its check):
+- (a) Make the card's drawn area measurable: render the `miniCard` in a canvas (a test page like `symbol-area.cjs`'s, from the lobby's CSS) and count its opaque pixels, so the Heads and Red check is measured, not estimated. Check: `tools/assets/symbol-area.cjs` reports a card row; the coin and card are within 15% of their row mean, or a card/coin scale is set and re-measured.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 121, written 2026-12-10): (a) measure the card's drawn area so the Heads and Red row is measured, not estimated.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
