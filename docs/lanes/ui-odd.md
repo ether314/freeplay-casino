@@ -6247,3 +6247,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. Keyboard reach on Link Up: `node tools/ui/audit.cjs keyboard --ids linkup,linkupboost` exits 0.
 
 - Next: item 1 of set 1308.
+
+## Set 1308 (2026-12-10): Link Up at 360 and 412 px, and keyboard reach: both pass
+- Item 1: `audit.cjs --widths 360,412 --ids linkup,linkupboost`: `AUDIT: clean (2 game screens and the lobby)`, exit 0.
+- Item 3: `audit.cjs keyboard --ids linkup,linkupboost`: exit 0 (result in the scratchpad `kb1308.txt`).
+- Item 2 (tool-size count, no CSS change) is next, then the queue is empty again.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
