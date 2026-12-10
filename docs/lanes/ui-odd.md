@@ -6113,3 +6113,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Item 5, arcade stat boxes (`tools/ui/arcade-hud.cjs --widths 320,390`): exit 0, no overflow or null text on the nine arcade routes.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision list has no open item in this lane's files; the next run writes a new set from the lane goal.
+
+## Set 1295 (2026-12-10): decision recorded: no further cross-lane layout edits from this lane
+- Decision: the remaining below-fold routes (the games lane's Symmetry Grid, Lottery, and the Calm/Wild rows of Domino Chain, Compass Pick, Orbit Match and Ring Echo; the features lane's arcade art; the stage art) need changes to the owning lane's section layout or art. Making them here would reshape another lane's design without that lane's review. Each is logged in docs/lanes/cross-lane.md for its owner, with the measurement. This lane does not make those edits.
+- Alternative rejected: a minimal cross-lane CSS change to the games' sections. The measurements show the bet panel and the section's own layout hold the rows down, so a CSS-only change moved them by a few pixels (set 1288).
+- Lane state: UI-only queue empty; all lane checks clean (sets 1289 to 1294). 20 routes below the viewport at 568 by 320 (last full run); a fresh run is the next check.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
