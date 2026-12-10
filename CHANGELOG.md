@@ -1,6 +1,9 @@
 ## Art lane: Lucky Five shows five reels
 
 The lobby picture of Lucky Five and Lucky Five Boost is now five reels in a row with a payline, not three symbols. Nothing changes in the game itself.
+## Art lane: sharper Gem Rush reel symbols on laptop and desktop screens
+
+The Gem Rush reel symbols (the diamond, the crown and the gems) are now drawn from the sharpest picture at every screen scaling on laptops and desktops. In a check of 999 window and scaling combinations 23 were a little soft (the diamond at 175 and 185 percent, the gems at 120 percent); 1 is now. Nothing about size or layout changed.
 
 ## Art lane: Longest Run shows a run of heads
 
