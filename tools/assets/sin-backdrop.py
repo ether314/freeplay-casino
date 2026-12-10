@@ -51,6 +51,44 @@ world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.01, 0.01,
 world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.2
 
 
+def halo_disc(name, colour, strength, radius, loc):
+    """A soft round glow: a flat plane whose emission fades to transparent at its edge (spherical gradient as the mix factor)."""
+    colour = (*colour, 1.0) if len(colour) == 3 else colour
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nd = nt.nodes
+    nd.clear()
+    out = nd.new('ShaderNodeOutputMaterial')
+    texc = nd.new('ShaderNodeTexCoord')
+    grad = nd.new('ShaderNodeTexGradient')
+    grad.gradient_type = 'SPHERICAL'
+    trans = nd.new('ShaderNodeBsdfTransparent')
+    em = nd.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = colour
+    em.inputs['Strength'].default_value = strength
+    mapping = nd.new('ShaderNodeMapping')
+    mapping.inputs['Location'].default_value = (-0.5, -0.5, 0.0)  # centre the gradient on the plane, not its corner
+    fade = nd.new('ShaderNodeValToRGB')
+    fc = fade.color_ramp
+    fc.elements[0].position = 0.5  # the gradient is 0.5 at the plane's edge: transparent there
+    fc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    fc.elements[1].position = 1.0  # and 1 at the centre: full emission
+    fc.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    mix = nd.new('ShaderNodeMixShader')
+    nt.links.new(texc.outputs['Generated'], mapping.inputs['Vector'])
+    nt.links.new(mapping.outputs['Vector'], grad.inputs['Vector'])
+    nt.links.new(grad.outputs['Fac'], fade.inputs['Fac'])
+    nt.links.new(fade.outputs['Color'], mix.inputs['Fac'])
+    nt.links.new(trans.outputs['BSDF'], mix.inputs[1])
+    nt.links.new(em.outputs['Emission'], mix.inputs[2])
+    nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=(math.radians(90), 0, 0))
+    p = bpy.context.active_object
+    p.scale = (radius * 2, radius * 2, 1.0)
+    p.data.materials.append(m)
+
+
 def emit_mat(name, colour, strength):
     colour = (*colour, 1.0) if len(colour) == 3 else colour
     m = bpy.data.materials.new(name)
@@ -126,10 +164,9 @@ if MOTIF == 'rays':
         r.rotation_euler = (0.0, -ang, 0.0)
         r.data.materials.append(emit_mat('ray', ACCENT, 0.12 + 0.05 * (i % 3)))
 elif MOTIF == 'discs':
-    # greed: a stack of coin-like rings in the lower middle, each a flat disc facing the camera
-    for k, (rad, z) in enumerate([(2.6, -2.8), (2.1, -2.4), (1.6, -2.0), (1.1, -1.6)]):
-        bpy.ops.mesh.primitive_cylinder_add(radius=rad, depth=0.02, location=(0.0, 4.9, z), rotation=(math.radians(90), 0, 0), vertices=64)
-        bpy.context.active_object.data.materials.append(emit_mat('disc', ACCENT, 0.10 + 0.08 * k))
+    # greed: two soft coin-like glows low in the frame (no cylinder geometry: the old discs read as faceted)
+    halo_disc('greed_outer', ACCENT, 0.35, 2.9, (0.0, 4.9, -2.6))
+    halo_disc('greed_inner', ACCENT, 0.7, 1.5, (0.0, 4.8, -2.0))
 elif MOTIF == 'flames':
     # wrath: nine flame tongues, cones standing on the bottom edge, of varied height
     for i in range(9):
@@ -156,10 +193,9 @@ elif MOTIF == 'rings':
         bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=minor, location=(0.0, 4.8, -3.0), rotation=(math.radians(90), 0, 0))
         bpy.context.active_object.data.materials.append(emit_mat('ring', ACCENT, 0.35))
 elif MOTIF == 'bloom':
-    # lust: nested soft discs that grow brighter towards the centre, like a bloom
-    for k, (rad, s) in enumerate([(3.4, 0.10), (2.6, 0.16), (1.8, 0.24), (1.0, 0.36)]):
-        bpy.ops.mesh.primitive_cylinder_add(radius=rad, depth=0.02, location=(0.0, 4.9, -2.6), rotation=(math.radians(90), 0, 0), vertices=96)
-        bpy.context.active_object.data.materials.append(emit_mat('bloom', ACCENT, s))
+    # lust: two nested soft glows that brighten towards the centre
+    halo_disc('lust_outer', ACCENT, 0.3, 3.4, (0.0, 4.9, -2.6))
+    halo_disc('lust_inner', ACCENT, 0.6, 1.6, (0.0, 4.8, -2.2))
 
 # the camera: straight on and orthographic, the frame 3 by 2 (ortho scale is the width)
 bpy.ops.object.camera_add(location=(0.0, -20.0, 0.0), rotation=(math.radians(90), 0.0, 0.0))
