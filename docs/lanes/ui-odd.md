@@ -7187,3 +7187,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Contrast check (WCAG AA) on the newest screens at 390 and 1280 px (`audit.cjs contrast --ids <newest>`). Check: exit 0, written here.
 - Next: item 5 (contrast on the newest screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1401 (2026-12-10): Vision 5, contrast on the six newest screens at 390 and 1280 px: 12 screens, clean
+- `audit.cjs contrast --ids <six newest>`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1401, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The phone-width picture gap (`picture-gap.cjs --min 10`) on the newest routes that have a picture. Check: exit 0, written here.
+- Next: item 5 (picture gap on the newest routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
