@@ -8852,6 +8852,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Still below the fold at both landscape bars (same on the set 1502 commit): Bingo (Call 884 and 894 px), Marble Race (Start race 926 and 936 px), Pack Rip (Rip pack 630 and 640 px). Lottery (Draw 663 and 673 px) is decided.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1511 (2026-12-10): the landscape bars, and the overlap census at 844 by 390 (as recorded)
+- Pack Rip at 844 by 390: Rip pack above the fold (UI-O1511-1 with compaction). At 667 by 375: 412 px, parked (see Blocked).
+- Bingo at 844 by 390 and 667 by 375: Call 438 and 443 px (was 884 and 894), parked (see Blocked). Marble Race: Start race 497 and 447 px (was 926 and 936), parked.
+- Overlap census at 844 by 390, two halves: half B 0 pairs. Half A 124 pairs on the set 1502 commit too (the same 124): pick three and boost (20 each), sic bo and boost (16 each), roulette and boost (16 each), keno and boost (10 each). These are controls over each other (chips over bet tiles, Undo over Clear), not only a sticky bar over content. Pre-existing, now in the queue.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1512 (start item 1 next; the four board games' overlaps at 844 by 390, all pre-existing)
+1. Roulette and Roulette Boost at 844 by 390 (16 pairs each: chips over the number tiles, Undo over Clear): measure the bet area's stack, then a landscape-band layout that keeps each chip and tool button off its neighbours. Check: overlap-check 0 pairs at 844 by 390 on roulette and roulette boost; tap-size 0 under 44 px.
+2. Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
+3. Sic Bo, Sic Bo Boost, Keno and Keno Boost at 844 by 390 (16, 16, 10, 10 pairs). Check: as item 1, then the overlap census on half A at 844 by 390 with 0 pairs.
+
 ## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)
 1. (844 by 390 DONE, UI-O1511-1 with compaction; 667 by 375 PARKED at 412 px, see Blocked) Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.
 2. (PARKED in set 1511, see Blocked: Call 438 and 443 px, improved) Bingo at 844 by 390 and 667 by 375 (Call 884 and 894 px): the 480 to 700 rule (UI-O1505-2, card in the left column, cells 44 px) extended to the landscape band. Check: Call at or above the bar; tap-size 0 under 44 px; overlap 0.
