@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Tried (set 1490, 360 by 800 overlap census): 39 overlapping pairs on keno and boost (24), mines and boost (8), roulette and boost (6), arcade (1). The same 38 pairs are on the pre-set-1480 tree (base commit c226c363e), so they predate this lane's session changes. Cause: the sticky bet panel (.bj-panel, 200 px, docked to the viewport bottom) covers the bottom rows of the grid or the mine-count row at rest. At 390 by 844 the same screens are 0 overlapping pairs (12 known). Mines is the one that hides a control at rest: its 3, 5 and 10 mines row (592 to 638 px) sits under the panel (top 600), so a player must scroll to pick the mine count. One probe-level attempt (injected stat-box compaction, selectors .mg-stat) did not touch the layout: the stat boxes are not .mg-stat. Parked. Unblock: in css/mines.css (games-lane file, a cross-lane change under the blocked-items rule) shrink .mn-grid at max-width 400 and max-height 820 so the mine-count row clears 600 px (about 38 px needed); then re-run the census. Keno, roulette and arcade need the same check on their own bet rows.
 
 - Tried (2026-12-10, set 1459; parked): Lottery's Draw at 900 by 700 (the decided scroll, 737 px at set 1457). Attempt 1 (panel padding 14 to 8 px, grid gap 6 to 4 px, draw area 58 px minimum, 900 to 1100 px wide and 700 px tall or less): Draw 713 px, tap 0 under 44 px, overlap 0, still 13 px below. Attempt 2 (the same, plus the draw area minimum 50 px and balls 46 px): Draw still 713 px, so the draw area's height is not the limit here. RESOLVED in set 1460 (UI-O1460-1, app.css): the probe found the cause (the game head's 12 px margin and the section's 12 px row gap, not the draw area), and the same gaps lottery.css uses in its small band fit the Draw at or above 700 px at 900 by 700 and 1100 by 700. Entry kept for the record.
 - Parked (2026-12-10, set 1423): the games lane's two-column card template (Bridge Hands, Lantern Row, Rope Knots; Deal bottom 408 to 425 px at 568 by 320, the same `.bj-panel` and chips). The two attempts in the Bridge Hands entry apply to the whole family, so it is parked as one item: decided scroll at 568 by 320. Unblock: a bet-line restack in the games lane's card CSS (logged in `docs/lanes/cross-lane.md`).
@@ -8632,6 +8633,19 @@ The queue has no unblocked item. Five new items, each with its check:
 3. Pack Rip stage at 360 by 800 (fold-check, clip-scan and overlap-check on the Pack Rip route). Check: as stated above.
 4. Focus return at 360 by 800 on Gem Rush's Paytable. Check: focus not returned 0.
 5. Overlap census at 360 by 800, two halves. Check: 0 pairs.
+
+## Set 1490 (2026-12-10): the portrait and census checks (items 1 to 5); census found a parked class
+- Item 1, fold-check at 320 by 568 on the four slot machines: all four fold (Gem Rush 765 px, Gem Rush HD 751, Vault Boost 711, Vault Rush 752; fold 568): decided scroll, the smallest portrait phone (outside the committed bars).
+- Item 2, portrait 360 by 640, every route, two halves: 156 + 102 = 258 folds now; the pre-set-1480 tree (c226c363e) gives 157 + 102 = 259. Route lists diffed: no route folds now that fitted before; one route (scratch) now fits. No regression.
+- Item 3, Pack Rip (packrip) at 360 by 800: fold 0, clip 0, overlap 0 pairs.
+- Item 4, focus return at 360 by 800 on Gem Rush's Paytable: 2 dialogs, 0 focus lost.
+- Item 5, overlap census at 360 by 800, two halves: 39 pairs on keno, mines, roulette and arcade, parked in Blocked (see above).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1491 (three items; start item 1 next)
+1. Mines at 360 by 800: the cross-lane fix in css/mines.css parked above (shrink .mn-grid at max-width 400 and max-height 820), then the mode row must clear 600 px. Check: the 3 mines row top at least 8 px above the bet panel's top; clip 0; overlap 0 on mines and minesboost; cross-lane line in docs/lanes/cross-lane.md; audit at 360 on mines.
+2. Keno at 360 by 800: measure the last grid row under the sticky bet bar at rest. Check: the same decision recorded (fix if a rule in css/app.css reaches it, otherwise park with the figures).
+3. Arcade at 360 by 800: the "Plays" and "This week" overlap (6 by 48 px). Check: 0 overlapping pairs on arcade at 360 by 800.
 
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
