@@ -8245,3 +8245,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: lobby tap size at 1024 by 600 (tap-size.cjs --width 1024 --height 600 --ids lobby). Check: 0 under 44 px.
 - Next: item 7 (clip scan at 1024 by 600 on lottery) is the next run; item 6 is parked until the element probe is run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1466 (2026-12-10): Vision 6 (the 1024 by 600 probe on lottery) and Vision 7 to 10 (clean)
+- Vision 6, element probe at 1024 by 600 on lottery: game head 83 to 112 (margin 4 px), stat strip 122 to 179, panel 185 to 525 (340 px tall: the 39 px number grid is the bulk), ball row 531 to 603, status line 609 to 633, Draw row 639 to 695, odds 701 to 939. The Draw needs about 95 px to reach 600 px. The tablet rule (UI-O1456-1, nine columns, 44 px) and the spacing rule (UI-O1460-1) do not apply below 700 px tall. Stacking tweaks at this height would compress the grid and the panel too far, so Lottery at 1024 by 600 is a decided scroll. The layout that could fit it is a two-column card at this height (the grid beside the draw and the actions); that is a Vision item, not a rule.
+- Vision 7, clip scan at 1024 by 600 on lottery: 0 clipped text.
+- Vision 8, text widows at 1024 by 600 on the card family: 848 paragraphs and titles, 0 one-word last lines.
+- Vision 9, focus return at 1024 by 600 on lottery's Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 10, lobby tap size at 1024 by 600: 31 pointer targets and 1 search clear button, 0 under 44 px.
+- Decision: no code change; Lottery at 1024 by 600 stays a decided scroll (Draw 695 px).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1466, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: a two-column Lottery at 1024 by 600 (the grid on the left, the draw and actions on the right, only at this height): attempt once in app.css. Check: Draw bottom at or above 600 px, tap size 0 under 44 px, overlap 0 at 1024 by 600 and 1024 by 768; otherwise revert and park.
+7. NEW: overlap census at 1024 by 600 on the lobby (overlap-check.cjs --width 1024 --height 600 --ids lobby). Check: 0 new pairs.
+8. NEW: keyboard reach at 1024 by 600 on lottery (audit.cjs keyboard --ids lottery --report FILE). Check: clean.
+9. NEW: contrast at 1024 by 600 on lottery (audit.cjs contrast --ids lottery --widths 1024). Check: exit 0.
+10. NEW: landscape check at 1280 by 600 on lottery and the card family, as a count (landscape-check.cjs --viewports 1280x600 --ids ...). Check: count recorded; any route newly below the viewport is named.
+- Next: item 7 (overlap census at 1024 by 600 on the lobby) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
