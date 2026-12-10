@@ -911,7 +911,7 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 .dice-message { text-wrap: balance; }
 
 @media (max-width: 768px) {
-  body .ck-pays:has(> .ck-pay:nth-child(3)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 8px; }
+  body .ck-pays:has(> .ck-pay:nth-child(3)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; align-items: stretch; gap: 8px; } /* UI-1776-2: the cells stretch, so the pills in a row share their top, bottom and both edges (Nudge Reels' last row sat 20 px lower and 16 px further left than its neighbours at 390) */
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: stretch; text-align: center; } /* UI-L0A-1: the spanning pill fills the row, so it reads as a full-width row, not a centred lone pill */
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay { text-wrap: balance; text-align: center; }
   /* UI-1776-1 (cross-lane change for the games lane: the two-pill odds rows of Lone One, Lone One Boost and Rising stacked 1 over 1 at 390 px, because only three-pill rows had a grid): a two-pill row shares one row, the pills take equal widths and wrap their text inside. Measured with the pill-row probe (scratchpad pills.cjs): Lone One 2 rows before. */

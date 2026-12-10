@@ -2,6 +2,13 @@
 
 The golden frame around the reels is stored as one picture per screen density; twelve of those pictures (the base and the Boost frame, 480 to 816 px wide) are re-encoded with sharper colour handling and are 120 KB smaller in all (a 3x phone's frame goes from 39 KB to 22 KB), reading at least as well as before against the source art. Side-by-side screenshots of the machine look the same.
 
+## Art lane: the Stadium (Penalty) lobby tile loads a picture for its width
+
+The Penalty lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The penalty stage is unchanged.
+## Games lane: new game Dice Hands and Dice Hands Boost
+
+- Five dice ranked like a poker hand, with the dice that make the hand outlined gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
 
 The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
