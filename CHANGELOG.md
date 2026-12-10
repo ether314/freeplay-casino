@@ -1,3 +1,7 @@
+## UI lane: Pack Rip's Rip pack fits on a wide landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Pack Rip puts the pack on the left and the tiers, pips and Rip pack button on the right. At 844 by 390 the Rip pack button now sits above the fold (it was at 630px); at 667 by 375 it is at 412px, down from 640px.
+
 ## UI lane: the gem and coin games' Launch and Drop fit on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right. Launch and Drop now sit above the fold at both sizes (they were at 824 to 882px), with no overlaps and no touch target under 44px.

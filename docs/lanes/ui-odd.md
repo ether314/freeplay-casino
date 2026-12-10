@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Pack Rip at 667 by 375 (set 1511): Rip pack 412 px (640 base; 844 by 390 now passes, UI-O1511-1 with its compaction). Tried twice, parked: (1) a 200 px stage minimum at 380 px tall or shorter (UI-O1511-2): no change, because the stage's height also comes from its calc(var(--cw)) minimum in css/packrip.css (a games-lane file, not edited); reverted. (2) the tier and pip compaction at this size gave 412 px. Needs the stage's own height (packrip.css) at short heights: a cross-lane change for the games lane, to be decided next set, or a decided scroll.
+
 - (Set 1510, the landscape bars) none parked yet.
 
 - Dice Race and Dice Race Boost at 568 by 320 (Race 437 px, both; base 437 and 454 on the set 1502 commit): Tried twice, parked as a decided scroll. (1) the two-column rule with the panel in the right column: Race 0 folds but 36-pair overlap in the set 1504 run (the bet tools in a narrow column), then 2 pairs at a 0.9/1.1 split, then 0 pairs at 0.75/1.25 with 8 chips at 37 px; (2) with the chips at 44 px minimum width: 0 small targets but 4 overlapping pairs. Reverted both (set 1508). A third layout would need the bet tools redrawn, not a CSS rule.
@@ -8848,7 +8850,7 @@ The queue has no unblocked item. Five new items, each with its check:
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)
-1. Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.
+1. (844 by 390 DONE, UI-O1511-1 with compaction; 667 by 375 PARKED at 412 px, see Blocked) Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.
 2. Bingo at 844 by 390 and 667 by 375 (Call 884 and 894 px): the 480 to 700 rule (UI-O1505-2, card in the left column, cells 44 px) extended to the landscape band. Check: Call at or above the bar; tap-size 0 under 44 px; overlap 0.
 3. Marble Race at 844 by 390 and 667 by 375 (Start race 926 and 936 px): the landscape-band marbles two-column rule (UI-O1504-2 pattern). Check: Start race above the bar, overlap 0, tap 0 under 44 px.
 
