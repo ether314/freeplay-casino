@@ -6757,3 +6757,37 @@ The queue has no unblocked item. Five new items, each with its check:
 - Full 568 by 320 run: 363 screens, 19 below, sideways 0 (from 20). Known set minus Symmetry Grid pair.
 - Vision 4 is done. Next: Vision 1 (coinflip, pickbox and boost at 568 by 320).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1368 (2026-12-10): Pick a Box and its boost at 568 by 320 (Vision 1, UI-O1365-2)
+- Measured first: Deal at 383 px (both routes), 63 px below the fold. The stack: pick grid 100 px, message 24, pays row 29, bet panel 110.
+- Change (UI-O1365-2, app.css end of file): the two-column arrangement of Latin Check (UI-O1326-1), at landscape up to 330 px high only. The pick grid and pays row go left; the bet panel takes 0.88 zoom at the top of the right column; the message sits under it at 0.8. The hint stays (left column, below the fold).
+- Measured: Pick a Box and boost at 568 by 320, 667 by 375 and 844 by 390: 0 below. Audit at 320 and 390: clean. text-widows: 0. focus-return at 568 by 320: clean.
+- Full 568 by 320 run: 363 screens, 16 below, sideways 0 (from 19). Remaining set: coinflip, envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots and boost, vaultboost, vaultrush, wrath.
+- Coinflip is not a fold (fold-check reports a 0 px gap above its stage only). It is still in the landscape-check list at 568 by 320 (Deal below the viewport); it stays in Vision 1 with pickbox.
+- Vision 1 partly done; coinflip is the rest. Next: coinflip (Vision 1), then the sins group (Vision 2).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1369 (2026-12-10): Coin Flip and its boost at 568 by 320 (Vision 1 finished, UI-O1365-3)
+- Measured first: Flip at 479 px (159 px below the fold). The bet panel is 261 px wide in the stack and its own children stack vertically (label, amount, tools, Flip), so it is 152 px tall.
+- Change (UI-O1365-3, app.css end of file): the Latin Check two-column arrangement (UI-O1326-1), at landscape up to 330 px high only. The coin and mode buttons go left; the bet panel takes 0.88 zoom at the top of the right column. Flip now sits at 251 px (bet panel bottom).
+- Measured: landscape-check 568 by 320, 667 by 375 and 844 by 390 on coinflip and coinflipboost: 0 below. Audit at 320 and 390 on coinflip: clean (the id `coinflipboost` is not a route; the boost shares the base class). text-widows: 0. focus-return at 568 by 320: clean.
+- Screenshot at 568 by 320 (scratchpad): Flip, chips and the tools are visible; the payout text is cut below the fold (scrolled, like the other stacks).
+- Full 568 by 320 run: 363 screens, 16 below, sideways 0. Coin Flip left the list. One route, blackjackboost, appeared in this run only (Deal 642 px in the full sweep); it measures 0 folds alone (`fold-check`, `landscape-check --ids blackjackboost,blackjack`: 0 below in both). Recorded as a sweep flake: the next full run checks it again. If it folds again, it goes to Vision with its own measurement.
+- Vision 1 is done (pickbox and coinflip). Next: Vision 2, the sins group at 568 by 320 (envy, greed, gluttony, lust, pride, sloth, wrath).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1370 (2026-12-10): Vision 2 and 3 measured (stage screens, scroll decided in set 1333); the 667 by 375 regression run is clean
+- Vision 2 and 3, measured at 568 by 320 with `fold-check`: Spin bottoms envy, greed, gluttony, lust, pride, sloth, wrath 805 px; gem3d 865; gemhd 847; vaultboost 856; vaultrush 866. These are stage screens whose picture is about 700 px tall at short heights. The fix is a shorter stage picture, which is the art lane's file (the request is in `docs/lanes/cross-lane.md`, 2026-12-04). Set 1333 decided the scroll for stage screens, and these numbers confirm it is 480 to 550 px short, not a few pixels. Decision: stays as decided. Not a fix in this lane. Vision 2 and 3 are closed by that decision; the cross-lane request stands.
+- Full 667 by 375 run on the merged tree (after sets 1365 to 1369): 363 screens, 15 below, sideways 0. The list is the known set from set 1358 (envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots, slots boost, vaultboost, vaultrush, wrath). No regression from the 568 by 320 changes; the new layouts apply only up to 330 px high (and up to 430 px for the sets 1365 zoom rules, which 667 by 375 does not reach for the two-column routes: 375 px is above 330 but the rules at 430 px are tested in set 1365's notes).
+- Blackjack Boost: not below in this run (the set 1369 full run listed it once; two isolated checks measured 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1370, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. Full 568 by 320 run again after the next games-lane merge. Check: the count is 16 or lower, with blackjackboost not in the list; a new route gets its own rule in its own section (set 1365 pattern).
+2. Two-column routes at 390 by 844 (portrait) are unaffected by the landscape-only rules. Check: `fold-check --width 390 --height 844` on mirrorrun, pairingup, symmetrygrid, pickbox, coinflip and boosts: 0 folds.
+3. Overlap check at 568 by 320 on the new two-column routes (the arrangement can put the right column over the left). Check: `tools/ui/overlap` (or the equivalent probe in the scratchpad) reports 0 overlapping pairs on the twelve routes.
+4. Text widows at 568 by 320 on the new two-column routes (the bet panel is narrower under the zoom). Check: `text-widows --ids <the twelve> --widths 568` reports 0 one-word last lines.
+5. The lobby at 568 by 320 after the new games (their tiles): the first tile's PLAY stays in view (the lobby figure is 282 to 567 px, set 1357's probe). Check: `lobbytap` or the lobby probe reports the first tile's PLAY bottom at or under 320 px on the new tile count, or the figure is recorded as a finding.
+- Next: item 2 (390 by 844 regression for the twelve routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
