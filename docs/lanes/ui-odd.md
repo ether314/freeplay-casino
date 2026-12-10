@@ -8892,6 +8892,10 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1537 (2026-12-10)
+- Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
+- Items 1 and 2: carried, not started in this set.
+
 ## Queue for set 1537 (start item 1 next)
 1. Over-Under's mode buttons at 568 by 320 (`button.dice-mode` 130 by 35 px, four per route pair) and the 40 px bottom buttons (Dice Duel, Coin Streak, Ladder, Over-Under; 44 px after the set 1536 chip change: 12 small targets left in the eight routes). The zoom of their panel or button rules in the 330 band near css/app.css line 2106 onward. Check: `tap-size --width 568 --height 320 --ids diceduel,diceduelboost,coinstreak,coinstreakboost,ladder,ladderboost,overunder,overunderboost` counts 0 under 44 px, with `fold-check` showing the main action above 320 px and `overlap-check` at 0.
 2. The face-pick families' 0.8 chip zoom (css/app.css lines 2126 and 2134, Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick, Chuck-a-luck's family neighbours): the same check, one family at a time (chip zoom 1 probe first with `chipzoom.cjs` and `R=<route>`).
