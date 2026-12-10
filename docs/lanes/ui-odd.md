@@ -5990,3 +5990,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run (33 rows plus the header).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision items (1), (2), (3) and (5) in set 1277; the stage routes stay the recorded trade-off.
+
+## Set 1279 (2026-12-10): bet tools back inside the 16 px gutter (Vision item 2)
+- Rule UI-O1279-1 (base classes suithunt, cherryscatter, vaultkey, dragontiger, baccarat; boosts share them): the bet tools' gap 4 px and button side padding 8 px, in this size only. Before: the rightmost bet control reached 567 px on five routes (the screen edge, past the 552 px gutter). After: 551 px on all five.
+- Measured: gutter check (rightmost element) 551 px on all five; landscape check at 568 by 320 for the ten routes (both variants): main action below the viewport 0; sideways 0. Audit at 320 and 390 clean (7 game screens and the lobby).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1) stage routes, (3) Dragon Tiger caption placement, and (5) re-measure the 342 to 396 px group after the games lane's latest commits.
