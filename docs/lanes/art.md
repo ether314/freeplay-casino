@@ -15441,7 +15441,19 @@ QUEUE 91 (written 2026-12-10, each item names its check):
 - (b) Plain tiles: read three more unread names (Bridge Hands, Rope Knots, Lantern Row) at 2x. Check: each read recorded here; a count mismatch fixed with its check.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after the next fix. Check: exit 0.
 
-NEXT (queue 91, written 2026-12-10): (a) the cross-lane.md line for the Keno backdrop.
+- (b) DONE (2026-12-10), three plain tiles read at 2x:
+  - Bridge Hands ("Five cards dealt"): five cards, mixed suits. Matches. No change.
+  - Rope Knots ("Seven ropes, 14 ends tied at random"): DEFECT, the picture showed two ropes. Fixed: `artRopeKnots` now draws seven ropes between 14 ends. Re-read at 2x: matches.
+  - Lantern Row ("Twelve lanterns, lit or dark"): DEFECT, the picture showed eight lanterns. Fixed: `artLanternRow` now draws twelve (two lit at each end, eight dark between). Re-read at 2x: matches.
+  - Checks: audit `--ids ropeknots,ropeknotsboost,lanternrow,lanternrowboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 and 320 px clean. Changelog line added.
+- (c) Standing: badge screen at 390 and 320 px clean (above).
+
+QUEUE 92 (written 2026-12-10, each item names its check):
+- (a) Find three plain tiles with zero mentions in these notes (`grep -c "<name>" docs/lanes/art.md` for each `art: gameArt.` name in `js/main.js`) and read them at 2x. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read Rope Knots and Lantern Row at 320 px (`scratchpad/lobby/tile320.cjs`), since their dark runs and seven strands are tightest on a narrow phone. Check: each read recorded; a measured defect fixed with audit at 320.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after any fix. Check: exit 0.
+
+NEXT (queue 92, written 2026-12-10): (a) find and read three plain tiles with zero mentions in these notes.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

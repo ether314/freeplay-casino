@@ -1,3 +1,7 @@
+## Art lane: the Rope Knots and Lantern Row pictures show the tile's counts
+
+The Rope Knots picture showed two ropes; the copy says seven ropes tied at 14 ends, so it now draws seven ropes between 14 ends. The Lantern Row picture showed eight lanterns; the copy says twelve, so it now draws twelve (two lit at each end, a dark run between).
+
 ## Art lane: the Coin Towers picture shows the six-coin goal
 
 The picture had ten coins on four piles; the game starts with six coins and solves to 3-2-1. The picture now shows the 3-2-1 goal with six coins on three piles.
