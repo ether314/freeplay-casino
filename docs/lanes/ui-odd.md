@@ -6549,3 +6549,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. Lobby tile name line at 320 px: the longest game name fits on two lines without clipping. Check: `name-check.cjs --ids` on the lobby tile text (measured with a scratch probe) shows no clipped tile name.
 
 - Next: queue item 1.
+
+## Set 1341 (2026-12-10): queue 1 to 3 done; Vision 1 and 2 checked (no change)
+- Queue 1, small text at 390 by 844 on the four new games: 0 elements under 11 px.
+- Queue 2, picture gap on the new games: vacuous (neither route has a picture).
+- Queue 3, audit at 580 and 667 on the four new games: clean.
+- Vision 1, the lobby search input at 390 by 844: 358 by 44 px. Meets the target.
+- Vision 2, the topbar at 390 by 844: the sound button 94 by 44 px. Meets the target.
+- Next: Vision 3 (Paytable focus at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
