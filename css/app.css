@@ -2187,3 +2187,14 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.headsredboost) .hl-row { zoom: 0.8; }
   body .game:is(.twodice, .twodiceboost) .dice-stat { zoom: 0.7; }
 }
+
+/* UI-O1263-1: Compass Pick, Domino Chain, Orbit Match and Ring Echo at 568 by 320: the bet line in the controls column wraps to three rows (116 px), so Deal ends 336 px down. Draw the bet line at 85% with its Deal padding at 10 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.compasspick, .compasspickboost, .dominochain, .dominochainboost, .orbitmatch, .orbitmatchboost, .ringecho, .ringechoboost) .bet-line { zoom: 0.85; }
+  body .game:is(.compasspick, .compasspickboost, .dominochain, .dominochainboost, .orbitmatch, .orbitmatchboost, .ringecho, .ringechoboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1263-2: the boosts of the same four (their section class is the base game's, so this names the base class), 9 px over after 1263-1: the chip row is drawn at 80%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.compasspick, .dominochain, .orbitmatch, .ringecho) .bj-panel > .chips { zoom: 0.8; }
+}
