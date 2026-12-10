@@ -52012,3 +52012,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The text widows at 533 px on the lobby and game headers (the band check). Check: `text-widows --ids lobby,dice,keno,packrip --widths 533` 0 one-word last lines.
   5. The 533 px audit on dice, keno and packrip (`audit --ids dice,keno,packrip --widths 533`). Check: exit 0 written here.
 - Start: queue item 1 (the same bet-panel family at 533 by 768).
+- set 1655 (queue 1 of set 1654): the bet-panel family at 533 by 768 (headsred, rps, threecard, twodice and their boosts): 8 routes, 8 action buttons measured, 0 folds. Only sixsymbols and its boost are folds at this size (set 1653, parked in Blocked).
+- Queue status (set 1655): item 1 done. Items 2 to 5 remain. Start: item 2 (the 533 by 768 fold census in four chunks).
