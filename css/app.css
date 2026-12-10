@@ -255,6 +255,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 .mini-card .ms { font-size: 34px; }
 .mini-card:nth-of-type(2) { transform: rotate(-10deg) translateX(14px); }
 .mini-card:nth-of-type(3) { transform: rotate(9deg) translateX(-14px); }
+.art-rl .mini-card:nth-of-type(2) { transform: rotate(-10deg) translateX(-6px); } /* Let It Ride: the ace's spade clears the king */
 @media (hover: hover) { .tile:hover .mini-card:nth-of-type(2) { transform: rotate(-16deg) translateX(4px); } }
 @media (hover: hover) { .tile:hover .mini-card:nth-of-type(3) { transform: rotate(15deg) translateX(-4px); } }
 .mini-chips { position: absolute; z-index: 3; right: 20%; bottom: 14px; display: flex; flex-direction: column-reverse; }
