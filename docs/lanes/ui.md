@@ -52334,3 +52334,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Keno at 1280 by 800 (desktop, unchanged): `audit shots --ids keno --widths 1280 --height 800`, read by eye; the rule must not reach the desktop.
 5. Record the Keno decision in the notes and a changelog line, then close the Keno item under the layout question (set 1592) in the notes.
 - Queue status (set 1688): none done. Start: item 1.
+- CORRECTION to set 1687 item 5 and set 1688 item 1 (found when starting set 1688): Keno's bet dock is already sticky at phone widths (css/app.css, the `.game.keno .bj-panel` sticky rule at about line 1237, `display: contents` on the keno panel at about line 1271, UI-B1297 and UI-B1340). Option (b) was shipped before this set; the set 1592 decision assumed the dock is pinned once the page is scrolled. fold-check measures the position at scroll 0, so the 1289 px and 1458 px figures are the un-scrolled position of a pinned dock, not a missing one. Set 1688 is revised: the first check is a scrolled screenshot, not a new rule.
+
+## Set 1688 (revised; each item names its check)
+1. Add `--scroll Y` to `tools/ui/audit.cjs shots` (the `scrollTo` helper already exists at about line 614). Check: `audit shots --ids keno --widths 390 --height 664 --scroll 600` read by eye: the bet row (BET, Halve, Double, Clear, Play) is pinned at the bottom of the phone screen.
+2. The same at 414 by 736 and 320 by 568 (`--scroll 600`), read by eye: the pinned row does not cover the last row of numbers in a way that blocks a tap (overlap-check on the scrolled page is not in the tool; read by eye and record).
+3. Keno Boost (`kenoboost`), the same two screenshots at 390 by 664 with `--scroll 600`.
+4. Keno at 1280 by 800 with `--scroll 600`: the dock is not pinned at desktop (the rule is phone-only); read by eye.
+5. Record the result in the notes and close the Keno layout question (set 1592) as "pinned on scroll, verified by screenshot", with a changelog line only if the pinned row looks different from the set 1592 copy.
+- Queue status (set 1688): none done. Start: item 1.
