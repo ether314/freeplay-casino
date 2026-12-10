@@ -51823,3 +51823,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. fold-check at 1024 by 768 for the game screens. Check: the folds count per chunk in this file.
   5. Contrast audit on the lobby after the set 1576 tap change (the progress table only; re-run for `progress`). Check: `audit contrast --ids progress --widths 390 --report FILE` exits 0.
 - Start: queue item 5 (contrast on progress).
+- set 1595 (queue 5): `audit contrast --ids progress --widths 390` is clean (1 screen at 390 px). The set 1576 tap change did not touch colour, so nothing else is needed.
+- Queue status (set 1595): item 5 of set 1594 is done. Next: item 1 (keno's static bet line at 664, set 1592). Start: that item.
