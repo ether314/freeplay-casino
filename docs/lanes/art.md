@@ -14883,7 +14883,15 @@ QUEUE 43 (written 2026-12-10, each item names its check):
 - (b) Vision: Quick Draw's disc (queue 32 a) and the Lucky Wheel share a green-and-gold look. Check: the two tiles read side by side at 2x; decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 43, written 2026-12-10): (a) Lucky Wheel pointer, decision.
+- (a) DECIDED, no change (2026-12-10): Lucky Wheel has no pointer. A spinning wheel reads as a spin without one, and a pointer would be a new element for a single tile. Rejected alternative: add a pointer.
+- (b) DECIDED, no change (2026-12-10): Quick Draw and Lucky Wheel share a green-and-gold palette but read as different games (a disc over a sunset; a coloured wheel on gold).
+
+QUEUE 44 (written 2026-12-10, each item names its check):
+- (a) Vision: the Lucky Wheel boosted tile's BOOSTED badge sits over the wheel's top edge at 390. Check: tile read at 390, decision recorded.
+- (b) Vision: count the lobby pictures with no text in them at all (only shapes): list them and read the three most abstract at 390. Check: list recorded, three tile reads at 390, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 44, written 2026-12-10): (a) Lucky Wheel badge at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
