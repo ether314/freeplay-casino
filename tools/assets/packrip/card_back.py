@@ -86,7 +86,7 @@ def main():
     jobs = []
     for i, t in enumerate(tiers):
         title, d, m, l, g = table[t]
-        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + list(table).index(t), ' "%s"' % (theme or ("gold" if t == "gold" else "")) if (theme or t == "gold") else ""))
+        jobs.append('("%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (os.path.join(out, "back-%s.png" % t), title, *d, *m, *l, *g, 31 + list(table).index(t), ' "%s"%s' % (theme or "gold", ("" if t == "gold" or not theme else " %d" % (1 + ("sprout", "ember", "prism").index(t)))) if (theme or t == "gold") else ""))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prback-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *back-jobs* '(\n" + "\n".join(jobs) + "\n))\n")
