@@ -15428,6 +15428,19 @@ QUEUE 90 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
 
 NEXT (queue 90, written 2026-12-10): (a) find three unread plain tiles and read them at 2x.
+- (a) DONE (2026-12-10), three unread plain tiles read at 2x:
+  - Water Jugs ("A 3-unit and a 5-unit jug"): two jugs, the right one taller, the water level in each. Matches. No change.
+  - Longest Climb ("Nine shuffled tiles"): nine tiles 1 to 9. Matches. No change.
+  - Coin Towers ("Six coins on six piles, then Bulgarian solitaire to 3-2-1"): DEFECT, the picture showed four piles and ten coins (3, 2, 1 and 4). Fixed: `artCoinTowers` in `js/games/new-game-art.js`, now the 3-2-1 goal, six coins on three piles, centred. Re-read at 2x: matches. Audit `--ids cointowers,cointowersboost --widths 320,390` exit 0; picture-gap exit 0 (101 of 384); badge screen clean at 390. Changelog line added.
+- (b) DONE: the Keno backdrop record is in `REVIEW.md`? Not yet: queue 90 (b) is still open, see the next line.
+- (c) Standing: badge screen at 390 px clean (above).
+
+QUEUE 91 (written 2026-12-10, each item names its check):
+- (a) Queue 90 (b): write the Keno backdrop line into `REVIEW.md` (a record for the ui or art owner, not a person item): the bubbles behind the BOOSTED pill at 390 px, about 7 CSS px, with the measurement in art.md. Check: the line is in REVIEW.md.
+- (b) Plain tiles: read three more unread names (Bridge Hands, Rope Knots, Lantern Row) at 2x. Check: each read recorded here; a count mismatch fixed with its check.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after the next fix. Check: exit 0.
+
+NEXT (queue 91, written 2026-12-10): (a) the REVIEW.md line for the Keno backdrop.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

@@ -1,3 +1,7 @@
+## Art lane: the Coin Towers picture shows the six-coin goal
+
+The picture had ten coins on four piles; the game starts with six coins and solves to 3-2-1. The picture now shows the 3-2-1 goal with six coins on three piles.
+
 ## Art lane: the diamond and bars win glows load 18 to 39 KB less
 
 When the diamond or the bars win on a laptop or a tablet, its glow now loads the original 19 KB or 42 KB picture instead of a re-cut 58 KB or 60 KB copy; the four gems save 5 to 7 KB each. The glow looks the same.
