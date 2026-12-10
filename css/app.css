@@ -2640,3 +2640,5 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (max-width: 560px) and (max-height: 600px) { body .game.plinko .pl-last { min-height: 0; } body .game.plinko .pl-screen { width: min(160px, 100%); gap: 4px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; } }
 /* UI-1681 item 2 (attempt 3): at 600 px tall or less the Plinko caption is 18 px with no margin, and the chip row sits closer to it. */
 @media (max-width: 560px) and (max-height: 600px) { body .game.plinko .dice-message { font-size: 18px; line-height: 1.25; margin: 0; } body .game.plinko .bj-panel { margin-top: 0; } }
+/* UI-1685 item 5: phones 601 to 760 px tall (414 by 736 and similar; shorter phones keep the 600 px rule): the same Plinko sizes as the 700 px rule above, so Drop is in view. */
+@media (max-width: 560px) and (min-height: 601px) and (max-height: 760px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }

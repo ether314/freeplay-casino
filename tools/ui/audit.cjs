@@ -691,9 +691,11 @@ async function contrast(browser, base) {
   const findings = [];
   let screens = 0;
   for (const w of widths) {
-    const h = w < 700 ? 844 : 900;
+    const h = opt.height ? Number(opt.height) : w < 700 ? 844 : 900; // set 1685: --height H sets the viewport height in contrast too (it was ignored)
     await workers(ids, WORKERS, async () => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
+      // set 1685: --seed-recent in contrast too (the set 1682 seed was added to shots by mistake)
+      if (process.argv.includes('--seed-recent')) await page.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
       // AUDIT_MEDIA_CONTRAST=more measures the lobby as a person who asks for more contrast sees it (UI-V460-5); unset, nothing changes
       if (process.env.AUDIT_MEDIA_CONTRAST) await page.emulateMedia({ contrast: process.env.AUDIT_MEDIA_CONTRAST });
       const ctx = { page, id: 'lobby' };

@@ -8,6 +8,10 @@ On a large phone held sideways at three times screen scaling (an iPhone Pro Max 
 ## Art lane: Coin Pattern shows an ordered pattern
 
 The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 736 px tall
+
+On phones 601 to 760 px tall (414 by 736 and similar), Plinko uses the same smaller board and chips as the shorter phones, so Drop is in view. It was 819 px down.
+
 ## UI lane: Plinko's Drop button is above the fold on a phone 568 px tall
 
 On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
