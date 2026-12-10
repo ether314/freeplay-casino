@@ -8571,6 +8571,17 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Keyboard reach at 375 px on the lobby and Lottery (audit.cjs keyboard --ids lobby,lottery --widths 375). Check: no unreached control, no focused control without an outline.
 3. Name and title checks at the 375 width (name-check.cjs and title-check.cjs). Check: both exit 0.
 
+## Set 1486 (2026-12-10): contrast, keyboard and name and title at 375 px, all clean
+- Item 1, contrast at 375 px on 17 card and Lottery screens: clean.
+- Item 2, keyboard reach at 375 px on the lobby and Lottery: clean (2 screens).
+- Item 3, name-check and title-check: 399 game routes, 0 mismatches; both exit 0.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1487 (three standing checks after the set 1480 CSS merge; start item 1 next)
+1. Landscape sweep at 568 by 320 (landscape-check.cjs --viewports 568x320 on the card family and Lottery). Check: the only below-viewport routes are the decided 17 (set 1435).
+2. Fold check at 412 by 915 (fold-check.cjs --width 412 --height 915 on the card family and Lottery). Check: Lottery the only fold.
+3. Landscape sweep at 667 by 375 (landscape-check.cjs --viewports 667x375). Check: Lottery the only fold, as recorded in set 1436.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
