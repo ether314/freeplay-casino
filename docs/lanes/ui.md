@@ -52711,3 +52711,5 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. `node tools/ui/title-sizes.cjs` at 1280 after the arcade reads (regression): at most two title sizes per width. Check: exit 0 with the count recorded.
 - Queue status (set 1717): all five open; start with item 5 (a measurement, quickest), then item 1.
 - set 1717 item 5 (`title-sizes`, 1280): 374 routes, 2 title sizes (26px on 346, 30.4px on 9), within the limit of two. Pass.
+- set 1717 item 4 (Keno desktop board at 1280 by 800, `keno-1280-1.png`, by eye): the 80-cell grid, the "0 of 10 picked" line with Quick pick and Clear, the prize pills in two rows, the chips and the bet dock with Play are all in view. The cells behind the board's middle (13, 14, 23, 24) show a faint piece of the background art through them; it is the board's own decoration and reads as texture, not a fault. Pass; no change.
+- Queue status (set 1717): items 4 and 5 done; items 1, 2 and 3 open.
