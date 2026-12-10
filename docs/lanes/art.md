@@ -15010,7 +15010,16 @@ QUEUE 55 (written 2026-12-10, each item names its check):
 - (b) Vision: Code Breaker at 2x: the secret code and the guess rows must read as a code-breaking board. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 55, written 2026-12-10): (a) Symmetry Grid tile at 2x.
+- (a) DONE, no change (2026-12-10): Symmetry Grid at 2x shows a 3 by 3 light-and-dark grid with a dashed mirror line.
+- (b) DONE, no change (2026-12-10): Code Breaker at 2x shows a hidden secret code (?, ?), a guess of 1 3 2 and one black and one white mark.
+- (c) Not needed: no picture changed in queue 55.
+
+QUEUE 56 (written 2026-12-10, each item names its check):
+- (a) Vision: Round Robin at 2x: count the matches (the arrows) against the ten the copy says. Check: count recorded, tile read at 2x, decision recorded.
+- (b) Vision: Room Booking at 2x: the five bookings and the room lanes must read. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 56, written 2026-12-10): (a) Round Robin matches at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
