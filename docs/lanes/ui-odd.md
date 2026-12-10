@@ -8771,7 +8771,9 @@ The queue has no unblocked item. Five new items, each with its check:
 - Fix (css/app.css, UI-O1492-1 band rule): the tool row goes to zoom 1 (pm-btn 44 px), the HUD goes to zoom 1 and its `.step` buttons to 44 px (trials on gem3d at 900 by 600: zoom 1 with 44 px steps gives SPIN 463 px; zoom 0.9 with 40 px steps gives 438 px). Chosen: zoom 1 with 44 px steps, because SPIN stays on screen (fold 600) and the touch target is the rule the lane checks.
 - Rejected: zoom 0.9 with 40 px steps (a target under 44 px for no layout gain that matters at this height).
 - Result on the six slot routes (gem3d, gemhd, vaultboost, vaultrush, slots, slotsboost): folds 0 at 900 by 600 and 1100 by 700; tap-size under 44 px 0 (was 12 after the tool-row fix); overlap 0 pairs at 900 by 600.
-- Not yet done: the full 396-route tap recount at 900 by 600 (it is the rest of item 1). Next: item 2 (412 by 915 fold census), then items 3 to 5.
+- Item 1 done (full 396-route recount at 900 by 600, after the fix above): under 44 px were 160 keno cells (35 px, decided: board density) and 13 arcade links. The 13 are fixed: the Back link's breakpoint started at 901 px, not 900 (fixed to 900, 11 routes), and the hub's two text links at 20 px (Whack-a-Gem and the achievements count) are 44 px in a band-only rule in css/app.css (UI-O1499-1, set 1499). Their CSS is in css/minigames.css (features lane); the override stays in this lane's file, so no cross-lane change. Result: the eleven arcade routes at 900 by 600: 0 folds, 0 overlaps, 0 under-44 px targets. Remaining under 44 px: the keno board's 160 cells (decided).
+- Item 2 done (412 by 915 fold census, two halves): 1 fold, Lottery Draw at 924 px (fold 915), as set 1487 decided. Half B: 0 folds.
+- Next: item 3 (overlap census at 1100 by 600, two halves), then items 4 and 5.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Vision list (refreshed after set 1493, superseded by the list above)
