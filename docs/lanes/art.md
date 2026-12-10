@@ -15382,6 +15382,11 @@ QUEUE 86 (written 2026-12-10, each item names its check). Vision list (from the 
 - (c) Vision: a phone-width (320 px) read of the three tallest pictures (the Dial Spread faces, the Balance Beam, the Bracket tree) to confirm they fit their tiles at 320. Check: each read recorded here; a clipped shape fixed with its check.
 
 NEXT (queue 86, written 2026-12-10): (a) the badge check on Mirror Run Boost and Chain Reaction Boost.
+- (a) DONE, no change (2026-12-10): Mirror Run Boost ("seven symbols in a row": seven symbols; the badge clears them) and Chain Reaction Boost ("eight colored cells": eight cells, the popping run; the badge clears them).
+- (b) DONE, no change (2026-12-10): Gear Train Boost ("three meshed gears": three gears; the badge clears them), Room Booking Boost ("five bookings and rooms": five blocks; the top-left block clears the pill by about 5 px).
+- (c) Next: queue 86 (c), the 320 px read of the three tallest pictures.
+
+NEXT (queue 86 c, written 2026-12-10): the 320 px read of Dial Spread, Balance Beam and Bracket.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
