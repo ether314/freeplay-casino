@@ -12,16 +12,23 @@ level, and keeps the level with the fewest bytes whose lowest reading over those
 the copies table flags). A copy is written only when it saves MIN_SAVE of its bytes. Reading = the copy against its master, both resized to
 the drawn box with premultiplied Lanczos and composited over the lobby's dark ground (30, 20, 40), as in the other generators.
 
+The lossless border-image bands of the Gem Rush plaque (tools/playtest/plaque-boxes.py; frame-boxes.py has the same API but no in-page reader: one copy per density band, each read at
+every box its band draws, with the checkers' own `measure`) are planned the same way (queue 573 item 141); there the pick needs BORDER_TARGET (45.0 dB, three
+above the page gate's 42.0 less the 2.5 dB offset measured in the page) at every box of the band, and the checkers read the written files themselves.
+
+The lossy q95 frame bands (tools/playtest/frame-boxes.py) get the other treatment: `cwebp -sharp_yuv -q N` for N from 60 to 95 (steps of 5), the lowest N whose reading is at least the shipped copy's at every box of its band and at least the checker's gate (41.0), written in place when it saves 12 percent. The frame has no in-page reader, so "at least as good as the shipped file by the same measure" is the rule, not an absolute target.
+
 Written copies are recorded in tools/assets/near-lossless.json (level, bytes, lowest reading, boxes), and `--check` re-measures each from
 the file on disk, so a script that rewrites a copy lossless or lossy again is found.
 
 Modes:  (none)    plan: print each candidate's levels and the pick, write nothing
         --write   write the picked copies and tools/assets/near-lossless.json
         --check   re-measure the copies in the json; exit 1 when one reads under FLOOR (42.0 dB) or is missing
-Names on the command line limit the plan to those copies (e.g. roulette-wheel.webp crown.webp). JOBS=N runs N at once (default 4).
+Names on the command line limit the plan to those copies (e.g. roulette-wheel.webp crown.webp). JOBS=N runs N at once (default 4). --no-borders leaves the plaque bands out, --no-sharp the frame bands.
 Needs cwebp (apt package `webp`), Pillow and numpy. Run from the repo root.
 """
 import glob
+import importlib.util
 import json
 import math
 import os
@@ -41,6 +48,11 @@ GROUND = (30, 20, 40)
 LEVELS = (80, 60, 40, 20, 0)  # cwebp -near_lossless values: 1 to 5 low bits dropped
 TARGET = 43.0
 FLOOR = 42.0
+BORDER_TARGET = 45.0  # the band checkers' whole-copy reading runs about 2.5 dB over the page's own ring reading (tools/playtest/plaque-draws.cjs, gate 42.0: the 480 plaque copy at level 20 reads 44.2 here and 41.94 in the page, at level 40 48.2 and 45.6), so the pick keeps 3 dB over the page gate
+BORDER_FLOOR = 41.5
+SHARP_BORDERS = {"frame": "frame-boxes.py"}  # lossy (q95) border bands re-encoded with `cwebp -sharp_yuv` (queue 573 item 144): the frame is saturated gold on an opaque ring, where sharp-YUV colour reads 0.6 dB higher at 28 percent fewer bytes
+SHARP_QS = (60, 65, 70, 75, 80, 85, 90, 95)
+BORDERS = {"plaque": "plaque-boxes.py"}  # the frame bands (frame-boxes.py has the same API) are left out: no in-page reader (like plaque-draws.cjs) confirms their ring reading, and the 2.5 dB offset below was measured on the plaque only
 MIN_SAVE = 0.12
 MIN_BYTES = 12000
 # Copies the band models (tools/assets/reel-bands.py, lobby-centre-bands.py, logo-*-bands.py, the css face and tablet blocks) read as lossless
@@ -171,6 +183,115 @@ def plan_one(job):
     return name, info, None
 
 
+def load_border(kind):
+    spec = importlib.util.spec_from_file_location(kind + "_boxes", os.path.join(ROOT, "tools", "playtest", {**BORDERS, **SHARP_BORDERS}[kind]))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def border_jobs():
+    """One job per file: a copy can serve a band of the zoom-1 group and another of the short-window group, and one pick must hold at the boxes of both."""
+    for kind in BORDERS:
+        mod = load_border(kind)
+        for family, rows in mod.BANDS.items():
+            files = {}
+            for width, mode, group, lo, hi in rows:
+                if mode == "lossless":
+                    files.setdefault((width, mode), []).append([group, lo, hi])
+            for (width, mode), bands in files.items():
+                yield ("border", kind, family, width, mode, bands)
+
+
+def border_path(mod, family, width, mode):
+    return os.path.join(ROOT, mod.MACHINE, mod.file_name(family, width, mode))
+
+
+def plan_border(job):
+    _, kind, family, width, mode, bands = job
+    mod = load_border(kind)
+    path = border_path(mod, family, width, mode)
+    name = os.path.basename(path)
+    if not os.path.exists(path) or not is_lossless(path):
+        return name, None, "missing or not lossless"
+    cur = os.path.getsize(path)
+    if cur < MIN_BYTES:
+        return name, None, f"under {MIN_BYTES} bytes"
+    master = Image.open(os.path.join(ROOT, mod.MASTERS[family])).convert("RGBA")
+    src = mod.prem(master, (width, width))  # cut as the band generator cuts it, so a second run never quantizes an already quantized file
+    bx = sorted({d for group, lo, hi in bands for d in mod.boxes(group, mod.grid_points(lo, hi))})
+    now = mod.measure(master, Image.open(path).convert("RGBA"), bx)[1]
+    rows, best = [], None
+    for lv in LEVELS:
+        data = encode(src, lv)
+        r = mod.measure(master, Image.open(__import__("io").BytesIO(data)).convert("RGBA"), bx)[1]
+        rows.append((lv, len(data), r))
+        if r >= BORDER_TARGET and (best is None or len(data) < best[1]):
+            best = (lv, len(data), r, data)
+    info = {"name": name, "bytes": cur, "now": now, "boxes": bx, "rows": rows, "path": os.path.relpath(path, ROOT),
+            "border": {"kind": kind, "family": family, "width": width, "mode": mode, "bands": bands}}
+    if best and best[1] <= cur * (1 - MIN_SAVE):
+        info["pick"] = {"level": best[0], "bytes": best[1], "reading": best[2]}
+        info["data"] = best[3]
+    return name, info, None
+
+
+def sharp_jobs():
+    for kind in SHARP_BORDERS:
+        mod = load_border(kind)
+        for family, rows in mod.BANDS.items():
+            files = {}
+            for width, mode, group, lo, hi in rows:
+                if mode == "q95":
+                    files.setdefault((width, mode), []).append([group, lo, hi])
+            for (width, mode), bands in files.items():
+                yield ("sharp", kind, family, width, mode, bands)
+
+
+def encode_sharp(src_img, q):
+    with tempfile.TemporaryDirectory() as td:
+        a, b = os.path.join(td, "a.png"), os.path.join(td, "b.webp")
+        src_img.save(a)
+        subprocess.run(["cwebp", "-quiet", "-q", str(q), "-sharp_yuv", "-m", "6", a, "-o", b], check=True)
+        return open(b, "rb").read()
+
+
+def plan_sharp(job):
+    _, kind, family, width, mode, bands = job
+    mod = load_border(kind)
+    path = os.path.join(ROOT, mod.MACHINE, mod.file_name(family, width, mode))
+    name = os.path.basename(path)
+    if not os.path.exists(path):
+        return name, None, "missing"
+    cur_bytes = os.path.getsize(path)
+    if cur_bytes < MIN_BYTES:
+        return name, None, f"under {MIN_BYTES} bytes"
+    master = Image.open(os.path.join(ROOT, mod.MASTERS[family])).convert("RGBA")
+    src = mod.prem(master, (width, width))
+    bx = sorted({d for group, lo, hi in bands for d in mod.boxes(group, mod.grid_points(lo, hi))})
+    cur_vals, now = mod.measure(master, Image.open(path).convert("RGBA"), bx)
+    rows, best = [], None
+    for q in SHARP_QS:
+        data = encode_sharp(src, q)
+        vals, worst = mod.measure(master, Image.open(__import__("io").BytesIO(data)).convert("RGBA"), bx)
+        ok = worst >= mod.TARGET and all(vals[d] >= cur_vals[d] for d in bx)
+        rows.append((q, len(data), worst))
+        if ok and (best is None or len(data) < best[1]):
+            best = (q, len(data), worst, data)
+    info = {"name": name, "bytes": cur_bytes, "now": now, "boxes": bx, "rows": rows, "path": os.path.relpath(path, ROOT), "sharp_rows": True,
+            "border": {"kind": kind, "family": family, "width": width, "mode": mode, "bands": bands, "sharp": True}}
+    if best and best[1] <= cur_bytes * (1 - MIN_SAVE):
+        info["pick"] = {"level": best[0], "bytes": best[1], "reading": best[2]}
+        info["data"] = best[3]
+    return name, info, None
+
+
+def plan_job(job):
+    if job[0] == "sharp":
+        return plan_sharp(job)
+    return plan_border(job) if job[0] == "border" else plan_one(job)
+
+
 def check():
     if not os.path.exists(STATE):
         print("no near-lossless.json: nothing to check")
@@ -183,12 +304,20 @@ def check():
             print(f"MISSING {name}")
             bad += 1
             continue
-        master = Image.open(os.path.join(ROOT, e["master"])).convert("RGBA")
-        r = reading(master, Image.open(p).convert("RGBA"), e["boxes"], {})
-        ok = r >= FLOOR
+        if "border" in e:
+            b = e["border"]
+            mod = load_border(b["kind"])
+            master = Image.open(os.path.join(ROOT, mod.MASTERS[b["family"]])).convert("RGBA")
+            r = mod.measure(master, Image.open(p).convert("RGBA"), e["boxes"])[1]
+            floor = mod.TARGET if b.get("sharp") else BORDER_FLOOR
+        else:
+            master = Image.open(os.path.join(ROOT, e["master"])).convert("RGBA")
+            r = reading(master, Image.open(p).convert("RGBA"), e["boxes"], {})
+            floor = FLOOR
+        ok = r >= floor
         bad += not ok
         print(f"{'ok  ' if ok else 'LOW '} {name}: {r:.1f} dB over {len(e['boxes'])} boxes, {os.path.getsize(p)} B (written {e['bytes']} B at level {e['level']})")
-    print(f"RESULT near-lossless: {len(st)} copies re-measured, {bad} under {FLOOR} dB")
+    print(f"RESULT near-lossless: {len(st)} copies re-measured, {bad} under their floor ({FLOOR} dB, {BORDER_FLOOR} for border bands)")
     return 1 if bad else 0
 
 
@@ -199,9 +328,17 @@ def main():
     tb = table()
     names = args or sorted(tb)
     jobs = [(n, tb[n]) for n in names if n in tb and tb[n]]
+    if "--no-borders" not in sys.argv:
+        for j in border_jobs():
+            if not args or os.path.basename(border_path(load_border(j[1]), j[2], j[3], j[4])) in args:
+                jobs.append(j)
+    if "--no-sharp" not in sys.argv:
+        for j in sharp_jobs():
+            if not args or os.path.basename(os.path.join(ROOT, load_border(j[1]).MACHINE, load_border(j[1]).file_name(j[2], j[3], j[4]))) in args:
+                jobs.append(j)
     n_jobs = int(os.environ.get("JOBS", "4"))
     with ProcessPoolExecutor(n_jobs) as ex:
-        results = list(ex.map(plan_one, jobs))
+        results = list(ex.map(plan_job, jobs))
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     saved = total = 0
     for name, info, why in results:
@@ -210,15 +347,19 @@ def main():
                 print(f"skip {name}: {why}")
             continue
         total += info["bytes"]
-        line = " ".join(f"nl{lv}:{b}B/{r:.1f}" for lv, b, r in info["rows"])
+        line = " ".join(f"{'q' if info.get('sharp_rows') else 'nl'}{lv}:{b}B/{r:.1f}" for lv, b, r in info["rows"])
         pick = info.get("pick")
-        print(f"{name} {info['bytes']} B now {info['now']:.1f} dB, {len(info['boxes'])} boxes {info['boxes'][0]}-{info['boxes'][-1]}: {line} -> " + (f"PICK nl{pick['level']} {pick['bytes']} B {pick['reading']:.1f} dB" if pick else "no change"))
+        print(f"{name} {info['bytes']} B now {info['now']:.1f} dB, {len(info['boxes'])} boxes {info['boxes'][0]}-{info['boxes'][-1]}: {line} -> " + (f"PICK {'sharp q' if info.get('sharp_rows') else 'nl'}{pick['level']} {pick['bytes']} B {pick['reading']:.1f} dB" if pick else "no change"))
         if pick:
             saved += info["bytes"] - pick["bytes"]
             if "--write" in sys.argv:
                 with open(os.path.join(ROOT, info["path"]), "wb") as f:
                     f.write(info["data"])
-                state[name] = {"path": info["path"], "master": info["master"], "level": pick["level"], "bytes": pick["bytes"], "reading": round(pick["reading"], 1), "boxes": info["boxes"]}
+                state[name] = {"path": info["path"], "level": pick["level"], "bytes": pick["bytes"], "reading": round(pick["reading"], 1), "boxes": info["boxes"]}
+                if "border" in info:
+                    state[name]["border"] = info["border"]
+                else:
+                    state[name]["master"] = info["master"]
     if "--write" in sys.argv:
         with open(STATE, "w") as f:
             json.dump(state, f, indent=1, sort_keys=True)

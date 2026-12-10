@@ -1218,3 +1218,42 @@ export const artHatCheck = () => {
   });
   return frame('hats', ...out);
 };
+
+export const artDiceHands = () => {
+  // five dice in a row showing 4 4 4 2 2 (a full house), the matching dice outlined gold
+  const out = [];
+  const faces = [4, 2, 4, 2, 4];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 3.5 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('dicehand', ...out);
+};
+
+export const artOddOne = () => {
+  // five dice, 3 3 5 5 and one lone 1: the odd one is outlined gold
+  const out = [];
+  const faces = [3, 5, 1, 3, 5];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: i === 2 ? GOLD : '#7a6a90', 'stroke-width': i === 2 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('oddone', ...out);
+};
+
+export const artCouponDice = () => {
+  // four dice showing 2 2 5 6: three different faces, the pair outlined gold
+  const out = [];
+  const faces = [2, 2, 5, 6];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 14 + i * 46;
+    out.push(el('rect', { x, y: 54, width: 38, height: 38, rx: 8, fill: '#fffdf6', stroke: i < 2 ? GOLD : '#7a6a90', 'stroke-width': i < 2 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 38, cy: 54 + dy * 38, r: 4, fill: INK })));
+  });
+  return frame('coupon', ...out);
+};

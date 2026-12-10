@@ -1,6 +1,41 @@
 ## UI lane: about ninety games keep their main button on screen on a short tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game screen with a bet panel now puts the panel on the right and the game on the left, so its Deal, Roll, Flip or Spin button is on screen. At 900 by 600, about ninety games had that button below the fold; now two do (Bingo and Pack Rip). Phones and larger screens are unchanged.
+## Games lane: new game Coupon Dice and Coupon Dice Boost
+
+- Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Dice lobby tile loads a picture for its width
+
+The Dice lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones, encoded with sharp colour so the detail reads at each size. The dice game's pictures are unchanged.
+
+## Games lane: new game Odd One Out and Odd One Out Boost
+
+- Five dice; the faces that show on only one die (odd ones) pay by their number, and are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Art lane: the Table (Roulette) lobby tile loads a picture for its width
+
+The Table lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The table game is unchanged.
+## Art lane: the Gem Rush machine frame loads 17 KB less on a 3x phone
+
+The golden frame around the reels is stored as one picture per screen density; twelve of those pictures (the base and the Boost frame, 480 to 816 px wide) are re-encoded with sharper colour handling and are 120 KB smaller in all (a 3x phone's frame goes from 39 KB to 22 KB), reading at least as well as before against the source art. Side-by-side screenshots of the machine look the same.
+
+## Art lane: the Stadium (Penalty) lobby tile loads a picture for its width
+
+The Penalty lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The penalty stage is unchanged.
+## Games lane: new game Dice Hands and Dice Hands Boost
+
+- Five dice ranked like a poker hand, with the dice that make the hand outlined gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
+
+The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
+
+## Art lane: the Pegs lobby tile loads a picture for its width
+
+The Pegs (Plinko) lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The plinko board is unchanged.
+## Art lane: the Gem Rush title plaque loads 57 KB less on a 3x phone
+
+On a phone at 3x density, the Gem Rush machine page loads 454 KB of machine pictures instead of 511 KB (11 percent less): the title plaque's border picture was stored lossless (131 KB) and is now near-lossless (73 KB), and it still reads 45.6 dB against its master in the page (the lane's floor is 42). The Boost plaque's two smallest copies shrink too (up to half), and every other screen size loads the same as before.
 
 ## UI lane: seven more games keep their main button on screen on a short tablet
 
@@ -1101,6 +1136,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A seventeenth set, **Fairgleam**: 45 creatures of a carnival fairground at dusk (FGL-001 to FGL-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of striped red, teal and cream tents, a lit ferris wheel, strings of bunting, balloons and falling confetti under a teal-to-plum sky. Each rarity wears the set's own swallowtail flags: on the Uncommon to Epic heads, in a plume behind the Legend, and on a band on the Mythic. Three foil packs (Sprout a red Common, Ember the Big Top Drake, Prism the Fairgleam Queen), four card backs with a ring of ten flags, a bunting glitter for the Epic and Legend holo, and a slow fall of little yellow flags when a rare card turns over. Play money only; the return is still 102%.
 - An eighteenth set, **Glasshouse**: 45 creatures of a Victorian conservatory (GLH-001 to GLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a tall arched glass window with white iron ribs, fern fronds arching in from the corners, orchids, a tiled floor, mist and drifting pollen. Each rarity wears the set's own fern fronds: on the Uncommon to Epic heads, in a plume behind the Legend, and on a pale iron band on the Mythic. Three foil packs (Sprout a yellow Common, Ember the Rainforest Drake, Prism the Glasshouse Queen), four card backs with a ring of ten fronds, a frond glitter for the Epic and Legend holo, and a slow fall of little green fronds when a rare card turns over. Play money only; the return is still 102%.
 - A nineteenth set, **Rainshrine**: 45 creatures of a rain-washed bamboo shrine (RNS-001 to RNS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a slate-blue sky and mist, a lacquer-red gate across the path, stone lanterns with a warm glow, wet stone steps with ripples, dark bamboo at the edges with drooping leaves, and falling rain. Each rarity wears the set's own bamboo leaves: on the Uncommon to Epic heads, in a plume behind the Legend, and on an ink-black band on the Mythic. Three foil packs (Sprout a red Lanternlet, Ember the Mistmane Lion, Prism the Shrine Queen), four card backs with a ring of ten bamboo leaves, a bamboo-leaf glitter for the Epic and Legend holo, and a slow slant of little bamboo leaves when a rare card turns over. Play money only; the return is still 102%.
+- A twentieth set, **Archivale**: 45 creatures of a moonlit library (ARV-001 to ARV-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of an ink-blue hall with a tall arched window and a full moon, far shelves of books in the dark, bookcases at both edges with colored spines and pale-gold bands, a burgundy carpet with gold diamonds running to the window, moonbeams, brass lamps with green shades, loose pages drifting, open books floating and a rolling ladder on the rarer cards. Each rarity wears the set's own feather quills: on the Uncommon to Epic heads, in a fan behind the Legend, and as a dark band of five quills on the Mythic. Three foil packs in library green, burgundy and ink blue (Sprout a violet Common, Ember the blue Quillmane Lion, Prism the gold Archive Queen), four card backs with a ring of ten quills, a quill glitter for the Epic and Legend holo, and a fall of little gold quills when a rare card turns over. With twenty sets the rack still shows nine and an All chip. Play money only; the return is still 102%.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.
