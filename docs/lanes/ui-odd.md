@@ -6323,3 +6323,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Parked: a 44 px drawn height needs the spots' content or padding smaller, or the board zoomed to 0.8 (a 14-row board grows by about 40 px at a time); both change the board's own design (the games lane's layout). Recorded as Vision item 1 (set 1312); no change made.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty. The lane starts a new set from the lane goal.
+
+## Set 1314 (2026-12-10): the lobby on a phone held sideways (568 by 320): name, hero and the first tile row (UI-O1313-1, UI-O1313-2)
+- Finding (measured, `lobbyl.cjs`): at 568 by 320 the lobby showed a coin and a dotted frame with no name (the brand is hidden below 640 px wide, and the hero text was hidden in this size), and its first game tile started at 323 px, under the 320 px edge. The lobby's own landscape line in the report said so too (`first tile top 323 px`).
+- Stack before: hero 80 to 176; a 24 px gap; filters 200 to 244; result count 246 to 267; search 271 to 315; first tile 323.
+- UI-O1313-1 (landscape, max-height 330): the result count is taken out of the layout (kept for screen readers); the search row's top margin is zero; the hero's bottom margin is 6 px; the lobby's section-head top margin is 8 px (from 24). Measured: filters 184 to 228; first tile 282 (38 px on the screen).
+- UI-O1313-2 (landscape, width 561 and up, max-height 420): the hero's heading stays (26 px, one line; the eyebrow and paragraph stay hidden). Screenshot (`lobby1314-568.png`): "Welcome to the House" in the hero, the filters and the search, and the top of the first tiles.
+- Checks: `landscape-check.cjs --viewports 568x320 --ids lobby`: first tile 282 px, sideways 0, main action below the viewport 0. The same at 667 by 375: sideways 0, below 0 (the tile stays at 323 there: the tile-row rule is in the 330 px band only, a recorded limit). Full 568 by 320 run: 343 screens, 20 below, the same 20 as set 1301, sideways 0.
+- Not changed: at 667 by 375 the first tile still starts at 323 (the 330 px band does not reach 375 px high). A 375-high band would need the same stack check; left as a Vision item.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1314)
+1. The lobby at 667 by 375: the first tile row starts at 323 px. Extend the set 1313 lobby rules to the 380 px band, then measure the same way (lobbyl.cjs at 667 by 375). Check: first tile under 300 px.
+2. Roulette's number cells at portrait 561 to 760 px: 40 by 38 px (board, games lane; parked in set 1313).
+3. The bet tools at 568 by 320 under 44 px (parked in set 1307).
+
+- Next: item 1 of the Vision list (lobby at 667 by 375).
