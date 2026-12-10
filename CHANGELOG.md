@@ -1,3 +1,7 @@
+## Games lane: new game Ladder Climb and Ladder Climb Boost
+
+Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
+
 ## Games lane: new game Mirror Run and Mirror Run Boost
 
 Seven symbols (A, B or C, each its own colour and shape) are drawn in a row. The game lights the longest stretch that reads the same forwards and backwards, like ABA or CABAC, growing the gold outward from its middle; its length pays, and a whole-row mirror is the rarest result. 96.0000% exact over all 2,187 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest run is 3 or 4). The simulator finds the run a second way with a dynamic-programming table, and checks the 81 whole-row mirrors.
