@@ -461,6 +461,13 @@ def main():
 # lane's scratchpad: the painted art box), and each view takes the copy whose descriptor is the first at or above its DPR.
 # Informational: `--density` prints the report and exits 0; the gate (`--check`) does not read it until the tiles are fixed.
 TILE_VIEWS = {
+    # queue 192 item 2: the lobby selectors are .art.art-coinpusher and .art.art-pachinko, so the keys match the class names (the copies are 3:2 wide crops, see docs/lanes/art.md queue 191)
+    'coinpusher': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                   (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'pachinko': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                 (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'marbles': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
     # 1.25x and 1.5x are in the list too (queue 153): the live rules serve a 1.25x and a 1.5x copy, and at those ratios the
     # device box is 1.25 or 1.5 times the css box, so the cap is checked there as well.
     'breaker': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
