@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -789,8 +789,9 @@
     (if (equal? theme "cave") (cave-land image W H rarity r light glow))
     (if (equal? theme "storm") (storm-land image W H rarity r light glow))
     (if (equal? theme "moon") (moon-land image W H rarity r light glow))
+    (if (equal? theme "neon") (neon-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 55))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 55)))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1232,6 +1233,107 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image gw 0.5 0.5 0)))
 
+;; Neonvale (round 49): a neon city at night. A near-black sky that warms to magenta haze over the roofs, two layers of towers with lit windows in magenta, cyan, yellow and violet, two near towers at the edges (the trunks of this set)
+; carrying glowing ring and chevron signs (no lettering), a rain-slick street with colored reflections and cyan lane dashes in perspective, and floating light dots. The optional last argument shifts the near towers and the street down by that fraction of the height.
+(define (neon-ring image layer x y r t color)
+  (gimp-context-set-foreground color)
+  (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- x r) (- y r) (* 2 r) (* 2 r))
+  (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- x (- r t)) (- y (- r t)) (* 2 (- r t)) (* 2 (- r t)))
+  (gimp-edit-fill layer FILL-FOREGROUND)
+  (gimp-selection-none image))
+
+; a chevron sign (an arrow head pointing up) `w` half-wide with a stroke `t` thick
+(define (neon-chevron image layer x y w t color)
+  (safe-poly image layer (list (- x w) (+ y (* w 0.3)) x (- y (* w 0.7)) (+ x w) (+ y (* w 0.3)) (+ x w) (+ y (* w 0.3) t) x (+ (- y (* w 0.7)) t) (- x w) (+ y (* w 0.3) t)) color))
+
+; a tower from (x, yb) up `h`, `w` wide: a dark body with a slightly lighter left edge and lit windows
+(define (neon-tower image layer x yb w h r body edge n u)
+  (safe-poly image layer (list x yb (+ x w) yb (+ x w) (- yb h) x (- yb h)) body)
+  (safe-poly image layer (list x yb (+ x (* w 0.1)) yb (+ x (* w 0.1)) (- yb h) x (- yb h)) edge)
+  (let loop ((k 0))
+    (if (< k n)
+        (let* ((wx (+ x (* w (between r 0.12 0.86)))) (wy (- yb (* h (between r 0.06 0.94)))) (ws (* u (between r 2.5 5.0)))
+               (c (list-ref (list '(255 96 216) '(96 232 255) '(255 232 110) '(196 150 255)) (modulo k 4))))
+          (safe-poly image layer (list wx wy (+ wx ws) wy (+ wx ws) (+ wy (* ws 1.3)) wx (+ wy (* ws 1.3))) c)
+          (loop (+ k 1))))))
+
+(define (neon-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define dy (if (pair? opt) (* H (car opt)) 0.0))
+  ; the sky: near-black blue overhead, magenta haze over the roofs
+  (let ((sk (new-layer image "neon-sky" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(8 8 30))
+    (gimp-context-set-background '(92 30 112))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.72)))
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 12 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.5) (* W 0.3) (* H 0.26) (scale-color glow 0.5) (* W 0.12)))
+  ; haze glows over the roofs: magenta on the left, cyan on the right
+  (let ((hz (new-layer image "haze" W H LAYER-MODE-SCREEN (+ 40 (* 2 rarity)))))
+    (fill-ellipse image hz (* W 0.28) (* H 0.64) (* W 0.4) (* H 0.14) '(150 40 130) (* W 0.1))
+    (fill-ellipse image hz (* W 0.74) (* H 0.62) (* W 0.4) (* H 0.14) '(30 110 150) (* W 0.1)))
+  ; the far towers: a skyline along the horizon, blue-violet, with a few lit windows
+  (let ((ft (new-layer image "far-towers" W H LAYER-MODE-NORMAL 94)))
+    (let loop ((x (* W -0.02)))
+      (if (< x W)
+          (let ((w (* u (between r 34 72))) (h (* H (between r 0.16 0.4))))
+            (neon-tower image ft x (* H 0.72) w h r '(38 30 90) '(60 48 124) 14 u)
+            (loop (+ x w (* u (between r 0 6)))))))
+    (plug-in-gauss RUN-NONINTERACTIVE image ft 0.6 0.6 0))
+  ; red lights on a few antennas
+  (let ((an (new-layer image "antennas" W H LAYER-MODE-SCREEN 90)))
+    (let loop ((k 0))
+      (if (< k 4)
+          (let ((x (* W (between r 0.2 0.8))) (y (* H (between r 0.24 0.36))))
+            (fill-ellipse image an x y (* u 7) (* u 7) '(150 20 30) (* u 5))
+            (fill-ellipse image an x y (* u 2.5) (* u 2.5) '(255 120 120) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image an 0.5 0.5 0))
+  ; the near towers at the edges, tall, with glowing ring and chevron signs; from Uncommon a second row of chevrons on the left one
+  (let ((nt (new-layer image "near-towers" W H LAYER-MODE-NORMAL 100)) (sg (new-layer image "signs" W H LAYER-MODE-NORMAL 100)))
+    (neon-tower image nt 0.0 (+ dy (* H 0.98)) (* W 0.17) (* H 0.86) r '(14 12 44) '(30 26 78) 16 u)
+    (neon-tower image nt (* W 0.84) (+ dy (* H 0.98)) (* W 0.17) (* H 0.74) r '(14 12 44) '(30 26 78) 14 u)
+    (neon-ring image sg (* W 0.085) (+ dy (* H 0.3)) (* W 0.065) (* u 7) '(255 90 214))
+    (neon-chevron image sg (* W 0.085) (+ dy (* H 0.5)) (* W 0.055) (* u 7) '(96 232 255))
+    (if (>= rarity 1) (neon-chevron image sg (* W 0.085) (+ dy (* H 0.57)) (* W 0.055) (* u 7) '(255 232 110)))
+    (neon-ring image sg (* W 0.915) (+ dy (* H 0.36)) (* W 0.06) (* u 7) '(96 232 255))
+    (neon-chevron image sg (* W 0.915) (+ dy (* H 0.54)) (* W 0.05) (* u 7) '(255 90 214))
+    (if (>= rarity 2) (neon-chevron image sg (* W 0.915) (+ dy (* H 0.61)) (* W 0.05) (* u 7) '(196 150 255)))
+    (let ((gl (car (gimp-layer-copy sg FALSE))))
+      (gimp-image-insert-layer image gl 0 -1)
+      (gimp-layer-set-mode gl LAYER-MODE-SCREEN)
+      (gimp-layer-set-opacity gl 90)
+      (plug-in-gauss RUN-NONINTERACTIVE image gl (* W 0.018) (* W 0.018) 0)))
+  ; the street: dark wet asphalt, shaded toward the front, with a cyan crest where it meets the buildings
+  (let* ((ph (between r 0 6)) (fl (new-layer image "street" W H LAYER-MODE-NORMAL 98)) (ic (new-layer image "street-crest" W H LAYER-MODE-NORMAL 60)))
+    (dune-ridge image fl W H 0.77 0.005 2.0 ph '(46 36 100) '(10 8 30) 0.3)
+    (dune-crest image ic W H 0.77 0.005 2.0 ph 0.006 '(120 220 255)))
+  ; colored reflections of the signs and the haze in the wet street, and lane dashes in perspective
+  (let ((rf (new-layer image "reflections" W H LAYER-MODE-SCREEN (+ 40 (* 2 rarity)))) (ln (new-layer image "lane" W H LAYER-MODE-SCREEN 55)))
+    (if (< (* H 0.82) (- H 2.0))
+        (begin
+          (fill-ellipse image rf (* W 0.12) (+ dy (* H 0.86)) (* W 0.07) (* H 0.1) '(150 40 130) (* W 0.04))
+          (fill-ellipse image rf (* W 0.88) (+ dy (* H 0.86)) (* W 0.07) (* H 0.1) '(30 120 150) (* W 0.04))
+          (fill-ellipse image rf (* W 0.4) (* H 0.82) (* W 0.12) (* H 0.025) '(110 40 130) (* W 0.04))
+          (fill-ellipse image rf (* W 0.62) (* H 0.83) (* W 0.12) (* H 0.025) '(30 100 140) (* W 0.04))))
+    (let loop ((k 0))
+      (if (< k 5)
+          (let* ((f (/ k 4.0)) (y (+ (* H 0.79) (* H 0.2 f f))) (w (* u (+ 3 (* 16 f)))) (l (* H (+ 0.012 (* 0.045 f)))))
+            (safe-poly image ln (list (- (* W 0.5) (* w 0.5)) y (+ (* W 0.5) (* w 0.5)) y (+ (* W 0.5) (* w 0.62)) (+ y l) (- (* W 0.5) (* w 0.62)) (+ y l)) '(110 230 255))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image ln 0.8 0.8 0))
+  ; floating light dots: magenta, cyan and yellow with a soft glow, more on rarer cards
+  (let ((gw (new-layer image "light-dots" W H LAYER-MODE-SCREEN 90)))
+    (let loop ((k 0))
+      (if (< k (+ 12 (* 4 rarity)))
+          (let* ((x (between r (* W 0.05) (* W 0.95))) (y (* H (between r 0.1 0.74))) (rad (* u (between r 2.5 4.5))) (i (modulo k 3)))
+            (if (> (+ (expt (- x (* W 0.5)) 2) (expt (- y (* H 0.5)) 2)) (expt (* W 0.2) 2))
+                (begin
+                  (fill-ellipse image gw x y (* rad 2.6) (* rad 2.6) (list-ref (list '(110 30 100) '(30 90 110) '(110 100 30)) i) (* rad 1.6))
+                  (fill-ellipse image gw x y rad rad (list-ref (list '(255 150 230) '(160 245 255) '(255 245 160)) i) 0)))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image gw 0.5 0.5 0)))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1257,7 +1359,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1268,7 +1370,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

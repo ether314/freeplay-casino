@@ -392,6 +392,19 @@ def bat_mesh(name, center, w, thick, mat, rot=None):
     return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in pts], thick, center, mat, rot)
 
 
+def chevron_mesh(name, center, w, thick, mat, rot=None):
+    """Round 49 (Neonvale): a flat neon chevron, an arrow head pointing up (+z), `w` wide; centered on `center`."""
+    pts = [(-1.0, -0.1), (0.0, 0.9), (1.0, -0.1), (1.0, -0.55), (0.0, 0.35), (-1.0, -0.55)]
+    return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in pts], thick, center, mat, rot)
+
+
+def cube_obj(name, center, s, mat, rot=None):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    bmesh.ops.transform(bm, matrix=xform(center, (s, s, s), rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
 def pumpkin_objs(name, center, r, mat, stem_mat, rot=None):
     """A ribbed pumpkin with a short stem, as two objects (body, stem): a sphere squashed in z with eight ribs."""
     bm = bmesh.new()
@@ -679,6 +692,15 @@ class Build:
             for i, x, y, h_, mid in tips:
                 rr = 0.23 + 0.09 * mid
                 self.add(crescent_mesh("cm", Vector((x, y - 0.03, zt + 0.02 + rr * 0.85)), rr, 0.03, cols[i], rot=rot_euler(0, (i - 2) * 0.22, 0)))
+        elif kind == "neon":  # a dark steel band and five neon chevrons pointing up: magenta in the middle, cyan beside it, yellow outside
+            mg, cy, ye, st = self.trim_mats("neon")
+            band(st)
+            cols = [ye, cy, mg, cy, ye]
+            for i, x, y, h_, mid in tips:
+                ww = 0.26 + 0.1 * mid
+                self.add(chevron_mesh("cn", Vector((x, y - 0.03, zt + 0.04 + ww * 0.3)), ww, 0.03, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
+                if mid > 0.4:  # a second chevron above the first on the three tallest
+                    self.add(chevron_mesh("cn2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.3 + 0.17)), ww * 0.8, 0.03, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -754,6 +776,8 @@ class Build:
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
             # round 45 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
             "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
+            # round 49 (Neonvale): magenta, cyan and yellow neon tube light, and a dark steel band
+            "neon": (emissive("nmg", hsl(322, 1.0, 0.6), 3.2), emissive("ncy", hsl(186, 1.0, 0.55), 3.0), emissive("nye", hsl(58, 1.0, 0.58), 3.0), principled("nst", hsl(232, 0.3, 0.3), rough=0.3, metal=1.0, coat=0.4)),
             # round 48 (Hollowmoon): plum-violet, harvest-orange and moon-cream glow, and a dark iron band
             "moon": (emissive("mvi", hsl(282, 0.8, 0.6), 2.6), emissive("mog", hsl(28, 1.0, 0.52), 3.0), emissive("mcr", hsl(46, 0.9, 0.7), 2.4), principled("mir", hsl(285, 0.2, 0.3), rough=0.35, metal=1.0, coat=0.3)),
             # round 47 (Stormcrest): electric yellow, cyan-white and white-hot lightning, and a slate-steel band
@@ -784,6 +808,8 @@ class Build:
             self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
         elif kind == "crystal":  # a six-sided crystal standing on the base, in one of three colors
             self.add(crystal_mesh("mx", base, 0.062 * w + 0.02, L * 1.05, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+        elif kind == "neon":  # a neon chevron in magenta, cyan or yellow, pointing along d
+            self.add(chevron_mesh("mn", base + d * L * 0.45, L * (0.55 + 0.25 * mid) + 0.05, 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "moon":  # a crescent moon in plum, orange or cream, its tips along d
             self.add(crescent_mesh("mm", base + d * L * 0.45, L * (0.42 + 0.16 * mid) + 0.03, 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bolt":  # a lightning bolt in yellow, cyan-white or white-hot
@@ -942,7 +968,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1480,6 +1506,48 @@ def moon_props(c, rng, fit):
     return props
 
 
+def neon_props(c, rng, fit):
+    """Neonvale's props: glowing data cubes, neon chevrons, thin neon rings, light dots, white sparks and, from Epic, big rings of neon light."""
+    hw, z0, z1 = fit
+    props = []
+    cols = [(322, 1.0, 0.6), (186, 1.0, 0.55), (58, 1.0, 0.58), (270, 0.9, 0.62)]
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.85, 1.5)
+        hh, sa, li = cols[int(rng.uniform(0, 4)) % 4]
+        em = emissive("nm", hsl(hh, sa, li), 3.2)
+        if i % 3 == 0:  # a glowing data cube, turning
+            props.append(cube_obj("cube", P, 0.05 * s, em, rot=rot_euler(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3))))
+        elif i % 3 == 1:  # a chevron
+            props.append(chevron_mesh("chev", P, 0.2 * s, 0.02, em, rot=rot_euler(0, rng.uniform(-0.6, 0.6), 0)))
+        else:  # a thin ring facing the camera
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.08 * s, minor_radius=0.011 * s, major_segments=32, minor_segments=6, location=P, rotation=(math.pi / 2, 0, 0))
+            ob = bpy.context.object
+            ob.data.materials.append(em)
+            props.append(ob)
+    for i in range(10 + c["rarity"] * 3):  # light dots
+        hh, sa, li = cols[int(rng.uniform(0, 4)) % 4]
+        props.append(ell("dot", Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8))), (0.022, 0.022, 0.022), emissive("dotm", hsl(hh, 0.9, 0.7), 6.0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # white-cyan sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.choice((186, 322, 200)), 0.6, 0.88), 7.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a ring of neon: magenta, and a second cyan one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(322 if k == 0 else 186, 1.0, 0.62), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1508,6 +1576,8 @@ def spawn_props(c, rng, fit):
         return storm_props(c, rng, fit)
     if c.get("set") == "hollowmoon":
         return moon_props(c, rng, fit)
+    if c.get("set") == "neonvale":
+        return neon_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
