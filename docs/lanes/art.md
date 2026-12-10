@@ -14688,7 +14688,9 @@ QUEUE 22 (written 2026-12-10, each item names its check):
 
 - (a) DONE (2026-12-10): Switch Grid Boost and the plain Switch Grid both shared lobby.artPickBox, a six-box picture that did not show a grid of scrambled lights. Added `artSwitchGrid` in `js/games/new-game-art.js` (a 3 by 3 grid, five lights on in a scrambled pattern, a gold bar under it) and wired both tiles in `js/main.js`. Read at 390 and clean in the audit at 320 and 390 on switchgrid and switchgridboost. Shipped with this run.
 
-NEXT (queue 22, written 2026-12-10): (b) Dial Spread Boost picture.
+- (b) DONE (2026-12-10): Dial Spread and Dial Spread Boost showed three dice, but the copy says "three digit dials". Added `artDialSpread` in `js/games/new-game-art.js` (three dial faces with pointers and a gold spread bracket) and wired both tiles in `js/main.js`. Read at 390; audit clean at 320 and 390 on dialspread and dialspreadboost. Shipped with this run.
+
+NEXT (queue 22, written 2026-12-10): (c) picture-gap run on the lobby.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
