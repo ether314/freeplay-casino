@@ -1,3 +1,7 @@
+## Art lane: the Keno lobby tile loads a picture for its width
+
+The Keno lobby tile drew a 640 to 1200 px picture up to 2.7 times its box on some windows. Phones (up to 600px wide) and wider windows now each have their own ladder of sixteen copies, so the picture follows the tile's width.
+
 ## UI lane: Rope Knots and Tile Spiral keep their Deal button on screen on short tablets
 
 On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the board of Rope Knots and Tile Spiral sits on the left and the bet panel on the right, so the Deal button is on screen. Their boost versions are the same.

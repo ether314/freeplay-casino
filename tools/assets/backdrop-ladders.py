@@ -57,8 +57,12 @@ OVERRIDES = {
 OVERRIDES['pairs-stage'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gp-grid) .mg-stage': (540, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
 # the Gem Pairs lobby tile (queue 144 a): `.art.art-memory` is drawn 282 to 442 px at every density, a 1.57 spread; each copy is 420 px times the previous descriptor, so a density's narrowest draw is at most 1.5 times its copy (the probe's 501.6 px at a 540 px window is a wider tile than that pass measured at 480x667; item 136 reads it)
 OVERRIDES['pairs-tile'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-memory': (442, [(1.1, 420), (1.2, 462), (1.3, 504), (1.4, 546), (1.5, 588), (1.6, 630), (1.7, 672), (1.8, 714), (1.9, 756), (2, 798), (2.25, 840), (2.5, 945), (2.75, 1050), (3, 1155), (3.5, 1260), (4, 1470)])}}
+# the Keno lobby tile (queue 146 a, width split): the tile draws 247 to 502 px, and one 1x copy cannot cover that within the 1.5 cap and the 42 dB floor. `keno-wide` (windows wider than 600 px, box about 263 to 320 px) and `keno-phone` (windows up to 600 px, box 442 to 502 px) each get their own ladder, planned automatically. The phone rule is its own line inside `@media (max-width: 600px)` (the key is the text before ' {').
+# the wide rung is sized for the narrowest wide draw (263 px at 1x: copies at most 1.5 times it) and the phone rung for the narrowest phone draw (352 px at 390 wide: 528 at 1x, 1.34 times the wide ladder); each rung steps about 1.1 to 1.15, so a density just above a rung still draws within the cap
+OVERRIDES['keno-wide'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'.art.art-keno': (320, [(1.1, 394), (1.2, 433), (1.3, 473), (1.4, 512), (1.5, 552), (1.6, 591), (1.7, 630), (1.8, 670), (1.9, 709), (2, 749), (2.25, 788), (2.5, 886), (2.75, 985), (3, 1084), (3.5, 1182), (4, 1379)])}}
+OVERRIDES['keno-phone'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'@media (max-width: 600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
 # rules the probe finds under one family name that a later pass moved to a family of their own (both Gem Pairs rules now: `pairs-stage` and `pairs-tile`)
-DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory']}
+DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno']}
 
 
 def load_families():
