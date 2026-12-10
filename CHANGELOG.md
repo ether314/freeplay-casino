@@ -1,3 +1,7 @@
+## Art lane: a Firebase deploy no longer uploads the art generators' master PNGs
+
+The next `firebase deploy` uploads 148 MB instead of 278 MB: 113 large master images that the art tools keep next to the game's pictures (`assets/<game>/bg-*.png`, `assets/dice/die-*.png` and the like, 130 MB) were published with every deploy and no page loads them. They are now left out in `firebase.json` (`assets/*/*.png`; the Apple touch icon stays). All 418 routes were visited on a copy of the site without them: nothing failed to load. `python3 tools/assets/hosting-png-ignore.py --check` keeps it true. Nothing was deployed.
+
 ## UI lane: Scratch and Scratch Boost's Buy card fits on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Scratch and Scratch Boost put the card on the left and the Buy card panel on the right, as on a tablet. Buy card now sits above the fold at both sizes (it was at 648 and 658px), with no overlaps and no touch target under 44px.
