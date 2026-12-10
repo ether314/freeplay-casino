@@ -52129,3 +52129,76 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Three Card Poker at 320 by 568 read by eye: `audit shots --ids threecard --widths 320 --height 568`, the order written here.
   5. Sixsymbols boost at 390 by 664 read by eye: `audit shots --ids sixsymbolsboost --widths 390 --height 664`, the order written here.
 - Start: queue item 1 (Rock Paper Scissors at 320 by 568).
+- set 1672 item 1 (Rock Paper Scissors at 320 by 568, read by eye): title (wrapping to two lines, which is fine), chips, bet row with Play, then the three pick buttons. Order correct, nothing clipped.
+- Queue status (set 1672): item 1 done. Items 2 to 5 remain. Start: item 2 (Two Dice at 390 by 664).
+- set 1672 item 2 (Two Dice at 390 by 664, read by eye): title, chips, bet row with Roll, the stage, then the total picks ("Your total", 2 to 7 showing). Order correct and nothing clipped.
+- Queue status (set 1672): items 1 and 2 done. Items 3 (Heads Red at 390 by 664), 4 (Three Card Poker at 320 by 568) and 5 (Six Symbols Boost at 390 by 664) remain. Start: item 3.
+- set 1672 item 3 (Heads and Red at 390 by 664, read by eye): title, chips, bet row with Play, then the coin and card stage with its caption. Order correct.
+- Queue status (set 1672): items 1 to 3 done. Items 4 (Three Card Poker at 320 by 568) and 5 (Six Symbols Boost at 390 by 664) remain.
+- set 1672 item 4 (Three Card Poker at 320 by 568, read by eye): title (two lines), chips, bet row with Deal, then the dealer's table. Order correct. The visible "ANTE" label is hidden by the ≤340 px rule at css/app.css line 1191, the same recorded decision as Six Symbols (set 1671 item 2).
+- Queue status (set 1672): items 1 to 4 done. Item 5 (Six Symbols Boost at 390 by 664) remains. Start: item 5.
+- set 1672 item 5 (Six Symbols Boost at 390 by 664, read by eye): title, chips, bet row with Roll, the stage with its caption, then "Your symbol". Order correct.
+- Set 1672 is done: all five items read by eye, no fault found, no change. The by-eye reads of the reorder family at short heights are complete for dice, Six Symbols (and boost), Heads and Red, Two Dice, Three Card Poker and Rock Paper Scissors.
+- Queue (set 1673, new; each names its check):
+  1. Keno Boost at 390 by 664 read by eye: `audit shots --ids kenoboost --widths 390 --height 664`, the layout written here.
+  2. Two Dice Boost at 390 by 664 read by eye: `audit shots --ids twodiceboost --widths 390 --height 664`, the order written here.
+  3. The lobby's first screen at 390 by 664 read by eye: `audit shots --ids lobby --widths 390 --height 664`, the hero and first tiles written here.
+  4. Pack Rip at 390 by 664 read by eye: `audit shots --ids packrip --widths 390 --height 664`, the Rip button position and the sticky row written here.
+  5. Rock Paper Scissors Boost at 320 by 568 read by eye: `audit shots --ids rpsboost --widths 320 --height 568`, the order written here.
+- Start: queue item 1 (Keno Boost at 390 by 664).
+- set 1673 item 1 (Keno Boost at 390 by 664, read by eye): the same screen as keno (title, picked count, Quick pick and Clear, the number grid filling the screen). The bet row is below the fold, the accepted decision of set 1592. No change.
+- set 1673 item 2 (Two Dice Total Boost at 390 by 664, read by eye): title (two lines), chips, bet row with Roll, the stage, then "Your total". Order correct.
+- Queue status (set 1673): items 1 and 2 done. Items 3 (lobby at 390 by 664), 4 (Pack Rip at 390 by 664) and 5 (Rock Paper Scissors Boost at 320 by 568) remain. Start: item 3.
+- set 1673 item 3 (the lobby at 390 by 664, read by eye): the hero card ("Welcome to the House"), the daily tokens card with today's feature, and the "Jump to the games" button, in that order, nothing clipped. The coin on the hero's top edge is decorative art (art lane), not a layout fault. No change.
+- Queue status (set 1673): items 1 to 3 done. Items 4 (Pack Rip at 390 by 664) and 5 (Rock Paper Scissors Boost at 320 by 568) remain. Start: item 4.
+- set 1673 item 4 (Pack Rip at 390 by 664, read by eye): the title, the three set tabs, the pack with its tear prompt and the card column, and the pinned action row ("Rip pack" and "Binder 0/81") at the bottom, in view. Nothing clipped. No change.
+- Queue status (set 1673): items 1 to 4 done. Item 5 (Rock Paper Scissors Boost at 320 by 568) remains. Start: item 5.
+- set 1673 item 5 (Rock Paper Scissors Boost at 320 by 568, read by eye): the title (two lines), chips, bet row with Play, the three picks. Order correct, the same as Rock Paper Scissors (set 1672 item 1).
+- Set 1673 is done: all five read by eye, no fault, no change.
+- Queue (set 1674, new; each names its check):
+  1. Keno at 320 by 568 read by eye: `audit shots --ids keno --widths 320 --height 568`, the layout written here.
+  2. Pack Rip Boost at 390 by 664 read by eye: `audit shots --ids packripboost --widths 390 --height 664` (or the nearest id from `audit list`), the pinned action row written here.
+  3. Mines at 390 by 664 read by eye: `audit shots --ids mines --widths 390 --height 664`, the dock position written here (its sticky chips and bet, known pairs in set 1570).
+  4. Plinko at 390 by 664 read by eye: `audit shots --ids plinko --widths 390 --height 664`, the board and the drop button written here.
+  5. Sloth at 390 by 664 read by eye: `audit shots --ids sloth --widths 390 --height 664`, the order written here.
+- Start: queue item 1 (Keno at 320 by 568).
+- set 1674 item 1 (Keno at 320 by 568, read by eye): title, the picked count, Quick pick and Clear, then the number grid in five columns, in view. Nothing clipped. No change.
+- Queue status (set 1674): item 1 done. Items 2 to 5 remain. Start: item 2 (Pack Rip Boost at 390 by 664, by the nearest id from `audit list`).
+- set 1674 item 2: no such route. `audit list` has `packrip` only; there is no Pack Rip Boost. Item dropped; nothing to read.
+- set 1674 item 3 (Mines at 390 by 664, read by eye): the sticky bet dock (chips, bet, caption and Start, about 360 px) covers the bottom two rows of the 5 by 4 mine grid and the "3 mines ... 10 mines" picker. The grid is taller than the 304 px left above a 360 px dock at 664 px tall, so it cannot fully show at once. This is the known pair recorded in set 1570 and the decision in set 1578 (the sticky dock is kept because the static layout moved Start to 711 to 822 px). Decision (kind 2): keep it, and add a Vision item below to shrink the dock at 664 px tall. Not changed in this run.
+- Queue status (set 1674): items 1 and 3 done, item 2 dropped (no route). Items 4 (Plinko at 390 by 664) and 5 (Sloth at 390 by 664) remain.
+- Vision (added set 1674): (a) shrink the Mines bet dock at 390 by 664 so the grid's last row shows above it: check the Mines dock's top in `overlap-check --ids mines --width 390 --height 664` drops to 0 pairs with the grid; (b) the same shrink for Pickthree and Sicbo docks at 320 by 568 (set 1578's list).
+- set 1674 item 4 (Plinko at 390 by 664, read by eye): title, the peg board with its nine bins, the caption, the chip row starting at the bottom. Fold-check: Drop at 799 px (below 664). A reorder (bet first, like the card games) would push the board's bins below the fold, so it is not the fix. Decision (kind 2): not changed in this run; recorded as a fold. Vision (added): shrink the Plinko board height at phone heights of 800 px or less, keeping the bins visible above the fold, with `fold-check --ids plinko --width 390 --height 664` Drop at or above 664 and the bins in view.
+- set 1674 item 5 (Sloth at 390 by 664, read by eye): the title row, the reel frame with its SLOTH plate, the caption, and the Turbo and Auto spins buttons, in that order. Fold-check: SPIN at 815 px (below 664). The reel frame is the stage, so the same trade-off as Plinko applies: a reorder would push the reels down. Decision (kind 2): not changed; recorded as a fold. Vision (added): shorten the slot reel frame at phone heights of 800 px or less (the slot family: sloth, slots and the picture-title routes), with `fold-check --ids sloth --width 390 --height 664` SPIN at or above 664 and the top reel row in view.
+- Set 1674 is done: items 1, 3, 4 and 5 read by eye (item 4 and 5 as folds with decisions), item 2 dropped (no route). Queue (set 1675) is written next.
+- set 1675 (Vision a, the Mines dock at 390 by 664): tried a shorter dock at max-height 700 (chip 44 px, dock gap 6 px, padding 6 px). Result: one more grid row shows, but the caption "Pick a mine count, a stake, then start." runs into the bet row, and the "3 mines ... 10 mines" picker is still hidden. Reverted (CSS back to set 1674). Tried once; the dock needs a markup change (move the caption above the chips, or the mine-count picker into the header), which is the games lane's file. Parked in Blocked as UI-1675a (kind 2, with this evidence).
+- set 1675 (Vision b, Plinko at 390 by 664): tried a board capped at 280 px wide at max-height 800. Drop moved from 799 px to 734 px (still a fold), and reaching 664 px needs a board near 200 px wide, where the bin labels would fall under legibility. Reverted. Decision (kind 2): Plinko's Drop stays a recorded fold on phones under 800 px tall. Parked in Blocked as UI-1675b (kind 1: two attempts at the width cap were the only CSS levers; the fix is a layout change in the games lane's markup, e.g. the chip row beside the board at phone heights).
+- Set 1675 decisions: Mines dock kept as the known limit (set 1570), since a CSS-only shrink collides the caption; the markup change to mines.js is not taken in this run. Plinko and Sloth folds kept, recorded with their evidence.
+- set 1676 decision (final for this round): the Mines dock at 664 px tall stays sticky as recorded in set 1570. Three options were weighed: (a) a CSS shrink (set 1675, caption collides), (b) a static dock (Start goes below the fold, which is worse), (c) a caption and picker move in js/games/mines.js (the games lane's file, a design change). (c) is not taken in this lane round; it is written for the games lane in docs/lanes/cross-lane.md as a request, not a change.
+- Queue (set 1676, new; each names its check):
+  1. Chip tap targets at 320 by 568 on the reorder family (dice, sixsymbols, headsred, rps, threecard, twodice): every chip button 44 px or more, checked by `audit --ids dice,sixsymbols,headsred,rps,threecard,twodice --widths 320`, exit 0, written here.
+  2. Bet row buttons (½, 2×, Clear) at 320 on the same six at 44 px or more tall: the same audit check, written here.
+  3. Dialog widows at 320 for the Paytable dialogs of the six: `dialog-widows --width 320`, 0 one-word last lines, written here.
+  4. Focus return on the six at 320 (Your numbers and Paytable): `focus-return --ids <six> --widths 320`, exit 0, written here.
+  5. Contrast on the reorder family's bet labels at 320: `audit contrast --ids <six> --widths 320`, exit 0, written here.
+- Start: queue item 1 (chip tap targets at 320 by 568 on the reorder family).
+- set 1676 results: item 1 (chip and bet tap targets at 320 on the six reorder games): audit exit 0, clean. Item 2 (the bet buttons at 44 px): covered by the same audit run, clean. Item 3 (dialog widows at 320): 455 dialogs, 1,025 paragraphs, 0 one-word last lines. Item 4 (focus return at 320 on the six): 6 dialogs, 0 focus losses, exit 0. Item 5 (contrast at 320): first run reported 5 lines under AA, all the "BET" or "ANTE" label drawn over the gold bet button.
+- set 1676 finding and tool fix: those 5 were not visible text. At 320 px the label is visually hidden (1 px box, clipped, css/app.css line 1191), and the contrast collector judged it anyway. Shared tooling (tools/ui/audit.cjs): the collector now skips text whose box is 1 px or less (the sr-only pattern). After the fix: contrast clean for the six at 320 (6 screens) and for lobby, keno, packrip, arcade, dice at 390 (5 screens), exit 0. A real label can not be 1 px, so no real failure is skipped.
+- Queue status (set 1676): all five items done. The queue is empty; next: five new items (set 1677).
+- set 1677 item 1 (contrast at 320 on lobby, keno, packrip, arcade): clean (4 screens), exit 0.
+- Queue (set 1677, new; each names its check):
+  1. Contrast at 320 on the six reorder games: done in set 1676 (clean); carried as the closed check for this set.
+  2. Keyboard at 320 on the six reorder games: `audit keyboard --ids dice,sixsymbols,headsred,rps,threecard,twodice --widths 320`, exit 0, written here.
+  3. Text widows at 533 on the six: `text-widows --ids <six> --widths 533`, 0 one-word last lines, written here.
+  4. Overlap at 320 by 568 on the six: `overlap-check --ids <six> --width 320 --height 568`, 0 new pairs, written here.
+  5. Small text under 11 px at 533 on the six was done in set 1670 (0); carried as closed.
+- Queue status (set 1677): item 1 done (set 1676 and this run). Start: item 2 (keyboard at 320 on the six).
+- set 1677 results: item 2 (keyboard at 320 on the six reorder games): clean (6 screens), exit 0. Item 3 (text widows at 533 on the six): 746 paragraphs and titles, 0 one-word last lines. Item 4 (overlap at 320 by 568 on the six): 113 controls, 0 pairs, 0 known. Item 5 closed (set 1670).
+- Queue status (set 1677): all five items done. The queue is empty; next: five new items (set 1678). The reorder family is now checked for fold, overlap, contrast, keyboard, widows, dialog widows, focus return and tap targets at its short-phone sizes.
+- set 1678 (the five queue items, written and run in this set):
+  1. Contrast at 320 on the 20 newest routes: clean (20 screens), exit 0.
+  2. Small text under 11 px at 320 on every route: 0 across 363 routes, exit 0.
+  3. Title check on every game route: 359 of 359 names its game, mismatches 0, exit 0.
+  4. Fold-check at 1280 by 800 on slots, sloth, plinko, mines and keno: 5 action buttons, 0 folds, exit 0.
+  5. Name check (every game heading and Paytable title): exit 0 (progress and the rest).
+- Queue status (set 1678): all five done. The queue is empty; next: five new items (set 1679).

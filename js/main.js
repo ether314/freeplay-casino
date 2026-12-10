@@ -112,7 +112,7 @@ const GAMES = [
   { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: lazy('./games/pickbox.js'), art: lobby.artPickBox },
   { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favored · six boxes · 102% return', mod: lazy('./games/pickbox-boost.js'), art: lobby.artPickBox },
   { id: 'twodice', name: 'Two Dice Total', cat: 'table', blurb: 'Pick the total of two dice · about 96% return', mod: lazy('./games/twodice.js'), art: lobby.artTwoDice },
-  { id: 'lucky5', name: 'Lucky Five', cat: 'slots', blurb: 'Five reels · three lines · 96.19% return', mod: lazy('./games/lucky5.js'), art: lobby.artLucky5 },
+  { id: 'lucky5', name: 'Lucky Five', cat: 'slots', blurb: 'Five reels · three lines · 96.19% return', mod: lazy('./games/lucky5.js'), art: gameArt.artLuckyFive },
   { id: 'tripleboost', name: 'Triple Seven Boost', cat: 'bonus', blurb: 'Player-favored · three reels · 102% return', mod: lazy('./games/triple-boost.js'), art: lobby.artTriple },
   { id: 'nudge', name: 'Nudge Reels', cat: 'slots', blurb: 'Three reels · one line · nudge a near miss · 96% return', mod: lazy('./games/nudge.js'), art: lobby.artTriple },
   { id: 'nudgeboost', name: 'Nudge Reels Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · nudge a near miss · 102% return', mod: lazy('./games/nudge-boost.js'), art: lobby.artTriple },
@@ -125,7 +125,7 @@ const GAMES = [
   { id: 'ladderboost', name: 'Ladder Boost', cat: 'bonus', blurb: 'Player-favored · climb five rungs · 102% return', mod: lazy('./games/ladder-boost.js'), art: gameArt.artLadderRungs },
   { id: 'overunder', name: 'Over or Under Seven', cat: 'table', blurb: 'Two dice · over or under · a seven loses both · 95.83% return', mod: lazy('./games/overunder.js'), art: lobby.artOverUnder },
   { id: 'overunderboost', name: 'Over or Under Seven Boost', cat: 'bonus', blurb: 'Player-favored · two dice · 102% return', mod: lazy('./games/overunder-boost.js'), art: lobby.artOverUnder },
-  { id: 'lucky5boost', name: 'Lucky Five Boost', cat: 'bonus', blurb: 'Player-favored · five reels · three lines · 102% return', mod: lazy('./games/lucky5-boost.js'), art: lobby.artLucky5 },
+  { id: 'lucky5boost', name: 'Lucky Five Boost', cat: 'bonus', blurb: 'Player-favored · five reels · three lines · 102% return', mod: lazy('./games/lucky5-boost.js'), art: gameArt.artLuckyFive },
   { id: 'samecolor', name: 'Same Color Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: lazy('./games/samecolor.js'), art: lobby.artSameColour },
   { id: 'samecolorboost', name: 'Same Color Pair Boost', cat: 'bonus', blurb: 'Player-favored · two cards · both red or both black pays 1.08× · 102% return', mod: lazy('./games/samecolor-boost.js'), art: lobby.artSameColour },
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: lazy('./games/sixcount.js'), art: lobby.artFourDice },
@@ -194,6 +194,8 @@ const GAMES = [
   { id: 'pairingupboost', name: 'Pairing Up Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four people, four jobs · many ways to pair everyone pays 24.42× · 102% return', mod: lazy('./games/pairingup-boost.js'), art: gameArt.artPairingUp },
   { id: 'mirrorrun', name: 'Mirror Run', cat: 'table', badge: 'NEW', blurb: 'Seven symbols in a row · the longest run that reads the same backwards pays · 96% return', mod: lazy('./games/mirrorrun.js'), art: gameArt.artMirrorRun },
   { id: 'mirrorrunboost', name: 'Mirror Run Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven symbols in a row · a whole-row mirror pays 7× · 102% return', mod: lazy('./games/mirrorrun-boost.js'), art: gameArt.artMirrorRun },
+  { id: 'ladderclimb', name: 'Ladder Climb', cat: 'table', badge: 'NEW', blurb: 'Five rails, six levels of rungs · the rail the marker ends on pays · 96% return', mod: lazy('./games/ladderclimb.js'), art: gameArt.artLadderClimb },
+  { id: 'ladderclimbboost', name: 'Ladder Climb Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five rails, six levels · the far rail pays 5.27× · 102% return', mod: lazy('./games/ladderclimb-boost.js'), art: gameArt.artLadderClimb },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -320,8 +322,8 @@ const GAMES = [
   { id: 'cherryscatterboost', name: 'Cherry Scatter Boost', cat: 'bonus', blurb: 'Player-favored · cherries pay anywhere · 101.99% return', mod: lazy('./games/cherryscatter-boost.js'), art: gameArt.artCherryScatter },
   { id: 'fourdice', name: 'Four Dice Hands', cat: 'table', blurb: 'Four dice make a hand · four of a kind pays 63.36× · 96% return', mod: lazy('./games/fourdice.js'), art: lobby.artFourDice },
   { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: lazy('./games/fourdice-boost.js'), art: lobby.artFourDice },
-  { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: lazy('./games/longestrun.js'), art: lobby.artQuadHeads },
-  { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: lazy('./games/longestrun-boost.js'), art: lobby.artQuadHeads },
+  { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: lazy('./games/longestrun.js'), art: gameArt.artLongestRun },
+  { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: lazy('./games/longestrun-boost.js'), art: gameArt.artLongestRun },
   { id: 'exactlytwoboost', name: 'Exactly Two Boost', cat: 'bonus', blurb: 'Three coins · exactly two heads pays 1.72× · 102% return', mod: lazy('./games/exactlytwo-boost.js'), art: gameArt.artExactlyTwo },
   { id: 'coinmatch3boost', name: 'Coin Match Three Boost', cat: 'bonus', blurb: 'Three coins · all the same pays 3.08× · 102% return', mod: lazy('./games/coinmatch3-boost.js'), art: lobby.artCoinMatch3 },
   { id: 'doubleheadsboost', name: 'Double Heads Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 3.08× profit', mod: lazy('./games/doubleheads-boost.js'), art: lobby.artDoubleHeads },
@@ -371,8 +373,8 @@ const GAMES = [
   { id: 'plus3boost', name: '21 Plus Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · a straight pays 11× · 102% return', mod: lazy('./games/plus3-boost.js'), art: lobby.artFiveCard },
   { id: 'threecolor', name: 'Three of a Color', cat: 'table', blurb: 'Three cards · all one color pays 3.08× · 96% return', mod: lazy('./games/threecolor.js'), art: gameArt.artThreeOfColor },
   { id: 'threecolorboost', name: 'Three of a Color Boost', cat: 'bonus', blurb: 'Player-favored · three cards · all one color pays 3.34× · 102% return', mod: lazy('./games/threecolor-boost.js'), art: gameArt.artThreeOfColor },
-  { id: 'firsttail', name: 'First Tail', cat: 'table', blurb: 'Pick the flip of the first tail · up to six coins · 96% return', mod: lazy('./games/firsttail.js'), art: lobby.artCoinFlip },
-  { id: 'firsttailboost', name: 'First Tail Boost', cat: 'bonus', blurb: 'Player-favored · pick the flip of the first tail · 102% return', mod: lazy('./games/firsttail-boost.js'), art: lobby.artCoinFlip },
+  { id: 'firsttail', name: 'First Tail', cat: 'table', blurb: 'Pick the flip of the first tail · up to six coins · 96% return', mod: lazy('./games/firsttail.js'), art: gameArt.artFirstTail },
+  { id: 'firsttailboost', name: 'First Tail Boost', cat: 'bonus', blurb: 'Player-favored · pick the flip of the first tail · 102% return', mod: lazy('./games/firsttail-boost.js'), art: gameArt.artFirstTail },
   { id: 'coinpattern', name: 'Coin Pattern', cat: 'table', blurb: 'Pick a pattern of three coins in order · 96% return', mod: lazy('./games/coinpattern.js'), art: lobby.artCoinMatch3 },
   { id: 'coinpatternboost', name: 'Coin Pattern Boost', cat: 'bonus', blurb: 'Player-favored · pick a pattern of three coins · 102% return', mod: lazy('./games/coinpattern-boost.js'), art: lobby.artCoinMatch3 },
   { id: 'walk', name: 'Random Walk', cat: 'table', blurb: 'Three steps of plus or minus one · predict where you end · 96% return', mod: lazy('./games/walk.js'), art: gameArt.artRandomWalk },
@@ -586,6 +588,8 @@ TRACK_FOR.pairingup = 'lounge';
 TRACK_FOR.pairingupboost = 'lounge';
 TRACK_FOR.mirrorrun = 'lounge';
 TRACK_FOR.mirrorrunboost = 'lounge';
+TRACK_FOR.ladderclimb = 'lounge';
+TRACK_FOR.ladderclimbboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

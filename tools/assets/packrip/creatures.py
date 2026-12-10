@@ -399,6 +399,8 @@ class Build:
             self.mane(CROWNS[OPT["--set"]])
         if c["rarity"] == 3 and CROWNS.get(OPT["--set"]):
             self.epic_trim(CROWNS[OPT["--set"]])
+        if c["rarity"] == 2 and CROWNS.get(OPT["--set"]):
+            self.rare_mark(CROWNS[OPT["--set"]])
         return self
 
     # ---- face
@@ -682,6 +684,23 @@ class Build:
                 d = Vector((math.sin(th), 0, math.cos(th)))
                 self.trim_shape(kind, mats, centre, d, th, 0.44 - 0.05 * k, 1.0 if k == 1 else 0.0, w=1.5)
 
+    def rare_mark(self, kind):
+        """A Rare's mark (round 38): one of the set's shapes at each side of the head, the first rung of the ladder (Rare one shape, Epic a fan of three, Legend a plume, Mythic a crown)."""
+        mats = self.trim_mats(kind)
+        for sx in (-1, 1):
+            centre = Vector((sx * self.rx * 0.82, 0.0, self.zc + self.rz * 0.4))
+            if kind == "cog":
+                self.add(cog_mesh("mc", centre + Vector((sx * 0.14, -0.1, 0.1)), 0.3, 0.24, 9, 0.05, mats[0], hole=0.09))
+                continue
+            first = len(self.parts)
+            th = sx * math.radians(66)
+            d = Vector((math.sin(th), 0, math.cos(th)))
+            self.trim_shape(kind, mats, centre, d, th, 0.4, 1.0, w=1.5)
+            # at 1x the mark was a few pixels at thumb size: grow it about its base
+            grow = Matrix.Translation(centre) @ Matrix.Diagonal((RARE_GROW, RARE_GROW, RARE_GROW, 1.0)) @ Matrix.Translation(-centre)
+            for ob in self.parts[first:]:
+                ob.data.transform(grow)
+
     # ---- features (0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo)
     def f_ears(self):
         pink = principled("inner", hsl(350, 0.7, 0.78), rough=0.5, sss=0.4)
@@ -785,6 +804,7 @@ def body_material_flat(col):
 
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
+RARE_GROW = 1.35
 CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
