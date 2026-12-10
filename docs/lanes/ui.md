@@ -53915,8 +53915,20 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 
 ## Set 1825: next queue (written now, started next)
 1. DONE: Cabinet SPIN at 561 by 900 for Gem 3D, Gem HD, Vault Rush and Vault Boost (was 901, 905, 904 px, set 1823). Two band rules at the end of `css/app.css`: UI-1825-1 hides the Vault cabinet's empty play-mode note (18 px reserved, filled only when Turbo and Auto are off; the Gem cabinet already hid it in `scene.css`), and UI-1825-2 closes the 6 px gap above the Gem cabinet's play-mode row. Win-lines and the HUD are unchanged. Checks: `fold-check` at 561 by 900 for the four ids: 0 folds; at 390 by 844 for Gem 3D and Vault Rush: 0 folds; `overlap.cjs --root .stage` at 561 and 390: 0 of 8; `audit --ids gem3d,gemhd,vaultrush,vaultboost --widths 390,561` exit 0. Original item: measure the HUD's 242 px and the win-lines strip (51 px) before the rule (`blocks561.cjs vaultrush`), SPIN 839 to 905 px (the set 1823 parked item): measure how much of the HUD's 242 px is the three-cell row, and whether the win-lines strip (51 px) can sit beside the reels in the band. Check: `fold-check --ids gem3d,vaultrush --width 561 --height 900` reports 0 folds, or the blocker is recorded with the measured cause.
-2. (open) Keno Play above the fold at 561 by 900 (set 1822 trade-off): test whether the bet line's own padding and its 14 px margin, reduced in the band only, bring Play under 900 without covering the chips. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds and `kenopos.cjs` keeps the chips above the bet line; otherwise keep the trade-off and say why.
-3. (open) Lobby tile grid at 561 by 900: count the tiles visible above the fold and check the Jump button is reachable by one tap. Check: `audit --ids lobby --widths 561` exit 0.
-4. (open) `overlap.cjs --ids lobby --widths 561,600` (the lobby's own text overlaps) exit 0.
+2. DECIDED, trade-off kept: Keno Play at 561 by 900 measured again. A band-only spacing rule (odds-row margin to 0, chips margin to 6 px, bet line margin 4 px and padding 4/6 px) gained only 10 px (933 to 923 px) and moved the chips down, so it was reverted (`git diff` clean). The last 23 px sit in the board above the chips, and the board's 45 px cells are at the tap minimum. Keno stays one scroll short of the fold at 561 by 900.
+   (Original item:) Keno Play above the fold at 561 by 900 (set 1822 trade-off): test whether the bet line's own padding and its 14 px margin, reduced in the band only, bring Play under 900 without covering the chips. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds and `kenopos.cjs` keeps the chips above the bet line; otherwise keep the trade-off and say why.
+3. DONE: `audit --ids lobby --widths 561` exit 0 (the lobby's layout checks at 561 by 900, including the Jump button's reach). Lobby tile count above the fold is not re-measured here.
+   (Original item:) Lobby tile grid at 561 by 900: count the tiles visible above the fold and check the Jump button is reachable by one tap. Check: `audit --ids lobby --widths 561` exit 0.
+4. DONE: the default root `.game-head` checked 0 lobby screens (no header there), so that run meant nothing. Re-run with `--root .hero-text`: `overlap.cjs --root .hero-text --ids lobby --widths 561,600`: 0 of 2 screens with an overlap, 2 of 2 checked.
+   (Original item:) `overlap.cjs --ids lobby --widths 561,600` (the lobby's own text overlaps) exit 0.
 5. (open) `fold-check --width 390 --height 844` full run after set 1824's shared-file merges: expect 0 folds.
-- Queue status: item 1 done; item 2 next.
+5. DONE: `fold-check --width 390 --height 844` over 426 routes after the set 1825 changes: 0 folds (`scratchpad/fold390-1825.txt`).
+- Set 1825 closed: items 1, 3, 4, 5 done; item 2 decided (the Keno trade-off stands, measured twice).
+
+## Set 1826: the phone-height and landscape measurements (queue)
+1. (open) `fold-check --width 390 --height 780` over all routes: list the routes that fold and their bottoms (the set 1820 note has 92 known). Check: the list is written here with the biggest offender named; no fix unless a single band rule clears a route without changing 844 px. The 780 px target stays the owner's decision (see REVIEW.md).
+2. (open) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
+3. (open) `dialog-widows.cjs` at 390 px: exit 0. Check: 0 widows, or each named paragraph fixed in the dialog's own copy.
+4. (open) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
+5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
+- Queue status: set 1826 written; item 1 next.
