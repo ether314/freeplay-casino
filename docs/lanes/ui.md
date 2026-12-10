@@ -53278,3 +53278,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Dice route at 390 by 844: the subtitle "1 to 100 · 96% return" is one line. Check: `.game-head .muted.small` height 20 px at 390 by 844, recorded.
 5. Lobby at 844 by 390: the top bar's Session chip is one line in landscape (it is wider at 844). Check: `.topbar .pill` height recorded at 844 by 390; a two-line chip is recorded as decided if it wraps.
 - Queue status: item 1 starts now.
+
+### Set 1764 results (2026-12-10)
+- Item 1 (Keno at 320 by 568): decided, no change. Play is at 1,461 px in a 1,780 px page and moves with the scroll (1,000 px of scroll brings it into view). The bet line is static on short phones by decision UI-W336 (css/app.css line 1277: a sticky bet line covered the board's bottom row at 320 by 700). The landscape-check finding is the known consequence. Recorded.
+- Item 2 (lobby search at 390 by 844): input 358 px wide, placeholder "Search 393 games" about 142 px. Pass.
+- Item 3 (Your numbers width at 1280): 120 px. Pass.
+- Item 4 (dice subtitle at 390 by 844): 20 px, one line. Pass.
+- Item 5 (top-bar pills at 844 by 390): 40 px and 30 px; the Session chip is one line in landscape. Pass.
+- Set 1764 closed.
+
+## Set 1765 (queued 2026-12-10; each item names its check)
+1. Lobby at 320 by 568: the search placeholder fits its input (358 px at 390 by 844, so at 320 check the input width). Check: `.search-row input` width at 320 by 568 minus the placeholder width ≥ 0, recorded.
+2. Game headers at 844 by 390 on the slot family (gem3d, vaultrush): the back link and the Paytable share one row in landscape. Check: header tops measured with the slothead script at 844 by 390.
+3. Lobby hero at 390 by 844: the heading wraps to at most two lines. Check: `.hero h1` height at 390 by 844 ≤ 2 lines (≤ 2 × line-height).
+4. Keno at 390 by 844: the Play button is in the first view (set 1763 item 1 measured 779 to 832 px). Re-check after the next merge. Check: `keno390.cjs` Play bottom ≤ 844.
+5. Lobby tap size at 320 by 568: 0 lobby targets under 44 px. Check: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`.
+- Queue status: item 1 starts now.
