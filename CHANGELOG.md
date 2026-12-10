@@ -1,3 +1,6 @@
+## Games lane: new game Round Robin and Round Robin Boost
+
+Five players, A to E, play every other player once: ten matches, each won by either player with equal chance, drawn one at a time as an arrow from the winner to the loser on a ring of five, with a win count beside each player. The table is judged by the best score and how many players share it: a lone champion (4 wins), a lone leader (3 wins), two tied at 3, three tied at 3, or everyone level at 2-2. 96.0000% exact over all 1,024 sets of results (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lone champion or leader). The simulator checks Landau's condition for tournaments on every set, the 120 transitive and 24 regular labeled tournaments on five players, and that two players never both win 4.
 ## UI lane: Latin Check and its boost fit a phone held sideways at 568 by 320
 
 The bet panel moves to the top of the right column with the message under it, so Deal is on the screen at 568 by 320 and 667 by 375. The board and the Calm or Wild row stay on the left.

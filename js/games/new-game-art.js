@@ -233,3 +233,24 @@ export const artLatinCheck = () => {
   out.push(el('rect', { x: 118, y: 10, width: 48, height: 140, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
   return frame('latin', ...out);
 };
+
+export const artRoundRobin = () => {
+  // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
+  const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
+  const beats = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [3, 4], [3, 0], [4, 0], [4, 1]];
+  const out = [];
+  beats.forEach(([a, b]) => {
+    const [x1, y1] = P(a), [x2, y2] = P(b);
+    out.push(el('line', { x1, y1, x2, y2, stroke: 'rgba(255,255,255,0.5)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    out.push(el('polygon', { points: `${mx + ux * 7},${my + uy * 7} ${mx - ux * 5 - uy * 6},${my - uy * 5 + ux * 6} ${mx - ux * 5 + uy * 6},${my - uy * 5 - ux * 6}`, fill: '#fff' }));
+  });
+  for (let p = 0; p < 5; p++) {
+    const [x, y] = P(p);
+    out.push(el('circle', { cx: x, cy: y, r: 11, fill: p === 0 || p === 3 ? GOLD : [TEAL, PINK, SKY, PEACH, TEAL][p], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x, y: y + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
+    t.textContent = 'ABCDE'[p];
+    out.push(t);
+  }
+  return frame('robin', ...out);
+};
