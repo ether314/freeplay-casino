@@ -14803,7 +14803,16 @@ QUEUE 34 (written 2026-12-10, each item names its check):
 - (b) Vision: Gem Catch at 2x: the falling gems and the gold catcher must read. Check: tile read at 2x, decision recorded.
 - (c) Vision: High Striker at 2x: the marker bar must read as a bar that hits a target. Check: tile read at 2x, decision recorded.
 
-NEXT (queue 34, written 2026-12-10): (a) Whack-a-Gem tile at 2x.
+- (a) DONE, no change (2026-12-10): Whack-a-Gem at 2x shows four holes and one popped gem.
+- (b) DONE, no change (2026-12-10): Gem Catch at 2x shows three gems falling over a gold catcher.
+- (c) DONE, no change (2026-12-10): High Striker at 2x shows a gauge with a teal middle band and a sliding marker, fitting "stop the marker near the middle".
+
+QUEUE 35 (written 2026-12-10, each item names its check):
+- (a) Vision: Pick a Box (the plain tile, not the boost) at 2x: its six boxes must read, given the shared picture decision of queue 22. Check: tile read at 2x, decision recorded.
+- (b) Vision: Sum to Ten (plain) at 2x: the table of dice must read as rolls. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 35, written 2026-12-10): (a) Pick a Box tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
