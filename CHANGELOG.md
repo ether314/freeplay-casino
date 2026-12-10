@@ -32,6 +32,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Edge Walk shows its walk
+
+The Edge Walk and Edge Walk Boost tiles show a number line from -4 to +2 with the start at zero and the two edges marked, as their text says (they showed a single coin). The tiles' text and layout are unchanged.
+
 ## Art lane: Ladder shows its rungs
 
 The Ladder and Ladder Boost tiles show a ladder with five rungs and a marker on the climb, as their text says (they showed a coin with a multiplier tag). The tiles' text and layout are unchanged.
