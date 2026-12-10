@@ -8153,3 +8153,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: clip scan at 900 by 700 on lottery (clip-scan.cjs --width 900 --height 700 --ids lottery). Check: exit 0.
 - Next: item 6 (overlap census at 900 by 700 on every route, in halves) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1462 (2026-12-10): Vision 6 to 10 of set 1461 (all clean)
+- Vision 6, overlap census at 900 by 700 on every route, in two halves: 0 overlapping pairs (half a 198 routes, 3,778 controls; half b 198 routes, 3,223 controls, 134 behind an open dialog).
+- Vision 7, contrast at 900 by 700 on lottery: clean (1 screen).
+- Vision 8, text widows at 900 by 700 on the card family: 844 paragraphs and titles, 0 one-word last lines.
+- Vision 9, tap size at 900 by 700 on the card family: 208 pointer targets, 0 under 44 px.
+- Vision 10, clip scan at 900 by 700 on lottery: 0 clipped text.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1462, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census on the lobby at 900 by 700 and 1100 by 700. Check: 0 new pairs at each.
+7. NEW: picture gap at 900 by 700 on the card family (picture-gap.cjs --width 900 --height 700 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
+8. NEW: focus contrast at 900 by 700 on lottery (focus-contrast.cjs --width 900 --height 700 --ids lottery). Check: 0 focus rings under 3:1.
+9. NEW: keyboard reach at 900 by 700 on lottery (audit.cjs keyboard --ids lottery --report FILE). Check: clean.
+10. NEW: landscape check at 1100 by 700 on lottery (landscape-check.cjs --viewports 1100x700 --ids lottery). Check: the Draw on screen (no BELOW line).
+- Next: item 6 (overlap census on the lobby at 900 by 700 and 1100 by 700) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
