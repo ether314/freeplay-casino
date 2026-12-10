@@ -2927,3 +2927,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-1836-1: at the tablet width the Your numbers button wraps under Sound on; the row gap is 8 px (was 6 px), so the two tap targets are 8 px apart. Portrait 701 to 900 px only: the 561 to 700 band keeps its 900 px fold budget. */
 @media (min-width: 701px) and (max-width: 900px) and (orientation: portrait) { .topbar { row-gap: 8px; } }
+
+/* UI-1839-1: at desktop widths the bet tools (Half, Double, Clear) and the Crash auto cash-out pills sit 6 px apart; 8 px from 1100 px up. Phone and tablet spacing is unchanged. */
+@media (min-width: 1100px) { body .dice-bet-tools, body .crash-autos { gap: 8px; } }
