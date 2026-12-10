@@ -1,3 +1,7 @@
+## Games lane: new game Elevator Stops and Elevator Stops Boost
+
+Six riders get into a lift and each presses one of eight floors at random, one rider at a time. The lift then stops once at every floor that was pressed, and the number of different floors pays; everyone pressing the same floor is the 1-in-32,768 jackpot. 96.0000% exact over all 262,144 button lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 4 stops). The simulator checks the counts against Stirling numbers of the second kind and inclusion-exclusion.
+
 ## Games lane: new game Lantern Row and Lantern Row Boost
 
 Twelve lanterns hang in a row, each lit or dark with equal chance, switched on one at a time. The game outlines the longest gap, the most dark lanterns in a row, and its length pays by band; a very long dark gap is rare. 96.0000% exact over all 4,096 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a longest gap of 2 or 3). The simulator checks the counts against a recurrence for strings with no long run.
