@@ -1,3 +1,7 @@
+## Games lane: new game Dice Hands and Dice Hands Boost
+
+- Five dice ranked like a poker hand, with the dice that make the hand outlined gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
 
 The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
