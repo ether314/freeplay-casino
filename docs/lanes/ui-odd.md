@@ -5848,3 +5848,13 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Trade-off recorded: the pick row and face row are drawn at 75 to 80%, so their buttons are about 35 px tall at this size. The audit does not cover this size.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Chuck-a-Luck is done; the remaining 87 routes are in docs/lanes/reports/landscape568x320-main-bottom.txt. Next group: the 438 to 467 px routes (Symmetry Grid, Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice), measured with stack.cjs first.
+
+## Set 1260 (2026-12-10): the 432 to 467 px group (Six Symbols cleared; four routes improved)
+- Rule UI-O1260-1 (Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice and boosts): the bet panel is split into halves by the 430 px rule, so the bet line stood 152 to 164 px tall. Full-width panel, bet line gaps 2 px, chips at 80%, Deal padding 10 px. Improved every route: Heads Red 380/397, Rock Paper Scissors 377/382, Three Card 396, Two Dice 391/408 (were 438 to 467), Six Symbols 435 to 336.
+- Rule UI-O1260-2 (Six Symbols and boost; the section class is "symbols"): the same panel rule on `.symbols`, the picture and pick rows at 80%, the pay row at 80%, and the bet line at 85%. Six Symbols and boost cleared (from 336 px, now under 320).
+- Rule UI-O1260-2 (Heads Red): the symbol row at 80%.
+- Still below (the next items): Heads Red 360/377, Rock Paper Scissors 377/382, Three Card 396, Two Dice 391/408. Each has a tall picture or pick block above its bet line (Heads Red's symbol row, Rock Paper Scissors' hand row, Three Card's felt, Two Dice's stat row and pick row). Measure each with stack.cjs and trim the largest block first.
+- Symmetry Grid and boost (432 px) hold the games lane's risk row (`.sg2-risk`, 44 px) below the board. It is the same class of block as the switch grid risk row in set 1248; it stays recorded in cross-lane.md, not changed here.
+- Count 87 to 85. Newly below: none. Audit at 320 and 390 is run before the ship (see the commit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the four routes above (measured), then the 466 to 470 px group (Heads Red, Two Dice, Three Card).
