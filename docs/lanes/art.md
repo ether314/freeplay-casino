@@ -15456,7 +15456,31 @@ QUEUE 92 (written 2026-12-10, each item names its check):
 - (b) Read Rope Knots and Lantern Row at 320 px (`scratchpad/lobby/tile320.cjs`), since their dark runs and seven strands are tightest on a narrow phone. Check: each read recorded; a measured defect fixed with audit at 320.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after any fix. Check: exit 0.
 
-NEXT (queue 92, written 2026-12-10): (a) find and read three plain tiles with zero mentions in these notes.
+- (a) DONE (2026-12-10), three plain tiles read at 2x (the three with fewest mentions):
+  - Elevator Stops ("Six riders press one of eight floors"): eight floors, three lit where the lift stops, arrow above. The six riders are not drawn, but no number in the picture contradicts the copy. No change.
+  - Code Breaker ("A secret code and a guess · black and white marks"): a guess row with one black and one white mark. Matches. No change.
+  - Symmetry Grid ("A light and dark grid · turned and flipped"): 3×3 light and dark grid with a mirror line. Matches. No change.
+- (b) DONE (2026-12-10): Rope Knots and Lantern Row read at 320 px. The rope reads clearly; the lantern row's dark run is countable as eight dashed shapes. No change.
+- (c) Standing: badge screen at 390 and 320 px clean (queue 91 b).
+
+QUEUE 93 (written 2026-12-10, each item names its check):
+- (a) Read the next three plain tiles with the fewest mentions in these notes (after Slide Puzzle, Symmetry Grid's neighbours; use the same node count from queue 92 a) at 2x. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read the BOOSTED tiles Rope Knots Boost and Lantern Row Boost at 2x with their own copy (`TILE="Seven ropes, random knots"`, `TILE="Player-favored · twelve lanterns"`). Their picture is the plain one, so this checks the badge only. Check: each read recorded; badge clear at 390.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), three plain tiles read at 2x (not read before in these notes):
+  - Hailstone ("Halve or triple plus one down to 1"): a jagged path falling to the baseline at 1. Matches. No change.
+  - Color Runs ("Seven gems · fewer runs of one color pay more"): seven gems, with bars under them in runs of 2, 1, 3 and 1, the same as the colours. Matches. No change.
+  - Slide Puzzle ("A 2 by 3 sliding puzzle"): two rows of three, one blank. Matches. No change.
+- (b) DONE (2026-12-10): Rope Knots Boost and Lantern Row Boost read at 390 px with their own copy. The BOOSTED pill is clear of the picture in both; the pictures are the plain ones. No change.
+- (c) Standing: badge screen at 390 and 320 px clean (queue 91 b).
+
+QUEUE 94 (written 2026-12-10, each item names its check):
+- (a) Read Mirror Maze and Pack Rip at 2x, and the next plain tile with the fewest mentions after them (rank with the node count from queue 93 a). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read Bridge Hands Boost, Color Runs Boost and Slide Puzzle Boost at 2x with their own copy, for the BOOSTED pill. Check: each read recorded; badge clear at 390.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 94, written 2026-12-10): (a) read Mirror Maze and Pack Rip at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
