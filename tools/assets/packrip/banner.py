@@ -65,7 +65,12 @@ def banner(setid, out_dir, tmp):
         run(["convert", cur, keyed, "-geometry", "+%d+0" % (cx - pw // 2), "-compose", "over", "-composite", nxt])
         cur = nxt
     # a soft dark rim, so the panorama sits in the dialog like a picture
-    run(["convert", cur, "(", "-size", "%dx%d" % (W, H), "radial-gradient:none-rgba(0,0,0,0.55)", ")", "-compose", "over", "-composite",
+    rim = os.path.join(tmp, "%s-rim.png" % setid)
+    run(["convert", cur, "(", "-size", "%dx%d" % (W, H), "radial-gradient:none-rgba(0,0,0,0.55)", ")", "-compose", "over", "-composite", rim])
+    # the set's name along the bottom edge, gold Cinzel over a dark scrim that fades up from the edge (round 25)
+    run(["convert", rim, "(", "-size", "%dx64" % W, "gradient:rgba(0,0,0,0.0)-rgba(0,0,0,0.66)", ")", "-gravity", "south", "-compose", "over", "-composite",
+         "-font", "Cinzel-Bold", "-pointsize", "30", "-kerning", "9", "-fill", "rgba(0,0,0,0.7)", "-gravity", "south", "-annotate", "+2+13", setid.upper(),
+         "-fill", "rgb(255,226,150)", "-annotate", "+0+15", setid.upper(),
          "-quality", "84", "-define", "webp:method=6", os.path.join(out_dir, "banner.webp")])
 
 
