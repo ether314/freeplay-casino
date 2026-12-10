@@ -15998,3 +15998,23 @@ QUEUE 129 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 129, written 2026-12-10): (a) measure each scaled coin and die with the new layout sizes.
+
+## Queue 129 results (2026-12-10)
+
+- (a) DONE, with a correction to queues 122 and 124. Source of each size (`tile-boxes.cjs`, now with `layout_w`):
+  - Tails and Even: coin 96 px = layout 112 × 0.86 (inline scale); die 115 px = layout 86 × 1.34. Drawn areas 5,012 and 5,028 px². Unchanged, correct.
+  - Roll and Flip: coin 90 px = 112 × 0.8; die 108 px = 86 × 1.25 (`.die.c` has no tilt). Drawn 4,411 and 4,437 px². Correct.
+  - Heads and Red: coin 110 px = 92 × 1.2; card 67×95 = 74×106 × 0.9. Correct.
+  - Triple Heads centre coin: 112 px in layout (not a transform): `css/bonus.css:28` `.art-bonus .sym.c { width: 112px }`. This is the focal-centre decision (queue 126); the rule is a shared stylesheet rule, not an art-lane file, and it is kept.
+  - Heads and High (CORRECTION): the die is class `r`, so `css/bonus.css:30-31` tilts it 10°. Its bounding box read 100 px, which the earlier table used as its size, so it looked 9% under. Its true size is layout 86 px: drawn 2,810 px² against the coin's 4,604 px² (coin 92 px), 24% under the pair's mean. That is a defect. Queue 122 and the queue 124 table are corrected here.
+- (b) DONE: inline `transform` replaces a class transform. `artTailsEven` set `transform:scale(1.34)` on the die inline, which also removed the die's class tilt (`.die.r`, rotate 10°) and offsets. Fixed: the scale now sits on a wrapper `div` (`transform:scale(1.34)`), so the class tilt is kept. The same change for `artDieCoin` (die 'c' has no class tilt; the wrapper is for consistency) and `artHeadsHigh`.
+- Fix applied (`js/lobby.js`): `artHeadsHigh` coin `transform:scale(0.9)` (82.8 px, drawn 3,731 px²); die in a 1.15x wrapper (layout 86 → 98.9 px, drawn 3,717 px²). Balanced to 0.4%. `artTailsEven` die in a 1.34x wrapper (drawn 5,028 px²). `artDieCoin` die in a 1.25x wrapper (drawn 4,437 px²).
+- Checks: `node --check js/lobby.js` OK; `badge-overlap.cjs --width 390` exit 0, `--width 320` exit 0; `--gap 0` lists the same three recorded boxes; `picture-gap.cjs --min 10` exit 0; `audit.cjs --ids headshigh,headshighboost,tailseven,tailsevenboost,rollflip,rollflipboost --widths 320,390` clean.
+- (c) Standing: badge check unchanged.
+
+QUEUE 130 (written 2026-12-10, each item names its check):
+- (a) Re-check every row whose size was read from a bounding box of a rotated element (`.die.l/.die.r` in `css/bonus.css:30-31`, `.art-slots .sym.l/.r` in `css/app.css:241-242`, and the `.mini-card` nth rules). For each row, read `layout_w` and recompute the drawn area as (layout × inline scale)² × the fraction (0.544 coin, 0.380 die, 1.0 card). Check: a table in these notes; any row whose recorded size was a rotated bounding box is corrected here, and a row over 15% is fixed.
+- (b) Inline `transform` styles on `sym(` or `die(` elements in `js/lobby.js` that also have a class tilt (`.l` or `.r` in art-slots or art-bonus): list each, and for each either move the scale to a wrapper (as in queue 129) or record in these notes why the class tilt is meant to be dropped. Check: the list with a decision per line; `node --check js/lobby.js`.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 130, written 2026-12-10): (a) re-check every row measured from a rotated bounding box.
