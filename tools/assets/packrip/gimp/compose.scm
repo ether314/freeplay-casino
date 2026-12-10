@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -792,8 +792,9 @@
     (if (equal? theme "neon") (neon-land image W H rarity r light glow))
     (if (equal? theme "paper") (paper-land image W H rarity r light glow))
     (if (equal? theme "fair") (fair-land image W H rarity r light glow))
+    (if (equal? theme "glass") (glass-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 55)))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 55))))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1567,6 +1568,167 @@
                 (safe-poly image cf (append (rot-pt x y (- q) (* q -0.7) a) (rot-pt x y q (* q -0.7) a) (rot-pt x y q (* q 0.7) a) (rot-pt x y (- q) (* q 0.7) a)) c))
             (loop (+ k 1)))))))
 
+;; Glasshouse (round 53): a Victorian conservatory. A deep emerald wall, a tall arched window of pale green glass with white iron ribs, glazing bars and a fan of spokes in its head, a shaft of warm sun through the glass, big fern fronds arching in from the corners, orchids,
+; hanging ivy, a tiled floor with a pale crest, rising mist and drifting pollen. The optional last argument is the pack label's: the window shows only the top 0.16 to 0.74 of the picture, so the floor moves up (fy) and the sky things (the window) down (sy).
+; the points of an arch: a half-ellipse head (center cx, springline ys, half-width rx, head height ry) and straight sides down to yb, as a flat (x y x y ...) list
+(define (glass-arch-pts cx ys rx ry yb)
+  (let loop ((k 0) (acc '()))
+    (if (> k 24)
+        (append (reverse acc) (list (+ cx rx) yb (- cx rx) yb))
+        (let ((a (* 3.14159265 (- 1.0 (/ k 24.0)))))
+          (loop (+ k 1) (cons (- ys (* ry (sin a))) (cons (+ cx (* rx (cos a))) acc)))))))
+
+; a bar of width w from (x0, y0) to (x1, y1)
+(define (glass-bar image layer x0 y0 x1 y1 w color)
+  (let* ((dx (- x1 x0)) (dy (- y1 y0)) (l (sqrt (+ (* dx dx) (* dy dy)))))
+    (if (> l 1.0)
+        (let ((nx (* (/ (- dy) l) w 0.5)) (ny (* (/ dx l) w 0.5)))
+          (safe-poly image layer (list (+ x0 nx) (+ y0 ny) (+ x1 nx) (+ y1 ny) (- x1 nx) (- y1 ny) (- x0 nx) (- y0 ny)) color)))))
+
+; a fern frond from (x0, y0) along angle a, `len` long, arching sideways by `bend` (a fraction of len), with `n` leaflets a side in `dark` and a lit edge in `light`
+(define (glass-frond image layer x0 y0 a len bend n dark light)
+  (let* ((ca (cos a)) (sa (sin a)))
+    (define (px t) (+ x0 (* ca len t) (* (- sa) bend len t t)))
+    (define (py t) (+ y0 (* sa len t) (* ca bend len t t)))
+    ; the stem
+    (let loop ((i 0))
+      (if (< i 8)
+          (begin (glass-bar image layer (px (/ i 8.0)) (py (/ i 8.0)) (px (/ (+ i 1) 8.0)) (py (/ (+ i 1) 8.0)) (* len 0.018 (- 1.0 (/ i 10.0))) dark)
+                 (loop (+ i 1)))))
+    (let loop ((i 1))
+      (if (<= i n)
+          (let* ((t (/ i (+ n 1.0)))
+                 (qx (px t)) (qy (py t))
+                 (tx (+ (* ca len) (* (- sa) bend len 2.0 t)))
+                 (ty (+ (* sa len) (* ca bend len 2.0 t)))
+                 (tl (sqrt (+ (* tx tx) (* ty ty))))
+                 (ux (/ tx tl)) (uy (/ ty tl)) (nx (- uy)) (ny ux)
+                 (st (/ len n 1.0)) (ll (* len 0.25 (- 1.0 (* 0.55 t)))))
+            (let side-loop ((sd 1))
+              (if (>= sd -1)
+                  (let ((tipx (+ qx (* nx sd ll) (* ux ll 0.8))) (tipy (+ qy (* ny sd ll) (* uy ll 0.8))))
+                    (safe-poly image layer (list (- qx (* ux st 1.1)) (- qy (* uy st 1.1)) tipx tipy (+ qx (* ux st 0.9)) (+ qy (* uy st 0.9))) dark)
+                    (safe-poly image layer (list (+ qx (* ux st 0.1)) (+ qy (* uy st 0.1)) tipx tipy (+ qx (* ux st 0.9)) (+ qy (* uy st 0.9))) light)
+                    (side-loop (- sd 2)))))
+            (loop (+ i 1)))))))
+
+; an orchid: five round petals round a yellow heart
+(define (glass-orchid image layer x y r c)
+  (let loop ((k 0))
+    (if (< k 5)
+        (let ((a (* k 1.2566)))
+          (fill-ellipse image layer (+ x (* r 0.85 (cos a))) (+ y (* r 0.85 (sin a))) (* r 0.62) (* r 0.62) c 0)
+          (loop (+ k 1)))))
+  (fill-ellipse image layer x y (* r 0.36) (* r 0.36) '(255 226 120) 0))
+
+; a hanging strand of ivy: leaves in turn left and right down a thin stem
+(define (glass-ivy image layer x y len u c)
+  (glass-bar image layer x y x (+ y len) (* u 1.6) (scale-color c 0.7))
+  (let loop ((k 1))
+    (if (< k 8)
+        (let* ((yy (+ y (* len (/ k 8.0)))) (sd (if (even? k) 1 -1)) (lw (* u 11)))
+          (safe-poly image layer (list x yy (+ x (* sd lw)) (- yy (* lw 0.5)) (+ x (* sd lw 1.2)) (+ yy (* lw 0.5)) (+ x (* sd lw 0.2)) (+ yy (* lw 0.45))) c)
+          (loop (+ k 1))))))
+
+(define (glass-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.8 fy)))
+  (define cx (* W 0.5)) (define rx (* W 0.35)) (define ys (* H (+ 0.4 sy))) (define ry (* H 0.3))
+  ; the wall: deep emerald, a little lighter high up
+  (let ((wl (new-layer image "glass-wall" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(22 84 66))
+    (gimp-context-set-background '(5 30 30))
+    (gimp-edit-blend wl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) H))
+  ; the arched window: pale green glass, brighter at the top where the sky is
+  (let ((wn (new-layer image "glass-window" W H LAYER-MODE-NORMAL 100)) (pts (glass-arch-pts cx ys rx ry yg)))
+    (gimp-image-select-polygon image CHANNEL-OP-REPLACE (length pts) (list->vector pts))
+    (gimp-context-set-foreground '(186 232 208))
+    (gimp-context-set-background '(58 140 108))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend wn BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (- ys ry) (* W 0.5) yg)
+    (gimp-selection-none image))
+  ; a shaft of warm sun through the glass, from Uncommon
+  (if (>= rarity 1)
+      (let ((sf (new-layer image "glass-shaft" W H LAYER-MODE-SCREEN (+ 24 (* 3 rarity)))))
+        (safe-poly image sf (list (* W 0.28) (* H (+ 0.1 sy)) (* W 0.5) (* H (+ 0.1 sy)) (* W 0.78) yg (* W 0.12) yg) '(255 238 176))
+        (plug-in-gauss RUN-NONINTERACTIVE image sf (* W 0.035) (* W 0.02) 0)))
+  ; the iron: two ribs round the head and down the sides, glazing bars, a transom and a fan of spokes in the head
+  (let ((ir (new-layer image "glass-iron" W H LAYER-MODE-NORMAL 100)) (ic '(238 246 238)) (t (* u 11)))
+    (gimp-context-set-foreground ic)
+    (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx rx) (- ys ry) (* 2 rx) (* 2 ry))
+    (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (+ (- cx rx) t) (+ (- ys ry) t) (* 2 (- rx t)) (* 2 (- ry t)))
+    (gimp-image-select-rectangle image CHANNEL-OP-INTERSECT 0 0 W ys)
+    (gimp-edit-fill ir FILL-FOREGROUND)
+    (gimp-selection-none image)
+    (safe-poly image ir (list (- cx rx) ys (+ (- cx rx) t) ys (+ (- cx rx) t) yg (- cx rx) yg) ic)
+    (safe-poly image ir (list (- (+ cx rx) t) ys (+ cx rx) ys (+ cx rx) yg (- (+ cx rx) t) yg) ic)
+    (glass-bar image ir (- cx rx) ys (+ cx rx) ys (* u 7) ic)
+    (glass-bar image ir (- cx rx) (+ ys (* (- yg ys) 0.5)) (+ cx rx) (+ ys (* (- yg ys) 0.5)) (* u 5) ic)
+    (let loop ((j 1))
+      (if (< j 6)
+          (let ((a (* 3.14159265 (/ j 6.0))))
+            (glass-bar image ir cx ys (+ cx (* (- rx t) (cos a) -1.0)) (- ys (* (- ry t) (sin a))) (* u 4) ic)
+            (loop (+ j 1)))))
+    (let loop ((j 1))
+      (if (< j 4)
+          (let* ((x (+ (- cx rx) (* 2 rx (/ j 4.0)))) (top (- ys (* ry 0.9 (sqrt (max 0.0 (- 1.0 (expt (/ (- x cx) rx) 2))))))))
+            (if (not (= j 2)) (glass-bar image ir x top x yg (* u 4) ic))
+            (loop (+ j 1))))))
+  ; the floor: dark green tiles in perspective with a pale crest
+  (let ((gr (new-layer image "glass-floor" W H LAYER-MODE-NORMAL 100)) (ec (new-layer image "glass-crest" W H LAYER-MODE-NORMAL 70)) (ph (between r 0 6)))
+    (dune-ridge image gr W H (+ 0.8 fy) 0.006 1.5 ph '(30 92 70) '(6 28 26) 0.2)
+    (dune-crest image ec W H (+ 0.8 fy) 0.006 1.5 ph 0.005 '(214 238 200))
+    (let loop ((k 1))
+      (if (< k 6)
+          (let ((y (+ yg (* H 0.018 (expt k 1.45)))))
+            (glass-bar image gr 0 y W y (* u (+ 0.9 (* 0.2 k))) '(62 116 94))
+            (loop (+ k 1)))))
+    (let loop ((j -5))
+      (if (<= j 5)
+          (begin (glass-bar image gr (+ cx (* j W 0.05)) yg (+ cx (* j W 0.2)) H (* u 1.6) '(58 110 90))
+                 (loop (+ j 1))))))
+  ; hanging ivy at the top corners, from Rare
+  (if (>= rarity 2)
+      (let ((iv (new-layer image "glass-ivy" W H LAYER-MODE-NORMAL 100)))
+        (glass-ivy image iv (* W 0.06) 0 (* H 0.2) u '(46 138 82))
+        (glass-ivy image iv (* W 0.94) 0 (* H 0.24) u '(60 156 92))
+        (if (>= rarity 4) (begin (glass-ivy image iv (* W 0.14) 0 (* H 0.12) u '(60 156 92)) (glass-ivy image iv (* W 0.86) 0 (* H 0.14) u '(46 138 82))))))
+  ; the fronds: dark rim-lit ones at the front corners, mid-green ones behind them, as the rarity grows; the right side mirrors the left. Orchids sit among them.
+  (let ((bk (new-layer image "glass-fronds-back" W H LAYER-MODE-NORMAL 100)) (orc (new-layer image "glass-orchids" W H LAYER-MODE-NORMAL 100)) (fr (new-layer image "glass-fronds" W H LAYER-MODE-NORMAL 100)))
+    (define (both layer fx fyy a ln bn dk lt)
+      (let ((y (* H (+ fyy (if (> fyy 0.5) fy sy)))))
+        (glass-frond image layer (* W fx) y a (* H ln) bn 20 dk lt)
+        (glass-frond image layer (* W (- 1.0 fx)) y (- 3.14159265 a) (* H ln) (- bn) 20 dk lt)))
+    ; behind: mid-green, high and low
+    (both bk -0.01 0.02 1.1 0.3 -0.2 '(28 108 76) '(110 196 128))
+    (if (>= rarity 1) (both bk -0.02 0.5 -0.15 0.3 0.2 '(30 112 80) '(120 204 132)))
+    ; in front: dark silhouettes with a green edge
+    (both fr -0.02 1.0 -1.12 0.52 0.26 '(5 44 38) '(52 142 96))
+    (both fr 0.05 1.03 -1.42 0.38 0.3 '(8 52 42) '(66 156 104))
+    (if (>= rarity 2) (both fr -0.03 0.8 -0.5 0.36 0.28 '(5 44 38) '(60 150 100)))
+    (if (>= rarity 4) (both fr 0.13 1.04 -1.66 0.27 0.3 '(8 52 42) '(66 156 104)))
+    ; orchids: three on every card, then more
+    (let loop ((specs (list (list 0.1 0.73 20) (list 0.9 0.68 19) (list 0.22 0.9 17) (list 0.78 0.92 18) (list 0.07 0.46 17) (list 0.93 0.42 18) (list 0.16 0.58 15) (list 0.85 0.56 15))) (k 0))
+      (if (and (pair? specs) (< k (+ 3 (* 1 rarity))))
+          (let* ((sp (car specs)))
+            (glass-orchid image orc (* W (car sp)) (* H (+ (cadr sp) (if (> (cadr sp) 0.5) (* fy 0.7) (* sy 0.7)))) (* u (caddr sp)) (list-ref (list '(240 124 184) '(252 244 248) '(214 84 164) '(255 176 206)) (modulo k 4)))
+            (loop (cdr specs) (+ k 1))))))
+  ; mist at the floor and, on the rarer cards, higher up; pollen and dew drifting in the light
+  (let ((ms (new-layer image "glass-mist" W H LAYER-MODE-SCREEN (+ 30 (* 3 rarity)))) (gl (new-layer image "glass-motes" W H LAYER-MODE-SCREEN 100)))
+    (fill-ellipse image ms (* W 0.5) (* H (+ 0.8 fy)) (* W 0.6) (* H 0.08) '(100 150 130) (* W 0.1))
+    (if (>= rarity 3) (fill-ellipse image ms (* W 0.5) (* H (+ 0.62 fy)) (* W 0.5) (* H 0.05) '(80 120 104) (* W 0.08)))
+    (let loop ((k 0))
+      (if (< k (+ 12 (* 4 rarity)))
+          (let* ((x (between r (* W 0.04) (* W 0.96))) (y (* H (between r 0.08 0.78))) (q (* u (between r 1.6 3.2))))
+            (if (> (+ (expt (- x (* W 0.5)) 2) (expt (- y (* H 0.5)) 2)) (expt (* W 0.2) 2))
+                (begin
+                  (fill-ellipse image gl x y (* q 3.0) (* q 3.0) (if (even? k) '(110 90 30) '(60 100 90)) (* q 2.0))
+                  (fill-ellipse image gl x y q q (if (even? k) '(255 236 160) '(220 250 240)) 0)))
+            (loop (+ k 1)))))))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1592,7 +1754,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1603,7 +1765,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

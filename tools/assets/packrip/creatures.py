@@ -419,6 +419,14 @@ def flag_mesh(name, center, w, thick, mat, rot=None):
     return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in pts], thick, center, mat, rot)
 
 
+FROND_PTS = [(0.05, -0.9), (0.08, -0.6), (0.5, -0.32), (0.1, -0.25), (0.58, 0.05), (0.1, 0.12), (0.46, 0.46), (0.06, 0.5), (0.0, 0.95), (-0.06, 0.5), (-0.46, 0.46), (-0.1, 0.12), (-0.58, 0.05), (-0.1, -0.25), (-0.5, -0.32), (-0.08, -0.6), (-0.05, -0.9)]
+
+
+def frond_mesh(name, center, w, thick, mat, rot=None):
+    """Round 53 (Glasshouse): a flat pinnate fern frond, three leaflets a side and a tip at +z, `w` wide; centered on `center`."""
+    return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in FROND_PTS], thick, center, mat, rot)
+
+
 def cube_obj(name, center, s, mat, rot=None):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=2.0)
@@ -740,6 +748,15 @@ class Build:
                 self.add(flag_mesh("cb", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45)), ww, 0.014, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
                 if mid > 0.4:  # a second flag above the first on the three tallest
                     self.add(flag_mesh("cb2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45 + 0.24)), ww * 0.75, 0.014, cols[(i + 1) % 5], rot=rot_euler(0, (i - 2) * 0.2, 0)))
+        elif kind == "frond":  # a pale iron band and five fern fronds: orchid pink in the middle, emerald beside it, light green outside
+            lf, em, orc, ir = self.trim_mats("frond")
+            band(ir)
+            cols = [lf, em, orc, em, lf]
+            for i, x, y, h_, mid in tips:
+                ww = 0.34 + 0.12 * mid
+                self.add(frond_mesh("cfr", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45)), ww, 0.014, cols[i], rot=rot_euler(0, (i - 2) * 0.22, 0)))
+                if mid > 0.4:  # a second, smaller frond above the first on the three tallest
+                    self.add(frond_mesh("cfr2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45 + 0.26)), ww * 0.7, 0.014, cols[(i + 1) % 5], rot=rot_euler(0, (i - 2) * 0.22 + 0.2, 0)))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -817,6 +834,8 @@ class Build:
             "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
             # round 52 (Fairgleam): tomato, teal and butter-yellow cloth, and a plum band
             "bunting": (principled("btm", hsl(6, 0.82, 0.5), rough=0.7, emit=hsl(6, 0.9, 0.42), estr=0.45), principled("btl", hsl(176, 0.7, 0.4), rough=0.7, emit=hsl(176, 0.8, 0.35), estr=0.4), principled("btb", hsl(48, 0.92, 0.62), rough=0.7, emit=hsl(48, 0.95, 0.55), estr=0.45), principled("btp", hsl(290, 0.35, 0.24), rough=0.5, coat=0.3)),
+            # round 53 (Glasshouse): light green, emerald and orchid pink leaves, and a pale iron band
+            "frond": (principled("frl", hsl(98, 0.65, 0.5), rough=0.35, coat=0.5, emit=hsl(98, 0.8, 0.36), estr=0.4), principled("fre", hsl(152, 0.7, 0.32), rough=0.35, coat=0.5, emit=hsl(152, 0.8, 0.28), estr=0.35), principled("fro", hsl(330, 0.62, 0.6), rough=0.4, coat=0.4, emit=hsl(330, 0.75, 0.5), estr=0.45), principled("fri", hsl(150, 0.12, 0.86), rough=0.3, metal=0.6, coat=0.5)),
             # round 50 (Papermere): washi paper in vermilion, indigo and gold leaf, and an ink-dark band
             "fold": (principled("fvm", hsl(8, 0.8, 0.52), rough=0.8, emit=hsl(8, 0.9, 0.45), estr=0.4), principled("fin", hsl(226, 0.55, 0.45), rough=0.8, emit=hsl(226, 0.7, 0.4), estr=0.35), principled("fgo", hsl(42, 0.8, 0.55), rough=0.28, metal=1.0, coat=0.2), principled("fik", hsl(228, 0.4, 0.2), rough=0.5, coat=0.3)),
             # round 49 (Neonvale): magenta, cyan and yellow neon tube light, and a dark steel band
@@ -857,6 +876,8 @@ class Build:
             self.add(fold_mesh("mf", base + d * L * 0.45, L * (0.6 + 0.25 * mid) + 0.06, 0.012, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bunting":  # a swallowtail flag in tomato, teal or butter yellow, its notch along d
             self.add(flag_mesh("mbf", base + d * L * 0.45, L * (0.55 + 0.22 * mid) + 0.06, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+        elif kind == "frond":  # a fern frond in light green, emerald or orchid pink, its tip along d
+            self.add(frond_mesh("mfr", base + d * L * 0.45, L * (0.62 + 0.25 * mid) + 0.08, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "moon":  # a crescent moon in plum, orange or cream, its tips along d
             self.add(crescent_mesh("mm", base + d * L * 0.45, L * (0.42 + 0.16 * mid) + 0.03, 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bolt":  # a lightning bolt in yellow, cyan-white or white-hot
@@ -1015,7 +1036,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1676,6 +1697,49 @@ def fair_props(c, rng, fit):
     return props
 
 
+def glass_props(c, rng, fit):
+    """Glasshouse's props: fern fronds, orchid blossoms (five petals round a yellow heart), dewdrops, pollen motes and, from Epic, a pale glass hoop (and a second, orchid-pink one from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(0.85, 1.4)
+        if i % 3 == 0:  # a fern frond
+            hh = rng.choice((98, 120, 150))
+            fm = principled("fpf", hsl(hh, 0.65, 0.42), rough=0.35, coat=0.5, emit=hsl(hh, 0.8, 0.3), estr=0.4)
+            props.append(frond_mesh("pfr", P, 0.3 * s, 0.01, fm, rot=rot_euler(rng.uniform(-0.3, 0.3), rng.uniform(-0.6, 0.6), rng.uniform(-0.8, 0.8))))
+        elif i % 3 == 1:  # an orchid blossom: five round petals round a yellow heart, facing the camera
+            hh, sa, li = rng.choice(((330, 0.62, 0.62), (320, 0.7, 0.5), (340, 0.2, 0.92)))
+            pm = principled("fpo", hsl(hh, sa, li), rough=0.4, coat=0.4, emit=hsl(hh, sa, li * 0.9), estr=0.4)
+            for k in range(5):
+                a = k * 1.2566 + rng.uniform(0, 0.2)
+                props.append(ell("opet", P + Vector((0.05 * s * math.cos(a), 0, 0.05 * s * math.sin(a))), (0.04 * s, 0.012 * s, 0.04 * s), pm, seg=10, rings=6))
+            props.append(ell("oht", P + Vector((0, -0.012, 0)), (0.022 * s, 0.014 * s, 0.022 * s), emissive("ohm", hsl(48, 0.95, 0.65), 3.0), seg=8, rings=6))
+        else:  # a dewdrop
+            props.append(ell("dew", P, (0.04 * s, 0.04 * s, 0.05 * s), principled("dwm", (0.85, 0.97, 1.0, 1), rough=0.02, coat=1.0, trans=0.8), seg=12, rings=8))
+    for i in range(10 + c["rarity"] * 3):  # pollen motes
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        props.append(ell("pol", P, (0.024, 0.024, 0.024), emissive("polm", hsl(rng.choice((50, 44, 90)), 0.9, 0.7), 6.0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # pale sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(110, 0.4, 0.92), 6.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a hoop of pale glass behind the creature, and a wider orchid-pink one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(150 if k == 0 else 330, 0.5 if k == 0 else 0.8, 0.85 if k == 0 else 0.7), 3.2))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1710,6 +1774,8 @@ def spawn_props(c, rng, fit):
         return paper_props(c, rng, fit)
     if c.get("set") == "fairgleam":
         return fair_props(c, rng, fit)
+    if c.get("set") == "glasshouse":
+        return glass_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
