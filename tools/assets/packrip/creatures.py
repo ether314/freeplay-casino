@@ -948,6 +948,43 @@ def wood_props(c, rng, fit):
     return props
 
 
+def bloom_props(c, rng, fit):
+    """Dawnpetal's props: cherry blossoms, loose petals, gold-pink sparks, pollen and, from Epic, thin rings of falling petals."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:  # a cherry blossom: five round petals round a gold heart
+            pm = principled("petal", hsl(rng.uniform(332, 352), 0.7, 0.84), rough=0.5, sss=0.3, emit=hsl(345, 0.8, 0.8), estr=0.5)
+            for k in range(5):
+                a = k * 1.2566 + rng.uniform(0, 0.3)
+                props.append(ell("petal", P + Vector((0.052 * s * math.cos(a), 0, 0.052 * s * math.sin(a))), (0.044 * s, 0.014 * s, 0.044 * s), pm, seg=12, rings=8))
+            props.append(ell("heart", P + Vector((0, -0.012 * s, 0)), (0.02 * s, 0.014 * s, 0.02 * s), emissive("heart", hsl(46, 1.0, 0.62), 4.0), seg=10, rings=6))
+        elif i % 3 == 1:  # a loose petal, tilted
+            props.append(ell("looset", P, (0.07 * s, 0.012 * s, 0.045 * s), principled("loosep", hsl(rng.uniform(335, 355), 0.65, 0.86), rough=0.5, emit=hsl(348, 0.7, 0.82), estr=0.45), rot_euler(rng.uniform(-0.8, 0.8), rng.uniform(-0.6, 0.6), rng.uniform(0, 3)), seg=12, rings=8))
+        else:  # a gold-pink spark
+            props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(20, 50), 1.0, 0.76), 8.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(22 + c["rarity"] * 8):  # pollen and tiny petals
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.014, 0.04)
+        props.append(ell("pollen", P, (r, r, r), emissive("pollen", hsl(rng.uniform(330, 400) % 360, 0.8, 0.82), 11.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # a ring of falling petals' light: pink, and a second white-gold one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(345 if k == 0 else 48, 0.85 if k == 0 else 0.9, 0.78 if k == 0 else 0.72), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -966,6 +1003,8 @@ def spawn_props(c, rng, fit):
         return sand_props(c, rng, fit)
     if c.get("set") == "gloomwood":
         return wood_props(c, rng, fit)
+    if c.get("set") == "dawnpetal":
+        return bloom_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
