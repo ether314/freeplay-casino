@@ -1,3 +1,7 @@
+## Games lane: new game Tree Height and Tree Height Boost
+
+Seven keys numbered 1 to 7 are dealt in a random order and each is dropped into a binary search tree (smaller to the left, bigger to the right), drawn as it grows. The height of the finished tree pays: a balanced tree (height 3) and a bare chain (height 7) are rare and pay most. 96.0000% exact over all 5,040 orders (102.0000% on the Boost, a balanced tree 10.26× and a chain 22×), with a Calm or Wild pay table of the same return (Wild pays nothing for height 4). The simulator also counts the orders by height a second way, by recursion on the root.
+
 ## UI lane: the bet tool buttons on the reworked 568 by 320 routes are 44 px tall
 
 The ½, 2× and Clear buttons on those routes are at least 44 px in both directions in that size, the tap size the lobby uses. The chips and the Cycle Count controls keep their smaller size so their rows stay on screen.
