@@ -8176,3 +8176,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: landscape check at 1100 by 700 on lottery (landscape-check.cjs --viewports 1100x700 --ids lottery). Check: the Draw on screen (no BELOW line).
 - Next: item 6 (overlap census on the lobby at 900 by 700 and 1100 by 700) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1463 (2026-12-10): Vision 6 to 10 of set 1462 (all clean)
+- Vision 6, the lobby's overlap census at 900 by 700 and 1100 by 700: 0 overlapping pairs at each.
+- Vision 7, picture gap at 900 by 700 on the eight card-family routes: 0 pictures closer than 10 px.
+- Vision 8, focus-ring contrast at 900 by 700 on lottery: 0 of 57 focused controls under 3:1.
+- Vision 9, keyboard reach at 900 by 700 on lottery: clean (1 screen).
+- Vision 10, landscape check at 1100 by 700 on lottery: the Draw is on screen (main action below the viewport 0), sideways 0, Close out of reach 0.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1463, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: focus-ring contrast on the lobby at 900 by 700 (focus-contrast.cjs --width 900 --height 700 --ids lobby). Check: 0 rings under 3:1.
+7. NEW: tap size on the lobby at 1100 by 700 (tap-size.cjs --width 1100 --height 700 --ids lobby). Check: 0 under 44 px.
+8. NEW: landscape check at 1100 by 700 on the card family, as a count (landscape-check.cjs --viewports 1100x700 --ids ...). Check: count recorded; any route whose main action is below the viewport is named.
+9. NEW: text widows at 1100 by 700 on lottery (text-widows.cjs --widths 1100 --height 700 --ids lottery). Check: 0 one-word last lines.
+10. NEW: picture gap on the lobby's tiles at 1100 by 700 (picture-gap.cjs --width 1100 --height 700 --min 10 --ids lobby). Check: count recorded; any gap under 10 px named.
+- Next: item 6 (focus-ring contrast on the lobby at 900 by 700) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
