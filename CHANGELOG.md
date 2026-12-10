@@ -83,6 +83,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Repeat Roll and its boost have full-size pick buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the six roll-count buttons on Repeat Roll and Repeat Roll Boost are 44 px tall, not 35 px. The buttons wrap onto a second row when they need the room, and the Roll button stays above the bottom edge.
+
 ## UI lane: the card and dice games have fuller chips and buttons on a short landscape phone
 
 On a phone held sideways about 320 px tall (568 by 320), the bet chips and pick buttons on Repeat Roll, Dice Climb, Two Bag, New High, Roll Flip, Six Again, Edge Walk, Craps, Five Card, Triple, Red Dog, Six Count, Doubles, Ace Hunt and Wild Triple are closer to full size. Most are now 36 to 44 px, not 31 to 35 px, and the Deal, Roll or Walk button stays above the bottom edge. Five Card, Triple and Wild Triple are at 90 percent, so some of their buttons are still a few pixels short of 44 px.

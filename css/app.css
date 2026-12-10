@@ -2005,7 +2005,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 /* UI-O1247-4: Repeat Roll and Switch Grid at 568 by 320: Repeat Roll's pick and dice rows have 14px margins that collapse, and its die and bet button are tall, so Roll ends 44px below the edge; Switch Grid's 196px grid is the main height, so Deal ends 36px below. Trim the margins and draw the dice and grid a little smaller. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 0.85; }
+  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.repeatroll, .repeatrollboost) .rr-dice { margin: 4px 0 !important; }
   body .game:is(.repeatroll, .repeatrollboost) .rr-die { zoom: 0.8; }
   body .game:is(.repeatroll, .repeatrollboost, .switchgrid, .switchgridboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }

@@ -8937,6 +8937,16 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Five Card family card row width (6 px wider than 568 at zoom 1): probe the row's width with the same probe (R=fivecard) and find the card row's gap or card width; one rule that reduces the width by 6 px at zoom 1, then zoom 1 for the six routes. Check: landscape-check no SIDEWAYS, fold-check 0, tap-size 0 under 44 px.
 3. Tap census at 568 by 320 after set 1551 items 1 and 2, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
 
+## Set 1551 (2026-12-10)
+- Item 1 PASS (Repeat Roll and boost, 568 by 320): the six roll-count buttons (`.rr-picks`) were at zoom 0.85 (css/app.css line 2008, the 330 px band rule). Change: zoom 1 with `flex-wrap: wrap; justify-content: center; row-gap: 4px`, the same pattern as the other pick rows. After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0` (was 4 each), landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1551.txt`).
+- Item 2 (Five Card card row, 6 px too wide at zoom 1): not started; carried to set 1552.
+- Item 3: carried to set 1552.
+
+## Queue for set 1552 (start item 1 next)
+1. Five Card family card row (Five Card, Triple, Wild Triple and boosts; 568 by 320): find the 6 px overflow at zoom 1 with a probe of the card row's scrollWidth and its children's widths; a row gap or a card width change in the 330 px band. Check: landscape-check no SIDEWAYS at zoom 1, fold-check 0, tap-size under 44 px 0 on the six routes.
+2. Tap census at 568 by 320 after set 1552 item 1, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
 ## Queue for set 1550 (start item 1 next)
 1. Five Card, Triple and Wild Triple (both forms) at zoom 0.9 with 8 misses each: the same row-gap probe as set 1549 (`stack.cjs`, R=fivecard), then zoom 1 if the bottom button fits. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on these six routes, landscape-check clean.
 2. The 56 remaining misses in the group: sort by route with `tap-size --ids <group>` and pick the next family with a row-gap or margin cause. Check: the count per route recorded, no route increased.
