@@ -15316,6 +15316,10 @@ QUEUE 81 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 81, written 2026-12-10): (a) the 2x read of Dice Race Boost and New High Boost.
+- (a) DONE, no change (2026-12-10), two tiles read at 2x: Dice Race Boost ("you vs the house, first to 10": two dice over two tracks with a finish line; the BOOSTED pill is clear), New High ("Three dice, then a fourth": three dice and a "?" die; the PLAY pill is clear). Both match.
+- (b) Next: queue 81 (b), the stricter partial-overlap screen in `tools/assets/badge-overlap.cjs`.
+
+NEXT (queue 81 b, written 2026-12-10): add a partial-overlap test to `tools/assets/badge-overlap.cjs`: a shape whose box overlaps the badge by more than half the badge's width or height counts. Check: the screen exit 0 on the current tree, or the named tiles read at 2x in the next queue.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
