@@ -43,6 +43,10 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: text on a phone held sideways passes the contrast check on every screen
+
+On 844 by 390 the lobby's decorative card pictures are hidden from screen readers, the selected lobby filter has darker text, and in the landscape band Baccarat's Player zone and Sic Bo's selected bet read at the WCAG level. The rules are at the end of `css/app.css`, and the lobby's art wrappers in `js/lobby.js` are marked decorative.
+
 ## UI lane: Mines on a phone held sideways has a larger grid, and its bet dock sits beside it
 
 On 667 by 375 and 844 by 390 the Mines grid was 28 px wide, so its cells were 14 px and the bet dock sat over it. The grid is 18 to 21 px cells now, its labels stay at 11 px or more, the message and bet dock sit in the right-hand column, and Start stays in view. At 568 by 320 the screen keeps its previous layout. The rules are at the end of `css/app.css`.
