@@ -217,3 +217,19 @@ export const artSlidePuzzle = () => {
   });
   return frame('slide', ...out);
 };
+
+export const artLatinCheck = () => {
+  // a three by three grid of three symbols; the first row and the last column are complete and outlined in gold
+  const grid = [0, 1, 2, 1, 1, 0, 2, 0, 1];
+  const out = [];
+  grid.forEach((v, i) => {
+    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: [PINK, SKY, TEAL][v], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    t.textContent = String(v + 1);
+    out.push(t);
+  });
+  out.push(el('rect', { x: 26, y: 10, width: 140, height: 48, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  out.push(el('rect', { x: 118, y: 10, width: 48, height: 140, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  return frame('latin', ...out);
+};
