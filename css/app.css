@@ -2068,3 +2068,27 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.topdie, .topdieboost) > .dice-message { grid-column: 2; grid-row: 2; margin: 0 !important; }
   body .game:is(.topdie, .topdieboost) > .bj-panel { grid-column: 2; grid-row: 3; display: block; max-width: none; }
 }
+
+/* UI-O1258-1: Dice Duel, Coin Streak, Ladder, Over Under and their boosts at 568 by 320: the bet panel is split into two halves (chips and bet line side by side, from the 430 px rule), so the bet line wraps to a tall stack and Deal ends 421 to 426 px down. Give the panel the full width so the chips sit over one bet line. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel { display: block; max-width: none; }
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; }
+}
+
+/* UI-O1258-2: the same band at 568 by 320, after the full-width bet panel: the bet line and its Deal button sit in a little less room, the chip row is drawn at 80%, the pay pills at 80%, and the dice and ladder pictures at 80%. Each is a child of the game, so the rule reaches only these routes. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bet-line { row-gap: 2px; column-gap: 8px; }
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-pays { zoom: 0.8; }
+  body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-screen { zoom: 0.8; }
+  body .game:is(.ladder, .ladderboost, .coinstreak, .coinstreakboost) .lad-ladder { zoom: 0.7; }
+  body .game:is(.overunder, .overunderboost) .dice-panel { zoom: 0.8; }
+}
+
+/* UI-O1258-3: Over Under and boost at 568 by 320, 7 px over after the trims above: the pay row and the picture row lose their gaps and the bet line is drawn at 90%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.overunder, .overunderboost) .ck-pays { margin-top: 0 !important; }
+  body .game:is(.overunder, .overunderboost) .ck-screen { margin-bottom: 0 !important; }
+  body .game:is(.overunder, .overunderboost) .bet-line { zoom: 0.9; }
+}
