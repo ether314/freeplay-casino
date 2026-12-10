@@ -1,3 +1,7 @@
+## Art lane: Plinko and Pachinko get soft, glowing lights behind the pegs instead of flat bubbles
+
+The night backdrop of Plinko, Pachinko and their two lobby tiles had sixteen big flat pastel circles that looked like soap bubbles and hid the gold pegs. They are soft, dimmer, coloured lamps with a brighter rim now, like out-of-focus lights, so the pegs and the ball read clearly. The pictures are 4 percent smaller to load too.
+
 ## Art lane: the Gem Rush window frame loads 6 to 14 KB less on 2x and 3x screens
 
 The thin bezel around the reel window comes in sizes for each screen density, and four of those sizes (the ones a 2x phone or tablet, a 2x laptop and a short 2.5x or 3x desktop window pick) are 40 KB smaller in total. The picture is the same to the eye: a before-and-after screenshot of the Slots page differs by 70 dB or better, and only on the frame's edge. A 3x phone loads the same file as before.
