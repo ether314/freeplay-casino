@@ -2912,3 +2912,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 @media (min-width: 561px) and (max-width: 700px) and (max-height: 940px) and (orientation: portrait) {
   body .stage.gem .cabinet.bare .pm-tools { margin-top: 0; }
 }
+
+/* UI-O1529-1: on a landscape phone (up to 430 px tall) the header-to-board gap of the dice family is 26 px and Dragon Tiger 30 px (band 8 to 24; base the same). Their game head is 10 px and 6 px above the board in this band only (set 1529). Six Symbols has the class symbols. */
+@media (orientation: landscape) and (max-height: 430px) and (min-width: 600px) { body .game:is(.dice, .diceboost, .diceduel, .diceduelboost, .twodice, .twodiceboost, .overunder, .overunderboost, .sixsymbols, .sixsymbolsboost, .symbols, .symbolsboost, .headsred, .headsredboost, .boostdice) > .game-head { margin-bottom: 10px; } body .game:is(.dragontiger, .dragontigerboost) > .game-head { margin-bottom: 6px; } }

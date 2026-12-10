@@ -1,3 +1,15 @@
+## Art lane: the arcade start cards show their backdrop art
+
+The start and game-over cards on Gem Dig, Stack Tower, Gem Catch, Whack-a-Gem, Quick Draw, Gem Pairs, Gem Echo and High Striker were almost solid navy, so the game's picture only appeared after Start. The card is now dark behind its words and lighter towards the edges, so the skyline, holes, webs and hills show. The text is as readable as before.
+
+## Art lane: the table felt is lit green, not a grey smudge
+
+The light pool in the middle of the felt on Blackjack, Baccarat, High-Low, Dragon Tiger, Sic Bo, Craps, Three Card Poker and the other table games was a patch of warm grey. It is now the felt's own green under a lamp. Text is as readable as before.
+
+## Games lane: new game Dice Difference and Dice Difference Boost
+
+- Two dice; the difference between them pays and both dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Second Highest and Second Highest Boost
 
 - Four dice; the second highest face pays and the top two dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
@@ -36,6 +48,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Dice, Dragon Tiger and their boosts sit closer to their header on a landscape phone
+
+On a landscape phone 600 px wide or more, the gap between the header and the board is now 24 px or less for the dice family and Dragon Tiger (it was 26 to 30 px). The board and the Deal do not move.
 
 ## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
 
