@@ -1,6 +1,6 @@
 ## Art lane: lobby gems stay sharp on a phone held sideways
 
-On a phone held sideways (a screen from about 660 to 840 pixels wide), the lobby's Gem Rush, Gem HD and Vault Rush tiles drew their centre gem and side gems from a copy one size too small, a little soft at most screen densities. They now take the right copy at every density from 1x to 3x. Upright phones, tablets and desktops are unchanged.
+On a phone held sideways (a screen from about 660 to 840 pixels wide), the lobby's Gem Rush 3D, Gem Rush 3D HD and Vault Rush tiles drew their centre gem and side gems from a copy one size too small, a little soft at most screen densities. They now take the right copy at every density from 1x to 3x. Upright phones, tablets and desktops are unchanged.
 
 ## UI lane: Mirror Run, Pairing Up and Symmetry Grid fit a 568 by 320 phone
 
