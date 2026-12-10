@@ -1,3 +1,9 @@
+## UI lane: about ninety games keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game screen with a bet panel now puts the panel on the right and the game on the left, so its Deal, Roll, Flip or Spin button is on screen. At 900 by 600, about ninety games had that button below the fold; now two do (Bingo and Pack Rip). Phones and larger screens are unchanged.
+## Games lane: new game Coupon Dice and Coupon Dice Boost
+
+- Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the Dice lobby tile loads a picture for its width
 
 The Dice lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones, encoded with sharp colour so the detail reads at each size. The dice game's pictures are unchanged.

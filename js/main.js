@@ -240,6 +240,8 @@ const GAMES = [
   { id: 'dicehandsboost', name: 'Dice Hands Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five dice, poker hands · five of a kind pays 179.92× · 102% return', mod: lazy('./games/dicehands-boost.js'), art: gameArt.artDiceHands },
   { id: 'oddone', name: 'Odd One Out', cat: 'table', badge: 'NEW', blurb: 'Five dice, and the faces that show only once pay · no odd one pays 11.16× · 96% return', mod: lazy('./games/oddone.js'), art: gameArt.artOddOne },
   { id: 'oddoneboost', name: 'Odd One Out Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five dice, lone faces pay · no odd one pays 12.17× · 102% return', mod: lazy('./games/oddone-boost.js'), art: gameArt.artOddOne },
+  { id: 'coupondice', name: 'Coupon Dice', cat: 'table', badge: 'NEW', blurb: 'Four dice, and the number of different faces pays · one face pays 24.36× · 96% return', mod: lazy('./games/coupondice.js'), art: gameArt.artCouponDice },
+  { id: 'coupondiceboost', name: 'Coupon Dice Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four dice, different faces pay · one face pays 25.07× · 102% return', mod: lazy('./games/coupondice-boost.js'), art: gameArt.artCouponDice },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -678,6 +680,8 @@ TRACK_FOR.dicehands = 'lounge';
 TRACK_FOR.dicehandsboost = 'lounge';
 TRACK_FOR.oddone = 'lounge';
 TRACK_FOR.oddoneboost = 'lounge';
+TRACK_FOR.coupondice = 'lounge';
+TRACK_FOR.coupondiceboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

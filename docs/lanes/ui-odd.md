@@ -8712,6 +8712,17 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Full 1100 by 700 fold census on the current tree (two halves), with the same confirmation. Check: the remaining folds listed.
 3. For each remaining confirmed fold in items 1 and 2: a probe and one trial, then either the band rule (the same tablet block in css/app.css) if one element is the cause, or a parked Blocked item with evidence. Check: fold 0 and overlap 0 at the band; audit at 900 on the route.
 
+## Set 1495 (2026-12-10): the generic bet-panel band rule (UI-O1495-1, shipped); the tablet census
+- Census before this rule (current tree, two halves): 900 by 600: 78 + 17 = 95 folds (the pre-change base had 98 + 18 = 116); 1100 by 700: 0 folds (both halves).
+- Probe: about ninety game screens share the bet panel (.bj-panel) under a one-column stack; their Deal, Roll, Flip or Spin sat 2 to 250 px below the fold at 900 by 600.
+- Trial (gentrial.cjs, nine games, injected): the rule that puts the bet panel in column 2 and the rest in column 1 brings the bet button to 282 to 442 px on eight of nine (Bingo has no bet-panel button, so the selector leaves it alone).
+- SHIPPED (UI-O1495-1): 900 by 600 folds 2 (Bingo Call 892 px, Pack Rip 651 px), overlap 0 (198 + 198 routes), clip 0 (198 + 198); 1100 by 700 folds 0 (198 + 198), overlap 0 (198 + 198); audit at 900 clean on four games; the two remaining 900 by 600 folds are queued below.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1496 (two items; start item 1 next)
+1. Bingo at 900 by 600 (Call at 892 px): its call button is not in a bet panel, so the generic rule does not reach it. Probe the stack; a band rule only if one element is the cause. Check: fold 0 at 900 by 600; overlap 0; audit at 900 on bingo.
+2. Pack Rip at 900 by 600 (Rip pack at 651 px): the set rack and pack stage (css/app.css has the UI-O1409-1 landscape rule for 568 by 320). Probe, then a band rule. Check: fold 0 at 900 by 600 and 1024 by 600; overlap 0.
+
 ## Vision list (refreshed after set 1493)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
