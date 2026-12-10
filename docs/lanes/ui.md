@@ -51186,3 +51186,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1825. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1826. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1824.
+
+## Set 1519 (items 1824 to 1826 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1824: `audit.cjs --ids alldiff,alldiffboost,redfive,faces,facesboost,redfiveboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1825: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1826: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after redfiveboost in `audit.cjs list`:
+  1827. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1828. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1829. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1827.
