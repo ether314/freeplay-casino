@@ -2611,3 +2611,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickbox, .pickboxboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
   body .game:is(.pickbox, .pickboxboost) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; width: 100%; zoom: 0.8; }
 }
+
+/* UI-O1365-3: Coin Flip and its boost at 568 by 320 (Vision 1, set 1369): the bet panel is 261 px wide in the stack and its Flip button sat 159 px below the fold (479 px). The two-column arrangement of Latin Check (UI-O1326-1): the head across both columns, the coin and the mode buttons on the left, the bet panel at the top of the right column at 88 percent zoom. Landscape, up to 330 px high only; 667 by 375 keeps its stack. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.coinflip, .coinflipboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  body .game:is(.coinflip, .coinflipboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.coinflip, .coinflipboost) > :not(.game-head):not(.bj-panel):not(.hint) { grid-column: 1; }
+  body .game:is(.coinflip, .coinflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
+}
