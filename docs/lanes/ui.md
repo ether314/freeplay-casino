@@ -51740,3 +51740,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue (open): 1928 (sixsymbols measurement, open) and the parked 1343 (keno overlap, needs an overlap check that the tool set lacks).
   1931. Vision: write a small overlap check in `tools/ui/` (shared tooling): for each control pair in the `.bet-line` and dock of keno at 844 by 390, report any pair whose boxes intersect. Check: keno's pairs measured and the count named; exit 0 when none overlap.
 - Start: queue item 1931.
+
+## Set 1569 (item 1931 done: a new overlap check; 43 findings on 11 routes at 390 by 844)
+- weekly figure: not visible. five-hour figure: not visible
+- New tool, shared tooling (`tools/ui/overlap-check.cjs`, added in this set): for each route it measures every visible button, link, input, select, textarea and `[role=button]`, and reports each pair of controls whose boxes intersect by more than 2 px both ways. Nested pairs (a control inside another) are not counted. Options: `--ids`, `--width`, `--height`. Exit 1 on any pair.
+- Item 1931 run on keno and dice at 390 by 844: keno has 6 overlapping pairs (Halve bet and Double bet against the number cells 51 to 54, and Play against cell 53 and 54); dice 0.
+- Item 1932 run on every route at 390 by 844: 337 routes, 6371 controls measured, 43 overlapping pairs on 11 routes: progress 8, kenoboost 6, keno 6, dig 6, minesboost 4, mines 4, rouletteboost 2, roulette 2, echo 2, whack 1, strike 1, reaction 1.
+- Caveat, recorded before any fix: the check counts boxes, so a control under an open dialog or behind a sticky dock can be counted. Each pair must be looked at on a real render before it is called a bug. The keno pairs are the first to look at, because the parked Blocked item (queue 1343) describes the same bet row.
+- No game or shared file changed in this set. The new tool is committed.
+- Queue (open):
+  1933. Vision: keno and kenoboost at 390 by 844: read the bet row and the number grid in `js/games/keno.js` and its CSS, decide whether the 6 pairs are a real overlap or a box artifact, and record which. Check: each pair named as real or artifact with the reason; if real, the overlap fixed and `overlap-check.cjs --ids keno,kenoboost` exits 0.
+  1934. Vision: mines and minesboost at 390 by 844 (8 pairs): the same decision as 1933. Check: real or artifact per pair; `overlap-check.cjs --ids mines,minesboost` exit 0 after any fix.
+  1935. Vision: roulette, rouletteboost, dig, echo, strike, progress, reaction, whack (the other 17 pairs): the same decision. Check: each route real or artifact; exit 0 after any fix.
+- Start: queue item 1933.
