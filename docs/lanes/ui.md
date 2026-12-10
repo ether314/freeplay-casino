@@ -53425,3 +53425,32 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby at 390 by 844: the Your numbers dialog opens with focus on its first control (Close) — recorded.
 5. Keyboard audit for the dialog set: `node tools/ui/audit.cjs keyboard --report <scratchpad>/kb.txt` (background, about two minutes) exit 0.
 - Queue status: item 1 starts next.
+
+### Set 1773 results (2026-12-10)
+- Item 1 (done): js/ui.js builder puts a one-button footer first in the DOM; css/app.css UI-1768-1 keeps the Close in the title row at every width. Tab from the title reaches Close first at 390 by 844. The original premise "Close at the bottom at 1024 by 768" is superseded: the Close sits top right in the title row at 1024 by 768 (checked on the screenshot), by the set 1768 to 1769 decision.
+- Item 2 (done): multi-button dialogs keep the footer last (constructed-dialog check: one-button dialog is `display: flex`, two-button is block).
+- Item 3 (done): focus-return exit 0 at 390 by 844 (527 dialogs), 1280 by 800 (515), and 320 by 568 (531 dialogs, 0 focus failures). Dialog widows at 390: 531 dialogs, 1,215 paragraphs, 0 one-word last lines, exit 0.
+- Item 4 (done): Your numbers opens with focus on Close (Tab measurement, set 1773).
+- Item 5 (done): keyboard audit exit 0, clean (398 screens).
+- Whole-lobby smoke for the builder change (js/ui.js reaches every route): batches 00 to 03, 400 routes, all `"errors": "none"`, exit 0 each.
+- Queue status: set 1773 complete. Next: write set 1774 from the Vision list (see the lane backlog) and start its first item in the same turn.
+
+## Set 1774 (queued 2026-12-10; each item names its check)
+1. Standing item 0b (arcade main control below an 800 px-tall desktop window): `node tools/ui/fold-check.cjs --width 1280 --height 800` exit 0, 0 folds across 404 routes, 101 stages measured, 0 gaps outside 8 to 24 px. Pass; item 0b closed as already fixed.
+2. Standing item 4 (Top Die pill separators at 390): `node tools/ui/audit.cjs --ids topdie,topdieboost --widths 390` exit 0, clean (2 game screens and the lobby). Pass; item 4 closed.
+- Queue status: the standing items are closed. Next: take the first Vision item that changes what a player sees (the lane notes' Vision list), with its check, in the next run. This set is verification only: no visible change shipped in set 1774.
+
+## Set 1775 (queued 2026-12-10; each item names its check)
+1. Title wrap at 390 px (Vision item: the boost-title wrap): measured. `wrap390` probe (scratchpad, every route, 390 by 844, `.game-head h1` height in lines): 120 of 400 titles wrap to two lines, nearly all the "Boost" variants and long base names (e.g. Roulette, Dragon Tiger Boost, Cheapest Route, Bridge Hands). Decision: keep two-line titles, no change. Reasons: a third title size breaks the title-sizes rule (at most two sizes per width, `tools/ui/title-sizes.cjs`), and a smaller h1 on 120 screens changes the look of the whole set. The lobby tile names still read in one line. Recorded here so the next session does not measure it again. The Vision item is closed as decided.
+2. Lone-pill and stacked-pill rows (Vision item): not started. Its check needs the game markup named first (`js/games/`, a games-lane file), so it is a cross-lane question and is not queued this set.
+- Queue status: item 1 decided, item 2 parked for the games lane's markup. Next run: take the first Vision item that changes what a player sees, with its check written first (the lane notes list them under the Vision headings from blocks 1069, 1096 and 1187).
+- Set 1775 item 2 follow-up: request written to `docs/lanes/cross-lane.md` for the games lane (pill-row markup for the stacked and uneven odds rows). Until it lands, no CSS rule can fix those rows without guessing the markup. The next visible ui change is a different Vision item, to be picked and checked in the next run.
+
+## Set 1776 (2026-12-10: a look at the lobby for a visible change)
+1. Lobby screenshot at 390 by 844 (scratchpad `lobby-390.png`) and 1280 by 800 (`lobby-1280.png`), read. At 390: no clipping, no sideways scroll, the hero's coin sits on the dotted frame (read as a deliberate sticker, not a fault), the balance and sound controls are in one row, "Your numbers" is full width, the daily-feature card reads in order. No defect found that a check can prove. Decision: no change. Recorded so the next session does not redo the look.
+- Queue status: sets 1774 to 1776 measured or decided, with no visible change shipped. The next visible change needs one of: a games-lane pill-row markup change (cross-lane request logged in set 1775), or a person's judgment on the hero coin's placement (Person-only: judge on a real phone whether the coin on the hero frame is the intended look; add to REVIEW.md if it is not already there).
+
+## Set 1776 follow-up: the pill-row item (set 1775 item 2), done as a cross-lane change
+- Done: css/app.css UI-1776-1 (phone block): two-pill `.ck-pays` rows share one row at 361 px and wider. Before: Lone One and Lone One Boost (2 rows) and Rising (2 rows) stacked 1 over 1 at 390. After: 1 row each. Tried first with equal-width shares, which broke the dot rule at 320 on four routes (doubleace, doubleaceboost, doubles, tripleheads); natural width fixed that. Rising at 320 still wraps its second pill, so the rule starts at 361 px and 320 keeps the old stack (clean). Evidence: pill-row probe (scratchpad pills.cjs), audit on eight two-pill routes at 320 and 390 clean, full audit at 390 clean (401 screens).
+- Rejected: changing the game files (the games lane's markup) — not needed, the rule is in the ui lane's own CSS.
+- Queue status: the cross-lane item is shipped. Next visible Vision item to be picked and checked in the next run.

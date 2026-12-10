@@ -2,6 +2,67 @@
 
 - Five dice ranked like a poker hand, with the dice that make the hand outlined gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 
+## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
+
+The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
+
+## Art lane: the Pegs lobby tile loads a picture for its width
+
+The Pegs (Plinko) lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The plinko board is unchanged.
+## Art lane: the Gem Rush title plaque loads 57 KB less on a 3x phone
+
+On a phone at 3x density, the Gem Rush machine page loads 454 KB of machine pictures instead of 511 KB (11 percent less): the title plaque's border picture was stored lossless (131 KB) and is now near-lossless (73 KB), and it still reads 45.6 dB against its master in the page (the lane's floor is 42). The Boost plaque's two smallest copies shrink too (up to half), and every other screen size loads the same as before.
+
+## UI lane: seven more games keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Baccarat, Wheel, Marble Race, Gem Breaker, Gem Stack, Coin Pusher and Scratch put the playing area on the left and the controls on the right, so the main button (Deal, Spin, Start race, Launch, Drop, Buy card) is on screen. Phones and larger screens are unchanged.
+
+## Art lane: the Gem Swap lobby tile loads a picture for its width
+
+The Gem Swap lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's board picture is unchanged.
+## UI lane: the Wheel and Marble Race keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the Wheel puts its wheel on the left and its chips and Spin on the right, and Marble Race puts its track on the left and its controls and Start race on the right. Spin and Start race were below the fold and are on screen now. Phones and larger screens are unchanged.
+
+## UI lane: Baccarat's Deal is on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Baccarat and Baccarat Boost put the Player and Banker table on the left and the chips, bet and Deal on the right. Deal was about 700px down the screen and is on screen now. Phones and larger screens are unchanged.
+
+## UI lane: the slot machines' SPIN is on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a slot machine's reels now sit on the left and its balance, win, bet and SPIN on the right, the same layout the phone uses sideways. At 900 by 600, SPIN was about 400px below the fold; it is on screen now. Fifteen slot machines fit that band that did not before. Phones and larger screens are unchanged.
+## Art lane: the Coin Pusher lobby tile loads a picture for its width
+
+The Coin Pusher lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
+
+## Art lane: the Marbles lobby tile loads a picture for its width
+
+The Marbles lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
+
+## Art lane: the Lucky Numbers lobby tile loads a picture for its width
+
+The Lucky Numbers lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
+## Art lane: the lobby loads 300 KB less on a 3x phone
+
+On a phone at 3x density (a 390 by 844 screen and the like), scrolling the whole lobby now loads 1,104 KB of pictures instead of 1,403 KB (21 percent less): the roulette wheel (187 to 114 KB), the Gem Rush tile (142 to 90 KB) and the seven 3D symbols (32 to 69 KB each, about half that now) were stored lossless and read 60 to 75 dB against their masters, so they are re-encoded near-lossless and still read 43 dB or better at every size they are drawn at (the lane's bar is 42). The two pictures look the same side by side, and the smooth gradients keep every shade. Screens at 1x and 1.5x load the same as before. New generator `tools/assets/near-lossless-copies.py`, checked in `tools/lane/art-checks.sh`.
+
+## UI lane: Mines shows its mine-count buttons on a 360 by 800 phone
+
+On phones 400px wide or narrower and 820px tall or shorter, the Mines board is a little narrower, so the "3 mines / 5 mines / 10 mines" buttons are above the bet panel and no longer hidden under it until you scroll. Phones 390px wide and wider are unchanged.
+## Art lane: the Gem Stack lobby tile loads a picture for its width
+
+The Gem Stack lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones, so the picture follows the tile's width. The game's own picture is unchanged.
+
+## UI lane: the play-money page's Back button is on screen on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the play-money page's card has a little less padding above and below, so its "Back to the gaming floor" button sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
+
+## UI lane: the slot machines fit the 360 by 800 phone screen
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machines (Gem Rush, Gem Rush HD, Vault Boost and Vault Rush) have a little less space above and below the machine and a slightly shorter win line, so SPIN sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
+## Art lane: the Quick Draw lobby tile and stage load pictures for their size
+
+The Quick Draw lobby tile drew a 640 px picture up to 2.3 times its box, and the stage drew 640 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 540 px stage. The old copies are removed.
 ## Games lane: new game Hat Check and Hat Check Boost
 
 Seven guests hand in their hats and the hats come back in a random order, one guest at a time. The game counts the guests who get their own hat and lights each one gold; the number right pays, and all seven right is a 1-in-5,040 result (exactly six right cannot happen). 96.0000% exact over all 5,040 returns (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 or 1 right). The simulator checks the counts against the derangement numbers by two methods.
@@ -1053,6 +1114,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A nineteenth set, **Rainshrine**: 45 creatures of a rain-washed bamboo shrine (RNS-001 to RNS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a slate-blue sky and mist, a lacquer-red gate across the path, stone lanterns with a warm glow, wet stone steps with ripples, dark bamboo at the edges with drooping leaves, and falling rain. Each rarity wears the set's own bamboo leaves: on the Uncommon to Epic heads, in a plume behind the Legend, and on an ink-black band on the Mythic. Three foil packs (Sprout a red Lanternlet, Ember the Mistmane Lion, Prism the Shrine Queen), four card backs with a ring of ten bamboo leaves, a bamboo-leaf glitter for the Epic and Legend holo, and a slow slant of little bamboo leaves when a rare card turns over. Play money only; the return is still 102%.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
+- Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.
 - The two little shapes beside a Legend's or a Mythic's name now twinkle in turn every few seconds (left, then right); they stay still on lower rarities and with reduced motion. Play money only; nothing about the odds changed.
 - Pack Rip cards: a small shape of the set's own kind sits on each side of the card's name, in the set's color (a flame for Cindervale, a cog for Gearwick, a bolt for Stormcrest, a crescent for Hollowmoon, a chevron for Neonvale, a rainbow sprinkle for Sweetmoor, and so on for all fifteen sets). It shows on the big card, not on the small ones in the Binder and the row of revealed cards.
 - Pack Rip: on a short, narrow phone (320 px wide, up to 720 px tall) the All chip, which opens the sheet of every set, now sits at the top of the right-hand column of the set rack, where the pinned Rip panel no longer covers it.
