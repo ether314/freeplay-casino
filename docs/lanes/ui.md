@@ -53572,3 +53572,8 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. DECIDED, no change: the Daily tokens heading "Daily tokens / collected" keeps its two lines (set 1775 kept the wrapping headings at desktop width). Closed by decision.
 3. DONE: the search placeholder "Search 411 games (press /)" at 1280 by 800 needs 204 px in a 294 px field, so it fits; the clip scan at 1280 by 800 exits 0 (`placeholder.cjs`). No change.
 - Set 1794 closed with no code change: three checks, two decisions, one pass. Notes say so plainly: the lobby and the dice screens have no visible defect left at the widths the lane checks, and the lane has gone seven sets (1788 to 1794) without a code fix. Next set 1795 must start from a different lens (for example the arcade mini-games' HUD at 320 with `arcade-hud.cjs`, or a new Vision list written from a fresh look at the lobby's empty filter states), not another read of the lobby.
+
+## Set 1795: the arcade mini-games' stat boxes at 320 and 390 px
+1. DONE: `arcade-hud.cjs --widths 320,390` reports ok on all 10 arcade rows (strike, whack, catch, dig, echo, lockpick, memory, reaction, stack, strike at 390) and "no overflow or null text on 9 arcade routes". Exit 0. No change.
+- Set 1795 closed: one check, passed. The arcade stat boxes have no visible defect at phone width. Next: set 1796 needs a change, not a read. Candidate from the Vision list to start: none of the lobby or arcade checks has produced a fix in eight sets, so the Vision list needs a new source (a player's first-visit path at 390 px, from the lobby's first tile to a finished first round). Write the path's steps with a check for each before the first step starts.
+
