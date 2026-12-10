@@ -6658,3 +6658,24 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Decision on the 360 bar: the stage art (Gem, Vault, Envy) and the Lottery keep the scroll at 360 by 800, the same decision as at 390 by 844 landscape (set 1346). They are the recorded floor, not regressions.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Correction (same set, rerun on the merged tree): the 360 by 800 fold count is 5, not 8: gem3d, gemhd, lottery and vaultrush (the stage art and Lottery, the parked decision above) and play-money (the lobby's own page, not a game). Envy and Vault Boost fold on some runs and not others (near the fold line), so the count is stated as 5 to 8.
+
+## Set 1353 (2026-12-10): a new phone size, 412 by 915 (a current Pixel-class screen): Dice and its boost fold; parked after two attempts
+- `fold-check --width 412 --height 915`: 358 routes, 7 folds: Dice and Dice Boost (Roll at 1044 px), Baccarat and its boost (1010 px), Dice Duel and its boost (923 px), Lottery (924 px). At 390 by 844 Dice passes (0 folds).
+- Cause for Dice (measured with `d412.cjs`, `dp412.cjs`, `bj412.cjs`): the Dice rules in `css/dice.css` (the UI-V81-decide and UI-W30-2 block, games lane's file) apply only up to 900 px high. At 915 high the chips stay 60 px (not 48), the readout falls back to two rows (159 px), and the bet line wraps so Roll takes a full 56 px row beneath the fold. The 900 px boundary is the cause; 412 wide is not.
+- Attempts (in `css/app.css`, UI-O1353-1, reverted): a 901 to 940 px band copying the block's declarations (readout three tiles, chips 48 px, Roll 48 px, stat and felt padding, bet-line gap 6 px). Readout fixed (159 to 95 px), but Roll still folded at 412 by 915 (Roll bottom 932 px). Two attempts, so the item is parked.
+- Next (for a person or the games lane): make the Dice block's height limit depend on the viewport's height in dice.css (a 940 px ceiling, or no height limit for the chip and Roll sizes), then re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. Baccarat (1010 px) and Dice Duel (923 px) need the same look at their own rules.
+- Decision: 412 by 915 is recorded as a finding for the owner. It is not part of the 390 by 844 bar. The lane's changes stay reverted; nothing shipped for this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1354, 2026-12-10)
+1. Dice and its boost at 412 by 915 (parked, set 1353): the next session should first measure whether the games lane has already raised the 900 px height limit in `css/dice.css`. If it has, re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. If not, the item stays with the games lane, recorded in cross-lane.md. Check: the fold count at 412 by 915 for dice and boostdice is 0.
+2. Baccarat and Dice Duel at 412 by 915 (1010 px and 923 px): the same idea as item 1, on their own rules. Check: `fold-check --width 412 --height 915 --ids baccarat,baccaratboost,diceduel,diceduelboost` reports 0 folds.
+3. Lottery at 360 by 800 and 412 by 915 (924 px and 899 px, parked in set 1329): keep the scroll, as decided. Check: the decision is recorded and the 390 by 844 fold stays at 0.
+4. A lobby check at 412 by 915: the first tile and the filters stay inside the first screen's worth of scroll (a figure recorded, not a fix). Check: `lobbyl.cjs` or the phone lobby probe records the first tile's top at 412 by 915, with the figure written into the notes.
+5. The landscape 568 by 320 full run after the next games-lane merge (the floor is 20). Check: the count is 20 or lower, and any new route gets a layout pattern from UI-O1326-1 or UI-O1335-1.
+
+- Next: item 1 (measure whether the games lane has changed the dice height limit first).
+
+## Set 1355 (2026-12-10): Vision 1 checked: the Dice height limit is unchanged on main
+- `css/dice.css` line 67 still reads `(max-width: 560px) and (max-height: 900px)`. The games lane's recent dice.css commits (dc0cf497, 2dd61d95) touched the label rule, not the height limit. Vision 1 stays parked, and the 412 by 915 Dice fold remains open for the games lane.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
