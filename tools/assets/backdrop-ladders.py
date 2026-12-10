@@ -63,6 +63,28 @@ OVERRIDES['keno-wide'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.
 OVERRIDES['keno-phone'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'@media (max-width: 600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
 # rules the probe finds under one family name that a later pass moved to a family of their own (both Gem Pairs rules now: `pairs-stage` and `pairs-tile`)
 DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno']}
+# the canvas games that draw a backdrop copy by name from js/ (paintBackdrop in js/backdrop.js: a `cover` picture over a W by H canvas at the page's density, so drawn max(W * d, H * d / aspect) device px wide):
+# family -> (W, H, [(highest density, copy width)]): the game's own file picks the copy by a density threshold. These copies are written, read at every STEPS density they serve and never pruned (item 136)
+CANVAS = {
+    'pusher': (360, 540, [(1.5, 720), (4, 1440)]),
+    'breaker': (360, 540, [(1.5, 720), (4, 1440)]),
+    'gemstack': (360, 540, [(1.5, 720), (4, 1440)]),
+    'marbles': (360, 540, [(1.5, 720), (4, 1440)]),
+    'pegs': (360, 540, [(1.5, 1200), (4, 2400)]),
+}
+
+
+def canvas_boxes(fam):
+    """copy width -> the set of boxes (device px) the canvas game draws it at, over STEPS"""
+    out = {}
+    if fam not in CANVAS:
+        return out
+    cw, ch, picks = CANVAS[fam]
+    top = master_width(fam)
+    for d in STEPS:
+        w = next((c for hi, c in picks if d <= hi), picks[-1][1])
+        out.setdefault(w, set()).add(min(int(round(max(cw * d, ch * d / FAMILIES[fam]['aspect']))), top))
+    return out
 
 
 def load_families():
@@ -174,9 +196,10 @@ def reads(fam, w, q, b):
 
 
 def fit(fam, w, b):
-    """the lowest quality from QMIN (steps of 5) at which a copy of width w reads FLOOR dB or better at a box of b device px, or None"""
+    """the lowest quality from QMIN (steps of 5) at which a copy of width w reads FLOOR dB or better at a box of b device px (or at each of a set of boxes), or None"""
+    bs = [b] if isinstance(b, int) else sorted(b)
     for q in range(QMIN, 101, 5):
-        if reads(fam, w, q, b) >= FLOOR:
+        if all(reads(fam, w, q, x) >= FLOOR for x in bs):
             return q
     return None
 
@@ -200,14 +223,14 @@ def best(fam, b):
 
 
 def plan(fam):
-    """-> ({selector: [(descriptor, copy width)]}, {copy width: (quality, bytes, widest box in device px, reading there)})"""
+    """-> ({selector: [(descriptor, copy width)]}, {copy width: (quality, data, the box it reads lowest at, that reading)})"""
     top = master_top(fam)
     rules, hard = {}, {}
     for sel, (box, explicit) in FAMILIES[fam]['rules'].items():
         if explicit is not None:
             rules[sel] = list(explicit)
             for d, w in explicit:
-                hard[w] = max(hard.get(w, 0), min(int(round(box * d)), top))
+                hard.setdefault(w, set()).add(min(int(round(box * d)), top))
             continue
         rungs = []
         for d in STEPS:
@@ -219,14 +242,17 @@ def plan(fam):
                 rungs[-1] = (d, w)   # the higher descriptor absorbs the lower: one copy serves both
             else:
                 rungs.append((d, w))
-            hard[w] = max(hard.get(w, 0), b)
+            hard.setdefault(w, set()).add(b)
         rules[sel] = rungs
+    for w, bs in canvas_boxes(fam).items():
+        hard.setdefault(w, set()).update(bs)
     copies = {}
-    for w, b in sorted(hard.items()):
-        q = fit(fam, w, b)
+    for w, bs in sorted(hard.items()):
+        q = fit(fam, w, bs)
         if q is None:
             q = 100
-        copies[w] = (q, encoded(fam, w, q), b, reads(fam, w, q, b))
+        low = min(bs, key=lambda x: reads(fam, w, q, x))
+        copies[w] = (q, encoded(fam, w, q), low, reads(fam, w, q, low))
     return rules, copies
 
 
@@ -246,7 +272,7 @@ def css_rungs(fam, lines):
         rungs = [(float(d), int(w)) for w, d in rule_re.findall(sm.group(0))]
         rules[key] = rungs
         for d, w in rungs:
-            hard[w] = max(hard.get(w, 0), min(int(round(spec[0] * d)), top))
+            hard.setdefault(w, set()).add(min(int(round(spec[0] * d)), top))
     return rules, hard
 
 
@@ -280,9 +306,25 @@ def orphans(fam, mine):
     found = []
     for fn in sorted(os.listdir(os.path.join(ROOT, 'assets'))):
         m = re.match(r'^bg-%s-(\d+)\.webp$' % re.escape(fam), fn)
-        if m and int(m.group(1)) not in mine:
+        if m and int(m.group(1)) not in mine and (fam, int(m.group(1))) not in js_names():
             found.append(fn)
     return found
+
+
+_js = []
+
+
+def js_names():
+    """(family, copy width) of every `assets/bg-<family>-<width>.webp` a file under js/ names: a copy the css lists do not own, which a prune must not remove"""
+    if not _js:
+        out = set()
+        for dp, _dn, fns in os.walk(os.path.join(ROOT, 'js')):
+            for fn in fns:
+                if fn.endswith('.js'):
+                    for m in re.finditer(r"assets/bg-([a-z-]+?)-(\d+)\.webp", open(os.path.join(dp, fn), encoding='utf-8').read()):
+                        out.add((m.group(1), int(m.group(2))))
+        _js.append(out)
+    return _js[0]
 
 
 def check(fam):
@@ -297,12 +339,19 @@ def check(fam):
         if [d for d, _w in rungs] != sorted(d for d, _w in rungs) or [w for _d, w in rungs] != sorted(w for _d, w in rungs):
             print(f'{fam}: {sel} rungs are not ascending: {rungs}', file=sys.stderr)
             bad += 1
-    for w, b in sorted(hard.items()):
+    for w, bs in canvas_boxes(fam).items():
+        hard.setdefault(w, set()).update(bs)
+    for f, w in sorted(js_names()):
+        if f == fam and w not in hard:
+            print(f'js/ names assets/bg-{fam}-{w}.webp, which no css list or CANVAS entry reads', file=sys.stderr)
+            bad += 1
+    for w, bs in sorted(hard.items()):
         if not os.path.exists(path_of(fam, w)):
             print(f'missing {path_of(fam, w)}', file=sys.stderr)
             bad += 1
             continue
-        r = reading(fam, Image.open(path_of(fam, w)).convert('RGB'), b)
+        im = Image.open(path_of(fam, w)).convert('RGB')
+        r, b = min((reading(fam, im, x), x) for x in bs)
         low = min(low, r)
         if r < FLOOR:
             print(f'bg-{fam}-{w}.webp reads {r:.1f} dB at {b} px, under {FLOOR:g}', file=sys.stderr)
