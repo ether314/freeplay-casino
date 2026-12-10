@@ -1,0 +1,33 @@
+/* Elevator Stops (games lane): eight floors in a row with a dot for each rider who pressed it, the stops the lift makes outlined gold, and a pill per rider. */
+.elevatorstops { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.elevatorstops .game-head { width: 100%; }
+.elv-board { width: 100%; max-width: 372px; padding: 12px 8px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.elv-shaft { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.elv-floor { position: relative; aspect-ratio: 1 / 1.7; display: flex; align-items: flex-end; justify-content: center; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.2); overflow: hidden; }
+.elv-floor small { position: absolute; top: 3px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, 0.75); }
+.elv-floor b { display: block; max-width: 100%; padding-bottom: 4px; font-size: 9px; line-height: 1.1; letter-spacing: -1px; word-break: break-all; text-align: center; color: #7fe0a8; }
+.elv-floor.hit { background: rgba(127, 224, 168, 0.18); border-color: rgba(127, 224, 168, 0.55); }
+.elv-floor.stop { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 10px rgba(242, 199, 92, 0.5); }
+.elv-floor.stop small, .elv-floor.stop b { color: #1b1230; }
+.elv-riders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.elv-rider { min-height: 24px; padding: 3px 4px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--muted, #b9b2c9); }
+.elv-rider.set { color: var(--text); background: rgba(134, 189, 255, 0.16); border-color: rgba(134, 189, 255, 0.5); }
+.elv-rider.now { outline: 2px solid #f2c75c; }
+.elv-status { text-align: center; font-size: 13px; font-weight: 700; color: var(--text); margin-top: 8px; min-height: 18px; }
+.elv-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 4px; }
+.elv-risk { display: flex; gap: 8px; justify-content: center; }
+.elv-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.elv-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.elv-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .elevatorstops { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .elevatorstops .game-head { grid-column: 1 / -1; }
+  .elevatorstops .elv-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .elevatorstops .elv-floor { aspect-ratio: 1 / 1.2; }
+  .elevatorstops .elv-riders { margin-top: 4px; }
+  .elevatorstops .elv-status { margin-top: 3px; }
+  .elevatorstops .dice-message, .elevatorstops .bj-panel, .elevatorstops .hint { grid-column: 2; width: 100%; margin: 0; }
+  .elevatorstops .hint { display: none; }
+  .elevatorstops .elv-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .elevatorstops .bj-panel { gap: 6px; }
+}
