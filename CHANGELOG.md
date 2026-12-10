@@ -1,3 +1,7 @@
+## Art lane: the Penalty Shootout pitch is lit grass, not a dark slab
+
+The grass under the goal was almost black-green. It is now a brighter turf with soft mown bands; the goal line and the penalty box markings, the keeper and the ball are unchanged.
+
 ## Art lane: Lucky Five shows symbols on its reels before the first spin
 
 Lucky Five and Lucky Five Boost showed fifteen empty cream squares until the first spin. The reels now rest on a set of symbols that pays nothing, so the game looks ready to play and nothing looks like a win you did not play.
