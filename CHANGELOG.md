@@ -1,3 +1,14 @@
+## Art lane: the Keno lobby tile loads a picture for its width
+
+The Keno lobby tile drew a 640 to 1200 px picture up to 2.7 times its box on some windows. Phones (up to 600px wide) and wider windows now each have their own ladder of sixteen copies, so the picture follows the tile's width.
+
+## UI lane: game screens on the smallest phones keep their title row on one line
+
+On phones 380px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so the main button sits about 20px higher on those screens (Rope Knots Boost now fits the 360 by 800 phone screen).
+
+## Games lane: new game Rolling Die and Rolling Die Boost
+
+A die starts with the 1 on top and is rolled six times, each roll one square north, south, west or east at random. After each roll the number on top is noted; the six numbers are added, and how far the total is from 21 pays, with a far-off total the rare result. 96.0000% exact over all 4,096 roll lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a total 0 or 1 from 21). The simulator recounts every total with a dynamic program over the die's orientations as rotation matrices.
 ## UI lane: Rope Knots and Tile Spiral keep their Deal button on screen on short tablets
 
 On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the board of Rope Knots and Tile Spiral sits on the left and the bet panel on the right, so the Deal button is on screen. Their boost versions are the same.
