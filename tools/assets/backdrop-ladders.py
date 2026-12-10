@@ -53,6 +53,10 @@ OVERRIDES = {
     'sin-sloth': {'rules': {'html .stage.sin-sloth': (1247, _SIN_RUNGS)}},
     'sin-lust': {'rules': {'html .stage.sin-lust': (1247, _SIN_RUNGS)}},
 }
+# the Gem Pairs game stage (queue 143 b): its own family `pairs-stage` (copies assets/bg-pairs-stage-<width>.webp from the same master as `pairs`), a cover background drawn at 540 px at every window (height-driven: the box is 360 px tall)
+OVERRIDES['pairs-stage'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gp-grid) .mg-stage': (540, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
+# rules the probe finds under one family name that a later pass moved to a family of their own
+DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage']}
 
 
 def load_families():
@@ -74,10 +78,14 @@ def load_families():
         rules = {sel: (g['max'], None) for sel, g in v['rules'].items() if g['cover']}
         if rules:
             out[name] = {'master': os.path.relpath(path, ROOT), 'aspect': v['aspect'], 'rules': rules}
+    for name, sels in DROP.items():
+        for sel in sels:
+            out[name]['rules'].pop(sel, None)
     for name, o in OVERRIDES.items():
-        if name in out:
-            out[name]['rules'].update(o['rules'])
-            out[name]['sharp'] = o.get('sharp', False)
+        if name not in out:
+            out[name] = {'master': o['master'], 'aspect': o['aspect'], 'rules': {}}
+        out[name]['rules'].update(o['rules'])
+        out[name]['sharp'] = o.get('sharp', False)
     return out
 
 
@@ -234,13 +242,23 @@ def css_rungs(fam, lines):
     return rules, hard
 
 
+# any backdrop image-set list, whichever family wrote it: a rule's first write replaces the list it already has (queue 143: the Gem Pairs stage still named bg-pairs-1200 and the check passed without rewriting it)
+ANY_SET = re.compile(r"image-set\(url\('\.\./assets/bg-[\w-]+\.webp'\) [\d.]+x(?:, url\('\.\./assets/bg-[\w-]+\.webp'\) [\d.]+x)*\)")
+
+
 def wanted_css(fam, lines, rules):
     want = list(lines)
     sre = set_re(fam)
     for i, l in enumerate(lines):
         key = re.sub(r'\s+', ' ', l.split(' {')[0].strip())
-        if key in rules and sre.search(l):
+        if key not in rules:
+            continue
+        if sre.search(l):
             want[i] = sre.sub(set_of(fam, rules[key]), want[i], count=1)
+            continue
+        m = ANY_SET.search(l)
+        if m:
+            want[i] = l[:m.start()] + set_of(fam, rules[key]) + l[m.end():]
     return want
 
 

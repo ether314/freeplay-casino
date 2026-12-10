@@ -2,6 +2,13 @@
 
 Every game screen with a stage backdrop (catch, crash, keno, mines, gem, vault, pairs, swap, stack, whack, draw, pegs, pusher, stadium, lucky, marbles, gemstack, breaker, dice and the card tables) was a `1x, 2x` pair, so any display above 1x took the big 2x picture, up to 88 KB, for a stage that was often a third as wide. Each density now has its own copy, chosen as the smallest file that reads 42 dB or better at the widest the stage is ever drawn (measured on every route at nine window widths: `tools/assets/backdrop-boxes.json`). Across 32 game screens the median backdrop on a laptop at 1.5x went from 44.6 KB to 11.9 KB, at 2x from 45.9 to 14.1, on a 390 px phone at 3x from 45.9 to 20.9, and at 1x from 18.4 to 9.0; the biggest single drops are the memory game (85 to 16 KB), the lockpick game (71 to 12), Gem Swap (78 to 20) and the reaction game (64 to 7). A few loads grew by 2 to 11 KB where the old picture was drawn bigger than its copy (Dice Duel on a 599 px window, Keno at 2x and up); the pictures look the same side by side.
 
+## UI lane: the Lottery's Draw button is on screen at 900 by 700
+
+On a short tablet screen (900 to 1100px wide and 700px tall or less), the Lottery's Draw button sat below the bottom edge. The gaps above it are tighter now, so the button is visible without scrolling.
+
+## Art lane: the Gem Pairs game stage loads smaller pictures
+
+The Gem Pairs game stage now has seven density copies (640 to 2400 px, 15 to 44 KB). On a 2x screen it loads the 1280 px copy (23 KB) instead of the 2400 px copy (83 KB). The lobby tile is unchanged.
 ## UI lane: Lottery's numbers are easier to tap on tablets
 
 On tablets (900 to 1100px wide and 700px tall or more), the Lottery's 49 numbers are laid out in nine columns instead of seven, so each button can be 44px, the size the phone layout already uses. The grid is shorter in rows, so the Draw button stays on screen.
