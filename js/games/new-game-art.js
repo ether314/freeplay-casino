@@ -1119,3 +1119,16 @@ export const artTileSpiral = () => {
   out.push(el('circle', { cx: c(4)[0], cy: c(4)[1], r: 6, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('spiral', ...out);
 };
+
+export const artDominoLinks = () => {
+  // four dominoes in a row, the touching ends matching (gold links) between the first three
+  const out = [];
+  const cols = [[PINK, SKY], [SKY, TEAL], [TEAL, GOLD], [PEACH, PINK]];
+  cols.forEach(([a, b], i) => {
+    const x = 10 + i * 46;
+    out.push(el('rect', { x, y: 62, width: 36, height: 22, rx: 5, fill: a, stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: x + 18, y: 62, width: 18, height: 22, rx: 5, fill: b, stroke: INK, 'stroke-width': 2 }));
+    if (i < 2) out.push(el('path', { d: `M${x + 37} 73 h9`, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  });
+  return frame('dlinks', ...out);
+};
