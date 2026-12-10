@@ -1,3 +1,7 @@
+## Art lane: the lobby loads 40 KB less on a laptop and a big phone
+
+Eleven of the 3D symbol pictures (the bars, coin, ruby, seven, star and topaz at their 192 to 288 px sizes) are stored with a near-lossless encoder now: 93 KB smaller files that read 44.5 dB or better against the master where the pages draw them. The lobby's centre art loads 44 KB less at 1280 by 800 on a 2x screen and 35 KB less on a 412 by 915 phone; the Gem Rush slots page loads 11 KB less on a 3x phone. The pictures look the same.
+
 ## Games lane: new game Mailbox Mix and Mailbox Mix Boost
 
 - Six letters mixed into six mailboxes; the number of loops (cycles) pays and the longest loop is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

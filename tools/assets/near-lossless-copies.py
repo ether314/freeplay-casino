@@ -60,6 +60,10 @@ MIN_BYTES = 12000
 # worst, since a resize only averages the noise), so the 1:1 box plus the drawn boxes cover every density a band could pick it at. The
 # Gem Rush tile's srcset (js/lobby.js gemRushTile) is picked by the browser, not by a model, so its mid copies are listed here by name.
 ALSO = {"tile-gem-rush-462.webp", "tile-gem-rush-384.webp"}
+# The symbol copies between 128 and 336 px (queue 573 item 140): the pick is read from the file itself at every box the copy draws (the table's boxes, 1:1 and a grid
+# between), so the models' lossless assumption does not matter for the copy's own reading. Most of these copies are the ones a band picked because they read 41.5 to
+# 43 dB, which leaves no room: a copy is written only when its file still reads TARGET (43.0 dB) at every box, and 11 of 53 do. The halo and burst copies (win pictures) are left out.
+MID = re.compile(r"[/\\]assets[/\\]symbols-3d[/\\]webp[/\\](?!.*(?:-halo|-burst))")
 EXCLUDE = re.compile(r"^logo-")
 
 
@@ -161,7 +165,7 @@ def plan_one(job):
         return name, None, "no boxes in the table"
     if EXCLUDE.match(name):
         return name, None, "logo copies are band-modelled (left alone)"
-    if master.width != copy_now.width and name not in ALSO:
+    if master.width != copy_now.width and name not in ALSO and not MID.search(path):
         return name, None, f"copy {copy_now.width} px is not the master's {master.width} px and is not in ALSO (band-modelled)"
     # the 1:1 box and a grid across the range the copy is drawn at, so a density between two probed views is covered
     lo, hi = boxes[0], max(copy_now.width, boxes[-1])
