@@ -51831,3 +51831,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1597): item 2 closed. Next: item 3 of set 1594 (the overlap sweep at 1024 by 768, in chunks). Start: that sweep.
 - set 1598 (queue 3 of set 1594): overlap sweep at 1024 by 768, all 338 routes in four chunks: 0 overlapping pairs and 0 known in every chunk (97 routes, 1,998 controls; 76, 1,364; 88, 1,398; 77, 1,196 with 134 skipped behind an open modal). Tablet is clean. Exit 0 on all four.
 - Queue status (set 1598): item 3 closed. Next: item 4 (fold-check at 1024 by 768 for the game screens), in two chunks. Start: that run.
+- set 1599 (queue 4 of set 1594): fold-check at 1024 by 768, all four chunks: 0 folds in every chunk (routes 97, 95 action buttons measured; 76, 76; 88, 87; 77, 74). The unmeasured action buttons are the screens with no action button in the fold-check list (recorded in set 1583's method, not counted as passes). Desktop tablet has no fold findings.
+- Queue status (set 1599): items 3 and 4 of set 1594 are closed. Next: write five new Vision items for the lane. Start: item 1 of those.
