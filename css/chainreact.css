@@ -1,0 +1,26 @@
+/* Chain Reaction (games lane): a row of up to eight colored tiles; a run of three or more pops (lit gold), then the gap closes. */
+.chainreact { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.chainreact .game-head { width: 100%; }
+.cr-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.cr-row { display: flex; justify-content: center; gap: 3px; min-height: 44px; }
+.cr-tile { flex: 1 1 0; min-width: 0; max-width: 42px; aspect-ratio: 5 / 6; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #1b1230; font-family: var(--display); font-size: 14px; font-weight: 800; color: #1b1230; transition: transform 0.15s; }
+.cr-tile.empty { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.cr-tile.s0 { background: #ffb3c0; }
+.cr-tile.s1 { background: #8fd9e6; }
+.cr-tile.s2 { background: #b8e6a0; }
+.cr-tile.lit { background: #f2c75c; border-color: #fff; transform: translateY(-4px); box-shadow: 0 0 12px rgba(242, 199, 92, 0.7); }
+.cr-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 10px; }
+.cr-risk { display: flex; gap: 8px; justify-content: center; }
+.cr-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.cr-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.cr-riskbtn:disabled { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .cr-tile { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .chainreact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .chainreact .game-head { grid-column: 1 / -1; }
+  .chainreact .cr-board { grid-column: 1; grid-row: 2 / span 3; }
+  .chainreact .dice-message, .chainreact .bj-panel, .chainreact .hint { grid-column: 2; width: 100%; margin: 0; }
+  .chainreact .hint { display: none; }
+  .chainreact .cr-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .chainreact .bj-panel { gap: 6px; }
+}
