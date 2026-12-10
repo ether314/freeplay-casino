@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reels load 45 to 60 KB less on a large phone held sideways at 2x
+
+On a phone held sideways that is more than 900 px wide and 430 px high or less (a Pixel at 915 by 412, a 901 by 400 window at 2x), the reel pictures now load copies sized to the reel as drawn: 62 KB less for eight symbols at 915 by 412 and 45 KB less at 901 by 400. They stay sharp (42.6 dB or better of a 41 dB target).
+
 ## Art lane: the Gem Rush win glows load 90 to 200 KB less on a small phone held sideways
 
 When a symbol wins on a small phone held sideways (568 by 320, 540 by 320, 600 by 375 and the like), the glow behind it now loads a picture sized to the glow as drawn, not one two to three times larger. A round of wins loads 87 to 206 KB less. It looks the same (44 dB or better of a 41 dB target).
