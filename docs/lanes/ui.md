@@ -50909,3 +50909,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1756. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1757. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1755.
+
+## Set 1496 (items 1755 to 1757 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1755: `audit.cjs --ids lust,girls,gemhd,boostdice,coinflip,hilo --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1756: `text-widows.cjs --widths 533` on the same six: 683 measured, 0 one-word last lines, exit 0.
+- Item 1757: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after hilo in `audit.cjs list`:
+  1758. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1759. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1760. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1758.
