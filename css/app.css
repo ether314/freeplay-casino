@@ -2682,3 +2682,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.stablematch, .stablematchboost) > .dice-message { zoom: 0.75; }
   body .game:is(.stablematch, .stablematchboost) > .sm-board { zoom: 0.85; }
 }
+
+/* UI-set-1720-1 (attempt 3, a layout change rather than a zoom): on a phone held sideways at 330 px tall or less, the slot cabinet puts the reels and title on the left and the HUD, the turbo and auto row and SPIN on the right, so SPIN is in reach at 568 by 320. The reels are scaled to the left column (about 250 px wide), and the HUD to the right. */
+@media (orientation: landscape) and (max-height: 330px) { body .stage { padding: 2px 8px; } body .stage .cabinet { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: start; } body .stage .cabinet > .plaque { grid-column: 1; grid-row: 1; zoom: 0.6; justify-self: center; } body .stage .cabinet > .frame { grid-column: 1; grid-row: 2; zoom: 0.5; } body .stage .cabinet > .win-lines { grid-column: 1; grid-row: 3; } body .stage .cabinet > .pm-tools { grid-column: 2; grid-row: 1; zoom: 0.8; } body .stage .cabinet > .hud { grid-column: 2; grid-row: 2; zoom: 0.8; } }
+
+/* UI-set-1721-2: on a phone held sideways at 330 px tall or less, Longest Climb puts its board on the left and its bet panel (chips, bet and Deal) on the right, so Deal is in view at 568 by 320 (it sat at 348 px). */
+@media (orientation: landscape) and (max-height: 330px) { body .game.longestclimb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: start; } body .game.longestclimb > .game-head { grid-column: 1 / -1; } body .game.longestclimb > .lgc-board, body .game.longestclimb > .dice-message, body .game.longestclimb > .lgc-risk { grid-column: 1; } body .game.longestclimb > .bj-panel { grid-column: 2; grid-row: 2 / span 2; } body .game.longestclimb > .bj-panel > .bet-line { zoom: 0.8; } }
+

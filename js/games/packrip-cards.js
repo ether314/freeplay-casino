@@ -182,6 +182,16 @@ const LIST_SWEETMOOR = {
   mythic: [['The Sweetmoor Queen', 335, 1, 7], ['The Sugarglass Hart', 160, 3, 7]],
 };
 
+// The twelfth set, Gemhollow: 45 creatures of a crystal cave (geodes, glow-worms, still pools and shafts of light), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_GEMHOLLOW = {
+  common: [['Pebblet', 24, 0, 0], ['Geodelet', 195, 0, 2], ['Quartzkit', 320, 4, 0], ['Glintlet', 175, 2, 6], ['Amberlet', 32, 3, 5], ['Opalpup', 205, 0, 4], ['Dewlit', 160, 0, 0], ['Shardlet', 272, 4, 1], ['Lumit', 52, 0, 0], ['Cavelet', 248, 3, 2], ['Moonkit', 228, 1, 4], ['Jadelet', 140, 2, 5], ['Agatekit', 340, 1, 0], ['Citrinit', 55, 1, 0], ['Spinelet', 355, 2, 2]],
+  uncommon: [['Crystal Fox', 168, 1, 0], ['Amethyst Cat', 275, 1, 4], ['Topaz Hare', 38, 1, 0], ['Lamp Wren', 55, 0, 2], ['Opal Finch', 320, 0, 5], ['Aqua Seal', 190, 3, 6], ['Emerald Frog', 145, 0, 6], ['Moon Owl', 232, 0, 2], ['Garnet Newt', 355, 3, 4], ['Gem Moth', 305, 0, 2], ['Slate Pup', 215, 0, 0], ['Pearl Lamb', 195, 2, 1]],
+  rare: [['Geode Stag', 130, 1, 3], ['Citrine Lynx', 52, 2, 0], ['Sapphire Ram', 220, 2, 1], ['Obsidian Bat', 262, 1, 2], ['Malachite Drake', 150, 3, 1], ['Moonstone Wolf', 205, 2, 0], ['Fluorite Ray', 180, 2, 6], ['Ruby Boar', 352, 4, 1]],
+  epic: [['Amethyst Bull', 278, 2, 1], ['Prism Roc', 312, 1, 2], ['Emerald Hart', 138, 3, 3], ['Hollow Wyrm', 198, 0, 4], ['Sunstone Salamander', 40, 3, 4]],
+  legend: [['Crystalmane Lion', 335, 2, 5], ['Geode Drake', 165, 3, 1], ['Glowstone Phoenix', 48, 1, 2]],
+  mythic: [['The Gemhollow Queen', 322, 1, 7], ['The Heartstone Hart', 188, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -202,6 +212,7 @@ export const SETS = [
   { id: 'gloomwood', name: 'Gloomwood', code: 'GLM', creatures: build(LIST_GLOOMWOOD, 'gloomwood') },
   { id: 'dawnpetal', name: 'Dawnpetal', code: 'DWP', creatures: build(LIST_DAWNPETAL, 'dawnpetal') },
   { id: 'sweetmoor', name: 'Sweetmoor', code: 'SWT', creatures: build(LIST_SWEETMOOR, 'sweetmoor') },
+  { id: 'gemhollow', name: 'Gemhollow', code: 'GMH', creatures: build(LIST_GEMHOLLOW, 'gemhollow') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -429,8 +440,27 @@ const CLOSER_SWEET = [
   ['Its halo is a ring of peppermint.', 'Few have seen its halo shine like sugar glass.'],
 ];
 const GRAND_SWEET = ['Every candy on the moor chimes when it wakes.', 'The sugar sparkles brighter when it walks past.', 'It is seen once in a hundred birthdays.'];
+const OPENER_CAVE = {
+  ember: ['It curls up beside the warm vents.', 'Its breath warms the nearest crystals.', 'It hums to the heat in the stone.'],
+  aurum: ['It follows the first beam of light underground.', 'Its coat glints like a vein of gold.', 'It naps in the sunbeam that finds the cave floor.'],
+  grove: ['It nibbles the moss on the cave walls.', 'It follows the dripping water home.', 'Little ferns grow wherever it rests.'],
+  gale: ['It rides the cool draft through the tunnels.', 'Its steps echo down the long hall.', 'It chases the whistle of the wind in the stone.'],
+  tide: ['It drinks from the quiet pools.', 'It leaves rings in the still water.', 'It listens to the drip, drip, drip of the ceiling.'],
+  umbra: ['It naps in the deepest, quietest chamber.', 'Its shadow glitters when it walks.', 'It counts the crystals before it sleeps.'],
+};
+const CLOSER_CAVE = [
+  ['Its ears catch every echo in the cave.', 'Its ears twitch at a falling pebble.'],
+  ['Its horns are clusters of crystal.', 'Its horns ring like a bell when tapped.'],
+  ['Its wings are thin as mica.', 'Its wings throw rainbows on the wall.'],
+  ['Its antlers are geode branches.', 'Its antlers are crowned with tiny gems.'],
+  ['Its tail is a string of glow-worm lights.', 'Its tail clinks like pebbles.'],
+  ['Its crest is a ridge of small crystals.', 'Its crest sparkles in the lamplight.'],
+  ['Its fins shimmer like pool water.', 'It glides through the cave pools without a ripple.'],
+  ['Its halo is a ring of cut crystal.', 'Few have seen its halo flash in the dark.'],
+];
+const GRAND_CAVE = ['Every crystal in the hollow hums when it wakes.', 'The whole cave lights up when it walks in.', 'It is seen once in a hundred echoes.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET]};
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
