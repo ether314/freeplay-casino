@@ -6699,3 +6699,10 @@ These are the lane's calls, made so the next session does not repeat the failed 
 ## Set 1360 (2026-12-10): the 360 by 800 portrait fold on the merged tree: 6 folds, no new route
 - 360 routes, 359 action buttons measured, 6 folds: gem3d, gemhd, lottery, vaultrush (the stage art and Lottery, decided), play-money (the lobby's own page), and vaultboost (near the fold line; it flips between runs, as set 1352 recorded). The three new games (set 1357) do not fold at 360 by 800.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1361 (2026-12-10): Dice and its boost at 412 by 915: fixed by a one-line change in the games lane's dice.css (cross-lane)
+- Change: `css/dice.css` line 67, the phone block's height limit, from `max-height: 900px` to `940px`. The block only names `.game.dice` selectors, so it reaches Dice and Dice Boost and no other route. This is a new mechanism (the earlier attempts were overrides in app.css, set 1353), so it is not a third attempt at the same fix.
+- Measured: `fold-check --width 412 --height 915 --ids dice,boostdice`: 0 folds (from 1044 px). `--width 360 --height 800` and `--width 390 --height 844`: 0 folds on both. Audit at 320, 360 and 390 on dice and boostdice: clean.
+- Full 412 by 915 fold: 360 routes, 5 folds (from 7): baccarat and its boost (1010 px), diceduel and its boost (923 px), lottery (924 px). Those are the next items, each on its own rule.
+- Cross-lane: logged in docs/lanes/cross-lane.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
