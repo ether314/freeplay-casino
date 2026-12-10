@@ -1338,7 +1338,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 .jump-floor { display: none; }
 /* UI-W422-1: at 390 by 844 no game tile starts above the fold (the first tile is at 1457 px, the hero ends at 591), so the jump button also shows on phones up to 900 px tall. */
 /* UI-W444-1: block-level and sized to its label, so the auto margins centre it under the hero (inline-flex left it at the left edge). */
-@media (max-width: 560px) and (max-height: 900px) { .jump-floor { display: flex; width: max-content; margin: 0 auto 12px; min-height: 44px; } }
+@media (max-width: 560px) and (max-height: 940px) { .jump-floor { display: flex; width: max-content; margin: 0 auto 12px; min-height: 44px; } }
 @media (hover: hover) { .jump-floor:hover { border-color: #f8df9c; color: #f8df9c; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); } } /* UI-L154-1: the jump button shows a gold edge and glow on hover */
 /* UI-W211-3: at 390 by 700 Dice's Roll sat at 827, below the screen. The UI-W183-1 tightening (up to 380 px wide) now also covers a 390 px phone that is 760 px tall or shorter. */
 @media (min-width: 381px) and (max-width: 420px) and (max-height: 760px) { body .game.dice .dice-felt { padding-top: 8px; gap: 8px; } body .game.dice .dice-slider { padding: 6px 10px; gap: 4px; } body .game.dice .dice-mode { padding-top: 6px; padding-bottom: 6px; } body .game.dice .dice-stat { padding: 4px 4px; } body .game.dice .chip { width: 44px; height: 44px; font-size: 12px; } body .game.dice .btn.big { padding-top: 10px; padding-bottom: 10px; } body .game.dice .dice-screen { gap: 4px; } body .game.dice .dice-roll { padding-top: 4px; padding-bottom: 4px; } }

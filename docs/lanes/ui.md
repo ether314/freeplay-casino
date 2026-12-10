@@ -53714,3 +53714,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. (open) The filter chips at 412 by 915 keep one row or wrap without clipping any label. Check: `clip-scan --width 412 --height 915` exit 0 on the lobby route.
 5. (open) The search field's placeholder "Search 413 games (press /)" is not clipped at 412 px. Check: the placeholder fit probe (`placeholder.cjs` pattern) at 412 by 915 reports fits.
 
+## Set 1811 closed: the lobby's first screen at 412 by 915
+1. FOUND and FIXED: "Jump to the games" was hidden at 412 by 915, because its rule (UI-W422-1) stops at 900 px tall and this phone is 915. Its own premise (no game tile starts above the fold on these phones) holds at 412 by 915, so the limit is raised to 940 px (`css/app.css` line 1341, UI-1811-1). After the change the button shows at y 613 to 659 and the lobby audit at 320, 390 and 412 px is clean.
+2. DECIDED, no change: the first game tile's ENTER sits at 1738 px at 412 by 915. The lobby is a scrolling list under the hero, filters and search on every phone, so no tile is expected above the fold; the Jump button is the way down. Recorded, not a fault.
+3. DONE: the hero heading does not overlap the top-right coin at 412 by 915 (bounding boxes, `lobby412.cjs`).
+4. DONE: `clip-scan --width 412 --height 915 --ids lobby` exit 0.
+5. DONE: the search placeholder fits its field at 412 by 915.
+- Set 1811 closed. Next: set 1812, the Jump button's own check at the widths between 390 and 560 (where the 940 px band now applies), then a Vision list from the lobby's hero at 412 by 915.
+
