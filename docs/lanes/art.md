@@ -16101,9 +16101,34 @@ NEXT (queue 135, written 2026-12-10): (a) read `tools/assets/backdrop-ladders.py
 - (a) PARKED under Blocked (the Pride stage bullet above, with four tried rung sets). The Pride family was added to `tools/assets/backdrop-ladders.py` and reverted with the committed files; `--check` exit 0 after the revert.
 - (b) and (c): not reached; the family is reverted, so the draw probe and the audit have nothing new to read.
 
+## Queue 136 results (2026-12-10)
+
+- (b) DONE, baseline on the committed CSS (`machine-bg-draws.cjs`, `IDS=pride`): two lines over 1.5. The one that is real: 2400 requested at 1366x768 at 1.5x, drawn 1506 device px, 1.59 times. The 1920x1080 at 1x line is a candidate the browser does not request (the request log shows 1200 at 1x, 0.97 times). Correction to the queue 135 bullet: the narrowest draw is 968 px (the 1024 px windows, box 968x587), not 1004, so the 1x cap is 1452 px, not 1506.
+- (a) DONE, measured: all seven Sins stages share one layout (`.stage` cover, widest draw 1247 px at 900x667, narrowest 968 px at 1024x667; `sin-stage.cjs` in the scratchpad). The 1x copy, quality 100, read at 1247 px against the master, copies from 1400 to 1452 under the cap:
+
+| family | best copy at 42.0 dB or more under the 1452 cap | highest reading under the cap |
+|---|---|---|
+| pride | none (41.74 at 1426, 100.9 KB) | 41.74 dB, 1426 px |
+| gluttony | 1400, 49.11 dB, 53.6 KB | 49.17 dB at 1426, 55.2 KB |
+| greed | 1400, 49.47 dB, 26.9 KB | 49.48 dB at 1426, 27.9 KB |
+| wrath | 1400, 48.24 dB, 56.2 KB | 48.36 dB at 1452, 59.9 KB |
+| envy | 1400, 49.98 dB, 30.0 KB | the same copy |
+| sloth | 1400, 49.86 dB, 29.8 KB | 49.90 dB at 1452, 31.9 KB |
+| lust | 1400, 49.89 dB, 25.6 KB | the same copy |
+
+Decision: only Pride is blocked. The other six families take the 1x copy 1400 with no conflict: queue 137 applies them.
+- (c) Standing: badge check not run (no picture change).
+
 QUEUE 136 (written 2026-12-10, each item names its check):
 - (a) Measure the 1x rung of every Sins family (`sin-gluttony`, `sin-greed`, `sin-wrath`, `sin-envy`, `sin-sloth`, `sin-lust` and the Pride one) against its own widest draw, measured as in queue 135 (the stage box over windows 320 to 1920 at heights 667, 844 and 1080). For each family, the smallest copy at quality 100 that reads 42.0 dB at that widest draw and stays under 1.5 times the narrowest draw, with its bytes. Check: a table in these notes with the widest draw, the narrowest draw, the copy, its reading and its bytes; a family with no such copy goes under Blocked with its numbers.
 - (b) Sanity read after the revert: `VIEWS="390x844@3,1366x768@1.5,1920x1080@1" IDS=pride node tools/playtest/machine-bg-draws.cjs` on the committed CSS, recorded as the baseline the next decision is measured against (expected: the 2400 copy flagged at 1.5x, 1.59 times).
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after any picture change; the list stays the same or shorter.
 
 NEXT (queue 136, written 2026-12-10): (a) measure the 1x rung of the six remaining Sins families.
+
+QUEUE 137 (written 2026-12-10, each item names its check):
+- (a) Add the six families (`sin-gluttony`, `sin-greed`, `sin-wrath`, `sin-envy`, `sin-sloth`, `sin-lust`) to `tools/assets/backdrop-ladders.py` `FAMILIES`, with the master `assets/sin-backdrops/bg-sin-<name>-2400.png`, aspect 2/3 and the rule `html .stage.sin-<name> {` at widest 1247 with rungs (1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400). Check: `python3 tools/assets/backdrop-ladders.py sin-gluttony` (and the other five) prints each copy at 42.0 dB or more at its widest draw; then `--write`, then `--check` exit 0.
+- (b) Draw check: `VIEWS="390x844@3,1366x768@1.5,1920x1080@1" IDS=gluttony,greed,wrath,envy,sloth,lust node tools/playtest/machine-bg-draws.cjs` exit 0 (the views it samples; the ladder's band worst case is in these notes below).
+- (c) Audit the six routes at 320 and 390 px, exit 0; then ship with smoke on the six routes.
+
+NEXT (queue 137, written 2026-12-10): (a) add the six families to the generator and plan them.
