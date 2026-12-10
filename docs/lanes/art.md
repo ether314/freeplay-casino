@@ -14753,7 +14753,16 @@ QUEUE 29 (written 2026-12-10, each item names its check):
 - (b) Six Count and Four Dice Hands share lobby.artFourDice (four dice). Read both at 390; the picture must show four dice. Check: two tile reads at 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 29, written 2026-12-10): (a) Triple Seven and Nudge Reels tiles at 390.
+- (a) DONE, no change (2026-12-10): Triple Seven and Nudge Reels show the same symbol set (heart, 7, gold bars) with no finished win, so nothing contradicts "nudge a near miss".
+- (b) DONE, no change (2026-12-10): Six Count and Four Dice Hands show four dice on a table with fitting faces.
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 30 (written 2026-12-10, each item names its check):
+- (a) Gap Fill's 1-to-9 slot labels (queue 3): read the tile at 390 again after the other lanes' changes to the shared CSS. Check: tile read at 390, audit on gapfill at 320 and 390.
+- (b) Vision: the shared lobby picture lobby.artOneDie (Dice Climb, Sum to Ten and boosts) uses one die where Dice Climb's copy says "a 1 or 2 busts". Read Dice Climb at 2x; if the one die cannot show a 1 or 2 clearly, leave it: the copy is about rolls, not the picture. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a). Check: exit 0, result recorded here.
+
+NEXT (queue 30, written 2026-12-10): (a) Gap Fill tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
