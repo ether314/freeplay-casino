@@ -7076,3 +7076,50 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 360 by 800 fold check repeated after each games-lane merge; a new fold gets its rule in its own section (the narrow band's zoom, UI-O1352-1). Check: the fold list written here.
 - Next: item 4 (the 412 by 915 overlap census over the newest routes).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1392 (2026-12-10): Vision 4, the 412 by 915 overlap census over every route (373 routes): 38 pairs, all in the known dock families
+- The 38 pairs are the same as set 1381: roulette and boost 8 each, keno and boost 7 each, mines and boost 4 each. None outside those three families, so the games lane's newest routes add no pair at 412 by 915.
+- No change. The docks stay accepted (set 1578).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1392, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; Lottery the only fold at 412 by 915; 15 below at 667 by 375; 6 folds at 360 by 800).
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375, 1381 and 1392.
+4. The 360 by 800 fold check repeated after each games-lane merge. Check: the fold list written here.
+5. A short re-check of the lobby's tile titles and blurbs at 360 px after the new tiles (the tile-title clip check). Check: the count of clipped titles written here, 0 wanted.
+- Next: item 5 (the lobby tile clip check at 360 px).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1393 (2026-12-10): Vision 5, the lobby's tile titles and blurbs at 360 px: 371 tiles, 0 clipped, 0 sideways
+- A probe at 360 by 800 on the lobby (the same measure as set 1357's lobby probe): 371 visible tiles; every tile's title and blurb fits its box (scrollHeight and scrollWidth within the client box), and the page has no sideways scroll.
+- No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1393, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; Lottery the only fold at 412 by 915; 15 below at 667 by 375; 6 folds at 360 by 800).
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375, 1381 and 1392.
+4. The 360 by 800 fold check repeated after each games-lane merge. Check: the fold list written here.
+5. The lobby's tile titles and blurbs at 360 px after each merge (the probe of set 1393: 0 clipped wanted). Check: the count written here.
+- The queue has no unblocked item this set. Next: a fresh full 568 by 320 sweep after the next games-lane merge (item 1 above).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1394 (2026-12-10): Parking Lot and Stable Match and their boosts fit 568 by 320 (UI-O1394-1)
+- Found by the full 568 by 320 sweep on the merged tree (375 screens, 19 below; the 15 known plus these four). Deal bottoms: Parking Lot 384 px (both), Stable Match 408 and 425 px.
+- Parking Lot: the Bit Flip arrangement (UI-O1386-1). Stable Match: the Ladder Climb zoom (UI-O1384-1).
+- Measured: landscape-check at 568 by 320 and 667 by 375: 0 below. overlap-check at 568 by 320 on the four: 0 pairs. fold-check at 390 by 844 and 360 by 800 on the two base routes: 0 folds. Audit at 320 and 390 on both base routes: clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1394, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge: a new fold gets its arrangement in its own section (the Bit Flip pattern for a message-above-panel stack; the Ladder Climb zoom for a short board). Check: the fold list written here, each new route at 0 below.
+2. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next merge. Check: counts hold.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578).
+5. The 360 by 800 fold check after each merge. Check: the fold list written here.
+- Next: a fresh 568 by 320 sweep after the next merge (item 1).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1395 (2026-12-10): the full 568 by 320 sweep after UI-O1394-1: 375 screens, 15 below (the known stage set), sideways 0
+- The four new folds are gone. The 15 remaining are the decided set (stage art and the sins group, gem and vault, Slots, Lottery).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

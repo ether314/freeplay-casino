@@ -2671,3 +2671,14 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game:is(.ladderclimb, .ladderclimbboost, .stablematch, .stablematchboost) { zoom: 0.94; }
 }
+
+/* UI-O1394-1: Parking Lot and its boost, Stable Match and its boost (games lane, new in this lane's 568 by 320 run, set 1394). Parking Lot: the Bit Flip arrangement (UI-O1386-1), its Deal at 384 px. Stable Match: the Ladder Climb zoom (UI-O1384-1: panel and message 0.75, board 0.85), its Deal at 408 and 425 px. Both in the landscape band up to 330 px high. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.parkinglot, .parkinglotboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  body .game:is(.parkinglot, .parkinglotboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.parkinglot, .parkinglotboost) > :not(.game-head):not(.bj-panel) { grid-column: 1; }
+  body .game:is(.parkinglot, .parkinglotboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.8; margin: 0 !important; width: 100%; }
+  body .game:is(.stablematch, .stablematchboost) > .bj-panel { zoom: 0.75; }
+  body .game:is(.stablematch, .stablematchboost) > .dice-message { zoom: 0.75; }
+  body .game:is(.stablematch, .stablematchboost) > .sm-board { zoom: 0.85; }
+}
