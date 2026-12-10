@@ -1,3 +1,7 @@
+## Art lane: Heads and High balances its coin and die
+
+The die in Heads and High was drawn about a quarter smaller than its coin (its tilt had hidden the true size in the first measurement). The coin is now a little smaller and the die a little larger, so the two share the picture about evenly. Tails and Even and Roll and Flip keep their sizes; their dice now sit in a scaled wrapper, so each die keeps its tilt.
+
 ## Art lane: card tables, the roulette grid and the higher-or-lower slots load 30 to 44 KB less backdrop
 
 The table backdrop (the felt of every card game, the roulette grid, the card slots of the higher-or-lower games and the lobby's card tiles) was a `1x, 2x` pair, so any display above 1x took the 45 KB 2400 picture, even for a 110 by 160 card slot. Each density now has its own copy at quality 75: an Ace Hunt slot loads 0.7 to 2.8 KB, a felt or the roulette grid 4.2 KB at 1x, 8.4 KB at 1.5x and 12.6 KB at 2x and 3x, and the 2400 itself is 12.9 KB. Every copy reads 46 dB or better against the render, and the pages look the same (43 to 50 dB between new and old screenshots).

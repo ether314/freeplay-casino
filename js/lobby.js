@@ -142,7 +142,7 @@ export const artBalls = () => h('div', { 'aria-hidden': 'true', class: 'art art-
 // a six-sided die showing a six, for Six Again (art lane, 2026-11-24): the game's face to watch is the six, which rolls again
 export const artSixDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 6));
 export const artDieCoin = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus art-diecoin' }, h('div', { class: 'art-rays' }),
-  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [die('c', 4, 'transform:scale(1.25)'), sym('coin', 'c', 'transform:scale(0.8)')]));  // die and coin balanced by measured drawn area (art lane, queue 123): the die was 42% under the pair's mean
+  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [h('div', { style: 'transform:scale(1.25)' }, die('c', 4)), sym('coin', 'c', 'transform:scale(0.8)')]));  // die and coin balanced by measured drawn area (art lane, queue 123): the die was 42% under the pair's mean
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
@@ -275,11 +275,11 @@ export const artTwoFaces = () => h('div', { 'aria-hidden': 'true', class: 'art a
 export const artThreeFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 1)); // one die (art lane, 2026-11-24)
 export const artFourFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 3)); // one die (art lane, 2026-11-24)
 export const artFivefaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 5)); // one die (art lane, 2026-11-24)
-export const artHeadsHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), die('r', 6));
+export const artHeadsHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(0.9)'), h('div', { style: 'transform:scale(1.15)' }, die('r', 6))); // coin 0.9x, die 1.15x in a wrapper: balanced drawn area (art lane, queue 129; the die's class tilt is kept)
 // coin and red card balanced by measured drawn area (art lane, queue 121): the coin was 35% under the pair's mean, the card 35% over; the coin is drawn 1.2x and the card 0.9x
 export const artHeadsRed = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(1.2)'), h('div', { style: 'transform:scale(0.9)' }, miniCard('7', '♦', true)));
 // coin and die balanced by measured drawn area (art lane, queue 123): the coin was 28% over the pair's mean, the die 28% under; the coin is drawn 0.86x and the die 1.34x (its box lays out at 86 px, not 100, measured)
-export const artTailsEven = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c', 'transform:scale(0.86)'), die('r', 4, 'transform:scale(1.34)'));
+export const artTailsEven = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c', 'transform:scale(0.86)'), h('div', { style: 'transform:scale(1.34)' }, die('r', 4)));  // die scale on a wrapper, so the die keeps its class tilt (queue 129)
 export const artAceOrKing = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artBothLow = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('2', '♣', false), miniCard('4', '♦', true));
 export const artBothHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false), miniCard('K', '♦', true));
