@@ -1,3 +1,7 @@
+## Art lane: Plinko and Pachinko get soft, glowing lights behind the pegs instead of flat bubbles
+
+The night backdrop of Plinko, Pachinko and their two lobby tiles had sixteen big flat pastel circles that looked like soap bubbles and hid the gold pegs. They are soft, dimmer, coloured lamps with a brighter rim now, like out-of-focus lights, so the pegs and the ball read clearly. The pictures are 4 percent smaller to load too.
+
 ## UI lane: the arcade table's last column breaks words at word ends on a phone
 
 On phones up to 560px wide, the last column of the arcade and progress tables wraps at word ends, so "No scores yet" reads as three words instead of being split mid-word ("score / s"). A long unbroken string still wraps rather than overflowing. The layout audit on both routes at 360 and 390px is clean.
