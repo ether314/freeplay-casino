@@ -5968,3 +5968,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count stays at 33 (Lottery was one of them). Nothing shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath). Measure one (Envy) with stack.cjs before any change; these may be a shared layout, so one rule could clear all eight.
+
+## Set 1276 (2026-12-10): the sins group (805, eight routes: Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath): structural, measured and recorded
+- Measured (stack.cjs, envy): a stage of 811 px (`.stage.sin-*`) holding a cabinet of 751 px of art, with the action inside it. The action sits near 805 px.
+- Scaling the stage enough to bring the action to 320 px (about 0.38) would make its buttons about 17 px tall, below the tap size the audit requires (44 px). Not done.
+- Structural: a fix needs the art to be drawn for a short viewport (the art lane's files and sins.js). Recorded in the lane notes; no game or CSS change.
+- Count stays at 33. Nothing shipped in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the slots routes (841), Vault Boost (846), Gem HD (847), Vault Rush (856) and Gem 3D (857); measure Slots first with stack.cjs.
