@@ -6830,3 +6830,20 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Full 568 by 320 landscape run after the next games-lane merge (the floor is 15 now). Check: 15 or lower.
 - Next: item 1 (baccarat).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1373 (2026-12-10): the "← Lobby" overlap is one rule; 35 pairs gone at 568 by 320 (UI-O1373-1)
+- Cause (measured with a probe on Baccarat at 568 by 320): the header's back link is zoomed 1.4 (app.css, UI-O1344 block) and its 44 px minimum height is drawn 62 px tall, so its box ran from 66 to 128 px, 10 px into the first row of the game (zone buttons at 118 px). The same shape is on every short landscape route.
+- Change (UI-O1373-1, app.css end of file): in the band 561 px and up, 380 px high or less, the back link's minimum height is 32 px before the 1.4 zoom (44.8 px on screen, so the tap target is unchanged) and its block margin is -4 px. Tried and rejected: a -8 px margin, which moved the header's Paytable link into the chips (new pairs "Paytable | Add ₿50.00" on about 40 routes). Reverted to -4.
+- Measured at 568 by 320 (overlap-check, all 363 routes): 142 pairs before, 107 after. The 35 removed are the back-link pairs on Baccarat, Dragon Tiger, Edge Walk, Six Again, Two Bag and the other short routes. The remaining 107: mines and boost 46, keno and boost 20, pick three and boost 14, sic bo and boost 12 (the sticky docks, accepted in the ui lane's set 1578); pack rip 4 (labels against each other); and 11 pairs of the back link at 4 px against a first-row control (Dice Climb, Dice Race, New High, Roll Flip, Two Bag, Six Again and their boosts).
+- Checks: audit at 568 on baccarat, dice, dragontiger, pickbox, coinflip and mirrorrun: clean (tap targets included). landscape-check at 568 by 320 (all routes): 15 below (the known stage set), sideways 0. At 667 by 375 (all routes): 15 below, sideways 0 (the same known set). focus-return at 568 by 320 on baccarat and dice: clean.
+- Overlap at 667 by 375 on baccarat, dice, mines and keno: 32 pairs, all in mines and keno (the docks). Recorded.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1373, 2026-12-10)
+1. The eleven back-link pairs at 4 px (Dice Climb, Dice Race, New High, Roll Flip, Two Bag, Six Again, and their boosts): the same rule, a 2 px smaller block margin or a first-row nudge, only on those routes. Check: overlap-check at 568 by 320 on the eleven routes: 0 pairs; audit at 568 clean.
+2. The Pack Rip card labels (4 pairs at 568 by 320): the label rules in the landscape band. Check: overlap-check on packrip 0 pairs; audit at 320 and 390 clean.
+3. The sticky docks (mines, keno, pick three, sic bo): accepted (set 1578, ui lane). Check: counts stay at 46, 20, 14 and 12 at 568 by 320 (no new pair), and the same counts at 667 by 375 for mines and keno (32 pairs).
+4. Overlap at 667 by 375 across all routes (not yet run): count, and fix only the lane's own rules. Check: the count written here.
+5. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15). Check: each 15 or lower.
+- Next: item 1 (the eleven back-link pairs).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

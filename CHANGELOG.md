@@ -1,3 +1,7 @@
+## UI lane: the header's back link no longer runs into the first row at short landscape heights
+
+On a phone held sideways (up to 380 px high), the "← Lobby" link was drawn 62 px tall, so its box ran about 10 px into the first row of the game: the zone buttons of Baccarat, the odds row of Dragon Tiger and about 30 other games. The link's tap target is unchanged (about 45 px). At 568 by 320, the overlap check now finds 107 pairs, down from 142; the rest are the sticky bet docks of Mines, Keno, Pick Three and Sic Bo, and the Pack Rip labels.
+
 ## Art lane: Dial Spread shows three dials
 
 The lobby picture of Dial Spread and Dial Spread Boost is now three digit dials under a gold bracket, not three dice. Nothing changes in the game itself.
