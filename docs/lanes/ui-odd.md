@@ -7239,3 +7239,19 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The lane's queue is recurring checks until the next games-lane merge. Check: at the next merge, the sweeps of item 1 and item 2 run and their counts are written here.
 - Next: wait for the next games-lane merge (item 1 and 2), then run them.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1405 (2026-12-10): the overlap tool knows the accepted dock pairs at 568 by 320 and 667 by 375 (tool change, `tools/ui/overlap-check.cjs`)
+- Why: the census reported 92 pairs at 568 by 320 and 132 at 667 by 375 on every run, all of them the sticky docks the ui lane accepted in set 1578, so a real new pair could not be told apart from the known ones.
+- Change: KNOWN_OVERLAPS gains the exact pairs of mines and boost, keno and boost, pick three and boost, sic bo and boost at 568 by 320 (in the existing 568 by 320 block, which keeps its Pack Rip entry from set 1683), and at 667 by 375 the same four families plus roulette's two pairs (2 px, Spin). Pack Rip's rack is not in the 667 list (it is Blocked, set 1379; its pairs stay findings).
+- Measured: overlap-check at 568 by 320 on mines, keno, sic bo, pick three and dice: known 48, new 0. At 667 by 375 on the ten dock routes: known 128, new 0. A pair that is not in the list still counts as a finding, and so does a known pair that moves.
+- The tool's exit code now means "a new pair" at these two sizes: 0 when only the accepted docks overlap.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1405, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The overlap census at 568 by 320 and 667 by 375 after each merge: the exit code is the check (0 = only known pairs). Check: exit 0 written here; a new pair gets a fix or a Blocked entry.
+5. The 412 by 915 census's dock pairs (38, set 1392): the same known-list treatment at 412 by 915 (roulette, keno, mines). Check: the census exits 0 with the entries added; the entries are the exact pair strings.
+- Next: item 5 (the 412 by 915 known list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
