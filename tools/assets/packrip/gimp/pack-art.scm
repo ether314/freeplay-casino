@@ -147,7 +147,13 @@
     ; a smaller arch centred behind the mascot's head and the bank lifted above the ribbon
     (if sky (sky-land image W H 3 r dark mid mid glow 0.36 0.62 0.2))
     ; Gearwick: the card backdrop's workshop (cogs turning behind, a clock face, pipes with steam, a rail and gold sparks), at the Epic level so the clock has its hands
-    (if gear (gear-works image W H 3 r light glow))
+    (if gear
+        (begin
+          (gear-works image W H 3 r light glow)
+          ; round 28: on the bright amber label field the dim bronze cogs read as dirty blotches; a multiply darkens the whole workshop to the cards' dim brass so the mascot and the gold clock face stand out
+          (let ((dk (new-layer image "workshop-dark" W H LAYER-MODE-MULTIPLY 100)))
+            (gimp-context-set-foreground '(170 150 132))
+            (gimp-drawable-fill dk FILL-FOREGROUND))))
     ; Sandmere: the card backdrop's golden-hour desert (dusk sky, low sun, mesas, three dunes with sunlit crests, cacti, stars), at the Epic level
     (if dune (dune-land image W H 3 r light glow))
     ; Gloomwood: the card backdrop's twilight forest (night sky, moon, three depths of trunks with mist, lanterns, ferns, mushrooms, fireflies), at the Epic level
