@@ -8130,3 +8130,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: the Lottery's stat strip and head at 320 by 568 after the 1460 change is not in the band (check it is unchanged: fold-check at 320 by 568 on lottery). Check: the figure matches set 1444's Lottery count.
 - Next: item 6 (the Lottery's 900 by 700 landscape sweep) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1461 (2026-12-10): Vision 6 to 10 of set 1460 (all clean; the 320 by 568 Lottery figure unchanged)
+- Vision 6, landscape check at 900 by 700 on lottery: the Draw is on screen (main action below the viewport 0), sideways 0, Close out of reach 0.
+- Vision 7, the 1100 by 700 Lottery check: done in set 1460 (fold 0, tap 0 under 44 px, overlap 0).
+- Vision 8, fold check at 900 by 700 on the 16 card-family routes: 0 folds.
+- Vision 9, focus return at 900 by 700 on lottery's Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 10, fold check at 320 by 568 on lottery: the Draw bottom is 1,040 px, unchanged from set 1444's full run (a small portrait phone, a decided scroll).
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1461, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 900 by 700 on every route, in two halves. Check: 0 new pairs.
+7. NEW: contrast at 900 by 700 on lottery (audit.cjs contrast --ids lottery --widths 900 --report FILE). Check: exit 0.
+8. NEW: text widows at 900 by 700 on the card family (text-widows.cjs --widths 900 --height 700 --ids ...). Check: 0 one-word last lines.
+9. NEW: tap size at 900 by 700 on the card family, as a count (recorded). Check: count recorded.
+10. NEW: clip scan at 900 by 700 on lottery (clip-scan.cjs --width 900 --height 700 --ids lottery). Check: exit 0.
+- Next: item 6 (overlap census at 900 by 700 on every route, in halves) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
