@@ -1,3 +1,7 @@
+## Art lane: the puzzle boards are lit from above instead of flat dark boxes
+
+About seventy puzzle games (and their Boost versions) opened on a plain dark rectangle. Each board now has a soft violet light from above and a faint woven texture; the slots, labels and numbers are unchanged and as readable as before.
+
 ## Games lane: new game Heads Row and Heads Row Boost
 
 - Eight coins in a row; the longest row of heads pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
