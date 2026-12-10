@@ -24,11 +24,15 @@ export const SIN_WIN_PICTURES = Object.fromEntries(
 );
 
 /** A mount function for one sin's machine. */
+// The machines' return, as the lobby tile states it (main.js): 99%.
+export const SIN_RETURN_PCT = 99;
+
 export function sinMount(sin) {
   return (root, ctx) =>
     slots.mount(root, {
       ...ctx,
       winPictures: SIN_WIN_PICTURES,
+      returnPct: SIN_RETURN_PCT, // the same 99% the lobby tile states (main.js)
       sinIndex: SINS.indexOf(sin), // the seal's chime is this sin's own note (games lane, one option; item 83)
       theme: sin.theme,
       tagline: sin.tagline,
