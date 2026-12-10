@@ -168,6 +168,8 @@ const GAMES = [
   { id: 'treeheightboost', name: 'Tree Height Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a search tree of seven keys · a bare chain pays 22× · 102% return', mod: lazy('./games/treeheight-boost.js'), art: gameArt.artTreeHeight },
   { id: 'stacksort', name: 'Stack Sort', cat: 'table', badge: 'NEW', blurb: 'Six tiles through a stack until sorted · few or many passes pay most · 96% return', mod: lazy('./games/stacksort.js'), art: gameArt.artStackSort },
   { id: 'stacksortboost', name: 'Stack Sort Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · sort six tiles through a stack · already sorted pays 17.22× · 102% return', mod: lazy('./games/stacksort-boost.js'), art: gameArt.artStackSort },
+  { id: 'heapswaps', name: 'Heap Swaps', cat: 'table', badge: 'NEW', blurb: 'Seven keys into a min-heap · count the swaps · none or a storm pays most · 96% return', mod: lazy('./games/heapswaps.js'), art: gameArt.artHeapSwaps },
+  { id: 'heapswapsboost', name: 'Heap Swaps Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven keys into a min-heap · a swap storm pays 97.8× · 102% return', mod: lazy('./games/heapswaps-boost.js'), art: gameArt.artHeapSwaps },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -534,6 +536,8 @@ TRACK_FOR.treeheight = 'lounge';
 TRACK_FOR.treeheightboost = 'lounge';
 TRACK_FOR.stacksort = 'lounge';
 TRACK_FOR.stacksortboost = 'lounge';
+TRACK_FOR.heapswaps = 'lounge';
+TRACK_FOR.heapswapsboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
