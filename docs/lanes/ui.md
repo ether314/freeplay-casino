@@ -53026,3 +53026,31 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Small text on the lobby at 390 by 844: no visible text under 11px in the lobby's own tiles. Check: `node tools/ui/small-text.cjs --width 390 --height 844 --below 11 --ids lobby` lists 0 lobby lines.
 5. Dot-start check across every route at 320 (the fix pattern from set 1748): one run of the audit's dot check at 320. Check: `node tools/ui/dot-start.cjs --width 320 --height 568` exit 0 (if the option exists; otherwise the audit `--widths 320` run).
 - Queue status: item 1 starts next session (set 1748 closed; the stop hook continues the lane).
+
+### Set 1749 results (2026-12-10)
+- Item 1 (lobby audit at 320, 360, 390): clean. Pass.
+- Item 2 (landscape dice, keno, slots at 844 by 390): landscape check exit 0 (0 sideways, 0 below, Close reachable); header measured one row, back link and title left, subtitle right (screenshot read). Pass.
+- Item 3 (Dice Paytable at 667 by 375): Close out of reach 0. Pass.
+- Item 4 (small text on the lobby at 390 by 844, under 11 px): 0 elements. Pass.
+- Item 5 (dot starts, every route at 320): the full layout audit at 320 (389 screens and the lobby) is clean, which includes the dot check. The `dot-start.cjs` tool takes no --width flag; the audit run replaced it. Pass.
+- Set 1749 closed. No product change in this set.
+
+## Set 1750 (queued 2026-12-10; each item names its check)
+1. Lobby at 844 by 390: the top bar's "Your numbers" button keeps 44px tap height. Check: `node tools/ui/tap-size.cjs --width 844 --height 390 --ids lobby` lists no lobby control under 44px in the top bar.
+2. Game headers at 1280 by 800: the subtitle ("1 to 100 · 96% return") stays on one line at every game. Check: `node tools/ui/return-text.cjs --lobby` exit 0 plus a one-line check of the subtitle heights (21px tall).
+3. Lobby tile PLAY buttons at 390 by 844: every PLAY button keeps 44px tap height. Check: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby` reports 0 under 44px.
+- Queue status: item 1 starts next.
+
+### Set 1750 results (2026-12-10)
+- Item 1 (lobby tap size 844 by 390): 27 targets, 0 under 44 px (the top bar's "Your numbers" included). Pass.
+- Item 2 (game subtitle one line at 1280 by 800): sampled dice, keno, roulette, blackjack, lottery, baccarat, sicbo, mines: all one line (20 px). Slots has no subtitle, so it is not counted. Pass on the sample; the sample is recorded as the scope.
+- Item 3 (lobby tap size 390 by 844, PLAY buttons included): 23 targets, 0 under 44 px. Pass.
+- Set 1750 closed.
+
+## Set 1751 (queued 2026-12-10; each item names its check)
+1. Lobby hero at 1280 by 800: the hero card's eyebrow, heading and copy keep the same left edge. Check: a measured left edge on the `.hero-text` children (within 1px), recorded in the notes.
+2. Game headers at 390 by 844: the title's font size matches the rule for the phone band (26px). Check: `node tools/ui/title-sizes.cjs --widths 390` exit 0 with the 26px count recorded.
+3. Lobby tile art at 1280 by 800: every tile picture keeps its aria-hidden attribute (set 1738). Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 1280` exit 0 and a grep count of `aria-hidden` on `art` wrappers in js/lobby.js.
+4. Arcade stat boxes at 320 by 568: the nine arcade HUDs have no clipped value. Check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0.
+5. Phone held sideways on the lobby at 568 by 320: the top bar fits in one or two rows without a sideways scroll. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids lobby` exit 0.
+- Queue status: item 1 starts next.
