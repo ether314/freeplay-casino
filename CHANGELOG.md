@@ -1,6 +1,33 @@
+## Art lane: sharper Gem Rush reels on a large phone held sideways
+
+On a phone held sideways that is 901 pixels wide or more (such as a 915 by 412 Android at 2x), the Gem Rush reel's diamond was drawn from a picture that was a touch too small. The reels now take the same sharp picture as a laptop window of that width. Nothing about size or layout changed.
+
+## Art lane: Switch Grid shows a grid of lights
+
+The lobby picture of Switch Grid and Switch Grid Boost is now a 3 by 3 grid of lights in a scrambled pattern, not the six-box picture of Pick a Box. Nothing changes in the game itself.
+## UI lane: Three Card Poker, Rock Paper Scissors, Heads Red and Two Dice put their bet bar under the title on short phones
+
+On phones up to 560 px wide and 800 px tall, the bet bar (chips, bet, the Deal, Play or Roll button) sits under the title and above the table, as in Dice Roll and Six Symbols. Before, the button was 713 to 794 px down at 390 by 664 and 320 by 568, below the fold. Taller phones are unchanged.
+
+## Art lane: Twin Reels shows its reels
+
+The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
+## UI lane: Six Symbols and its boost put Roll above the fold on short phones
+
+The same reorder as Dice Roll: on phones up to 560 px wide and 800 px tall, the bet bar (chips, bet, Roll) sits under the title and above the dice stage. Roll was 1076 px down at 533 by 768 and is in view now. Both Six Symbols routes; audit clean at 320, 390, 481, 533 and 560 px.
+
+## UI lane: Mirror Run, Pairing Up, Symmetry Grid, Pick a Box and Coin Flip fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Coin Flip and its boost move to the same arrangement, with the Flip button above the fold at 568 by 320. Nothing changes on other screen sizes or in the games themselves.
+
+## UI lane: Dice Roll puts its Roll button above the fold on short phones
+
+On a phone or small tablet up to 560 px wide and 800 px tall, the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768, and 722 px down at 390 by 664. The rest of the game is unchanged, and the other games in this band are not changed yet.
+
 ## UI lane: Mirror Run, Pairing Up, Symmetry Grid and Pick a Box fit a 568 by 320 phone
 
 The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Nothing changes on other screen sizes or in the games themselves.
+On a phone held upright at 481 to 560 px wide (a large phone or a small tablet), the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768. The rest of the game is unchanged, and the other games in this band are not changed yet.
 
 ## Art lane: lobby gems stay sharp on a phone held sideways
 
@@ -44,6 +71,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Chuck-a-luck dice have a gold trim
+
+The three dice on the Chuck-a-luck and Chuck-a-luck Boost tiles have a gold edge, matching the table dice. The tiles' text and layout are unchanged.
 
 ## Art lane: Edge Walk shows its walk
 

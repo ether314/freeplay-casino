@@ -6766,3 +6766,50 @@ The queue has no unblocked item. Five new items, each with its check:
 - Coinflip is not a fold (fold-check reports a 0 px gap above its stage only). It is still in the landscape-check list at 568 by 320 (Deal below the viewport); it stays in Vision 1 with pickbox.
 - Vision 1 partly done; coinflip is the rest. Next: coinflip (Vision 1), then the sins group (Vision 2).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1369 (2026-12-10): Coin Flip and its boost at 568 by 320 (Vision 1 finished, UI-O1365-3)
+- Measured first: Flip at 479 px (159 px below the fold). The bet panel is 261 px wide in the stack and its own children stack vertically (label, amount, tools, Flip), so it is 152 px tall.
+- Change (UI-O1365-3, app.css end of file): the Latin Check two-column arrangement (UI-O1326-1), at landscape up to 330 px high only. The coin and mode buttons go left; the bet panel takes 0.88 zoom at the top of the right column. Flip now sits at 251 px (bet panel bottom).
+- Measured: landscape-check 568 by 320, 667 by 375 and 844 by 390 on coinflip and coinflipboost: 0 below. Audit at 320 and 390 on coinflip: clean (the id `coinflipboost` is not a route; the boost shares the base class). text-widows: 0. focus-return at 568 by 320: clean.
+- Screenshot at 568 by 320 (scratchpad): Flip, chips and the tools are visible; the payout text is cut below the fold (scrolled, like the other stacks).
+- Full 568 by 320 run: 363 screens, 16 below, sideways 0. Coin Flip left the list. One route, blackjackboost, appeared in this run only (Deal 642 px in the full sweep); it measures 0 folds alone (`fold-check`, `landscape-check --ids blackjackboost,blackjack`: 0 below in both). Recorded as a sweep flake: the next full run checks it again. If it folds again, it goes to Vision with its own measurement.
+- Vision 1 is done (pickbox and coinflip). Next: Vision 2, the sins group at 568 by 320 (envy, greed, gluttony, lust, pride, sloth, wrath).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1370 (2026-12-10): Vision 2 and 3 measured (stage screens, scroll decided in set 1333); the 667 by 375 regression run is clean
+- Vision 2 and 3, measured at 568 by 320 with `fold-check`: Spin bottoms envy, greed, gluttony, lust, pride, sloth, wrath 805 px; gem3d 865; gemhd 847; vaultboost 856; vaultrush 866. These are stage screens whose picture is about 700 px tall at short heights. The fix is a shorter stage picture, which is the art lane's file (the request is in `docs/lanes/cross-lane.md`, 2026-12-04). Set 1333 decided the scroll for stage screens, and these numbers confirm it is 480 to 550 px short, not a few pixels. Decision: stays as decided. Not a fix in this lane. Vision 2 and 3 are closed by that decision; the cross-lane request stands.
+- Full 667 by 375 run on the merged tree (after sets 1365 to 1369): 363 screens, 15 below, sideways 0. The list is the known set from set 1358 (envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots, slots boost, vaultboost, vaultrush, wrath). No regression from the 568 by 320 changes; the new layouts apply only up to 330 px high (and up to 430 px for the sets 1365 zoom rules, which 667 by 375 does not reach for the two-column routes: 375 px is above 330 but the rules at 430 px are tested in set 1365's notes).
+- Blackjack Boost: not below in this run (the set 1369 full run listed it once; two isolated checks measured 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1370, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. Full 568 by 320 run again after the next games-lane merge. Check: the count is 16 or lower, with blackjackboost not in the list; a new route gets its own rule in its own section (set 1365 pattern).
+2. Two-column routes at 390 by 844 (portrait) are unaffected by the landscape-only rules. Check: `fold-check --width 390 --height 844` on mirrorrun, pairingup, symmetrygrid, pickbox, coinflip and boosts: 0 folds.
+3. Overlap check at 568 by 320 on the new two-column routes (the arrangement can put the right column over the left). Check: `tools/ui/overlap` (or the equivalent probe in the scratchpad) reports 0 overlapping pairs on the twelve routes.
+4. Text widows at 568 by 320 on the new two-column routes (the bet panel is narrower under the zoom). Check: `text-widows --ids <the twelve> --widths 568` reports 0 one-word last lines.
+5. The lobby at 568 by 320 after the new games (their tiles): the first tile's PLAY stays in view (the lobby figure is 282 to 567 px, set 1357's probe). Check: `lobbytap` or the lobby probe reports the first tile's PLAY bottom at or under 320 px on the new tile count, or the figure is recorded as a finding.
+- Next: item 2 (390 by 844 regression for the twelve routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1371 (2026-12-10): the Vision list worked through; an overlap found by the new check and fixed (UI-O1365-2, UI-O1365-3 corrected)
+- Vision 2 (390 by 844 regression for the new two-column routes): `fold-check --width 390 --height 844` on mirrorrun, pairingup, symmetrygrid, pickbox and coinflip (boosts included): 0 folds. The landscape rules do not reach portrait.
+- Vision 3 (overlap at 568 by 320 on the new routes): `overlap-check --width 568 --height 320` found 19 overlapping pairs on the new layouts, none before the change (the stack kept them apart). Causes: (a) Pick a Box's pick grid, 6 columns about 434 px wide, ran into the 276 px right column (boxes overlapped each other and the bet tools); (b) Coin Flip's chips row overlapped the Halve bet tool by 3 px.
+  - Fix (app.css, UI-O1365-2): the pick grid takes 3 columns at full width of its left column (the boxes fit in 276 px; the left column is taller, but Deal is in the right column, so the fold is unchanged).
+  - Fix (UI-O1365-3): Coin Flip's bet panel keeps 0.88 zoom and its column gap is 20 px. Tried and rejected: 0.84 zoom (the bet line shrank to 124 px), a bet-line gap of 0 and a chips zoom of 0.9 (both left the 3 px overlap).
+  - Result: overlap-check on pickbox, pickboxboost and coinflip at 568 by 320: 0 pairs. Pick a Box at 6 columns is no longer used in landscape; the 3 by 2 grid is.
+- Vision 4 (text widows on the new routes at 568 by 320): text-widows on the nine routes: 755 paragraphs and titles, 0 one-word last lines.
+- Vision 5 (lobby at 568 by 320): the lobby's first tile top 282 px and its PLAY bottom 567 px (the earlier probe, set 1357). The lobby is a list, not a game: the PLAY sits below the first screen, as on every list page. Recorded as a finding; no change.
+- Checks after the fix: landscape-check 568 by 320, 667 by 375, 844 by 390 on the three routes: 0 below. Audit at 320 and 390 on pickbox and coinflip: clean. focus-return at 568 by 320: clean. Full 568 by 320 run: 363 screens, 15 below, sideways 0 (the known stage set, the same as the 667 by 375 list minus Lottery).
+- Blackjack Boost did not appear in this run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1371, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. Overlap check at 568 by 320 on every route (the new check, not yet run on the whole list): count the pairs, and fix the ones on the lane's own rules. Check: `overlap-check --width 568 --height 320` on all routes, the count written here, with a fix for each route the lane owns.
+2. Overlap check at 667 by 375 on the twelve two-column routes. Check: 0 pairs.
+3. The new two-column rule applies to any new landscape game with a stacked bet panel (set 1365, 1368, 1369 pattern). Check: each new game's route gets the overlap and fold checks at 568 by 320 in its own section.
+4. Lobby at 667 by 375: the tile PLAY visibility and the tile count (a record). Check: the figure written here.
+5. Full 568 by 320 run after the next games-lane merge (the floor is 15 now). Check: 15 or lower, with a new route in its own section.
+- Next: item 1 (overlap across all routes at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
