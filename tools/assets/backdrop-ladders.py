@@ -51,10 +51,10 @@ FAMILIES = {
             '.game .hl-slot:not(.felt .hl-slot) {': (264, None),
         },
     },
-    # the Pride stage (queue 140 b): its 1x copy needs sharp-YUV colour (cwebp -sharp_yuv at quality 100 reads 42.1 dB at 1247 px, 98 KB; Pillow's lossy encoder reads 40.7 at best). Its 1x draw at exactly the widest width (1247) has an overdraw of 1.29 at the narrowest window (968)
+    # the Pride stage (queue 140 b; band-free rungs in queue 142 a): its 1x copy needs sharp-YUV colour (cwebp -sharp_yuv at quality 100 reads 42.1 dB at 1247 px, 98 KB; Pillow's lossy encoder reads 40.7 at best). Its 1x draw at exactly the widest width (1247) has an overdraw of 1.29 at the narrowest window (968)
     'sin-pride': {
         'master': 'assets/sin-backdrops/bg-sin-pride-2400.png', 'aspect': 2 / 3, 'sharp': True,
-        'rules': {'html .stage.sin-pride {': (1247, [(1, 1247), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+        'rules': {'html .stage.sin-pride {': (1247, [(1, 1247), (1.16, 1440), (1.35, 1680), (1.57, 1950), (1.82, 2260), (2, 2400)])},
     },
     # the Sins stages (queue 137, band-free rungs in queue 141): a cover background, widest draw 1247 px (900x667), narrowest 968 (1024x667). Rung steps of about 1.16 keep every density's copy at most 1.5 times the narrowest draw (1.16 steps: 1447 / 968 is under 1.5)
     'sin-gluttony': {
