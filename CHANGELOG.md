@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reel background loads 76 KB less on a phone held sideways at 2x
+
+On a phone held sideways (601 to 900 px wide, 430 px high or less) at 1.5x to 3x, the velvet behind the reels now loads its 26 KB copy instead of the 102 KB one: the reel window is smaller there than the width suggests, and the smaller copy reads 41 to 44 dB of a 41 dB target. A new check, `tools/playtest/machine-bg-draws.cjs`, reads the machine's background pictures at each window and density.
+
 ## Art lane: the Gem Rush reels load 45 to 60 KB less on a large phone held sideways at 2x
 
 On a phone held sideways that is more than 900 px wide and 430 px high or less (a Pixel at 915 by 412, a 901 by 400 window at 2x), the reel pictures now load copies sized to the reel as drawn: 62 KB less for eight symbols at 915 by 412 and 45 KB less at 901 by 400. They stay sharp (42.6 dB or better of a 41 dB target).
