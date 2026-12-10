@@ -8061,3 +8061,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: the Draw at 900 by 700 (the decided scroll): a probe that lists the Lottery's Draw bottom at 900 by 700 after each change to the lottery grid. Check: the figure is recorded and does not rise above 737 px.
 - Next: item 6 (overlap census at 1100 by 800 on every route, in halves) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1458 (2026-12-10): the tablet edges of the Lottery grid (UI-O1456-1): overlap 0 on every route at 1100 by 800; the rest clean
+- Vision 6, overlap census at 1100 by 800 on every route, in two halves: 0 overlapping pairs (half a 198 routes, 3,778 controls; half b 198 routes, 3,223 controls, 134 behind an open dialog).
+- Vision 7, contrast at 1100 by 800 on lottery: clean (1 screen).
+- Vision 8, focus return at 900 by 700 on lottery's Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 9, tap size on the lobby at 900 by 700 (37 pointer targets) and 1100 by 800 (46): 0 under 44 px at both.
+- Vision 10, the Draw figure at 900 by 700: 737 px (set 1457), recorded; it did not rise.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1458, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: a Lottery Draw rule at 900 by 700 (the decided scroll at 737 px): a draw-wrap or ball zoom only in that size band (900 to 1100 wide, 600 to 700 tall). Check: Draw at or above 700 px, tap size 0 under 44 px, overlap 0; otherwise revert and record.
+7. NEW: clip scan at 1100 by 800 on lottery (clip-scan.cjs --width 1100 --height 800 --ids lottery). Check: exit 0.
+8. NEW: text widows at 900 by 700 on the lobby (text-widows.cjs --widths 900 --height 700 --ids lobby). Check: 0 one-word last lines.
+9. NEW: picture gap at 1100 by 800 on the card family (picture-gap.cjs --width 1100 --height 800 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
+10. NEW: landscape check at 900 by 700 on lottery (landscape-check.cjs --viewports 900x700 --ids lottery). Check: sideways 0 and the Draw figure recorded.
+- Next: item 6 (a Lottery Draw rule at 900 by 700) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
