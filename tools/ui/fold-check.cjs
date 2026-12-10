@@ -85,6 +85,8 @@ const MEASURE = `(() => {
   let next = 0;
   async function worker() {
     const pg = await b.newPage({ viewport: { width: WIDTH, height: FOLD } });
+    // set 1683: --seed-recent stores four game ids in freeplay.recent before the scripts run, so the lobby's Recently played chips render.
+    if (process.argv.includes('--seed-recent')) await pg.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
