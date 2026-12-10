@@ -50837,3 +50837,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1738. Vision: `text-widows.cjs --widths 533` on the same six routes as 1737. Check: 0 one-word last lines, exit 0.
   1739. Vision: `dot-start.cjs --widths 533` on the same six routes. Check: 0 findings, exit 0.
 - Start: queue item 1737.
+
+## Set 1490 (items 1737 to 1739 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1737 (group chosen from the first routes of `audit.cjs list`): slots, gem3d, vaultrush, blackjack, blackjackboost, diceclimb at 533 px: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1738: `text-widows.cjs --widths 533` on the same six: 683 measured, 0 one-word last lines, exit 0.
+- Item 1739: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1740. Vision: the next six routes of `audit.cjs list` (diceclimbboost, sumtoten, sumtotenboost, dicerace, diceraceboost, newhigh) at 533 px: `audit.cjs --ids ... --widths 533`. Check: AUDIT clean, exit 0.
+  1741. Vision: the same six at 533 px for `text-widows.cjs`. Check: 0 one-word last lines, exit 0.
+  1742. Vision: the same six at 533 px for `dot-start.cjs`. Check: 0 findings, exit 0.
+- Start: queue item 1740.
