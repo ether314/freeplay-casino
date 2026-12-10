@@ -6991,3 +6991,18 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The new routes' overlap census at 412 by 915 (roulette, keno, mines and the six games of set 1384): the count written here. Check: the count, fixes only on the lane's own rules.
 - Next: item 1 (the wait for first paint in the landscape check).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1386 (2026-12-10): the landscape check waits for each screen (tool change); Bit Flip and its boost fit 568 by 320 (UI-O1386-1)
+- Tool change (shared, `tools/ui/landscape-check.cjs`): after the fixed 1 s wait, the check waits up to 6 s for the route's `.game` or `.tile` and then 400 ms before it measures. Reason: the blackjackboost false fold of sets 1369 and 1384 (642 px in a full sweep, 0 alone). Checked: the full 568 by 320 sweep in set 1386 does not list blackjackboost; the sweep of set 1384 did, before the wait. One sweep is not proof: the next full sweeps decide (Vision 1 of set 1387).
+- New route from the games lane: bitflip and bitflipboost (Deal 384 and 401 px). Same shape as Chain Reaction (message above the bet panel). UI-O1386-1: the Chain Reaction arrangement (board, message and risk on the left; the bet panel at 0.8 on the right, top). Measured: landscape-check 568 by 320 and 667 by 375: 0 below; overlap-check 568 by 320: 0 pairs; audit at 320 and 390: clean; fold-check at 390 by 844: 0 folds.
+- Full 568 by 320 sweep after both changes: 371 screens, 15 below (the known stage set), sideways 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1386, 2026-12-10)
+1. Two more full 568 by 320 sweeps in a row, to confirm the wait removed the blackjackboost flake. Check: blackjackboost absent from both; the floor 15 holds.
+2. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold; new routes get their own section.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+5. The 412 by 915 census of the new routes (set 1384 and 1386 games). Check: the count written here; fixes only on the lane's own rules.
+- Next: item 1 (two more full sweeps).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

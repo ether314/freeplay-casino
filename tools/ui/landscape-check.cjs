@@ -51,6 +51,9 @@ const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start
       const pg = await b.newPage({ viewport: { width: vp.width, height: vp.height } });
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(1000);
+      // set 1386: wait for the route's own screen (and a short settle) before measuring; with several pages open at once a route's first layout could lag the fixed 1 s wait (blackjackboost read 642 px in a full sweep, 0 px alone)
+      await pg.waitForSelector('.game, .tile', { timeout: 6000 }).catch(() => {});
+      await pg.waitForTimeout(400);
       const tag = `${id || 'lobby'} ${vp.width}x${vp.height}`;
       if (id === '') {
         // the lobby: where its first game tile starts, and whether its PLAY line is in the first screen

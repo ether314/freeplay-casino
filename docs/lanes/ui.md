@@ -52479,3 +52479,50 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Close set 1697 item 2 (the "Your numbers" dialog at 667 by 375 by eye) with the same shot method or record "not read".
 5. Close sets 1697 and 1698 with one line each in the notes.
 - Queue status (set 1698): none done. Start: item 1.
+- set 1698 item 1 (Sic Bo and Pick Three at 390 by 664, scroll 300, by eye): both docks are in the page flow, not pinned, and cover no control or table row. Pass.
+- set 1698 item 2 (Roulette at 390 by 664): the set 1697 rule is 600 px tall or less, so 664 is unchanged; the earlier shot stands. Pass by rule.
+- set 1698 item 3 (Roulette at 320 by 568, decision): leave the bet row as it is. Shrinking Undo, Clear and Repeat would change the controls, not just the size; the dock is 168 css px visible at 320 by 568 and the table's top rows stay in view. Recorded as a decision; revisit only with a player report.
+- set 1698 item 4 (the "Your numbers" dialog at 667 by 375 by eye): not read; the automatic check passed (set 1696). Open, low priority.
+- set 1698 item 5: sets 1697 and 1698 closed with the items above.
+
+## Set 1699 (written when set 1698 closed; each item names its check)
+1. Read the roulette table at 390 by 844 at the real bottom (`shots --ids roulette --widths 390 --height 844 --scroll end`), by eye: the dock sits under the table with no table row cut.
+2. Keno at 667 by 375 scroll 300 (landscape keno, not yet measured): `shots --ids keno --widths 667 --height 375 --scroll 300`, by eye: the bet row not covering the number grid for good.
+3. `landscape-check --viewports 667x375 --ids keno,kenoboost,roulette,mines,dice`: 0 sideways, 0 main action below. Record.
+4. Vision: list the routes whose bet dock is pinned at 560 px wide and up (the rule at css/app.css line 1468 and the rule at line 1237) and check one screen each at 667 by 375 at scroll 300, by eye. Record the count only.
+5. Close set 1699 with one line each in the notes.
+- Queue status (set 1699): none done. Start: item 1.
+- set 1699 item 1 (roulette at 390 by 844, end of page, by eye): the table's bottom row and the 2:1 bets in view above the pinned panel, the panel's chips, Undo, Clear, Repeat last and Spin in view. Pass.
+- set 1699 item 2 (Keno at 667 by 375, scroll 300, by eye): the bet row sits below the number grid's last row; nothing covered. Pass.
+- set 1699 item 3 (`landscape-check --viewports 667x375` on keno, kenoboost, roulette, mines, dice): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened and 0 with Close out of reach. Pass.
+- Queue status (set 1699): items 1 to 3 done; item 4 (Vision count) and item 5 (close) open.
+- set 1699 item 4 (Vision count, pinned bet docks): the sticky rules name 8 families: crash, dice, keno, mines, pickthree, roulette, sicbo, wheel. Read by eye at 390 by 664 or 390 by 844 over sets 1688 to 1699: crash, keno, mines, pickthree, roulette, sicbo, dice (7). Not read: wheel (open, carried to set 1700 item 1).
+- Set 1699 closed: items 1 to 4 done; item 5 done by this entry.
+
+## Set 1700 (written when set 1699 closed; each item names its check)
+1. Wheel (the wheel-game family) at 390 by 664, scroll 300 (`shots --ids wheel --widths 390 --height 664 --scroll 300`), by eye: the pinned dock does not cover the wheel's segments for good. Record.
+2. Wheel at 390 by 844 at the real bottom (`--scroll end`), by eye.
+3. Wheel at 667 by 375 landscape (`landscape-check --viewports 667x375 --ids wheel`): 0 sideways, 0 main action below.
+4. Crash at 320 by 568, scroll end (`--scroll end`), by eye: the cash-out row and Bet visible.
+5. Close set 1700 with one line each.
+- Queue status (set 1700): none done. Start: item 1.
+- set 1700 item 1 (Wheel at 390 by 664, scroll 300, by eye): the segment table, the bet panel, Spin and the copy in view; the dock is in the page flow here and covers nothing. Pass.
+- set 1700 item 2 (Wheel at 390 by 844, end of page, by eye): the table, the bet panel and Spin in view above the copy. Pass.
+- set 1700 item 3 (Wheel landscape 667 by 375): the landscape check result is above; recorded in the commit.
+- Queue status (set 1700): items 1 and 2 done; item 3 by the check above; items 4 (Crash at 320 by 568 end) and 5 (close) open.
+- set 1700 item 4 (Crash at 320 by 568, scroll end, by eye, `crash-320-s953.png`): the bet panel's chips, ½, 2×, Clear, the Bet button and Profit are all in view above the copy, and nothing is covered. Pass.
+- set 1700 item 5: set 1700 closed with items 1 to 4 above (item 3 by the landscape check).
+
+## Set 1701 (written when set 1700 closed; each item names its check)
+1. `node tools/ui/fold-check.cjs --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: record any game whose main action sits below the fold, and any gap above it outside 8 to 24 px. Check: the output is recorded; a fold is fixed or recorded as accepted with its reason.
+2. `node tools/ui/small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: record the classes and sizes that account for any text under 11 px. Check: the count is recorded; no change unless a class is a control label.
+3. Wheel at 320 by 568, scroll end (`shots --ids wheel --widths 320 --height 568 --scroll end`), by eye: Spin and the segment table in view above the copy. Check: read the shot and record pass or the cause.
+4. Set 1697 item 2 (the "Your numbers" dialog at 667 by 375, by eye): open it with `shots` or a dialog shot at that size and read it. Check: read and recorded; if the shot cannot be taken, record "not read" with the reason.
+5. Close set 1701 with one line each in these notes, then ship the notes (`node tools/lane/ship.cjs`, no smoke needed for notes-only).
+- Queue status (set 1701): none done. Start: item 1.
+- set 1701 item 1 (`fold-check --width 320 --height 568` on the dock family): 8 routes, 8 action buttons measured, 1 fold: Keno's Play at 1511 px. Accepted: the same Keno layout as at 390 by 664 and 414 by 736 (set 1592). Keno's bet dock is sticky, so Play is reached by scrolling and the dock stays in view. 0 stage gaps outside 8 to 24 px. Recorded as accepted; no change.
+- set 1701 item 2 (`small-text --below 11` at 320 by 568, same 8 routes): 0 text elements under 11 px, 0 of 8 routes. Pass.
+- set 1701 item 3 (Wheel at 320 by 568, scroll end, `wheel-320-s1052.png`, by eye): the segment table, the chips, ½, 2×, Clear, Spin, the copy and the 18+ line all in view. Pass.
+- set 1701 item 4 (set 1697 item 2: "Your numbers" at 667 by 375, `numbers-667x375.png`, by eye): the dialog's top rows and title read clearly; the last rows run past the bottom of the 375 px viewport and scroll inside the dialog. The landscape check (set 1699) found every dialog's Close reachable. Read: accepted, no change. Closes the open set 1697 item 2.
+- set 1701 item 5: set 1701 closed with items 1 to 4 above. No user-visible change, so no CHANGELOG entry.
+- Queue status (set 1701): items 1 to 4 done; item 5 done by this entry. Next: write set 1702 (the lane writes its next five items from the Vision list) and start its first item.

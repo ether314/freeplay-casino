@@ -1,3 +1,7 @@
+## UI lane: Bit Flip and its boost fit a 568 by 320 phone; the landscape check waits for each screen
+
+Bit Flip and its boost (new in the games lane) now keep their Deal in view on a phone held sideways. The landscape check (a shared tool) waits for each screen before it measures, which removes a false fold on Blackjack Boost in full sweeps.
+
 ## UI lane: the game header sits higher on short landscape phones, and three new games fit 568 by 320
 
 On a phone held sideways (up to 380 px high), a game's header row now sits 14 px higher, under the top bar, so the "← Lobby" link no longer runs into the first row of the game (Baccarat's bet zones, Dragon Tiger's odds). The link's tap target is unchanged. Chain Reaction and its boost, Ladder Climb and its boost, and Water Jugs and its boost, which were new in the games lane, now fit a 568 by 320 phone: their Deal is in view.
