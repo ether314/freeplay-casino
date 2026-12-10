@@ -1,3 +1,7 @@
+## Art lane: the Dice lobby tile loads a picture for its width
+
+The Dice lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones, encoded with sharp colour so the detail reads at each size. The dice game's pictures are unchanged.
+
 ## Games lane: new game Odd One Out and Odd One Out Boost
 
 - Five dice; the faces that show on only one die (odd ones) pay by their number, and are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
