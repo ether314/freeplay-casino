@@ -50969,3 +50969,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1771. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1772. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1770.
+
+## Set 1501 (items 1770 to 1772 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1770: `audit.cjs --ids topdieboost,craps,crapsboost,gemstack,gembreaker,bingo --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1771: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1772: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after bingo in `audit.cjs list`:
+  1773. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1774. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1775. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1773.
