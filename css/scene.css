@@ -20,10 +20,10 @@ html .btn-primary { color: #2b1700; }
 
 [style*="background:radial-gradient(circle at 30% 24%,#fffdf6"] .muted { color: #5a4a7a; }
 
-/* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash-1200.webp) under a light version of each
+/* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs-1200.webp, assets/bg-crash-1200.webp) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,
    so these selectors are a little more specific. */
-svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228, 0.18), rgba(0, 0, 0, 0.28) 75%), url('../assets/bg-pegs.svg') center / cover no-repeat, #120a2e; }
+svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228, 0.18), rgba(0, 0, 0, 0.28) 75%), image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center / cover no-repeat, #120a2e; }
 svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a flat fill on .pl-ball; the gradient is defined in plinko.js, and the flat gold is the fallback */
 .crash .crash-view { background: radial-gradient(ellipse at 50% 100%, rgba(123, 63, 228, 0.22), rgba(0, 0, 0, 0.35) 78%), image-set(url('../assets/bg-crash-1200.webp') 1x, url('../assets/bg-crash-2400.webp') 2x) center / cover no-repeat, #0a0624; }
 
@@ -70,8 +70,8 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
    selectors are a little more specific. */
 .art.art-penalty { background: image-set(url('../assets/bg-stadium-1100.webp') 1x, url('../assets/bg-stadium-2200.webp') 2x) center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
 .art.art-marbles { background: url('../assets/bg-marbles.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
-.art.art-pachinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
-.art.art-plinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
+.art.art-pachinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-plinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
 .art.art-coinpusher { background: url('../assets/bg-pusher.svg') center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
 .art.art-crash { background: image-set(url('../assets/bg-crash-1200.webp') 1x, url('../assets/bg-crash-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
 .art.art-rl { background: image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
