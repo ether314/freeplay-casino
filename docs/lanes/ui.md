@@ -53963,4 +53963,12 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `name-check.cjs`: exit 0 (each game screen names its lobby tile). Check: exit 0, or each mismatch named and fixed in the game's copy.
 4. (open) `title-check.cjs`: exit 0 (each route's tab title names its tile). Check: exit 0, or each mismatch named.
 5. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
-- Queue status: set 1829 written; item 1 next.
+- Set 1829 closed: all five done. (1) arcade stat boxes clean at 320 and 390 (9 routes); (2) focus returns to the opener in all 587 dialogs at 390; (3) name-check exit 0; (4) title-check 425 of 425 game tabs name their game; (5) return-text --lobby exit 0, with 11 cabinet screens (Envy, Gem HD, Girls, Gluttony, Greed, Lust, Pride, Sloth, Slots Boost, Vault Boost, Wrath) showing no return figure on the screen, though the lobby tile states 99 to 102%.
+
+## Set 1830: the cabinet screens' return line (queue)
+1. (open) The 11 cabinet screens above show no return on the screen while their lobby tile states one. Find where the return is (or is not) written in each screen's game file and in its Paytable, measure the header line's height on one cabinet (`blocks780.cjs`), and add the same "N% return" line the other screens carry, in the game's own copy, with the figure from the game's note. Check: `return-text.cjs --lobby` lists 0 NO RETURN ON SCREEN lines, and `fold-check --ids envy,wrath --width 390 --height 844` reports 0 folds.
+2. (open) After item 1, `audit --ids envy,wrath,slotsboost --widths 390,561` exit 0 (the added line must not clip or overlap).
+3. (open) `return-text.cjs --paytable` exit 0 for the 11 cabinets (the Paytable states the same return).
+4. (open) `overlap.cjs --ids envy,wrath --widths 390,561` exit 0 (the header line does not overlap the title).
+5. (open) Full `fold-check --width 390 --height 844` after item 1: 0 folds.
+- Queue status: set 1830 written; item 1 next.
