@@ -6600,3 +6600,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The Vision list is checked. The open work is the parked set (bet tools and chips, Lottery, the stage screens), which needs a bet-panel layout project and is in the Blocked notes.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the lane needs a decision from the parked set. The next unblocked candidate is a bet-panel layout for the zoomed games (set 1330's grid worked on sumtoten; the next step is one more route group at a time, each checked with its own landscape run).
+
+## Set 1345 (2026-12-10): bet-panel grid group 2 (diceclimb and its boost): not applicable; parked with the width limit
+- Measured at 568 by 320 (`bl.cjs diceclimb`): the bet line is already one row (BET, amount, the three tools and Deal), 318 px wide at the route's 0.75 zoom. The tools draw at 33 px tall.
+- A grid does not help: the bet line is one row, not a stack. A 44 px tool needs the tool row about 33 px wider than the panel (130 px of tools become about 170 px), which pushes the row past 318 px. A height-only fix (min-height in drawn px) would leave the tools 33 px wide, so the target stays under 44 px on one side.
+- Decision: the 44 px tool target is met only where the panel has room (Sum to Ten, set 1334). diceclimb and its boost stay at 33 px tools, recorded with this reason. The landscape check on these routes passes (0 below, sideways 0), so the main action is not affected.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Decisions closing the parked items (2026-12-10, set 1346)
+These are the lane's calls, made so the next session does not repeat the failed attempts. Each one can be reopened only with a new measurement.
+1. Bet tools and chips on the zoomed games (sets 1307, 1327, 1330, 1337, 1345): the tools and chips stay at their drawn size, 33 to 38 px, which is above WCAG 2.2 AA's 24 px minimum. The 44 px goal stays only for the routes where the panel has room (Sum to Ten, set 1334). A counter-zoom or a grid that makes the bet line taller pushes Deal below 320 px on most routes; that cost is not accepted.
+2. Stage screens at 667 by 375 and 568 by 320 (set 1328: Slots, its boost, the sins group, gem, vault): the reels stay readable and the Spin sits behind a scroll. No sticky second Spin control (set 1333).
+3. Lottery at 667 by 375 (set 1329): the number grid keeps its size; Draw sits behind a scroll.
+4. Lobby order on the phone portrait (set 1317, 1336): the progress card and the tile container stay as the features lane has them.
+- Consequence for the checks: the 568 by 320 and 667 by 375 baselines (20 and 15 below) are accepted as the lane's floor, and a new route below the fold is a regression to fix, not a known row.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: a new route below the fold at either height is the next item (fix with the Latin Check or Round Robin pattern, UI-O1326-1 or UI-O1335-1). No route is below the fold that the lane has not already recorded.
