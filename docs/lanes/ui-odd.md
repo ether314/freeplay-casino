@@ -13,6 +13,8 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 - Tried (2026-12-08, sets 1021 and 1024): the full `landscape-check.cjs --viewports 667x375` run reports `blackjack` and `blackjackboost` with Deal bottom 647 px (viewport 375) in the runs at sets 1021 and 1024, but not at 1023. Run alone (`--ids blackjack,blackjackboost`), on the current tree and on the commit before `64ec2d5c`, both show 0 rows below the viewport. So a fresh load fits; the full run reads it differently, probably from route order in the check. Evidence: the isolated runs and the full-run rows in the set 1021, 1023 and 1024 results. CLOSED 2026-12-09 (set 1027): the decider full run had 0 blackjack rows. Recurred in the full runs of sets 1021 and 1024, absent in 1023 and 1027, and never reproduced in isolation, in the three-route order test or in the list prefix. Treated as a measurement flake under the flakes rule; a recurrence on a later full run reopens it. Decision: no change to blackjack's layout. The check's sequencing is shared tooling (`tools/ui/landscape-check.cjs`), which this lane may change, but it stays unchanged until the sequence test says what it is.
 
+- Tried (2026-12-10, set 1307; parked): every game's bet tools (half, double, clear, bet buttons) under 44 px at 568 by 320 on 248 routes (tapsize.cjs over all 340 routes). Attempt 1: `min-height/min-width 44px` on `.bet-line .btn` and `.dice-bet-tools .btn` in this size. No visible change: the game screens are zoomed 0.6 to 0.9 here, so 44 CSS px draws at 26 to 40 px (the probe measures drawn px; the tools still read 33 px). Attempt 2: 59 px (the UI-O1165-1 size). Drawn sizes reach 44 px, but the full landscape check went to 141 routes below the fold and 8 with sideways scroll. Reverted. Evidence: tapsize output `scratchpad/tap-all1307.txt`, check `scratchpad/ls1307b.txt`. Unblocks: a per-route zoom-aware size, which needs each game's zoom to be known in CSS (none is), or a layout that gives the tools a row of their own in each game (games-lane layouts). Not started.
+
 ## Decision (2026-12-07, recorded by this session)
 - Set numbers: this session takes set numbers from 700 upward in this file, so it never reuses a number from `ui.md`.
 - Routes: this session runs only the odd-numbered routes (142 of 283). The other session runs the even ones.
@@ -6231,3 +6233,17 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Vision 5 (chip tap sizes): the exception list from set 1291 still holds on the routes that have chips; no change made, since a fix would move the rows back below the fold.
 - Lane state: the UI-only queue has no unblocked item. Every check run in sets 1302 to 1306 is clean on the three new games and on the 20-route list. Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the lane's Vision list has no further UI-only item in its own files. The next session starts from this list, and it can reopen Vision 2 to 4 only after the owning lane changes the game's layout or art.
+
+## Set 1307 (2026-12-10): Link Up and its boost (new in 4fd79abd, games lane): cleared at 568 by 320; bet-tool tap size parked
+- Rule UI-O1305-2 (linkup, base class shared by the boost): the Tree Height layout, with the message under the bet panel on the right and the Calm/Wild row under the board on the left. The board's picture is capped at 100 px in this size. Before: Deal ended at 392 px (the bet line wrapped to 164 px and the message was 72 px tall). After: Deal and Calm/Wild above the fold; message ends at 312 px.
+- Checks: `landscape-check.cjs --viewports 568x320` full run: 341 screens, main action below the viewport 20 (the same 20 as set 1301), sideways 0, Close out of reach 0. Link Up is no longer on the list. `landscape-check.cjs --viewports 667x375 --ids linkup,linkupboost`: 0 below, sideways 0. `audit.cjs --widths 320,390 --ids linkup,linkupboost`: `AUDIT: clean (2 game screens and the lobby)`, exit 0.
+- Parked (see Blocked): the bet tools under 44 px on 248 routes. Two attempts (44 px, then 59 px); neither worked as the drawn size needs. Reverted, so css/app.css carries only UI-O1305-2.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list. Link Up was a new game, so the same check (`landscape-check` on each new route in the games lane) belongs on the next game the games lane adds.
+
+## Queue for set 1308 (three items, each with its check; start item 1 next)
+1. Link Up's layout on a phone at 360 and 412 px: `node tools/ui/audit.cjs --widths 360,412 --ids linkup,linkupboost` exits 0.
+2. The bet-tool size question, re-measured without a CSS guess: `tapsize.cjs` over the 248 routes with a small control, grouped by game, to count how many games are affected by the drawn 33 px tools (for the games lane's record; no CSS change).
+3. Keyboard reach on Link Up: `node tools/ui/audit.cjs keyboard --ids linkup,linkupboost` exits 0.
+
+- Next: item 1 of set 1308.
