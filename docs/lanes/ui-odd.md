@@ -8867,6 +8867,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Keno and Keno Boost (UI-O1512-4): 10 pairs now 0 at 844 by 390 (cells 32 px, the decided density); at 667 by 375, 8 pairs remain (parked in Blocked).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1513 (2026-12-10): the census after set 1512 (as recorded)
+- Item 1 done: overlap census at 844 by 390, two halves: 0 pairs (198 + 198).
+- Item 2 done: overlap census at 667 by 375, two halves: 8 pairs, all Keno and Keno Boost (parked, see Blocked); 0 elsewhere (198 + 198).
+- Item 3 done: tap sizes at 844 by 390 on the routes changed in set 1512 (eight routes): 120 targets under 44 px, all Keno board cells at 32 px (the decided density); 0 elsewhere.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1514 (start item 1 next)
+1. (DONE in set 1514: both halves; the recorded list only: Bingo, Marble Race, Lottery at both bars, Pack Rip at 667 by 375. One new problem found and fixed: Roulette at 667 by 375 scrolled 123 px sideways; the rule now starts at 760 px wide.) Fold sweep at 844 by 390 and 667 by 375 over the full list (landscape-check.cjs, both halves, both sizes; the corrected labels). Check: the list is the recorded one (Bingo, Marble Race, Pack Rip at 667 by 375, Lottery) with no new route.
+2. The lobby at 844 by 390 and 667 by 375: clip-scan and overlap-check on the lobby route. Check: 0 clipped text and 0 overlapping pairs at each size.
+3. Keno's board cells (32 px at 844 by 390; 35 px recorded as the density decision): a trial that keeps 35 px or more with the bet bar beside the board, the board taking its own height cap. Check: tap-size shows cells at 35 px or more and overlap 0 at both bars; if not, keep the decision and record it.
+
 ## Queue for set 1513 (start item 1 next)
 1. Overlap census at 844 by 390, two halves, after sets 1511 and 1512. Check: 0 pairs in half B (done before) and 0 in half A; any pair named and fixed or recorded with its figures.
 2. Overlap census at 667 by 375, two halves (new measurement: the bars' second size has had no census). Check: the list of pairs recorded by route; Keno's 8 are known; any other route named and fixed with the band rule, or parked.

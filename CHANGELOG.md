@@ -1,3 +1,7 @@
+## UI lane: Roulette stays inside the screen at 667 by 375
+
+The landscape two-column layout for Roulette and Roulette Boost now starts at 760px wide. At 667 by 375 the table (495px) and the bet panel (452px) cannot share the screen, so the page scrolled 123px sideways; that screen keeps its earlier layout.
+
 ## UI lane: Sic Bo, Keno and Keno Boost's bet controls no longer cover the board on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter, Sic Bo and Sic Bo Boost put the felt and bets beside the bet panel, and Keno and Keno Boost put the board beside the bet bar. At 844 by 390, Sic Bo had 16 overlapping pairs per route and Keno 10; both are now 0. At 667 by 375, Keno still has 8 pairs, recorded in the lane notes.
