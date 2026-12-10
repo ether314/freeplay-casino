@@ -1018,3 +1018,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (balancebeam and balancebeamboost): art: gameArt.artBalanceBeam in place of lobby.artPickThree; js/games/new-game-art.js: a new artBalanceBeam (a seesaw with six chips), inserted before artRoundRobin (art lane Q12 band 36, a generic grid picture did not depict the game; queue Q14). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (bracket and bracketboost): art: gameArt.artBracket in place of lobby.artPickThree; js/games/new-game-art.js: a new artBracket (eight seeds in a knockout tree with a gold champion), inserted before artRoundRobin (art lane Q14 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (cyclecount and cyclecountboost): art: gameArt.artCycleCount in place of lobby.artPickThree; js/games/new-game-art.js: a new artCycleCount (five numbered tiles on a dashed loop), inserted before artRoundRobin (art lane Q14 c). Layout audit clean on both at 320 and 390.

@@ -269,6 +269,22 @@ export const artBracket = () => {
   return frame('bracket', ...lines, ...dots);
 };
 
+export const artCycleCount = () => {
+  // five tiles on a ring, joined by a dashed loop: the tiles are followed round the cycles
+  const cx = 100, cy = 76, R = 44;
+  const out = [el('circle', { cx, cy, r: R, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' })];
+  const cols = [GOLD, TEAL, SKY, PINK, PEACH];
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    out.push(el('rect', { x: x - 12, y: y - 12, width: 24, height: 24, rx: 6, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x, y: y + 6, 'text-anchor': 'middle', fill: INK, 'font-size': 16, 'font-weight': 800 });
+    t.textContent = String(i + 1);
+    out.push(t);
+  }
+  return frame('cycle', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
