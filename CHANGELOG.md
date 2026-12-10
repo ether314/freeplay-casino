@@ -1,3 +1,6 @@
+## UI lane: Pack Rip's Rip pack fits on a wide landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Pack Rip puts the pack on the left and the tiers, pips and Rip pack button on the right. At 844 by 390 the Rip pack button now sits above the fold (it was at 630px); at 667 by 375 it is at 412px, down from 640px.
 ## Art lane: the Mines lobby tile on a 125 percent screen is a whole picture that reads sharper
 
 On a screen set to 125 percent, the Mines lobby tile now uses a 600 pixel copy of the whole picture. The old 800 copy read 38.7 to 43.1 dB at the tile sizes and was up to 2.4 times its box; the new copy reads 43.6 to 45.6 dB and is at most 1.8 times its box. It is 17 KB on disk (it was 11.5 KB). Other screens keep their copies.
