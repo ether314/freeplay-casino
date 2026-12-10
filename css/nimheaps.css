@@ -1,0 +1,24 @@
+/* Nim Heaps (games lane): three rows of sticks; the winning move's sticks light white, then are taken. */
+.nimheaps { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.nimheaps .game-head { width: 100%; }
+.nh-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.nh-svg { display: block; width: 100%; height: auto; }
+.nh-stick { stroke: #1b1230; stroke-width: 2; }
+.nh-stick.take { stroke: #f2c75c; stroke-width: 4; }
+.nh-stick.lost { fill: #ff8b95; }
+.nh-name { fill: var(--muted); font-size: 15px; font-weight: 800; }
+.nh-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.nh-risk { display: flex; gap: 8px; justify-content: center; }
+.nh-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.nh-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.nh-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .nimheaps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .nimheaps .game-head { grid-column: 1 / -1; }
+  .nimheaps .nh-board { grid-column: 1; grid-row: 2 / span 3; }
+  .nimheaps .nh-svg { max-height: 170px; }
+  .nimheaps .dice-message, .nimheaps .bj-panel, .nimheaps .hint { grid-column: 2; width: 100%; margin: 0; }
+  .nimheaps .hint { display: none; }
+  .nimheaps .nh-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .nimheaps .bj-panel { gap: 6px; }
+}
