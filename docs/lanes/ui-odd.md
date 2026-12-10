@@ -6480,3 +6480,14 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Sweep (`closeall.cjs` over all 350 routes at 568 by 320): 81 routes open a Paytable, and every one shows a Close button of 95 by 46 px (44 px minimum met). No change.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision 2 (the Lottery grid squares at 667 by 375).
+
+## Set 1333 (2026-12-10): Vision 2 and 4 decided (no change); the lane's queue written
+- Vision 2 (Lottery squares at 667 by 375): dropped. The squares are 44 px now; at 40 px the 5 rows gain about 20 px, and Draw sits about 260 px too low at 375. The item cannot meet its own check by squares alone. The Lottery layout stays parked (set 1329).
+- Vision 4 (a sticky Spin bar for the Slots family at 667 by 375): decided against. A second Spin control duplicates the main action, which adds a focus stop and a second name for the same button for screen readers. The scroll stays.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1334 (each with its check; start item 1 next)
+1. Vision 3 (lobby first tile at 390 by 844, 1569 px): it sits in the features lane's progress card and the lobby order (set 1317). Decision made earlier: keep the order. Item: measure again after main is merged, record the figure, close. Check: `lobby390.cjs` reports the same first-tile figure as set 1317 or an explained change.
+2. Vision 5 (the bet line for `sumtoten` and its boost, the one measured case that worked): try the grid for these two routes only, with the counter-zoom groups for them alone. Check: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost` shows 0 below and no sideways scroll, and `tapsize.cjs sumtoten sumtotenboost` lists no tool under 44 px. If either fails, revert and park.
+3. A full 568 by 320 run after the merge (the report is refreshed when the count changes). Check: the count stays at 20 or drops, and no new route appears.
+- Next: queue item 1.
