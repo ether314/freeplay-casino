@@ -1,0 +1,24 @@
+/* Pancake Sort (games lane): a stack of six numbered pancakes, a gold spatula line under the top k, flipped one move at a time until sorted. */
+.pancakesort { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pancakesort .game-head { width: 100%; }
+.pk-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.pk-svg { display: block; width: 100%; height: auto; }
+.pk-cake rect { stroke: #1b1230; stroke-width: 2; }
+.pk-cake text { fill: #1b1230; font-family: var(--display); font-size: 16px; font-weight: 800; }
+.pk-cake.lift rect { stroke: #fff; stroke-width: 3; }
+.pk-spatula { fill: #f2c75c; }
+.pk-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.pk-risk { display: flex; gap: 8px; justify-content: center; }
+.pk-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.pk-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.pk-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .pancakesort { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .pancakesort .game-head { grid-column: 1 / -1; }
+  .pancakesort .pk-board { grid-column: 1; grid-row: 2 / span 3; }
+  .pancakesort .pk-svg { max-height: 180px; }
+  .pancakesort .dice-message, .pancakesort .bj-panel, .pancakesort .hint { grid-column: 2; width: 100%; margin: 0; }
+  .pancakesort .hint { display: none; }
+  .pancakesort .pk-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .pancakesort .bj-panel { gap: 6px; }
+}
