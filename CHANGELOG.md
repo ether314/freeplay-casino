@@ -1,3 +1,18 @@
+## Art lane: lobby gems stay sharp on a phone held sideways
+
+On a phone held sideways (a screen from about 660 to 840 pixels wide), the lobby's Gem Rush 3D, Gem Rush 3D HD and Vault Rush tiles drew their centre gem and side gems from a copy one size too small, a little soft at most screen densities. They now take the right copy at every density from 1x to 3x. Upright phones, tablets and desktops are unchanged.
+
+## UI lane: Mirror Run, Pairing Up and Symmetry Grid fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Nothing changes on other screen sizes or in the games themselves.
+
+## Games lane: new game Mirror Run and Mirror Run Boost
+
+Seven symbols (A, B or C, each its own colour and shape) are drawn in a row. The game lights the longest stretch that reads the same forwards and backwards, like ABA or CABAC, growing the gold outward from its middle; its length pays, and a whole-row mirror is the rarest result. 96.0000% exact over all 2,187 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest run is 3 or 4). The simulator finds the run a second way with a dynamic-programming table, and checks the 81 whole-row mirrors.
+
+## Games lane: new game Pairing Up and Pairing Up Boost
+
+Four people (A to D) and four jobs (1 to 4): each of the 16 possible pairs is a link or not, each on its own with equal chance, drawn one link at a time. The game finds the biggest set of links with nobody and no job used twice, lights it gold, and if everyone can be paired counts the different ways. The result pays by band: a very sparse picture and everyone paired in many ways are rare and pay most. 96.0000% exact over all 65,536 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest pairing is 3 or everyone can be paired in just 1 or 2 ways). The simulator finds the biggest pairing a second way by brute force and by König's theorem (smallest vertex cover), and the number of ways as the permanent.
 ## Art lane: lobby gems stay sharp on more screens
 
 The lobby's gem pictures (the flat hero's diamond, crown and coin that show on a device with no 3D, the Gem 3D tile's side crown and the Vault tile's centre crown) are now sharp at every screen density from 1x to 3x, including odd ones such as 1.16x and 1.8x, where some copies were a little soft. Nothing about size or layout changed.
@@ -28,6 +43,30 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Edge Walk shows its walk
+
+The Edge Walk and Edge Walk Boost tiles show a number line from -4 to +2 with the start at zero and the two edges marked, as their text says (they showed a single coin). The tiles' text and layout are unchanged.
+
+## Art lane: Ladder shows its rungs
+
+The Ladder and Ladder Boost tiles show a ladder with five rungs and a marker on the climb, as their text says (they showed a coin with a multiplier tag). The tiles' text and layout are unchanged.
+
+## Art lane: Random Walk shows its steps
+
+The Random Walk and Random Walk Boost tiles show a number line with three steps and the start and end marked, as their text says (they showed a coin with a multiplier tag). The tiles' text and layout are unchanged.
+
+## Art lane: Three of a Color shows three cards of one colour
+
+The Three of a Color and Three of a Color Boost tiles show three red cards, as their text says (they showed a mix of black and red). The tiles' text and layout are unchanged.
+
+## Art lane: Double Pick shows two matching dice
+
+The Double Pick and Double Pick Boost tiles show two dice on the same face, as their text says (they showed two different faces). The tiles' text and layout are unchanged.
+
+## Art lane: Cherry Scatter shows cherries
+
+The Cherry Scatter and Cherry Scatter Boost tiles show a two-row window with cherries in it, as their text says, not the Triple Seven picture. The tiles' text and layout are unchanged.
 
 ## Art lane: Exactly Two shows two heads
 
