@@ -60,9 +60,10 @@ export const artTidePools = () => {
   const out = [];
   heights.forEach((hh, c) => {
     for (let r = 0; r < 3; r++) {
-      const x = 14 + c * 29, y = 14 + (2 - r) * 34;
-      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
-      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
+      // the grid starts below the BOOSTED pill in the corner (the boost tile shares this picture)
+      const x = 14 + c * 29, y = 30 + (2 - r) * 29;
+      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 26, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
+      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 26, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
     }
   });
   out.push(el('line', { x1: 8, y1: 118, x2: 192, y2: 118, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
