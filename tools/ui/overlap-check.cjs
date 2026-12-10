@@ -38,8 +38,37 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
+  // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
+  '412x915': {
+    mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    keno: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
+    kenoboost: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
+    roulette: ['Bet on 0 | Undo', 'Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin', 'Bet on 3, red | Spin', 'Bet on 2, black | Repeat last', 'Bet on 2, black | Spin', 'Bet on 1, red | Repeat last'],
+    rouletteboost: ['Bet on 0 | Undo', 'Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin', 'Bet on 3, red | Spin', 'Bet on 2, black | Repeat last', 'Bet on 2, black | Spin', 'Bet on 1, red | Repeat last'],
+  },
+  // set 1405: the sticky bet docks at 667x375 (set 1578, the ui lane's accepted trade-off) and roulette's dock; Pack Rip's rack is not listed (Blocked, set 1379)
+  '667x375': {
+    mines: ['Cell 6 | Add ₿10.00', 'Cell 7 | Add ₿10.00', 'Cell 8 | Add ₿10.00', 'Cell 9 | Add ₿50.00', 'Cell 10 | Add ₿50.00', 'Cell 11 | Add ₿10.00', 'Cell 12 | Add ₿10.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start', 'Cell 21 | Double bet', 'Cell 21 | Clear', 'Cell 22 | Clear', 'Cell 23 | Clear', 'Cell 24 | Clear', 'Cell 25 | Start'],
+    minesboost: ['Cell 6 | Add ₿10.00', 'Cell 7 | Add ₿10.00', 'Cell 8 | Add ₿10.00', 'Cell 9 | Add ₿50.00', 'Cell 10 | Add ₿50.00', 'Cell 11 | Add ₿10.00', 'Cell 12 | Add ₿10.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start', 'Cell 21 | Double bet', 'Cell 21 | Clear', 'Cell 22 | Clear', 'Cell 23 | Clear', 'Cell 24 | Clear', 'Cell 25 | Start'],
+    keno: ['25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play', '35 | Halve bet', '36 | Double bet', '37 | Play', '38 | Play', '39 | Play'],
+    kenoboost: ['25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play', '35 | Halve bet', '36 | Double bet', '37 | Play', '38 | Play', '39 | Play'],
+    pickthree: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 4 | Clear', 'Number 5 | Add ₿50.00', 'Number 5 | Draw', 'Number 10 | Draw'],
+    pickthreeboost: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 4 | Clear', 'Number 5 | Add ₿50.00', 'Number 5 | Draw', 'Number 10 | Draw'],
+    sicbo: ['Big 11–17 | Add ₿1.00', 'Big 11–17 | Add ₿5.00', 'Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Add ₿10.00', '1 | Add ₿50.00', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll', '4 | Halve bet', '4 | Double bet', '5 | Double bet', '5 | Clear', '5 | Roll', '6 | Roll'],
+    sicboboost: ['Big 11–17 | Add ₿1.00', 'Big 11–17 | Add ₿5.00', 'Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Add ₿10.00', '1 | Add ₿50.00', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll', '4 | Halve bet', '4 | Double bet', '5 | Double bet', '5 | Clear', '5 | Roll', '6 | Roll'],
+    roulette: ['Bet on 33, black | Spin', 'Bet on 36, red | Spin'],
+  },
   // set 1683: at 568 by 320 the Pack Rip set row (one row, 44 px chips, top of the stage) sits 5 px into the pack's Rip button box, under the centre chips; the chips are on top (z-index 4) and the button's visible area is the card.
   '568x320': {
+    mines: ['Cell 1 | Add ₿10.00', 'Cell 2 | Add ₿10.00', 'Cell 3 | Add ₿10.00', 'Cell 4 | Add ₿50.00', 'Cell 5 | Add ₿50.00', 'Cell 6 | Double bet', 'Cell 6 | Clear', 'Cell 7 | Clear', 'Cell 8 | Clear', 'Cell 9 | Clear', 'Cell 10 | Start', 'Cell 11 | Double bet', 'Cell 11 | Clear', 'Cell 12 | Clear', 'Cell 13 | Clear', 'Cell 14 | Clear', 'Cell 15 | Start', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start'],
+    minesboost: ['Cell 1 | Add ₿10.00', 'Cell 2 | Add ₿10.00', 'Cell 3 | Add ₿10.00', 'Cell 4 | Add ₿50.00', 'Cell 5 | Add ₿50.00', 'Cell 6 | Double bet', 'Cell 6 | Clear', 'Cell 7 | Clear', 'Cell 8 | Clear', 'Cell 9 | Clear', 'Cell 10 | Start', 'Cell 11 | Double bet', 'Cell 11 | Clear', 'Cell 12 | Clear', 'Cell 13 | Clear', 'Cell 14 | Clear', 'Cell 15 | Start', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start'],
+    keno: ['15 | Halve bet', '16 | Double bet', '17 | Play', '18 | Play', '19 | Play', '25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play'],
+    kenoboost: ['15 | Halve bet', '16 | Double bet', '17 | Play', '18 | Play', '19 | Play', '25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play'],
+    pickthree: ['Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Clear', 'Number 5 | Draw', 'Number 10 | Draw'],
+    pickthreeboost: ['Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Clear', 'Number 5 | Draw', 'Number 10 | Draw'],
+    sicbo: ['Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll'],
+    sicboboost: ['Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll'],
     packrip: ['Rip open the Sprout Pack for ₿1.00 | Cindervale set, 45 cards, CDV', 'Rip open the Sprout Pack for ₿1.00 | Cloudreach set, 45 cards, CLR'],
   },
   // keyed by width x height; the 390 by 844 pairs are the bet docks of set 1570 to 1572

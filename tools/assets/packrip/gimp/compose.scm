@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -787,8 +787,9 @@
     (if (equal? theme "bloom") (bloom-land image W H rarity r light glow))
     (if (equal? theme "sweet") (sweet-land image W H rarity r light glow))
     (if (equal? theme "cave") (cave-land image W H rarity r light glow))
+    (if (equal? theme "storm") (storm-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 55))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 55)))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -980,6 +981,143 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image gw 0.5 0.5 0)))
 
+;; Stormcrest (round 47): a storm coast. A slate sky of thunderheads with a flash of yellow behind them, a forked bolt (from Uncommon) and its reflection on a dark sea of whitecaps,
+; a headland with a striped lighthouse whose beam sweeps the clouds (from Uncommon), two clusters of basalt columns at the edges (the trunks of this set), a wet rock shore and slanting rain.
+; The optional last argument shifts the basalt down by that fraction of the height, as cave-land's does for the pack label.
+; fill a polygon only when its box meets the canvas: a polygon wholly off the canvas gives an empty selection, and an empty selection fills the whole layer (the trap that washed Gemhollow's first preview)
+(define (safe-poly image layer pts color)
+  (let* ((cw (car (gimp-image-width image))) (ch (car (gimp-image-height image)))
+         (xs (let loop ((p pts) (acc '())) (if (null? p) acc (loop (cddr p) (cons (car p) acc)))))
+         (ys (let loop ((p pts) (acc '())) (if (null? p) acc (loop (cddr p) (cons (cadr p) acc))))))
+    (if (and (> (apply max xs) 1.0) (< (apply min xs) (- cw 1.0)) (> (apply max ys) 1.0) (< (apply min ys) (- ch 1.0)))
+        (fill-poly image layer pts color))))
+
+; a jagged path of 9 steps from (x0, y0) down to (x1, y1), as a list of (x y) pairs; `j` is how far a step may stray sideways
+(define (bolt-path x0 y0 x1 y1 j r)
+  (let loop ((k 1) (acc (list (list x0 y0))))
+    (if (> k 9)
+        (reverse acc)
+        (let ((t (/ k 9.0)))
+          (loop (+ k 1) (cons (list (if (= k 9) x1 (+ x0 (* (- x1 x0) t) (between r (- j) j))) (+ y0 (* (- y1 y0) t))) acc))))))
+
+(define (draw-path image layer path w color)
+  (let loop ((p path))
+    (if (pair? (cdr p))
+        (let ((a (car p)) (b (cadr p)))
+          (safe-poly image layer (list (- (car a) w) (cadr a) (+ (car a) w) (cadr a) (+ (car b) w) (cadr b) (- (car b) w) (cadr b)) color)
+          (loop (cdr p))))))
+
+; a basalt column standing on (x, y): a front face with a lit left edge, a darker right side and a lit top, leaning by `lean` px; `tilt` px lower at the right makes a broken, slanted top
+(define (storm-pillar image layer x y w h lean tilt c1 c2 c3)
+  (let ((t (* w 0.18)) (l (- x (* w 0.5))) (rr (+ x (* w 0.5))))
+    (safe-poly image layer (list l y rr y (+ rr lean) (+ (- y h) tilt) (+ l lean) (- y h)) c1)
+    (safe-poly image layer (list l y (+ l t) y (+ l t lean) (+ (- y h) (* tilt 0.18)) (+ l lean) (- y h)) (scale-color c3 0.8))
+    (safe-poly image layer (list rr y (+ x (* w 0.74)) (- y (* w 0.1)) (+ x (* w 0.74) lean) (- (+ (- y h) tilt) (* w 0.1)) (+ rr lean) (+ (- y h) tilt)) c2)
+    (safe-poly image layer (list (+ l lean) (- y h) (+ rr lean) (+ (- y h) tilt) (+ x (* w 0.74) lean) (- (+ (- y h) tilt) (* w 0.1)) (+ (- x (* w 0.26)) lean) (- y h (* w 0.1))) c3)))
+
+(define (storm-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define dy (if (pair? opt) (* H (car opt)) 0.0))
+  ; the sky: deep slate overhead, a pale storm blue at the horizon
+  (let ((sk (new-layer image "storm-sky" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(22 30 58))
+    (gimp-context-set-background '(112 136 168))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.72)))
+  ; the element's own light, soft and high, so a card still belongs to its element
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 12 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.5) (* W 0.3) (* H 0.26) (scale-color glow 0.5) (* W 0.12)))
+  ; the flash behind the clouds: pale yellow, from Uncommon
+  (if (>= rarity 1)
+      (let ((fh (new-layer image "flash" W H LAYER-MODE-SCREEN (+ 26 (* 3 rarity)))))
+        (fill-ellipse image fh (* W (between r 0.5 0.66)) (* H 0.2) (* W 0.4) (* H 0.15) '(230 214 120) (* W 0.12))))
+  ; the thunderheads: heaps of dark slate with a pale blue underlight
+  (let ((cl (new-layer image "thunderheads" W H LAYER-MODE-NORMAL 94)) (cu (new-layer image "cloud-underlight" W H LAYER-MODE-SCREEN 34)))
+    (let loop ((k 0))
+      (if (< k (+ 6 (quotient rarity 2)))
+          (let* ((x (* W (between r 0.04 0.96))) (y (* H (between r 0.07 0.3))) (rx (* W (between r 0.13 0.25))) (ry (* H (between r 0.045 0.085))))
+            (fill-ellipse image cl x y rx ry '(40 48 74) (* W 0.03))
+            (fill-ellipse image cl (+ x (* rx 0.5)) (- y (* ry 0.45)) (* rx 0.6) (* ry 0.8) '(46 54 82) (* W 0.03))
+            (fill-ellipse image cl (- x (* rx 0.55)) (- y (* ry 0.3)) (* rx 0.55) (* ry 0.75) '(36 44 70) (* W 0.03))
+            (fill-ellipse image cu x (+ y (* ry 0.75)) (* rx 0.8) (* ry 0.35) '(104 126 168) (* W 0.03))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image cl (* W 0.012) (* W 0.008) 0))
+  ; the sea: dark blue-green, paler at the horizon
+  (let ((sa (new-layer image "storm-sea" W H LAYER-MODE-NORMAL 97)))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (* H 0.72) W (* H 0.28))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(72 100 130))
+    (gimp-context-set-background '(14 26 46))
+    (gimp-edit-blend sa BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.72) (* W 0.5) (* H 0.92))
+    (gimp-selection-none image))
+  ; whitecaps: short pale dashes, wider and brighter nearer the front
+  (let ((wc (new-layer image "whitecaps" W H LAYER-MODE-SCREEN 60)))
+    (let loop ((k 0))
+      (if (< k (+ 24 (* 3 rarity)))
+          (let* ((y (* H (between r 0.735 0.86))) (f (/ y H)) (x (* W (between r 0.03 0.97))) (rx (* u (between r 8 22) (* 2.2 (- f 0.6)))))
+            (fill-ellipse image wc x y (max 2.0 rx) (max 1.0 (* u 1.6)) '(150 176 202) 1.0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image wc 0.6 0.4 0))
+  ; the bolt and its reflection (Uncommon and up; a second, shorter bolt from Epic), a thin white core inside a yellow glow
+  (if (>= rarity 1)
+      (let ((bg (new-layer image "bolt-glow" W H LAYER-MODE-SCREEN 85)) (bc (new-layer image "bolt-core" W H LAYER-MODE-NORMAL 100)) (rf (new-layer image "bolt-reflection" W H LAYER-MODE-SCREEN 38)))
+        (let loop ((k 0))
+          (if (< k (if (>= rarity 3) 2 1))
+              (let* ((x0 (* W (if (= k 0) (between r 0.55 0.8) (between r 0.12 0.3)))) (y0 (* H (between r 0.14 0.2))) (x1 (+ x0 (* W (between r -0.09 0.09)))) (y1 (* H 0.72))
+                     (path (bolt-path x0 y0 x1 y1 (* W 0.03) r))
+                     (fork (bolt-path (car (list-ref path 4)) (cadr (list-ref path 4)) (+ (car (list-ref path 4)) (* W (between r -0.14 0.14))) (* H (between r 0.5 0.6)) (* W 0.02) r)))
+                (draw-path image bg path (* u 5) '(255 214 80))
+                (draw-path image bg fork (* u 3) '(255 214 80))
+                (draw-path image bc path (* u 1.8) '(255 252 226))
+                (draw-path image bc fork (* u 1.1) '(255 252 226))
+                (fill-ellipse image rf x1 (* H 0.82) (* W 0.03) (* H 0.1) '(255 226 130) (* W 0.03))
+                (loop (+ k 1)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image bg (* W 0.014) (* W 0.014) 0)))
+  ; a headland on the left with a striped lighthouse; from Uncommon its lamp sweeps a soft beam across the clouds
+  (let ((hd (new-layer image "headland" W H LAYER-MODE-NORMAL 96)) (lh (new-layer image "lighthouse" W H LAYER-MODE-NORMAL 100)) (bm (new-layer image "beam" W H LAYER-MODE-SCREEN 30)))
+    (safe-poly image hd (list (* W -0.05) (* H 0.74) (* W -0.05) (* H 0.68) (* W 0.1) (* H 0.65) (* W 0.24) (* H 0.62) (* W 0.4) (* H 0.66) (* W 0.52) (* H 0.74)) '(34 44 70))
+    (let* ((tx (* W 0.3)) (tb (* H 0.635)) (th (* H 0.2)) (bw (* W 0.026)) (tw (* W 0.018)))
+      (if (>= rarity 1)
+          (begin
+            (safe-poly image bm (list tx (- tb th (* H 0.01)) (* W 1.1) (- tb th (* H 0.12)) (* W 1.1) (- tb th (* H -0.1))) '(238 226 150))
+            (plug-in-gauss RUN-NONINTERACTIVE image bm (* W 0.02) (* W 0.02) 0)))
+      (safe-poly image lh (list (- tx bw) tb (+ tx bw) tb (+ tx tw) (- tb th) (- tx tw) (- tb th)) '(224 228 236))
+      (safe-poly image lh (list (- tx (* bw 0.86)) (- tb (* th 0.28)) (+ tx (* bw 0.86)) (- tb (* th 0.28)) (+ tx (* bw 0.72)) (- tb (* th 0.5)) (- tx (* bw 0.72)) (- tb (* th 0.5))) '(200 60 64))
+      (safe-poly image lh (list (- tx (* bw 0.58)) (- tb (* th 0.72)) (+ tx (* bw 0.58)) (- tb (* th 0.72)) (+ tx (* bw 0.44)) (- tb (* th 0.92)) (- tx (* bw 0.44)) (- tb (* th 0.92))) '(200 60 64))
+      (safe-poly image lh (list (- tx (* tw 1.5)) (- tb th) (+ tx (* tw 1.5)) (- tb th) (+ tx (* tw 1.5)) (- tb th (* H 0.012)) (- tx (* tw 1.5)) (- tb th (* H 0.012))) '(40 44 62))
+      (safe-poly image lh (list (- tx (* tw 1.0)) (- tb th (* H 0.012)) (+ tx (* tw 1.0)) (- tb th (* H 0.012)) (+ tx (* tw 1.0)) (- tb th (* H 0.034)) (- tx (* tw 1.0)) (- tb th (* H 0.034))) '(255 228 120))
+      (safe-poly image lh (list (- tx (* tw 1.3)) (- tb th (* H 0.034)) (+ tx (* tw 1.3)) (- tb th (* H 0.034)) tx (- tb th (* H 0.062))) '(170 48 56))
+      (let ((lg (new-layer image "lamp-glow" W H LAYER-MODE-SCREEN 70)))
+        (fill-ellipse image lg tx (- tb th (* H 0.023)) (* W 0.05) (* H 0.06) '(150 120 50) (* W 0.04)))))
+  (let ((m1 (new-layer image "sea-mist" W H LAYER-MODE-SCREEN 30)))
+    (fill-ellipse image m1 (* W 0.5) (* H 0.73) (* W 0.6) (* H 0.04) '(130 150 182) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image m1 (* W 0.03) (* W 0.012) 0))
+  ; two clusters of basalt columns at the edges, tall at the sides and stepping down toward the middle
+  (let ((bs (new-layer image "basalt" W H LAYER-MODE-NORMAL 96)))
+    (let loop ((k 0) (hs (list 0.62 0.5 0.4 0.3)))
+      (if (pair? hs)
+          (let ((w (* W (between r 0.062 0.078))) (lean (* W (between r -0.006 0.006))))
+            (storm-pillar image bs (+ (* W 0.025) (* W 0.064 k)) (+ dy (* H 0.99)) w (* H (car hs)) lean (* w (between r -0.3 0.5)) '(54 64 92) '(30 36 58) '(112 128 160))
+            (loop (+ k 1) (cdr hs)))))
+    (let loop ((k 0) (hs (list 0.54 0.44 0.32)))
+      (if (pair? hs)
+          (let ((w (* W (between r 0.062 0.078))) (lean (* W (between r -0.006 0.006))))
+            (storm-pillar image bs (- (* W 0.965) (* W 0.064 k)) (+ dy (* H 0.99)) w (* H (car hs)) lean (* w (between r -0.5 0.3)) '(50 60 88) '(28 34 54) '(106 122 154))
+            (loop (+ k 1) (cdr hs)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image bs 0.5 0.5 0))
+  ; the shore: wet slate rock with a pale crest of spray, shaded toward the front
+  (let* ((ph (between r 0 6)) (fl (new-layer image "floor-rock" W H LAYER-MODE-NORMAL 96)) (ic (new-layer image "floor-crest" W H LAYER-MODE-NORMAL 60)))
+    (dune-ridge image fl W H 0.81 0.012 2.0 ph '(86 98 124) '(24 28 46) 0.28)
+    (dune-crest image ic W H 0.81 0.012 2.0 ph 0.009 '(176 196 224)))
+  ; rain: slanting pale streaks over everything behind the creature, heavier on the rarer cards
+  (let ((rn (new-layer image "rain" W H LAYER-MODE-SCREEN (+ 34 (* 3 rarity)))))
+    (let loop ((k 0))
+      (if (< k (+ 70 (* 10 rarity)))
+          (let* ((x (* W (between r 0.04 0.99))) (y (* H (between r 0.0 0.88))) (len (* H (between r 0.04 0.09))) (sl (* len 0.3)) (w (* u 1.4)))
+            (safe-poly image rn (list x y (+ x w) y (- (+ x w) sl) (+ y len) (- x sl) (+ y len)) '(176 200 230))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image rn 0.4 0.4 0)))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1005,7 +1143,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1016,7 +1154,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

@@ -1018,3 +1018,12 @@ export const artLongestClimb = () => {
   });
   return frame('climb', ...out);
 };
+
+export const artCoinTowers = () => {
+  // a staircase of coin stacks 3-2-1 beside a taller pile
+  const out = [];
+  const stack = (x, n, hl) => { for (let k = 0; k < n; k++) out.push(el('ellipse', { cx: x, cy: 118 - k * 14, rx: 17, ry: 7, fill: hl ? GOLD : '#c99a45', stroke: INK, 'stroke-width': 2 })); };
+  stack(40, 3, true); stack(80, 2, true); stack(120, 1, true); stack(160, 4, false);
+  out.push(el('path', { d: 'M24 128 H176', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }));
+  return frame('coins', ...out);
+};
