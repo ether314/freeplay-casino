@@ -162,6 +162,16 @@ const LIST_GLOOMWOOD = {
   mythic: [['The Gloomwood Queen', 48, 1, 7], ['The Elderlight Hart', 280, 3, 7]],
 };
 
+// The tenth set, Dawnpetal: 45 creatures of a cherry-blossom grove at dawn (petals, ponds, orchards and morning light), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_DAWNPETAL = {
+  common: [['Petalit', 340, 0, 0], ['Blossomoth', 320, 0, 2], ['Budpup', 350, 4, 0], ['Ripplit', 205, 2, 6], ['Peachlet', 25, 3, 5], ['Cherrit', 352, 0, 4], ['Pollenpup', 52, 0, 0], ['Plumkit', 290, 4, 1], ['Dawnit', 58, 0, 0], ['Mossbud', 120, 3, 2], ['Cloudkit', 238, 1, 4], ['Brookit', 228, 2, 5], ['Wisplet', 275, 1, 0], ['Honeycub', 55, 1, 0], ['Clovelet', 135, 2, 2]],
+  uncommon: [['Blossom Fox', 345, 1, 0], ['Petal Cat', 330, 1, 4], ['Meadow Hare', 125, 1, 0], ['Bloom Wren', 48, 0, 2], ['Plum Finch', 295, 0, 5], ['Brook Seal', 205, 3, 6], ['Pond Frog', 145, 0, 6], ['Dawn Owl', 58, 0, 2], ['Willow Newt', 110, 3, 4], ['Sky Moth', 185, 0, 2], ['Dew Pup', 222, 0, 0], ['Spring Lamb', 172, 2, 1]],
+  rare: [['Blossom Stag', 345, 1, 3], ['Peach Lynx', 22, 2, 0], ['Orchard Ram', 62, 2, 1], ['Dawn Bat', 285, 1, 2], ['Willow Drake', 135, 3, 1], ['Cloud Wolf', 210, 2, 0], ['Koi Ray', 215, 2, 6], ['Bramble Boar', 100, 4, 1]],
+  epic: [['Orchard Bull', 25, 2, 1], ['Petal Roc', 340, 1, 2], ['Elderbloom Hart', 140, 3, 3], ['Kite Wyrm', 188, 0, 4], ['Springtide Salamander', 50, 3, 4]],
+  legend: [['Peachmane Lion', 30, 2, 5], ['Wisteria Drake', 280, 3, 1], ['Petalwing Phoenix', 345, 1, 2]],
+  mythic: [['The Dawnpetal Queen', 342, 1, 7], ['The First Blossom Hart', 195, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -180,6 +190,7 @@ export const SETS = [
   { id: 'gearwick', name: 'Gearwick', code: 'GWK', creatures: build(LIST_GEARWICK, 'gearwick') },
   { id: 'sandmere', name: 'Sandmere', code: 'SMD', creatures: build(LIST_SANDMERE, 'sandmere') },
   { id: 'gloomwood', name: 'Gloomwood', code: 'GLM', creatures: build(LIST_GLOOMWOOD, 'gloomwood') },
+  { id: 'dawnpetal', name: 'Dawnpetal', code: 'DWP', creatures: build(LIST_DAWNPETAL, 'dawnpetal') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -369,8 +380,27 @@ const CLOSER_WOOD = [
   ['Its halo is a ring of fireflies.', 'Few have seen its halo at full glow.'],
 ];
 const GRAND_WOOD = ['Every lantern in the wood leans toward it.', 'The whole forest holds its breath when it wakes.', 'It is seen once in a hundred winters.'];
+const OPENER_BLOOM = {
+  ember: ['Its coat is the pink of a sky just before sunrise.', 'It warms the branches it sleeps under.', 'Peach blossoms open wherever it curls up.'],
+  aurum: ['Pollen glitters on its back like gold dust.', 'Bees follow it from tree to tree.', 'Its coat is the color of first light.'],
+  grove: ['Fresh buds sprout where it sleeps.', 'It smells of rain on new leaves.', 'It naps in the long spring grass.'],
+  gale: ['It rides the morning breeze between the trees.', 'Petals swirl around it when it runs.', 'It leaves a trail of falling blossoms.'],
+  tide: ['It drinks from the cold stream at dawn.', 'It hums along with the morning rain.', 'It leaves little rings in the still pond.'],
+  umbra: ['It wakes before the first bird does.', 'It watches the last star fade.', 'Its shadow is the blue of early morning.'],
+};
+const CLOSER_BLOOM = [
+  ['Its ears catch every falling petal.', 'Its ears flutter when a blossom lands.'],
+  ['Its horns are crowned with blossoms.', 'Its horns are the shape of budding twigs.'],
+  ['Its wings are soft as a petal.', 'Its wings scatter pollen as it flies.'],
+  ['Its antlers are in full bloom.', 'Blossoms open along its antlers each dawn.'],
+  ['Its tail leaves a trail of petals.', 'Its tail is tipped with a pink bud.'],
+  ['Its crest opens like a flower.', 'Its crest blushes when it is shy.'],
+  ['Its fins ripple like petals on a pond.', 'It glides over the pond without a sound.'],
+  ['Its halo is a ring of falling petals.', 'Few have seen its halo at full bloom.'],
+];
+const GRAND_BLOOM = ['Every tree in the grove blooms at once when it wakes.', 'The sun waits for it to rise.', 'It is seen once in a hundred springs.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD] };
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
