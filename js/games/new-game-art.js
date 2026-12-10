@@ -1053,3 +1053,15 @@ export const artRopeKnots = () => {
   out.push(el('circle', { cx: 72, cy: 38, r: 7, fill: SKY, stroke: INK, 'stroke-width': 3 }));
   return frame('rope', ...out);
 };
+
+export const artLanternRow = () => {
+  // a string of lanterns, lit gold at the ends, a run of dark ones outlined in the middle
+  const out = [];
+  out.push(el('path', { d: 'M8 40 Q100 20 192 40', fill: 'none', stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  const on = [1, 1, 0, 0, 0, 0, 1, 1];
+  on.forEach((v, i) => {
+    const x = 16 + i * 24, y = 52 + Math.sin(i / 7 * Math.PI) * -6;
+    out.push(el('rect', { x, y, width: 18, height: 30, rx: 8, fill: v ? GOLD : 'rgba(255,255,255,0.1)', stroke: v ? '#fff' : SKY, 'stroke-width': v ? 3 : 3, 'stroke-dasharray': v ? '' : '4 3' }));
+  });
+  return frame('lantern', ...out);
+};

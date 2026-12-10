@@ -1,6 +1,9 @@
 ## Art lane: the Random Walk tile shows all three steps
 
 The tile drew its second step on top of the first, so two arcs showed for three steps. The return step now hops under the line.
+## Games lane: new game Lantern Row and Lantern Row Boost
+
+Twelve lanterns hang in a row, each lit or dark with equal chance, switched on one at a time. The game outlines the longest gap, the most dark lanterns in a row, and its length pays by band; a very long dark gap is rare. 96.0000% exact over all 4,096 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a longest gap of 2 or 3). The simulator checks the counts against a recurrence for strings with no long run.
 
 ## Games lane: new game Rope Knots and Rope Knots Boost
 
