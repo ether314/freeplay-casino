@@ -50897,3 +50897,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1753. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1754. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1752.
+
+## Set 1495 (items 1752 to 1754 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1752: `audit.cjs --ids pride,greed,wrath,envy,sloth,gluttony --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1753: `text-widows.cjs --widths 533` on the same six: 680 measured, 0 one-word last lines, exit 0.
+- Item 1754: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after gluttony in `audit.cjs list`:
+  1755. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1756. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1757. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1755.
