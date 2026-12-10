@@ -52185,3 +52185,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1676 results: item 1 (chip and bet tap targets at 320 on the six reorder games): audit exit 0, clean. Item 2 (the bet buttons at 44 px): covered by the same audit run, clean. Item 3 (dialog widows at 320): 455 dialogs, 1,025 paragraphs, 0 one-word last lines. Item 4 (focus return at 320 on the six): 6 dialogs, 0 focus losses, exit 0. Item 5 (contrast at 320): first run reported 5 lines under AA, all the "BET" or "ANTE" label drawn over the gold bet button.
 - set 1676 finding and tool fix: those 5 were not visible text. At 320 px the label is visually hidden (1 px box, clipped, css/app.css line 1191), and the contrast collector judged it anyway. Shared tooling (tools/ui/audit.cjs): the collector now skips text whose box is 1 px or less (the sr-only pattern). After the fix: contrast clean for the six at 320 (6 screens) and for lobby, keno, packrip, arcade, dice at 390 (5 screens), exit 0. A real label can not be 1 px, so no real failure is skipped.
 - Queue status (set 1676): all five items done. The queue is empty; next: five new items (set 1677).
+- set 1677 item 1 (contrast at 320 on lobby, keno, packrip, arcade): clean (4 screens), exit 0.
+- Queue (set 1677, new; each names its check):
+  1. Contrast at 320 on the six reorder games: done in set 1676 (clean); carried as the closed check for this set.
+  2. Keyboard at 320 on the six reorder games: `audit keyboard --ids dice,sixsymbols,headsred,rps,threecard,twodice --widths 320`, exit 0, written here.
+  3. Text widows at 533 on the six: `text-widows --ids <six> --widths 533`, 0 one-word last lines, written here.
+  4. Overlap at 320 by 568 on the six: `overlap-check --ids <six> --width 320 --height 568`, 0 new pairs, written here.
+  5. Small text under 11 px at 533 on the six was done in set 1670 (0); carried as closed.
+- Queue status (set 1677): item 1 done (set 1676 and this run). Start: item 2 (keyboard at 320 on the six).
+- set 1677 results: item 2 (keyboard at 320 on the six reorder games): clean (6 screens), exit 0. Item 3 (text widows at 533 on the six): 746 paragraphs and titles, 0 one-word last lines. Item 4 (overlap at 320 by 568 on the six): 113 controls, 0 pairs, 0 known. Item 5 closed (set 1670).
+- Queue status (set 1677): all five items done. The queue is empty; next: five new items (set 1678). The reorder family is now checked for fold, overlap, contrast, keyboard, widows, dialog widows, focus return and tap targets at its short-phone sizes.
