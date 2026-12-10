@@ -1158,3 +1158,15 @@ export const artWeighingScale = () => {
   [[30, 56, TEAL], [46, 56, SKY], [138, 76, PEACH], [154, 76, PINK], [170, 76, GOLD]].forEach(([x, y, c]) => out.push(el('rect', { x, y, width: 12, height: 12, rx: 3, fill: c, stroke: INK, 'stroke-width': 2 })));
   return frame('scale', ...out);
 };
+
+export const artBeadString = () => {
+  // twelve beads in a ring, alternating colors in a repeating pattern, a gold mirror axis through the middle
+  const out = [];
+  out.push(el('circle', { cx: 100, cy: 74, r: 46, fill: 'none', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 3 }));
+  out.push(el('line', { x1: 100, y1: 16, x2: 100, y2: 132, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6;
+    out.push(el('circle', { cx: 100 + 46 * Math.sin(a), cy: 74 - 46 * Math.cos(a), r: 8, fill: [0, 3, 6, 9].includes(i) ? SKY : PINK, stroke: INK, 'stroke-width': 2 }));
+  }
+  return frame('beads', ...out);
+};
