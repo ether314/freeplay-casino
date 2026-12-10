@@ -1,3 +1,11 @@
+## Games lane: new game Seating Chart and Seating Chart Boost
+
+Five couples (ten guests) are seated at random in a row of ten seats, one guest at a time. The game counts the couples who end up side by side and lights each pair gold; the count pays, and all five couples together is a 1-in-945 result. 96.0000% exact over all 3,628,800 seatings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 0 or 1 couples sit together). The simulator recounts every seating by inclusion-exclusion.
+
+## Art lane: the Gem Rush reel background loads 76 KB less on a phone held sideways at 2x
+
+On a phone held sideways (601 to 900 px wide, 430 px high or less) at 1.5x to 3x, the velvet behind the reels now loads its 26 KB copy instead of the 102 KB one: the reel window is smaller there than the width suggests, and the smaller copy reads 41 to 44 dB of a 41 dB target. A new check, `tools/playtest/machine-bg-draws.cjs`, reads the machine's background pictures at each window and density.
+
 ## Art lane: the Crown Wild Triple picture shows a cherry
 
 The Boost pays three cherries, but the picture showed a gem on the right reel. It now shows the game's cherry symbol there, beside the 7 and the wild crown. The plain Crown Wild Triple shares the picture.
