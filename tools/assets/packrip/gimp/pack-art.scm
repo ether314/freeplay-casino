@@ -173,7 +173,7 @@
           (sweet-land image W H 3 r light glow 0.19)
           ; the foil's softbox washes a pale picture to fog, so the pale mint sky is multiplied deeper on the label (the card keeps its bright sky)
           (let ((dp (new-layer image "deepen" W H LAYER-MODE-MULTIPLY 100)))
-            (gimp-context-set-foreground '(206 232 224))
+            (gimp-context-set-foreground '(176 212 202))
             (gimp-drawable-fill dp FILL-FOREGROUND))))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
