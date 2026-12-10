@@ -7555,3 +7555,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - The worst are Roulette and Roulette Boost (143 pairs each, board spots 2 to 3 px apart, Coin Pattern, Two Dice and Pick Rank (about 21 to 24 each). Roulette's spots are already under the 44 px target at this height, so widening the gap would shrink the board. Decision: keep the board as it is at 568 by 320; the 8 px gap is not a bar that these small game boards can meet at that height without shrinking their taps. Not changed.
 - The 8 px gap is recorded per route with `tools/ui/tap-gap.cjs --list`. A fix belongs to each game's own file, not to app.css, so it is logged for the owning games lane as a finding (no cross-lane edit).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1433 (2026-12-10): Vision 9, the lobby tap sizes at 320 by 640 (clean, no code change)
+- tap-size.cjs at 320 by 640 on the lobby: 36 pointer targets checked, 2 search clear buttons checked, 0 taps landing on a target under 44 px.
+- Vision 9 is done for the lobby at 320 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
