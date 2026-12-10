@@ -52612,3 +52612,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1707 item 4 (lobby hero at 320 by 568, `lobby-320-1.png`, by eye): the "Welcome to the House" title, the italic line and the "Daily tokens collected" card read cleanly with no clipping; the coin sits over the frame's corner as decoration. Pass; no change.
 - set 1707 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1707): all five done. Next: write set 1708 from the Vision list.
+
+## Set 1708 (written when set 1707 closed; each item names its check)
+1. Sic Bo at 320 by 568 at a true scroll 0 (`window.scrollTo(0, 0)` in a short script, since the shot tool scrolls the bet panel into view): measure the top edge of the chip row against the top bar's bottom edge with `getBoundingClientRect`. Check: the chip row's top is at or below the bar's bottom; if it is above, record the px overlap.
+2. If item 1 overlaps: a rule in css/app.css (the Sic Bo dock family, the sticky rule near line 1237) that moves the dock's top margin so the chip row clears the bar at 320 by 568. Check: item 1 re-run shows no overlap; `overlap-check --width 320 --height 568 --ids sicbo` shows 0 pairs; smoke test on sicbo, dice, keno, crash, wheel and packrip.
+3. Keno and Crash at 320 by 568 at true scroll 0: the same measurement. Check: recorded; no change unless the same overlap.
+4. Vision: the lobby coin over the welcome frame at 320 by 568 is decoration; measure its overlap with the frame's text (`getBoundingClientRect` against the title) and record. Check: no text under the coin; recorded.
+5. Close set 1708 with one line each in these notes, then ship.
+- Queue status (set 1708): none done. Start: item 1.
