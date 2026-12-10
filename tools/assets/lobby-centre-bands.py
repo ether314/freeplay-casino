@@ -117,11 +117,51 @@ def stem(sym, w):
     return sym if w == 384 else f'{sym}-{w}'
 
 
+# Queue 573 item 91 (art lane): the lobby on a phone held sideways. The tile boxes follow the window's width only (BOXES=1 of tools/playtest/lobby-symbol-sweep.cjs, 560 to 900 px wide at 375 px high, and 320 to 500 high alike):
+# class H, a window 692 to 840 px wide and up to 500 px high, draws the same boxes as an upright phone (the Gem Rush centre 124 CSS px, the Vault crown 116, the sides 92) while the sideways `sizes` clauses
+# (CENTRE_SIZES, TILE_SIZES and the diamond's `max-height: 500px` sources) were made for 86 to 101 px, so the centre read 32.7 to 40.8 dB at most densities (800 by 360 at 1x: `diamond-128` at 124 px, 38.1 dB);
+# class M, a window 660 to 672 px wide, draws them at 100.0 to 101.9 px (667 by 375, the iPhone SE and 6/7/8). 673 to 691 px (117.7 to 123.4 px) and 568 to 659 px read 41 dB or better under the old clauses and are not banded.
+# The pick of those clauses is not modelled: each class gets a complete table (`existing` is None), the smallest copy that reads GOOD at every box of the class's range, for every density from 1.00 up to where the 384 master stops reading GOOD.
+LAND = {'H': [('diamond/c', 'diamond', 124.0, 124.5), ('star/c', 'star', 124.0, 124.5), ('crown/c', 'crown', 116.0, 116.0), ('crown/l', 'crown', 92.0, 92.0)],
+        'M': [('diamond/c', 'diamond', 100.0, 101.9), ('star/c', 'star', 100.0, 101.9), ('crown/c', 'crown', 100.0, 101.9)]}
+BOX_RANGE = {}
+FULL_SLACK = 1.15   # a complete table's copy is at most this times the width of the smallest copy that serves the run's first density
+
+
+def full_hi(sym, lo, hi):
+    """the highest density (on a step of 0.001, at most D_HI) where some copy of `sym` reads GOOD at every box a layout size from `lo` to `hi` CSS px can draw"""
+    files = sizes_on_disk(sym)
+    d = D_HI
+    while d > D_LO:
+        bs, drawn = range(int(lo * d + 0.5) - 1, int(hi * d + 0.5) + 2), int(hi * d + 0.5)
+        if any(drawn <= w <= 2 * drawn and all(rb.reading(sym, w, b) >= GOOD for b in bs) for w in files):
+            return round(d, 3)
+        d -= 0.001
+    return D_LO
+
+
+for _cls, _rows in LAND.items():
+    for _key, _sym, _lo, _hi in _rows:
+        _k = f'{_key}#{_cls}'
+        KINDS[_k] = (_sym, (_lo + _hi) / 2, None, D_LO, full_hi(_sym, _lo, _hi), _cls)
+        BOX_RANGE[_k] = (_lo, _hi)
+
+
 def boxes(kind, d):
     """the drawn sizes to read: the nominal one, and for a hero gem one pixel either side (its layout box moves by up to 0.5 CSS px with the window's width: 104.0 at 480, 104.5 at 400)"""
     sym, box, _ex, _lo, _hi, tag = KINDS[kind]
+    if kind in BOX_RANGE:
+        lo, hi = BOX_RANGE[kind]
+        return tuple(range(int(lo * d + 0.5) - 1, int(hi * d + 0.5) + 2))   # a landscape class: every drawn size its range of layout boxes can take, one pixel wider each way
     n = int(box * d + 0.5)
     return (n - 1, n, n + 1) if tag else (n,)
+
+
+def serves(kind, w, d):
+    """a copy of width `w` serves density `d`: no upscale, at most twice the drawn size, and GOOD or better at every box the kind can draw"""
+    box = KINDS[kind][1]
+    drawn = int((BOX_RANGE[kind][1] if kind in BOX_RANGE else box) * d + 0.5)
+    return drawn <= w <= 2 * drawn and all(rb.reading(KINDS[kind][0], w, b) >= GOOD for b in boxes(kind, d))
 
 
 def bands_for(kind):
@@ -131,7 +171,10 @@ def bands_for(kind):
     bad = []
     for i in range(n + 1):
         d = round(d_lo + i * STEP, 4)
-        if any(rb.reading(sym, ex(d, e, nr), b) < TARGET for ex in existing for e in (1.0, EPS) for nr in (False, True) for b in boxes(kind, d)):
+        if existing is None:
+            if any(serves(kind, w, d) for w in files):
+                bad.append(d)   # a complete table: every density a copy can serve
+        elif any(rb.reading(sym, ex(d, e, nr), b) < TARGET for ex in existing for e in (1.0, EPS) for nr in (False, True) for b in boxes(kind, d)):
             bad.append(d)
     # the replacement: from each bad density the file that covers the most consecutive bad densities (it is no upscale, no more than twice the drawn size, and reads GOOD or
     # better at the drawn size of each); of equal reach the smaller file. A long run of one file keeps the table short.
@@ -139,13 +182,16 @@ def bands_for(kind):
     runs, i = [], 0
     while i < len(bad):
         best = (0, None)
+        # a complete table keeps to copies near the smallest that serves the run's first density (FULL_SLACK times its width at most), so a long run does not take a rung it does not need
+        w_min = min((w for w, _s in by_size if serves(kind, w, bad[i])), default=0) if existing is None else 0
         for w, _size in by_size:
+            if existing is None and w > FULL_SLACK * w_min:
+                continue
             j = i
             while j < len(bad):
                 if j > i and abs(bad[j] - bad[j - 1] - STEP) > STEP / 2:
                     break   # a gap of good densities ends the band
-                drawn = int(box * bad[j] + 0.5)
-                if w < drawn or w > 2 * drawn or any(rb.reading(sym, w, b) < GOOD for b in boxes(kind, bad[j])):
+                if not serves(kind, w, bad[j]):
                     break
                 j += 1
             if j - i > best[0]:
@@ -155,13 +201,16 @@ def bands_for(kind):
         runs.append([bad[i], bad[i + best[0] - 1], best[1]])
         i += best[0]
     out = []
-    for lo, hi, w in runs:
-        out.append([round(lo - STEP, 4), round(hi + STEP, 4), stem(sym, w)] + ([tag] if tag else []))   # one step outward each way: the replacement is checked there too
+    for k, (lo, hi, w) in enumerate(runs):
+        if existing is None:   # a complete table: each band starts where the one before ends, so the first match at the shared density is the earlier band's (verified there)
+            out.append([lo if k == 0 else runs[k - 1][1], hi, stem(sym, w), tag])
+        else:
+            out.append([round(lo - STEP, 4), round(hi + STEP, 4), stem(sym, w)] + ([tag] if tag else []))   # one step outward each way: the replacement is checked there too
     return out
 
 
 def block(bands):
-    lines = [START, '// [min density, max density, file] for each tile centre on a window 340 px wide and up and 501 px high and up (`bandSources` adds the condition), and [.., class] for the flat hero\'s gems (class L or S: see HERO_W); the first band that matches the density is taken']
+    lines = [START, '// [min density, max density, file] for each tile centre on a window 340 px wide and up and 501 px high and up (`bandSources` adds the condition), and [.., class] for the flat hero\'s gems (class L or S) and for a phone held sideways (class H, a window 692 to 840 px wide and up to 500 px high, or M, 660 to 672 px wide: complete tables); see BAND_W; the first band that matches the density is taken']
     lines.append('const CENTRE_BANDS = {')
     keys = []
     for k in KINDS:
@@ -183,15 +232,17 @@ def parse_block(src):
     body = src[a:b + len(END)]
     out = {}
     for m in re.finditer(r"'([a-z]+/[a-z0-9]+)': \[((?:\[[^\]]*\](?:, )?)*)\]", body):
-        out[m.group(1)] = [[float(x), float(y), f, (t or None)] for x, y, f, t in re.findall(r"\[([\d.]+), ([\d.]+), '([^']+)'(?:, '([LS])')?\]", m.group(2))]
+        out[m.group(1)] = [[float(x), float(y), f, (t or None)] for x, y, f, t in re.findall(r"\[([\d.]+), ([\d.]+), '([^']+)'(?:, '([LSHM])')?\]", m.group(2))]
     return body, out
 
 
 def final_pick(kind, bands, d):
     sym, _box, existing, _lo, _hi, tag = KINDS[kind]
     for lo, hi, f, *t in bands:
-        if lo <= d <= hi and (not tag or (t and t[0] == tag)):
+        if lo <= d <= hi and ((t[0] if t else None) == tag):
             return f
+    if existing is None:
+        return None   # a complete table with no band here: the old pick, not modelled
     return [stem(sym, ex(d, e, nr)) for ex in existing for e in (1.0, EPS) for nr in (False, True)]
 
 
@@ -207,7 +258,7 @@ def under(kind, bands, step=0.001):
     for i in range(n + 1):
         d = round(d_lo + i * step, 4)
         f = final_pick(kind, bands, d)
-        v = min(reading_of(kind, x, d, b) for x in (f if isinstance(f, list) else [f]) for b in boxes(kind, d))
+        v = 0.0 if f is None else min(reading_of(kind, x, d, b) for x in (f if isinstance(f, list) else [f]) for b in boxes(kind, d))
         low = min(low, v)
         if v < TARGET:
             bad.append((d, round(v, 1)))
@@ -229,7 +280,7 @@ def main():
             print('the block in js/lobby.js is not what --write makes')
         for k in KINDS:
             bad, low = under(k, have.get(k.split('#')[0], []))
-            print(f'{k}: {len([e for e in have.get(k.split("#")[0], []) if not KINDS[k][5] or e[3] == KINDS[k][5]])} bands, lowest {low:.1f} dB, {len(bad)} densities under {TARGET:g}')
+            print(f'{k}: {len([e for e in have.get(k.split("#")[0], []) if e[3] == KINDS[k][5]])} bands, lowest {low:.1f} dB, {len(bad)} densities under {TARGET:g}')
             if bad:
                 failed = True
                 print('   ', bad[:10])
@@ -246,7 +297,7 @@ def main():
         print(f'{k}: {len(before)} of {int(round((KINDS[k][4] - KINDS[k][3]) / 0.001)) + 1} densities under {TARGET:g} dB before (lowest {low0:.1f}), {len(after)} after (lowest {low1:.1f}); {len(bands[k])} bands')
         for lo, hi, f, *t in bands[k]:
             sym, box, existing, *_ = KINDS[k]
-            print(f'    {lo} to {hi}: {f}  (was {stem(sym, existing[0]((lo + hi) / 2))})')
+            print(f'    {lo} to {hi}: {f}' + ('' if existing is None else f'  (was {stem(sym, existing[0]((lo + hi) / 2))})'))
     if '--write' in sys.argv:
         new = block(bands)
         if START in src:

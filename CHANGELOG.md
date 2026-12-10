@@ -1,6 +1,9 @@
 ## UI lane: Dice Roll puts its Roll button above the fold at 481 to 560 px
 
 On a phone held upright at 481 to 560 px wide (a large phone or a small tablet), the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768. The rest of the game is unchanged, and the other games in this band are not changed yet.
+## Art lane: lobby gems stay sharp on a phone held sideways
+
+On a phone held sideways (a screen from about 660 to 840 pixels wide), the lobby's Gem Rush 3D, Gem Rush 3D HD and Vault Rush tiles drew their centre gem and side gems from a copy one size too small, a little soft at most screen densities. They now take the right copy at every density from 1x to 3x. Upright phones, tablets and desktops are unchanged.
 
 ## UI lane: Mirror Run, Pairing Up and Symmetry Grid fit a 568 by 320 phone
 
