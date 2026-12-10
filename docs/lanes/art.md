@@ -16593,3 +16593,22 @@ QUEUE 177 (open, each with its check):
 1. Breaker browser rows under 38 dB: for the six rows in queue 176 (2) (540 at 1.25x on 263, 315 and 442 css; 550 at 1.5x on 263 and 442 css), read the browser copy-against-master with `node tools/playtest/tile-render-check.cjs assets/bg-breaker-tile-540.webp assets/breaker/bg-breaker-1440.png <css> <dpr> --height 188 --pos "center 80%"` and record each beside its Python figure. Check: a table of six rows in these notes with both numbers, and whether the sign agrees.
 2. A copy for the lowest Breaker box, only if item 1 confirms it: a 1.25x copy cut at the 80% framing for the 315 css box (394 by 235 device px). Check: `python3 tools/assets/tile-box-copies.py --breaker` reads 38 dB or better on that row, and the live rule serves it at 1.25x on 315 css.
 3. Whack, Stack and Crash stay parked (Person-only, REVIEW.md). Not a queue item to work on.
+
+RESULT queue 177 (1), 2026-12-10, browser copy-against-master (tile-render-check.cjs, center 80%, 1440 master), Python in brackets:
+| copy | css box | dpr | browser dB | Python dB |
+|---|---|---|---|---|
+| 540 | 263 | 1.25 | 37.4 | 36.6 |
+| 540 | 315 | 1.25 | 38.7 | 32.1 |
+| 540 | 442 | 1.25 | 35.6 | 34.7 |
+| 550 | 263 | 1.5 | 41.0 | 37.2 |
+| 550 | 442 | 1.5 | 36.9 | 32.1 |
+| 720 | 442 | 1 | 37.4 | 38.8 |
+Finding: the Python figure is not a reliable pass or fail for Breaker. It disagrees with the browser in both directions (315 at 1.25x: browser passes at 38.7, Python 32.1; 442 at 1x: browser fails at 37.4, Python passes at 38.8). The browser is the reference for live tiles, as queue 175 found.
+Candidates already in assets, browser at the wide box: 800 at 442 css 1x reads 36.8 dB; 840 at 442 css 1.25x reads 37.2 dB; 840 at 315 css 1.25x reads 37.3 dB; 840 at 263 css 1.5x reads 40.9 dB. None reaches 38 dB at 442 css, so no live rule changed (decision, kind 2: a 442 css box is 2.35 aspect, a crop of a 2:3 master, and Chromium resamples it differently from Lanczos; the copy is not the cause; REVIEW.md queue 173 owner's eye).
+Blocked by copy (browser under 38 dB, owner's eye, no change): 540 at 1.25x on 263 css (37.4), 540 at 1.25x on 442 css (35.6), 550 at 1.5x on 442 css (36.9), 720 at 1x on 442 css (37.4).
+Queue 177 item 2 (a 1.25x copy for 315 css) is dropped: the browser reads that box at 38.7 dB, so the copy passes there and the Python figure was wrong.
+
+QUEUE 178 (open, each with its check):
+1. Breaker 442 css wide box: try a Breaker copy cut at 2.35 aspect from the 1440 master (the live box's own aspect, so the crop is not a 2:3 squash at the 80% position), at 1x and 1.25x widths 800 and 840, in Chromium with tile-render-check.cjs at --pos "center 80%" against the master. Check: a browser reading of 38 dB or better at 442 css 1x or 1.25x; if it passes, wire it into the Breaker wide rule in css/scene.css (cross-lane change for the ui lane, cross-lane.md line) and ship.
+2. Mines wide box: run the same browser check on the Mines 1.5x copy (bg-mines-tile-600-15.webp) at 442 css 1.5x and the 720 at 442 css 1x, since Python has not been checked against the browser for Mines at the wide box. Check: a table in these notes of both numbers; any Mines row under 38 dB goes under Blocked by copy.
+3. Whack, Stack and Crash stay parked (Person-only, REVIEW.md). Not a queue item to work on.
