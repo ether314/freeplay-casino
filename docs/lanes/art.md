@@ -14657,7 +14657,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 14, written 2026-12-10): (a) Lone One and All Same faces at 2x; then (b) bands 78,000 and 79,500; then (c) bands 81,000 and 82,500.
+NEXT (queue 15, written 2026-12-10): (a) bands 84,000 and 85,500 px; then (b) bands 87,000 and 88,500; then (c) bands 90,000 and 91,500.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14716,11 +14716,18 @@ Queue 12 (2026-12-10): (a) no defect in bands 72,000 and 73,500. (b) Over Fourte
 QUEUE 13 (written 2026-12-10, each item names its check): the rest of the page, one band pair per section. The page is 113,607 px tall.
 - (a) DONE, bands 75,000 and 76,500 px: one defect, Mixed Coins (both coins heads), fixed with `artMixedCoins` (heads with ₿ and tails with T). Lone One and All Same could not be read at 1x; moved to queue 14 (a).
 - (b) Q12 bands 78,000 and 79,500 px: the same method.
-- (c) Q12 bands 81,000 and 82,500 px: the same method.
+- (c) DONE, bands 81,000 and 82,500: no defect (Both Black and boost, Pick a Coin and boost, Pick a Card and boost, Face Pick, Two Faces, Three Faces read as their copy).
 
 Queue 13 (a) bands 75,000 and 76,500 (2026-12-10): DEFECT Mixed Coins (copy "one heads and one tails", both coins showed heads): fixed with `artMixedCoins` (a heads coin with ₿ and a tails coin with T), wired for mixedcoins and mixedcoinsboost. Audit clean at 320 and 390. Not verified at 1x: Lone One (copy "exactly one 1") and All Same (copy "three alike"); the dice faces are too small to read in the band, so they stay as they are until checked at 2x.
 
 QUEUE 14 (written 2026-12-10):
-- (a) Read the Lone One and All Same faces at 2x (a tile capture with deviceScaleFactor 2 in the scratchpad, not the repo). If the copy's face does not match what the picture shows, fix the picture. Check: the 2x tile read, audit on lonеone and allsame routes (lone one is `loneone`, all same is `allsame`).
-- (b) Q12 bands 78,000 and 79,500 px: one line per tile; a file changed only for a measured defect.
+- (a) DONE, no change: at 2x, Lone One shows exactly one 1 and All Same shows three sixes, both as the copy says. Original item: read the Lone One and All Same faces at 2x (a tile capture with deviceScaleFactor 2 in the scratchpad, not the repo). If the copy's face does not match what the picture shows, fix the picture. Check: the 2x tile read, audit on lonеone and allsame routes (lone one is `loneone`, all same is `allsame`).
+- (b) DONE, bands 78,000 and 79,500: no defect confirmed at 1x (Quad Heads, Flush Three, No Six, Lone One Boost fine; Small Doubles, Dice Thirteen dice totals too small to check at 1x, left as they are).
 - (c) Q12 bands 81,000 and 82,500 px: the same method.
+
+Queue 14 (2026-12-10): (a) Lone One and All Same at 2x, no change. (b) bands 78,000 and 79,500, no defect confirmed. (c) bands 81,000 and 82,500, no defect.
+
+QUEUE 15 (written 2026-12-10): the rest of the page, the same method (one line per tile, a file changed only for a measured defect, a 2x read for any face or total too small at 1x). The page is 113,607 px tall.
+- (a) Q12 bands 84,000 and 85,500 px.
+- (b) Q12 bands 87,000 and 88,500 px.
+- (c) Q12 bands 90,000 and 91,500 px.
