@@ -1,4 +1,59 @@
 {
+ "bg-stack-stage": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.st-board) .mg-stage": {
+    "max": 576,
+    "min": 576,
+    "maxAt": "stack@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-catch-stage": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.gc-field) .mg-stage": {
+    "max": 624,
+    "min": 624,
+    "maxAt": "catch@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-whack-stage": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.wg-grid) .mg-stage": {
+    "max": 594,
+    "min": 540,
+    "maxAt": "whack@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-draw-stage": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.qd-pad) .mg-stage": {
+    "max": 540,
+    "min": 540,
+    "maxAt": "reaction@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-whack-strike": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.hs-wrap) .mg-stage": {
+    "max": 642,
+    "min": 606,
+    "maxAt": "strike@320",
+    "cover": true
+   }
+  }
+ },
  "bg-stadium": {
   "aspect": 0.9091,
   "rules": {
@@ -124,7 +179,7 @@
    }
   }
  },
- "bg-catch": {
+ "bg-catch-wide": {
   "aspect": 0.6667,
   "rules": {
    ".art.art-catch": {
@@ -132,11 +187,16 @@
     "min": 282,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".mg:has(.gc-field) .mg-stage": {
-    "max": 624,
-    "min": 624,
-    "maxAt": "catch@320",
+   }
+  }
+ },
+ "bg-catch-phone": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-catch": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
@@ -149,12 +209,6 @@
     "min": 282,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".mg:has(.st-board) .mg-stage": {
-    "max": 576,
-    "min": 576,
-    "maxAt": "stack@320",
-    "cover": true
    }
   }
  },
@@ -165,18 +219,6 @@
     "max": 501.6,
     "min": 282,
     "maxAt": "lobby@540",
-    "cover": true
-   },
-   ".mg:has(.wg-grid) .mg-stage": {
-    "max": 594,
-    "min": 540,
-    "maxAt": "whack@480",
-    "cover": true
-   },
-   ".mg:has(.hs-wrap) .mg-stage": {
-    "max": 642,
-    "min": 606,
-    "maxAt": "strike@320",
     "cover": true
    }
   }
@@ -192,7 +234,7 @@
    }
   }
  },
- "bg-draw": {
+ "bg-draw-wide": {
   "aspect": 0.6667,
   "rules": {
    ".art.art-reaction": {
@@ -200,16 +242,32 @@
     "min": 282,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".mg:has(.qd-pad) .mg-stage": {
-    "max": 540,
-    "min": 540,
-    "maxAt": "reaction@320",
+   }
+  }
+ },
+ "bg-draw-phone": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-reaction": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
  },
- "bg-gemstack": {
+ "bg-gemstack-wide": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-gemstack": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-gemstack-phone": {
   "aspect": 1.5,
   "rules": {
    ".art.art-gemstack": {

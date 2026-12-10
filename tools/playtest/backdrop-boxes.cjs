@@ -52,7 +52,7 @@ const extract = ([aspects]) => {
   for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch (e) { continue; } walk(rs); }
   return out;
 };
-const VERIFY = process.env.VERIFY === '1', CONTROL = +(process.env.CONTROL || 1);
+const VERIFY = process.env.VERIFY === '1', PRUNE = process.env.PRUNE === '1', CONTROL = +(process.env.CONTROL || 1);
 // route -> the widths to measure it at: every WIDTH in a full run, only where a rule has its max when verifying
 const WORK = new Map();
 if (VERIFY) {
@@ -110,17 +110,23 @@ srv.listen(0, '127.0.0.1', async () => {
   }
   if (VERIFY) {
     const held = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-    let bad = 0, n = 0;
+    let bad = 0, n = 0, pruned = 0;
     for (const [fam, f] of Object.entries(held)) {
       for (const [sel, g] of Object.entries(f.rules)) {
         n++;
         const m = agg[fam]?.rules[sel];
         const want = g.max * CONTROL;
+        if (!m && PRUNE) { console.log(`PRUNED ${fam} ${sel}: no element matches at ${g.maxAt}`); delete f.rules[sel]; pruned++; continue; }
         if (!m) { console.log(`STALE ${fam} ${sel}: no element matches at ${g.maxAt} (the file holds max ${g.max})`); bad++; continue; }
         if (m.max > want * 1.02) { console.log(`GREW ${fam} ${sel}: ${m.max.toFixed(1)} px at ${m.maxAt}, the file holds ${want.toFixed(1)}`); bad++; }
       }
     }
-    console.log(`RESULT backdrop-boxes: ${n} rules re-measured at ${[...WORK.values()].reduce((a, w) => a + w.size, 0)} route and window pairs, ${bad} findings`);
+    if (pruned) {   // a family another pass split or renamed leaves its old rules behind: MERGE the routes first (the new families get measured), then PRUNE=1 drops what no element matches any more
+      for (const fam of Object.keys(held)) if (!Object.keys(held[fam].rules).length) delete held[fam];
+      fs.writeFileSync(OUT, JSON.stringify(held, null, 1) + '\n');
+    }
+    if (bad) console.log('fix: MERGE=1 ROUTES=<the routes named above> node tools/playtest/backdrop-boxes.cjs, then VERIFY=1 PRUNE=1 node tools/playtest/backdrop-boxes.cjs');
+    console.log(`RESULT backdrop-boxes: ${n} rules re-measured at ${[...WORK.values()].reduce((a, w) => a + w.size, 0)} route and window pairs, ${bad} findings${pruned ? `, ${pruned} dead rules pruned from the file` : ''}`);
     await b.close(); srv.close();
     process.exit(bad ? 1 : 0);
   }
