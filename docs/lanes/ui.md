@@ -51970,3 +51970,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1640): items 4 and 5 done. Items 1 to 3 remain. Start: item 1 (picture gap at 390).
 - set 1641 (queue 1 of set 1639): `picture-gap --min 10` (default width): 101 of 356 routes with a picture; 0 closer than 10 px; exit 0.
 - Queue status (set 1641): item 1 done. Items 2 and 3 remain. Start: item 2 (title sizes per width).
+- set 1642 (queue 2 and 3 of set 1639): (2) `title-sizes`: at 390, 356 routes, two sizes (26 px on 327 routes, 22.4 px on 9): at most two, holds. At 1280, two sizes (26 px on 328, 30.4 px on 9): holds. The tool finds no visible `.game-head h1` on 20 routes at 390 (slots, crash, marbles, the arcade and progress pages, among others), so those routes' titles are not counted here: a measurement limit, recorded, not a finding. (3) `small-text --below 11 --width 390`: 0 text runs under 11 px across 357 routes (zoom not counted).
+- Queue status (set 1642): all of set 1639 done. The queue is empty; the next set is written in the next pass. Start: write it.
