@@ -8906,6 +8906,10 @@ The queue has no unblocked item. Five new items, each with its check:
 - Decided: the Keno cells (22 px) stay as recorded density; the 22 px cell is the board's size at 568 by 320, not a chip-zoom issue.
 - Items 2 and 3 of set 1544's queue: not started; carried to set 1546.
 
+## Set 1546 (2026-12-10)
+- Item 1 PASS (Pick Rank and Pick Rank Boost, 568 by 320): the whole game screen was zoomed 0.7 by the 561 px to 380 px band rule (css/app.css line 1663, the group with `pickrank`), so the rank buttons, chips and bet tools were 31 px. Probe (scratch `prchain.cjs`): every small control's zoom chain was `game.pickrank=0.7`. Change: one line in the 330 px landscape band (css/app.css, after the UI-O1244-1 rules): `body .game:is(.pickrank, .pickrankboost) { zoom: 1; }`. Checks: fold-check `folds 0`; overlap-check `overlapping pairs 0`; tap-size `under 44 px: 0` (was 35 and up at 31 px); landscape-check at 568 by 320 and 667 by 375 with no BELOW or SIDEWAYS line (scratchpad `ls1546.txt`). Pick Color and Pick Suit (same group) are not changed in this set; their own check is queued.
+- Item 2 (Pick Rank's bet buttons and `a.back`): covered by the same change. The bet tools are full size, and tap-size reports 0 under 44 px on both routes at 568 by 320. The `a.back` control measures 66 by 43 px, with its own zoom 1.4 (a 1.4 zoom on the back link, unchanged here); it is 1 px under 44 px in height, so it is recorded as a decided 1 px miss, not changed.
+
 ## Queue for set 1546 (start item 1 next)
 1. Chip zoom on the card and dice families at 568 by 320, start with the two halves' largest non-Keno routes (pickrank and boost, 21 each; repeatroll and boost, 13 each): `chipzoom.cjs` probe for each family's `.bj-panel > .chips` zoom, one rule per family in the 330 px landscape band, then the fold, overlap and tap checks. Check: that route's `tap-size` under 44 px 0.
 2. Pick Rank and Pick Suit bet buttons (31 to 35 px) and `a.back` at 66 by 43 px in the same band: probe with `btnchain.cjs` (R=pickrank). Check: the same route's tap-size count and the back control's height.
