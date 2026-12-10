@@ -16817,3 +16817,5 @@ QUEUE 200 (Vision, written from the lane goal, each with its check; the queue's 
 5. Whack, Stack and Crash stay parked (Person-only, REVIEW.md). Not a queue item to work on.
 
 RESULT queue 200 (1), 2026-12-10: `bash tools/lane/art-checks.sh` exit 1 on the first run: `backdrop-boxes` reported one STALE rule (`.mn-screen .mn-grid`, 'no element matches at mines@599'). The documented fix (MERGE=1 ROUTES=mines, then VERIFY=1 PRUNE=1) regrouped the Mines entries under `bg-mines` (the grid and the tile, both 1:1 aspect) and pruned the old `bg-mines-grid` key. The grid's rule is still in the file, under `bg-mines`, with its measured 264 to 380 px range. The second run of the whole script: exit 0, all 16 checks exit 0.
+
+RESULT queue 200 (2), 2026-12-10: `python3 tools/assets/backdrop-ladders.py --check` (all families): exit 0, 45 RESULT lines, no FINDING, no traceback. (The Mines and Breaker tile rules and the Pusher, Pegs, Marbles, Stadium, Gem Stack and Lucky wide families are outside its gate by DROP, as noted in queues 190 and 191.)
