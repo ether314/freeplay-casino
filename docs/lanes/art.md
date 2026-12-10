@@ -15651,7 +15651,51 @@ QUEUE 107 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 107, written 2026-12-10): (a) read the next four BOOSTED tiles after Rope Knots Boost.
+- (a) DONE (2026-12-10), four BOOSTED tiles after Rope Knots Boost in `js/main.js` order, read at 390 px:
+  - Lantern Row Boost ("twelve lanterns"): the queue 91 fix holds (twelve). Badge clear. No change.
+  - Elevator Stops Boost ("six riders, eight floors"): eight floors. Matches. The arrow clears the pill by about 2.5 CSS px (recorded in queue 101). No change.
+  - Tile Spiral Boost ("nine tiles, spiral reading"): a 3×3 of nine tiles with a spiral path. Matches. Badge clear. No change.
+  - Domino Links Boost ("five three-color dominoes"): DEFECT, the picture had four dominoes (eight halves). The game deals five. Fixed: `artDominoLinks` draws five dominoes (pitch 36, each 26 units wide, 2:1 halves), with the two gold links kept. Re-read at 2x: five dominoes, badge clear. The plain Domino Links shares the picture. Audit `--ids dominolinks,dominolinksboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0.
+
+QUEUE 108 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Domino Links Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), four BOOSTED tiles after Domino Links Boost in `js/main.js` order, read at 390 px:
+  - Seating Chart Boost ("five couples, ten seats"): ten seats, arcs over the two outlined couples. Matches. Badge clear. No change.
+  - Dial Spread Boost ("three digit dials"): three dials, which touch (the earlier decision). Matches. Badge clear. No change.
+  - Bracket Boost ("eight teams drawn"): eight leaves. Matches. Badge clear. No change.
+  - Hailstone Boost ("the 3n+1 path to 1"): the path falls to 1. Badge clear by eye (its box corner only, as recorded). No change.
+
+QUEUE 109 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Hailstone Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), four BOOSTED tiles after Bracket Boost in `js/main.js` order, read at 390 px:
+  - Balance Beam Boost ("six chips on a seesaw"): four chips on one side and two on the other. Matches. Badge clear. No change.
+  - Cycle Count Boost ("five tiles in five slots"): tiles 1 to 5 round a ring of five slots. Matches. Badge clear. No change.
+  - Tangle Boost ("five shuffled tiles"): the queue 101 fix holds; the top-left node clears the pill. No change.
+  - Zigzag Boost ("six bars · no turns"): six points, five bars between them, the same as the earlier decision for Zigzag (six points read as six bars). No change.
+
+QUEUE 110 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Zigzag Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), four BOOSTED tiles after Zigzag Boost in `js/main.js` order, read at 390 px:
+  - Gap Fill Boost ("three numbers from 1 to 9 · gap of 4"): three numbers placed (2, 5, 9) among nine slots, the 5 and 9 four apart. Matches. Badge clear. No change.
+  - Compass Pick Boost ("pick a direction"): a wheel of four directions and a needle. Matches. Badge clear. No change.
+  - Color Runs Boost ("seven gems"): the queue 91 family of fixes holds; seven gems, runs of 2, 1, 3, 1. No change.
+  - Orbit Match Boost ("two rings · six matches"): two rings of six nodes each. Matches. Badge clear. No change.
+
+QUEUE 111 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Orbit Match Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 111, written 2026-12-10): (a) read the next four BOOSTED tiles after Orbit Match Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
