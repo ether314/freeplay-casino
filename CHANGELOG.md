@@ -1,3 +1,7 @@
+## Games lane: new game Coupon Dice and Coupon Dice Boost
+
+- Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Odd One Out and Odd One Out Boost
 
 - Five dice; the faces that show on only one die (odd ones) pay by their number, and are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
