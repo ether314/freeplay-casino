@@ -14672,7 +14672,9 @@ QUEUE 21 (written 2026-12-10, each item names its check):
 - (b) Boosted tiles that share a plain tile's picture: confirm each boost's copy names the same game (title and blurb), and fix only a measured mismatch. Check: tile read at 390 and name-check on the changed routes.
 - (c) Six Symbols copy says "three dice" but the picture shows none. This is a copy line in the games lane's file, so do not edit it; record it in cross-lane.md for the games lane. Check: the cross-lane line exists.
 
-NEXT (queue 21, written 2026-12-10): (a) Q12 band coverage from 112,500 px.
+- (a) DONE Q12 band coverage (2026-12-10): the page ends at 115,593 px, so bands 112,500 (read earlier) and 114,000 (Gem Echo, High Striker, Lockpick, Gem Dig, Gem Pairs) cover the tail. No defect: each picture matches its copy at 390. Page-end coverage is complete.
+
+NEXT (queue 21, written 2026-12-10): (b) Boosted tiles that share a plain tile's picture: confirm each boost's copy names the same game, and fix only a measured mismatch. Check: tile read at 390 and name-check on the changed routes.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
