@@ -7431,3 +7431,9 @@ The queue has no unblocked item. Five new items, each with its check:
 - Lobby tile clip at 360: 381 tiles, 0 clipped, sideways 0.
 - Vision 8 and 10 are done for the current routes; both run again on any new route or tile (items 7 and 10).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1420 (2026-12-10): Bridge Hands at 568 by 320, a fourth approach measured on paper; decided scroll stands (no code change)
+- The games lane's own landscape grid (css/bridgehands.css, max-height 430 px) already puts the board in column 1 and the message and bet panel in column 2 (about 259 px wide). The panel is 214 px tall from 194 px.
+- A wider column 2 would put the bet amount and the tools on one row (about 44 px saved), which still leaves the panel's bottom near 364 px, 44 px below the fold. Shrinking the board does not move the panel (set 1415).
+- Decision: Bridge Hands at 568 by 320 stays a decided scroll. A real fit needs the games lane to restack the bet line (for example the Deal beside the tools at this height), which is its file, so this is logged as a request, not changed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
