@@ -1,3 +1,6 @@
+## UI lane: Roulette's bet panel no longer covers the table on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Roulette and Roulette Boost put the bet panel beside the table, not over it, so the chips and tools no longer overlap the number tiles. The overlaps were 16 pairs per route at 844 by 390; there are now none, and Spin is on screen.
 ## Games lane: new game Gap Dice and Gap Dice Boost
 
 - Four dice put in order; the biggest gap between neighbors pays and the dice beside it are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
