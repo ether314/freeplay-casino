@@ -53876,3 +53876,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. Not repeated, as written: the 561 by 900 result stands at 3 folds (Gem 3D, Vault Boost, Vault Rush; the cabinet layout, for the art lane).
 - Set 1821 closed. The 561 to 700 band is clean at 600 and 561 except those three cabinet folds, and the phone and tablet widths are unchanged. Next: set 1822, written from a fresh lens: the three cabinet folds need an art-lane decision, so the next lane-owned lens is the Keno and Bingo screens at 561 by 900 with their number grids (grid cell sizes are lane-owned in app.css).
 
+
+## Set 1822: Keno and Bingo number grids at 561 by 900
+1. DONE for bingo: fold 0 at 561 by 900 and 390 by 844 (UI-1820-3). Keno's fold at 561 by 900 was 0 before UI-1822-1 and is 1 after it (item 3).
+2. DONE: smallest Keno cell 45 px, Bingo cell 58 px (both above the 44 px target).
+3. DONE, decision: at 561 by 900 the sticky Keno bet line (82 px tall, top 818) covered the stake chips (789 to 849 px) on first view. UI-1822-1 (`css/app.css`, end of file, same band as UI-W336) makes `body .game.keno .bj-panel > .bet-line` static in the 561 to 700 px portrait band. The `body` prefix is needed: the earlier `.game.keno` rule at the 1483 line is later in the file and wins at equal specificity, which is why the first attempt did nothing. Rejected: shrinking the board to lift the chips 31 px (more fiddly for the same result, and it would change the 390 layout). Trade-off recorded: Play now ends at 933 px, so `fold-check --ids keno --width 561 --height 900` reports 1 fold. The chips are the tap targets a player needs first, and Play is one scroll away, the same choice UI-W336 made at short phone heights.
+4. DONE: `audit.cjs --ids keno --widths 390,561` exit 0; `fold-check --ids keno --width 390 --height 844` reports 0 folds.
+- Set 1822 closed with the Keno trade-off above. Known limit: keno's Play at 561 by 900 sits one scroll below the fold.
+- Next: set 1823, written from the Vision list at the start of the next run.
