@@ -733,6 +733,23 @@ export const artPlinko = () => {
   return frame('plinko', ...out);
 };
 
+export const artCoinPattern = () => {
+  // three coins in a set order, tail, heads, tail, with a gold arrow under them: the pattern is the order
+  const out = [];
+  const faces = ['T', '\u20BF', 'T'];
+  faces.forEach((f, i) => {
+    const cx = 62 + i * 38, cy = 72;
+    const tail = f === 'T';
+    out.push(el('circle', { cx, cy, r: 19, fill: tail ? '#fbf6e9' : GOLD, stroke: tail ? INK : '#8a5a00', 'stroke-width': 2.5 }));
+    const t = el('text', { x: cx, y: cy + 7, 'text-anchor': 'middle', fill: INK, 'font-size': 20, 'font-weight': 800 });
+    t.textContent = f;
+    out.push(t);
+  });
+  out.push(el('line', { x1: 44, y1: 116, x2: 150, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M 142 108 L 156 116 L 142 124', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('coinpattern', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
