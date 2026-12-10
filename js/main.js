@@ -200,6 +200,8 @@ const GAMES = [
   { id: 'chainreactboost', name: 'Chain Reaction Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · eight colored cells · a clean sweep pays 43.62× · 102% return', mod: lazy('./games/chainreact-boost.js'), art: gameArt.artChainReact },
   { id: 'waterjugs', name: 'Water Jugs', cat: 'table', badge: 'NEW', blurb: 'A 3-unit and a 5-unit jug, six random moves · the water left pays · 96% return', mod: lazy('./games/waterjugs.js'), art: gameArt.artWaterJugs },
   { id: 'waterjugsboost', name: 'Water Jugs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3-unit and a 5-unit jug · a rare total pays 158.66× · 102% return', mod: lazy('./games/waterjugs-boost.js'), art: gameArt.artWaterJugs },
+  { id: 'bitflip', name: 'Bit Flip Lights', cat: 'table', badge: 'NEW', blurb: 'A 3×3 grid of lights, four random presses · the lights left on pay · 96% return', mod: lazy('./games/bitflip.js'), art: gameArt.artBitFlip },
+  { id: 'bitflipboost', name: 'Bit Flip Lights Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3×3 grid of lights · all dark pays 8.06× · 102% return', mod: lazy('./games/bitflip-boost.js'), art: gameArt.artBitFlip },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -598,6 +600,8 @@ TRACK_FOR.chainreact = 'lounge';
 TRACK_FOR.chainreactboost = 'lounge';
 TRACK_FOR.waterjugs = 'lounge';
 TRACK_FOR.waterjugsboost = 'lounge';
+TRACK_FOR.bitflip = 'lounge';
+TRACK_FOR.bitflipboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

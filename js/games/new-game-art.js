@@ -961,3 +961,15 @@ export const artWaterJugs = () => {
   out.push(el('path', { d: 'M110 40 l6 8 l-10 2 z', fill: GOLD }));
   return frame('jugs', ...out);
 };
+
+export const artBitFlip = () => {
+  // a 3x3 grid of lights, a plus-shaped group lit gold around the middle
+  const out = [];
+  const on = new Set([1, 3, 4, 5, 7]);
+  for (let i = 0; i < 9; i++) {
+    const x = 50 + (i % 3) * 32, y = 24 + Math.floor(i / 3) * 32;
+    out.push(el('rect', { x, y, width: 28, height: 28, rx: 7, fill: on.has(i) ? GOLD : 'rgba(255,255,255,0.12)', stroke: on.has(i) ? '#fff' : 'rgba(255,255,255,0.4)', 'stroke-width': on.has(i) ? 3 : 2 }));
+  }
+  out.push(el('circle', { cx: 100, cy: 70, r: 6, fill: INK }));
+  return frame('flip', ...out);
+};
