@@ -1443,3 +1443,20 @@ export const artHeadsRow = () => {
   });
   return frame('headsrow', ...out);
 };
+
+export const artCardPair = () => {
+  // five playing cards 2 2 5 6 6 with red diamonds and black clubs: the two pairs outlined gold
+  const out = [];
+  const cards = [[2, 0], [2, 1], [5, 1], [6, 0], [6, 1]];
+  cards.forEach(([rank, color], i) => {
+    const x = 7 + i * 34;
+    const gold = rank === 2 || rank === 6;
+    out.push(el('rect', { x, y: 46, width: 30, height: 44, rx: 6, fill: '#fffdf6', stroke: gold ? GOLD : '#7a6a90', 'stroke-width': gold ? 3.5 : 2 }));
+    const r = el('text', { x: x + 15, y: 66, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: color ? INK : '#b3202a' });
+    r.textContent = String(rank);
+    const s = el('text', { x: x + 15, y: 84, 'text-anchor': 'middle', 'font-size': 15, fill: color ? INK : '#b3202a' });
+    s.textContent = color ? '\u2663' : '\u2666';
+    out.push(r, s);
+  });
+  return frame('cardpair', ...out);
+};

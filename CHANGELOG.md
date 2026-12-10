@@ -1,3 +1,6 @@
+## Games lane: new game Card Pair Draw and Card Pair Draw Boost
+
+- Five cards drawn from twelve (numbers 1 to 6 in red and black); pairs and a single color pay, and the pairs are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the puzzle boards are lit from above instead of flat dark boxes
 
 About seventy puzzle games (and their Boost versions) opened on a plain dark rectangle. Each board now has a soft violet light from above and a faint woven texture; the slots, labels and numbers are unchanged and as readable as before.
