@@ -165,23 +165,47 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 6.0, 0), rotation=(math.ra
 bpy.context.active_object.scale = (12.0, 8.0, 1.0)
 bpy.context.active_object.data.materials.append(wall)
 
-# the light shafts: pale columns falling from the top, each fading as it goes down
-shaft = vertical_ramp_mat('shaft', [
-    (0.0, (0.0, 0.0, 0.0, 1.0)),
-    (0.55, (0.30, 0.42, 0.60, 1.0)),
-    (1.0, (0.62, 0.78, 1.0, 1.0)),
-], 0.22)
+# the light shafts: soft glowing beams (planes, not solid strips). Across the width, a bell (1 at the centre, 0 at the
+# edges); along the length, brightest at the top and fading down. Both are on Object coordinates (unit plane, -0.5 to 0.5).
+glow = bpy.data.materials.new('beam')
+glow.use_nodes = True
+gt = glow.node_tree
+gn = gt.nodes
+gn.clear()
+gout = gn.new('ShaderNodeOutputMaterial')
+gtc = gn.new('ShaderNodeTexCoord')
+gsep = gn.new('ShaderNodeSeparateXYZ')
+x2 = gn.new('ShaderNodeMath'); x2.operation = 'MULTIPLY'; x2.inputs[1].default_value = 2.0
+xabs = gn.new('ShaderNodeMath'); xabs.operation = 'ABSOLUTE'
+bell = gn.new('ShaderNodeMath'); bell.operation = 'SUBTRACT'; bell.inputs[0].default_value = 1.0
+bell.use_clamp = True
+ymap = gn.new('ShaderNodeMapRange'); ymap.clamp = True
+ymap.inputs['From Min'].default_value = -0.5
+ymap.inputs['From Max'].default_value = 0.5
+ymap.inputs['To Min'].default_value = 0.0
+ymap.inputs['To Max'].default_value = 1.0
+fade = gn.new('ShaderNodeMath'); fade.operation = 'MULTIPLY'
+gtrans = gn.new('ShaderNodeBsdfTransparent')
+gem = gn.new('ShaderNodeEmission')
+gem.inputs['Color'].default_value = (0.55, 0.66, 1.0, 1.0)
+gem.inputs['Strength'].default_value = 0.42
+gmix = gn.new('ShaderNodeMixShader')
+gt.links.new(gtc.outputs['Object'], gsep.inputs['Vector'])
+gt.links.new(gsep.outputs['X'], x2.inputs[0])
+gt.links.new(x2.outputs['Value'], xabs.inputs[0])
+gt.links.new(xabs.outputs['Value'], bell.inputs[1])
+gt.links.new(gsep.outputs['Y'], ymap.inputs['Value'])
+gt.links.new(bell.outputs['Value'], fade.inputs[0])
+gt.links.new(ymap.outputs['Result'], fade.inputs[1])
+gt.links.new(fade.outputs['Value'], gmix.inputs['Fac'])
+gt.links.new(gtrans.outputs['BSDF'], gmix.inputs[1])
+gt.links.new(gem.outputs['Emission'], gmix.inputs[2])
+gt.links.new(gmix.outputs['Shader'], gout.inputs['Surface'])
 for x, tilt, w, y in [(-4.2, -0.10, 0.38, 4.6), (-1.6, -0.08, 0.55, 4.4), (1.2, 0.07, 0.48, 4.5), (3.9, 0.11, 0.30, 4.7)]:
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, 0.4), rotation=(math.radians(90), 0, tilt))
     s = bpy.context.active_object
-    s.scale = (w, 9.0, 1.0)
-    s.data.materials.append(shaft)
-
-# the orbs: small warm-violet glows high in the cave, kept to the edges of the frame
-orb = emit_mat('orb', (0.75, 0.5, 1.0, 1.0), 0.9)
-for x, z, r in [(-4.9, 2.6, 0.13), (-3.4, 3.1, 0.09), (4.6, 2.9, 0.12), (3.3, 2.0, 0.08), (-5.2, -0.8, 0.10)]:
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(x, 4.1, z), segments=32, ring_count=16)
-    bpy.context.active_object.data.materials.append(orb)
+    s.scale = (w * 2.2, 9.0, 1.0)
+    s.data.materials.append(glow)
 
 # the camera: straight on and orthographic, the frame 3 by 2 (ortho scale is the width)
 bpy.ops.object.camera_add(location=(0.0, -20.0, 0.0), rotation=(math.radians(90), 0.0, 0.0))
