@@ -270,7 +270,21 @@ server.listen(0, '127.0.0.1', async () => {
     await dp.waitForSelector('.pr-pack');
     await dp.getByRole('button', { name: 'Binder' }).click();
     check(await dp.locator('.pr-filter.done').count() === 1 && await dp.getByRole('button', { name: 'Common, complete' }).count() === 1, 'a complete rarity gets a tick on its Binder filter (only Common was seeded)');
+    check(await dp.locator('.pr-banner').count() === 1 && await dp.locator('.pr-complete').count() === 0, 'the Binder opens on its set banner, and with 28 of 81 found there is no set-complete seal');
     await dc.close();
+    // every card of the set found: the seal is stamped on the banner, inside the dialog, and both pictures load
+    const fc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await fc.addInitScript(() => localStorage.setItem('freeplay.packrip.binder.v1', JSON.stringify(Object.fromEntries(Array.from({ length: 81 }, (_, i) => [i, 1])))));
+    const fp = await fc.newPage();
+    await fp.goto(base + '#/packrip', { waitUntil: 'load' });
+    await fp.waitForSelector('.pr-pack');
+    await fp.getByRole('button', { name: 'Binder' }).click();
+    await fp.waitForSelector('.pr-complete');
+    await fp.waitForTimeout(400);
+    const seal2 = await fp.evaluate(() => { const s = document.querySelector('.pr-complete').getBoundingClientRect(); const b = document.querySelector('.pr-banner'); const m = document.querySelector('[role="dialog"]').getBoundingClientRect(); return { sealIn: s.left >= m.left && s.right <= m.right, ok: document.querySelector('.pr-complete').naturalWidth > 0 && b.naturalWidth > 0, alt: document.querySelector('.pr-complete').alt }; });
+    check(seal2.ok && seal2.sealIn && seal2.alt === 'Set complete', 'with all 81 found the banner wears the set-complete seal, inside the dialog, and both pictures load');
+    await fp.screenshot({ path: path.join(outDir, 'packrip-binder-complete-390.png') });
+    await fc.close();
     // blocked storage (a private window): the game still plays and nothing throws
     const bc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await bc.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }); });
