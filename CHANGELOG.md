@@ -1,3 +1,7 @@
+## Games lane: new game Ladder Rungs and Ladder Rungs Boost
+
+- Five dice in a row; the longest climb of rising faces pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## UI lane: Bingo and Pack Rip keep their main button on screen on a short tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Bingo puts its card on the left and its caller and Call button on the right, and Pack Rip puts its pack on the left and its Rip pack button on the right. Call and Rip pack were below the fold and are on screen now. Phones and larger screens are unchanged.
