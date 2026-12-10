@@ -52520,3 +52520,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Set 1697 item 2 (the "Your numbers" dialog at 667 by 375, by eye): open it with `shots` or a dialog shot at that size and read it. Check: read and recorded; if the shot cannot be taken, record "not read" with the reason.
 5. Close set 1701 with one line each in these notes, then ship the notes (`node tools/lane/ship.cjs`, no smoke needed for notes-only).
 - Queue status (set 1701): none done. Start: item 1.
+- set 1701 item 1 (`fold-check --width 320 --height 568` on the dock family): 8 routes, 8 action buttons measured, 1 fold: Keno's Play at 1511 px. Accepted: the same Keno layout as at 390 by 664 and 414 by 736 (set 1592). Keno's bet dock is sticky, so Play is reached by scrolling and the dock stays in view. 0 stage gaps outside 8 to 24 px. Recorded as accepted; no change.
+- set 1701 item 2 (`small-text --below 11` at 320 by 568, same 8 routes): 0 text elements under 11 px, 0 of 8 routes. Pass.
+- set 1701 item 3 (Wheel at 320 by 568, scroll end, `wheel-320-s1052.png`, by eye): the segment table, the chips, ½, 2×, Clear, Spin, the copy and the 18+ line all in view. Pass.
+- set 1701 item 4 (set 1697 item 2: "Your numbers" at 667 by 375, `numbers-667x375.png`, by eye): the dialog's top rows and title read clearly; the last rows run past the bottom of the 375 px viewport and scroll inside the dialog. The landscape check (set 1699) found every dialog's Close reachable. Read: accepted, no change. Closes the open set 1697 item 2.
+- set 1701 item 5: set 1701 closed with items 1 to 4 above. No user-visible change, so no CHANGELOG entry.
+- Queue status (set 1701): items 1 to 4 done; item 5 done by this entry. Next: write set 1702 (the lane writes its next five items from the Vision list) and start its first item.
