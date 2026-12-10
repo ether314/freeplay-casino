@@ -52870,3 +52870,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. Close set 1733 with one line each in these notes, then ship.
 - set 1733 item 1 (done): the person-only line is in `REVIEW.md` (unchecked, names the trade, the 152-screen fold cost and the two choices). Check: `grep -n "landscape trade" REVIEW.md` finds it.
 - Queue status (set 1733): item 1 done. Item 2 (the Lottery reply): the games lane's notes have no reply to the request in `docs/lanes/cross-lane.md` as of this set; the request stays open. Next: set 1734 from the Vision list.
+
+## Set 1734 (the lobby on a phone held sideways, from the set 1733 check; each item names its check)
+1. DONE 2026-12-10, decision, no change: the lobby at 844 by 390 puts the first tile's top at 277 px. Above it: the top bar (0 to 53), the hero (75 to 171, 96 px), the section heading (179 to 223, which repeats "The Gaming Floor" and the counts) and the search row (225 to 269). A tile is 305 px tall: its art frame is 105 px and its text body 197 px (title, blurb, PLAY). Decision: no change. Compacting the tile body or hiding the heading changes the tile the player reads on every phone, to gain about 113 px of a landscape screen. Measured and recorded so the owner can ask for it with the figure.
+2. Check the same at 568 by 320 and 667 by 375 (`landscape-check` LOBBY lines, the tile top and PLAY bottom). Check: the figures recorded here; no change unless the first tile's title sits below the fold at 667 by 375 (then a decision is recorded with its fix).
+3. Close set 1734 with one line each in these notes, then ship.
+- Queue status (set 1734): item 1 done. Next: item 2.
