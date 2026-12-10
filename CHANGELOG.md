@@ -1,3 +1,7 @@
+## Art lane: the Crown Wild Triple picture shows a cherry
+
+The Boost pays three cherries, but the picture showed a gem on the right reel. It now shows the game's cherry symbol there, beside the 7 and the wild crown. The plain Crown Wild Triple shares the picture.
+
 ## Art lane: the Two From the Bag picture shows six balls
 
 The picture had three balls; the copy says six balls, two red. It now shows six balls in two rows of three, two red and four blue. The plain tile and the Boost share the picture.
