@@ -6106,3 +6106,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Portrait fold check (item 2): 334 routes, 327 action buttons measured, folds 0; stages measured 100, gaps above the stage outside the band 0.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: item 3 (small text at 390 on the reworked routes).
+
+## Set 1294 (2026-12-10): Vision items 3 to 5 run; all clean (no change)
+- Item 3, small text at 390 px (`tools/ui/small-text.cjs --below 11`): 0 text elements under 11 px across 335 routes.
+- Item 4, picture gap at 390 px (`tools/ui/picture-gap.cjs --min 10`): 101 pictures on 334 routes; closer than 10 px: 0.
+- Item 5, arcade stat boxes (`tools/ui/arcade-hud.cjs --widths 320,390`): exit 0, no overflow or null text on the nine arcade routes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list has no open item in this lane's files; the next run writes a new set from the lane goal.
