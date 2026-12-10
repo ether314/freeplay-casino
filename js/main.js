@@ -270,6 +270,8 @@ const GAMES = [
   { id: 'headsrowboost', name: 'Heads Row Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · eight coins, rows of heads pay · all eight heads pays 21.02× · 102% return', mod: lazy('./games/headsrow-boost.js'), art: gameArt.artHeadsRow },
   { id: 'cardpair', name: 'Card Pair Draw', cat: 'table', badge: 'NEW', blurb: 'Five cards drawn from twelve, and pairs or one color pay · all one color pays 10.36× · 96% return', mod: lazy('./games/cardpair.js'), art: gameArt.artCardPair },
   { id: 'cardpairboost', name: 'Card Pair Draw Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five cards from twelve, pairs pay · all one color pays 11.32× · 102% return', mod: lazy('./games/cardpair-boost.js'), art: gameArt.artCardPair },
+  { id: 'luckyseven', name: 'Lucky Seven Pairs', cat: 'table', badge: 'NEW', blurb: 'Six dice in three pairs, and each pair adding to 7 or 11 pays · three lucky pairs pays 29.73× · 96% return', mod: lazy('./games/luckyseven.js'), art: gameArt.artLuckySeven },
+  { id: 'luckysevenboost', name: 'Lucky Seven Pairs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three pairs of dice, 7 or 11 pays · three lucky pairs pays 33.57× · 102% return', mod: lazy('./games/luckyseven-boost.js'), art: gameArt.artLuckySeven },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -738,6 +740,8 @@ TRACK_FOR.headsrow = 'lounge';
 TRACK_FOR.headsrowboost = 'lounge';
 TRACK_FOR.cardpair = 'lounge';
 TRACK_FOR.cardpairboost = 'lounge';
+TRACK_FOR.luckyseven = 'lounge';
+TRACK_FOR.luckysevenboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

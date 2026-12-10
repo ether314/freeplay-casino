@@ -1,67 +1,81 @@
-// Lucky Seven Cards: two cards dealt face up. Values that total exactly 7 pay 25.52:1; anything else loses. Return 96.00%, exact
-// over all 2,652 ordered pairs (tools/simulate-luckyseven.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+// Lucky Seven Pairs: six dice are rolled, one at a time, and the roll is paid by the number of lucky pairs.
+// The hand pays; the lucky pairs are lit gold. Return 96.0000%, exact over all 46,656 rolls (tools/simulate-luckyseven.mjs). Shared with the player-favored Boost
+// (js/games/luckyseven-boost.js). The player picks Calm or Wild: two pay tables, same return.
+import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
-import { shuffle } from '../rng.js';
+import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { PAY, isSeven, returnFor } from './luckyseven-math.js';
-import { valueOf } from './thirteen-math.js';
+import { DICE, ROLLS, HANDS, COUNTS, PAYS, WILD_PAYS, handOf, scoringAt, rollOf, returnFor } from './luckyseven-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
-const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
-const SYMS = ['♠', '♥', '♦', '♣'];
-const SIZE = 'width:96px;height:140px;padding:8px 10px;';
+const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
-const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:30px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:26px', text: SYMS[Math.floor(c / 13)] }));
-const ghost = () => h('div', { class: 'hl-slot', style: 'width:96px;height:140px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
-
-/** The base game: values total 7 pays 25.52 to 1, a 96% return. */
 export function mount(root, ctx) {
-  return mountLuckySeven(root, ctx, {
-    pay: PAY,
-    title: 'Lucky Seven Cards',
-    subtitle: 'Two cards · 96% return',
-    note: 'Two cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. Values that total exactly 7 (96 of 2,652 ordered pairs) pay 25.52 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
-  });
+  return mountSeven(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Lucky Seven Pairs', pct: 96 });
 }
 
-/** Shared by Lucky Seven Cards (96%) and its player-favored variant: same cards and rule, different pay and labels. */
-export function mountLuckySeven(root, ctx, { pay, title, subtitle, note }) {
+/** Shared by Lucky Seven Pairs (96%) and its Boost (102%): the same dice, bigger pays for the better hands. */
+export function mountSeven(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.luckyseven.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
-  let slots = [ghost(), ghost()];
-  const rowEl = h('div', { class: 'hl-row', style: 'flex-wrap:nowrap;gap:14px' }, slots);
-  const show = () => rowEl.replaceChildren(...slots);
-  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal two cards. Values must total 7.' });
+  const PIPS = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+  const tiles = Array.from({ length: DICE }, (_, i) => h('div', { class: 'lsp-die empty', 'data-i': String(i), 'aria-hidden': 'true' }, h('b', { text: '' }), h('small', { text: '' })));
+  const handEl = h('div', { class: 'lsp-hand', 'aria-hidden': 'true', text: 'Hand: –' });
+  const board = h('div', { class: 'lsp-board', role: 'img', 'aria-label': 'Six dice, not rolled yet' }, h('div', { class: 'lsp-row' }, tiles), handEl);
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then roll three pairs of dice. Pairs adding to 7 or 11 pay.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'lsp-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'lsp-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  function show(i, face) {
+    const t = tiles[i];
+    t.className = 'lsp-die f' + face;
+    t.querySelector('b').textContent = PIPS[face];
+    t.querySelector('small').textContent = String(face);
+    t.dataset.face = String(face);
+  }
+  const clearDice = () => { tiles.forEach((t) => { t.className = 'lsp-die empty'; t.querySelector('b').textContent = ''; t.querySelector('small').textContent = ''; delete t.dataset.face; }); handEl.textContent = 'Hand: –'; };
+
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
     betEl.textContent = fmt(bet);
     paint();
   }
-
   function paint() {
     dealBtn.disabled = busy || bet < MIN_BET;
     clearBtn.disabled = busy || bet === 0;
     halfBtn.disabled = busy || bet < MIN_BET * 2;
     dblBtn.disabled = busy || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
   }
 
   async function deal() {
-    if (busy) return;
+    if (busy || dead) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
@@ -69,59 +83,86 @@ export function mountLuckySeven(root, ctx, { pay, title, subtitle, note }) {
     const stake = bet;
     paint();
     message.className = 'dice-message';
-    message.textContent = 'Dealing…';
-    slots = [ghost(), ghost()];
-    show();
-    const [c1, c2] = shuffle(Array.from({ length: 52 }, (_, i) => i));
-    slots[0] = cardEl(c1);
-    show();
-    sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
-    slots[1] = cardEl(c2);
-    show();
-    sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
-    const won = isSeven(c1, c2);
-    const ret = returnFor(stake, won, pay);
+    message.textContent = 'Rolling…';
+    board.classList.remove('done');
+    ['roll', 'faces', 'hand', 'lit'].forEach((k) => delete board.dataset[k]);
+    clearDice();
+    const id = Array.from({ length: DICE }, () => randInt(6)).reduce((acc, d, i) => acc + d * 6 ** i, 0);
+    const dice = rollOf(id);
+    for (let i = 0; i < DICE; i++) {
+      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      if (dead) return;
+      show(i, dice[i]);
+      sfx('click');
+    }
+    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    if (dead) return;
+    const hand = handOf(dice);
+    const lit = scoringAt(dice);
+    for (const i of lit) tiles[i].classList.add('scoring');
+    handEl.textContent = `Hand: ${HANDS[hand]}`;
+    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    if (dead) return;
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
-    const total = valueOf(c1) + valueOf(c2);
-    if (!won) {
-      sfx('lose');
+    board.classList.add('done');
+    board.dataset.roll = String(id);
+    board.dataset.faces = dice.join('');
+    board.dataset.hand = String(hand);
+    board.dataset.lit = lit.join(',');
+    board.setAttribute('aria-label', `Dice ${dice.join(', ')}: ${HANDS[hand]}.`);
+    const band = hand;
+    const pay = pays[band];
+    const line = HANDS[hand];
+    const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
+    if (ret < stake) {
+      sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `They add to ${total}, not 7. Not this time.`;
+      message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `Seven. ${quietLine(ret, stake)}.`;
+      message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else {
-      sfx('cashout');
+      const top = hand >= 2;
+      sfx(top ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `Lucky seven! You win ${fmt(ret - stake)}.`;
-      coinShower(90);
-      if (ret >= 10 * stake) winBanner('LUCKY SEVEN', ret - stake);
+      message.textContent = `${line}! ${payText}. You win ${fmt(ret - stake)}.`;
+      coinShower(top ? 90 : 50);
+      if (hand === 0) winBanner('THREE LUCKY PAIRS', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
     paint();
   }
 
+  function showPaytable() {
+    const rows = HANDS.map((lbl, i) => h('tr', {}, h('td', { text: lbl }), h('td', { text: fmtX(calmPays[i]) }), h('td', { text: wildPays[i] === 0 ? 'Nothing' : fmtX(wildPays[i]) }), h('td', { text: `${COUNTS[i].toLocaleString('en-US')} of ${ROLLS.toLocaleString('en-US')}` })));
+    modal({
+      title: `${title} paytable`,
+      body: h('div', { class: 'paytable' },
+        h('p', { class: 'muted', text: 'Six dice are rolled: all 46,656 rolls are equally likely. The six dice are three pairs: the first and second, the third and fourth, the fifth and sixth. A pair is lucky when its two dice add up to 7 or 11. The number of lucky pairs pays, as a multiple of your stake with the stake back inside it: none, one, two or three. The dice of the lucky pairs are lit.' }),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Hand' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Rolls' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: 'Calm and Wild have the same return; Wild pays nothing for no lucky pair.' }),
+        h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 46,656 equally likely rolls. Any single session swings far from that.` })),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  const hintText = () => `Six dice in three pairs, and each pair that adds to 7 or 11 pays. ${risk === 'wild' ? 'Wild: no lucky pair pays nothing, three pay ' + fmtX(tables()[3]) + '.' : 'Calm: one lucky pair pays ' + fmtX(tables()[1]) + ', three pay ' + fmtX(tables()[3]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
-    h(
-      'section',
-      { class: 'game luckyseven' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
-      rowEl,
+    h('section', { class: 'game luckyseven' + (pct > 96 ? ' is-boost' : '') },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      board,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Values total 7 · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: note }),
+      hintEl,
     ),
   );
-  return {
-    unmount() {
-      offSpace();
-    },
-  };
+  return { unmount() { dead = true; offSpace(); } };
 }

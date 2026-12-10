@@ -1,3 +1,6 @@
+## Games lane: new game Lucky Seven Pairs and Lucky Seven Pairs Boost
+
+- Six dice in three pairs; each pair adding to 7 or 11 pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the Horse Race lane loads 4 KB instead of 22 KB
 
 The lane's turf picture came as one big copy at any screen sharper than 1x (21.7 KB). It now comes in seven sizes, one per screen density, and a phone at 3x loads 4 KB. The picture looks the same.
