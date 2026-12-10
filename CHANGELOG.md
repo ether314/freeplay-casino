@@ -75,6 +75,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Two Dice, Heads Red, Rock Paper Scissors and Three Card have full-size chips on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these games and their boosts are 44 px across, not 31 to 35 px. The Roll or Deal button stays above the bottom edge.
+
 ## UI lane: Two Dice and Six Symbols have full-height pick numbers on a short landscape phone
 
 On a phone held sideways about 320 px tall (568 by 320), the pick numbers of Two Dice, Two Dice Boost, Six Symbols and its boost are 44 px tall and wide, not 31 px tall and 40 px wide. The row wraps onto a second line when it needs the room. The Roll button stays above the bottom edge.
