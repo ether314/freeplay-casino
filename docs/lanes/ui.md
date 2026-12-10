@@ -51957,3 +51957,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1636): items 1, 2 and 3 done. Remaining: item 4 (the lobby tile grid's columns, read from CSS) and item 5 (lobby contrast at 320, background). Start: item 4.
 - set 1637 (queue 4 of set 1635, read from CSS, no probe): `.tiles` is `grid` with `repeat(auto-fill, minmax(min(250px, 100%), 1fr))` and a 20 px gap (`css/app.css` 189). So the column count is the number of 250 px columns that fit: one column at 320 to about 500 px wide, two at about 520 to 760, and three or more above 860 px (where the last tile is centred in column 2, line 191). The tile count per row is therefore 1 at 390, 2 at 768, 3 or more at 1024 and up. Recorded; item closed by reading.
 - Queue status (set 1637): item 4 done. Remaining: item 5 (lobby contrast at 320, background). Start: that run.
+- set 1638 (queue 5 of set 1635): `audit contrast --ids lobby --widths 320` clean (1 screen at 320 px), exit 0, run in the background with the lane-waiting pid.
+- Queue status (set 1638): all five items of set 1635 are done. The queue is empty; next: five new items.
