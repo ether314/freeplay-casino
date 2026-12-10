@@ -651,6 +651,24 @@ export const artSwitchGrid = () => {
   return frame('switchgrid', ...out);
 };
 
+export const artDialSpread = () => {
+  // three digit dials side by side, each with a pointer on a digit; a gold bracket spans the spread
+  const out = [];
+  [54, 100, 146].forEach((cx, i) => {
+    const cy = 66;
+    out.push(el('circle', { cx, cy, r: 26, fill: '#2a1648', stroke: GOLD, 'stroke-width': 4 }));
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * Math.PI * 2 - Math.PI / 2;
+      out.push(el('line', { x1: cx + Math.cos(a) * 20, y1: cy + Math.sin(a) * 20, x2: cx + Math.cos(a) * 24, y2: cy + Math.sin(a) * 24, stroke: '#d9b25a', 'stroke-width': 2 }));
+    }
+    const pa = [-1.2, 0.4, -0.5][i];
+    out.push(el('line', { x1: cx, y1: cy, x2: cx + Math.cos(pa) * 17, y2: cy + Math.sin(pa) * 17, stroke: '#fff3c4', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    out.push(el('circle', { cx, cy, r: 3.5, fill: GOLD }));
+  });
+  out.push(el('path', { d: 'M 40 110 L 40 118 L 160 118 L 160 110', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('dialspread', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
