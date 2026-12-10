@@ -38,6 +38,10 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
+  // set 1683: at 568 by 320 the Pack Rip set row (one row, 44 px chips, top of the stage) sits 5 px into the pack's Rip button box, under the centre chips; the chips are on top (z-index 4) and the button's visible area is the card.
+  '568x320': {
+    packrip: ['Rip open the Sprout Pack for ₿1.00 | Cindervale set, 45 cards, CDV', 'Rip open the Sprout Pack for ₿1.00 | Cloudreach set, 45 cards, CLR'],
+  },
   // keyed by width x height; the 390 by 844 pairs are the bet docks of set 1570 to 1572
   '390x844': {
     keno: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],

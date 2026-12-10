@@ -2,6 +2,21 @@
 
 On a large phone held sideways at three times screen scaling, the Gem Rush diamond and crown on the reels now load a mid-size picture instead of the largest one: about 34 KB less per load. They stay sharp (43.5 dB of a 41 dB target). Nothing about size or layout changed.
 
+## Art lane: Pancake Sort shows six pancakes
+
+The lobby picture of Pancake Sort and Pancake Sort Boost now shows six pancakes, to match "six pancakes". It showed five. The game itself is unchanged.
+
+## Art lane: Tower Moves shows four disks
+
+The lobby picture of Tower Moves and Tower Moves Boost now shows the four disks of a finished tower on one peg, to match "four disks on three pegs". It showed seven. The game itself is unchanged.
+
+## Art lane: Stack Sort shows six tiles
+
+The lobby picture of Stack Sort and Stack Sort Boost now shows six tiles, four in the stack and two sorted, to match "six tiles". It showed seven. The game itself is unchanged.
+
+## Games lane: new game Water Jugs and Water Jugs Boost
+
+A 3-unit jug and a 5-unit jug start empty and six random moves are drawn: fill a jug, empty a jug, or pour one into the other. The total water left in the two jugs pays; totals of 1 and 7 are very rare, and 4 cannot happen in six moves. 96.0000% exact over all 46,656 lists of moves (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the jugs end empty or full). The simulator checks the totals against a dynamic program over the 24 jug states.
 ## Art lane: sharper Gem Rush reels on a 3x phone held sideways
 
 On a large phone held sideways at three times screen scaling (an iPhone Pro Max at 932 by 430), the Gem Rush diamond and crown on the reels were a little soft (about 40 dB of a 41 dB target). They are now drawn from the sharpest picture at every scaling up to 3x, and the win glow pictures too. Nothing about size or layout changed.
@@ -9,9 +24,25 @@ On a large phone held sideways at three times screen scaling (an iPhone Pro Max 
 ## Art lane: Coin Pattern shows an ordered pattern
 
 The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 736 px tall
+
+On phones 601 to 760 px tall (414 by 736 and similar), Plinko uses the same smaller board and chips as the shorter phones, so Drop is in view. It was 819 px down.
+
 ## UI lane: Plinko's Drop button is above the fold on a phone 568 px tall
 
 On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
+
+## UI lane: Pack Rip's set codes sit in one row on a phone held sideways
+
+At 568 by 320, the ten set codes are one row across the top of the stage, each as large as a tap target, so none runs into another. The "Swipe across to tear" hint moves below the stage at that height.
+
+## UI lane: Pack Rip's set rack no longer runs together on a phone held sideways
+
+At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
+
+## UI lane: the Recently played chips put the game category on its own line
+
+On phones up to 480 px wide, each chip in Jump back in shows the game name on one line and its category (for example PLAYER-FAVORED) below it, instead of breaking at the hyphen.
 
 ## Art lane: Plinko shows its board
 
@@ -31,9 +62,6 @@ On a phone held sideways at a window 673 to 691 pixels wide (some Android phones
 
 The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
 
-## UI lane: the header's back link no longer runs into the first row at short landscape heights
-
-On a phone held sideways (up to 380 px high), the "← Lobby" link was drawn 62 px tall, so its box ran about 10 px into the first row of the game: the zone buttons of Baccarat, the odds row of Dragon Tiger and about 30 other games. The link's tap target is unchanged (about 45 px). At 568 by 320, the overlap check now finds 107 pairs, down from 142; the rest are the sticky bet docks of Mines, Keno, Pick Three and Sic Bo, and the Pack Rip labels.
 ## Games lane: new game Ladder Climb and Ladder Climb Boost
 
 Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
@@ -687,6 +715,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: each set's Epic cards now wear a small trim of that set's shapes at each side of the head: yellow flames (Cindervale), ice shards (Frostveil), coral fans (Tidepool), leaf tufts (Gloomwood), petals (Dawnpetal), gold rays (Sandmere), small cogs (Gearwick), puffs (Cloudreach) and stars (Starfall). With the Legend plume and the Mythic crown, a card's rarity now shows on the creature itself. Glowfen's Epics are unchanged.
 - Pack Rip: each set's Rare cards now wear one of that set's shapes at each side of the head: a yellow flame (Cindervale), an ice shard (Frostveil), a coral fan (Tidepool), a leaf (Gloomwood), a petal (Dawnpetal), a gold ray (Sandmere), a small cog (Gearwick), a puff (Cloudreach) and a star (Starfall). A Rare has one, an Epic three, a Legend a plume and a Mythic a crown. Glowfen's Rares are unchanged.
 - Pack Rip: each set's Uncommon cards now wear one of that set's shapes on the right side of the head: a yellow flame (Cindervale), an ice shard (Frostveil), a coral fan (Tidepool), a leaf (Gloomwood), a petal (Dawnpetal), a gold ray (Sandmere), a small cog (Gearwick), a puff (Cloudreach) and a star (Starfall). With the Rare's pair, the Epic's fans, the Legend's plume and the Mythic's crown, every rarity above Common now shows on the creature itself; Commons stay bare. Glowfen's Uncommons are unchanged.
+- Pack Rip: the card backs of the nine newer sets now show the pack's tier by shape as well as by color: one gem above and below the medallion on a Sprout pack's cards, three on an Ember pack's and a five-gem crown on a Prism pack's. Glowfen's backs and the gold back of a pack's last card are unchanged.
+- Pack Rip: a Mythic card's picture now has a slow glint of light that sweeps across its upper part, where the crown stands, every few seconds. It is on the full card only (not the small Binder tiles) and is off with reduced motion.
 - A ninth set, **Gloomwood**: 45 creatures of a twilight forest (GLM-001 to GLM-045) on backdrops of a deep teal night between three depths of tree trunks, mist, a pale moon, hanging lanterns, ferns, glowing mushrooms and fireflies, tinted by each creature's element, with glowing mushrooms, small lanterns, fireflies and (from Epic) rings of firefly light round the creatures. Its card backs wear a wreath of leaves with lantern beads; its three foil packs are deep teal, lantern amber and moon violet. The set rack takes up to ten sets, five chips a column (a smaller picture, and the code alone on the narrowest phones).
 - An eighth set, **Sandmere**: 45 creatures of a desert at golden hour (SMD-001 to SMD-045) on backdrops of a violet-to-amber dusk sky, a low sun, far mesas, three dunes with sunlit crests, small cacti and blown sand (the first stars from Epic), tinted by each creature's element, with rose-quartz crystals, sandstone pebbles, gold sparks and (from Epic) rings of low sunlight round the creatures. Its card backs wear a sunburst of rays and beads; its three foil packs are sunlit sand, sunset rose and dusk violet. The set rack fills its eight places.
 - A seventh set, **Gearwick**: 45 creatures of a brass clockwork workshop (GWK-001 to GWK-045) on backdrops of big turning cogs, a clock face, riveted pipes with steam and a brass rail, tinted by each creature's element, with cogs, steam puffs, gold sparks and (from Epic) a great ring of teeth round the creatures. Its card backs wear a ring of toothed brass; its three foil packs are brass, copper and verdigris. The set rack now holds up to eight sets, four chips a column.

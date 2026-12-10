@@ -44,6 +44,16 @@
 .pr-setchip:hover { opacity: 1; }
 .pr-setchip[aria-checked='true'] { opacity: 1; color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4), 0 0 18px rgba(255, 213, 106, 0.4); transform: translateY(-3px); }
 .pr-setchip:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+/* round 42: the All chip of a rack with more than ten sets (and the chosen set's look while it is not one of the nine shown), and the picker sheet */
+.pr-setchip.on { opacity: 1; color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4), 0 0 18px rgba(255, 213, 106, 0.4); transform: translateY(-3px); }
+.pr-glyph { background: radial-gradient(circle, currentColor 1.8px, transparent 2.4px) center / 7px 7px; opacity: 0.85; }
+.pr-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.pr-picktile { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; padding: 8px 4px 6px; border: 1px solid var(--line, rgba(255, 255, 255, 0.14)); border-radius: 12px; background: rgba(20, 12, 40, 0.5); color: inherit; font: inherit; cursor: pointer; }
+.pr-picktile:hover { background: rgba(227, 180, 94, 0.12); }
+.pr-picktile:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+.pr-picktile[aria-current='true'] { color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4); }
+.pr-pickimg { display: block; width: 52px; height: auto; aspect-ratio: 200 / 312; border-radius: 4px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
+.pr-pickname { font-weight: 800; font-size: 13px; line-height: 1.2; text-align: center; }
 /* five or more sets: three chips fit a column on the shortest stage (232 px at 320 wide), so the picture shrinks and the 44 px chip stays */
 .pr-rack[data-n='5'], .pr-rack[data-n='6'] { --sw: 46px; }
 .pr-rack[data-n='5'] .pr-rackcol, .pr-rack[data-n='6'] .pr-rackcol { gap: 6px; }
@@ -241,6 +251,10 @@
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }
 @keyframes pr-seal { 0%, 100% { filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)) hue-rotate(-35deg) brightness(1); } 50% { filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)) hue-rotate(40deg) brightness(1.18); } }
 .pr-face.mini .pr-art::after { display: none; }
+/* round 41: a slow glint across the upper part of a Mythic's picture, where its crown stands (the seal sits in the lower left); the full face only, and hidden with reduced motion, where a still band would look like a flaw */
+.r-mythic .pr-art::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 60%; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 36%, rgba(255, 244, 200, 0.12) 43%, rgba(255, 248, 214, 0.78) 50%, rgba(255, 244, 200, 0.12) 57%, transparent 64%) 150% 0 / 260% 100% no-repeat; animation: pr-crown-glint 4.8s ease-in-out infinite; }
+@keyframes pr-crown-glint { 0%, 52% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.pr-face.mini .pr-art::before { display: none; }
 
 /* revealed cards in a row */
 .pr-pips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 260px; }
@@ -302,6 +316,7 @@
   .pr-foil { display: none; }
   .r-epic .pr-art::after, .r-legend .pr-art::after { display: none; }
   .r-mythic .pr-art::after { animation: none; }
+  .r-mythic .pr-art::before { display: none; }
   .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-back { display: none; }
@@ -324,3 +339,7 @@
 .pr-banner { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; margin: 0; border-radius: 10px; border: 1px solid rgba(214, 164, 65, 0.55); background: #120a1c; }
 /* the set-complete seal (art lane, 2026-12-10): stamped on the banner's right corner once every card of the set is found; a marker, not a prize */
 .pr-complete { position: absolute; right: 6px; bottom: -12px; width: 26%; max-width: 110px; height: auto; aspect-ratio: 1; transform: rotate(-9deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
+/* UI-1682 item 2: a landscape phone 340 px tall or less (568 by 320): the set rack's chips lose their vertical padding and the gaps shrink, so the chip labels no longer run into the next chip. */
+@media (max-height: 340px) { .pr-rackcol { gap: 2px; } .pr-setchip { min-height: 0; padding: 1px 0; } .pr-chipimg { width: calc(var(--sw) - 18px); } }
+/* UI-1683 item 1 (attempt 2): a landscape phone 340 px tall or less: the set rack becomes one row across the top of the stage, so each set chip keeps its 44 px height. */
+@media (max-height: 340px) { .pr-rack { top: 0; bottom: auto; left: 50%; transform: translateX(-50%); width: min(100%, 540px); } .pr-rack .pr-rackcol { flex-direction: row; gap: 4px; } .pr-setchip { min-height: 44px; width: 44px; padding: 2px 0; } .pr-chipimg { display: none; } .pr-swipe { top: 60px; left: 8px; transform: none; } }
