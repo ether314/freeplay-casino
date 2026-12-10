@@ -324,6 +324,8 @@
           (gimp-image-remove-layer image tx))))
     ; the tier ribbon and its text
     (let ((rb (new-layer image "ribbon" W H LAYER-MODE-NORMAL 100)))
+      ; round 58: new layers go above the ACTIVE one, and the sky theme (no rim layer) left the ribbon under the mascot: a bigger Prism mascot's ring then ran over the lettering
+      (gimp-image-raise-item-to-top image rb)
       (gimp-context-set-foreground (scale-color dark 0.6))
       (gimp-image-select-polygon image CHANNEL-OP-REPLACE 12 (vector 70 1208 954 1208 990 1268 954 1328 70 1328 34 1268))
       (gimp-edit-fill rb FILL-FOREGROUND)
