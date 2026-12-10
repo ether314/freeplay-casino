@@ -15147,6 +15147,16 @@ QUEUE 68 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots,girls,envy` (the four tallest art screens). Check: sideways 0; record the main-action count for those four beside the queue 67 (a) figures.
 
 NEXT (queue 68, written 2026-12-10): (a) the smoke batching fix.
+- (a) DONE (2026-12-10): `tools/playtest/smoke.cjs` now gives each route its own browser (launched and closed for that route). The change was made after two other attempts failed: one browser per job, relaunched when closed (still failed at 6 jobs), and the first 60-route batch at 6 jobs with the shared browser (13 failures). Check passed: `chunk-00` (60 routes) at SMOKE_JOBS=6 exits 0 with 0 errors.
+- (b) DONE (2026-12-10): whole lobby, 372 routes plus the lobby, in seven batches of 60 at SMOKE_JOBS=6 with SMOKE_STRICT=1: every batch exits 0; 0 browser-closed errors; 0 real page or console errors. This closes queue 67 (b), which was parked under Blocked.
+- (c) Standing check: run and recorded in the next line.
+
+QUEUE 69 (written 2026-12-10, each item names its check):
+- (a) Record the landscape check for the four tallest art screens: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots,girls,envy`. Check: sideways 0 and the main-action count for those four, beside the queue 67 (a) figures.
+- (b) Read the arcade and landscape changes once the smoke tool is committed: `node tools/ui/picture-gap.cjs --min 10` (no picture has changed since queue 67, so this is a standing re-check). Check: exit 0, result recorded here.
+- (c) Vision: re-read one lobby tile per round at 390 px against its copy, starting with the tiles not yet read at 2x in this lane's notes (the tile list from `node tools/ui/name-check.cjs --list` if it exists, else the `GAMES` table in `js/main.js`). Check: each tile's read recorded here; a measured mismatch fixed with its check.
+
+NEXT (queue 69, written 2026-12-10): (a) the landscape check for the four tallest art screens.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
