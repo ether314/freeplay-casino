@@ -2553,3 +2553,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.sumtoten, .sumtotenboost) .bet-line > .btn.big { grid-column: 3; grid-row: 2; }
   body .game:is(.sumtoten, .sumtotenboost) .bet-line > .dice-bet-tools > .btn { zoom: 1.25; }
 }
+
+/* UI-O1335-1: Round Robin and its boost (games lane, 6b2ff877) at phone landscape: the same arrangement as Latin Check (UI-O1326-1). The bet panel sits at the top of the right column at 88% zoom, the message under it at 80%, the board and Calm or Wild row on the left. */
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game:is(.roundrobin, .roundrobinboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: auto; }
+  body .game:is(.roundrobin, .roundrobinboost) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.roundrobin, .roundrobinboost) .chips { zoom: 0.86; }
+  body .game:is(.roundrobin, .roundrobinboost) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+}
