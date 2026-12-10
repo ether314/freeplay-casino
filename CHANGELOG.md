@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reels load 60 to 100 KB less on tablets and 2x laptops
+
+On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem Rush reel gems, bars, crown and diamond now load a mid-size picture instead of the largest one: about 86 KB less on an 834 by 1194 tablet and 98 KB less on a 1024 by 1366 one (with the earlier diamond and crown changes). They stay sharp (42.5 dB or better of a 41 dB target); size and layout are unchanged.
+
 ## Art lane: the Gem Rush logo loads 12 to 35 KB less on laptops and desktops at 1.5x to 2.5x
 
 On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
