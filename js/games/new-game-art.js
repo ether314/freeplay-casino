@@ -1039,10 +1039,10 @@ export const artLongestClimb = () => {
 };
 
 export const artCoinTowers = () => {
-  // a staircase of coin stacks 3-2-1 beside a taller pile
+  // the goal of Bulgarian solitaire on six coins: a staircase of stacks 3-2-1 (six coins, three piles), no more
   const out = [];
   const stack = (x, n, hl) => { for (let k = 0; k < n; k++) out.push(el('ellipse', { cx: x, cy: 118 - k * 14, rx: 17, ry: 7, fill: hl ? GOLD : '#c99a45', stroke: INK, 'stroke-width': 2 })); };
-  stack(40, 3, true); stack(80, 2, true); stack(120, 1, true); stack(160, 4, false);
+  stack(60, 3, true); stack(100, 2, true); stack(140, 1, true);
   out.push(el('path', { d: 'M24 128 H176', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }));
   return frame('coins', ...out);
 };
@@ -1081,4 +1081,19 @@ export const artLanternRow = () => {
     out.push(el('rect', { x, y, width: 18, height: 30, rx: 8, fill: v ? GOLD : 'rgba(255,255,255,0.1)', stroke: v ? '#fff' : SKY, 'stroke-width': v ? 3 : 3, 'stroke-dasharray': v ? '' : '4 3' }));
   });
   return frame('lantern', ...out);
+};
+
+export const artElevatorStops = () => {
+  // eight floors as a row of doors, three of them lit gold where the lift stops, small rider dots on the others
+  const out = [];
+  const stops = new Set([1, 4, 6]);
+  for (let i = 0; i < 8; i++) {
+    const x = 10 + i * 23;
+    out.push(el('rect', { x, y: 40, width: 19, height: 62, rx: 5, fill: stops.has(i) ? GOLD : 'rgba(255,255,255,0.1)', stroke: stops.has(i) ? '#fff' : 'rgba(255,255,255,0.4)', 'stroke-width': stops.has(i) ? 3 : 2 }));
+    const t = el('text', { x: x + 9.5, y: 58, 'text-anchor': 'middle', fill: stops.has(i) ? INK : '#fff', 'font-size': 13, 'font-weight': 800 });
+    t.textContent = String(i + 1);
+    out.push(t);
+  }
+  out.push(el('path', { d: 'M20 28 L100 28 M92 20 L102 28 L92 36', fill: 'none', stroke: SKY, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('lift', ...out);
 };
