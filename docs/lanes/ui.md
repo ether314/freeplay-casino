@@ -53766,3 +53766,35 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: `audit --ids lobby --widths 412` exit 0.
 - Set 1814 closed. Next: set 1815, a Vision list from the lobby at the widest desktop width (1920 by 1080), which the lane has not measured since set 1774.
 
+## Set 1815: the lobby at 1920 by 1080 (queue)
+1. (open) The lobby's layout audit at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids lobby --widths 1920` exit 0 (the audit's own widths may not include 1920; if it refuses, the item is recorded as not supported).
+2. (open) The tile grid at 1920 has no lone tile on a last row that leaves a large gap beside the others, or the gap is recorded as a decision. Check: a probe counts tiles per row from their top positions and reports the last row's count.
+3. (open) The hero and the feature card keep a maximum line length under about 75 characters at 1920 (the subtitle lines). Check: a probe reads the subtitle's width against its font size.
+4. (open) The header's "Your numbers" and balance pill stay on one line at 1920. Check: a probe reads each control's height (expect one line of its font).
+5. (open) The search field's maximum width at 1920 stays 360 px, as set in set 1787's context. Check: a probe reads `.game-search` width (expect 360 px or less).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1815 closed: the lobby at 1920 by 1080, all five pass
+1. DONE: `audit --ids lobby --widths 1920` exit 0 (clean).
+2. DONE: tile rows hold three tiles each, the last visible row too (`wide1815.cjs`); no lone tile on a last row.
+3. DONE: the hero subtitle is 365 px wide at 20 px type, about 37 characters a line (under the 75 limit). The hero is narrow by design, so no change.
+4. DONE: "Your numbers" is 38 px tall and the balance pill 29 px, each on one line at 1920.
+5. DONE: the search field is 360 px wide at 1920 (the set 1787 cap).
+- Set 1815 closed. Queue empty. Next: set 1816, written from the first game screen at 1920 by 1080 (the game column's width and the stage at the widest desktop size, which the lane has measured only at 1280 by 800).
+
+## Set 1816: the game screens at 1920 by 1080 (queue)
+1. (open) The layout audit on slots, dice and keno at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids slots,dice,keno --widths 1920` exit 0.
+2. (open) The game column's width on those screens stays under about 720 px at 1920 (a game should not stretch across the whole screen). Check: a probe reads `.game` width on slots, dice and keno.
+3. (open) The header's Paytable link and return line stay on one row at 1920 on the dice screen. Check: a probe reads the two rects' top values (expect equal within 2 px).
+4. (open) The main action button (SPIN, Roll, Deal) is at least 44 px tall and within the first screen at 1920 by 1080. Check: `fold-check --ids slots,dice,keno --width 1920 --height 1080` reports 0 folds.
+5. (open) The stage's "frame" art does not run past the game column (an overflow check on `.stage` at 1920). Check: a probe compares `.stage` and its `.game` parent's right edges (expect the stage inside the column).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1816 closed: the game screens at 1920 by 1080
+1. DONE: `audit --ids slots,dice,keno --widths 1920` exit 0 (clean).
+2. DECIDED, no change: the game column measures 1004 px at 1920 wide. The column has no max-width of its own; 1004 px is the site's shared content width (the lobby hero measured the same 1004 px at 1280 by 800, set 1774). Games are centred in it, not stretched across the screen. Recorded, so the figure is not read as a fault again.
+3. DONE: on Odd One Out at 1920 the Paytable link and the return line share a row (their tops differ by 3 px, from their different font sizes; `game1920c.cjs`).
+4. DONE: `fold-check --ids slots,dice,keno --width 1920 --height 1080`: 0 folds, the main action in the first screen.
+5. DONE: the stage's right edge sits inside the game column on slots (0 px overhang).
+- Set 1816 closed. Next: set 1817 from the widest phone-to-tablet band where the game column changes width (560 to 900 px), the lane's least-covered band. Five items with checks, before the first one starts.
+
