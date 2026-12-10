@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick) or "dune" (Sandmere); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere) or "wood" (Gloomwood); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -505,6 +505,102 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image bs 0.5 0.5 0)))
 
+; Gloomwood: a twilight forest. A deep teal night sky between the trees, a pale moon from Rare, three depths of tree trunks with mist between them, lanterns hanging on strings,
+; fireflies, ferns and glowing mushrooms on the floor. Every small shape keeps at least a pixel (a sub-pixel selection is empty, and an empty selection fills the whole layer).
+(define (wood-trunks image layer W H r n color xlo xhi wmin wmax)
+  (let loop ((k 0))
+    (if (< k n)
+        (let* ((x (between r xlo xhi)) (w (* W (between r wmin wmax))) (lean (* W (between r -0.012 0.012))))
+          (fill-poly image layer (list (- x (* w 0.5)) (* H -0.05) (+ x (* w 0.5)) (* H -0.05) (+ x (* w 0.7) lean) (* H 1.05) (- x (* w 0.7) lean) (* H 1.05)) color)
+          (loop (+ k 1))))))
+
+(define (wood-land image W H rarity r light glow)
+  (define u (/ W 768.0))
+  (let ((sk (new-layer image "night" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(4 14 32))
+    (gimp-context-set-background '(20 70 74))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.7)))
+  ; the element's own light, soft and low, so a card still belongs to its element
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 14 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.52) (* W 0.3) (* H 0.26) (scale-color glow 0.5) (* W 0.12)))
+  ; the moon, pale and high, once the card is Rare
+  (if (>= rarity 2)
+      (let ((mn (new-layer image "moon" W H LAYER-MODE-SCREEN 72)))
+        (fill-ellipse image mn (* W 0.74) (* H 0.17) (* W 0.07) (* W 0.07) '(150 200 200) (* W 0.05))
+        (fill-ellipse image mn (* W 0.74) (* H 0.17) (* W 0.04) (* W 0.04) '(236 252 246) (* W 0.01))))
+  ; back trunks: thin, dark teal, anywhere
+  (let ((t1 (new-layer image "trunks-back" W H LAYER-MODE-NORMAL 90)))
+    (wood-trunks image t1 W H r 9 '(10 40 44) (* W 0.02) (* W 0.98) 0.012 0.024)
+    (plug-in-gauss RUN-NONINTERACTIVE image t1 1.2 1.2 0))
+  (let ((m1 (new-layer image "mist-back" W H LAYER-MODE-SCREEN 30)))
+    (fill-ellipse image m1 (* W 0.3) (* H 0.66) (* W 0.45) (* H 0.05) '(150 210 205) (* W 0.05))
+    (fill-ellipse image m1 (* W 0.78) (* H 0.58) (* W 0.4) (* H 0.045) '(150 210 205) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image m1 (* W 0.03) (* W 0.012) 0))
+  ; middle trunks, kept to the outer thirds so the creature stands in a clearing
+  (let ((t2 (new-layer image "trunks-mid" W H LAYER-MODE-NORMAL 94)))
+    (wood-trunks image t2 W H r 3 '(6 28 32) (* W 0.04) (* W 0.24) 0.026 0.042)
+    (wood-trunks image t2 W H r 3 '(6 28 32) (* W 0.76) (* W 0.96) 0.026 0.042)
+    (plug-in-gauss RUN-NONINTERACTIVE image t2 1.0 1.0 0))
+  ; lanterns on strings, with a warm glow
+  (let ((ln (new-layer image "lanterns" W H LAYER-MODE-NORMAL 100)) (lg (new-layer image "lantern-glow" W H LAYER-MODE-SCREEN 70)))
+    (let loop ((k 0) (xs (list 0.11 0.89 0.2 0.8 0.3 0.7)))
+      (if (and (pair? xs) (< k (+ 2 (quotient rarity 2))))
+          (let* ((x (* W (+ (car xs) (between r -0.02 0.02)))) (y (* H (between r 0.2 0.46))) (rx (max 3.0 (* u 10))) (ry (max 4.0 (* u 14))))
+            (gimp-context-set-foreground '(96 70 40))
+            (gimp-image-select-rectangle image CHANNEL-OP-REPLACE (- x 0.8) (* H -0.02) (max 1.6 (* u 1.8)) y)
+            (gimp-edit-fill ln FILL-FOREGROUND)
+            (gimp-selection-none image)
+            (fill-ellipse image lg x y (* u 42) (* u 42) '(190 100 36) (* u 34))
+            (fill-ellipse image ln x y rx ry '(255 206 110) 0)
+            (fill-ellipse image ln x y (* rx 0.5) (* ry 0.6) '(255 248 200) 0)
+            (fill-ellipse image ln x (- y ry) (* rx 0.9) (max 2.0 (* u 4)) '(40 28 18) 0)
+            (loop (+ k 1) (cdr xs)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image ln 0.6 0.6 0))
+  (let ((m2 (new-layer image "mist-front" W H LAYER-MODE-SCREEN 34)))
+    (fill-ellipse image m2 (* W 0.5) (* H 0.78) (* W 0.55) (* H 0.05) '(160 220 214) (* W 0.05))
+    (fill-ellipse image m2 (* W 0.12) (* H 0.7) (* W 0.2) (* H 0.04) '(160 220 214) (* W 0.04))
+    (plug-in-gauss RUN-NONINTERACTIVE image m2 (* W 0.03) (* W 0.012) 0))
+  ; front trunks at the very edges, nearly black
+  (let ((t3 (new-layer image "trunks-front" W H LAYER-MODE-NORMAL 96)))
+    (wood-trunks image t3 W H r 1 '(2 14 16) (* W 0.02) (* W 0.07) 0.05 0.07)
+    (wood-trunks image t3 W H r 1 '(2 14 16) (* W 0.93) (* W 0.98) 0.05 0.07)
+    (plug-in-gauss RUN-NONINTERACTIVE image t3 1.0 1.0 0))
+  ; the forest floor and its ferns
+  (let ((fl (new-layer image "ground" W H LAYER-MODE-NORMAL 96)) (fr (new-layer image "ferns" W H LAYER-MODE-NORMAL 100)))
+    (fill-poly image fl (list (* W -0.1) (* H 0.82) (* W 0.3) (* H 0.795) (* W 0.7) (* H 0.795) (* W 1.1) (* H 0.82) (* W 1.1) (* H 1.1) (* W -0.1) (* H 1.1)) '(22 66 58))
+    (gimp-context-set-foreground '(26 76 64))
+    (gimp-context-set-background '(4 18 20))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (* H 0.79) W (* H 0.3))
+    (gimp-edit-blend fl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.79) (* W 0.5) (* H 1.0))
+    (gimp-selection-none image)
+    (let loop ((k 0))
+      (if (< k 14)
+          (let* ((side (if (even? k) 0.0 1.0)) (bx (* W (if (even? k) (between r 0.0 0.2) (between r 0.8 1.0)))) (by (* H (between r 0.92 1.02))) (len (* H (between r 0.08 0.17))) (dir (if (even? k) (between r 0.0 1.0) (between r -1.0 0.0))))
+            (fill-poly image fr (list (- bx (* u 6)) by (+ bx (* u 6)) by (+ bx (* dir len 0.9)) (- by len)) '(6 28 26))
+            (loop (+ k 1))))))
+  ; glowing mushrooms on the floor, from Uncommon
+  (if (>= rarity 1)
+      (let ((ms (new-layer image "mushrooms" W H LAYER-MODE-SCREEN 90)))
+        (let loop ((k 0) (xs (list 0.14 0.86 0.25 0.75)))
+          (if (and (pair? xs) (< k (+ 2 (quotient rarity 2))))
+              (let* ((x (* W (car xs))) (y (* H (between r 0.84 0.9))) (cr (max 3.0 (* u (between r 9 15)))))
+                (fill-ellipse image ms x (+ y (* cr 0.5)) (max 1.5 (* cr 0.22)) (* cr 0.7) '(150 150 130) 0)
+                (fill-ellipse image ms x y cr (* cr 0.55) '(110 250 220) 1)
+                (fill-ellipse image ms x y (* cr 2.2) (* cr 1.2) '(40 150 130) (* cr 0.9))
+                (loop (+ k 1) (cdr xs)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image ms 0.5 0.5 0)))
+  ; fireflies, each with a soft glow
+  (let ((ff (new-layer image "fireflies" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 22 (* 6 rarity)))
+          (let* ((x (between r 0 W)) (y (* H (between r 0.1 0.88))) (rad (max 1.2 (* u (between r 1.2 2.6)))))
+            (fill-ellipse image ff x y (* rad 3.2) (* rad 3.2) '(70 90 20) (* rad 2))
+            (fill-ellipse image ff x y rad rad '(236 255 150) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image ff 0.5 0.5 0)))
+
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
@@ -573,8 +669,9 @@
     (if (equal? theme "sky") (sky-land image W H rarity r dark mid light glow 0.5 0.8 0.0))
     (if (equal? theme "gear") (gear-works image W H rarity r light glow))
     (if (equal? theme "dune") (dune-land image W H rarity r light glow))
+    (if (equal? theme "wood") (wood-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 55))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 55)))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 (define (compose-one job)
@@ -602,7 +699,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -613,7 +710,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
