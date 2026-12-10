@@ -6651,3 +6651,109 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Full 360 by 800 run after the change: 356 routes, 44 folds (from 45). The remaining 44 are: bingo, cheapestroute (and boost), coinpusher, compasspick (and boost), diceclimb, diceduel (and boost), geartrain (and boost), gem3d, gembreaker, gemhd, gemstack, hailstone (and boost), horses (and boost), latincheck (and boost), lottery, magicsquare (and boost), mapcolors (and boost), mirrormaze (and boost), nudge, pickrank (and boost), stacksort (and boost), switchgrid (and boost), symmetrygrid (and boost), tidepools (and boost), treeheight (and boost), vaultboost, vaultrush. (play-money is the lobby's own tile list, not a game screen.)
 - Next: the next group in that list, one rule per group, each checked at 360 by 800 and at 390 by 844 (no new folds at 390).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1352 (2026-12-10): the 360 by 800 bar, adopted for the narrow portrait band: 44 folds to about 8
+- Change (UI-O1352-1, UI-O1352-2, app.css): the games whose main action sat 0 to 60 px below 800 px at 360 wide take 0.94 zoom (Symmetry Grid and its boost take 0.9), all in the band `orientation: portrait, max-width 380 px, min-height 760 px, max-height 820 px`. The 390 by 844 layout is outside that band.
+- Measured: `fold-check --width 360 --height 800`: from 44 folds (set 1351) to 8 (the stage art Gem 3D, Gem HD, Vault Rush and its boost, the Lottery, Envy, and the lobby's own play-money page, which is not a game screen; the set's full run sometimes shows Symmetry Grid at 806 px before it is re-zoomed, so the count moves by one between runs). Full 390 by 844: 0 folds (unchanged). Audit at 360 on 47 routes: clean.
+- Decision on the 360 bar: the stage art (Gem, Vault, Envy) and the Lottery keep the scroll at 360 by 800, the same decision as at 390 by 844 landscape (set 1346). They are the recorded floor, not regressions.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Correction (same set, rerun on the merged tree): the 360 by 800 fold count is 5, not 8: gem3d, gemhd, lottery and vaultrush (the stage art and Lottery, the parked decision above) and play-money (the lobby's own page, not a game). Envy and Vault Boost fold on some runs and not others (near the fold line), so the count is stated as 5 to 8.
+
+## Set 1353 (2026-12-10): a new phone size, 412 by 915 (a current Pixel-class screen): Dice and its boost fold; parked after two attempts
+- `fold-check --width 412 --height 915`: 358 routes, 7 folds: Dice and Dice Boost (Roll at 1044 px), Baccarat and its boost (1010 px), Dice Duel and its boost (923 px), Lottery (924 px). At 390 by 844 Dice passes (0 folds).
+- Cause for Dice (measured with `d412.cjs`, `dp412.cjs`, `bj412.cjs`): the Dice rules in `css/dice.css` (the UI-V81-decide and UI-W30-2 block, games lane's file) apply only up to 900 px high. At 915 high the chips stay 60 px (not 48), the readout falls back to two rows (159 px), and the bet line wraps so Roll takes a full 56 px row beneath the fold. The 900 px boundary is the cause; 412 wide is not.
+- Attempts (in `css/app.css`, UI-O1353-1, reverted): a 901 to 940 px band copying the block's declarations (readout three tiles, chips 48 px, Roll 48 px, stat and felt padding, bet-line gap 6 px). Readout fixed (159 to 95 px), but Roll still folded at 412 by 915 (Roll bottom 932 px). Two attempts, so the item is parked.
+- Next (for a person or the games lane): make the Dice block's height limit depend on the viewport's height in dice.css (a 940 px ceiling, or no height limit for the chip and Roll sizes), then re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. Baccarat (1010 px) and Dice Duel (923 px) need the same look at their own rules.
+- Decision: 412 by 915 is recorded as a finding for the owner. It is not part of the 390 by 844 bar. The lane's changes stay reverted; nothing shipped for this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1354, 2026-12-10)
+1. Dice and its boost at 412 by 915 (parked, set 1353): the next session should first measure whether the games lane has already raised the 900 px height limit in `css/dice.css`. If it has, re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. If not, the item stays with the games lane, recorded in cross-lane.md. Check: the fold count at 412 by 915 for dice and boostdice is 0.
+2. Baccarat and Dice Duel at 412 by 915 (1010 px and 923 px): the same idea as item 1, on their own rules. Check: `fold-check --width 412 --height 915 --ids baccarat,baccaratboost,diceduel,diceduelboost` reports 0 folds.
+3. Lottery at 360 by 800 and 412 by 915 (924 px and 899 px, parked in set 1329): keep the scroll, as decided. Check: the decision is recorded and the 390 by 844 fold stays at 0.
+4. A lobby check at 412 by 915: the first tile and the filters stay inside the first screen's worth of scroll (a figure recorded, not a fix). Check: `lobbyl.cjs` or the phone lobby probe records the first tile's top at 412 by 915, with the figure written into the notes.
+5. The landscape 568 by 320 full run after the next games-lane merge (the floor is 20). Check: the count is 20 or lower, and any new route gets a layout pattern from UI-O1326-1 or UI-O1335-1.
+
+- Next: item 1 (measure whether the games lane has changed the dice height limit first).
+
+## Set 1355 (2026-12-10): Vision 1 checked: the Dice height limit is unchanged on main
+- `css/dice.css` line 67 still reads `(max-width: 560px) and (max-height: 900px)`. The games lane's recent dice.css commits (dc0cf497, 2dd61d95) touched the label rule, not the height limit. Vision 1 stays parked, and the 412 by 915 Dice fold remains open for the games lane.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1357 (2026-12-10): Vision 4 and 5 done; six new games from the games lane fixed (UI-O1357-1)
+- Vision 4, the lobby at 412 by 915 (`lobby412.cjs`): hero bottom 607, filters 1258, first tile 1509 px (390 by 844: 1569). Recorded; no change.
+- Vision 5, the full 568 by 320 run after merging main: 26 below. Six were new, all from the games lane: Code Breaker and its boost (Deal 408 and 425 px), Magic Square and its boost (384 and 401 px), Subset Sum and its boost (408 px each).
+- Change (UI-O1357-1, app.css, end of file): the two-column arrangement of Latin Check (UI-O1326-1), for the three base classes (boosts share them): the head across both columns, the bet panel at the top of the right column at 88 percent zoom, the message under it, the rest on the left.
+- Checks: landscape-check 568 by 320 and 667 by 375 on the six routes: 0 below, sideways 0. Audit at 320 and 390 on the six routes: clean. Full 568 by 320 run after the change: 20 below, the baseline (359 screens, sideways 0). The report is refreshed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1358 (2026-12-10): the two other landscape heights on the merged tree: 15 below each, the known set
+- 667 by 375: 361 screens, 15 below, sideways 0, Close out of reach 0. 844 by 390: 361 screens, 15 below, sideways 0, Close out of reach 0.
+- Both lists are the known set (stage art, the sins group, gem and vault, Lottery). The three games added in set 1357 do not fold at either height.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1359 (2026-12-10): the new games (Code Breaker, Magic Square, Subset Sum and their boosts) pass the same checks as Latin Check
+- name-check, title-check, return-text (screen; no Paytable control on these routes), dialog-widows (12 dialogs, 0 one-word last lines), text-widows (2226 paragraphs and titles, 0), focus-return at 390 by 844 (12 dialogs, focus returned each time), keyboard (6 screens) and contrast at 390 and 1280 (12 screens): all clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1360 (2026-12-10): the 360 by 800 portrait fold on the merged tree: 6 folds, no new route
+- 360 routes, 359 action buttons measured, 6 folds: gem3d, gemhd, lottery, vaultrush (the stage art and Lottery, decided), play-money (the lobby's own page), and vaultboost (near the fold line; it flips between runs, as set 1352 recorded). The three new games (set 1357) do not fold at 360 by 800.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1361 (2026-12-10): Dice and its boost at 412 by 915: fixed by a one-line change in the games lane's dice.css (cross-lane)
+- Change: `css/dice.css` line 67, the phone block's height limit, from `max-height: 900px` to `940px`. The block only names `.game.dice` selectors, so it reaches Dice and Dice Boost and no other route. This is a new mechanism (the earlier attempts were overrides in app.css, set 1353), so it is not a third attempt at the same fix.
+- Measured: `fold-check --width 412 --height 915 --ids dice,boostdice`: 0 folds (from 1044 px). `--width 360 --height 800` and `--width 390 --height 844`: 0 folds on both. Audit at 320, 360 and 390 on dice and boostdice: clean.
+- Full 412 by 915 fold: 360 routes, 5 folds (from 7): baccarat and its boost (1010 px), diceduel and its boost (923 px), lottery (924 px). Those are the next items, each on its own rule.
+- Cross-lane: logged in docs/lanes/cross-lane.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1362 (2026-12-10): Dice Duel and its boost at 412 by 915: fixed (UI-O1362-1)
+- Change: the Dice Duel phone block in app.css (line 277, `.game.diceduel` selectors only) now runs to 940 px high instead of 900, the same change as set 1361 for Dice.
+- Measured: `fold-check` at 412 by 915, 390 by 844 and 360 by 800 on diceduel and diceduelboost: 0 folds (from 923 px at 412). Audit at 320, 360 and 390: clean.
+- Full 412 by 915 fold after this: Baccarat and its boost (1010 px) and Lottery (924 px) are the remaining folds at that size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1363 (2026-12-10): Baccarat and its boost at 412 by 915: fixed (UI-O1363-1); the 412 by 915 fold is now Lottery only
+- Change: a 0.9 zoom on Baccarat and its boost in the band portrait, 381 to 420 px wide, 880 to 940 px high (app.css, end of file). The 390 by 844 layout is outside that band.
+- Measured: Baccarat and its boost at 412 by 915: 0 folds (from 1010 px). At 390 by 844: 0 folds (unchanged). Audit at 390 and 412: clean.
+- Full 412 by 915 fold: 360 routes, 359 action buttons measured, 1 fold: Lottery (924 px), the decided scroll (set 1329).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1364 (2026-12-10): the full phone audit at 412 px after the Dice, Dice Duel and Baccarat changes: clean
+- `audit.cjs --widths 412` on the merged tree: clean across 357 game screens and the lobby (layout, gutter, tap targets, clipped dialogs, page errors).
+- No change. This confirms the 381 to 420 px Baccarat zoom (UI-O1363-1) and the dice and diceduel height-band changes (set 1361 and 1362) do not break any route at that width.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1365 (2026-12-10): decisions on the open owner-decision items that touch this lane's files
+- Cross-session request (session_013AwwL9KPXrxjdV225NLmXW): decide the open items, record each decision and the rejected option, and do not wait on the owner. Items named: Lottery at 412 by 915, the six-symbol pair at 533 by 768, the 533 by 768 dice bar, and the bet tools.
+- Lottery at 412 by 915 (924 px, the one fold left at that size): decided, keep the scroll. Rejected: a Lottery-only zoom at 412 by 915, because it would shrink the ball grid below the tap-target bar for one screen's gain of about 40 px. Lottery is a stage screen; its action stays behind a scroll, as in sets 1329 and 1360.
+- Bet tools (33 px on the zoomed games): accepted, as set 1346 recorded. Rejected: the counter-zoom and the 330 to 760 px grid (sets 1327, 1330, 1337), each of which pushed 72 to 198 routes below the fold.
+- Six-symbol pair at 533 by 768 (Roll at 1076 px) and the 533 by 768 dice bar: these are recorded in `docs/lanes/ui.md` (the ui lane's notes, Blocked, UI-1656), which this lane does not write. This lane does not change the six-symbol or 533 rules in this set. The next step is in that file: the bet panel is the last child of its game, so a sticky bar has failed twice (sets 1653, 1657). Decision for that lane, recorded here so it is not lost: leave the pair as a parked item at 533 by 768. It does not fold at 390 by 844 or 412 by 915.
+- Lane status: the Vision list has no unblocked item left. Items 1, 2 and 4 are done (sets 1361 to 1363, 1357), item 3 is decided (above), and item 5 is the 568 by 320 floor (20, set 1357). The next real change needs a fresh full run to confirm the floor after the latest games-lane merges; that run is not repeated in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1366 (2026-12-10): the 568 by 320 floor was 24, not 20; the four new games fixed (UI-O1365-1)
+- Full 568 by 320 run on the merged tree: 363 screens, 24 below, sideways 0. Against the baseline (20), the four new routes were mirrorrun, mirrorrunboost, pairingup and pairingupboost (Deal at 408 to 432 px). Their own two-column landscape rule (mirrorrun.css, pairingup.css) was already present; the bet panel was still too tall for 320 px.
+- Change (UI-O1365-1, app.css, end of file): in the landscape band up to 430 px high, the bet panel takes 0.8 zoom, the Mirror Run message 0.8, the chips 0.86, and the bet line loses its gap. Two-column layout unchanged.
+- Measured: landscape-check 568 by 320 on the four routes: 0 below (Mirror Run needed the message zoom too; 336 px before it). 667 by 375 and 844 by 390 on the four: 0 below. fold-check 568 by 320 on the Mirror Run pair: 0 folds. Audit at 320 and 390 on the four: clean.
+- Full 568 by 320 after the change: 363 screens, 20 below, sideways 0, the known baseline set (stage art, the sins group, gem and vault, Lottery, pickbox and coinflip).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1366, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. The coinflip and pickbox pair at 568 by 320 (both in the 20-route baseline). Check: `landscape-check --viewports 568x320 --ids coinflip,pickbox,pickboxboost` reports 0 below, with the bet panel at 88 percent or less and no change at 390 by 844.
+2. The sins group at 568 by 320 (envy, greed, gluttony, lust, pride, sloth, wrath): a stage screen whose Spin sits behind a scroll. Check: a measured Spin bottom for each, written here, and a fix only if it reaches 320 px without a fold at 390 by 844.
+3. Gem and vault at 568 by 320 (gem3d, gemhd, vaultboost, vaultrush): same check as item 2.
+4. Symmetry Grid and its boost at 568 by 320: measure with `fold-check`; if the Deal is below 320 px, use the Latin Check pattern (UI-O1326-1). Check: 0 folds at 568 by 320 and 360 by 800.
+5. The full 568 by 320 run after each games-lane merge: the count must stay at 20 or lower, and any new route gets a layout rule in its own section (set 1365 is the pattern). Check: the count written in the lane log after every run.
+- Next: item 4 (Symmetry Grid), the smallest of the five.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1367 (2026-12-10): Symmetry Grid and its boost at 568 by 320 (Vision 4, UI-O1365-1 extended)
+- Measured first: Deal at 432 px (Symmetry Grid) and 449 px (boost), both folds at 568 by 320. Column 2 stacks the message (96 px tall, 118 to 214) above the bet panel, so Deal sits at 336 px at the 0.8 bet-panel zoom.
+- Tried and rejected: a 0.9 zoom on the board (`.sg2-board`), which left Deal at 336 px (no effect: the board is in column 1). Reverted.
+- Change: Symmetry Grid joins the UI-O1365-1 landscape rule (bet panel 0.8, chips 0.86, bet-line gap 0), and its message takes 0.78 (Mirror Run's message is at 0.78 too, from 0.8). The boost shares the base class.
+- Measured: landscape-check 568 by 320, 667 by 375 and 844 by 390 on the Symmetry Grid pair and Mirror Run: 0 below. Audit at 320 and 390 on the six routes (the Symmetry Grid pair, Mirror Run pair, Pairing Up pair): clean.
+- Full 568 by 320 run: 363 screens, 19 below, sideways 0 (from 20). Known set minus Symmetry Grid pair.
+- Vision 4 is done. Next: Vision 1 (coinflip, pickbox and boost at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

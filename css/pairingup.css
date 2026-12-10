@@ -1,0 +1,24 @@
+/* Pairing Up (games lane): four people on the left, four jobs on the right, the links between them, and the biggest pairing lit gold. */
+.pairingup { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pairingup .game-head { width: 100%; }
+.pu-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.pu-svg { display: block; width: 100%; height: auto; }
+.pu-link { stroke: rgba(255, 255, 255, 0.4); stroke-width: 2.2; stroke-linecap: round; }
+.pu-link.on { stroke: #f2c75c; stroke-width: 5; }
+.pu-node circle, .pu-node rect { stroke: #1b1230; stroke-width: 2.5; }
+.pu-node text { fill: #1b1230; font-family: var(--display); font-size: 19px; font-weight: 800; }
+.pu-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.pu-risk { display: flex; gap: 8px; justify-content: center; }
+.pu-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.pu-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.pu-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .pairingup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .pairingup .game-head { grid-column: 1 / -1; }
+  .pairingup .pu-board { grid-column: 1; grid-row: 2 / span 3; }
+  .pairingup .pu-svg { max-height: 170px; }
+  .pairingup .dice-message, .pairingup .bj-panel, .pairingup .hint { grid-column: 2; width: 100%; margin: 0; }
+  .pairingup .hint { display: none; }
+  .pairingup .pu-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .pairingup .bj-panel { gap: 6px; }
+}
