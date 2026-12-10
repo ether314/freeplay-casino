@@ -7135,3 +7135,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. A phone-width text-widows run over the whole list at 390 px (the widows bar in the lane's tools). Check: 0 one-word last lines written here.
 - Next: item 5 (text widows at 390 across the list).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1397 (2026-12-10): Vision 5, text widows at 390 px across the list: 2000 paragraphs and titles, 0 one-word last lines
+- `text-widows.cjs --widths 390`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1397, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. Text widows at 320 and 568 px across the list (the same check at the two narrow bars). Check: 0 one-word last lines at each, written here.
+- Next: item 5 (text widows at 320 and 568 across the list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
