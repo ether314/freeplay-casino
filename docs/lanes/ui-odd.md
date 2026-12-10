@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Tried (set 1491, arcade header at 360 by 800): the Plays and This week sort buttons overlap by 6 px (Plays 217 to 261, This week 255 to 308; the table is 326 px wide, the sort buttons have min-width 44 px from app.css). Tried, via injected CSS (arctrial.cjs): white-space normal (still 1 pair); th.num padding 0 (still 1 pair); min-width 0 with no side margin (0 pairs, but all 4 sort buttons fall under 44 px wide). Parked: the fix needs the table's column widths or the game column's width changed, a layout change in the arcade's table (features lane's minigames page, css/minigames.css) for one 360-wide size. Unblock: a column-width change at max-width 400 and max-height 820, then re-check the 44 px tap rule.
+- Tried (set 1490, 360 by 800 overlap census): 39 overlapping pairs on keno and boost (24), mines and boost (8), roulette and boost (6), arcade (1). The same 38 pairs are on the pre-set-1480 tree (base commit c226c363e), so they predate this lane's session changes. Cause: the sticky bet panel (.bj-panel, 200 px, docked to the viewport bottom) covers the bottom rows of the grid or the mine-count row at rest. At 390 by 844 the same screens are 0 overlapping pairs (12 known). Mines is the one that hides a control at rest: its 3, 5 and 10 mines row (592 to 638 px) sits under the panel (top 600), so a player must scroll to pick the mine count. One probe-level attempt (injected stat-box compaction, selectors .mg-stat) did not touch the layout: the stat boxes are not .mg-stat. Parked. RESOLVED in set 1491 (UI-O1491-1, css/app.css, no change to css/mines.css): the Mines board is 232 px wide with 4 px gaps on the 400 by 820 band, so the mine-count row sits at 549 to 595 px, above the panel at 600. Overlap 0 on mines and minesboost; tap size 0 under 44 px on 26 targets; audit clean; 390 by 844 unchanged. Keno, roulette and arcade need the same check on their own bet rows.
 
 - Tried (2026-12-10, set 1459; parked): Lottery's Draw at 900 by 700 (the decided scroll, 737 px at set 1457). Attempt 1 (panel padding 14 to 8 px, grid gap 6 to 4 px, draw area 58 px minimum, 900 to 1100 px wide and 700 px tall or less): Draw 713 px, tap 0 under 44 px, overlap 0, still 13 px below. Attempt 2 (the same, plus the draw area minimum 50 px and balls 46 px): Draw still 713 px, so the draw area's height is not the limit here. RESOLVED in set 1460 (UI-O1460-1, app.css): the probe found the cause (the game head's 12 px margin and the section's 12 px row gap, not the draw area), and the same gaps lottery.css uses in its small band fit the Draw at or above 700 px at 900 by 700 and 1100 by 700. Entry kept for the record.
 - Parked (2026-12-10, set 1423): the games lane's two-column card template (Bridge Hands, Lantern Row, Rope Knots; Deal bottom 408 to 425 px at 568 by 320, the same `.bj-panel` and chips). The two attempts in the Bridge Hands entry apply to the whole family, so it is parked as one item: decided scroll at 568 by 320. Unblock: a bet-line restack in the games lane's card CSS (logged in `docs/lanes/cross-lane.md`).
@@ -8633,7 +8635,91 @@ The queue has no unblocked item. Five new items, each with its check:
 4. Focus return at 360 by 800 on Gem Rush's Paytable. Check: focus not returned 0.
 5. Overlap census at 360 by 800, two halves. Check: 0 pairs.
 
-## Vision list (refreshed after set 1483, 2026-12-10)
+## Set 1490 (2026-12-10): the portrait and census checks (items 1 to 5); census found a parked class
+- Item 1, fold-check at 320 by 568 on the four slot machines: all four fold (Gem Rush 765 px, Gem Rush HD 751, Vault Boost 711, Vault Rush 752; fold 568): decided scroll, the smallest portrait phone (outside the committed bars).
+- Item 2, portrait 360 by 640, every route, two halves: 156 + 102 = 258 folds now; the pre-set-1480 tree (c226c363e) gives 157 + 102 = 259. Route lists diffed: no route folds now that fitted before; one route (scratch) now fits. No regression.
+- Item 3, Pack Rip (packrip) at 360 by 800: fold 0, clip 0, overlap 0 pairs.
+- Item 4, focus return at 360 by 800 on Gem Rush's Paytable: 2 dialogs, 0 focus lost.
+- Item 5, overlap census at 360 by 800, two halves: 39 pairs on keno, mines, roulette and arcade, parked in Blocked (see above).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1491 item 1 (2026-12-10): Mines at 360 by 800 (UI-O1491-1, shipped)
+- Trials (minesfix.cjs, injected CSS): base mode row 592 to 638 (panel top 600); board 232 px: 561 to 607; board 232 with 6px gaps: 553 to 599; board 232 with 4px gaps (chosen): 549 to 595; board 228 with 6px gaps: 549 to 595; board 216: 537 to 583 (panel moves to 589, so the margin is not stable).
+- SHIPPED in css/app.css (this lane's file): overlap 0 on mines and minesboost; tap size 0 under 44 px on 26 targets; clip 0; audit at 360 clean; 390 by 844 fold 0 (unchanged).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1491 (three items; start item 1 next)
+1. Mines at 360 by 800: the cross-lane fix in css/mines.css parked above (shrink .mn-grid at max-width 400 and max-height 820), then the mode row must clear 600 px. Check: the 3 mines row top at least 8 px above the bet panel's top; clip 0; overlap 0 on mines and minesboost; cross-lane line in docs/lanes/cross-lane.md; audit at 360 on mines.
+2. Keno at 360 by 800: measure the last grid row under the sticky bet bar at rest. Check: the same decision recorded (fix if a rule in css/app.css reaches it, otherwise park with the figures).
+3. Arcade at 360 by 800: the "Plays" and "This week" overlap (6 by 48 px). Check: 0 overlapping pairs on arcade at 360 by 800.
+
+## Set 1491 items 2 and 3 (2026-12-10): keno decided, arcade parked
+- Item 2, keno at 360 by 800: the 80-number grid scrolls, and after scrolling the last tile on screen (60, at 518 to 564 px) sits clear above the docked bet bar (about 600 px). The sticky bet bar over scrolling content is the design, and the same class is in the 390 by 844 known list. DECISION: keep, no change. The 24 keno pairs in the census are recorded as this class.
+- Item 3, arcade at 360 by 800: parked (see Blocked, with the three trials).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1492 (three items; start item 1 next)
+1. Roulette at 360 by 800 (6 pairs, the bet row under the sticky bar): the same probe as keno (scroll the last bet control clear above the bar). Check: a recorded decision (keep, as the sticky-bar class) or a fix with the 44 px tap rule kept.
+2. Re-run the full 360 by 800 census (two halves) after set 1491. Check: the remaining pairs are only keno, roulette and arcade (the recorded classes); no new route.
+3. Tablet check at 900 by 600 after the band rules: fold-check on the slot machines and Mines (the band rules do not reach them, so the check should show no change). Check: fold list unchanged from set 1476.
+
+## Set 1492 (2026-12-10): roulette, the 360 by 800 census, and a real tablet finding at 900 by 600 (UI-O1492-1, shipped)
+- Item 1, roulette at 360 by 800: the zero tile sits under the docked bet bar at rest (746 to 794 px) and is clear after scrolling Spin to the bottom (522 to 570 px). Same sticky-bar class as keno. DECISION: keep.
+- Item 2, the 360 by 800 census after set 1491 (two halves): 31 pairs left, all in recorded classes: keno and boost 24 (sticky bar, decided), roulette and boost 6 (decided), arcade 1 (parked). Mines is clear (fixed in set 1491).
+- Item 3, fold-check at 900 by 600 on the slot machines and Mines: the four slot machines folded by 368 to 405 px (978 to 1005 px), a real finding in a mission band (900 to 1100 wide, 600 to 700 tall). Not reachable by this session's phone rules (they stop at 400 px wide), so it predates them. Probe: the cabinet stacks in one column, and its reel frame is 549 px tall.
+- FIX (UI-O1492-1, css/app.css): on 900 to 1100 wide and 700 tall or less, the slot cabinet takes the two-column grid that the phone sideways uses (set 1722): reels left (frame zoom 0.7), balance, win, bet and SPIN right. Trials (tabtrial.cjs, injected): SPIN 407, 399, 413, 413 at 900 by 600 (zoom 0.62, 0.70 and 0.80 gave the same SPIN).
+- Measured after the change: 900 by 600 full list (two halves): folds 103 against 116 before (98 + 18); 15 routes fixed (envy, gem3d, gemhd, girls, gluttony, greed, lust, plinko, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath); no route newly folds (the two dragontigerboost and plinkoboost lines that differed were a flaky NO-BUTTON in the long run; the pre-change tree gives the same 626 and 743 px). Overlap 0 and clip 0 on the 15 at 900 by 600; audit at 900 clean (gem3d, slots, plinko); fold 0 for the 15 at 1100 by 700; fold 0 on the four slot routes at 900 by 700, 1024 by 600 and 1100 by 700.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1493 (three items; start item 1 next)
+1. Full 1024 by 600 fold census against the pre-change tree (two halves; base worktree at c226c363e, removed afterwards). Check: no route newly folds at 1024 by 600 that fitted before; the fixed list named.
+2. Full 1100 by 700 fold census against the pre-change tree, the same method. Check: the same.
+3. Vision refresh after set 1493 (five new items with checks).
+
+## Set 1493 items 1 and 2 (2026-12-10): 1024 by 600 and 1100 by 700 against the pre-change tree (UI-O1492-1 measured)
+- 1024 by 600 (two halves, current against base c226c363e): folds 88 + 18 = 106 now against 99 + 18 = 117 before; 14 fixed (envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath). Routes that show as new (blackjack, blackjackboost, scratch) are not regressions: blackjack fits when run alone on both trees (current Deal 574 px); scratch and scratchboost fold on the base tree too at 692 px (pre-existing, see the queue).
+- 1100 by 700 (two halves): folds 7 + 1 = 8 now against 8 + 1 = 9 before; 2 fixed (gem3d, gemhd). minesboost shows as new in the batch run only: it fits on both trees when run alone (0 folds).
+- Batch readings: three routes changed state between batch and single runs (blackjack, scratch's NO-BUTTON, minesboost). Confirm a new fold alone before counting it.
+- Pre-existing tablet folds (confirmed alone on the current tree at 1100 by 700): baccarat and boost (Deal 714 px), coin pusher (Drop a coin 717), Gem Breaker (Launch 719), Gem Stack (Drop 710), marbles (Start race 722), wheel (Spin 719). At 1024 by 600: scratch and scratchboost (Buy card 692).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1494 (three items, grouped by layout; start item 1 next)
+1. Baccarat and boost at 1100 by 700 (Deal 714 px): probe the stack (the Deal and the bet panel). Fix by a band rule at 900 to 1100 wide and 700 tall or less only if one element is the cause (a two-column grid as UI-O1468-1 did for Rope Knots). Check: fold 0 at 1100 by 700 and 900 by 600 for both routes; overlap 0; clip 0; audit at 900.
+2. Wheel and marbles at 1100 by 700 (Spin 719, Start race 722): the same probe. Check as item 1.
+3. Gem Breaker, Gem Stack, coin pusher and scratch (boost) at 1100 by 700 and 1024 by 600: a probe per route; park any route that needs a file in another lane after two tries, with the evidence.
+
+## Set 1494 item 1 (2026-12-10): Baccarat and boost on a tablet (UI-O1494-1, shipped)
+- Probe: the felt is 340 px tall (124 to 464), the road row 26 px, the zones 74 px, and the bet panel (chips 60, bet 74) starts at 580, so Deal sits at 654 to 714 px. The same at 900 by 600 and 1100 by 700 (both fold; base tree folds too).
+- Trials (bactrial.cjs, injected CSS): felt 310 px: Deal 684 at both bands (still a fold at 900 by 600); felt 300 px: 674; zones 64 px: 704; felt 310 with zones 66: 676. Two-column layout (felt left, chips, bet and Deal right, the head across both): Deal 282 at 1100 by 700 and 338 at 900 by 600 (chosen: it fixes both bands, as the card games do).
+- SHIPPED (UI-O1494-1, band 900 to 1100 wide and 700 tall or less): Deal on screen at 900 by 600 (338), 1024 by 600 (fold 0) and 1100 by 700 (282). Overlap 0 at 900 by 600 and 1100 by 700 (two routes each, 36 controls); clip 0; tap size 0 under 44 px on 26 targets; audit at 900 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1494 item 2 (2026-12-10): the Wheel and Marble Race on a tablet (UI-O1494-2, shipped)
+- Probe: the Wheel is one column (screen 115 to 416, dice panel 417 to 599, bet panel with chips from 611; Spin 670 to 719 at 1100 by 700). Marble Race is one column (track 179 to 604, standings, message, Start race 677 to 722 at 1100 by 700).
+- Trial (wmtrial.cjs, injected, two columns: wheel or track left, controls right): Wheel Spin 282 at 900 by 600 and 242 at 1100 by 700 (base 851 and 719); Marble Race Start race 505 at 900 by 600 and 406 at 1100 by 700 (base 934 and 722).
+- SHIPPED (UI-O1494-2, the same band as UI-O1494-1): fold 0 at 900 by 600, 1100 by 700, 1024 by 600 and 900 by 700; overlap 0 at 900 by 600 and 1100 by 700 (28 controls); clip 0; audit at 900 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1494 item 3 (2026-12-10): Gem Breaker, Gem Stack, Coin Pusher and Scratch on a tablet (UI-O1494-3, shipped)
+- Probe: the three gs-screen games share the marble race's structure (Launch 659 to 719, Drop 650 to 710, Drop a coin 666 to 717 at 1100 by 700); Scratch has its card (sc-screen) and Buy card panel (bj-panel 558 to 692 at 1024 by 600).
+- Trial (gstrial.cjs, injected two-column layouts): gs-games 289 at 900 by 600 and 1100 by 700 (Coin Pusher 255 at 1100); Scratch and boost 338 at 900 by 600 and 282 at 1100 by 700.
+- SHIPPED (UI-O1494-3): fold 0 for the five routes at 900 by 600, 1100 by 700, 1024 by 600 and 900 by 700; overlap 0 at 900 by 600 and 1100 by 700 (55 controls); clip 0; tap 0 under 44 px on 33 targets; audit at 900 clean (Gem Breaker, Scratch); focus return on Gem Breaker's dialog at 900 by 600 clean.
+- With UI-O1494-1 and -2, the 1100 by 700 folds are now only (confirmed alone earlier) none of the listed seven; the 1024 by 600 Scratch fold is fixed. The tablet census after set 1494 is to be re-run (set 1495 item 1).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1495 (three items; start item 1 next)
+1. Full 900 by 600 fold census on the current tree (two halves). Check: the remaining folds listed; each confirmed alone before it is counted (batch readings have flipped three times).
+2. Full 1100 by 700 fold census on the current tree (two halves), with the same confirmation. Check: the remaining folds listed.
+3. For each remaining confirmed fold in items 1 and 2: a probe and one trial, then either the band rule (the same tablet block in css/app.css) if one element is the cause, or a parked Blocked item with evidence. Check: fold 0 and overlap 0 at the band; audit at 900 on the route.
+
+## Vision list (refreshed after set 1493)
+1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
+2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
+3. Tablet landscape 900 by 600 card family and Lottery: confirm the Deal and Draw (the two-column rules of sets 1467 and 1468) still sit on screen after the set 1492 change. Check: fold list 0.
+4. The Lottery at 900 by 600 and 1100 by 700 (Draw on screen per sets 1460 and 1467). Check: fold 0.
+5. Phone 390 by 844 full census after sets 1480 to 1492 (the committed bar; the band rules should not reach it). Check: folds only the recorded ones (none expected).
+
+## Vision list (refreshed after set 1483, 2026-12-10, superseded by the list above)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
 3. The Pack Rip stage height after each merge that touches css/packrip.css.

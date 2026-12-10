@@ -1218,3 +1218,16 @@ export const artHatCheck = () => {
   });
   return frame('hats', ...out);
 };
+
+export const artDiceHands = () => {
+  // five dice in a row showing 4 4 4 2 2 (a full house), the matching dice outlined gold
+  const out = [];
+  const faces = [4, 2, 4, 2, 4];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 3.5 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('dicehand', ...out);
+};
