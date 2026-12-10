@@ -1,3 +1,7 @@
+## Art lane: sharper Gem Rush reels on a 3x phone held sideways
+
+On a large phone held sideways at three times screen scaling (an iPhone Pro Max at 932 by 430), the Gem Rush diamond and crown on the reels were a little soft (about 40 dB of a 41 dB target). They are now drawn from the sharpest picture at every scaling up to 3x, and the win glow pictures too. Nothing about size or layout changed.
+
 ## Art lane: Coin Pattern shows an ordered pattern
 
 The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.

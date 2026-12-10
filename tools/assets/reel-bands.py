@@ -49,7 +49,7 @@ GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz',
           'ptcrown': (['crown'], PT_COPIES), 'ptgems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars', 'seven-gem'], PT_COPIES), 'ptdiamond': (['diamond'], PT_COPIES[1:])}
 # class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
 LOW = float(os.environ.get('RB_LO', '0.5'))   # lowest density modelled; 0.5 reaches a browser zoomed out to 50 percent (queue 573 item 59; RB_LO=1.0 models the old floor)
-HI = float(os.environ.get('RB_HI', '2.49'))   # highest density modelled for the reels: 2.49 reaches a 2x laptop with the browser zoomed to 125 percent (queue 573 item 63; RB_HI=2.0 models the old ceiling)
+HI = float(os.environ.get('RB_HI', '3.0'))   # highest density modelled for the reels: 3.0 reaches a sideways iPhone Pro Max (932 by 430 at 3x, queue 573 item 96); 2.49 reached a 2x laptop with the browser zoomed to 125 percent (item 63; RB_HI=2.49 or 2.0 models the old ceilings)
 PT_HI = 3.0   # and for the Paytable icons (a 2x laptop zoomed in, a 3x tablet)
 CLASSES = {
     'A': (95.40, {'crown': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'gems': [(117.0, LOW, 1.09999), (95.0, 1.1, HI)], 'diamond': [(95.0, LOW, HI)], 'star': [(95.0, LOW, HI)], 'sevengem': [(95.0, LOW, HI)]}),
