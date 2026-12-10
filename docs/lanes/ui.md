@@ -53178,3 +53178,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby contrast at 1024 by 768: the text meets 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 1024` exit 0.
 5. Tap size at 568 by 320 on the lobby: the top bar's controls are at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 568 --height 320 --ids lobby` reports 0 under 44 px, or a recorded count if the landscape zoom makes it unavoidable.
 - Queue status: item 1 starts now.
+
+### Set 1758 results (2026-12-10)
+- Item 1 (lobby audit at 1024): clean. Pass.
+- Item 2 (arcade stat boxes at 568 by 320): no overflow or null text on 9 routes. Pass.
+- Item 3 (game headers at 568 by 320): dice tops 52, 70, 73; keno 55, 73, 76 (back link and title on one row, subtitle beside); slots' back link and Paytable on one row at 52 and 61 (title is a picture, the 82 px entry is the 1 px hidden heading). Pass.
+- Item 4 (lobby contrast at 1024): clean. Pass.
+- Item 5 (lobby tap size at 568 by 320): 18 targets, 0 under 44 px. Pass.
+- Set 1758 closed.
+
+## Set 1759 (queued 2026-12-10; each item names its check)
+1. Lobby sound and "..." buttons at 320 by 568: their accessible names are present (aria-label or text), so a screen reader can name them. Check: a one-off measurement of `aria-label` on `.sound-btn` and `.sound-more` at 320 recorded, both non-empty.
+2. Lobby at 1280 by 800: the "Your numbers" button is not wider than 160 px. Check: a measured width of `.numbers-btn` at 1280, recorded; over 160 px is a finding.
+3. Game screens at 390 by 844: no element is wider than the viewport (scroll width equal to the width). Check: `node tools/ui/audit.cjs --widths 390 --ids dice,keno,slots,roulette` exit 0 (the layout audit already checks sideways scroll, so this is the recorded proof).
+4. Paytable dialogs at 1024 by 768: the dialog is centred horizontally within 8 px. Check: a measured centre on `[role="dialog"]` at 1024 by 768 for dice and slots, recorded.
+5. Lobby hero at 844 by 390: the eyebrow sits above the heading, not beside it. Check: `.hero-eyebrow` bottom is at or above the `.hero h1` top at 844 by 390, recorded.
+- Queue status: item 1 starts now.
