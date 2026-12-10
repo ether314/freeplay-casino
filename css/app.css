@@ -2600,3 +2600,6 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.mirrorrun, .pairingup, .symmetrygrid) .chips { zoom: 0.86; }
   body .game:is(.mirrorrun, .pairingup, .symmetrygrid) .bet-line { gap: 0 !important; row-gap: 0 !important; }
 }
+
+/* UI-1656 attempt 3 (set 1666): bet bar first in the dice screen at 481 to 560 px */
+@media (min-width: 481px) and (max-width: 560px) and (max-height: 940px) { .game.dice { display: flex; flex-direction: column; } .game.dice > .bj-panel { order: -1; margin-bottom: 14px; } .game.dice > .game-head { order: -2; } }
