@@ -688,3 +688,19 @@ export const artSubsetSum = () => {
   [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
   return frame('subset', ...out);
 };
+
+export const artPairingUp = () => {
+  // four people on the left, four jobs on the right, a few links and a gold pairing of three
+  const out = [];
+  const Y = (i) => 22 + i * 30;
+  const links = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 0]];
+  const gold = new Set(['0,1', '1,2', '2,3', '3,0']);
+  links.forEach(([p, j]) => out.push(el('line', { x1: 52, y1: Y(p), x2: 148, y2: Y(j), stroke: gold.has(p + ',' + j) ? GOLD : 'rgba(255,255,255,0.5)', 'stroke-width': gold.has(p + ',' + j) ? 6 : 3, 'stroke-linecap': 'round' })));
+  for (let i = 0; i < 4; i++) {
+    out.push(el('circle', { cx: 52, cy: Y(i), r: 11, fill: [GOLD, TEAL, SKY, PINK][i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: 137, y: Y(i) - 11, width: 22, height: 22, rx: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    const a = el('text', { x: 52, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 }); a.textContent = 'ABCD'[i]; out.push(a);
+    const b = el('text', { x: 148, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 }); b.textContent = String(i + 1); out.push(b);
+  }
+  return frame('pair', ...out);
+};

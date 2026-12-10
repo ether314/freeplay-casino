@@ -1,3 +1,6 @@
+## Games lane: new game Pairing Up and Pairing Up Boost
+
+Four people (A to D) and four jobs (1 to 4): each of the 16 possible pairs is a link or not, each on its own with equal chance, drawn one link at a time. The game finds the biggest set of links with nobody and no job used twice, lights it gold, and if everyone can be paired counts the different ways. The result pays by band: a very sparse picture and everyone paired in many ways are rare and pay most. 96.0000% exact over all 65,536 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest pairing is 3 or everyone can be paired in just 1 or 2 ways). The simulator finds the biggest pairing a second way by brute force and by König's theorem (smallest vertex cover), and the number of ways as the permanent.
 ## Art lane: lobby gems stay sharp on more screens
 
 The lobby's gem pictures (the flat hero's diamond, crown and coin that show on a device with no 3D, the Gem 3D tile's side crown and the Vault tile's centre crown) are now sharp at every screen density from 1x to 3x, including odd ones such as 1.16x and 1.8x, where some copies were a little soft. Nothing about size or layout changed.
