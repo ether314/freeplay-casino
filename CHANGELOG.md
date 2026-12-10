@@ -1,3 +1,7 @@
+## Games lane: new game Dice Hands and Dice Hands Boost
+
+- Five dice ranked like a poker hand, with the dice that make the hand outlined gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Hat Check and Hat Check Boost
 
 Seven guests hand in their hats and the hats come back in a random order, one guest at a time. The game counts the guests who get their own hat and lights each one gold; the number right pays, and all seven right is a 1-in-5,040 result (exactly six right cannot happen). 96.0000% exact over all 5,040 returns (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 or 1 right). The simulator checks the counts against the derangement numbers by two methods.

@@ -104,7 +104,7 @@ export function mountHands(root, ctx, { pays: calmPays, wild: wildPays, title, p
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
     const pays = tables();
-    const ret = returnFor(stake, order, pays);
+    const ret = returnFor(stake, id, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     board.classList.add('done');
