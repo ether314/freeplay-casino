@@ -202,8 +202,10 @@
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
-      (gimp-layer-scale m 920 920 FALSE)
-      (gimp-layer-set-offsets m 52 (- (* H 0.56) 470))
+      ; round 58: an optional last job element sets the mascot's size in pixels (default 920), the Prism tier's Queen is a narrower egg and can run bigger
+      (let ((msz (if (> (length job) 11) (list-ref job 11) 920)))
+        (gimp-layer-scale m msz msz FALSE)
+        (gimp-layer-set-offsets m (- 512 (quotient msz 2)) (- (* H 0.56) 10 (quotient msz 2))))
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
@@ -322,6 +324,8 @@
           (gimp-image-remove-layer image tx))))
     ; the tier ribbon and its text
     (let ((rb (new-layer image "ribbon" W H LAYER-MODE-NORMAL 100)))
+      ; round 58: new layers go above the ACTIVE one, and the sky theme (no rim layer) left the ribbon under the mascot: a bigger Prism mascot's ring then ran over the lettering
+      (gimp-image-raise-item-to-top image rb)
       (gimp-context-set-foreground (scale-color dark 0.6))
       (gimp-image-select-polygon image CHANNEL-OP-REPLACE 12 (vector 70 1208 954 1208 990 1268 954 1328 70 1328 34 1268))
       (gimp-edit-fill rb FILL-FOREGROUND)
