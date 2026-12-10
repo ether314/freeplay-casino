@@ -51150,3 +51150,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1816. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1817. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1815.
+
+## Set 1516 (items 1815 to 1817 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1815: `audit.cjs --ids orbitmatchboost,tileflip,tileflipboost,multiplierduo,multiplierduoboost,ringecho --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1816: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1817: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after ringecho in `audit.cjs list`:
+  1818. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1819. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1820. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1818.
