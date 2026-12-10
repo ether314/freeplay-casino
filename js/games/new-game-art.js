@@ -461,6 +461,22 @@ export const artStarPair = () => {
   return frame('starpair', ...out);
 };
 
+export const artNewHigh = () => {
+  // three dice set the high, and a fourth die waits below in a dashed outline: it is the one that must beat the high
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill) => {
+    const out = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2 })];
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK })));
+    return out;
+  };
+  const out = [...die(64, 56, 2, TEAL), ...die(100, 50, 5, GOLD), ...die(136, 56, 4, PINK)];
+  out.push(el('rect', { x: 84, y: 102, width: 32, height: 32, rx: 6, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+  const q = el('text', { x: 100, y: 124, 'text-anchor': 'middle', fill: '#d9c7ff', 'font-size': 20, 'font-weight': 800 });
+  q.textContent = '?';
+  out.push(q);
+  return frame('newhigh', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
