@@ -4,7 +4,8 @@
 // the frame, plaque, bezel, SPIN and bet pictures (all backgrounds, and all inside the zoomed frame of a window held sideways) were never read there.
 // A picture whose natural width is more than MAXR (default 1.5) times its drawn width and whose file is at least MINB bytes (default 8000) is a finding; the probe exits 1 on one.
 // Usage: node tools/playtest/machine-bg-draws.cjs                 (about a minute for the ten default views)
-// Env: VIEWS (WxH@DPR list, default ten windows held sideways), IDS (routes, default slots), MAXR, MINB, ALL (1 lists every background, not only findings), JOBS (default 4).
+// Env: VIEWS (WxH@DPR list, default ten windows held sideways), IDS (routes, default slots), MAXR, MINB, ALL (1 lists every background, not only findings), JOBS (default 4),
+// BIGWIN (1 opens the big-win banner first, as a game does, tags it `gem-tier` on a Gem Rush route, and reads only the banner's pictures: the ribbon and the crest; queue 573 item 126).
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
@@ -22,7 +23,7 @@ const VIEWS = (process.env.VIEWS || DEFAULT_VIEWS).split(',').map((v) => {
   if (!m) throw new Error('bad view ' + v);
   return { W: +m[1], H: +m[2], DPR: +m[3] };
 });
-const IDS = (process.env.IDS || 'slots').split(','), MAXR = +(process.env.MAXR || 1.5), MINB = +(process.env.MINB || 8000), JOBS = +(process.env.JOBS || 4), ALL = process.env.ALL === '1';
+const IDS = (process.env.IDS || 'slots').split(','), MAXR = +(process.env.MAXR || 1.5), MINB = +(process.env.MINB || 8000), JOBS = +(process.env.JOBS || 4), ALL = process.env.ALL === '1', BIGWIN = process.env.BIGWIN === '1';
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
@@ -33,12 +34,21 @@ srv.listen(0, '127.0.0.1', async () => {
     const pg = await ctx.newPage();
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(1400);
-    const found = await pg.evaluate(async () => {
+    if (BIGWIN) {
+      await pg.evaluate(async () => {
+        const m = await import('./js/fx.js');
+        m.winBanner('BIG WIN', 1234);
+        const bw = [...document.querySelectorAll('.bw')].pop();
+        if (bw && document.querySelector('.machine-gem-rush')) bw.classList.add('gem-tier');
+      });
+      await pg.waitForTimeout(500);
+    }
+    const found = await pg.evaluate(async (SEL) => {
       const out = [];
       const nat = {};
       const natural = (u) => nat[u] ??= new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([0, 0]); im.src = u; });
       const label = (e) => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '');
-      for (const e of document.querySelectorAll('body *')) {
+      for (const e of document.querySelectorAll(SEL)) {
         const rc = e.getBoundingClientRect();
         if (rc.width <= 0 || rc.height <= 0) continue;
         const lw = e.offsetWidth || rc.width;
@@ -73,7 +83,7 @@ srv.listen(0, '127.0.0.1', async () => {
         }
       }
       return out;
-    });
+    }, BIGWIN ? '.bw, .bw *' : 'body *');
     for (const f of found) rows.push({ id, W, H, DPR, ...f, dev: f.drawn * DPR });
     await ctx.close();
   };

@@ -1,0 +1,30 @@
+/* Weighing Scale (games lane): a beam that tilts with the difference, two pans holding numbered weights, the pan totals and the tip. */
+.weighingscale { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.weighingscale .game-head { width: 100%; }
+.wsc-board { width: 100%; max-width: 372px; padding: 12px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.wsc-beam { --tilt: 0deg; position: relative; height: 10px; margin: 6px 14px 8px; border-radius: 5px; background: #f2c75c; transform: rotate(var(--tilt)); transition: transform 0.25s ease; }
+.wsc-post { position: absolute; left: 50%; top: 10px; width: 6px; height: 18px; margin-left: -3px; background: rgba(255, 255, 255, 0.55); border-radius: 3px; transform: rotate(calc(var(--tilt) * -1)); }
+.wsc-pans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.wsc-col { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.wsc-pan { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px; min-height: 92px; padding: 6px; border-radius: 4px 4px 22px 22px; background: rgba(255, 255, 255, 0.07); border: 2px solid rgba(255, 255, 255, 0.3); border-top-width: 4px; }
+.wsc-weight { min-width: 24px; height: 24px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: #9fe0c9; border: 2px solid #1b1230; color: #1b1230; font-family: var(--display); font-weight: 800; font-size: 13px; }
+.wsc-pan.r .wsc-weight { background: #ffd9a0; }
+.wsc-cap { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted, #b9b2c9); }
+.wsc-total { color: var(--text); font-size: 16px; }
+.wsc-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 8px; }
+.wsc-risk { display: flex; gap: 8px; justify-content: center; }
+.wsc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.wsc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.wsc-riskbtn:disabled { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .wsc-beam { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .weighingscale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .weighingscale .game-head { grid-column: 1 / -1; }
+  .weighingscale .wsc-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .weighingscale .wsc-pan { min-height: 56px; }
+  .weighingscale .wsc-pans { margin-top: 6px; }
+  .weighingscale .dice-message, .weighingscale .bj-panel, .weighingscale .hint { grid-column: 2; width: 100%; margin: 0; }
+  .weighingscale .hint { display: none; }
+  .weighingscale .wsc-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .weighingscale .bj-panel { gap: 6px; }
+}

@@ -997,12 +997,13 @@ export const artStableMatch = () => {
   // three people on each side joined by gold pairing lines
   const out = [];
   const Y = (i) => 34 + i * 34;
-  [[0, 1], [1, 0], [2, 2]].forEach(([a, b]) => out.push(el('line', { x1: 52, y1: Y(a), x2: 148, y2: Y(b), stroke: GOLD, 'stroke-width': 6, 'stroke-linecap': 'round' })));
-  [[0, 0], [1, 2], [2, 1]].forEach(([a, b]) => out.push(el('line', { x1: 52, y1: Y(a), x2: 148, y2: Y(b), stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2.5, 'stroke-linecap': 'round' })));
+  const LX = 55; // the left column sits 3 units right of the old 52, clear of the BOOSTED pill (art lane, 2026-12-10)
+  [[0, 1], [1, 0], [2, 2]].forEach(([a, b]) => out.push(el('line', { x1: LX, y1: Y(a), x2: 148, y2: Y(b), stroke: GOLD, 'stroke-width': 6, 'stroke-linecap': 'round' })));
+  [[0, 0], [1, 2], [2, 1]].forEach(([a, b]) => out.push(el('line', { x1: LX, y1: Y(a), x2: 148, y2: Y(b), stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2.5, 'stroke-linecap': 'round' })));
   for (let i = 0; i < 3; i++) {
-    out.push(el('circle', { cx: 52, cy: Y(i), r: 12, fill: [GOLD, TEAL, SKY][i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: LX, cy: Y(i), r: 12, fill: [GOLD, TEAL, SKY][i], stroke: INK, 'stroke-width': 2 }));
     out.push(el('circle', { cx: 148, cy: Y(i), r: 12, fill: [PINK, PEACH, '#fffdf6'][i], stroke: INK, 'stroke-width': 2 }));
-    const a = el('text', { x: 52, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); a.textContent = 'ABC'[i]; out.push(a);
+    const a = el('text', { x: LX, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); a.textContent = 'ABC'[i]; out.push(a);
     const b = el('text', { x: 148, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); b.textContent = 'XYZ'[i]; out.push(b);
   }
   return frame('match', ...out);
@@ -1121,14 +1122,14 @@ export const artTileSpiral = () => {
 };
 
 export const artDominoLinks = () => {
-  // four dominoes in a row, the touching ends matching (gold links) between the first three
+  // five dominoes in a row (the game deals five), each half two-tone, the touching ends matching (gold links) between the first three
   const out = [];
-  const cols = [[PINK, SKY], [SKY, TEAL], [TEAL, GOLD], [PEACH, PINK]];
+  const cols = [[PINK, SKY], [SKY, TEAL], [TEAL, GOLD], [PEACH, PINK], [SKY, GOLD]];
   cols.forEach(([a, b], i) => {
-    const x = 10 + i * 46;
-    out.push(el('rect', { x, y: 62, width: 36, height: 22, rx: 5, fill: a, stroke: INK, 'stroke-width': 2 }));
-    out.push(el('rect', { x: x + 18, y: 62, width: 18, height: 22, rx: 5, fill: b, stroke: INK, 'stroke-width': 2 }));
-    if (i < 2) out.push(el('path', { d: `M${x + 37} 73 h9`, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    const x = 10 + i * 36;
+    out.push(el('rect', { x, y: 62, width: 17, height: 22, rx: 5, fill: a, stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: x + 17, y: 62, width: 9, height: 22, rx: 4, fill: b, stroke: INK, 'stroke-width': 2 }));
+    if (i < 2) out.push(el('path', { d: `M${x + 26} 73 h10`, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
   });
   return frame('dlinks', ...out);
 };
@@ -1144,4 +1145,16 @@ export const artSeatingChart = () => {
   });
   out.push(el('path', { d: 'M12 50 q10 -16 20 0 M63 50 q10 -16 20 0', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
   return frame('seats', ...out);
+};
+
+export const artWeighingScale = () => {
+  // a tilted beam on a post with two pans holding numbered weights, the right pan lower
+  const out = [];
+  out.push(el('rect', { x: 96, y: 52, width: 8, height: 62, rx: 3, fill: 'rgba(255,255,255,0.6)' }));
+  out.push(el('rect', { x: 70, y: 112, width: 60, height: 8, rx: 4, fill: 'rgba(255,255,255,0.6)' }));
+  out.push(el('line', { x1: 40, y1: 42, x2: 160, y2: 62, stroke: GOLD, 'stroke-width': 8, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M20 62 Q42 92 64 62 Z', fill: 'rgba(255,255,255,0.12)', stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  out.push(el('path', { d: 'M136 82 Q158 112 180 82 Z', fill: 'rgba(255,255,255,0.12)', stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  [[30, 56, TEAL], [46, 56, SKY], [138, 76, PEACH], [154, 76, PINK], [170, 76, GOLD]].forEach(([x, y, c]) => out.push(el('rect', { x, y, width: 12, height: 12, rx: 3, fill: c, stroke: INK, 'stroke-width': 2 })));
+  return frame('scale', ...out);
 };
