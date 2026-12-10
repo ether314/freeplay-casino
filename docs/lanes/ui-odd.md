@@ -8560,6 +8560,17 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Lobby tile clip at 375 by 667 (clip-scan.cjs --width 375 --height 667 --ids lobby). Check: clip count 0.
 3. Focus return at 375 by 667 on the Paytable of Weighing Scale and Lottery (focus-return.cjs --width 375 --height 667 --ids weighingscale,lottery). Check: focus not returned 0.
 
+## Set 1485 (2026-12-10): the 375 by 667 overlap, lobby clip and focus checks, all clean
+- Item 1, overlap-check at 375 by 667 on 17 routes: 347 controls, 0 overlapping pairs.
+- Item 2, clip-scan on the lobby at 375 by 667: 0 clipped text.
+- Item 3, focus-return at 375 by 667 on Weighing Scale and Lottery: 3 dialogs opened and closed by Escape, 0 focus lost.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1486 (three checks; start item 1 next)
+1. Contrast at 375 px on the 17 card and Lottery routes (audit.cjs contrast --ids <17> --widths 375 --report FILE, a few minutes; run in the foreground with a 10-minute limit). Check: 0 failing text lines, or each fixed in its own file or recorded in CONTRAST_EXEMPT with a reason.
+2. Keyboard reach at 375 px on the lobby and Lottery (audit.cjs keyboard --ids lobby,lottery --widths 375). Check: no unreached control, no focused control without an outline.
+3. Name and title checks at the 375 width (name-check.cjs and title-check.cjs). Check: both exit 0.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
