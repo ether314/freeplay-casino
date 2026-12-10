@@ -1,3 +1,27 @@
+## Art lane: card tables, the roulette grid and the higher-or-lower slots load 30 to 44 KB less backdrop
+
+The table backdrop (the felt of every card game, the roulette grid, the card slots of the higher-or-lower games and the lobby's card tiles) was a `1x, 2x` pair, so any display above 1x took the 45 KB 2400 picture, even for a 110 by 160 card slot. Each density now has its own copy at quality 75: an Ace Hunt slot loads 0.7 to 2.8 KB, a felt or the roulette grid 4.2 KB at 1x, 8.4 KB at 1.5x and 12.6 KB at 2x and 3x, and the 2400 itself is 12.9 KB. Every copy reads 46 dB or better against the render, and the pages look the same (43 to 50 dB between new and old screenshots).
+
+## Art lane: the dice games load 16 to 64 KB less backdrop
+
+Every dice game's screen and the lobby's dice tiles took the 75.7 KB 2560 picture on any display above 1x, for a box of 576 to 1194 device pixels (a 390 by 844 phone at 3x drew 1074 px, 2.4 times; a 1366 by 768 laptop at 1.5x 780 px, 3.3 times). Each density now has its own copy, from 11.4 KB at 1x to 33.8 KB at 4x: a 3x phone loads 22.6 KB, a 2x screen 13.7 KB, a 1.5x laptop 11.6 KB, a 1x desktop 11.4 KB (was 27.4). Each copy reads 42 dB or better at the widest box it draws, and the page looks the same (45.6 to 48.7 dB between new and old screenshots). 96 routes use the backdrop. The generated Gem Rush SPIN, logo and coin rules in `css/scene.css` were regenerated too: they had gone stale (the stylesheet is 9.4 KB smaller).
+
+## Art lane: the coin and die pictures balance their sizes
+
+The Tails and Even and Roll and Flip pictures drew the coin much larger than the die (or the reverse). Measured by drawn area, the coin is now a little smaller and the die a little larger in both, so the two share each picture about evenly. The Boost tiles share the pictures and change with them.
+
+## Art lane: the Heads and Red picture balances the coin and the card
+
+The card was drawn about twice the coin's area, so the coin looked small beside it. The coin is now drawn larger and the card smaller, so the two share the picture about evenly. The Heads and Red Boost shares the picture and changes with it.
+
+## Art lane: the Crown Wild Triple pictures balance the crown with its neighbours
+
+The crown was drawn about a fifth larger than the 7 and the cherries in both the plain and the Boost Crown Wild Triple tiles. It is now drawn at 92%, so the three symbols sit within 15% of their average size.
+
+## Art lane: the Crown Wild Triple Boost picture shows cherries
+
+The Boost's right reel showed a red faceted symbol that reads as a heart. It now shows a pair of cherries with stems and a leaf, drawn for this tile (`assets/symbols/cherry-fruit.svg`). The game's own reels keep their symbol, and the plain Crown Wild Triple is unchanged.
+
 ## Games lane: new game Weighing Scale and Weighing Scale Boost
 
 Ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each on its own side at random. The weights add up to 55, so the pans can never balance; the beam tips and the size of the tip pays in eight bands, with a big tip the rare result. 96.0000% exact over all 1,024 placements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a tip of 1 to 11). The simulator checks every tip count against a generating function.
