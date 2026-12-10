@@ -323,6 +323,16 @@ def gem_mesh(name, center, radii, mat, rot=None):
     return to_obj(name, bm, mat, smooth=False)
 
 
+def crystal_mesh(name, center, r, h, mat, rot=None, tip=0.36):
+    """Round 44 (Gemhollow): a hexagonal crystal, a six-sided shaft that narrows a little and ends in a point; it stands on `center` and points along +Z, flat-shaded so the facets catch the light."""
+    bm = bmesh.new()
+    sh = h * (1.0 - tip)
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6, radius1=r, radius2=r * 0.86, depth=sh, matrix=Matrix.Translation((0, 0, sh / 2)))
+    bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=6, radius1=r * 0.86, radius2=0.0, depth=h * tip, matrix=Matrix.Translation((0, 0, sh + h * tip / 2)))
+    bmesh.ops.transform(bm, matrix=xform(center, (1, 1, 1), rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
 # ---------------------------------------------------------------- the creature
 class Build:
     def __init__(self, c):
@@ -572,6 +582,12 @@ class Build:
                 self.add(ell("cd", cc, (r_, 0.04, r_), cols[i]))
                 self.add(ell("cd2", cc + Vector((0, -0.02, 0)), (r_ * 0.66, 0.035, r_ * 0.66), cr))
                 self.add(ell("cd3", cc + Vector((0, -0.04, 0)), (r_ * 0.36, 0.03, r_ * 0.36), cols[i]))
+        elif kind == "crystal":  # a white-gold band and five faceted crystals, violet in the middle, cyan beside it, magenta outside
+            sm, mt, ln, wg = self.trim_mats("crystal")
+            band(wg)
+            cols = [mt, sm, ln, sm, mt]
+            for i, x, y, h_, mid in tips:
+                self.add(crystal_mesh("cx", Vector((x, y - 0.02, zt - 0.02)), 0.07 + 0.035 * mid, 0.3 + 0.26 * mid, cols[i], rot=rot_euler(0, (i - 2) * 0.16, 0)))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -645,6 +661,8 @@ class Build:
             "sun": (principled("msun", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3),),
             "star": (emissive("mst", hsl(48, 1.0, 0.72), 4.0),),
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
+            # round 44 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
+            "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
             # round 43 (Sweetmoor): strawberry, mint and lemon gumdrop glass, and a cream sugar white
             "candy": tuple(principled(n, hsl(h_, sa, li), rough=0.16, coat=0.9, sss=0.18, emit=hsl(h_, 0.8, 0.52), estr=0.22) for n, h_, sa, li in (("gst", 350, 0.85, 0.62), ("gmt", 150, 0.6, 0.62), ("glm", 52, 0.95, 0.66))) + (principled("gcr", hsl(40, 0.5, 0.93), rough=0.3, sss=0.3, emit=hsl(40, 0.4, 0.8), estr=0.25),),
         }[kind]
@@ -669,6 +687,8 @@ class Build:
             self.add(tube("mr", [base, base + d * (L + 0.2 * (mid > 0.5))], [0.065 * w, 0.022 * w], mats[0], seg=8))
         elif kind == "star":
             self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
+        elif kind == "crystal":  # a six-sided crystal standing on the base, in one of three colors
+            self.add(crystal_mesh("mx", base, 0.062 * w + 0.02, L * 1.05, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "candy":  # a gumdrop in one of three colors with a sugar-white tip
             self.add(taper_ell("mg", base + d * L * 0.4, (0.1, 0.085, L * 0.5), mats[int(abs(th) * 7 + L * 9) % 3], rot=rot, pinch=0.45, stretch=1.1))
             self.add(ell("mgs", base + d * L * 0.82, (0.04, 0.032, 0.04), mats[3], seg=10, rings=6))
@@ -823,7 +843,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1245,6 +1265,44 @@ def sweet_props(c, rng, fit):
     return props
 
 
+def cave_props(c, rng, fit):
+    """Gemhollow's props: crystals leaning out of the cave floor, loose gems, glow-worm lights, sparks and, from Epic, thin rings of crystal light."""
+    hw, z0, z1 = fit
+    props = []
+    cols = [(272, 0.8, 0.58), (186, 0.85, 0.52), (318, 0.8, 0.6), (46, 0.9, 0.7), (150, 0.7, 0.5)]
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.95, 1.8)
+        hh, sa, li = cols[int(rng.uniform(0, 5)) % 5]
+        m = principled("gem", hsl(hh, sa, li), rough=0.05, coat=1.0, trans=0.2, emit=hsl(hh, 0.85, 0.5), estr=0.6)
+        if i % 3 == 0:  # a loose cut gem
+            props.append(gem_mesh("gemp", P, (0.07 * s, 0.05 * s, 0.09 * s), m, rot=rot_euler(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3))))
+        else:  # a crystal, or a pair leaning apart
+            for k in range(1 if i % 3 == 1 else 2):
+                props.append(crystal_mesh("cry", P + Vector((0.06 * s * k, 0, 0)), 0.035 * s, (0.17 - 0.05 * k) * s, m, rot=rot_euler(0, rng.uniform(-0.5, 0.5) + 0.35 * k, 0)))
+    for i in range(10 + c["rarity"] * 3):  # glow-worm lights and motes
+        hh, sa, li = cols[int(rng.uniform(0, 5)) % 5]
+        props.append(ell("mote", Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8))), (0.026, 0.026, 0.026), emissive("motem", hsl(hh, 0.8, 0.75), 6.0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # white-gold sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(40, 60), 0.7, 0.86), 7.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a ring of crystal light: violet, and a second cyan one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(272 if k == 0 else 186, 0.8, 0.72), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1267,6 +1325,8 @@ def spawn_props(c, rng, fit):
         return bloom_props(c, rng, fit)
     if c.get("set") == "sweetmoor":
         return sweet_props(c, rng, fit)
+    if c.get("set") == "gemhollow":
+        return cave_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

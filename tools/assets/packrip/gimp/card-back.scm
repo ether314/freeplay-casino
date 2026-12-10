@@ -10,6 +10,14 @@
             (loop (+ k 1) (cons (+ cy (* lx (sin b)) (* ly (cos b))) (cons (+ cx (* lx (cos b)) (- (* ly (sin b)))) pts))))
           (fill-poly image layer (reverse pts) color)))))
 
+; round 44: a crystal for the card backs, drawn along angle a from its base (x, y): length len, width w, a light and a dark facet
+(define (back-shard image layer x y a len w c1 c2)
+  (let* ((ca (cos a)) (sa (sin a)))
+    (define (pt u v) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca))))
+    (define (poly . ps) (apply append ps))
+    (fill-poly image layer (poly (pt 0 (* w -0.5)) (pt 0 0) (pt (* len 0.64) 0) (pt len 0) (pt (* len 0.64) (* w -0.43))) c1)
+    (fill-poly image layer (poly (pt 0 0) (pt 0 (* w 0.5)) (pt (* len 0.64) (* w 0.43)) (pt len 0) (pt (* len 0.64) 0)) c2)))
+
 ; round 40: a rank mark, n gems in a row on a shallow arc over a thin bar (one gem a Sprout, three an Ember, five a Prism crown); (x, y) is the middle gem
 (define (rank-mark image layer x y n color core)
   (let loop ((k 0))
@@ -25,7 +33,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (clean (or (equal? theme "bloom") (equal? theme "sweet") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (clean (or (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -314,6 +322,33 @@
                       (begin
                         (fill-ellipse image gl x y (* len 1.8) (* len 1.8) '(110 60 80) (* len 1.2))
                         (sweet-sprinkle image sw x y ang len 3 (list-ref '((255 112 148) (130 232 190) (255 244 226) (255 214 120)) (modulo k 4)))))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Gemhollow: a ring of ten crystals round the compass star (pointing outward, violet and cyan in turn, a gold bead between each pair, a thin ring) and drifting motes (wholly inside the canvas, clear of the title bands)
+    (if cave
+        (let ((cv (new-layer image "crystals" W H LAYER-MODE-NORMAL 96)) (gl (new-layer image "crystal-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(214 200 255))
+          (gimp-edit-fill cv FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (x (+ cx (* 214 (cos a)))) (y (+ cy (* 214 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl x y 52 52 (if (even? k) '(110 60 190) '(40 130 150)) 30)
+                  (if (even? k)
+                      (back-shard image cv x y a 66 34 '(196 150 255) '(130 84 214))
+                      (back-shard image cv x y a 66 34 '(120 232 240) '(52 160 184)))
+                  (fill-ellipse image cv xb yb 7 7 '(255 232 160) 0)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image cv 0.5 0.5 0)
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2.2 4.6)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) (if (even? k) '(70 50 140) '(40 100 120)) (* rad 1.6))
+                        (fill-ellipse image gl x y rad rad (if (even? k) '(220 200 255) '(190 250 255)) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; the compass star: eight points, long on the axes
