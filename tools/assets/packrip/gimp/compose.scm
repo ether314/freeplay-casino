@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -791,8 +791,9 @@
     (if (equal? theme "moon") (moon-land image W H rarity r light glow))
     (if (equal? theme "neon") (neon-land image W H rarity r light glow))
     (if (equal? theme "paper") (paper-land image W H rarity r light glow))
+    (if (equal? theme "fair") (fair-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 55))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 55)))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1453,6 +1454,119 @@
             (loop (+ k 1)))))
     (paper-drop image cf (* u 2) (* u 3) (* u 2) 36)))
 
+;; Fairgleam (round 52): a carnival fairground at dusk. A teal sky that warms through plum to a tomato-orange glow at the horizon, a ferris wheel in silhouette with colored cabins and a rim of bulbs, two big striped tents at the edges (the trunks of this set)
+; with lit doors and flags, strings of bunting with glowing bulbs between them, balloons, a plum ground with an orange crest, and confetti. The optional last argument is the pack label's: the window shows only the top 0.16 to 0.74 of the picture, so the ground moves up (fy) and the sky things down (sy).
+(define (fair-tent image layer cx yb w h rh c1 c2)
+  (let ((x0 (- cx (* w 0.5))) (n 6))
+    (let loop ((k 0))
+      (if (< k n)
+          (let* ((xa (+ x0 (* w (/ k n 1.0)))) (xb (+ x0 (* w (/ (+ k 1) n 1.0)))) (c (if (even? k) c1 c2))
+                 (ea (+ (- x0 (* w 0.05)) (* w 1.1 (/ k n 1.0)))) (eb (+ (- x0 (* w 0.05)) (* w 1.1 (/ (+ k 1) n 1.0)))))
+            (safe-poly image layer (list xa yb xb yb xb (- yb h) xa (- yb h)) (scale-color c 0.8))
+            (safe-poly image layer (list cx (- yb h rh) ea (- yb h) eb (- yb h)) c)
+            (loop (+ k 1)))))
+    (safe-poly image layer (list (- cx (* w 0.12)) yb (- cx (* w 0.12)) (- yb (* h 0.55)) cx (- yb (* h 0.78)) (+ cx (* w 0.12)) (- yb (* h 0.55)) (+ cx (* w 0.12)) yb) '(255 190 100))
+    (safe-poly image layer (list (- cx (* w 0.008)) (- yb h rh) (+ cx (* w 0.008)) (- yb h rh) (+ cx (* w 0.008)) (- yb h rh (* h 0.35)) (- cx (* w 0.008)) (- yb h rh (* h 0.35))) '(60 34 70))
+    (safe-poly image layer (list (+ cx (* w 0.008)) (- yb h rh (* h 0.35)) (+ cx (* w 0.2)) (- yb h rh (* h 0.28)) (+ cx (* w 0.008)) (- yb h rh (* h 0.2))) '(255 214 90))))
+
+; a ferris wheel in silhouette: a rim and an inner ring, twelve spokes, an A-frame stand, colored cabins on the rim and glowing bulbs (on the screen layer `gl`)
+(define (fair-wheel image layer gl cx cy R yg u)
+  (neon-ring image layer cx cy R (* u 5) '(62 30 84))
+  (neon-ring image layer cx cy (* R 0.55) (* u 3) '(62 30 84))
+  (let loop ((k 0))
+    (if (< k 12)
+        (let* ((a (* k 0.5236)) (ca (cos a)) (sa (sin a)) (px (- sa)) (py ca) (hw (* u 1.6)))
+          (safe-poly image layer (list (+ cx (* px hw)) (+ cy (* py hw)) (+ cx (* R ca) (* px hw)) (+ cy (* R sa) (* py hw)) (- (+ cx (* R ca)) (* px hw)) (- (+ cy (* R sa)) (* py hw)) (- cx (* px hw)) (- cy (* py hw))) '(62 30 84))
+          (fill-ellipse image layer (+ cx (* R ca)) (+ cy (* R sa)) (* u 8) (* u 8) (list-ref (list '(214 64 46) '(31 143 138) '(255 214 90)) (modulo k 3)) 0)
+          (loop (+ k 1)))))
+  (safe-poly image layer (list (- cx (* u 3)) cy (+ cx (* u 3)) cy (+ cx (* R 0.5)) yg (- (+ cx (* R 0.5)) (* u 8)) yg) '(52 26 72))
+  (safe-poly image layer (list (- cx (* u 3)) cy (+ cx (* u 3)) cy (+ (- cx (* R 0.5)) (* u 8)) yg (- cx (* R 0.5)) yg) '(52 26 72))
+  (let loop ((k 0))
+    (if (< k 24)
+        (let ((a (* k 0.2618)))
+          (fill-ellipse image gl (+ cx (* R (cos a))) (+ cy (* R (sin a))) (* u 6) (* u 6) '(255 214 120) (* u 3))
+          (loop (+ k 1))))))
+
+; a string of bunting from (x0, y0) to (x1, y1) sagging by `sag` in the middle, a flag hanging from each of its `n` links and a glowing bulb at each joint
+(define (fair-bunting image layer gl x0 y0 x1 y1 sag n u)
+  (let loop ((i 0))
+    (if (< i n)
+        (let* ((t0 (/ i n 1.0)) (t1 (/ (+ i 1) n 1.0))
+               (xa (+ x0 (* (- x1 x0) t0))) (ya (+ y0 (* (- y1 y0) t0) (* sag 4.0 t0 (- 1.0 t0))))
+               (xb (+ x0 (* (- x1 x0) t1))) (yb (+ y0 (* (- y1 y0) t1) (* sag 4.0 t1 (- 1.0 t1))))
+               (xm (* 0.5 (+ xa xb))) (ym (* 0.5 (+ ya yb))) (w (* 0.4 (- xb xa)))
+               (c (list-ref (list '(214 64 46) '(31 143 138) '(255 214 90) '(250 236 208)) (modulo i 4))))
+          (safe-poly image layer (list xa ya xb yb xb (+ yb (* u 1.4)) xa (+ ya (* u 1.4))) '(40 22 56))
+          (safe-poly image layer (list (- xm w) ym (+ xm w) ym xm (+ ym (* u 20))) c)
+          (fill-ellipse image gl xa ya (* u 8) (* u 8) '(150 100 40) (* u 5))
+          (fill-ellipse image gl xa ya (* u 2.6) (* u 2.6) '(255 236 170) 0)
+          (loop (+ i 1))))))
+
+(define (fair-balloon image layer x y r c)
+  (safe-poly image layer (list x (+ y (* r 1.1)) (- x (* r 0.25)) (+ y (* r 4.0)) (- x (* r 0.2)) (+ y (* r 4.0))) '(230 220 210))
+  (fill-ellipse image layer x y r (* r 1.2) c 0)
+  (safe-poly image layer (list (- x (* r 0.18)) (+ y (* r 1.15)) (+ x (* r 0.18)) (+ y (* r 1.15)) x (+ y (* r 1.45))) (scale-color c 0.8))
+  (fill-ellipse image layer (- x (* r 0.36)) (- y (* r 0.42)) (* r 0.22) (* r 0.32) (list 255 255 255) 0))
+
+(define (fair-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.8 fy)))
+  ; the sky: teal overhead, plum in the middle, a tomato-orange glow at the horizon
+  (let ((sk (new-layer image "fair-sky" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(18 52 84))
+    (gimp-context-set-background '(96 44 100))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 0 W (* H 0.42))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.42))
+    (gimp-context-set-foreground '(96 44 100))
+    (gimp-context-set-background '(238 128 88))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (* H 0.42) W (* H 0.58))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.42) (* W 0.5) (* H (+ 0.72 fy)))
+    (gimp-selection-none image))
+  ; the glow of the fair over the horizon
+  (let ((hz (new-layer image "fair-glow" W H LAYER-MODE-SCREEN (+ 40 (* 3 rarity)))) (gl (new-layer image "fair-bulbs" W H LAYER-MODE-SCREEN 100)))
+    (fill-ellipse image hz (* W 0.5) (* H (+ 0.74 fy)) (* W 0.55) (* H 0.12) '(150 70 40) (* W 0.12))
+    ; the ferris wheel, behind the tents
+    (let ((wh (new-layer image "fair-wheel" W H LAYER-MODE-NORMAL 100)))
+      (fair-wheel image wh gl (* W 0.74) (* H (+ 0.42 sy)) (* W 0.17) yg u)
+      ; the tents at the edges
+      (let ((tn (new-layer image "fair-tents" W H LAYER-MODE-NORMAL 100)))
+        (fair-tent image tn (* W 0.12) (+ yg (* u 8)) (* W 0.3) (* H 0.14) (* H 0.12) '(214 64 46) '(250 236 208))
+        (fair-tent image tn (* W 0.9) (+ yg (* u 8)) (* W 0.28) (* H 0.12) (* H 0.11) '(31 143 138) '(250 236 208)))
+      ; strings of bunting between the tents
+      (let ((bn (new-layer image "fair-bunting" W H LAYER-MODE-NORMAL 100)))
+        (fair-bunting image bn gl (* W 0.08) (* H (+ 0.24 sy)) (* W 0.92) (* H (+ 0.2 sy)) (* H 0.07) 9 u)
+        (if (>= rarity 2) (fair-bunting image bn gl (* W 0.08) (* H (+ 0.34 sy)) (* W 0.92) (* H (+ 0.3 sy)) (* H 0.06) 8 u))
+        (if (>= rarity 4) (fair-bunting image bn gl (* W 0.08) (* H (+ 0.14 sy)) (* W 0.92) (* H (+ 0.12 sy)) (* H 0.05) 10 u)))
+      ; balloons high up, none in the middle
+      (let ((bl (new-layer image "fair-balloons" W H LAYER-MODE-NORMAL 100)))
+        (let loop ((k 0))
+          (if (< k (+ 3 rarity))
+              (let* ((x (between r (* W 0.06) (* W 0.94))) (y (* H (+ (between r 0.1 0.38) sy))) (rad (* u (between r 9 14))))
+                (if (> (abs (- x (* W 0.5))) (* W 0.2))
+                    (fair-balloon image bl x y rad (list-ref (list '(214 64 46) '(31 143 138) '(255 214 90) '(226 110 170)) (modulo k 4))))
+                (loop (+ k 1))))))))
+  ; the ground: plum earth with a glowing orange crest and a few specks of sawdust
+  (let ((gr (new-layer image "fair-ground" W H LAYER-MODE-NORMAL 100)) (ec (new-layer image "fair-crest" W H LAYER-MODE-NORMAL 70)) (ph (between r 0 6)))
+    (dune-ridge image gr W H (+ 0.8 fy) 0.008 1.5 ph '(78 40 96) '(28 16 50) 0.2)
+    (dune-crest image ec W H (+ 0.8 fy) 0.008 1.5 ph 0.005 '(255 170 96))
+    (let loop ((k 0))
+      (if (< k 40)
+          (let ((x (between r (* W 0.02) (* W 0.98))) (y (* H (between r (+ 0.84 fy) (+ 0.98 fy)))))
+            (if (< y (- H 4.0)) (fill-ellipse image gr x y (* u 2.4) (* u 1.2) '(150 104 74) 0))
+            (loop (+ k 1))))))
+  ; confetti: little bright specks, more on the rarer cards, none behind the creature
+  (let ((cf (new-layer image "fair-confetti" W H LAYER-MODE-NORMAL 100)))
+    (let loop ((k 0))
+      (if (< k (+ 10 (* 4 rarity)))
+          (let* ((x (between r (* W 0.05) (* W 0.95))) (y (* H (between r 0.08 0.76))) (q (* u (between r 2.5 4.5))) (a (between r 0 6.28))
+                 (c (list-ref (list '(255 214 90) '(255 120 90) '(110 220 210) '(250 236 208)) (modulo k 4))))
+            (if (> (+ (expt (- x (* W 0.5)) 2) (expt (- y (* H 0.5)) 2)) (expt (* W 0.2) 2))
+                (safe-poly image cf (append (rot-pt x y (- q) (* q -0.7) a) (rot-pt x y q (* q -0.7) a) (rot-pt x y q (* q 0.7) a) (rot-pt x y (- q) (* q 0.7) a)) c))
+            (loop (+ k 1)))))))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1478,7 +1592,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1489,7 +1603,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
