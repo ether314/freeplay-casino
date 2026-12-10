@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -788,8 +788,9 @@
     (if (equal? theme "sweet") (sweet-land image W H rarity r light glow))
     (if (equal? theme "cave") (cave-land image W H rarity r light glow))
     (if (equal? theme "storm") (storm-land image W H rarity r light glow))
+    (if (equal? theme "moon") (moon-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 55)))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 55))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1118,6 +1119,116 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image rn 0.4 0.4 0)))
 
+;; Hollowmoon (round 48): a pumpkin patch under a harvest moon. A plum night sky with a huge orange moon behind thin clouds and a few bats, dark hills, two crooked trees at the edges (the trunks of this set; the
+; right one holds a glowing lantern), a soil ground with orange pumpkins at the front, green wisps, and ground fog. The optional last argument shifts the trees and pumpkins down by that fraction of the height.
+; a tapered strip from (x0, y0) to (x1, y1), w0 wide at the start and w1 at the end (a branch)
+(define (taper-quad image layer x0 y0 x1 y1 w0 w1 color)
+  (let* ((dx (- x1 x0)) (dy (- y1 y0)) (len (max 1.0 (sqrt (+ (* dx dx) (* dy dy))))) (nx (/ (- dy) len)) (ny (/ dx len)))
+    (safe-poly image layer (list (+ x0 (* nx w0 0.5)) (+ y0 (* ny w0 0.5)) (+ x1 (* nx w1 0.5)) (+ y1 (* ny w1 0.5)) (- x1 (* nx w1 0.5)) (- y1 (* ny w1 0.5)) (- x0 (* nx w0 0.5)) (- y0 (* ny w0 0.5))) color)))
+
+; a bat with scalloped wings, `s` px from the body to a wing tip
+(define (moon-bat image layer x y s color)
+  (let* ((rt (list (cons 0.08 -0.42) (cons 0.14 -0.2) (cons 0.5 -0.44) (cons 1.0 -0.22) (cons 0.82 0.04) (cons 0.76 0.22) (cons 0.56 0.04) (cons 0.42 0.26) (cons 0.22 0.04) (cons 0.1 0.2)))
+         (lf (map (lambda (p) (cons (- (car p)) (cdr p))) (reverse rt)))
+         (pts (append (list (cons 0.0 -0.2)) rt (list (cons 0.0 0.1)) lf)))
+    (safe-poly image layer (apply append (map (lambda (p) (list (+ x (* s (car p))) (+ y (* s (cdr p))))) pts)) color)))
+
+; a pumpkin: a wide orange body with two lighter ribs on each side, a dark seam, and a green stem
+(define (moon-pumpkin image layer x y s c)
+  (fill-ellipse image layer x y s (* s 0.78) (scale-color c 0.82) 0.8)
+  (fill-ellipse image layer (- x (* s 0.46)) y (* s 0.52) (* s 0.74) c 0.8)
+  (fill-ellipse image layer (+ x (* s 0.46)) y (* s 0.52) (* s 0.74) c 0.8)
+  (fill-ellipse image layer x y (* s 0.4) (* s 0.78) (scale-color c 1.12) 0.8)
+  (fill-ellipse image layer (- x (* s 0.3)) (- y (* s 0.28)) (* s 0.22) (* s 0.12) (scale-color c 1.25) 1.0)
+  (taper-quad image layer x (- y (* s 0.7)) (+ x (* s 0.08)) (- y (* s 1.05)) (* s 0.24) (* s 0.16) '(74 96 40)))
+
+; a crooked tree standing on (x, yb), `h` tall and leaning, its branches reaching toward the middle (dir 1 reaches right, -1 left)
+(define (moon-tree image layer x yb h w dir r color)
+  (let* ((tx (+ x (* dir h 0.05))) (ty (- yb h)))
+    (taper-quad image layer x yb tx ty w (* w 0.3) color)
+    (let loop ((k 0) (fr (list 0.3 0.5 0.68 0.84)))
+      (if (pair? fr)
+          (let* ((f (car fr)) (bx (+ x (* (- tx x) f))) (by (- yb (* h f))) (len (* h (between r 0.22 0.36) (- 1.1 f))) (a (between r 0.2 0.8))
+                 (ex (+ bx (* dir len (cos a)))) (ey (- by (* len (sin a)))))
+            (taper-quad image layer bx by ex ey (* w 0.5 (- 1.2 f)) (* w 0.14) color)
+            (taper-quad image layer (+ bx (* (- ex bx) 0.6)) (+ by (* (- ey by) 0.6)) (+ ex (* dir len 0.2)) (- ey (* len 0.28)) (* w 0.14) (* w 0.05) color)
+            (loop (+ k 1) (cdr fr)))))))
+
+(define (moon-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define dy (if (pair? opt) (* H (car opt)) 0.0))
+  ; the sky: deep plum overhead, violet-magenta toward the horizon
+  (let ((sk (new-layer image "moon-sky" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(20 8 40))
+    (gimp-context-set-background '(96 40 96))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.74)))
+  ; the element's own light, soft, so a card still belongs to its element
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 12 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.5) (* W 0.3) (* H 0.26) (scale-color glow 0.5) (* W 0.12)))
+  ; the harvest moon, big and orange, with a wide glow and a few darker seas
+  (let ((mg (new-layer image "moon-glow" W H LAYER-MODE-SCREEN (+ 22 (* 2 rarity)))) (mo (new-layer image "moon" W H LAYER-MODE-NORMAL 100)) (mx (* W (between r 0.58 0.72))) (my (* H (between r 0.2 0.28))) (mr (* W 0.19)))
+    (fill-ellipse image mg mx my (* mr 1.9) (* mr 1.9) '(130 52 44) (* W 0.12))
+    (fill-ellipse image mo mx my mr mr '(255 168 62) 0.8)
+    (fill-ellipse image mo (- mx (* mr 0.1)) (- my (* mr 0.1)) (* mr 0.8) (* mr 0.8) '(255 196 104) (* mr 0.3))
+    (fill-ellipse image mo (- mx (* mr 0.32)) (- my (* mr 0.1)) (* mr 0.2) (* mr 0.16) '(238 140 52) (* mr 0.05))
+    (fill-ellipse image mo (+ mx (* mr 0.28)) (+ my (* mr 0.3)) (* mr 0.26) (* mr 0.2) '(238 140 52) (* mr 0.05))
+    (fill-ellipse image mo (+ mx (* mr 0.12)) (- my (* mr 0.42)) (* mr 0.12) (* mr 0.1) '(238 140 52) (* mr 0.03))
+    ; thin clouds across the moon
+    (let ((cl (new-layer image "moon-clouds" W H LAYER-MODE-NORMAL 70)))
+      (fill-ellipse image cl (- mx (* mr 0.3)) (+ my (* mr 0.35)) (* mr 1.5) (* mr 0.07) '(48 22 70) 3.0)
+      (fill-ellipse image cl (+ mx (* mr 0.5)) (- my (* mr 0.15)) (* mr 1.1) (* mr 0.05) '(52 24 74) 3.0)
+      (fill-ellipse image cl (* W 0.18) (* H 0.14) (* W 0.2) (* H 0.025) '(44 20 66) 3.0)
+      (plug-in-gauss RUN-NONINTERACTIVE image cl (* W 0.03) (* W 0.012) 0))
+    ; bats across the sky, more of them on rarer cards
+    (let ((bt (new-layer image "bats" W H LAYER-MODE-NORMAL 100)))
+      (let loop ((k 0))
+        (if (< k (+ 2 rarity))
+            (let ((x (if (< k 2) (+ mx (* mr (between r -0.7 0.7))) (* W (between r 0.1 0.9)))) (y (if (< k 2) (+ my (* mr (between r -0.6 0.5))) (* H (between r 0.08 0.5)))) (s (* u (between r 12 26))))
+              (moon-bat image bt x y s '(24 10 40))
+              (loop (+ k 1)))))))
+  ; far hills, dark plum
+  (let ((hl (new-layer image "far-hills" W H LAYER-MODE-NORMAL 96)) (ph (between r 0 6)))
+    (dune-ridge image hl W H 0.68 0.03 1.6 ph '(52 24 78) '(30 12 52) 0.16))
+  ; two crooked trees at the edges; the right one carries a lantern from Uncommon
+  (let ((tr (new-layer image "trees" W H LAYER-MODE-NORMAL 100)) (lg (new-layer image "lantern-glow" W H LAYER-MODE-SCREEN 90)))
+    (moon-tree image tr (* W 0.07) (+ dy (* H 1.0)) (* H 0.95) (* W 0.11) 1 r '(18 8 30))
+    (moon-tree image tr (* W 0.95) (+ dy (* H 1.0)) (* H 0.8) (* W 0.095) -1 r '(18 8 30))
+    (if (>= rarity 1)
+        (let ((lx (* W 0.8)) (ly (+ dy (* H 0.34))))
+          (taper-quad image tr lx (- ly (* H 0.08)) lx ly (* u 2) (* u 2) '(18 8 30))
+          (fill-ellipse image lg lx (+ ly (* H 0.025)) (* W 0.07) (* H 0.09) '(170 80 20) (* W 0.04))
+          (safe-poly image tr (list (- lx (* u 9)) ly (+ lx (* u 9)) ly (+ lx (* u 9)) (+ ly (* H 0.05)) (- lx (* u 9)) (+ ly (* H 0.05))) '(255 176 60))
+          (safe-poly image tr (list (- lx (* u 5)) (+ ly (* H 0.006)) (+ lx (* u 5)) (+ ly (* H 0.006)) (+ lx (* u 5)) (+ ly (* H 0.044)) (- lx (* u 5)) (+ ly (* H 0.044))) '(255 226 130)))))
+  ; the ground: dark plum soil with a thin orange moonlit crest
+  (let* ((ph (between r 0 6)) (fl (new-layer image "floor-soil" W H LAYER-MODE-NORMAL 96)) (ic (new-layer image "floor-crest" W H LAYER-MODE-NORMAL 55)))
+    (dune-ridge image fl W H 0.81 0.012 2.0 ph '(78 38 70) '(22 10 34) 0.28)
+    (dune-crest image ic W H 0.81 0.012 2.0 ph 0.008 '(236 142 70)))
+  ; pumpkins in the front, bigger and nearer at the bottom, kept clear of the middle where the creature's feet are
+  (let ((pk (new-layer image "pumpkins" W H LAYER-MODE-NORMAL 100)) (pg (new-layer image "pumpkin-glow" W H LAYER-MODE-SCREEN 55)))
+    (let loop ((k 0))
+      (if (< k (+ 5 rarity))
+          (let* ((side (if (even? k) 0 1)) (x (* W (if (= side 0) (between r 0.03 0.3) (between r 0.7 0.97)))) (y (+ dy (* H (between r 0.89 0.99)))) (s (* u (between r 22 44))))
+            (fill-ellipse image pg x y (* s 1.5) (* s 1.1) '(120 56 16) (* s 0.6))
+            (moon-pumpkin image pk x y s (list 232 (ri (between r 100 124)) 22))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image pk 0.5 0.5 0))
+  ; ground fog in violet
+  (let ((m1 (new-layer image "ground-fog" W H LAYER-MODE-SCREEN 30)))
+    (fill-ellipse image m1 (* W 0.5) (* H 0.78) (* W 0.6) (* H 0.045) '(140 90 160) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image m1 (* W 0.03) (* W 0.012) 0))
+  ; wisps: small green and amber dots with a soft glow, more on rarer cards
+  (let ((gw (new-layer image "wisps" W H LAYER-MODE-SCREEN 90)))
+    (let loop ((k 0))
+      (if (< k (+ 12 (* 4 rarity)))
+          (let* ((x (between r (* W 0.05) (* W 0.95))) (y (* H (between r 0.3 0.82))) (rad (* u (between r 2.5 4.5))))
+            (if (> (+ (expt (- x (* W 0.5)) 2) (expt (- y (* H 0.5)) 2)) (expt (* W 0.2) 2))
+                (begin
+                  (fill-ellipse image gw x y (* rad 2.6) (* rad 2.6) (if (even? k) '(40 110 80) '(130 90 30)) (* rad 1.6))
+                  (fill-ellipse image gw x y rad rad (if (even? k) '(170 255 210) '(255 220 150)) 0)))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image gw 0.5 0.5 0)))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1143,7 +1254,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1154,7 +1265,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
