@@ -1271,3 +1271,16 @@ export const artDiceClimb = () => {
   });
   return frame('diceclimb', ...out);
 };
+
+export const artMailboxMix = () => {
+  // six mailboxes in a row with letters; three of them (a loop) outlined gold
+  const out = [];
+  const L = ['C', 'A', 'B', 'E', 'F', 'D'];
+  L.forEach((ch, i) => {
+    const x = 6 + i * 31;
+    out.push(el('rect', { x, y: 56, width: 27, height: 34, rx: 6, fill: '#e9edf5', stroke: i < 3 ? GOLD : '#7a8aa0', 'stroke-width': i < 3 ? 4 : 2 }));
+    out.push(el('rect', { x: x + 5, y: 62, width: 17, height: 4, rx: 2, fill: INK }));
+    out.push(el('text', { x: x + 13.5, y: 82, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: INK }, ch));
+  });
+  return frame('mailbox', ...out);
+};
