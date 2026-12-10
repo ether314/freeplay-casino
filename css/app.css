@@ -2710,3 +2710,16 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 /* UI-1725-1: Roulette's bet chips at 320 by 568 (this rule, max-height 600) were 40 px with 6 px between them: tools/ui/tap-gap.cjs counts 3 pairs on roulette and 3 on rouletteboost. The gap is 8 px now. */
 /* UI-1725-1: Gem Dig's 5 by 5 grid at 320 px (features lane's minigames.css, gap 6px): its cells are under 44 px there, and tools/ui/tap-gap.cjs found 6 px between neighbours. An override here keeps the features lane's file as it is. */
 @media (max-width: 340px) { body .gd-grid { gap: 8px; } }
+
+/* UI-1730-1: Mines on a phone held sideways, 667 by 375 and 844 by 390 (at 568 by 320 the stack puts Start below the fold, so that height keeps the set 1729 layout). The readout and the grid stay in the left column; the mine message, the bet dock and the mode row stack in the right column, so nothing sits below the fold and the grid is not squeezed under the sticky dock. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 430px) {
+  body .game.mines { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+  body .game.mines > .game-head { grid-column: 1 / -1; }
+  body .game.mines > .mn-screen { display: contents; }
+  body .game.mines .mn-readout { grid-column: 1; grid-row: 2; zoom: 0.7; justify-self: center; }
+  body .game.mines .mn-grid { grid-column: 1; grid-row: 3; justify-self: center; width: min(380px, 92vw, calc(100vh - 214px)); }
+  body .game.mines .dice-message { grid-column: 2; grid-row: 2; }
+  body .game.mines > .bj-panel { grid-column: 2; grid-row: 3; position: static; max-width: none; margin-top: 0; zoom: 0.9; }
+  body .game.mines > .dice-modes { grid-column: 2; grid-row: 4; }
+  body .game.mines > .hint { grid-column: 1 / -1; }
+}

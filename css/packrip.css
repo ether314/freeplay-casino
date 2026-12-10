@@ -230,6 +230,24 @@
 .pr-face .pr-name { left: 8.6%; top: 4.46%; width: 71%; height: 6.7%; display: flex; align-items: center; font-family: var(--display); font-weight: 700; font-size: 5.2cqw; letter-spacing: 0.01em; white-space: nowrap; color: #20122e; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
 .pr-face .pr-name.long { font-size: 4.4cqw; }
 .pr-face .pr-name.xl { font-size: 3.7cqw; }
+/* name-plate ornaments (round 50): a small shape of the set's own kind, in the set's color, on each side of the name; none on the small faces */
+.pr-face:not(.mini) .pr-name::before, .pr-face:not(.mini) .pr-name::after { content: ''; flex: none; width: 0.82em; height: 0.82em; background: var(--ornbg, linear-gradient(160deg, color-mix(in srgb, var(--ornc, #8156cb) 55%, #fff), var(--ornc, #8156cb) 50%, color-mix(in srgb, var(--ornc, #8156cb) 70%, #1a0a28))); clip-path: var(--ornp, circle(50%)); }
+.pr-face:not(.mini) .pr-name::before { margin-right: 0.42em; } .pr-face:not(.mini) .pr-name::after { margin-left: 0.42em; }
+.pr-face[data-set='glowfen'] { --ornp: circle(50%); --ornc: #3c9a2a; }
+.pr-face[data-set='starfall'] { --ornp: polygon(50% 0%, 62% 35%, 98% 38%, 70% 60%, 80% 96%, 50% 75%, 20% 96%, 30% 60%, 2% 38%, 38% 35%); --ornc: #c98700; }
+.pr-face[data-set='frostveil'] { --ornp: polygon(50% 0%, 64% 25%, 93% 25%, 79% 50%, 93% 75%, 64% 75%, 50% 100%, 36% 75%, 7% 75%, 21% 50%, 7% 25%, 36% 25%); --ornc: #3a8fd0; }
+.pr-face[data-set='tidepool'] { --ornp: circle(50%); --ornc: #1d9bb8; }
+.pr-face[data-set='cindervale'] { --ornp: polygon(50% 0%, 66% 24%, 86% 50%, 84% 78%, 66% 96%, 50% 100%, 34% 96%, 16% 78%, 14% 50%, 30% 34%, 40% 14%); --ornc: #d9480f; }
+.pr-face[data-set='cloudreach'] { --ornp: polygon(22% 100%, 7% 86%, 5% 64%, 19% 50%, 28% 30%, 46% 18%, 64% 26%, 72% 40%, 88% 44%, 97% 64%, 92% 88%, 80% 100%); --ornc: #4a86d8; }
+.pr-face[data-set='gearwick'] { --ornp: polygon(86% 44%, 100% 45%, 100% 55%, 86% 56%, 79% 71%, 89% 82%, 82% 89%, 71% 79%, 56% 86%, 55% 100%, 45% 100%, 44% 86%, 29% 79%, 18% 89%, 11% 82%, 21% 71%, 14% 56%, 0% 55%, 0% 45%, 14% 44%, 21% 29%, 11% 18%, 18% 11%, 29% 21%, 44% 14%, 45% 0%, 55% 0%, 56% 14%, 71% 21%, 82% 11%, 89% 18%, 79% 29%); --ornc: #a8691a; }
+.pr-face[data-set='sandmere'] { --ornp: polygon(50% 0%, 80% 50%, 50% 100%, 20% 50%); --ornc: #c2573a; }
+.pr-face[data-set='gloomwood'] { --ornp: polygon(50% 0%, 78% 22%, 92% 52%, 72% 86%, 52% 100%, 48% 100%, 28% 86%, 8% 52%, 22% 22%); --ornc: #2f8f4e; }
+.pr-face[data-set='dawnpetal'] { --ornp: polygon(50% 0%, 74% 14%, 92% 42%, 86% 72%, 64% 94%, 50% 100%, 36% 94%, 14% 72%, 8% 42%, 26% 14%); --ornc: #d4458a; }
+.pr-face[data-set='sweetmoor'] { --ornp: polygon(64% 23%, 69% 21%, 75% 21%, 80% 23%, 84% 26%, 86% 31%, 86% 37%, 84% 42%, 80% 46%, 36% 77%, 31% 79%, 25% 79%, 20% 77%, 16% 74%, 14% 69%, 14% 63%, 16% 58%, 20% 54%); --ornbg: linear-gradient(90deg, #ef476f 0 25%, #ffd166 0 50%, #06d6a0 0 75%, #4cc9f0 0); }
+.pr-face[data-set='gemhollow'] { --ornp: polygon(50% 0%, 78% 22%, 78% 70%, 50% 100%, 22% 70%, 22% 22%); --ornc: #7d4fd6; }
+.pr-face[data-set='stormcrest'] { --ornp: polygon(60% 0%, 18% 56%, 46% 56%, 34% 100%, 84% 40%, 54% 40%); --ornc: #d9a400; }
+.pr-face[data-set='hollowmoon'] { --ornp: polygon(81% 13%, 65% 4%, 47% 2%, 30% 6%, 15% 17%, 5% 32%, 2% 50%, 5% 68%, 15% 83%, 30% 94%, 47% 98%, 65% 96%, 81% 87%, 75% 84%, 62% 86%, 49% 83%, 38% 75%, 31% 63%, 28% 50%, 31% 37%, 38% 25%, 49% 17%, 62% 14%, 75% 16%); --ornc: #e0741a; }
+.pr-face[data-set='neonvale'] { --ornp: polygon(0% 22%, 50% 62%, 100% 22%, 100% 52%, 50% 92%, 0% 52%); --ornc: #d12cae; }
 .pr-face .pr-orb { left: 84.7%; top: 5.13%; width: 7.5cqw; height: 7.5cqw; border-radius: 50%; background: var(--oimg, none) center / contain no-repeat, radial-gradient(circle at 35% 30%, #fff, var(--e1) 25%, var(--e2) 65%, var(--e3)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
 .e-ember .pr-orb { --oimg: url('../assets/packrip/orb-ember.webp'); } .e-aurum .pr-orb { --oimg: url('../assets/packrip/orb-aurum.webp'); } .e-grove .pr-orb { --oimg: url('../assets/packrip/orb-grove.webp'); }
 .e-gale .pr-orb { --oimg: url('../assets/packrip/orb-gale.webp'); } .e-tide .pr-orb { --oimg: url('../assets/packrip/orb-tide.webp'); } .e-umbra .pr-orb { --oimg: url('../assets/packrip/orb-umbra.webp'); }
