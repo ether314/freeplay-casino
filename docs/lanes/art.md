@@ -14658,7 +14658,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 17, written 2026-12-10): (a) Lucky Wheel, then (b) the shared ladder picture, then (c) picture-gap check.
+NEXT (queue 18, written 2026-12-10): (c) the layout audit of every route this lane changed (queue 18 a and b are done).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14745,6 +14745,16 @@ Queue 16, bands 105,000 to 109,500 (2026-12-10): 105,000 and 106,500 no defect (
 Queue 16, bands 111,000 and 112,500 (2026-12-10): DEFECT Random Walk (copy "three steps of plus or minus one", the picture was a coin with a multiplier tag and no steps; Random Walk Boost shared it): fixed with `artRandomWalk` (a number line with a three-step path ending one below the start), wired for walk and walkboost. The rest of the band (Random Walk Boost, Lucky Wheel Boost, Whack-a-Gem, Stack Tower, Quick Draw, Gem Catch, Gem Echo, High Striker, the pick-cards tile) read as their copy. Queue 16 complete: the whole lobby page has been read band by band, from 52,500 to 113,607 px (earlier bands in queue 12 and the lane's band list).
 
 QUEUE 17 (written 2026-12-10, each item names its check):
-- (a) Lucky Wheel and Lucky Wheel Boost share `lobby.artWheel` with the other wheel tiles (Compass Pick, Orbit Match and Ring Echo were moved off it). Read the picture against the copy ("one spin"); give it a picture only if the copy names something the wheel does not show. Check: tile read at 390, audit on the luckywheel routes.
-- (b) `lobby.artLadder` is the picture of Random Walk (moved off) and about three other tiles. Count its uses in `js/main.js` and read each tile against its copy; change only a tile whose copy the picture contradicts. Check: each changed tile read at 390, audit on its routes.
-- (c) Picture-gap check: `node tools/ui/picture-gap.cjs --min 10` (the art lane's new pictures must not sit close to the game's own frame). Check: the exit code is 0, or the gap is fixed in the art's own CSS.
+- (a) DONE, no change: Lucky Wheel's copy says "one spin" and the wheel shows one spin. Original item: Lucky Wheel and Lucky Wheel Boost share `lobby.artWheel` with the other wheel tiles (Compass Pick, Orbit Match and Ring Echo were moved off it). Read the picture against the copy ("one spin"); give it a picture only if the copy names something the wheel does not show. Check: tile read at 390, audit on the luckywheel routes.
+- (b) DONE, a defect: Ladder and Ladder Boost (copy "climb five rungs") showed the coin with a multiplier tag; fixed with `artLadderRungs` (a ladder with five rungs and a marker). Original item: `lobby.artLadder` is the picture of Random Walk (moved off) and about three other tiles. Count its uses in `js/main.js` and read each tile against its copy; change only a tile whose copy the picture contradicts. Check: each changed tile read at 390, audit on its routes.
+- (c) DONE: picture-gap check exit 0, 101 of 360 routes measured, none closer than 10 px. Original item: `node tools/ui/picture-gap.cjs --min 10` (the art lane's new pictures must not sit close to the game's own frame). Check: the exit code is 0, or the gap is fixed in the art's own CSS.
+
+Queue 17 (2026-12-10): (a) Lucky Wheel: no change. (b) Ladder and Ladder Boost: DEFECT (copy "climb five rungs", picture a coin with a multiplier tag): fixed with `artLadderRungs` (a ladder with five rungs), wired for ladder and ladderboost; audit clean at 320 and 390. (c) picture-gap check: exit 0, none closer than 10 px.
+
+QUEUE 18 (written 2026-12-10, each item names its check):
+- (a) `lobby.artCoinFlip` (five tiles): read each tile against its copy (a coin flip, a coin with heads or tails). Change only a tile whose copy the picture contradicts. Check: each tile read at 390, audit on its routes.
+- (b) `lobby.artQuadHeads` (four tiles, Quad Heads and boost read fine earlier): read the other two against their copy. Check: each changed tile read at 390, audit on its routes.
+- (c) Layout audit of every route this lane changed this session: `node tools/ui/audit.cjs --ids <the list>` with the list written in the notes (run in the foreground, a time limit of ten minutes). Check: exit 0.
+
+Queue 18 (a) coin-flip tiles (2026-12-10): DEFECT Edge Walk (and boost) (copy "walk from 0 · reach +2 or -4 first", picture a single coin): fixed with `artEdgeWalk` (a number line from -4 to +2, start at 0, the two edges gold), wired for edgewalk and edgewalkboost; audit clean at 320 and 390. Coin Flip ("right call pays 2.04×", a coin) and First Tail (one coin) read as their copy, no change.
+Queue 18 (b) quad-heads tiles (2026-12-10): Quad Heads and boost (four coins, all heads), Longest Run and boost (four coins, a run of heads) read as their copy, no change.
