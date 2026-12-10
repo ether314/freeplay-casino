@@ -51915,3 +51915,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Fold-check at 1280 by 800 for the list pages (arcade, progress, play-money): these have no action button (NO-BUTTON), so record their first control's bottom instead. Check: the first control bottom per page written here.
   5. Keyboard at 320 by 568 for the dock routes (mines, keno, packrip): `audit keyboard --ids mines,keno,packrip --widths 320`. Check: exit 0 or each finding named.
 - Start: queue item 3 (re-run the 320 by 568 overlap on chunks 01 and 03).
+- set 1626 (queue 3 of set 1625): the 320 by 568 overlap sweep on chunks 01 and 03 again: chunk 01 `known 34; overlapping pairs 0` (76 routes, exit 0), chunk 03 `known 1; overlapping pairs 0` (77 routes, 134 behind a modal, exit 0). The known counts match set 1585 (mines and minesboost 33 each, sicbo and sicboboost... now in chunk 01 with the 34; arcade in chunk 03). No new pair.
+- Queue status (set 1626): item 3 done. Next: item 1 (Pack Rip's Binder button placement at 320 by 568). Start: read `js/games/packrip.js` 548 and 578 and the `.pr-actions` rule.
