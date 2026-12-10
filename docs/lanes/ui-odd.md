@@ -6210,3 +6210,17 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. Contrast on the six: `node tools/ui/audit.cjs contrast --report <file>` on the six, in the background with a wait for its exit. Exit 0.
 
 - Next: item 1 of set 1305 (picture gap on the six new routes).
+
+## Set 1305 (2026-12-10): picture gap, portrait fold and contrast on the new games; all pass
+- Item 1, picture gap (`picture-gap.cjs --min 10 --ids <six>`): exit 0, but it measured 0 pictures: none of the six routes has a picture block. The pass means "nothing to measure", not a measured gap.
+- Item 2, portrait fold at 390 by 844 (`fold-check.cjs --ids <six>`): 6 routes, 6 action buttons, folds 0. Exit 0.
+- Item 3, contrast (`audit.cjs contrast --ids <six> --report`): `CONTRAST: clean (12 screens at 390, 1280 px)`, exit 0; report `DONE exit=0`.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the UI-only queue is empty again. Set 1306 takes the Vision list below.
+
+## Vision list (for set 1306; each has a check before it enters the queue)
+1. Keyboard reach and focus outline on the three new games' Paytable and "Your numbers" dialogs at 568 by 320 (landscape). Check: `focus-return.cjs` at a landscape viewport, if it takes one; otherwise record that it does not.
+2. Calm/Wild row on the four games-lane boosts still below the fold (Domino Chain, Compass Pick, Orbit Match, Ring Echo). Games-lane change (cross-lane.md); not made here.
+3. Stage art at 568 by 320 (Slots, sins, gem and vault stages): trade-off recorded in set 1281; reopen only if a stage can shrink without dropping a button under 44 px.
+4. Pick Box at 568 by 320: structural (full-width pick frame); needs a games-lane change.
+5. Tap sizes on the chips at 568 by 320 (32 to 40 px after zoom): recorded exception on Cycle Count and four routes (set 1291). Check the exception list still matches `tapsize.cjs`.
