@@ -1,6 +1,9 @@
 ## Art lane: the Mines lobby tile on a 125 percent screen is a whole picture that reads sharper
 
 On a screen set to 125 percent, the Mines lobby tile now uses a 600 pixel copy of the whole picture. The old 800 copy read 38.7 to 43.1 dB at the tile sizes and was up to 2.4 times its box; the new copy reads 43.6 to 45.6 dB and is at most 1.8 times its box. It is 17 KB on disk (it was 11.5 KB). Other screens keep their copies.
+## UI lane: the gem and coin games' Launch and Drop fit on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right. Launch and Drop now sit above the fold at both sizes (they were at 824 to 882px), with no overlaps and no touch target under 44px.
 
 ## Games lane: new game Mirror Dice and Mirror Dice Boost
 
