@@ -52620,3 +52620,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: the lobby coin over the welcome frame at 320 by 568 is decoration; measure its overlap with the frame's text (`getBoundingClientRect` against the title) and record. Check: no text under the coin; recorded.
 5. Close set 1708 with one line each in these notes, then ship.
 - Queue status (set 1708): none done. Start: item 1.
+- set 1708 item 1 (Sic Bo at 320 by 568, true scroll 0, `getBoundingClientRect`): the top bar's bottom edge is at 105 css px and the chip row's top at 374 css px. No overlap. The clipped edge seen in set 1704 was the shot tool's scrolled view, not the page at scroll 0. Pass; no change, so item 2 is not needed.
+- set 1708 item 3 (true scroll 0 on Keno, Crash, Wheel and Dice at 320 by 568): bar bottom 105 px; chip rows at 1377 (Keno, below the fold and reached by scrolling), 376 (Crash), 446 (Wheel), 211 (Dice). None overlaps the bar. Pass; no change.
+- Queue status (set 1708): items 1 to 3 done; item 2 not needed; item 4 (lobby coin measurement) and item 5 (close) open.
+- set 1708 item 4 (lobby welcome coin vs the title at 320 by 568): the title box is at x 36 to 284, y 184 to 243 css px (`getBoundingClientRect`). The coin has no DOM element of its own (the class search found none), so its box is read from the 2x shot (`lobby-320-1.png`): about y 131 to 180 css px, above the title's top edge. No text under the coin. Pass; no change.
+- set 1708 item 5: closed with items 1, 3 and 4 above; item 2 not needed. No code changed, so no CHANGELOG entry.
+- Queue status (set 1708): all done. Next: write set 1709. Open question for the next session: the Vision list is now mostly measurements that pass. Item to try next: a real layout change, with a before and after, on the Keno Play reach at 320 by 568 (accepted in sets 1701 and 1703, not changed).
+
+## Set 1709 (written when set 1708 closed; each item names its check)
+1. Keno's Play reach at 320 by 568 (the open decision from set 1708): the board is six cells across at this width, so an eight-across grid would be 33 px per cell, under the 44 px tap target. Decision: keep the grid; Play stays in the sticky bet line and is reached by scrolling. Record as decided; no change.
+2. "This session" value wrap on "Your numbers" (set 1706): the value comes from js/main.js line 845 and joins its parts with non-breaking spaces; a fix there is a shared-file change that reaches every route, so it is parked, not made here. Record as parked with the reason; not a block.
+3. Regression run after sets 1700 to 1708: `node tools/ui/audit.cjs` (default layout, every route at six widths). Check: exit 0, or each finding fixed in its CSS and named in the commit.
+4. `node tools/ui/keyboard`: not a tool; instead `node tools/ui/focus-return.cjs --width 320 --height 568` already passed (set 1704). Record that the keyboard path was covered there.
+5. Close set 1709 with one line each in these notes, then ship.
+- Queue status (set 1709): none done. Start: item 3 (the audit), since items 1, 2 and 4 are decisions recorded above.
