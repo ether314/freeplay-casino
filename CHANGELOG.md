@@ -2,6 +2,10 @@
 
 Three heaps of 1 to 7 sticks are drawn at random, then the game plays the winning move of the game of Nim for you if there is one (a move that leaves the other player a position they cannot win from), taking the fewest sticks it can, and shows it. The number of sticks that move takes (1 to 7) pays, and a lost position (the heap sizes XOR to 0) pays a little. 96.0000% exact over all 343 positions (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lost position or a move of 1 to 3 sticks). The simulator checks the winning moves a second way by a brute-force search of the whole game.
 
+## Art lane: the whack booth's awning is lit
+
+The whack backdrop's awning is cloth now, not a flat glow: red and cream stripes with shading and a scalloped edge, lit by one soft light above the booth. The bulbs and the wall are unchanged. Layout and contrast are unchanged.
+
 ## Art lane: the pride backdrop's rays fan from the base
 
 The pride backdrop's rays now start at the bottom centre and fan out, bright at the base and dimmer at the tips. Before, each ray pointed the wrong way, so the fan did not start at the base. Pride's layout and contrast are unchanged.
