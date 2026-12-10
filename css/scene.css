@@ -194,7 +194,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 
 .mg:has(.gc-field) .mg-stage { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.st-board) .mg-stage { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.wg-grid) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.wg-grid) .mg-stage { background: image-set(url('../assets/bg-whack-1200.webp') 1x, url('../assets/bg-whack-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.gp-grid) .mg-stage { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.qd-pad) .mg-stage { background: url('../assets/bg-draw.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg .gc-field { background: none; }
@@ -210,7 +210,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 
 .art.art-catch { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-stack { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
-.art.art-whack { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-whack { background: image-set(url('../assets/bg-whack-1200.webp') 1x, url('../assets/bg-whack-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-memory { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5a1230, #1e0716 72%); }
 .art.art-reaction { background: url('../assets/bg-draw.svg') center 78% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-gemstack { background: url('../assets/bg-gemstack.svg') center 86% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
@@ -1752,7 +1752,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .game .hl-slot:not(.felt .hl-slot) .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
 
 .mg:has(.ge-grid) .mg-stage { background: image-set(url('../assets/bg-gem-1200.webp') 1x, url('../assets/bg-gem-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.hs-wrap) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.hs-wrap) .mg-stage { background: image-set(url('../assets/bg-whack-1200.webp') 1x, url('../assets/bg-whack-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), image-set(url('../assets/bg-vault-1200.webp') 1x, url('../assets/bg-vault-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 .mg-stage:has(.mg-overlay:not([hidden])) .lp-try { visibility: hidden; }
