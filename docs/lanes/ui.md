@@ -53861,3 +53861,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Full run, `fold-check --width 561 --height 900` over 426 routes: 3 folds, down from 9. The three left are Gem 3D, Vault Boost and Vault Rush (SPIN 901 to 905 px, 1 to 5 px over), the cabinet-layout folds recorded for the art lane above. Gem HD now clears.
 - Set 1820 closed with that state. Next: set 1821, the same 561 by 900 measurement after this set, and the 390 by 844 and 600 by 900 runs, to confirm no regression before the band is closed.
 
+## Set 1821: the regression pass after the band fixes (queue)
+1. (open) `fold-check --width 600 --height 900` over all routes: expect 0 folds (the Baccarat tightening of set 1820 touched this width).
+2. (open) `fold-check --width 390 --height 844` over all routes: expect 0 folds.
+3. (open) `fold-check --width 768 --height 1024` over all routes: expect 0 folds (the band rules stop at 700 px, so this width should be unchanged from set 1809).
+4. (open) `overlap.cjs --widths 561,600,700` exit 0 (the band rules touch the same screens).
+5. (open) The 561 by 900 full run is not repeated; its last result (3 folds, set 1820) stands unless item 1 to 4 show a change.
+- Queue status: five items written. Next: item 1.
+
