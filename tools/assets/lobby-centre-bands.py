@@ -57,8 +57,8 @@ def pick(cands, request):
 
 
 def crown(d, eps=1.0, narrow=False):
-    """the vault centre: a plain img, srcset 128, 144, 174, 180, 192, 256 and 384 px, `sizes` 116px on these windows"""
-    return pick([128, 144, 174, 180, 192, 256, 384], 116 * d * eps)
+    """the vault centre: a plain img, srcset 128, 144, 174, 180, 192, 232, 256 and 384 px (the 232 was missing from this model until queue 573 item 80: the browser took it at 1.98x, 230 px, 39.5 dB), `sizes` 116px on these windows"""
+    return pick([128, 144, 174, 180, 192, 232, 256, 384], 116 * d * eps)
 
 
 def diamond(d, eps=1.0, narrow=False):
@@ -90,8 +90,15 @@ def hero_existing(sym, sub):
     return f
 
 
+def crown_side(d, eps=1.0, narrow=False):
+    """the Gem 3D tile's left sprite (`sym3('crown', 'l')`, 92 CSS px tilted, `sizes` min(30vw, 107px) = 107px from 357 px wide): from 1.2x to 1.6x a source offers the 174 and 192 copies, else the srcset 128 to 384"""
+    if 1.2 <= d <= 1.6:
+        return pick([174, 192], 107 * d * eps)
+    return pick([128, 144, 174, 180, 192, 232, 256, 384], 107 * d * eps)
+
+
 # kind: (symbol, layout box, the existing picks, lowest density, highest density, hero class or None)
-KINDS = {'crown/c': ('crown', 116.0, [crown], 1.0, 3.0, None), 'diamond/c': ('diamond', 124.0, [diamond], 1.0, 3.0, None)}
+KINDS = {'crown/c': ('crown', 116.0, [crown], 1.0, 3.0, None), 'diamond/c': ('diamond', 124.0, [diamond], 1.0, 3.0, None), 'crown/l': ('crown', 92.0, [crown_side], 1.0, 3.0, None)}
 for _sym, _g, _hi in (('diamond', 'g1', 2.49), ('crown', 'g2', 3.0), ('coin', 'g3', 3.0)):
     for _k in ('L', 'S'):
         KINDS[f'{_sym}/{_g}#{_k}'] = (_sym, HERO_BOX[_k][_sym], [hero_existing(_sym, _sub) for _sub in HERO_CLASSES[_k]], 1.0, _hi, _k)
@@ -110,6 +117,13 @@ def stem(sym, w):
     return sym if w == 384 else f'{sym}-{w}'
 
 
+def boxes(kind, d):
+    """the drawn sizes to read: the nominal one, and for a hero gem one pixel either side (its layout box moves by up to 0.5 CSS px with the window's width: 104.0 at 480, 104.5 at 400)"""
+    sym, box, _ex, _lo, _hi, tag = KINDS[kind]
+    n = int(box * d + 0.5)
+    return (n - 1, n, n + 1) if tag else (n,)
+
+
 def bands_for(kind):
     sym, box, existing, d_lo, d_hi, tag = KINDS[kind]
     files = sizes_on_disk(sym)
@@ -117,7 +131,7 @@ def bands_for(kind):
     bad = []
     for i in range(n + 1):
         d = round(d_lo + i * STEP, 4)
-        if any(rb.reading(sym, ex(d, e, nr), int(box * d + 0.5)) < TARGET for ex in existing for e in (1.0, EPS) for nr in (False, True)):
+        if any(rb.reading(sym, ex(d, e, nr), b) < TARGET for ex in existing for e in (1.0, EPS) for nr in (False, True) for b in boxes(kind, d)):
             bad.append(d)
     # the replacement: from each bad density the file that covers the most consecutive bad densities (it is no upscale, no more than twice the drawn size, and reads GOOD or
     # better at the drawn size of each); of equal reach the smaller file. A long run of one file keeps the table short.
@@ -131,7 +145,7 @@ def bands_for(kind):
                 if j > i and abs(bad[j] - bad[j - 1] - STEP) > STEP / 2:
                     break   # a gap of good densities ends the band
                 drawn = int(box * bad[j] + 0.5)
-                if w < drawn or w > 2 * drawn or rb.reading(sym, w, drawn) < GOOD:
+                if w < drawn or w > 2 * drawn or any(rb.reading(sym, w, b) < GOOD for b in boxes(kind, bad[j])):
                     break
                 j += 1
             if j - i > best[0]:
@@ -181,10 +195,10 @@ def final_pick(kind, bands, d):
     return [stem(sym, ex(d, e, nr)) for ex in existing for e in (1.0, EPS) for nr in (False, True)]
 
 
-def reading_of(kind, f, d):
-    sym, box, *_ = KINDS[kind]
+def reading_of(kind, f, d, b):
+    sym = KINDS[kind][0]
     m = re.match(r'^' + re.escape(sym) + r'(?:-(\d+))?$', f)
-    return rb.reading(sym, int(m.group(1)) if m.group(1) else 384, int(box * d + 0.5))
+    return rb.reading(sym, int(m.group(1)) if m.group(1) else 384, b)
 
 
 def under(kind, bands, step=0.001):
@@ -193,7 +207,7 @@ def under(kind, bands, step=0.001):
     for i in range(n + 1):
         d = round(d_lo + i * step, 4)
         f = final_pick(kind, bands, d)
-        v = min(reading_of(kind, x, d) for x in (f if isinstance(f, list) else [f]))
+        v = min(reading_of(kind, x, d, b) for x in (f if isinstance(f, list) else [f]) for b in boxes(kind, d))
         low = min(low, v)
         if v < TARGET:
             bad.append((d, round(v, 1)))
