@@ -352,6 +352,23 @@ export const artClusterPop = () => {
   return frame('clusterpop', ...out);
 };
 
+export const artDiceRace = () => {
+  // two dice on a race track: each die stands on its own lane, and a chequered line marks the finish
+  const pipsFor = { 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 3: [[-5, -5], [0, 0], [5, 5]] };
+  const die = (cx, cy, face, fill) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill, stroke: INK, 'stroke-width': 2 })];
+    pipsFor[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [];
+  out.push(el('line', { x1: 24, y1: 84, x2: 170, y2: 84, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 24, y1: 116, x2: 170, y2: 116, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  for (let i = 0; i < 4; i++) out.push(el('rect', { x: 170, y: 84 + i * 8, width: 8, height: 8, fill: i % 2 ? '#ffffff' : INK }));
+  out.push(...die(74, 60, 5, TEAL));
+  out.push(...die(128, 60, 3, PINK));
+  return frame('diceRace', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
