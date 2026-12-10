@@ -51840,3 +51840,4 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The Paytable dialogs at 1024 by 768: run `odds-split --paytable --widths 1024` and record the split count. Check: the count in this file; any split is a finding.
   5. Keyboard path through the lobby at 1024 by 768 (the tile links are reached by Tab in order). Check: `audit keyboard --ids lobby --widths 1024` exits 0.
 - Start: queue item 1 (name the unmeasured routes in fold-check).
+- set 1601 (queue 1 of set 1600): fold-check prints `NO-BUTTON <route>` for each route with no measured action button. At 1024 by 768 on chunk 00 the two are gemswap and penalty (the rest of the 97 are measured). These two have no action in fold-check's list (no matching label), so they are not folds and not passes: their action must be checked by hand. Recorded; the check line is unchanged.

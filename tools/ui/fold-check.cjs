@@ -92,6 +92,8 @@ const MEASURE = `(() => {
       else if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
       else if (CLEARANCE && FOLD - r.button.bottom < CLEARANCE) { clear++; console.log(`CLEAR ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px, ${FOLD - r.button.bottom} px to the fold (minimum ${CLEARANCE})`); }
     }
+    // set 1601: a route with no measured action button is named, so the count of measured buttons is not read as a pass for those routes
+    if (!r.button) console.log(`NO-BUTTON ${id}`);
     if (r.gap !== null) {
       withGap++;
       if (r.gap < GAP_MIN || r.gap > GAP_MAX) { gaps++; console.log(`GAP  ${id.padEnd(20)} ${r.above} to stage ${r.gap} px (band ${GAP_MIN} to ${GAP_MAX})`); }
