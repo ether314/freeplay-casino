@@ -15306,6 +15306,16 @@ QUEUE 80 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 80, written 2026-12-10): (a) the boost tiles with a BOOSTED badge over their picture, starting with Dice Climb and Sum to Ten.
+- (a) DONE (2026-12-10): wrote `tools/assets/badge-overlap.cjs` (art lane). It lists a BOOSTED tile's picture shapes whose centre sits under the badge. First version (any shape touching the badge box) flagged 80 tiles and was wrong (Random Walk Boost is visibly clear). Second version (only shapes whose centre is under the badge, with at least 16 px² of overlap, and background panels skipped): 0 at 390 px. Limit, recorded: it misses a shape that only partly covers the badge, which is how the Tide Pools and Subset Sum defects looked. So the 2x read stays the real check; the tool is a first screen only.
+- (b) DONE, no change (2026-12-10), two tiles read at 2x: Sic Bo ("Three dice": three dice, clear of the PLAY pill), Top Die ("Three dice, predict the highest": three dice, the six lit gold). Both match. The boost tiles share these pictures.
+- (c) Not needed beyond the (a) run.
+
+QUEUE 81 (written 2026-12-10, each item names its check):
+- (a) 2x reads of the boost tiles with the most shapes in their corner, one per round, starting with Dice Race Boost and New High Boost (found by the first screen above). Check: each read recorded here; a partial overlap with the badge fixed with its check.
+- (b) Make the screen stricter: add a check for shapes whose box overlaps the badge by more than half of the badge's width (a partial overlap). Check: `node tools/assets/badge-overlap.cjs` reports the Tide Pools and Subset Sum boosts' former layout (run it on a copy with the old y values, or record the reasoning) and exit 0 on the current tree, or the named tiles are read in (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 81, written 2026-12-10): (a) the 2x read of Dice Race Boost and New High Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
