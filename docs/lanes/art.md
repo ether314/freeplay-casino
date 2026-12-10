@@ -15747,7 +15747,16 @@ QUEUE 117 (written 2026-12-10, each item names its check):
 - (b) Read the Bell Bonus Boost tile (three gold bells) at 320 px for clipping. Check: recorded; a clipped bell fixed with audit at 320.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 
-NEXT (queue 117, written 2026-12-10): (a) the side-by-side weight read of the Wild Triple symbols on the Boost tile.
+- (a) DONE (2026-12-10), weight read of the Wild Triple Boost symbols at 2x: the 7, the crown and the cherry pair look similar in weight; the crown is the largest, as the wild symbol should be. DECISION: no change, judged by eye. A pixel-area measurement was attempted and not completed: the lobby DOM did not expose the tile name for a lookup (391 `.tile` elements, none matched the name or blurb text). Logged here so the next session does not repeat it; if a measured check is needed, the lookup in `scratchpad/lobby/weight.cjs` needs the tile's own selector first.
+- (b) DONE (2026-12-10): Bell Bonus Boost read at 320 px: three bells inside the frame, clear of the pill, none clipped. The centre bell is drawn larger as a focal point. No change.
+- Carry-over: the Bell Bonus tile is covered for width; no further action.
+
+QUEUE 118 (written 2026-12-10, each item names its check):
+- (a) Fix the lobby-tile lookup used by the art lane's read scripts: find how `scratchpad/lobby/tile2x.cjs` matches `TILE` (it uses `hasText` on `.tile` after scrolling), reproduce the failing lookup in `weight.cjs`, and record the selector that works. Check: a script that prints the Crown Wild Triple Boost tile's three symbol boxes (width and height). Commit the working lookup under `tools/assets/` as `tile-boxes.cjs` so a later session can rerun it.
+- (b) With the working lookup, measure the drawn-area ratio of the three Wild Triple Boost symbols and record it in these notes. Check: a ratio per symbol; any symbol more than 15% off the mean is fixed with the audit at 320 and 390.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+
+NEXT (queue 118, written 2026-12-10): (a) make `tools/assets/tile-boxes.cjs`, a committed tile-lookup script that prints the symbol boxes of a named lobby tile.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
