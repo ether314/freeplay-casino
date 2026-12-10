@@ -8896,6 +8896,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
 - Items 1 and 2: carried, not started in this set.
 
+## Queue for set 1539 (start item 1 next)
+1. Double Pick and Triple Pick at 568 by 320: the pick-face buttons (`button.dp-face` 45 by 35 px, 12 per route pair) and the bottom buttons (39 to 42 px tall, 12 in all): the zoom of `.dp-face` and the bet-line rules for these two games in the 330 px band (css/app.css lines 2123 to 2153, the `.bet-line` zoom and `dp-` rules). Check: `tap-size --width 568 --height 320 --ids doublepick,doublepickboost,triplepick,triplepickboost` counts 0 under 44 px, with `fold-check` 0 folds and `overlap-check` 0 pairs.
+2. The Two Dice, Symbols and Six Symbols pick-row zooms at 0.7 and 0.8 (css/app.css lines 2165, 2173, 2176, 2200 and 2205): one family at a time, the same check as set 1538.
+3. Tap census at 568 by 320 after sets 1537 and 1538, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: the counts per route recorded; the Dice Duel, Over-Under and face-pick families at or near 0.
+
+## Set 1538 (2026-12-10)
+- Face-pick family (Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and their boosts, 14 routes) at 568 by 320. Traced with `chipchain.cjs` (raw, the chip row at zoom 0.8 from css/app.css line 2126) and `cknum.cjs` (the pick row at zoom 0.8 from line 2140, which is the later rule and wins over an earlier 0.85 at line 2134). Probe `chipzoom.cjs`: zoom 1 gives chips 44 px, Roll's bottom 294 px.
+- Changes: line 2126 chip zoom 1; line 2134 pick row zoom 1 (was 0.85; no effect while line 2140 wins); line 2140 pick row zoom 1 with `flex-wrap: wrap; justify-content: center; row-gap: 4px`.
+- Checks at 568 by 320: fold-check `folds 0`, `gaps ... outside the band 0`; overlap-check `overlapping pairs 0`; landscape-check: no BELOW or SIDEWAYS line; tap-size under 44 px down from 140 to 24 (what is left: Double and Triple Pick's `dp-face` 45 by 35 px, 12 per pair, and 39 to 42 px bottom buttons, 12; queued as set 1539 item 1).
+
 ## Queue for set 1538 (start item 1 next)
 1. The face-pick families at 568 by 320 (css/app.css lines 2126 and 2134 chip zooms, the pick rows of Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and boosts; the largest groups in the census half b). Probe the chip and pick-row zoom values with `chipzoom.cjs` and `ckzoom.cjs` (R=<route>), one family at a time. Check: `tap-size --width 568 --height 320 --ids <family>` counts fewer under 44 px, `overlap-check` 0 pairs, `fold-check` shows the main action above 320 px.
 2. The Two Dice, Symbols and Six Symbols pick-row zooms at 0.7 and 0.8 (css/app.css lines 2165, 2173, 2176, 2205 and 2200): the same check, one family at a time.

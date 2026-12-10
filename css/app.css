@@ -2123,7 +2123,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel { display: block; max-width: none; }
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .chips { zoom: 1; }
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
 
@@ -2131,13 +2131,13 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-screen { zoom: 0.8; margin-top: 4px !important; }
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
-  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 0.85; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
 }
 
 /* UI-O1259-3: the same family, 4 px over after 1259-2: the picture row loses its bottom margin and the pick row is drawn at 80%. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-screen { margin-bottom: 0 !important; }
-  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 0.8; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
 }
 
 /* UI-O1259-4: Chuck-a-Luck and boost (their section class is "chuck", not the route id) at 568 by 320: the same full-width bet panel and trims as the faces family in 1259-1 to 1259-3, with the bet line drawn at 90% so Deal clears the edge. */

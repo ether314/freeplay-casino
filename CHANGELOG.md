@@ -71,6 +71,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: the face-pick games have full-size chips and pick numbers on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and the pick numbers on Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and their boosts are 44 px, not 35 to 42 px. The pick row wraps onto a second line when it needs the room. The Roll or Deal button stays above the bottom edge.
+
 ## UI lane: Dice Duel, Coin Streak, Ladder and Over-Under have full-size chips on a short landscape phone
 
 On a phone held sideways about 320 px tall (568 by 320), the bet chips on these four games and their boosts are 44 px across, not 35 px. On Over-Under the mode buttons and the bet buttons are 44 px tall too. The Roll or Deal button stays above the bottom edge.
