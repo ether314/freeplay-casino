@@ -7,6 +7,7 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 ## Blocked
 
+- Tried (2026-12-10, set 1459; parked): Lottery's Draw at 900 by 700 (the decided scroll, 737 px at set 1457). Attempt 1 (panel padding 14 to 8 px, grid gap 6 to 4 px, draw area 58 px minimum, 900 to 1100 px wide and 700 px tall or less): Draw 713 px, tap 0 under 44 px, overlap 0, still 13 px below. Attempt 2 (the same, plus the draw area minimum 50 px and balls 46 px): Draw still 713 px, so the draw area's height is not the limit here. Unblock: find the element that sets the Draw's bottom at 900 by 700 (probably the lt-odds or the pick row above it), in css/lottery.css (games lane), or accept the scroll. Reverted both times.
 - Parked (2026-12-10, set 1423): the games lane's two-column card template (Bridge Hands, Lantern Row, Rope Knots; Deal bottom 408 to 425 px at 568 by 320, the same `.bj-panel` and chips). The two attempts in the Bridge Hands entry apply to the whole family, so it is parked as one item: decided scroll at 568 by 320. Unblock: a bet-line restack in the games lane's card CSS (logged in `docs/lanes/cross-lane.md`).
 - Tried (2026-12-10, sets 1415, 1417 to 1420; parked): Bridge Hands and Bridge Hands Boost at 568 by 320, Deal 88 to 105 px below the fold. Attempt 1 (zoom the bet panel 0.75 and the board 0.85, app.css): fits (0 below, 0 overlap), but 7 chips and buttons per route drop to 33 to 36 px (baseline 0 under 44 px). Attempt 2 (board only, zoom 0.7): Deal does not move (408 px), because the bet panel is the height driver. Evidence: tap-size, landscape-check and overlap-check, set 1415. Set 1420 analysed the games lane's own landscape grid: a wider column still leaves the panel's bottom near 364 px. Parked by the two-attempt rule. Unblock: a bet-line restack in `css/bridgehands.css` (games lane, logged in `docs/lanes/cross-lane.md`). Re-checked on 2026-12-10 after the cross-session request to make the change: the same two attempts are the record, so the item stays parked.
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
@@ -8083,4 +8084,27 @@ The queue has no unblocked item. Five new items, each with its check:
 9. NEW: picture gap at 1100 by 800 on the card family (picture-gap.cjs --width 1100 --height 800 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
 10. NEW: landscape check at 900 by 700 on lottery (landscape-check.cjs --viewports 900x700 --ids lottery). Check: sideways 0 and the Draw figure recorded.
 - Next: item 6 (a Lottery Draw rule at 900 by 700) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1459 (2026-12-10): Vision 6 parked after two tries (Blocked, the Lottery Draw at 900 by 700); Vision 7 to 10 of set 1458 clean
+- Vision 6 (the short-tablet Draw rule): two attempts, both reverted. Attempt 1 moved the Draw from 737 to 713 px (panel padding, grid gap and the draw area's minimum); attempt 2 (the draw area 50 px and balls 46 px) left it at 713 px. The draw area is not the limit at this size. Parked in Blocked with the evidence; the next try is to measure the element that sets the Draw's bottom.
+- Vision 7, clip scan at 1100 by 800 on lottery: 0 clipped text.
+- Vision 8, text widows at 900 by 700 on the lobby: 1,592 paragraphs and titles, 0 one-word last lines.
+- Vision 9, picture gap at 1100 by 800 on the eight card-family routes: 0 pictures closer than 10 px.
+- Vision 10, landscape check at 900 by 700 on lottery: sideways 0; the Draw bottom 737 px (the decided scroll, Close out of reach 0).
+- Decision: no code change; the Draw at 900 by 700 stays a decided scroll (737 px, improved from 789 px by the tablet rule in UI-O1456-1).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1459, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: measure the element that sets Lottery's Draw bottom at 900 by 700 (a probe that lists each panel child's bottom edge). Check: the list is recorded in the notes; a fix is tried only if one element is the clear cause, and then only in app.css with the fold, tap and overlap checks passing.
+7. NEW: focus contrast at 1100 by 800 on lottery (focus-contrast.cjs --width 1100 --height 800 --ids lottery). Check: 0 focus rings under 3:1.
+8. NEW: tap size at 1100 by 800 on the card family, as a count (recorded). Check: count recorded.
+9. NEW: text widows at 1100 by 800 on the lobby (text-widows.cjs --widths 1100 --height 800 --ids lobby). Check: 0 one-word last lines.
+10. NEW: clip scan at 900 by 700 on the lobby (clip-scan.cjs --width 900 --height 700 --ids lobby). Check: exit 0.
+- Next: item 6 (the Draw's bottom-edge probe at 900 by 700) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
