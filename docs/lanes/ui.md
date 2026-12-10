@@ -52711,3 +52711,48 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. `node tools/ui/title-sizes.cjs` at 1280 after the arcade reads (regression): at most two title sizes per width. Check: exit 0 with the count recorded.
 - Queue status (set 1717): all five open; start with item 5 (a measurement, quickest), then item 1.
 - set 1717 item 5 (`title-sizes`, 1280): 374 routes, 2 title sizes (26px on 346, 30.4px on 9), within the limit of two. Pass.
+- set 1717 item 4 (Keno desktop board at 1280 by 800, `keno-1280-1.png`, by eye): the 80-cell grid, the "0 of 10 picked" line with Quick pick and Clear, the prize pills in two rows, the chips and the bet dock with Play are all in view. The cells behind the board's middle (13, 14, 23, 24) show a faint piece of the background art through them; it is the board's own decoration and reads as texture, not a fault. Pass; no change.
+- Queue status (set 1717): items 4 and 5 done; items 1, 2 and 3 open.
+- set 1717 item 2 ("Your numbers" at 1280 by 800, `numbers-1280.png`, by eye): the title, all eleven rows with right-aligned values, the honesty callout and the "Your limits" row with Save are in view; the "This session" value sits on one line at this width. The dialog scrolls for the rest (Speed tools). Pass; no change.
+- set 1717 item 3 (Vault Rush Paytable at 1280 by 800, `vaultrush-paytable-1280.png`, by eye): the title, the symbol table and the rules read cleanly. The last line of the Hold & Win text is cut at the bottom edge at scroll 0, but the dialog is a scrolling box (`.modal`, scrollHeight 909 against 716 visible), so it is reached by scrolling, as the Close control is. Pass; no change.
+- set 1717 item 1 (lobby "Jump back in" at 1280 by 800, seeded with `--seed-recent`, `lobby-1280-1.png`, by eye): the four chips (Pack Rip, Keno, Dice Roll, Gem Rush) each show the name and its category on one line, with no clipped label. Pass; no change.
+- set 1717 closed: items 1 to 5 pass (items 1 to 4 read by eye, item 5 measured). No code changed, so no CHANGELOG entry.
+- Queue status (set 1717): all done. Next: write set 1718 from the goal when the owner redirects, or continue the Vision list.
+
+## Set 1718 (written when set 1717 closed; each item names its check)
+1. Sic Bo desktop at 1280 by 800, by eye: the dice, the bet row and the table in view. Check: one shot, read, recorded.
+2. Crash desktop at 1280 by 800, by eye: the multiplier, the auto cash-out row and Bet in view. Check: one shot, read, recorded.
+3. Wheel desktop at 1280 by 800, by eye: the segment table, the bet row and Spin in view. Check: one shot, read, recorded.
+4. Close set 1718 with one line each in these notes, then ship.
+- Queue status (set 1718): none done. Start: item 1.
+- set 1718 item 1 (Sic Bo at 1280 by 800, `sicbo-1280-1.png`, by eye): the three dice, the bet grid (Small, Big, 1 to 6), the chips, the stake row with Roll and the rules line all in view. Pass; no change.
+- set 1718 item 2 (Crash at 1280 by 800, `crash-1280-1.png`, by eye): the multiplier plot, the auto cash-out row, the chips, the bet row with Bet and Profit, and the rules line all in view. Pass; no change.
+- set 1718 item 3 (Wheel at 1280 by 800, `wheel-1280-1.png`, by eye): the wheel, the segment table, the chips and the bet row with Spin in view; the copy starts at the foot of the shot. The 12× wedge's label is small because the wedge is 1% of the wheel; it is readable and was already accepted in set 1700. Pass; no change.
+- set 1718 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+
+## Set 1719 (written when set 1718 closed; each item names its check)
+1. Mines desktop at 1280 by 800, by eye: the grid, the bet row and Start or Cash out in view. Check: one shot, read, recorded.
+2. Roulette desktop at 1280 by 800, by eye: the table, the chips and the bet row in view. Check: one shot, read, recorded.
+3. Pick Three desktop at 1280 by 800, by eye: the number grid, the chips and the bet row in view. Check: one shot, read, recorded.
+4. Close set 1719 with one line each in these notes, then ship.
+- Queue status (set 1719): none done. Start: item 1.
+- set 1719 item 1 (Mines at 1280 by 800, `mines-1280-1.png`, by eye): the multiplier and profit boxes, the 5 by 5 grid, the mine-count choices, the chips and the bet row with Start in view. Pass; no change.
+- set 1719 item 2 (Roulette at 1280 by 800, `roulette-1280-1.png`, by eye): the wheel, the full table with the outside bets, the total bet row with Undo, Clear, Repeat last and Spin all in view. Pass; no change.
+- set 1719 item 3 (Pick Three at 1280 by 800, `pickthree-1280-1.png`, by eye): the three dice, the 1 to 10 grid, the pay chips, the bet row with Draw, and the rules line in view; the prompt sits on a dark pill over the picture's edge and reads. Pass; no change.
+- set 1719 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+
+## Set 1720 (the slot-family landscape limit, third attempt: a layout change, not a zoom; each item names its check)
+1. Done (shipped in this set, `css/app.css`, last rule, `orientation: landscape and max-height: 330px`): the slot cabinet becomes a two-column grid: the plaque and reels on the left, the Turbo and Auto row, the HUD and SPIN on the right; the stage padding drops to 2 px at the sides' top and bottom; the reels are zoomed 0.5 to fit the left column, the right column 0.8. Measured at 568 by 320 (`slots-land.cjs`): SPIN at 266 to 319 px, inside the 320 px viewport (it was 775 to 841 px before this set). Read by eye (`slots-568-1.png`): the reels, the balance and win, SPIN and Turbo or Auto all in view and usable.
+2. Check results: `overlap-check --width 568 --height 320` on slots, vaultrush and gem3d: 39 controls, 0 overlapping pairs. `landscape-check --viewports 568x320`: main actions below the viewport fell from 19 (set 1710) to 3; the 3 left (longestclimb, longestclimbboost, lottery) are not slot routes and are the same with the rule removed (measured). Pass.
+3. Decision, recorded with its cost: the HUD captions (BALANCE, WIN, BET) and the Turbo and Auto labels measure 10.4 px on screen at this size, under the 11 px that `small-text` reports (9 elements on 3 routes). A 0.85 zoom would lift them above 11 px, but I did not measure whether SPIN would still fit (not run); the trade is kept here and named in the commit. The values (the balance and win figures) are larger and above 11 px. This applies only at 330 px tall or less in landscape.
+4. Ship: `node tools/lane/ship.cjs --smoke dice,keno,slots,vaultrush,gem3d` (the touched family plus two untouched routes, per the rules).
+- Queue status (set 1720): item 1 done; items 2 and 3 done with the decision; item 4 in the ship command.
+- Set 1720 closed: shipped in 102fb34b (smoke test passed on dice, keno, slots, vaultrush, gem3d). The slot-family blocked item is resolved: it is no longer parked. The games-lane request is closed in `cross-lane.md`.
+
+## Set 1721 (written when set 1720 closed; each item names its check)
+1. Lottery at 568 by 320: the Draw button sits at 661 px (the picture is tall). Measure the picture and the Draw position (`getBoundingClientRect`), then decide a landscape rule for its picture only. Check: Draw inside 320 px, or the cause recorded with the measurement.
+2. Longest Climb and Longest Climb Boost at 568 by 320: Deal sits at 408 and 425 px. Measure the stage and the bet row, then decide. Check: Deal inside 320 px, or the cause recorded.
+3. Re-measure the 0.85 zoom on the slot HUD at 568 by 320 (set 1720 item 3 was not measured): if SPIN still fits inside 320 px, the captions go to 11 px; if not, record the measured bottom. Check: the SPIN bottom and the caption size recorded.
+4. Close set 1721 with one line each in these notes, then ship.
+- Queue status (set 1721): none done. Start: item 3 (quickest, same file).
+- set 1721 item 3 (0.85 zoom on the slot HUD at 568 by 320, measured): the captions reach 11 px and the small-text check is clean, but SPIN's bottom is at 331 px, 11 px past the 320 px viewport. A trim of the HUD cell padding and SPIN height (4 px and 56 px) moved SPIN to 282 to 330: no gain, reverted. Decision: keep 0.8 (SPIN at 266 to 319, captions at 10.4 px), the trade recorded in set 1720. Pass as measured; the 0.85 option is closed.
