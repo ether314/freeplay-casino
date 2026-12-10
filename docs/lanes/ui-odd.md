@@ -8406,3 +8406,27 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: focus return at 320 by 568 on Rope Knots' Paytable (focus-return.cjs --width 320 --height 568 --ids ropeknots). Check: exit 0.
 - Next: item 6 (the game head's wrap count at 320 by 568) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1473 (2026-12-10): game heads at 320 by 568 counted (17 of 17 wrap to 66 to 70 px); Vision 7 to 10 clean
+- Vision 6, the game-head probe at 320 by 568 on lottery and the 16 card-family routes: 17 of 17 heads are two lines tall (66 px on lottery, 70 px on the card family; about 29 px at wider sizes). Decision: recorded, not changed in this set. The head is shared chrome (app.css and the game's own CSS), and the portrait 320 by 568 size is outside the committed bars. Vision 11 is the check to decide whether a one-line head at 320 is worth a rule.
+- Vision 7, tap size at 320 by 568 on the 16 card-family routes: 208 pointer targets, 0 under 44 px.
+- Vision 8, contrast at 320 by 568 on the lobby: clean (1 screen).
+- Vision 9, dialog widows at 390 on the 16 card-family Paytables: 32 dialogs, 80 paragraphs, 0 one-word last lines.
+- Vision 10, focus return at 320 by 568 on Rope Knots' Paytable: 2 dialogs opened and closed by Escape, 0 focus lost.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1473, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the card family's game head at 320 by 568: which element wraps (the title, the stat or the badge), from a probe. Check: the element named in the notes; no change this set.
+7. NEW: the lobby's overlap census at 320 by 568 after the header change (overlap-check.cjs --width 320 --height 568 --ids lobby). Check: 0 new pairs.
+8. NEW: text widows at 320 by 568 on lottery (text-widows.cjs --widths 320 --height 568 --ids lottery). Check: 0 one-word last lines.
+9. NEW: tap size at 320 by 568 on lottery (tap-size.cjs --width 320 --height 568 --ids lottery). Check: count recorded.
+10. NEW: clip scan at 320 by 568 on the card family (clip-scan.cjs --width 320 --height 568 --ids ...). Check: exit 0.
+11. NEW: a one-line game head at 320 by 568 (only if item 6 names one element as the cause): a rule in app.css for that element, measured on all 17 routes (fold, overlap, clip). Check: every head at or under 40 px, no clipped text; otherwise revert and park.
+- Next: item 6 (the wrapping element in the game head at 320 by 568) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
