@@ -53825,4 +53825,6 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1818 progress
 - Item 2 DONE: Marbles at 600 by 900. UI-1818-1 (`css/app.css`, end of file): in the 561 to 700 px band in portrait, the track (`.gs-canvas`) is capped at 528 px (was 561), so Start race sits in view (fold 0 at 600 by 900 and 390 by 844; `audit --ids marbles --widths 390,600` clean; `marbles600.png` read by eye: the track, the lanes and the finish line read clearly).
 - Next: item 1 (Baccarat, 64 px over), then item 3 (Six Symbols, 111 px over).
+- Item 1 DONE: Baccarat and Baccarat Boost at 600 by 900. UI-1818-2 (`css/app.css`, end of file): in the same 561 to 700 px portrait band, the card areas (`.bac-cards`) are 124 px (were 166), so Deal is in view. Checks: `fold-check --ids baccarat,baccaratboost` at 600 by 900 and 390 by 844 both 0 folds; `audit --ids baccarat,baccaratboost --widths 390,600` clean; `bac600.png` read by eye (felt, both hands and Deal in order).
+- Next: item 3 (Six Symbols, 111 px over), the largest fold left in this band.
 
