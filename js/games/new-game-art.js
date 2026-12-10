@@ -973,3 +973,18 @@ export const artBitFlip = () => {
   out.push(el('circle', { cx: 100, cy: 70, r: 6, fill: INK }));
   return frame('flip', ...out);
 };
+
+export const artStableMatch = () => {
+  // three people on each side joined by gold pairing lines
+  const out = [];
+  const Y = (i) => 34 + i * 34;
+  [[0, 1], [1, 0], [2, 2]].forEach(([a, b]) => out.push(el('line', { x1: 52, y1: Y(a), x2: 148, y2: Y(b), stroke: GOLD, 'stroke-width': 6, 'stroke-linecap': 'round' })));
+  [[0, 0], [1, 2], [2, 1]].forEach(([a, b]) => out.push(el('line', { x1: 52, y1: Y(a), x2: 148, y2: Y(b), stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2.5, 'stroke-linecap': 'round' })));
+  for (let i = 0; i < 3; i++) {
+    out.push(el('circle', { cx: 52, cy: Y(i), r: 12, fill: [GOLD, TEAL, SKY][i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: 148, cy: Y(i), r: 12, fill: [PINK, PEACH, '#fffdf6'][i], stroke: INK, 'stroke-width': 2 }));
+    const a = el('text', { x: 52, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); a.textContent = 'ABC'[i]; out.push(a);
+    const b = el('text', { x: 148, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); b.textContent = 'XYZ'[i]; out.push(b);
+  }
+  return frame('match', ...out);
+};
