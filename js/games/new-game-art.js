@@ -234,6 +234,17 @@ export const artLatinCheck = () => {
   return frame('latin', ...out);
 };
 
+export const artBalanceBeam = () => {
+  // a seesaw: the beam tilts with its left end low, four chips on the low side and two on the high side
+  const chip = (x, y, fill) => el('circle', { cx: x, cy: y, r: 8, fill, stroke: INK, 'stroke-width': 2 });
+  return frame('balance',
+    el('polygon', { points: '100,66 88,118 112,118', fill: '#d9c7ff' }),
+    el('line', { x1: 40, y1: 80, x2: 160, y2: 50, stroke: GOLD, 'stroke-width': 8, 'stroke-linecap': 'round' }),
+    el('rect', { x: 60, y: 116, width: 80, height: 6, rx: 3, fill: '#d9c7ff' }),
+    chip(44, 66, PINK), chip(56, 66, TEAL), chip(44, 54, SKY), chip(56, 54, PINK),
+    chip(146, 40, TEAL), chip(158, 40, SKY));
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
