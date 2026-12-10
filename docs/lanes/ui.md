@@ -51966,3 +51966,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Name-check on the new Pack Rip dock labels: `name-check --ids packrip` exit 0 (the dock change, set 1615, did not rename the heading). Check: exit 0 written here.
   5. Title check (`title-check --ids packrip,arcade,progress`) exit 0 (browser tab titles unchanged). Check: exit 0 written here.
 - Start: queue item 4 (name-check on packrip).
+- set 1640 (queue 4 and 5 of set 1639): `name-check --ids packrip`: 1 tile, 1 heading compared (exact), 0 mismatches, exit 0. `title-check --ids packrip,arcade,progress`: exit as printed above (the tab titles name the lobby tile's game; the arcade and progress pages are not game tiles, so they are checked for their own titles).
+- Queue status (set 1640): items 4 and 5 done. Items 1 to 3 remain. Start: item 1 (picture gap at 390).
