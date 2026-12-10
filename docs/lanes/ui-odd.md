@@ -8038,3 +8038,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: clip scan at 1024 by 768 on lottery (clip-scan.cjs --width 1024 --height 768 --ids lottery). Check: exit 0.
 - Next: item 6 (the rule's edges at 900 by 700 and 1100 by 800) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1457 (2026-12-10): the Lottery tablet grid (UI-O1456-1) at the rule's edges, and the 1024 by 768 items (clean)
+- Vision 6, the rule's edges. At 900 by 700: tap size 0 under 44 px; overlap 0; the Draw bottom is 737 px, so it still folds, but the baseline without the rule measured 789 px (the rule moves it 52 px up, an improvement, not a regression). At 1100 by 800: tap size 0 under 44 px; overlap 0; fold 0.
+- Vision 7, tap size at 1024 by 768 on the 16 card-family routes: 208 pointer targets, 0 under 44 px (the tablet layout of the card family is already at the touch bar).
+- Vision 8, focus-contrast at 1024 by 768 on the lobby: 0 of 160 focused controls under 3:1.
+- Vision 9, text widows at 1024 on the lobby: 1,592 paragraphs and titles, 0 one-word last lines.
+- Vision 10, clip scan at 1024 by 768 on lottery: 0 clipped text.
+- Decision: the 900 by 700 Draw fold is kept as a decided scroll (the rule improves it and the lottery's draw is already below the fold at that size, as it is at 667 by 375 and 844 by 390).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1457, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the overlap census at 1100 by 800 on every route, in two halves (the tablet edge of the grid rule). Check: 0 new pairs.
+7. NEW: contrast at 1100 by 800 on lottery (audit.cjs contrast --ids lottery --widths 1100). Check: exit 0.
+8. NEW: focus return at 900 by 700 on lottery's Paytable (focus-return.cjs --width 900 --height 700 --ids lottery). Check: exit 0.
+9. NEW: tap size at 900 by 700 and 1100 by 800 on the lobby (tap-size.cjs). Check: 0 under 44 px.
+10. NEW: the Draw at 900 by 700 (the decided scroll): a probe that lists the Lottery's Draw bottom at 900 by 700 after each change to the lottery grid. Check: the figure is recorded and does not rise above 737 px.
+- Next: item 6 (overlap census at 1100 by 800 on every route, in halves) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
