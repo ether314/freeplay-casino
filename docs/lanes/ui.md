@@ -52718,3 +52718,14 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1717 item 1 (lobby "Jump back in" at 1280 by 800, seeded with `--seed-recent`, `lobby-1280-1.png`, by eye): the four chips (Pack Rip, Keno, Dice Roll, Gem Rush) each show the name and its category on one line, with no clipped label. Pass; no change.
 - set 1717 closed: items 1 to 5 pass (items 1 to 4 read by eye, item 5 measured). No code changed, so no CHANGELOG entry.
 - Queue status (set 1717): all done. Next: write set 1718 from the goal when the owner redirects, or continue the Vision list.
+
+## Set 1718 (written when set 1717 closed; each item names its check)
+1. Sic Bo desktop at 1280 by 800, by eye: the dice, the bet row and the table in view. Check: one shot, read, recorded.
+2. Crash desktop at 1280 by 800, by eye: the multiplier, the auto cash-out row and Bet in view. Check: one shot, read, recorded.
+3. Wheel desktop at 1280 by 800, by eye: the segment table, the bet row and Spin in view. Check: one shot, read, recorded.
+4. Close set 1718 with one line each in these notes, then ship.
+- Queue status (set 1718): none done. Start: item 1.
+- set 1718 item 1 (Sic Bo at 1280 by 800, `sicbo-1280-1.png`, by eye): the three dice, the bet grid (Small, Big, 1 to 6), the chips, the stake row with Roll and the rules line all in view. Pass; no change.
+- set 1718 item 2 (Crash at 1280 by 800, `crash-1280-1.png`, by eye): the multiplier plot, the auto cash-out row, the chips, the bet row with Bet and Profit, and the rules line all in view. Pass; no change.
+- set 1718 item 3 (Wheel at 1280 by 800, `wheel-1280-1.png`, by eye): the wheel, the segment table, the chips and the bet row with Spin in view; the copy starts at the foot of the shot. The 12× wedge's label is small because the wedge is 1% of the wheel; it is readable and was already accepted in set 1700. Pass; no change.
+- set 1718 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
