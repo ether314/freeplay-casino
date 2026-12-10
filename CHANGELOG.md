@@ -1,3 +1,7 @@
+## UI lane: the card games' Deal fits on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), the card games' bet panel sits beside the board, as it does on a tablet, and their titles stay on one line. Deal now sits above the fold on all 18 card games (Bridge Hands, Domino Links, Elevator Stops, Lantern Row, Rope Knots, Seating Chart, Tile Spiral, Weighing Scale and the Boost versions, plus Bead String). Crash keeps its layout.
+
 ## Art lane: Plinko and Pachinko get soft, glowing lights behind the pegs instead of flat bubbles
 
 The night backdrop of Plinko, Pachinko and their two lobby tiles had sixteen big flat pastel circles that looked like soap bubbles and hid the gold pegs. They are soft, dimmer, coloured lamps with a brighter rim now, like out-of-focus lights, so the pegs and the ball read clearly. The pictures are 4 percent smaller to load too.
