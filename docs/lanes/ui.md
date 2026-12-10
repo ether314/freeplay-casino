@@ -52146,3 +52146,6 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Pack Rip at 390 by 664 read by eye: `audit shots --ids packrip --widths 390 --height 664`, the Rip button position and the sticky row written here.
   5. Rock Paper Scissors Boost at 320 by 568 read by eye: `audit shots --ids rpsboost --widths 320 --height 568`, the order written here.
 - Start: queue item 1 (Keno Boost at 390 by 664).
+- set 1673 item 1 (Keno Boost at 390 by 664, read by eye): the same screen as keno (title, picked count, Quick pick and Clear, the number grid filling the screen). The bet row is below the fold, the accepted decision of set 1592. No change.
+- set 1673 item 2 (Two Dice Total Boost at 390 by 664, read by eye): title (two lines), chips, bet row with Roll, the stage, then "Your total". Order correct.
+- Queue status (set 1673): items 1 and 2 done. Items 3 (lobby at 390 by 664), 4 (Pack Rip at 390 by 664) and 5 (Rock Paper Scissors Boost at 320 by 568) remain. Start: item 3.
