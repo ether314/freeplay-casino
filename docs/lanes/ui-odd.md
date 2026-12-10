@@ -6430,3 +6430,20 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Result after the fix: the full 568 by 320 run went from 20 below to 72 below (52 Deal buttons pushed under 320 px by the taller tool rows).
 - Decision: reverted. The main action outranks the tool size at this height. The tools draw at 33 to 38 px, above WCAG 2.2 AA's 24 px minimum; 44 px stays the goal and is parked, to be solved with a layout that gives the bet line more height (games lane).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1328 (2026-12-10): full 667 by 375 run after merging main: 15 below, the known set; the stage screens decided
+- Full run: 15 below (screens 353, sideways 0, Close out of reach 0). The names are the known set: Slots and its boost, the sins group, gem, vault and Lottery.
+- Measured (`below667.cjs`, `kids667.cjs`, `stagek.cjs`): Spin sits 500 to 580 px below the page top on these routes. The stage (`.stage`) is 880 px tall at 667 wide: the reels are 322 px, the plaque 86, the win line 36, then the bet stepper, HUD and Spin. A two-column split still leaves the reels too tall at 375 px; a zoom small enough to bring Spin into view (about 0.5) puts the reel labels at about 8 px.
+- Decision: keep these routes as they are at 667 by 375 and at 568 by 320. Spin needs a scroll on them. Recorded as a design call: a readable reel beats a Spin in view on a 375 px screen. Parked under Blocked with this reason (no tried fix: the zoom and split were measured, not changed).
+- Lobby and the rest of the landscape rules: unchanged.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1329 (three items, each with its check; start item 1 next)
+1. Lottery at 667 by 375: its Draw button sits at 613 px and the section is 843 px tall. Measure the children (`kids667.cjs lottery`), then find the rule that stacks its panels (css/lottery.css is the games lane's, so change only app.css under a UI-O id). Check: `landscape-check.cjs --viewports 667x375 --ids lottery` shows Draw above 375 px, and `audit.cjs --widths 320,390 --ids lottery` stays clean.
+2. Bet tools at 568 by 320 (parked, set 1327): a layout that gives the bet line more height, so 44 px tools fit without pushing Deal below 320. Check: the full 568 run stays at 20 below and `tapsize.cjs` lists no bet tool under 44 px on the routes it fixes.
+3. Small text at 568 by 320: count the 11 px and under text on the lobby only (the games already decided at 12 px). Check: `small-text.cjs --below 11 --width 568 --height 320 --ids lobby` shows the lobby's count and a fix only if a lobby class is the cause.
+
+## Vision list (after set 1328)
+1. Roulette number cells at portrait 561 to 760 px (games lane file; 40 by 38 px). Check: `tapsize.cjs roulette` at 667 by 844 shows no cell under 44 px after a change in app.css.
+2. The lobby filter chips at 320 px: check that every filter is a 44 px target (`tapsize` on the lobby at 320).
+3. Dialog close buttons at 320 by 568: `landscape-check.cjs --viewports 568x320 --ids dice` already reports Close reachable; add a tap-size check for the Close control.
