@@ -72,10 +72,11 @@ export function makeFx(host) {
   }
 
   /** The set's own particles (petals, embers, bubbles ...) drifting out of (x, y); nothing for a set with no flavor. */
-  function flavor(x, y, setId, count) {
+  function flavor(x, y, setId, count, opts = {}) {
     const f = SET_FLAVOR[setId];
     if (!f || !count) return;
-    burst(x, y, { color: f.color, count, speed: 300, spread: Math.PI * 2, gravity: f.gravity, kinds: [f.kind], size: 1.9, drag: f.drag, life: 2.3 });
+    const { fountain, ...rest } = opts; // fountain: shoot against the drift (down for a shape that rises, up for one that falls), so it hangs in the air instead of leaving at once
+    burst(x, y, { color: f.color, count, speed: 300, spread: Math.PI * 2, gravity: f.gravity, kinds: [f.kind], size: 1.9, drag: f.drag, life: 2.3, ...(fountain ? { angle: f.gravity < 0 ? Math.PI / 2 : -Math.PI / 2 } : {}), ...rest });
   }
 
   /** Turning rays of light behind the card for `ms` milliseconds. */

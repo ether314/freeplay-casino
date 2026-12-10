@@ -1030,6 +1030,7 @@ Format: `date | lane | files | item unblocked | commit`
 
 - 2026-12-10 art lane: js/main.js, two entries only (colorruns and colorrunsboost): art: gameArt.artColorRuns in place of lobby.artPickThree; js/games/new-game-art.js: a new artColorRuns (seven gems in colour runs), inserted before artRoundRobin (art lane Q14 g). Layout audit clean on both at 320 and 390.
 
+- 2026-12-10 art lane: js/games/packrip.js `tearFx` (one line) and `fx.flavor`'s options in js/games/packrip-fx.js: tearing a pack also throws the set's shapes in a fountain (see the line above). `packrip-flavor.cjs` and `packrip.cjs` pass; layout audit on packrip clean.
 - 2026-12-10 art lane: js/main.js, two entries only (clusterpop and clusterpopboost): art: gameArt.artClusterPop in place of lobby.artPickThree; js/games/new-game-art.js: a new artClusterPop (3×3 gems, touching gold group ringed), inserted before artRoundRobin (art lane Q14 h). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/games/new-game-art.js, artGapFill only: the slot labels now run 1 to 9 to match the game's draw (they ran 2 to 10 and the 10 overflowed its slot). Art lane Q12 band 37. Layout audit clean on gapfill and gapfillboost at 320 and 390.
