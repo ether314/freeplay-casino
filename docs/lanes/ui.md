@@ -53643,3 +53643,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. DECIDED, keep: Odd One Out at 320 by 568 (`oddone320h.png`, read by eye): the two-line title sits clear of "Paytable", and "96% return" has its own right-aligned row under them. The same header reads cleanly on a short title, so the rule's "return line on its own row" holds across the family. Coupon Dice was screenshotted at 320 by 568 (`coupon320h.png`) and shares the same header markup; not re-read by eye, so its read is by the 14 px gap measurement from set 1800 only.
 - Set 1804 closed. The lane's queue is now empty of checkable items from sets 1788 to 1804. Next run: write set 1805 from a new lens, with at least five items and their checks, before starting the first.
 
+## Set 1805: five items from a player's first minute at 390 px (queue)
+1. (open) The lobby's search field at 390 by 844 when the keyboard is open (a short viewport, 390 by 500): the field stays visible above the keyboard-height area. Check: `shotroute lobby 390 500` with the field focused, field top and bottom both inside the viewport (`hlnames`-style probe reading `.game-search` rect).
+2. (open) The tile ENTER buttons at 390 by 844: each is at least 44 px tall (the lobby's tap target, not checked by the game-only probe). Check: a probe over `.tile-play` on the lobby, minimum height 44.
+3. (open) The first game's "Turbo" and "Auto spins" buttons on slots at 390 by 844 keep their labels on one line each. Check: the wrapped-button probe (`wrapbtn.cjs`) on `slots,slotsboost` at 390 returns no hits.
+4. (open) The "Your numbers" dialog at 320 by 568 scrolls inside itself, and its Close button stays reachable without leaving the page. Check: `landscape-check` is not enough; a probe opens the dialog at 320 by 568, reads the dialog's scrollHeight against its clientHeight, and reads the Close button's rect is inside the viewport after `scrollIntoView` on the dialog.
+5. (open) The game screen's "← Lobby" link keeps a 44 px tap height at 320 by 568. Check: a probe reads the `a.back` rect on `oddone` and `dice` (expect height at least 44).
+- Queue status: five items written with checks. Next: item 2 (the lobby's ENTER tap height), the shortest to run.
+
