@@ -1,6 +1,9 @@
 ## Art lane: the Gem Pairs lobby tile loads the picture for its own size
 
 The Gem Pairs lobby tile used to load a 1200 px picture at 1x and a 2400 px picture at 1.25x and 2x, drawn at 2.7 to 6.8 times their box. It now has sixteen density copies (420 to 1470 px, 10 to 25 KB) that stay within 1.5 times the narrowest box at every screen density. The game stage uses its own seven copies (queue 143).
+## UI lane: the Lottery's Draw button is on screen at 900 by 700
+
+On a short tablet screen (900 to 1100px wide and 700px tall or less), the Lottery's Draw button sat below the bottom edge. The gaps above it are tighter now, so the button is visible without scrolling.
 
 ## Art lane: the Gem Pairs game stage loads smaller pictures
 
