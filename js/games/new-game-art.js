@@ -628,3 +628,22 @@ export const artMagicSquare = () => {
   out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
   return frame('magic', ...out);
 };
+
+export const artSubsetSum = () => {
+  // six number tiles with three of them (2, 3 and 5) lit and the sum 10 above
+  const nums = [7, 2, 9, 3, 4, 5];
+  const lit = new Set([1, 3, 5]);
+  const out = [];
+  nums.forEach((v, i) => {
+    const x = 14 + i * 30, y = 70;
+    out.push(el('rect', { x, y, width: 26, height: 36, rx: 6, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3.5 : 2 }));
+    const t = el('text', { x: x + 13, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  const sum = el('text', { x: 100, y: 46, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
+  sum.textContent = '2+3+5 = 10';
+  out.push(sum);
+  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  return frame('subset', ...out);
+};
