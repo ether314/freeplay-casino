@@ -1122,14 +1122,14 @@ export const artTileSpiral = () => {
 };
 
 export const artDominoLinks = () => {
-  // four dominoes in a row, the touching ends matching (gold links) between the first three
+  // five dominoes in a row (the game deals five), each half two-tone, the touching ends matching (gold links) between the first three
   const out = [];
-  const cols = [[PINK, SKY], [SKY, TEAL], [TEAL, GOLD], [PEACH, PINK]];
+  const cols = [[PINK, SKY], [SKY, TEAL], [TEAL, GOLD], [PEACH, PINK], [SKY, GOLD]];
   cols.forEach(([a, b], i) => {
-    const x = 10 + i * 46;
-    out.push(el('rect', { x, y: 62, width: 36, height: 22, rx: 5, fill: a, stroke: INK, 'stroke-width': 2 }));
-    out.push(el('rect', { x: x + 18, y: 62, width: 18, height: 22, rx: 5, fill: b, stroke: INK, 'stroke-width': 2 }));
-    if (i < 2) out.push(el('path', { d: `M${x + 37} 73 h9`, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    const x = 10 + i * 36;
+    out.push(el('rect', { x, y: 62, width: 17, height: 22, rx: 5, fill: a, stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: x + 17, y: 62, width: 9, height: 22, rx: 4, fill: b, stroke: INK, 'stroke-width': 2 }));
+    if (i < 2) out.push(el('path', { d: `M${x + 26} 73 h10`, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
   });
   return frame('dlinks', ...out);
 };

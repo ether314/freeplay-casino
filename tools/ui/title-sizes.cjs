@@ -5,8 +5,8 @@
 // any third size, is listed with its routes.
 // Usage: node tools/ui/title-sizes.cjs
 // Exits 1 when any width shows more than two sizes.
-// set 1652: the wait after each route loads; 400 ms gave different untitled lists on two runs, so it is an option (--wait MS, default 1000)
-const TITLE_WAIT_MS = Number(process.argv[process.argv.indexOf('--wait') + 1]) || 1000;
+// set 1652: the wait after each route loads; 400 ms gave different untitled lists on two runs, so it is an option (--wait MS, default 1500; set 1752: 1000 ms left plinko untitled on a slow load)
+const TITLE_WAIT_MS = Number(process.argv[process.argv.indexOf('--wait') + 1]) || 1500;
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
