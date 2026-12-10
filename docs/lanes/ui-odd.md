@@ -7104,3 +7104,18 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The lobby's tile titles and blurbs at 360 px after each merge (the probe of set 1393: 0 clipped wanted). Check: the count written here.
 - The queue has no unblocked item this set. Next: a fresh full 568 by 320 sweep after the next games-lane merge (item 1 above).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1394 (2026-12-10): Parking Lot and Stable Match and their boosts fit 568 by 320 (UI-O1394-1)
+- Found by the full 568 by 320 sweep on the merged tree (375 screens, 19 below; the 15 known plus these four). Deal bottoms: Parking Lot 384 px (both), Stable Match 408 and 425 px.
+- Parking Lot: the Bit Flip arrangement (UI-O1386-1). Stable Match: the Ladder Climb zoom (UI-O1384-1).
+- Measured: landscape-check at 568 by 320 and 667 by 375: 0 below. overlap-check at 568 by 320 on the four: 0 pairs. fold-check at 390 by 844 and 360 by 800 on the two base routes: 0 folds. Audit at 320 and 390 on both base routes: clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1394, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge: a new fold gets its arrangement in its own section (the Bit Flip pattern for a message-above-panel stack; the Ladder Climb zoom for a short board). Check: the fold list written here, each new route at 0 below.
+2. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next merge. Check: counts hold.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578).
+5. The 360 by 800 fold check after each merge. Check: the fold list written here.
+- Next: a fresh 568 by 320 sweep after the next merge (item 1).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

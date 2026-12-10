@@ -1,3 +1,7 @@
+## UI lane: Parking Lot and Stable Match and their boosts fit a 568 by 320 phone
+
+The two new games in the games lane keep their Deal in view on a phone held sideways: Parking Lot's bet panel sits beside its board, and Stable Match's panel, message and board take the smaller size used by Ladder Climb. 390 by 844 and 360 by 800 are unchanged.
+
 ## Art lane: the Gem Rush logo loads about 60 KB less on a 3x phone held sideways
 
 On a phone at three times screen scaling and on larger high-density windows, the Gem Rush logo (and the Boost logo) now loads a copy closer to the size it is drawn at, instead of the largest one: about 60 KB less on a 932 by 430 phone and 24 KB less on an 844 by 390 phone. It stays sharp (44.9 dB or better of a 41 dB target); size and layout are unchanged.
