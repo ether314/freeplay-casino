@@ -53246,3 +53246,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby top bar at 844 by 390: the "Your numbers" button keeps a 44 px height. Check: `node tools/ui/tap-size.cjs --width 844 --height 390 --ids lobby` (0 under 44) recorded.
 5. Lobby hero card at 1280 by 800: the hero's bottom is above the first tile's top. Check: `.hero` bottom ≤ `.tile` top at 1280 by 800, recorded.
 - Queue status: item 1 starts now.
+
+### Set 1762 results (2026-12-10)
+- Item 1 (clip scan at 390 by 844): exit 0; 0 of 395 routes with clipped text. Pass.
+- Item 2 (lobby tile rows at 1024 by 768): 391 tiles, 3 per row, last row 1 tile: the set 1761 orphan, the same at this width. Recorded count-dependent limit; no change. Pass as recorded.
+- Item 3 (Keno at 320 by 568): NOT inside the first view. The landscape check reports the main action below the viewport (1). Play sits at 1,461 to 1,511 px in a 1,780 px page, so it is reached by scrolling. Recorded as a scroll, as the item allows. Decision: no change; the phone-portrait Keno column is the layout the items below 390 px already accept.
+- Item 4 (lobby tap size at 844 by 390): 27 targets, 0 under 44 px, the top-bar controls included. Pass.
+- Item 5 (hero against the first tile at 1280 by 800, measured without scrolling): hero bottom 364 px, first tile top 590 px. Pass. (An earlier draft measured after scrolling the tiles and read a negative figure; that reading is discarded.)
+- Set 1762 closed.
+
+## Set 1763 (queued 2026-12-10; each item names its check)
+1. Keno at 320 by 568: the Play button's position in the page is recorded at 390 by 844 too, to compare the two phone widths. Check: a measured Play top and page height at 390 by 844 recorded beside the 320 figures (1461 and 1780).
+2. Lobby at 667 by 375: the top bar's pills keep their 40 px and 30 px heights (the Session chip two lines is decided). Check: `.topbar .pill` heights at 667 by 375 recorded.
+3. Lobby audit at 667 by 375 for every tile's PLAY text (the label must fit): `node tools/ui/clip-scan.cjs --width 667 --height 375` exit 0.
+4. Lobby hero at 1024 by 768: the eyebrow and heading share the left edge. Check: `.hero-text` children left edges at 1024 by 768 within 1 px, recorded.
+5. Contrast of the lobby at 667 by 375: `node tools/ui/audit.cjs contrast --ids lobby --widths 667 --height 375` exit 0.
+- Queue status: item 1 starts now.
