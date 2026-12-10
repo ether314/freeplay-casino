@@ -52576,3 +52576,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. `node tools/ui/keyboard`-free measurement: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0. Check: exit 0 (a measurement; no change expected).
 5. Close set 1705 with one line each in these notes, then ship.
 - Queue status (set 1705): none done. Start: item 1.
+- set 1705 items 1 and 2 re-scoped before running: no existing tool counts "the widest button in a bet row" (item 1) or dialog titles (item 2, which `title-sizes` does not count). Re-scoped to by-eye reads so each has a real check: item 1 becomes a by-eye read of the bet row on Sic Bo, Keno, Crash, Wheel and Dice at 320 by 568 (one shot each, recorded); item 2 becomes a by-eye read of the Paytable and "Your numbers" titles at 390 by 664 (one shot each).
+- set 1705 item 3 (`small-text --below 11 --width 390 --height 844`, all 373 routes): 0 text elements under 11 px. Pass.
+- set 1705 item 4 (`arcade-hud --widths 320,390`): no overflow or null text on 9 arcade routes at 320 and 390 px, exit 0. Pass.
+- Queue status (set 1705): items 3 and 4 done; items 1 and 2 open as re-scoped above; item 5 open.
