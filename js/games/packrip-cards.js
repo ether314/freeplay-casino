@@ -194,9 +194,9 @@ const LIST_GEMHOLLOW = {
 
 // The thirteenth set, Stormcrest: 45 creatures of a storm coast (thunderheads, lightning, a lighthouse, cliffs and surf), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
 const LIST_STORMCREST = {
-  common: [['Drizzlet', 190, 0, 0], ['Puddlit', 125, 0, 2], ['Gustlet', 178, 4, 0], ['Thunderlet', 52, 2, 6], ['Zaplet', 58, 3, 5], ['Mistkit', 200, 0, 4], ['Gullit', 230, 0, 0], ['Barnaclet', 150, 4, 1], ['Foamlet', 185, 0, 0], ['Squallit', 268, 3, 2], ['Cragkit', 40, 1, 4], ['Buoylet', 8, 2, 5], ['Tidekit', 352, 1, 0], ['Sparklit', 48, 1, 0], ['Rainpip', 255, 2, 2]],
-  uncommon: [['Storm Fox', 55, 1, 0], ['Surf Hare', 182, 1, 4], ['Gull Wren', 205, 1, 0], ['Petrel Finch', 240, 0, 2], ['Harbor Seal', 210, 0, 5], ['Reef Frog', 140, 3, 6], ['Squall Newt', 110, 0, 6], ['Spark Moth', 60, 0, 2], ['Rain Pup', 225, 3, 4], ['Mist Lamb', 195, 0, 2], ['Brine Cat', 28, 0, 0], ['Cloud Owl', 262, 2, 1]],
-  rare: [['Bolt Stag', 54, 1, 3], ['Lightning Lynx', 50, 2, 0], ['Cliff Ram', 235, 2, 1], ['Raven Bat', 285, 1, 2], ['Kelp Drake', 148, 3, 1], ['Gale Wolf', 188, 2, 0], ['Storm Ray', 215, 2, 6], ['Cairn Boar', 20, 4, 1]],
+  common: [['Drizzlet', 190, 0, 0], ['Puddlit', 125, 0, 2], ['Gustlet', 178, 4, 0], ['Thunderlet', 52, 2, 6], ['Zaplet', 58, 3, 5], ['Mistkit', 200, 0, 4], ['Gullit', 230, 0, 0], ['Barnaclet', 150, 4, 1], ['Foamlet', 185, 4, 2], ['Squallit', 268, 3, 2], ['Cragkit', 40, 1, 4], ['Buoylet', 8, 2, 5], ['Tidekit', 352, 1, 0], ['Sparklit', 48, 1, 0], ['Rainpip', 255, 2, 2]],
+  uncommon: [['Storm Fox', 55, 1, 1], ['Surf Hare', 182, 1, 4], ['Gull Wren', 205, 1, 0], ['Petrel Finch', 240, 0, 2], ['Harbor Seal', 210, 0, 5], ['Reef Frog', 140, 3, 6], ['Squall Newt', 110, 0, 6], ['Spark Moth', 60, 0, 2], ['Rain Pup', 225, 3, 4], ['Mist Lamb', 195, 0, 2], ['Brine Cat', 28, 0, 0], ['Cloud Owl', 262, 2, 1]],
+  rare: [['Bolt Stag', 54, 1, 3], ['Lightning Lynx', 50, 2, 0], ['Cliff Ram', 235, 2, 3], ['Raven Bat', 285, 1, 2], ['Kelp Drake', 148, 3, 0], ['Gale Wolf', 188, 2, 0], ['Storm Ray', 215, 2, 6], ['Cairn Boar', 20, 4, 1]],
   epic: [['Thunder Bull', 48, 2, 1], ['Squall Roc', 200, 1, 2], ['Harbor Hart', 230, 3, 3], ['Tempest Wyrm', 272, 0, 4], ['Voltaic Salamander', 58, 3, 4]],
   legend: [['Stormmane Lion', 56, 2, 5], ['Lightning Drake', 185, 3, 1], ['Thunder Phoenix', 50, 1, 2]],
   mythic: [['The Stormcrest Queen', 292, 1, 7], ['The Lighthouse Hart', 205, 3, 7]],
