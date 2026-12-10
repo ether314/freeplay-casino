@@ -54011,4 +54011,13 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `fold-check --width 768 --height 1024` after set 1833's Gem HD rule (the Gem header rule is at max-width 560, so 768 should be 0): expect 0 folds.
 4. (open) `focus-return.cjs --width 768 --height 1024`: exit 0 (focus back on the opener at the tablet width).
 5. (open) `picture-gap.cjs --min 10 --width 768 --height 1024`: 0 closer than 10 px, or each named.
-- Queue status: set 1834 written; item 1 next.
+- Set 1834 results, all clean: (1) `return-text --paytable` at 561 by 900: 166 Paytable returns checked, 0 mismatches. (2) `overlap --root .hero-text --ids lobby --widths 561,600`: 0 of 2. (3) `fold-check --width 768 --height 1024`: 0 folds across 438 routes. (4) `focus-return --width 768 --height 1024`: 607 dialogs, 0 failures. (5) `picture-gap --min 10 --width 768 --height 1024`: 0 of 101 closer than 10 px.
+- Set 1834 closed.
+
+## Set 1835: the tablet checks at 768 by 1024 (queue)
+1. (open) `text-widows.cjs --ids lobby --widths 768`: exit 0.
+2. (open) `arcade-hud.cjs --widths 768`: exit 0 (the nine arcade stat boxes at the tablet width).
+3. (open) `audit.cjs --ids lobby,keno,gem3d --widths 768`: exit 0 (layout at the tablet width for one lobby and two game screens).
+4. (open) `small-text.cjs --below 11 --width 768 --height 1024`: 0 across all routes, or the classes named and raised in the tablet band only.
+5. (open) `title-sizes.cjs --widths 768`: at most two title sizes.
+- Queue status: set 1835 written; item 1 next.
