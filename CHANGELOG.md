@@ -1,3 +1,11 @@
+## Games lane: new game Pancake Sort and Pancake Sort Boost
+
+Six numbered pancakes are stacked in a random order, then the game sorts them the shortest way, flip by flip: a gold spatula slides under the top k pancakes and turns them over, with a running flip count. The fewest flips (0 to 7) pay: an already sorted stack and the two hardest stacks (7 flips) are the rarest and pay most. 96.0000% exact over all 720 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 3 or 4 flips). The simulator checks the flip counts a second way by iterative deepening, and that every solution played sorts the stack in exactly that many flips.
+
+## UI lane: the bet steppers on Slots and its boost are 44 px at portrait widths from 561 to 760 px
+
+The minus and plus buttons used to be 34 px wide on a tablet held upright. They are now the same 44 px as on a phone.
+
 ## UI lane: the top bar stays on one row on a portrait tablet or a folded phone (561 to 760 px wide)
 
 At widths from 561 to 760 px held upright, the sound button used to drop onto a second row. The sound text label and the crown are hidden there, the balance and brand are a little smaller, and the side padding is narrower, so the sound and menu buttons stay on the first row. The buttons keep their names for screen readers.
