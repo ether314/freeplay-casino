@@ -8885,6 +8885,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 overlap census, two halves: 0 pairs (198 + 198; the 24 known limits are the tool's recorded ones).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1516 (2026-12-10): the secondary portrait bar and the committed bar (as recorded)
+- 561 by 844 fold census: 29 folds now, 27 on the set 1502 commit. Keno and Keno Boost (Play 933 px) are the other UI lane's recorded trade-off (UI-1822-1, static bet line at 561 to 700 px), left as decided. Slots Boost (SPIN 886 px) is new since set 1502; its cause is not isolated. Named in docs/lanes/cross-lane.md for the ui lane. The other 27 are the set 1502 list (the 561 by 900 work of the ui lane).
+- 390 by 844 tap census, two halves: 0 targets under 44 px (198 + 198).
+- 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1517 (start item 1 next)
+1. Slots Boost at 561 by 844 (SPIN 886 px, new since set 1502): bisect the commits since 22ff7bfb9 that touch css/app.css or css/slots.css (git bisect run with fold-check.cjs --width 561 --height 844 --ids slotsboost, a worktree per step, removed after). Check: the commit named; if it is another lane's, the finding goes in cross-lane.md (already named); if it is this lane's, fixed in css/app.css.
+2. The 360 by 800 secondary bar fold census, two halves (after sets 1503 to 1516). Check: Lottery the only fold (or the decided slots at 360 by 800 are none, per set 1480 and 1488); any new route named.
+3. The 1024 by 600 tablet fold census, two halves (the tablet band's rules from sets 1492 to 1496 and the 900 to 1100 generic rule). Check: 0 folds.
+
 ## Queue for set 1516 (start item 1 next)
 1. (DONE in set 1516: 29 folds, 27 on the set 1502 commit. Keno and Keno Boost: the other UI lane's recorded trade-off (UI-1822-1, static bet line at 561 to 700 px), left as decided. Slots Boost: new since set 1502, cause not isolated, named in cross-lane.md for the ui lane.) The 561 by 844 fold census, two halves (the secondary portrait bar, after sets 1503 to 1515). Check: the list recorded; no new route; the expected list is Lottery (if it folds) and the decided slot machines only.
 2. The tap census at 390 by 844, two halves (the committed bar, after the same sets). Check: the count under 44 px by kind recorded; a fix only where a control's own rule causes it (the keno cells stay decided).
