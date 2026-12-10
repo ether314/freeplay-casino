@@ -259,7 +259,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // diamond (1.11 leaves 204, 1.12 leaves 22, 1.13 none), and none for the star and the seven gem: their srcset (64, 96, 144, 192, 288, 384) has wide gaps, a request 1 percent over the box
   // sends 56 of 6,700 pairs to a copy 1.5 times the box or more, 5 percent sends 256, and at exactly the box every pair reads 41 dB or better. The layout box matches the formula to
   // 0.02 px (tools/playtest/tablet-reel.cjs reads it).
-  const TABLET_K = file === 'crown' || file === 'diamond' ? 1.14 : file === 'star' || file === 'seven-gem' ? 1.0 : 1.07;
+  const TABLET_K = file === 'crown' ? 1.22 : file === 'diamond' ? 1.14 : file === 'star' || file === 'seven-gem' ? 1.0 : 1.07;   // the crown 1.22 since queue 573 item 107: at 1.14 `crown-128` was drawn at 107 to 112 px (40.5 to 39.3 dB) on 601 to 660 px windows at 1.11x to 1.17x, 160 pairs under 41
   const TABLET_BOX = `(min-width: 601px) and (max-width: 900px) min(calc(${(17.599 * TABLET_K).toFixed(3)}vw - ${(9.992 * TABLET_K).toFixed(3)}px), ${(146.39 * TABLET_K).toFixed(2)}px)`;
   // queue 573 item 83 (art lane, cross-lane change for the games lane, 2026-12-08): the same for a phone window, 320 to 600 px wide, at any density from 1x to 4x. The phone clauses (now WIN_PHONE_SIZES, above) asked 57, 52 or 72 px, fixed per width class and
   // density class, but the reel box is `min(0.188 * width - 16.3975, 0.17599 * width - 9.992)` (43.8 CSS px at 320, 56.9 at 390, 61.0 at 412, 64.4 at 430, 95.6 at 600; 141 widths read to 0.05 px; tools/playtest/tablet-reel.cjs with PHONE=1 reads it), so a 2.625x

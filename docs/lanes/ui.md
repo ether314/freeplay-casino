@@ -52526,3 +52526,40 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1701 item 4 (set 1697 item 2: "Your numbers" at 667 by 375, `numbers-667x375.png`, by eye): the dialog's top rows and title read clearly; the last rows run past the bottom of the 375 px viewport and scroll inside the dialog. The landscape check (set 1699) found every dialog's Close reachable. Read: accepted, no change. Closes the open set 1697 item 2.
 - set 1701 item 5: set 1701 closed with items 1 to 4 above. No user-visible change, so no CHANGELOG entry.
 - Queue status (set 1701): items 1 to 4 done; item 5 done by this entry. Next: write set 1702 (the lane writes its next five items from the Vision list) and start its first item.
+
+## Set 1702 (written when set 1701 closed; each item names its check)
+1. `node tools/ui/text-widows.cjs`: record the one-word last lines per screen at 390, 1280 and 320 px. Check: the count is recorded; a new widow on a game screen gets a copy or spacing fix, the lobby's three-word titles stay a recorded limit (section 104).
+2. `node tools/ui/dialog-widows.cjs --width 320`: record the paragraphs in "Your numbers" and each Paytable whose last line is one word. Check: exit 0, or each one fixed and re-run.
+3. `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,crash,wheel`: sideways scroll, main action below the viewport, dialog Close out of reach. Check: exit 0, or each finding recorded with its cause.
+4. Vision: `node tools/ui/title-sizes.cjs` at 390 and 320 (at most two sizes per width). Check: the counts are recorded; a third size on a width gets its class brought to one of the two.
+5. Close set 1702 with one line each in these notes, then ship.
+- Queue status (set 1702): none done. Start: item 1.
+- set 1702 item 1 (`text-widows`, 390, 1280 and 320 px): 5,958 paragraphs and titles measured, 0 one-word last lines. Pass.
+- set 1702 item 2 (`dialog-widows --width 320`): 471 dialogs, 1,065 paragraphs, 0 one-word last lines, exit 0. Pass.
+- set 1702 item 3 (`landscape-check --viewports 844x390 --ids lobby,dice,keno,crash,wheel`): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened, 0 with Close out of reach, exit 0. Pass.
+- set 1702 item 4 (`title-sizes`): 2 sizes per width (320: 22px and 22.4px; 390: 26px and 22.4px; 1280: 26px and 30.4px), within the limit of two. The 18 to 19 routes with no visible title are the picture-titled and page routes already recorded. Pass.
+- set 1702 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1702): items 1 to 4 done; item 5 done by this entry. Next: set 1703 from the Vision list; the first Vision item is the Keno Play reach at 320 by 568 (accepted in set 1701), so set 1703 starts from new Vision items written when it opens.
+
+## Set 1703 (written when set 1702 closed; each item names its check)
+1. Keno at 320 by 568, Play reach: the one fold from set 1701 (Play at 1511 px). Decide whether the bet row can take a second line or Play can move up without changing the grid. Check: `fold-check --width 320 --height 568 --ids keno` reports no fold, or the decision is recorded as accepted with the measured figure.
+2. Crash at 390 by 844, real bottom (`shots --ids crash --widths 390 --height 844 --scroll end`), by eye: the cash-out row and Bet in view. Check: read and recorded.
+3. Sic Bo at 320 by 568, real bottom, by eye: the chips, the bet row and the table's last row. Check: read and recorded.
+4. `overlap-check --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: overlap pairs per route. Check: 0 pairs or each pair in `KNOWN_OVERLAPS` with its reason.
+5. Close set 1703 with one line each in these notes, then ship.
+- Queue status (set 1703): none done. Start: item 1.
+- set 1703 item 1 (Keno Play reach at 320 by 568): `fold-check` measures at scroll 0 and still reports Play at 1511 px. Read at the real bottom (`keno-320-s1780.png`, by eye): the Play button, the ½ and 2× controls, the amount and the chips are all on screen above the copy, with the sticky dock holding them in view. Decision: accepted, no change. The check's number is the scroll-0 position, which is not what a player sees at the bottom of the page. Recorded in set 1703.
+- Queue status (set 1703): item 1 done; items 2 to 5 open.
+- set 1703 item 2 (Crash at 390 by 844, real bottom, `crash-390-s992.png`, by eye): the multiplier, the auto cash-out row, the chips, the bet row with Bet and Profit all in view above the copy. Pass.
+- Queue status (set 1703): items 1 and 2 done; items 3 to 5 open.
+- set 1703 item 3 (Sic Bo at 320 by 568, real bottom, `sicbo-320-s1000.png`, by eye): the Roll button, the ½, 2× and Clear controls and the amount are in view above the copy. The top row of chips is partly under the top bar at this scroll, but scrolling up brings them clear, and the $1 chip is reachable. Pass.
+- set 1703 item 4 (`overlap-check --width 320 --height 568` on the dock family): 8 routes, 304 controls measured, 0 overlapping pairs, 63 known (the Pick Three number-grid entries already in `KNOWN_OVERLAPS`). Pass.
+- set 1703 item 5: set 1703 closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+
+## Set 1704 (written when set 1703 closed; each item names its check)
+1. Sic Bo at 320 by 568 at scroll 0 (`shots --ids sicbo --widths 320 --height 568`), by eye: the chip row's top edge clears the top bar and the table is in view. Check: read and recorded; a fix only if the top row is clipped at scroll 0.
+2. `node tools/ui/contrast`-free check: `node tools/ui/keyboard-free`-not-used; instead `node tools/ui/focus-return.cjs --widths 320 --height 568`: every "Your numbers" and Paytable dialog returns focus to its opener. Check: exit 0.
+3. `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`: exit 0 on both. Check: exit 0; a mismatch is fixed in the game's copy and named in the commit.
+4. Vision: `node tools/ui/picture-gap.cjs --min 10`: record the gap above and below each game's picture at 390 px. Check: exit 0, or each route closer than 10 px fixed.
+5. Close set 1704 with one line each in these notes, then ship.
+- Queue status (set 1704): none done. Start: item 1.
