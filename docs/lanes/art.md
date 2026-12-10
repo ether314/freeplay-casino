@@ -15046,7 +15046,16 @@ QUEUE 59 (written 2026-12-10, each item names its check):
 - (b) Vision: Keno's top-left smear at 2x (the art-keno backdrop, queue 36 b) is the one visible blob on a tile. Decide whether to keep it (the decision in queue 36 b says keep). Check: decision recorded, no change.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 59, written 2026-12-10): (a) Lockpick tile at 390.
+- (a) DONE, no change (2026-12-10): Lockpick at 390: the "Today's pick · +10 XP" pill sits above the three digit boxes with no overlap.
+- (b) DECIDED, keep (2026-12-10): the Keno backdrop smear stays, as queue 36 b decided (it is the art-keno backdrop glow).
+- (c) Not needed: no picture changed in queue 59.
+
+QUEUE 60 (written 2026-12-10, each item names its check):
+- (a) Vision: Crash's multiplier pill at 2x: the "x3.42" pill must sit clear of the curve. Check: tile read at 2x, decision recorded.
+- (b) Vision: Mines' top-two-row dots at 2x: the highlight dots at the top must not read as a fault. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 60, written 2026-12-10): (a) Crash pill clearance at 2x (already read at 2x: clear of the curve, decision recorded here as no change).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
