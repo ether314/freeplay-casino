@@ -14707,7 +14707,16 @@ QUEUE 24 (written 2026-12-10, each item names its check):
 - (b) Coin Flip (artCoinFlip) is used by one tile now; read it at 390 against 'right call pays 2.04×'. Check: tile read at 390, audit on coinflip at 320 and 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after queue 23's changes. Check: exit 0, result recorded here.
 
-NEXT (queue 24, written 2026-12-10): (a) Gem Echo full tile at 390.
+- (a) DONE, no change (2026-12-10): Gem Echo's full tile shows four gems in a square, which fits "repeat the gems".
+- (b) DONE, no change (2026-12-10): Coin Flip shows one coin, which fits "right call".
+- (c) DONE (2026-12-10): picture-gap exits 0, 101 of 362 routes, none under 10 px.
+
+QUEUE 25 (written 2026-12-10, each item names its check):
+- (a) Vision: the lobby tiles of the nine arcade mini-games (Gem Echo, High Striker, Lockpick, Gem Dig, Gem Pairs and the others) share one frame style. Read two more arcade tiles at 390 and record whether any picture shows its copy's object. Check: tile read at 390 per tile, audit on those routes at 320 and 390.
+- (b) Vision: the boosted tiles that share a plain tile's picture are already recorded as a decision (queue 4 b). Re-check two of them at 2x for legibility of the boost badge over the picture. Check: tile read at 2x.
+- (c) Vision: the lobby's four-coin tiles (Quad Heads, Longest Run and boosts) share lobby.artQuadHeads. Read Longest Run at 390 and check its picture shows a run, not four unrelated coins. Check: tile read at 390.
+
+NEXT (queue 25, written 2026-12-10): (a) two more arcade tiles at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
