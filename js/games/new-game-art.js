@@ -369,6 +369,20 @@ export const artDiceRace = () => {
   return frame('diceRace', ...out);
 };
 
+export const artTopDie = () => {
+  // three dice in a row; the highest face (a six) is lit gold, so the picture shows which die is the top one
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, face, fill, lit) => {
+    const out = [];
+    if (lit) out.push(el('rect', { x: cx - 21, y: 39, width: 42, height: 42, rx: 9, fill: GOLD, opacity: 0.45 }));
+    out.push(el('rect', { x: cx - 16, y: 44, width: 32, height: 32, rx: 6, fill, stroke: INK, 'stroke-width': 2 }));
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: 60 + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [...die(62, 2, TEAL, false), ...die(100, 6, GOLD, true), ...die(138, 4, PINK, false)];
+  return frame('topdie', ...out);
+};
+
 export const artCompassPick = () => {
   // a four-segment compass disc with a gold needle that has landed on one direction
   const C = [100, 76], R = 54;
