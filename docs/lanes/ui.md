@@ -51306,3 +51306,111 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1855. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1856. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1854.
+
+## Set 1529 (items 1854 to 1856 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1854: `audit.cjs --ids facepickboost,fivefaces,headshigh,headsred,tailseven,aceorking --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1855: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1856: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after aceorking in `audit.cjs list`:
+  1857. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1858. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1859. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1857.
+
+## Set 1530 (items 1857 to 1859 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1857: `audit.cjs --ids bothlow,bothhigh,sevenoreleven,samehalf,coinmatch3,exactlytwo --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1858: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1859: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after exactlytwo in `audit.cjs list`:
+  1860. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1861. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1862. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1860.
+
+## Set 1531 (items 1860 to 1862 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1860: `audit.cjs --ids lowthree,dicerun,cardrun,dicerunboost,cardrunboost,acefirst --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1861: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1862: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after acefirst in `audit.cjs list`:
+  1863. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1864. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1865. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1863.
+
+## Set 1532 (items 1863 to 1865 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1863: `audit.cjs --ids acefirstboost,starpair,starpairboost,lowthreeboost,vaultkey,vaultkeyboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1864: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1865: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after vaultkeyboost in `audit.cjs list`:
+  1866. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1867. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1868. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1866.
+
+## Set 1533 (items 1866 to 1868 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1866: `audit.cjs --ids cherryscatter,cherryscatterboost,fourdice,fourdiceboost,longestrun,longestrunboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1867: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1868: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after longestrunboost in `audit.cjs list`:
+  1869. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1870. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1871. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1869.
+
+## Set 1534 (items 1869 to 1871 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1869: `audit.cjs --ids exactlytwoboost,coinmatch3boost,doubleheadsboost,tripleheadsboost,majoritycoinsboost,bigdieboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1870: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1871: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after bigdieboost in `audit.cjs list`:
+  1872. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1873. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1874. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1872.
+
+## Set 1535 (items 1872 to 1874 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1872: `audit.cjs --ids odddieboost,bothbigboost,smalldoublesboost,twofacesboost,allsameboost,threefacesboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1873: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1874: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after threefacesboost in `audit.cjs list`:
+  1875. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1876. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1877. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1875.
+
+## Set 1536 (items 1875 to 1877 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1875: `audit.cjs --ids sevenorelevenboost,samehalfboost,fourfacesboost,tailsevenboost,oddtotalboost,mixedcoinsboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1876: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1877: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after mixedcoinsboost in `audit.cjs list`:
+  1878. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1879. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1880. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1878.
+
+## Set 1537 (items 1878 to 1880 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1878: `audit.cjs --ids headshighboost,doublesboost,suithuntboost,aceorkingboost,headsredboost,justonebigboost --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1879: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1880: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after justonebigboost in `audit.cjs list`:
+  1881. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1882. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1883. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1881.

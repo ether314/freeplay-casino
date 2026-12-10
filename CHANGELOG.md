@@ -1,3 +1,14 @@
+## Games lane: Domino Chain and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0043%, or 101.9979% on the Boost, exact over all 3,276 hands; the Wild table sums to the Calm one to the hundredth). Wild pays nothing for a link and moves the money to the chain and the ring (2.5× and 35.86×; 41.47× for a ring on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+## UI lane: Start on the nine arcade mini-games is on screen on a phone held sideways at 568 by 320
+
+The start card is tightened in that size (smaller rules text, a slimmer Start button, no gaps above it), so Start fits on the screen. Nothing is removed. The routes below 320 px go from 33 to 24.
+
+## UI lane: the bet buttons on the reworked 568 by 320 routes stay inside the side gutter
+
+The ½, 2× and Clear buttons on Suit Hunt, Cherry Scatter, Vault Key, Dragon Tiger and Baccarat, and their boosts, sit inside the 16 px side gutter in that size, instead of at the screen edge. Their main buttons are unchanged.
+
 ## Games lane: Ring Echo and its Boost get a Calm or Wild ring
 
 Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over the 12 stops): the values on the ring add to the same total. Wild has two big segments (1.76× and 4× — 4.36× on the Boost) and half the stops pay nothing; Calm has five small segments and one big one. The ring redraws when you switch, the Paytable lists both rings, and the choice is remembered in this browser. The column gap is 2 px tighter so Spin stays above the fold.

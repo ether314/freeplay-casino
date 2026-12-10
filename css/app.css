@@ -2335,3 +2335,19 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.baccarat) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.baccarat) .bet-line > .dice-bet-tools, body .game:is(.baccarat) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1279-1: the bet tools (½, 2×, Clear) on the 568 by 320 routes reworked in sets 1269 to 1274 run to the screen edge (567 px, past the 16 px gutter at 552 px). Tighten the tools' gap and button padding in this size only, so the row ends inside the gutter. The rule names the base classes (boosts share them). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat) .dice-bet-tools { gap: 4px; }
+  body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat) .dice-bet-tools > .btn { padding-left: 8px; padding-right: 8px; min-width: 0; }
+}
+
+/* UI-O1280-1: the arcade start overlay at 568 by 320 (the nine arcade routes: Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack). The overlay's Start button sits at 302 to 348 px, below the viewport. Tighten the overlay in this size only: no top padding, the rules line at 12 px with 1.3 line height, a slimmer action row (6 px above, the button 40 px tall). Nothing is removed; the rules text stays. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .mg .mg-overlay { padding-top: 0; }
+  body .mg .mg-overlay p { font-size: 12px; line-height: 1.3; }
+  body .mg .mg-overlay { gap: 2px; }
+  body .mg .mg-overlay h3 { margin: 0; line-height: 1.1; }
+  body .mg .mg-overlay .mg-actions { margin-top: 0; }
+  body .mg .mg-overlay .mg-actions .btn { min-height: 36px; height: 36px; padding-top: 4px; padding-bottom: 4px; }
+}

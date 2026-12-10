@@ -5976,3 +5976,31 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count stays at 33. Nothing shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the slots routes (841), Vault Boost (846), Gem HD (847), Vault Rush (856) and Gem 3D (857); measure Slots first with stack.cjs.
+
+## Set 1277 (2026-12-10): the stage routes (Slots 841, the gem and vault stages, and the sins group): measured, one decision recorded
+- Measured (stack.cjs, slots): the same stage structure as the sins group (`.stage.gem`, 848 px, cabinet 788 px, action inside). Vault Boost, Gem HD, Vault Rush and Gem 3D use the stage art too (their rows are in the report at 846 to 857 px).
+- Decision (recorded, the lane's call): these routes stay below 320 px at 568 by 320. Scaling the stage to bring the action up would shrink the buttons below the 44 px tap size, so the page scrolls to the action instead. This is not a regression, and it is the same trade-off as the sins group (set 1276).
+- Count stays at 33. Nothing shipped in this set.
+- Vision items (new, from the lane goal, each with its check): (1) a stage rule for the stage routes that keeps the buttons at 44 px and moves the stage's hint text into the cabinet's free space; check: the landscape check and the audit both clean. (2) Widen the bet panel's right column on the fixed-height routes so Clear is never at the screen edge; check: the 16 px gutter in the audit at 568 px. (3) A Dragon Tiger caption that sits above the table, so the table's caption is on screen; check: landscape check and screenshot. (4) A full landscape run to refresh docs/lanes/reports/landscape568x320-main-bottom.txt, which still lists routes cleared since set 1267; check: the report's count matches the run. (5) Measure the 342 to 396 px structural set again after the games lane's latest commits; check: stack.cjs before and after.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision item (4), a full landscape run in the background with a lane-wait, to refresh the report.
+
+## Set 1278 (2026-12-10): full landscape run refreshed the report (Vision item 4)
+- Full run at 568 by 320: 33 routes below the viewport (45 at set 1267). Cleared since: Baccarat and boost, Cherry Scatter and boost, Cycle Count and boost, Dragon Tiger and boost, Heads Red Boost, Suit Hunt and boost, Vault Key and boost. Newly below: none. Sideways 0; Close out of reach 0.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run (33 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1), (2), (3) and (5) in set 1277; the stage routes stay the recorded trade-off.
+
+## Set 1279 (2026-12-10): bet tools back inside the 16 px gutter (Vision item 2)
+- Rule UI-O1279-1 (base classes suithunt, cherryscatter, vaultkey, dragontiger, baccarat; boosts share them): the bet tools' gap 4 px and button side padding 8 px, in this size only. Before: the rightmost bet control reached 567 px on five routes (the screen edge, past the 552 px gutter). After: 551 px on all five.
+- Measured: gutter check (rightmost element) 551 px on all five; landscape check at 568 by 320 for the ten routes (both variants): main action below the viewport 0; sideways 0. Audit at 320 and 390 clean (7 game screens and the lobby).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1) stage routes, (3) Dragon Tiger caption placement, and (5) re-measure the 342 to 396 px group after the games lane's latest commits.
+
+## Set 1280 (2026-12-10): the arcade start overlay at 568 by 320 (9 routes cleared: Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack)
+- Rule UI-O1280-1 (`body .mg .mg-overlay`, landscape, max-height 330 px; all nine arcade routes share it): overlay top padding 0, gap 2 px, title margin 0 and line height 1.1, the rules line at 12 px with 1.3 line height, the action row with no gap above, and the Start button 36 px tall. Nothing is removed; the rules text stays.
+- Measured: the Start button was at 302 to 348 px (Echo) and 293 to 333 px (Stack); it now ends at or above 320 px on all nine. Landscape check at 568 by 320: main action below the viewport 0; sideways 0.
+- Audit at 320 and 390 clean (5 game screens and the lobby). Arcade stat check (`tools/ui/arcade-hud.cjs`) at 320 and 390 clean on the nine routes.
+- Note for the features lane (the arcade files are theirs): these rules are in css/app.css (the ui lane's file) and apply to every arcade overlay at this size; no arcade file changed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1), (3) and the 372 px group (Catch, Dig, Lockpick, Stack, Strike, Whack) are now in the same arcade rule family; re-run the full landscape report next.
