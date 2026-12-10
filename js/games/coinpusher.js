@@ -178,7 +178,7 @@ export function mount(root) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // cabinet back
-    paintBackdrop(g, 'assets/bg-pusher.svg', W, H, () => {
+    paintBackdrop(g, (window.devicePixelRatio || 1) > 1.5 ? 'assets/bg-pusher-1440.webp' : 'assets/bg-pusher-720.webp', W, H, () => {
       const bg = g.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, '#1d1250');
       bg.addColorStop(1, '#07041a');
