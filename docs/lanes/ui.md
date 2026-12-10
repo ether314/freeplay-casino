@@ -53078,3 +53078,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Tried (this request, not committed): a two-column grid for `.bet-line`: label and amount in column 1, tools in column 2, Deal spanning both columns. Result: `.bet-line` 110 px; Deal 294 to 354, 34 px below the fold. Saves 54 px, leaves 34 px. Same evidence as the earlier parked attempts (sets 1415 and 1420): zooming the panel drops chips to 33 px.
 - Decision: parked, not shipped. A partial restack would move the Deal but not into view, and making the Deal 44 px would still leave it about 18 px below the fold. The fit needs the chips and the Deal in different rows of the panel, a markup change in the games lane's template, not a CSS-only restack. This is the third failed attempt on this item (the two zoom attempts in set 1415 and 1420 plus this one), so the rule parks it.
 - The manager's fallback is taken: the next Vision item. Cross-lane log: no change made, so no line in `docs/lanes/cross-lane.md`.
+
+### Set 1752 results (2026-12-10)
+- Item 1 (title-sizes wait 1500 ms, shipped `6a7e7c61`): re-run at 390, exit 0, 26px on 365 routes, 22.4px on 9. Plinko is now titled (its h1 renders). The untitled list still moves between runs (this run: hilo, progress, arcade, play-money; the earlier run had plinko). The check's own timing is the cause; 1500 ms removed one false entry, not the variance. Recorded as a tool limit. Pass for the check as written (no plinko in the untitled list).
+- Item 2 (lobby tap size 390 by 844, search row included): 23 targets, 0 under 44 px. Pass. The search input and its clear button are among those targets.
+- Item 3 (game headers, dice, keno, roulette at 390 by 844): 156 targets, 0 under 44 px. Pass.
+- Item 4 (lobby overlap at 1280 by 800): 405 controls, 0 pairs. Pass. The chip's one-line height was not measured separately.
+- Item 5 (Mines at 390 by 844): fold-check 0 folds, action button in view, stage gap in band. Pass for the fold check. The readout's visibility was not measured separately.
+- Set 1752 closed. Card bet-line restack (manager request) parked above with Tried evidence.
+
+## Set 1753 (queued 2026-12-10; each item names its check)
+1. title-sizes.cjs: make the untitled list stable by re-checking a route that reports untitled after a second wait before listing it. Check: two consecutive runs at 390 give the same untitled list.
+2. Mines at 390 by 844: measure the readout's visible text is inside the viewport (top and bottom). Check: a one-off measurement recorded in the notes, 0 readout lines outside the viewport.
+3. Lobby chip height at 1280 by 800: the balance chip is one line tall. Check: `.pill` height measured at 1280 on the lobby, recorded, ≤ 40px.
+4. Keno at 568 by 320: the bet row is inside the viewport. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids keno` exit 0 with its main action button recorded.
+5. Phone portrait contrast on the arcade routes at 390 by 844: the stat labels meet 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack --widths 390` exit 0.
+- Queue status: item 1 starts now.
