@@ -13,6 +13,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Sic Bo has a bowl on its tile
+
+The Sic Bo and Sic Bo Boost tiles show three dice tumbling in a bowl, not the generic three-dice row. The tiles' text and layout are unchanged.
+
 ## Art lane: Top Die has its own picture
 
 The Top Die and Top Die Boost tiles show three dice with the highest one lit, not the generic three-dice row. The tiles' text and layout are unchanged.

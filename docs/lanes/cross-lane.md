@@ -1045,3 +1045,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (compasspick and compasspickboost): art: gameArt.artCompassPick in place of lobby.artWheel; js/games/new-game-art.js: a new artCompassPick (a disc with a needle), inserted before artRoundRobin (art lane Q12 band 38). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (topdie and topdieboost): art: gameArt.artTopDie in place of lobby.artThreeDice; js/games/new-game-art.js: a new artTopDie (three dice, the highest lit), inserted before artCompassPick (art lane queue 6 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (sicbo and sicboboost): art: gameArt.artSicBo in place of lobby.artSicBo; js/games/new-game-art.js: a new artSicBo (three dice in a bowl), inserted before artTopDie (art lane queue 6 c). Layout audit clean on both at 320 and 390.
