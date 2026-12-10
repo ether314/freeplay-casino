@@ -946,3 +946,18 @@ export const artChainReact = () => {
   out.push(el('path', { d: 'M52 108 q30 22 62 0', fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
   return frame('chain', ...out);
 };
+
+export const artWaterJugs = () => {
+  // a short 3-unit jug and a tall 5-unit jug, part full, with a pour arrow between them
+  const out = [];
+  const U = 15, BASE = 118;
+  const jug = (x, cap, lvl, fill) => {
+    out.push(el('rect', { x: x + 2, y: BASE - lvl * U, width: 46, height: lvl * U, fill }));
+    out.push(el('path', { d: `M${x} ${BASE - cap * U} V${BASE} H${x + 50} V${BASE - cap * U}`, fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  };
+  jug(34, 3, 3, SKY);
+  jug(116, 5, 2, TEAL);
+  out.push(el('path', { d: 'M92 46 q10 -16 22 0', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M110 40 l6 8 l-10 2 z', fill: GOLD }));
+  return frame('jugs', ...out);
+};
