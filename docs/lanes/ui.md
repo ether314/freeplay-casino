@@ -54063,3 +54063,12 @@ The lobby's widest desktop width; not measured since set 1774.
 
 
 
+
+## Set 1840: the desktop checks at 1920 by 1080, part two (queue)
+Set 1839 measured the lobby and the folds at 1920; this set runs the rest of the desktop checks at that size.
+1. (open) `overlap.cjs --root .game-head --widths 1920`: 0 screens with an overlap in the header. Check: 0 of the screens with the header.
+2. (open) `small-text.cjs --below 11 --width 1920 --height 1080`: 0 under 11 px, or the classes named and raised.
+3. (open) `focus-return.cjs --width 1920 --height 1080`: exit 0 (focus back on the opener after Escape at the widest desktop width).
+4. (open) `picture-gap.cjs --min 10 --width 1920 --height 1080`: 0 closer than 10 px, or each named.
+5. (open) `title-sizes.cjs --widths 1920`: at most two title sizes.
+- Queue status: set 1840 written; item 1 next.
