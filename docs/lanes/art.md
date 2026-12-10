@@ -14849,7 +14849,10 @@ QUEUE 39 (written 2026-12-10, each item names its check):
 - (b) Vision: the Keno tile (queue 37 a) shows a 4 by 3 grid while the copy says 80 numbers. Decide whether a grid of 80 small cells reads; if not, leave it, since a sample grid is the picture's convention. Check: tile read at 390, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 39, written 2026-12-10): (a) Dice Race dice position, decision.
+- (a) DECIDED, no change (2026-12-10): Dice Race's dice sit above the two lanes. The lanes and the chequered finish still read as a race at 2x, and moving the dice would change a shipped picture for no gain in reading. Rejected alternative: lower the dice onto the lanes.
+- (b) DECIDED, no change (2026-12-10): Keno shows a sample grid, not 80 cells. A grid of 80 small cells would not read at phone width; a sample grid with the picks lit is the picture's convention. Rejected alternative: draw all 80.
+
+QUEUE 40 (to write when queue 39 closes): the next Vision items. NEXT: write queue 40 with three concrete read checks before the next section.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
