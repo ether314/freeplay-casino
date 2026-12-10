@@ -1244,3 +1244,30 @@ export const artOddOne = () => {
   });
   return frame('oddone', ...out);
 };
+
+export const artCouponDice = () => {
+  // four dice showing 2 2 5 6: three different faces, the pair outlined gold
+  const out = [];
+  const faces = [2, 2, 5, 6];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 14 + i * 46;
+    out.push(el('rect', { x, y: 54, width: 38, height: 38, rx: 8, fill: '#fffdf6', stroke: i < 2 ? GOLD : '#7a6a90', 'stroke-width': i < 2 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 38, cy: 54 + dy * 38, r: 4, fill: INK })));
+  });
+  return frame('coupon', ...out);
+};
+
+export const artDiceClimb = () => {
+  // five dice rising 1 2 4 5 then a drop to 3: the climb is outlined gold
+  const out = [];
+  const faces = [1, 2, 4, 5, 3];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const y = 82 - i * 8 - (i === 4 ? -24 : 0);
+    out.push(el('rect', { x, y: y - 26, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: i < 4 ? GOLD : '#7a6a90', 'stroke-width': i < 4 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: y - 26 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('diceclimb', ...out);
+};
