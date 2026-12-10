@@ -1,3 +1,7 @@
+## Art lane: a Firebase deploy no longer uploads the art generators' master PNGs
+
+The next `firebase deploy` uploads 148 MB instead of 278 MB: 113 large master images that the art tools keep next to the game's pictures (`assets/<game>/bg-*.png`, `assets/dice/die-*.png` and the like, 130 MB) were published with every deploy and no page loads them. They are now left out in `firebase.json` (`assets/*/*.png`; the Apple touch icon stays). All 418 routes were visited on a copy of the site without them: nothing failed to load. `python3 tools/assets/hosting-png-ignore.py --check` keeps it true. Nothing was deployed.
+
 ## Art lane: the Keno backdrop's lottery balls are soft glowing balls, not a jagged pale smear
 
 Behind the Keno board (and on the lobby's Keno tile) the glass cage's balls were flat pastel discs with saw-toothed edges, which showed as a pale smear behind a few numbers on a phone. They are now soft, slightly dimmer balls with smooth edges, the numbers read the same, and the Keno page loads less: the board's picture on a 3x phone is 36 KB (was 62 KB), and the whole set of Keno backdrops is 27 percent smaller. The step is `python3 tools/assets/keno-balls-soften.py`, run on the Blender masters.
