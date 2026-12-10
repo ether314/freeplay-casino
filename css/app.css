@@ -2697,3 +2697,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 430px) {
   body .game.packrip .pr-stage { min-height: 240px; }
 }
+
+/* UI-O1411-1: Coin Towers and its boost (games lane, new in this lane's run, set 1411) at 568 by 320: the same stack as Stable Match (message above the bet panel, a short board), Deal at 408 and 425 px. The Stable Match zoom (UI-O1394-1: panel and message 0.75, board 0.85) in the landscape band up to 330 px high. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.cointowers, .cointowersboost) > .bj-panel { zoom: 0.75; }
+  body .game:is(.cointowers, .cointowersboost) > .dice-message { zoom: 0.75; }
+  body .game:is(.cointowers, .cointowersboost) > .cot-board { zoom: 0.85; }
+}

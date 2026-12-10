@@ -7318,3 +7318,19 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1410 (2026-12-10): the stale Pack Rip known entry removed from the overlap tool (568 by 320)
 - The set 1683 entry (Pack Rip's set row, known at 568 by 320) described pairs that UI-O1409-1 removed. The tool does not report a known pair that stops overlapping, so the entry would have stayed silently. Removed. Pack Rip at 568 by 320: 0 pairs, exit 0 with no known entry.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1411 (2026-12-10): the full 568 by 320 sweep after the Pack Rip change and a main merge: 379 screens, 3 below; Coin Towers and its boost fixed (UI-O1411-1)
+- Sweep: below cointowers 408 px, cointowersboost 425 px (both new from the games lane), and lottery (Draw at 661 px, the decided scroll). The stage folds that were on the list in set 1395 (envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots and boost, vaultboost, vaultrush, wrath) are not below in this sweep: art-lane changes on main (queue 70 and 71) appear to have brought the stage picture within the 568 by 320 band. Not measured in detail here; it is a result, and the next sweep confirms it.
+- Change (UI-O1411-1, app.css end of file): Coin Towers and its boost take the Stable Match zoom (panel and message 0.75, board 0.85) in the band up to 330 px high.
+- Measured: landscape-check at 568 by 320 and 667 by 375 on the two: 0 below. overlap-check at 568 by 320: 0 pairs. fold-check at 360 by 800 and 390 by 844: 0 folds. Audit at 320 and 390 on Coin Towers: clean.
+- Lottery stays the decided scroll at 568 by 320 (set 1329); no change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1411, 2026-12-10)
+1. The 568 by 320 sweep after each merge (new folds get their arrangement in their own section; a stage screen that stops folding is recorded as a result, with its cause if known). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. The Pack Rip stage height (UI-O1409-1): re-measure the overlap at 568 by 320 and 667 by 375 after each merge. Check: 0 pairs.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. The stage folds: check whether the art lane's change (queue 70, 71) really brought the stage screens within 568 by 320 (measure Spin bottoms with fold-check). Check: the Spin bottoms written here, with the art commit named.
+- Next: item 5 (the stage Spin bottoms after the art merge).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

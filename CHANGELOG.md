@@ -1,3 +1,7 @@
+## UI lane: Coin Towers and its boost fit a 568 by 320 phone
+
+Coin Towers and its boost (new in the games lane) keep their Deal in view on a phone held sideways, with the same arrangement as Stable Match.
+
 ## UI lane: Pack Rip's set row no longer lands on the tier cards or the hint on a phone held sideways
 
 On a short landscape phone the pack stage now has room for its set row, so the row sits between the tier cards and the pack. The Rip button moves further down the page; it was already behind a scroll there.
