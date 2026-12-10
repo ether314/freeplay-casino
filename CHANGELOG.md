@@ -1,3 +1,11 @@
+## Art lane: lobby gems stay sharp on more screens
+
+The lobby's gem pictures (the flat hero's diamond, crown and coin that show on a device with no 3D, the Gem 3D tile's side crown and the Vault tile's centre crown) are now sharp at every screen density from 1x to 3x, including odd ones such as 1.16x and 1.8x, where some copies were a little soft. Nothing about size or layout changed.
+
+## Games lane: new game Subset Sum and Subset Sum Boost
+
+Six numbers from 1 to 9 are drawn at random and the target is 10. Every subset of the six tiles whose numbers add to exactly 10 is a hit and gets a chip (equal numbers are different tiles, so a draw can have up to 15 hits). The number of hits pays by band, and many hits are rare and pay most. 96.0000% exact over all 531,441 draws (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 to 2 hits). The simulator counts the hits a second way by dynamic programming (the coefficient of x^10 in the product of 1 + x^number) and checks that the hits over all draws add up to a closed form, 1,519,605.
+
 ## Games lane: new game Magic Square and Magic Square Boost
 
 The numbers 1 to 9 are dealt at random onto a three by three board, one cell at a time. The board has eight lines (three rows, three columns, two diagonals); every line whose numbers add to 15 is magic and outlined in gold, and the number of magic lines (0 to 8) pays. Eight is a true magic square, 8 arrangements in 362,880. 96.0000% exact over all 362,880 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when no line is magic). The simulator counts the lines a second way, by the eight triples of numbers that add to 15, and checks the 8 magic squares (all with 5 in the middle) and the total of magic lines, 276,480.
@@ -20,6 +28,14 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Mixed Coins shows heads and tails
+
+The Mixed Coins and Mixed Coins Boost tiles show one heads coin and one tails coin, as their text says (they showed two heads). The tiles' text and layout are unchanged.
+
+## Art lane: Over Fourteen shows a winning pair
+
+The Over Fourteen and Over Fourteen Boost tiles show a king and a nine, a total of 19, as their text says (they showed a king and an ace). The tiles' text and layout are unchanged.
 
 ## Art lane: Pick Three of Ten and Triple Pick show what their text says
 

@@ -188,6 +188,8 @@ const GAMES = [
   { id: 'codebreakerboost', name: 'Code Breaker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a secret code and a guess · a cracked code pays 25.44× · 102% return', mod: lazy('./games/codebreaker-boost.js'), art: gameArt.artCodeBreaker },
   { id: 'magicsquare', name: 'Magic Square', cat: 'table', badge: 'NEW', blurb: 'The numbers 1 to 9 on a board · count the lines that add to 15 · a magic square pays 4,348× · 96% return', mod: lazy('./games/magicsquare.js'), art: gameArt.artMagicSquare },
   { id: 'magicsquareboost', name: 'Magic Square Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the numbers 1 to 9 on a board · a magic square pays 7,070× · 102% return', mod: lazy('./games/magicsquare-boost.js'), art: gameArt.artMagicSquare },
+  { id: 'subsetsum', name: 'Subset Sum', cat: 'table', badge: 'NEW', blurb: 'Six numbers, target 10 · count the subsets that add up · ten or more pays 34.83× · 96% return', mod: lazy('./games/subsetsum.js'), art: gameArt.artSubsetSum },
+  { id: 'subsetsumboost', name: 'Subset Sum Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six numbers, target 10 · ten or more subsets pay 69.23× · 102% return', mod: lazy('./games/subsetsum-boost.js'), art: gameArt.artSubsetSum },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -241,8 +243,8 @@ const GAMES = [
   { id: 'oddthreeboost', name: 'Odd Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · an odd total pays 1.05× · 102% return', mod: lazy('./games/oddthree-boost.js'), art: lobby.artOddThree },
   { id: 'samesuit', name: 'Same Suit', cat: 'table', blurb: 'Two cards · matching suit pays 3.08× · 96% return', mod: lazy('./games/samesuit.js'), art: lobby.artSameSuit },
   { id: 'samesuitboost', name: 'Same Suit Boost', cat: 'bonus', blurb: 'Player-favored · two cards · matching suit pays 3.34× · 102% return', mod: lazy('./games/samesuit-boost.js'), art: lobby.artSameSuit },
-  { id: 'over14', name: 'Over Fourteen', cat: 'table', blurb: 'Two cards · values total 15 or more pays 1.08× · 96% return', mod: lazy('./games/over14.js'), art: lobby.artOver14 },
-  { id: 'over14boost', name: 'Over Fourteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values total 15 or more pays 1.21× · 102% return', mod: lazy('./games/over14-boost.js'), art: lobby.artOver14 },
+  { id: 'over14', name: 'Over Fourteen', cat: 'table', blurb: 'Two cards · values total 15 or more pays 1.08× · 96% return', mod: lazy('./games/over14.js'), art: gameArt.artOver14 },
+  { id: 'over14boost', name: 'Over Fourteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values total 15 or more pays 1.21× · 102% return', mod: lazy('./games/over14-boost.js'), art: gameArt.artOver14 },
   { id: 'lowdice', name: 'Low Dice', cat: 'table', blurb: 'Two dice · a total of 4 or less pays 4.76× · 96% return', mod: lazy('./games/lowdice.js'), art: lobby.artLowDice },
   { id: 'lowdiceboost', name: 'Low Dice Boost', cat: 'bonus', blurb: 'Two dice · a total of 4 or less pays 5.12× · 102% return', mod: lazy('./games/lowdice-boost.js'), art: lobby.artLowDice },
   { id: 'topcard', name: 'Top Card', cat: 'table', blurb: 'One card · ten or higher pays 2.12× · 96% return', mod: lazy('./games/topcard.js'), art: lobby.artTopCard },
@@ -261,7 +263,7 @@ const GAMES = [
   { id: 'bothbig', name: 'Both Big', cat: 'table', blurb: 'Two dice · both 5 or 6 pays 7.64× · 96% return', mod: lazy('./games/bothbig.js'), art: lobby.artBothBig },
   { id: 'eitherbig', name: 'Either Big', cat: 'table', blurb: 'Two dice · one 5 or 6 pays 0.73× · 96% return', mod: lazy('./games/eitherbig.js'), art: lobby.artEitherBig },
   { id: 'justonebig', name: 'Just One Big', cat: 'table', blurb: 'Two dice · exactly one 5 or 6 pays 1.16× · 96% return', mod: lazy('./games/justonebig.js'), art: lobby.artJustOneBig },
-  { id: 'mixedcoins', name: 'Mixed Coins', cat: 'table', blurb: 'Two coins · one heads and one tails pays 0.92× · 96% return', mod: lazy('./games/mixedcoins.js'), art: lobby.artMixedCoins },
+  { id: 'mixedcoins', name: 'Mixed Coins', cat: 'table', blurb: 'Two coins · one heads and one tails pays 0.92× · 96% return', mod: lazy('./games/mixedcoins.js'), art: gameArt.artMixedCoins },
   { id: 'loneone', name: 'Lone One', cat: 'table', blurb: 'Three dice · exactly one 1 pays 1.76× · 95.83% return', mod: lazy('./games/loneone.js'), art: lobby.artLoneOne },
   { id: 'anypair', name: 'Any Pair', cat: 'table', blurb: 'Three dice · two or three alike pays 1.16× · 96% return', mod: lazy('./games/anypair.js'), art: lobby.artAnyPair },
   { id: 'allsame', name: 'All Same', cat: 'table', blurb: 'Three dice · three alike pays 33.56× · 96% return', mod: lazy('./games/allsame.js'), art: lobby.artAllSame },
@@ -333,7 +335,7 @@ const GAMES = [
   { id: 'fourfacesboost', name: 'Four Faces Boost', cat: 'bonus', blurb: 'One die · 102% return · 0.53× profit', mod: lazy('./games/fourfaces-boost.js'), art: lobby.artFourFaces },
   { id: 'tailsevenboost', name: 'Tails and Even Boost', cat: 'bonus', blurb: 'Coin and die · 102% return · 3.08× profit', mod: lazy('./games/tailseven-boost.js'), art: lobby.artTailsEven },
   { id: 'oddtotalboost', name: 'Odd Total Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 1.04× profit', mod: lazy('./games/oddtotal-boost.js'), art: lobby.artOddTotal },
-  { id: 'mixedcoinsboost', name: 'Mixed Coins Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 1.04× profit', mod: lazy('./games/mixedcoins-boost.js'), art: lobby.artMixedCoins },
+  { id: 'mixedcoinsboost', name: 'Mixed Coins Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 1.04× profit', mod: lazy('./games/mixedcoins-boost.js'), art: gameArt.artMixedCoins },
   { id: 'headshighboost', name: 'Heads and High Boost', cat: 'bonus', blurb: 'Coin and die · 102% return · 3.08× profit', mod: lazy('./games/headshigh-boost.js'), art: lobby.artHeadsHigh },
   { id: 'doublesboost', name: 'Lucky Doubles Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 5.12× profit', mod: lazy('./games/doubles-boost.js'), art: lobby.artDoubles },
   { id: 'suithuntboost', name: 'Suit Hunt Boost', cat: 'bonus', blurb: 'One card · 102% return · 3.08× profit', mod: lazy('./games/suithunt-boost.js'), art: lobby.artSuitHunt },
@@ -574,6 +576,8 @@ TRACK_FOR.codebreaker = 'lounge';
 TRACK_FOR.codebreakerboost = 'lounge';
 TRACK_FOR.magicsquare = 'lounge';
 TRACK_FOR.magicsquareboost = 'lounge';
+TRACK_FOR.subsetsum = 'lounge';
+TRACK_FOR.subsetsumboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

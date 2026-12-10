@@ -501,6 +501,30 @@ export const artTriplePick = () => {
   return frame('triplepick', ...out);
 };
 
+export const artOver14 = () => {
+  // a king and a nine: values total 19, so the pair is over fourteen
+  const card = (x, rot, label, suitFill) => {
+    const r = el('rect', { x, y: 40, width: 56, height: 80, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${x + 28} 80)` });
+    const t = el('text', { x: x + 28, y: 92, 'text-anchor': 'middle', fill: suitFill, 'font-size': 34, 'font-weight': 800, transform: `rotate(${rot} ${x + 28} 80)` });
+    t.textContent = label;
+    return [r, t];
+  };
+  const out = [...card(56, -8, 'K', '#c8102e'), ...card(96, 8, '9', INK)];
+  return frame('over14', ...out);
+};
+
+export const artMixedCoins = () => {
+  // two coins that landed differently: the left one shows heads (the ₿ mark), the right one shows tails (a plain face marked T)
+  const coin = (cx, face) => {
+    const out = [el('circle', { cx, cy: 76, r: 26, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }), el('circle', { cx, cy: 76, r: 19, fill: 'none', stroke: '#8a5a00', 'stroke-width': 2 })];
+    const t = el('text', { x: cx, y: 85, 'text-anchor': 'middle', fill: '#8a5a00', 'font-size': 24, 'font-weight': 800 });
+    t.textContent = face;
+    out.push(t);
+    return out;
+  };
+  return frame('mixedcoins', ...coin(74, '₿'), ...coin(126, 'T'));
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
@@ -615,4 +639,23 @@ export const artMagicSquare = () => {
   out.push(el('rect', { x: 24, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
   out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
   return frame('magic', ...out);
+};
+
+export const artSubsetSum = () => {
+  // six number tiles with three of them (2, 3 and 5) lit and the sum 10 above
+  const nums = [7, 2, 9, 3, 4, 5];
+  const lit = new Set([1, 3, 5]);
+  const out = [];
+  nums.forEach((v, i) => {
+    const x = 14 + i * 30, y = 70;
+    out.push(el('rect', { x, y, width: 26, height: 36, rx: 6, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3.5 : 2 }));
+    const t = el('text', { x: x + 13, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  const sum = el('text', { x: 100, y: 46, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
+  sum.textContent = '2+3+5 = 10';
+  out.push(sum);
+  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  return frame('subset', ...out);
 };
