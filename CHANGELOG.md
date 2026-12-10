@@ -1,3 +1,7 @@
+## UI lane: the game header sits higher on short landscape phones, and three new games fit 568 by 320
+
+On a phone held sideways (up to 380 px high), a game's header row now sits 14 px higher, under the top bar, so the "← Lobby" link no longer runs into the first row of the game (Baccarat's bet zones, Dragon Tiger's odds). The link's tap target is unchanged. Chain Reaction and its boost, Ladder Climb and its boost, and Water Jugs and its boost, which were new in the games lane, now fit a 568 by 320 phone: their Deal is in view.
+
 ## Games lane: new game Water Jugs and Water Jugs Boost
 
 A 3-unit jug and a 5-unit jug start empty and six random moves are drawn: fill a jug, empty a jug, or pour one into the other. The total water left in the two jugs pays; totals of 1 and 7 are very rare, and 4 cannot happen in six moves. 96.0000% exact over all 46,656 lists of moves (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the jugs end empty or full). The simulator checks the totals against a dynamic program over the 24 jug states.

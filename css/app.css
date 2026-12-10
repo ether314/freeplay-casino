@@ -2621,3 +2621,24 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.coinflip, .coinflipboost) > :not(.game-head):not(.bj-panel):not(.hint) { grid-column: 1; }
   body .game:is(.coinflip, .coinflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
 }
+
+/* UI-O1383-1: the game header on short landscape phones (561 px and up, 380 px high or less): the header row sits 6 px higher, so the "← Lobby" link's 44 px box (its tap target, kept at 44 px since set 1382) ends above the first row of the game. The header's own content moves 6 px up into the 22 px gap under the top bar; nothing below the header moves, so the fold is unchanged. */
+@media (min-width: 561px) and (max-height: 380px) {
+  body .game > .game-head { position: relative; top: -14px; }
+}
+
+/* UI-O1384-1: Ladder Climb and Water Jugs and their boosts at 568 by 320 (games lane, new in this lane's 568 by 320 run, set 1384): the message sits above the bet panel in the right column, so the panel starts at 194 px and its Deal at 408 px. The panel and the message take 0.75 zoom and the board 0.85 in the landscape band up to 330 px high. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.ladderclimb, .ladderclimbboost, .waterjugs, .waterjugsboost) > .bj-panel { zoom: 0.75; }
+  body .game:is(.ladderclimb, .ladderclimbboost, .waterjugs, .waterjugsboost) > .dice-message { zoom: 0.75; }
+  body .game:is(.ladderclimb, .ladderclimbboost) > .lc-board { zoom: 0.85; }
+  body .game:is(.waterjugs, .waterjugsboost) > .wj-board { zoom: 0.85; }
+}
+
+/* UI-O1384-2: Chain Reaction and its boost at 568 by 320 (games lane, new in this lane's run, set 1384): the message stacks above the bet panel in the right column and Deal sits at 432 px (449 on the boost). The Latin Check two-column arrangement (UI-O1326-1): the board, the message and the risk row on the left, the bet panel at the top of the right column at 80 percent zoom. Landscape up to 330 px high only. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.chainreact, .chainreactboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  body .game:is(.chainreact, .chainreactboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.chainreact, .chainreactboost) > :not(.game-head):not(.bj-panel) { grid-column: 1; }
+  body .game:is(.chainreact, .chainreactboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.8; margin: 0 !important; width: 100%; }
+}
