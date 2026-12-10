@@ -16339,4 +16339,16 @@ RESULT queue 147 (d), the blackjack card, 2026-12-10, closed with no change: the
 QUEUE 148 (written 2026-12-10, after queue 147):
 - (a) Lobby request sweep: every backdrop file the lobby requests at 900 by 1080 at 1x, 1280 by 800 at 1x, 480 by 667 at 1x, 390 by 844 at 1x and at 2x, and 320 by 568 at 2x (`sin-requests3.cjs`, PAT `bg-|blackjack-card`), set against the box of the element that names it (the grid widths: 282 desktop, 315 at 1280, 352 at 390, 442 at 480, and the json box range for the rest). Check: every requested copy at or under 1.5 times its box, listed in one table in this file. Any row over 1.5 is the next item.
 - (b) The game stages named by the json family (catch, draw, stack, whack, pegs, table felt, stadium pen-stage, swap board, dig, mines grid): the request log on each route at 1280 by 800 at 1x and 390 by 844 at 2x, against the stage's own box. Check: the same 1.5 rule; any row over is the next item.
-NEXT (queue 148): (a) the lobby sweep.
+RESULT queue 148 (a), the lobby sweep, 2026-12-10 (`sin-requests3.cjs`, PAT `bg-|blackjack-card`; boxes: 282 at 900 by 1080 and 1280 by 800 desktop, 442 at 480, 352 at 390 wide, 704 device px at 390 at 2x; each requested copy against its tile's box):
+| tile | 900 by 1080 at 1x | 480 by 667 at 1x | 390 by 844 at 2x | status |
+|---|---|---|---|---|
+| crash (960 / 1200) | 3.40 | 2.17 | 1.70 | over; Blocked (queue 147 a) |
+| mines (720 / 1200) | 2.55 | 1.63 | 1.70 | over; Blocked |
+| breaker (720 / 1200) | 2.55 | 1.63 | 1.70 | over; Blocked |
+| whack (720 / 1280) | 2.55 | 1.63 | 1.82 | over; Blocked |
+| stack (800 / 1400) | 2.84 | 1.81 | 1.99 | over; Blocked |
+| pairs memory (420 / 798) | 1.49 | 0.95 | 1.13 | within the cap |
+| keno, catch, draw, gemstack, marbles, lucky, stadium, swap, pegs, pusher, rl, dice (wide and phone) | 1.50 | 1.19 | 1.43 | within the cap |
+| blackjack card (136 / 272) | 1.24 | 1.24 | 1.24 | within the cap |
+Every over-cap row on the lobby is one of the five parked tiles. Next: (b), the game stages.
+NEXT (queue 148): (b) the game stages, route by route (`sin-requests2.cjs` with ROUTE and PAT `bg-`, at 1280 by 800 at 1x and 390 by 844 at 2x).
