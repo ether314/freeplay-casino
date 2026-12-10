@@ -209,7 +209,7 @@ export const artSlidePuzzle = () => {
   const cells = [2, 3, 1, 4, 0, 5];
   const out = [];
   cells.forEach((v, i) => {
-    const x = 28 + (i % 3) * 52, y = 24 + Math.floor(i / 3) * 52;
+    const x = 28 + (i % 3) * 52, y = 32 + Math.floor(i / 3) * 52;
     if (!v) { out.push(el('rect', { x, y, width: 46, height: 46, rx: 9, fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2, 'stroke-dasharray': '5 4' })); return; }
     out.push(el('rect', { x, y, width: 46, height: 46, rx: 9, fill: [GOLD, TEAL, PINK, SKY, PEACH][v - 1], stroke: v === 4 ? '#fff' : INK, 'stroke-width': v === 4 ? 4 : 2 }));
     const t = el('text', { x: x + 23, y: y + 32, 'text-anchor': 'middle', fill: INK, 'font-size': 24, 'font-weight': 800 });

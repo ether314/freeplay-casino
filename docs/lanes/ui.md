@@ -52934,4 +52934,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Clip scan at 667 by 375: `node tools/ui/clip-scan.cjs --width 667 --height 375 --list`, exit 0 or each route named.
 3. Focus contrast at 320 by 568 after set 1739: `node tools/ui/focus-contrast.cjs --width 320 --height 568 --list`, exit 0 or each control named.
 4. Close set 1741: one line each, then ship.
-- Queue status (set 1741): none done. Start: item 1.
+- set 1741 item 1 (tap gap at 320 by 568): 0 pairs across 387 routes, exit 0. Pass.
+- set 1741 item 2 (clip scan at 667 by 375): 0 clipped across 387 routes, exit 0. Pass.
+- set 1741 item 3 (focus contrast at 320 by 568): 0 of 6,893 focused controls under 3:1 across 387 routes, exit 0. Pass.
+- Queue status (set 1741): all three pass; item 4 is this line. Next: write set 1742 from the Vision list.
+
+## Set 1742 (written when set 1741 closed; each item names its check)
+1. The contrast audit does not open dialogs: "Your numbers" and each Paytable are never sampled, so their text is unchecked at AA. Add a `--dialogs` option to `tools/ui/audit.cjs contrast` that opens "Your numbers" and each route's Paytable (as `focus-return.cjs` does) and runs the same sampler on the dialog's text. Check: `node tools/ui/audit.cjs contrast --dialogs --ids packrip,vaultrush --widths 390` runs and reports its dialogs (exit 0, or each line named with its fix).
+2. The sticky-bar exemption already covers text fully inside an opaque bar (audit.cjs, the set 953 rule). Record in the set 1739 limit that the Roulette numbers 16 and 19 are partly under the bar, so the exemption does not reach them; the limit is correct as written.
+3. Close set 1742: one line each, then ship.
+- Queue status (set 1742): none done. Start: item 1.

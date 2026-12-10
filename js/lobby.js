@@ -131,12 +131,13 @@ export const artDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-d
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
 // balls from a bag, for Two From the Bag (art lane, 2026-11-24): the game draws two balls from six, two red and four blue; the tile shows two red and one blue
-const ball = (colour) => s('svg', { viewBox: '0 0 100 100', width: 64, height: 64, 'aria-hidden': 'true', style: 'filter: drop-shadow(0 8px 8px rgba(0,0,0,0.45));' },
+const ball = (colour, size = 64) => s('svg', { viewBox: '0 0 100 100', width: size, height: size, 'aria-hidden': 'true', style: 'filter: drop-shadow(0 8px 8px rgba(0,0,0,0.45));' },
   s('circle', { cx: 50, cy: 50, r: 44, fill: colour, stroke: '#2a1a00', 'stroke-width': 3 }),
   s('circle', { cx: 50, cy: 50, r: 19, fill: '#fff6c8' }),
   s('circle', { cx: 36, cy: 32, r: 11, fill: '#ffffff', opacity: 0.35 }));
 export const artBalls = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus art-balls' }, h('div', { class: 'art-rays' }),
-  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [ball('#c4281c'), ball('#1d4fb8'), ball('#c4281c')]));
+  h('div', { style: 'position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,48px);gap:8px;margin-top:12px;' }, ['#c4281c', '#1d4fb8', '#1d4fb8', '#1d4fb8', '#c4281c', '#1d4fb8'].map((c) => ball(c, 48))));
+// six balls, two red and four blue, for Two From the Bag (art lane, 2026-12-10): the copy says six balls, two red; the tile had three
 // a die and a coin, for Roll and Flip (art lane, 2026-11-24): the game rolls one die and flips that many coins; the tile had two dice and no coin
 // a six-sided die showing a six, for Six Again (art lane, 2026-11-24): the game's face to watch is the six, which rolls again
 export const artSixDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 6));

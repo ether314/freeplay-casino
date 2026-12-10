@@ -2,6 +2,13 @@
 
 Five dominoes are dealt in a row, each end one of three colors (with a letter and a shape as well). Where the right end of a domino matches the left end of the next, a link joins them. The game counts the links and the longest chain; the pair pays, and a chain of four links is a 1-in-81 result. 96.0000% exact over all 59,049 deals (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for no links or one link). The simulator recounts every deal with a dynamic program.
 
+## Art lane: the Two From the Bag picture shows six balls
+
+The picture had three balls; the copy says six balls, two red. It now shows six balls in two rows of three, two red and four blue. The plain tile and the Boost share the picture.
+
+## Art lane: the Slide Puzzle picture clears the BOOSTED pill
+
+On Slide Puzzle Boost the top-left tile touched the corner of the BOOSTED pill at phone width. The board now sits 8 units lower, so the pill and the tiles have a clear gap. The plain Slide Puzzle shares the picture and moves with it.
 ## Games lane: new game Tile Spiral and Tile Spiral Boost
 
 The tiles 1 to 9 are dealt onto a 3×3 board, one at a time. The game reads the board in a spiral, clockwise from the top left and inwards, and marks each step up or down; the number of steps up pays. Reading 1 to 9 in order or 9 down to 1 is a 1-in-362,880 jackpot. 96.0000% exact over all 362,880 boards (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 4 ascents). The simulator checks the counts against the Eulerian numbers and Worpitzky's identity.
