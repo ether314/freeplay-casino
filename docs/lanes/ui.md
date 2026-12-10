@@ -52928,3 +52928,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1740 item 1 (keyboard at 320 by 568): clean, 384 screens, exit 0. Pass.
 - set 1740 item 2 (keyboard at 667 by 375): clean, 384 screens, exit 0. Pass.
 - Queue status (set 1740): both pass; item 3 is this line. Next: write set 1741 from the Vision list.
+
+## Set 1741 (written when set 1740 closed; each item names its check)
+1. Tap gap at 320 by 568 after sets 1725 to 1739 (regression): `node tools/ui/tap-gap.cjs --width 320 --height 568 --list`, exit 0 or each pair named with its fix.
+2. Clip scan at 667 by 375: `node tools/ui/clip-scan.cjs --width 667 --height 375 --list`, exit 0 or each route named.
+3. Focus contrast at 320 by 568 after set 1739: `node tools/ui/focus-contrast.cjs --width 320 --height 568 --list`, exit 0 or each control named.
+4. Close set 1741: one line each, then ship.
+- Queue status (set 1741): none done. Start: item 1.
