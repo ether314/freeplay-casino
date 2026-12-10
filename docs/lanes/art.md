@@ -16216,3 +16216,70 @@ QUEUE 143 (written 2026-12-10, each item names its check): next family of backdr
 - (c) Probe (`machine-bg-draws.cjs`, `MINB=0`, the eleven views on the family's routes) exit 0; audit the routes at 320 and 390 px.
 
 NEXT (queue 143, written 2026-12-10): (a) measure the `bg-pairs` stage's draw widths.
+
+## Queue 143 results (2026-12-10)
+
+- (a) DONE, measured with `gen-stage.cjs` (scratchpad) over 15 widths and 3 heights. Two rules draw `bg-pairs`:
+  - game stage `.mg:has(.gp-grid) .mg-stage` (`css/scene.css:198`): drawn 540 px at every window (narrowest = widest; the box is 360 px tall).
+  - lobby tile `.art.art-memory` (`css/scene.css:214`): drawn 282 px (263 by 188 box, 900x1080) to 442 px (442 by 188 box, 480x667). A spread of 1.57.
+- (b) DONE for the game stage: family `pairs-stage` (automatic rungs, widest 540: the margin of 1.12 times each step bounds the overdraw at 1.4). Plan: 640 (15.5 KB, 42.9 dB), 800 (18.4 KB), 960 (15.8 KB), 1280 (23.1 KB), 1600 (27.3 KB), 1920 (43.5 KB), 2400 (44.0 KB). `--write`, `--check` exit 0.
+- Generator fix (found here): `wanted_css` rewrote a rule line only when it already held the family's own file names, so a first write left the line with another family's list, and the check reported "matches". It now rewrites any backdrop `image-set` on the rule line and fails when there is none. Line 198 now names the stage copies.
+- (c) DONE: `machine-bg-draws.cjs` on `memory` at six views (MINB=0): no picture over 1.5. `audit.cjs --ids memory --widths 320,390` clean.
+- FOUND, not in this item: the lobby route's draws over 1.5 (MINB=0, six views): blackjack cards (`.mini-card.mini-3d::before`, `blackjack-card.webp` 330 px and `blackjack-card-272-q95.webp`) at 1024x667 and up, and the dice tile `div.art.art-dice.art-one` (`bg-dice-640.webp`). The Gem Pairs tile (`.art.art-memory`, `bg-pairs-1200` at 1x) is not in that list, which is not yet explained: a direct measurement is queue 144 (a).
+
+QUEUE 144 (written 2026-12-10, each item names its check):
+- (a) Gem Pairs lobby tile: measure which copy the browser requests for `.art.art-memory` in the lobby at 1x, 1.25x and 2x (the request log, `sin-requests2.cjs` with `ROUTE=` empty and `PAT='bg-pairs'`), its drawn box (`gen-stage.cjs`), and the overdraw of each. Check: a table with the copy, the drawn width and the ratio at the narrowest (900x1080) and widest (480x667) windows; if a ratio is over 1.5, the decision on the spread (a copy at the narrowest box keeps 1.5 at 282 px and upscales 4% at 442 px) recorded here; then one family `pairs-tile` with its explicit rungs and `--check` exit 0.
+- (b) Lobby blackjack cards (`css/scene.css`, the `.mini-3d` rules): the draw of `blackjack-card.webp` (330 px) at 1024x667 and up is over 1.5 times its box. Check: the requested copy per density at 1024x667, 1366x768 and 1920x1080 (the request log), and the ratio; a copy named by its own family (`blackjack-card-<w>`) with the ladder if the ratio is over 1.5.
+- (c) Lobby dice tile `div.art.art-dice.art-one` (`bg-dice-640.webp`, 640 px at 900x1080 and 1920x1080): the dice ladder (`tools/assets/dice-backdrop-webp.py`, queue 132) already covers `.art.art-dice`; check whether the `art-one` copy is the dice ladder's rung or a lobby override, and record the ratio.
+- (d) Standing: `machine-bg-draws.cjs` default views and routes after any change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 144, written 2026-12-10): (a) measure the Gem Pairs lobby tile's requested copy and its drawn box.
+
+## Queue 144 results (2026-12-10)
+
+- (a) DONE. Measured: the lobby request log (`sin-requests3.cjs`, the lobby scrolled first) had the tile on `bg-pairs-1200` at 1x (900x1080 and 1920x1080, the narrow and wide boxes 282 and 442: 4.3 and 2.7 times) and `bg-pairs-2400` at 1.25x and 2x (6.8 and 4.3 times at the narrow box). The probe `machine-bg-draws.cjs IDS=lobby` did NOT list the tile, so its lobby result missed it: a gap in the probe, recorded (the request log is the authority; see queue 145 b).
+- Family `pairs-tile`: rungs of about 1.1, each copy 420 px times the previous descriptor (420 at 1.1x, 462 at 1.2x ... 1470 at 4x). Plan: sixteen copies, 10 to 25 KB, each at 42.1 dB or more at its widest box (q80 to q95). Written; `--check` exit 0.
+- Requests after the change (the same log): 1x → 420 (1.49 times the narrow box, 1.05 times upscale at the wide box), 1.25x → 504 (1.43 and 1.10), 2x → 798 (1.41). `audit.cjs --ids lobby --widths 320,390` clean. The old `bg-pairs-1200` and `bg-pairs-2400` files are removed (no references).
+- The game stage (queue 143) is unchanged.
+
+QUEUE 145 (written 2026-12-10, each item names its check):
+- (a) Probe gap: `machine-bg-draws.cjs` misses the Gem Pairs tile on the lobby (the request log showed it, the probe did not). Find out why (the element's background-image is an `image-set` behind a gradient; check whether the probe reads the `.art` element's layers or only its `::before`), and fix the probe for `image-set` on `.art` children. Check: the probe lists `div.art.art-memory` at 1x with `bg-pairs-1200` (before the change) when run against a scratch copy of the old CSS, and reports no draw over 1.5 after the change.
+- (b) Lobby blackjack cards: `blackjack-card.webp` (330 px) and `blackjack-card-272-q95.webp` (272 px) on the `.mini-card.mini-3d::before` draws, over 1.5 times their box at 1024x667 and up (the probe's list in queue 144 notes). Check: the request log per density at 1024x667, 1366x768 and 1920x1080 for `PAT=blackjack`; the ratio per copy; a ladder (`blackjack-card-<w>`) if over 1.5.
+- (c) Lobby dice tile `div.art.art-dice.art-one` (`bg-dice-640.webp`): check whether it is the dice ladder's rung (queue 132) or a lobby override; record the ratio at 900x1080 and 1920x1080.
+- (d) Standing: `machine-bg-draws.cjs` default views and routes after any change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 145, written 2026-12-10): (a) find why the probe misses the Gem Pairs lobby tile.
+
+## Queue 145 results (2026-12-10)
+
+- (a) DONE. Cause of the probe gap: the lobby renders its tile art as the page scrolls, so tiles below the fold are not in the DOM when the probe reads them (`gen-stage.cjs` returned nothing for `.art.art-memory` until it scrolled). `tools/playtest/machine-bg-draws.cjs` now scrolls the lobby before reading (`id === 'lobby'`, or `SCROLL=1` for any route). Shared tooling; the change is in the commit message. Checked: the probe reads 410 lobby pictures (it read fewer before), the Gem Pairs tile lists its tile copies at 0.95 to 1.00 times the file width (correct), and nothing on it is over 1.5.
+- The lobby's flagged draws over 1.5 (MINB=0, six views, after the scroll fix): 72 draws. Grouped by family, worst ratio first (the request log was not needed to rank them; the probe's ratio is the drawn width against the file's natural width):
+
+| family | draws | worst | file |
+|---|---|---|---|
+| keno | 3 | 5.07x | bg-keno-2000.webp |
+| catch | 4 | 4.26x | bg-catch-1200.webp |
+| draw | 4 | 4.26x | bg-draw-1200.webp |
+| stack | 4 | 4.26x | bg-stack-1200.webp |
+| whack | 4 | 4.26x | bg-whack-1200.webp |
+| crash | 4 | 3.40x | bg-crash-1200.webp |
+| swap | 3 | 3.04x | bg-swap-1200.webp |
+| pegs | 3 | 3.04x | bg-pegs-1200.webp |
+| stadium | 3 | 2.79x | bg-stadium-1100.webp |
+| table | 5 | 2.27x | bg-table-640.webp |
+| blackjack cards | 12 | 2.48x | blackjack-card.webp, blackjack-card-272-q95.webp |
+| dice | 7 | 2.13x | bg-dice-640.webp |
+| mines | 2 | 2.03x | bg-mines-800.webp |
+| breaker, pusher, gemstack, lucky, marbles | 2 each | 1.83x | bg-<family>-720.webp |
+| crest-gem (four files) | 1 each | 2.71x to 3.62x | crest-gem-288/320, crest-gem-boost-288/320 |
+
+Note: the families above are the queue 573 item 134 list (the 1x/2x pairs), now measured on the lobby, which is where they draw small. Each family's game screen is a separate draw (not measured here).
+
+QUEUE 146 (written 2026-12-10, each item names its check; one family per item, worst first):
+- (a) keno (bg-keno-2000.webp, 5.07x): the family's stage and tile widths (`gen-stage.cjs` with the lobby selector `.art.art-keno` and the game's stage selector), then `backdrop-ladders.py` family with the rungs from its widest and narrowest draws. Check: `machine-bg-draws.cjs` with `IDS=lobby` (scroll is on) lists no keno draw over 1.5; `--check` exit 0; audit lobby at 320 and 390 clean.
+- (b) catch, draw, stack and whack (each 4.26x, one 1200 copy each): the same method, one family per item (catch first). Check as (a) for each family.
+- (c) crash (3.40x), then swap and pegs (3.04x), stadium (2.79x), table (2.27x), dice (2.13x, the lobby's `art-dice` tile: check it against the dice ladder of queue 132), blackjack cards (queue 145 b), mines and the 720 family set (1.83x to 2.03x), the crests (queue 146 d).
+- (d) Crests: `crest-gem-*` files (2.71x to 3.62x on the lobby): check which element draws them and whether it is a logo or a backdrop, before choosing a ladder. Check: the element and its box at 320 and 390 recorded here.
+- (e) Standing: `badge-overlap.cjs --width 390 --gap 0` unchanged; the lobby probe after each family.
+
+NEXT (queue 146, written 2026-12-10): (a) keno, the worst family (5.07x).

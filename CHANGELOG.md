@@ -1,3 +1,20 @@
+## Games lane: new game Tightrope and Tightrope Boost
+
+A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.
+## Art lane: the Gem Pairs lobby tile loads the picture for its own size
+
+The Gem Pairs lobby tile used to load a 1200 px picture at 1x and a 2400 px picture at 1.25x and 2x, drawn at 2.7 to 6.8 times their box. It now has sixteen density copies (420 to 1470 px, 10 to 25 KB) that stay within 1.5 times the narrowest box at every screen density. The game stage uses its own seven copies (queue 143).
+## UI lane: the Lottery's Draw button is on screen at 900 by 700
+
+On a short tablet screen (900 to 1100px wide and 700px tall or less), the Lottery's Draw button sat below the bottom edge. The gaps above it are tighter now, so the button is visible without scrolling.
+
+## Art lane: the Gem Pairs game stage loads smaller pictures
+
+The Gem Pairs game stage now has seven density copies (640 to 2400 px, 15 to 44 KB). On a 2x screen it loads the 1280 px copy (23 KB) instead of the 2400 px copy (83 KB). The lobby tile is unchanged.
+## UI lane: Lottery's numbers are easier to tap on tablets
+
+On tablets (900 to 1100px wide and 700px tall or more), the Lottery's 49 numbers are laid out in nine columns instead of seven, so each button can be 44px, the size the phone layout already uses. The grid is shorter in rows, so the Draw button stays on screen.
+
 ## Art lane: the Pride stage backdrop uses the same six band-free copies
 
 Pride now has six density copies (1247 px sharp-coloured at 98 KB for 1x, then 1440, 1680, 1950, 2260 and 2400 px at 48 to 55 KB). The 1x to 1.2x screens no longer draw one copy at 1.8 times its box.

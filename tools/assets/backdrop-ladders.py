@@ -56,6 +56,16 @@ FAMILIES = {
         'master': 'assets/sin-backdrops/bg-sin-pride-2400.png', 'aspect': 2 / 3, 'sharp': True,
         'rules': {'html .stage.sin-pride {': (1247, [(1, 1247), (1.16, 1440), (1.35, 1680), (1.57, 1950), (1.82, 2260), (2, 2400)])},
     },
+    # the Gem Pairs lobby tile (queue 144 a): `.art.art-memory` is drawn 282 px (900x1080, the narrowest box 263 by 188) to 442 px (480x667) at every density, a 1.57 spread. Each copy is 420 px times the previous descriptor, so a density's narrowest draw is at most 1.5 times its copy, and the widest draw upscales by at most 1.15. The browser's request log had 1200 at 1x and 2400 at 1.25x and 2x (2.7 to 6.8 times the box)
+    'pairs-tile': {
+        'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3,
+        'rules': {'.art.art-memory {': (442, [(1.1, 420), (1.2, 462), (1.3, 504), (1.4, 546), (1.5, 588), (1.6, 630), (1.7, 672), (1.8, 714), (1.9, 756), (2, 798), (2.25, 840), (2.5, 945), (2.75, 1050), (3, 1155), (3.5, 1260), (4, 1470)])},
+    },
+    # the Gem Pairs game stage (queue 143): a cover background drawn at 540 px at every window (height-driven, the box is 360 px tall), so the automatic rungs keep every density within 1.4 times the box (margin 1.12 times the step). The lobby tile (`.art.art-memory`, drawn 282 to 442 px) is not in this family: its spread is 1.57, so no single copy keeps both ends under 1.5 (queue 144)
+    'pairs-stage': {
+        'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3,
+        'rules': {'.mg:has(.gp-grid) .mg-stage {': (540, None)},
+    },
     # the Sins stages (queue 137, band-free rungs in queue 141): a cover background, widest draw 1247 px (900x667), narrowest 968 (1024x667). Rung steps of about 1.16 keep every density's copy at most 1.5 times the narrowest draw (1.16 steps: 1447 / 968 is under 1.5)
     'sin-gluttony': {
         'master': 'assets/sin-backdrops/bg-sin-gluttony-2400.png', 'aspect': 2 / 3,
@@ -180,13 +190,25 @@ def plan(fam):
     return out
 
 
+# any backdrop image-set list, whichever family wrote it: a rule's first write replaces the list it already has (queue 143: the Gem Pairs stage still named bg-pairs-1200 and the check passed without rewriting it)
+ANY_SET = re.compile(r"image-set\(url\('\.\./assets/bg-[\w-]+\.webp'\) [\d.]+x(?:, url\('\.\./assets/bg-[\w-]+\.webp'\) [\d.]+x)*\)")
+
+
 def wanted_css(fam, lines):
     want = list(lines)
     sre = set_re(fam)
     for i, l in enumerate(lines):
         for start, spec in FAMILIES[fam]['rules'].items():
-            if l.startswith(start) and sre.search(l):
-                want[i] = sre.sub(set_of(fam, rungs_of(fam, spec)), want[i], count=1)
+            if not l.startswith(start):
+                continue
+            new = set_of(fam, rungs_of(fam, spec))
+            if sre.search(l):
+                want[i] = sre.sub(new, want[i], count=1)
+                continue
+            m = ANY_SET.search(l)
+            if not m:
+                raise SystemExit(f'{start} has no backdrop image-set to replace')
+            want[i] = l[:m.start()] + new + l[m.end():]
     return want
 
 
