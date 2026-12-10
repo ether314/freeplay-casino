@@ -53398,3 +53398,15 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Item 3 (focus ring on Close, focus-contrast at 390 by 844): running in the background at the time of writing.
 - Item 4 (Your numbers footer at 844 by 390): unchanged, as expected (the rule is under 560 px width). Close is at the end of the dialog's scroll (bottom 1,020 px against a 347 px box), reached by scrolling, as the landscape check's "Close out of reach 0" already records. Pass for "unchanged".
 - Item 5 (landscape Paytable at 667 by 375, slots): landscape-check exit 0; 2 dialogs opened; Close out of reach 0. Pass.
+
+### Set 1771 closed (2026-12-10)
+- Item 3 (focus rings at 390 by 844): `focus-contrast.cjs` 0 of 7,072 focused controls under 3:1 across 397 routes. Pass; Close's ring is included in that count.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Set 1772 (queued 2026-12-10; each item names its check)
+1. Lobby at 390 by 844 after the set 1768 to 1771 dialog change: the lobby's own dialogs (Your numbers) keep one heading line for "Your numbers" at 320 by 568. Check: `.modal h2` height at 320 by 568 recorded (one line, ≤ 34 px).
+2. Dialog Close at 390 by 844 keyboard path: Tab from the dialog title reaches Close first (the title-row Close is the first control in the DOM order after the h2? check). Check: a Tab-order measurement recorded for the Your numbers dialog at 390 by 844.
+3. Paytable body at 390 by 844: the first paragraph starts below the Close row (no overlap). Check: `.modal-body` top ≥ Close bottom on slots, recorded.
+4. Lobby at 1024 by 768: the Your numbers dialog remains the 470 px-wide dialog (the phone rule does not apply). Check: `.modal` width at 1024 by 768 recorded (≈ 470 px for the wide class it is 640).
+5. Contrast of the Your numbers title row at 390 by 844: `node tools/ui/audit.cjs contrast --dialogs --widths 390 --ids lobby` exit 0 (already clean in set 1769; re-check after the next merge).
+- Queue status: item 1 starts now.
