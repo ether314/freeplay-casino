@@ -15692,7 +15692,20 @@ QUEUE 111 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 111, written 2026-12-10): (a) read the next four BOOSTED tiles after Orbit Match Boost.
+- (a) DONE (2026-12-10), the last BOOSTED tiles in `js/main.js` order after Orbit Match Boost, read at 390 px (five, one more than the four queued):
+  - Tile Flip Boost ("flip three of eight tiles"): eight tiles in a 4×2 board with two stars showing. Matches. Badge clear. No change.
+  - Multiplier Duo Boost ("prize × multiplier · up to 27×"): a prize card beside a ×4 card. Matches. Badge clear. No change.
+  - Ring Echo Boost ("12-segment ring"): a ring of twelve segments. Matches. Badge clear. No change.
+  - Domino Chain Boost ("three dominoes · a ring"): three dominoes on a ring. Matches. Badge clear. No change.
+  - Cluster Pop Boost ("3×3 gems · all nine of a color"): nine gems in a 3×3 grid. Matches. Badge clear. No change.
+- Result: every BOOSTED tile in `js/main.js` (63) has now been read at 390 px with its own copy, across queues 95 to 111 and earlier. Defects fixed in this pass: Two From the Bag Boost (count), Crown Wild Triple Boost (symbol), Slide Puzzle Boost, Nim Heaps Boost, Code Breaker Boost, Ladder Climb Boost, Tangle Boost (touching the pill), Stable Marriage Boost (near touch), Domino Links Boost (count). Recorded as no-change, not person-only: Parking Lot Boost (a mid-round snapshot) and the near touches under 3 CSS px (Pairing Up Boost, Magic Square Boost, Elevator Stops Boost, Cheapest Route Boost's gap was about 3 px).
+
+QUEUE 112 (written 2026-12-10, each item names its check):
+- (a) Run the full BOOSTED read again in one pass, comparing each tile's picture against the copy after any merge from other lanes, since a `main` change can move a tile's art. Check: the count of BOOSTED tiles is still 63; each read recorded with a changed/unchanged note; a defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 112, written 2026-12-10): (a) confirm the count of BOOSTED tiles is still 63 and re-check any tile whose art changed on `main` since queue 111.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
