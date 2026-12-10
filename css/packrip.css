@@ -241,6 +241,10 @@
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }
 @keyframes pr-seal { 0%, 100% { filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)) hue-rotate(-35deg) brightness(1); } 50% { filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)) hue-rotate(40deg) brightness(1.18); } }
 .pr-face.mini .pr-art::after { display: none; }
+/* round 41: a slow glint across the upper part of a Mythic's picture, where its crown stands (the seal sits in the lower left); the full face only, and hidden with reduced motion, where a still band would look like a flaw */
+.r-mythic .pr-art::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 60%; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 36%, rgba(255, 244, 200, 0.12) 43%, rgba(255, 248, 214, 0.78) 50%, rgba(255, 244, 200, 0.12) 57%, transparent 64%) 150% 0 / 260% 100% no-repeat; animation: pr-crown-glint 4.8s ease-in-out infinite; }
+@keyframes pr-crown-glint { 0%, 52% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.pr-face.mini .pr-art::before { display: none; }
 
 /* revealed cards in a row */
 .pr-pips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 260px; }
@@ -302,6 +306,7 @@
   .pr-foil { display: none; }
   .r-epic .pr-art::after, .r-legend .pr-art::after { display: none; }
   .r-mythic .pr-art::after { animation: none; }
+  .r-mythic .pr-art::before { display: none; }
   .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-back { display: none; }
