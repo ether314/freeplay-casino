@@ -1327,3 +1327,18 @@ export const artRunDice = () => {
   });
   return frame('rundice', ...out);
 };
+
+export const artMirrorDice = () => {
+  // six dice 4 1 5 3 1 4 folded in the middle: the outer 4s and the 1s match, outlined gold
+  const out = [];
+  const faces = [4, 1, 5, 3, 1, 4];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 6 + i * 31;
+    const m = i === 0 || i === 5 || i === 1 || i === 4;
+    out.push(el('rect', { x, y: 58, width: 27, height: 27, rx: 6, fill: '#fffdf6', stroke: m ? GOLD : '#7a6a90', 'stroke-width': m ? 3.5 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 27, cy: 58 + dy * 27, r: 3, fill: INK })));
+  });
+  out.push(el('path', { d: 'M80 44 L80 98', stroke: GOLD, 'stroke-width': 2, 'stroke-dasharray': '4 3', fill: 'none' }));
+  return frame('mirrordice', ...out);
+};
