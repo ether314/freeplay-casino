@@ -14652,7 +14652,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 12, written 2026-12-10): (a) bands 72,000 and 73,500 px; then (b) Over Fourteen; then (c) Low Dice.
+NEXT (queue 13, written 2026-12-10): (a) bands 75,000 and 76,500 px; then (b) bands 78,000 and 79,500; then (c) bands 81,000 and 82,500.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14702,6 +14702,13 @@ QUEUE 11 (written 2026-12-10, each item names its check):
 Queue 11 (2026-12-10): (a) bands 47 and 48 read, no defect in the bands (Over Fourteen and boost, Top Card, Pair Parity and boost, Odd Total, Low Dice and boost, Same Suit and boost fine). (b) Pick Three of Ten DEFECT, nine cells against "three of ten": fixed with `artPickThreeOfTen` (ten cells, three picked), wired for pickthree and pickthreeboost. (c) Triple Pick DEFECT, three differing faces against "all three dice show it": fixed with `artTriplePick` (three dice on one face, dashed gold ring), wired for triplepick and triplepickboost. Audit clean at 320 and 390 on all four.
 
 QUEUE 12 (written 2026-12-10, each item names its check):
-- (a) Q12 bands 72,000 and 73,500 px (the page is 113,607 px tall; about 27 bands remain after this), one line per tile, a file changed only for a measured defect.
-- (b) Over Fourteen and Over Fourteen Boost: the copy says "values total 15 or more" and the picture is K and A (total 11), so it does not show a win. Change the second card to a 9 in the picture so the two cards total 19, check: tile read at 390, audit on overfourteen and overfourteenboost.
-- (c) Low Dice and Low Dice Boost: the copy says "a total of 4 or less". Read the tile at 390; if the dice faces do not total 4 or less, fix the picture, check: tile read at 390, audit on lowdice and lowdiceboost.
+- (a) DONE, bands 72,000 and 73,500 px: no defect in the bands (Lucky Seven Cards and boost, Twin or Suit and boost, Triple Heads, Majority Coins, Double Heads, Big Die, Odd Die, Both Big read as their copy).
+- (b) DONE, a defect: Over Fourteen and boost showed K and A (11); fixed with `artOver14` (K and 9, total 19). Original item: the copy says "values total 15 or more" and the picture is K and A (total 11), so it does not show a win. Change the second card to a 9 in the picture so the two cards total 19, check: tile read at 390, audit on overfourteen and overfourteenboost.
+- (c) DONE, no change: Low Dice (two dice, faces consistent with a total of 4 or less). Original item: the copy says "a total of 4 or less".
+
+Queue 12 (2026-12-10): (a) no defect in bands 72,000 and 73,500. (b) Over Fourteen DEFECT (K and A total 11 against "values total 15 or more"): fixed with `artOver14` (K and 9, total 19), wired for over14 and over14boost; the 9 overlaps the K's right edge a little, the rank still reads, accepted. (c) Low Dice: checked, no change.
+
+QUEUE 13 (written 2026-12-10, each item names its check): the rest of the page, one band pair per section. The page is 113,607 px tall.
+- (a) Q12 bands 75,000 and 76,500 px: one line per tile; a file changed only for a measured defect. Check: each tile read at 390 against its copy; audit on any route changed.
+- (b) Q12 bands 78,000 and 79,500 px: the same method.
+- (c) Q12 bands 81,000 and 82,500 px: the same method.

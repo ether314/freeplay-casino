@@ -501,6 +501,18 @@ export const artTriplePick = () => {
   return frame('triplepick', ...out);
 };
 
+export const artOver14 = () => {
+  // a king and a nine: values total 19, so the pair is over fourteen
+  const card = (x, rot, label, suitFill) => {
+    const r = el('rect', { x, y: 40, width: 56, height: 80, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${x + 28} 80)` });
+    const t = el('text', { x: x + 28, y: 92, 'text-anchor': 'middle', fill: suitFill, 'font-size': 34, 'font-weight': 800, transform: `rotate(${rot} ${x + 28} 80)` });
+    t.textContent = label;
+    return [r, t];
+  };
+  const out = [...card(56, -8, 'K', '#c8102e'), ...card(96, 8, '9', INK)];
+  return frame('over14', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
