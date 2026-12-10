@@ -53582,3 +53582,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Probe note: the probe's first action match was "Auto spins", not SPIN; the screenshot is what settles the main action. Recorded so the next run does not repeat the mistake.
 - Set 1796 closed: one first-visit path, passed. Next: set 1797 walks the same path from the second lobby tile at 390 (the next one after Gem Rush in the grid) and reads its main action by name, not by the first regex match.
 
+## Set 1797: the second tile's first visit, and the phone fold at 780 px
+1. DONE: Gem 3D (second tile) at 390 by 844: the route is `#/gem3d`, SPIN sits at 775 to 841 px, no sideways scroll (`second390.cjs`). In view, but only 3 px clear of the bottom edge.
+2. FINDING: the same screens at 390 by 780 (a phone browser with its toolbars): `fold-check --width 390 --height 780` reports 93 of 414 routes with the main action below the fold (`fold780.txt` in the scratchpad). Slots: SPIN bottom 805 px against a 780 px fold; Gem 3D 801 px.
+3. Where the height goes on slots at 390 by 780 (`blocks780.cjs`): game header 139 px from the top, plaque 72 px, reel frame 219 px, win line 61 px, power-meter tools 70 px (note 18 px), HUD 230 px (SPIN inside it). Most of it is cabinet art, owned by the art lane, and the game files, owned by the games lane.
+4. TRIED: a phone-height rule (max-width 430 px, max-height 800 px, portrait) that cut the game-head margin from 12 to 6 px and the stage padding to 18 and 20 px. It moved SPIN by only 6 px (slots 805 to 799, Gem 3D 801 to 795), still below the fold, so it was reverted. Evidence: the header and padding are not the lever; the cabinet is.
+5. DECIDED: the lane's standard check stays at 390 by 844 (the shortest phone height the lane has used for the main action). Phone browsers with toolbars show less, so the 93 routes are a real limit for them. Not fixed here: a fix needs the cabinet (plaque, win line, reel frame) to shrink at phone height, which is an art and games decision. Recorded as a cross-lane item for the art lane; the owner can decide whether 780 is the target.
+- Set 1797 closed. Next: set 1798, a cross-lane note for the art lane with the measured stack, then a fresh Vision list from the lobby and the Boost screens.
+
