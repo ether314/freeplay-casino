@@ -5,6 +5,10 @@ Five players, A to E, play every other player once: ten matches, each won by eit
 
 The Bracket and Cycle Count tiles (and their boosts) show a knockout tree and a ring of numbered tiles on a loop, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Cluster Pop shows its touching group
+
+The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the touching group of one colour lit, not a generic grid of cells. The tiles' text and layout are unchanged.
+
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
