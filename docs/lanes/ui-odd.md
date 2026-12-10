@@ -7952,3 +7952,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Vision 10, the bet-tool finding (32 pairs at 1280 by 900 on the card family) is one line in docs/lanes/cross-lane.md for the games lane. No file in the games lane changed.
 - Decision: no code change.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1453 (2026-12-10): Vision list refreshed (items 6 to 10 of set 1451 are done)
+- Vision 6 to 10 of set 1451 are done (sets 1451 and 1452): the header fix is checked at 320, 360, 390 and 1280; the open sound panel is on screen; the card family's bet tools are a games-lane finding in cross-lane.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1453, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: tap gap at 412 by 915 on the lobby after the header fix (tap-gap.cjs --width 412 --height 915 --ids lobby). Check: 0 header pairs.
+7. NEW: dialog widows at 390 on the Paytables of the eight card-family routes (dialog-widows.cjs --ids ...). Check: exit 0.
+8. NEW: picture gap at 412 by 915 on the card family (picture-gap.cjs --width 412 --height 915 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
+9. NEW: audit at 412 by 915 on the lobby and lottery (audit.cjs --widths 412 --ids lobby,lottery). Check: clean.
+10. NEW: overlap census at 1280 by 900 on every route, as a count (a long run: run in the foreground in two halves, by route id). Check: the count of pairs recorded; any new pair is fixed in app.css or logged to the owning lane.
+- Next: item 6 (tap gap at 412 by 915 on the lobby) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
