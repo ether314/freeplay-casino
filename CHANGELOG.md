@@ -2,6 +2,10 @@
 
 On a phone at 3x density, the Gem Rush machine page loads 454 KB of machine pictures instead of 511 KB (11 percent less): the title plaque's border picture was stored lossless (131 KB) and is now near-lossless (73 KB), and it still reads 45.6 dB against its master in the page (the lane's floor is 42). The Boost plaque's two smallest copies shrink too (up to half), and every other screen size loads the same as before.
 
+## UI lane: seven more games keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Baccarat, Wheel, Marble Race, Gem Breaker, Gem Stack, Coin Pusher and Scratch put the playing area on the left and the controls on the right, so the main button (Deal, Spin, Start race, Launch, Drop, Buy card) is on screen. Phones and larger screens are unchanged.
+
 ## Art lane: the Gem Swap lobby tile loads a picture for its width
 
 The Gem Swap lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's board picture is unchanged.
