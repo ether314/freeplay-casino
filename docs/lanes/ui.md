@@ -51681,3 +51681,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1924. Vision: 1024 px group 19 (the six after pickthreeboost in `audit.cjs list`: threecolorboost through walk). Check: all three clean.
   1925. Vision: 1024 px group 20 (the six after walk: walkboost through catch). Check: all three clean.
 - Start: queue item 1923.
+
+## Set 1563 (items 1923 done: 1024 px group 18)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1923 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 694 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1924. Vision: 1024 px group 19 (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk). Check: all three clean, exit 0.
+  1925. Vision: 1024 px group 20 (walkboost, wheel, whack, stack, reaction, catch). Check: all three clean.
+  1926. Vision: 1024 px group 21 (the six after catch: chuckaluckboost is group 10, so use the next six in `audit.cjs list` after catch). Check: all three clean.
+- Start: queue item 1924.
