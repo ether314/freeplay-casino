@@ -8892,6 +8892,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1535 (start item 1 next)
+1. Chuck-a-luck's bottom buttons at 568 by 320 (four `button.btn` per route at 39 to 42 px tall, the 102 px wide one included): the zoom of the bet line or its buttons in the 330 px band (the `.bj-panel` and `.bet-line` rules near css/app.css line 2147 to 2153). Check: `tap-size --width 568 --height 320 --ids chuckaluck,chuckaluckboost` counts 0 under 44 px, `overlap-check` 0 pairs, `fold-check` shows Roll above 320 px.
+2. The other 0.8 pick-row and chip zooms in the 330 band (the `.ck-picks` rules at css/app.css lines 2151, 2176 (symbols, 0.8) and 2205 (twodice and boost, 0.7)): one family at a time, as in set 1534 item 2. Check: each family's pick numbers reach 44 px, no overlap, its main action above 320 px.
+3. Tap census at 568 by 320 after the set 1533 and 1534 changes, two halves: `tap-size --width 568 --height 320`. Check: the Chuck-a-luck count is 8 (from 26), and the total falls from 1053 and 1463 on the two halves.
+
+## Set 1534 (2026-12-10)
+- Item 1 (Chuck-a-luck pick numbers at 568 by 320): traced with `cknum.cjs`. The pick row (`.ck-picks`) has zoom 0.75 (css/app.css line 2151, the 330 px band), so each 52 by 44 px number is 39 by 33 px on screen. A probe (`ckzoom.cjs`) on Chuck-a-luck: zoom 0.9 gives 47 by 40 px; zoom 1 gives 52 by 44 px, none under 44 px, and Roll stays at 245 px.
+- Change: `zoom: 1` on the pick row. Zoom 1 alone put a pick number over Roll (6 pairs: `6 | Roll (14 by 29 px)`). Added `flex-wrap: wrap; justify-content: center; row-gap: 4px` so the row takes a second line when needed. Checks at 568 by 320 for chuckaluck and chuckaluckboost: fold-check `folds 0`; overlap-check `overlapping pairs 0`; landscape-check `sideways 0; main action below the viewport 0`; tap-size: the pair's under-44 px count 8 (from 26 at set 1533's start, from 18 after set 1533's chip change); all eight are the bottom buttons at 39 to 42 px tall (queued as set 1535 item 1). The pick numbers are 0.
+- Items 2 and 3: carried to set 1535.
+
 ## Queue for set 1534 (start item 1 next)
 1. Chuck-a-luck's pick numbers at 568 by 320 (`button.ck-num` 39 by 33 px, 10 per route pair) and its 39 px buttons: the zoom or height rule behind them (the `.ck-picks` and `.ck-num` rules in the landscape band near css/app.css lines 485 and 1375). Check: `tap-size --width 568 --height 320 --ids chuckaluck,chuckaluckboost` counts 0 `ck-num` under 44 px, and `fold-check --width 568 --height 320` shows Roll above the fold (245 px now).
 2. The other 0.8 chip zooms in the 568 by 320 band (the `.bj-panel > .chips` rules at css/app.css lines 2106, 2126, 2165, 2173, 2200 and 2225, for Dice Duel, Coin Streak, Ladder, Over-Under, Face Picks and their boosts, Six Symbols, Heads Red, Two Dice, Symbols, Compass Pick): try chips at zoom 1 one route family at a time, with the Roll or Deal bottom under 320 px. Check: each family's chip is 44 px and its main action stays above the fold at 568 by 320; no change where the action moves below 320 px.
