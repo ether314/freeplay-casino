@@ -72,14 +72,33 @@ def side_s_box_css(w):
     return min(a * w - c for a, c in SIDE_S_LINES)
 
 
+# queue 573 item 123: the same two height classes on a window 901 px wide and up (the desktop stage zoom of css/scene.css also applies there): the drawn box is a line of the width up to a cap, a window 1,061 px wide (T) and 1,085 px wide (S) and wider
+# drawing it at the cap (T 85.83 CSS px, S 95.97), measured at every 4 px from 901 to 2,000 at 360, 300 and 430 px high (the same at 360 and 430); the largest miss is 0.07 and 0.08 px
+SIDE2_W_LO, SIDE2_W_HI = 901, 1100
+SIDE2_T = ((0.08984, 9.46795), 85.828)
+SIDE2_S = ((0.09876, 8.80055), 95.969)
+
+
+def side2_t_box_css(w):
+    return min(SIDE2_T[0][0] * w - SIDE2_T[0][1], SIDE2_T[1])
+
+
+def side2_s_box_css(w):
+    return min(SIDE2_S[0][0] * w - SIDE2_S[0][1], SIDE2_S[1])
+
+
 MODES = {
     'tablet': dict(w=(W_LO, W_HI), d=(D_LO, D_HI), box=box_css, const='TABLET_K'),
     'phone': dict(w=(PHONE_W_LO, PHONE_W_HI), d=(PHONE_D_LO, PHONE_D_HI), box=phone_box_css, const='PHONE_K'),
     'sidet': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_t_box_css, const='PHONE_K'),
     'sides': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_s_box_css, const='PHONE_K'),
+    'sidet2': dict(w=(SIDE2_W_LO, SIDE2_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side2_t_box_css, const='PHONE_K'),
+    'sides2': dict(w=(SIDE2_W_LO, SIDE2_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side2_s_box_css, const='PHONE_K'),
     # queue 573 item 122: the win pictures on a window held sideways, one margin per halo (WIN_SIDE_K in js/games/slots.js), the same boxes
     'winsidet': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_t_box_css, const='WIN_SIDE_K', ladders=WIN_LADDERS),
     'winsides': dict(w=(SIDE_W_LO, SIDE_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side_s_box_css, const='WIN_SIDE_K', ladders=WIN_LADDERS),
+    'winsidet2': dict(w=(SIDE2_W_LO, SIDE2_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side2_t_box_css, const='WIN_SIDE_K', ladders=WIN_LADDERS),
+    'winsides2': dict(w=(SIDE2_W_LO, SIDE2_W_HI), d=(SIDE_D_LO, SIDE_D_HI), box=side2_s_box_css, const='WIN_SIDE_K', ladders=WIN_LADDERS),
 }
 # the exploration grid (not --check): every TRB_WSTEP px of width and TRB_DSTEP hundredths of density; --check always reads every pair
 WSTEP, DSTEP = int(os.environ.get('TRB_WSTEP', '1')), int(os.environ.get('TRB_DSTEP', '1'))
@@ -156,7 +175,7 @@ def main():
             ks = k_in_slots(mode)
             jobs += [(mode, s, ks[s]) for s in MODES[mode].get('ladders', LADDERS)]
     else:
-        modes = ['phone'] if '--phone' in sys.argv else ['sidet', 'sides'] if '--side' in sys.argv else ['winsidet', 'winsides'] if '--winside' in sys.argv else ['tablet']
+        modes = ['phone'] if '--phone' in sys.argv else ['sidet', 'sides', 'sidet2', 'sides2'] if '--side' in sys.argv else ['winsidet', 'winsides', 'winsidet2', 'winsides2'] if '--winside' in sys.argv else ['tablet']
         tried = [float(x) for x in (sys.argv[sys.argv.index('--ks') + 1] if '--ks' in sys.argv else '1.0,1.04,1.06,1.07,1.1,1.14,1.15').split(',')]
         jobs = [(mode, s, k) for mode in modes for k in tried for s in MODES[mode].get('ladders', LADDERS)]
     with Pool(4) as p:
