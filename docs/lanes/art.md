@@ -15634,7 +15634,18 @@ QUEUE 106 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 106, written 2026-12-10): (a) read the next four BOOSTED tiles after Parking Lot Boost.
+- (a) DONE (2026-12-10), four BOOSTED tiles read at 390 px, all as regression checks on earlier fixes where they apply:
+  - Longest Climb Boost ("nine shuffled tiles"): tiles 1 to 9. Matches. Badge clear. No change.
+  - Coin Towers Boost ("six coins, Bulgarian solitaire"): six coins on three piles, the queue 90 fix holds. No change.
+  - Bridge Hands Boost ("five cards, suit shapes"): five cards. Matches. Badge clear. No change.
+  - Rope Knots Boost ("seven ropes, random knots"): seven ropes and 14 ends, the queue 91 fix holds. Badge clear by eye (the box corner only, as recorded). No change.
+
+QUEUE 107 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Rope Knots Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 107, written 2026-12-10): (a) read the next four BOOSTED tiles after Rope Knots Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
