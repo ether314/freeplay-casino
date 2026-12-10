@@ -8879,6 +8879,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Keno board cells: kept at 32 px (decided density). A wider board column gave 36 px but 4 overlapping pairs (844) and 6 (667): reverted.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1515 (2026-12-10): the portrait checks and the Pack Rip decision (as recorded)
+- Pack Rip at 667 by 375 (item 1): DECIDED scroll, not a cross-lane change. Measured: the stage is 240 px (its minimum, UI-O1409-1), and its set rack (pr-rack) is 232 px tall at this size, so a shorter minimum changes nothing (the set 1511 attempt) and only smaller pack cards would move Rip pack above the fold. The card size is the games lane's (packrip.css, --cw) and the pack ceremony depends on it, so the lane leaves it: Rip pack 412 px at 667 by 375 recorded.
+- 412 by 915 fold census, two halves: 0 folds (198 + 198).
+- 390 by 844 overlap census, two halves: 0 pairs (198 + 198; the 24 known limits are the tool's recorded ones).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1516 (start item 1 next)
+1. The 561 by 844 fold census, two halves (the secondary portrait bar, after sets 1503 to 1515). Check: the list recorded; no new route; the expected list is Lottery (if it folds) and the decided slot machines only.
+2. The tap census at 390 by 844, two halves (the committed bar, after the same sets). Check: the count under 44 px by kind recorded; a fix only where a control's own rule causes it (the keno cells stay decided).
+3. The clip census at 390 by 844, two halves. Check: 0 clipped routes.
+
 ## Queue for set 1515 (start item 1 next)
 1. Pack Rip at 667 by 375 (parked, 412 px): a cross-lane change to css/packrip.css, which the games lane owns. Its .pr-stage minimum is calc(var(--cw) * 1.4 + 18px), so at 380 px tall or shorter the stage gets a shorter minimum (a fixed 180 px) in a media query that touches only that rule. The cross-lane rule applies: commit starts "cross-lane change for the ui lane:"; one line in docs/lanes/cross-lane.md. Check: fold-check and overlap-check at 667 by 375 for packrip (Rip pack above the fold, 0 pairs); stage at 844 by 390 unchanged.
 2. The 412 by 915 fold census, two halves, after sets 1503 to 1514. Check: Lottery the only fold.
