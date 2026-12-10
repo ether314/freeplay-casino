@@ -6240,3 +6240,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Parked (see Blocked): the bet tools under 44 px on 248 routes. Two attempts (44 px, then 59 px); neither worked as the drawn size needs. Reverted, so css/app.css carries only UI-O1305-2.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision list. Link Up was a new game, so the same check (`landscape-check` on each new route in the games lane) belongs on the next game the games lane adds.
+
+## Queue for set 1308 (three items, each with its check; start item 1 next)
+1. Link Up's layout on a phone at 360 and 412 px: `node tools/ui/audit.cjs --widths 360,412 --ids linkup,linkupboost` exits 0.
+2. The bet-tool size question, re-measured without a CSS guess: `tapsize.cjs` over the 248 routes with a small control, grouped by game, to count how many games are affected by the drawn 33 px tools (for the games lane's record; no CSS change).
+3. Keyboard reach on Link Up: `node tools/ui/audit.cjs keyboard --ids linkup,linkupboost` exits 0.
+
+- Next: item 1 of set 1308.
