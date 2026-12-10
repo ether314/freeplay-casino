@@ -6,7 +6,7 @@ import { progressCard } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
 
-const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false', loading: 'lazy' });
+const sym = (n, cls = '', style = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false', loading: 'lazy', ...(style ? { style } : {}) });
 // The rendered 3D symbols (assets/symbols-3d/): used on the tiles and the hero, where they should look like the reels.
 // the tiles and the hero fallback use lossless WebP copies of the reel sprites (the same image, about a third of the bytes: tools/assets/tile-sprites.sh); the games' 3D reels still load the PNGs
 // three files per sprite: the 144 px copy goes to 1x screens, where a symbol is drawn at about 110 device px (round one hundred and fifty-three, MZ section 3); the 288 px copy goes to screens that need no more than that (`sizes` says how wide the picture is drawn: 130 px at most; the hero's fallback gems are drawn up to 158 px, a little soft at 2x,
@@ -126,7 +126,7 @@ export const artBlackjack = () => h('div', { 'aria-hidden': 'true', class: 'art 
 // Art lane, 2026-11-29: this replaced the flat SVG die with its pips drawn in code.
 // the dice are drawn at 186 to 327 device px at 3x and about 190 at 2x: the 192 px copy serves 2x, the 384 px copy 3x (round one hundred and fifty, PM).
 // The 1x candidate (src) is the 128 px copy: a 1x lobby draws a die at 86 to 109 device px (art lane, round 187, item JO; tools/assets/die-128.py).
-const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}-192.webp`, srcset: `assets/dice/die-${face}-288.webp 1.5x, assets/dice/die-${face}.webp 3x`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
+const die = (cls, face, style = '') => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}-192.webp`, srcset: `assets/dice/die-${face}-288.webp 1.5x, assets/dice/die-${face}.webp 3x`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy', ...(style ? { style } : {}) });
 export const artDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
@@ -142,7 +142,7 @@ export const artBalls = () => h('div', { 'aria-hidden': 'true', class: 'art art-
 // a six-sided die showing a six, for Six Again (art lane, 2026-11-24): the game's face to watch is the six, which rolls again
 export const artSixDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 6));
 export const artDieCoin = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus art-diecoin' }, h('div', { class: 'art-rays' }),
-  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [die('c', 4), sym('coin', 'c')]));
+  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [h('div', { style: 'transform:scale(1.25)' }, die('c', 4)), sym('coin', 'c', 'transform:scale(0.8)')]));  // die and coin balanced by measured drawn area (art lane, queue 123): the die was 42% under the pair's mean
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
@@ -223,8 +223,10 @@ export const artDoubles = () => h('div', { 'aria-hidden': 'true', class: 'art ar
 export const artAceHunt = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artSuitHunt = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false)); // one card (art lane, 2026-11-24)
 export const artPackRip = () => h('div', { 'aria-hidden': 'true', class: 'art art-pr' }, h('div', { class: 'art-rays' }), ...[['sprout', 'cloudreach'], ['ember', 'glowfen'], ['prism', 'starfall']].map(([t, set]) => h('img', { class: 'pr-tp ' + t, src: `assets/packrip/${set}/pack-${t}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }))); // Pack Rip (art lane, 2026-12-09): three foil packs from three sets (Cloudreach, Glowfen, Starfall), Glowfen's Ember in front, so the tile shows there is more than one set
-// the right reel shows a cherry, for Crown Wild Triple Boost's three-cherries pay (art lane, 2026-12-10): the picture had a gem there
-export const artWildTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('cherry', 'r'));
+// the right reel shows a cherry, for Crown Wild Triple Boost's three-cherries pay (art lane, 2026-12-10): the picture had a gem there; the crown is scaled to 0.92 so its drawn area sits within 15% of the row (symbol-area, queue 119)
+export const artWildTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c', 'transform:scale(0.92)'), sym('cherry', 'r'));
+// Crown Wild Triple Boost (art lane, 2026-12-10): the right reel shows a drawn cherry pair, not the game's cherry.svg symbol, which reads as a heart; the game's reels keep cherry.svg
+export const artWildTripleBoost = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c', 'transform:scale(0.92)'), sym('cherry-fruit', 'r'));
 export const artBellBonus = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('bell-gold', 'l'), sym('bell-gold', 'c'), sym('bell-gold', 'r'));
 export const artStarDouble = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('star', 'l'), sym('star', 'c'), sym('seven', 'r'));
 export const artRising = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('4', '♣', false), miniCard('7', '♥', true), miniCard('K', '♠', false));
@@ -273,9 +275,11 @@ export const artTwoFaces = () => h('div', { 'aria-hidden': 'true', class: 'art a
 export const artThreeFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 1)); // one die (art lane, 2026-11-24)
 export const artFourFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 3)); // one die (art lane, 2026-11-24)
 export const artFivefaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 5)); // one die (art lane, 2026-11-24)
-export const artHeadsHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), die('r', 6));
-export const artHeadsRed = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), miniCard('7', '♦', true));
-export const artTailsEven = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c'), die('r', 4));
+export const artHeadsHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(0.9)'), h('div', { style: 'transform:scale(1.15)' }, die('r', 6))); // coin 0.9x, die 1.15x in a wrapper: balanced drawn area (art lane, queue 129; the die's class tilt is kept)
+// coin and red card balanced by measured drawn area (art lane, queue 121): the coin was 35% under the pair's mean, the card 35% over; the coin is drawn 1.2x and the card 0.9x
+export const artHeadsRed = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(1.2)'), h('div', { style: 'transform:scale(0.9)' }, miniCard('7', '♦', true)));
+// coin and die balanced by measured drawn area (art lane, queue 123): the coin was 28% over the pair's mean, the die 28% under; the coin is drawn 0.86x and the die 1.34x (its box lays out at 86 px, not 100, measured)
+export const artTailsEven = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c', 'transform:scale(0.86)'), h('div', { style: 'transform:scale(1.34)' }, die('r', 4)));  // die scale on a wrapper, so the die keeps its class tilt (queue 129)
 export const artAceOrKing = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artBothLow = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('2', '♣', false), miniCard('4', '♦', true));
 export const artBothHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false), miniCard('K', '♦', true));

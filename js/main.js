@@ -140,7 +140,7 @@ const GAMES = [
   { id: 'acehunt', name: 'Ace Hunt', cat: 'table', blurb: 'One card · find an ace · 11.5× · 96% return', mod: lazy('./games/acehunt.js'), art: lobby.artAceHunt },
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: lazy('./games/suithunt.js'), art: lobby.artSuitHunt },
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: lazy('./games/wildtriple.js'), art: lobby.artWildTriple },
-  { id: 'wildtripleboost', name: 'Crown Wild Triple Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · wild crowns · three cherries 17.94 to 1 · 102% return', mod: lazy('./games/wildtriple-boost.js'), art: lobby.artWildTriple },
+  { id: 'wildtripleboost', name: 'Crown Wild Triple Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · wild crowns · three cherries 17.94 to 1 · 102% return', mod: lazy('./games/wildtriple-boost.js'), art: lobby.artWildTripleBoost },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: lazy('./games/bellbonus.js'), art: lobby.artBellBonus },
   { id: 'bellbonusboost', name: 'Bell Bonus Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three reels · free spin on three bells · 102% return', mod: lazy('./games/bellbonus-boost.js'), art: lobby.artBellBonus },
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: lazy('./games/stardouble.js'), art: lobby.artStarDouble },

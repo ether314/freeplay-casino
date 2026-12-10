@@ -14,6 +14,8 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const CONTROL = process.argv.includes('--control');
+// set 1757: --height H sets the viewport height (default 844), so the landscape band can be checked
+const HEIGHT = process.argv.includes('--height') ? Number(process.argv[process.argv.indexOf('--height') + 1]) || 844 : 844;
 const WIDTHS = process.argv.includes('--widths')
   ? process.argv[process.argv.indexOf('--widths') + 1].split(',').map(Number)
   : [390];
@@ -55,10 +57,10 @@ const MEASURE = `(() => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const pg = await b.newPage({ viewport: { width: 390, height: HEIGHT } });
   const problems = [];
   for (const width of WIDTHS) {
-    await pg.setViewportSize({ width, height: 844 });
+    await pg.setViewportSize({ width, height: HEIGHT });
     for (const id of IDS) {
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(500);
