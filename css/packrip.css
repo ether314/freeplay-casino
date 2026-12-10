@@ -241,6 +241,10 @@
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }
 @keyframes pr-seal { 0%, 100% { filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)) hue-rotate(-35deg) brightness(1); } 50% { filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)) hue-rotate(40deg) brightness(1.18); } }
 .pr-face.mini .pr-art::after { display: none; }
+/* round 41: a slow glint across the upper part of a Mythic's picture, where its crown stands (the seal sits in the lower left); the full face only, and hidden with reduced motion, where a still band would look like a flaw */
+.r-mythic .pr-art::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 60%; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 36%, rgba(255, 244, 200, 0.12) 43%, rgba(255, 248, 214, 0.78) 50%, rgba(255, 244, 200, 0.12) 57%, transparent 64%) 150% 0 / 260% 100% no-repeat; animation: pr-crown-glint 4.8s ease-in-out infinite; }
+@keyframes pr-crown-glint { 0%, 52% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.pr-face.mini .pr-art::before { display: none; }
 
 /* revealed cards in a row */
 .pr-pips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 260px; }
@@ -302,6 +306,7 @@
   .pr-foil { display: none; }
   .r-epic .pr-art::after, .r-legend .pr-art::after { display: none; }
   .r-mythic .pr-art::after { animation: none; }
+  .r-mythic .pr-art::before { display: none; }
   .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-back { display: none; }
@@ -324,3 +329,7 @@
 .pr-banner { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; margin: 0; border-radius: 10px; border: 1px solid rgba(214, 164, 65, 0.55); background: #120a1c; }
 /* the set-complete seal (art lane, 2026-12-10): stamped on the banner's right corner once every card of the set is found; a marker, not a prize */
 .pr-complete { position: absolute; right: 6px; bottom: -12px; width: 26%; max-width: 110px; height: auto; aspect-ratio: 1; transform: rotate(-9deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
+/* UI-1682 item 2: a landscape phone 340 px tall or less (568 by 320): the set rack's chips lose their vertical padding and the gaps shrink, so the chip labels no longer run into the next chip. */
+@media (max-height: 340px) { .pr-rackcol { gap: 2px; } .pr-setchip { min-height: 0; padding: 1px 0; } .pr-chipimg { width: calc(var(--sw) - 18px); } }
+/* UI-1683 item 1 (attempt 2): a landscape phone 340 px tall or less: the set rack becomes one row across the top of the stage, so each set chip keeps its 44 px height. */
+@media (max-height: 340px) { .pr-rack { top: 0; bottom: auto; left: 50%; transform: translateX(-50%); width: min(100%, 540px); } .pr-rack .pr-rackcol { flex-direction: row; gap: 4px; } .pr-setchip { min-height: 44px; width: 44px; padding: 2px 0; } .pr-chipimg { display: none; } .pr-swipe { top: 60px; left: 8px; transform: none; } }
