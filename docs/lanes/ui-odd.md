@@ -5898,3 +5898,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 48 to 46. Newly below: none. Audit at 320 and 390 clean (4 screens). Screenshot checked (tdb568.png: Roll on screen, title on one line).
 - Still below: Heads Red Boost (330), and the structural routes recorded in set 1265 (Pick Box, Zigzag) plus the 342 to 396 px routes in the report. Heads Red Boost's title may wrap the same way; measure with stack.cjs before any change.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1267 (2026-12-10): Heads and Red Boost (1 route cleared)
+- Finding: Heads Red Boost's section class is `headsred` (shared with the base). Rule UI-O1267-1 names `.headsred`: the header title at 21 px and the subtitle at 12 px in this size, the same as set 1266. Both routes measured clean (headsred and headsredboost, sideways 0).
+- Count 46 to 45. Newly below: none. Audit at 320 and 390 clean (4 screens). Screenshot checked (hrb568.png: Play on screen, title on one line).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 45 routes in docs/lanes/reports/landscape568x320-main-bottom.txt. Pick Box (383) and Zigzag (384) are structural (set 1265). Next to measure: the symmetrygrid family (432 to 467 px; the games lane's sg2-risk row), then the 471 px and larger routes (arcade and other groups; arcade CSS belongs to the features lane in css/minigames.css).

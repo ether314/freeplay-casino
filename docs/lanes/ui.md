@@ -51126,3 +51126,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1810. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1811. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1809.
+
+## Set 1514 (items 1809 to 1811 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1809: `audit.cjs --ids cyclecountboost,tangle,tangleboost,zigzag,zigzagboost,gapfill --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1810: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1811: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after gapfill in `audit.cjs list`:
+  1812. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1813. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1814. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1812.
