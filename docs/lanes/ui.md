@@ -52846,3 +52846,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Trial recorded, not kept: the same stack at 568 by 320 put Start 389 px below the viewport (2 routes), so that height keeps the set 1729 layout.
 3. Still open, recorded as the limit: the cells are 20 to 23 px, under the 44 px goal. The vertical budget is the cause: the header (105 px), the readout (62 px at zoom 0.7) and the grid's height leave about 176 px for the grid at 390 tall. A 44 px cell grid needs about 260 px, which does not fit at 390; that is a layout decision for the owner (for example, the readout moved into the header, or a smaller header at this height).
 - Queue status (set 1730): item 1 done; items 2 and 3 are the record. Next: write set 1731 from the Vision list.
+
+## Set 1731 (written when set 1730 closed; each item names its check)
+1. Regression after set 1730: `node tools/ui/focus-contrast.cjs --width 844 --height 390 --ids mines,minesboost --list` and `node tools/ui/clip-scan.cjs --width 844 --height 390 --ids mines,minesboost --list`, both exit 0.
+2. The parked zoom trial from set 1729 item 2: on the `.game` landscape screens with zoom 0.75 or 0.8 (the rules near `css/app.css` lines 1630, 1638, 1736 and 2632 to 2704), what does a 0.9 zoom cost in folds? Check: `landscape-check --viewports 844x390,667x375` before and after one trial rule, counts recorded; a change is kept only if the fold count does not rise.
+3. Close set 1731 with one line each in these notes, then ship.
+- Queue status (set 1731): none done. Start: item 1.
