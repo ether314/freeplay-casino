@@ -333,6 +333,24 @@ def crystal_mesh(name, center, r, h, mat, rot=None, tip=0.36):
     return to_obj(name, bm, mat, smooth=False)
 
 
+def bolt_mesh(name, center, h, thick, mat, rot=None):
+    """Round 47 (Stormcrest): a flat lightning bolt, seven points in a zigzag, `h` tall and a little thick; it is centered on `center` and stands along +Z."""
+    pts = [(-0.05, 1.0), (-0.5, -0.1), (-0.08, -0.1), (-0.3, -1.0), (0.5, 0.15), (0.1, 0.15), (0.4, 1.0)]
+    bm = bmesh.new()
+    k = h / 2.0
+    top = [bm.verts.new((x * k, -thick, z * k)) for x, z in pts]
+    bot = [bm.verts.new((x * k, thick, z * k)) for x, z in pts]
+    bm.faces.new(top)
+    bm.faces.new(bot[::-1])
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((top[i], top[j], bot[j], bot[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method="BEAUTY", ngon_method="EAR_CLIP")
+    bmesh.ops.transform(bm, matrix=xform(center, (1, 1, 1), rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
 # ---------------------------------------------------------------- the creature
 class Build:
     def __init__(self, c):
@@ -588,6 +606,12 @@ class Build:
             cols = [mt, sm, ln, sm, mt]
             for i, x, y, h_, mid in tips:
                 self.add(crystal_mesh("cx", Vector((x, y - 0.02, zt - 0.02)), 0.07 + 0.035 * mid, 0.3 + 0.26 * mid, cols[i], rot=rot_euler(0, (i - 2) * 0.16, 0)))
+        elif kind == "bolt":  # a steel band and five lightning bolts, yellow in the middle, cyan-white beside it, white-hot outside
+            ye, cy, wh, st = self.trim_mats("bolt")
+            band(st)
+            cols = [wh, cy, ye, cy, wh]
+            for i, x, y, h_, mid in tips:
+                self.add(bolt_mesh("cb", Vector((x, y - 0.03, zt + 0.05 + h_ * 0.55)), 0.36 + 0.22 * mid + 0.1, 0.03, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -663,6 +687,8 @@ class Build:
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
             # round 45 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
             "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
+            # round 47 (Stormcrest): electric yellow, cyan-white and white-hot lightning, and a slate-steel band
+            "bolt": (emissive("bye", hsl(50, 1.0, 0.5), 3.4), emissive("bcy", hsl(192, 0.95, 0.62), 3.2), emissive("bwh", (1.0, 0.96, 0.7, 1), 4.2), principled("bst", hsl(215, 0.22, 0.42), rough=0.3, metal=1.0, coat=0.3)),
             # round 43 (Sweetmoor): strawberry, mint and lemon gumdrop glass, and a cream sugar white
             "candy": tuple(principled(n, hsl(h_, sa, li), rough=0.16, coat=0.9, sss=0.18, emit=hsl(h_, 0.8, 0.52), estr=0.22) for n, h_, sa, li in (("gst", 350, 0.85, 0.62), ("gmt", 150, 0.6, 0.62), ("glm", 52, 0.95, 0.66))) + (principled("gcr", hsl(40, 0.5, 0.93), rough=0.3, sss=0.3, emit=hsl(40, 0.4, 0.8), estr=0.25),),
         }[kind]
@@ -689,6 +715,8 @@ class Build:
             self.add(star_mesh("mst", base + d * L * 0.5, 0.13 + 0.07 * mid, 0.055 + 0.03 * mid, 0.03, mats[0]))
         elif kind == "crystal":  # a six-sided crystal standing on the base, in one of three colors
             self.add(crystal_mesh("mx", base, 0.062 * w + 0.02, L * 1.05, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+        elif kind == "bolt":  # a lightning bolt in yellow, cyan-white or white-hot
+            self.add(bolt_mesh("mb", base + d * L * 0.5, L * (1.1 + 0.3 * mid), 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "candy":  # a gumdrop in one of three colors with a sugar-white tip
             self.add(taper_ell("mg", base + d * L * 0.4, (0.1, 0.085, L * 0.5), mats[int(abs(th) * 7 + L * 9) % 3], rot=rot, pinch=0.45, stretch=1.1))
             self.add(ell("mgs", base + d * L * 0.82, (0.04, 0.032, 0.04), mats[3], seg=10, rings=6))
@@ -843,7 +871,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1303,6 +1331,46 @@ def cave_props(c, rng, fit):
     return props
 
 
+def storm_props(c, rng, fit):
+    """Stormcrest's props: dark thunderhead puffs, falling rain, lightning bolts, white sparks and, from Epic, thin rings of electric light."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.8, 1.5)
+        if i % 3 == 0:  # a bolt, tilted a little
+            hh = rng.choice((52, 52, 190, 56))
+            props.append(bolt_mesh("bolt", P, 0.42 * s, 0.025, emissive("pb", hsl(hh, 1.0, 0.52), 3.6), rot=rot_euler(0, rng.uniform(-0.5, 0.5), 0)))
+        elif i % 3 == 1:  # a thunderhead puff: three soft slate spheres with a faint glow under them
+            m = principled("thunder", hsl(228, 0.18, 0.34), rough=0.9, emit=hsl(225, 0.35, 0.3), estr=0.35)
+            for dx, dz, k in ((0.0, 0.0, 1.0), (0.13, -0.02, 0.8), (-0.12, -0.03, 0.75)):
+                r = 0.15 * s * k
+                props.append(ell("puff", P + Vector((dx * s, 0, dz * s)), (r * 1.15, r, r * 0.9), m, seg=14, rings=10))
+        else:  # a raindrop
+            props.append(taper_ell("drop", P, (0.03 * s, 0.03 * s, 0.06 * s), principled("rain", hsl(200, 0.6, 0.78), rough=0.05, coat=1.0, emit=hsl(200, 0.7, 0.7), estr=0.5), rot=rot_euler(0, 3.14159 + rng.uniform(-0.25, 0.25), 0), pinch=0.9, stretch=1.7))
+    for i in range(16 + c["rarity"] * 6):  # rain streaks and tiny sparks
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        props.append(ell("streak", P, (0.012, 0.012, rng.uniform(0.05, 0.11)), emissive("streakm", hsl(205, 0.5, 0.86), 9.0), rot=rot_euler(0, 0.18, 0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # white-yellow sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(46, 58), 0.9, 0.82), 8.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a ring of electric light: yellow, and a second cyan one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(52 if k == 0 else 190, 0.9, 0.7), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1327,6 +1395,8 @@ def spawn_props(c, rng, fit):
         return sweet_props(c, rng, fit)
     if c.get("set") == "gemhollow":
         return cave_props(c, rng, fit)
+    if c.get("set") == "stormcrest":
+        return storm_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

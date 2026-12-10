@@ -18,6 +18,14 @@
     (fill-poly image layer (poly (pt 0 (* w -0.5)) (pt 0 0) (pt (* len 0.64) 0) (pt len 0) (pt (* len 0.64) (* w -0.43))) c1)
     (fill-poly image layer (poly (pt 0 0) (pt 0 (* w 0.5)) (pt (* len 0.64) (* w 0.43)) (pt len 0) (pt (* len 0.64) 0)) c2)))
 
+; round 47 (Stormcrest): a lightning bolt of length `len` and width `w` along angle `a`, centered on (x, y): the whole bolt in c1 and a smaller one inside it in c2
+(define (back-bolt image layer x y a len w c1 c2)
+  (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
+    (define (pt p s) (let ((u (* (cadr p) k s)) (v (* (car p) w s))) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca)))))
+    (define (bolt s c) (fill-poly image layer (apply append (map (lambda (p) (pt p s)) '((-0.05 1.0) (-0.5 -0.1) (-0.08 -0.1) (-0.3 -1.0) (0.5 0.15) (0.1 0.15) (0.4 1.0)))) c))
+    (bolt 1.0 c1)
+    (bolt 0.5 c2)))
+
 ; round 40: a rank mark, n gems in a row on a shallow arc over a thin bar (one gem a Sprout, three an Ember, five a Prism crown); (x, y) is the middle gem
 (define (rank-mark image layer x y n color core)
   (let loop ((k 0))
@@ -33,7 +41,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (clean (or (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (clean (or (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -349,6 +357,33 @@
                       (begin
                         (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) (if (even? k) '(70 50 140) '(40 100 120)) (* rad 1.6))
                         (fill-ellipse image gl x y rad rad (if (even? k) '(220 200 255) '(190 250 255)) 0)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Stormcrest: a ring of ten lightning bolts round the compass star (pointing outward, yellow and cyan-white in turn, a pale bead between each pair, a thin ring) and slanting rain (wholly inside the canvas, clear of the title bands)
+    (if storm
+        (let ((bl (new-layer image "bolts" W H LAYER-MODE-NORMAL 96)) (gl (new-layer image "bolt-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(214 226 250))
+          (gimp-edit-fill bl FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (xc (+ cx (* 246 (cos a)))) (yc (+ cy (* 246 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl xc yc 52 52 (if (even? k) '(150 120 30) '(40 120 150)) 30)
+                  (if (even? k)
+                      (back-bolt image bl xc yc a 84 44 '(255 214 70) '(255 246 190))
+                      (back-bolt image bl xc yc a 84 44 '(150 232 255) '(236 252 255)))
+                  (fill-ellipse image bl xb yb 7 7 '(220 236 255) 0)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image bl 0.5 0.5 0)
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((len (between r 8 14)) (x (between r (+ len 16) (- W len 16))) (y (between r (+ len 136) (- 746 len))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* len 1.2) (* len 1.2) '(50 70 110) (* len 0.9))
+                        (fill-poly image bl (list x (- y len) (+ x 2.4) (- y len) (- (+ x 2.4) (* len 0.34)) (+ y len) (- x (* len 0.34)) (+ y len)) '(190 214 242))))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; the compass star: eight points, long on the axes
