@@ -44,7 +44,7 @@ GEARWICK = {
     "prism": ("GEARWICK", "PRISM PACK", "5 CARDS", (6, 40, 40), (36, 150, 132), (200, 250, 235), (170, 255, 230)),
 }
 SANDMERE = {
-    "sprout": ("SANDMERE", "SPROUT PACK", "5 CARDS", (96, 50, 14), (236, 168, 64), (255, 238, 190), (255, 222, 140)),
+    "sprout": ("SANDMERE", "SPROUT PACK", "5 CARDS", (84, 40, 10), (196, 112, 30), (255, 232, 176), (255, 210, 120)),
     "ember": ("SANDMERE", "EMBER PACK", "5 CARDS", (70, 14, 44), (214, 82, 112), (255, 208, 216), (255, 172, 150)),
     "prism": ("SANDMERE", "PRISM PACK", "5 CARDS", (30, 16, 74), (122, 86, 196), (226, 210, 255), (255, 200, 240)),
 }
