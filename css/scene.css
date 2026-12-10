@@ -205,7 +205,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
 .mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-1600.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
-.kn-screen .kn-board { background: url('../assets/bg-keno.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.kn-screen .kn-board { background: linear-gradient(rgba(8, 14, 20, 0.7), rgba(8, 14, 20, 0.7)), image-set(url('../assets/bg-keno-1000.webp') 1x, url('../assets/bg-keno-2000.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: url('../assets/bg-lucky.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
 .art.art-catch { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
@@ -216,7 +216,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .art.art-gemstack { background: url('../assets/bg-gemstack.svg') center 86% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-breaker { background: url('../assets/bg-breaker.svg') center 80% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-mines { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-1600.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #5b3fd0, #1a0f4a 72%); }
-.art.art-keno { background: url('../assets/bg-keno.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
+.art.art-keno { background: linear-gradient(rgba(8, 14, 20, 0.7), rgba(8, 14, 20, 0.7)), image-set(url('../assets/bg-keno-1000.webp') 1x, url('../assets/bg-keno-2000.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
 .art.art-lottery { background: url('../assets/bg-lucky.svg') center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
 
 @container (min-width: 421px) and (max-width: 620px) {
