@@ -2351,3 +2351,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .mg .mg-overlay .mg-actions { margin-top: 0; }
   body .mg .mg-overlay .mg-actions .btn { min-height: 36px; height: 36px; padding-top: 4px; padding-bottom: 4px; }
 }
+
+/* UI-O1283-1: Switch Grid and its boost at 568 by 320 (the boost shares the base class .switchgrid). The board (193 px from 118) and the message (72 px, above the bet panel) stack before the bet panel, which starts at 198 px; Deal ends at 346 px. Put the board on the left and the bet panel at the top of the right column, with the Calm/Wild row (games lane's risk row) under the bet panel, so the bet panel and its Deal sit high. The message moves under the board, below the fold: it is feedback text, and the board and Deal stay on screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.switchgrid) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.switchgrid) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.switchgrid) > .sg-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.switchgrid) > .bj-panel { grid-column: 2; grid-row: 2; }
+  body .game:is(.switchgrid) > .sg-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.switchgrid) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.switchgrid) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.switchgrid) .chips { zoom: 0.86; }
+  body .game:is(.switchgrid) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.switchgrid) .bet-line > .dice-bet-tools, body .game:is(.switchgrid) .bet-line > .btn.big { margin-top: 0 !important; }
+}

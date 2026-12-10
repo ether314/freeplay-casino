@@ -1,3 +1,7 @@
+## UI lane: Deal on Switch Grid and its boost is on screen on a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 24 to 22.
+
 ## Games lane: Domino Chain and its Boost get a Calm or Wild pay table
 
 Pick Calm or Wild before each deal. Same return on both (96.0043%, or 101.9979% on the Boost, exact over all 3,276 hands; the Wild table sums to the Calm one to the hundredth). Wild pays nothing for a link and moves the money to the chain and the ring (2.5× and 35.86×; 41.47× for a ring on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
