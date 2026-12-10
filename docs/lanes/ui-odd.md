@@ -7349,3 +7349,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Lottery at 568 by 320 (Draw at 661 px): the decided scroll (set 1329) at the other heights; reconsider only if a measured fix is cheap (the lottery layout is the games lane's rules). Check: decision re-recorded with the figure.
 - Next: item 1 (the 667 by 375 sweep, which this set did not run).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1413 (2026-12-10): the 667 by 375 sweep on the merged tree: 379 screens, 1 below (Lottery, the decided scroll), sideways 0
+- The stage folds of set 1395 are gone at 667 by 375 too. The one remaining fold is Lottery (Draw), the decided scroll.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1413, 2026-12-10)
+1. The 568 by 320 and 667 by 375 sweeps after each merge. Check: fold lists written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. The Pack Rip stage height (UI-O1409-1) with the games lane's 340 px rule: re-measure after each merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. Lottery at 667 by 375 and 568 by 320 (the one remaining landscape fold): decided scroll; re-check whether the sweeps' trend holds. Check: decision re-recorded with the figure.
+- Next: wait for the next merge; run items 1, 2, 3 and 4.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
