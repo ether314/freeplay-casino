@@ -52266,3 +52266,27 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1683): item 1 done. Next: item 2 (swipe hint at 568 by 320): this is now a trade-off, so item 2 becomes "show the hint in the stage's top corner in place of the price line", checked by eye.
 - set 1683 item 2 (swipe hint at 568 by 320): the hint moved to `top: 60px; left: 8px` at `max-height: 340px` (it had been below the visible stage). Screenshot read by eye: the hint is readable below the chip row, over the card's lower edge, the same overlay the phone layout uses. overlap-check 0 pairs (2 known). Decision: kept.
 - Queue status (set 1683): items 1 and 2 done. Next: item 3 (lobby at 568 by 320, seeded fold-check).
+- set 1683 item 3 (seeded lobby at 568 by 320): `fold-check --ids lobby --width 568 --height 320 --seed-recent` (the new option, shared tool, committed): the first jump chip's bottom at 258 px, inside the 320 px fold; 0 folds. Pass.
+- set 1683 item 4 (Plinko at 1280 by 800, read by eye): the board, the chips, the BET row with Drop and the hint in order; the 600 px rule does not reach this size. Pass, no change.
+- set 1683 item 5 (landscape Keno, 568 by 320): `landscape-check --viewports 568x320 --ids keno,kenoboost`: 2 screens, 0 sideways, 0 main action below, 0 dialog out of reach. Pass.
+
+## Set 1684 (written when set 1683 closed; each item names its check)
+1. Lobby chips at 320 by 568 (portrait, seeded): `fold-check --ids lobby --width 320 --height 568 --seed-recent`. Record the chip's bottom; change nothing unless a chip is clipped.
+2. Pack Rip and its boost at 568 by 320 after the set row change: `overlap-check --ids packrip,packripboost --width 568 --height 320` (the boost id is checked by `audit.cjs list` first). Check: 0 pairs beyond the 2 known.
+3. Lobby contrast with the seeded chips at 390: `audit.cjs contrast --ids lobby --widths 390 --seed-recent`. Check: clean.
+4. Pack Rip small text at 568 by 320: `small-text.cjs --below 11 --width 568 --height 320 --ids packrip`. The set codes are 11 px; the check should show none under 11 px. If the swipe hint is under 11 px, raise it to 11 px in the 340 px rule.
+5. Title and name checks after the Pack Rip rule changes: `title-check.cjs` and `name-check.cjs`. Check: both exit 0.
+- Queue status (set 1684): none done. Start: item 1.
+- set 1684 item 1 (lobby chips at 320 by 568, seeded): the first jump chip's bottom at 794 px, below the 568 px fold, under the hero card and the tile list. Not clipped; 0 overlapping pairs (386 controls). Decision: accepted. The lobby's first screen is the hero and the list on the smallest phone; the chips sit one scroll down. The alternative (chips above the list) would move a shared lobby layout and was rejected for now; it can return as a Vision item.
+- set 1684 item 2 (Pack Rip and boost at 568 by 320): overlap-check 0 pairs; the 2 known pairs are the accepted set-row ones. Pass.
+- set 1684 item 3 (seeded lobby contrast at 390): clean (1 screen). Pass.
+- set 1684 item 4 (small text under 11 px, Pack Rip and boost at 568 by 320): none. Pass.
+- set 1684 item 5 (title and name checks): title-check 365 game routes, 0 mismatches, exit 0; name-check exit 0. Pass.
+
+## Set 1685 (written when set 1684 closed; each item names its check)
+1. Pack Rip at 390 by 664 (portrait, unaffected by the 340 px rule): `overlap-check --ids packrip,packripboost --width 390 --height 664` and `fold-check --ids packrip --width 390 --height 664`. Check: 0 pairs; folds as recorded before (0).
+2. Swipe hint contrast at 568 by 320 (moved in set 1683): `audit.cjs contrast --ids packrip --widths 568 --height 320`. Check: clean. If the hint's text fails, give the hint's pill a darker background in the 340 px rule.
+3. Pack Rip at 1280 by 800 (desktop, read by eye): `audit shots --ids packrip --widths 1280 --height 800`. Check: the rack is the desktop layout (no set row change), the card and the pack buttons in order.
+4. Lobby first screen at 320 by 568 (vision, decision recorded in set 1684): read by eye `audit shots --ids lobby --widths 320 --height 568 --seed-recent`... (`shots` has no seed option yet; add it the same way as fold-check). Check: the hero, the tile list and the chips are readable; no change unless a control is clipped.
+5. Vision: the Plinko 220 px board at 390 by 664 was read by eye in set 1680; repeat the check at 414 by 736 (a larger phone that is under 700 px tall) with `fold-check --ids plinko --width 414 --height 736`. Check: 0 folds; if it folds, the 700 px rule is the cause and the rule's upper limit moves to 680.
+- Queue status (set 1685): none done. Start: item 1.
