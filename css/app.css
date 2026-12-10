@@ -2109,14 +2109,14 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-pays { zoom: 0.8; }
   body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-screen { zoom: 0.8; }
   body .game:is(.ladder, .ladderboost, .coinstreak, .coinstreakboost) .lad-ladder { zoom: 0.7; }
-  body .game:is(.overunder, .overunderboost) .dice-panel { zoom: 0.8; }
+  body .game:is(.overunder, .overunderboost) .dice-panel { zoom: 1; }
 }
 
 /* UI-O1258-3: Over Under and boost at 568 by 320, 7 px over after the trims above: the pay row and the picture row lose their gaps and the bet line is drawn at 90%. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.overunder, .overunderboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.overunder, .overunderboost) .ck-screen { margin-bottom: 0 !important; }
-  body .game:is(.overunder, .overunderboost) .bet-line { zoom: 0.9; }
+  body .game:is(.overunder, .overunderboost) .bet-line { zoom: 1; }
 }
 
 /* UI-O1259-1: the faces and pick family at 568 by 320 (Four Faces, Five Faces, Three Faces, Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts): the bet panel is split into halves by the 430 px rule, so the bet line stands 164 px tall and Deal ends 432 to 459 px down. Give the panel the full width, as in set 1258, with the chips drawn at 80% and the bet line gaps and Deal padding trimmed. */

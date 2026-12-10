@@ -38,7 +38,7 @@ function psnr(a, b) {
   const html = (src) => `<!doctype html><html><body style="margin:0;background:#000">
 <div id="t" style="width:${cssW}px;height:${H}px;background:url('file://${abs(src)}') ${pos} / cover no-repeat"></div>
 </body></html>`;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--allow-file-access-from-files'] });
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--allow-file-access-from-files', '--disable-dev-shm-usage', '--disable-gpu'] });
   const ctx = await b.newContext({ viewport: { width: Number(cssW) + 40, height: H + 40 }, deviceScaleFactor: Number(dpr) });
   const pg = await ctx.newPage();
   const shot = async (src, name) => {
@@ -48,16 +48,20 @@ function psnr(a, b) {
     await pg.waitForTimeout(300);
     const p = path.join(dir, name + '.png');
     await pg.locator('#t').screenshot({ path: p });
-    return require('fs').readFileSync(p);
   };
-  // decode both PNG screenshots through a canvas in the page so the comparison is on raw pixels
-  const a = await shot(copy, 'copy');
-  const m = await shot(master, 'master');
-  const px = await pg.evaluate(async ([ua, um]) => {
-    const load = (u) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
-    const get = async (u) => { const i = await load(u); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return Array.from(g.getImageData(0, 0, c.width, c.height).data); };
-    return [await get(ua), await get(um)];
-  }, ['data:image/png;base64,' + a.toString('base64'), 'data:image/png;base64,' + m.toString('base64')]);
+  // decode both PNG screenshots through a canvas in the page so the comparison is on raw pixels. The screenshots are read by
+  // file URL from a small decode page (queue 198 item 1): a data URL of a 4x screenshot failed in the page (the context was destroyed)
+  await shot(copy, 'copy');
+  await shot(master, 'master');
+  const pngA = path.join(dir, 'copy.png');
+  const pngM = path.join(dir, 'master.png');
+  const dec = path.join(dir, 'dec.html');
+  fs.writeFileSync(dec, `<!doctype html><html><body><img id="a" src="file://${pngA}"><img id="m" src="file://${pngM}"></body></html>`);
+  await pg.goto('file://' + dec, { waitUntil: 'load' });
+  const px = await pg.evaluate(async () => {
+    const get = async (id) => { const i = document.getElementById(id); await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return Array.from(g.getImageData(0, 0, c.width, c.height).data); };
+    return [await get('a'), await get('m')];
+  });
   const [pa, pm] = px.map((x) => Uint8ClampedArray.from(x));
   // compare RGB only (alpha is 255 for both)
   const ra = []; const rm = [];
