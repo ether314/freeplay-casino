@@ -1,3 +1,6 @@
+## Games lane: new game Rope Knots and Rope Knots Boost
+
+Seven ropes lie in a bag with 14 ends. The ends are tied together in random pairs, one knot at a time, and the ropes close into loops that the game names. The number of loops pays; one loop is the commonest result and seven loops, every rope tied to itself, happens once in 135,135. 96.0000% exact over all 135,135 pairings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 or 2 loops). The simulator checks the counts against a recurrence and the polynomial x(x+2)...(x+12).
 ## Art lane: the Gem Rush reels load 60 to 100 KB less on tablets and 2x laptops
 
 On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem Rush reel gems, bars, crown and diamond now load a mid-size picture instead of the largest one: about 86 KB less on an 834 by 1194 tablet and 98 KB less on a 1024 by 1366 one (with the earlier diamond and crown changes). They stay sharp (42.5 dB or better of a 41 dB target); size and layout are unchanged.
