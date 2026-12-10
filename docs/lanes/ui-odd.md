@@ -7597,3 +7597,26 @@ The queue has no unblocked item. Five new items, each with its check:
 11. NEW: picture gap at 390 on the Domino Links picture (`picture-gap.cjs --min 10 --ids`). Check: 0 gaps under 10 px.
 - Next: item 7 (tap-gap on Weighing Scale at 390) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1437 (2026-12-10): Vision 7 to 11, the queued checks on the card family and Weighing Scale (all clean, no code change)
+- Vision 7, tap-gap at 390 by 844 on weighingscale and weighingscaleboost: 0 pairs closer than 8 px (0 of 2 routes).
+- Vision 8, contrast at 390 on the same two routes: clean (2 screens).
+- Vision 9, dialog-widows at 390 on the same routes: 4 dialogs, 10 paragraphs, 0 one-word last lines.
+- Vision 10, small-text at 390 under 11 px on nine card-family routes (bridgehands, lanternrow, ropeknots, weighingscale, dominolinks, elevatorstops, seatingchart, tilespiral and the Weighing Scale boost): 0 text elements under 11 px. Route ids confirmed against `audit.cjs list`.
+- Vision 11, picture-gap at 390 on dominolinks: 0 gaps under 10 px.
+- Decision: no code change; all five are measurements and all pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1437, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 667 by 375 on the card family's boost routes (overlap-check.cjs --width 667 --height 375 --ids ...). Check: 0 new pairs.
+7. NEW: focus return at 568 by 320 on the Weighing Scale Paytable (focus-return.cjs --width 568 --height 320 --ids weighingscale). Check: exit 0.
+8. NEW: lobby tile clip at 412 px (tileclip probe at 412). Check: clip count 0.
+9. NEW: keyboard reach at 1280 by 900 on weighingscale and dominolinks (`audit.cjs keyboard --ids ... --report FILE`). Check: clean.
+10. NEW: small-text at 320 px on the lobby's chips and filters. Check: a measurement; any class under 11 px is named.
+- Next: item 6 (overlap census at 667 by 375 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
