@@ -1,3 +1,6 @@
+## Games lane: Domino Chain and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before each deal. Same return on both (96.0043%, or 101.9979% on the Boost, exact over all 3,276 hands; the Wild table sums to the Calm one to the hundredth). Wild pays nothing for a link and moves the money to the chain and the ring (2.5× and 35.86×; 41.47× for a ring on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 ## UI lane: Start on the nine arcade mini-games is on screen on a phone held sideways at 568 by 320
 
 The start card is tightened in that size (smaller rules text, a slimmer Start button, no gaps above it), so Start fits on the screen. Nothing is removed. The routes below 320 px go from 33 to 24.
