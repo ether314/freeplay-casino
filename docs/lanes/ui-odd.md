@@ -6474,3 +6474,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. Bet-line tools (parked, set 1330): one route at a time, a grid with Deal beside the tools, starting with `sumtoten` and its boost (the one measured case that worked). Check: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost` stays at 0 below, and `tapsize.cjs sumtoten` lists no tool under 44 px.
 
 - Next: Vision 1 (the Paytable opener selector on dice, blackjack and roulette).
+
+## Set 1332 (2026-12-10): Vision 1 done: the Paytable Close buttons on every route that has a Paytable
+- Dice, blackjack and roulette have no Paytable opener (the shared dialog is opened only by a `.game-head` button on the other routes), so the earlier partial check was not a probe miss.
+- Sweep (`closeall.cjs` over all 350 routes at 568 by 320): 81 routes open a Paytable, and every one shows a Close button of 95 by 46 px (44 px minimum met). No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision 2 (the Lottery grid squares at 667 by 375).
