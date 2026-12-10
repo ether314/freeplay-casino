@@ -53538,6 +53538,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1788 closed: all three items are checked. Next: set 1789, written from the lobby search and the filters, each check named before it starts.
 
 ## Set 1789: lobby search and filters (queue)
-1. (open) Search for "3D" at 390 px: only "Gem Rush 3D" should match, and its highlight should cover the "3D" letters. Check: `hlnames.cjs` style probe with Q "3D", count of matching tiles and `.q-mark` text equals "3D".
-2. (open) Filter chip at 1280 px: "Player-favored · 193" and "Table games · 180" on one row, read by screenshot. Check: `shots --ids lobby --widths 1280`, read the chip row frame.
-3. (open) Search field focus ring at 390 px, read in a screenshot after tapping the field. Check: `focus-contrast.cjs` on the lobby at 390 by 844 exit 0.
+1. DONE: search "3D" at 390 px. Two tiles match, "Gem Rush 3D" and "Gem Rush 3D HD", and each highlights "3D" (`q3d.cjs`). My queued expectation of one tile was wrong: "3D HD" also contains "3D", so two is correct. No change.
+2. DONE: the filter chips at 1280 px. All five chips ("All games · 411", "Slots · 20", "Table games · 180", "Player-favored · 193", "Free play · 18") sit on one row, with the active chip in gold (`chips1280.png`, read by eye). No finding.
+3. DONE: search field focus ring at 390 px: `focus-contrast --ids lobby --width 390 --height 844` reports 0 of 160 focused controls under 3:1. Exit 0.
+- Set 1789 closed. Next: set 1790, written before its first item starts.
+
+## Set 1790: the search field and its controls (queue)
+1. (open) The clear (×) button in the search field at 390 px: its tap target must be at least 44 px square. Check: `tap-gap.cjs --width 390 --height 844` plus a measure of `.game-search` clear button size; exit 0 for the control.
+2. (open) The "/" shortcut focuses the search field at 1280 px, and Escape clears the query. Check: a Playwright probe presses "/", reads `document.activeElement`, types "keno", presses Escape, reads the field value (expect "").
+3. (open) Search for "Keno" at 390 px: the Keno tile highlights its word. Check: `hlnames.cjs` style probe with Q "Keno", the matching tile has a `.q-mark` reading "Keno".
