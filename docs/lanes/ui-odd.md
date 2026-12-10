@@ -7006,3 +7006,17 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 412 by 915 census of the new routes (set 1384 and 1386 games). Check: the count written here; fixes only on the lane's own rules.
 - Next: item 1 (two more full sweeps).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1387 (2026-12-10): Vision 1 done: three full 568 by 320 sweeps in a row with the wait; the blackjackboost flake did not return
+- Sweeps (all 371 screens, merged tree): set 1386, and two more here. Each lists the same 15 known (envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots and boost, vaultboost, vaultrush, wrath); blackjackboost is absent from all three. Sideways 0 in each.
+- The wait (set 1386, the shared landscape check) is kept.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1387, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; 15 below at 667 by 375); new routes get their own section.
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+4. The 412 by 915 landscape-independent check of the new games (the phone band where the games lane's new routes have not been measured yet): fold-check at 412 by 915 on every route added since set 1381. Check: the list of folds written here; each fold gets its rule in its own section.
+5. The lobby's phone sizes after the new tiles (count and first-tile figures at 390 by 844 and 568 by 320). Check: the figures written here; no change unless a tile's PLAY is hidden by a control.
+- Next: item 4 (412 by 915 fold check on the newest routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
