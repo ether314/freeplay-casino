@@ -14685,7 +14685,9 @@ QUEUE 22 (written 2026-12-10, each item names its check):
 - (b) Dial Spread Boost uses lobby.artThreeDice. Read it at 390; if it does not show a spread of dials, give it a picture. Check: tile read at 390, audit on dialspreadboost at 320 and 390.
 - (c) Run `node tools/ui/picture-gap.cjs --min 10` on the lobby after queues 20 and 21 (exit 0 expected). Check: exit 0, result in these notes.
 
-NEXT (queue 22, written 2026-12-10): (a) Switch Grid Boost picture.
+- (a) DONE (2026-12-10): Switch Grid Boost and the plain Switch Grid both shared lobby.artPickBox, a six-box picture that did not show a grid of scrambled lights. Added `artSwitchGrid` in `js/games/new-game-art.js` (a 3 by 3 grid, five lights on in a scrambled pattern, a gold bar under it) and wired both tiles in `js/main.js`. Read at 390 and clean in the audit at 320 and 390 on switchgrid and switchgridboost. Shipped with this run.
+
+NEXT (queue 22, written 2026-12-10): (b) Dial Spread Boost picture.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

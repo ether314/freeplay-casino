@@ -52091,3 +52091,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1668 item 4: Pack Rip at 390 by 664: 1 route, folds 0, GAP 0.
 - set 1668 item 5: lobby at 390 by 664: first tile bottom 1792 px (a list entry, accepted, set 1587), hero card bottom 332 px, no jump chip on a fresh page (unchanged from set 1651 baseline).
 - Queue status (set 1668): items 1, 2, 4 and 5 done. Item 3 carried. The UI-1656 family is now covered for dice, sixsymbols, headsred, rps, threecard and twodice; keno-style docks and other families are not in this rule.
+- set 1668 item 3 (carried, now run): the 20 newest routes at 390 by 844 with the position measure: folds 0, GAP 0 (20 action buttons).
+- Queue (set 1669, new; each names its check):
+  1. The reorder family at 533 by 768 on main: `fold-check --width 533 --height 768` on dice, sixsymbols, headsred, rps, threecard, twodice: folds 0 and GAP 0, written here.
+  2. The same six at 1024 by 768 (wider than the rule, so unchanged): folds and GAP, written here (expected 0 folds, and the layout unchanged, so the check is the audit).
+  3. The four newest bet-panel routes (set 1668) read by eye at 664 px: a Playwright shot at 390 by 664 is not available through `audit shots` (it ignores `--height`); record the blocker and use the fold-check and overlap evidence (`overlap-check --ids <family> --width 390 --height 664`, 0 pairs).
+  4. Keno at 390 by 664: its own dock (sticky chips and bet), `fold-check --ids keno --width 390 --height 664`, the Play bottom written here.
+  5. The lobby at 533 by 768 (TILE and hero lines): written here.
+- Start: queue item 1 (the reorder family at 533 by 768).
