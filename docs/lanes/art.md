@@ -14943,7 +14943,16 @@ QUEUE 49 (written 2026-12-10, each item names its check):
 - (b) Vision: Tangle at 2x: the crossing strands must read as a tangle. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 49, written 2026-12-10): (a) Cycle Count tile at 2x.
+- (a) DONE, no change (2026-12-10): Cycle Count at 2x shows five tiles on a dashed loop ("follow the loops").
+- (b) DONE, no change (2026-12-10): Tangle at 2x shows five strands crossing between two rows ("count the tangles").
+- (c) Not needed: no picture changed in queue 49.
+
+QUEUE 50 (written 2026-12-10, each item names its check):
+- (a) Vision: Zigzag at 2x: the zigzag path must read as a path that changes direction. Check: tile read at 2x, decision recorded.
+- (b) Vision: Gear Train at 2x: the gears must read as meshed. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 50, written 2026-12-10): (a) Zigzag tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
