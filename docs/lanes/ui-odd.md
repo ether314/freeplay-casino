@@ -5858,3 +5858,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 87 to 85. Newly below: none. Audit at 320 and 390 is run before the ship (see the commit).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the four routes above (measured), then the 466 to 470 px group (Heads Red, Two Dice, Three Card).
+
+## Set 1261 (2026-12-10): the four routes left from set 1260 (Heads Red, Rock Paper Scissors, Three Card, Two Dice; five routes cleared)
+- Rules UI-O1261-1 to -4: the picture, pick, felt and bet-line blocks of these routes drawn at 65 to 80%, the pay row and picture row margins cut to 0, and the chip rows at 70%.
+- Cleared: Heads Red, Rock Paper Scissors and its boost, Three Card and its boost.
+- Still below (the next items): Heads Red boost 330 px (its symbol row zoom changed nothing, so the block is elsewhere; measure with stack.cjs, then betkids.cjs), Two Dice 327 px and Two Dice boost 344 px (the pick row, stat row and bet line; the boost has an extra row).
+- Count 85 to 80. Newly below: none. Audit at 320 and 390 clean (7 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the three routes above, then the 430 to 470 px routes listed in docs/lanes/reports/landscape568x320-main-bottom.txt.
