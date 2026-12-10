@@ -79,9 +79,9 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
-## UI lane: Pick Rank and its boost have full-size chips and rank buttons on a short landscape phone
+## UI lane: Pick Rank, Pick Color, Pick Suit and their boosts have full-size chips and buttons on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips, the rank buttons and the bet tools on Pick Rank and Pick Rank Boost are 44 px, not 31 px. The Deal button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, the pick buttons and the bet tools on Pick Rank, Pick Color, Pick Suit and their boosts are 44 px, not 31 px. The Deal button stays above the bottom edge.
 
 ## UI lane: Two Dice, Heads Red, Rock Paper Scissors and Three Card have full-size chips on a short landscape phone
 
