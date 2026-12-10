@@ -53831,4 +53831,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Item 4 DONE: `fold-check --width 600 --height 900` over all 422 routes: 0 folds (was 5).
 - Item 5 DONE: `fold-check --width 390 --height 844` over all 422 routes: 0 folds. The 768 by 1024 check was clean in set 1809, and the new rules stop at 700 px wide, so that width is unaffected (not re-run).
 - Set 1818 closed. Item 5 of set 1817 (the game column's width across 600 to 880) is still open; next run probes it.
+- Set 1817 item 5 DONE: the game column at 600, 700, 800 and 880 px wide measures 564, 658, 752 and 827 px (`colband.cjs`): it grows with the viewport at each step, with no jump or gap.
+- Set 1817 closed: all five items answered, and the five folds it found are cleared in set 1818.
+- Queue status: sets 1817 and 1818 are closed. Next: set 1819, a Vision list from the 561 to 700 band's remaining screens (the dice and card games at 600 by 900 that are not folds but may leave a large empty area), written before its first item starts.
 
