@@ -1,3 +1,7 @@
+## Art lane: one-die lobby tiles sit in the middle of the ring
+
+The nine tiles that show a single die (Three Faces, Four Faces, Odd Die, Big Die, Face Pick, Dice Climb and the others) drew it on the ring's top edge. The die now sits in the ring's centre.
+
 ## Art lane: eight more lobby tiles stop sharing a picture
 
 Repeat Roll, Seven or Eleven, Same Half, Low Dice, Three Faces, Odd Die, Four Faces, Face Pick, Ace or King, Majority Coins, Pick a Coin and Coin Match Three each showed the same dice, card or coins as another game. They now differ (other faces, an ace and a king, dim and overlapping coins), and a new check fails if two different games ever draw the same lobby picture.

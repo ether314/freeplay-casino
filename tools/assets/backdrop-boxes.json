@@ -1,4 +1,21 @@
 {
+ "bg-mines": {
+  "aspect": 1,
+  "rules": {
+   ".mn-screen .mn-grid": {
+    "max": 380,
+    "min": 264,
+    "maxAt": "mines@599",
+    "cover": true
+   },
+   ".art.art-mines": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
  "bg-stack-box": {
   "aspect": 0.6667,
   "rules": {
@@ -6,17 +23,6 @@
     "max": 576,
     "min": 576,
     "maxAt": "stack@320",
-    "cover": true
-   }
-  }
- },
- "bg-mines-grid": {
-  "aspect": 1,
-  "rules": {
-   ".mn-screen .mn-grid": {
-    "max": 380,
-    "min": 264,
-    "maxAt": "mines@599",
     "cover": true
    }
   }
@@ -328,17 +334,6 @@
   "aspect": 1.5,
   "rules": {
    ".art.art-breaker": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-mines": {
-  "aspect": 1,
-  "rules": {
-   ".art.art-mines": {
     "max": 501.6,
     "min": 247.2,
     "maxAt": "lobby@540",
