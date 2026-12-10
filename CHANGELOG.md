@@ -1,6 +1,6 @@
 ## UI lane: game screens on the smallest phones keep their title row on one line
 
-On phones 340px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so every main button sits about 20px higher on those screens.
+On phones 380px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so the main button sits about 20px higher on those screens (Rope Knots Boost now fits the 360 by 800 phone screen).
 
 ## Games lane: new game Rolling Die and Rolling Die Boost
 
