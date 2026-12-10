@@ -6411,3 +6411,8 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Checks: landscape-check at 568 by 320 and 667 by 375 for the four routes (slidepuzzle, slidepuzzleboost, starpair, starpairboost): 0 below. Phone audit at 320 and 390 for the four: clean, exit 0. Full 568 by 320 run after the change: 349 screens, 20 below, the baseline, sideways 0, no new rows.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1324 (2026-12-10): full 667 by 375 run after merging main: 15 below, none new (351 screens)
+- The 15 are the known rows (the stage art of Slots and its boost, the sins group, the vault and gem stages, and Lottery), unchanged since set 1309. Sideways 0; Close out of reach 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.
