@@ -53602,3 +53602,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. DONE: Top Die was the only dice-family screen below the fold at 780 (Roll bottom 787 px, 7 px over). Its three pick rows were 70 px each. UI-1799-1 (`css/app.css`, end of file): at phones under 800 px tall in portrait, the pick buttons are 62 px, so the Roll sits above the fold. Checks: `fold-check --ids topdie,topdieboost` at 390 by 780 and at 390 by 844 both report 0 folds; `audit --ids topdie,topdieboost --widths 320,390` clean; screenshot `topdie780.png` read by eye (pick grid and Roll in order). The change is ui-owned, so no cross-lane note.
 - Set 1799 closed. Remaining from set 1798: items 1 (lobby feature card at 780), 2 (Paytable bottom edge at 780), 3 (Boost return line at 320 by 568), 5 (power-meter figures on one line). Next: item 2, the Paytable link's bottom edge on slots at 390 by 780.
 
+## Set 1800: the game header at 320 px (found in set 1798 item 3)
+1. FOUND: Hat Check Boost at 320 by 568 (`hcboost320.png`): the two-line title ran under the "Paytable" link and the "102% return" line, so the three overlapped. The layout audit passed because it checks each element's own box, not overlap between siblings. A blind spot, recorded.
+2. DONE: UI-1800-1 (`css/app.css`, end of file): at 360 px and under the game header wraps and the return line takes its own row. Measured after the change: title box to Paytable link gap 14 px on Hat Check, Hat Check Boost, Dice Hands and Odd One Out at 320 by 568 (`gap320.cjs`); the overlap is gone (`hcboost320b.png`, read by eye).
+3. CHECK: `audit --widths 320` across all 411 game screens and the lobby: clean. The rule changes the header only below 360 px; the audit is the evidence that no other screen moved badly.
+- Open question recorded, not changed: at 320 the return line now sits on its own row on every game, even short titles. Decided: accept, for one consistent header at phone width; the alternative (wrap only when needed) needs a per-title rule the CSS cannot express.
+- Set 1800 closed. Next: set 1798 items 1 (lobby feature card at 780) and 5 (power-meter figures on one line).
+
