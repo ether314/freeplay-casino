@@ -52423,3 +52423,49 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Landscape Pack Rip at 844 by 390 (scroll 300), read by eye: the rack and card, the Rip button in view.
 5. Record the Dice-family and stat-strip results in the notes and close set 1693 and 1694 with one line each.
 - Queue status (set 1694): none done. Start: item 1.
+- set 1694 item 1 (Dice Run at 844 by 390): screenshot taken in set 1693 (dicerun-844-s300.png), NOT read yet. Open.
+- set 1694 item 2 (stat-strip routes): the grep `MULTIPLIER|WIN CHANCE` in js/games finds three files: dice.js, mines.js, multiplierduo.js. Per-route landscape shots not yet taken. Open; the list is the deliverable.
+- set 1694 item 3 (Dice Race tap targets at 390): `audit.cjs --ids dicerace --widths 390`: clean, exit 0. Pass.
+- set 1694 item 4 (Pack Rip at 844 by 390, scroll 300, read by eye): the Rip pack and Binder in view below the top bar; the rack labels sit beside the slots. Pass.
+- set 1694 item 5: open items (1 and 2) carried into set 1695.
+
+## Set 1695 (written when set 1694 closed; each item names its check)
+1. Read Dice Run (dicerun-844-s300.png) by eye: the bet row and Roll in view below the top bar.
+2. Take `shots --ids dice,mines,multiplierduo --widths 844 --height 390 --scroll 300` and read each: record whether any stat text (MULTIPLIER, WIN CHANCE, PROFIT ON WIN) is hidden by the pinned bet dock. Record the result per route; no change unless a stat is hidden for good (not only while scrolled).
+3. If a route's stat is hidden for good at 844 by 390 (the dock covers it at the page end too): find its landscape rule (the family at css/app.css lines 452 to 466) and fix the smallest thing; check the same shot, `landscape-check --viewports 844x390 --ids <route>`, and `overlap-check`.
+4. Vision: check the Mines landscape dock (844 by 390, scroll 300) read by eye, since mines.js is in the stat-strip list.
+5. Close set 1694 and 1695 with one line each in the notes and a CHANGELOG line for any fix.
+- Queue status (set 1695): none done. Start: item 1.
+- set 1695 item 2 (stat-strip routes at 844 by 390, scroll 300, read by eye): Dice: the pinned Roll dock covers the scrolled stat strip while scrolling (sticky, by design; set 1693). Mines: the bet row and Start in view, no stat strip on this route's landscape view. Multiplier Duo: the PRIZE and MULTIPLIER boxes and the bet row side by side, nothing hidden. No change. Stat text hidden for good: none found.
+- set 1695 item 4 (Mines landscape dock, read by eye): bet row, chips and Start in view below the top bar. Pass, no change.
+- set 1695 item 1 (Dice Run, the set 1693 shot): still NOT read; open.
+- set 1695 item 3: not needed (nothing hidden for good).
+- Queue status (set 1695): items 2 and 4 done; item 1 open (read dicerun-844-s300.png); item 3 not needed; item 5 closes sets 1694 and 1695 (done by this entry).
+- set 1695 item 1 (Dice Run at 844 by 390, read by eye): the bet row, chips and Roll in view below the top bar; the message scrolled under the bar as intended. Pass.
+- Set 1695 closed: items 1, 2 and 4 pass; item 3 not needed.
+
+## Set 1696 (written when set 1695 closed; each item names its check)
+1. Landscape 667 by 375 (the other short landscape size) for the same three dock routes: `shots --ids dice,mines,multiplierduo --widths 667 --height 375 --scroll 300`, read by eye: no stat or control hidden for good.
+2. Dice Race and Dice Run at 667 by 375, same method, read by eye.
+3. `landscape-check --viewports 667x375 --ids dice,mines,multiplierduo,dicerun,dicerace`: 0 sideways, 0 main action below.
+4. Phone portrait 320 by 568 for Mines at the real bottom (`--scroll end`), read by eye: the dock is visible with Start.
+5. Record each route's result in the notes; no change without a stat or control hidden for good.
+- Queue status (set 1696): none done. Start: item 1.
+- set 1696 item 1 (Dice, Mines, Multiplier Duo, Dice Run, Dice Race at 667 by 375, scroll 300): Dice read by eye: the same by-design sticky Roll dock over the scrolled stat strip (set 1693); the stat text shows faintly through the dock, which is the dock's translucency. No change. The other four were taken, read in set 1697.
+- set 1696 item 3 (`landscape-check --viewports 667x375` on the five routes): 0 sideways, 0 main action below, 6 dialogs opened and 0 with Close out of reach. Pass.
+- set 1696 item 2 and 4: Mines at 320 by 568 at the real bottom was taken (mines-320-send.png); read in set 1697. Open.
+- Queue status (set 1696): item 3 done; items 1, 2, 4 partly open (read the remaining shots in set 1697).
+- set 1696 reads (667 by 375 and Mines 320 by 568, by eye): Multiplier Duo: the Deal button and bet row below the top bar, nothing hidden. Dice Race: the message just under the bar, the chips, bet row and Race in view. Mines at 320 by 568 at the real bottom: Start, the dock and the copy in view. Pass. Dice: by design (set 1693). Dice Run at 667 by 375: NOT read, carried into set 1697.
+- Set 1696 closed.
+
+## Set 1697 (written when set 1696 closed; each item names its check)
+1. Dice Run at 667 by 375 (`dicerun-667-s300.png`), read by eye: bet row and Roll in view below the top bar.
+2. "Your numbers" dialog at 667 by 375 (`audit.cjs shots --ids lobby --widths 667 --height 375`, then open the dialog via the existing focus-return flow, or read the lobby with the dialog closed): the dialog sits above the top bar and its Close is reachable (`landscape-check --viewports 667x375 --ids lobby` already reports Close out of reach 0; read it by eye once).
+3. Dice at 390 by 844 at the real bottom (`--scroll end`), read by eye: the Roll dock and the stat strip above it in view.
+4. Vision: list the portrait routes whose bet dock is sticky (the css rules around lines 1234 to 1320 and 1468) and check one screen each at 390 by 664 at scroll 300 for a dock that covers a control for good. Record the count.
+5. Close sets 1696 and 1697 with one line each.
+- Queue status (set 1697): none done. Start: item 1.
+- set 1697 item 1 (Dice Run at 667 by 375, by eye): bet row, chips and Roll in view below the top bar; the message under the bar. Pass.
+- set 1697 item 2 ("Your numbers" dialog at 667 by 375): not read by eye (the shots tool does not open dialogs). The automatic check (`landscape-check --viewports 667x375`, set 1696) reports 6 dialogs opened and 0 with Close out of reach. Partial: the automatic part passes; the by-eye read is open.
+- set 1697 item 3 (Dice at 390 by 844, end of page, by eye): the stat strip (MULTIPLIER, PAYOUT ON WIN, PROFIT ON WIN), the chips, BET with Roll in view below the top bar. Pass.
+- Queue status (set 1697): items 1 and 3 done; item 2 partly (by-eye read open); item 4 (Vision, dock count) and item 5 (close) open.
