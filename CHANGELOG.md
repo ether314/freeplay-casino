@@ -1,3 +1,7 @@
+## Games lane: new game Lantern Row and Lantern Row Boost
+
+Twelve lanterns hang in a row, each lit or dark with equal chance, switched on one at a time. The game outlines the longest gap, the most dark lanterns in a row, and its length pays by band; a very long dark gap is rare. 96.0000% exact over all 4,096 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a longest gap of 2 or 3). The simulator checks the counts against a recurrence for strings with no long run.
+
 ## Games lane: new game Rope Knots and Rope Knots Boost
 
 Seven ropes lie in a bag with 14 ends. The ends are tied together in random pairs, one knot at a time, and the ropes close into loops that the game names. The number of loops pays; one loop is the commonest result and seven loops, every rope tied to itself, happens once in 135,135. 96.0000% exact over all 135,135 pairings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 or 2 loops). The simulator checks the counts against a recurrence and the polynomial x(x+2)...(x+12).
