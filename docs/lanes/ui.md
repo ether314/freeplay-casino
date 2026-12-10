@@ -52885,3 +52885,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1735 item 1 (portrait audit at 320 and 390): clean, 381 game screens and the lobby, exit 0. Pass.
 - set 1735 item 2 (fold check at 390 by 844): 0 folds across 384 routes (383 action buttons measured, 101 stages), exit 0. Pass. `hiloboost` prints NO-BUTTON: the route has no single main action button at that size; it was not a fold, and the tool's own note says so. Recorded, not changed.
 - Queue status (set 1735): both checks pass; item 3 is this line. Next: write set 1736 from the Vision list.
+
+## Set 1736 (written when set 1735 closed; each item names its check)
+1. Return text on the lobby and every Paytable (`node tools/ui/return-text.cjs --lobby` and `node tools/ui/return-text.cjs --paytable`), exit 0. Check: both exit 0, counts recorded.
+2. Focus return at 667 by 375 (`node tools/ui/focus-return.cjs --width 667 --height 375`), exit 0, after the set 1730 Mines change (Mines has a Paytable and "Your numbers"). Check: exit 0 with the count recorded.
+3. Name and title checks (`node tools/ui/name-check.cjs`, `node tools/ui/title-check.cjs`), exit 0 each. Check: both exit 0.
+4. Close set 1736 with one line each in these notes, then ship.
+- Queue status (set 1736): none done. Start: item 1.
