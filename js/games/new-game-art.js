@@ -337,6 +337,21 @@ export const artColorRuns = () => {
   return frame('colorruns', ...out);
 };
 
+export const artClusterPop = () => {
+  // a 3 by 3 grid of gems: the touching group of gold gems is ringed, the others are mixed colours
+  const grid = [[GOLD, GOLD, TEAL], [SKY, GOLD, PINK], [TEAL, SKY, PINK]];
+  const cluster = new Set(['0,0', '0,1', '1,1']);
+  const out = [];
+  grid.forEach((row, r) => row.forEach((c, k) => {
+    const x = 70 + k * 30, y = 30 + r * 30;
+    if (cluster.has(`${r},${k}`)) out.push(el('circle', { cx: x, cy: y, r: 16, fill: GOLD, opacity: 0.35 }));
+  }));
+  grid.forEach((row, r) => row.forEach((c, k) => {
+    out.push(el('circle', { cx: 70 + k * 30, cy: 30 + r * 30, r: 11, fill: c, stroke: INK, 'stroke-width': 2 }));
+  }));
+  return frame('clusterpop', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
