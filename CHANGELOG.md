@@ -73,7 +73,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Dice Duel, Coin Streak, Ladder and Over-Under have full-size chips on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips on these four games and their boosts are 44 px across, not 35 px. The Roll or Deal button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these four games and their boosts are 44 px across, not 35 px. On Over-Under the mode buttons and the bet buttons are 44 px tall too. The Roll or Deal button stays above the bottom edge.
 
 ## UI lane: Chuck-a-luck's chips are full size on a short landscape phone
 
