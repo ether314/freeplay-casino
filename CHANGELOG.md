@@ -1,3 +1,7 @@
+## Art lane: smaller Gem Rush reel pictures on a 3x phone held sideways
+
+On a large phone held sideways at three times screen scaling, the Gem Rush diamond and crown on the reels now load a mid-size picture instead of the largest one: about 34 KB less per load. They stay sharp (43.5 dB of a 41 dB target). Nothing about size or layout changed.
+
 ## Art lane: Pancake Sort shows six pancakes
 
 The lobby picture of Pancake Sort and Pancake Sort Boost now shows six pancakes, to match "six pancakes". It showed five. The game itself is unchanged.
