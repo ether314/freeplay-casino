@@ -703,6 +703,20 @@ export const artLongestRun = () => {
   return frame('longestrun', ...out);
 };
 
+export const artLuckyFive = () => {
+  // five reels in a row, each showing one symbol, a gold payline under them: five reels, one line of three
+  const out = [];
+  const colours = [GOLD, TEAL, PINK, GOLD, SKY];
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const cx = 36 + i * 32;
+    out.push(el('rect', { x: cx - 13, y: 40, width: 26, height: 60, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: cx - 9, y: 45, width: 18, height: 50, rx: 3, fill: '#2a1648' }));
+    out.push(el('circle', { cx, cy: 70, r: 7, fill: colours[i], stroke: '#8a5a00', 'stroke-width': 1.5 }));
+  });
+  out.push(el('line', { x1: 20, y1: 116, x2: 180, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('lucky5', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

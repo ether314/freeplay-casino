@@ -14731,12 +14731,19 @@ QUEUE 26 (written 2026-12-10, each item names its check):
 
 QUEUE 27 (written 2026-12-10, each item names its check):
 - (a) Tile capture: each capture must match on the tile's own copy, since copy shared with another tile ("tap on green") can pick the wrong tile. Add a line to the notes' capture recipe. Check: the notes name the rule.
-- (b) Lobby pictures of the four table games with the same blurb family (Lucky Five, Same Color Pair, Coin Streak, Dice Duel): read each at 390, record whether the picture shows its copy. Check: four tile reads at 390.
+- (b) DONE (2026-12-10): Lucky Five and its boost showed three symbols, but the copy says five reels. Added `artLuckyFive` in `js/games/new-game-art.js` (five reels with a payline) and wired both tiles in `js/main.js`. Read at 390; audit clean at 320 and 390 on lucky5 and lucky5boost. Coin Streak (five coins, a 30.72× pop-up), Dice Duel (two dice each side) and Same Color Pair (two cards) fit their copy: no change.
 - (c) Re-run the audit on any route changed in (b). Check: audit exit 0 at 320 and 390.
 
 CAPTURE RULE (2026-12-10): `TILE="<text>"` matches the first tile whose text contains it. Use copy that appears only on the tile, not copy another tile shares ("tap on green" hits Quick Draw, not Whack-a-Gem). Check the picture is the one you asked for before you read it.
 
-NEXT (queue 27, written 2026-12-10): (b) the four table games with the same blurb family.
+- (c) DONE (2026-12-10): audit clean at 320 and 390 on lucky5 and lucky5boost.
+
+QUEUE 28 (written 2026-12-10, each item names its check):
+- (a) Dice Roll and Repeat Roll share lobby.artDice; their copy is "pick your odds" and "roll until a face repeats". Read both at 390; the picture must show dice, which it does. Record and close, changing nothing unless a picture contradicts its copy. Check: two tile reads at 390.
+- (b) Quad Heads ("all four heads pays") is the picture that Longest Run used before queue 25 (c). Read Quad Heads at 390 and confirm it shows four matching heads. Check: tile read at 390, audit on quadheads at 320 and 390.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
+
+NEXT (queue 28, written 2026-12-10): (a) Dice Roll and Repeat Roll tiles at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
