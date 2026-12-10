@@ -8700,6 +8700,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - SHIPPED (UI-O1494-2, the same band as UI-O1494-1): fold 0 at 900 by 600, 1100 by 700, 1024 by 600 and 900 by 700; overlap 0 at 900 by 600 and 1100 by 700 (28 controls); clip 0; audit at 900 clean.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1494 item 3 (2026-12-10): Gem Breaker, Gem Stack, Coin Pusher and Scratch on a tablet (UI-O1494-3, shipped)
+- Probe: the three gs-screen games share the marble race's structure (Launch 659 to 719, Drop 650 to 710, Drop a coin 666 to 717 at 1100 by 700); Scratch has its card (sc-screen) and Buy card panel (bj-panel 558 to 692 at 1024 by 600).
+- Trial (gstrial.cjs, injected two-column layouts): gs-games 289 at 900 by 600 and 1100 by 700 (Coin Pusher 255 at 1100); Scratch and boost 338 at 900 by 600 and 282 at 1100 by 700.
+- SHIPPED (UI-O1494-3): fold 0 for the five routes at 900 by 600, 1100 by 700, 1024 by 600 and 900 by 700; overlap 0 at 900 by 600 and 1100 by 700 (55 controls); clip 0; tap 0 under 44 px on 33 targets; audit at 900 clean (Gem Breaker, Scratch); focus return on Gem Breaker's dialog at 900 by 600 clean.
+- With UI-O1494-1 and -2, the 1100 by 700 folds are now only (confirmed alone earlier) none of the listed seven; the 1024 by 600 Scratch fold is fixed. The tablet census after set 1494 is to be re-run (set 1495 item 1).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (refreshed after set 1493)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
