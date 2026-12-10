@@ -28,7 +28,7 @@ export const artCheapestRoute = () => {
   const tone = ['#d9f5e4', '#fff0c4', '#ffd7c4'];
   const cells = [];
   tolls.forEach((t, i) => {
-    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 40;
+    const x = 30 + (i % 3) * 46, y = 30 + Math.floor(i / 3) * 40; // 16 units lower: the BOOSTED and NEW badges cover the old top row
     cells.push(el('rect', { x, y, width: 40, height: 34, rx: 7, fill: tone[t - 1], stroke: path.has(i) ? GOLD : 'none', 'stroke-width': 4 }));
     const text = el('text', { x: x + 20, y: y + 24, 'text-anchor': 'middle', fill: INK, 'font-size': 20, 'font-weight': 800 });
     text.textContent = String(t);
