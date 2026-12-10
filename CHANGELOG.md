@@ -1,6 +1,10 @@
 ## UI lane: Nim Heaps and Pancake Sort, with their boosts, fit a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
+## Art lane: the High-Low lobby tile shows the queen's suit
+
+On the High-Low tile, the seven no longer hides the queen's heart. The two cards sit a little further apart, and they still nearly touch. The tile's text and layout are unchanged.
+
 ## UI lane: Arcade's "Try next" line has more space below it on tablets and phones
 
 The link in "Try next" (its tap area reached into the achievements line below at 768 px wide) now has 26 px below it instead of 14 px, so the two tap areas no longer overlap.

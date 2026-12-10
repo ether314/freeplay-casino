@@ -1007,3 +1007,5 @@ Format: `date | lane | files | item unblocked | commit`
 - ui lane (set 1319), js/main.js line 368: High Striker's tile blurb uses non-breaking spaces around its middle dots so a dot never starts a line at 320 px (the audit's lobby@320 finding). Words unchanged. The games and features lanes need not act.
 
 - 2026-12-10 art lane: css/app.css, one rule after the .mini-card nth-of-type(3) rule: `.art-rl .mini-card:nth-of-type(2) { transform: rotate(-10deg) translateX(-6px); }` so the Let It Ride lobby tile's ace spade is not covered by the king (art lane Q12 band 6, the tile picture only; it applies to the ten tiles that use the card fan: letitride, letitrideboost, cardrun, cardrunboost, acefirst, acefirstboost, plus3, plus3boost, threecolor, threecolorboost; layout audit clean on all ten at 320 and 390).
+
+- 2026-12-10 art lane: css/hilo.css, the lobby High-Low tile picture only: `.art-hilo .c1` translateX -38px (was -30) and `.art-hilo .c2` translateX 38px (was 30), so the queen's heart clears the seven (art lane Q12 band 10). Layout audit clean on hilo and hiloboost at 320 and 390.
