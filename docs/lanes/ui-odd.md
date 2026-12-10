@@ -7970,3 +7970,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: overlap census at 1280 by 900 on every route, as a count (a long run: run in the foreground in two halves, by route id). Check: the count of pairs recorded; any new pair is fixed in app.css or logged to the owning lane.
 - Next: item 6 (tap gap at 412 by 915 on the lobby) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1454 (2026-12-10): Vision 6 to 10 of set 1453 (all clean) and the desktop overlap census on every route
+- Vision 6, tap gap at 412 by 915 on the lobby: 0 pairs under 8 px (the header fix holds).
+- Vision 7, dialog widows at 390 on the Paytables of the eight card-family routes: 16 dialogs, 40 paragraphs, 0 one-word last lines.
+- Vision 8, picture gap at 412 by 915 on the card family: 0 pictures closer than 10 px.
+- Vision 9, layout audit at 412 by 915 on the lobby and lottery: clean (2 game screens and the lobby).
+- Vision 10, the overlap census at 1280 by 900 on every route, in two halves (396 routes, the lobby included): 0 overlapping pairs in either half. Half a: 198 routes, 3,778 controls. Half b: 198 routes, 3,223 controls, 134 skipped as behind an open dialog (the tool's rule). Known 0.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1454, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 1024 by 768 (a tablet width) on every route, in two halves by route id (the split is in the same way as set 1454). Check: 0 new pairs.
+7. NEW: tap size at 1024 by 768 on the lobby and lottery (tap-size.cjs). Check: a count of targets under 44 px recorded; any target under 24 px is fixed in app.css.
+8. NEW: contrast at 1024 by 768 on the lobby (audit.cjs contrast --ids lobby --widths 1024). Check: exit 0.
+9. NEW: fold check at 1024 by 768 on the card family (fold-check.cjs --width 1024 --height 768 --ids ...). Check: a count recorded; no card route folds below the desktop bar.
+10. NEW: focus return at 1024 by 768 on lottery's Paytable (focus-return.cjs --width 1024 --height 768 --ids lottery). Check: exit 0.
+- Next: item 6 (overlap census at 1024 by 768 on every route, in halves) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
