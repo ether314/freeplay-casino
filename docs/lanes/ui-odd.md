@@ -6498,3 +6498,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Not changed: the chip buttons (₿1 to ₿50, 35 px drawn, a different control). Still under 44 px; parked as a separate item.
 - Other routes: unchanged; the grid rule names only these two classes. The full 568 run is queue item 3.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1335 (2026-12-10): Round Robin and its boost (new in the games lane, 6b2ff877) fit 568 by 320; full run back to 20
+- The full run after merging main showed 22 below: the two Round Robin routes, a new games-lane pair with the same single-column stack that Latin Check had (board 192 px, message 72 px, bet panel below the fold). Not a regression from set 1334.
+- Change (UI-O1335-1, app.css, end of file): the Latin Check arrangement (UI-O1326-1) for `.roundrobin` and `.roundrobinboost`.
+- Checks: `landscape-check.cjs --viewports 568x320,667x375 --ids roundrobin,roundrobinboost`: 0 below, sideways 0. `audit.cjs --widths 320,390 --ids roundrobin,roundrobinboost`: clean. Full 568 by 320 run: 20 below, none new (353 screens, sideways 0). The report is refreshed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: queue item 1 (Vision 3, the lobby's first tile at 390 by 844).
