@@ -1,3 +1,10 @@
+## UI lane: the play-money page's Back button is on screen on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the play-money page's card has a little less padding above and below, so its "Back to the gaming floor" button sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
+
+## UI lane: the slot machines fit the 360 by 800 phone screen
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machines (Gem Rush, Gem Rush HD, Vault Boost and Vault Rush) have a little less space above and below the machine and a slightly shorter win line, so SPIN sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
 ## Art lane: the Quick Draw lobby tile and stage load pictures for their size
 
 The Quick Draw lobby tile drew a 640 px picture up to 2.3 times its box, and the stage drew 640 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 540 px stage. The old copies are removed.
