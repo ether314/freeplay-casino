@@ -397,6 +397,22 @@ export const artDominoChain = () => {
   return frame('dominochain', ...out);
 };
 
+export const artTileFlip = () => {
+  // eight tiles in two rows of four: three are flipped face up, two of them a matching pair, the rest stay face down
+  const out = [];
+  for (let i = 0; i < 8; i++) {
+    const x = 34 + (i % 4) * 36, y = 40 + Math.floor(i / 4) * 40;
+    const up = i === 1 ? PINK : i === 2 ? TEAL : i === 5 ? PINK : null;
+    if (up) {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: up, stroke: INK, 'stroke-width': 2 }));
+      out.push(el('circle', { cx: x + 15, cy: y + 16, r: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 1.5 }));
+    } else {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 2 }));
+    }
+  }
+  return frame('tileflip', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

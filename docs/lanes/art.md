@@ -14652,7 +14652,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 8, written 2026-12-10): (a) bands 43 and 44; then (b) and (c) below.
+NEXT (queue 9, written 2026-12-10): (c) Triple Heads, then (a) the rest of the pick-box tiles, then (b) bands 45 and 46.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14670,6 +14670,14 @@ Q12 band 41 (60,000 px, 2026-12-10): Domino Chain Boost, DEFECT (see below). Clu
 Q12 band 42 (61,500 px): Neighbor Dice and its boost: fine, the dice on the table ring are the game's two dice. Domino Chain: DEFECT, the tile says "three dominoes" but the picture was two dice on a table (`lobby.artTwoDice`). Fixed: `artDominoChain` in `js/games/new-game-art.js` (three dominoes in a chain on an oval gold ring), wired in `js/main.js` for dominochain and dominochainboost.
 
 QUEUE 8 (written 2026-12-10, each item names its check):
-- (a) Q12 bands 43 and 44 (63,000 to 66,000 px), one line per tile, a file changed only for a measured defect.
-- (b) Count the picture reuse: list every lobby tile whose `art:` function is also used by three or more tiles (grep `art:` in `js/main.js`), write the list in these notes, and pick the most-used one that does not match its game. Check: the list in the notes, then the tile read at 390 and the audit on its routes.
+- (a) DONE Q12 bands 43 and 44 (63,000 to 66,000 px): no defect (Neighbor Dice and boost, All Different and boost, Red Five and boost, Face Cards and boost, Five Card Aces read as their games).
+- (b) DONE, first item done: the reuse count (grep `art:` in `js/main.js`): artPickBox 12 tiles, artFiveCard 10, artThreeDice 8, artTriple 6, artDice 5, artCoinFlip 5. Tile Flip (of the pick-box group) was the first defect (see below). Original item: Count the picture reuse: list every lobby tile whose `art:` function is also used by three or more tiles (grep `art:` in `js/main.js`), write the list in these notes, and pick the most-used one that does not match its game. Check: the list in the notes, then the tile read at 390 and the audit on its routes.
 - (c) Triple Heads and its boost: the picture is three coins (`artTripleHeads`). Read the tile at 390; if the coins do not read as heads, fix the picture, check: tile read at 390, audit on tripleheads and tripleheadsboost.
+
+Q12 bands 43 and 44 and Queue 8 (a) (2026-12-10): no defect.
+Queue 8 (b) reuse count (2026-12-10): artPickBox is the picture of 12 tiles: Pick a Box (and boost), Switch Grid (and boost), Tile Flip (and boost), Multiplier Duo (and boost), Star Pair (and boost), Vault Key (and boost). Tile Flip's copy says eight tiles and the picture showed six: DEFECT, fixed with `artTileFlip` (eight tiles, three flipped, a pink pair), wired in `js/main.js` for tileflip and tileflipboost. Audit clean at 320 and 390.
+
+QUEUE 9 (written 2026-12-10, each item names its check):
+- (c) Triple Heads and its boost: the picture is three coins (`artTripleHeads`). Read the tile at 390; if the coins do not read as heads, fix the picture. Check: tile read at 390, audit on tripleheads and tripleheadsboost.
+- (a) The other five pick-box tiles, one per section: Pick a Box, Switch Grid, Multiplier Duo, Star Pair, Vault Key. For each: read the tile at 390 against its copy (the number of boxes, cards or tiles the copy names). Fix a count mismatch the way Tile Flip was fixed. Check: tile read at 390, audit on the pair.
+- (b) Q12 bands 45 and 46 (66,000 to 69,000 px), one line per tile, a file changed only for a measured defect.
