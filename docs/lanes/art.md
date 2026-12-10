@@ -14893,7 +14893,15 @@ QUEUE 44 (written 2026-12-10, each item names its check):
 
 - (a) DONE, no change (2026-12-10): at 390 the BOOSTED badge sits top left, clear of the wheel.
 
-NEXT (queue 44, written 2026-12-10): (b) list the lobby pictures with no text, read the three most abstract at 390.
+- (b) DONE, no change (2026-12-10): three of the most abstract puzzle pictures read at 390. Hailstone (a jagged fall to 1), Subset Sum (2+3+5=10 over six numbers) and Magic Square (the 15-lines on a 1 to 9 grid, with the diagonal and middle row marked) all fit their copy.
+- (c) Not needed: no picture changed in queue 44.
+
+QUEUE 45 (written 2026-12-10, each item names its check):
+- (a) Coin Pattern at 390: the three-coin pattern must read as an ordered pick. Check: tile read at 390, decision recorded.
+- (b) Tile Flip at 2x: the flipped pink pair must read against the eight tiles. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 45, written 2026-12-10): (a) Coin Pattern tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
