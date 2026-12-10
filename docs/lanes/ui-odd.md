@@ -6447,3 +6447,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 1. Roulette number cells at portrait 561 to 760 px (games lane file; 40 by 38 px). Check: `tapsize.cjs roulette` at 667 by 844 shows no cell under 44 px after a change in app.css.
 2. The lobby filter chips at 320 px: check that every filter is a 44 px target (`tapsize` on the lobby at 320).
 3. Dialog close buttons at 320 by 568: `landscape-check.cjs --viewports 568x320 --ids dice` already reports Close reachable; add a tap-size check for the Close control.
+
+## Set 1329 (2026-12-10): queue items 1 and 3 checked; item 1 parked with evidence
+- Item 1, Lottery at 667 by 375 (`kids667.cjs lottery`): the panels stack to Draw at 613 px. The number grid (`.lt-panel`) is 540 px wide at 667, so a side-by-side split leaves about 200 px for Quick pick, Clear and Draw (about 340 px in one row). Squares at 36 px to make room would put the grid below 44 px tap targets. Parked under Blocked: a games-lane rework of the grid's columns, with its own check.
+- Item 3, the lobby's small text at 568 by 320 (`small-text.cjs --below 11 --width 568 --height 320 --ids lobby`): 0 elements under 11 px. No change needed.
+- Next: item 2 (the bet line's height at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
