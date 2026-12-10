@@ -53728,3 +53728,41 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. (open) The hero's subtitle line at 412 by 915 does not clip (`clip-scan --width 412 --height 915 --ids lobby`, exit 0; already clean in set 1811 item 4, so this item re-reads the hero by screenshot). Check: `shots --ids lobby --widths 412` read by eye.
 - Queue status: three items written with checks. Next: item 1, the band edges.
 
+## Set 1812 closed: the Jump button's band and the hero at 412 by 915
+1. DONE: `.jump-floor` display at the band edges: 430 by 932 flex, 560 by 940 flex, 561 by 900 none (`jumpband.cjs`).
+2. DONE: the button is 46 px tall at 412 by 915 (at least 44).
+3. DONE: the hero read by screenshot at 412 by 915 (`lobby412.png`): heading, subtitle and the Jump button in order. The coin straddles the dotted frame at top right; that placement is the existing person-only item in `REVIEW.md`, not a new finding.
+- Set 1812 closed. Next: set 1813, a Vision list written from the lobby's Progress card at 412 by 915 (its stat lines wrap at "Ready: / claim your daily XP bonus").
+
+## Set 1813: the lobby's Progress card at 412 by 915 (queue)
+1. (open) The Progress card's stat lines ("25 XP to level 2", "Chest waiting: 10 to 50 XP", "0 of 35 achievements · Ready: claim your daily XP bonus") do not clip at 412 by 915. Check: `clip-scan --width 412 --height 915 --ids lobby` exit 0 (already clean in set 1811; this item re-reads the card by screenshot).
+2. (open) The XP progress bar's track is at least 8 px tall and its fill is visible at 412 by 915. Check: a probe reads the bar's rect height (expect 8 or more) and the fill's width (more than 0 at level 1 with 0 XP, expect 0 is acceptable; the check is that the track is visible).
+3. (open) "Ready: / claim your daily XP bonus" wraps as a phrase, not with "Ready:" alone on a line. Check: a probe reads the line count of that paragraph and its first line's text (expect the first line to hold more than "Ready:").
+4. (open) The Progress card's heading "Level 1 · Newcomer" sits on one line at 412 by 915 (no wrap). Check: a probe reads its line count (expect 1).
+5. (open) The card's links or buttons (achievements, chip history, settings) keep 44 px tap height at 412 by 915. Check: a probe lists visible buttons and links inside the Progress card and reports any shorter than 44 px.
+- Queue status: five items written with checks. Next: item 4 (the heading line count), the shortest to run.
+
+## Set 1813 closed: the lobby's Progress card at 412 by 915
+1. DONE (set 1812 screenshot and set 1811 clip scan): the stat lines do not clip.
+2. DONE: the XP track (`.pg-bar`) is 10 px tall at 412 by 915 (at least 8).
+3. DONE: the "Ready:" paragraph breaks as "0 of 35 achievements · Ready:" then "claim your daily XP bonus" (screenshot `lobby412.png`), so "Ready:" is not alone on a line.
+4. DONE by the 412 by 915 screenshot: "Level 1 · Newcomer" sits on one line. The heading probe found no element (its text is split), so the read is by eye, recorded as such.
+5. DONE: no button or link inside the Progress card is under 44 px tall at 412 by 915 (`progress412.cjs`, empty list).
+- Set 1813 closed. Next: set 1814, a Vision list from the Daily tokens card at 412 by 915 (its "Today's feature" and "Mines" line), written before its first item starts.
+
+## Set 1814: the Daily tokens and Today's feature cards at 412 by 915 (queue)
+1. (open) The "Daily tokens collected" heading and its italic line have no one-word last line at 412 px. Check: `text-widows.cjs --ids lobby --widths 412`, exit 0 (the tool's widths are 320, 390, 1280 by default, so 412 is passed explicitly).
+2. (open) The "Today's feature" game name ("Mines") is at least 44 px tall if it is a control, and reads as text if not. Check: a probe lists the feature's buttons and links at 412 by 915 and reports any under 44 px.
+3. (open) The feature blurb "Reveal safe cells · cash out any time · 96% return" wraps inside its card, with no leaf running past the card edge. Check: `overlap.cjs --root .game-head` does not cover the lobby, so a probe compares the blurb's text range right edge with its card's right edge (expect at most 1 px past).
+4. (open) The card's heading line count is stable between 390 by 844 and 412 by 915 (same number of lines for "Daily tokens collected"). Check: a probe reads the heading's rect height at both sizes and compares the line counts.
+5. (open) The Daily tokens card is above the Jump button and both are visible without horizontal scroll at 412 by 915. Check: `audit --ids lobby --widths 412` exit 0.
+- Queue status: five items written with checks. Next: item 1, the text-widow scan.
+
+## Set 1814 closed: the Daily tokens and Today's feature cards at 412 by 915
+1. DONE: `text-widows --ids lobby --widths 412`: 0 one-word last lines across 1,688 paragraphs and titles.
+2. DONE: the feature card has no button or link under 44 px tall at 412 by 915 (`feature1814.cjs`; the card's own controls list is empty). The feature name is plain text, so no tap target is needed.
+3. DONE: the feature blurb ends 72 px inside its card at 412 by 915 (50 px at 390 by 844).
+4. DONE: "Daily tokens collected" is one line at both 412 by 915 and 390 by 844.
+5. DONE: `audit --ids lobby --widths 412` exit 0.
+- Set 1814 closed. Next: set 1815, a Vision list from the lobby at the widest desktop width (1920 by 1080), which the lane has not measured since set 1774.
+
