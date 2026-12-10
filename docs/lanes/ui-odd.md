@@ -8891,6 +8891,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1518 (start item 1 next)
+1. Slots Boost at 561 by 844 (carried over from set 1517; SPIN at 886 px, new since set 1502): bisect the commits since 22ff7bfb9 that touch css/app.css or css/slots.css, with a worktree per step, `node tools/ui/fold-check.cjs --width 561 --height 844 --ids slotsboost`, removed after. Check: the commit named; if it is this lane's, fixed in css/app.css; if another lane's, the cross-lane.md line stays.
+2. Rope Knots and Bead String Deal at 360 by 800 (801 to 802 px, 1 to 2 px under the fold; new since 22ff7bfb9, see set 1517). Check: `node tools/ui/fold-check.cjs --width 360 --height 800 --ids ropeknots,ropeknotsboost,beadstring,beadstringboost` prints no FOLD line. Try a rule for 380 px and under in css/app.css first (the game head's bottom spacing). If the cause is in the games lane's own css/ropeknots.css or css/beadstring.css, the fix stays with that lane (cross-lane.md line only).
+3. Lottery Draw at 360 by 800 (901 px; 879 px on base 22ff7bfb9): recorded as decided with the other short sizes if no rule shortens it. Check: a recorded decision line, or a fold-check line at 360 by 800 under 800 px for lottery.
+
+## Set 1517 (2026-12-10)
+- Item 2 (360 by 800 fold census, two halves, 198 routes each): half a printed `folds 3` (Lottery Draw 901 px; Rope Knots and Rope Knots Boost Deal 801 px). Half b printed `folds 2` (Bead String and Bead String Boost Deal 802 px). Base 22ff7bfb9 on the five routes printed only Lottery (879 px). Rope Knots and Bead String are new folds, 1 to 2 px under the fold. Cause not in css/app.css: the only app.css rule for Rope Knots (UI-O1468-1) sits at 900 to 1100 px, and both games' own stylesheets (css/ropeknots.css, css/beadstring.css) changed after the base (games lane commits). Logged in cross-lane.md. Not fixed in this set; it is set 1518 item 2.
+- Item 3 (1024 by 600 tablet census, two halves): half a `folds 0`, half b `folds 0`; 198 routes each. PASS.
+- Item 1 (Slots Boost bisect): not started in this set; carried to set 1518 item 1.
+
 ## Queue for set 1517 (start item 1 next)
 1. Slots Boost at 561 by 844 (SPIN 886 px, new since set 1502): bisect the commits since 22ff7bfb9 that touch css/app.css or css/slots.css (git bisect run with fold-check.cjs --width 561 --height 844 --ids slotsboost, a worktree per step, removed after). Check: the commit named; if it is another lane's, the finding goes in cross-lane.md (already named); if it is this lane's, fixed in css/app.css.
 2. The 360 by 800 secondary bar fold census, two halves (after sets 1503 to 1516). Check: Lottery the only fold (or the decided slots at 360 by 800 are none, per set 1480 and 1488); any new route named.
