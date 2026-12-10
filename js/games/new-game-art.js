@@ -669,6 +669,23 @@ export const artDialSpread = () => {
   return frame('dialspread', ...out);
 };
 
+export const artFirstTail = () => {
+  // six coins in a row: heads (gold, with a bitcoin-style bar) until the first tail (pale, "T"), which is ringed
+  const out = [];
+  const faces = ['H', 'H', 'T', 'H', 'T', 'H'];
+  faces.forEach((f, i) => {
+    const cx = 32 + i * 27, cy = 74;
+    if (f === 'T' && i === 2) out.push(el('circle', { cx, cy, r: 17, fill: 'none', stroke: TEAL, 'stroke-width': 3, 'stroke-dasharray': '4 3' }));
+    const tail = f === 'T';
+    out.push(el('circle', { cx, cy, r: 12, fill: tail ? '#fbf6e9' : GOLD, stroke: tail ? INK : '#8a5a00', 'stroke-width': 2 }));
+    const t = el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
+    t.textContent = tail ? 'T' : '\u20BF';
+    out.push(t);
+  });
+  out.push(el('line', { x1: 40, y1: 120, x2: 160, y2: 120, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('firsttail', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

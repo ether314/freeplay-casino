@@ -1,3 +1,7 @@
+## Art lane: First Tail shows six coins
+
+The lobby picture of First Tail and First Tail Boost is now a row of six coins with the first tail ringed, not one coin. Nothing changes in the game itself.
+
 ## Art lane: Dial Spread shows three dials
 
 The lobby picture of Dial Spread and Dial Spread Boost is now three digit dials under a gold bracket, not three dice. Nothing changes in the game itself.
