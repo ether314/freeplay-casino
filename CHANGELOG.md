@@ -1,3 +1,7 @@
+## Art lane: Tower Moves shows four disks
+
+The lobby picture of Tower Moves and Tower Moves Boost now shows the four disks of a finished tower on one peg, to match "four disks on three pegs". It showed seven. The game itself is unchanged.
+
 ## Art lane: Stack Sort shows six tiles
 
 The lobby picture of Stack Sort and Stack Sort Boost now shows six tiles, four in the stack and two sorted, to match "six tiles". It showed seven. The game itself is unchanged.
