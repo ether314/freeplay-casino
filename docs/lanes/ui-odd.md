@@ -8616,6 +8616,23 @@ The queue has no unblocked item. Five new items, each with its check:
 - SHIPPED: play-money at 360 by 800 fold 0 (787 px); clip 0; overlap 0; audit at 360 clean; 390 by 844 unchanged (fold 0).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1489 items 2 and 3 (2026-12-10): the full 360 by 800 census, and a new Vision list
+- Item 2, fold-check at 360 by 800 on every route, two halves (198 and 198 routes, the lobby excluded): ONE fold, Lottery's Draw at 879 px (the decided scroll). The set 1477 census had 7 folds: bitflipboost (fixed in set 1478), gem3d, gemhd, vaultboost, vaultrush (fixed in sets 1480 and 1488), the play-money page (fixed in set 1489), and Lottery (decided).
+- Item 3, Vision refresh, five new items (each with its check, in the queue of set 1490):
+  1. Portrait 320 by 568 fold on the four slot machines after the set 1488 band rule. Check: the fold list recorded.
+  2. Portrait 360 by 640 fold list on every route after the set 1480 and 1488 rules (decided scroll at that size). Check: the list recorded; no route that fit before now folds.
+  3. Pack Rip stage height at 360 by 800 (css/packrip.css). Check: 0 pairs at 360 by 800 and no clip.
+  4. Focus return at 360 by 800 on Gem Rush's Paytable (focus-return.cjs). Check: focus not returned 0.
+  5. Overlap census at 360 by 800 on the whole list after the sets 1480 to 1489 changes (two halves). Check: 0 pairs.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1490 (five items, each with its check; start item 1 next)
+1. Portrait 320 by 568 fold on the four slot machines (fold-check.cjs --width 320 --height 568 --ids gem3d,gemhd,vaultboost,vaultrush). Check: the list recorded.
+2. Portrait 360 by 640 fold list on every route, two halves. Check: no route fits at set 1477 and folds now.
+3. Pack Rip stage at 360 by 800 (fold-check, clip-scan and overlap-check on the Pack Rip route). Check: as stated above.
+4. Focus return at 360 by 800 on Gem Rush's Paytable. Check: focus not returned 0.
+5. Overlap census at 360 by 800, two halves. Check: 0 pairs.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
