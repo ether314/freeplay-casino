@@ -190,6 +190,8 @@ const GAMES = [
   { id: 'magicsquareboost', name: 'Magic Square Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the numbers 1 to 9 on a board · a magic square pays 7,070× · 102% return', mod: lazy('./games/magicsquare-boost.js'), art: gameArt.artMagicSquare },
   { id: 'subsetsum', name: 'Subset Sum', cat: 'table', badge: 'NEW', blurb: 'Six numbers, target 10 · count the subsets that add up · ten or more pays 34.83× · 96% return', mod: lazy('./games/subsetsum.js'), art: gameArt.artSubsetSum },
   { id: 'subsetsumboost', name: 'Subset Sum Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six numbers, target 10 · ten or more subsets pay 69.23× · 102% return', mod: lazy('./games/subsetsum-boost.js'), art: gameArt.artSubsetSum },
+  { id: 'pairingup', name: 'Pairing Up', cat: 'table', badge: 'NEW', blurb: 'Four people, four jobs, random links · the biggest pairing pays · 96% return', mod: lazy('./games/pairingup.js'), art: gameArt.artPairingUp },
+  { id: 'pairingupboost', name: 'Pairing Up Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four people, four jobs · many ways to pair everyone pays 24.42× · 102% return', mod: lazy('./games/pairingup-boost.js'), art: gameArt.artPairingUp },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -312,8 +314,8 @@ const GAMES = [
   { id: 'lowthreeboost', name: 'Low Three Boost', cat: 'bonus', blurb: 'Three dice · a total of 7 or less pays 5.29× · 101.92% return', mod: lazy('./games/lowthree-boost.js'), art: lobby.artLowThree },
   { id: 'vaultkey', name: 'Vault Key', cat: 'table', blurb: 'Find the key, then pick a vault door · up to 5.76× · 96% return', mod: lazy('./games/vaultkey.js'), art: gameArt.artVaultKey },
   { id: 'vaultkeyboost', name: 'Vault Key Boost', cat: 'bonus', blurb: 'Find the key, then pick a vault door · up to 6.12× · 102% return', mod: lazy('./games/vaultkey-boost.js'), art: gameArt.artVaultKey },
-  { id: 'cherryscatter', name: 'Cherry Scatter', cat: 'slots', blurb: 'Two-row window · cherries pay anywhere · 96% return', mod: lazy('./games/cherryscatter.js'), art: lobby.artTriple },
-  { id: 'cherryscatterboost', name: 'Cherry Scatter Boost', cat: 'bonus', blurb: 'Player-favored · cherries pay anywhere · 101.99% return', mod: lazy('./games/cherryscatter-boost.js'), art: lobby.artTriple },
+  { id: 'cherryscatter', name: 'Cherry Scatter', cat: 'slots', blurb: 'Two-row window · cherries pay anywhere · 96% return', mod: lazy('./games/cherryscatter.js'), art: gameArt.artCherryScatter },
+  { id: 'cherryscatterboost', name: 'Cherry Scatter Boost', cat: 'bonus', blurb: 'Player-favored · cherries pay anywhere · 101.99% return', mod: lazy('./games/cherryscatter-boost.js'), art: gameArt.artCherryScatter },
   { id: 'fourdice', name: 'Four Dice Hands', cat: 'table', blurb: 'Four dice make a hand · four of a kind pays 63.36× · 96% return', mod: lazy('./games/fourdice.js'), art: lobby.artFourDice },
   { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: lazy('./games/fourdice-boost.js'), art: lobby.artFourDice },
   { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: lazy('./games/longestrun.js'), art: lobby.artQuadHeads },
@@ -578,6 +580,8 @@ TRACK_FOR.magicsquare = 'lounge';
 TRACK_FOR.magicsquareboost = 'lounge';
 TRACK_FOR.subsetsum = 'lounge';
 TRACK_FOR.subsetsumboost = 'lounge';
+TRACK_FOR.pairingup = 'lounge';
+TRACK_FOR.pairingupboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

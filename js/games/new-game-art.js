@@ -537,6 +537,23 @@ export const artExactlyTwo = () => {
   return frame('exactlytwo', ...coin(56, '₿'), ...coin(100, 'T'), ...coin(144, '₿'));
 };
 
+export const artCherryScatter = () => {
+  // a two-row window of reel cells: cherries land in scattered cells, the rest of the window is plain
+  const cherry = (cx, cy) => [
+    el('path', { d: `M${cx} ${cy - 10} Q${cx + 4} ${cy - 2} ${cx - 2} ${cy + 6}`, fill: 'none', stroke: '#2e7d32', 'stroke-width': 2.5 }),
+    el('circle', { cx: cx - 6, cy: cy + 8, r: 7, fill: '#d7263d', stroke: INK, 'stroke-width': 1.5 }),
+    el('circle', { cx: cx + 6, cy: cy + 8, r: 7, fill: '#d7263d', stroke: INK, 'stroke-width': 1.5 }),
+  ];
+  const out = [];
+  const marked = new Set([0, 4, 5]);
+  for (let i = 0; i < 6; i++) {
+    const x = 46 + (i % 3) * 36, y = 40 + Math.floor(i / 3) * 42;
+    out.push(el('rect', { x, y, width: 30, height: 36, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    if (marked.has(i)) out.push(...cherry(x + 15, y + 18));
+  }
+  return frame('cherryscatter', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
@@ -670,4 +687,20 @@ export const artSubsetSum = () => {
   out.push(sum);
   [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
   return frame('subset', ...out);
+};
+
+export const artPairingUp = () => {
+  // four people on the left, four jobs on the right, a few links and a gold pairing of three
+  const out = [];
+  const Y = (i) => 22 + i * 30;
+  const links = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 0]];
+  const gold = new Set(['0,1', '1,2', '2,3', '3,0']);
+  links.forEach(([p, j]) => out.push(el('line', { x1: 52, y1: Y(p), x2: 148, y2: Y(j), stroke: gold.has(p + ',' + j) ? GOLD : 'rgba(255,255,255,0.5)', 'stroke-width': gold.has(p + ',' + j) ? 6 : 3, 'stroke-linecap': 'round' })));
+  for (let i = 0; i < 4; i++) {
+    out.push(el('circle', { cx: 52, cy: Y(i), r: 11, fill: [GOLD, TEAL, SKY, PINK][i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: 137, y: Y(i) - 11, width: 22, height: 22, rx: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    const a = el('text', { x: 52, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 }); a.textContent = 'ABCD'[i]; out.push(a);
+    const b = el('text', { x: 148, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 }); b.textContent = String(i + 1); out.push(b);
+  }
+  return frame('pair', ...out);
 };
