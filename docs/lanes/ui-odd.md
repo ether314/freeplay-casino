@@ -8927,6 +8927,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Group (30 routes, 568 by 320): folds 0, overlaps 0, tap-size `under 44 px: 56` (was 112; was 286 before set 1548). Landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1549.txt`).
 - Item 3 (tap census halves): carried to set 1550.
 
+## Set 1550 (2026-12-10)
+- Item 1 (Five Card, Triple, Wild Triple, both forms, 568 by 320): tried zoom 1 with the row-gap trim (as set 1549). Folds 0 and overlaps 0, but the landscape-check reports 6 px sideways scroll on all six routes (the card row is wider than 568 at zoom 1). Tried zoom 0.95: 2 px sideways and 48 misses on six routes. Reverted to zoom 0.9, which has folds 0, no sideways scroll and 8 misses per route. The row-gap line stays (no effect on taps or folds, not a regression). Decided: 0.9 stays for these three families. Parked under Blocked as a card-row width fix (the card row is about 6 px too wide at zoom 1): Tried twice, evidence above.
+- Item 2 (the group's remaining misses): the group is 56 under 44 px, all in the Five Card family (48) and Repeat Roll (4 each for the two forms, zoom 0.85 on `.rr-pick` from the set 1548 change). Not started this set; carried to set 1551.
+- Item 3: carried to set 1551.
+
+## Queue for set 1551 (start item 1 next)
+1. Repeat Roll and boost at 568 by 320 (4 misses each, `.rr-picks` zoom 0.85 and the rr-pick buttons 32 px tall): probe with `prchain.cjs` (R=repeatroll), then one margin or zoom rule in the 330 px landscape band. Check: fold-check 0, overlap-check 0, landscape-check clean at 568 by 320 and 667 by 375, tap-size 0 under 44 px on these two routes.
+2. Five Card family card row width (6 px wider than 568 at zoom 1): probe the row's width with the same probe (R=fivecard) and find the card row's gap or card width; one rule that reduces the width by 6 px at zoom 1, then zoom 1 for the six routes. Check: landscape-check no SIDEWAYS, fold-check 0, tap-size 0 under 44 px.
+3. Tap census at 568 by 320 after set 1551 items 1 and 2, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+
 ## Queue for set 1550 (start item 1 next)
 1. Five Card, Triple and Wild Triple (both forms) at zoom 0.9 with 8 misses each: the same row-gap probe as set 1549 (`stack.cjs`, R=fivecard), then zoom 1 if the bottom button fits. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on these six routes, landscape-check clean.
 2. The 56 remaining misses in the group: sort by route with `tap-size --ids <group>` and pick the next family with a row-gap or margin cause. Check: the count per route recorded, no route increased.
