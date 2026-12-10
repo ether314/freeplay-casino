@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo loads about 60 KB less on a 3x phone held sideways
+
+On a phone at three times screen scaling and on larger high-density windows, the Gem Rush logo (and the Boost logo) now loads a copy closer to the size it is drawn at, instead of the largest one: about 60 KB less on a 932 by 430 phone and 24 KB less on an 844 by 390 phone. It stays sharp (44.9 dB or better of a 41 dB target); size and layout are unchanged.
+
 ## Art lane: the Gem Rush crown stays sharp on small tablet windows
 
 On a narrow window 601 to 660 pixels wide at about 110 to 120 percent scaling (a half-width browser window or a small tablet with the page zoomed in), the Gem Rush crown on the reels was a little soft in 160 of 542,700 window and scaling combinations checked (the lowest 39 dB of a 41 dB target). It now reads 41.1 dB or better in all of them; the diamond, the gems and the layout are unchanged.
