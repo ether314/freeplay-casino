@@ -6,6 +6,9 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Tried (set 1524, tap census at 360 by 800): 41 px visual targets (pick rank, compass, Lottery numbers, bet tools) are 44 px in CSS, shrunk to 41 px by the 0.94 zoom of UI-O1352-1, the fold fix for the 360 by 800 band. A width-only fix cannot reach 44 px on screen. A 47 px CSS height (set 1521) moved 26 routes' folds 1 to 6 px. Decided: the 41 px visual size stays, since the fold fix is the higher priority at this size. Recorded trade-off, not a regression.
+- Keno and Keno Boost at 667 by 375 (set 1512): 8 overlapping pairs (the bet bar over the board's bottom numbers). Tried: the board column at 1.5 to 1 (UI-O1512-4): 4 pairs at both bars, but the keno cells fall to 40 px at 844 and 30 px at 667 (base and the even split: 32 px at 844). Kept the even split (0 pairs at 844 by 390, the committed bar; 32 px cells, 35 px recorded as the density decision). At 667 by 375 the board's height (564 px) is the limit: parked after two tries; a decided overlap at that size unless the board gets a height cap in a later set.
+
 - Bingo at 844 by 390 and 667 by 375 (set 1511): Call 438 and 443 px (884 and 894 base). UI-O1511-3 keeps the card in the left column with 44 px cells; overlap 0, tap 0. Still 48 to 68 px below the bar: the right column (stat strip 120 px, caller 92 px, toggle 44 px, Call area 116 px) needs about 50 px cut. Next try: the stat strip in one row and the caller ball at 60 px in this band. Parked after this try (three tries at the two bars and 568 by 320).
 - Marble Race at 844 by 390 and 667 by 375 (set 1511): Start race 497 and 447 px (926 and 936 base). UI-O1511-4 puts the track left and the controls right; overlap 0, tap 0. Still below the bar: the track is 391 px tall, so a track height cap at this band is the next try, parked after two tries (568 by 320 and the bars).
 
@@ -8858,10 +8861,143 @@ The queue has no unblocked item. Five new items, each with its check:
 - Overlap census at 844 by 390, two halves: half B 0 pairs. Half A 124 pairs on the set 1502 commit too (the same 124): pick three and boost (20 each), sic bo and boost (16 each), roulette and boost (16 each), keno and boost (10 each). These are controls over each other (chips over bet tiles, Undo over Clear), not only a sticky bar over content. Pre-existing, now in the queue.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1512 (2026-12-10): the landscape-band overlaps (as recorded)
+- Roulette and Roulette Boost (UI-O1512-1): the bet panel beside the table; 16 pairs per route at 844 by 390 now 0; 667 by 375 also 0; folds 0; tap 0; clip 0.
+- Pick Three and Pick Three Boost (UI-O1512-2): 20 pairs now 0 at both bars; folds 0; the stage gap held in the 8 to 24 px band (the header's bottom margin 0 in this band, UI-O1512-2).
+- Sic Bo and Sic Bo Boost (UI-O1512-3): 16 pairs now 0 at 844 by 390 and 667 by 375; folds 0; tap 0.
+- Keno and Keno Boost (UI-O1512-4): 10 pairs now 0 at 844 by 390 (cells 32 px, the decided density); at 667 by 375, 8 pairs remain (parked in Blocked).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1513 (2026-12-10): the census after set 1512 (as recorded)
+- Item 1 done: overlap census at 844 by 390, two halves: 0 pairs (198 + 198).
+- Item 2 done: overlap census at 667 by 375, two halves: 8 pairs, all Keno and Keno Boost (parked, see Blocked); 0 elsewhere (198 + 198).
+- Item 3 done: tap sizes at 844 by 390 on the routes changed in set 1512 (eight routes): 120 targets under 44 px, all Keno board cells at 32 px (the decided density); 0 elsewhere.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1514 (2026-12-10): the landscape sweep after set 1512 (as recorded)
+- Fold sweep at 844 by 390 and 667 by 375, both halves: the recorded list only (Bingo, Marble Race and Lottery at both bars; Pack Rip at 667 by 375, parked). One new problem found and fixed: Roulette at 667 by 375 scrolled 123 px sideways (the table 495 px and the panel 452 px cannot share 667 px); the rule now starts at 760 px wide (UI-O1512-1).
+- Lobby at 844 by 390 and 667 by 375: clip 0, overlap 0.
+- Keno board cells: kept at 32 px (decided density). A wider board column gave 36 px but 4 overlapping pairs (844) and 6 (667): reverted.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1515 (2026-12-10): the portrait checks and the Pack Rip decision (as recorded)
+- Pack Rip at 667 by 375 (item 1): DECIDED scroll, not a cross-lane change. Measured: the stage is 240 px (its minimum, UI-O1409-1), and its set rack (pr-rack) is 232 px tall at this size, so a shorter minimum changes nothing (the set 1511 attempt) and only smaller pack cards would move Rip pack above the fold. The card size is the games lane's (packrip.css, --cw) and the pack ceremony depends on it, so the lane leaves it: Rip pack 412 px at 667 by 375 recorded.
+- 412 by 915 fold census, two halves: 0 folds (198 + 198).
+- 390 by 844 overlap census, two halves: 0 pairs (198 + 198; the 24 known limits are the tool's recorded ones).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1516 (2026-12-10): the secondary portrait bar and the committed bar (as recorded)
+- 561 by 844 fold census: 29 folds now, 27 on the set 1502 commit. Keno and Keno Boost (Play 933 px) are the other UI lane's recorded trade-off (UI-1822-1, static bet line at 561 to 700 px), left as decided. Slots Boost (SPIN 886 px) is new since set 1502; its cause is not isolated. Named in docs/lanes/cross-lane.md for the ui lane. The other 27 are the set 1502 list (the 561 by 900 work of the ui lane).
+- 390 by 844 tap census, two halves: 0 targets under 44 px (198 + 198).
+- 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1525 (start item 1 next)
+1. Tap census at 360 by 800 after the set 1524 measurements: no new rule; record the per-kind counts once (for the notes), and add the 41 px visual targets (pick rank, compass, Lottery, bet tools) to the Blocked section as the zoom trade-off of UI-O1352-1 (done in set 1524, so this item only confirms the numbers, one run per half).
+2. Keno and Keno Boost at 667 by 375, the bet-line overlap: a panel layout change would have to take about 75 px out of the panel (the sticky bet line is 138 px, the pays 128 px, the chips 44 px, each with margins). Check the option of moving the chip row above the pays in the 600 to 900 by 430 band only, with `overlap-check --width 667 --height 375 --ids keno,kenoboost` at 0 and `landscape-check --viewports 667x375 --ids keno,kenoboost` with no BELOW line. If neither option works in two tries, leave it parked.
+3. Vision: the 412 by 915 standing census (two halves) after sets 1518 to 1524: `fold-check --width 412 --height 915` and `tap-size --width 412 --height 915` per half. Check: 0 folds and 0 under 44 px, or each new one named with its base commit comparison.
+
+## Set 1524 (2026-12-10)
+- Item 1 (pick-rank and compass buttons at 360 by 800): measured with `prgrid.cjs`. `pr-rank` (parent `pr-ranks`, a wrapping row of 15 buttons in 328 px), `cp2-dir` (parent `cp2-compass`, 10 buttons in 222 px), and `geartrain`'s `btn-ghost` (2 buttons in `dice-bet-tools`). Each button is 44 px in CSS and 41 px on screen (the 0.94 zoom of UI-O1352-1). A width-only fix cannot reach 44 px on screen; the only fix is a 47 px CSS height, which set 1521 showed moves 26 routes' folds. Decided: the 41 px visual size stays, as the trade-off of the 360 by 800 fold fixes. Recorded in the Blocked section.
+- Item 2 (390 by 844 standing census, two halves): `fold-check` `folds 0` on both halves (198 routes each); `tap-size` `under 44 px: 0` on both halves (2654 and 2279 targets).
+- Item 3 (Keno at 667 by 375, overlap pairs): named (Add ₿5, Add ₿10 and Add ₿50 chips against Play, Halve bet and Double bet; 8 pairs). Tried: the bet line made static in the band (UI-O1523-1 attempt): 0 overlaps at 667 by 375 and at 844 by 390, but Play moved to 452 px (below the 375 fold). A two-column pays list saved only 6 px (the pays were already in two columns). Reverted both (`git checkout -- css/app.css`; the tree matched HEAD). Parked: the sticky bet line is 138 px, the pays 128 px and the chips 44 px, so clearing the overlap needs about 75 px out of the panel.
+
+## Queue for set 1524 (start item 1 next)
+1. The pick-rank and compass buttons at 360 by 800 (41 px wide: pickrank and boost, compasspick and boost, geartrain; the 0.94 zoom of UI-O1352-1): measure the grid that holds them (`.pr-rank`, `.cp2-dir`) the way set 1523 measured Lottery (grid width, track width, min-width before zoom). Check: a width-only fix (no height change) that leaves `fold-check --width 360 --height 800` on those routes with no new FOLD line, and `tap-size --width 360 --height 800 --ids pickrank,compasspick,geartrain` counts fewer under 44 px than 14, 15 and 4.
+2. Standing census at 390 by 844 after sets 1518 to 1523 (the committed bar; the new rules are 480 to 700 px and 380 px and under, so it should be unchanged): `fold-check --width 390 --height 844` per half, and `tap-size` per half. Check: 0 folds and the tap count at 390 by 844 unchanged from set 1516 (0 under 44 px).
+3. Keno at 667 by 375, the 8 overlapping pairs (parked since set 1512): name the two controls of each pair with `overlap-check --width 667 --height 375 --ids keno,kenoboost`, and try a bet-row move in the 600 to 900 by 430 band only. Check: 0 pairs at 667 by 375 and still 0 at 844 by 390.
+
+## Set 1523 (2026-12-10)
+- Item 1 (Lottery number grid at 360 by 800, 8 columns): measured. 8 columns move Draw from 901 to 814 px, still under the fold it needs, but the cells stay 41 px visual: the Lottery panel is 315 px wide after the 0.94 zoom, so eight tracks are 40 px before the zoom and the 44 px minimum is squeezed. Seven columns would fit 44 px cells but add a row (49 numbers) and push Draw lower, a fold regression. Decided: keep nine columns (41 px cells, the 3 px tap gap recorded). The 8-column Draw gain (901 to 814) is not taken because it does not clear the fold and it shrinks the cells.
+- The probe that tested it: `lotgrid.cjs` and `lotgrid2.cjs` in the scratchpad; no change to the repo.
+
+## Queue for set 1523 (start item 1 next)
+1. Lottery number grid at 360 by 800 (carried from set 1522 item 3): 8 columns in the 360 by 800 portrait band only. Check: `node tools/ui/tap-size.cjs --width 360 --height 800 --ids lottery` counts 0 `lt-num` under 44 px, and `node tools/ui/fold-check.cjs --width 360 --height 800 --ids lottery` shows Draw at 901 px or less.
+2. The 360 by 800 tap census, the pick-rank and compass buttons (41 px wide in the pickrank, compasspick and geartrain groups, from the 0.94 zoom of UI-O1352-1): check a width fix only (a grid or min-width change in that band), the fold census at 360 by 800 both halves unchanged from set 1520 (315 and 71 under 44 px before; no new FOLD line).
+3. Vision: a 561 by 844 Slots text check after 1522: the labels in the other HUD groups (win-lines, pm-btn span) at 0.8 zoom; `small-text.cjs --below 11` returns 0 on every route in the band, and the audit at 480, 561, 700 stays clean.
+
+## Set 1522 (2026-12-10)
+- Item 1 (320 by 568 fold census, two halves): not a committed bar. It ran portrait 320 wide by 568 tall, and printed 177 and 184 folds. The committed short-phone bar is landscape 568 by 320 (checked in earlier sets). This item was a size mistake in my queue, so it is closed; no change made.
+- Item 2 (Slots and Slots Boost small text at 561 by 844): six HUD labels at 10.4 px (13 px in CSS at the 0.8 zoom of UI-O1518-1). Rule UI-O1522-1 in css/app.css: 14 px in CSS in the same band (11.2 px on screen). Checks: fold-check 480, 561, 700 at 844: `folds 0`; small-text at 561 below 11: `0 across 0 of 2 routes`; overlap-check at 561 by 844: `overlapping pairs 0`; audit at 480, 561, 700: `AUDIT: clean (2 game screens and the lobby)`.
+- Item 3 (Lottery number grid): not started, carried to set 1523 item 1.
+
+## Queue for set 1522 (start item 1 next)
+1. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` per half. Check: folds recorded by route; any new one named with its base comparison.
+2. Slots and Slots Boost text at 561 by 844 after the 0.8 zoom: `node tools/ui/small-text.cjs --width 561 --height 844 --below 11 --ids slots,slotsboost`. Check: sizes under 11 px named; a font-size fix only on a label the zoom alone takes under 11 px.
+3. Lottery number grid at 360 by 800 (49 of the 50 under-44 px targets on lottery are `button.lt-num` 41 px wide, the 9-column grid at `body .game.lottery .lt-grid`, UI-O1352-1 zoom 0.94): try 8 columns in the 360 by 800 portrait band only. Check: `node tools/ui/tap-size.cjs --width 360 --height 800 --ids lottery` counts 0 `lt-num` under 44 px, and `node tools/ui/fold-check.cjs --width 360 --height 800 --ids lottery` prints the same Draw bottom or less (901 px before).
+
+## Set 1521 (2026-12-10)
+- Item 1 (360 by 800 counter-size, 47 px before the 0.94 zoom): tried in css/app.css (UI-O1521-1, `.btn`, `.lt-num`, `a.back`, `.pr-rank`, `.cp2-dir` min-height 47 px in the 360 by 800 portrait band). Sample taps: heights went to 44, but 41 px widths stayed (the lottery 9-column grid, the pick-rank buttons) and 124 of 187 sample targets still under 44 px. Full fold census: 26 routes' main buttons moved 1 to 6 px under the 800 px fold (Bit Flip, Coin Flip, Rope Knots, Sum Total, Tile Spiral, Bead String, Double Pick, Face Picks, Five Faces, Four Faces, Three Faces, Triple Pick, Two Faces and boosts). Reverted (the working tree matched HEAD again, checked with `git diff --stat` empty). Parked: a height-only counter-size costs folds, a width fix needs per-game grids, so the next attempt is set 1522 item 3.
+
+## Queue for set 1521 (start item 1 next)
+1. Counter-size the 360 by 800 band's zoomed controls: in the portrait band (max-width 380, min-height 760, max-height 820, the UI-O1351-1 and UI-O1352-1 rules at css/app.css ~2576 to 2684, which zoom the games to 0.94 and 0.8), set the zoomed `.btn`, `.lt-num`, `a.back`, `.pr-rank` and `.cp2-dir` to min-height 47px (44 px after the 0.94 zoom). Check: `node tools/ui/fold-check.cjs --width 360 --height 800` per half prints no new FOLD line (Lottery excepted, decided), and `node tools/ui/tap-size.cjs --width 360 --height 800` per half counts fewer under 44 px than the set 1520 numbers (315 and 71). If folds move, revert and park under Blocked with the numbers.
+2. Small-phone census at 320 by 568, two halves (carried from set 1520 item 2).
+3. Slots and Slots Boost text at 561 by 844 after the 0.8 zoom (carried from set 1520 item 3).
+
+## Set 1520 (2026-12-10)
+- Item 1 (360 by 800 tap census, two halves): half a `under 44 px: 315` of 2663 targets; half b `under 44 px: 71` of 2279. Almost all are 41 px tall (a 44 px control zoomed 0.94 by UI-O1352-1 and UI-O1351-1 in the 360 by 800 band, so 44 times 0.94 is 41). By route, half a: lottery 50, bingo 26, diceclimb and boost 9 each, switchgrid and boost 7 each, geartrain and boost 7 each; half b: pickrank and boost 17 each, compasspick and boost 15 each, hailstoneboost 7. Cause: the zoom, which is the decided fold fix of set 1352. Not fixed in this set. Carried to set 1521 item 1 as a counter-size, with the fold check that makes it safe.
+- Set 1520 item 2 and item 3: not started, carried to set 1521.
+
+## Queue for set 1520 (start item 1 next)
+1. Tap census at 360 by 800, two halves: `node tools/ui/tap-size.cjs --width 360 --height 800` run per half with --ids. Check: the count under 44 px by kind recorded; fix only a control's own rule.
+2. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` per half. Check: folds recorded by route; any new one named with its base comparison.
+3. Slots and Slots Boost text at 561 by 844 after the 0.8 zoom: `node tools/ui/small-text.cjs --width 561 --height 844 --below 11 --ids slots,slotsboost`. Check: the sizes under 11 px named; a fix only where the zoom alone makes a label under 11 px (a font-size rule on that label in the band, not a change to the zoom).
+
+## Set 1519 (2026-12-10)
+- Set 1519 item 1 (Slots and Slots Boost at 561 by 844): done. Rule UI-O1518-1 in css/app.css, band 480 to 700 px wide and 800 to 900 px tall, zoom 0.8 on `.game.slots` and `.game.slotsboost` `.stage .cabinet`, with the HUD `.step` and `.pm-btn` counter-sized to 55 px (44 px after the zoom). Measured: zoom 1 SPIN bottom 886 (561), 890 (640), 901 (700), 865 (480). Zoom 0.88 gave 836 (561), 816 (640), 852 (700), so 0.88 and 0.85 left 700 px under the fold; zoom 0.8 gave 752 to 822 at every width in the band (480, 520, 580, 620, 660, 700). Checks: fold-check 480, 561, 700 at 844: `folds 0`; tap-size at 561 by 844: `a tap lands on a target under 44 px: 0` (zoom alone gave 8: four 35 px steps, four 35 px pm buttons); audit at 480, 561, 700: `AUDIT: clean (2 game screens and the lobby)`; overlap-check at 561 by 844: `overlapping pairs 0`; clip-scan: `clipped text ... 0`.
+- Slots Boost's fold was not a regression: the base commit 22ff7bfb9 folds the same 886 px. Recorded here; the bisect in set 1517 item 1 is not needed.
+
+## Queue for set 1519 (start item 1 next)
+1. Slots and Slots Boost at 561 by 844 (SPIN bottom 886 px, fold 844; the base commit 22ff7bfb9 folds the same 886 px, so it is not a regression): a rule for 480 to 700 px wide and 800 to 900 px tall in css/app.css that tightens the slot cabinet's stack. Check: `node tools/ui/fold-check.cjs --width 561 --height 844 --ids slots,slotsboost` prints no FOLD line, and `node tools/ui/audit.cjs --widths 561 --ids slots,slotsboost` exits 0. If the rule cannot clear it in two tries, park it under Blocked with the evidence.
+2. Tap census at 360 by 800, two halves: `node tools/ui/tap-size.cjs --width 360 --height 800` by half. Check: the count under 44 px by kind recorded; fix only a control's own rule.
+3. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` by half. Check: folds recorded by route; any new one named with its base comparison.
+
+## Set 1518 (2026-12-10)
+- Item 1 (Slots Boost at 561 by 844): the fold is on the base commit 22ff7bfb9 too (`SPIN bottom 886 px (fold 844)` for slots and slotsboost on both). Not a regression since the base. Not bisected; the fold predates the lane's sessions in this window. Moved to set 1519 item 1 as a fix, not a bisect.
+- Item 2 (Rope Knots and Bead String at 360 by 800): fixed in css/app.css, rule UI-O1517-1 (a 380 px and under portrait rule, the game head's bottom margin 12 to 10 px). `fold-check` on the four routes: no FOLD (Deal now clears the fold). Lottery Draw (901 px, base 879) stays. Decided: Lottery's Draw stays a recorded scroll at 360 by 800 (its panel stacks, no 2 px rule closes a 101 px gap).
+- Census at 360 by 800 after the rule, two halves: half a printed `folds 1` (Lottery only) on re-run; the first run printed Sum Total Boost's Roll at 807 px, which read 0 folds when run alone and did not repeat on the re-run. Half b `folds 0`. Batch readings of "action buttons measured" vary (196 to 198); the unmeasured ones are timing, not layout. Decided: the batch flip is recorded, not a regression.
+- Audit at 360 px on ropeknots, ropeknotsboost, beadstring, beadstringboost, dice, slots: `AUDIT: clean (6 game screens and the lobby)`, exit 0.
+- Changelog: "UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800".
+
+## Queue for set 1518 (start item 1 next)
+1. Slots Boost at 561 by 844 (carried over from set 1517; SPIN at 886 px, new since set 1502): bisect the commits since 22ff7bfb9 that touch css/app.css or css/slots.css, with a worktree per step, `node tools/ui/fold-check.cjs --width 561 --height 844 --ids slotsboost`, removed after. Check: the commit named; if it is this lane's, fixed in css/app.css; if another lane's, the cross-lane.md line stays.
+2. Rope Knots and Bead String Deal at 360 by 800 (801 to 802 px, 1 to 2 px under the fold; new since 22ff7bfb9, see set 1517). Check: `node tools/ui/fold-check.cjs --width 360 --height 800 --ids ropeknots,ropeknotsboost,beadstring,beadstringboost` prints no FOLD line. Try a rule for 380 px and under in css/app.css first (the game head's bottom spacing). If the cause is in the games lane's own css/ropeknots.css or css/beadstring.css, the fix stays with that lane (cross-lane.md line only).
+3. Lottery Draw at 360 by 800 (901 px; 879 px on base 22ff7bfb9): recorded as decided with the other short sizes if no rule shortens it. Check: a recorded decision line, or a fold-check line at 360 by 800 under 800 px for lottery.
+
+## Set 1517 (2026-12-10)
+- Item 2 (360 by 800 fold census, two halves, 198 routes each): half a printed `folds 3` (Lottery Draw 901 px; Rope Knots and Rope Knots Boost Deal 801 px). Half b printed `folds 2` (Bead String and Bead String Boost Deal 802 px). Base 22ff7bfb9 on the five routes printed only Lottery (879 px). Rope Knots and Bead String are new folds, 1 to 2 px under the fold. Cause not in css/app.css: the only app.css rule for Rope Knots (UI-O1468-1) sits at 900 to 1100 px, and both games' own stylesheets (css/ropeknots.css, css/beadstring.css) changed after the base (games lane commits). Logged in cross-lane.md. Not fixed in this set; it is set 1518 item 2.
+- Item 3 (1024 by 600 tablet census, two halves): half a `folds 0`, half b `folds 0`; 198 routes each. PASS.
+- Item 1 (Slots Boost bisect): not started in this set; carried to set 1518 item 1.
+
+## Queue for set 1517 (start item 1 next)
+1. Slots Boost at 561 by 844 (SPIN 886 px, new since set 1502): bisect the commits since 22ff7bfb9 that touch css/app.css or css/slots.css (git bisect run with fold-check.cjs --width 561 --height 844 --ids slotsboost, a worktree per step, removed after). Check: the commit named; if it is another lane's, the finding goes in cross-lane.md (already named); if it is this lane's, fixed in css/app.css.
+2. The 360 by 800 secondary bar fold census, two halves (after sets 1503 to 1516). Check: Lottery the only fold (or the decided slots at 360 by 800 are none, per set 1480 and 1488); any new route named.
+3. The 1024 by 600 tablet fold census, two halves (the tablet band's rules from sets 1492 to 1496 and the 900 to 1100 generic rule). Check: 0 folds.
+
+## Queue for set 1516 (start item 1 next)
+1. (DONE in set 1516: 29 folds, 27 on the set 1502 commit. Keno and Keno Boost: the other UI lane's recorded trade-off (UI-1822-1, static bet line at 561 to 700 px), left as decided. Slots Boost: new since set 1502, cause not isolated, named in cross-lane.md for the ui lane.) The 561 by 844 fold census, two halves (the secondary portrait bar, after sets 1503 to 1515). Check: the list recorded; no new route; the expected list is Lottery (if it folds) and the decided slot machines only.
+2. The tap census at 390 by 844, two halves (the committed bar, after the same sets). Check: the count under 44 px by kind recorded; a fix only where a control's own rule causes it (the keno cells stay decided).
+3. The clip census at 390 by 844, two halves. Check: 0 clipped routes.
+
+## Queue for set 1515 (start item 1 next)
+1. Pack Rip at 667 by 375 (parked, 412 px): a cross-lane change to css/packrip.css, which the games lane owns. Its .pr-stage minimum is calc(var(--cw) * 1.4 + 18px), so at 380 px tall or shorter the stage gets a shorter minimum (a fixed 180 px) in a media query that touches only that rule. The cross-lane rule applies: commit starts "cross-lane change for the ui lane:"; one line in docs/lanes/cross-lane.md. Check: fold-check and overlap-check at 667 by 375 for packrip (Rip pack above the fold, 0 pairs); stage at 844 by 390 unchanged.
+2. The 412 by 915 fold census, two halves, after sets 1503 to 1514. Check: Lottery the only fold.
+3. The 390 by 844 overlap census, two halves, after the same sets. Check: 0 pairs.
+
+## Queue for set 1514 (start item 1 next)
+1. (DONE in set 1514: both halves; the recorded list only: Bingo, Marble Race, Lottery at both bars, Pack Rip at 667 by 375. One new problem found and fixed: Roulette at 667 by 375 scrolled 123 px sideways; the rule now starts at 760 px wide.) Fold sweep at 844 by 390 and 667 by 375 over the full list (landscape-check.cjs, both halves, both sizes; the corrected labels). Check: the list is the recorded one (Bingo, Marble Race, Pack Rip at 667 by 375, Lottery) with no new route.
+2. The lobby at 844 by 390 and 667 by 375: clip-scan and overlap-check on the lobby route. Check: 0 clipped text and 0 overlapping pairs at each size.
+3. (DECIDED in set 1514: keep 32 px cells. A 1.1 to 0.9 board column gives 36 px cells but 4 overlapping pairs at 844 by 390 and 6 at 667 by 375; reverted to the even split, 0 pairs. Item 2 (lobby at both bars: clip 0, overlap 0) done in the same set.) Keno's board cells (32 px at 844 by 390; 35 px recorded as the density decision): a trial that keeps 35 px or more with the bet bar beside the board, the board taking its own height cap. Check: tap-size shows cells at 35 px or more and overlap 0 at both bars; if not, keep the decision and record it.
+
+## Queue for set 1513 (start item 1 next)
+1. Overlap census at 844 by 390, two halves, after sets 1511 and 1512. Check: 0 pairs in half B (done before) and 0 in half A; any pair named and fixed or recorded with its figures.
+2. Overlap census at 667 by 375, two halves (new measurement: the bars' second size has had no census). Check: the list of pairs recorded by route; Keno's 8 are known; any other route named and fixed with the band rule, or parked.
+3. Tap sizes at 844 by 390 on the routes changed in set 1512 (roulette, pickthree, sicbo, keno, plus their boosts). Check: 0 targets under 44 px except Keno's board cells (decided density).
+
 ## Queue for set 1512 (start item 1 next; the four board games' overlaps at 844 by 390, all pre-existing)
-1. Roulette and Roulette Boost at 844 by 390 (16 pairs each: chips over the number tiles, Undo over Clear): measure the bet area's stack, then a landscape-band layout that keeps each chip and tool button off its neighbours. Check: overlap-check 0 pairs at 844 by 390 on roulette and roulette boost; tap-size 0 under 44 px.
-2. Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
-3. Sic Bo, Sic Bo Boost, Keno and Keno Boost at 844 by 390 (16, 16, 10, 10 pairs). Check: as item 1, then the overlap census on half A at 844 by 390 with 0 pairs.
+1. (DONE in set 1512, UI-O1512-1: 0 pairs at 844 by 390 and 667 by 375, 0 folds, tap 0, clip 0) Roulette and Roulette Boost at 844 by 390 (16 pairs each: chips over the number tiles, Undo over Clear): measure the bet area's stack, then a landscape-band layout that keeps each chip and tool button off its neighbours. Check: overlap-check 0 pairs at 844 by 390 on roulette and roulette boost; tap-size 0 under 44 px.
+2. (DONE in set 1512, UI-O1512-2: 0 pairs at 844 by 390, 0 folds, tap 0) Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
+3. (DONE in set 1512 at 844 by 390: Sic Bo 0 pairs, UI-O1512-3; Keno 0 pairs, UI-O1512-4; Keno at 667 by 375 parked with 8 pairs, see Blocked) Sic Bo, Sic Bo Boost, Keno and Keno Boost at 844 by 390 (16, 16, 10, 10 pairs). Check: as item 1, then the overlap census on half A at 844 by 390 with 0 pairs.
 
 ## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)
 1. (844 by 390 DONE, UI-O1511-1 with compaction; 667 by 375 PARKED at 412 px, see Blocked) Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.

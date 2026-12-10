@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// Browser sweep of the lobby tile copies (art lane, queue 179 item 1).
+//
+// For each tile family (Mines and Breaker) and each box in the density report's view list, this picks the live copy the
+// tile's own `image-set(...)` rule serves at that device ratio, and renders it against the family's master in Chromium
+// with tools/playtest/tile-render-check.cjs. It prints one row per box: the copy, the box and the PSNR in dB.
+//
+// Usage (from the repo root): node tools/playtest/tile-sweep.cjs [--family mines|breaker] [--only 263,1.25]
+// It takes a few minutes for every row; run it in the foreground with a time limit of ten minutes or more.
+// Breaker's tile is `center 80%`, Mines is `center`; those positions are read from the rule, not assumed.
+
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+
+// Same boxes as backdrop-ladders.py TILE_VIEWS: [css width, css height, dpr]. The height is the tile's 188 px art box.
+const VIEWS = [
+  [263, 188, 1], [315, 188, 1], [442, 188, 1],
+  [263, 188, 1.25], [315, 188, 1.25], [442, 188, 1.25],
+  [263, 188, 1.5], [315, 188, 1.5], [442, 188, 1.5],
+  [352, 188, 1.25], [282, 188, 1.25], [352, 188, 1.5], [282, 188, 1.5],
+  [352, 188, 2], [282, 188, 2],
+];
+
+// The master each family's copies are cut from, and the lobby rule's selector.
+const FAMILIES = {
+  mines: { master: 'assets/mines/bg-mines-1600.png', selector: '.art.art-mines' },
+  breaker: { master: 'assets/breaker/bg-breaker-1440.png', selector: '.art.art-breaker' },
+};
+
+function args() {
+  const a = process.argv.slice(2);
+  const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base' };
+}
+
+// The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
+function viewsFor(rule) {
+  if (rule === 'phone') return VIEWS.filter(([w]) => w === 282 || w === 352);
+  if (rule === 'band') return [[360, 188, 1], [360, 188, 1.25], [360, 188, 1.5]];
+  return VIEWS;
+}
+
+// [{ d: descriptor, file }] from the first base rule line of the family's selector in css/scene.css.
+// The rule line for a selector: the base rule, or the media line that repeats it (`phone` is max-width 600 px, `band` 355 to 370 px).
+const MEDIA = {
+  base: '',
+  phone: '@media (max-width:600px) and (min-width:18px) { ',
+  band: '@media (min-width:355px) and (max-width:370px) { ',
+};
+
+function ruleLine(selector, rule) {
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n');
+  return css.find((l) => l.startsWith(MEDIA[rule] + selector + ' { background: image-set('));
+}
+
+function liveList(selector, rule) {
+  const line = ruleLine(selector, rule);
+  if (!line) throw new Error(`no base rule for ${selector}`);
+  const body = line.split('image-set(')[1].split(') center')[0];
+  const out = [];
+  const re = /url\('\.\.\/assets\/([^']+)'\)\s*([\d.]+)x/g;
+  let m;
+  while ((m = re.exec(body))) out.push({ d: parseFloat(m[2]), file: m[1] });
+  return out.sort((x, y) => x.d - y.d);
+}
+
+// The position the rule names after `center` (Breaker: `center 80%`); Mines has none and is `center`.
+function positionOf(selector, rule) {
+  const line = ruleLine(selector, rule);
+  // the position follows the image-set's closing bracket: `) center 80% / cover no-repeat` or `) center / cover no-repeat`
+  const pos = line.match(/\) (center(?: \d+%)?) \//);
+  return pos ? pos[1] : 'center';
+}
+
+function measure(copyFile, masterFile, w, h, dpr, pos) {
+  const out = execFileSync('node', [
+    path.join(ROOT, 'tools', 'playtest', 'tile-render-check.cjs'),
+    path.join('assets', copyFile), masterFile, String(w), String(dpr),
+    '--height', String(h), '--pos', pos,
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 120000 });
+  const m = out.match(/([\d.]+) dB/);
+  if (!m) throw new Error(`no dB in output for ${copyFile} ${w}x${h}@${dpr}: ${out}`);
+  return parseFloat(m[1]);
+}
+
+function main() {
+  const { family, only, rule } = args();
+  if (!MEDIA[rule] && rule !== 'base') throw new Error(`--rule must be base, phone or band`);
+  const fams = family ? [family] : Object.keys(FAMILIES);
+  const onlyKey = only ? only.split(',').map(Number) : null;
+  let rows = 0;
+  for (const fam of fams) {
+    const { master, selector } = FAMILIES[fam];
+    const list = liveList(selector, rule);
+    const pos = positionOf(selector, rule);
+    for (const [w, h, dpr] of viewsFor(rule)) {
+      if (onlyKey && !(onlyKey[0] === w && onlyKey[1] === dpr)) continue;
+      const pick = list.find((e) => e.d >= dpr) || list[list.length - 1];
+      const db = measure(pick.file, master, w, h, dpr, pos);
+      rows++;
+      console.log(`${rule}\t${fam}\t${w}x${h}\t${dpr}x\t${pos}\t${pick.file}\t${db.toFixed(2)} dB${db < 38 ? '\tUNDER 38' : ''}`);
+    }
+  }
+  console.log(`rows: ${rows}`);
+}
+
+main();

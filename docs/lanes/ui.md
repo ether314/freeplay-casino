@@ -53835,3 +53835,112 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1817 closed: all five items answered, and the five folds it found are cleared in set 1818.
 - Queue status: sets 1817 and 1818 are closed. Next: set 1819, a Vision list from the 561 to 700 band's remaining screens (the dice and card games at 600 by 900 that are not folds but may leave a large empty area), written before its first item starts.
 
+## Set 1819: the two edges of the 561 to 700 px band (queue)
+1. (open) Fold at 561 by 900 over all routes (the band's lower edge, where the phone rules stop). Check: `fold-check --width 561 --height 900` reports 0 folds.
+2. (open) Fold at 700 by 900 over all routes (the band's upper edge, where the tablet rules start). Check: `fold-check --width 700 --height 900` reports 0 folds.
+3. (open) Header and stage overlap at 561 and 700 px. Check: `overlap.cjs --widths 561,700` and `overlap.cjs --root .stage --widths 561,700` both exit 0.
+4. (open) Layout audit at 561 and 700 px for the lobby and the slots, dice and keno screens. Check: `audit --widths 561,700 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The band's portrait rules do not apply in landscape: fold at 844 by 390 over all routes is unchanged from its last run. Check: `fold-check --width 844 --height 390` reports the same count as before set 1818 (record the count first).
+- Queue status: five items written with checks. Next: item 1.
+1. FOUND (not fixed yet): `fold-check --width 561 --height 900` over 424 routes: 9 folds. Gem 3D 901 px (1 over), Gem HD 902 (2), Vault Boost 904 (4), Vault Rush 905 (5), Gem Stack 921 (21), Baccarat and Baccarat Boost 924 (24 each), Bingo 933 (33), Marbles 942 (42). The band rules of set 1818 begin at 561 px, but these folds remain at that edge because a narrower column wraps more text, so the 600 by 900 fixes do not carry down to 561 by 900.
+
+## Set 1820: the nine folds at 561 by 900 (queue)
+1. (open) Gem 3D, Gem HD, Vault Boost and Vault Rush (1 to 5 px over): their SPIN button is a few px low. Check: `fold-check --ids gem3d,gemhd,vaultboost,vaultrush --width 561 --height 900` reports 0 folds (the fix is one band rule on their SPIN block, or the stage padding in the band, decided when the first one is measured).
+2. (open) Gem Stack (21 px): Drop above the fold at 561 by 900. Check: `fold-check --ids gemstack --width 561 --height 900` reports 0 folds.
+3. (open) Baccarat and Baccarat Boost (24 px): Deal above the fold at 561 by 900. The 600-band card rule (UI-1818-2) is widened to start at 540 px if that alone clears it; otherwise a second rule. Check: `fold-check --ids baccarat,baccaratboost --width 561 --height 900` reports 0 folds.
+4. (open) Bingo (33 px): Call above the fold at 561 by 900. Check: `fold-check --ids bingo --width 561 --height 900` reports 0 folds.
+5. (open) Marbles (42 px): Start race above the fold at 561 by 900. The UI-1818-1 track cap (528 px) is tightened to 500 px in the same band if needed. Check: `fold-check --ids marbles --width 561 --height 900` reports 0 folds, and `audit --ids marbles --widths 561` is clean.
+- Queue status: item 1 is found; set 1820 holds the five fixes, smallest first (item 1, the four 1 to 5 px routes, then Gem Stack, Baccarat, Bingo, Marbles).
+- Set 1820 item 1 (partly): a band-wide stage bottom padding (UI-1820-1, 30 to 18 px) was tried and reverted. It cleared Gem HD and Vault Boost, but Gem 3D and Vault Rush stayed 1 and 5 px over, and their SPIN does not move with the stage padding: the HUD's bet cell (66 px) sits below SPIN inside the cabinet (`blocks561.cjs`, gem3d: SPIN 835 to 901, bet cell 911 to 977). The SPIN position is the cabinet's internal layout, which is the art lane's (the cabinet is `machine-gem-rush`, `css/scene.css` territory). Decision: Gem 3D and Vault Rush are recorded as cabinet-layout folds for the art lane at 561 by 900; the 1 and 5 px margins are small enough that a 915 px tall phone is not affected.
+- Set 1820 items 2 to 5 are open. Note for item 3: Baccarat's band rule (UI-1818-2) already starts at 561 px, so widening it cannot help; at 561 px the bet row wraps more, so the lever is the bet line, measured with `blocks561.cjs baccarat` before any change.
+- Set 1820 item 2 DONE: Gem Stack at 561 by 900. UI-1820-2 (`css/app.css`, end of file): in the 561 to 700 px portrait band the play area (`.game.gemstack .gs-canvas`) is capped at 536 px (was 561), so Drop is in view. Checks: `fold-check --ids gemstack` at 561 by 900 and 390 by 844 both 0; `audit --ids gemstack --widths 390,561` clean.
+- Set 1820 item 5 DONE: Marbles at 561 by 900. UI-1818-1's cap is tightened from 528 px to 480 px in the same band (the 528 cap left Start race 42 px over at 561, and passed at 600). Checks: `fold-check --ids marbles` at 561 by 900 and 600 by 900 both 0; `audit --ids marbles --widths 390,561,600` clean.
+- Still open in set 1820: item 3 (Baccarat, 24 px at 561) and item 4 (Bingo, 33 px at 561).
+- Set 1820 item 4 DONE: Bingo at 561 by 900. UI-1820-3 (`css/app.css`, end of file, same band): the card cells (`.game.bingo .bg-cell`) are 58 px (were 65; still above the 44 px target), so Call is in view. Checks: `fold-check --ids bingo` at 561 by 900 and 390 by 844 both 0; `audit --ids bingo --widths 390,561` clean.
+- Set 1820 item 3 DONE: Baccarat at 561 by 900. UI-1818-2 is tightened from 124 px to 108 px card areas in the same band (it also applies at 600, where it still clears Deal). Checks: `fold-check --ids baccarat,baccaratboost` at 561 and 600 by 900 both 0; `audit --ids baccarat,baccaratboost --widths 390,561,600` clean.
+- Full run, `fold-check --width 561 --height 900` over 426 routes: 3 folds, down from 9. The three left are Gem 3D, Vault Boost and Vault Rush (SPIN 901 to 905 px, 1 to 5 px over), the cabinet-layout folds recorded for the art lane above. Gem HD now clears.
+- Set 1820 closed with that state. Next: set 1821, the same 561 by 900 measurement after this set, and the 390 by 844 and 600 by 900 runs, to confirm no regression before the band is closed.
+
+## Set 1821: the regression pass after the band fixes (queue)
+1. (open) `fold-check --width 600 --height 900` over all routes: expect 0 folds (the Baccarat tightening of set 1820 touched this width).
+2. (open) `fold-check --width 390 --height 844` over all routes: expect 0 folds.
+3. (open) `fold-check --width 768 --height 1024` over all routes: expect 0 folds (the band rules stop at 700 px, so this width should be unchanged from set 1809).
+4. (open) `overlap.cjs --widths 561,600,700` exit 0 (the band rules touch the same screens).
+5. (open) The 561 by 900 full run is not repeated; its last result (3 folds, set 1820) stands unless item 1 to 4 show a change.
+- Queue status: five items written. Next: item 1.
+## Set 1821 closed: the regression pass after the band fixes
+1. DONE: `fold-check --width 600 --height 900` over 426 routes: 0 folds.
+2. DONE: `fold-check --width 390 --height 844` over 426 routes: 0 folds.
+3. DONE: `fold-check --width 768 --height 1024` over 426 routes: 0 folds.
+4. DONE: `overlap.cjs --widths 561,600,700`: 0 overlaps across 1,278 screens (1,242 with a header).
+5. Not repeated, as written: the 561 by 900 result stands at 3 folds (Gem 3D, Vault Boost, Vault Rush; the cabinet layout, for the art lane).
+- Set 1821 closed. The 561 to 700 band is clean at 600 and 561 except those three cabinet folds, and the phone and tablet widths are unchanged. Next: set 1822, written from a fresh lens: the three cabinet folds need an art-lane decision, so the next lane-owned lens is the Keno and Bingo screens at 561 by 900 with their number grids (grid cell sizes are lane-owned in app.css).
+
+
+## Set 1822: Keno and Bingo number grids at 561 by 900
+1. DONE for bingo: fold 0 at 561 by 900 and 390 by 844 (UI-1820-3). Keno's fold at 561 by 900 was 0 before UI-1822-1 and is 1 after it (item 3).
+2. DONE: smallest Keno cell 45 px, Bingo cell 58 px (both above the 44 px target).
+3. DONE, decision: at 561 by 900 the sticky Keno bet line (82 px tall, top 818) covered the stake chips (789 to 849 px) on first view. UI-1822-1 (`css/app.css`, end of file, same band as UI-W336) makes `body .game.keno .bj-panel > .bet-line` static in the 561 to 700 px portrait band. The `body` prefix is needed: the earlier `.game.keno` rule at the 1483 line is later in the file and wins at equal specificity, which is why the first attempt did nothing. Rejected: shrinking the board to lift the chips 31 px (more fiddly for the same result, and it would change the 390 layout). Trade-off recorded: Play now ends at 933 px, so `fold-check --ids keno --width 561 --height 900` reports 1 fold. The chips are the tap targets a player needs first, and Play is one scroll away, the same choice UI-W336 made at short phone heights.
+4. DONE: `audit.cjs --ids keno --widths 390,561` exit 0; `fold-check --ids keno --width 390 --height 844` reports 0 folds.
+- Set 1822 closed with the Keno trade-off above. Known limit: keno's Play at 561 by 900 sits one scroll below the fold.
+- Next: set 1823, written from the Vision list at the start of the next run.
+
+## Set 1823: the 561 by 900 fold run after the Keno change (queue)
+1. DONE: `fold-check --width 561 --height 900` over 426 routes: 6 folds (exit 1). Gem 3D 901 px, Gem HD 902 px, Vault Boost 904 px, Vault Rush 905 px (SPIN, the cabinet layout); Keno and Keno Boost 933 px (Play, from UI-1822-1). Output: `scratchpad/fold561-1823.txt`.
+   - Keno, Keno Boost: the trade-off in set 1822 item 3, recorded.
+   - Gem HD: set 1820 listed three folds (Gem 3D, Vault Boost, Vault Rush) and did not list Gem HD. It is now 2 px over. Cause not established; the 1820 stage padding was reverted, so the likely source is a merge from another lane. Next: `blocks561.cjs gemhd` against the set 1820 commit to see which.
+2. (open) Find the cause of the Gem HD fold: check out the commit before the 1820 band rules into a scratch worktree, measure `fold-check --ids gemhd --width 561 --height 900`, and compare with HEAD. Check: the cause is named in these notes, and either a fix ships or the item is parked under "Blocked" with the evidence.
+3. (open) Keno Play above the fold at 561 by 900 without covering the chips: measure whether a 4 to 6 px cut in the keno board's top margin in the band brings Play to 900 with the static bet line. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds, and `kenopos.cjs` keeps the chips above the bet line. If it does not clear, park it.
+4. (open) Keno "Your numbers" wrap at 561: the header's second row. Check: `overlap.cjs --ids keno --widths 561,600` exit 0 and the header is one row at 561 (or the wrap is recorded).
+5. PARKED (decision), Cabinet SPIN folds (Gem 3D, Gem HD, Vault Boost, Vault Rush) at 561 by 900: measure the cabinet HUD's own height in the band, and state the art-lane decision in these notes rather than changing the art lane's files.
+2. DONE, not reproduced: Gem HD measured 0 folds at 561 by 900 on two runs on the current main (`fold-check --ids gemhd --width 561 --height 900`). The 902 px reading came from the tree state of that one full run, and the cause is not established. Likely a timing effect (a late backdrop image changing the stage height), not checked. Settled by the next full 561 by 900 run (item 6 below).
+3. PARKED, decision: Keno Play needs 33 px to clear the 900 px fold at 561, and the static bet line is 82 px tall. The keno cells are already at 45 px (the 44 px tap minimum), so the board cannot shrink. Only the bet line's padding (10 px top, 12 px bottom) and its 14 px margin are left to take, about 10 px, which does not clear the fold. Keep the trade-off from set 1822 item 3: the chips stay visible and Play is one scroll away.
+4. DONE: Keno's header is one row at 561 and 600 (25 px tall, `.game-head` measured at 561, 600 and 390; the 390 header is two rows by design). `overlap.cjs --ids keno,kenoboost --widths 561,600`: 0 of 4 screens overlap. The "Your numbers" wrap in set 1822 is not reproduced in the header.
+- Queue status: items 1, 2, 4 done; item 3 parked with its evidence; item 5 open.
+
+6. DONE: full `fold-check --width 561 --height 900` run after set 1823 (426 routes): 5 folds, the expected set: Gem 3D 901 px, Vault Boost 904, Vault Rush 905 (SPIN, the cabinet layout), Keno and Keno Boost 933 (Play, the trade-off). Gem HD 0 (not reproduced, see item 2). Output in `scratchpad/fold561-1823b.txt`. Earlier: expect Keno and Keno Boost (the trade-off) and the cabinet SPIN folds (Gem 3D, Vault Boost, Vault Rush), and no others. Any other route is a new finding to act on.
+- Set 1823 queue status: items 1, 2, 4 done; item 3 parked; items 5 and 6 open.
+
+- Parked, item 5 (Cabinet SPIN folds): a plaque padding rule (`.plaque` 14 to 8 px bottom, scoped to the Gem and Vault machines in the band) was tried. It moved Gem 3D's SPIN down to 909 px (worse) and left Vault Rush at 905, so it was reverted (`git diff` clean). Cabinet heights are set by the reel frame (304 px) and the HUD (242 px); the fix belongs to the art lane's cabinet, not to a band rule. Decision: the three cabinet folds stay recorded for the art lane.
+- Set 1823 closed. Next: set 1824.
+
+## Set 1824: the 561 band's accessibility and tap checks (queue)
+1. DONE, exit 0 (583 dialogs, 0 focus failures): `focus-return.cjs --width 561 --height 900` (focus returns to the opener after Escape in every Paytable and "Your numbers" dialog at the band's width).
+2. DECIDED, no fix (measured): `tap-gap.cjs --width 561 --height 900`: 286 pairs closer than 8 px, on 2 of 427 routes, Roulette and Roulette Boost (143 each). Every spot is 44 px, the tap minimum, and the gap between spots is 2.1 px (`--list --ids roulette`). An 8 px gap would widen the number table past the 561 column, so the 44 px minimum wins; recorded as a limit. The check is a measurement and stays exit 0.
+   (Original item:) `tap-gap.cjs --width 561 --height 900`: count the pairs of small controls under 8 px apart; fix the worst pair in the band if the fix is one CSS rule. Check: the count falls and `audit --ids keno,bingo --widths 561` stays exit 0.
+3. (open) `small-text.cjs --below 11` at 561 by 900: name the classes under 11 px in the band; if one class is responsible for most of them, raise it in the band only. Check: the count falls and `fold-check` at 561 by 900 still shows only the set 1823 folds.
+4. (open) `text-widows.cjs --ids lobby --widths 561`: count one-word last lines in the lobby's text at the band's width. Check: 0, or a recorded limit.
+5. DONE: `contrast --dialogs --widths 561 --height 900`: 582 dialogs measured, CONTRAST clean on 425 screens at 561 px (exit 0; `scratchpad/contrast561d.txt`). (about a minute): every dialog's text meets WCAG AA. Check: exit 0, or the failing line named and fixed.
+- Set 1824 closed: items 1 to 5 done; item 2 decided with its measured limit (roulette spacing).
+
+## Set 1825: next queue (written now, started next)
+1. DONE: Cabinet SPIN at 561 by 900 for Gem 3D, Gem HD, Vault Rush and Vault Boost (was 901, 905, 904 px, set 1823). Two band rules at the end of `css/app.css`: UI-1825-1 hides the Vault cabinet's empty play-mode note (18 px reserved, filled only when Turbo and Auto are off; the Gem cabinet already hid it in `scene.css`), and UI-1825-2 closes the 6 px gap above the Gem cabinet's play-mode row. Win-lines and the HUD are unchanged. Checks: `fold-check` at 561 by 900 for the four ids: 0 folds; at 390 by 844 for Gem 3D and Vault Rush: 0 folds; `overlap.cjs --root .stage` at 561 and 390: 0 of 8; `audit --ids gem3d,gemhd,vaultrush,vaultboost --widths 390,561` exit 0. Original item: measure the HUD's 242 px and the win-lines strip (51 px) before the rule (`blocks561.cjs vaultrush`), SPIN 839 to 905 px (the set 1823 parked item): measure how much of the HUD's 242 px is the three-cell row, and whether the win-lines strip (51 px) can sit beside the reels in the band. Check: `fold-check --ids gem3d,vaultrush --width 561 --height 900` reports 0 folds, or the blocker is recorded with the measured cause.
+2. DECIDED, trade-off kept: Keno Play at 561 by 900 measured again. A band-only spacing rule (odds-row margin to 0, chips margin to 6 px, bet line margin 4 px and padding 4/6 px) gained only 10 px (933 to 923 px) and moved the chips down, so it was reverted (`git diff` clean). The last 23 px sit in the board above the chips, and the board's 45 px cells are at the tap minimum. Keno stays one scroll short of the fold at 561 by 900.
+   (Original item:) Keno Play above the fold at 561 by 900 (set 1822 trade-off): test whether the bet line's own padding and its 14 px margin, reduced in the band only, bring Play under 900 without covering the chips. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds and `kenopos.cjs` keeps the chips above the bet line; otherwise keep the trade-off and say why.
+3. DONE: `audit --ids lobby --widths 561` exit 0 (the lobby's layout checks at 561 by 900, including the Jump button's reach). Lobby tile count above the fold is not re-measured here.
+   (Original item:) Lobby tile grid at 561 by 900: count the tiles visible above the fold and check the Jump button is reachable by one tap. Check: `audit --ids lobby --widths 561` exit 0.
+4. DONE: the default root `.game-head` checked 0 lobby screens (no header there), so that run meant nothing. Re-run with `--root .hero-text`: `overlap.cjs --root .hero-text --ids lobby --widths 561,600`: 0 of 2 screens with an overlap, 2 of 2 checked.
+   (Original item:) `overlap.cjs --ids lobby --widths 561,600` (the lobby's own text overlaps) exit 0.
+5. (open) `fold-check --width 390 --height 844` full run after set 1824's shared-file merges: expect 0 folds.
+5. DONE: `fold-check --width 390 --height 844` over 426 routes after the set 1825 changes: 0 folds (`scratchpad/fold390-1825.txt`).
+- Set 1825 closed: items 1, 3, 4, 5 done; item 2 decided (the Keno trade-off stands, measured twice).
+
+## Set 1826: the phone-height and landscape measurements (queue)
+1. DONE: `fold-check --width 390 --height 780` over 426 routes: 92 folds, the known count (`scratchpad/fold390x780-1826.txt`). Worst: Deal at 839 px on Switch Grid Boost, Baccarat and Baccarat Boost (59 px over); Roll at 837 on Dice Duel and Dice Duel Boost; Spin at 838 on Ring Echo Boost; Draw at 834 on Lottery. The fold is 60 to 80 px over on the worst routes, so no single band rule clears them without changing the 844 px layout. No fix; the 780 target stays the owner's decision.
+   (Original item:) `fold-check --width 390 --height 780` over all routes: list the routes that fold and their bottoms (the set 1820 note has 92 known). Check: the list is written here with the biggest offender named; no fix unless a single band rule clears a route without changing 844 px. The 780 px target stays the owner's decision (see REVIEW.md).
+2. DECIDED, recorded limit: `landscape-check.cjs` (844 by 390 and 667 by 375): 854 screens, sideways scroll 0, dialog Close out of reach 0. Main action below the viewport on 7 screens, all at landscape heights: Bingo Call (438 and 443 px), Lottery Draw (663 and 673 px), Marbles Start race (447 and 497 px), Pack Rip (412 px at 375 tall). The tool counts these as a height limit, so no fix. The page scrolls to each action, and the 375 to 390 px landscape band is not a target.
+   (Original item:) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
+3. (open) `dialog-widows.cjs` at 390 px: exit 0. Check: 0 widows, or each named paragraph fixed in the dialog's own copy.
+4. DONE: `tap-gap.cjs --width 390 --height 844`: 0 pairs closer than 8 px across 0 of 427 routes (`scratchpad/tap390-1826.txt`).
+   (Original item:) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
+5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
+- Set 1826 items 3 and 5 DONE: `dialog-widows.cjs` at 390: 583 dialogs, 1,345 paragraphs, 0 one-word last lines (exit 0). `fold-check --width 768 --height 1024`: 0 folds across 426 routes.
+- Set 1826 closed: item 1 (92 folds at 390 by 780, the known count, the worst 59 px over, owner's decision), item 2 (landscape: 7 actions below, recorded), item 3, item 4 (0 tap pairs at 390), item 5 all done.
+
+## Set 1827: the 390 band's picture, title and focus checks (queue)
+1. (open) `picture-gap.cjs --min 10` at 390 px: count the games whose picture sits under 10 px from its neighbours. Check: the count is recorded; the worst game is fixed only with a band-free rule that keeps the picture's aspect ratio.
+2. (open) `title-sizes.cjs` at 390 px: at most two title font sizes per width. Check: exit 0; any third size is named and matched to its neighbours.
+3. (open) `small-text.cjs --below 11` at 390 px over all routes: expect 0, as at 561 (set 1824). Check: exit 0, or the classes named and raised.
+4. (open) `focus-contrast.cjs --width 390 --height 844` (WCAG 1.4.11, 3:1): exit 0. Check: exit 0, or each failing focus ring named with its background and fixed in the control's own rule.
+5. (open) `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines. Check: exit 0.
+- Queue status: set 1827 written; item 1 next.

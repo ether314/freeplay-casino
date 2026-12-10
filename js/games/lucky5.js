@@ -113,6 +113,17 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
     paint();
   }
 
+  // A resting layout, so the fifteen cells are not bare cream squares before the first spin (art lane, queue 573 item 160): the first stops, stepping by 7, whose
+  // three lines pay nothing in this paytable, so the grid never looks like a win nobody played.
+  const restingStops = () => {
+    for (let k = 0; k < STOPS; k++) {
+      const stops = Array.from({ length: REELS }, (_, i) => (k + i * 7) % STOPS);
+      if (lines(stops).every((line) => linePay(line, pay) === 0)) return stops;
+    }
+    return Array(REELS).fill(0);
+  };
+  paintSymbols(lines(restingStops()));
+
   paint();
   root.append(
     h(

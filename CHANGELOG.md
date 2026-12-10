@@ -2,6 +2,63 @@
 
 - Four dice; the spread from the lowest to the highest face pays and those dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 
+## Art lane: the Breaker lobby tile is sharper at 125 percent
+
+The Breaker tile uses a larger copy of its picture at 125 percent screens on desktop and on phones. The 263 and 282 px boxes now read 38 dB or better against the full picture in Chromium (they read 37 dB). The 1x, 1.5x and band copies are unchanged.
+
+## Art lane: the Mines lobby tile is sharper on desktop and at 125 percent
+
+The Mines tile picks a larger copy of its picture at 1x and at 125 and 150 percent screens. Every desktop width now reads 38 dB or better against the full picture in Chromium, where some were 35 to 37 dB. The phone bands and the 2x copy are unchanged.
+## Art lane: the Plinko and Pachinko backdrop lights sit further back
+
+The soft, out-of-focus lights behind the Plinko and Pachinko boards were still bright enough to read as bubbles over the pegs. They are now dimmer, so the pegs, the ball and the prize slots stand out.
+
+## Art lane: the Penalty Shootout pitch is lit grass, not a dark slab
+
+The grass under the goal was almost black-green. It is now a brighter turf with soft mown bands; the goal line and the penalty box markings, the keeper and the ball are unchanged.
+
+## Art lane: Lucky Five shows symbols on its reels before the first spin
+
+Lucky Five and Lucky Five Boost showed fifteen empty cream squares until the first spin. The reels now rest on a set of symbols that pays nothing, so the game looks ready to play and nothing looks like a win you did not play.
+
+## Art lane: Horse Race lanes show mown turf stripes
+
+The six Horse Race lanes were flat green bars. The turf picture now has soft light and dark mown bands across the track and a gentle shade along the top edge, so the lanes look like grass. The start line, the checkered finish, the horses and their numbers are unchanged.
+
+## Art lane: Scratch Card shows its gold foil before you buy a card
+
+Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
+
+On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px, and the HUD labels are set larger so they still read at 11 px or more.
+
+## UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800
+
+On phones up to 380 px wide, held upright, the header above each game's board is 2 px shorter. The Deal of Rope Knots, Rope Knots Boost, Bead String and Bead String Boost now sits above the bottom edge at 360 by 800 (it was 1 to 2 px below it). Other games' headers move up the same 2 px at this width only.
+
+## UI lane: Roulette stays inside the screen at 667 by 375
+
+The landscape two-column layout for Roulette and Roulette Boost now starts at 760px wide. At 667 by 375 the table (495px) and the bet panel (452px) cannot share the screen, so the page scrolled 123px sideways; that screen keeps its earlier layout.
+## Art lane: the lobby tiles on a 360 px phone at 125 percent read sharper
+
+On a phone about 360 px wide set to 125 percent, the Gem Breaker and Mines lobby tiles now use whole-picture copies sized for that tile (540 and 640 pixels), which read 41.7 dB or better and 42 or better respectively, where the old copies read 41.7 and 39.1. Phones on either side of that width keep their copies.
+
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop no longer has a mis-framed picture
+
+On a desktop screen set to 125 percent, the Gem Breaker tile used a copy whose framing was wrong at one tile width (it read 22.9 dB there). It now uses a 540 pixel copy of the whole picture, which reads 39.8 dB or better at every desktop tile width. The copy is 9.2 KB on disk. Phones and other screens keep their copies.
+
+## UI lane: Sic Bo, Keno and Keno Boost's bet controls no longer cover the board on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter, Sic Bo and Sic Bo Boost put the felt and bets beside the bet panel, and Keno and Keno Boost put the board beside the bet bar. At 844 by 390, Sic Bo had 16 overlapping pairs per route and Keno 10; both are now 0. At 667 by 375, Keno still has 8 pairs, recorded in the lane notes.
+
+## UI lane: Pick Three's bet panel no longer covers the picks on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Pick Three and Pick Three Boost put the bet panel beside the number picks, not over them. The overlaps were 20 pairs per route at 844 by 390; there are now none.
+
+## UI lane: Roulette's bet panel no longer covers the table on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Roulette and Roulette Boost put the bet panel beside the table, not over it, so the chips and tools no longer overlap the number tiles. The overlaps were 16 pairs per route at 844 by 390; there are now none, and Spin is on screen.
 ## Games lane: new game Gap Dice and Gap Dice Boost
 
 - Four dice put in order; the biggest gap between neighbors pays and the dice beside it are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
