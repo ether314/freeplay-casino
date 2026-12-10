@@ -53822,3 +53822,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. (open) The 390 by 844 and 768 by 1024 fold checks stay at 0 after the band fixes. Check: `fold-check --width 390 --height 844` and `--width 768 --height 1024` both report 0 folds.
 - Queue status: five items written. Next: item 2 (Marbles, the smallest fold).
 
+## Set 1818 progress
+- Item 2 DONE: Marbles at 600 by 900. UI-1818-1 (`css/app.css`, end of file): in the 561 to 700 px band in portrait, the track (`.gs-canvas`) is capped at 528 px (was 561), so Start race sits in view (fold 0 at 600 by 900 and 390 by 844; `audit --ids marbles --widths 390,600` clean; `marbles600.png` read by eye: the track, the lanes and the finish line read clearly).
+- Next: item 1 (Baccarat, 64 px over), then item 3 (Six Symbols, 111 px over).
+
