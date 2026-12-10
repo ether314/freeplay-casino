@@ -52973,3 +52973,6 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 
 - Set 1744 item 1 (done 2026-12-10): `node tools/ui/audit.cjs all --widths 390` exit 0: layout 387 screens, contrast 389, keyboard 388, arcade HUD 9 routes. Clean; no change needed.
 - Set 1745 item 2a: started (lobby top bar at 320 by 568).
+- Set 1745 item 2a (checked 2026-12-10, no change): at 320 by 568 the lobby top bar is two rows by design: balance chip and sound button on row one, "Your numbers" full width on row two (css/app.css 737 to 739). overlap-check 320x568 lobby: 0 pairs. Screenshot read by eye: nothing cramped or clipped. Decision: keep.
+- Set 1745 item 2b (checked 2026-12-10, no change): game headers at 1280 by 800 (dice, keno, slots, roulette, blackjack, lottery, baccarat, sicbo, mines) render one visible row. The 2 to 12 px offsets come from the visually hidden H1.sr (1 px) and from centering. Decision: no change.
+- Queue remaining: 2c (lobby PLAY label sizes at 390), 2d (slots family dock above the bottom edge at 390), 2e (landscape hero title line count at 844 by 390).
