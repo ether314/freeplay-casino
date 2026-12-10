@@ -52412,3 +52412,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1693): none done. Start: item 1.
 - set 1693 item 1 (Dice landscape overlap, 844 by 390): CAUSE FOUND, and it is by design. css/app.css line 1468 makes `.game.dice .bj-panel` sticky at the bottom of the screen at 561 px wide and up, when the screen is 900 px tall or less (the same kind of dock as Keno and Mines). The stat strip (MULTIPLIER, PROFIT ON WIN) scrolls behind the pinned Roll panel, the way content scrolls under a sticky top bar. The overlap tool does not measure text, so it did not flag it. Decision: keep; no change. The set 1692 finding is closed as expected behaviour of a pinned dock.
 - Queue status (set 1693): item 1 closed (by design). Next: item 2 (read the Pack Rip and Dragon Tiger end-of-page shots).
+- set 1693 item 2 (Pack Rip at 390 by 844 and Dragon Tiger at 390 by 664, end-of-page, read by eye): Pack Rip: the rack, the card, the Rip pack and Binder buttons and the copy in view, nothing under the top bar. Dragon Tiger: the side buttons, the chips, BET with Deal, and the copy in view. Pass.
+- set 1693 item 3 (landscape 844 by 390, scroll 300, Dice Race and Dice Thirteen read by eye; Dice Run taken, not read): Dice Race: bet row and Race in view; Dice Thirteen: Roll and bet row in view, the message scrolled under the top bar as intended. Pass for the two read.
+- set 1693 items 4 and 5 (Vision: the routes with a stat strip; the landscape finding list): deferred to set 1694 item 4; the finding is closed (sticky dock, by design).
+
+## Set 1694 (written when set 1693 closed; each item names its check)
+1. Dice Run at 844 by 390 (scroll 300, `dicerun-844-s300.png`), read by eye: bet row and Roll in view.
+2. The stat-strip routes at 844 by 390 (`grep -l "MULTIPLIER\|WIN CHANCE" js/games/*.js` lists them): shots at scroll 300, read by eye; record the count of routes whose stat text is hidden by the pinned dock, as a list. No change in this set; the list is the deliverable.
+3. Chip tap sizes on Dice Race at 390 by 664: `audit.cjs check --ids dicerace --widths 390` (the tap-target rule) exit 0.
+4. Landscape Pack Rip at 844 by 390 (scroll 300), read by eye: the rack and card, the Rip button in view.
+5. Record the Dice-family and stat-strip results in the notes and close set 1693 and 1694 with one line each.
+- Queue status (set 1694): none done. Start: item 1.
