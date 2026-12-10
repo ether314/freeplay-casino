@@ -51939,3 +51939,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Lobby hero card at 320 by 568 is 320 px bottom (set 1597): try a 4 px lower hero padding bottom only if the first tile is unchanged. Check: the TILE line in this file unchanged and the hero bottom recorded.
   5. Text widows on the lobby at 320 (the narrowest phone; set 1606 covered 768). Check: `text-widows --ids lobby --widths 320` 0 one-word last lines.
 - Start: queue item 2 (1280 by 800 overlap sweep).
+- set 1632 (queue 2 of set 1631): the 1280 by 800 overlap sweep on all routes after sets 1607 and 1615: chunk 00 (97 routes) 0 pairs; chunk 01 (76) 0 pairs; chunk 02 (88) 0 pairs; chunk 03 (77, 134 behind a modal) 0 pairs. All four exit 0. No new pair on desktop.
+- Queue status (set 1632): item 2 done. Next: item 1 (Keno's Play at 390 by 664; a 40 px board bottom margin at max-height 664). Start: item 1.
