@@ -8827,6 +8827,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (lobby at 568 by 320): overlap 0, clip 0, tap targets under 44 px 0 (18 checked).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1507 (2026-12-10): the committed phone bar and the final 568 by 320 list
+- Item 3 done: 390 by 844 fold census, two halves: 0 folds (198 + 198).
+- Item 2 done, decided scroll: Bingo's third look: Call 493 px; to bring Call above 320 px the right column needs about 140 px cut from the stat strip (120 px), the caller ball (92 px) and the Call button (60 px), more than a third try should take. Decided scroll at 568 by 320, recorded.
+- Item 1 done, with a tool fix: tools/ui/landscape-check.cjs looked only for roll, spin, deal, draw, flip, play, walk, pick, start and bet, so it missed Call, Drop, Launch, Rip pack, Buy card and Start race, and it reported 0 for Bingo, Pack Rip and Marble Race. It now uses fold-check.cjs's label list (shared tooling; the old labels all still work). Re-run at 568 by 320, both halves: Bingo Call 493, Dice Race and Dice Race Boost Race 437 (both on the set 1502 commit too: an existing fold, not caused by this set), Marble Race Start race 402, Pack Rip Rip pack 628, Lottery Draw 661. Gem Swap has no button label (its board is 380 px tall, decided). Decided scroll at 568 by 320: all of these.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1508 (start item 1 next)
+1. Dice Race at 568 by 320 (Race 437 px, existing; the boost 437): a compact single column with the bet tools in one row, since the two-column rule overlapped its bet tools (36 pairs, set 1504). Check: fold-check 0 folds and overlap-check 0 pairs on dicerace and diceraceboost at 568 by 320. Two tries at most, then a decided scroll.
+2. The landscape committed bars with the corrected labels: landscape-check at 844 by 390 and 667 by 375, both halves. Check: the list recorded; only Lottery's Draw expected, but any Call, Drop, Launch, Rip pack, Buy card or Start race that shows is named and decided.
+3. The lobby tile clip at 844 by 390 and 667 by 375 (clip-scan on the lobby). Check: 0 clipped text at each size.
+
 ## Queue for set 1507 (start item 1 next)
 1. The full landscape sweep at 568 by 320 (landscape-check.cjs, both halves), to record the final decided list after sets 1503 to 1506. Check: the list is the decided set only (Lottery, Pack Rip, Gem Swap, Gem Breaker-free; Bingo, Marble Race and the coin and gem games as recorded), with no new route.
 2. Bingo's third try at 568 by 320 (the caller strip and stat strip compacted to one row each, the card at 44 px cells). Check: Call at or above 320 px, tap-size 0 under 44 px, overlap 0 pairs. Two tries have failed to bring Call above the fold, so this is the last try before a decided scroll.
