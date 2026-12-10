@@ -6011,3 +6011,17 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Still below (24): Switch Grid (346, games lane's risk row), Pick Box (383, structural), Zigzag (384, structural), Symmetry Grid (432 and 449, games lane's controls), the Lottery (661, structural), Slots and the sins and gem/vault stage routes (structural, set 1277).
 - Next: Vision items (1) the stage rule and (3) the Dragon Tiger caption; both are decisions the lane has recorded as trade-offs unless a cheaper rule appears.
+
+## Set 1282 (2026-12-10): Dragon Tiger caption (Vision item 3): tried, reverted, recorded
+- Tried: moving the message row above the table. The message row is empty on this screen; the caption "Pick a side and a stake, then deal." is drawn inside the table (felt), so moving the row changed nothing visible. Reverted; css/app.css unchanged.
+- Recorded trade-off: the caption sits below the fold in this size. The side buttons, the table, the bet controls and Deal are on screen; the caption is secondary text. A fix would be a change to dragontiger.js (the caption's place in the felt), which is the games lane's file, so it is logged for that lane rather than changed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item (1), the stage rule, unless a cheaper rule appears; otherwise a fresh Vision list (the lane's notes hold the five items from set 1277).
+
+## Set 1283 (2026-12-10): Switch Grid and boost (2 routes cleared)
+- Rule UI-O1283-1 (switchgrid, base class shared by the boost): the board in a 232 px left column; the bet panel at the top of the right column (chips 86%, bet-line gap and Deal margin zero); the Calm/Wild row (the games lane's risk row, `sg-risk`) under the bet panel; the message under the board. Before: the bet panel began at 198 px and Deal ended at 346 px.
+- Measured: Deal on screen on both routes (main action below the viewport 0); sideways 0. Screenshot checked (sg1283.png): board and Deal on screen; the Calm/Wild row is at the bottom edge (partly visible); the message is below the fold (feedback text).
+- Trade-off recorded: the message and, partly, the Calm/Wild row sit at or below the fold in this size. The row is a control: the player can scroll to it. Logged for the games lane in cross-lane notes.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining 22 below-fold routes; Pick Box and Zigzag (structural), the Symmetry Grid (games lane), the stage routes (Vision item 1).
