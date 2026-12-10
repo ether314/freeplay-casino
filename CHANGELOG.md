@@ -1,6 +1,9 @@
 ## Art lane: Twin Reels shows its reels
 
 The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
+## UI lane: Six Symbols and its boost put Roll above the fold at 481 to 560 px
+
+The same reorder as Dice Roll: at 481 to 560 px wide, the bet bar (chips, bet, Roll) sits under the title and above the dice stage. Roll was 1076 px down at 533 by 768 and is in view now. Both Six Symbols routes; audit clean at 481, 533 and 560.
 
 ## UI lane: Dice Roll puts its Roll button above the fold at 481 to 560 px
 
