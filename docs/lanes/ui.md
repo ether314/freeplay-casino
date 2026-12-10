@@ -52952,4 +52952,6 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. Dialog contrast on a phone held sideways: `node tools/ui/audit.cjs contrast --dialogs --widths 844 --height 390`, exit 0 or each line named with its fix.
 2. One line in `docs/lanes/README.md` (the layout-audit list) for `contrast --dialogs`. Check: `grep -n "contrast --dialogs" docs/lanes/README.md` finds it.
 3. Close set 1743: one line each, then ship.
-- Queue status (set 1743): none done. Start: item 1.
+- set 1743 item 1 (dialog contrast at 844 by 390): 510 dialogs measured on 389 screens, clean, exit 0. Pass.
+- set 1743 item 2: the `contrast --dialogs` line is in `docs/lanes/README.md` under the layout-audit list, after `clip-scan`. Check: the grep finds it (done).
+- Queue status (set 1743): both done. Next: write set 1744 from the Vision list.
