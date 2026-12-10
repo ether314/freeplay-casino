@@ -16147,3 +16147,16 @@ QUEUE 138 (written 2026-12-10, each item names its check):
 - (c) Standing: `machine-bg-draws.cjs` default views on the default routes (`node tools/playtest/machine-bg-draws.cjs`), exit recorded; `badge-overlap.cjs --width 390 --gap 0` unchanged.
 
 NEXT (queue 138, written 2026-12-10): (a) measure the 1.1x request and overdraw for greed.
+
+## Queue 138 results (2026-12-10)
+
+- (a) DONE, measured (Greed, 1024x667, narrowest draw 968 CSS px, request log `sin-requests2.cjs` in the scratchpad): density 1.01 requests 1760, density 1.1 requests 1760, density 1.25 requests 1760, density 1 requests 1400. Overdraw of the 1760 copy: 1.80 at 1.01x (978 device px), 1.65 at 1.1x (1065), 1.45 at 1.25x (1210). So the band from just above 1x to about 1.21x is over the 1.5 cap. The old pair at the same densities requested 2400: 2.48, 2.25, 1.98. Improved, not clean. Known limit, recorded here and in queue 139.
+- (b) Pride decision: unchanged, still blocked (queue 135 bullet). WebP lossless not tested yet; queue 139 (b).
+- (c) Standing: not run this pass.
+
+QUEUE 139 (written 2026-12-10, each item names its check):
+- (a) Close the band with finer rungs for the six Sins families: add rungs 1.1 and 1.2 so every density's copy is at most 1.5 times the narrowest draw at that density. Copies: 1.1 → about 1.12 × 1247 × 1.1 = 1534, so 1540; 1.2 → about 1676, so 1680. Caps: 1.1 → 1.5 × 968 × 1.1 = 1597; 1.2 → 1742. Check: `backdrop-ladders.py sin-greed` plan reads 42 dB or more at each rung; `machine-bg-draws.cjs` with `VIEWS` at 1024x667@1.01, 1024x667@1.1 and 1024x667@1.2 on the six routes: exit 0.
+- (b) Pride (blocked): try WebP lossless and a 1452-px copy: bytes and dB at 1247 px (the 1x draw). Check: one measured line in its Blocked bullet; if lossless reads 42 dB under 100 KB, unblock and apply the ladder; else leave the decision.
+- (c) Standing: `node tools/playtest/machine-bg-draws.cjs` (default views and routes) exit recorded; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 139, written 2026-12-10): (a) add rungs 1.1 and 1.2 to the six Sins families and plan one.
