@@ -6691,3 +6691,7 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - 667 by 375: 361 screens, 15 below, sideways 0, Close out of reach 0. 844 by 390: 361 screens, 15 below, sideways 0, Close out of reach 0.
 - Both lists are the known set (stage art, the sins group, gem and vault, Lottery). The three games added in set 1357 do not fold at either height.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1359 (2026-12-10): the new games (Code Breaker, Magic Square, Subset Sum and their boosts) pass the same checks as Latin Check
+- name-check, title-check, return-text (screen; no Paytable control on these routes), dialog-widows (12 dialogs, 0 one-word last lines), text-widows (2226 paragraphs and titles, 0), focus-return at 390 by 844 (12 dialogs, focus returned each time), keyboard (6 screens) and contrast at 390 and 1280 (12 screens): all clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
