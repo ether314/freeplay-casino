@@ -7048,3 +7048,17 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 320 px phone (the narrowest bar in REVIEW.md) over the whole list: `audit.cjs --widths 320` clean. Check: exit 0 written here.
 - Next: item 5 (the 320 px audit over the whole list).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1390 (2026-12-10): Vision 5, the layout audit at 320 px over the whole list: clean
+- `audit.cjs --widths 320` on the merged tree: AUDIT clean across 369 game screens and the lobby. Exit 0.
+- No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1390, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; Lottery the only fold at 412 by 915; 15 below at 667 by 375).
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+4. The overlap census at 412 by 915 over the games lane's newest routes (the docks and any new pair). Check: the count written here; fixes only on the lane's own rules.
+5. The 360 by 800 portrait bar (secondary, set 1351) after the new routes: `fold-check --width 360 --height 800` over every route. Check: the fold count written here; each new fold gets its rule in its own section.
+- Next: item 5 (the 360 by 800 fold check over every route).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
