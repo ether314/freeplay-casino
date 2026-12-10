@@ -52436,3 +52436,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: check the Mines landscape dock (844 by 390, scroll 300) read by eye, since mines.js is in the stat-strip list.
 5. Close set 1694 and 1695 with one line each in the notes and a CHANGELOG line for any fix.
 - Queue status (set 1695): none done. Start: item 1.
+- set 1695 item 2 (stat-strip routes at 844 by 390, scroll 300, read by eye): Dice: the pinned Roll dock covers the scrolled stat strip while scrolling (sticky, by design; set 1693). Mines: the bet row and Start in view, no stat strip on this route's landscape view. Multiplier Duo: the PRIZE and MULTIPLIER boxes and the bet row side by side, nothing hidden. No change. Stat text hidden for good: none found.
+- set 1695 item 4 (Mines landscape dock, read by eye): bet row, chips and Start in view below the top bar. Pass, no change.
+- set 1695 item 1 (Dice Run, the set 1693 shot): still NOT read; open.
+- set 1695 item 3: not needed (nothing hidden for good).
+- Queue status (set 1695): items 2 and 4 done; item 1 open (read dicerun-844-s300.png); item 3 not needed; item 5 closes sets 1694 and 1695 (done by this entry).
