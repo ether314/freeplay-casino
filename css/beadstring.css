@@ -1,0 +1,27 @@
+/* Bead String (games lane): twelve beads on a ring (round = color A, square = color B), the mirror axes drawn as gold lines through the center, the period and mirror named below. */
+.beadstring { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.beadstring .game-head { width: 100%; }
+.bds-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.bds-svg { display: block; width: 100%; max-width: 250px; height: auto; margin: 0 auto; }
+.bds-ring { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 3; }
+.bds-axis { stroke: #f2c75c; stroke-width: 1.6; opacity: 0.75; stroke-linecap: round; }
+.bds-bead { stroke: #1b1230; stroke-width: 2.5; }
+.bds-bead.empty { fill: rgba(255, 255, 255, 0.08); stroke: rgba(255, 255, 255, 0.2); }
+.bds-bead.b0 { fill: #ffb3c0; }
+.bds-bead.b1 { fill: #8fd9e6; }
+.bds-mark { fill: #1b1230; font-size: 13px; font-weight: 800; pointer-events: none; }
+.bds-info { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.bds-risk { display: flex; gap: 8px; justify-content: center; }
+.bds-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.bds-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.bds-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .beadstring { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .beadstring .game-head { grid-column: 1 / -1; }
+  .beadstring .bds-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .beadstring .bds-svg { max-height: 170px; }
+  .beadstring .dice-message, .beadstring .bj-panel, .beadstring .hint { grid-column: 2; width: 100%; margin: 0; }
+  .beadstring .hint { display: none; }
+  .beadstring .bds-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .beadstring .bj-panel { gap: 6px; }
+}
