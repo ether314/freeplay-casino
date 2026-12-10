@@ -1,6 +1,9 @@
 ## Games lane: new game Stable Marriage and Stable Marriage Boost
 
 Three men and three women each rank the other side at random. The game runs the man-proposing Gale-Shapley method one proposal at a time, shows the matching it reaches and counts how many stable matchings the lists have (1, 2 or 3). The pair (stable matchings, men who got their first choice) pays; three stable matchings is rare. 96.0000% exact over all 46,656 sets of lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a single stable matching with 1 or 2 first choices). The simulator finds the stable matchings by brute force and checks that Gale-Shapley is stable and man-optimal on every set.
+## Art lane: the Gem Rush crown stays sharp on small tablet windows
+
+On a narrow window 601 to 660 pixels wide at about 110 to 120 percent scaling (a half-width browser window or a small tablet with the page zoomed in), the Gem Rush crown on the reels was a little soft in 160 of 542,700 window and scaling combinations checked (the lowest 39 dB of a 41 dB target). It now reads 41.1 dB or better in all of them; the diamond, the gems and the layout are unchanged.
 
 ## UI lane: Bit Flip and its boost fit a 568 by 320 phone; the landscape check waits for each screen
 
