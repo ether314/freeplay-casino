@@ -53194,3 +53194,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Paytable dialogs at 1024 by 768: the dialog is centred horizontally within 8 px. Check: a measured centre on `[role="dialog"]` at 1024 by 768 for dice and slots, recorded.
 5. Lobby hero at 844 by 390: the eyebrow sits above the heading, not beside it. Check: `.hero-eyebrow` bottom is at or above the `.hero h1` top at 844 by 390, recorded.
 - Queue status: item 1 starts now.
+
+### Set 1759 results (2026-12-10)
+- Item 1 (sound and more buttons at 320 by 568): both named ("Sound" and "Music, effects and volume"; the sound button's title carries its state). Pass.
+- Item 2 (Your numbers width at 1280 by 800): 120 px, under the 160 px limit. Pass.
+- Item 3 (game audit at 390 for dice, keno, slots, roulette): clean. Pass.
+- Item 4 (dialog centring at 1024 by 768): dice and slots, offset 0 px (left and right 192 px). Pass.
+- Item 5 (hero eyebrow above the heading at 844 by 390): NOT APPLICABLE as written. The eyebrow and the hero paragraph are `display: none` below 420 px of height (css/app.css line 1647, the landscape hero rule), by design, to fit the hero. The item's premise was wrong; recorded as a decided hide, no change.
+- Set 1759 closed.
+
+## Set 1760 (queued 2026-12-10; each item names its check)
+1. Lobby hero at 667 by 375: the heading is visible and not hidden (the 1647 landscape rule shows h1 at this height). Check: `.hero-card .hero-text h1` display and height at 667 by 375 recorded (non-zero height).
+2. Game screen title on the arcade routes at 1280 by 800: the title is one line. Check: `node tools/ui/title-sizes.cjs --widths 1280` exit 0 with the arcade routes' size recorded.
+3. Keno Paytable at 667 by 375: the dialog's Close is reachable. Check: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids keno` (already clean in set 1755; re-check after the next merge).
+4. Lobby tile art at 844 by 390: the art boxes keep their aspect ratio (no stretch). Check: a measured width/height ratio of `.tile .art` at 844 by 390 within 5 % of the value at 390 by 844.
+5. Lobby hero at 390 by 844: the claim line is visible. Check: `.hero .claim` display at 390 by 844 is not none (the claim is hidden only in landscape per the 1647 rule).
+- Queue status: item 1 starts now.
