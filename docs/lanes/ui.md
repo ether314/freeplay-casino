@@ -51809,3 +51809,4 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Give `overlap-check` a `--json` option that writes the pairs, so the sweep results can be compared between runs without reading the text. Check: `overlap-check --json FILE --ids keno` writes an array with the pair count matching the printed count.
   5. Compare the 390 by 844 overlap sweep against the last one (set 1575, 24 pairs): run it once more after the next merge and record any change. Check: the count in this file; any new pair is a finding and is recorded before the next ship.
 - Start: queue item 1 (lobby's first tile exemption).
+- set 1589 (queue 1): the lobby's first tile is printed as `TILE` with "accepted: a list entry" and is not counted as a fold. `fold-check --ids lobby --width 390 --height 664` exits 0 and prints the bottom (1792 px). keno still counts as a FOLD (1 fold at 390 by 664), so the game screens are unchanged.
