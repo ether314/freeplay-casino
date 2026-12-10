@@ -1,3 +1,7 @@
+## Art lane: sharper Gem Rush reel symbols on laptop and desktop screens
+
+The Gem Rush reel symbols (the diamond, the crown and the gems) are now drawn from the sharpest picture at every screen scaling on laptops and desktops. In a check of 999 window and scaling combinations 23 were a little soft (the diamond at 175 and 185 percent, the gems at 120 percent); 1 is now. Nothing about size or layout changed.
+
 ## Art lane: Longest Run shows a run of heads
 
 The lobby picture of Longest Run and Longest Run Boost is now a tail followed by a ringed run of three heads, not four heads like Quad Heads. Nothing changes in the game itself.
