@@ -1204,3 +1204,17 @@ export const artTugOfWar = () => {
   out.push(el('path', { d: 'M122 80 V52 L146 60 L122 68', fill: GOLD, stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
   return frame('tug', ...out);
 };
+
+export const artHatCheck = () => {
+  // a row of hooks with colored hats, three of them hung back on the hook above their own tag (outlined gold)
+  const out = [];
+  const cols = [PINK, SKY, TEAL, PEACH, GOLD, '#fffdf6', PINK];
+  cols.forEach((c, i) => {
+    const x = 16 + i * 25;
+    const right = i === 1 || i === 4 || i === 5;
+    out.push(el('rect', { x: x - 2, y: 84, width: 22, height: 24, rx: 5, fill: 'rgba(255,255,255,0.1)', stroke: right ? GOLD : 'rgba(255,255,255,0.4)', 'stroke-width': right ? 3.5 : 2 }));
+    out.push(el('path', { d: `M${x - 3} 70 q12 -26 24 0 z`, fill: c, stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    out.push(el('rect', { x: x - 6, y: 68, width: 30, height: 6, rx: 3, fill: c, stroke: INK, 'stroke-width': 2.5 }));
+  });
+  return frame('hats', ...out);
+};
