@@ -1,6 +1,39 @@
 ## Games lane: new game Tightrope and Tightrope Boost
 
 A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.
+## Art lane: the Gem Pairs lobby tile loads the picture for its own size
+
+The Gem Pairs lobby tile used to load a 1200 px picture at 1x and a 2400 px picture at 1.25x and 2x, drawn at 2.7 to 6.8 times their box. It now has sixteen density copies (420 to 1470 px, 10 to 25 KB) that stay within 1.5 times the narrowest box at every screen density. The game stage uses its own seven copies (queue 143).
+## UI lane: the Lottery's Draw button is on screen at 900 by 700
+
+On a short tablet screen (900 to 1100px wide and 700px tall or less), the Lottery's Draw button sat below the bottom edge. The gaps above it are tighter now, so the button is visible without scrolling.
+
+## Art lane: the Gem Pairs game stage loads smaller pictures
+
+The Gem Pairs game stage now has seven density copies (640 to 2400 px, 15 to 44 KB). On a 2x screen it loads the 1280 px copy (23 KB) instead of the 2400 px copy (83 KB). The lobby tile is unchanged.
+## UI lane: Lottery's numbers are easier to tap on tablets
+
+On tablets (900 to 1100px wide and 700px tall or more), the Lottery's 49 numbers are laid out in nine columns instead of seven, so each button can be 44px, the size the phone layout already uses. The grid is shorter in rows, so the Draw button stays on screen.
+
+## Art lane: the Pride stage backdrop uses the same six band-free copies
+
+Pride now has six density copies (1247 px sharp-coloured at 98 KB for 1x, then 1440, 1680, 1950, 2260 and 2400 px at 48 to 55 KB). The 1x to 1.2x screens no longer draw one copy at 1.8 times its box.
+
+## Art lane: the six plain Sins stages load one of six copies that fits the screen density
+
+Gluttony, Greed, Wrath, Envy, Sloth and Lust now have six density copies (1247, 1440, 1680, 1950, 2260 and 2400 px), each about 4 to 21 KB. At every density from 1x to 2x the copy drawn is at most 1.5 times the box it fills, on the narrowest window. The previous four copies drew up to 2.5 times the box between a 1x and a 1.25x screen.
+
+## Art lane: the Pride stage backdrop has a 1x copy with sharp colour, and the Sins stages load smaller pictures
+
+All seven Sins stages now have four density copies (1247 or 1400, 1760, 2100 and 2400 px). The 2x and 3x phones load about 44 to 59 KB for Pride and Greed-sized pictures instead of 42 to 88 KB. A 1x desktop loads the 1400 copy (5 to 11 KB) for the six plain Sins, and 98 KB for Pride, which had to be encoded with sharp colour to pass the quality bar (it was 38 KB before).
+
+## Art lane: the Sins stage backdrops load smaller pictures on every screen density
+
+Each of the six Sins stages (Gluttony, Greed, Wrath, Envy, Sloth, Lust) now has four copies, 1400, 1760, 2100 and 2400 px, in place of the old 1200 and 2400 pair. A 2x or 3x phone loads the 2400 copy at about 10 to 21 KB instead of 42 to 88 KB; a 1x desktop loads 1400 (5 to 11 KB). Pride keeps its committed files: its 1x copy cannot read as clear as the others under the same size limit (see the notes).
+
+## UI lane: the header's sound button and its more button sit 8px apart
+
+On a desktop-sized screen, the sound button and the more button (the music, effects and volume menu) in the header were 6px apart, so a mouse click could land on the wrong one. They now sit 8px apart, the same spacing as the phone layouts.
 
 ## Games lane: new game Bead String and Bead String Boost
 
@@ -973,6 +1006,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A sixteenth set, **Papermere**: 45 creatures of a paper-craft landscape (PPM-001 to PPM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of layered paper: a cream sky with a red paper sun, scalloped clouds and folded cranes, three ridges of indigo paper casting soft shadows, paper pines, a creased ground and confetti. Each rarity wears the set's own folded paper kites: on the Uncommon to Epic heads, in a plume behind the Legend, and on an ink band on the Mythic. Three light foil packs (Sprout a yellow Common, Ember the blue Kirigami Phoenix, Prism the Papermere Queen), four card backs with a ring of ten folded kites, a kite glitter for the Epic and Legend holo, and a slow fall of little red kites when a rare card turns over. Play money only; the return is still 102%.
 - A seventeenth set, **Fairgleam**: 45 creatures of a carnival fairground at dusk (FGL-001 to FGL-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of striped red, teal and cream tents, a lit ferris wheel, strings of bunting, balloons and falling confetti under a teal-to-plum sky. Each rarity wears the set's own swallowtail flags: on the Uncommon to Epic heads, in a plume behind the Legend, and on a band on the Mythic. Three foil packs (Sprout a red Common, Ember the Big Top Drake, Prism the Fairgleam Queen), four card backs with a ring of ten flags, a bunting glitter for the Epic and Legend holo, and a slow fall of little yellow flags when a rare card turns over. Play money only; the return is still 102%.
 - An eighteenth set, **Glasshouse**: 45 creatures of a Victorian conservatory (GLH-001 to GLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a tall arched glass window with white iron ribs, fern fronds arching in from the corners, orchids, a tiled floor, mist and drifting pollen. Each rarity wears the set's own fern fronds: on the Uncommon to Epic heads, in a plume behind the Legend, and on a pale iron band on the Mythic. Three foil packs (Sprout a yellow Common, Ember the Rainforest Drake, Prism the Glasshouse Queen), four card backs with a ring of ten fronds, a frond glitter for the Epic and Legend holo, and a slow fall of little green fronds when a rare card turns over. Play money only; the return is still 102%.
+- A nineteenth set, **Rainshrine**: 45 creatures of a rain-washed bamboo shrine (RNS-001 to RNS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a slate-blue sky and mist, a lacquer-red gate across the path, stone lanterns with a warm glow, wet stone steps with ripples, dark bamboo at the edges with drooping leaves, and falling rain. Each rarity wears the set's own bamboo leaves: on the Uncommon to Epic heads, in a plume behind the Legend, and on an ink-black band on the Mythic. Three foil packs (Sprout a red Lanternlet, Ember the Mistmane Lion, Prism the Shrine Queen), four card backs with a ring of ten bamboo leaves, a bamboo-leaf glitter for the Epic and Legend holo, and a slow slant of little bamboo leaves when a rare card turns over. Play money only; the return is still 102%.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - The two little shapes beside a Legend's or a Mythic's name now twinkle in turn every few seconds (left, then right); they stay still on lower rarities and with reduced motion. Play money only; nothing about the odds changed.
 - Pack Rip cards: a small shape of the set's own kind sits on each side of the card's name, in the set's color (a flame for Cindervale, a cog for Gearwick, a bolt for Stormcrest, a crescent for Hollowmoon, a chevron for Neonvale, a rainbow sprinkle for Sweetmoor, and so on for all fifteen sets). It shows on the big card, not on the small ones in the Binder and the row of revealed cards.
