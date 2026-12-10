@@ -2154,8 +2154,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1259-5: Double Pick, Triple Pick and boosts at 568 by 320: the face row (44 px, 14 px margins) is drawn at 80% with 4 px margins, and the bet line at 88%, so Deal ends above 320 px. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin: 4px 0 8px !important; zoom: 0.8; }
-  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .bj-panel > .bet-line { zoom: 0.88; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin: 4px 0 8px !important; zoom: 1; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .bj-panel > .bet-line { zoom: 1; }
 }
 
 /* UI-O1260-1: Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice and their boosts at 568 by 320: the bet panel is split into halves by the 430 px rule, so the bet line stands 152 to 164 px tall and Deal ends 438 to 467 px down. Give the panel the full width (as UI-O1259-1), with the chips at 80%, bet line gaps and Deal padding trimmed. */

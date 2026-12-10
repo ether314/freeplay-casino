@@ -8896,6 +8896,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
 - Items 1 and 2: carried, not started in this set.
 
+## Queue for set 1540 (start item 1 next)
+1. The Two Dice, Symbols and Six Symbols pick-row zooms at 0.7 and 0.8 (css/app.css lines 2165, 2173, 2176, 2200 and 2205, the 330 px band): one family at a time, with the same check as set 1538 (`tap-size --width 568 --height 320 --ids <family>` fewer under 44 px, `overlap-check` 0, `fold-check` 0 folds, Roll or Deal above 320 px).
+2. Tap census at 568 by 320 after sets 1537 to 1539, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: the counts per route recorded against the set 1532 numbers (1021 and 1463).
+3. Standing check of the committed bars after sets 1533 to 1539: `fold-check --width 390 --height 844` and `tap-size --width 390 --height 844` on the touched families (face picks, double and triple pick, Dice Duel, Over-Under, Chuck-a-luck). Check: 0 folds and 0 under 44 px.
+
+## Set 1539 (2026-12-10)
+- Double Pick and Triple Pick at 568 by 320 (and boosts, 4 routes). Traced with `dpchain.cjs`: the dice faces row (`.dp-faces`) at zoom 0.8 (css/app.css line 2157), so the 44 px faces are 35 px on screen for Triple Pick (the landscape band's 44 px face height, line 456) and the bet line at zoom 0.88 (line 2158) gives 39 px bottom buttons.
+- Changes: line 2157 `zoom: 1` (faces row); line 2158 bet line `zoom: 1` (the sed matched the one line). Checks at 568 by 320: fold-check `folds 0`; overlap-check `overlapping pairs 0`; landscape-check no BELOW or SIDEWAYS; tap-size `under 44 px: 0` (from 24 for the face-pick family's set 1538 run, and 12 for these four routes before this change). Also at 844 by 390 and 667 by 375: folds 0, overlaps 0.
+
 ## Queue for set 1539 (start item 1 next)
 1. Double Pick and Triple Pick at 568 by 320: the pick-face buttons (`button.dp-face` 45 by 35 px, 12 per route pair) and the bottom buttons (39 to 42 px tall, 12 in all): the zoom of `.dp-face` and the bet-line rules for these two games in the 330 px band (css/app.css lines 2123 to 2153, the `.bet-line` zoom and `dp-` rules). Check: `tap-size --width 568 --height 320 --ids doublepick,doublepickboost,triplepick,triplepickboost` counts 0 under 44 px, with `fold-check` 0 folds and `overlap-check` 0 pairs.
 2. The Two Dice, Symbols and Six Symbols pick-row zooms at 0.7 and 0.8 (css/app.css lines 2165, 2173, 2176, 2200 and 2205): one family at a time, the same check as set 1538.

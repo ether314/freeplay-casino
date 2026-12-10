@@ -77,7 +77,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: the face-pick games have full-size chips and pick numbers on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips and the pick numbers on Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and their boosts are 44 px, not 35 to 42 px. The pick row wraps onto a second line when it needs the room. The Roll or Deal button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and the pick numbers on Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and their boosts are 44 px, not 35 to 42 px, and Double and Triple Pick's dice faces and bet buttons are 44 px too. The pick row wraps onto a second line when it needs the room. The Roll or Deal button stays above the bottom edge.
 
 ## UI lane: Dice Duel, Coin Streak, Ladder and Over-Under have full-size chips on a short landscape phone
 
