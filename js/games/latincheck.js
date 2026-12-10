@@ -1,0 +1,184 @@
+// Latin Check: a three by three grid of three symbols (digits 1, 2, 3, each also a shape and a colour), every cell drawn on its own. A row or column is complete when its
+// three cells hold all three symbols once each. The number of complete lines (0 to 6) pays: six complete lines is a Latin square, one grid in 1,640. Return 96.0000%, exact
+// over all 19,683 grids (tools/simulate-latincheck.mjs). Shared with the player-favored Boost (js/games/latincheck-boost.js). The player picks Calm or Wild: two pay tables
+// with the same return.
+import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+import { CELLS, GRIDS, LINES, COUNTS, PAYS, WILD_PAYS, completeLines, returnFor } from './latincheck-math.js';
+
+const CHIPS = [100, 500, 1000, 5000];
+const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const SIZE = 64, GAP = 8;
+const CX = (i) => 64 + (i % 3) * (SIZE + GAP);
+const CY = (i) => 10 + Math.floor(i / 3) * (SIZE + GAP);
+const COLORS = ['#ff8b95', '#86bdff', '#7fe0a8'];
+const GLYPH = ['●', '▲', '■']; // a shape and a number on every cell, so color is never the only cue
+const BANDS = [0, 1, 2, 3, 4, 6];
+
+export function mount(root, ctx) {
+  return mountLatin(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Latin Check', pct: 96 });
+}
+
+/** Shared by Latin Check (96%) and its Boost (102%): the same grid and rule, bigger pays at 4 and 6 complete lines. */
+export function mountLatin(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
+  const { store } = ctx;
+  const RISK_KEY = 'freeplay.latincheck.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
+  let bet = 500;
+  let busy = false;
+  let dead = false;
+  const offSpace = onSpace(() => deal());
+
+  const svg = svgEl('svg', { class: 'lc-svg', viewBox: '0 0 336 230', 'aria-hidden': 'true' });
+  const counter = h('div', { class: 'lc-count', 'aria-hidden': 'true', text: 'Complete lines: –' });
+  const board = h('div', { class: 'lc-board', role: 'img', 'aria-label': 'Three by three grid, not dealt yet' }, svg, counter);
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal the grid. Rows and columns with all three symbols count.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'lc-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'lc-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+
+  /** Draw the grid (`shown` cells filled, in order) and, when `lines` is given, a gold outline around each complete line. */
+  function draw(grid, shown, lines = []) {
+    svg.replaceChildren();
+    for (let i = 0; i < CELLS; i++) {
+      if (i >= shown) { svg.append(svgEl('rect', { class: 'lc-empty', 'data-pos': String(i), x: CX(i), y: CY(i), width: SIZE, height: SIZE, rx: 12 })); continue; }
+      const g = svgEl('g', { class: 'lc-cell', 'data-pos': String(i), 'data-sym': String(grid[i] + 1) });
+      g.append(svgEl('rect', { x: CX(i), y: CY(i), width: SIZE, height: SIZE, rx: 12, fill: COLORS[grid[i]] }), svgEl('text', { class: 'lc-glyph', x: CX(i) + 16, y: CY(i) + 23, 'text-anchor': 'middle' }, GLYPH[grid[i]]), svgEl('text', { class: 'lc-num', x: CX(i) + SIZE / 2 + 5, y: CY(i) + SIZE / 2 + 14, 'text-anchor': 'middle' }, String(grid[i] + 1)));
+      svg.append(g);
+    }
+    for (const name of lines) {
+      const k = Number(name[1]);
+      const rect = name[0] === 'r' ? { x: CX(3 * k) - 5, y: CY(3 * k) - 5, width: 3 * SIZE + 2 * GAP + 10, height: SIZE + 10 } : { x: CX(k) - 5, y: CY(k) - 5, width: SIZE + 10, height: 3 * SIZE + 2 * GAP + 10 };
+      svg.append(svgEl('rect', { class: 'lc-line', 'data-line': name, rx: 16, ...rect }));
+    }
+  }
+
+  function pickRisk(id) {
+    if (busy) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+  function paint() {
+    dealBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    riskBtns.forEach((b) => (b.disabled = busy));
+  }
+
+  async function deal() {
+    if (busy || dead) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'Dealing…';
+    board.classList.remove('done');
+    ['grid', 'lines'].forEach((k) => delete board.dataset[k]);
+    counter.textContent = 'Complete lines: –';
+    const grid = Array.from({ length: CELLS }, () => randInt(3));
+    draw(grid, 0);
+    for (let i = 0; i < CELLS; i++) {
+      await sleep(reducedMotion() ? 0 : store.turboOn() ? 55 : 140);
+      if (dead) return;
+      draw(grid, i + 1);
+      sfx('card');
+    }
+    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    if (dead) return;
+    const lines = completeLines(grid);
+    const k = lines.length;
+    const pays = tables();
+    const ret = returnFor(stake, grid, pays);
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    draw(grid, CELLS, lines);
+    board.classList.add('done');
+    board.dataset.grid = grid.map((x) => x + 1).join('');
+    board.dataset.lines = lines.join(',');
+    board.setAttribute('aria-label', `Grid ${grid.map((x) => x + 1).join('')}. ${k} complete line${k === 1 ? '' : 's'}.`);
+    counter.textContent = `Complete lines: ${k} of ${LINES}`;
+    const pay = pays[k];
+    const line = `${k} complete line${k === 1 ? '' : 's'}`;
+    const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
+    if (ret < stake) {
+      sfx('click');
+      message.className = 'dice-message lose';
+      message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
+    } else {
+      const top = k >= 4;
+      sfx(top ? 'tier' : 'cashout', 3);
+      message.className = 'dice-message win';
+      message.textContent = `${line}! ${payText}. You win ${fmt(ret - stake)}.`;
+      coinShower(top ? 90 : 50);
+      if (k === 6) winBanner('LATIN SQUARE', ret - stake);
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    paint();
+  }
+
+  function showPaytable() {
+    const rows = BANDS.map((k) => h('tr', {}, h('td', { text: k === 6 ? '6 (a Latin square)' : String(k) }), h('td', { text: fmtX(calmPays[k]) }), h('td', { text: wildPays[k] === 0 ? 'Nothing' : fmtX(wildPays[k]) }), h('td', { text: `${COUNTS[k].toLocaleString('en-US')} of ${GRIDS.toLocaleString('en-US')}` })));
+    modal({
+      title: `${title} paytable`,
+      body: h('div', { class: 'paytable' },
+        h('p', { class: 'muted', text: 'A three by three grid: each of the nine cells holds the symbol 1, 2 or 3 (also a shape and a colour), drawn on its own, all 19,683 grids equally likely. A row or a column is complete when its three cells hold all three symbols, once each. There are three rows and three columns, six lines; the number of complete lines pays, as a multiple of your stake with the stake back inside it.' }),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Complete lines' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Grids' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted small', text: 'Exactly five complete lines cannot happen: if five are complete, so is the sixth. Six is a Latin square: 12 grids in 19,683. Calm and Wild have the same return; Wild pays nothing for none or one complete line.' }),
+        h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 19,683 equally likely grids. Any single session swings far from that.` })),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  const hintText = () => `A grid of three symbols: rows and columns with all three count. ${risk === 'wild' ? 'Wild: none or one complete line pays nothing, six pay ' + fmtX(tables()[6]) + '.' : 'Calm: none pays ' + fmtX(tables()[0]) + ', six (a Latin square) ' + fmtX(tables()[6]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
+  draw([], 0);
+  paint();
+  root.append(
+    h('section', { class: 'game latincheck' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      board,
+      message,
+      riskRow,
+      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
+      hintEl,
+    ),
+  );
+  return { unmount() { dead = true; offSpace(); } };
+}
