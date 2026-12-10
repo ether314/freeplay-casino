@@ -53544,6 +53544,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1789 closed. Next: set 1790, written before its first item starts.
 
 ## Set 1790: the search field and its controls (queue)
-1. (open) The clear (×) button in the search field at 390 px: its tap target must be at least 44 px square. Check: `tap-gap.cjs --width 390 --height 844` plus a measure of `.game-search` clear button size; exit 0 for the control.
-2. (open) The "/" shortcut focuses the search field at 1280 px, and Escape clears the query. Check: a Playwright probe presses "/", reads `document.activeElement`, types "keno", presses Escape, reads the field value (expect "").
-3. (open) Search for "Keno" at 390 px: the Keno tile highlights its word. Check: `hlnames.cjs` style probe with Q "Keno", the matching tile has a `.q-mark` reading "Keno".
+1. DONE, premise corrected: the × in the search field is the browser's own clear control (the input is `type="search"`, `js/lobby.js` line 381), not lobby markup. The lobby has no clear button to size, so there is no tap-target change to make. Decision: leave the native control alone; a restyle would be a browser-by-browser change with no player gain. No change.
+2. DONE: "/" focuses the search field at 1280 px (`activeElement` is `game-search`), typing "keno" fills it, and Escape empties it (`keys.cjs`). The probe matches the code note at line 401. No change.
+3. DONE: "Keno" at 390 px highlights its word on both tiles, "Keno" and "Keno Boost" (`keys.cjs`, `q-mark` reads "Keno"). No finding.
+- Set 1790 closed. Next: set 1791, written before its first item starts.
+
+## Set 1791: the lobby's chrome at 320 and 1280 (queue)
+1. (open) The balance pill "₿100.00" and the "Session ₿0.00" pill at 320 px: each text stays on one line and inside its pill. Check: a probe reads each pill's `scrollWidth` against `clientWidth` and its line count (expect one line, no overflow), then a screenshot read by eye.
+2. (open) "Your numbers" at 1280 px: its title and the first two rows sit in order with no clipping. Check: `shots --ids lobby --widths 1280` frame after opening "Your numbers" (`shotroute` with a click on the button), read by eye.
+3. (open) The "Daily tokens collected" card at 320 px: its heading and body text wrap without overlapping the "Today's feature" block. Check: `text-widows.cjs` at 320 reports no new one-word last line, and a screenshot read by eye.
