@@ -52606,3 +52606,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: `node tools/ui/text-widows.cjs` after set 1702 was 0; read the lobby hero at 320 by 568 by eye (one shot, `shots --ids lobby --widths 320 --height 568`). Check: read and recorded; a clipped line is fixed in css/app.css.
 5. Close set 1707 with one line each in these notes, then ship.
 - Queue status (set 1707): none done. Start: item 1.
+- set 1707 item 1 (`focus-return --width 390 --height 664`): 475 dialogs opened and closed by Escape, 0 focus failures, exit 0. Pass.
+- set 1707 item 2 (`return-text --lobby`): 369 tiles, 343 stating a return, 330 compared with the header, 4 with the note, 0 mismatches, exit 0. Pass. (11 screens have no return at all, and 13 have no header return: recorded, not a mismatch.)
+- set 1707 item 3 (`return-text --paytable`): 372 routes, 103 Paytables opened, 100 returns checked, 0 mismatches, exit 0. Pass.
+- set 1707 item 4 (lobby hero at 320 by 568, `lobby-320-1.png`, by eye): the "Welcome to the House" title, the italic line and the "Daily tokens collected" card read cleanly with no clipping; the coin sits over the frame's corner as decoration. Pass; no change.
+- set 1707 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1707): all five done. Next: write set 1708 from the Vision list.
