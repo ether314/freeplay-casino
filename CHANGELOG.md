@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush win glows load 17 to 32 KB less per symbol on laptops
+
+When the crown, amethyst, emerald, ruby or topaz wins on a laptop (or a landscape phone at about 2.6x), its glow now loads a 256 pixel picture of 48 to 58 KB instead of the 70 to 80 KB one. It draws at the same size and sharpness (49 dB or better against a 41 dB target); a round with all five loads about 110 KB less.
+
 ## Art lane: the Random Walk tile shows all three steps
 
 The tile drew its second step on top of the first, so two arcs showed for three steps. The return step now hops under the line.
