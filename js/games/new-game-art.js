@@ -166,3 +166,13 @@ export const artLinkUp = () => {
   }
   return frame('link', ...out);
 };
+
+export const artTowerMoves = () => {
+  // three pegs: the finished tower of four disks on the right, a lone disk in the middle, two disks on the left
+  const out = [el('rect', { x: 14, y: 124, width: 172, height: 6, rx: 3, fill: '#8a6a3a' })];
+  [[44, [3, 1]], [100, [2]], [156, [3, 2, 1, 0]]].forEach(([x, disks]) => {
+    out.push(el('rect', { x: x - 2, y: 34, width: 4, height: 90, rx: 2, fill: x === 156 ? GOLD : '#8a6a3a' }));
+    disks.forEach((d, lvl) => out.push(el('rect', { x: x - (14 + d * 6), y: 124 - (lvl + 1) * 18, width: 28 + d * 12, height: 16, rx: 6, fill: [GOLD, TEAL, SKY, PINK][d], stroke: INK, 'stroke-width': 2 })));
+  });
+  return frame('tower', ...out);
+};
